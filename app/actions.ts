@@ -1,0 +1,1319 @@
+"use server";
+
+import { createHmac, randomInt, randomUUID } from "node:crypto";
+import { cookies, headers } from "next/headers";
+import { all, one, run, tx } from "@/lib/server/pg";
+import {
+  SESSION_COOKIE,
+  SESSION_DAYS,
+  cookieOptions,
+  cookieSecure,
+  createSession,
+  currentSession,
+  currentUserId,
+  deviceLabel,
+  listDevices,
+  revokeDevice,
+  revokeOtherDevices,
+  searchDirectory,
+  userRow,
+  userRowByHandle,
+  usersByPhones,
+} from "@/lib/server/accounts";
+import { forgetDoc, readDoc, writeDoc } from "@/lib/server/docs";
+import { CHANNELS, acceptMatch, listen as listenFor, rechannel as rechannelFor, report as reportFrom, stopListening } from "@/lib/server/bump";
+import { finishChunked, removeMedia, startChunked } from "@/lib/server/uploads";
+import { blobKey, createBlob } from "@/lib/server/blobs";
+import { accountLanguage, rememberLanguage } from "@/lib/server/language";
+import { checkBot, turnstileSiteKey } from "@/lib/server/turnstile";
+import { HISTORY_PAGE, projectState } from "@/lib/server/projection";
+import { attemptAllowed, clearAttempts, clientAddress, hashPassword, newRecoveryCode, newTotpSecret, normaliseCode, recordAttempt, sha256, takeTurn, totpStep, totpUri, verifyPassword, takeAttempt, networkOf, limitFromEnv } from "@/lib/server/security";
+import {
+  commitOp,
+  createCommunity,
+  createDirect,
+  createGroup,
+  communityGroups,
+  listCommunities,
+  setCommunityMembership,
+  setTyping as setTypingEngine,
+  contactsOf,
+  joinRequestsFor,
+  decideJoin,
+  callableUser as callableUserEngine,
+  leaveChat,
+  send,
+  inviteLinkFor,
+  joinByInvite,
+  openViewOnce,
+  HANDLE,
+  changeHandle,
+  nextHandleChange,
+  addMembers,
+  broadcastCandidates,
+  sendGroupInvites,
+  type Refused,
+} from "@/lib/server/engine";
+import {
+  callLinkPreview,
+  createCallLink as createLink,
+  joinCallLink as joinLinkRoom,
+  openCallLink as openLink,
+  revokeCallLink as revokeLink,
+  type CallLinkPreview,
+  endCall,
+  joinGroupCall as joinGroup,
+  leaveGroupCall as leaveGroup,
+  mediaConnect,
+  mediaConsume,
+  mediaProduce,
+  mediaRoom,
+  mediaTransport,
+  relaySignal,
+  respondCall,
+  setGroupState,
+  startCall,
+  startGroupCall as startGroup,
+  type GroupJoin,
+} from "@/lib/server/calls";
+import { cancelLink, claimLink, decideLink, linked, pollLink, startLink, withdrawLink, type LinkCode } from "@/lib/server/device-link";
+import { deleteSubscription, saveSubscription, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
+import { saveNativeToken } from "@/lib/server/native-push";
+import { statusContactsFor } from "@/lib/server/statuses";
+import { previewForSend } from "@/lib/server/link-preview";
+import { changePin, checkPin, lockChat as lockChatEngine, lockState, removeChatLock, unlockChat as unlockChatEngine, type PinResult as PinOutcome } from "@/lib/server/chat-lock";
+import { emptyState, defaultSettings } from "@/lib/defaults";
+import { lookupAllowed, placeAt, searchPlaces, type Place } from "@/lib/server/geo";
+import { forgetMeet } from "@/lib/server/meet-profile";
+import { answerRequest, cancelRequest, hideSuggestion, incomingCount, requestsFor, sendRequest, suggestionsFor, type Scope } from "@/lib/server/meet";
+import { translateFor, type Translated } from "@/lib/server/translate";
+import { requestLanguage } from "@/lib/server/language";
+import type { PersonCard } from "@/lib/meet";
+import { failure, type Failure } from "@/lib/i18n/errors";
+import { isLang, parseLang } from "@/lib/i18n/languages";
+import { t } from "@/lib/i18n";
+import type { Op } from "@/lib/ops";
+import { addKeys, claimKeys, devicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
+import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/history";
+import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
+import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
+import { dropSessions } from "@/lib/server/bus";
+import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
+import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
+import type { SignalPayload, TypingKind } from "@/lib/protocol";
+import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
+
+// A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
+// so a converted screen can show it in the person's language (lib/i18n/errors.ts).
+export type Result<T = object> = ({ ok: true } & T) | Failure;
+
+async function startSession(userId: string) {
+  const device = deviceLabel((await headers()).get("user-agent") ?? "");
+  const token = await createSession(userId, device);
+  (await cookies()).set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
+}
+
+async function requireUser(): Promise<string | null> {
+  return currentUserId();
+}
+
+function cleanPhone(raw: string): string | null | "invalid" {
+  const digits = raw.replace(/\D/g, "");
+  if (!digits) return null;
+  if (digits.length < 6 || digits.length > 15) return "invalid";
+  return digits;
+}
+
+// ----- Accounts -----
+
+// Uses one authenticator code. It must belong to the current 30-second step (or one either side) and be later than the
+// last step used, so a code works once. The check and the record are one write, so two tries at once can't both succeed.
+async function spendTotp(userId: string, secret: string | null, code: string): Promise<boolean> {
+  const step = totpStep(secret ?? "", typeof code === "string" ? code : "");
+  if (step === null) return false;
+  const out = await run("UPDATE users SET totp_last_step = ? WHERE id = ? AND (totp_last_step IS NULL OR totp_last_step < ?)", [step, userId, step]);
+  return Number(out.changes) > 0;
+}
+
+// Sign-in attempts are limited per username for this long (lib/server/security.ts).
+const ATTEMPT_WINDOW_MINUTES = 15;
+
+// Actions that check a password or a code again (changing it, turning off two-step, deleting the account) are limited
+// per person, so a session in someone else's hands can't guess at them without end.
+function checkAgainAllowed(userId: string): boolean {
+  return takeTurn(`recheck:${userId}`, 10, ATTEMPT_WINDOW_MINUTES * 60_000);
+}
+
+// Checks a sign-in limit and counts this try against it, as one write, so a burst of tries can't all get past it together.
+function countAttempt(key: string): Promise<boolean> {
+  return tx(async () => {
+    if (!(await attemptAllowed(key))) return false;
+    await recordAttempt(key);
+    return true;
+  });
+}
+
+// Sign-up limits, kept in the shared attempts table so every server counts together. Each is the most tries in an hour,
+// from one address, and from one network (an IPv4 /24). People on one connection share an address, so these sit above
+// what a household or a phone network needs. The bot check is the main defence; these stop one source opening accounts
+// in bulk. The PARLEY_LIMIT_* settings change them.
+const HOUR = 60 * 60_000;
+const SIGNUP_PER_ADDRESS = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_PER_ADDRESS_HOUR", 20);
+const SIGNUP_PER_NETWORK = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_PER_NETWORK_HOUR", 80);
+// Sign-in tries from one network, across every username, in the same fifteen-minute window as one username's limit.
+const SIGNIN_PER_NETWORK = () => limitFromEnv("PARLEY_LIMIT_SIGNIN_PER_NETWORK_15MIN", 300);
+
+// Opening an account is allowed while this address and its network are under their hourly limits. A request from this
+// machine (local tests and tools) isn't limited.
+async function admitSignUp(address: string): Promise<boolean> {
+  const net = networkOf(address);
+  if (net === null) return true;
+  if (!(await takeAttempt(`signup:${address}`, SIGNUP_PER_ADDRESS(), HOUR))) return false;
+  return takeAttempt(`signup-net:${net}`, SIGNUP_PER_NETWORK(), HOUR);
+}
+
+// The checks before a password is looked at, on sign-in and on account recovery: the network's limit, then the bot check.
+// A check that fails is refused. If Cloudflare can't be reached the try goes through, because the limits still apply.
+async function admitSignIn(address: string, botToken: string | undefined): Promise<ReturnType<typeof failure> | null> {
+  const net = networkOf(address);
+  if (net !== null && !(await takeAttempt(`signin-net:${net}`, SIGNIN_PER_NETWORK(), ATTEMPT_WINDOW_MINUTES * 60_000))) {
+    return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
+  }
+  if ((await checkBot(botToken, address)) === "failed") return failure("auth.botCheck");
+  return null;
+}
+
+// The browser asks for this to show the bot check. Null when it is off.
+export async function botCheckSiteKey(): Promise<string | null> {
+  return turnstileSiteKey();
+}
+
+// The language once signed in. One picked on the sign-in screen becomes the account's; otherwise the account's
+// own is used. Either way the cookie follows it, so the welcome screen after signing out matches.
+async function settleLanguage(userId: string, picked: unknown) {
+  const saved = await accountLanguage(userId);
+  if (isLang(picked) && picked !== saved) await send(userId, [{ type: "settings", patch: { language: picked } }]);
+  await rememberLanguage(isLang(picked) ? picked : saved);
+}
+
+// `language` is the one on screen while signing up; the new account starts with it.
+export async function signUp(input: { name: string; handle: string; password: string; phone: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
+  // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
+  const address = clientAddress(await headers());
+  if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
+  // Refused if the check fails or Cloudflare can't be asked: stopping bulk accounts is what the check is for.
+  const bot = await checkBot(input.botToken, address);
+  if (bot === "failed" || bot === "unreachable") return failure("auth.botCheck");
+  const name = input.name.trim().slice(0, 40);
+  const handle = input.handle.trim().toLowerCase();
+  const phone = cleanPhone(input.phone);
+  const language = parseLang(input.language);
+  if (!name) return failure("auth.nameMissing");
+  if (!HANDLE.test(handle)) return failure("auth.handleInvalid");
+  if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
+  if (phone === "invalid") return failure("auth.phoneInvalid");
+  if (await userRowByHandle(handle)) return failure("auth.handleTaken");
+  if (phone && (await one("SELECT 1 FROM users WHERE phone = ?", [phone]))) return failure("auth.phoneTaken");
+
+  const id = `u_${crypto.randomUUID()}`;
+  const recoveryCode = newRecoveryCode();
+  const passwordHash = await hashPassword(input.password);
+  const hue = randomInt(0, 360);
+  // The handle and the phone number are looked at again inside the write, so two sign-ups at once can't both take them.
+  const made = await tx<Failure | true>(async () => {
+    if (await userRowByHandle(handle)) return failure("auth.handleTaken");
+    if (phone && (await one("SELECT 1 FROM users WHERE phone = ?", [phone]))) return failure("auth.phoneTaken");
+    await run(
+      `INSERT INTO users (id, handle, phone, name, about, hue, password_hash, recovery_hash, totp_enabled, created_at)
+         VALUES (?, ?, ?, ?, '', ?, ?, ?, 0, ?)`,
+      [id, handle, phone, name, hue, passwordHash, sha256(normaliseCode(recoveryCode)), Date.now()],
+    );
+    const me: User = { id, name, handle, phone: phone ?? "", hue, about: "", photo: "", banner: "", online: true, lastSeen: null, isMe: true };
+    await writeDoc(id, emptyState(me, { ...defaultSettings(), language }));
+    return true;
+  });
+  if (made !== true) return made;
+  await startSession(id);
+  await rememberLanguage(language);
+  return { ok: true, recoveryCode };
+}
+
+// `language` is set only when the person picked one on the sign-in screen; it then becomes the account's.
+export async function signIn(input: { handle: string; password: string; code?: string; language?: string; botToken?: string }): Promise<Result<{ needsCode?: boolean }>> {
+  const handle = input.handle.trim().toLowerCase();
+  const key = `signin:${handle}`;
+  // Counted before the password is checked, so a burst of guesses can't all get past the limit together.
+  if (!(await countAttempt(key))) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
+  const blocked = await admitSignIn(clientAddress(await headers()), input.botToken);
+  if (blocked) return blocked;
+  const row = await userRowByHandle(handle);
+  if (!row || !(await verifyPassword(input.password, row.password_hash))) return failure("auth.mismatch");
+  if (row.totp_enabled) {
+    if (!input.code) return { ok: true, needsCode: true };
+    if (!(await spendTotp(row.id, row.totp_secret, input.code))) return failure("auth.codeWrong");
+  }
+  await clearAttempts(key);
+  await startSession(row.id);
+  await settleLanguage(row.id, input.language);
+  return { ok: true };
+}
+
+export async function recoverAccount(input: { handle: string; recoveryCode: string; password: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
+  const handle = input.handle.trim().toLowerCase();
+  const key = `recover:${handle}`;
+  if (!(await countAttempt(key))) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
+  const blocked = await admitSignIn(clientAddress(await headers()), input.botToken);
+  if (blocked) return blocked;
+  const row = await userRowByHandle(handle);
+  if (!row || row.recovery_hash !== sha256(normaliseCode(input.recoveryCode))) return failure("auth.recoveryMismatch");
+  if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
+  const passwordHash = await hashPassword(input.password);
+  const recoveryCode = newRecoveryCode();
+  const ended = await tx<string[] | Failure>(async () => {
+    // The code is checked again inside the write, so a code that has just been used can't be used again.
+    const current = await one<{ recovery_hash: string }>("SELECT recovery_hash FROM users WHERE id = ?", [row.id]);
+    if (!current || current.recovery_hash !== sha256(normaliseCode(input.recoveryCode))) return failure("auth.recoveryMismatch");
+    await run("UPDATE users SET password_hash = ?, recovery_hash = ? WHERE id = ?", [passwordHash, sha256(normaliseCode(recoveryCode)), row.id]);
+    const ids = (await all<{ id: string }>("SELECT id FROM sessions WHERE user_id = ?", [row.id])).map((r) => r.id);
+    await run("DELETE FROM sessions WHERE user_id = ?", [row.id]);
+    return ids;
+  });
+  if (!Array.isArray(ended)) return ended;
+  await dropSessions(ended);
+  await clearAttempts(key);
+  await startSession(row.id);
+  await settleLanguage(row.id, input.language);
+  return { ok: true, recoveryCode };
+}
+
+export async function signOut(): Promise<void> {
+  const session = await currentSession();
+  if (session) {
+    await run("DELETE FROM sessions WHERE id = ?", [session.sessionId]);
+    await dropSessions([session.sessionId]);
+  }
+  (await cookies()).delete(SESSION_COOKIE);
+}
+
+export async function changePassword(input: { current: string; next: string }): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  if (!checkAgainAllowed(session.userId)) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
+  const row = await userRow(session.userId);
+  if (!row || !(await verifyPassword(input.current, row.password_hash))) return failure("settings.passwordWrong");
+  if (input.next.length < 8) return failure("auth.passwordShort", { min: 8 });
+  const hash = await hashPassword(input.next);
+  await run("UPDATE users SET password_hash = ? WHERE id = ?", [hash, row.id]);
+  await revokeOtherDevices(row.id, session.sessionId);
+  return { ok: true };
+}
+
+export async function regenerateRecoveryCode(password: string): Promise<Result<{ recoveryCode: string }>> {
+  const userId = await requireUser();
+  if (!userId || !checkAgainAllowed(userId)) return failure("settings.passwordIncorrect");
+  const row = await userRow(userId);
+  if (!row || !(await verifyPassword(password, row.password_hash))) return failure("settings.passwordIncorrect");
+  const code = newRecoveryCode();
+  await run("UPDATE users SET recovery_hash = ? WHERE id = ?", [sha256(normaliseCode(code)), row.id]);
+  return { ok: true, recoveryCode: code };
+}
+
+export async function setupTwoStep(): Promise<Result<{ secret: string; uri: string }>> {
+  const userId = await requireUser();
+  const row = userId ? await userRow(userId) : undefined;
+  if (!row) return failure("session.signInAgain");
+  if (row.totp_enabled) return failure("settings.twoStepAlreadyOn");
+  const secret = newTotpSecret();
+  await run("UPDATE users SET totp_secret = ?, totp_enabled = 0, totp_last_step = NULL WHERE id = ?", [secret, row.id]);
+  return { ok: true, secret, uri: totpUri(row.handle, secret) };
+}
+
+export async function confirmTwoStep(code: string): Promise<Result> {
+  const userId = await requireUser();
+  if (userId && !checkAgainAllowed(userId)) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
+  const row = userId ? await userRow(userId) : undefined;
+  if (!row || !row.totp_secret) return failure("settings.twoStepRestart");
+  if (!(await spendTotp(row.id, row.totp_secret, code))) return failure("auth.codeWrong");
+  await run("UPDATE users SET totp_enabled = 1 WHERE id = ?", [row.id]);
+  return { ok: true };
+}
+
+export async function disableTwoStep(password: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId || !checkAgainAllowed(userId)) return failure("settings.passwordIncorrect");
+  const row = await userRow(userId);
+  if (!row || !(await verifyPassword(password, row.password_hash))) return failure("settings.passwordIncorrect");
+  await run("UPDATE users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL WHERE id = ?", [row.id]);
+  return { ok: true };
+}
+
+export async function setPhone(raw: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const phone = cleanPhone(raw);
+  if (phone === "invalid") return failure("auth.phoneInvalid");
+  // Checking that the number is free and saving it are one write, so two people can't take the same number at once.
+  return tx<Result>(async () => {
+    if (phone && (await one("SELECT 1 FROM users WHERE phone = ? AND id != ?", [phone, userId]))) return failure("auth.phoneTaken");
+    await run("UPDATE users SET phone = ? WHERE id = ?", [phone, userId]);
+    return { ok: true };
+  });
+}
+
+export async function signOutOtherDevices(): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  await revokeOtherDevices(session.userId, session.sessionId);
+  return { ok: true };
+}
+
+// ----- Linking a new browser (lib/server/device-link.ts) -----
+
+const LINK_COOKIE = "parley_link";
+
+// On a signed-in browser: a QR code and a six-digit code for the new browser, good for two minutes.
+export async function startDeviceLink(): Promise<Result<LinkCode>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, ...(await startLink(userId, await requestOrigin())) };
+}
+
+export async function cancelDeviceLink(id: string): Promise<Result> {
+  const userId = await requireUser();
+  if (userId) await cancelLink(userId, id);
+  return { ok: true };
+}
+
+// Allow or refuse the new browser that used this account's code.
+export async function decideDeviceLink(id: string, allow: boolean): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await decideLink(userId, id, allow === true);
+}
+
+// On the new browser: use a typed code or a scanned QR token, then wait for the other device to decide.
+// The browser's secret for waiting is an httpOnly cookie, so the page's scripts never see it.
+export async function claimDeviceLink(input: { code?: string; token?: string }): Promise<Result<{ device: string; decideBy: number }>> {
+  if (await currentUserId()) return failure("device.alreadySignedIn");
+  const h = await headers();
+  const source = clientAddress(h);
+  const out = await claimLink({ code: input?.code, token: input?.token }, h.get("user-agent") ?? "", source);
+  if (!out.ok) return out;
+  (await cookies()).set(LINK_COOKIE, out.secret, cookieOptions(await cookieSecure(), Math.ceil((out.decideBy - Date.now()) / 1000) + 30));
+  return { ok: true, device: out.device, decideBy: out.decideBy };
+}
+
+type DeviceLinkState = "waiting" | "approved" | "denied" | "expired" | "cancelled" | "gone";
+
+// How the new browser's request stands. Once it's allowed, this makes the new browser's own session.
+export async function deviceLinkStatus(): Promise<{ state: DeviceLinkState; decideBy?: number }> {
+  const jar = await cookies();
+  const secret = jar.get(LINK_COOKIE)?.value;
+  if (!secret) return { state: "gone" };
+  const out = await pollLink(secret);
+  if (out.state === "waiting") return out;
+  jar.delete(LINK_COOKIE);
+  if (out.state !== "approved") return { state: out.state };
+  const device = deviceLabel((await headers()).get("user-agent") ?? "");
+  const token = await createSession(out.userId, device);
+  jar.set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
+  await rememberLanguage(await accountLanguage(out.userId));
+  linked(out.userId, out.id, device);
+  return { state: "approved" };
+}
+
+// The new browser stops waiting.
+export async function withdrawDeviceLink(): Promise<void> {
+  const jar = await cookies();
+  const secret = jar.get(LINK_COOKIE)?.value;
+  if (secret) await withdrawLink(secret);
+  jar.delete(LINK_COOKIE);
+}
+
+export async function securityStatus(): Promise<{ twoStep: boolean }> {
+  const userId = await requireUser();
+  const row = userId ? await userRow(userId) : undefined;
+  return { twoStep: !!row?.totp_enabled };
+}
+
+// ----- Passkeys (lib/server/passkeys.ts) -----
+
+export async function passkeysList(): Promise<{ passkeys: PasskeyInfo[] }> {
+  const userId = await requireUser();
+  return { passkeys: userId ? await passkeysOf(userId) : [] };
+}
+
+// The options the browser needs to make a new passkey for the signed-in person.
+export async function passkeyRegisterOptions(): Promise<Result<{ options: PublicKeyCredentialCreationOptionsJSON }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const options = await beginRegistration(userId);
+  if (options === "limit") return failure("passkey.limit", { max: MAX_PASSKEYS });
+  if (!options) return failure("session.signInAgain");
+  return { ok: true, options };
+}
+
+export async function passkeyRegisterFinish(response: RegistrationResponseJSON, name: string): Promise<Result<{ passkey: PasskeyInfo }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const passkey = await finishRegistration(userId, response, typeof name === "string" ? name : "");
+  if (!passkey) return failure("passkey.failed");
+  return { ok: true, passkey };
+}
+
+export async function passkeyRemove(id: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof id !== "string" || !(await removePasskey(userId, id))) return failure("passkey.notFound");
+  return { ok: true };
+}
+
+// The options for signing in with any passkey: none names a person, the passkey does.
+export async function passkeySignInOptions(): Promise<Result<{ options: PublicKeyCredentialRequestOptionsJSON }>> {
+  return { ok: true, options: await beginSignIn() };
+}
+
+export async function passkeySignIn(response: AuthenticationResponseJSON, language?: string): Promise<Result> {
+  const userId = await finishSignIn(response);
+  if (!userId) return failure("passkey.signInFailed");
+  await startSession(userId);
+  await settleLanguage(userId, language);
+  return { ok: true };
+}
+
+export async function getDevices(): Promise<{ devices: { id: string; device: string; lastSeen: number; createdAt: number; current: boolean }[] }> {
+  const session = await currentSession();
+  if (!session) return { devices: [] };
+  return {
+    devices: (await listDevices(session.userId)).map((d) => ({ id: d.id, device: d.device, lastSeen: d.last_seen, createdAt: d.created_at, current: d.id === session.sessionId })),
+  };
+}
+
+export async function removeDevice(sessionId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  await revokeDevice(userId, sessionId);
+  return { ok: true };
+}
+
+export async function deleteAccount(password: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId || !checkAgainAllowed(userId)) return failure("settings.passwordIncorrect");
+  const row = await userRow(userId);
+  if (!row || !(await verifyPassword(password, row.password_hash))) return failure("settings.passwordIncorrect");
+  // Each contact sees the placeholder's name in the language they use Parley in.
+  const placeholder = async (contact: string): Promise<User> => ({
+    id: row.id,
+    name: t(await accountLanguage(contact), "settings.deleteAccount.name"),
+    handle: "deleted",
+    phone: "",
+    hue: 0,
+    about: "",
+    photo: "", banner: "",
+    online: false,
+    lastSeen: null,
+    isMe: false,
+  });
+  // The account goes in one write: its groups are left, its contacts are told, its rows are removed and its copy is forgotten.
+  const sessionIds = await tx(async () => {
+    const ids = (await all<{ id: string }>("SELECT id FROM sessions WHERE user_id = ?", [row.id])).map((r) => r.id);
+    const contacts = await contactsOf(row.id);
+    const groups = await all<{ id: string }>("SELECT c.id FROM chats c JOIN chat_members m ON m.chat_id = c.id WHERE m.user_id = ? AND c.kind != 'direct'", [row.id]);
+    for (const g of groups) await leaveChat(row.id, g.id);
+    for (const c of contacts) await send(c, [{ type: "upsertUsers", users: [await placeholder(c)] }]);
+    await run("DELETE FROM blocks WHERE user_id = ? OR blocked_id = ?", [row.id, row.id]);
+    await run("DELETE FROM push_subscriptions WHERE user_id = ?", [row.id]);
+    // Their own view once files and the records of who opened them, and the reports they made.
+    await run("DELETE FROM view_once_opens WHERE user_id = ? OR message_id IN (SELECT message_id FROM view_once WHERE sender_id = ?)", [row.id, row.id]);
+    await run("DELETE FROM view_once WHERE sender_id = ?", [row.id]);
+    await run("DELETE FROM reports WHERE reporter_id = ?", [row.id]);
+    // A group photo they set stays with the group.
+    for (const { id } of await all<{ id: string }>("SELECT id FROM media WHERE owner_id = ? AND id NOT IN (SELECT photo FROM chats WHERE photo IS NOT NULL)", [row.id])) await removeMedia(id);
+    await forgetMeet(row.id);
+    await run("DELETE FROM users WHERE id = ?", [row.id]);
+    forgetDoc(row.id);
+    return ids;
+  });
+  await dropSessions(sessionIds);
+  (await cookies()).delete(SESSION_COOKIE);
+  return { ok: true };
+}
+
+// ----- Username -----
+
+export async function usernameStatus(): Promise<{ handle: string; nextChangeAt: number | null }> {
+  const userId = await requireUser();
+  const row = userId ? await userRow(userId) : undefined;
+  return { handle: row?.handle ?? "", nextChangeAt: row ? nextHandleChange(row) : null };
+}
+
+export async function changeUsername(handle: string): Promise<Result<{ handle: string; nextChangeAt: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await changeHandle(userId, handle);
+  if (!out.ok) return out;
+  return { ok: true, handle: out.handle!, nextChangeAt: out.nextChangeAt! };
+}
+
+// ----- Chat lock (one PIN for every locked chat; see lib/server/chat-lock.ts) -----
+
+// A refusal has a code (errors.pin.*) and, while wrong PINs make the person wait, when the wait ends.
+export type PinResult = PinOutcome;
+
+export async function chatLockStatus(): Promise<{ hasPin: boolean; retryAt: number | null }> {
+  const userId = await requireUser();
+  return userId ? await lockState(userId) : { hasPin: false, retryAt: null };
+}
+
+// Opens Locked chats on this screen. Nothing on the server changes; it only checks the PIN.
+export async function openLockedChats(pin: string): Promise<PinResult> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await checkPin(userId, pin);
+}
+
+export async function lockChat(chatId: string, newPin?: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await lockChatEngine(userId, chatId, newPin);
+}
+
+export async function unlockChat(chatId: string, pin: string): Promise<PinResult> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await unlockChatEngine(userId, chatId, pin);
+}
+
+export async function changeChatLockPin(current: string, next: string): Promise<PinResult> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await changePin(userId, current, next);
+}
+
+export async function turnOffChatLock(pin: string): Promise<PinResult> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await removeChatLock(userId, pin);
+}
+
+// ----- State -----
+
+export async function fetchState(): Promise<State> {
+  const userId = await requireUser();
+  const state = userId ? await projectState(userId) : null;
+  if (!state) throw new Error("signed-out");
+  return state;
+}
+
+// The messages of one chat older than `before` (a time), a page at a time, oldest first. The browser asks
+// for these after the newest page (lib/server/projection.ts), so the whole history reaches it in the background.
+export async function olderMessages(chatId: string, before: number): Promise<{ ok: true; messages: Message[]; more: boolean } | Failure> {
+  const userId = await requireUser();
+  const doc = userId ? await readDoc(userId) : null;
+  if (!doc || !doc.chats.some((c) => c.id === chatId)) return failure("chats.gone");
+  const list = (doc.messages[chatId] ?? []).filter((m) => m.createdAt <= before).sort((a, b) => a.createdAt - b.createdAt);
+  const messages = list.slice(-HISTORY_PAGE);
+  return { ok: true, messages, more: list.length > messages.length };
+}
+
+// The card for the first link in a text message the browser is about to send. The message is sealed on the browser, so
+// this is the only place the link is read: the server fetches the page, keeps nothing, and the card goes into the message.
+export async function linkPreviewFor(url: string): Promise<LinkPreview | null> {
+  const userId = await requireUser();
+  if (!userId || !takeTurn(`preview:${userId}`, 120, 60_000)) return null;
+  return previewForSend(userId, url);
+}
+
+export async function commit(op: Op, clientId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await commitOp(userId, op, clientId);
+}
+
+// Opens a view once photo or video. Refused if this person has opened it before, on any device. On success
+// the media route serves the file to them one time, in the next minute.
+export async function openViewOnceMessage(messageId: string): Promise<Result<{ src: string; kind: "image" | "video" }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof messageId !== "string" || messageId.length > 100) return failure("media.viewOnceGone");
+  const out = await openViewOnce(userId, messageId);
+  if (!out.ok) return out;
+  return { ok: true, src: out.src!, kind: out.kind! };
+}
+
+export async function findPeople(query: string): Promise<User[]> {
+  const userId = await requireUser();
+  if (!userId || typeof query !== "string" || !takeTurn(`find:${userId}`, 60, 60_000)) return [];
+  const digits = query.replace(/\D/g, "");
+  if (query.trim().length < 2 && digits.length < 4) return [];
+  return await searchDirectory(userId, query);
+}
+
+// The most numbers one import checks. A phone's whole contact list is usually a few hundred.
+const IMPORT_MAX = 500;
+
+// Finds the people on Parley among numbers picked from the phone's contacts. Nothing is kept: the numbers are checked and
+// dropped, and no list of them is written. Each person found comes back as search shows them.
+export async function findByNumbers(numbers: string[]): Promise<Result<{ people: User[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (!Array.isArray(numbers) || numbers.some((n) => typeof n !== "string")) return failure("contacts.noNumbers");
+  if (numbers.length > IMPORT_MAX) return failure("contacts.tooMany", { max: IMPORT_MAX });
+  if (!takeTurn(`import:${userId}`, 10, 60 * 60_000)) return failure("contacts.importLimited");
+  // The person's own number gives their country code. A contact saved without one ("98450 12345", or "098450 12345" with
+  // the trunk 0) is also tried with that code, when its national number is as long as the person's own (the same
+  // country's). Nothing else is guessed, so a number from another country is only found by its full form.
+  const own = (await one<{ phone: string | null }>("SELECT phone FROM users WHERE id = ?", [userId]))?.phone ?? "";
+  const phones = new Set<string>();
+  for (const raw of numbers) {
+    const typed = raw.slice(0, 40).trim();
+    const phone = cleanPhone(typed);
+    if (!phone || phone === "invalid") continue;
+    phones.add(phone);
+    if (typed.startsWith("+")) continue;
+    // "00" is the international prefix some phones save numbers with.
+    if (phone.startsWith("00")) phones.add(phone.slice(2));
+    const national = phone.replace(/^0+/, "");
+    const code = own.length - national.length;
+    if (own && national.length >= 6 && code >= 1 && code <= 3) phones.add(own.slice(0, code) + national);
+  }
+  if (phones.size === 0) return failure("contacts.noNumbers");
+  return { ok: true, people: await usersByPhones(userId, Array.from(phones)) };
+}
+
+export async function openDirect(otherId: string): Promise<Result<{ chatId: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await createDirect(userId, otherId);
+  if (!out.ok) return out;
+  return { ok: true, chatId: out.chatId! };
+}
+
+// People a group couldn't take because of their "Groups" privacy choice. The screen names them in the
+// person's language (RefusedSheet in components/parley/group-admin.tsx).
+type RefusedAdds = { refused: Refused };
+
+export async function newGroup(input: { name: string; description: string; memberIds: string[]; communityId: string | null; hue: number }): Promise<Result<{ chatId: string } & RefusedAdds>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await createGroup(userId, input);
+  if (!out.ok) return out;
+  const refused = out.refused ?? [];
+  return { ok: true, chatId: out.chatId!, refused };
+}
+
+// Adds people to a group from its info screen. Anyone their own privacy keeps out is named; the rest are added.
+export async function addGroupMembers(chatId: string, memberIds: string[]): Promise<Result<{ added: string[] } & RefusedAdds>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof chatId !== "string") return failure("chats.gone");
+  const out = await addMembers(userId, chatId, memberIds);
+  if (!out.ok) return out;
+  const refused = out.refused ?? [];
+  return { ok: true, added: out.added ?? [], refused };
+}
+
+// The address people open Parley at, for links Parley writes into messages.
+async function requestOrigin(): Promise<string> {
+  // The address set for the server (PARLEY_PUBLIC_URL), when there is one, so no request header can change it.
+  const configured = process.env.PARLEY_PUBLIC_URL?.trim().replace(/\/+$/, "");
+  if (configured && /^https?:\/\/[A-Za-z0-9.\-:[\]]+$/.test(configured)) return configured;
+  const h = await headers();
+  const raw = (h.get("x-forwarded-host") ?? h.get("host") ?? "localhost").split(",")[0].trim();
+  const host = /^[A-Za-z0-9.\-:[\]]+$/.test(raw) ? raw : "localhost";
+  const local = /^(localhost|127\.|\[::1\])/.test(host);
+  const proto = (h.get("x-forwarded-proto") ?? (local ? "http" : "https")).split(",")[0].trim() === "http" ? "http" : "https";
+  return `${proto}://${host}`;
+}
+
+// Sends the group's invite link to people their privacy kept out, each in their one-to-one chat with you.
+export async function inviteRefused(chatId: string, userIds: string[]): Promise<Result<{ sent: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof chatId !== "string") return failure("chats.gone");
+  const out = await sendGroupInvites(userId, chatId, userIds, await requestOrigin());
+  if (!out.ok) return out;
+  return { ok: true, sent: out.sent ?? 0 };
+}
+
+// The people who can go on a broadcast list: your contacts, as the server counts them.
+export async function broadcastContacts(): Promise<User[]> {
+  const userId = await requireUser();
+  if (!userId) return [];
+  return await broadcastCandidates(userId);
+}
+
+export async function inviteLink(chatId: string, reset: boolean): Promise<Result<{ token: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await inviteLinkFor(userId, chatId, reset);
+  if (!out.ok) return out;
+  return { ok: true, token: out.token! };
+}
+
+// Joins with an invite link. In a group that approves new members, this sends the request instead (pending: true).
+export async function joinInvite(token: string): Promise<Result<{ chatId: string; pending: boolean }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await joinByInvite(userId, token);
+  if (!out.ok) return out;
+  return { ok: true, chatId: out.chatId!, pending: out.pending === true };
+}
+
+// The people waiting to join a group that approves new members. Admins only.
+export async function joinRequests(chatId: string): Promise<Result<{ requests: { user: User; at: number }[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof chatId !== "string" || chatId.length > 100) return failure("chats.notMember");
+  const out = await joinRequestsFor(userId, chatId);
+  if (!out.ok) return out;
+  return { ok: true, requests: out.requests ?? [] };
+}
+
+// An admin lets a waiting person in (approve), or turns them away.
+export async function decideJoinRequest(chatId: string, userId: string, approve: boolean): Promise<Result> {
+  const actor = await requireUser();
+  if (!actor) return failure("session.signInAgain");
+  if (typeof chatId !== "string" || typeof userId !== "string" || chatId.length > 100 || userId.length > 100) return failure("groups.requestGone");
+  return await decideJoin(actor, chatId, userId, approve === true);
+}
+
+export async function newCommunity(input: { name: string; description: string; hue: number }): Promise<Result<{ communityId: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await createCommunity(userId, input);
+  if (!out.ok) return out;
+  return { ok: true, communityId: out.communityId! };
+}
+
+export async function joinCommunity(communityId: string, value: boolean): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await setCommunityMembership(userId, communityId, value);
+}
+
+export async function discoverCommunities() {
+  const userId = await requireUser();
+  if (!userId) return [];
+  return await listCommunities(userId);
+}
+
+export async function groupsInCommunity(communityId: string) {
+  const userId = await requireUser();
+  if (!userId) return [];
+  return await communityGroups(userId, communityId);
+}
+
+// Typing, recording a voice message, or neither (null). The browser refreshes it every few seconds while it
+// lasts; the server ends it by itself when the refreshes stop.
+export async function sendTyping(chatId: string, kind: TypingKind | null): Promise<void> {
+  const userId = await requireUser();
+  if (!userId || typeof chatId !== "string") return;
+  await setTypingEngine(userId, chatId, kind === "typing" || kind === "recording" ? kind : null);
+}
+
+// The card of someone the Calls screen can call, as this account sees it. Calling them makes them a contact (startCall).
+export async function callableUser(otherId: string): Promise<Result<{ user: User }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof otherId !== "string" || otherId.length > 100) return failure("calls.notOnParley");
+  return await callableUserEngine(userId, otherId);
+}
+
+// The people who can be picked in Settings → Privacy → Status: this account's contacts, as the server counts them.
+export async function statusContacts(): Promise<User[]> {
+  const userId = await requireUser();
+  if (!userId) return [];
+  return await statusContactsFor(userId);
+}
+
+// Files in parts (lib/e2e/chunks.ts, lib/server/uploads.ts): the browser starts one with its size, sends each part with
+// PUT /media/<id>/parts/<n> and finishes it here. A message can use the file once it is finished.
+export async function startMedia(id: string, size: number): Promise<Result<{ parts: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await startChunked(userId, id, size);
+}
+
+export async function finishMedia(id: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await finishChunked(userId, id);
+}
+
+// ----- GIFs (GIPHY, only when GIPHY_API_KEY is set on the server) -----
+
+export interface GifResult {
+  id: string;
+  preview: string;
+  url: string;
+  w: number;
+  h: number;
+}
+
+export async function searchGifs(query: string): Promise<{ configured: boolean; gifs: GifResult[] }> {
+  const userId = await requireUser();
+  const key = process.env.GIPHY_API_KEY;
+  if (!userId || !key) return { configured: !!key, gifs: [] };
+  if (!takeTurn(`giphy:${userId}`, 60, 60_000)) return { configured: true, gifs: [] };
+  const q = query.trim().slice(0, 60);
+  const url = new URL(q ? "https://api.giphy.com/v1/gifs/search" : "https://api.giphy.com/v1/gifs/trending");
+  url.searchParams.set("api_key", key);
+  url.searchParams.set("limit", "24");
+  url.searchParams.set("rating", "pg-13");
+  if (q) url.searchParams.set("q", q);
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return { configured: true, gifs: [] };
+    const json = (await res.json()) as { data?: { id: string; images?: Record<string, { url?: string; width?: string; height?: string } | undefined> }[] };
+    const gifs: GifResult[] = [];
+    for (const g of json.data ?? []) {
+      const original = g.images?.original;
+      const small = g.images?.fixed_width_small ?? original;
+      if (!original?.url || !small?.url) continue;
+      gifs.push({ id: g.id, preview: small.url, url: original.url, w: Number(original.width) || 480, h: Number(original.height) || 360 });
+    }
+    return { configured: true, gifs };
+  } catch {
+    return { configured: true, gifs: [] };
+  }
+}
+
+// Copies the chosen GIF onto Parley's own storage, so it's served from /media like every other attachment.
+export async function saveGif(url: string): Promise<Result<{ src: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (!takeTurn(`gif:${userId}`, 60, 60_000)) return failure("media.gifNotLoaded");
+  let target: URL;
+  try {
+    target = new URL(url);
+  } catch {
+    return failure("media.gifInvalid");
+  }
+  if (target.protocol !== "https:" || !/(^|\.)giphy\.com$/.test(target.hostname)) return failure("media.gifInvalid");
+  try {
+    const res = await fetch(target, { cache: "no-store" });
+    if (!res.ok || !(res.headers.get("content-type") ?? "").startsWith("image/gif")) return failure("media.gifNotLoaded");
+    const data = Buffer.from(await res.arrayBuffer());
+    if (data.length > 8 * 1024 * 1024) return failure("media.gifTooBig");
+    const id = randomUUID().replace(/-/g, "").slice(0, 24);
+    await createBlob(blobKey(id), data);
+    await run("INSERT INTO media (id, owner_id, mime, size, created_at) VALUES (?, ?, 'image/gif', ?, ?)", [id, userId, data.byteLength, Date.now()]);
+    return { ok: true, src: `/media/${id}` };
+  } catch {
+    return failure("media.gifNotLoaded");
+  }
+}
+
+// ----- Calls -----
+
+// Only for signed-in people. With PARLEY_TURN_SECRET (the TURN server's shared secret), each person gets a credential
+// that expires within the hour, so one that leaks is short-lived. Otherwise the static PARLEY_TURN_USERNAME and
+// PARLEY_TURN_CREDENTIAL are sent, which every signed-in person can read.
+export async function iceServers(): Promise<RTCIceServer[]> {
+  const userId = await requireUser();
+  if (!userId) return [];
+  const servers: RTCIceServer[] = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
+  const urls = process.env.PARLEY_TURN_URLS?.split(",").map((u) => u.trim()).filter(Boolean);
+  if (!urls?.length) return servers;
+  const secret = process.env.PARLEY_TURN_SECRET;
+  if (secret) {
+    const username = `${Math.floor(Date.now() / 1000) + 3600}:${userId}`;
+    servers.push({ urls, username, credential: createHmac("sha1", secret).update(username).digest("base64") });
+  } else if (process.env.PARLEY_TURN_USERNAME && process.env.PARLEY_TURN_CREDENTIAL) {
+    servers.push({ urls, username: process.env.PARLEY_TURN_USERNAME, credential: process.env.PARLEY_TURN_CREDENTIAL });
+  }
+  return servers;
+}
+
+// ----- Bump to share (lib/server/bump.ts) -----
+
+// Starts listening for a minute. The phone plays the channel it is given, and hears the others.
+export async function bumpListen(): Promise<Result<{ channel: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, channel: await listenFor(userId) };
+}
+
+export async function bumpStop(): Promise<void> {
+  const userId = await requireUser();
+  if (userId) await stopListening(userId);
+}
+
+// What this phone hears right now, as channels. The server pairs two phones that hear each other.
+export async function bumpReport(heard: number[]): Promise<void> {
+  const userId = await requireUser();
+  if (!userId || !Array.isArray(heard) || heard.length > CHANNELS) return;
+  await reportFrom(userId, heard);
+}
+
+// Moves this phone to another channel. Asked for when it has heard nothing: two phones on one channel can't hear each other.
+export async function bumpRechannel(): Promise<Result<{ channel: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const channel = await rechannelFor(userId);
+  return channel === null ? failure("bump.gone") : { ok: true, channel };
+}
+
+export async function bumpAccept(matchId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await acceptMatch(userId, matchId);
+}
+
+export async function placeCall(otherId: string, media: CallMedia): Promise<Result<{ callId?: string; status?: "ringing" | "unavailable" | "busy" }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await startCall(userId, otherId, media);
+}
+
+export async function answerCall(callId: string, accept: boolean): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await respondCall(userId, callId, accept);
+}
+
+export async function hangUp(callId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await endCall(userId, callId);
+}
+
+export async function signal(callId: string, payload: SignalPayload): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return relaySignal(userId, callId, payload);
+}
+
+// Group calls: anyone in a group can start one or join the one going on.
+export async function startGroupCall(chatId: string, media: CallMedia): Promise<Result<{ callId?: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await startGroup(userId, chatId, media);
+}
+
+export async function joinGroupCall(callId: string): Promise<GroupJoin> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await joinGroup(userId, callId);
+}
+
+export async function leaveGroupCall(callId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await leaveGroup(userId, callId);
+}
+
+// The media server for a group call or call-link room (lib/server/sfu.ts, via lib/server/calls.ts). A browser
+// connects its send and receive transports, sends its tracks as producers, and receives everyone else's.
+export async function groupMediaRoom(callId: string): Promise<Result<{ rtpCapabilities: unknown; producers: { producerId: string; userId: string; kind: string }[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return mediaRoom(userId, callId);
+}
+
+export async function groupMediaTransport(callId: string, direction: "send" | "recv"): Promise<Result<{ id: string; iceParameters: unknown; iceCandidates: unknown; dtlsParameters: unknown }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return mediaTransport(userId, callId, direction === "send" ? "send" : "recv");
+}
+
+export async function groupMediaConnect(callId: string, direction: "send" | "recv", dtlsParameters: unknown): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return mediaConnect(userId, callId, direction === "send" ? "send" : "recv", dtlsParameters);
+}
+
+export async function groupMediaProduce(callId: string, track: "audio" | "video", rtpParameters: unknown): Promise<Result<{ id: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return mediaProduce(userId, callId, track === "video" ? "video" : "audio", rtpParameters);
+}
+
+export async function groupMediaConsume(callId: string, producerId: string, rtpCapabilities: unknown): Promise<Result<{ id: string; producerId: string; kind: string; rtpParameters: unknown }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return mediaConsume(userId, callId, typeof producerId === "string" ? producerId : "", rtpCapabilities);
+}
+
+export async function groupState(callId: string, video: boolean, screen: boolean): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return setGroupState(userId, callId, video, screen);
+}
+
+// ----- Call links (lib/server/call-links.ts and the room in lib/server/calls.ts) -----
+
+export async function newCallLink(media: CallMedia): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await createLink(userId, media);
+}
+
+// The page behind a link, before joining.
+export async function peekCallLink(token: string): Promise<CallLinkPreview> {
+  const userId = await requireUser();
+  if (!userId) return { state: "invalid", creatorName: "" };
+  return await callLinkPreview(userId, token);
+}
+
+// Opening a link that works lets this person into its room from then on, while the link works.
+export async function openCallLink(token: string): Promise<Result<{ linkId: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const key = `calllink:${userId}`;
+  // The limit is checked, the link opened and a refusal counted as one write, so a burst of tries can't all get past the limit together.
+  return tx<Result<{ linkId: string }>>(async () => {
+    if (!(await attemptAllowed(key, 30))) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
+    const out = await openLink(userId, typeof token === "string" ? token : "");
+    if (!out.ok) await recordAttempt(key);
+    return out;
+  });
+}
+
+export async function joinCallLink(linkId: string): Promise<GroupJoin> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await joinLinkRoom(userId, typeof linkId === "string" ? linkId : "");
+}
+
+export async function revokeCallLink(linkId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await revokeLink(userId, typeof linkId === "string" ? linkId : "");
+}
+
+// Web Push: the public key a browser subscribes with, then this device's subscription.
+export async function pushPublicKey(): Promise<string | null> {
+  if (!(await requireUser())) return null;
+  return await vapidPublicKey();
+}
+
+export async function savePushSubscription(sub: PushSubscriptionInput): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  if (!(await saveSubscription(session.userId, session.sessionId, sub))) return failure("push.failed");
+  return { ok: true };
+}
+
+export async function removePushSubscription(endpoint: string): Promise<Result> {
+  const userId = await requireUser();
+  if (userId) await deleteSubscription(userId, endpoint);
+  return { ok: true };
+}
+
+// Native apps (Capacitor): this app install's push token, for alerts while the app is closed (lib/server/native-push.ts).
+export async function registerNativePush(platform: string, token: string): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  if (!(await saveNativeToken(session.userId, session.sessionId, typeof platform === "string" ? platform : "", typeof token === "string" ? token : ""))) {
+    return failure("push.failed");
+  }
+  return { ok: true };
+}
+
+export async function accountStatus(): Promise<{ signedIn: boolean; handle: string | null }> {
+  const userId = await requireUser();
+  const row = userId ? await userRow(userId) : undefined;
+  return { signedIn: !!row, handle: row?.handle ?? null };
+}
+
+// ----- Meet people -----
+
+// Places matching what someone typed, for the setup step and Settings. The typed text is looked up and dropped.
+export async function findPlace(query: string): Promise<Result<{ places: Place[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (query.trim().length < 2) return { ok: true, places: [] };
+  if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
+  try {
+    return { ok: true, places: await searchPlaces(query, await requestLanguage()) };
+  } catch {
+    return failure("meet.placeFailed");
+  }
+}
+
+// The neighbourhood for a spot the browser found. The point is rounded before it is looked up or kept.
+export async function placeAtSpot(lat: number, lng: number): Promise<Result<{ place: Place | null }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return failure("meet.placeFailed");
+  if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
+  try {
+    return { ok: true, place: await placeAt(lat, lng, await requestLanguage()) };
+  } catch {
+    return failure("meet.placeFailed");
+  }
+}
+
+export async function meetPeople(scope: Scope, interest?: string): Promise<PersonCard[]> {
+  const userId = await requireUser();
+  if (!userId) return [];
+  return await suggestionsFor(userId, scope, interest);
+}
+
+export async function meetRequests(): Promise<{ incoming: PersonCard[]; outgoing: PersonCard[] }> {
+  const userId = await requireUser();
+  if (!userId) return { incoming: [], outgoing: [] };
+  return await requestsFor(userId);
+}
+
+// How many people are waiting for the viewer's answer: the People tab's badge.
+export async function meetIncomingCount(): Promise<number> {
+  const userId = await requireUser();
+  if (!userId) return 0;
+  return await incomingCount(userId);
+}
+
+export async function askToTalk(toId: string, note: string): Promise<Result<{ requestId: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await sendRequest(userId, toId, note);
+  if (!out.ok) return out;
+  return { ok: true, requestId: out.requestId };
+}
+
+export async function answerAsk(requestId: string, action: "accept" | "decline" | "block"): Promise<Result<{ chatId: string | null }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await answerRequest(userId, requestId, action);
+  if (!out.ok) return out;
+  return { ok: true, chatId: out.chatId };
+}
+
+export async function takeBackAsk(requestId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await cancelRequest(userId, requestId);
+}
+
+export async function notNowPerson(otherId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await hideSuggestion(userId, otherId);
+}
+
+// One message in the reader's language. Only people in the chat can ask, and only for messages they can see.
+export async function translateMessage(chatId: string, messageId: string, target: string, text?: string): Promise<Result<{ translated: Translated }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await translateFor(userId, chatId, messageId, target, typeof text === "string" ? text : undefined);
+  if (!out.ok) return out;
+  return { ok: true, translated: out.translated };
+}
+
+// ----- End-to-end encryption (lib/server/e2e.ts; the browser side is lib/e2e/client.ts) -----
+
+// Sets up this browser's device. Its public keys and one-time keys only; the private keys never leave the browser.
+export async function e2eRegisterDevice(input: DeviceRegistration): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  const out = await registerDevice(session.userId, session.sessionId, input);
+  return out.ok ? { ok: true } : failure(out.code);
+}
+
+// Adds one-time keys for this browser. Returns how many are still unclaimed.
+export async function e2eAddKeys(keys: PublicKeyInput[]): Promise<Result<{ unclaimed: number }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  const out = await addKeys(session.userId, session.sessionId, keys);
+  return out.ok ? { ok: true, unclaimed: out.unclaimed ?? 0 } : failure(out.code);
+}
+
+// How many one-time keys this browser's device still has, or null when it has no device yet.
+export async function e2eUnclaimed(): Promise<number | null> {
+  const session = await currentSession();
+  return session ? await unclaimedFor(session.sessionId) : null;
+}
+
+// The devices of the given people, for those this person may reach.
+export async function e2eDevices(userIds: string[]): Promise<Result<{ devices: DeviceInfo[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (!Array.isArray(userIds) || userIds.length > 500) return failure("e2e.badKeys");
+  return { ok: true, devices: await devicesOf(userId, userIds.filter((x) => typeof x === "string")) };
+}
+
+// One key per device, to start a session with it.
+export async function e2eClaim(deviceIds: string[]): Promise<Result<{ claims: KeyClaim[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (!Array.isArray(deviceIds) || deviceIds.length > 1000) return failure("e2e.badKeys");
+  const out = await claimKeys(userId, deviceIds.filter((x) => typeof x === "string"));
+  return out.ok ? { ok: true, claims: out.claims } : failure(out.code);
+}
+
+// ----- Earlier messages for a new device (lib/server/history.ts; the browser side is lib/e2e/history.ts) -----
+
+// On a new device, once its keys are registered: asks the account's other devices for the messages from before it.
+export async function requestHistory(): Promise<Result<{ requested: boolean }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  const out = await requestEarlier(session.userId, session.sessionId);
+  return out.ok ? { ok: true, requested: out.requested } : out;
+}
+
+// On a device that approved a request: one sealed batch of earlier messages, for the device that asked.
+export async function sendHistoryBatch(requestId: string, cipher: string, seq: number, last: boolean): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return await relayBatch(session.userId, session.sessionId, requestId, cipher, seq, last);
+}
+
+// On the new device: the batches waiting for it, oldest request first.
+export async function fetchHistoryBatches(): Promise<Result<{ batches: { requestId: string; seq: number; cipher: string }[] }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return { ok: true, batches: await batchesFor(session.userId, session.sessionId) };
+}
+
+// On the new device, once a batch is stored: deletes it here.
+// Asking again for a message this browser can't read; the sender's device answers (lib/server/resend.ts).
+export async function askAgain(messageId: string): Promise<Result<{ id: string }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return await requestResend(session.userId, session.sessionId, messageId);
+}
+
+export async function answerAgain(id: string, cipher: string): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return await relayResend(session.userId, session.sessionId, id, cipher);
+}
+
+export async function fetchResend(id: string): Promise<Result<{ messageId: string; sender: string; cipher: string }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return await fetchResendFor(session.userId, session.sessionId, id);
+}
+
+export async function ackHistoryBatch(requestId: string, seq: number): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return await ackBatch(session.userId, session.sessionId, requestId, seq);
+}
+
+// Scheduled messages (text only). The browser seals the text and books it; the server sends it at the set time.
+export async function scheduleMessage(op: Op, sendAt: number): Promise<Result<{ id?: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await scheduleSend(userId, op, sendAt);
+}
+
+export async function listScheduled(chatId: string): Promise<Result<{ scheduled: Scheduled[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, scheduled: await scheduledFor(userId, chatId) };
+}
+
+export async function cancelScheduledMessage(id: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await cancelScheduled(userId, id);
+}
+
+export async function sendScheduledMessageNow(id: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await sendScheduledNow(userId, id);
+}

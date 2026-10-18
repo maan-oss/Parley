@@ -1,0 +1,270 @@
+// WhatsApp-style text marks, the edit window, timed pins (a chat keeps three, and an expired pin stops counting), and
+// silencing unknown callers. Ada and Ben (contacts) cover marks, pins and the edit window, with the server's
+// window tested by aging the message in the database while Ada's clock is set just inside it. Dee calls Eve, who
+// silences unknown callers: nothing rings for Eve, and once she turns the setting off, the same call rings.
+// Needs PARLEY_URL and DATABASE_URL to read and age the stored documents.
+import { chromium } from "playwright-core";
+import { DB_URL, withDb } from "./support/db.mjs";
+import os from "node:os";
+import fs from "node:fs";
+import path from "node:path";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "parity");
+fs.mkdirSync(OUT, { recursive: true });
+if (!DB_URL) throw new Error("DATABASE_URL must be set, to age messages in the database");
+const R = Date.now().toString(36).slice(-5);
+const ADA = { name: "Ada Parity", handle: `ada${R}`, pw: "parity-pass-1" };
+const BEN = { name: "Ben Parity", handle: `ben${R}`, pw: "parity-pass-2" };
+const DEE = { name: "Dee Caller", handle: `dee${R}`, pw: "parity-pass-3" };
+const EVE = { name: "Eve Quiet", handle: `eve${R}`, pw: "parity-pass-4" };
+const T = 30000;
+const MIN = 60_000;
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+let failed = 0;
+const log = (ok, label, extra = "") => {
+  if (!ok) failed += 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
+const check = async (label, promise, extra) => log(await promise.then(() => true, () => false), label, extra);
+const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
+
+async function signUp(page, who) {
+  await page.goto(`${BASE}/welcome`);
+  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page.waitForURL("**/setup", { timeout: T });
+  await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+
+async function openChatWith(page, who) {
+  await page.goto(`${BASE}/new/chat`);
+  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.locator(`button:has-text("${who.name}")`).first().click();
+  await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  await page.getByLabel("Message", { exact: true }).waitFor();
+  return page.url();
+}
+
+async function sendText(page, text) {
+  const box = page.getByLabel("Message", { exact: true });
+  await box.fill(text);
+  await box.press("Control+Enter");
+}
+
+const bubble = (page, text) => page.locator("[data-bubble]").filter({ hasText: text }).last();
+const banner = (page) => page.locator("button").filter({ hasText: /^Pinned/ });
+
+async function menuPick(page, text, item) {
+  await bubble(page, text).click({ button: "right" });
+  await page.getByRole("menuitem", { name: item, exact: true }).click();
+}
+
+// The Pin sheet lists how long (a radio each), then Pin confirms the choice.
+async function pinFor(page, text, span) {
+  await menuPick(page, text, "Pin");
+  const sheet = page.getByRole("dialog", { name: "Pin message", exact: true });
+  await sheet.getByRole("radio", { name: span, exact: true }).click();
+  await sheet.getByRole("button", { name: "Pin", exact: true }).click();
+  await sheet.waitFor({ state: "detached", timeout: T });
+}
+
+// A stored message is its own row (messages), one per person who has it: each row is changed the same way.
+async function storedMessage(messageId, change) {
+  await withDb(async (db) => {
+    for (const row of await db.all("SELECT user_id, json FROM messages WHERE id = ?", messageId)) {
+      const m = JSON.parse(row.json);
+      change(m);
+      await db.run("UPDATE messages SET json = ? WHERE user_id = ? AND id = ?", JSON.stringify(m), row.user_id, messageId);
+      // The server keeps a copy of each person's messages in memory and notices outside changes through their docs row
+      // (lib/server/docs.ts). A hand edit of a message must touch that row too, as any repair made by hand has to.
+      await db.run("UPDATE docs SET json = json WHERE user_id = ?", row.user_id);
+    }
+  });
+}
+// Ada's messages in this chat, oldest first, once the server holds at least `count` of them. A bubble can carry a
+// temporary id until the server answers, so the ids come from the server's copy.
+async function ownIds(userId, count) {
+  for (let i = 0; i < 60; i++) {
+    const list = await withDb(async (db) => {
+      // Ties on created_at were ordered by rowid (insertion order) on SQLite. Postgres has no rowid, so they fall back to id.
+      const rows = await db.all("SELECT json FROM messages WHERE user_id = ? ORDER BY created_at, seq", userId);
+      return rows.map((r) => JSON.parse(r.json)).filter((m) => m.senderId === userId).sort((a, b) => a.createdAt - b.createdAt);
+    });
+    if (list.length >= count) return list.map((m) => m.id);
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`the server never got ${count} messages from ${userId}`);
+}
+// The browser shows a switch at once and sends the change after it, so wait until the server holds the value.
+async function storedSetting(userId, key, value) {
+  for (let i = 0; i < 60; i++) {
+    const same = await withDb(async (db) => {
+      return JSON.parse((await db.one("SELECT json FROM docs WHERE user_id = ?", userId)).json).settings[key] === value;
+    });
+    if (same) return;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`the server never stored ${key} = ${value}`);
+}
+async function userIdOf(handle) {
+  return withDb(async (db) => {
+    return (await db.one("SELECT id FROM users WHERE handle = ?", handle))?.id;
+  });
+}
+
+// The id the browser sends for a server action, read from the built app's client code.
+const CHUNKS = path.join(process.env.PARLEY_DIR ?? process.cwd(), ".next/static/chunks");
+function actionId(name) {
+  for (const f of fs.readdirSync(CHUNKS)) {
+    const m = new RegExp(`"([0-9a-f]{40,42})",[\\w.]+,void 0,[\\w.]+,"${name}"\\)`).exec(fs.readFileSync(path.join(CHUNKS, f), "utf8"));
+    if (m) return m[1];
+  }
+  throw new Error(`no server action ${name} in ${CHUNKS}`);
+}
+
+const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+const ctxB = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+const ctxD = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+const ctxE = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+const A = await ctxA.newPage();
+const B = await ctxB.newPage();
+const D = await ctxD.newPage();
+const E = await ctxE.newPage();
+const errors = [];
+for (const [n, p] of [["A", A], ["B", B], ["D", D], ["E", E]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
+
+try {
+  await signUp(A, ADA);
+  await signUp(B, BEN);
+  const chatA = await openChatWith(A, BEN);
+  const chatB = await openChatWith(B, ADA);
+  const adaId = await userIdOf(ADA.handle);
+
+  // ----- 1. Text marks: bold, italic, struck through and monospace, on both sides -----
+  await sendText(A, "*Bold* and _italic_ ~gone~ ```x = 1``` and snake_case_name");
+  await B.goto(chatB);
+  const marked = bubble(B, "snake_case_name");
+  await check("Ben sees *bold* as bold", marked.locator("strong", { hasText: "Bold" }).waitFor({ timeout: T }));
+  await check("Ben sees _italic_ as italic", marked.locator("em", { hasText: "italic" }).waitFor({ timeout: T }));
+  await check("Ben sees ~gone~ struck through", marked.locator("s", { hasText: "gone" }).waitFor({ timeout: T }));
+  await check("Ben sees ```x = 1``` as monospace", marked.locator("code", { hasText: "x = 1" }).waitFor({ timeout: T }));
+  log((await marked.locator("em").count()) === 1 && !/_italic_/.test(await marked.innerText()), "the marks are drawn, not shown, and snake_case_name stays plain");
+  await shot(B, "1-b-marks.png");
+  // The chat list shows the same message as plain words, without the marks.
+  await B.goto(`${BASE}/chats`);
+  await B.getByText("Bold and italic gone", { exact: false }).first().waitFor({ timeout: T });
+  const listed = await B.innerText("body");
+  log(!listed.includes("*Bold*") && !listed.includes("~gone~") && listed.includes("Bold and italic"), "the chat list previews the message without its marks");
+
+  // The composer's shortcut: select a word and press Ctrl+B to wrap it.
+  await A.goto(chatA);
+  const box = A.getByLabel("Message", { exact: true });
+  await box.fill("make this bold");
+  await box.evaluate((el) => el.setSelectionRange(5, 9));
+  await box.press("Control+b");
+  log((await box.inputValue()) === "make *this* bold", "Ctrl+B wraps the selected word in asterisks", await box.inputValue());
+  await box.fill("");
+
+  // ----- 2. Timed pins: three at most; an expired pin stops counting -----
+  for (const t of ["Pin one", "Pin two", "Pin three", "Pin four"]) await sendText(A, t);
+  await bubble(A, "Pin four").waitFor({ timeout: T });
+  await pinFor(A, "Pin one", "For 24 hours");
+  await pinFor(A, "Pin two", "For 7 days");
+  await pinFor(A, "Pin three", "For 30 days");
+  await banner(A).getByText(/^Pinned message \d+ of 3\b/).waitFor({ timeout: T });
+  log(true, "three pins, each for a day, a week or a month, show as a count");
+  await menuPick(A, "Pin four", "Pin");
+  await A.getByText(/already has 3 pinned messages/).waitFor({ timeout: T });
+  const full = await A.getByRole("dialog", { name: "Pin message", exact: true }).getByRole("radio", { name: "For 24 hours", exact: true }).isDisabled();
+  log(full, "a fourth pin is refused on the sheet, which says to unpin one first");
+  await A.getByRole("button", { name: "Cancel", exact: true }).click();
+  await shot(A, "2-a-pin-limit.png");
+
+  // Age "Pin one" past its day in both copies: it stops counting, so a fourth pin fits.
+  // Ada's sends in this chat, oldest first: the marks, then the four pins.
+  const sent = await ownIds(adaId, 5);
+  const pinOneId = sent[1];
+  const past = Date.now() - 60 * MIN;
+  await storedMessage(pinOneId, (m) => {
+    m.pinnedUntil = past;
+  });
+  await A.goto(chatA);
+  await banner(A).getByText(/^Pinned message \d+ of 2\b/).waitFor({ timeout: T });
+  log(true, "an expired pin stops being pinned");
+  await pinFor(A, "Pin four", "For 24 hours");
+  await banner(A).getByText(/^Pinned message \d+ of 3\b/).waitFor({ timeout: T });
+  log(true, "with one expired, a fourth pin is accepted (the server counts only live pins)");
+
+  // ----- 3. The edit window: the server refuses an edit after 15 minutes, even when the browser's clock says it's in time -----
+  await sendText(A, "Too late to edit");
+  await bubble(A, "Too late to edit").waitFor({ timeout: T });
+  const lateId = (await ownIds(adaId, 6))[5];
+  // The message is 20 minutes old on the server. Ada's clock is set 10 minutes after it was sent, so her browser thinks
+  // it can still be edited.
+  await storedMessage(lateId, (m) => {
+    m.createdAt = Date.now() - 20 * MIN;
+  });
+  await A.clock.setFixedTime(Date.now() - 10 * MIN);
+  await menuPick(A, "Too late to edit", "Edit");
+  await box.fill("Changed");
+  await box.press("Control+Enter");
+  await check("the server refuses the edit and says why", A.getByText(/can be edited for 15 minutes/).waitFor({ timeout: 8000 }));
+  await B.goto(chatB);
+  await bubble(B, "Too late to edit").waitFor({ timeout: T });
+  await B.waitForTimeout(800);
+  log((await B.locator("[data-bubble]").filter({ hasText: "Changed" }).count()) === 0, "Ben still sees the message as it was sent");
+  await shot(A, "3-a-edit-refused.png");
+
+  // ----- 4. Silencing unknown callers -----
+  // Dee doesn't know Eve. The call is placed through the same server action the Calls screen uses, which is where the
+  // setting applies (e2e/strangers.mjs covers dialling from the Calls screen itself).
+  await signUp(D, DEE);
+  await signUp(E, EVE);
+  const eveId = await userIdOf(EVE.handle);
+  await E.goto(`${BASE}/settings/privacy`);
+  const silence = E.getByRole("switch", { name: "Silence unknown callers", exact: true });
+  await silence.click();
+  await check("Eve turns on Silence unknown callers", E.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Silence unknown callers"]')?.getAttribute("aria-checked") === "true", null, { timeout: 8000 }));
+  await storedSetting(eveId, "silenceUnknownCalls", true);
+
+  const placeCall = (page, calleeId) =>
+    page.evaluate(async ({ id, calleeId }) => {
+      const res = await fetch(location.pathname, {
+        method: "POST",
+        headers: { "Next-Action": id, "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify([calleeId, "voice"]),
+      });
+      return res.text();
+    }, { id: actionId("placeCall"), calleeId });
+
+  const silenced = await placeCall(D, eveId);
+  await E.waitForTimeout(4000);
+  log(/"status":"ringing"/.test(silenced), "the server takes the call as it would any other, so the caller hears it ring");
+  log((await E.getByRole("dialog", { name: "Incoming call" }).count()) === 0, "Eve's phone doesn't ring for a call from someone who isn't her contact");
+  await shot(E, "4-e-silenced.png");
+
+  // The same kind of call rings once the setting is off. Ben makes it: Dee's silenced call is still open for a while.
+  await E.goto(`${BASE}/settings/privacy`);
+  await E.getByRole("switch", { name: "Silence unknown callers", exact: true }).click();
+  await E.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Silence unknown callers"]')?.getAttribute("aria-checked") === "false", null, { timeout: 8000 });
+  await storedSetting(eveId, "silenceUnknownCalls", false);
+  await placeCall(B, eveId);
+  await check("with the setting off, the call rings for Eve", E.getByRole("dialog", { name: "Incoming call" }).waitFor({ timeout: T }));
+  await E.getByRole("dialog", { name: "Incoming call" }).getByRole("button", { name: "Decline" }).click();
+} catch (err) {
+  log(false, "stopped", err.message.split("\n").slice(0, 4).join(" | "));
+  await shot(A, "fail-a.png");
+  await shot(B, "fail-b.png");
+  await shot(D, "fail-d.png");
+  await shot(E, "fail-e.png");
+} finally {
+  if (errors.length) console.log("page errors:", errors.slice(0, 4).join(" | "));
+  await browser.close();
+  if (failed) process.exitCode = 1;
+}

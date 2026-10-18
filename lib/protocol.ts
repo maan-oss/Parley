@@ -1,0 +1,72 @@
+import type { CallMedia, Id, User } from "./types";
+import type { Op } from "./ops";
+
+// Events the server pushes to a person's open browser tabs.
+export type CallEvent =
+  | { kind: "ring"; callId: Id; from: User; media: CallMedia }
+  | { kind: "accepted"; callId: Id }
+  | { kind: "declined"; callId: Id }
+  | { kind: "ended"; callId: Id; reason: "hangup" | "missed" | "unavailable" | "busy" | "timeout" }
+  | { kind: "signal"; callId: Id; payload: SignalPayload };
+
+// "video" tells the other side whether this person is sending video now, and whether it is a screen share.
+export type SignalPayload =
+  | { kind: "offer"; sdp: string }
+  | { kind: "answer"; sdp: string }
+  | { kind: "ice"; candidate: RTCIceCandidateInit }
+  | { kind: "video"; on: boolean; screen: boolean };
+
+// Group calls and call-link rooms. Media goes through the media server (lib/server/sfu.ts), and these events say who
+// is in the call and which of their tracks are going up: "producer" when someone starts sending one, and
+// "producerClosed" when it stops. "live" goes to everyone in the group; the others go to the people in the call.
+export type GroupEvent =
+  | { kind: "invite"; callId: Id; chatId: Id; chatName: string; chatHue: number; from: User; media: CallMedia }
+  | { kind: "live"; chatId: Id; callId: Id | null; media: CallMedia; count: number }
+  | { kind: "joined"; callId: Id; userId: Id; video: boolean; screen: boolean }
+  | { kind: "left"; callId: Id; userId: Id }
+  | { kind: "state"; callId: Id; userId: Id; video: boolean; screen: boolean }
+  | { kind: "producer"; callId: Id; userId: Id; producerId: Id; track: "audio" | "video" }
+  | { kind: "producerClosed"; callId: Id; userId: Id; producerId: Id }
+  // "revoked" and "expired" end a call link's room: its maker turned the link off, or its 24 hours ran out.
+  | { kind: "ended"; callId: Id; reason: "hangup" | "timeout" | "revoked" | "expired" };
+
+// Linking a new browser (lib/server/device-link.ts). Sent to the account's open tabs, so the sheet showing
+// the code can ask whether to allow the new browser, and close once it's done.
+export type LinkEvent =
+  | { kind: "claimed"; id: Id; device: string; at: number }
+  | { kind: "linked"; id: Id; device: string }
+  | { kind: "closed"; id: Id; reason: "expired" | "cancelled" | "denied" };
+
+// Earlier messages for a new device (lib/server/history.ts). "request" asks this account's devices to share them, "batch"
+// says a sealed batch is waiting for the device it is `to`, and "closed" ends a request: answered by another device, or expired.
+export type HistoryEvent =
+  | { kind: "request"; id: Id; device: string; at: number; requester: string }
+  | { kind: "batch"; id: Id; to: string; seq: number; last: boolean }
+  | { kind: "closed"; id: Id; reason: "answered" | "expired" | "left" };
+
+// Asking again for a message this browser can't read (lib/server/resend.ts). "request" goes to the sender's devices; "answer"
+// says a sealed copy is waiting for the device that asked, which fetches it once.
+export type ResendEvent =
+  | { kind: "request"; id: Id; messageId: string; requester: Id; device: string; at: number }
+  | { kind: "answer"; id: Id; messageId: string; sender: Id };
+
+export type TypingKind = "typing" | "recording";
+
+// Bump to share (lib/server/bump.ts). "matched": the other phone was bumped against this one. Its card is the
+// other person's, as their privacy allows, and `id` is what accepting the card sends back.
+export type BumpEvent = { kind: "matched"; id: string; person: User; at: number };
+
+export type ServerEvent =
+  | { type: "hello" }
+  | { type: "ops"; ops: Op[] }
+  // Someone typing, or recording a voice message, in a chat. "on" is refreshed while it lasts; the server
+  // sends "off" itself when it hasn't been refreshed for a few seconds (lib/server/engine.ts, setTyping).
+  | { type: "typing"; chatId: Id; userId: Id; on: boolean; kind: TypingKind }
+  | { type: "call"; event: CallEvent }
+  | { type: "group"; event: GroupEvent }
+  | { type: "link"; event: LinkEvent }
+  | { type: "history"; event: HistoryEvent }
+  | { type: "resend"; event: ResendEvent }
+  | { type: "bump"; event: BumpEvent }
+  // A "say hi" request was sent to you, answered, or taken back. The browser refreshes the Meet people badge and lists.
+  | { type: "connections" };

@@ -1,0 +1,124 @@
+import { randomUUID } from "node:crypto";
+import { addConnection, forgetConnection, isOnline, isOnlineHere, remoteSeen, removeConnection, sessionOnline, type Connection } from "@/lib/server/bus";
+import { currentSession, sessionAliveCached, touchLastSeen } from "@/lib/server/accounts";
+import { broadcastPresence, markDeliveredFor } from "@/lib/server/engine";
+import { connectionBack, connectionLost, liveGroupEventsFor } from "@/lib/server/calls";
+import { openRequestsFor, requesterLeft, reopenEarlier } from "@/lib/server/history";
+import { openResendsFor } from "@/lib/server/resend";
+import type { ServerEvent } from "@/lib/protocol";
+
+// A tab that has not checked in (see ../alive) for this long is let go. A dropped network usually leaves the connection
+// looking open for many minutes, so this is what notices it.
+const STALE_MS = Number(process.env.PARLEY_STREAM_STALE_MS) || 120_000;
+
+const encoder = new TextEncoder();
+// One event goes to every tab of a person, so it is encoded once rather than once per tab.
+const frames = new WeakMap<ServerEvent, Uint8Array>();
+function frame(event: ServerEvent): Uint8Array {
+  let bytes = frames.get(event);
+  if (!bytes) {
+    bytes = encoder.encode(`data: ${JSON.stringify(event)}\n\n`);
+    frames.set(event, bytes);
+  }
+  return bytes;
+}
+
+// One long-lived stream per browser tab. The server pushes changes, calls and typing over it. The stream belongs to
+// the session it was opened with: when that session is signed out, the stream ends (revokeDevice closes it at once,
+// and each heartbeat checks it as well).
+export async function GET(request: Request) {
+  const session = await currentSession();
+  if (!session) return new Response("Sign in first.", { status: 401 });
+  const userId = session.userId;
+  const sessionId = session.sessionId;
+  const url = new URL(request.url);
+  const clientId = (url.searchParams.get("client") ?? "").slice(0, 64) || randomUUID();
+  const connId = randomUUID();
+  let heartbeat: ReturnType<typeof setInterval> | undefined;
+  let closed = false;
+  let controllerRef: ReadableStreamDefaultController<Uint8Array> | undefined;
+
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    if (heartbeat) clearInterval(heartbeat);
+    removeConnection(connId);
+    // Decided once the tab is gone from every machine's view. The database work that follows runs in the background.
+    void (async () => {
+      await forgetConnection({ id: connId, userId, sessionId });
+      const requesterGone = !(await sessionOnline(sessionId));
+      const lastTab = !(await isOnline(userId));
+      // The device that asked for earlier messages can't take them once it stops listening.
+      if (requesterGone) await requesterLeft(userId, sessionId);
+      if (lastTab) {
+        await touchLastSeen(userId);
+        await broadcastPresence(userId);
+        await connectionLost(userId);
+      }
+    })().catch((err: unknown) => console.error("events: closing a tab failed", err));
+    try {
+      controllerRef?.close();
+    } catch {
+      // Already closed by the other side.
+    }
+  };
+
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controllerRef = controller;
+      const push = (event: ServerEvent) => {
+        // A tab that has closed takes nothing more.
+        if (closed) return;
+        controller.enqueue(frame(event));
+      };
+      const wasOnline = isOnlineHere(userId);
+      const conn: Connection = { id: connId, userId, clientId, sessionId, send: push, end: close, seen: Date.now() };
+      addConnection(conn);
+      push({ type: "hello" });
+      // What comes next is read from the database, so it runs in the background while the stream is already open.
+      // If that fails, the tab is closed, so the browser reconnects and asks again.
+      void (async () => {
+        // Calls already going on in the person's groups, so the join button is right from the start.
+        for (const event of await liveGroupEventsFor(userId)) push({ type: "group", event });
+        // Earlier-messages requests still waiting for an answer, so a device that was not listening can still answer them.
+        // A device that was away while asking for earlier messages asks again, now that it is listening.
+        await reopenEarlier(userId, sessionId);
+        for (const event of await openRequestsFor(userId, sessionId)) push({ type: "history", event });
+        for (const event of await openResendsFor(userId, sessionId)) push({ type: "resend", event });
+        if (!wasOnline) await broadcastPresence(userId);
+        await connectionBack(userId);
+        await markDeliveredFor(userId);
+        // A tab that closed while this was being read has nothing to keep alive.
+        if (closed) return;
+        heartbeat = setInterval(() => {
+          if (closed) return;
+          // The latest check-in may have reached another machine, so the time is the newer of the two.
+          void (async () => {
+            const seen = Math.max(conn.seen, await remoteSeen(userId, connId));
+            if (Date.now() - seen > STALE_MS) return close();
+            const alive = await sessionAliveCached(sessionId);
+            if (closed) return;
+            if (!alive) return close();
+            controller.enqueue(encoder.encode(": keep-alive\n\n"));
+          })().catch((err: unknown) => console.error("events: heartbeat check failed", err));
+        }, 25_000);
+      })().catch((err: unknown) => {
+        console.error("events: opening the stream failed", err);
+        close();
+      });
+    },
+    cancel() {
+      close();
+    },
+  });
+
+  request.signal.addEventListener("abort", close);
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      Connection: "keep-alive",
+      "X-Accel-Buffering": "no",
+    },
+  });
+}

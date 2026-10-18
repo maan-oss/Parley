@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+data
+.git
+.env*
+*.apk
+*.zip
+*.tsbuildinfo
+android
+ios
+native-www
+scratchpad
+e2e
+docs

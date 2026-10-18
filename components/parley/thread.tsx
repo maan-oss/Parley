@@ -1,0 +1,1603 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, type PinFor } from "@/lib/message-policy";
+import { AnimatePresence, motion } from "motion/react";
+import { copyToClipboard } from "@/lib/clipboard";
+import { answered } from "@/lib/i18n/errors";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
+  Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Users, Video, Wallpaper,
+  X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages,
+} from "lucide-react";
+import { mayInGroup } from "@/lib/groups";
+import { systemText } from "@/lib/notices";
+import { cn } from "@/lib/cn";
+import { EMOJI_QUICK, findWallpaper } from "@/lib/look";
+import { sameDay } from "@/lib/format";
+import { isMuted } from "@/lib/mute";
+import type { Chat, Id, Message, Meta, ScheduledCall, State } from "@/lib/types";
+import { useApp, type SendInput } from "./provider";
+import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem } from "./ui";
+import { ScheduleSheet } from "./schedule";
+import { openDirect } from "@/app/actions";
+import { Composer } from "./composer";
+import { DisappearingSheet, EmojiPanel, ForwardSheet, WallpaperSheet, disappearingLength } from "./pickers";
+import { ActivityMark, MessageRow, TypingBubble, activityLine, captionOf, nameList, previewBody, quoteThumb, retryable } from "./messages";
+import { requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
+import { MessageInfoSheet } from "./message-info";
+import { GroupCallBanner, groupCallHref } from "./group-call-screen";
+import { Band } from "./banner";
+import { PhotoViewer, type ViewerItem } from "./viewer";
+import { LockGate, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { ScamWarning } from "./scam-warning";
+import { strangerWarning } from "@/lib/scam";
+import { useI18n } from "./i18n";
+import type { Translate } from "@/lib/i18n";
+import { StatusAction, StatusScreen } from "./status-screen";
+
+const FIVE_MIN = 5 * 60_000;
+// The messages fade out as they pass under the floating composer: solid down to its top edge, gone by the time they
+// reach the gap under it. --dock-h is the composer's height (0 while selecting, when the bar below takes its place).
+const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+// Stands for "before the first message" when counting what's new below the screen.
+const START = "\u0000start";
+
+// A message someone pressed (phone), right-clicked or opened the chevron of (computer): where, and the bubble
+// itself, so the reaction row and the menu can be placed around it.
+type Focus = { message: Message; x: number; y: number; showMenu: boolean; bubble: HTMLElement | null; rect: DOMRect | null; at: number };
+type Deleting = { messages: Message[]; everyone: boolean; fromPick: boolean };
+
+// The other person in a one-to-one chat; "" for a chat with yourself, so no call or block is offered against yourself.
+export function partnerOf(chat: Chat, meId: Id): Id {
+  return chat.memberIds.find((id) => id !== meId) ?? "";
+}
+
+export function ThreadScreen({ chatId, className }: { chatId: Id; className?: string }) {
+  const { state, act, typing, toast, markRead, send, sync, group, lockedOpen, outbox, retrySend, cancelSend, discardSend } = useApp();
+  const { t, lang, locale, dir, format, errorText } = useI18n();
+  const router = useRouter();
+  const desktop = useIsDesktop();
+  const reduceMotion = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const chat = state.chats.find((c) => c.id === chatId);
+  // A locked chat asks for the PIN before showing anything, and isn't marked read until then.
+  const gated = !!chat?.locked && !lockedOpen;
+  const mute = useMuteToggle();
+  // Where the "unread messages" line goes: above the oldest message that was unread when the chat opened,
+  // counting only what others sent. Fixed for as long as the chat is open, as new messages arrive under it.
+  const [unreadAnchor] = useState<Id | null>(() => {
+    const n = chat?.unread ?? 0;
+    if (!chat || n <= 0) return null;
+    const list = (state.messages[chat.id] ?? []).filter((m) => m.senderId !== state.me.id && m.kind !== "system");
+    return list[Math.max(0, list.length - n)]?.id ?? null;
+  });
+  const [unreadAtOpen] = useState(() => chat?.unread ?? 0);
+  const [replyTo, setReplyTo] = useState<Message | null>(null);
+  const [editing, setEditing] = useState<Message | null>(null);
+  const [nowAtMount] = useState(() => Date.now());
+  const [focus, setFocus] = useState<Focus | null>(null);
+  const [forwardMsgs, setForwardMsgs] = useState<Message[] | null>(null);
+  // Selection mode. Remembers which chat it belongs to, so it can't leak into another chat.
+  const [pick, setPick] = useState<{ chatId: Id; ids: Id[] } | null>(null);
+  const [deleting, setDeleting] = useState<Deleting | null>(null);
+  // The message being pinned: the sheet asks for how long.
+  const [pinning, setPinning] = useState<Message | null>(null);
+  // Every pinned message, in a sheet opened from the pinned bar.
+  const [pinsOpen, setPinsOpen] = useState(false);
+  const [infoMsg, setInfoMsg] = useState<Message | null>(null);
+  const [reactionsOf, setReactionsOf] = useState<Id | null>(null);
+  const [moreFor, setMoreFor] = useState<Id | null>(null);
+  const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
+  const [search, setSearch] = useState<string | null>(null);
+  const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
+  const [wallOpen, setWallOpen] = useState(false);
+  const [disOpen, setDisOpen] = useState(false);
+  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const decisions = useChatDecisions({ onGone: () => router.push("/chats") });
+  const [flashId, setFlashId] = useState<Id | null>(null);
+  // Scrolled up from the newest message: the newest one at that moment (or START), so what arrives after it
+  // can be counted on the button that takes you back down. Null at the bottom.
+  const [away, setAway] = useState<Id | null>(null);
+  const [reachedEnd, setReachedEnd] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
+  // Whether the newest message is in view (within 80px of the end).
+  const atBottom = useRef(true);
+  // The floating composer at the foot of the chat. It floats over the messages, which scroll on under it, so its
+  // height (it grows with the words, the reply bar and the scheduled list) sets --dock-h on the stage: the room left
+  // under the newest message, and where the button back down sits. Someone reading the newest message stays with it.
+  const dockRef = useCallback((el: HTMLDivElement | null) => {
+    const stage = el?.parentElement;
+    if (!el || !stage) return;
+    let last = -1;
+    const set = () => {
+      const h = el.offsetHeight;
+      if (h === last) return;
+      last = h;
+      stage.style.setProperty("--dock-h", `${h}px`);
+      const scroller = scrollRef.current;
+      if (scroller && atBottom.current) scroller.scrollTop = scroller.scrollHeight;
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      stage.style.setProperty("--dock-h", "0px");
+    };
+  }, []);
+  const flashTimer = useRef<number | undefined>(undefined);
+  const dayTimer = useRef<number | undefined>(undefined);
+  const lastId = useRef<Id | null>(null);
+  const shown = !!chat && !gated;
+
+  // What this screen is still sending here (uploading, or not sent) comes after everything the server has, in the
+  // order it was sent, until it goes.
+  const pending = useMemo(
+    () => Object.values(outbox).filter((o) => o.message.chatId === chatId).sort((a, b) => a.message.createdAt - b.message.createdAt),
+    [outbox, chatId],
+  );
+  const messages = useMemo(() => {
+    const list = chat ? (state.messages[chat.id] ?? []) : [];
+    return pending.length ? [...list, ...pending.map((o) => o.message)] : list;
+  }, [chat, state.messages, pending]);
+  const visible = useMemo(() => {
+    if (search === null) return messages;
+    const q = search.trim().toLowerCase();
+    return messages.filter((m) => !q || (m.kind === "text" && !m.deleted && m.body.toLowerCase().includes(q)));
+  }, [messages, search]);
+
+  // Only the newest messages are drawn at first. Older ones are drawn as you scroll up, and whenever a jump, a link
+  // or the unread line needs one. Searching shows every match, so it skips the window.
+  const WINDOW = 60;
+  const [span, setSpan] = useState<{ chat: Id; extra: number; pin: Id | null }>({ chat: chatId, extra: 0, pin: null });
+  const current = span.chat === chatId ? span : { chat: chatId, extra: 0, pin: null };
+  const patchSpan = (change: (s: typeof current) => typeof current) => setSpan((s) => change(s.chat === chatId ? s : { chat: chatId, extra: 0, pin: null }));
+  const pinTo = (id: Id) => patchSpan((s) => ({ ...s, pin: id }));
+  const indexOf = (id: Id | null) => (id ? visible.findIndex((m) => m.id === id) : -1);
+  const windowStart = (() => {
+    if (search !== null) return 0;
+    let start = Math.max(0, visible.length - WINDOW - current.extra);
+    for (const id of [current.pin, unreadAnchor]) {
+      const at = indexOf(id);
+      if (at >= 0 && at < start) start = at;
+    }
+    return start;
+  })();
+  // Older messages drawn above the reader: keep the row they were reading where it was. The row's own position is
+  // measured before and after, so a browser that already holds the place (scroll anchoring) isn't corrected twice.
+  const growing = useRef(false);
+  const readerRow = useRef<{ id: string; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    const was = readerRow.current;
+    const row = el && was ? document.getElementById(was.id) : null;
+    if (el && row) el.scrollTop += row.getBoundingClientRect().top - was!.top;
+    readerRow.current = null;
+    growing.current = false;
+  }, [windowStart, current.extra]);
+
+  const picked = pick?.chatId === chatId ? pick.ids : null;
+  const pickedMsgs = useMemo(() => (picked ? messages.filter((m) => picked.includes(m.id) && !m.deleted) : []), [picked, messages]);
+
+  useEffect(() => {
+    if (!picked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPick(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [picked]);
+
+
+  useEffect(() => {
+    if (!gated) markRead(chatId);
+  }, [chatId, markRead, messages.length, gated]);
+
+  // The day labels float at the top of the chat while you scroll, then fade once you stop, so they don't sit over
+  // messages. A label in its own place among the messages always shows. DOM only: nothing here needs a render.
+  const settleDays = (el: HTMLElement, moving: boolean) => {
+    const top = el.getBoundingClientRect().top + (headRef.current?.offsetHeight ?? 0) + 9;
+    for (const day of el.querySelectorAll<HTMLElement>("[data-day]")) {
+      const label = day.firstElementChild as HTMLElement | null;
+      if (label) label.style.opacity = moving || day.getBoundingClientRect().top > top ? "" : "0";
+    }
+  };
+
+  // The header floats over the messages, which scroll under its glass. Its height (it grows with the search
+  // bar) sets how far down the messages start and where the banners stick.
+  useLayoutEffect(() => {
+    const head = headRef.current;
+    const stage = stageRef.current;
+    if (!shown || !head || !stage) return;
+    const set = () => stage.style.setProperty("--head-h", `${head.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(head);
+    return () => ro.disconnect();
+  }, [shown]);
+
+  // Opening a chat: at the "unread messages" line when there is one, otherwise at the newest message.
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!shown || !el) return;
+    const line = el.querySelector<HTMLElement>("[data-unread-divider]");
+    const head = headRef.current?.offsetHeight ?? 0;
+    el.scrollTop = line ? Math.max(0, line.offsetTop - head - 12) : el.scrollHeight;
+    atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+    settleDays(el, false);
+    lastId.current = messages.at(-1)?.id ?? null;
+    // Only when the chat changes or comes out from behind its lock.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chatId, shown]);
+
+  // A link to one message (from Starred messages) opens the chat there and lights that row up.
+  useEffect(() => {
+    if (!shown) return;
+    const hash = window.location.hash;
+    if (!hash.startsWith("#m-")) return;
+    const id = hash.slice(3);
+    if (document.getElementById(hash.slice(1))) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
+    } else {
+      // Older than the drawn window: draw it, then scroll to it.
+      if (indexOf(id) < 0) return;
+      window.setTimeout(() => {
+        pinTo(id);
+        requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" })));
+      }, 0);
+    }
+    window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => {
+      setFlashId(id);
+      flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
+    }, 120);
+    // Runs once when the chat opens with a link to a message; the helpers it reads are current at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chatId, shown]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(flashTimer.current);
+      window.clearTimeout(dayTimer.current);
+    },
+    [],
+  );
+
+  // Someone reading the newest messages stays with them: a new message, a link card arriving, the typing bubble.
+  // Your own new message always brings you down. Anyone scrolled up stays where they are.
+  // Who is typing or recording audio here, with what each is doing.
+  const active = useMemo(
+    () => (chat ? (typing[chat.id] ?? []).flatMap((x) => (state.users[x.id] ? [{ user: state.users[x.id], kind: x.kind }] : [])) : []),
+    [chat, typing, state.users],
+  );
+  // The typing bubble in the chat is for typing only; recording shows in the header.
+  const typers = useMemo(() => active.filter((x) => x.kind === "typing").map((x) => x.user), [active]);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const last = messages.at(-1);
+    const isNew = !!last && last.id !== lastId.current;
+    lastId.current = last?.id ?? null;
+    if (atBottom.current || (isNew && last.senderId === state.me.id)) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [messages, state.me.id, typers.length, reduceMotion]);
+
+  // When the space for messages changes (the reply bar, the keyboard, a wider window), the newest message stays put.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!shown || !el) return;
+    let h = el.clientHeight;
+    const ro = new ResizeObserver(() => {
+      if (el.clientHeight !== h && atBottom.current) el.scrollTop = el.scrollHeight;
+      h = el.clientHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [shown]);
+
+  const now = useNow(60_000);
+  // Pinned messages that are still pinned, newest pin first. The banner shows the latest one.
+  const pinnedList = useMemo(
+    () => messages.filter((m) => !m.deleted && isPinned(m, now ?? nowAtMount)).sort((a, b) => (b.pinnedAt ?? 0) - (a.pinnedAt ?? 0)),
+    [messages, now, nowAtMount],
+  );
+  const pinnedIds = useMemo(() => new Set(pinnedList.map((m) => m.id)), [pinnedList]);
+  const [editCall, setEditCall] = useState<{ open: boolean; call: ScheduledCall | null }>({ open: false, call: null });
+  const partnerForCalls = chat?.kind === "direct" ? state.users[partnerOf(chat, state.me.id)] : undefined;
+  const nextCall =
+    partnerForCalls && now !== null
+      ? state.scheduled.filter((s) => s.userId === partnerForCalls.id && s.at > now - 5 * 60_000).sort((a, b) => a.at - b.at)[0]
+      : undefined;
+  // The person a chat with a scam warning is from: someone outside your contacts who wrote first, with text that
+  // looks like a scam (lib/scam.ts). Not a self chat, and not someone you share a group with. Set before any early
+  // return, so the hooks run in the same order every time.
+  const scamFrom = useMemo(() => {
+    if (!chat || chat.kind !== "direct" || chat.memberIds.length !== 2) return null;
+    const other = chat.memberIds.find((id) => id !== state.me.id);
+    if (!other || !state.users[other]) return null;
+    if (state.chats.some((c) => c.kind === "group" && c.memberIds.includes(other) && c.memberIds.includes(state.me.id))) return null;
+    return strangerWarning({ myId: state.me.id, senderId: other, messages: state.messages[chat.id] ?? [] }) ? other : null;
+  }, [chat, state.chats, state.me.id, state.messages, state.users]);
+
+  if (!chat) {
+    return (
+      <StatusScreen
+        icon={MessageCircleX}
+        title={t("thread.gone")}
+        text={t("thread.goneText")}
+        actions={
+          <StatusAction href="/chats" primary>
+            {t("chats.backToChats")}
+          </StatusAction>
+        }
+      />
+    );
+  }
+
+  if (gated) {
+    return (
+      <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("info.lockedChat")}>
+        <header className="flex items-center gap-2 px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:pt-2.5">
+          <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/chats")} />
+        </header>
+        <LockGate />
+      </section>
+    );
+  }
+
+  const isGroup = chat.kind !== "direct";
+  const partner = chat.kind === "direct" ? state.users[partnerOf(chat, state.me.id)] : undefined;
+  const selfChat = chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id);
+  const blocked = !!partner && state.blocked.includes(partner.id);
+  // Calls are one-to-one only. Groups and announcement channels don't have a call button.
+  const canCall = chat.kind === "direct" && !!partner && !blocked && !chat.exited;
+  const canPost = chat.kind !== "announcement" || chat.admins.includes(state.me.id);
+  // A group whose admins have set "Send messages" to Only admins. The server refuses anyone else too.
+  const adminsOnly = chat.kind === "group" && !chat.exited && !mayInGroup(chat, state.me.id, "send");
+  // Whether the composer is there to reply with.
+  const canReply = !blocked && canPost && !adminsOnly && !chat.exited;
+  // Group calls are for groups, not channels, and for people who are still in the group.
+  const canGroupCall = chat.kind === "group" && !chat.exited;
+  const liveGroupCall = group.live[chat.id];
+
+  // Deleting a group leaves it first, so it doesn't come back with the next message.
+
+  const messageContact = async (id: Id) => {
+    const direct = state.chats.find((c) => c.kind === "direct" && c.memberIds.includes(id));
+    if (direct) return router.push(`/chats/${direct.id}`);
+    const res = await answered(() => openDirect(id));
+    if (!res.ok) return toast(errorText(res));
+    await sync();
+    router.push(`/chats/${res.chatId}`);
+  };
+  const wallpaperId = chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper;
+  const wall = findWallpaper(wallpaperId);
+
+  // The messages a day at a time, as indexes into `visible`.
+  const days: { key: string; at: number; items: number[] }[] = [];
+  visible.forEach((m, i) => {
+    if (i < windowStart) return;
+    const last = days.at(-1);
+    if (last && sameDay(last.at, m.createdAt)) last.items.push(i);
+    else days.push({ key: `d-${m.id}`, at: m.createdAt, items: [i] });
+  });
+
+  // New messages from others below the screen, for the count on the button back down.
+  const below = (() => {
+    if (away === null) return 0;
+    const from = away === START ? 0 : visible.findIndex((m) => m.id === away) + 1;
+    if (from <= 0 && away !== START) return 0;
+    return visible.slice(from).filter((m) => m.senderId !== state.me.id && m.kind !== "system").length;
+  })();
+
+  const onScroll = (el: HTMLDivElement) => {
+    // Near the top with older messages still undrawn: draw the next batch, and remember the height to hold the place.
+    if (el.scrollTop < 400 && windowStart > 0 && !growing.current) {
+      growing.current = true;
+      const top = el.getBoundingClientRect().top;
+      const row = [...el.querySelectorAll<HTMLElement>('[id^="m-"]')].find((r) => r.getBoundingClientRect().top > top + 1);
+      readerRow.current = row ? { id: row.id, top: row.getBoundingClientRect().top } : null;
+      patchSpan((s) => ({ ...s, extra: s.extra + WINDOW }));
+    }
+    settleDays(el, true);
+    window.clearTimeout(dayTimer.current);
+    dayTimer.current = window.setTimeout(() => settleDays(el, false), 1200);
+    const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
+    atBottom.current = gap < 80;
+    if (gap < 80) {
+      if (away !== null) setAway(null);
+      if (!reachedEnd) setReachedEnd(true);
+    } else if (gap > 240 && away === null) {
+      // Opened at the unread line and not yet down to the newest: everything from that line on is new.
+      const at = unreadAnchor && !reachedEnd ? messages.findIndex((m) => m.id === unreadAnchor) : -1;
+      setAway(at === 0 ? START : at > 0 ? messages[at - 1].id : (messages.at(-1)?.id ?? START));
+    }
+  };
+
+  const toBottom = () => {
+    const el = scrollRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  // Jumping to a message (a quote, the pinned banner): scroll it to the middle unless it's already in view, then
+  // wash its row for a moment.
+  const jump = (id: Id, settled = false) => {
+    const row = document.getElementById(`m-${id}`);
+    const el = scrollRef.current;
+    if (!row) {
+      // Older than the drawn window: draw it, then come back for it on the next frames.
+      if (settled || indexOf(id) < 0) return;
+      pinTo(id);
+      requestAnimationFrame(() => requestAnimationFrame(() => jump(id, true)));
+      return;
+    }
+    if (!el) return;
+    const r = row.getBoundingClientRect();
+    const v = el.getBoundingClientRect();
+    const head = headRef.current?.offsetHeight ?? 0;
+    const inView = r.top >= v.top + head && r.bottom <= v.bottom;
+    if (!inView) row.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    window.clearTimeout(flashTimer.current);
+    setFlashId(null);
+    flashTimer.current = window.setTimeout(
+      () => {
+        setFlashId(id);
+        flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
+      },
+      inView || reduceMotion ? 30 : 420,
+    );
+  };
+
+  const exportChat = () => {
+    const lines = messages.map((m) => {
+      const who = state.users[m.senderId]?.name ?? t("common.unknown");
+      const body = m.deleted ? t("thread.export.deleted") : m.kind === "text" ? m.body : m.kind === "system" ? systemText(m, lang) : `<${m.kind}${m.meta.name ? `: ${m.meta.name}` : ""}>`;
+      return `[${new Date(m.createdAt).toLocaleString(locale)}] ${who}: ${body}`;
+    });
+    const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = t("info.exportFile", { name: chat.name });
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(t("info.exported"));
+  };
+
+  const headerItems: MenuItem[] = [
+    { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
+    { key: "search", label: t("common.search"), icon: Search, onSelect: () => setSearch("") },
+    {
+      key: "mute",
+      label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"),
+      icon: isMuted(chat) ? Bell : BellOff,
+      onSelect: () => mute.toggle(chat),
+    },
+    {
+      key: "dis",
+      label: t("thread.disappearing.title"),
+      icon: Timer,
+      hint: chat.disappearing === "off" ? t("thread.disappearing.off") : disappearingLength(chat.disappearing, locale, "narrow"),
+      onSelect: () => setDisOpen(true),
+      divider: true,
+    },
+    { key: "wall", label: t("thread.wallpaper.title"), icon: Wallpaper, onSelect: () => setWallOpen(true) },
+    ...(chat.advancedPrivacy ? [] : [{ key: "export", label: t("info.export"), icon: Download, onSelect: exportChat }]),
+    {
+      key: "clear",
+      label: t("info.clear.action"),
+      icon: Eraser,
+      danger: true,
+      divider: true,
+      onSelect: () => decisions.clear(chat),
+    },
+  ];
+  if (chat.kind === "direct" && partner) {
+    headerItems.push(
+      {
+        key: "block",
+        label: blocked ? t("info.block.unblockName", { name: partner.name.split(" ")[0] }) : t("info.block.blockName", { name: partner.name.split(" ")[0] }),
+        icon: blocked ? UserCheck : UserX,
+        danger: !blocked,
+        onSelect: () =>
+          blocked
+            ? act({ type: "block", userId: partner.id, value: false })
+            : setConfirm({ title: t("info.block.title", { name: partner.name }), body: t("info.block.body"), label: t("info.block.action"), danger: true, run: () => act({ type: "block", userId: partner.id, value: true }) }),
+      },
+    );
+  }
+  headerItems.push({
+    key: "report",
+    label: isGroup ? t("info.report.group") : t("info.report.contact"),
+    icon: Flag,
+    danger: true,
+    onSelect: () => decisions.report(chat),
+  });
+  if (isGroup && !chat.exited) {
+    headerItems.push({
+      key: "exit",
+      label: t("info.exit.action"),
+      icon: LogOut,
+      danger: true,
+      divider: true,
+      onSelect: () => decisions.exit(chat),
+    });
+  }
+  headerItems.push({
+    key: "delete",
+    label: t("chats.row.delete"),
+    icon: Trash2,
+    danger: true,
+    onSelect: () => decisions.remove(chat),
+  });
+
+  const togglePick = (id: Id) =>
+    setPick((p) => {
+      const ids = p?.chatId === chatId ? p.ids : [];
+      const next = ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
+      return next.length ? { chatId, ids: next } : null;
+    });
+  const endPick = () => setPick(null);
+  const starPicked = () => {
+    const value = !pickedMsgs.every((m) => m.starred);
+    for (const m of pickedMsgs) if (m.starred !== value && !m.meta.viewOnce) act({ type: "star", messageId: m.id, value });
+    endPick();
+  };
+  // Delete for everyone: the sender's own message within the window, or anyone's for an admin of this chat.
+  const isAdminHere = chat.admins.includes(state.me.id);
+  const everyoneOk = (m: Message, at: number) => !m.deleted && (m.senderId === state.me.id ? at - m.createdAt < UNSEND_WINDOW_MS : isAdminHere);
+  const deleteNow = (forEveryone: boolean) => {
+    if (!deleting) return;
+    for (const m of deleting.messages) act({ type: "delete", messageId: m.id, forEveryone: forEveryone && (m.senderId === state.me.id || isAdminHere) });
+    if (deleting.fromPick) endPick();
+    setDeleting(null);
+  };
+  const copyPicked = () => {
+    const text = pickedMsgs.filter((m) => m.kind === "text").map((m) => m.body).join("\n");
+    void copyToClipboard(text).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed")));
+    endPick();
+  };
+
+  // The message menu. `at` is when it opened, for the edit and delete-for-everyone windows. What doesn't apply
+  // to this message isn't offered, and deleting asks first.
+  const messageItems = (f: Focus): MenuItem[] => {
+    const { message: m, at } = f;
+    const mine = m.senderId === state.me.id;
+    // Still going, or not sent: only what can be done with it here.
+    const out = outbox[m.id];
+    if (out) {
+      const items: MenuItem[] = [];
+      if (out.progress !== null) items.push({ key: "cancel", label: t("thread.send.cancel"), icon: X, onSelect: () => cancelSend(m.id) });
+      else if (retryable(out.error)) items.push({ key: "retry", label: t("thread.send.retry"), icon: RotateCw, onSelect: () => retrySend(m.id) });
+      if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
+      items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: items.length > 0, onSelect: () => discardSend(m.id) });
+      return items;
+    }
+    const askDelete = () => setDeleting({ messages: [m], everyone: everyoneOk(m, at), fromPick: false });
+    // "You deleted this message" is already gone: there is nothing left to do with it, so no menu at all.
+    if (m.deleted) return [];
+    const items: MenuItem[] = [];
+    if (canReply) items.push({ key: "reply", label: t("thread.msg.reply"), icon: Reply, onSelect: () => setReplyTo(m) });
+    // React: on a computer, the row of quick reactions over the message; on a phone that row is already showing,
+    // so this opens every emoji.
+    if (!chat.exited) items.push({ key: "react", label: t("thread.react.open"), icon: Smile, onSelect: () => (desktop ? setFocus({ ...f, showMenu: false }) : setMoreFor(m.id)) });
+    if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
+    // Someone else's words can be shown in the reader's language. Showing or hiding it is the menu's own toggle.
+    if (m.kind === "text" && !mine && m.body) {
+      const target = translationTarget(state);
+      const shown = translationEntry(m.id);
+      const open = shown?.phase === "done" && shown.target === target && shown.open;
+      items.push({
+        key: "translate",
+        label: open ? t("meet.translate.showOriginal") : t("meet.translate.action"),
+        icon: Languages,
+        onSelect: () => {
+          if (open) setTranslationOpen(m.id, false);
+          else void requestTranslation(chat.id, m.id, target, true, m.body);
+        },
+      });
+    }
+    // A view once photo or video can't be forwarded or starred, and a live location isn't forwarded either.
+    const once = !!m.meta.viewOnce;
+    // With advanced chat privacy on, a message from this chat isn't forwarded anywhere.
+    if (!once && !m.meta.live && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
+    if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
+    if (!chat.exited) {
+      // Unpinning is at once; pinning asks for how long it should stay at the top.
+      const pinned = isPinned(m, now ?? nowAtMount);
+      items.push({ key: "pin", label: pinned ? t("thread.msg.unpin") : t("thread.msg.pin"), icon: Pin, onSelect: () => (pinned ? act({ type: "pin", messageId: m.id, value: false, at: Date.now() }) : setPinning(m)) });
+    }
+    items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
+    // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
+    const editable = m.kind === "text" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
+    if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
+    if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
+    items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
+    return items;
+  };
+
+  const react = (messageId: Id, emoji: string) => act({ type: "react", messageId, userId: state.me.id, emoji });
+
+  const subtitle =
+    chat.kind === "direct"
+      ? blocked
+        ? t("thread.blocked")
+        : format.lastSeenText(partner?.online ?? false, partner?.lastSeen ?? null) || t("thread.tapForInfo")
+      : chat.kind === "announcement"
+        ? t("thread.channelSubtitle", { count: chat.memberIds.length })
+        : groupSubtitle(chat, state, t, locale);
+  const activity = activityLine(
+    active.map((x) => ({ name: x.user.name.split(" ")[0], kind: x.kind })),
+    !isGroup,
+    "header",
+    t,
+    locale,
+  );
+  // The header's buttons are the app's own icon buttons, as on every other screen: 40px, a 20px icon at the one stroke,
+  // and a 44px touch area on a phone.
+
+  return (
+    <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("thread.label", { name: chat.name })}>
+      <div ref={stageRef} className="relative flex min-h-0 flex-1 flex-col" style={{ background: wall && wall.id !== "default" ? `${wall.css}, transparent` : undefined }}>
+        <div ref={headRef} className="absolute inset-x-0 top-0 z-20">
+          <AnimatePresence initial={false} mode="popLayout">
+            {picked ? (
+              <motion.header
+                key="selecting"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={spring}
+                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_98%,transparent)]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:py-2.5 md:pt-2.5"
+              >
+                <IconButton label={t("thread.select.cancel")} icon={X} tone="ghost" onClick={endPick} />
+                <p className="min-w-0 flex-1 truncate text-[16px] font-semibold tabular-nums" aria-live="polite">
+                  {t("chats.selected", { count: picked.length })}
+                </p>
+              </motion.header>
+            ) : (
+              <motion.header
+                key="chat"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={spring}
+                className="glass-strong relative flex items-center gap-1 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_98%,transparent)]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-3 md:px-4 md:py-2.5 md:pt-2.5"
+              >
+                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/chats")} />
+                <button
+                  data-chat-header
+                  onClick={() => router.push(`/chats/${chat.id}/info`)}
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-1 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
+                >
+                  <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className="truncate text-[15.5px] leading-tight font-semibold tracking-[-0.01em]">{chat.name}</span>
+                      {chat.kind === "announcement" && <Megaphone size={14} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />}
+                    </span>
+                    {/* "online", "last seen…" or the group's members, and "typing…" sliding in over it. */}
+                    <span className="relative mt-px block h-[17px] overflow-hidden text-[12.5px] leading-[17px]">
+                      <AnimatePresence initial={false} mode="popLayout">
+                        <motion.span
+                          key={activity ? activity.kind : "status"}
+                          initial={{ opacity: 0, y: 9 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -9 }}
+                          transition={spring}
+                          data-activity={activity?.kind}
+                          className={cn("flex min-w-0 items-center gap-1.5", activity ? "font-medium text-(--fresh-ink)" : "text-muted-foreground")}
+                        >
+                          {activity?.kind === "recording" && <ActivityMark kind="recording" className="shrink-0" />}
+                          <span suppressHydrationWarning className="truncate">{activity ? activity.text : subtitle}</span>
+                          {activity && <ActivityMark kind="typing" className="shrink-0" />}
+                        </motion.span>
+                      </AnimatePresence>
+                    </span>
+                  </span>
+                </button>
+                <div className="flex shrink-0 items-center gap-0.5 md:gap-1">
+                  {canCall && partner && (
+                    <>
+                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                    </>
+                  )}
+                  {canGroupCall && (
+                    <>
+                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" onClick={() => router.push(groupCallHref(chat.id, "video", liveGroupCall))} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" onClick={() => router.push(groupCallHref(chat.id, "voice", liveGroupCall))} />
+                    </>
+                  )}
+                  {desktop && <IconButton label={t("thread.search.inChat")} icon={Search} tone="ghost" onClick={() => setSearch(search === null ? "" : null)} />}
+                  <IconButton
+                    label={t("thread.moreOptions")}
+                    icon={EllipsisVertical}
+                    tone="ghost"
+                    onClick={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
+                    }}
+                  />
+                </div>
+              </motion.header>
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence initial={false}>
+            {search !== null && (
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+                <div className="glass-strong flex items-center gap-2 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_95%,transparent)]! px-3 py-2">
+                  <Search size={16} className="ms-1 text-muted-foreground" />
+                  <input autoFocus value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("thread.search.placeholder")} className="min-w-0 flex-1 bg-transparent py-1 text-[15px] outline-none placeholder:text-muted-foreground" aria-label={t("thread.search.placeholder")} onKeyDown={(e) => e.key === "Escape" && setSearch(null)} />
+                  <span className="text-[12px] text-muted-foreground tabular-nums">{t("thread.search.found", { count: visible.length })}</span>
+                  <IconButton label={t("thread.search.close")} icon={X} size="sm" tone="ghost" onClick={() => setSearch(null)} />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <ScheduleSheet open={editCall.open} onClose={() => setEditCall((s) => ({ ...s, open: false }))} initial={editCall.call} />
+
+        <motion.div
+          ref={scrollRef}
+          // Layout animations inside (a bubble settling when the one above it grows) measure against the scroll, so a
+          // message never slides off and back while the list scrolls under it.
+          layoutScroll
+          onScroll={(e) => onScroll(e.currentTarget)}
+          className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
+          // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
+          // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
+          style={{ maskImage: DOCK_FADE, WebkitMaskImage: DOCK_FADE } as CSSProperties}
+        >
+          {/* Room for the header floating over the top. A spacer rather than padding, so the sticky banners and day
+              labels below measure from the top of the scroll area in every browser. */}
+          <div aria-hidden className="h-[calc(var(--head-h,64px)+16px)] shrink-0" />
+          {/* Banners stick under the header. The messages scroll under them and fade out. */}
+          <div className="sticky top-[var(--head-h,64px)] z-10 -mx-3 -mt-4 flex flex-col md:-mx-[6%]">
+            <GroupCallBanner chatId={chat.id} />
+            {scamFrom && state.users[scamFrom] && (
+              <ScamWarning key={`scam-${chat.id}`} chat={chat} partnerId={scamFrom} partnerName={state.users[scamFrom].name} />
+            )}
+            <AnimatePresence initial={false}>
+              {pinnedList.length > 0 && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} />}
+              {nextCall && now !== null && (
+                <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} label={t("thread.scheduled.edit")}>
+                  <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
+                    <CalendarClock size={15} />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[13.5px]">
+                    <span suppressHydrationWarning className="font-semibold">{scheduledLine(nextCall.at, now, t, locale, format.clock)}</span>
+                    <span className="text-muted-foreground">
+                      {" · "}
+                      {nextCall.media === "video" ? t("thread.scheduled.video") : t("thread.scheduled.voice")}
+                      {nextCall.note ? <> · <bdi>{nextCall.note}</bdi></> : null}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-[12.5px] font-medium text-muted-foreground">{t("thread.msg.edit")}</span>
+                </Band>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* The conversation is a log: a message that arrives while it's open is read out by screen readers
+              (who sent it, the words, the time), and what was already there when it opened is not. */}
+          <div role="log" aria-live="polite" aria-relevant="additions" aria-label={t("thread.messages")} className="mx-auto flex max-w-[860px] flex-col">
+            {/* What this chat is, in a small card floating in the chat: clear of the header, centred, with its icon. */}
+            <div className="mt-4 mb-3 flex justify-center px-2">
+              <p data-chat-intro className="glass flex max-w-[340px] items-start gap-2.5 rounded-[18px] py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground">
+                <span aria-hidden className="grid size-[18px] shrink-0 place-items-center text-foreground/70">
+                  {(() => {
+                    const Icon = selfChat ? Lock : chat.kind === "announcement" ? Megaphone : chat.kind === "group" ? Users : ShieldCheck;
+                    return <Icon size={14} strokeWidth={2} />;
+                  })()}
+                </span>
+                <span className="min-w-0">
+                  {selfChat ? (
+                    t("thread.intro.self")
+                  ) : chat.kind === "direct" ? (
+                    (() => {
+                      // The name is set off in the sentence wherever the language puts it.
+                      const [before, after = ""] = t("thread.intro.direct").split("{name}");
+                      return (
+                        <>
+                          {before}
+                          <span className="font-medium text-foreground">{chat.name.split(" ")[0]}</span>
+                          {after}
+                        </>
+                      );
+                    })()
+                  ) : chat.kind === "announcement" ? (
+                    t("thread.intro.channel")
+                  ) : (
+                    t("thread.intro.group")
+                  )}
+                  {chat.disappearing !== "off" && <> · {t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</>}
+                </span>
+              </p>
+            </div>
+
+            {days.map((day) => (
+              // One section a day, so the day's label floats at the top while you scroll through that day.
+              <div key={day.key} className="flex flex-col">
+                <div className="sticky top-[calc(var(--head-h,64px)+8px)] z-[5] my-3 flex justify-center" data-day>
+                  <span suppressHydrationWarning className="glass-strong rounded-full px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
+                    {format.dayLabel(day.at)}
+                  </span>
+                </div>
+                {day.items.map((i) => {
+                  const m = visible[i];
+                  const prev = visible[i - 1];
+                  const next = visible[i + 1];
+                  const newDay = !prev || !sameDay(prev.createdAt, m.createdAt);
+                  const showUnread = search === null && unreadAnchor === m.id;
+                  const groupPrev = !!prev && !newDay && !showUnread && prev.senderId === m.senderId && prev.kind !== "system" && m.kind !== "system" && m.createdAt - prev.createdAt < FIVE_MIN;
+                  const groupNext = !!next && sameDay(next.createdAt, m.createdAt) && next.id !== unreadAnchor && next.senderId === m.senderId && next.kind !== "system" && m.kind !== "system" && next.createdAt - m.createdAt < FIVE_MIN;
+                  return (
+                    <Fragment key={m.id}>
+                      {showUnread && (
+                        <div data-unread-divider className="-mx-3 my-3 flex items-center gap-3 px-3 md:-mx-6 md:px-6" role="separator" aria-label={t("thread.unreadDivider", { count: unreadAtOpen })}>
+                          <span className="h-px flex-1 bg-foreground/[0.1]" />
+                          <span className="metal rounded-full px-3.5 py-1 text-[12px] font-semibold">{t("thread.unreadDivider", { count: unreadAtOpen })}</span>
+                          <span className="h-px flex-1 bg-foreground/[0.1]" />
+                        </div>
+                      )}
+                      {m.kind === "system" ? (
+                        <div className="my-2 flex justify-center">
+                          <span data-system-line dir="auto" className="rounded-full bg-foreground/[0.05] px-3 py-1 text-center text-[12.5px] text-muted-foreground">{systemText(m, lang)}</span>
+                        </div>
+                      ) : (
+                        <MessageRow
+                          message={m}
+                          state={state}
+                          isGroup={isGroup}
+                          groupPrev={groupPrev}
+                          groupNext={groupNext}
+                          desktop={desktop}
+                          flash={flashId === m.id}
+                          fresh={m.createdAt > nowAtMount}
+                          onReply={() => {
+                            if (canReply) setReplyTo(m);
+                          }}
+                          onFocus={(x, y, showMenu, bubble) => setFocus({ message: m, x, y, showMenu, bubble, rect: bubble?.getBoundingClientRect() ?? null, at: Date.now() })}
+                          onReactions={() => setReactionsOf(m.id)}
+                          onJump={jump}
+                          onOpenMedia={(items, index) => setViewer({ items, start: index })}
+                          onOpenContact={(id) => void messageContact(id)}
+                          quoted={m.replyToId ? messages.find((x) => x.id === m.replyToId) ?? null : null}
+                          pinned={pinnedIds.has(m.id)}
+                          picking={!!picked}
+                          picked={!!picked?.includes(m.id)}
+                          onPick={() => togglePick(m.id)}
+                          outgoing={
+                            outbox[m.id]
+                              ? { progress: outbox[m.id].progress, error: outbox[m.id].error, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
+                              : undefined
+                          }
+                        />
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </div>
+            ))}
+
+            <AnimatePresence initial={false}>
+              {typers.length > 0 && (
+                <TypingBubble key="typing" name={typers[0].name} hue={typers[0].hue} photo={typers[0].photo} isGroup={isGroup} />
+              )}
+            </AnimatePresence>
+            {search !== null && visible.length === 0 && <p className="py-10 text-center text-[14px] text-muted-foreground">{t("thread.search.none")}</p>}
+          </div>
+        </motion.div>
+
+        {/* Back to the newest message, with how many new ones are waiting below. */}
+        <AnimatePresence>
+          {away !== null && (
+            <motion.button
+              key="down"
+              type="button"
+              onClick={toBottom}
+              aria-label={below ? `${t("thread.scrollDown")}. ${t("thread.newBelow", { count: below })}` : t("thread.scrollDown")}
+              initial={{ opacity: 0, scale: 0.6, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.6, y: 12 }}
+              transition={spring}
+              className="glass-strong absolute end-3.5 bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.55)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
+            >
+              <ChevronDown size={22} strokeWidth={1.9} />
+              <AnimatePresence>
+                {below > 0 && (
+                  <motion.span
+                    key="count"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    exit={{ scale: 0 }}
+                    transition={spring}
+                    className="absolute -end-1 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-(--badge) px-1.5 text-[11px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background"
+                  >
+                    {format.number(below)}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        {/* The composer floats over the foot of the chat, above everything in it, with its menus. */}
+        {!picked && !blocked && canPost && !adminsOnly && (
+          <div ref={dockRef} data-dock className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+            <Composer key={chat.id} chat={chat} replyTo={replyTo} onCancelReply={() => setReplyTo(null)} editing={editing} onCancelEdit={() => setEditing(null)} />
+          </div>
+        )}
+      </div>
+
+      {picked ? (
+        <SelectionBar
+          allStarred={pickedMsgs.length > 0 && pickedMsgs.every((m) => m.starred)}
+          hasText={pickedMsgs.some((m) => m.kind === "text")}
+          empty={pickedMsgs.length === 0}
+          onCopy={copyPicked}
+          onStar={starPicked}
+          canForward={!chat.advancedPrivacy}
+          onForward={() => {
+            setForwardMsgs(pickedMsgs);
+          }}
+          onDelete={() => {
+            const at = now ?? nowAtMount;
+            setDeleting({ messages: pickedMsgs, everyone: pickedMsgs.length > 0 && pickedMsgs.every((m) => everyoneOk(m, at)), fromPick: true });
+          }}
+        />
+      ) : blocked ? (
+        <div className="glass-strong flex items-center justify-between gap-3 border-x-0! border-b-0! px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] md:pb-5">
+          <p className="text-[14px] text-muted-foreground">{t("thread.youBlocked", { name: partner?.name ?? "" })}</p>
+          <Button size="sm" variant="metal" onClick={() => act({ type: "block", userId: partner!.id, value: false })}>{t("thread.unblock")}</Button>
+        </div>
+      ) : !canPost ? (
+        <div className="glass-strong border-x-0! border-b-0! px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] text-center text-[13.5px] text-muted-foreground md:pb-5">
+          <Megaphone size={15} className="me-1.5 -mt-0.5 inline" /> {t("thread.adminsOnlyChannel")}
+        </div>
+      ) : adminsOnly ? (
+        <div role="status" className="glass-strong flex items-center justify-center gap-2 border-x-0! border-b-0! px-5 pt-3.5 pb-[calc(env(safe-area-inset-bottom)+15px)] text-center text-[13.5px] text-muted-foreground md:pb-5">
+          <ShieldCheck size={15} className="shrink-0" /> {t("thread.adminsOnlySend")}
+        </div>
+      ) : null}
+
+      <FocusLayer
+        focus={focus}
+        desktop={desktop}
+        onClose={() => setFocus(null)}
+        onReact={(emoji) => focus && react(focus.message.id, emoji)}
+        onMore={() => {
+          if (focus) setMoreFor(focus.message.id);
+          setFocus(null);
+        }}
+        canReact={!chat.exited && !(focus && outbox[focus.message.id])}
+        items={focus ? messageItems(focus) : []}
+      />
+      <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
+      <ForwardSheet
+        open={!!forwardMsgs}
+        onClose={() => setForwardMsgs(null)}
+        chatIds={[chat.id]}
+        onPick={(targetId) => {
+          // View once messages and live locations stay where they were sent, and so does a message this device
+          // couldn't open or one still on its way out (there is nothing here to send on).
+          const all = forwardMsgs ?? [];
+          const list = all.filter((m) => forwardable(m) && !outbox[m.id]);
+          for (const m of list) send(targetId, { ...forwardInput(m), forwarded: true });
+          endPick();
+          setForwardMsgs(null);
+          if (list.length < all.length) toast(list.length ? t("thread.forward.partial", { count: list.length }) : t("thread.forward.none"));
+          else toast(t("thread.forward.done", { count: list.length }));
+        }}
+      />
+      <MessageInfoSheet message={infoMsg} state={state} chat={chat} onClose={() => setInfoMsg(null)} />
+      <ReactionsSheet message={reactionsOf ? (messages.find((m) => m.id === reactionsOf) ?? null) : null} state={state} onRemove={(m, emoji) => react(m.id, emoji)} onClose={() => setReactionsOf(null)} />
+      <Sheet open={!!moreFor} onClose={() => setMoreFor(null)} title={t("thread.react.more")}>
+        <div className="px-3 pt-1 pb-5">
+          <EmojiPanel
+            onPick={(emoji) => {
+              if (moreFor) react(moreFor, emoji);
+              setMoreFor(null);
+            }}
+          />
+        </div>
+      </Sheet>
+      <DeleteSheet open={!!deleting} count={deleting?.messages.length ?? 0} canEveryone={!!deleting?.everyone} onClose={() => setDeleting(null)} onDelete={deleteNow} />
+      <PinSheet
+        open={!!pinning}
+        full={pinnedList.length >= MAX_PINS}
+        onClose={() => setPinning(null)}
+        onPin={(span: PinFor) => {
+          const at = Date.now();
+          if (pinning) act({ type: "pin", messageId: pinning.id, value: true, at, until: at + PIN_DURATIONS[span] });
+          setPinning(null);
+        }}
+      />
+      <PinsSheet
+        open={pinsOpen}
+        pins={pinnedList}
+        state={state}
+        canUnpin={!chat.exited}
+        onClose={() => setPinsOpen(false)}
+        onJump={(id) => jump(id)}
+        onUnpin={(id) => act({ type: "pin", messageId: id, value: false, at: Date.now() })}
+      />
+      <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
+      <DisappearingSheet open={disOpen} onClose={() => setDisOpen(false)} chat={chat} />
+      <AnimatePresence>
+        {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} />}
+      </AnimatePresence>
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      {decisions.sheets}
+      {mute.sheet}
+    </section>
+  );
+}
+
+// A message that can be sent on: not view once, not a live location, readable on this device, and not deleted.
+function forwardable(m: Message): boolean {
+  return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && m.kind !== "system";
+}
+
+// A forwarded message is a new message made of the original's content only, sealed for the new chat like anything
+// typed there (lib/e2e/flow.ts). Nothing that belonged to the original copy goes with it: who opened it, the status it
+// replied to, a broadcast's copies, a link card, mentions, a poll's votes or an event's answers, and this device's own
+// marks such as "couldn't be opened". The server builds the card and checks the files again for the new chat.
+function forwardInput(m: Message): SendInput {
+  const meta: Meta = { ...m.meta };
+  for (const key of ["preview", "mentions", "mentionAll", "status", "openedBy", "copies", "notice", "rsvps", "live", "undecryptable", "viewOnce"] as const) {
+    delete meta[key];
+  }
+  if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));
+  // An edited caption is the message's body; it goes on as the caption.
+  const caption = captionOf(m);
+  if (m.kind === "image" || m.kind === "album" || m.kind === "video") {
+    if (caption) meta.caption = caption;
+    else delete meta.caption;
+    return { kind: m.kind, body: "", meta };
+  }
+  return { kind: m.kind, body: m.body, meta };
+}
+
+// Who is in a group, as its header lists them: everyone else by first name, then "You".
+function groupSubtitle(chat: Chat, state: State, t: Translate, locale: string): string {
+  const others = chat.memberIds.filter((id) => id !== state.me.id).map((id) => state.users[id]?.name.split(" ")[0]).filter((n): n is string => !!n);
+  if (others.length === 0) return chat.exited ? t("thread.noLongerIn") : t("thread.justYou");
+  return nameList(chat.exited ? others : [...others, t("common.you")], locale);
+}
+
+// "Call today at 3:00 pm", "Call tomorrow at…", "Call on Thu 16 Oct at…", for the next scheduled call.
+function scheduledLine(at: number, now: number, t: Translate, locale: string, clock: (ts: number) => string): string {
+  const day = (ts: number) => {
+    const d = new Date(ts);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  };
+  const days = Math.round((day(at) - day(now)) / 86_400_000);
+  const time = clock(at);
+  if (days === 0) return t("thread.scheduled.today", { time });
+  if (days === 1) return t("thread.scheduled.tomorrow", { time });
+  return t("thread.scheduled.on", { day: new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }).format(at), time });
+}
+
+// The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding).
+const BAR_W = 7 * 40 + 6 * 2 + 12;
+const BAR_H = 52;
+
+// Where things go around a focused message. On a phone the menu is a sheet from the bottom, so the message is
+// lifted above the dimmed chat (a copy of the bubble, moved up when the sheet would cover it) with the reaction
+// row right over it. On a computer the row sits above the bubble (below it when there's no room) and the menu
+// opens where you clicked.
+function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const r = focus.rect ?? new DOMRect(focus.x, focus.y, 0, 0);
+  const top = 72;
+  let shift = 0;
+  const lifted = !desktop && focus.showMenu;
+  if (lifted) {
+    const limit = vh - menuH - 12;
+    if (r.bottom > limit) shift = limit - r.bottom;
+    if (r.top + shift < top + BAR_H + 8) shift = top + BAR_H + 8 - r.top;
+  }
+  // The row lines up with the bubble's outer edge: the right for your messages in English, the left in Arabic.
+  const atRight = mine !== rtl;
+  const left = Math.max(12, Math.min(atRight ? r.right - BAR_W : r.left, vw - BAR_W - 12));
+  let barTop = r.top + shift - BAR_H - 8;
+  if (barTop < top - 12) barTop = desktop ? Math.min(r.bottom + 8, vh - BAR_H - 12) : top - 12;
+  const room = lifted ? Math.max(64, vh - menuH - 12 - (r.top + shift)) : null;
+  return { r, shift, left, barTop, room };
+}
+
+function FocusLayer({
+  focus,
+  desktop,
+  onClose,
+  onReact,
+  onMore,
+  canReact,
+  items,
+}: {
+  focus: Focus | null;
+  desktop: boolean;
+  onClose: () => void;
+  onReact: (emoji: string) => void;
+  onMore: () => void;
+  canReact: boolean;
+  items: MenuItem[];
+}) {
+  const { state } = useApp();
+  const { t, dir } = useI18n();
+  const copyRef = useRef<HTMLDivElement>(null);
+  const mine = focus?.message.senderId === state.me.id;
+  const mineReaction = focus ? Object.entries(focus.message.reactions).find(([, users]) => users.includes(state.me.id))?.[0] : undefined;
+  // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
+  const menuH = 30 + items.length * 51 + items.filter((i) => i.divider).length * 13;
+  const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
+  const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
+
+  // The lifted copy of the bubble: the same markup, without ids or test hooks, and inert.
+  useLayoutEffect(() => {
+    const host = copyRef.current;
+    const bubble = focus?.bubble;
+    if (!host || !bubble || !lifted) return;
+    const copy = bubble.cloneNode(true) as HTMLElement;
+    for (const el of [copy, ...copy.querySelectorAll<HTMLElement>("*")]) {
+      for (const a of [...el.attributes]) if (a.name === "id" || a.name.startsWith("data-")) el.removeAttribute(a.name);
+    }
+    copy.style.transform = "none";
+    copy.style.maxWidth = "none";
+    copy.style.width = `${place?.r.width ?? bubble.offsetWidth}px`;
+    host.replaceChildren(copy);
+  }, [focus, lifted, place?.r.width]);
+
+  // Escape closes the reaction row on its own too (the menu handles its own).
+  useEffect(() => {
+    if (!focus || focus.showMenu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [focus, onClose]);
+
+  return (
+    <>
+      <AnimatePresence>
+        {focus && place && (
+          <>
+            {!focus.showMenu && (
+              <motion.div key="catch" className="fixed inset-0 z-[57]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
+            )}
+            {lifted && (
+              <motion.div
+                key="lifted"
+                aria-hidden
+                inert
+                className="pointer-events-none fixed z-[57] flex overflow-hidden"
+                style={{
+                  left: place.r.left,
+                  top: place.r.top,
+                  width: place.r.width,
+                  maxHeight: place.room ?? undefined,
+                  justifyContent: "flex-start",
+                  // A tall message fades out above the menu rather than running under it.
+                  maskImage: place.room !== null && place.r.height > place.room ? "linear-gradient(to bottom, #000 calc(100% - 28px), transparent)" : undefined,
+                  paddingBottom: 18,
+                }}
+                initial={{ y: 0, scale: 1 }}
+                animate={{ y: place.shift, scale: 1.015 }}
+                exit={{ y: 0, scale: 1, opacity: 0, transition: fadeFast }}
+                transition={spring}
+              >
+                <div ref={copyRef} className="flex w-full flex-col items-stretch" />
+              </motion.div>
+            )}
+            {canReact && !(desktop && focus.showMenu) && (
+              <motion.div
+                key="bar"
+                role="toolbar"
+                aria-label={t("thread.react.bar")}
+                initial={{ opacity: 0, scale: 0.7, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.85 }}
+                transition={spring}
+                className="glass-strong fixed z-[58] flex items-center gap-0.5 rounded-full p-1.5 shadow-[0_18px_40px_-14px_rgb(0_0_0/0.5)]"
+                style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
+              >
+                {EMOJI_QUICK.map((e, i) => (
+                  <motion.button
+                    key={e}
+                    type="button"
+                    initial={{ opacity: 0, y: 8, scale: 0.6 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ ...spring, delay: 0.02 + i * 0.025 }}
+                    onClick={() => {
+                      onReact(e);
+                      onClose();
+                    }}
+                    className={cn(
+                      "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.05] active:scale-90",
+                      mineReaction === e && "bg-foreground/10 hover:bg-foreground/15",
+                    )}
+                    aria-label={t("thread.react.with", { emoji: e })}
+                    aria-pressed={mineReaction === e}
+                  >
+                    {e}
+                  </motion.button>
+                ))}
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ ...spring, delay: 0.17 }}
+                  onClick={onMore}
+                  aria-label={t("thread.react.more")}
+                  className="hit-area relative grid size-10 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/10 hover:text-foreground active:scale-90"
+                >
+                  <Plus size={20} strokeWidth={1.9} />
+                </motion.button>
+              </motion.div>
+            )}
+          </>
+        )}
+      </AnimatePresence>
+      <ActionMenu open={!!focus && focus.showMenu} onClose={onClose} items={items} anchor={focus ? { x: focus.x, y: focus.y } : null} />
+    </>
+  );
+}
+
+// Who reacted to a message: everyone, or one emoji at a time. Your own reaction can be taken back from here.
+function ReactionsSheet({ message, state, onRemove, onClose }: { message: Message | null; state: State; onRemove: (m: Message, emoji: string) => void; onClose: () => void }) {
+  const { t, format } = useI18n();
+  const [tab, setTab] = useState<{ id: Id | null; emoji: string }>({ id: null, emoji: "all" });
+  const entries = message ? Object.entries(message.reactions).filter(([, users]) => users.length) : [];
+  const total = entries.reduce((n, [, users]) => n + users.length, 0);
+  // A new message, or the emoji shown has gone: back to All.
+  const current = tab.id === message?.id && (tab.emoji === "all" || entries.some(([e]) => e === tab.emoji)) ? tab.emoji : "all";
+  const people = entries
+    .flatMap(([emoji, users]) => users.map((id) => ({ id, emoji })))
+    .filter((p) => current === "all" || p.emoji === current)
+    .sort((a, b) => (a.id === state.me.id ? -1 : b.id === state.me.id ? 1 : 0));
+  const open = !!message && total > 0;
+  return (
+    <Sheet open={open} onClose={onClose} title={t("thread.react.title")}>
+      <div role="tablist" aria-label={t("thread.react.title")} className="no-scrollbar flex gap-1.5 overflow-x-auto px-5 pt-1 pb-3">
+        {[["all", total] as const, ...entries.map(([e, users]) => [e, users.length] as const)].map(([key, n]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={current === key}
+            onClick={() => setTab({ id: message?.id ?? null, emoji: key })}
+            className={cn(
+              "flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors",
+              current === key ? "metal" : "glass text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {key === "all" ? t("thread.react.all", { count: n }) : (
+              <>
+                <span className="text-[17px] leading-none">{key}</span>
+                <span className="tabular-nums">{format.number(n)}</span>
+              </>
+            )}
+          </button>
+        ))}
+      </div>
+      <ul role="list" className="flex flex-col px-3 pb-6">
+        {people.map((p) => {
+          const you = p.id === state.me.id;
+          const u = state.users[p.id];
+          return (
+            <li key={`${p.id}-${p.emoji}`}>
+              <button
+                type="button"
+                disabled={!you}
+                onClick={() => {
+                  if (!message) return;
+                  onRemove(message, p.emoji);
+                  if (total <= 1) onClose();
+                }}
+                className="flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-start transition-colors enabled:hover:bg-foreground/[0.04] enabled:active:bg-foreground/[0.07] disabled:cursor-default"
+              >
+                <Avatar name={(you ? state.me.name : u?.name) ?? "?"} hue={(you ? state.me.hue : u?.hue) ?? 0} photo={you ? state.me.photo : u?.photo} size={40} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-medium">{you ? t("common.you") : (u?.name ?? t("common.unknown"))}</span>
+                  {you && <span className="block text-[12.5px] text-muted-foreground">{t("thread.react.tapToRemove")}</span>}
+                </span>
+                <span className="text-[24px] leading-none">{p.emoji}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Sheet>
+  );
+}
+
+// The bar that replaces the composer while messages are selected.
+function SelectionBar({
+  allStarred,
+  hasText,
+  empty,
+  onCopy,
+  onStar,
+  canForward,
+  onForward,
+  onDelete,
+}: {
+  allStarred: boolean;
+  hasText: boolean;
+  empty: boolean;
+  onCopy: () => void;
+  onStar: () => void;
+  canForward: boolean;
+  onForward: () => void;
+  onDelete: () => void;
+}) {
+  const { t } = useI18n();
+  const actions = [
+    { key: "copy", label: t("common.copy"), icon: Copy, run: onCopy, disabled: !hasText, danger: false },
+    { key: "star", label: allStarred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, run: onStar, disabled: empty, danger: false },
+    ...(canForward ? [{ key: "forward", label: t("thread.msg.forward"), icon: Forward, run: onForward, disabled: empty, danger: false }] : []),
+    { key: "delete", label: t("common.delete"), icon: Trash2, run: onDelete, disabled: empty, danger: true },
+  ];
+  return (
+    <motion.div
+      initial={{ y: 24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={spring}
+      className="glass-strong flex items-stretch justify-around gap-1 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:pb-3"
+    >
+      {actions.map((a) => (
+        <button
+          key={a.key}
+          type="button"
+          onClick={a.run}
+          disabled={a.disabled}
+          className={cn(
+            "flex min-w-[64px] flex-col items-center gap-1 rounded-2xl px-3 py-1.5 text-[12px] font-medium transition-[background-color,transform] duration-150 hover:bg-foreground/[0.05] active:scale-[0.96] disabled:opacity-35",
+            a.danger ? "text-(--danger)" : "text-foreground",
+          )}
+        >
+          <a.icon size={20} strokeWidth={1.8} />
+          {a.label}
+        </button>
+      ))}
+    </motion.div>
+  );
+}
+
+// Deleting asks first. Delete for everyone is offered when every message is yours and recent enough; Delete for
+// me always.
+function DeleteSheet({
+  open,
+  count,
+  canEveryone,
+  onClose,
+  onDelete,
+}: {
+  open: boolean;
+  count: number;
+  canEveryone: boolean;
+  onClose: () => void;
+  onDelete: (forEveryone: boolean) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={open} onClose={onClose} title={count === 1 ? t("thread.deleteOne") : t("thread.deleteMany", { count })}>
+      <div className="flex flex-col gap-2.5 px-5 pt-1 pb-6">
+        {canEveryone && (
+          <Button variant="danger" className="glass h-12 w-full" onClick={() => onDelete(true)}>
+            {t("thread.msg.deleteForEveryone")}
+          </Button>
+        )}
+        <Button variant="danger" className="glass h-12 w-full" onClick={() => onDelete(false)}>
+          {t("thread.msg.deleteForMe")}
+        </Button>
+        <Button variant="glass" className="h-12 w-full" onClick={onClose}>
+          {t("common.cancel")}
+        </Button>
+      </div>
+    </Sheet>
+  );
+}
+
+// How long a pinned message stays at the top of its chat: 24 hours, 7 days or 30 days, as a list to choose from, then
+// Pin. Full means the chat already has its pins.
+const PIN_CHOICES = ["day", "week", "month"] as const satisfies readonly PinFor[];
+function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean; onClose: () => void; onPin: (span: PinFor) => void }) {
+  const { t } = useI18n();
+  const [span, setSpan] = useState<PinFor>("week");
+  return (
+    <Sheet open={open} onClose={onClose} title={t("thread.pinSheet.title")}>
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
+        <p className="text-[14px] leading-relaxed text-muted-foreground">{full ? t("thread.pinSheet.full", { count: MAX_PINS }) : t("thread.pinSheet.note")}</p>
+        <div role="radiogroup" aria-label={t("thread.pinSheet.title")} className="glass flex flex-col overflow-hidden rounded-[20px]">
+          {PIN_CHOICES.map((choice) => {
+            const on = choice === span;
+            return (
+              <button
+                key={choice}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                disabled={full}
+                onClick={() => setSpan(choice)}
+                className="focus-inset flex h-[52px] items-center gap-3 border-b border-foreground/[0.07] px-4 text-start text-[15px] transition-colors last:border-b-0 hover:bg-foreground/[0.04] disabled:opacity-45"
+              >
+                <span className="min-w-0 flex-1">{t(`thread.pinSheet.${choice}`)}</span>
+                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", on ? "metal border-transparent" : "border-foreground/30")}>
+                  <AnimatePresence initial={false}>
+                    {on && (
+                      <motion.span key="on" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                        <Check size={13} strokeWidth={2.8} />
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
+          <Button disabled={full} onClick={() => onPin(span)}>
+            <Pin size={16} strokeWidth={1.9} className="rotate-45" /> {t("thread.msg.pin")}
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+// The pinned messages at the top of the chat, the newest pin first. One shows at a time, with a segment for each pin
+// down its side marking which. Tapping it goes to that message and moves the bar on to the next pin, so every pin is a
+// tap or two away; with more than one, the list button shows them all at once.
+function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void }) {
+  const { t } = useI18n();
+  const [shownId, setShownId] = useState<Id | null>(null);
+  const index = Math.max(0, pins.findIndex((p) => p.id === shownId));
+  const current = pins[index];
+  const many = pins.length > 1;
+  const thumb = quoteThumb(current);
+  const own = current.senderId === state.me.id;
+  const line = current.kind === "text" ? previewBody(current, t) : captionOf(current) || previewBody(current, t);
+  const label = many ? t("thread.pinned.of", { index: index + 1, total: pins.length }) : t("thread.pinned.one");
+  return (
+    <motion.div
+      data-pinned-bar
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={spring}
+      className="banner-band w-full"
+    >
+      <div className="mx-auto flex w-full max-w-[860px] items-center gap-1 px-2 pt-2 pb-2.5 md:px-3">
+        <button
+          type="button"
+          onClick={() => {
+            onJump(current.id);
+            if (many) setShownId(pins[(index + 1) % pins.length].id);
+          }}
+          aria-label={`${label}. ${t("thread.pinned.go")}`}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-1 text-start transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+        >
+          {many && (
+            <span aria-hidden className="flex h-9 w-[3px] shrink-0 flex-col gap-[3px]">
+              {pins.map((p, i) => (
+                <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-foreground" : "bg-foreground/20")} />
+              ))}
+            </span>
+          )}
+          <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
+            <Pin size={14} strokeWidth={2} className="rotate-45" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[12px] font-semibold text-muted-foreground">
+              {label}
+              {!own && state.users[current.senderId] ? ` · ${state.users[current.senderId].name.split(" ")[0]}` : ""}
+            </span>
+            <span className="relative block h-5 overflow-hidden">
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.span
+                  key={current.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={spring}
+                  dir="auto"
+                  className="block truncate text-start text-[14px] leading-5"
+                >
+                  {line}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </span>
+          {thumb && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={thumb} alt="" className="size-9 shrink-0 rounded-[9px] object-cover" />
+          )}
+        </button>
+        {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" onClick={onList} />}
+      </div>
+    </motion.div>
+  );
+}
+
+// Every pinned message, newest pin first: who sent it, a line of it and how long it stays. A tap goes to it; Unpin
+// takes it off the top.
+function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { open: boolean; pins: Message[]; state: State; canUnpin: boolean; onClose: () => void; onJump: (id: Id) => void; onUnpin: (id: Id) => void }) {
+  const { t, format } = useI18n();
+  return (
+    <Sheet open={open && pins.length > 0} onClose={onClose} title={t("thread.pinned.all")}>
+      <ul role="list" className="flex flex-col px-3 pb-6">
+        {pins.map((p) => {
+          const own = p.senderId === state.me.id;
+          const who = own ? state.me : state.users[p.senderId];
+          const thumb = quoteThumb(p);
+          return (
+            <li key={p.id} className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onJump(p.id);
+                }}
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+              >
+                <Avatar name={who?.name ?? "?"} hue={who?.hue ?? 0} photo={who?.photo} size={38} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[14px] font-semibold">{own ? t("common.you") : (who?.name ?? t("common.unknown"))}</span>
+                  <span dir="auto" className="block truncate text-start text-[13.5px] text-muted-foreground">{p.kind === "text" ? previewBody(p, t) : captionOf(p) || previewBody(p, t)}</span>
+                  {p.pinnedUntil !== undefined && (
+                    <span suppressHydrationWarning className="block truncate text-[12px] text-muted-foreground/80">
+                      {t("thread.pinned.until", { when: `${format.date(p.pinnedUntil)}, ${format.clock(p.pinnedUntil)}` })}
+                    </span>
+                  )}
+                </span>
+                {thumb && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumb} alt="" className="size-10 shrink-0 rounded-[10px] object-cover" />
+                )}
+              </button>
+              {canUnpin && <IconButton label={t("thread.msg.unpin")} icon={PinOff} tone="ghost" size="sm" className="text-muted-foreground" onClick={() => onUnpin(p.id)} />}
+            </li>
+          );
+        })}
+      </ul>
+    </Sheet>
+  );
+}
+
+export function ConfirmSheet({
+  state,
+  onClose,
+}: {
+  state: null | { title: string; body: string; label: string; danger?: boolean; run: () => void };
+  onClose: () => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={!!state} onClose={onClose} title={state?.title}>
+      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{state?.body}</p>
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
+          <Button
+            variant={state?.danger ? "destructive" : "metal"}
+            onClick={() => {
+              state?.run();
+              onClose();
+            }}
+          >
+            {state?.label}
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+

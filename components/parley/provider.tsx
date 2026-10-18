@@ -1,0 +1,1091 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useRouter } from "next/navigation";
+import { useOffline } from "next/offline";
+import { keepUnsent, reduce, type Op } from "@/lib/ops";
+import type { ServerEvent, TypingKind } from "@/lib/protocol";
+import type { Chat, Id, Message, MessageKind, Meta, State, User } from "@/lib/types";
+import { messagePreview } from "@/lib/preview";
+import { mentionsUser } from "@/lib/message-meta";
+import { isMuted } from "@/lib/mute";
+import { answerCall, commit, fetchState, olderMessages, groupMediaConnect, groupMediaConsume, groupMediaProduce, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, scheduleMessage, sendTyping, signal, startGroupCall } from "@/app/actions";
+import { CallController, type CallView } from "./call-controller";
+import { GroupCallController, type GroupView } from "./group-call-controller";
+import { playTone, primeAudio } from "./tones";
+import { AccountLanguage } from "./i18n";
+import { t, type Lang } from "@/lib/i18n";
+import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
+import { openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
+import { keepLoadedHistory } from "@/lib/message-pages";
+import { ownDevice, signingOut } from "@/lib/e2e/client";
+import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
+import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
+import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
+import { HISTORY_EVENT, HistoryShare } from "./history-share";
+import { bumpMatched } from "./bump-store";
+
+interface Toast {
+  id: string;
+  text: string;
+  // How long it stays, in milliseconds, unless paused.
+  ms: number;
+}
+
+// Someone typing or recording a voice message in a chat, as the server last said.
+interface Typer {
+  id: Id;
+  kind: TypingKind;
+}
+
+// What the chat list shows: Chats, Archived, or Locked chats (only once opened with the PIN).
+type ListView = "chats" | "archived" | "locked";
+
+export type Link = "online" | "connecting" | "offline";
+
+// A request that never reached the server (no network, or the server out of reach), as opposed to one the
+// server answered with an error.
+function isNetworkError(err: unknown) {
+  return (typeof navigator !== "undefined" && !navigator.onLine) || err instanceof TypeError;
+}
+
+export interface SendInput {
+  kind: MessageKind;
+  body?: string;
+  meta?: Meta;
+  replyToId?: Id | null;
+  forwarded?: boolean;
+}
+
+// A message on its way out that the server doesn't have yet: a photo, video, voice message or document while
+// its file uploads, or anything that couldn't be sent. It shows in its chat at once, after everything else,
+// with the upload's progress on the bubble, or why it didn't go and a Retry. Kept on this screen only.
+interface Outgoing {
+  // As it's drawn here: while uploading, its pictures and sound play from this device (blob: addresses).
+  message: Message;
+  // 0 to 1 while the file goes up; null otherwise.
+  progress: number | null;
+  error: Failure | null;
+}
+
+// Uploads a message's files, reporting how far it has got, and gives back what the message carries once they're
+// on the server (the kind can change: an album whose other photos failed goes as one photo).
+export type UploadJob = (report: (fraction: number) => void, signal: AbortSignal) => Promise<({ ok: true; meta: Meta; kind?: MessageKind }) | Failure>;
+
+interface AppContext {
+  state: State;
+  act: (op: Op) => void;
+  refresh: () => Promise<void>;
+  sync: () => Promise<void>;
+  // Resolves once every change made so far has reached the server.
+  flush: () => Promise<void>;
+  // Returns the new message's id, or null when the chat can't take messages.
+  send: (chatId: Id, input: SendInput) => Id | null;
+  // A message with files: shown at once from `input` (previews from this device), sent once `upload` has put the
+  // files on the server. `cleanup` runs when the previews are no longer needed.
+  sendWithUpload: (chatId: Id, input: SendInput, upload: UploadJob, cleanup?: () => void) => Id | null;
+  outbox: Record<Id, Outgoing>;
+  retrySend: (messageId: Id) => void;
+  // Stops an upload; the bubble stays, with Retry.
+  cancelSend: (messageId: Id) => void;
+  // Removes a message that hasn't gone, for good.
+  discardSend: (messageId: Id) => void;
+  // Books a text to go at sendAt (lib/server/scheduled.ts). It isn't shown in the chat until it goes.
+  scheduleSend: (chatId: Id, input: SendInput, sendAt: number) => Promise<{ ok: true } | Failure>;
+  typing: Record<Id, Typer[]>;
+  // What this person is doing in a chat: typing, recording a voice message, or neither (null).
+  notifyTyping: (chatId: Id, kind: TypingKind | null) => void;
+  toast: (text: string) => void;
+  dismissToast: (id: string) => void;
+  toasts: Toast[];
+  // How many people are waiting for an answer to a request to talk (the People tab's badge).
+  requests: number;
+  refreshRequests: () => void;
+  uid: () => string;
+  user: (id: Id) => User | undefined;
+  chat: (id: Id) => Chat | undefined;
+  markRead: (chatId: Id) => void;
+  call: CallView;
+  controller: CallController;
+  group: GroupView;
+  groupController: GroupCallController;
+  // The link to the server: "online", "connecting" (the device has a network but Parley can't reach the
+  // server) or "offline" (the device has no network). Changes made meanwhile wait and go once it's back.
+  link: Link;
+  listView: ListView;
+  setListView: (view: ListView) => void;
+  // Locked chats are open on this screen. Kept in memory only: a reload, the Lock button, or a minute
+  // away from the tab closes them again.
+  lockedOpen: boolean;
+  setLockedOpen: (open: boolean) => void;
+}
+
+const Ctx = createContext<AppContext | null>(null);
+
+export function uid() {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+// Changes that are shown at once, before the server confirms them. The server then
+// sends them to the person's other tabs, but not back to this one.
+const OPTIMISTIC = new Set<Op["type"]>([
+  "meet",
+  "insert",
+  "react",
+  "edit",
+  "vote",
+  "rsvp",
+  "delete",
+  "star",
+  "pin",
+  "read",
+  "clear",
+  "remove",
+  "chat",
+  "settings",
+  "favorite",
+  "shortcut",
+  "removeCall",
+  "clearCalls",
+  "viewStatus",
+  "addStatus",
+  "removeStatus",
+  "statusReact",
+  "muteUpdates",
+  "profile",
+  "photo",
+  "banner",
+  "chatPhoto",
+  "groupInfo",
+  "groupPermissions",
+  "admin",
+  "removeMember",
+  "broadcastList",
+  "removeBroadcast",
+  "broadcastMessage",
+  "block",
+  "report",
+  "schedule",
+  "reschedule",
+  "unschedule",
+  "onboarded",
+  "liveLocation",
+  "liveStop",
+  "folders",
+  "chatPrivacy",
+  "joinApproval",
+]);
+
+const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers };
+const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume };
+
+// Linking a new browser: the sheet showing the code listens for these (see LinkDeviceSheet in settings).
+export const LINK_EVENT = "parley:link";
+
+// A request to talk was sent, answered or taken back. The People screen reloads its lists on this.
+export const CONNECTIONS_EVENT = "parley:connections";
+
+export function AppProvider({ initial, children }: { initial: State; children: ReactNode }) {
+  const router = useRouter();
+  // Read by callbacks that outlive a render, so they don't change (and re-run effects) when the router does.
+  const routerRef = useRef(router);
+  useLayoutEffect(() => {
+    routerRef.current = router;
+  }, [router]);
+  const [state, dispatch] = useReducer(reduce, initial);
+  const [typing, setTypingState] = useState<Record<Id, Typer[]>>({});
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [clientId] = useState(() => uid());
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  // Counts the changes made here and the updates that came from the server. A fresh copy that was asked for before one of
+  // them can be older than it, so resync checks this before it replaces anything.
+  const changes = useRef(0);
+  // Incoming operations are opened (decrypted) one batch at a time, in the order they came.
+  const inbound = useRef<Promise<void>>(Promise.resolve());
+  // Updates from the server are handled one at a time, in order. One that fails is reported and skipped, so the ones after
+  // it still get handled (a rejected link would otherwise stop every later update).
+  const queueInbound = useCallback((work: () => Promise<void>) => {
+    inbound.current = inbound.current.then(work).catch((e) => console.error("[parley] an update could not be handled:", e));
+  }, []);
+  const stateRef = useRef(state);
+  const typingTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  const lastTypingSent = useRef(new Map<string, { kind: TypingKind | null; at: number }>());
+  const [controller] = useState(() => new CallController(CALLABLE_API));
+  const call = useSyncExternalStore(controller.subscribe, controller.getView, controller.getView);
+  const [groupController] = useState(() => new GroupCallController(GROUP_API));
+  const group = useSyncExternalStore(groupController.subscribe, groupController.getView, groupController.getView);
+  const [listView, setListView] = useState<ListView>("chats");
+  const [lockedOpen, setLockedOpen] = useState(false);
+  const [outbox, setOutbox] = useState<Record<Id, Outgoing>>({});
+  const jobs = useRef(new Map<Id, { input: SendInput; chatId: Id; upload: UploadJob; cleanup?: () => void; abort: AbortController | null }>());
+
+  // ----- The link to the server -----
+  // Up while the event stream is open and the device has a network. Anything that fails for want of a network
+  // waits for `whenLinked()` and tries again, in order, the way WhatsApp holds messages with a clock.
+  const [streamUp, setStreamUp] = useState(true);
+  // The pending requests to talk, for the People tab's badge. Refreshed on mount and on every connections event.
+  const [requests, setRequests] = useState(0);
+  const refreshRequests = useCallback(() => {
+    meetIncomingCount().then(setRequests, () => {});
+  }, []);
+  useEffect(() => {
+    refreshRequests();
+  }, [refreshRequests]);
+  const [netUp, setNetUp] = useState(true);
+  const linkUp = useRef(true);
+  const linkWaiters = useRef<(() => void)[]>([]);
+  // Uploads that failed because the network went: they start again by themselves once it's back.
+  const waitingUploads = useRef(new Set<Id>());
+  const runUploadRef = useRef<((id: Id) => void) | null>(null);
+  const setLinkUp = useCallback((up: boolean) => {
+    linkUp.current = up;
+    if (!up) return;
+    const waiters = linkWaiters.current.splice(0);
+    for (const resolve of waiters) resolve();
+  }, []);
+  // Resolves when the server can be reached again, or after a few seconds anyway (the caller just tries again).
+  const whenLinked = useCallback(
+    () =>
+      new Promise<void>((resolve) => {
+        if (linkUp.current && navigator.onLine) return resolve();
+        const done = () => {
+          clearTimeout(timer);
+          resolve();
+        };
+        const timer = setTimeout(() => {
+          linkWaiters.current = linkWaiters.current.filter((w) => w !== done);
+          resolve();
+        }, 5000);
+        linkWaiters.current.push(done);
+      }),
+    [],
+  );
+  useEffect(() => {
+    const sync = () => setNetUp(navigator.onLine);
+    sync();
+    const online = () => {
+      sync();
+      // The event stream reconnects on its own; this only wakes what is waiting so it tries now.
+      const waiters = linkWaiters.current.splice(0);
+      for (const resolve of waiters) resolve();
+    };
+    const offline = () => {
+      sync();
+      linkUp.current = false;
+    };
+    window.addEventListener("online", online);
+    window.addEventListener("offline", offline);
+    return () => {
+      window.removeEventListener("online", online);
+      window.removeEventListener("offline", offline);
+    };
+  }, []);
+  // Next.js also notices when a request can't reach the server though the device says it's online (and holds
+  // navigation until it can).
+  const routerOffline = useOffline();
+  const link: Link = !netUp ? "offline" : streamUp && !routerOffline ? "online" : "connecting";
+
+  // Locked chats close again after the tab has been out of sight for a minute.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onVisibility = () => {
+      clearTimeout(timer);
+      if (document.hidden) timer = setTimeout(() => setLockedOpen(false), 60_000);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  // Message tones need the page to have been tapped once; this listens for that.
+  useEffect(() => primeAudio(), []);
+
+  // Kept current before any screen's effects run: an open chat marks a message read in its own effect
+  // as soon as the message arrives, and that check reads this ref. Updated in a passive effect, the ref
+  // still held the state from before the message, so the chat stayed counted as unread.
+  useLayoutEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+  const outboxRef = useRef(outbox);
+  useLayoutEffect(() => {
+    outboxRef.current = outbox;
+  }, [outbox]);
+
+  const toast = useCallback((text: string) => pushToast(setToasts, text), []);
+  const dismissToast = useCallback((id: string) => setToasts((list) => list.filter((x) => x.id !== id)), []);
+
+  // The older messages of each chat, a page at a time, once the newest page is on screen (lib/message-pages.ts). A clear
+  // that happens while a page is on its way drops that page, and a message removed here is never brought back by one.
+  const clearGen = useRef<Record<string, number>>({});
+  const removedIds = useRef(new Set<string>());
+  const noteOp = useCallback((op: Op) => {
+    if (op.type === "clear") clearGen.current[op.chatId] = (clearGen.current[op.chatId] ?? 0) + 1;
+    if (op.type === "delete") removedIds.current.add(op.messageId);
+  }, []);
+  const backfilling = useRef(false);
+  const loadOlder = useCallback(async (chatId: string) => {
+    const oldestAt = () => {
+      const list = stateRef.current.messages[chatId];
+      return list?.length ? list.reduce((min, m) => Math.min(min, m.createdAt), Infinity) : undefined;
+    };
+    let cursor = oldestAt() ?? Date.now();
+    let generation = clearGen.current[chatId] ?? 0;
+    let failures = 0;
+    for (;;) {
+      let res: Awaited<ReturnType<typeof olderMessages>>;
+      try {
+        res = await olderMessages(chatId, cursor);
+      } catch {
+        // No connection, or the server is busy: try again shortly, a few times, then leave the rest for the next start.
+        if (++failures > 5) return;
+        await new Promise((r) => setTimeout(r, 3000));
+        continue;
+      }
+      // The chat was cleared while this page was on its way: start again from what is here now.
+      if ((clearGen.current[chatId] ?? 0) !== generation) {
+        generation = clearGen.current[chatId] ?? 0;
+        cursor = oldestAt() ?? Date.now();
+        continue;
+      }
+      if (!res.ok) return;
+      const kept = res.messages.filter((m) => !removedIds.current.has(m.id));
+      dispatch({ type: "older", chatId, messages: await Promise.all(kept.map(openMessage)), more: res.more });
+      if (!res.more || res.messages.length === 0) return;
+      // The page is oldest first. A page that reaches no older time (equal times) stops here rather than loop.
+      const next = res.messages[0].createdAt;
+      if (next >= cursor) return;
+      cursor = next;
+    }
+  }, []);
+  const startBackfill = useCallback(async () => {
+    if (backfilling.current) return;
+    backfilling.current = true;
+    // Each chat is loaded once per run. One that stays unfinished is picked up at the next start.
+    const done = new Set<string>();
+    try {
+      for (;;) {
+        const chat = stateRef.current.chats.find((c) => c.historyMore && !done.has(c.id));
+        if (!chat) return;
+        done.add(chat.id);
+        try {
+          await loadOlder(chat.id);
+        } catch (err) {
+          console.error("[history] older messages could not be loaded:", err);
+        }
+      }
+    } finally {
+      backfilling.current = false;
+    }
+  }, [loadOlder]);
+
+  // `inSlot` is set when called from inside the send queue: the queue can't be waited for from there (it is this very
+  // job), so a copy that predates changes still queued is left out, and the next resync after the queue drains puts it back.
+  const resync = useCallback(async (inSlot = false) => {
+    try {
+      for (;;) {
+        const before = changes.current;
+        const fresh = await fetchState();
+        const opened = keepUnsent(keepLoadedHistory(await openState(fresh), stateRef.current), stateRef.current);
+        if (changes.current === before) {
+          dispatch({ type: "replace", state: opened });
+          void startBackfill();
+          return;
+        }
+        if (inSlot) {
+          await inbound.current;
+          return;
+        }
+        // Something changed while this copy was on its way (a change made here, or one from the server). Wait for
+        // those to land, then ask again, rather than put back a copy that predates them.
+        await Promise.all([queue.current, inbound.current]);
+      }
+    } catch {
+      // A copy that fails while this browser is signing out is expected: the sign-out itself sends the page on, once the
+      // wipe is done.
+      if (!signingOut()) routerRef.current.replace("/welcome");
+    }
+  }, [startBackfill]);
+
+  const persist = useCallback(
+    (op: Op, resumeKey?: string) => {
+      changes.current += 1;
+      const kept = keepsAcrossReload(op);
+      // Kept the moment it is queued, not when the queue reaches it: a send queued behind a request that is cut off
+      // (going offline) would otherwise be lost on a reload (lib/outbox.ts).
+      if (kept && op.type === "insert") void keepPending(op);
+      // A settings change is kept the same way until the server has it, and is sent again after a reload (lib/outbox.ts).
+      const settingKey = op.type === "settings" ? (resumeKey ?? uid()) : undefined;
+      if (op.type === "settings" && settingKey && !resumeKey) void keepPendingSetting(settingKey, op);
+      const settled = () => (settingKey ? forgetPendingSetting(settingKey) : undefined);
+      // A text that fails is marked, so it waits for a Retry after a reload (lib/outbox.ts).
+      const failedHere = async () => {
+        if (kept && op.type === "insert") await markPendingFailed(op.message.id);
+      };
+      queue.current = queue.current
+        .then(async () => {
+          // Encrypted before it leaves the browser (lib/e2e/flow.ts). A message that can't be encrypted is not sent.
+          const wire = await sealOp(op, stateRef.current);
+          if ("ok" in wire) {
+            // Only a draft can fail to seal here (no connection, or no device to seal it for). It is saved with the next change.
+            if (op.type === "chat") return;
+            if (op.type === "insert") {
+              await failedHere();
+              dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });
+              setOutbox((o) => ({ ...o, [op.message.id]: { message: op.message, progress: null, error: failure(wire.code as ErrorCode) } }));
+            } else {
+              pushToast(setToasts, failure(wire.code as ErrorCode).error);
+            }
+            await settled();
+            return;
+          }
+          let res: Awaited<ReturnType<typeof commit>>;
+          for (;;) {
+            try {
+              res = await commit(wire, clientId);
+              break;
+            } catch (err) {
+              if (!isNetworkError(err)) {
+                // The server failed on it: a message stays on screen as not sent, with a Retry. Anything else
+                // keeps the usual notice. What was kept here for it is taken back.
+                await undoSealed(wire);
+                if (op.type !== "insert") {
+                  await settled();
+                  throw err;
+                }
+                await failedHere();
+                dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });
+                setOutbox((o) => ({ ...o, [op.message.id]: { message: op.message, progress: null, error: failure("message.notSent") } }));
+                return;
+              }
+              // No connection: it waits, with its clock, and goes (in order, after anything before it) once
+              // the server can be reached again. Nothing is lost by closing the bar or switching chats.
+              linkUp.current = false;
+              await whenLinked();
+            }
+          }
+          if (!res.ok) {
+            await undoSealed(wire);
+            if (op.type === "insert") {
+              // Refused: the bubble says why and offers Retry, rather than vanishing behind a passing notice. It leaves the
+              // chat first, so the copy taken next keeps only what is still on its way.
+              dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });
+              await resync(true);
+              const landed = stateRef.current.messages[op.message.chatId]?.some((m) => m.id === op.message.id);
+              if (landed) {
+                if (kept) await forgetPending(op.message.id);
+              } else {
+                await failedHere();
+                setOutbox((o) => ({ ...o, [op.message.id]: { message: op.message, progress: null, error: res.ok ? null : res } }));
+              }
+              return;
+            }
+            pushToast(setToasts, res.code ? t(stateRef.current.settings.language, `errors.${res.code}`, res.vars) : res.error);
+            await settled();
+            await resync(true);
+            return;
+          }
+          if (op.type === "insert") {
+            if (kept) await forgetPending(op.message.id);
+            const sending = stateRef.current.messages[op.message.chatId]?.find((m) => m.id === op.message.id)?.ticks === "sending";
+            if (sending) dispatch({ type: "ticks", messageIds: [op.message.id], ticks: "sent" });
+          }
+          await settled();
+        })
+        .catch(() => pushToast(setToasts, t(stateRef.current.settings.language, "errors.sync.offline")));
+    },
+    [clientId, resync, whenLinked],
+  );
+
+  // The latest persist, for the effect that sends settings again after a reload (it runs once, on mount).
+  const persistRef = useRef(persist);
+  useEffect(() => {
+    persistRef.current = persist;
+  }, [persist]);
+
+  // Desktop alerts only show while Parley is in a background tab, and only for the kinds switched on in settings.
+  // When Parley has just played its own tone, the alert stays silent so the two don't double up.
+  const showAlert = useCallback((title: string, body: string, tag: string, toned = false) => {
+    if (typeof window === "undefined" || !document.hidden) return;
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const n = new Notification(title, { body, tag, silent: toned || !stateRef.current.settings.notifications.sounds });
+    n.onclick = () => {
+      window.focus();
+      n.close();
+    };
+  }, []);
+
+  // Realtime: one event stream per tab. A fresh copy is fetched on every (re)connect so nothing is missed.
+  // Being mentioned by name gets through a muted group, as it does in WhatsApp, and the alert says so.
+  const notifyIncoming = useCallback(
+    (op: Op) => {
+      if (op.type !== "insert") return;
+      const s = stateRef.current;
+      const m = op.message;
+      const chat = s.chats.find((c) => c.id === m.chatId);
+      if (!chat || m.senderId === s.me.id) return;
+      const lang = s.settings.language;
+      const mention = mentionsUser(m, s.me.id);
+      // A muted chat makes no sound and shows no alert until its mute runs out.
+      if (isMuted(chat) && mention !== "direct") return;
+      const enabled = chat.kind === "direct" ? s.settings.notifications.messages : s.settings.notifications.groups;
+      if (!enabled) return;
+      // The tone plays unless this very chat is open in front of the person.
+      const watching = !document.hidden && window.location.pathname.startsWith(`/chats/${chat.id}`);
+      const toned = s.settings.notifications.sounds && !watching ? playTone(s.settings.tone) : false;
+      // A locked chat's alert names neither the chat nor the sender, and shows no text.
+      if (chat.locked) return showAlert("Parley", t(lang, "chats.alert.locked"), "locked-chats", toned);
+      const sender = s.users[m.senderId]?.name.split(" ")[0] ?? chat.name;
+      const previews = s.settings.notifications.previews;
+      const body = previews ? messagePreview(m, lang) : t(lang, "chats.alert.newMessage");
+      if (mention) {
+        // "@everyone" is what people type to mention a whole group, so it stays as it is.
+        const words = previews ? body : mention === "direct" ? `@${s.me.name}` : "@everyone";
+        return showAlert(t(lang, "chats.alert.mentioned", { name: sender, chat: chat.name }), words, chat.id, toned);
+      }
+      showAlert(chat.kind === "direct" ? sender : chat.name, chat.kind === "direct" ? body : t(lang, "chats.alert.fromSender", { name: sender, text: body }), chat.id, toned);
+    },
+    [showAlert],
+  );
+
+  const dropTyper = useCallback((chatId: Id, userId: Id) => {
+    const key = `${chatId}:${userId}`;
+    clearTimeout(typingTimers.current.get(key));
+    typingTimers.current.delete(key);
+    setTypingState((t) => (t[chatId]?.some((x) => x.id === userId) ? { ...t, [chatId]: t[chatId].filter((x) => x.id !== userId) } : t));
+  }, []);
+
+  // On load: this browser's device is set up, the media service worker is in place, and the saved messages the server
+  // sent (encrypted) are opened. Queued before anything that arrives live, so nothing applied later is overwritten.
+  useEffect(() => {
+    if ("serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    // Once the device is set up: a new device asks for its earlier messages, and any already waiting are stored (lib/e2e/history.ts).
+    void ownDevice(stateRef.current.me.id).then(
+      () =>
+        earlierOnStart(stateRef.current.me.id).then(
+          (stored) => {
+            if (stored) void resync();
+          },
+          (err) => console.error("[e2e] earlier messages could not be stored:", err),
+        ),
+      (e) => {
+        if (!signingOut()) console.error("[e2e] this browser could not set up its device:", e);
+      },
+    );
+    queueInbound(async () => {
+      const opened = await openState(stateRef.current);
+      dispatch({ type: "replace", state: opened });
+      void startBackfill();
+    });
+  }, [queueInbound, resync, startBackfill]);
+
+  useEffect(() => {
+    const timers = typingTimers.current;
+    const es = new EventSource(`/api/events?client=${encodeURIComponent(clientId)}`);
+    // Checks in with the server now and then, so a tab whose network dropped quietly is let go within about two minutes
+    // (and reconnects by itself once it is back). Checks in at once when the tab comes back into view.
+    const checkIn = () => {
+      void fetch(`/api/events/alive?client=${encodeURIComponent(clientId)}`, { cache: "no-store" }).catch(() => {});
+    };
+    const pinger = setInterval(checkIn, 20_000);
+    document.addEventListener("visibilitychange", checkIn);
+    es.onopen = () => {
+      setStreamUp(true);
+      setLinkUp(true);
+    };
+    es.onmessage = (raw) => {
+      const event = JSON.parse(raw.data) as ServerEvent;
+      switch (event.type) {
+        case "hello":
+          setStreamUp(true);
+          setLinkUp(true);
+          // A fresh copy once whatever waited for the connection has gone, so nothing sent meanwhile is
+          // briefly missing from it.
+          void queue.current.then(() => resync(), () => resync());
+          // Batches of earlier messages sent while the stream was down are still waiting on the server.
+          void takeEarlier(stateRef.current.me.id).then(
+            (stored) => {
+              if (stored) void resync();
+            },
+            (err) => console.error("[e2e] earlier messages could not be stored:", err),
+          );
+          return;
+        case "ops":
+          changes.current += 1;
+          queueInbound(async () => {
+            const ops = await openOps(event.ops, (id) => findMessage(stateRef.current, id)?.senderId, stateRef.current.me.id);
+            for (const op of ops) {
+              noteOp(op);
+              dispatch(op);
+              notifyIncoming(op);
+              // A message from someone who was typing or recording ends that at once, before the server's "off".
+              if (op.type === "insert") dropTyper(op.message.chatId, op.message.senderId);
+            }
+          });
+          return;
+        case "typing": {
+          const key = `${event.chatId}:${event.userId}`;
+          clearTimeout(typingTimers.current.get(key));
+          // Older servers sent no kind: that was always typing.
+          const kind: TypingKind = event.kind === "recording" ? "recording" : "typing";
+          setTypingState((t) => {
+            const current = (t[event.chatId] ?? []).filter((x) => x.id !== event.userId);
+            return { ...t, [event.chatId]: event.on ? [...current, { id: event.userId, kind }] : current };
+          });
+          if (event.on) {
+            // The server ends it after six seconds without a refresh; this is the fallback if that "off" is lost.
+            typingTimers.current.set(key, setTimeout(() => dropTyper(event.chatId, event.userId), 7000));
+          } else {
+            typingTimers.current.delete(key);
+          }
+          return;
+        }
+        case "call":
+          if (event.event.kind === "ring" && stateRef.current.settings.notifications.calls) {
+            const lang = stateRef.current.settings.language;
+            showAlert(t(lang, "calls.alert.calling", { name: event.event.from.name }), t(lang, event.event.media === "video" ? "calls.videoCall" : "calls.voiceCall"), "call");
+          }
+          controller.handle(event.event);
+          return;
+        case "group": {
+          const e = event.event;
+          if (e.kind === "invite" && stateRef.current.settings.notifications.calls) {
+            const lang = stateRef.current.settings.language;
+            showAlert(t(lang, "calls.alert.calling", { name: e.from.name }), t(lang, "calls.alert.groupIn", { chat: e.chatName }), `group-call-${e.callId}`);
+          }
+          groupController.handle(e);
+          return;
+        }
+        case "bump":
+          // The server paired this phone with another one (lib/server/bump.ts). The sheet shows the other card.
+          bumpMatched(event.event.id, event.event.person);
+          return;
+        case "connections":
+          refreshRequests();
+          window.dispatchEvent(new Event(CONNECTIONS_EVENT));
+          return;
+        case "history": {
+          const e = event.event;
+          if (e.kind === "batch") {
+            // A sealed batch for this device (only the device it is for takes it).
+            void takeEarlierFor(e.to, stateRef.current.me.id).then(
+              (stored) => {
+                if (stored) void resync();
+              },
+              (err) => console.error("[e2e] earlier messages could not be stored:", err),
+            );
+          } else {
+            window.dispatchEvent(new CustomEvent(HISTORY_EVENT, { detail: e }));
+          }
+          return;
+        }
+        case "resend": {
+          // Someone asked for a message again (this device answers if it still holds the text), or the answer is here.
+          const e = event.event;
+          if (e.kind === "request") {
+            void answerAskedAgain(e).catch((err) => console.error("[e2e] a message could not be sent again:", err));
+          } else {
+            void takeAnswer(e).then(
+              (stored) => {
+                if (stored) void resync();
+              },
+              (err) => console.error("[e2e] a message could not be read again:", err),
+            );
+          }
+          return;
+        }
+        case "link":
+          window.dispatchEvent(new CustomEvent(LINK_EVENT, { detail: event.event }));
+          return;
+      }
+    };
+    es.onerror = () => {
+      if (es.readyState === EventSource.CLOSED) return signingOut() ? undefined : router.replace("/welcome");
+      // Reconnecting by itself: the "Connecting…" bar shows until it's back.
+      setStreamUp(false);
+      linkUp.current = false;
+    };
+    return () => {
+      es.close();
+      clearInterval(pinger);
+      document.removeEventListener("visibilitychange", checkIn);
+      for (const t of timers.values()) clearTimeout(t);
+    };
+  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, resync, router, showAlert, setLinkUp, startBackfill]);
+
+  // Uploads that stopped for want of a network start again once the server can be reached.
+  useEffect(() => {
+    if (link !== "online" || waitingUploads.current.size === 0) return;
+    const ids = [...waitingUploads.current];
+    waitingUploads.current.clear();
+    for (const id of ids) if (jobs.current.has(id)) runUploadRef.current?.(id);
+  }, [link]);
+
+  // Scheduled calls: a reminder five minutes before each one, and it stays up for ten minutes after the start time.
+  const reminded = useRef(new Set<string>());
+  useEffect(() => {
+    const check = () => {
+      const now = Date.now();
+      for (const call of stateRef.current.scheduled) {
+        const minutes = (call.at - now) / 60_000;
+        if (minutes > 5 || minutes < -10 || reminded.current.has(call.id)) continue;
+        reminded.current.add(call.id);
+        // In the language the person reads Parley in, each sentence whole: "Video call with Ben in 5 min".
+        const lang = stateRef.current.settings.language;
+        const who = stateRef.current.users[call.userId]?.name.split(" ")[0] ?? t(lang, "calls.link.someone");
+        const video = call.media === "video";
+        const soon = minutes > 0.5;
+        const count = Math.round(minutes);
+        pushToast(
+          setToasts,
+          soon ? t(lang, video ? "calls.reminder.videoIn" : "calls.reminder.voiceIn", { name: who, count }) : t(lang, video ? "calls.reminder.videoNow" : "calls.reminder.voiceNow", { name: who }),
+        );
+        showAlert(
+          t(lang, "calls.reminder.alertTitle", { name: stateRef.current.users[call.userId]?.name ?? who }),
+          soon ? t(lang, "calls.reminder.startsIn", { count }) : t(lang, "calls.reminder.startsNow"),
+          `sched-${call.id}`,
+        );
+      }
+    };
+    const id = window.setInterval(check, 15_000);
+    return () => window.clearInterval(id);
+  }, [showAlert]);
+
+  const act = useCallback(
+    (op: Op) => {
+      noteOp(op);
+      if (OPTIMISTIC.has(op.type)) dispatch(op);
+      persist(op);
+    },
+    [noteOp, persist],
+  );
+  const actRef = useRef(act);
+  useEffect(() => {
+    actRef.current = act;
+  }, [act]);
+
+  // After a reload: texts that were on their way go out again, and ones that failed wait for a Retry (lib/outbox.ts).
+  useEffect(() => {
+    queueInbound(async () => {
+      for (const { op, failed } of await pendingSends()) {
+        const id = op.message.id;
+        const chatId = op.message.chatId;
+        const current = stateRef.current;
+        const landed = current.messages[chatId]?.some((m) => m.id === id);
+        const chat = current.chats.find((c) => c.id === chatId);
+        if (landed || !chat || chat.exited) {
+          await forgetPending(id);
+        } else if (failed) {
+          setOutbox((o) => ({ ...o, [id]: { message: op.message, progress: null, error: failure("message.notSent") } }));
+        } else {
+          actRef.current({ type: "insert", message: { ...op.message, ticks: "sending" }, bumpUnread: false });
+        }
+      }
+    });
+  }, [queueInbound]);
+
+  // Settings the server hadn't taken when the page was left (a reload straight after a change): sent again, and shown at once.
+  useEffect(() => {
+    queueInbound(async () => {
+      for (const { key, op } of await pendingSettings()) {
+        dispatch(op);
+        persistRef.current(op, key);
+      }
+    });
+  }, [queueInbound]);
+
+  const flush = useCallback(() => queue.current, []);
+
+  const refresh = useCallback(async () => {
+    await queue.current;
+    await resync();
+    pushToast(setToasts, t(stateRef.current.settings.language, "chats.refreshed"));
+  }, [resync]);
+
+  // Sent at most every 2.5 seconds while it lasts (the server forgets it after six without a refresh), and at
+  // once when it changes: typing to recording, or either to nothing.
+  const notifyTyping = useCallback((chatId: Id, kind: TypingKind | null) => {
+    const now = Date.now();
+    const last = lastTypingSent.current.get(chatId);
+    if (kind && last?.kind === kind && now - last.at < 2500) return;
+    if (!kind && !last?.kind) return;
+    lastTypingSent.current.set(chatId, { kind, at: now });
+    // Typing is only a hint: without a connection it is simply not said.
+    if (!navigator.onLine) return;
+    sendTyping(chatId, kind).catch(() => {});
+  }, []);
+
+  const user = useCallback((id: Id) => stateRef.current.users[id], []);
+  const chat = useCallback((id: Id) => stateRef.current.chats.find((c) => c.id === id), []);
+
+  const markRead = useCallback(
+    (chatId: Id) => {
+      const c = stateRef.current.chats.find((x) => x.id === chatId);
+      if (c && c.unread > 0) act({ type: "read", chatId });
+    },
+    [act],
+  );
+
+  // The app is white only. An account still saved on the old dark choice moves to light, once, when Parley opens.
+  // The device's own setting is never read.
+  const themeSettled = useRef(false);
+  useEffect(() => {
+    if (themeSettled.current) return;
+    themeSettled.current = true;
+    if (stateRef.current.settings.theme !== "light") act({ type: "settings", patch: { theme: "light" } });
+  }, [act]);
+
+  useEffect(() => {
+    paintTheme();
+  }, []);
+
+  // Reduced motion: the app setting and the OS setting both turn motion down.
+  useEffect(() => {
+    document.documentElement.dataset.reduceMotion = state.settings.reduceMotion ? "true" : "false";
+    document.documentElement.style.setProperty("--text-scale", String(state.settings.textScale));
+    document.documentElement.dataset.contrast = state.settings.highContrast ? "high" : "normal";
+  }, [state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast]);
+
+  const send = useCallback(
+    (chatId: Id, input: SendInput) => {
+      const current = stateRef.current;
+      const target = current.chats.find((c) => c.id === chatId);
+      if (!target || target.exited) return null;
+      const message: Message = {
+        id: uid(),
+        chatId,
+        senderId: current.me.id,
+        kind: input.kind,
+        body: input.body ?? "",
+        meta: input.meta ?? {},
+        replyToId: input.replyToId ?? null,
+        forwarded: input.forwarded ?? false,
+        createdAt: Date.now(),
+        ticks: "sending",
+        starred: false,
+        deleted: false,
+        edited: false,
+        reactions: {},
+      };
+      act({ type: "insert", message, bumpUnread: false });
+      return message.id;
+    },
+    [act],
+  );
+
+  // Books a text to go at a later time. It is sealed here like any message, so the server keeps only the sealed copy,
+  // and it joins the chat when it goes.
+  const scheduleSend = useCallback(
+    async (chatId: Id, input: SendInput, sendAt: number): Promise<{ ok: true } | Failure> => {
+      const current = stateRef.current;
+      const target = current.chats.find((c) => c.id === chatId);
+      if (!target || target.exited) return failure("chats.gone");
+      if (input.kind !== "text") return failure("schedule.textOnly");
+      const message: Message = {
+        id: uid(),
+        chatId,
+        senderId: current.me.id,
+        kind: "text",
+        body: input.body ?? "",
+        meta: input.meta ?? {},
+        replyToId: input.replyToId ?? null,
+        forwarded: false,
+        createdAt: sendAt,
+        ticks: "sending",
+        starred: false,
+        deleted: false,
+        edited: false,
+        reactions: {},
+      };
+      const wire = await sealOp({ type: "insert", message, bumpUnread: false }, current);
+      if ("ok" in wire) return failure(wire.code as ErrorCode);
+      const res = await scheduleMessage(wire, sendAt);
+      if (!res.ok) await undoSealed(wire);
+      return res.ok ? { ok: true } : res;
+    },
+    [],
+  );
+
+  // Runs (or runs again) a message's upload, then sends it. The message keeps its place at the end of the chat while
+  // it goes up, and joins the chat for real, with the time it was sent, once the server has its files.
+  const runUpload = useCallback(
+    (id: Id) => {
+      const job = jobs.current.get(id);
+      if (!job) return;
+      job.abort?.abort();
+      const abort = new AbortController();
+      job.abort = abort;
+      setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: 0, error: null } } : o));
+      let last = 0;
+      const report = (fraction: number) => {
+        // At most one repaint a frame's worth of progress.
+        if (fraction < 1 && fraction - last < 0.01) return;
+        last = fraction;
+        setOutbox((o) => (o[id] && o[id].progress !== null ? { ...o, [id]: { ...o[id], progress: Math.max(o[id].progress ?? 0, fraction) } } : o));
+      };
+      void job.upload(report, abort.signal).then((out) => {
+        if (job.abort !== abort) return;
+        job.abort = null;
+        if (abort.signal.aborted) {
+          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, error: failure("media.uploadCancelled") } } : o));
+          return;
+        }
+        if (!out.ok) {
+          // Lost the network on the way: it shows Retry, and starts again by itself once it's back.
+          if (out.code === "media.uploadFailed" && (!navigator.onLine || !linkUp.current)) waitingUploads.current.add(id);
+          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, error: out } } : o));
+          return;
+        }
+        const current = stateRef.current;
+        const target = current.chats.find((c) => c.id === job.chatId);
+        setOutbox((o) => {
+          const next = { ...o };
+          delete next[id];
+          return next;
+        });
+        jobs.current.delete(id);
+        // The previews stay a little longer, while the pictures switch over to the server's copies.
+        if (job.cleanup) window.setTimeout(job.cleanup, 60_000);
+        if (!target || target.exited) return;
+        const message: Message = {
+          id,
+          chatId: job.chatId,
+          senderId: current.me.id,
+          kind: out.kind ?? job.input.kind,
+          body: job.input.body ?? "",
+          meta: out.meta,
+          replyToId: job.input.replyToId ?? null,
+          forwarded: job.input.forwarded ?? false,
+          createdAt: Date.now(),
+          ticks: "sending",
+          starred: false,
+          deleted: false,
+          edited: false,
+          reactions: {},
+        };
+        act({ type: "insert", message, bumpUnread: false });
+      });
+    },
+    [act],
+  );
+
+  useEffect(() => {
+    runUploadRef.current = runUpload;
+  }, [runUpload]);
+
+  const sendWithUpload = useCallback(
+    (chatId: Id, input: SendInput, upload: UploadJob, cleanup?: () => void) => {
+      const current = stateRef.current;
+      const target = current.chats.find((c) => c.id === chatId);
+      if (!target || target.exited) {
+        cleanup?.();
+        return null;
+      }
+      const message: Message = {
+        id: uid(),
+        chatId,
+        senderId: current.me.id,
+        kind: input.kind,
+        body: input.body ?? "",
+        meta: input.meta ?? {},
+        replyToId: input.replyToId ?? null,
+        forwarded: input.forwarded ?? false,
+        createdAt: Date.now(),
+        ticks: "sending",
+        starred: false,
+        deleted: false,
+        edited: false,
+        reactions: {},
+      };
+      jobs.current.set(message.id, { input, chatId, upload, cleanup, abort: null });
+      setOutbox((o) => ({ ...o, [message.id]: { message, progress: 0, error: null } }));
+      runUpload(message.id);
+      return message.id;
+    },
+    [runUpload],
+  );
+
+  const retrySend = useCallback(
+    (id: Id) => {
+      if (jobs.current.has(id)) return runUpload(id);
+      // A message without files: send it again as it was, now.
+      const found = outboxRef.current[id]?.message;
+      if (!found) return;
+      setOutbox((o) => {
+        const next = { ...o };
+        delete next[id];
+        return next;
+      });
+      act({ type: "insert", message: { ...found, createdAt: Date.now(), ticks: "sending" }, bumpUnread: false });
+    },
+    [act, runUpload],
+  );
+
+  const cancelSend = useCallback((id: Id) => {
+    jobs.current.get(id)?.abort?.abort();
+  }, []);
+
+  const discardSend = useCallback((id: Id) => {
+    const job = jobs.current.get(id);
+    job?.abort?.abort();
+    job?.cleanup?.();
+    jobs.current.delete(id);
+    void forgetPending(id);
+    setOutbox((o) => {
+      if (!o[id]) return o;
+      const next = { ...o };
+      delete next[id];
+      return next;
+    });
+  }, []);
+
+  // The account's language is the app's language; choosing one saves it like any other setting.
+  const setLanguage = useCallback((language: Lang) => act({ type: "settings", patch: { language } }), [act]);
+
+  const value = useMemo<AppContext>(
+    () => ({ state, act, refresh, sync: resync, flush, send, scheduleSend, sendWithUpload, outbox, retrySend, cancelSend, discardSend, typing, notifyTyping, toast, dismissToast, toasts, requests, refreshRequests, uid, user, chat, markRead, call, controller, group, groupController, link, listView, setListView, lockedOpen, setLockedOpen }),
+    [state, act, refresh, resync, flush, send, scheduleSend, sendWithUpload, outbox, retrySend, cancelSend, discardSend, typing, notifyTyping, toast, dismissToast, toasts, requests, refreshRequests, user, chat, markRead, call, controller, group, groupController, link, listView, lockedOpen],
+  );
+
+  return (
+    <Ctx.Provider value={value}>
+      <AccountLanguage lang={state.settings.language} onChange={setLanguage}>
+        {children}
+        <HistoryShare state={state} />
+      </AccountLanguage>
+    </Ctx.Provider>
+  );
+}
+
+// Paints the page light, the only theme, and the browser's own bar (a phone's address bar, an installed app's title
+// bar) to match. A dark choice saved on this device before is cleared, so nothing reads it again.
+function paintTheme() {
+  const root = document.documentElement;
+  root.classList.remove("dark");
+  root.style.colorScheme = "light";
+  try {
+    localStorage.removeItem("parley.theme");
+  } catch {
+    // Private windows have no storage to clear.
+  }
+  const bar = getComputedStyle(root).getPropertyValue("--background").trim();
+  if (bar) for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = bar;
+}
+
+// A toast stays about four seconds (longer for a long one), at most three at a time, the newest at the foot.
+// The same words again while one is still up don't stack a copy: that one starts its time over. The Toasts
+// component pauses the time while it is pointed at or focused, and has a close button.
+const TOAST_MS = 4000;
+function pushToast(set: Dispatch<SetStateAction<Toast[]>>, text: string) {
+  const id = uid();
+  const ms = Math.min(8000, TOAST_MS + Math.max(0, text.length - 60) * 40);
+  set((list) => [...list.filter((x) => x.text !== text).slice(-2), { id, text, ms }]);
+}
+
+export function useApp() {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error("useApp must be used inside AppProvider");
+  return ctx;
+}

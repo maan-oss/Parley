@@ -1,0 +1,228 @@
+// Call links across three browsers (one a phone). Ada makes a video call link from Calls and copies it.
+// Ben opens it while signed out, signs up, lands back on the link, joins, and the two see each other.
+// Ben minimises and comes back. Ada revokes the link mid-call: the call ends for both, and Cy (and Ben
+// again) are refused with a clear message. A second link past its 24 hours is refused as expired (this
+// part edits the test server's database: set DATABASE_URL). Screenshots go to OUT.
+import { chromium } from "playwright-core";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { DB_URL, withDb } from "./support/db.mjs";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "call-links");
+fs.mkdirSync(OUT, { recursive: true });
+const R = Date.now().toString(36).slice(-5);
+const ADA = { name: "Ada Link", handle: `adal${R}`, pw: "link-pass-1" };
+const BEN = { name: "Ben Link", handle: `benl${R}`, pw: "link-pass-2" };
+const CY = { name: "Cy Link", handle: `cyl${R}`, pw: "link-pass-3" };
+const T = 30000;
+const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium", args: ARGS });
+let failed = 0;
+const log = (ok, label, extra = "") => {
+  if (!ok) failed += 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
+
+async function createAccount(page, who) {
+  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page.waitForURL("**/setup**", { timeout: T });
+  await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+}
+
+async function signUp(page, who) {
+  await page.goto(`${BASE}/welcome`);
+  await createAccount(page, who);
+  await page.waitForURL("**/chats", { timeout: T });
+}
+
+// Resolves once this person's picture for the named tile is really playing.
+const picture = (page, name) =>
+  page.waitForFunction(
+    (n) => {
+      const v = document.querySelector(`[data-peer="${n}"] video`);
+      return !!v && v.videoWidth > 0 && !!v.srcObject;
+    },
+    name,
+    { timeout: T },
+  );
+
+const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+const ctxC = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+await ctxA.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+const [A, B, C] = await Promise.all([ctxA.newPage(), ctxB.newPage(), ctxC.newPage()]);
+const errors = [];
+for (const [n, p] of [["A", A], ["B", B], ["C", C]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
+
+try {
+  await signUp(A, ADA);
+  await signUp(C, CY);
+
+  // 1. Ada makes a video call link from Calls.
+  await A.goto(`${BASE}/calls`);
+  await A.getByRole("button", { name: /New call link/ }).click();
+  const sheet = A.getByRole("dialog", { name: "New call link" });
+  await sheet.waitFor({ timeout: T });
+  await A.waitForTimeout(400);
+  await A.screenshot({ path: path.join(OUT, "1-new-link-sheet.png") });
+  await sheet.getByRole("button", { name: "Create link", exact: true }).click();
+  const field = A.locator("[data-call-link]");
+  await field.waitFor({ timeout: T });
+  const url = await field.getAttribute("data-call-link");
+  const token = url.split("/call-link/")[1] ?? "";
+  log(/^[A-Za-z0-9_-]{43}$/.test(token) && url.startsWith(`${BASE}/call-link/`), "a new call link is a long random token under /call-link/", url);
+  await A.waitForTimeout(400);
+  await A.screenshot({ path: path.join(OUT, "2-link-made.png") });
+
+  // Copy puts the link on the clipboard.
+  await A.getByRole("button", { name: "Copy link", exact: true }).click();
+  await A.getByText("Link copied", { exact: true }).waitFor({ timeout: T });
+  const copied = await A.evaluate(() => navigator.clipboard.readText());
+  log(copied === url, "Copy link puts the link on the clipboard");
+
+  // The server keeps only a hash of the token, nowhere in plain text.
+  if (DB_URL) {
+    const { hashed, plain } = await withDb(async (db) => ({
+      hashed: (await db.one("SELECT COUNT(*) AS n FROM call_links WHERE token_hash = ?", createHash("sha256").update(token).digest("hex"))).n,
+      plain: (await db.one("SELECT (SELECT COUNT(*) FROM call_links WHERE token_hash = ?) + (SELECT COUNT(*) FROM docs WHERE strpos(json, ?) > 0) AS n", token, token)).n,
+    }));
+    log(hashed === 1 && plain === 0, "the database holds the link's hash and never the link itself", `hash rows ${hashed}, plain copies ${plain}`);
+  } else {
+    console.log("SKIP token storage check: set DATABASE_URL to the test server's database");
+  }
+
+  // 2. The Calls log shows it as a "Call link" entry, and Ada joins its call from the sheet.
+  await A.keyboard.press("Escape");
+  await sheet.waitFor({ state: "detached", timeout: T });
+  const entry = A.getByRole("button", { name: /^Call link, works until/ });
+  await entry.waitFor({ timeout: T });
+  log(true, "the Calls log shows the link as a Call link entry");
+  await entry.click();
+  await A.getByRole("dialog", { name: "Video call link" }).getByRole("button", { name: "Join call", exact: true }).click();
+  await A.waitForURL(/\/call-room\/cl_/, { timeout: T });
+  const roomUrl = A.url();
+  await A.getByText("Waiting for others to join", { exact: true }).first().waitFor({ timeout: T });
+  log(true, "Ada opens the link's room and waits there for others");
+  await A.waitForTimeout(600);
+  await A.screenshot({ path: path.join(OUT, "3-ada-waiting.png") });
+
+  // 3. Ben opens the link while signed out: he signs up and lands back on it.
+  await B.goto(url);
+  await B.waitForURL(/\/welcome\?next=/, { timeout: T });
+  log(true, "someone signed out is sent to sign in first");
+  await createAccount(B, BEN);
+  await B.waitForURL(`**/call-link/${token}`, { timeout: T });
+  await B.getByRole("heading", { name: `${ADA.name}’s call` }).waitFor({ timeout: T });
+  await B.getByText("Ada is in the call", { exact: true }).waitFor({ timeout: T });
+  log(true, "after signing up Ben is back on the link, which shows whose call it is and who's in it");
+  await B.waitForTimeout(500);
+  await B.screenshot({ path: path.join(OUT, "4-ben-lobby-phone.png") });
+
+  // 4. Ben joins. Each gets the other's picture.
+  await B.getByRole("button", { name: "Join call", exact: true }).click();
+  await B.waitForURL(/\/call-room\/cl_/, { timeout: T });
+  await B.locator('[data-peer="Ada"]').waitFor({ timeout: T });
+  await A.locator('[data-peer="Ben"]').waitFor({ timeout: T });
+  await picture(A, "Ben");
+  await picture(B, "Ada");
+  log(true, "Ben joins, and Ada and Ben see each other");
+  await A.waitForTimeout(800);
+  await A.screenshot({ path: path.join(OUT, "5-ada-in-call.png") });
+  await B.screenshot({ path: path.join(OUT, "6-ben-in-call-phone.png") });
+
+  // Ben minimises: the call keeps going in the bar, and the bar brings him back.
+  await B.getByRole("button", { name: "Minimise call", exact: true }).click();
+  const mini = B.getByRole("region", { name: "Ongoing call link call" });
+  await mini.waitFor({ timeout: T });
+  await B.waitForTimeout(500);
+  await B.screenshot({ path: path.join(OUT, "7-ben-minimised-phone.png") });
+  await mini.getByRole("button", { name: /Return to the call/ }).click();
+  await B.locator('[data-peer="Ada"]').waitFor({ timeout: T });
+  await picture(B, "Ada");
+  log(true, "a minimised call link call stays in a bar, and tapping it returns to the call");
+
+  // Ben's call log has the link too, from Ada.
+  // (Checked after the call, below.)
+
+  // 5. Ada revokes the link mid-call. The call ends for both of them.
+  await A.getByRole("button", { name: "Call link details", exact: true }).click();
+  const details = A.getByRole("dialog", { name: "Video call link" });
+  await details.waitFor({ timeout: T });
+  await A.waitForTimeout(300);
+  await A.screenshot({ path: path.join(OUT, "8-details-in-call.png") });
+  await details.getByRole("button", { name: "Revoke link", exact: true }).click();
+  await A.getByRole("dialog", { name: "Revoke this call link?" }).getByRole("button", { name: "Revoke link", exact: true }).click();
+  await A.getByText("The call link was revoked", { exact: true }).waitFor({ timeout: T });
+  await B.getByText("The call link was revoked", { exact: true }).waitFor({ timeout: T });
+  log(true, "revoking ends the call for everyone in it, with a message saying why");
+  await B.screenshot({ path: path.join(OUT, "9-ben-revoked-phone.png") });
+
+  // 6. Cy opens the revoked link: refused, with a clear message. The room itself refuses him too.
+  await C.goto(url);
+  await C.getByText("This call link was revoked", { exact: true }).waitFor({ timeout: T });
+  const cyLobby = await C.getByRole("button", { name: "Join call" }).count();
+  log(cyLobby === 0, "Cy opening the revoked link is told it was revoked, with no way to join");
+  await C.screenshot({ path: path.join(OUT, "10-cy-revoked-phone.png") });
+  await C.goto(roomUrl);
+  await C.getByText("You can’t join this call", { exact: true }).waitFor({ timeout: T });
+  log(true, "the room refuses Cy, who never had a working link");
+
+  // Ben held the link, but it's revoked now: he can't get back in either.
+  await B.getByRole("button", { name: "Done", exact: true }).click();
+  await B.goto(roomUrl);
+  const benAlert = B.locator("p[role=alert]").filter({ hasText: "revoked" });
+  await benAlert.waitFor({ timeout: T });
+  const benText = await benAlert.innerText();
+  log(/revoked/.test(benText), "Ben can't rejoin through the revoked link", benText);
+
+  // Both call logs show the link as revoked, with the call's length.
+  await A.getByRole("button", { name: "Done", exact: true }).click();
+  await A.waitForURL("**/calls", { timeout: T });
+  await A.getByRole("button", { name: /^Call link, revoked/ }).waitFor({ timeout: T });
+  await B.goto(`${BASE}/calls`);
+  await B.getByRole("button", { name: /^Call link from Ada Link, revoked/ }).waitFor({ timeout: T });
+  log(true, "both call logs show the link as revoked");
+  await A.waitForTimeout(500);
+  await A.screenshot({ path: path.join(OUT, "11-ada-calls-log.png") });
+  await B.screenshot({ path: path.join(OUT, "12-ben-calls-log-phone.png") });
+
+  // 7. A link past its 24 hours is refused as expired.
+  if (DB_URL) {
+    await A.getByRole("button", { name: /New call link/ }).click();
+    const sheet2 = A.getByRole("dialog", { name: "New call link" });
+    await sheet2.getByRole("tab", { name: "Voice", exact: true }).click();
+    await sheet2.getByRole("button", { name: "Create link", exact: true }).click();
+    await A.locator("[data-call-link]").waitFor({ timeout: T });
+    const url2 = await A.locator("[data-call-link]").getAttribute("data-call-link");
+    const token2 = url2.split("/call-link/")[1];
+    await withDb(async (db) => {
+      await db.run("UPDATE call_links SET expires_at = ? WHERE token_hash = ?", Date.now() - 1000, createHash("sha256").update(token2).digest("hex"));
+    });
+    await C.goto(url2);
+    await C.getByText("This call link has expired", { exact: true }).waitFor({ timeout: T });
+    log(true, "a link past its 24 hours is refused as expired");
+    await C.screenshot({ path: path.join(OUT, "13-cy-expired-phone.png") });
+  } else {
+    console.log("SKIP expiry check: set DATABASE_URL to the test server's database");
+  }
+
+  // 8. A made-up link is refused too.
+  await C.goto(`${BASE}/call-link/${"x".repeat(43)}`);
+  await C.getByText("This call link isn’t valid", { exact: true }).waitFor({ timeout: T });
+  log(true, "a link that doesn't exist is refused as not valid");
+} catch (err) {
+  log(false, "stopped", err.message.split("\n")[0]);
+  for (const [n, p] of [["a", A], ["b", B], ["c", C]]) await p.screenshot({ path: path.join(OUT, `fail-${n}.png`) }).catch(() => {});
+} finally {
+  if (errors.length) console.log("page errors:", errors.slice(0, 6).join(" | "));
+  await browser.close();
+  if (failed) process.exitCode = 1;
+}

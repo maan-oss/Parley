@@ -1,0 +1,52 @@
+// WhatsApp's text marks: *bold*, _italic_, ~strikethrough~ and ```monospace```. A mark opens before a character
+// that isn't a space and closes after one that isn't, and neither end can touch a letter or digit, so 2*3*4 and
+// snake_case_name stay as they are. Bold, italic and strikethrough can nest, each around its own words;
+// monospace is taken as written. A mark never runs across a line break.
+
+export type Mark = "bold" | "italic" | "strike" | "mono";
+export type Inline = string | { mark: Mark; children: Inline[] };
+
+const WORD = "\\p{L}\\p{N}";
+const ruleFor = (ch: string) => {
+  const c = ch === "*" ? "\\*" : ch;
+  return new RegExp(`(?<![${WORD}${c}])${c}(?=\\S)([^${c}\\n]*?\\S)${c}(?![${WORD}${c}])`, "u");
+};
+const MONO = /```(\S(?:[\s\S]*?\S)?)```/;
+const RULES: { mark: Exclude<Mark, "mono">; re: RegExp }[] = [
+  { mark: "bold", re: ruleFor("*") },
+  { mark: "italic", re: ruleFor("_") },
+  { mark: "strike", re: ruleFor("~") },
+];
+
+// The text split into plain words and marked runs. Each run's words are split again for the marks nested inside it.
+export function parseMarks(text: string, depth = 0): Inline[] {
+  const out: Inline[] = [];
+  let rest = text;
+  while (rest.length) {
+    let best: { index: number; length: number; node: Inline } | null = null;
+    const mono = MONO.exec(rest);
+    if (mono) best = { index: mono.index, length: mono[0].length, node: { mark: "mono", children: [mono[1]] } };
+    if (depth < 4) {
+      for (const rule of RULES) {
+        const m = rule.re.exec(rest);
+        if (m && (!best || m.index < best.index)) {
+          best = { index: m.index, length: m[0].length, node: { mark: rule.mark, children: parseMarks(m[1], depth + 1) } };
+        }
+      }
+    }
+    if (!best) {
+      out.push(rest);
+      break;
+    }
+    if (best.index > 0) out.push(rest.slice(0, best.index));
+    out.push(best.node);
+    rest = rest.slice(best.index + best.length);
+  }
+  return out;
+}
+
+// The same words with their marks taken away, for a line that shows no formatting: a chat list's preview, an alert.
+export function plainMarks(text: string): string {
+  const words = (nodes: Inline[]): string => nodes.map((n) => (typeof n === "string" ? n : words(n.children))).join("");
+  return words(parseMarks(text));
+}

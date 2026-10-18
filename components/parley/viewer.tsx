@@ -1,0 +1,1070 @@
+"use client";
+
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { ChevronLeft, ChevronRight, Download, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import type { Id } from "@/lib/types";
+import { useI18n } from "./i18n";
+import { useApp } from "./provider";
+import { Avatar, ViewOnceIcon, fade, spring, useLayer, useReduceMotion } from "./ui";
+
+// One photo or video in the viewer. `key` names the thumbnail it came from, so a photo can fly out of that tile
+// when it opens and fly back into it when it closes. A message's items are keyed `${messageId}-${index}`.
+export interface ViewerItem {
+  key: string;
+  src: string;
+  w: number;
+  h: number;
+  caption?: string;
+  sub?: string;
+  // A video plays here with the viewer's own controls; its still frame shows until it starts.
+  kind?: "image" | "video";
+  poster?: string;
+  // Who sent it and when, for the top of the viewer. When left out, they come from the message the key names.
+  senderId?: Id;
+  at?: number;
+}
+
+const MAX_ZOOM = 4;
+const TAP_ZOOM = 2.5;
+const TAP_MS = 280;
+// How far a finger moves before a press is a drag rather than a tap.
+const SLOP = 7;
+
+type Size = { w: number; h: number };
+type Box = { width: number; height: number };
+type How = "now" | "ease";
+
+// The largest box a photo or video takes at rest, leaving room for the bars above and below it (and, on a
+// computer, for the arrows either side). Zoomed in, it reaches under them.
+function fitBox(w: number, h: number, vp: Size): Box {
+  const wide = vp.w >= 768;
+  const maxW = Math.max(120, vp.w - (wide ? 176 : 0));
+  const maxH = Math.max(120, vp.h - (wide ? 152 : 136));
+  const ratio = w > 0 && h > 0 ? w / h : 4 / 3;
+  let width = Math.min(maxW, maxH * ratio);
+  let height = width / ratio;
+  if (height > maxH) {
+    height = maxH;
+    width = height * ratio;
+  }
+  return { width: Math.round(width), height: Math.round(height) };
+}
+
+const slide = {
+  enter: (dir: number) => ({ x: dir > 0 ? 64 : -64, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir: number) => ({ x: dir > 0 ? -64 : 64, opacity: 0 }),
+};
+
+// ----- Size, zoom and gestures, shared by both viewers -----
+
+// The viewer's own size: the window, or the screen while it is full screen.
+function useViewport(ref: RefObject<HTMLElement | null>): Size {
+  const [size, setSize] = useState<Size>(() => (typeof window === "undefined" ? { w: 390, h: 844 } : { w: window.innerWidth, h: window.innerHeight }));
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return size;
+}
+
+// Full screen for the whole viewer, not the picture alone: the bars, the zoom and the place zoomed to all stay
+// as they are, only bigger. Where a page can't go full screen (an iPhone), there is no button.
+function useFullscreen(ref: RefObject<HTMLElement | null>) {
+  const [can] = useState(() => typeof document !== "undefined" && !!document.fullscreenEnabled);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!can) return;
+    const el = ref.current;
+    const change = () => setOn(!!el && document.fullscreenElement === el);
+    document.addEventListener("fullscreenchange", change);
+    return () => {
+      document.removeEventListener("fullscreenchange", change);
+      // Closing the viewer leaves full screen too.
+      if (el && document.fullscreenElement === el) void document.exitFullscreen().catch(() => {});
+    };
+  }, [can, ref]);
+  const toggle = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (document.fullscreenElement === el) void document.exitFullscreen().catch(() => {});
+    else void el.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+  }, [ref]);
+  return { can, on, toggle };
+}
+
+interface Zoom {
+  s: MotionValue<number>;
+  x: MotionValue<number>;
+  y: MotionValue<number>;
+  zoomed: boolean;
+  // Zoom to `scale` keeping the screen point (px, py) still.
+  about: (scale: number, px: number, py: number, how: How) => void;
+  panTo: (x: number, y: number, how: How) => void;
+  // To a scale and a pan together, both kept within bounds.
+  to: (scale: number, x: number, y: number, how: How) => void;
+  reset: (how: How) => void;
+  // The pan as far as it can go at a scale: the picture's edge never comes inside the screen's edge.
+  limit: (scale: number, x: number, y: number) => { x: number; y: number };
+  centre: () => { x: number; y: number };
+}
+
+// The zoom: a scale and a pan (in pixels from the middle) on the box the picture sits in. When the box changes
+// size (the window resizes, full screen comes on or off) the pan scales with it, so the same spot stays in view.
+function useZoom(box: Box, vp: Size, stageRef: RefObject<HTMLElement | null>): Zoom {
+  const still = useReduceMotion();
+  const s = useMotionValue(1);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const [zoomed, setZoomed] = useState(false);
+  useMotionValueEvent(s, "change", (v) => setZoomed(v > 1.01));
+
+  const limit = useCallback(
+    (scale: number, px: number, py: number) => {
+      const mx = Math.max(0, (box.width * scale - vp.w) / 2);
+      const my = Math.max(0, (box.height * scale - vp.h) / 2);
+      return { x: Math.min(mx, Math.max(-mx, px)), y: Math.min(my, Math.max(-my, py)) };
+    },
+    [box.width, box.height, vp.w, vp.h],
+  );
+
+  const move = useCallback(
+    (ns: number, nx: number, ny: number, how: How) => {
+      if (how === "now" || still) {
+        s.stop();
+        x.stop();
+        y.stop();
+        s.set(ns);
+        x.set(nx);
+        y.set(ny);
+        return;
+      }
+      const opts = { type: "spring", stiffness: 420, damping: 40, mass: 0.8 } as const;
+      animate(s, ns, opts);
+      animate(x, nx, opts);
+      animate(y, ny, opts);
+    },
+    [s, x, y, still],
+  );
+
+  const centre = useCallback(() => {
+    const r = stageRef.current?.getBoundingClientRect();
+    return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: vp.w / 2, y: vp.h / 2 };
+  }, [stageRef, vp.w, vp.h]);
+
+  const about = useCallback(
+    (scale: number, px: number, py: number, how: How) => {
+      const ns = Math.min(MAX_ZOOM, Math.max(1, scale));
+      const c = centre();
+      const s0 = s.get();
+      // The point of the picture under (px, py) stays under it.
+      const lx = (px - c.x - x.get()) / s0;
+      const ly = (py - c.y - y.get()) / s0;
+      const p = limit(ns, px - c.x - lx * ns, py - c.y - ly * ns);
+      move(ns, p.x, p.y, how);
+    },
+    [centre, limit, move, s, x, y],
+  );
+
+  const panTo = useCallback(
+    (nx: number, ny: number, how: How) => {
+      const p = limit(s.get(), nx, ny);
+      move(s.get(), p.x, p.y, how);
+    },
+    [limit, move, s],
+  );
+
+  const to = useCallback(
+    (scale: number, nx: number, ny: number, how: How) => {
+      const ns = Math.min(MAX_ZOOM, Math.max(1, scale));
+      const p = limit(ns, nx, ny);
+      move(ns, p.x, p.y, how);
+    },
+    [limit, move],
+  );
+
+  const reset = useCallback((how: How) => move(1, 0, 0, how), [move]);
+
+  // A new box: the pan scales with it, then stays within the new edges.
+  const last = useRef(box);
+  useEffect(() => {
+    const prev = last.current;
+    last.current = box;
+    if (!prev.width || (prev.width === box.width && prev.height === box.height)) return;
+    const p = limit(s.get(), x.get() * (box.width / prev.width), y.get() * (box.height / prev.height));
+    x.set(p.x);
+    y.set(p.y);
+  }, [box, limit, s, x, y]);
+
+  return useMemo(() => ({ s, x, y, zoomed, about, panTo, to, reset, limit, centre }), [s, x, y, zoomed, about, panTo, to, reset, limit, centre]);
+}
+
+interface Gestures {
+  zoom: Zoom;
+  mediaRef: RefObject<HTMLElement | null>;
+  stageRef: RefObject<HTMLElement | null>;
+  // Sideways to the next or previous item, when there is one that way (1 is the next, in reading order).
+  swipe?: { x: MotionValue<number>; sign: number; can: (step: 1 | -1) => boolean; go: (step: 1 | -1) => void };
+  // Down to close. Left out where closing is final (a view once photo), so a stray drag can't end it.
+  dismiss?: { y: MotionValue<number>; close: () => void };
+  onTap: (onMedia: boolean, pointer: string) => void;
+}
+
+// Pinch and double-tap zoom, a drag to look around a zoomed picture, a swipe to the next one, a pull down to close,
+// and a tap. A wheel or a trackpad pinch zooms about the pointer. All of it works the same on a photo and a video.
+function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap }: Gestures) {
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const g = useRef<{
+    kind: "press" | "pan" | "swipe" | "dismiss" | "pinch" | "none";
+    sx: number;
+    sy: number;
+    t: number;
+    s0: number;
+    x0: number;
+    y0: number;
+    dist: number;
+    mx: number;
+    my: number;
+    moved: boolean;
+    vx: number;
+    vy: number;
+    lx: number;
+    ly: number;
+    lt: number;
+  } | null>(null);
+  const lastTap = useRef<{ t: number; x: number; y: number } | null>(null);
+  const tapTimer = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (tapTimer.current) window.clearTimeout(tapTimer.current);
+  }, []);
+
+  const onMedia = (x: number, y: number) => {
+    const r = mediaRef.current?.getBoundingClientRect();
+    return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  };
+
+  const startPinch = () => {
+    const [a, b] = [...pointers.current.values()];
+    const now = performance.now();
+    g.current = {
+      kind: "pinch",
+      sx: 0,
+      sy: 0,
+      t: now,
+      s0: zoom.s.get(),
+      x0: zoom.x.get(),
+      y0: zoom.y.get(),
+      dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+      mx: (a.x + b.x) / 2,
+      my: (a.y + b.y) / 2,
+      moved: true,
+      vx: 0,
+      vy: 0,
+      lx: 0,
+      ly: 0,
+      lt: now,
+    };
+    if (swipe) animate(swipe.x, 0, spring);
+    if (dismiss) animate(dismiss.y, 0, spring);
+  };
+
+  const startOne = (x: number, y: number, moved: boolean) => {
+    const now = performance.now();
+    g.current = { kind: moved ? "pan" : "press", sx: x, sy: y, t: now, s0: zoom.s.get(), x0: zoom.x.get(), y0: zoom.y.get(), dist: 0, mx: 0, my: 0, moved, vx: 0, vy: 0, lx: x, ly: y, lt: now };
+  };
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    zoom.s.stop();
+    zoom.x.stop();
+    zoom.y.stop();
+    if (pointers.current.size === 2) startPinch();
+    else if (pointers.current.size === 1) startOne(e.clientX, e.clientY, false);
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLElement>) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const s = g.current;
+    if (!s) return;
+    if (s.kind === "pinch") {
+      if (pointers.current.size < 2) return;
+      const [a, b] = [...pointers.current.values()];
+      const dist = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      // A little give below 1, which springs back on release.
+      const ns = Math.min(MAX_ZOOM * 1.15, Math.max(0.85, (s.s0 * dist) / s.dist));
+      const c = zoom.centre();
+      const lx = (s.mx - c.x - s.x0) / s.s0;
+      const ly = (s.my - c.y - s.y0) / s.s0;
+      zoom.s.set(ns);
+      zoom.x.set(mx - c.x - lx * ns);
+      zoom.y.set(my - c.y - ly * ns);
+      return;
+    }
+    const dx = e.clientX - s.sx;
+    const dy = e.clientY - s.sy;
+    const now = performance.now();
+    if (now > s.lt) {
+      s.vx = (e.clientX - s.lx) / (now - s.lt);
+      s.vy = (e.clientY - s.ly) / (now - s.lt);
+    }
+    s.lx = e.clientX;
+    s.ly = e.clientY;
+    s.lt = now;
+    if (!s.moved) {
+      if (Math.hypot(dx, dy) < SLOP) return;
+      s.moved = true;
+      if (zoom.s.get() > 1.01) s.kind = "pan";
+      else if (swipe && Math.abs(dx) > Math.abs(dy)) s.kind = "swipe";
+      else if (dismiss && dy > 0 && Math.abs(dy) > Math.abs(dx)) s.kind = "dismiss";
+      else s.kind = "none";
+    }
+    if (s.kind === "pan") {
+      // Past the edge it gives a little, and springs back on release.
+      const want = { x: s.x0 + dx, y: s.y0 + dy };
+      const p = zoom.limit(zoom.s.get(), want.x, want.y);
+      zoom.x.set(p.x + (want.x - p.x) * 0.25);
+      zoom.y.set(p.y + (want.y - p.y) * 0.25);
+    } else if (s.kind === "swipe" && swipe) {
+      const step: 1 | -1 = dx * swipe.sign < 0 ? 1 : -1;
+      swipe.x.set(swipe.can(step) ? dx : dx * 0.3);
+    } else if (s.kind === "dismiss" && dismiss) {
+      dismiss.y.set(Math.max(0, dy));
+    }
+  };
+
+  const onPointerUp = (e: ReactPointerEvent<HTMLElement>) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.delete(e.pointerId);
+    const s = g.current;
+    if (!s) return;
+    if (s.kind === "pinch") {
+      if (pointers.current.size === 1) {
+        // One finger left: it carries on looking around from here.
+        const [p] = [...pointers.current.values()];
+        startOne(p.x, p.y, true);
+        return;
+      }
+      g.current = null;
+      const sc = zoom.s.get();
+      if (sc <= 1.02) zoom.reset("ease");
+      else {
+        const ns = Math.min(MAX_ZOOM, sc);
+        const c = zoom.centre();
+        // Back within the most zoom, about the middle of the fingers, then within the edges.
+        const lx = (s.mx - c.x - zoom.x.get()) / sc;
+        const ly = (s.my - c.y - zoom.y.get()) / sc;
+        zoom.to(ns, s.mx - c.x - lx * ns, s.my - c.y - ly * ns, "ease");
+      }
+      return;
+    }
+    if (pointers.current.size > 0) return;
+    g.current = null;
+    const dx = e.clientX - s.sx;
+    const dy = e.clientY - s.sy;
+    if (s.kind === "pan") {
+      // A flick carries on a little way.
+      zoom.panTo(zoom.x.get() + s.vx * 120, zoom.y.get() + s.vy * 120, "ease");
+      return;
+    }
+    if (s.kind === "swipe" && swipe) {
+      const ahead = dx * swipe.sign;
+      const v = s.vx * swipe.sign;
+      const step: 1 | -1 | 0 = ahead < -60 || v < -0.45 ? 1 : ahead > 60 || v > 0.45 ? -1 : 0;
+      if (step && swipe.can(step)) swipe.go(step);
+      animate(swipe.x, 0, spring);
+      return;
+    }
+    if (s.kind === "dismiss" && dismiss) {
+      if (dy > 110 || s.vy > 0.6) dismiss.close();
+      else animate(dismiss.y, 0, spring);
+      return;
+    }
+    if (s.kind !== "press" || performance.now() - s.t > 400) return;
+    // A tap. Two quick taps in the same place zoom in there, or back out.
+    const now = performance.now();
+    const prev = lastTap.current;
+    if (prev && now - prev.t < TAP_MS && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 32) {
+      lastTap.current = null;
+      if (tapTimer.current) window.clearTimeout(tapTimer.current);
+      tapTimer.current = null;
+      if (zoom.s.get() > 1.01) zoom.reset("ease");
+      else zoom.about(TAP_ZOOM, e.clientX, e.clientY, "ease");
+      return;
+    }
+    lastTap.current = { t: now, x: e.clientX, y: e.clientY };
+    const media = onMedia(e.clientX, e.clientY);
+    const kind = e.pointerType;
+    if (tapTimer.current) window.clearTimeout(tapTimer.current);
+    tapTimer.current = window.setTimeout(() => {
+      tapTimer.current = null;
+      onTap(media, kind);
+    }, TAP_MS);
+  };
+
+  const onPointerCancel = (e: ReactPointerEvent<HTMLElement>) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size > 0) return;
+    g.current = null;
+    if (swipe) animate(swipe.x, 0, spring);
+    if (dismiss) animate(dismiss.y, 0, spring);
+    if (zoom.s.get() < 1) zoom.reset("ease");
+  };
+
+  // The wheel, and a trackpad's pinch (a wheel with Ctrl held), zoom about the pointer. Not passive, so the page
+  // behind doesn't scroll.
+  const zoomRef = useRef(zoom);
+  useEffect(() => {
+    zoomRef.current = zoom;
+  }, [zoom]);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const z = zoomRef.current;
+      // A sideways trackpad swipe on an unzoomed picture isn't a zoom.
+      if (!e.ctrlKey && z.s.get() <= 1.01 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018));
+      z.about(z.s.get() * factor, e.clientX, e.clientY, "now");
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [stageRef]);
+
+  return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel };
+}
+
+// ----- The pieces on top -----
+
+// A round button on the viewer's dark ground: the app's own size, hit area and icon weight (IconButton's md).
+const ViewerButton = forwardRef<HTMLButtonElement, { label: string; onClick: () => void; pressed?: boolean; disabled?: boolean; className?: string; children: ReactNode }>(function ViewerButton(
+  { label, onClick, pressed, disabled, className, children },
+  ref,
+) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed}
+      disabled={disabled}
+      onClick={onClick}
+      className={cn(
+        "hit-area pointer-events-auto relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:pointer-events-none disabled:opacity-0",
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+});
+
+const ICON = { size: 20, strokeWidth: 1.8 } as const;
+
+// Who sent it and when, found from the message the item's key names when the item doesn't say.
+function useSentBy(item: { key: string; senderId?: Id; at?: number } | null) {
+  const { state } = useApp();
+  if (!item) return null;
+  if (item.senderId && item.at) return { senderId: item.senderId, at: item.at };
+  const id = item.key.replace(/-\d+$/, "");
+  for (const list of Object.values(state.messages)) {
+    const m = list.find((x) => x.id === id);
+    if (m) return { senderId: m.senderId, at: m.createdAt };
+  }
+  return null;
+}
+
+// The top of a viewer: close, then the sender's picture with their name and when they sent it ("5:29 pm" today,
+// "Yesterday, 5:29 pm" or a date before that), then the viewer's own buttons. With no sender (a profile photo)
+// it shows `title` and `sub` instead.
+const ViewerTop = forwardRef<HTMLButtonElement, { closeLabel: string; onClose: () => void; by: { senderId: Id; at: number } | null; title?: string; sub?: string; children?: ReactNode }>(function ViewerTop(
+  { closeLabel, onClose, by, title, sub, children },
+  ref,
+) {
+  const { t, format } = useI18n();
+  const { state } = useApp();
+  const mine = !!by && by.senderId === state.me.id;
+  const user = by ? (mine ? state.me : state.users[by.senderId]) : undefined;
+  const name = by ? (mine ? t("common.you") : (user?.name ?? t("common.unknown"))) : title;
+  // listTime is the clock alone for today, so it says whether this was today.
+  const when = by ? (format.listTime(by.at) === format.clock(by.at) ? format.clock(by.at) : t("media.viewer.sentAt", { day: format.dayLabel(by.at), time: format.clock(by.at) })) : sub;
+  return (
+    <div className="flex items-center gap-1 ps-2 pe-2 pt-[max(10px,env(safe-area-inset-top))] pb-2 text-white">
+      <ViewerButton ref={ref} label={closeLabel} onClick={onClose}>
+        <X {...ICON} />
+      </ViewerButton>
+      {by && <Avatar name={user?.name ?? "?"} hue={user?.hue ?? 0} photo={user?.photo} size={36} className="ms-1" />}
+      <div className={cn("min-w-0 flex-1", by ? "ms-2.5" : "ms-1")}>
+        {name && <p className="truncate text-[15px] leading-tight font-semibold">{name}</p>}
+        {when && (
+          <p suppressHydrationWarning className="mt-0.5 truncate text-[12.5px] leading-tight text-white/75">
+            {when}
+          </p>
+        )}
+      </div>
+      {children}
+    </div>
+  );
+});
+
+// "1:05" or "1:02:03" with the language's digits, "0:00" included.
+function videoTime(seconds: number, locale: string) {
+  const n = Math.max(0, Math.floor(seconds || 0));
+  const two = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false });
+  const one = new Intl.NumberFormat(locale, { useGrouping: false });
+  const h = Math.floor(n / 3600);
+  const m = Math.floor((n % 3600) / 60);
+  const s = n % 60;
+  return h ? `${one.format(h)}:${two.format(m)}:${two.format(s)}` : `${one.format(m)}:${two.format(s)}`;
+}
+
+interface Playback {
+  playing: boolean;
+  at: number;
+  length: number;
+  muted: boolean;
+}
+const STOPPED: Playback = { playing: false, at: 0, length: 0, muted: false };
+
+// A video's own controls, under it: play or pause, where it is, the bar to move through it, and the sound.
+function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle: () => void; onSeek: (to: number) => void; onMute: () => void }) {
+  const { t, locale, dir } = useI18n();
+  const fill = play.length ? (play.at / play.length) * 100 : 0;
+  return (
+    <div dir="ltr" className="pointer-events-auto flex items-center gap-1.5">
+      <ViewerButton label={play.playing ? t("media.viewer.pause") : t("media.viewer.play")} onClick={onToggle}>
+        {play.playing ? <Pause {...ICON} fill="currentColor" /> : <Play {...ICON} fill="currentColor" className="translate-x-px" />}
+      </ViewerButton>
+      <span className="w-[3.25rem] shrink-0 text-end text-[12px] font-medium text-white/85 tabular-nums">{videoTime(play.at, locale)}</span>
+      <input
+        type="range"
+        min={0}
+        max={play.length || 1}
+        step={0.01}
+        value={Math.min(play.at, play.length || 1)}
+        aria-label={t("media.viewer.seek")}
+        aria-valuetext={`${videoTime(play.at, locale)} / ${videoTime(play.length, locale)}`}
+        dir={dir}
+        onChange={(e) => onSeek(Number(e.target.value))}
+        className={cn(
+          "h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full [--focus-offset:4px] focus-light",
+          "[&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_2px_6px_rgb(0_0_0/0.45)]",
+          "[&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white",
+        )}
+        style={{ background: `linear-gradient(${dir === "rtl" ? "270deg" : "90deg"}, #ffffff ${fill}%, rgb(255 255 255 / 0.28) ${fill}%)` }}
+      />
+      <span className="w-[3.25rem] shrink-0 text-[12px] font-medium text-white/60 tabular-nums">{videoTime(play.length, locale)}</span>
+      <ViewerButton
+        label={play.muted ? t("media.viewer.unmute") : t("media.viewer.mute")}
+        pressed={play.muted}
+        onClick={onMute}
+      >
+        {play.muted ? <VolumeX {...ICON} /> : <Volume2 {...ICON} />}
+      </ViewerButton>
+    </div>
+  );
+}
+
+// The video element's events, kept as state for the controls.
+function playbackHandlers(set: (fn: (p: Playback) => Playback) => void) {
+  return {
+    onPlay: () => set((p) => ({ ...p, playing: true })),
+    onPause: () => set((p) => ({ ...p, playing: false })),
+    onEnded: () => set((p) => ({ ...p, playing: false })),
+    onTimeUpdate: (e: { currentTarget: HTMLVideoElement }) => {
+      const at = e.currentTarget.currentTime;
+      set((p) => (Math.abs(p.at - at) < 0.05 ? p : { ...p, at }));
+    },
+    onDurationChange: (e: { currentTarget: HTMLVideoElement }) => {
+      const length = e.currentTarget.duration;
+      set((p) => ({ ...p, length: Number.isFinite(length) ? length : 0 }));
+    },
+    onVolumeChange: (e: { currentTarget: HTMLVideoElement }) => {
+      const muted = e.currentTarget.muted;
+      set((p) => ({ ...p, muted }));
+    },
+  };
+}
+
+// The big round play button over a paused video, as on a video in a chat.
+function PlayOverlay({ show, label, onPlay }: { show: boolean; label: string; onPlay: () => void }) {
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.button
+          key="play"
+          type="button"
+          aria-label={label}
+          onClick={onPlay}
+          initial={{ opacity: 0, scale: 0.85 }}
+          // A moment's wait, so it doesn't flash up while a video that plays by itself is starting.
+          animate={{ opacity: 1, scale: 1, transition: { ...fade, delay: 0.3 } }}
+          exit={{ opacity: 0, scale: 0.85, transition: fade }}
+          className="pointer-events-auto absolute top-1/2 left-1/2 z-10 -mt-8 -ml-8 grid size-16 place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md transition-transform hover:scale-105 active:scale-95 focus-light"
+        >
+          <Play size={26} strokeWidth={1.8} fill="currentColor" className="translate-x-[2px]" />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}
+
+// The bars fade away with a tap on the picture (on a touch screen), and while the viewer is pulled down to close.
+function Chrome({ shown, fadeOut, edge, children }: { shown: boolean; fadeOut: MotionValue<number>; edge: "top" | "bottom"; children: ReactNode }) {
+  return (
+    <motion.div style={{ opacity: fadeOut }} className={cn("pointer-events-none absolute inset-x-0 z-20", edge === "top" ? "top-0" : "bottom-0")}>
+      <motion.div
+        initial={false}
+        animate={shown ? { opacity: 1, visibility: "visible" } : { opacity: 0, transitionEnd: { visibility: "hidden" } }}
+        transition={fade}
+        // A soft shade behind the bars, so they read over a bright or zoomed-in picture.
+        className={edge === "top" ? "bg-gradient-to-b from-black/60 via-black/25 to-transparent pb-6" : "bg-gradient-to-t from-black/65 via-black/30 to-transparent pt-8"}
+      >
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// ----- The photo and video viewer -----
+
+// Full-screen viewer for photos and videos. Mount it inside AnimatePresence: the close animation returns the photo
+// to its tile when the tile is still on screen. Pinch, double-tap, the wheel or + and − zoom; a drag looks around.
+// Right to left, the next item is to the left: the arrows, the swipe and the slide all follow reading order.
+// canSave is off in a chat with advanced chat privacy on: the viewer then has no way to save the photo or video.
+export function PhotoViewer({ items, start = 0, onClose, canSave = true }: { items: ViewerItem[]; start?: number; onClose: () => void; canSave?: boolean }) {
+  const { t, dir: textDir } = useI18n();
+  const sign = textDir === "rtl" ? -1 : 1;
+  const [index, setIndex] = useState(start);
+  const [dir, setDir] = useState(0);
+  const [chrome, setChrome] = useState(true);
+  const [play, setPlay] = useState<Playback>(STOPPED);
+  const [natural, setNatural] = useState<{ key: string; w: number; h: number } | null>(null);
+  const count = items.length;
+  const item = items[index];
+  const video = item.kind === "video";
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const vp = useViewport(rootRef);
+  const full = useFullscreen(rootRef);
+  const size = natural && natural.key === item.key ? natural : item;
+  const box = fitBox(size.w, size.h, vp);
+  const zoom = useZoom(box, vp, stageRef);
+  const toggleVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) void v.play().catch(() => {});
+    else v.pause();
+  };
+  const seekVideo = (to: number) => {
+    const v = videoRef.current;
+    if (v) v.currentTime = to;
+  };
+  const muteVideo = () => {
+    const v = videoRef.current;
+    if (v) v.muted = !v.muted;
+  };
+
+  // The photo's own size and place, driven by hand when it flies back to its tile.
+  const [flying, setFlying] = useState(false);
+  const fx = useMotionValue(0);
+  const fy = useMotionValue(0);
+  const fsx = useMotionValue(1);
+  const fsy = useMotionValue(1);
+  // Sideways while swiping, down while pulling to close; the black thins as it's pulled.
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  const ground = useTransform(dragY, [0, 320], [1, 0.25]);
+  const barsFade = useTransform(dragY, [0, 140], [1, 0]);
+  const shrink = useTransform(dragY, [0, 600], [1, 0.82]);
+
+  const go = useCallback(
+    (step: number) => {
+      const next = index + step;
+      if (next < 0 || next >= count) return;
+      zoom.reset("now");
+      setPlay(STOPPED);
+      setDir(step);
+      setIndex(next);
+    },
+    [count, index, zoom],
+  );
+
+  // Closing. The photo the viewer opened on flies back into its tile, so the thumbnail is the last thing seen.
+  // Any other photo, a video, a zoomed photo, or a tile that has scrolled away, just fades out.
+  const close = useCallback(() => {
+    if (flying) return;
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    const img = mediaRef.current;
+    const tile = document.querySelector<HTMLElement>(`[data-photo="${CSS.escape(item.key)}"]`);
+    if (!img || !tile || index !== start || video || zoom.s.get() > 1.01 || document.fullscreenElement) return onClose();
+    const to = tile.getBoundingClientRect();
+    const onScreen = to.width > 0 && to.bottom > 0 && to.top < window.innerHeight;
+    if (!onScreen) return onClose();
+    const from = img.getBoundingClientRect();
+    setFlying(true);
+    const opts = { duration: 0.34, ease: [0.32, 0.72, 0, 1] as const };
+    animate(fx, to.left + to.width / 2 - (from.left + from.width / 2), opts);
+    animate(fy, to.top + to.height / 2 - (from.top + from.height / 2), opts);
+    animate(fsx, to.width / from.width, opts);
+    void animate(fsy, to.height / from.height, opts).then(onClose);
+  }, [flying, index, start, item.key, video, onClose, fx, fy, fsx, fsy, zoom.s]);
+
+  // Escape closes the viewer (and only the viewer, when it was opened over a sheet). Tab stays inside it.
+  useLayer(true, close, rootRef);
+  useEffect(() => {
+    closeRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea")) return;
+      const c = zoom.centre();
+      if (e.key === "+" || e.key === "=") zoom.about(zoom.s.get() + 0.5, c.x, c.y, "ease");
+      else if (e.key === "-" || e.key === "_") zoom.about(zoom.s.get() - 0.5, c.x, c.y, "ease");
+      else if (e.key === "0") zoom.reset("ease");
+      else if (zoom.s.get() > 1.01 && e.key.startsWith("Arrow")) {
+        // Zoomed in, the arrows look around.
+        e.preventDefault();
+        const d = 60;
+        const [mx, my] = e.key === "ArrowLeft" ? [d, 0] : e.key === "ArrowRight" ? [-d, 0] : e.key === "ArrowUp" ? [0, d] : [0, -d];
+        zoom.panTo(zoom.x.get() + mx, zoom.y.get() + my, "ease");
+      } else if (e.key === "ArrowRight") go(sign);
+      else if (e.key === "ArrowLeft") go(-sign);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, sign, zoom]);
+
+  // Load the neighbouring photos in the background, so swiping shows them at once.
+  useEffect(() => {
+    for (const n of [items[index - 1], items[index + 1]]) {
+      if (n && n.kind !== "video") new window.Image().src = n.src;
+    }
+  }, [items, index]);
+
+  const gestures = useGestures({
+    zoom,
+    mediaRef,
+    stageRef,
+    swipe: count > 1 ? { x: dragX, sign, can: (step) => index + step >= 0 && index + step < count, go } : undefined,
+    dismiss: { y: dragY, close },
+    onTap: (onMedia, pointer) => {
+      if (!onMedia) return close();
+      if (pointer !== "mouse") return setChrome((c) => !c);
+      // A click on a video plays or pauses it, as video players do.
+      if (video) toggleVideo();
+    },
+  });
+
+  const by = useSentBy(item);
+  // Only the photo the viewer opened on flies in from its tile.
+  const shared = index === start && !video;
+  const label = video ? t("media.viewer.video") : t("media.viewer.photo", { index: index + 1 });
+
+  return (
+    <motion.div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("media.viewer.label", { index: index + 1, count })}
+      className="focus-light fixed inset-0 z-[70] overflow-hidden text-white outline-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={fade}
+    >
+      <motion.div aria-hidden className="absolute inset-0 bg-black" style={{ opacity: ground }} />
+
+      <div
+        ref={stageRef}
+        className={cn("absolute inset-0 touch-none select-none", zoom.zoomed ? "cursor-grab active:cursor-grabbing" : video ? "cursor-default" : "cursor-zoom-in")}
+        {...gestures}
+      >
+        <motion.div className="absolute inset-0 flex items-center justify-center" style={{ x: dragX, y: dragY, scale: shrink }}>
+          <AnimatePresence initial={false} custom={dir * sign} mode="popLayout">
+            <motion.div
+              key={item.key}
+              custom={dir * sign}
+              variants={slide}
+              initial={shared ? false : "enter"}
+              animate="center"
+              exit="exit"
+              transition={spring}
+              className="flex items-center justify-center"
+            >
+              <motion.div className="relative" style={{ width: box.width, height: box.height, x: zoom.x, y: zoom.y, scale: zoom.s }}>
+                {video ? (
+                  <video
+                    ref={(el) => {
+                      videoRef.current = el;
+                      mediaRef.current = el;
+                    }}
+                    src={item.src}
+                    poster={item.poster}
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    disablePictureInPicture
+                    controlsList="nodownload noplaybackrate"
+                    aria-label={item.caption ?? label}
+                    className="block size-full rounded-[6px] bg-black object-contain"
+                    onLoadedMetadata={(e) => {
+                      const v = e.currentTarget;
+                      if (v.videoWidth && v.videoHeight) setNatural({ key: item.key, w: v.videoWidth, h: v.videoHeight });
+                    }}
+                    {...playbackHandlers(setPlay)}
+                  />
+                ) : (
+                  <motion.img
+                    ref={(el) => {
+                      mediaRef.current = el;
+                    }}
+                    layoutId={shared && !flying ? item.key : undefined}
+                    src={item.src}
+                    alt={item.caption ?? label}
+                    width={box.width}
+                    height={box.height}
+                    draggable={false}
+                    className="block max-w-none rounded-[6px] select-none"
+                    style={{ width: box.width, height: box.height, x: fx, y: fy, scaleX: fsx, scaleY: fsy }}
+                  />
+                )}
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      <Chrome shown={chrome} fadeOut={barsFade} edge="top">
+        <ViewerTop ref={closeRef} closeLabel={t("media.viewer.close")} onClose={close} by={by} title={by ? undefined : count > 1 ? t("media.viewer.position", { index: index + 1, count }) : undefined} sub={by ? undefined : item.sub}>
+          {full.can && (
+            <ViewerButton label={full.on ? t("media.viewer.exitFullscreen") : t("media.viewer.fullscreen")} pressed={full.on} onClick={full.toggle}>
+              {full.on ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}
+            </ViewerButton>
+          )}
+          {canSave && (
+            <a
+              href={item.src}
+              download
+              aria-label={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
+              title={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
+              className="hit-area pointer-events-auto relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light"
+            >
+              <Download {...ICON} />
+            </a>
+          )}
+        </ViewerTop>
+      </Chrome>
+
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            aria-label={t("media.viewer.previous")}
+            title={t("media.viewer.previous")}
+            onClick={() => go(-1)}
+            disabled={index === 0}
+            className="absolute start-4 top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition-[background-color,opacity] hover:bg-white/20 focus-light disabled:pointer-events-none disabled:opacity-0 md:grid"
+          >
+            <ChevronLeft size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
+          </button>
+          <button
+            type="button"
+            aria-label={t("media.viewer.next")}
+            title={t("media.viewer.next")}
+            onClick={() => go(1)}
+            disabled={index === count - 1}
+            className="absolute end-4 top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition-[background-color,opacity] hover:bg-white/20 focus-light disabled:pointer-events-none disabled:opacity-0 md:grid"
+          >
+            <ChevronRight size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
+          </button>
+        </>
+      )}
+
+      {video && <PlayOverlay show={!play.playing && chrome && !zoom.zoomed} label={t("media.viewer.play")} onPlay={toggleVideo} />}
+
+      <Chrome shown={chrome} fadeOut={barsFade} edge="bottom">
+        <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-2.5 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
+          {by && count > 1 && (
+            <span className="rounded-full bg-white/12 px-2.5 py-1 text-[12px] font-semibold text-white/90 tabular-nums">{t("media.viewer.position", { index: index + 1, count })}</span>
+          )}
+          {item.caption && <p dir="auto" className="max-h-[30vh] w-full overflow-y-auto px-3 text-center text-[15px] leading-relaxed text-white/90">{item.caption}</p>}
+          {video && (
+            <div className="w-full">
+              <VideoBar play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
+            </div>
+          )}
+        </div>
+      </Chrome>
+    </motion.div>
+  );
+}
+
+// ----- View once -----
+
+// A view once photo or video, full screen. It plays from a copy held only in this page (a blob: address), since
+// the server serves the file once. There is no save button, and closing it is final. It zooms like any other.
+// `senderId` and `at` put the sender and the time at the top; without them `sub` is shown.
+export function ViewOnceViewer({ src, kind, sub, senderId, at, onClose }: { src: string; kind: "image" | "video"; sub?: string; senderId?: Id; at?: number; onClose: () => void }) {
+  const t = useI18n().t;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [chrome, setChrome] = useState(true);
+  const [play, setPlay] = useState<Playback>(STOPPED);
+  const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
+  const vp = useViewport(rootRef);
+  const full = useFullscreen(rootRef);
+  const box = fitBox(natural?.w ?? 3, natural?.h ?? 4, vp);
+  const zoom = useZoom(box, vp, stageRef);
+  const toggleVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) void v.play().catch(() => {});
+    else v.pause();
+  };
+  const seekVideo = (to: number) => {
+    const v = videoRef.current;
+    if (v) v.currentTime = to;
+  };
+  const muteVideo = () => {
+    const v = videoRef.current;
+    if (v) v.muted = !v.muted;
+  };
+  const dragY = useMotionValue(0);
+  const ground = useTransform(dragY, [0, 320], [1, 0.25]);
+  const barsFade = useTransform(dragY, [0, 140], [1, 0]);
+  const shrink = useTransform(dragY, [0, 600], [1, 0.82]);
+
+  // On the stack of layers: Escape closes it only when it's on top, and Tab stays inside it.
+  useLayer(true, onClose, rootRef);
+  useEffect(() => {
+    closeRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const c = zoom.centre();
+      if (e.key === "+" || e.key === "=") zoom.about(zoom.s.get() + 0.5, c.x, c.y, "ease");
+      else if (e.key === "-" || e.key === "_") zoom.about(zoom.s.get() - 0.5, c.x, c.y, "ease");
+      else if (e.key === "0") zoom.reset("ease");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [zoom]);
+
+  const gestures = useGestures({
+    zoom,
+    mediaRef,
+    stageRef,
+    onTap: (onMedia, pointer) => {
+      if (!onMedia) return;
+      if (pointer !== "mouse") return setChrome((c) => !c);
+      if (kind === "video") toggleVideo();
+    },
+  });
+
+  const by = senderId && at ? { senderId, at } : null;
+  const label = kind === "video" ? t("media.viewOnce.videoTitle") : t("media.viewOnce.photoTitle");
+  return (
+    <motion.div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      tabIndex={-1}
+      className="focus-light fixed inset-0 z-[70] overflow-hidden text-white outline-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={fade}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <motion.div aria-hidden className="absolute inset-0 bg-black" style={{ opacity: ground }} />
+      <div ref={stageRef} className={cn("absolute inset-0 touch-none select-none", zoom.zoomed ? "cursor-grab active:cursor-grabbing" : kind === "image" ? "cursor-zoom-in" : "cursor-default")} {...gestures}>
+        <motion.div className="absolute inset-0 flex items-center justify-center" style={{ y: dragY, scale: shrink }}>
+          <motion.div className="relative" style={{ width: box.width, height: box.height, x: zoom.x, y: zoom.y, scale: zoom.s }}>
+            {kind === "video" ? (
+              <video
+                ref={(el) => {
+                  videoRef.current = el;
+                  mediaRef.current = el;
+                }}
+                src={src}
+                autoPlay
+                playsInline
+                disablePictureInPicture
+                controlsList="nodownload noplaybackrate"
+                aria-label={label}
+                className="block size-full bg-black object-contain"
+                onLoadedMetadata={(e) => {
+                  const v = e.currentTarget;
+                  if (v.videoWidth && v.videoHeight) setNatural({ w: v.videoWidth, h: v.videoHeight });
+                }}
+                {...playbackHandlers(setPlay)}
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                ref={(el) => {
+                  mediaRef.current = el;
+                }}
+                src={src}
+                alt={label}
+                draggable={false}
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  if (img.naturalWidth && img.naturalHeight) setNatural({ w: img.naturalWidth, h: img.naturalHeight });
+                }}
+                className="block size-full object-contain select-none"
+              />
+            )}
+          </motion.div>
+        </motion.div>
+      </div>
+
+      <Chrome shown={chrome} fadeOut={barsFade} edge="top">
+        <ViewerTop ref={closeRef} closeLabel={kind === "video" ? t("media.viewer.closeOnceVideo") : t("media.viewer.closeOncePhoto")} onClose={onClose} by={by} title={label} sub={sub}>
+          {full.can && (
+            <ViewerButton label={full.on ? t("media.viewer.exitFullscreen") : t("media.viewer.fullscreen")} pressed={full.on} onClick={full.toggle}>
+              {full.on ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}
+            </ViewerButton>
+          )}
+        </ViewerTop>
+      </Chrome>
+
+      {kind === "video" && <PlayOverlay show={!play.playing && chrome && !zoom.zoomed} label={t("media.viewer.play")} onPlay={toggleVideo} />}
+
+      <Chrome shown={chrome} fadeOut={barsFade} edge="bottom">
+        <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-2.5 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
+          {kind === "video" && (
+            <div className="w-full">
+              <VideoBar play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
+            </div>
+          )}
+          <p className="flex items-center justify-center gap-2 px-3 text-center text-[13px] text-white/75">
+            <ViewOnceIcon size={16} />
+            {kind === "video" ? t("media.viewer.onceVideo") : t("media.viewer.oncePhoto")}
+          </p>
+        </div>
+      </Chrome>
+    </motion.div>
+  );
+}

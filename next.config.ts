@@ -1,0 +1,46 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  // Where the build is written. Unset, it is .next. A second build can be kept beside a running one (PARLEY_DIST_DIR).
+  distDir: process.env.PARLEY_DIST_DIR || ".next",
+  // Pages are never shown inside another site, and the browser keeps what it sends and asks for to Parley's own
+  // address. Camera and microphone are for Parley's own pages (calls and voice notes); nothing else is asked for.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=()" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+        ],
+      },
+    ];
+  },
+  // mediasoup (lib/server/sfu.ts) starts its media worker from a native binary inside its package, so it is loaded
+  // as a plain Node module rather than bundled.
+  serverExternalPackages: ["mediasoup"],
+  turbopack: {
+    // libolm (lib/e2e/client.ts) names Node's fs, path and crypto in a branch that only runs under Node. The browser
+    // bundle never takes it, so those names are pointed at an empty module.
+    resolveAlias: {
+      fs: { browser: "./lib/e2e/empty.ts" },
+      path: { browser: "./lib/e2e/empty.ts" },
+      crypto: { browser: "./lib/e2e/empty.ts" },
+    },
+  },
+  experimental: {
+    // Without a connection, moving between screens and the app's server calls wait for it to come back and
+    // then carry on, instead of the browser's "No internet" page (node_modules/next/dist/docs/01-app/
+    // 03-api-reference/05-config/01-next-config-js/useOffline.md). The "Connecting…" bar says what's happening.
+    useOffline: true,
+    // Files go up as binary (PUT /media/<id>, or a Blob in uploadMedia), at most 12 MB each, so an action's
+    // body never needs more than that and its form overhead.
+    serverActions: { bodySizeLimit: "13mb" },
+  },
+};
+
+export default nextConfig;

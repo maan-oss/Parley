@@ -1,0 +1,336 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { useMemo, useState } from "react";
+import { motion } from "motion/react";
+import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, UserPlus, Users } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { hueFor } from "@/lib/look";
+import type { User } from "@/lib/types";
+import { findByNumbers, newGroup, openDirect } from "@/app/actions";
+import { useApp } from "./provider";
+import { Avatar, Button, Empty, IconButton, Row, spring, Tick, useMounted } from "./ui";
+import { SearchField, useDirectory } from "./pickers";
+import { RefusedSheet, type RefusedResult } from "./group-admin";
+import { NewBroadcast } from "./broadcast";
+import { useI18n } from "./i18n";
+import { answered, type Failure } from "@/lib/i18n/errors";
+
+function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
+  return (
+    <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+      <IconButton label={backLabel} icon={ArrowLeft} mirror tone="ghost" onClick={onBack} />
+      <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em]">{title}</h1>
+      {right}
+    </header>
+  );
+}
+
+export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }) {
+  return mode === "group" ? <NewGroup /> : mode === "broadcast" ? <NewBroadcast /> : <NewChat />;
+}
+
+function Person({ u, trailing, onClick, index = 0 }: { u: User; trailing?: React.ReactNode; onClick?: () => void; index?: number }) {
+  const body = (
+    <>
+      <Avatar name={u.name} hue={u.hue} photo={u.photo} size={46} online={u.online} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
+        <span className="block truncate text-[13px] text-muted-foreground">{u.about || `@${u.handle}`}</span>
+      </span>
+      {trailing}
+    </>
+  );
+  return (
+    <motion.li initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: Math.min(index, 10) * 0.03 }}>
+      {onClick ? (
+        <button onClick={onClick} className="flex w-full items-center gap-3.5 px-5 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:px-6">
+          {body}
+        </button>
+      ) : (
+        <div className="flex w-full items-center gap-3.5 px-5 py-2.5 md:px-6">{body}</div>
+      )}
+    </motion.li>
+  );
+}
+
+// The phone's contact list, where the browser offers it (the Contact Picker: Chrome on Android, at present). Nothing is read
+// until the person picks contacts, and only the numbers they pick are sent (findByNumbers).
+type ContactsApi = { select: (properties: string[], options: { multiple: boolean }) => Promise<{ tel?: string[] }[]> };
+function contactsApi(): ContactsApi | null {
+  if (typeof window === "undefined" || !("ContactsManager" in window)) return null;
+  return (navigator as Navigator & { contacts?: ContactsApi }).contacts ?? null;
+}
+
+function NewChat() {
+  const { state, sync, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const router = useRouter();
+  // A shared contact link (Share contact in a chat's info) opens here with the person's username already searched.
+  const params = useSearchParams();
+  const [q, setQ] = useState(() => params.get("q")?.slice(0, 64) ?? "");
+  const [opening, setOpening] = useState<string | null>(null);
+  const { results, searching } = useDirectory(q);
+  // People found among the numbers picked from the phone's contacts. Kept only while this screen is open.
+  const [imported, setImported] = useState<User[] | null>(null);
+  const [importing, setImporting] = useState(false);
+  const canImport = useMounted() && contactsApi() !== null;
+
+  const importFromContacts = async () => {
+    const api = contactsApi();
+    if (!api || importing) return;
+    let picked: { tel?: string[] }[];
+    try {
+      picked = await api.select(["tel"], { multiple: true });
+    } catch {
+      return; // Cancelled, or the browser refused the picker.
+    }
+    const numbers = picked.flatMap((c) => c.tel ?? []);
+    if (numbers.length === 0) return;
+    setImporting(true);
+    const res = await answered(() => findByNumbers(numbers));
+    setImporting(false);
+    if (!res.ok) return toast(errorText(res));
+    setImported(res.people);
+  };
+
+  const contacts = useMemo(() => {
+    const direct = new Set(state.chats.filter((c) => c.kind === "direct").flatMap((c) => c.memberIds));
+    return Object.values(state.users)
+      .filter((u) => !u.isMe && direct.has(u.id) && u.name.toLowerCase().includes(q.toLowerCase()))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [state.users, state.chats, q]);
+
+  const contactIds = new Set(contacts.map((u) => u.id));
+  const others = results.filter((u) => !contactIds.has(u.id));
+
+  const open = async (userId: string) => {
+    setOpening(userId);
+    const res = await answered(() => openDirect(userId));
+    setOpening(null);
+    if (!res.ok) return toast(errorText(res));
+    await sync();
+    router.push(`/chats/${res.chatId}`);
+  };
+
+  return (
+    <>
+      {header(t("chats.newChat"), t("common.back"), () => router.push("/chats"))}
+      <div className="px-4 pb-3 md:px-6">
+        <SearchField value={q} onChange={setQ} placeholder={t("chats.new.search")} />
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto pb-28 md:pb-10">
+        <div className="mb-2">
+          <Row icon={NotebookPen} title={t("chats.messageYourself")} subtitle={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} />
+          <Row icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
+          <Row icon={Megaphone} title={t("chats.menu.newBroadcast")} subtitle={t("chats.new.broadcastHint")} href="/new/broadcast" />
+          {canImport && (
+            <Row
+              icon={ContactRound}
+              title={t("chats.new.fromContacts")}
+              subtitle={importing ? t("chats.new.importing") : t("chats.new.fromContactsHint")}
+              onClick={importFromContacts}
+            />
+          )}
+        </div>
+        {contacts.length > 0 && (
+          <>
+            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.new.contacts")}</h3>
+            <ul role="list">
+              {contacts.map((u, i) => (
+                <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null} />
+              ))}
+            </ul>
+          </>
+        )}
+        {imported && (
+          <>
+            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.new.fromContacts")}</h3>
+            {imported.length === 0 ? (
+              <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
+            ) : (
+              <ul role="list">
+                {imported.map((u, i) => (
+                  <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null} />
+                ))}
+              </ul>
+            )}
+            <p className="px-8 pb-4 text-center text-[12.5px] leading-relaxed text-muted-foreground">{t("chats.new.importNote")}</p>
+          </>
+        )}
+        {q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4 ? (
+          <>
+            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</h3>
+            <ul role="list">
+              {others.map((u, i) => (
+                <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={<UserPlus size={18} className="text-muted-foreground" />} />
+              ))}
+            </ul>
+            {!searching && others.length === 0 && contacts.length === 0 && (
+              <p className="px-8 py-10 text-center text-[14px] text-muted-foreground">{t("chats.new.noMatch")}</p>
+            )}
+          </>
+        ) : (
+          contacts.length === 0 && (
+            <div className="px-8 py-12">
+              <Empty icon={UserPlus} title={t("chats.empty.action")} text={t("chats.new.emptyText")} />
+            </div>
+          )
+        )}
+      </div>
+    </>
+  );
+}
+
+function NewGroup() {
+  const { state, sync, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const router = useRouter();
+  const params = useSearchParams();
+  const communityId = params.get("community");
+  const community = communityId ? state.communities.find((c) => c.id === communityId && c.joined) : undefined;
+  const [step, setStep] = useState<1 | 2>(1);
+  const [picked, setPicked] = useState<Record<string, User>>({});
+  const [name, setName] = useState("");
+  const [about, setAbout] = useState("");
+  const [q, setQ] = useState("");
+  const [busy, setBusy] = useState(false);
+  // The refusal itself, not its words, so it follows a change of language.
+  const [error, setError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
+  // People the new group couldn't take because of their privacy, shown before going to the group.
+  const [refused, setRefused] = useState<RefusedResult | null>(null);
+  const { results, searching } = useDirectory(q);
+
+  const contacts = useMemo(() => {
+    const direct = new Set(state.chats.filter((c) => c.kind === "direct").flatMap((c) => c.memberIds));
+    return Object.values(state.users)
+      .filter((u) => !u.isMe && direct.has(u.id) && u.name.toLowerCase().includes(q.toLowerCase()))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [state.users, state.chats, q]);
+  const contactIds = new Set(contacts.map((u) => u.id));
+  const others = results.filter((u) => !contactIds.has(u.id) && !picked[u.id]);
+  const pickedList = Object.values(picked);
+
+  const toggle = (u: User) =>
+    setPicked((p) => {
+      const next = { ...p };
+      if (next[u.id]) delete next[u.id];
+      else next[u.id] = u;
+      return next;
+    });
+
+  const create = async () => {
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => newGroup({ name, description: about, memberIds: pickedList.map((u) => u.id), communityId: community?.id ?? null, hue: hueFor(name) }));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    await sync();
+    toast(t("chats.group.created", { name: name.trim() }));
+    if (res.refused.length) {
+      setRefused({ chatId: res.chatId, chatName: name.trim(), refused: res.refused, canInvite: true });
+      return;
+    }
+    router.push(`/chats/${res.chatId}`);
+  };
+
+  if (step === 1) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col">
+        {header(t("chats.menu.newGroup"), t("common.back"), () => router.push(community ? `/communities/${community.id}` : "/chats"), null)}
+        <div className="px-4 pb-3 md:px-6">
+          <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
+        </div>
+        <ul role="list" className="min-h-0 flex-1 overflow-y-auto pb-4">
+          {pickedList.length > 0 && (
+            <li className="px-5 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.group.selected")}</li>
+          )}
+          {pickedList.map((u) => (
+            <Pick key={u.id} u={u} on onToggle={() => toggle(u)} />
+          ))}
+          <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.new.contacts")}</li>
+          {contacts.filter((u) => !picked[u.id]).map((u) => (
+            <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
+          ))}
+          {(q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4) && (
+            <>
+              <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</li>
+              {others.map((u) => (
+                <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
+              ))}
+            </>
+          )}
+          {contacts.length === 0 && q.trim().length < 2 && pickedList.length === 0 && (
+            <li className="px-8 py-10 text-center text-[14px] text-muted-foreground">{t("chats.group.hint")}</li>
+          )}
+        </ul>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">
+          <span className="text-[14px] text-muted-foreground">{pickedList.length ? t("chats.selected", { count: pickedList.length }) : t("chats.group.choose")}</span>
+          <Button disabled={pickedList.length === 0} onClick={() => setStep(2)}>
+            {t("common.next")} <ArrowRight size={16} className="rtl:-scale-x-100" />
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {header(t("chats.menu.newGroup"), t("common.back"), () => setStep(1))}
+      <div className="flex flex-col gap-5 px-5 md:px-6">
+        <div className="flex items-center gap-4">
+          <span className="metal grid size-[72px] shrink-0 place-items-center rounded-full">
+            <Users size={28} />
+          </span>
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("chats.group.name")} aria-label={t("chats.group.name")} maxLength={60} autoFocus className="glass h-14 min-w-0 flex-1 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
+        </div>
+        <textarea value={about} onChange={(e) => setAbout(e.target.value)} placeholder={t("chats.group.description")} aria-label={t("chats.group.description")} rows={3} maxLength={300} className="glass resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
+        {community && <p className="px-1 text-[13px] text-muted-foreground">{t("chats.group.inCommunity", { name: community.name })}</p>}
+        <div>
+          <p className="px-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("chats.group.members", { count: pickedList.length + 1 })}</p>
+          <div className="glass flex flex-wrap gap-2 rounded-[22px] p-3">
+            <span className="glass flex items-center gap-2 rounded-full py-1 ps-1 pe-3 text-[13px]">
+              <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={24} />
+              {t("common.you")}
+            </span>
+            {pickedList.map((u) => (
+              <span key={u.id} className="glass flex items-center gap-2 rounded-full py-1 ps-1 pe-3 text-[13px]">
+                <Avatar name={u.name} hue={u.hue} photo={u.photo} size={24} />
+                {u.name.split(" ")[0]}
+              </span>
+            ))}
+          </div>
+        </div>
+        {error && <p role="alert" className="px-1 text-[13.5px] leading-relaxed text-(--danger)">{errorText(error)}</p>}
+        <Button className="w-full" disabled={!name.trim() || busy || !!refused} onClick={create}>
+          {busy ? t("chats.group.creating") : t("chats.group.create")}
+        </Button>
+      </div>
+      <RefusedSheet
+        result={refused}
+        onClose={() => {
+          const id = refused?.chatId;
+          setRefused(null);
+          if (id) router.push(`/chats/${id}`);
+        }}
+      />
+    </>
+  );
+}
+
+function Pick({ u, on, onToggle }: { u: User; on: boolean; onToggle: () => void }) {
+  return (
+    <li>
+      <button onClick={onToggle} className="flex w-full items-center gap-3.5 px-5 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] md:px-6" aria-pressed={on}>
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={46} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
+          <span className="block truncate text-[13px] text-muted-foreground">{u.about || `@${u.handle}`}</span>
+        </span>
+        <span className={cn("grid size-6 place-items-center rounded-full border-2 transition-colors duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
+          <Tick on={on} size={13} strokeWidth={3} />
+        </span>
+      </button>
+    </li>
+  );
+}

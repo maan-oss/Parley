@@ -1,0 +1,39 @@
+import { DEFAULT_LANG, t, type Lang } from "./i18n";
+import { plainMarks } from "./format-text";
+import { systemText } from "./notices";
+import type { Message } from "./types";
+
+// The words an alert shows for a message, in the language the person reads Parley in. Used by the
+// open-tab alerts (components/parley/provider.tsx) and by Web Push. The one-word stand-ins are the ones
+// the chat list uses (thread.preview.*).
+export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
+  switch (m.kind) {
+    case "text":
+      return plainMarks(m.body.trim().slice(0, 200)) || t(lang, "thread.preview.message");
+    case "image":
+      return m.meta.viewOnce ? t(lang, "media.viewOnce.photoTitle") : t(lang, "thread.preview.photo");
+    case "album":
+      return t(lang, "thread.preview.photos", { count: m.meta.items?.length ?? 0 });
+    case "video":
+      return m.meta.viewOnce ? t(lang, "media.viewOnce.videoTitle") : t(lang, "thread.preview.video");
+    case "voice":
+      return t(lang, "thread.preview.voice");
+    case "sticker":
+      return t(lang, "thread.preview.sticker");
+    case "document":
+      return t(lang, "thread.preview.document");
+    case "location":
+      return m.meta.live ? t(lang, "thread.preview.live") : t(lang, "thread.preview.location");
+    case "contact":
+      return t(lang, "thread.preview.contact");
+    case "poll":
+      return t(lang, "thread.preview.poll");
+    case "event":
+      return t(lang, "thread.preview.eventNamed", { title: m.meta.title ?? "" });
+    case "system":
+      // "Ada added you", in the reader's language (lib/notices.ts).
+      return systemText(m, lang);
+    default:
+      return t(lang, "chats.alert.newMessage");
+  }
+}

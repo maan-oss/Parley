@@ -1,0 +1,730 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
+import { Copy, Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
+import { recoverAccount, signIn, signUp, accountStatus, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
+import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
+import { cn } from "@/lib/cn";
+import type { Key, Lang } from "@/lib/i18n";
+import type { Vars } from "@/lib/i18n/types";
+import type { Failure } from "@/lib/i18n/errors";
+import { CharCount, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
+import { LinkWithCode } from "./link-with-code";
+import { copyToClipboard } from "@/lib/clipboard";
+import { useI18n } from "./i18n";
+import { LanguageChips } from "./language-picker";
+
+// The bot check (Cloudflare Turnstile) is shown only when the server has it set up (botCheckSiteKey). Each token works
+// once, so the check is reset after every refused try.
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+type TurnstileApi = {
+  render: (el: HTMLElement, options: Record<string, unknown>) => string;
+  reset: (widgetId: string) => void;
+  remove: (widgetId: string) => void;
+};
+function turnstileApi(): TurnstileApi | undefined {
+  return (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+}
+function loadTurnstile(): Promise<void> {
+  return new Promise((resolve) => {
+    if (turnstileApi()) return resolve();
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
+    const script = existing ?? document.createElement("script");
+    if (!existing) {
+      script.src = TURNSTILE_SRC;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    script.addEventListener("load", () => resolve(), { once: true });
+  });
+}
+
+type Mode = "in" | "up" | "recover" | "link";
+type FieldName = "name" | "handle" | "phone" | "recovery" | "password" | "code";
+
+// A problem is kept as what went wrong, not its words, so it follows a change of language: a check made
+// here (a key in auth.check.* or errors.auth.*) or the server's refusal (a code in errors.*).
+type Problem = { check: Key; vars?: Vars } | { failure: Pick<Failure, "error" | "code" | "vars"> };
+
+// Passwords need this many characters, and usernames follow the server's rule (both are checked again there).
+const MIN_PASSWORD = 8;
+const MIN_HANDLE = 3;
+const MAX_HANDLE = 24;
+const MAX_NAME = 40;
+const HANDLE_RULE = /^[a-z0-9_.]{3,24}$/;
+
+// The order the fields appear in, so the first one with a problem is the one that takes focus.
+const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "code", "phone"];
+
+const submit =
+  "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
+const pill = "inline-flex h-11 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium transition-[transform,background-color] duration-200 active:scale-[0.97]";
+const textLink = "rounded-full px-3 py-1.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+
+// The field a refusal from the server is about, so it shows under that field rather than at the bottom.
+const FIELD_OF: Partial<Record<string, FieldName>> = {
+  "auth.nameMissing": "name",
+  "auth.handleInvalid": "handle",
+  "auth.handleTaken": "handle",
+  "auth.phoneInvalid": "phone",
+  "auth.phoneTaken": "phone",
+  "auth.passwordShort": "password",
+  "auth.mismatch": "password",
+  "auth.codeWrong": "code",
+  "auth.recoveryMismatch": "recovery",
+};
+
+// The invite link or call link the person opened before signing in, if any.
+function inviteNext() {
+  if (typeof window === "undefined") return null;
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && /^\/(join|call-link)\/[A-Za-z0-9_-]+$/.test(next) ? next : null;
+}
+
+// Where to go once signed in: back to that invite link, else their chats.
+function afterSignIn() {
+  return inviteNext() ?? "/chats";
+}
+
+// A new account goes to the first-run setup, then on to the invite link or its chats.
+function afterSignUp() {
+  const next = inviteNext();
+  return next ? `/setup?next=${encodeURIComponent(next)}` : "/setup";
+}
+
+// `linkToken` is set when the page was opened by scanning a link code's QR code with a phone's camera.
+// Nothing outside the page changes what a browser can do, so there is nothing to subscribe to.
+const noSubscribe = () => () => {};
+
+export function AuthScreen({ linkToken = null }: { linkToken?: string | null }) {
+  const router = useRouter();
+  const { t, lang, setLang, errorText } = useI18n();
+  const [mode, setMode] = useState<Mode>(linkToken ? "link" : "in");
+  const [busy, setBusy] = useState(false);
+  // The bot check's site key, once the server says it is on, and the token it gives for the next try.
+  const [botKey, setBotKey] = useState<string | null>(null);
+  const botBox = useRef<HTMLDivElement>(null);
+  const botToken = useRef<string | undefined>(undefined);
+  const botWidget = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    let live = true;
+    botCheckSiteKey().then((key) => { if (live) setBotKey(key); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  // Drawn into the form whenever the form is shown, and taken down when it goes, so it can be drawn again.
+  useEffect(() => {
+    if (!botKey || !botBox.current) return;
+    let cancelled = false;
+    const draw = () => {
+      const api = turnstileApi();
+      if (cancelled || !api || !botBox.current || botWidget.current) return;
+      botWidget.current = api.render(botBox.current, {
+        sitekey: botKey,
+        callback: (token: string) => { botToken.current = token; },
+        "expired-callback": () => { botToken.current = undefined; },
+        "error-callback": () => { botToken.current = undefined; },
+      });
+    };
+    if (turnstileApi()) draw();
+    else void loadTurnstile().then(draw);
+    return () => {
+      cancelled = true;
+      const api = turnstileApi();
+      if (api && botWidget.current) api.remove(botWidget.current);
+      botWidget.current = undefined;
+      botToken.current = undefined;
+    };
+  }, [botKey, mode]);
+  // A token works once: after a refused try, the check is cleared and drawn again for the next.
+  const resetBot = () => {
+    botToken.current = undefined;
+    const api = turnstileApi();
+    if (api && botWidget.current) api.reset(botWidget.current);
+  };
+  // Problems by field; `form` is one that belongs to no single field (the network, too many attempts).
+  const [problems, setProblems] = useState<Partial<Record<FieldName | "form", Problem>>>({});
+  // Counts how often each field was refused on sending, so the field shakes each time, not only the first.
+  const [tries, setTries] = useState<Partial<Record<FieldName, number>>>({});
+  // Set once the person picks a language here. Signing in then makes it the account's language;
+  // otherwise the account's own language is used. A new account always starts with the one on screen.
+  const [picked, setPicked] = useState(false);
+  const [needsCode, setNeedsCode] = useState(false);
+  // Whether this browser can sign in with a passkey. The server has no such check, so it starts as not offered.
+  const canPasskey = useSyncExternalStore(noSubscribe, browserSupportsWebAuthn, () => false);
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
+  // Set when the code on screen belongs to an account made just now, rather than a reset.
+  const [created, setCreated] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [name, setName] = useState("");
+  const [handle, setHandle] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
+  const [recovery, setRecovery] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const values: Record<FieldName, string> = { name, handle, phone, recovery, password, code };
+
+  const chooseLanguage = (next: Lang) => {
+    setLang(next);
+    setPicked(true);
+  };
+  const chosen = picked ? lang : undefined;
+
+  const switchMode = (next: Mode) => {
+    setMode(next);
+    setProblems({});
+    setNeedsCode(false);
+    setShowPassword(false);
+  };
+
+  const done = () => {
+    router.replace(created ? afterSignUp() : afterSignIn());
+    router.refresh();
+  };
+
+  // Signs in with a passkey: the browser offers the passkeys saved for this site, and the server checks the one chosen.
+  const signInWithPasskey = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const started = await passkeySignInOptions();
+      if (!started.ok) return refuse(started);
+      const response = await startAuthentication({ optionsJSON: started.options });
+      const res = await passkeySignIn(response, chosen);
+      if (!res.ok) return refuse(res);
+      return done();
+    } catch (err) {
+      // Closing the browser's prompt is not an error worth showing.
+      if (err instanceof Error && err.name === "NotAllowedError") return;
+      refuse({ error: t("errors.network"), code: "network" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Someone who is already signed in goes straight to their chats. A fresh sign-up stays here to show its recovery code.
+  useEffect(() => {
+    let alive = true;
+    void accountStatus().then((status) => {
+      if (alive && status.signedIn) router.replace(afterSignIn());
+    });
+    return () => {
+      alive = false;
+    };
+  }, [router]);
+
+  const words = (p: Problem | undefined) => (!p ? null : "check" in p ? t(p.check, p.vars) : errorText(p.failure));
+
+  // What is wrong with one field, if anything, from what is typed in it. The browser makes these checks in the
+  // person's language, and the server makes them again.
+  const problemOf = (field: FieldName, value: string): Problem | undefined => {
+    switch (field) {
+      case "name":
+        return mode === "up" && !value.trim() ? { check: "auth.check.name" } : undefined;
+      case "handle":
+        if (!value.trim()) return { check: "auth.check.username" };
+        return mode === "up" && !HANDLE_RULE.test(value) ? { check: "errors.auth.handleInvalid" } : undefined;
+      case "recovery":
+        return mode === "recover" && !value.trim() ? { check: "auth.check.recoveryCode" } : undefined;
+      case "password":
+        if (!value) return { check: "auth.check.password" };
+        return mode !== "in" && value.length < MIN_PASSWORD ? { check: "errors.auth.passwordShort", vars: { min: MIN_PASSWORD } } : undefined;
+      case "code":
+        return mode === "in" && needsCode && !value.trim() ? { check: "auth.check.twoStep" } : undefined;
+      case "phone":
+        return undefined;
+    }
+  };
+
+  // Typing re-checks a field that already has a problem, so its message goes as soon as it's right, and a
+  // new one waits until the field is left. Any typing also clears what the server said.
+  const edit = (field: FieldName, set: (v: string) => void, clean: (v: string) => string = (v) => v) => (raw: string) => {
+    const v = clean(raw);
+    set(v);
+    setProblems((p) => {
+      const next = { ...p };
+      delete next.form;
+      if (p[field]) {
+        const again = problemOf(field, v);
+        if (again) next[field] = again;
+        else delete next[field];
+      }
+      return next;
+    });
+  };
+
+  // Leaving a field checks it, if it has something in it or already has a problem. A field that was never
+  // touched isn't flagged until the form is sent.
+  const left = (field: FieldName) => () => {
+    const v = values[field];
+    if (!v && !problems[field]) return;
+    setProblems((p) => {
+      const next = { ...p };
+      const again = problemOf(field, v);
+      if (again) next[field] = again;
+      else delete next[field];
+      return next;
+    });
+  };
+
+  const bump = (fields: FieldName[]) =>
+    setTries((n) => {
+      const next = { ...n };
+      for (const f of fields) next[f] = (next[f] ?? 0) + 1;
+      return next;
+    });
+
+  // Every check at once, when the form is sent. The first field with a problem takes focus, and each one shakes.
+  const check = (): boolean => {
+    const found: Partial<Record<FieldName, Problem>> = {};
+    for (const f of FIELD_ORDER) {
+      const p = problemOf(f, values[f]);
+      if (p) found[f] = p;
+    }
+    setProblems(found);
+    const bad = FIELD_ORDER.filter((f) => found[f]);
+    bump(bad);
+    if (bad[0]) formRef.current?.querySelector<HTMLInputElement>(`#auth-${bad[0]}`)?.focus();
+    return bad.length === 0;
+  };
+
+  const refuse = (failure: Pick<Failure, "error" | "code" | "vars">) => {
+    resetBot();
+    const field = failure.code ? FIELD_OF[failure.code] : undefined;
+    setProblems({ [field ?? "form"]: { failure } });
+    if (field) {
+      bump([field]);
+      formRef.current?.querySelector<HTMLInputElement>(`#auth-${field}`)?.focus();
+    }
+  };
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy || !check()) return;
+    setBusy(true);
+    try {
+      if (mode === "in") {
+        const res = await signIn({ handle, password, code: needsCode ? code : undefined, language: chosen, botToken: botToken.current });
+        if (!res.ok) return refuse(res);
+        if (res.needsCode) {
+          setNeedsCode(true);
+          return;
+        }
+        return done();
+      }
+      if (mode === "up") {
+        const res = await signUp({ name, handle, password, phone, language: lang, botToken: botToken.current });
+        if (!res.ok) return refuse(res);
+        setCreated(true);
+        return setRecoveryCode(res.recoveryCode);
+      }
+      const res = await recoverAccount({ handle, recoveryCode: recovery, password, language: chosen, botToken: botToken.current });
+      if (!res.ok) return refuse(res);
+      return setRecoveryCode(res.recoveryCode);
+    } catch {
+      refuse({ error: t("errors.network"), code: "network" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (mode === "link") {
+    return (
+      <Shell>
+        <LinkWithCode
+          initialToken={linkToken}
+          onBack={() => switchMode("in")}
+          onSignedIn={() => {
+            router.replace(afterSignIn());
+            router.refresh();
+          }}
+        />
+      </Shell>
+    );
+  }
+
+  if (recoveryCode) {
+    // The code is saved as a plain text file too, with the username it belongs to, so it can be kept with
+    // other things rather than only on this screen.
+    const download = () => {
+      const text = `Parley\n${t("auth.field.recoveryCode")}: ${recoveryCode}\n${t("auth.field.username")}: ${handle}\n\n${t("auth.recovery.fileNote")}\n`;
+      const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "parley-recovery-code.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    return (
+      <Shell>
+        <div className="flex flex-col items-center gap-4 text-center">
+          <span className="metal grid size-16 place-items-center rounded-[22px] shadow-[0_18px_36px_-16px_rgb(0_0_0/0.55)]">
+            <KeyRound size={28} strokeWidth={1.7} />
+          </span>
+          <div>
+            <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recovery.title")}</h1>
+            <p className="mx-auto mt-2 max-w-[36ch] text-[15px] leading-relaxed text-muted-foreground">{t("auth.recovery.body")}</p>
+          </div>
+        </div>
+        <div className="glass rounded-[22px] p-4">
+          <code dir="ltr" className="block text-center font-mono text-[18px] font-medium tracking-[0.08em] break-all select-all">
+            {recoveryCode}
+          </code>
+          <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={async () => {
+                if (await copyToClipboard(recoveryCode)) setCopied(true);
+                else refuse({ error: t("common.copyFailed") });
+              }}
+              className={cn(pill, copied ? "metal" : "glass hover:bg-foreground/[0.05]")}
+            >
+              {copied ? <Check size={14} strokeWidth={2.4} /> : <Copy size={14} />} {copied ? t("common.copied") : t("common.copy")}
+            </button>
+            <button type="button" onClick={download} className={cn(pill, "glass hover:bg-foreground/[0.05]")}>
+              <Download size={14} /> {t("auth.recovery.download")}
+            </button>
+          </div>
+        </div>
+        {/* Held, not clicked: the code is the only way back in, so going on takes a deliberate press. */}
+        <div className="flex flex-col gap-2.5">
+          <HoldButton onConfirm={done} className={submit}>
+            {t("auth.recovery.continue")}
+          </HoldButton>
+          <p className="text-center text-[13px] text-muted-foreground">{t("auth.recovery.hold")}</p>
+        </div>
+      </Shell>
+    );
+  }
+
+  const passwordLabel = mode === "recover" ? t("auth.field.newPassword") : t("auth.field.password");
+  // The username and password each say how far they are from their rule, and get a check once they pass it.
+  const handleOk = mode === "up" && HANDLE_RULE.test(handle);
+  const handleHint =
+    mode === "up" && !handleOk
+      ? handle.length > 0 && handle.length < MIN_HANDLE
+        ? t("auth.field.addMore", { count: MIN_HANDLE - handle.length })
+        : t("auth.field.usernameHint")
+      : undefined;
+  const passwordOk = mode !== "in" && password.length >= MIN_PASSWORD;
+  const passwordHint =
+    mode === "in" || passwordOk
+      ? undefined
+      : password.length > 0
+        ? t("auth.field.addMore", { count: MIN_PASSWORD - password.length })
+        : t("auth.field.passwordRule", { min: MIN_PASSWORD });
+
+  return (
+    <Shell>
+      <AnimatePresence mode="wait" initial={false}>
+        {mode === "recover" ? (
+          <motion.div key="recover" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-4 text-center">
+            <Logo size={56} className="drop-shadow-[0_16px_22px_rgb(0_0_0/0.22)]" />
+            <div>
+              <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
+              <p className="mx-auto mt-2 max-w-[36ch] text-[14.5px] leading-relaxed text-muted-foreground">{t("auth.recover.text")}</p>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div key="brand" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-3 text-center">
+            <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
+            <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
+            <p className="text-[14.5px] leading-relaxed text-balance text-muted-foreground">{t("auth.welcome.tagline")}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {mode !== "recover" && (
+        <Segmented
+          id="auth-mode"
+          label={t("auth.mode.label")}
+          value={mode}
+          onChange={(v) => switchMode(v as Mode)}
+          options={[
+            { value: "in", label: t("auth.mode.signIn") },
+            { value: "up", label: t("auth.mode.signUp") },
+          ]}
+        />
+      )}
+
+      <form ref={formRef} onSubmit={onSubmit} noValidate className="-mb-2 flex flex-col">
+        <AnimatePresence initial={false}>
+          {mode === "up" && (
+            <Reveal key="name">
+              <TextField
+                id="auth-name"
+                label={t("auth.field.name")}
+                value={name}
+                onChange={edit("name", setName)}
+                onBlur={left("name")}
+                maxLength={MAX_NAME}
+                limit={MAX_NAME}
+                ok={!!name.trim()}
+                autoComplete="name"
+                error={words(problems.name)}
+                shake={tries.name}
+              />
+            </Reveal>
+          )}
+        </AnimatePresence>
+        <TextField
+          id="auth-handle"
+          label={t("auth.field.username")}
+          value={handle}
+          onChange={edit("handle", setHandle, (v) => v.toLowerCase())}
+          onBlur={left("handle")}
+          maxLength={MAX_HANDLE}
+          limit={MAX_HANDLE}
+          ok={handleOk}
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          hint={handleHint}
+          error={words(problems.handle)}
+          shake={tries.handle}
+        />
+        <AnimatePresence initial={false}>
+          {mode === "recover" && (
+            <Reveal key="recovery">
+              <TextField
+                id="auth-recovery"
+                label={t("auth.field.recoveryCode")}
+                value={recovery}
+                onChange={edit("recovery", setRecovery)}
+                onBlur={left("recovery")}
+                autoCapitalize="characters"
+                spellCheck={false}
+                inputClassName={recovery ? "font-mono tracking-[0.06em]" : undefined}
+                error={words(problems.recovery)}
+                shake={tries.recovery}
+              />
+            </Reveal>
+          )}
+        </AnimatePresence>
+        <TextField
+          id="auth-password"
+          label={passwordLabel}
+          type={showPassword ? "text" : "password"}
+          value={password}
+          onChange={edit("password", setPassword)}
+          onBlur={left("password")}
+          autoComplete={mode === "in" ? "current-password" : "new-password"}
+          placeholder={mode === "recover" ? t("auth.field.newPasswordHint", { min: MIN_PASSWORD }) : mode === "up" ? t("auth.field.passwordHint", { min: MIN_PASSWORD }) : undefined}
+          ok={passwordOk}
+          error={words(problems.password)}
+          hint={passwordHint}
+          shake={tries.password}
+          // Hidden, the password is dots: they're spaced out and a touch larger so each one reads as its own mark.
+          // The field stays a real password input, so password managers and autofill still work with it.
+          inputClassName={showPassword ? undefined : "tracking-[0.2em] text-[18px]"}
+          trailing={
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? t("auth.field.hidePassword") : t("auth.field.showPassword")}
+              aria-pressed={showPassword}
+              className="hit-area relative me-2 grid size-9 shrink-0 place-items-center rounded-xl text-muted-foreground transition-[background-color,color,transform] duration-150 ease-out hover:bg-foreground/[0.06] hover:text-foreground focus:outline-none focus-visible:bg-foreground/[0.06] focus-visible:text-foreground active:scale-95"
+            >
+              {showPassword ? <EyeOff size={18} strokeWidth={1.8} /> : <Eye size={18} strokeWidth={1.8} />}
+            </button>
+          }
+        />
+        {/* Optional, so it comes after everything that's needed. */}
+        <AnimatePresence initial={false}>
+          {mode === "up" && (
+            <Reveal key="phone">
+              <TextField id="auth-phone" label={t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} />
+            </Reveal>
+          )}
+          {mode === "in" && needsCode && (
+            <Reveal key="code">
+              <TextField
+                id="auth-code"
+                label={t("auth.field.twoStep")}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                value={code}
+                onChange={edit("code", setCode)}
+                onBlur={left("code")}
+                maxLength={8}
+                autoFocus
+                inputClassName="tracking-[0.2em]"
+                hint={t("auth.field.twoStepHint")}
+                error={words(problems.code)}
+                shake={tries.code}
+              />
+            </Reveal>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence initial={false}>
+          {problems.form && (
+            <Reveal key="form-problem">
+              <p role="alert" className="mb-3 flex items-start gap-2 rounded-2xl bg-destructive/10 px-4 py-3 text-[14px] leading-snug text-destructive">
+                <CircleAlert size={16} className="mt-px shrink-0" />
+                {words(problems.form)}
+              </p>
+            </Reveal>
+          )}
+        </AnimatePresence>
+
+        {botKey && <div ref={botBox} className="mt-3 flex justify-center" />}
+        <button type="submit" disabled={busy} aria-busy={busy || undefined} className={`${submit} mt-1 mb-2`}>
+          {busy && <Spinner size={17} />}
+          {busy
+            ? t("common.working")
+            : mode === "in"
+              ? needsCode
+                ? t("common.confirm")
+                : t("auth.submit.signIn")
+              : mode === "up"
+                ? t("auth.submit.signUp")
+                : t("auth.submit.reset")}
+        </button>
+      </form>
+
+      {mode === "in" && canPasskey && !needsCode && (
+        <button type="button" onClick={() => void signInWithPasskey()} disabled={busy} className="glass flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold transition-colors hover:bg-foreground/[0.05] disabled:opacity-60">
+          <KeyRound size={17} aria-hidden /> {t("auth.passkey.signIn")}
+        </button>
+      )}
+
+      <div className="flex flex-col items-center gap-1 text-[14px]">
+        {mode === "in" && (
+          <>
+            <button type="button" onClick={() => switchMode("link")} className={textLink}>
+              {t("auth.link.withCode")}
+            </button>
+            <button type="button" onClick={() => switchMode("recover")} className={textLink}>
+              {t("auth.link.forgot")}
+            </button>
+          </>
+        )}
+        {mode === "recover" && (
+          <button type="button" onClick={() => switchMode("in")} className={textLink}>
+            {t("auth.link.backToSignIn")}
+          </button>
+        )}
+      </div>
+
+      <LanguageChips value={lang} onChange={chooseLanguage} />
+    </Shell>
+  );
+}
+
+// A text field whose label sits inside it and moves up out of the way once there's something typed, so the
+// field keeps its name when filled. Under it sits its problem, or a hint, and on the right how much of its limit is
+// used once that's near. A field that passes its check shows a tick. A refused field shakes.
+function TextField({
+  id,
+  label,
+  error,
+  hint,
+  trailing,
+  inputClassName,
+  onChange,
+  limit,
+  ok = false,
+  shake,
+  ...input
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
+  id: string;
+  label: string;
+  error?: string | null;
+  hint?: string;
+  trailing?: ReactNode;
+  inputClassName?: string;
+  onChange: (value: string) => void;
+  // The most the field takes; the count shows once it's near.
+  limit?: number;
+  ok?: boolean;
+  // Goes up each time the field is refused on sending.
+  shake?: number;
+}) {
+  const shaker = useShake<HTMLDivElement>(shake);
+  const value = String(input.value ?? "");
+  const counted = limit !== undefined && nearLimit(value.length, limit);
+  // Whether the label has to stay lifted: it's set from the value here, not from CSS peer selectors (which didn't
+  // reliably match a filled field), so a filled field keeps its name above its text.
+  const filled = value.length > 0;
+  const note = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
+  const showRow = !!error || !!hint || counted;
+  return (
+    <div className="pb-3">
+      <div ref={shaker} className="field relative flex h-14 items-center rounded-2xl" data-invalid={error ? "true" : undefined}>
+        <input
+          id={id}
+          aria-label={label}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={note}
+          onChange={(e) => onChange(e.target.value)}
+          {...input}
+          // The label does the placeholder's job; the placeholder (kept for screen readers' hints) stays unseen,
+          // and is what tells the label whether the field is empty.
+          placeholder={input.placeholder || " "}
+          className={cn("peer h-full min-w-0 flex-1 bg-transparent ps-4 pe-4 pt-[19px] pb-[5px] text-start text-[16px] outline-none placeholder:text-transparent", inputClassName)}
+        />
+        <label
+          htmlFor={id}
+          className={cn(
+            "pointer-events-none absolute start-4 top-1/2 max-w-[calc(100%-2rem)] origin-[0_50%] -translate-y-1/2 truncate text-[16px] text-muted-foreground transition-[top,scale,color] duration-150 ease-out rtl:origin-[100%_50%]",
+            filled ? "top-[17px] scale-[0.74]" : "peer-focus:top-[17px] peer-focus:scale-[0.74]",
+            error && "peer-focus:text-destructive",
+          )}
+        >
+          {label}
+        </label>
+        <AnimatePresence initial={false}>
+          {ok && (
+            <motion.span
+              key="ok"
+              aria-hidden
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={popSpring}
+              className="grid size-8 shrink-0 place-items-center rounded-full text-(--fresh-ink)"
+            >
+              <Check size={16} strokeWidth={2.4} />
+            </motion.span>
+          )}
+        </AnimatePresence>
+        {trailing}
+      </div>
+      {showRow && (
+        <div className="flex items-start justify-between gap-3 px-1 pt-1.5">
+          <div className="min-w-0 flex-1">
+            <AnimatePresence initial={false} mode="wait">
+              {error ? (
+                <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
+                  <CircleAlert size={14} className="mt-[2px] shrink-0" />
+                  {error}
+                </motion.p>
+              ) : hint ? (
+                // Keyed by its words, so a hint that changes as you type fades to the new one.
+                <motion.p key={`hint-${hint}`} id={`${id}-hint`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast} className="text-[12.5px] text-muted-foreground">
+                  {hint}
+                </motion.p>
+              ) : null}
+            </AnimatePresence>
+          </div>
+          {limit !== undefined && <CharCount value={value} max={limit} />}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Shell({ children }: { children: ReactNode }) {
+  return (
+    // Motion here follows the device's reduced-motion setting; there's no account setting to read yet.
+    <MotionConfig reducedMotion="user">
+      <main className="app-canvas flex min-h-0 flex-1 overflow-y-auto px-4 py-10">
+        <div className="enter-stagger m-auto flex w-full max-w-[400px] flex-col gap-5">{children}</div>
+      </main>
+    </MotionConfig>
+  );
+}

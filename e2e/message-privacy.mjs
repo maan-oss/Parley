@@ -1,0 +1,173 @@
+// Who can message you, and finding people in a phone's contacts. Ben keeps new chats to nobody, so Ann, who shares no
+// chat with him, is refused by name when she opens one from New chat (a search still finds him). Cat chatted with Ben before
+// he changed the choice, so she still opens her chat. Ben allows everyone again and Ann opens one. Ann's phone lists Ben's
+// number and Dan's: "From your phone's contacts" finds Ben, not Dan (he has blocked Ann), and a number nobody has finds no
+// one. The headless browser has no Contact Picker, so the test gives Ann's page one that returns the numbers it is given.
+// Needs PARLEY_URL and DATABASE_URL to read and change the stored documents.
+import { chromium } from "playwright-core";
+import { DB_URL, withDb } from "./support/db.mjs";
+import os from "node:os";
+import fs from "node:fs";
+import path from "node:path";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "message-privacy");
+fs.mkdirSync(OUT, { recursive: true });
+if (!DB_URL) throw new Error("DATABASE_URL must be set, to read and change the stored documents");
+const R = Date.now().toString(36).slice(-5);
+// Phone numbers unique to this run, so no account from an earlier run shares one (digits only, as sign-up stores them).
+const NUM = String(Date.now()).slice(-7);
+// Ann's own number gives the country code for numbers her contacts hold without one (the same national length as hers).
+const ANN = { name: "Ann Importer", handle: `ann${R}`, pw: "message-pass-1", phone: `9196${NUM}` };
+const BEN = { name: "Ben Closed", handle: `ben${R}`, pw: "message-pass-2", phone: `9198${NUM}` };
+const CAT = { name: "Cat Earlier", handle: `cat${R}`, pw: "message-pass-3" };
+const DAN = { name: "Dan Blocker", handle: `dan${R}`, pw: "message-pass-4", phone: `9177${NUM}` };
+const NOBODY_PHONE = `1${NUM}9`;
+const T = 30000;
+
+// Stands in for the browser's Contact Picker. It returns the numbers the test has set on window.__picks.
+const CONTACT_PICKER = () => {
+  window.ContactsManager = function ContactsManager() {};
+  Object.defineProperty(navigator, "contacts", {
+    configurable: true,
+    value: { select: async () => (window.__picks ?? []).map((tel) => ({ tel: [tel] })) },
+  });
+};
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+let failed = 0;
+const log = (ok, label, extra = "") => {
+  if (!ok) failed += 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
+const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
+
+async function signUp(page, who) {
+  await page.goto(`${BASE}/welcome`);
+  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page.waitForURL("**/setup", { timeout: T });
+  await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+
+async function userIdOf(handle) {
+  return withDb(async (db) => (await db.one("SELECT id FROM users WHERE handle = ?", handle))?.id);
+}
+
+// The browser shows a choice at once and sends it after, so wait until the server holds the value.
+async function storedSetting(userId, key, value) {
+  for (let i = 0; i < 60; i++) {
+    const same = await withDb(async (db) => {
+      const row = await db.one("SELECT json FROM docs WHERE user_id = ?", userId);
+      return row ? JSON.parse(row.json).settings?.[key] === value : false;
+    });
+    if (same) return true;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return false;
+}
+
+// Sets Who can message you on the privacy screen, choosing one of its options by its first word.
+async function chooseMessages(page, option) {
+  await page.goto(`${BASE}/settings/privacy`);
+  await page.getByRole("button", { name: /Who can message you/ }).click();
+  await page.getByRole("radiogroup", { name: "Who can message you" }).getByRole("radio", { name: new RegExp(`^${option}`) }).click();
+}
+
+// Opens a person from New chat by searching their username. Waits for the result to appear first.
+async function openFromNewChat(page, who) {
+  await page.goto(`${BASE}/new/chat`);
+  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.locator("button", { hasText: who.name }).first().click({ timeout: T });
+}
+
+const refusal = (page) => page.getByText(/isn.t taking new chats from you/).first();
+
+const annCtx = await browser.newContext();
+const benCtx = await browser.newContext();
+const catCtx = await browser.newContext();
+const danCtx = await browser.newContext();
+const A = await annCtx.newPage();
+const B = await benCtx.newPage();
+const C = await catCtx.newPage();
+const D = await danCtx.newPage();
+
+try {
+  await A.addInitScript(CONTACT_PICKER);
+  await signUp(A, ANN);
+  await signUp(B, BEN);
+  await signUp(C, CAT);
+  await signUp(D, DAN);
+  const annId = await userIdOf(ANN.handle);
+  const benId = await userIdOf(BEN.handle);
+  // Ann, Ben and Dan get the phone numbers Ann's contacts will hold, and Dan blocks Ann.
+  await withDb(async (db) => {
+    await db.run("UPDATE users SET phone = ? WHERE id = ?", ANN.phone, annId);
+    await db.run("UPDATE users SET phone = ? WHERE id = ?", BEN.phone, benId);
+    await db.run("UPDATE users SET phone = ? WHERE id = ?", DAN.phone, await userIdOf(DAN.handle));
+    await db.run("INSERT INTO blocks (user_id, blocked_id) VALUES (?, ?)", await userIdOf(DAN.handle), annId);
+  });
+
+  // Before the choice changes, Cat opens a chat with Ben.
+  await openFromNewChat(C, BEN);
+  await C.waitForURL("**/chats/**", { timeout: T });
+  log(true, "Cat opens a chat with Ben while he takes chats from everyone");
+
+  // Ben keeps new chats to nobody. The screen saves it, and the row shows the choice.
+  await chooseMessages(B, "Nobody");
+  log(await storedSetting(benId, "messagesFrom", "nobody"), "Ben's choice is saved: nobody");
+  await B.goto(`${BASE}/settings/privacy`);
+  log((await B.getByRole("button", { name: /Who can message you/ }).filter({ hasText: /Nobody/ }).count()) > 0, "the privacy row shows Nobody");
+  await shot(B, "1-ben-nobody.png");
+
+  // Ann, who shares no chat with Ben, is refused by name. A search still finds him, and she stays on New chat.
+  await openFromNewChat(A, BEN);
+  await refusal(A).waitFor({ timeout: T });
+  log(!A.url().includes("/chats/") && A.url().includes("/new/chat"), "Ann is refused and stays on New chat", A.url());
+  await shot(A, "2-ann-refused.png");
+
+  // Cat's chat was made before the change, so it still opens.
+  await openFromNewChat(C, BEN);
+  await C.waitForURL("**/chats/**", { timeout: T });
+  log(true, "Cat still opens her chat with Ben");
+
+  // From your phone's contacts: Ben is found, Dan isn't (he has blocked Ann). Ben's number is saved without his country
+  // code, as phones often hold it; Ann's own number supplies the code.
+  await A.goto(`${BASE}/new/chat`);
+  await A.evaluate((picks) => {
+    window.__picks = picks;
+  }, [BEN.phone.slice(2), `+${DAN.phone}`]);
+  await A.getByRole("button", { name: /From your phone/ }).click();
+  await A.getByText(BEN.name, { exact: true }).waitFor({ timeout: T });
+  log(true, "the phone's contacts find Ben from a number saved without his country code (finding someone is separate from opening a chat)");
+  log((await A.getByText(DAN.name, { exact: true }).count()) === 0, "Dan, who has blocked Ann, isn't listed");
+  await shot(A, "3-ann-import.png");
+
+  // A number nobody has on Parley finds no one.
+  await A.evaluate((picks) => {
+    window.__picks = picks;
+  }, [`+${NOBODY_PHONE}`]);
+  await A.getByRole("button", { name: /From your phone/ }).click();
+  await A.getByText("None of these numbers are on Parley.").waitFor({ timeout: T });
+  log(true, "a number nobody has on Parley finds no one");
+
+  // Ben allows everyone again, and Ann can open a chat with him.
+  await chooseMessages(B, "Everyone");
+  log(await storedSetting(benId, "messagesFrom", "everyone"), "Ben's choice is saved: everyone");
+  await openFromNewChat(A, BEN);
+  await A.waitForURL("**/chats/**", { timeout: T });
+  log(true, "once Ben allows everyone, Ann opens a chat with him");
+} catch (e) {
+  failed += 1;
+  console.log(`FAIL run — ${e.message}`);
+  await Promise.all([A, B, C, D].map((p, i) => shot(p, `fail-${i}.png`)));
+} finally {
+  await browser.close();
+}
+console.log(failed === 0 ? "ALL PASS" : `${failed} FAILED`);
+process.exit(failed === 0 ? 0 : 1);

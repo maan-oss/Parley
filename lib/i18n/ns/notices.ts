@@ -1,0 +1,52 @@
+import type { Messages } from "../types";
+
+// The lines Parley writes into a chat when something happens in it: a group is made, renamed or given a new
+// photo, someone is added, leaves or becomes an admin, a rule changes. The server saves each one as a key and
+// its values (meta.notice, lib/notices.ts), and every screen draws it in the reader's language. "…You" is the
+// line the person who did it reads. {who} and {them} are people's first names; {names} is a list of them,
+// joined the language's own way. "rule.*" are the group permission changes (lib/groups.ts).
+
+export const en = {
+  created: "{who} created “{name}”",
+  createdYou: "You created “{name}”",
+  added: "{who} added {names}",
+  addedYou: "You added {names}",
+  addedYouTo: "{who} added you",
+  joinedByLink: "{who} joined using an invite link",
+  joinedByLinkYou: "You joined using an invite link",
+  left: "{who} left",
+  leftYou: "You left",
+  removed: "{who} removed {them}",
+  removedYou: "You removed {them}",
+  removedYouBy: "{who} removed you",
+  madeYouAdmin: "{who} made you an admin",
+  dismissedYouAdmin: "{who} dismissed you as admin",
+  noLongerAdmin: "You’re no longer an admin",
+  nowAdmin: "You’re now an admin",
+  renamed: "{who} changed the group name to “{name}”",
+  renamedYou: "You changed the group name to “{name}”",
+  descriptionChanged: "{who} changed the group description",
+  descriptionChangedYou: "You changed the group description",
+  descriptionDeleted: "{who} deleted the group description",
+  descriptionDeletedYou: "You deleted the group description",
+  photoChanged: "{who} changed the group photo",
+  photoChangedYou: "You changed the group photo",
+  photoRemoved: "{who} removed the group photo",
+  photoRemovedYou: "You removed the group photo",
+  channelPhotoChanged: "{who} changed the channel photo",
+  channelPhotoChangedYou: "You changed the channel photo",
+  channelPhotoRemoved: "{who} removed the channel photo",
+  channelPhotoRemovedYou: "You removed the channel photo",
+  "rule.sendAdmins": "{who} changed this group's settings to allow only admins to send messages to this group",
+  "rule.sendAdminsYou": "You changed this group's settings to allow only admins to send messages to this group",
+  "rule.sendAll": "{who} changed this group's settings to allow all members to send messages to this group",
+  "rule.sendAllYou": "You changed this group's settings to allow all members to send messages to this group",
+  "rule.editInfoAdmins": "{who} changed this group's settings to allow only admins to edit this group's info",
+  "rule.editInfoAdminsYou": "You changed this group's settings to allow only admins to edit this group's info",
+  "rule.editInfoAll": "{who} changed this group's settings to allow all members to edit this group's info",
+  "rule.editInfoAllYou": "You changed this group's settings to allow all members to edit this group's info",
+  "rule.addMembersAdmins": "{who} changed this group's settings to allow only admins to add others to this group",
+  "rule.addMembersAdminsYou": "You changed this group's settings to allow only admins to add others to this group",
+  "rule.addMembersAll": "{who} changed this group's settings to allow all members to add others to this group",
+  "rule.addMembersAllYou": "You changed this group's settings to allow all members to add others to this group",
+} satisfies Messages;

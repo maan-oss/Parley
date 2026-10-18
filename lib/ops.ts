@@ -1,0 +1,586 @@
+import { DEFAULT_PERMISSIONS } from "./groups";
+import type { MeetProfile } from "./meet";
+import type { BroadcastList, Chat, ChatFolder, Community, GroupPermissions, Id, LinkPreview, Message, Settings, State, Status, CallLog, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
+
+// Every change to a person's view of Parley is one of these operations.
+// Client-made changes are applied at once (optimistic) and sent to the server, which
+// checks them, applies them to every affected person's saved copy, and pushes the
+// operations on to those people. Both sides run this same reducer.
+export type Op =
+  | { type: "insert"; message: Message; bumpUnread: boolean }
+  | { type: "react"; messageId: Id; userId: Id; emoji: string }
+  | { type: "delete"; messageId: Id; forEveryone: boolean }
+  | { type: "star"; messageId: Id; value: boolean }
+  | { type: "pin"; messageId: Id; value: boolean; at: number; until?: number }
+  | { type: "edit"; messageId: Id; body: string; cipher?: string }
+  | { type: "vote"; messageId: Id; index: number; userId: Id }
+  // A person answers a group event. `choice: null` takes the answer back.
+  | { type: "rsvp"; messageId: Id; userId: Id; choice: RsvpChoice | null }
+  | { type: "ticks"; messageIds: Id[]; ticks: Ticks; at?: number }
+  // Someone opened a view once photo or video. Sent by the server only, to the opener and the sender.
+  | { type: "viewOnceOpened"; messageId: Id; userId: Id; at: number }
+  // The card for a message's web link, or null to drop it. Sent by the server only.
+  | { type: "linkPreview"; messageId: Id; preview: LinkPreview | null }
+  // A new position for a live location, and the sender stopping it early.
+  | { type: "liveLocation"; messageId: Id; lat: number; lng: number; at: number }
+  | { type: "liveStop"; messageId: Id; at: number }
+  // Your own settings for one chat. `locked` is set by the server only, after the PIN is checked.
+  | { type: "older"; chatId: Id; messages: Message[]; more: boolean }
+  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "disappearing" | "unread" | "autoTranslate">> }
+  | { type: "read"; chatId: Id }
+  | { type: "clear"; chatId: Id }
+  | { type: "newChat"; chat: Chat; messages: Message[] }
+  | { type: "exit"; chatId: Id; userId: Id; message: Message | null }
+  | { type: "remove"; chatId: Id }
+  | { type: "members"; chatId: Id; memberIds: Id[]; message: Message | null }
+  | { type: "setMembers"; chatId: Id; memberIds: Id[]; message: Message | null }
+  | { type: "block"; userId: Id; value: boolean }
+  | { type: "report"; chatId: Id; at: number }
+  | { type: "settings"; patch: Partial<Settings> }
+  | { type: "profile"; name: string; about: string }
+  // Meet people: languages, interests, area, and who can find you. The server checks it and sends back the whole profile.
+  | { type: "meet"; patch: Partial<MeetProfile> }
+  // Your own profile photo: a /media/ path, or "" to remove it.
+  | { type: "photo"; src: string }
+  // Your profile banner: a /media/ path, or "" to remove it.
+  | { type: "banner"; src: string }
+  // A group's photo, set by one of its admins. The server adds the "changed the group photo" line.
+  | { type: "chatPhoto"; chatId: Id; src: string; message: Message | null }
+  // A group's name or description, and its rules. The server checks who may, and adds the line saying who did it.
+  | { type: "groupInfo"; chatId: Id; patch: { name?: string; description?: string }; message: Message | null }
+  | { type: "groupPermissions"; chatId: Id; patch: Partial<GroupPermissions>; message: Message | null }
+  // Someone made a group admin, or dismissed as one. Only the person it happens to gets a line.
+  | { type: "admin"; chatId: Id; userId: Id; value: boolean; message: Message | null }
+  // An admin removes someone from a group. The removed person gets an "exit" instead.
+  | { type: "removeMember"; chatId: Id; userId: Id; message: Message | null }
+  // Your broadcast lists, and what you sent to one. A broadcast message reaches each recipient as a
+  // normal message in their one-to-one chat with you; this copy only fills the list's own thread.
+  | { type: "broadcastList"; list: BroadcastList }
+  | { type: "removeBroadcast"; id: Id }
+  // copyIds: the id of each recipient's own copy, chosen by the sender so its browser can read them back.
+  | { type: "broadcastMessage"; listId: Id; message: Message; copyIds?: Record<Id, Id> }
+  | { type: "addStatus"; status: Status }
+  // A status update is gone for this person: its owner deleted it, or a privacy change hides it from them.
+  | { type: "removeStatus"; id: Id }
+  | { type: "viewStatus"; id: Id }
+  | { type: "statusView"; statusId: Id; viewer: Id; at: number }
+  // Someone reacts to a status update. The owner's copy lists it; the reactor's copy remembers their pick.
+  | { type: "statusReact"; statusId: Id; userId: Id; emoji: string; at: number }
+  // Hide or show a person's updates in your own Updates list.
+  | { type: "muteUpdates"; userId: Id; value: boolean }
+  | { type: "addCall"; call: CallLog }
+  | { type: "removeCall"; id: Id }
+  | { type: "clearCalls" }
+  | { type: "shortcut"; chatId: Id; value: boolean }
+  // The whole list of the person's chat folders, as they now stand (the server checks it: lib/folders.ts).
+  | { type: "folders"; folders: ChatFolder[] }
+  // Advanced chat privacy, set for everyone in the chat (the server checks who may change it).
+  | { type: "chatPrivacy"; chatId: Id; value: boolean }
+  // Whether a group approves new members (the server checks that only its admins change it).
+  | { type: "joinApproval"; chatId: Id; value: boolean }
+  | { type: "replace"; state: State } // local only: a full copy from the server
+  | { type: "schedule"; call: ScheduledCall }
+  | { type: "unschedule"; id: Id }
+  | { type: "reschedule"; call: ScheduledCall }
+  | { type: "favorite"; userId: Id; value: boolean }
+  | { type: "upsertUsers"; users: User[] }
+  | { type: "presence"; users: { id: Id; online: boolean; lastSeen: number | null }[] }
+  | { type: "upsertCommunity"; community: Community }
+  | { type: "removeCommunity"; id: Id }
+  // The first-run setup is finished or skipped, so it isn't shown again on any device.
+  | { type: "onboarded" };
+
+// Ops that only ever change the person's own copy (never sent to other people).
+export const LOCAL_OPS = new Set<Op["type"]>([
+  "delete",
+  "star",
+  "read",
+  "clear",
+  "remove",
+  "chat",
+  "older",
+  "settings",
+  "favorite",
+  "shortcut",
+  "removeCall",
+  "clearCalls",
+  "viewStatus",
+  "muteUpdates",
+  "report",
+  "presence",
+  "replace",
+  "onboarded",
+  "broadcastList",
+  "removeBroadcast",
+]);
+
+export function reduce(state: State, op: Op): State {
+  switch (op.type) {
+    case "insert": {
+      // A message already here is not added twice: a send that is repeated after a reload (its copy arrived first), or one
+      // the server echoes back.
+      if ((state.messages[op.message.chatId] ?? []).some((m) => m.id === op.message.id)) return state;
+      const list = [...(state.messages[op.message.chatId] ?? []), op.message];
+      const chats = state.chats.map((c) =>
+        c.id !== op.message.chatId
+          ? c
+          : {
+              ...c,
+              lastAt: op.message.createdAt,
+              unread: op.bumpUnread ? c.unread + 1 : c.unread,
+              // With "Keep archived chats" off, a new message brings an archived chat back to Chats.
+              archived: op.bumpUnread && c.archived && !state.settings.keepArchived ? false : c.archived,
+              // Sending a message sends the draft in its chat with it, so the draft can't come back after a reload.
+              ...(op.message.senderId === state.me.id ? { draft: "", draftCipher: "" } : {}),
+            },
+      );
+      return { ...state, chats, messages: { ...state.messages, [op.message.chatId]: list } };
+    }
+
+    case "react": {
+      return mapMessage(state, op.messageId, (m) => {
+        const reactions = { ...m.reactions };
+        const current = reactions[op.emoji] ?? [];
+        const has = current.includes(op.userId);
+        const next = has ? current.filter((u) => u !== op.userId) : [...current, op.userId];
+        // One reaction per person: picking a new emoji replaces the old one.
+        for (const key of Object.keys(reactions)) {
+          if (key !== op.emoji) reactions[key] = reactions[key].filter((u) => u !== op.userId);
+          if (reactions[key].length === 0) delete reactions[key];
+        }
+        if (next.length) reactions[op.emoji] = next;
+        else delete reactions[op.emoji];
+        return { ...m, reactions };
+      });
+    }
+
+    case "delete": {
+      const chatId = findChatOf(state, op.messageId);
+      if (!chatId) return state;
+      if (!op.forEveryone) {
+        return { ...state, messages: { ...state.messages, [chatId]: state.messages[chatId].filter((m) => m.id !== op.messageId) } };
+      }
+      // The envelope goes too, so the deleted text can't be opened again from it.
+      return mapMessage(state, op.messageId, (m) => ({ ...m, deleted: true, body: "", kind: "text", meta: {}, reactions: {}, starred: false, cipher: undefined }));
+    }
+
+    case "star":
+      return mapMessage(state, op.messageId, (m) => ({ ...m, starred: op.value }));
+
+    case "pin":
+      return mapMessage(state, op.messageId, (m) => {
+        const next = { ...m };
+        if (op.value) {
+          next.pinnedAt = op.at;
+          if (op.until !== undefined) next.pinnedUntil = op.until;
+          else delete next.pinnedUntil;
+        } else {
+          delete next.pinnedAt;
+          delete next.pinnedUntil;
+        }
+        return next;
+      });
+
+    case "edit":
+      return mapMessage(state, op.messageId, (m) => ({ ...m, body: op.body, cipher: op.cipher, edited: true }));
+
+    case "vote":
+      return mapMessage(state, op.messageId, (m) => {
+        // Single-choice polls: a new pick replaces the old one. Multi-choice polls: each option toggles on its own.
+        const multi = !!m.meta.multi;
+        const options = (m.meta.options ?? []).map((o, i) => {
+          const has = o.votes.includes(op.userId);
+          if (multi) {
+            if (i !== op.index) return o;
+            return { ...o, votes: has ? o.votes.filter((u) => u !== op.userId) : [...o.votes, op.userId] };
+          }
+          const votes = o.votes.filter((u) => u !== op.userId);
+          if (i === op.index && !has) votes.push(op.userId);
+          return { ...o, votes };
+        });
+        return { ...m, meta: { ...m.meta, options } };
+      });
+
+    case "rsvp":
+      return mapMessage(state, op.messageId, (m) => {
+        const rsvps = { ...(m.meta.rsvps ?? {}) };
+        if (op.choice) rsvps[op.userId] = op.choice;
+        else delete rsvps[op.userId];
+        return { ...m, meta: { ...m.meta, rsvps } };
+      });
+
+    case "ticks": {
+      const ids = new Set(op.messageIds);
+      const messages: State["messages"] = {};
+      const stamp = op.at !== undefined && (op.ticks === "delivered" || op.ticks === "read");
+      for (const [chatId, list] of Object.entries(state.messages)) {
+        messages[chatId] = list.map((m) => {
+          if (!ids.has(m.id)) return m;
+          const next: Message = { ...m, ticks: op.ticks };
+          if (stamp) next.ticksAt = { ...m.ticksAt, [op.ticks]: op.at };
+          return next;
+        });
+      }
+      return { ...state, messages };
+    }
+
+    case "viewOnceOpened":
+      return mapMessage(state, op.messageId, (m) => {
+        if (!m.meta.viewOnce || m.meta.openedBy?.includes(op.userId)) return m;
+        return { ...m, meta: { ...m.meta, openedBy: [...(m.meta.openedBy ?? []), op.userId] } };
+      });
+
+    case "linkPreview":
+      return mapMessage(state, op.messageId, (m) => {
+        if (m.deleted || m.kind !== "text") return m;
+        const meta = { ...m.meta };
+        if (op.preview) meta.preview = op.preview;
+        else delete meta.preview;
+        return { ...m, meta };
+      });
+
+    case "liveLocation":
+      return mapMessage(state, op.messageId, (m) => {
+        const live = m.meta.live;
+        if (m.deleted || !live || live.ended || op.at < live.at) return m;
+        return { ...m, meta: { ...m.meta, lat: op.lat, lng: op.lng, live: { ...live, at: op.at } } };
+      });
+
+    case "liveStop":
+      return mapMessage(state, op.messageId, (m) => {
+        const live = m.meta.live;
+        if (!live || live.ended) return m;
+        return { ...m, meta: { ...m.meta, live: { ...live, ended: Math.min(op.at, live.until) } } };
+      });
+
+    case "chat":
+      return { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, ...op.patch } : c)) };
+
+    case "older": {
+      // An older page of this chat. Messages the browser has are left as they are; the rest go in, in time order.
+      if (!state.chats.some((c) => c.id === op.chatId)) return state;
+      const list = state.messages[op.chatId] ?? [];
+      const known = new Set(list.map((m) => m.id));
+      const extra = op.messages.filter((m) => !known.has(m.id));
+      return {
+        ...state,
+        messages: extra.length ? { ...state.messages, [op.chatId]: [...extra, ...list].sort((a, b) => a.createdAt - b.createdAt) } : state.messages,
+        chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, historyMore: op.more } : c)),
+      };
+    }
+
+    case "read":
+      return { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, unread: 0 } : c)) };
+
+    case "clear":
+      return { ...state, messages: { ...state.messages, [op.chatId]: [] }, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, lastAt: 0, unread: 0 } : c)) };
+
+    case "newChat": {
+      const existing = state.chats.find((c) => c.id === op.chat.id);
+      if (!existing) {
+        return { ...state, chats: [op.chat, ...state.chats], messages: { ...state.messages, [op.chat.id]: op.messages } };
+      }
+      // Already known: refresh the shared details and keep this person's own settings and history.
+      const known = new Set((state.messages[op.chat.id] ?? []).map((m) => m.id));
+      const extra = op.messages.filter((m) => !known.has(m.id));
+      return {
+        ...state,
+        chats: state.chats.map((c) =>
+          c.id === op.chat.id ? { ...c, ...op.chat, pinned: c.pinned, archived: c.archived, mutedUntil: c.mutedUntil, locked: c.locked, draft: c.draft, wallpaper: c.wallpaper, disappearing: c.disappearing, unread: c.unread, exited: false } : c,
+        ),
+        messages: extra.length ? { ...state.messages, [op.chat.id]: [...(state.messages[op.chat.id] ?? []), ...extra] } : state.messages,
+      };
+    }
+
+    case "exit": {
+      const chats = state.chats.map((c) =>
+        // Someone who has left no longer gets the group's photo, so the chat falls back to its initials.
+        c.id === op.chatId ? { ...c, exited: true, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId), pinned: false, mutedUntil: "always" as const, photo: "" } : c,
+      );
+      const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
+      return { ...state, chats, messages };
+    }
+
+    case "remove": {
+      const messages = { ...state.messages };
+      delete messages[op.chatId];
+      return { ...state, chats: state.chats.filter((c) => c.id !== op.chatId), messages };
+    }
+
+    case "members": {
+      const chats = state.chats.map((c) =>
+        c.id === op.chatId ? { ...c, memberIds: Array.from(new Set([...c.memberIds, ...op.memberIds])) } : c,
+      );
+      const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
+      return { ...state, chats, messages };
+    }
+
+    case "setMembers": {
+      // Someone who has left is no longer one of the admins either.
+      const chats = state.chats.map((c) => (c.id === op.chatId ? { ...c, memberIds: op.memberIds, admins: c.admins.filter((u) => op.memberIds.includes(u)) } : c));
+      const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
+      return { ...state, chats, messages };
+    }
+
+    case "block":
+      return { ...state, blocked: op.value ? Array.from(new Set([...state.blocked, op.userId])) : state.blocked.filter((u) => u !== op.userId) };
+
+    case "report":
+      return { ...state, reports: [...state.reports, { chatId: op.chatId, at: op.at }] };
+
+    case "settings":
+      return { ...state, settings: { ...state.settings, ...op.patch } };
+
+    case "meet":
+      return { ...state, meet: { ...state.meet, ...op.patch } };
+
+    case "profile": {
+      const me = { ...state.me, name: op.name, about: op.about };
+      return { ...state, me, users: { ...state.users, [me.id]: { ...me, isMe: true } } };
+    }
+
+    case "photo": {
+      const me = { ...state.me, photo: op.src };
+      return { ...state, me, users: { ...state.users, [me.id]: { ...(state.users[me.id] ?? me), photo: op.src, isMe: true } } };
+    }
+
+    case "banner": {
+      const me = { ...state.me, banner: op.src };
+      return { ...state, me, users: { ...state.users, [me.id]: { ...(state.users[me.id] ?? me), banner: op.src, isMe: true } } };
+    }
+
+    case "chatPhoto": {
+      const chats = state.chats.map((c) => (c.id === op.chatId ? { ...c, photo: op.src } : c));
+      const list = state.messages[op.chatId] ?? [];
+      const line = op.message;
+      // The same line can arrive twice (the optimistic copy carries none, the server's does); keep one.
+      const messages = line && !list.some((m) => m.id === line.id) ? { ...state.messages, [op.chatId]: [...list, line] } : state.messages;
+      return { ...state, chats, messages };
+    }
+
+    case "groupInfo": {
+      const patch: Partial<Chat> = {};
+      if (op.patch.name !== undefined) patch.name = op.patch.name;
+      if (op.patch.description !== undefined) patch.description = op.patch.description;
+      return withLine({ ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, ...patch } : c)) }, op.chatId, op.message);
+    }
+
+    case "groupPermissions":
+      return withLine(
+        { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, permissions: { ...DEFAULT_PERMISSIONS, ...c.permissions, ...op.patch } } : c)) },
+        op.chatId,
+        op.message,
+      );
+
+    case "admin":
+      return withLine(
+        {
+          ...state,
+          chats: state.chats.map((c) =>
+            c.id !== op.chatId ? c : { ...c, admins: op.value ? Array.from(new Set([...c.admins, op.userId])) : c.admins.filter((u) => u !== op.userId) },
+          ),
+        },
+        op.chatId,
+        op.message,
+      );
+
+    case "removeMember":
+      return withLine(
+        {
+          ...state,
+          chats: state.chats.map((c) =>
+            c.id !== op.chatId ? c : { ...c, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId) },
+          ),
+        },
+        op.chatId,
+        op.message,
+      );
+
+    case "broadcastList": {
+      const list = state.broadcasts ?? [];
+      const exists = list.some((b) => b.id === op.list.id);
+      return { ...state, broadcasts: exists ? list.map((b) => (b.id === op.list.id ? op.list : b)) : [...list, op.list] };
+    }
+
+    case "removeBroadcast": {
+      const messages = { ...state.messages };
+      delete messages[op.id];
+      return { ...state, broadcasts: (state.broadcasts ?? []).filter((b) => b.id !== op.id), messages };
+    }
+
+    case "broadcastMessage": {
+      // The sending tab shows the message at once; the server's copy, with where it went, then replaces it.
+      const thread = state.messages[op.listId] ?? [];
+      const known = thread.some((m) => m.id === op.message.id);
+      const next = known ? thread.map((m) => (m.id === op.message.id ? { ...op.message, starred: m.starred } : m)) : [...thread, op.message];
+      return {
+        ...state,
+        messages: { ...state.messages, [op.listId]: next },
+        broadcasts: (state.broadcasts ?? []).map((b) => (b.id === op.listId ? { ...b, lastAt: Math.max(b.lastAt, op.message.createdAt) } : b)),
+      };
+    }
+
+    case "addStatus":
+      return { ...state, statuses: [op.status, ...state.statuses.filter((s) => s.id !== op.status.id)] };
+
+    case "removeStatus":
+      return state.statuses.some((s) => s.id === op.id) ? { ...state, statuses: state.statuses.filter((s) => s.id !== op.id) } : state;
+
+    case "viewStatus":
+      return { ...state, statuses: state.statuses.map((s) => (s.id === op.id ? { ...s, viewed: true } : s)) };
+
+    case "statusReact":
+      return {
+        ...state,
+        statuses: state.statuses.map((s) => {
+          if (s.id !== op.statusId) return s;
+          if (s.userId === state.me.id) {
+            return { ...s, reactions: [...(s.reactions ?? []).filter((r) => r.id !== op.userId), { id: op.userId, emoji: op.emoji, at: op.at }] };
+          }
+          return op.userId === state.me.id ? { ...s, myReaction: op.emoji } : s;
+        }),
+      };
+
+    case "muteUpdates": {
+      const list = state.mutedUpdates ?? [];
+      return { ...state, mutedUpdates: op.value ? Array.from(new Set([...list, op.userId])) : list.filter((u) => u !== op.userId) };
+    }
+
+    case "statusView":
+      return {
+        ...state,
+        statuses: state.statuses.map((s) =>
+          s.id !== op.statusId ? s : { ...s, viewers: [...(s.viewers ?? []).filter((v) => v.id !== op.viewer), { id: op.viewer, at: op.at }] },
+        ),
+      };
+
+    case "addCall":
+      return { ...state, calls: [op.call, ...state.calls.filter((c) => c.id !== op.call.id)] };
+
+    case "removeCall":
+      return { ...state, calls: state.calls.filter((c) => c.id !== op.id) };
+
+    case "clearCalls":
+      return { ...state, calls: [] };
+
+    case "replace":
+      return op.state;
+
+    case "shortcut":
+      return {
+        ...state,
+        shortcuts: op.value
+          ? state.shortcuts.includes(op.chatId) ? state.shortcuts : [...state.shortcuts, op.chatId]
+          : state.shortcuts.filter((id) => id !== op.chatId),
+      };
+
+    case "folders":
+      return { ...state, folders: op.folders };
+
+    case "chatPrivacy":
+      return { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, advancedPrivacy: op.value } : c)) };
+
+    case "joinApproval":
+      return { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, joinApproval: op.value } : c)) };
+
+    case "schedule":
+      return { ...state, scheduled: sortScheduled([...state.scheduled.filter((s) => s.id !== op.call.id), op.call]) };
+
+    case "unschedule":
+      return { ...state, scheduled: state.scheduled.filter((s) => s.id !== op.id) };
+
+    case "reschedule":
+      return { ...state, scheduled: sortScheduled(state.scheduled.map((s) => (s.id === op.call.id ? op.call : s))) };
+
+    case "favorite":
+      return { ...state, favorites: op.value ? Array.from(new Set([...state.favorites, op.userId])) : state.favorites.filter((u) => u !== op.userId) };
+
+    case "upsertUsers": {
+      const users = { ...state.users };
+      let me = state.me;
+      for (const u of op.users) {
+        const next = { ...(users[u.id] ?? {}), ...u, isMe: u.id === state.me.id };
+        users[u.id] = next;
+        if (u.id === state.me.id) me = { ...me, ...u, isMe: true };
+      }
+      // Direct chats show the other person's current name, colour and photo.
+      const chats = state.chats.map((c) => {
+        if (c.kind !== "direct") return c;
+        const partner = users[c.memberIds.find((id) => id !== state.me.id) ?? ""];
+        return partner ? { ...c, name: partner.name, hue: partner.hue, photo: partner.photo ?? "" } : c;
+      });
+      return { ...state, me, users, chats };
+    }
+
+    case "presence": {
+      const users = { ...state.users };
+      for (const p of op.users) {
+        if (users[p.id]) users[p.id] = { ...users[p.id], online: p.online, lastSeen: p.lastSeen };
+      }
+      return { ...state, users };
+    }
+
+    case "upsertCommunity": {
+      const exists = state.communities.some((c) => c.id === op.community.id);
+      const communities = exists
+        ? state.communities.map((c) => (c.id === op.community.id ? op.community : c))
+        : [...state.communities, op.community];
+      return { ...state, communities };
+    }
+
+    case "removeCommunity":
+      return { ...state, communities: state.communities.filter((c) => c.id !== op.id) };
+
+    case "onboarded":
+      return { ...state, onboarding: "done" };
+  }
+}
+
+// Adds a system line to a chat, once: the optimistic copy of a change carries none, the server's does.
+function withLine(state: State, chatId: Id, line: Message | null): State {
+  if (!line) return state;
+  const list = state.messages[chatId] ?? [];
+  if (list.some((m) => m.id === line.id)) return state;
+  return {
+    ...state,
+    messages: { ...state.messages, [chatId]: [...list, line] },
+    chats: state.chats.map((c) => (c.id === chatId ? { ...c, lastAt: Math.max(c.lastAt, line.createdAt) } : c)),
+  };
+}
+
+function findChatOf(state: State, messageId: Id): Id | null {
+  for (const [chatId, list] of Object.entries(state.messages)) {
+    if (list.some((m) => m.id === messageId)) return chatId;
+  }
+  return null;
+}
+
+// A fresh copy of the state from the server, with what this browser has sent and the server has not confirmed yet kept
+// at the end of its chat. A copy taken while a send is on its way does not have that send, so without this the send
+// would vanish from the screen until a reload.
+export function keepUnsent(fresh: State, current: State): State {
+  let out = fresh;
+  for (const [chatId, list] of Object.entries(current.messages)) {
+    const have = new Set((fresh.messages[chatId] ?? []).map((m) => m.id));
+    const extra = list.filter((m) => m.ticks === "sending" && !have.has(m.id));
+    if (extra.length === 0) continue;
+    out = { ...out, messages: { ...out.messages, [chatId]: [...(fresh.messages[chatId] ?? []), ...extra] } };
+  }
+  return out;
+}
+
+function mapMessage(state: State, messageId: Id, fn: (m: Message) => Message): State {
+  const chatId = findChatOf(state, messageId);
+  if (!chatId) return state;
+  return {
+    ...state,
+    messages: {
+      ...state.messages,
+      [chatId]: state.messages[chatId].map((m) => (m.id === messageId ? fn(m) : m)),
+    },
+  };
+}
+
+function sortScheduled(list: ScheduledCall[]) {
+  return [...list].sort((a, b) => a.at - b.at);
+}

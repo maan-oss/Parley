@@ -1,0 +1,816 @@
+import { randomUUID } from "node:crypto";
+import { liveFn } from "./live";
+import { emit, isOnline } from "./bus";
+import { userFor, userRow } from "./accounts";
+import { isContact } from "./contacts";
+import { chatRow, isBlocked, isMember, makeContact, memberIds, send } from "./engine";
+import { one, tx } from "./pg";
+import { readDoc } from "./docs";
+import { pushToUser } from "./push";
+import { addGuest, audience, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, type CallLinkRow, type LinkState } from "./call-links";
+import type { CallLog, CallMedia, CallResult, User } from "../types";
+import type { CallEvent, GroupEvent, SignalPayload } from "../protocol";
+import { failure, type ErrorCode, type Failure } from "../i18n/errors";
+import { parseLang, t } from "../i18n";
+import { isMuted } from "../mute";
+import { callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, producersOf, produce, routerCapabilities, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
+
+// Live calls live in memory on the server: who is ringing whom, and whether it has been answered.
+// Audio and video travel directly between the two browsers (WebRTC); the server only relays setup messages.
+
+interface LiveCall {
+  id: string;
+  callerId: string;
+  calleeId: string;
+  media: CallMedia;
+  ringingAt: number;
+  answeredAt: number | null;
+  timer: ReturnType<typeof setTimeout> | null;
+  graceTimer: ReturnType<typeof setTimeout> | null;
+}
+
+type Globals = typeof globalThis & { __parleyLiveCalls?: Map<string, LiveCall> };
+const g = globalThis as Globals;
+const live: Map<string, LiveCall> = (g.__parleyLiveCalls ??= new Map());
+
+const RING_MS = 40_000;
+const RECONNECT_GRACE_MS = 8_000;
+
+// Refusals carry an error code (errors.calls.*), so each person sees them in their own language.
+type Outcome = { ok: true; callId?: string; status?: "ringing" | "unavailable" | "busy" } | Failure;
+
+function callEvent(userId: string, event: CallEvent) {
+  emit(userId, { type: "call", event });
+}
+
+function partyOf(call: LiveCall, userId: string): string | null {
+  if (userId === call.callerId) return call.calleeId;
+  if (userId === call.calleeId) return call.callerId;
+  return null;
+}
+
+function busy(userId: string): boolean {
+  for (const c of live.values()) if (c.callerId === userId || c.calleeId === userId) return true;
+  for (const c of silenced.values()) if (c.callerId === userId) return true;
+  return inGroupCall(userId);
+}
+
+// A call from someone the person doesn't know, when they've chosen to silence those. Nothing rings and no alert goes
+// out. The caller hears it ring until it runs out, as with someone who doesn't answer, and it is logged as missed.
+// These calls are kept apart from `live`, so they don't make the person called busy.
+interface SilencedCall {
+  id: string;
+  callerId: string;
+  calleeId: string;
+  media: CallMedia;
+  ringingAt: number;
+  timer: ReturnType<typeof setTimeout> | null;
+}
+const silenced = new Map<string, SilencedCall>();
+
+async function silencesCallFrom(callee: string, caller: string): Promise<boolean> {
+  return (await readDoc(callee))?.settings.silenceUnknownCalls === true && !(await isContact(callee, caller));
+}
+
+async function finishSilenced(call: SilencedCall) {
+  if (call.timer) clearTimeout(call.timer);
+  silenced.delete(call.id);
+  await tx(() => logCall(call, "missed", 0));
+  callEvent(call.callerId, { kind: "ended", callId: call.id, reason: "missed" });
+}
+
+// Writes a call log entry for each side, through the same path as every other change.
+async function logCall(call: Pick<LiveCall, "callerId" | "calleeId" | "media" | "ringingAt">, result: CallResult, duration: number) {
+  const at = call.ringingAt;
+  const entry = (userId: string, other: string, direction: "in" | "out"): CallLog => ({
+    id: randomUUID(),
+    userId: other,
+    media: call.media,
+    direction,
+    result,
+    at,
+    duration,
+  });
+  await send(call.callerId, [{ type: "addCall", call: entry(call.callerId, call.calleeId, "out") }]);
+  await send(call.calleeId, [{ type: "addCall", call: entry(call.calleeId, call.callerId, "in") }]);
+}
+
+async function finish(call: LiveCall, reason: "hangup" | "missed" | "timeout" | "declined") {
+  if (call.timer) clearTimeout(call.timer);
+  if (call.graceTimer) clearTimeout(call.graceTimer);
+  live.delete(call.id);
+  const duration = call.answeredAt ? Math.round((Date.now() - call.answeredAt) / 1000) : 0;
+  const result: CallResult = call.answeredAt ? "answered" : reason === "declined" ? "declined" : "missed";
+  await tx(() => logCall(call, result, duration));
+  if (reason === "declined") {
+    callEvent(call.callerId, { kind: "declined", callId: call.id });
+    callEvent(call.calleeId, { kind: "ended", callId: call.id, reason: "hangup" });
+    return;
+  }
+  const endReason = reason === "timeout" ? "timeout" : reason === "missed" ? "missed" : "hangup";
+  callEvent(call.callerId, { kind: "ended", callId: call.id, reason: endReason });
+  callEvent(call.calleeId, { kind: "ended", callId: call.id, reason: endReason });
+}
+
+// A call to someone with no open tab is logged as missed. They get a Web Push alert, if their call alerts are on.
+async function alertMissed(callee: string, caller: string, media: CallMedia, callId: string) {
+  const doc = await readDoc(callee);
+  if (!doc?.settings.notifications.calls) return;
+  // In the language the person reads Parley in.
+  const lang = parseLang(doc.settings.language);
+  const who = (await userRow(caller))?.name.split(" ")[0] ?? t(lang, "calls.link.someone");
+  void pushToUser(callee, {
+    title: t(lang, media === "video" ? "calls.push.missedVideo" : "calls.push.missedVoice"),
+    body: t(lang, "calls.push.from", { name: who }),
+    tag: `call-${callId}`,
+    url: "/calls",
+  });
+}
+
+async function startCall$impl(caller: string, callee: string, media: CallMedia): Promise<Outcome> {
+  if (callee === caller || !(await userRow(callee))) return failure("calls.notOnParley");
+  if (media !== "voice" && media !== "video") return failure("calls.pickMedia");
+  if ((await isBlocked(callee, caller)) || (await isBlocked(caller, callee))) return failure("calls.blocked");
+  if (busy(caller)) return failure("calls.busy");
+
+  if (await silencesCallFrom(callee, caller)) {
+    const quiet: SilencedCall = { id: randomUUID(), callerId: caller, calleeId: callee, media, ringingAt: Date.now(), timer: null };
+    silenced.set(quiet.id, quiet);
+    quiet.timer = setTimeout(() => void finishSilenced(quiet), RING_MS);
+    return { ok: true, callId: quiet.id, status: "ringing" };
+  }
+
+  // A call makes the two people contacts (README: "people you've called" are contacts), so each can see the other's
+  // contacts-only details from now on. The person being called learns who is calling.
+  await makeContact(callee, caller);
+  await makeContact(caller, callee);
+  // The contacts writes above wait on the database, so the caller is checked again before the call is recorded.
+  if (busy(caller)) return failure("calls.busy");
+
+  const id = randomUUID();
+  const call: LiveCall = { id, callerId: caller, calleeId: callee, media, ringingAt: Date.now(), answeredAt: null, timer: null, graceTimer: null };
+
+  if (busy(callee)) {
+    await tx(() => logCall(call, "missed", 0));
+    callEvent(caller, { kind: "ended", callId: id, reason: "busy" });
+    return { ok: true, callId: id, status: "busy" };
+  }
+  if (!(await isOnline(callee))) {
+    await tx(() => logCall(call, "missed", 0));
+    await alertMissed(callee, caller, media, id);
+    callEvent(caller, { kind: "ended", callId: id, reason: "unavailable" });
+    return { ok: true, callId: id, status: "unavailable" };
+  }
+
+  live.set(id, call);
+  const from = await userFor(callee, caller);
+  if (from) callEvent(callee, { kind: "ring", callId: id, from, media });
+  call.timer = setTimeout(() => {
+    if (live.has(id) && !call.answeredAt) finish(call, "missed").catch(logBackground("ending a call"));
+  }, RING_MS);
+  return { ok: true, callId: id, status: "ringing" };
+}
+
+async function respondCall$impl(callee: string, callId: string, accept: boolean): Promise<Outcome> {
+  const call = live.get(callId);
+  if (!call || call.calleeId !== callee) return failure("calls.ended");
+  if (call.answeredAt) return { ok: true, callId };
+  if (accept) {
+    call.answeredAt = Date.now();
+    if (call.timer) clearTimeout(call.timer);
+    call.timer = null;
+    callEvent(call.callerId, { kind: "accepted", callId });
+    return { ok: true, callId };
+  }
+  await finish(call, "declined");
+  return { ok: true, callId };
+}
+
+async function endCall$impl(actor: string, callId: string): Promise<Outcome> {
+  const quiet = silenced.get(callId);
+  if (quiet) {
+    if (actor === quiet.callerId) await finishSilenced(quiet);
+    return { ok: true, callId };
+  }
+  const call = live.get(callId);
+  if (!call || !partyOf(call, actor)) return { ok: true, callId };
+  if (!call.answeredAt && actor === call.calleeId) {
+    await finish(call, "declined");
+    return { ok: true, callId };
+  }
+  if (!call.answeredAt) {
+    await finish(call, "missed");
+    return { ok: true, callId };
+  }
+  await finish(call, "hangup");
+  return { ok: true, callId };
+}
+
+function relaySignal$impl(actor: string, callId: string, payload: SignalPayload): Outcome {
+  const call = live.get(callId);
+  if (!call) return failure("calls.ended");
+  const other = partyOf(call, actor);
+  if (!other) return failure("calls.notYours");
+  // Only the known kinds are passed on. Anything else from a browser is dropped.
+  const known = payload.kind === "offer" || payload.kind === "answer" || payload.kind === "ice" || payload.kind === "video";
+  if (!known) return failure("calls.badSignal");
+  callEvent(other, { kind: "signal", callId, payload });
+  return { ok: true, callId };
+}
+
+// Timers and other background work can't hand an error back to a request; this logs it instead.
+export function logBackground(what: string) {
+  return (err: unknown) => console.error(`background work failed: ${what}`, err);
+}
+
+// When someone's last tab closes mid-call, the call ends unless they come back quickly (a network blip).
+function connectionLost$impl(userId: string) {
+  for (const call of Array.from(live.values())) {
+    if (call.callerId !== userId && call.calleeId !== userId) continue;
+    if (call.graceTimer) continue;
+    call.graceTimer = setTimeout(() => {
+      call.graceTimer = null;
+      void (async () => {
+        if (live.has(call.id) && !(await isOnline(userId))) await finish(call, call.answeredAt ? "hangup" : "missed");
+      })().catch(logBackground("ending a call"));
+    }, RECONNECT_GRACE_MS);
+  }
+  for (const grp of groupsByChat.values()) {
+    if (!grp.members.has(userId) || grp.graces.has(userId)) continue;
+    grp.graces.set(
+      userId,
+      setTimeout(() => {
+        grp.graces.delete(userId);
+        void (async () => {
+          if (!(await isOnline(userId))) await leaveGroupCall$impl(userId, grp.id);
+        })().catch(logBackground("leaving a group call"));
+      }, RECONNECT_GRACE_MS),
+    );
+  }
+}
+
+function connectionBack$impl(userId: string) {
+  for (const call of live.values()) {
+    if (call.callerId !== userId && call.calleeId !== userId) continue;
+    if (call.graceTimer) {
+      clearTimeout(call.graceTimer);
+      call.graceTimer = null;
+    }
+  }
+  for (const grp of groupsByChat.values()) clearGrace(grp, userId);
+}
+
+// ----- Group calls -----
+// One live call per group, and anyone in the group can join it. Each person sends their microphone and camera to
+// the media server once, and it sends them on to everyone else in the call (lib/server/sfu.ts), so a call holds up
+// to callMax() people. This file keeps who is in each call and says so to the browsers; the media itself is in sfu.ts.
+
+interface GroupMember {
+  video: boolean;
+  screen: boolean;
+}
+
+interface LiveGroup {
+  id: string;
+  // The group's chat id, or for a call link the link's own room id.
+  chatId: string;
+  // Set for a call link's room: who may be in it comes from the link, not from a group.
+  link: CallLinkRow | null;
+  media: CallMedia;
+  startedBy: string;
+  startedAt: number;
+  // When a second person joined. The length of the call is counted from here.
+  answeredAt: number | null;
+  members: Map<string, GroupMember>;
+  // Everyone who has joined at any point, for the call log.
+  attended: Set<string>;
+  // Rung and still deciding, and the people who turned the ring down.
+  invited: Set<string>;
+  declined: Set<string>;
+  timer: ReturnType<typeof setTimeout> | null;
+  // A call link's room closes when the link's 24 hours run out.
+  expiry: ReturnType<typeof setTimeout> | null;
+  graces: Map<string, ReturnType<typeof setTimeout>>;
+}
+
+type GroupGlobals = typeof globalThis & { __parleyGroupCalls?: Map<string, LiveGroup> };
+const groupsByChat: Map<string, LiveGroup> = ((globalThis as GroupGlobals).__parleyGroupCalls ??= new Map());
+
+export type GroupJoin =
+  | { ok: true; callId: string; participants: { userId: string; video: boolean; screen: boolean }[] }
+  | Failure;
+
+function groupEvent(userId: string, event: GroupEvent) {
+  emit(userId, { type: "group", event });
+}
+
+function groupById(callId: string): LiveGroup | undefined {
+  for (const grp of groupsByChat.values()) if (grp.id === callId) return grp;
+  return undefined;
+}
+
+function inGroupCall(userId: string): boolean {
+  for (const grp of groupsByChat.values()) if (grp.members.has(userId)) return true;
+  return false;
+}
+
+function clearGrace(grp: LiveGroup, userId: string) {
+  const t = grp.graces.get(userId);
+  if (t) clearTimeout(t);
+  grp.graces.delete(userId);
+}
+
+function liveEvent(grp: LiveGroup): GroupEvent {
+  return { kind: "live", chatId: grp.chatId, callId: grp.id, media: grp.media, count: grp.members.size };
+}
+
+// Who hears that a call is up, how many are in it, or that it has ended: everyone in the group, or for a
+// call link, whoever made it and everyone who has opened it.
+async function roomAudience(grp: LiveGroup): Promise<string[]> {
+  return grp.link ? audience(grp.link) : memberIds(grp.chatId);
+}
+
+async function tellRoom(grp: LiveGroup, event: GroupEvent) {
+  for (const m of await roomAudience(grp)) groupEvent(m, event);
+}
+
+// Whether this person may be in the room: in the group, or holding a call link that still works.
+async function mayEnter(grp: LiveGroup, userId: string): Promise<ErrorCode | null> {
+  if (!grp.link) return (await isMember(grp.chatId, userId)) ? null : "calls.notMember";
+  const row = await linkById(grp.link.id);
+  if (!row || !(await hasAccess(row, userId))) return "calls.openLink";
+  return linkRefusal(linkState(row));
+}
+
+// What someone who opens Parley mid-call needs to see the call in their group, or in a call link they hold.
+async function liveGroupEventsFor$impl(userId: string): Promise<GroupEvent[]> {
+  const events: GroupEvent[] = [];
+  for (const grp of groupsByChat.values()) {
+    const sees = grp.link ? await hasAccess(grp.link, userId) : await isMember(grp.chatId, userId);
+    if (sees) events.push(liveEvent(grp));
+  }
+  return events;
+}
+
+// A call that starts in a group alerts the members who have no open tab. A muted group stays quiet, and a locked
+// group's alert names neither the group nor the caller (as a locked chat's message alert does).
+async function alertGroupCall(member: string, who: string, chatId: string, chatName: string) {
+  const doc = await readDoc(member);
+  if (!doc?.settings.notifications.calls) return;
+  const chat = doc.chats.find((c) => c.id === chatId);
+  if (chat && isMuted(chat)) return;
+  const lang = parseLang(doc.settings.language);
+  if (chat?.locked) {
+    void pushToUser(member, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
+    return;
+  }
+  void pushToUser(member, {
+    title: t(lang, "calls.push.groupStarted", { name: who.split(" ")[0] }),
+    body: chatName,
+    tag: `group-call-${chatId}`,
+    url: `/chats/${chatId}`,
+  });
+}
+
+async function startGroupCall$impl(caller: string, chatId: string, media: CallMedia): Promise<Outcome> {
+  if (media !== "voice" && media !== "video") return failure("calls.pickMedia");
+  const chat = await chatRow(chatId);
+  if (!chat || chat.kind !== "group" || !(await isMember(chatId, caller))) return failure("calls.notInGroup");
+  if (busy(caller)) return failure("calls.busy");
+  if (groupsByChat.has(chatId)) return failure("calls.groupBusy");
+
+  const grp: LiveGroup = {
+    id: randomUUID(),
+    chatId,
+    link: null,
+    media,
+    startedBy: caller,
+    startedAt: Date.now(),
+    answeredAt: null,
+    members: new Map([[caller, { video: media === "video", screen: false }]]),
+    attended: new Set([caller]),
+    invited: new Set(),
+    declined: new Set(),
+    timer: null,
+    expiry: null,
+    graces: new Map(),
+  };
+  groupsByChat.set(chatId, grp);
+
+  for (const m of await memberIds(chatId)) {
+    if (m === caller || busy(m)) continue;
+    const from = await userFor(m, caller);
+    if (!from) continue;
+    if (!(await isOnline(m))) {
+      await alertGroupCall(m, from.name, chatId, chat.name);
+      continue;
+    }
+    grp.invited.add(m);
+    groupEvent(m, { kind: "invite", callId: grp.id, chatId, chatName: chat.name, chatHue: chat.hue, from, media });
+  }
+  // Nobody has joined after the ring time: the call ends.
+  grp.timer = setTimeout(() => {
+    if (groupsByChat.get(chatId) === grp && !grp.answeredAt) void finishGroup(grp, "timeout");
+  }, RING_MS);
+  await tellRoom(grp, liveEvent(grp));
+  return { ok: true, callId: grp.id, status: "ringing" };
+}
+
+async function joinGroupCall$impl(userId: string, callId: string): Promise<GroupJoin> {
+  const grp = groupById(callId);
+  if (!grp) return failure("calls.ended");
+  const refused = await mayEnter(grp, userId);
+  if (refused) return failure(refused);
+  return enterRoom(grp, userId);
+}
+
+async function enterRoom(grp: LiveGroup, userId: string): Promise<GroupJoin> {
+  const callId = grp.id;
+  const rejoining = grp.members.has(userId);
+  if (!rejoining) {
+    if (busy(userId)) return failure("calls.busy");
+    if (grp.members.size >= callMax()) return failure("calls.full", { count: callMax() });
+    // Someone in a call-link room who has blocked (or been blocked by) a person already in it can't join it.
+    if (grp.link) {
+      for (const m of grp.members.keys()) {
+        if ((await isBlocked(m, userId)) || (await isBlocked(userId, m))) return failure("calls.cantJoin");
+      }
+    }
+  }
+  // People in a call link's room may share no chat, so each side gets the other's profile (as their
+  // privacy allows) before the call links them, and the tiles show names rather than "Someone".
+  if (grp.link) await introduce(userId, [...grp.members.keys()].filter((id) => id !== userId));
+  // The waits above let others act: the room and the person are checked again before the join is recorded.
+  if (!rejoining && (busy(userId) || grp.members.size >= callMax())) {
+    return busy(userId) ? failure("calls.busy") : failure("calls.full", { count: callMax() });
+  }
+  const others = [...grp.members.entries()].filter(([id]) => id !== userId);
+  // Someone who joins again (after a reload, say) has lost their media. Everyone drops it, then gets it again.
+  if (rejoining) {
+    dropMedia(grp, userId);
+    for (const [id] of others) groupEvent(id, { kind: "left", callId, userId });
+  }
+  clearGrace(grp, userId);
+  grp.members.set(userId, { video: false, screen: false });
+  grp.attended.add(userId);
+  grp.invited.delete(userId);
+  if (!grp.answeredAt && grp.members.size >= 2) {
+    grp.answeredAt = Date.now();
+    if (grp.timer) clearTimeout(grp.timer);
+    grp.timer = null;
+  }
+  for (const [id] of others) groupEvent(id, { kind: "joined", callId, userId, video: false, screen: false });
+  await tellRoom(grp, liveEvent(grp));
+  return { ok: true, callId, participants: others.map(([id, f]) => ({ userId: id, video: f.video, screen: f.screen })) };
+}
+
+async function introduce(userId: string, others: string[]) {
+  if (others.length === 0) return;
+  const theirs: User[] = [];
+  for (const id of others) {
+    const u = await userFor(userId, id);
+    if (u) theirs.push(u);
+  }
+  if (theirs.length) await send(userId, [{ type: "upsertUsers", users: theirs }]);
+  for (const id of others) {
+    const me = await userFor(id, userId);
+    if (me) await send(id, [{ type: "upsertUsers", users: [me] }]);
+  }
+}
+
+// Leaves the call, or turns down the ring if the person was only invited.
+async function leaveGroupCall$impl(userId: string, callId: string): Promise<Outcome> {
+  const grp = groupById(callId);
+  if (!grp) return { ok: true, callId };
+  if (!grp.members.has(userId)) {
+    if (grp.invited.delete(userId)) grp.declined.add(userId);
+    return { ok: true, callId };
+  }
+  grp.members.delete(userId);
+  clearGrace(grp, userId);
+  dropMedia(grp, userId);
+  // The call is over once nobody is left, or once one person is left alone after a real conversation.
+  // A call link's room stays open while anyone is in it, as people come and go through the link.
+  if (grp.members.size === 0 || (!grp.link && grp.answeredAt && grp.members.size === 1)) {
+    await finishGroup(grp, "hangup");
+    return { ok: true, callId };
+  }
+  for (const id of grp.members.keys()) groupEvent(id, { kind: "left", callId, userId });
+  await tellRoom(grp, liveEvent(grp));
+  return { ok: true, callId };
+}
+
+async function finishGroup(grp: LiveGroup, reason: "hangup" | "timeout" | "revoked" | "expired") {
+  if (groupsByChat.get(grp.chatId) !== grp) return;
+  groupsByChat.delete(grp.chatId);
+  if (grp.timer) clearTimeout(grp.timer);
+  if (grp.expiry) clearTimeout(grp.expiry);
+  for (const t of grp.graces.values()) clearTimeout(t);
+  // The room's transports, producers and router close with the call.
+  closeRoom(grp.id);
+  await tx(() => (grp.link ? logLinkCall(grp) : logGroupCall(grp)));
+  for (const id of new Set([...grp.members.keys(), ...grp.invited])) groupEvent(id, { kind: "ended", callId: grp.id, reason });
+  await tellRoom(grp, { kind: "live", chatId: grp.chatId, callId: null, media: grp.media, count: 0 });
+}
+
+// One entry for each person in the group, through the same path as every other change.
+async function logGroupCall(grp: LiveGroup) {
+  const duration = grp.answeredAt ? Math.round((Date.now() - grp.answeredAt) / 1000) : 0;
+  for (const m of await memberIds(grp.chatId)) {
+    const out = m === grp.startedBy;
+    const result: CallResult = out
+      ? grp.answeredAt ? "answered" : "missed"
+      : grp.attended.has(m) ? "answered" : grp.declined.has(m) ? "declined" : "missed";
+    const entry: CallLog = { id: randomUUID(), userId: grp.chatId, chatId: grp.chatId, media: grp.media, direction: out ? "out" : "in", result, at: grp.startedAt, duration };
+    await send(m, [{ type: "addCall", call: entry }]);
+  }
+}
+
+// Takes a person's media out of the room (their transports and producers), and tells the others which of their
+// producers went. Used when they leave, and when they join again after a reload.
+function dropMedia(grp: LiveGroup, userId: string) {
+  for (const producerId of closePeer(grp.id, userId)) {
+    for (const id of grp.members.keys()) if (id !== userId) groupEvent(id, { kind: "producerClosed", callId: grp.id, userId, producerId });
+  }
+}
+
+// ----- Media (lib/server/sfu.ts) -----
+// The browser's connections to the media server for a call. Each one checks that the person is in the call, and a
+// producer is announced to everyone else in it as it starts.
+
+type MediaResult<T = object> = ({ ok: true } & T) | Failure;
+
+// The call this person is in, or null. Only someone in the call may use its media.
+function callOf(callId: string, userId: string): LiveGroup | null {
+  const grp = groupById(callId);
+  return grp && grp.members.has(userId) ? grp : null;
+}
+
+// A media worker that died took its rooms with it: the calls in them end for everyone, rather than sitting on screen.
+onRoomLost((roomId) => {
+  const grp = groupById(roomId);
+  if (grp) void finishGroup(grp, "hangup");
+});
+
+// The media server's codecs, and everyone already sending, for someone who has just joined. Opens the room if it isn't yet.
+async function mediaRoom$impl(userId: string, callId: string): Promise<MediaResult<{ rtpCapabilities: unknown; producers: RemoteProducer[] }>> {
+  if (!callOf(callId, userId)) return failure("calls.ended");
+  try {
+    await openRoom(callId);
+    // The call may have ended while its room was being made.
+    if (!callOf(callId, userId)) return failure("calls.ended");
+    return { ok: true, rtpCapabilities: routerCapabilities(callId), producers: producersOf(callId, userId) };
+  } catch {
+    return failure(callOf(callId, userId) ? "calls.mediaFailed" : "calls.ended");
+  }
+}
+
+async function mediaTransport$impl(userId: string, callId: string, direction: "send" | "recv"): Promise<MediaResult<TransportParams>> {
+  if (!callOf(callId, userId)) return failure("calls.ended");
+  try {
+    return { ok: true, ...(await createTransport(callId, userId, direction)) };
+  } catch {
+    return failure("calls.mediaFailed");
+  }
+}
+
+async function mediaConnect$impl(userId: string, callId: string, direction: "send" | "recv", dtlsParameters: unknown): Promise<MediaResult> {
+  if (!callOf(callId, userId)) return failure("calls.ended");
+  try {
+    await connectTransport(callId, userId, direction, dtlsParameters);
+    return { ok: true };
+  } catch {
+    return failure("calls.mediaFailed");
+  }
+}
+
+// Starts this person's microphone, or camera or screen, going up. Everyone else in the call is told of it.
+async function mediaProduce$impl(userId: string, callId: string, track: "audio" | "video", rtpParameters: unknown): Promise<MediaResult<{ id: string }>> {
+  if (!callOf(callId, userId)) return failure("calls.ended");
+  try {
+    const producerId = await produce(callId, userId, track, rtpParameters);
+    // Checked again after the wait: the person may have left while their track was being made.
+    const grp = callOf(callId, userId);
+    if (!grp) return failure("calls.ended");
+    for (const id of grp.members.keys()) if (id !== userId) groupEvent(id, { kind: "producer", callId, userId, producerId, track });
+    return { ok: true, id: producerId };
+  } catch {
+    return failure("calls.mediaFailed");
+  }
+}
+
+// Starts receiving someone else's producer. One that has already closed is refused, and the browser skips it.
+async function mediaConsume$impl(userId: string, callId: string, producerId: string, rtpCapabilities: unknown): Promise<MediaResult<ConsumerParams>> {
+  if (!callOf(callId, userId)) return failure("calls.ended");
+  try {
+    return { ok: true, ...(await consume(callId, userId, producerId, rtpCapabilities)) };
+  } catch {
+    return failure("calls.mediaFailed");
+  }
+}
+
+// Tells the others whether this person's camera or screen is on, so their tile shows the right picture.
+function setGroupState$impl(actor: string, callId: string, video: boolean, screen: boolean): Outcome {
+  const grp = groupById(callId);
+  const me = grp?.members.get(actor);
+  if (!grp || !me) return { ok: true, callId };
+  me.video = video;
+  me.screen = screen;
+  for (const id of grp.members.keys()) if (id !== actor) groupEvent(id, { kind: "state", callId, userId: actor, video, screen });
+  return { ok: true, callId };
+}
+
+// ----- Call links -----
+// A call link's room is a group call that belongs to no chat. Its id is the link's own id, and the people
+// who may be in it are whoever made the link and everyone who has opened it while it works (call-links.ts).
+// The same media server carries it, so it holds up to callMax() people at a time.
+
+type LinkResult<T = object> = ({ ok: true } & T) | Failure;
+
+function linkRefusal(state: LinkState): ErrorCode | null {
+  if (state === "ended") return "calls.linkRevoked";
+  if (state === "expired") return "calls.linkExpired";
+  return null;
+}
+
+// Updates this person's call log entry for the link, keeping the time and length of their last call unless
+// a new call gives new ones. With `onlyIfKept`, someone who deleted the entry doesn't get it back.
+async function upsertLinkLog(row: CallLinkRow, userId: string, patch?: { at?: number; duration?: number }, onlyIfKept = false) {
+  const existing = (await readDoc(userId))?.calls.find((c) => c.id === `link-${row.id}`);
+  if (!existing && onlyIfKept) return;
+  const entry = logEntry(row, userId, { at: patch?.at ?? existing?.at, duration: patch?.duration ?? existing?.duration });
+  await send(userId, [{ type: "addCall", call: entry }]);
+}
+
+// Everyone who was in the call gets their entry for the link updated with this call.
+async function logLinkCall(grp: LiveGroup) {
+  const row = grp.link;
+  if (!row) return;
+  const duration = grp.answeredAt ? Math.round((Date.now() - grp.answeredAt) / 1000) : 0;
+  for (const id of grp.attended) await upsertLinkLog(row, id, { at: grp.startedAt, duration });
+}
+
+function createCallLink$impl(userId: string, media: CallMedia): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+  if (media !== "voice" && media !== "video") return Promise.resolve(failure("calls.pickMedia"));
+  // The count of recent links, the insert and the log entry are one write, so the limit holds under concurrency.
+  return tx(async (): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> => {
+    const recent = await one<{ n: number }>("SELECT COUNT(*) AS n FROM call_links WHERE creator_id = ? AND created_at > ?", [userId, Date.now() - 3_600_000]);
+    if ((recent?.n ?? 0) >= 30) return failure("calls.tooManyLinks");
+    const { row, token } = await insertLink(userId, media);
+    await upsertLinkLog(row, userId);
+    return { ok: true, linkId: row.id, token, expiresAt: row.expires_at, media };
+  });
+}
+
+export interface LinkPerson {
+  id: string;
+  name: string;
+  hue: number;
+  photo: string;
+}
+
+export type CallLinkPreview =
+  | { state: "open"; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; inCall: LinkPerson[]; full: boolean; max: number }
+  | { state: "expired" | "ended" | "invalid"; creatorName: string };
+
+const person = (u: User): LinkPerson => ({ id: u.id, name: u.name, hue: u.hue, photo: u.photo });
+
+// What the page behind a call link shows before joining: who made it, the kind of call, and who's in it now.
+async function callLinkPreview$impl(viewerId: string, token: string): Promise<CallLinkPreview> {
+  const row = await linkByToken(token);
+  if (!row) return { state: "invalid", creatorName: "" };
+  const state = linkState(row);
+  const creator = await userFor(viewerId, row.creator_id);
+  if (state !== "open" || !creator) return { state: state === "open" ? "invalid" : state, creatorName: creator?.name ?? "" };
+  const grp = groupsByChat.get(row.id);
+  const inCall: LinkPerson[] = [];
+  if (grp) {
+    for (const id of grp.members.keys()) {
+      const u = await userFor(viewerId, id);
+      if (u) inCall.push(person(u));
+    }
+  }
+  return {
+    state,
+    linkId: row.id,
+    media: row.media,
+    creator: person(creator),
+    mine: row.creator_id === viewerId,
+    expiresAt: row.expires_at,
+    inCall,
+    full: inCall.length >= callMax() && !inCall.some((p) => p.id === viewerId),
+    max: callMax(),
+  };
+}
+
+// Opening a working link makes the person its guest, which is what lets them into its room.
+async function openCallLink$impl(userId: string, token: string): Promise<LinkResult<{ linkId: string }>> {
+  const row = await linkByToken(token);
+  if (!row) return failure("calls.linkInvalid");
+  const refused = linkRefusal(linkState(row));
+  if (refused) return failure(refused);
+  if ((await isBlocked(row.creator_id, userId)) || (await isBlocked(userId, row.creator_id))) return failure("calls.cantJoin");
+  await tx(async () => {
+    await addGuest(row, userId);
+    // The guest's call log names who made the link.
+    if (row.creator_id !== userId) await introduce(userId, [row.creator_id]);
+    // The guest's call log gets a "Call link" entry, dated when they opened it.
+    await upsertLinkLog(row, userId, row.creator_id === userId ? undefined : { at: Date.now() });
+  });
+  return { ok: true, linkId: row.id };
+}
+
+export type CallLinkRoomInfo =
+  | { ok: true; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number }
+  | Failure;
+
+// What the room screen needs before it joins, or why this person can't be in it.
+async function callLinkRoomInfo$impl(userId: string, linkId: string): Promise<CallLinkRoomInfo> {
+  const row = await linkById(linkId);
+  if (!row || !(await hasAccess(row, userId))) return failure("calls.openLinkFirst");
+  const refused = linkRefusal(linkState(row));
+  if (refused) return failure(refused);
+  const creator = await userFor(userId, row.creator_id);
+  if (!creator) return failure("calls.linkGone");
+  return { ok: true, linkId: row.id, media: row.media, creator: person(creator), mine: row.creator_id === userId, expiresAt: row.expires_at };
+}
+
+// Joins the link's room, opening it if nobody is in it yet. Refused without the link, or once it has stopped working.
+async function joinCallLink$impl(userId: string, linkId: string): Promise<GroupJoin> {
+  const row = await linkById(linkId);
+  if (!row || !(await hasAccess(row, userId))) return failure("calls.openLink");
+  const refused = linkRefusal(linkState(row));
+  if (refused) return failure(refused);
+  let grp = groupsByChat.get(row.id);
+  if (!grp) {
+    if (busy(userId)) return failure("calls.busy");
+    const room: LiveGroup = {
+      id: randomUUID(),
+      chatId: row.id,
+      link: row,
+      media: row.media,
+      startedBy: userId,
+      startedAt: Date.now(),
+      answeredAt: null,
+      members: new Map(),
+      attended: new Set(),
+      invited: new Set(),
+      declined: new Set(),
+      timer: null,
+      expiry: null,
+      graces: new Map(),
+    };
+    room.expiry = setTimeout(() => void finishGroup(room, "expired"), Math.max(0, row.expires_at - Date.now()));
+    groupsByChat.set(row.id, room);
+    grp = room;
+  }
+  const out = await enterRoom(grp, userId);
+  if (!out.ok && grp.members.size === 0) {
+    groupsByChat.delete(grp.chatId);
+    if (grp.expiry) clearTimeout(grp.expiry);
+  }
+  return out;
+}
+
+// The person who made the link revokes it. It stops working at once, and a call going on through it
+// ends for everyone in it. Everyone's call log shows it as revoked.
+async function revokeCallLink$impl(userId: string, linkId: string): Promise<LinkResult> {
+  const row = await linkById(linkId);
+  if (!row || row.creator_id !== userId) return failure("calls.onlyCreator");
+  if (row.ended_at) return { ok: true };
+  const ended: CallLinkRow = { ...row, ended_at: Date.now() };
+  await endLink(row.id, ended.ended_at!);
+  const grp = groupsByChat.get(row.id);
+  if (grp) {
+    grp.link = ended;
+    await finishGroup(grp, "revoked");
+  }
+  await tx(async () => {
+    for (const id of await audience(ended)) await upsertLinkLog(ended, id, undefined, id !== userId);
+  });
+  return { ok: true };
+}
+
+// Reached from the other machines through the live node (lib/server/live.ts). Each runs where its state is.
+export const startCall = liveFn("calls.startCall", startCall$impl);
+export const respondCall = liveFn("calls.respondCall", respondCall$impl);
+export const endCall = liveFn("calls.endCall", endCall$impl);
+export const relaySignal = liveFn("calls.relaySignal", relaySignal$impl);
+export const connectionLost = liveFn("calls.connectionLost", connectionLost$impl);
+export const connectionBack = liveFn("calls.connectionBack", connectionBack$impl);
+export const liveGroupEventsFor = liveFn("calls.liveGroupEventsFor", liveGroupEventsFor$impl);
+export const startGroupCall = liveFn("calls.startGroupCall", startGroupCall$impl);
+export const joinGroupCall = liveFn("calls.joinGroupCall", joinGroupCall$impl);
+export const leaveGroupCall = liveFn("calls.leaveGroupCall", leaveGroupCall$impl);
+export const mediaRoom = liveFn("calls.mediaRoom", mediaRoom$impl);
+export const mediaTransport = liveFn("calls.mediaTransport", mediaTransport$impl);
+export const mediaConnect = liveFn("calls.mediaConnect", mediaConnect$impl);
+export const mediaProduce = liveFn("calls.mediaProduce", mediaProduce$impl);
+export const mediaConsume = liveFn("calls.mediaConsume", mediaConsume$impl);
+export const setGroupState = liveFn("calls.setGroupState", setGroupState$impl);
+export const createCallLink = liveFn("calls.createCallLink", createCallLink$impl);
+export const callLinkPreview = liveFn("calls.callLinkPreview", callLinkPreview$impl);
+export const openCallLink = liveFn("calls.openCallLink", openCallLink$impl);
+export const callLinkRoomInfo = liveFn("calls.callLinkRoomInfo", callLinkRoomInfo$impl);
+export const joinCallLink = liveFn("calls.joinCallLink", joinCallLink$impl);
+export const revokeCallLink = liveFn("calls.revokeCallLink", revokeCallLink$impl);

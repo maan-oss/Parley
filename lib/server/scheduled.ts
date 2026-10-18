@@ -1,0 +1,138 @@
+import { randomUUID } from "node:crypto";
+import { all, one, run, tx } from "./pg";
+import { checkEnvelope } from "./e2e";
+import { chatAllowsEmpty, commitOp, sendRefusal, type Result } from "./engine";
+import { failure, type ErrorCode } from "../i18n/errors";
+import { clearMeta } from "../e2e/envelope";
+import type { Op } from "../ops";
+
+// Scheduled messages (text only). The browser seals the text when it is booked, so the server keeps only the sealed
+// insert, never the words. At the set time the server sends it through commitOp, the same path a send takes, so every
+// check a send makes runs again then: a chat that has changed since is refused and marked, not sent.
+
+// The server allows a little under a minute so a booking isn't refused for travel time. The browser asks for a minute.
+const MIN_LEAD_MS = 30_000;
+const MAX_LEAD_MS = 365 * 24 * 3_600_000;
+const MAX_PENDING = 50;
+
+export interface Scheduled {
+  id: string;
+  chatId: string;
+  messageId: string;
+  sendAt: number;
+  failed: ErrorCode | null;
+}
+
+interface Row {
+  id: string;
+  user_id: string;
+  op: string;
+}
+
+type InsertOp = Extract<Op, { type: "insert" }>;
+
+// Books a sealed text to go at sendAt. Refused when the chat won't take it now, when the time is out of range, or
+// when the person already has too many waiting.
+export async function scheduleSend(userId: string, op: Op, sendAt: number): Promise<Result & { id?: string }> {
+  if (op.type !== "insert" || op.message.kind !== "text") return failure("schedule.textOnly");
+  const m = op.message;
+  if (typeof m.id !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(m.id)) return failure("sync.failed");
+  if (m.cipher === undefined) return failure("e2e.badEnvelope");
+  const now = Date.now();
+  if (!Number.isFinite(sendAt) || sendAt < now + MIN_LEAD_MS || sendAt > now + MAX_LEAD_MS) return failure("schedule.badTime");
+  const checked = await checkEnvelope(userId, m.cipher, undefined, await chatAllowsEmpty(m.chatId, userId));
+  if (!checked.ok) return failure(checked.code);
+  const refused = await sendRefusal(userId, m.chatId);
+  if (refused) return failure(refused);
+  // The duplicate check, the pending count and the insert are one write, so two bookings can't both pass the limit.
+  return tx(async () => {
+    // Booked twice (a retry after a dropped connection): the first booking stands. Another person's id is refused.
+    const again = await one<{ id: string; user_id: string }>("SELECT id, user_id FROM scheduled_messages WHERE message_id = ?", [m.id]);
+    if (again) return again.user_id === userId ? { ok: true as const, id: again.id } : failure("sync.failed");
+    const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM scheduled_messages WHERE user_id = ?", [userId]);
+    if ((count?.n ?? 0) >= MAX_PENDING) return failure("schedule.tooMany");
+    // The stored copy keeps no words and no clear details beyond what a send keeps.
+    const stored: InsertOp = { ...op, message: { ...m, body: "", meta: clearMeta(m.meta ?? {}) as InsertOp["message"]["meta"] } };
+    const id = randomUUID();
+    await run(
+      "INSERT INTO scheduled_messages (id, user_id, chat_id, message_id, send_at, op, failed, created_at) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)",
+      [id, userId, m.chatId, m.id, sendAt, JSON.stringify(stored), now],
+    );
+    return { ok: true as const, id };
+  });
+}
+
+// This person's waiting and failed messages in one chat, soonest first. Plain objects, for the browser.
+export async function scheduledFor(userId: string, chatId: string): Promise<Scheduled[]> {
+  const rows = await all<{ id: string; chatId: string; messageId: string; sendAt: number; failed: string | null }>(
+    'SELECT id, chat_id AS "chatId", message_id AS "messageId", send_at AS "sendAt", failed FROM scheduled_messages WHERE user_id = ? AND chat_id = ? ORDER BY send_at LIMIT ?',
+    [userId, chatId, MAX_PENDING],
+  );
+  return rows.map((r) => ({ id: r.id, chatId: r.chatId, messageId: r.messageId, sendAt: r.sendAt, failed: (r.failed as ErrorCode | null) ?? null }));
+}
+
+// Removes a waiting or failed message before it goes.
+export async function cancelScheduled(userId: string, id: string): Promise<Result> {
+  const out = await run("DELETE FROM scheduled_messages WHERE id = ? AND user_id = ?", [id, userId]);
+  return Number(out.changes) > 0 ? { ok: true } : failure("schedule.gone");
+}
+
+// Sends one waiting or failed message now, instead of at its time.
+export async function sendScheduledNow(userId: string, id: string): Promise<Result> {
+  // Claimed first, so the same message can't go from two machines (or from the timer and this button at once).
+  const now = Date.now();
+  const row = await one<Row>(
+    "UPDATE scheduled_messages SET claimed_until = ? WHERE id = ? AND user_id = ? AND (claimed_until IS NULL OR claimed_until < ?) RETURNING id, user_id, op",
+    [now + CLAIM_MS, id, userId, now],
+  );
+  if (!row) return failure("schedule.gone");
+  return deliver(row);
+}
+
+// Sends one stored message. Gone on success. On a refusal it stays, marked with the reason, for the person to see:
+// the scheduler doesn't retry it, so a message that can't go doesn't keep trying.
+async function deliver(row: Row): Promise<Result> {
+  let out: Result;
+  try {
+    const op = JSON.parse(row.op) as InsertOp;
+    out = await commitOp(row.user_id, { ...op, message: { ...op.message, createdAt: Date.now() } }, "");
+  } catch (err) {
+    // A stored copy that can't be read is marked, not retried every few seconds.
+    console.error("scheduled message", err);
+    out = failure("sync.failed");
+  }
+  if (out.ok) await run("DELETE FROM scheduled_messages WHERE id = ?", [row.id]);
+  else await run("UPDATE scheduled_messages SET failed = ?, claimed_until = NULL WHERE id = ?", [out.code ?? "sync.failed", row.id]);
+  return out;
+}
+
+// A message that couldn't go is kept a week for the person to see, then dropped.
+const FAILED_KEEP_MS = 7 * 24 * 3_600_000;
+
+// How long a machine holds the messages it is sending. If it stops before finishing, another machine sends them after this.
+const CLAIM_MS = 60_000;
+
+// Sends every waiting message whose time has come, oldest first. Called by the scheduler every few seconds on every
+// machine. Each run claims its messages in one statement (rows locked by another machine are skipped), so a message
+// goes out once, from whichever machine claimed it.
+export async function deliverDue(now = Date.now()): Promise<number> {
+  await run("DELETE FROM scheduled_messages WHERE failed IS NOT NULL AND send_at < ?", [now - FAILED_KEEP_MS]);
+  const due = await all<Row & { send_at: number }>(
+    `UPDATE scheduled_messages SET claimed_until = ? WHERE id IN (
+       SELECT id FROM scheduled_messages
+       WHERE send_at <= ? AND failed IS NULL AND (claimed_until IS NULL OR claimed_until < ?)
+       ORDER BY send_at LIMIT 100 FOR UPDATE SKIP LOCKED)
+     RETURNING id, user_id, op, send_at`,
+    [now + CLAIM_MS, now, now],
+  );
+  due.sort((a, b) => a.send_at - b.send_at);
+  let sent = 0;
+  for (const row of due) {
+    try {
+      if ((await deliver(row)).ok) sent += 1;
+    } catch (err) {
+      console.error("scheduled send", err);
+    }
+  }
+  return sent;
+}

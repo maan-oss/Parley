@@ -1,0 +1,1297 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Check, Clock3, Hand, Heart, ImageOff, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { MOTION_STICKERS, STICKER_PACKS, type StickerPackId, STATUS_BACKGROUNDS, WALLPAPERS } from "@/lib/look";
+import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
+import type { Chat, Id, Meta, MotionName, User } from "@/lib/types";
+import { findPeople, placeAtSpot, saveGif, searchGifs, type GifResult } from "@/app/actions";
+import { LIVE_DURATIONS } from "@/lib/message-meta";
+import { useApp } from "./provider";
+import { Avatar, Button, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
+import { MapArt, PinMark, mapSeed } from "./messages";
+import { StickerArt } from "./sticker-art";
+import { useI18n } from "./i18n";
+import type { Key, Translate } from "@/lib/i18n";
+import { LocateFixed } from "lucide-react";
+// The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
+import { ImagePlus, Trash2 } from "lucide-react";
+import { findWallpaper, photoWallpaperId, wallpaperPhoto } from "@/lib/look";
+import { uid } from "./provider";
+import { canvasToJpeg, uploadBlob } from "./upload";
+
+// How long disappearing messages last, in the language's own words: "24 hours", "7 days" (or "24h", "7d").
+export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, locale: string, display: "long" | "narrow" = "long"): string {
+  const [n, unit] = value === "24h" ? [24, "hour"] : value === "7d" ? [7, "day"] : [90, "day"];
+  return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: display }).format(n);
+}
+
+const WALLPAPER_NAMES: Record<string, Key> = {
+  paper: "thread.wallpaper.paper",
+  dusk: "thread.wallpaper.dusk",
+  ocean: "thread.wallpaper.ocean",
+  ember: "thread.wallpaper.ember",
+  moss: "thread.wallpaper.moss",
+};
+
+// A chat theme's name, as a row's value (Settings → Chats, a chat's info). The built-in "default" theme is called Plain
+// there, so the row doesn't read "Chat theme: Default"; a photo is "Your photo". One not listed keeps its lib/look.ts name.
+export function wallpaperName(id: string, t: Translate): string {
+  if (wallpaperPhoto(id)) return t("settings.wallpaper.photo");
+  if (id === "default") return t("settings.wallpaper.plain");
+  const key = WALLPAPER_NAMES[id];
+  return key ? t(key) : (WALLPAPERS.find((w) => w.id === id)?.label ?? t("settings.wallpaper.plain"));
+}
+
+const STICKER_PACK_NAMES: Record<StickerPackId, Key> = {
+  moods: "media.sticker.pack.moods",
+  critters: "media.sticker.pack.critters",
+  treats: "media.sticker.pack.treats",
+};
+
+// A motion sticker's name, for the button that sends it. One not listed here keeps its English label from lib/look.ts.
+const MOTION_STICKER_NAMES: Record<string, Key> = {
+  hi: "media.sticker.hi",
+  love: "media.sticker.love",
+  lol: "media.sticker.lol",
+  yay: "media.sticker.yay",
+  lit: "media.sticker.lit",
+  woo: "media.sticker.woo",
+  aww: "media.sticker.aww",
+  boo: "media.sticker.boo",
+  ball: "media.sticker.ball",
+  up: "media.sticker.up",
+  star: "media.sticker.star",
+  waddle: "media.sticker.waddle",
+};
+
+const STATUS_BACKGROUND_NAMES: Record<string, Key> = {
+  dusk: "thread.wallpaper.dusk",
+  ember: "thread.wallpaper.ember",
+  moss: "thread.wallpaper.moss",
+  ocean: "thread.wallpaper.ocean",
+  plum: "thread.background.plum",
+  paper: "thread.wallpaper.paper",
+  graphite: "thread.background.graphite",
+  sand: "thread.background.sand",
+};
+
+// A bottom sheet on phones, a dialog on desktop. Every picker in the thread uses it.
+export function PickerSheet({ open, onClose, title, children, footer, layer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; layer?: string }) {
+  return (
+    <Sheet open={open} onClose={onClose} title={title} bodyClassName="flex flex-col" layer={layer}>
+      <div className="flex-1 px-5 pb-5">{children}</div>
+      {footer && <div className="border-t border-foreground/[0.08] px-5 py-3">{footer}</div>}
+    </Sheet>
+  );
+}
+
+interface GifPick {
+  src: string;
+  w: number;
+  h: number;
+}
+
+// What the emoji picker remembers in this browser: the tab it was last on, the emoji used lately and the skin
+// tone. Per-viewer conveniences only, so a browser that won't store them simply starts fresh.
+const PICKER_TAB = "parley.picker.tab";
+const RECENT_KEY = "parley.emoji.recent";
+const TONE_KEY = "parley.emoji.tone";
+type PickerTab = "emoji" | "gif" | "stickers";
+function readStore(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function writeStore(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Private windows and blocked storage: the picker just won't remember.
+  }
+}
+// Kept in memory too, so reopening the panel in the same visit lands where it was even without storage.
+const memory: { tab: PickerTab | null; category: EmojiCategory | "recent" | null } = { tab: null, category: null };
+function rememberTab(tab: PickerTab) {
+  memory.tab = tab;
+  writeStore(PICKER_TAB, tab);
+}
+function rememberCategory(category: EmojiCategory | "recent") {
+  memory.category = category;
+}
+
+const CATEGORY_ICONS: Record<EmojiCategory | "recent", typeof Smile> = {
+  recent: Clock3,
+  smileys: Smile,
+  gestures: Hand,
+  hearts: Heart,
+  nature: Leaf,
+  food: Pizza,
+  travel: Plane,
+  activities: Trophy,
+  objects: Lightbulb,
+};
+const CATEGORY_NAMES: Record<EmojiCategory | "recent", Key> = {
+  recent: "thread.emoji.recent",
+  smileys: "thread.emoji.smileys",
+  gestures: "thread.emoji.gestures",
+  hearts: "thread.emoji.hearts",
+  nature: "thread.emoji.nature",
+  food: "thread.emoji.food",
+  travel: "thread.emoji.travel",
+  activities: "thread.emoji.activities",
+  objects: "thread.emoji.objects",
+};
+
+// Emoji, GIFs and stickers in one panel, as in WhatsApp. Emoji: a search, the ones used lately, a skin tone, and
+// the categories in one scrolling list that the bar along the top follows and jumps through. GIFs and stickers
+// get their tabs only where they can be sent. The panel keeps its tab between openings. Picking an emoji doesn't
+// take the focus from the message box, so several can go in one after another.
+export function EmojiPanel({
+  onPick,
+  onGif,
+  onSticker,
+}: {
+  onPick: (emoji: string) => void;
+  onGif?: (gif: GifPick) => void;
+  onSticker?: (glyph: string, hue: number, motion?: MotionName) => void;
+}) {
+  const { t } = useI18n();
+  const tabs: PickerTab[] = ["emoji", ...(onGif ? (["gif"] as const) : []), ...(onSticker ? (["stickers"] as const) : [])];
+  const [tab, setTabState] = useState<PickerTab>(() => {
+    const saved = (memory.tab ?? readStore(PICKER_TAB)) as PickerTab | null;
+    return saved && tabs.includes(saved) ? saved : "emoji";
+  });
+  const setTab = (next: PickerTab) => {
+    rememberTab(next);
+    setTabState(next);
+  };
+  const keep = (e: { preventDefault: () => void }) => e.preventDefault();
+  return (
+    // Nearly solid, so a bright photo behind it doesn't tint the emoji.
+    <div className="glass-strong flex flex-col overflow-hidden rounded-[22px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]" data-emoji-panel>
+      {tabs.length > 1 && (
+        <div role="tablist" aria-label={t("thread.composer.emoji")} className="flex gap-1 border-b border-foreground/[0.07] p-1.5">
+          {tabs.map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              onMouseDown={keep}
+              onClick={() => setTab(k)}
+              className={cn("relative h-8 flex-1 rounded-full text-[13px] font-medium transition-colors", tab === k ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
+            >
+              {tab === k && <motion.span layoutId="picker-tab" className="metal absolute inset-0 rounded-full" transition={spring} />}
+              <span className="relative">{k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers")}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="h-[296px] md:h-[312px]">
+        {tab === "gif" && onGif ? <GifPanel onPick={onGif} /> : tab === "stickers" && onSticker ? <StickerGrid onPick={onSticker} /> : <EmojiGrid onPick={onPick} />}
+      </div>
+    </div>
+  );
+}
+
+function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
+  const { t, dir } = useI18n();
+  const [q, setQ] = useState("");
+  const [recent, setRecent] = useState<string[]>(() => {
+    try {
+      const list = JSON.parse(readStore(RECENT_KEY) ?? "[]");
+      return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string").slice(0, 24) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [tone, setToneState] = useState(() => Math.min(5, Math.max(0, Number(readStore(TONE_KEY)) || 0)));
+  const [toneOpen, setToneOpen] = useState(false);
+  const sections: (EmojiCategory | "recent")[] = [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES];
+  const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
+  const listRef = useRef<HTMLDivElement>(null);
+  const results = q.trim() ? searchEmoji(q) : null;
+
+  // Back where it was last time: the section the bar shows as current.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>(`[data-section="${memory.category ?? ""}"]`);
+    if (list && el) list.scrollTop = el.offsetTop - list.offsetTop;
+  }, []);
+
+  const pick = (e: string) => {
+    onPick(e);
+    setRecent((r) => {
+      const next = [e, ...r.filter((x) => x !== e)].slice(0, 24);
+      writeStore(RECENT_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
+  const setTone = (n: number) => {
+    setToneState(n);
+    writeStore(TONE_KEY, String(n));
+    setToneOpen(false);
+  };
+  const jump = (c: EmojiCategory | "recent") => {
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>(`[data-section="${c}"]`);
+    if (!list || !el) return;
+    rememberCategory(c);
+    setActive(c);
+    list.scrollTo({ top: el.offsetTop - list.offsetTop, behavior: "smooth" });
+  };
+  const onScroll = () => {
+    const list = listRef.current;
+    if (!list) return;
+    let current = sections[0];
+    for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
+      if (el.offsetTop - list.offsetTop <= list.scrollTop + 12) current = el.dataset.section as EmojiCategory | "recent";
+    }
+    if (current !== active) {
+      rememberCategory(current);
+      setActive(current);
+    }
+  };
+  const keep = (e: { preventDefault: () => void }) => e.preventDefault();
+  const cell = (e: string, key: string) => (
+    <button
+      key={key}
+      type="button"
+      onMouseDown={keep}
+      onClick={() => pick(e)}
+      className="grid aspect-square place-items-center rounded-xl text-[24px] leading-none transition-transform duration-100 hover:bg-foreground/[0.07] active:scale-[0.82]"
+      aria-label={t("thread.emoji.insert", { emoji: e })}
+    >
+      {e}
+    </button>
+  );
+  const tonedHand = withTone({ char: "👋", words: "", tone: true }, tone);
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center gap-1.5 px-2 pt-2">
+        <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 transition-colors focus-within:bg-foreground/[0.09]">
+          <Search size={15} className="shrink-0 text-muted-foreground" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && q) {
+                e.stopPropagation();
+                e.nativeEvent.stopImmediatePropagation();
+                setQ("");
+              }
+            }}
+            placeholder={t("thread.emoji.search")}
+            aria-label={t("thread.emoji.search")}
+            className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
+          />
+          {q && (
+            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setQ("")} className="hit-area relative grid size-6 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
+              <X size={14} />
+            </button>
+          )}
+        </label>
+        <button
+          type="button"
+          onMouseDown={keep}
+          onClick={() => setToneOpen((v) => !v)}
+          aria-label={t("thread.emoji.skinTone")}
+          aria-expanded={toneOpen}
+          title={t("thread.emoji.skinTone")}
+          className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-[19px] transition-colors", toneOpen ? "bg-foreground/[0.1]" : "hover:bg-foreground/[0.06]")}
+        >
+          {tonedHand}
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {toneOpen && (
+          <motion.div key="tones" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+            <div role="radiogroup" aria-label={t("thread.emoji.skinTone")} className="flex justify-between gap-1 px-3 pt-2">
+              {SKIN_TONES.map((_, n) => (
+                <button
+                  key={n}
+                  type="button"
+                  role="radio"
+                  aria-checked={tone === n}
+                  aria-label={t(`thread.emoji.tone${n as 0 | 1 | 2 | 3 | 4 | 5}`)}
+                  onMouseDown={keep}
+                  onClick={() => setTone(n)}
+                  className={cn("hit-area relative grid size-10 place-items-center rounded-full text-[22px] transition-[background-color,transform] active:scale-90", tone === n ? "bg-foreground/[0.1] ring-1 ring-foreground/20" : "hover:bg-foreground/[0.06]")}
+                >
+                  {withTone({ char: "👋", words: "", tone: true }, n)}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {!results && (
+        <div className="relative flex items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1" role="toolbar" aria-label={t("thread.composer.emoji")}>
+          {sections.map((c) => {
+            const Icon = CATEGORY_ICONS[c];
+            const on = active === c;
+            return (
+              <button
+                key={c}
+                type="button"
+                onMouseDown={keep}
+                onClick={() => jump(c)}
+                aria-label={t(CATEGORY_NAMES[c])}
+                aria-pressed={on}
+                title={t(CATEGORY_NAMES[c])}
+                className={cn("relative grid h-8 min-w-0 flex-1 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              >
+                {on && <motion.span layoutId="emoji-category" className="absolute inset-0 rounded-full bg-foreground/[0.08]" transition={spring} />}
+                <Icon size={17} strokeWidth={1.9} className="relative" />
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir}>
+        {results ? (
+          results.length ? (
+            <div className="grid grid-cols-8 gap-0.5 pt-2 md:grid-cols-9">{results.map((e) => cell(withTone(e, tone), e.char))}</div>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
+              <p className="text-[14px] font-medium">{t("thread.emoji.noResults", { query: q.trim() })}</p>
+              <p className="text-[12.5px] text-muted-foreground">{t("thread.emoji.searchNote")}</p>
+            </div>
+          )
+        ) : (
+          sections.map((c) => (
+            <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])}>
+              <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase backdrop-blur-sm">
+                {t(CATEGORY_NAMES[c])}
+              </h4>
+              <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">
+                {c === "recent" ? recent.map((e, i) => cell(e, `r-${i}-${e}`)) : EMOJI[c].map((e) => cell(withTone(e, tone), e.char))}
+              </div>
+            </section>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+// The built-in stickers in the panel's Stickers tab: three packs of still ones, then the ones that move.
+function StickerGrid({ onPick }: { onPick: (glyph: string, hue: number, motion?: MotionName) => void }) {
+  const { t } = useI18n();
+  const heading = "px-0.5 pt-3.5 pb-2 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase";
+  // The lift on hover and the press are on the button; the tile inside clips its own glyph.
+  const tile = "block w-full rounded-[28%] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.92]";
+  return (
+    <div className="h-full overflow-y-auto overscroll-contain px-3 pb-3">
+      {STICKER_PACKS.map((pack) => (
+        <section key={pack.id} aria-labelledby={`sticker-pack-${pack.id}`}>
+          <h4 id={`sticker-pack-${pack.id}`} className={heading}>{t(STICKER_PACK_NAMES[pack.id])}</h4>
+          <div className="grid grid-cols-4 gap-2.5">
+            {pack.stickers.map((s) => (
+              <button key={s.glyph} type="button" onClick={() => onPick(s.glyph, s.hue)} className={tile} aria-label={t("thread.sticker.send", { glyph: s.glyph })}>
+                <StickerArt glyph={s.glyph} hue={s.hue} />
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+      <section aria-labelledby="sticker-pack-motion">
+        <h4 id="sticker-pack-motion" className={heading}>{t("thread.sticker.motion")}</h4>
+        <div className="grid grid-cols-4 gap-2.5">
+          {MOTION_STICKERS.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => onPick(m.glyph, m.hue, m.motion)}
+              className={tile}
+              aria-label={t("thread.sticker.sendMotion", { name: MOTION_STICKER_NAMES[m.id] ? t(MOTION_STICKER_NAMES[m.id]) : m.label })}
+            >
+              <StickerArt glyph={m.glyph} hue={m.hue} motion={m.motion} />
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// Search GIPHY. Works only when the server has a GIPHY_API_KEY; otherwise it says so.
+function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [q, setQ] = useState("");
+  const [found, setFound] = useState<{ key: string; configured: boolean; gifs: GifResult[] } | null>(null);
+  const [sending, setSending] = useState<string | null>(null);
+  const query = q.trim();
+
+  useEffect(() => {
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      void searchGifs(query).then((r) => {
+        if (alive) setFound({ key: query, ...r });
+      });
+    }, query ? 300 : 0);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [query]);
+
+  const current = found && found.key === query ? found : null;
+  const pick = async (gif: GifResult) => {
+    setSending(gif.id);
+    const res = await saveGif(gif.url);
+    setSending(null);
+    if (!res.ok) return toast(errorText(res));
+    onPick({ src: res.src, w: gif.w, h: gif.h });
+  };
+
+  return (
+    <div className="flex h-full flex-col gap-2 p-2">
+      <label className="flex h-9 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 transition-colors focus-within:bg-foreground/[0.09]">
+        <Search size={15} className="shrink-0 text-muted-foreground" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("thread.gif.search")} aria-label={t("thread.gif.search")} className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground" />
+      </label>
+      {current && !current.configured ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center" role="note">
+          <span className="grid size-12 place-items-center rounded-[16px] bg-foreground/[0.06] text-muted-foreground">
+            <ImageOff size={22} strokeWidth={1.6} />
+          </span>
+          <p className="max-w-[32ch] text-[13.5px] leading-relaxed text-muted-foreground">{t("thread.gif.notSetUp")}</p>
+        </div>
+      ) : !current ? (
+        <div className="grid flex-1 grid-cols-3 gap-1.5 md:grid-cols-4" aria-busy="true" aria-label={t("common.loading")}>
+          {Array.from({ length: 9 }, (_, i) => (
+            <span key={i} className="animate-pulse rounded-[12px] bg-foreground/[0.06]" />
+          ))}
+        </div>
+      ) : current.gifs.length === 0 ? (
+        <p className="grid flex-1 place-items-center px-2 text-center text-[13.5px] text-muted-foreground">{t("thread.gif.none")}</p>
+      ) : (
+        <div className="grid flex-1 auto-rows-[92px] grid-cols-3 gap-1.5 overflow-y-auto overscroll-contain md:grid-cols-4">
+          {current.gifs.map((g) => (
+            <button key={g.id} type="button" disabled={!!sending} onClick={() => void pick(g)} className="relative overflow-hidden rounded-[12px] bg-foreground/[0.05] transition-transform active:scale-95 disabled:opacity-60" aria-label={t("thread.gif.send")}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={g.preview} alt="" loading="lazy" className="size-full object-cover" />
+              {sending === g.id && <span className="absolute inset-0 grid place-items-center bg-black/35 text-white"><Spinner size={20} /></span>}
+            </button>
+          ))}
+        </div>
+      )}
+      <p className="px-1 text-[11px] text-muted-foreground">{t("thread.gif.powered")}</p>
+    </div>
+  );
+}
+
+// Search the whole directory by name, username or phone. Results come from the server and are shown only for the current query.
+export function useDirectory(query: string) {
+  const trimmed = query.trim();
+  const active = trimmed.length >= 2 || trimmed.replace(/\D/g, "").length >= 4;
+  const [found, setFound] = useState<{ key: string; results: User[] }>({ key: "", results: [] });
+  useEffect(() => {
+    if (!active) return;
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      // A search that can't reach the server finds nobody, rather than leaving the list waiting.
+      void findPeople(trimmed).then(
+        (list) => {
+          if (alive) setFound({ key: trimmed, results: list });
+        },
+        () => {
+          if (alive) setFound({ key: trimmed, results: [] });
+        },
+      );
+    }, 220);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [active, trimmed]);
+  const current = active && found.key === trimmed;
+  return { results: current ? found.results : [], searching: active && !current };
+}
+
+// Pick one person: from contacts first, then anyone on Parley who matches the search.
+export function ContactSheet({
+  open,
+  onClose,
+  onPick,
+  title,
+  exclude = [],
+  emptyText,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onPick: (userId: Id) => void;
+  title?: string;
+  exclude?: Id[];
+  emptyText?: string;
+}) {
+  const { state } = useApp();
+  const { t } = useI18n();
+  const [q, setQ] = useState("");
+  const { results, searching } = useDirectory(q);
+  const needle = q.trim().toLowerCase();
+  const contacts = Object.values(state.users).filter((u) => !u.isMe && !exclude.includes(u.id) && (!needle || u.name.toLowerCase().includes(needle) || u.handle.includes(needle)));
+  const contactIds = new Set(Object.keys(state.users));
+  const others = results.filter((u) => !u.isMe && !exclude.includes(u.id) && !contactIds.has(u.id));
+  const nothing = contacts.length === 0 && others.length === 0;
+  return (
+    <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.contactSheet.title")}>
+      <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
+      {contacts.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.contactSheet.contacts")}</h4>}
+      <ul role="list" className="flex flex-col">
+        {contacts.map((u) => (
+          <PersonButton key={u.id} u={u} onClick={() => onPick(u.id)} />
+        ))}
+      </ul>
+      {others.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("chats.new.onParley")}</h4>}
+      <ul role="list" className="flex flex-col">
+        {others.map((u) => (
+          <PersonButton key={u.id} u={u} onClick={() => onPick(u.id)} />
+        ))}
+      </ul>
+      {searching && <p className="px-1 pt-3 text-[13px] text-muted-foreground">{t("common.searching")}</p>}
+      {!searching && nothing && <p className="px-1 pt-6 text-center text-[14px] text-muted-foreground">{needle ? (emptyText ?? t("thread.contactSheet.noMatch")) : t("thread.contactSheet.empty")}</p>}
+    </PickerSheet>
+  );
+}
+
+function PersonButton({ u, onClick }: { u: User; onClick: () => void }) {
+  return (
+    <li>
+      <button onClick={onClick} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07]">
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} />
+        <span className="min-w-0">
+          <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
+          <span className="block truncate text-[13px] text-muted-foreground">{u.about || <bdi dir="ltr">@{u.handle}</bdi>}</span>
+        </span>
+      </button>
+    </li>
+  );
+}
+
+export function SearchField({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  return (
+    <label className="glass flex h-11 items-center gap-2.5 rounded-full px-4">
+      <Search size={17} className="text-muted-foreground" />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" aria-label={placeholder} />
+    </label>
+  );
+}
+
+export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose: () => void; onCreate: (meta: Meta) => void }) {
+  const { t } = useI18n();
+  const [question, setQuestion] = useState("");
+  const [options, setOptions] = useState(["", ""]);
+  const [multi, setMulti] = useState(false);
+  const valid = question.trim() && options.filter((o) => o.trim()).length >= 2;
+  const reset = () => {
+    setQuestion("");
+    setOptions(["", ""]);
+    setMulti(false);
+  };
+  return (
+    <PickerSheet
+      open={open}
+      onClose={() => {
+        onClose();
+        reset();
+      }}
+      title={t("thread.poll.new")}
+      footer={
+        <Button className="w-full" disabled={!valid} onClick={() => {
+          onCreate({ question: question.trim(), multi, options: options.filter((o) => o.trim()).map((text) => ({ text: text.trim(), votes: [] })) });
+          onClose();
+          reset();
+        }}>
+          <Send size={16} className="rtl:-scale-x-100" /> {t("thread.poll.send")}
+        </Button>
+      }
+    >
+      <div className="flex flex-col gap-3">
+        <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("thread.poll.question")} aria-label={t("thread.poll.question")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
+        {options.map((o, i) => (
+          <div key={i} className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-2">
+            <input
+              value={o}
+              onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
+              placeholder={t("thread.poll.option", { n: i + 1 })}
+              aria-label={t("thread.poll.option", { n: i + 1 })}
+              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+            />
+            {options.length > 2 && (
+              <button aria-label={t("thread.poll.removeOption")} onClick={() => setOptions((arr) => arr.filter((_, j) => j !== i))} className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]">
+                <Minus size={15} />
+              </button>
+            )}
+          </div>
+        ))}
+        {options.length < 4 && (
+          <button onClick={() => setOptions((arr) => [...arr, ""])} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
+            <Plus size={16} /> {t("thread.poll.addOption")}
+          </button>
+        )}
+        <div className="glass flex items-center justify-between rounded-2xl px-4 py-3">
+          <span className="text-[15px]">{t("thread.poll.multiple")}</span>
+          <Switch checked={multi} onChange={setMulti} label={t("thread.poll.multiple")} />
+        </div>
+      </div>
+    </PickerSheet>
+  );
+}
+
+// A group event: what it is, the day and time it starts, and where (optional). The date and time are the reader's own.
+function dayKey(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export function EventSheet({ open, onClose, onCreate }: { open: boolean; onClose: () => void; onCreate: (meta: Meta) => void }) {
+  const { t } = useI18n();
+  const [title, setTitle] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [place, setPlace] = useState("");
+  // A date and a time typed in are read as this device's local time, which is the time the people in the group see.
+  const startsAt = date && time ? new Date(`${date}T${time}`).getTime() : NaN;
+  const valid = title.trim().length > 0 && Number.isFinite(startsAt);
+  const reset = () => {
+    setTitle("");
+    setDate("");
+    setTime("");
+    setPlace("");
+  };
+  return (
+    <PickerSheet
+      open={open}
+      onClose={() => {
+        onClose();
+        reset();
+      }}
+      title={t("thread.event.new")}
+      footer={
+        <Button className="w-full" disabled={!valid} onClick={() => {
+          onCreate({ title: title.trim(), startsAt, ...(place.trim() ? { place: place.trim() } : {}) });
+          onClose();
+          reset();
+        }}>
+          <Send size={16} className="rtl:-scale-x-100" /> {t("thread.event.send")}
+        </Button>
+      }
+    >
+      <div className="flex flex-col gap-3">
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("thread.event.title")} aria-label={t("thread.event.title")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
+        <div className="grid grid-cols-2 gap-3">
+          <input type="date" value={date} min={dayKey(new Date())} onChange={(e) => setDate(e.target.value)} aria-label={t("thread.event.date")} className="glass h-12 min-w-0 rounded-2xl px-3 text-[15px] outline-none" />
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} aria-label={t("thread.event.time")} className="glass h-12 min-w-0 rounded-2xl px-3 text-[15px] outline-none" />
+        </div>
+        <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t("thread.event.place")} aria-label={t("thread.event.place")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
+      </div>
+    </PickerSheet>
+  );
+}
+
+// Books the composer's words to go at a day and time: one of three quick picks, or a date and a time typed in. The time
+// must be at least a minute ahead and within a year. onSchedule resolves to true once the server has the message.
+export function ScheduleSheet({ open, onClose, onSchedule }: { open: boolean; onClose: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
+  const { t } = useI18n();
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const reset = () => {
+    setDate("");
+    setTime("");
+    setProblem(null);
+  };
+  const showAt = (at: Date) => {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    setDate(`${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`);
+    setTime(`${pad(at.getHours())}:${pad(at.getMinutes())}`);
+    setProblem(null);
+  };
+  const inAnHour = () => showAt(new Date(Date.now() + 60 * 60_000));
+  const thisEvening = () => {
+    const at = new Date();
+    at.setHours(20, 0, 0, 0);
+    if (at.getTime() < Date.now() + 60_000) at.setDate(at.getDate() + 1);
+    showAt(at);
+  };
+  const tomorrowMorning = () => {
+    const at = new Date();
+    at.setDate(at.getDate() + 1);
+    at.setHours(9, 0, 0, 0);
+    showAt(at);
+  };
+  const submit = async () => {
+    const sendAt = new Date(`${date}T${time}`).getTime();
+    const now = Date.now();
+    if (!Number.isFinite(sendAt) || sendAt < now + 60_000 || sendAt > now + 365 * 24 * 3_600_000) {
+      setProblem(t("errors.schedule.badTime"));
+      return;
+    }
+    setBusy(true);
+    // A request that can't reach the server counts as not booked, so the sheet is usable again.
+    const booked = await onSchedule(sendAt).catch(() => false);
+    setBusy(false);
+    if (booked) {
+      reset();
+      onClose();
+    }
+  };
+  const quick = "glass h-10 rounded-full px-4 text-[14px] transition-colors hover:bg-foreground/[0.05]";
+  return (
+    <PickerSheet
+      open={open}
+      onClose={() => {
+        onClose();
+        reset();
+      }}
+      title={t("thread.schedule.title")}
+      footer={
+        <Button className="w-full" disabled={!date || !time || busy} onClick={submit}>
+          <Clock3 size={16} /> {t("thread.schedule.action")}
+        </Button>
+      }
+    >
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap gap-2">
+          <button onClick={inAnHour} className={quick}>{t("thread.schedule.quickHour")}</button>
+          <button onClick={thisEvening} className={quick}>{t("thread.schedule.quickEvening")}</button>
+          <button onClick={tomorrowMorning} className={quick}>{t("thread.schedule.quickMorning")}</button>
+        </div>
+        <label className="glass flex h-12 items-center justify-between gap-3 rounded-2xl px-4">
+          <span className="text-[15px]">{t("thread.schedule.date")}</span>
+          <input type="date" value={date} onChange={(e) => { setDate(e.target.value); setProblem(null); }} className="min-w-0 bg-transparent text-[15px] outline-none" />
+        </label>
+        <label className="glass flex h-12 items-center justify-between gap-3 rounded-2xl px-4">
+          <span className="text-[15px]">{t("thread.schedule.time")}</span>
+          <input type="time" step={60} value={time} onChange={(e) => { setTime(e.target.value); setProblem(null); }} className="min-w-0 bg-transparent text-[15px] outline-none" />
+        </label>
+        {problem && <p role="alert" className="text-[13px] leading-snug text-destructive">{problem}</p>}
+        <p className="text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.note")}</p>
+      </div>
+    </PickerSheet>
+  );
+}
+
+export function ForwardSheet({ open, onClose, chatIds, onPick, title }: { open: boolean; onClose: () => void; chatIds: Id[]; onPick: (chatId: Id) => void; title?: string }) {
+  const { state, lockedOpen } = useApp();
+  const { t } = useI18n();
+  const list = state.chats.filter((c) => !c.exited && !chatIds.includes(c.id) && !c.archived && (!c.locked || lockedOpen));
+  return (
+    <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.forward.title")}>
+      <ul role="list" className="flex flex-col">
+        {list.map((c) => (
+          <li key={c.id}>
+            <button onClick={() => onPick(c.id)} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07]">
+              <Avatar name={c.name} hue={c.hue} photo={c.photo} size={42} />
+              <span className="min-w-0 truncate text-[15.5px] font-medium">{c.name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </PickerSheet>
+  );
+}
+
+export function WallpaperSheet({
+  open,
+  onClose,
+  chat,
+  current,
+  onPick,
+}: {
+  open: boolean;
+  onClose: () => void;
+  chat?: Chat;
+  current?: string;
+  onPick?: (id: string) => void;
+}) {
+  const { state, act, toast } = useApp();
+  const { t, format, errorText } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const active = current ?? chat?.wallpaper ?? "default";
+  const photo = wallpaperPhoto(active);
+
+  const apply = (id: string, message: string) => {
+    if (onPick) onPick(id);
+    else if (chat) act({ type: "chat", chatId: chat.id, patch: { wallpaper: id } });
+    toast(message);
+  };
+
+  // The photo is turned upright, scaled down and sent as a JPEG, as a profile photo is, then becomes the theme.
+  const addPhoto = async (file: File | undefined) => {
+    if (!file || busy) return;
+    if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
+    if (file.size > WALLPAPER_SOURCE_BYTES) return toast(t("errors.media.photoTooLarge", { size: t("common.size.megabytes", { n: format.number(WALLPAPER_SOURCE_BYTES / 1024 / 1024) }) }));
+    setBusy(true);
+    try {
+      const blob = await wallpaperJpeg(file);
+      if (!blob) return toast(t("errors.media.photoUnreadableTry"));
+      const id = uid();
+      const res = await uploadBlob(id, blob);
+      if (!res.ok) return toast(errorText(res));
+      apply(photoWallpaperId(id), t("settings.wallpaper.photoSet"));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const picker = useFileInput("image/*", false, (files) => void addPhoto(files[0]));
+
+  // In a chat, the first theme means "the one in Settings", and its picture shows that one. In Settings it is plain.
+  const look = (id: string) => {
+    const w = findWallpaper(id === "default" && chat ? state.settings.wallpaperDefault : id);
+    return w && w.css !== "none" ? `${w.css}, var(--background)` : "var(--background)";
+  };
+  const label = (id: string) => (id === "default" && chat ? t("thread.wallpaper.default") : wallpaperName(id, t));
+
+  return (
+    <PickerSheet open={open} onClose={onClose} title={t("thread.wallpaper.title")}>
+      {picker.input}
+      {/* A little room above the first row, so a picked tile's ring and the focus ring are never cut by the sheet's edge. */}
+      <div role="group" aria-label={t("thread.wallpaper.title")} className="grid grid-cols-3 gap-x-2.5 gap-y-3.5 pt-1.5 min-[360px]:grid-cols-4 md:gap-x-3">
+        <ThemeTile
+          label={photo ? t("settings.wallpaper.photo") : t("settings.wallpaper.upload")}
+          ariaLabel={photo ? t("settings.wallpaper.change") : t("settings.wallpaper.upload")}
+          on={!!photo}
+          dashed={!photo}
+          background={photo ? `url("${photo}") center / cover no-repeat, var(--background)` : undefined}
+          onClick={() => !busy && picker.open()}
+        >
+          {busy ? (
+            <span className="absolute inset-0 grid place-items-center bg-background/40 backdrop-blur-[2px]">
+              <Spinner size={20} />
+              <span className="sr-only">{t("settings.wallpaper.uploading")}</span>
+            </span>
+          ) : photo ? null : (
+            <span className="absolute inset-0 grid place-items-center text-foreground/80">
+              <span className="grid size-9 place-items-center rounded-full bg-foreground/[0.08] transition-colors duration-base group-hover:bg-foreground/[0.12]">
+                <ImagePlus size={18} strokeWidth={1.8} />
+              </span>
+            </span>
+          )}
+        </ThemeTile>
+        {WALLPAPERS.map((w) => (
+          <ThemeTile
+            key={w.id}
+            label={label(w.id)}
+            on={active === w.id}
+            background={look(w.id)}
+            onClick={() => apply(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
+          >
+            <MiniChat />
+          </ThemeTile>
+        ))}
+      </div>
+      {photo && (
+        <div className="mt-4 flex justify-center">
+          <Button variant="danger" size="sm" disabled={busy} onClick={() => apply("default", t("settings.wallpaper.photoRemoved"))}>
+            <Trash2 size={15} strokeWidth={1.9} /> {t("settings.wallpaper.remove")}
+          </Button>
+        </div>
+      )}
+      <p className="mt-4 text-center text-[12.5px] leading-relaxed text-muted-foreground">{chat ? t("thread.wallpaper.chatOnly") : t("thread.wallpaper.defaultHint")}</p>
+    </PickerSheet>
+  );
+}
+
+// A photo for a chat theme may start this big; it is saved at most this many pixels on its longer side.
+const WALLPAPER_SOURCE_BYTES = 30 * 1024 * 1024;
+const WALLPAPER_SIDE = 1920;
+
+// The photo upright, scaled down to WALLPAPER_SIDE, as a JPEG. Null when the browser can't read it.
+async function wallpaperJpeg(file: File): Promise<Blob | null> {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, WALLPAPER_SIDE / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bmp.width * scale));
+    canvas.height = Math.max(1, Math.round(bmp.height * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      bmp.close();
+      return null;
+    }
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    bmp.close();
+    return await canvasToJpeg(canvas, 0.86);
+  } catch {
+    return null;
+  }
+}
+
+// One theme in the chat-theme sheet: its picture and its name. The picked one is ringed inside its own edge (so nothing
+// is cut by the sheet) and carries a tick.
+function ThemeTile({
+  label,
+  ariaLabel,
+  on,
+  dashed = false,
+  background,
+  onClick,
+  children,
+}: {
+  label: string;
+  ariaLabel?: string;
+  on: boolean;
+  dashed?: boolean;
+  background?: string;
+  onClick: () => void;
+  children?: ReactNode;
+}) {
+  return (
+    <button type="button" aria-pressed={dashed ? undefined : on} aria-label={ariaLabel} onClick={onClick} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px]">
+      <span
+        className={cn(
+          "relative block aspect-[3/4] w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.96]",
+          dashed ? "border-dashed border-foreground/25 bg-foreground/[0.025]" : "border-foreground/10",
+        )}
+        style={background ? { background } : undefined}
+      >
+        {children}
+        {on && (
+          <>
+            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]" />
+            <motion.span
+              aria-hidden
+              initial={{ scale: 0.4, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={spring}
+              className="absolute end-2 top-2 grid size-5 place-items-center rounded-full bg-foreground text-background shadow-[0_1px_4px_rgb(0_0_0/0.25)]"
+            >
+              <Check size={12} strokeWidth={2.8} />
+            </motion.span>
+          </>
+        )}
+      </span>
+      <span className={cn("line-clamp-2 w-full text-center text-[12.5px] leading-tight", on ? "font-medium text-foreground" : "text-muted-foreground")}>{label}</span>
+    </button>
+  );
+}
+
+// A chat in miniature on a theme: two messages in, one out, in the bubbles' own colours.
+function MiniChat() {
+  return (
+    <span aria-hidden className="absolute inset-x-2 bottom-2.5 flex flex-col gap-1.5">
+      <span className="h-3 w-[66%] rounded-[6px] rounded-es-[2px] bg-(--bubble-in) shadow-[0_1px_1px_rgb(0_0_0/0.06)]" />
+      <span className="ms-auto h-3 w-[54%] rounded-[6px] rounded-ee-[2px] bg-(--bubble-out)" />
+      <span className="h-3 w-[42%] rounded-[6px] rounded-es-[2px] bg-(--bubble-in) shadow-[0_1px_1px_rgb(0_0_0/0.06)]" />
+    </span>
+  );
+}
+
+export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onClose: () => void; chat: Chat }) {
+  const { act, toast } = useApp();
+  const { t, locale } = useI18n();
+  const options: { value: Chat["disappearing"]; label: string; hint: string }[] = [
+    { value: "off", label: t("thread.disappearing.off"), hint: t("thread.disappearing.offHint") },
+    { value: "24h", label: disappearingLength("24h", locale), hint: t("thread.disappearing.dayHint") },
+    { value: "7d", label: disappearingLength("7d", locale), hint: t("thread.disappearing.weekHint") },
+    { value: "90d", label: disappearingLength("90d", locale), hint: t("thread.disappearing.monthsHint") },
+  ];
+  return (
+    <PickerSheet open={open} onClose={onClose} title={t("thread.disappearing.title")}>
+      <div className="mb-3 flex items-center gap-3 rounded-2xl bg-foreground/[0.04] p-3.5 text-[13px] text-muted-foreground">
+        <Timer size={18} className="shrink-0" /> {t("thread.disappearing.note")}
+      </div>
+      <ul role="list" className="glass overflow-hidden rounded-[22px] divide-y divide-foreground/[0.07]">
+        {options.map((o) => (
+          <li key={o.value}>
+            <button
+              onClick={() => {
+                act({ type: "chat", chatId: chat.id, patch: { disappearing: o.value } });
+                toast(o.value === "off" ? t("thread.disappearing.offToast") : t("thread.disappearing.onToast", { length: o.label }));
+                onClose();
+              }}
+              className="flex w-full items-center gap-3 px-4 py-3.5 text-start hover:bg-foreground/[0.04]"
+            >
+              <span className="flex-1">
+                <span className="block text-[15px] font-medium">{o.label}</span>
+                <span className="block text-[12.5px] text-muted-foreground">{o.hint}</span>
+              </span>
+              <Tick on={chat.disappearing === o.value} size={18} strokeWidth={2} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </PickerSheet>
+  );
+}
+
+// The backgrounds for a text update, as swatches on the update itself. The chosen one is ringed in the update's
+// own ink: white, or near-black on the light backgrounds.
+export function StatusPicker({ value, onChange, light = false }: { value: string; onChange: (v: string) => void; light?: boolean }) {
+  const { t } = useI18n();
+  return (
+    <div role="group" aria-label={t("status.compose.backgrounds")} className="no-scrollbar flex gap-3 overflow-x-auto px-1.5 py-1.5">
+      {Object.entries(STATUS_BACKGROUNDS).map(([key, css]) => {
+        const on = value === key;
+        return (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={on}
+            aria-label={t("thread.background.label", { name: STATUS_BACKGROUND_NAMES[key] ? t(STATUS_BACKGROUND_NAMES[key]) : key })}
+            onClick={() => onChange(key)}
+            className="hit-area relative size-8 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.28),0_4px_10px_-4px_rgb(0_0_0/0.5)] transition-transform duration-200 hover:scale-105 active:scale-90 [--focus-offset:4px] focus-light"
+            style={{ background: css }}
+          >
+            {on && <motion.span layoutId="status-bg-ring" aria-hidden className={cn("absolute -inset-[5px] rounded-full border-2", light ? "border-[#1d1b18]" : "border-white")} transition={spring} />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function useFileInput(accept: string, multiple: boolean, onFiles: (files: FileList) => void) {
+  const ref = useRef<HTMLInputElement>(null);
+  const input = (
+    <input
+      ref={ref}
+      type="file"
+      accept={accept}
+      multiple={multiple}
+      className="hidden"
+      onChange={(e) => {
+        if (e.target.files?.length) onFiles(e.target.files);
+        e.target.value = "";
+      }}
+    />
+  );
+  return { input, open: () => ref.current?.click() };
+}
+
+// ----- Location -----
+
+// "15 minutes", "1 hour", "8 hours", for the lengths a live location can be shared for.
+function liveLength(ms: number, locale: string): string {
+  const minutes = Math.round(ms / 60_000);
+  const [n, unit] = minutes % 60 === 0 ? [minutes / 60, "hour"] : [minutes, "minute"];
+  return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "long" }).format(n);
+}
+
+type Fix = { status: "locating" } | { status: "ok"; lat: number; lng: number; accuracy: number } | { status: "denied" } | { status: "unavailable" };
+
+// How close a position is, in plain words: to the nearest 5 m when close, 10 or 50 m further out, then kilometres.
+function roughDistance(meters: number, locale: string): string {
+  if (meters >= 1000) {
+    return new Intl.NumberFormat(locale, { style: "unit", unit: "kilometer", unitDisplay: "short", maximumFractionDigits: meters >= 10_000 ? 0 : 1 }).format(meters / 1000);
+  }
+  const step = meters < 50 ? 5 : meters < 200 ? 10 : 50;
+  return new Intl.NumberFormat(locale, { style: "unit", unit: "meter", unitDisplay: "short" }).format(Math.max(step, Math.round(meters / step) * step));
+}
+
+// The place name is looked up once for each square of about a kilometre (the server rounds to that anyway).
+const placeKey = (lat: number, lng: number) => `${lat.toFixed(2)},${lng.toFixed(2)}`;
+
+// Share where you are: a pin of your current position, or your live location for 15 minutes, 1 hour or
+// 8 hours. Only the real position is used. If the browser won't give it, the sheet says why.
+export function LocationSheet({
+  open,
+  onClose,
+  onSendPin,
+  onShareLive,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onSendPin: (pos: { lat: number; lng: number; place?: string }) => void;
+  onShareLive: (pos: { lat: number; lng: number }, ms: number) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <PickerSheet open={open} onClose={onClose} title={t("thread.location.share")}>
+      <LocationBody onSendPin={onSendPin} onShareLive={onShareLive} />
+    </PickerSheet>
+  );
+}
+
+// The position comes from watching it for a little while: a phone's first answer is often rough (a few hundred
+// metres from Wi-Fi), and it sharpens as GPS settles. The best answer so far is shown; the watch stops once it is
+// within 20 m or after 20 seconds. The map is drawn for that spot, the same drawing the bubble will show, with the
+// place's name from the server's geocoder (never the numbers).
+function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number) => void }) {
+  const { t, locale } = useI18n();
+  const still = useReduceMotion();
+  const [fix, setFix] = useState<Fix>({ status: "locating" });
+  const [attempt, setAttempt] = useState(0);
+  const [length, setLength] = useState<number>(LIVE_DURATIONS[0].ms);
+  // The name found for a square, by its key. A key that doesn't match the current spot's means it's being looked up.
+  const [place, setPlace] = useState<{ key: string; label: string | null } | null>(null);
+
+  useEffect(() => {
+    if (!navigator.geolocation) {
+      const timer = window.setTimeout(() => setFix({ status: "unavailable" }), 0);
+      return () => window.clearTimeout(timer);
+    }
+    let alive = true;
+    let watch: number | null = null;
+    let best: number = Infinity;
+    const stop = () => {
+      if (watch !== null) navigator.geolocation.clearWatch(watch);
+      watch = null;
+    };
+    const locate = () => {
+      watch = navigator.geolocation.watchPosition(
+        (p) => {
+          if (!alive) return;
+          const accuracy = p.coords.accuracy || 0;
+          // A fresh answer replaces the shown one when it is at least as sharp, or much newer and still useful.
+          if (accuracy <= best * 1.2) {
+            best = Math.min(best, accuracy);
+            setFix({ status: "ok", lat: p.coords.latitude, lng: p.coords.longitude, accuracy });
+          }
+          if (accuracy <= 20) stop();
+        },
+        (err) => {
+          if (!alive) return;
+          if (err.code === err.PERMISSION_DENIED) {
+            stop();
+            setFix({ status: "denied" });
+          } else if (best === Infinity) {
+            stop();
+            setFix({ status: "unavailable" });
+          }
+        },
+        { enableHighAccuracy: true, timeout: 15_000, maximumAge: 10_000 },
+      );
+    };
+    const giveUp = window.setTimeout(stop, 20_000);
+    // A browser that has already been told no says so at once, without asking again.
+    if (navigator.permissions) {
+      navigator.permissions.query({ name: "geolocation" as PermissionName }).then(
+        (p) => alive && (p.state === "denied" ? setFix({ status: "denied" }) : locate()),
+        () => alive && locate(),
+      );
+    } else {
+      locate();
+    }
+    return () => {
+      alive = false;
+      window.clearTimeout(giveUp);
+      stop();
+    };
+  }, [attempt]);
+
+  const pos = fix.status === "ok" ? { lat: fix.lat, lng: fix.lng } : null;
+  const key = pos ? placeKey(pos.lat, pos.lng) : null;
+
+  // The place's name, from the server (app/actions.ts placeAtSpot, which rounds the point first and is rate limited).
+  useEffect(() => {
+    if (!key || !pos) return;
+    let alive = true;
+    placeAtSpot(pos.lat, pos.lng).then(
+      (res) => alive && setPlace({ key, label: res.ok ? (res.place?.label ?? null) : null }),
+      () => alive && setPlace({ key, label: null }),
+    );
+    return () => {
+      alive = false;
+    };
+    // Looked up again only when the spot moves to another square.
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const naming = !!key && place?.key !== key;
+  const placeName = key && place?.key === key ? place.label : null;
+
+  const relocate = () => {
+    setFix({ status: "locating" });
+    setAttempt((a) => a + 1);
+  };
+
+  if (fix.status === "denied" || fix.status === "unavailable") {
+    return (
+      <div role="alert" className="flex flex-col items-center gap-3 px-2 pt-4 pb-2 text-center">
+        <span className="glass grid size-14 place-items-center rounded-[20px] text-muted-foreground">
+          <MapPinOff size={24} strokeWidth={1.6} />
+        </span>
+        <p className="text-[16px] font-semibold">{fix.status === "denied" ? t("thread.location.blockedTitle") : t("thread.location.unavailableTitle")}</p>
+        <p className="max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">
+          {fix.status === "denied" ? t("thread.location.blockedBody") : t("thread.location.unavailableBody")}
+        </p>
+        <Button variant="glass" onClick={relocate}>{t("common.tryAgain")}</Button>
+      </div>
+    );
+  }
+
+  const title = !pos ? t("thread.location.finding") : naming ? t("media.location.naming") : (placeName ?? t("thread.location.current"));
+  return (
+    <div className="flex flex-col gap-4">
+      <MapArt id="share-location" seed={pos ? mapSeed(pos.lat, pos.lng) : undefined} className="h-[176px]">
+        {!pos && !still && (
+          <motion.span
+            aria-hidden
+            className="absolute top-1/2 left-1/2 -mt-6 -ml-6 size-12 rounded-full bg-foreground/20"
+            animate={{ scale: [0.6, 1.8], opacity: [0.6, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+          />
+        )}
+        <PinMark waiting={!pos} />
+        <button
+          type="button"
+          onClick={relocate}
+          disabled={!pos}
+          aria-label={t("media.location.relocate")}
+          title={t("media.location.relocate")}
+          className="glass-strong hit-area absolute end-2 top-2 grid size-9 place-items-center rounded-full text-foreground transition-[transform,opacity] active:scale-[0.92] disabled:opacity-0"
+        >
+          <LocateFixed size={18} strokeWidth={1.8} />
+        </button>
+        <span className="glass-strong absolute start-2 end-2 bottom-2 flex h-8 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-medium" aria-live="polite">
+          {(!pos || naming) && <Spinner size={13} className="shrink-0 opacity-70" />}
+          <span dir="auto" className="min-w-0 truncate">{title}</span>
+        </span>
+      </MapArt>
+
+      <button
+        type="button"
+        disabled={!pos}
+        onClick={() => pos && onSendPin({ ...pos, ...(placeName ? { place: placeName } : {}) })}
+        className="glass flex w-full items-center gap-3.5 rounded-[20px] px-4 py-3 text-start transition-colors hover:bg-foreground/[0.05] disabled:opacity-50"
+      >
+        <span className="metal grid size-10 shrink-0 place-items-center rounded-full"><MapPin size={18} strokeWidth={1.8} /></span>
+        <span className="min-w-0">
+          <span className="block text-[15px] font-medium">{t("thread.location.sendCurrent")}</span>
+          <span className="block text-[12.5px] text-muted-foreground">
+            {fix.status === "ok" ? t("media.location.accuracy", { distance: roughDistance(Math.max(1, fix.accuracy), locale) }) : t("thread.location.waiting")}
+          </span>
+        </span>
+      </button>
+
+      <section className="glass rounded-[20px] p-4" aria-labelledby="live-heading">
+        <div className="flex items-center gap-3.5">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--fresh) text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35)]"><Radio size={18} strokeWidth={1.8} /></span>
+          <span className="min-w-0">
+            <span id="live-heading" className="block text-[15px] font-medium">{t("thread.location.shareLive")}</span>
+            <span className="block text-[12.5px] leading-snug text-muted-foreground">{t("thread.location.liveHint")}</span>
+          </span>
+        </div>
+        <div role="radiogroup" aria-label={t("thread.location.liveFor")} className="mt-3.5 grid grid-cols-3 gap-2">
+          {LIVE_DURATIONS.map((d) => (
+            <button
+              key={d.ms}
+              type="button"
+              role="radio"
+              aria-checked={length === d.ms}
+              onClick={() => setLength(d.ms)}
+              className={cn("h-10 rounded-full text-[13.5px] font-medium transition-colors", length === d.ms ? "metal" : "bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.1]")}
+            >
+              {liveLength(d.ms, locale)}
+            </button>
+          ))}
+        </div>
+        <Button className="mt-3 w-full" disabled={!pos} onClick={() => pos && onShareLive(pos, length)}>
+          {t("thread.location.shareLive")}
+        </Button>
+      </section>
+    </div>
+  );
+}

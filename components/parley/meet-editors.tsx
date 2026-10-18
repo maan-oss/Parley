@@ -1,0 +1,642 @@
+"use client";
+
+import { useId, useState, type ButtonHTMLAttributes, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Download, Eye, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { languageInfo, type Key, type Lang, type Translate } from "@/lib/i18n";
+import {
+  AREA_RANGES,
+  INTERESTS,
+  MAX_INTERESTS,
+  MAX_LANGUAGES,
+  WORLD_LANGUAGES,
+  englishName,
+  nativeName,
+  type Area,
+  type AreaRange,
+  type MeetProfile,
+} from "@/lib/meet";
+import type { Visibility } from "@/lib/types";
+import { findPlace, placeAtSpot } from "@/app/actions";
+import { Button, Group, Row, Sheet, fadeFast, popSpring, spring, stagger } from "./ui";
+import { useI18n } from "./i18n";
+import { answered } from "@/lib/i18n/errors";
+
+// The pickers Meet people uses, shared by the setup steps and Settings → Meet people. Each one is controlled: it
+// shows the value it's given and reports a new one. Whoever holds the value decides when it's saved.
+
+// Languages people often speak, offered before they search.
+const QUICK_LANGUAGES = ["en", "hi", "bn", "ta", "te", "mr", "gu", "pa", "kn", "ml", "ur", "es", "fr", "pt", "ar"];
+const LANGUAGE_ORDER = [...QUICK_LANGUAGES, ...WORLD_LANGUAGES.map((l) => l.code).filter((code) => !QUICK_LANGUAGES.includes(code))];
+
+type Place = { label: string; lat: number; lng: number };
+
+// The look every chip shares: a pill you press. Picked chips take the metal finish.
+const CHIP =
+  "focus-inset inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium select-none transition-[transform,background-color,opacity,filter] duration-base active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40";
+
+// A chip you press to pick something. Picked chips take the metal finish.
+export function Chip({ selected = false, className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      className={cn(CHIP, selected ? "metal text-(--metal-text) hover:brightness-110" : "glass text-foreground hover:bg-foreground/[0.05]", className)}
+      {...rest}
+    >
+      {children}
+    </button>
+  );
+}
+
+// The small heading over one part of a picker: "Quick picks", "How far to look", an interest theme.
+export function PartLabel({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
+  return (
+    <p id={id} className={cn("px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground", className)}>
+      {children}
+    </p>
+  );
+}
+
+// "Hindi, English and Urdu", in the reader's language and its way of joining a list.
+export function joinNames(items: string[], lang: Lang): string {
+  return new Intl.ListFormat(languageInfo(lang).locale, { style: "long", type: "conjunction" }).format(items);
+}
+
+export function interestLabel(t: Translate, key: string): string {
+  return t(`meet.interest.${key}` as Key);
+}
+
+function matchesLanguage(query: string, code: string, english: string, native: string): boolean {
+  const q = query.trim().toLowerCase();
+  return code === q || english.toLowerCase().includes(q) || native.toLowerCase().includes(q);
+}
+
+// How a row of results rises in, the same as the chat list's search results: up a little and in, a short step
+// apart. A row that goes slides out toward the start of the line. Under reduced motion only the fade is left.
+function rise(i: number, sign: number) {
+  return {
+    initial: { opacity: 0, y: 8 },
+    animate: { opacity: 1, y: 0, transition: { ...spring, delay: stagger(i, 0.022, 12) } },
+    exit: { opacity: 0, x: -32 * sign, transition: fadeFast },
+    transition: spring,
+  };
+}
+
+// Arrow keys move the choice in a group of radios, following the reading direction, as in any radio group.
+function radioKeys<T>(e: KeyboardEvent<HTMLElement>, values: readonly T[], current: T, pick: (v: T) => void, rtl: boolean) {
+  const forward = e.key === "ArrowDown" || e.key === (rtl ? "ArrowLeft" : "ArrowRight");
+  const back = e.key === "ArrowUp" || e.key === (rtl ? "ArrowRight" : "ArrowLeft");
+  if (!forward && !back) return;
+  e.preventDefault();
+  const at = Math.max(0, values.indexOf(current));
+  const to = (at + (forward ? 1 : -1) + values.length) % values.length;
+  pick(values[to]);
+  e.currentTarget.querySelectorAll<HTMLElement>("[role=radio]")[to]?.focus();
+}
+
+// A search box with the same field treatment as every other text field: the glass, and the soft halo on focus.
+function SearchBox({ value, onChange, placeholder, clearLabel, trailing }: { value: string; onChange: (v: string) => void; placeholder: string; clearLabel?: string; trailing?: ReactNode }) {
+  return (
+    <div className="field flex h-[52px] items-center gap-2.5 rounded-[20px] ps-4 pe-1.5">
+      <Search size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        enterKeyHint="search"
+        autoComplete="off"
+        dir="auto"
+        className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground"
+      />
+      {clearLabel && value && (
+        <button
+          type="button"
+          aria-label={clearLabel}
+          title={clearLabel}
+          onClick={() => onChange("")}
+          className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-fast hover:bg-foreground/[0.06] hover:text-foreground"
+        >
+          <X size={16} strokeWidth={2} />
+        </button>
+      )}
+      {trailing}
+    </div>
+  );
+}
+
+// ---------- Languages ----------
+
+// The languages a person speaks, as a plain list of codes. The order is the order they were added. Picked ones
+// are metal chips at the top; under them, a search, and quick picks while nothing is typed.
+export function LanguagesEditor({ value, onChange }: { value: string[]; onChange: (languages: string[]) => void }) {
+  const { t, dir } = useI18n();
+  const [query, setQuery] = useState("");
+  const sign = dir === "rtl" ? -1 : 1;
+  const taken = new Set(value);
+  const full = value.length >= MAX_LANGUAGES;
+  const add = (code: string) => {
+    if (full || taken.has(code)) return;
+    onChange([...value, code]);
+    setQuery("");
+  };
+  const remove = (code: string) => {
+    onChange(value.filter((c) => c !== code));
+  };
+  const q = query.trim();
+  // Every language is in the list from the start, the common ones first; the search narrows it in place.
+  const rows = LANGUAGE_ORDER.filter((code) => !taken.has(code) && (!q || matchesLanguage(q, code, englishName(code), nativeName(code))));
+
+  return (
+    <div>
+      <ul role="list" aria-label={value.length ? t("meet.speak.yours") : undefined} className={cn("relative flex flex-wrap gap-2", value.length > 0 && "pb-5")}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          {value.map((code, i) => (
+            <motion.li key={code} layout="position" {...rise(i, sign)}>
+              <button
+                type="button"
+                onClick={() => remove(code)}
+                aria-label={t("meet.speak.remove", { language: englishName(code) })}
+                title={englishName(code)}
+                className={cn(CHIP, "metal h-10 gap-2 pe-3 text-(--metal-text) hover:brightness-110")}
+              >
+                <span dir="auto">{nativeName(code)}</span>
+                <X size={14} strokeWidth={2.4} aria-hidden className="opacity-70" />
+              </button>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+
+      {full ? (
+        <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("meet.speak.limit", { max: MAX_LANGUAGES })}</p>
+      ) : (
+        <>
+          <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.search")} clearLabel={t("meet.speak.clear")} />
+          <div className="pt-4">
+            {rows.length > 0 ? (
+              <ul role="list" className="glass max-h-[320px] overflow-y-auto overscroll-contain rounded-[20px]">
+                {rows.map((code) => (
+                  <li key={code} className="border-t border-foreground/[0.07] first:border-t-0">
+                    <button type="button" onClick={() => add(code)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                      <span className="min-w-0 flex-1">
+                        <span dir="auto" className="block truncate text-[15px] font-medium">{nativeName(code)}</span>
+                        {englishName(code) !== nativeName(code) && <span className="block truncate text-[13px] text-muted-foreground">{englishName(code)}</span>}
+                      </span>
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
+                        <Plus size={16} strokeWidth={2} aria-hidden />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.noMatch", { query: q })}</p>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ---------- Interests ----------
+
+// Interests grouped the way people think of them, each with its picture. Only the ones the server accepts
+// (lib/meet.ts INTERESTS) are offered; one it accepts that no theme names goes at the end of the last theme.
+const INTEREST_THEMES: { label: Key; items: [key: string, emoji: string][] }[] = [
+  { label: "meet.interestGroup.sport", items: [["cricket", "🏏"], ["football", "⚽"], ["badminton", "🏸"], ["running", "🏃"], ["fitness", "💪"], ["yoga", "🧘"], ["hiking", "🥾"], ["cycling", "🚴"]] },
+  { label: "meet.interestGroup.screen", items: [["music", "🎵"], ["singing", "🎤"], ["dance", "💃"], ["movies", "🎬"], ["tv", "📺"], ["anime", "🌸"], ["gaming", "🎮"]] },
+  { label: "meet.interestGroup.create", items: [["art", "🎨"], ["photography", "📷"], ["writing", "✍️"], ["books", "📚"], ["fashion", "👗"]] },
+  { label: "meet.interestGroup.home", items: [["cooking", "🍳"], ["food", "🍜"], ["gardening", "🌱"], ["pets", "🐾"], ["parenting", "👶"]] },
+  { label: "meet.interestGroup.learn", items: [["coding", "💻"], ["business", "💼"], ["science", "🔭"], ["history", "🏛️"], ["learnLanguages", "🗣️"], ["chess", "♟️"]] },
+  { label: "meet.interestGroup.world", items: [["travel", "✈️"], ["cars", "🚗"], ["volunteering", "🤝"], ["faith", "🙏"]] },
+];
+
+const EMOJI = new Map<string, string>(INTEREST_THEMES.flatMap((theme) => theme.items));
+
+const THEMES: { label: Key; items: string[] }[] = (() => {
+  const accepted = new Set<string>(INTERESTS);
+  const out = INTEREST_THEMES.map((theme) => ({ label: theme.label, items: theme.items.map(([key]) => key).filter((key) => accepted.has(key)) }));
+  const rest = INTERESTS.filter((key) => !EMOJI.has(key));
+  out[out.length - 1].items.push(...rest);
+  return out.filter((theme) => theme.items.length > 0);
+})();
+
+// Every interest the server accepts, in the order the themes show them (for the People screen's filter).
+export const INTEREST_ORDER: string[] = THEMES.flatMap((theme) => theme.items);
+
+export function interestEmoji(key: string): string {
+  return EMOJI.get(key) ?? "✨";
+}
+
+export function InterestsEditor({ value, onChange }: { value: string[]; onChange: (interests: string[]) => void }) {
+  const { t } = useI18n();
+  const id = useId();
+  const full = value.length >= MAX_INTERESTS;
+  const toggle = (key: string) => {
+    if (value.includes(key)) onChange(value.filter((k) => k !== key));
+    else if (!full) onChange([...value, key]);
+  };
+  return (
+    <div>
+      <p aria-live="polite" className="px-1 pb-5 text-[13px] font-medium text-muted-foreground tabular-nums">
+        {value.length === 0 ? t("meet.speak.interests.upTo", { max: MAX_INTERESTS }) : t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS })}
+      </p>
+      <div className="space-y-6">
+        {THEMES.map((theme, i) => (
+          <section key={theme.label} aria-labelledby={`${id}-${i}`}>
+            <PartLabel id={`${id}-${i}`}>{t(theme.label)}</PartLabel>
+            <div className="flex flex-wrap gap-2">
+              {theme.items.map((key) => {
+                const on = value.includes(key);
+                return (
+                  <Chip key={key} selected={on} disabled={!on && full} onClick={() => toggle(key)} className="h-10 ps-3 pe-4">
+                    <span aria-hidden className="text-[16px] leading-none">
+                      {interestEmoji(key)}
+                    </span>
+                    {interestLabel(t, key)}
+                  </Chip>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ---------- Area and how far to look ----------
+
+// What each distance means, in plain words. A distance with no words of its own says "Within N km".
+const RANGE_WORDS: Partial<Record<number, Key>> = { 2: "meet.range.2", 10: "meet.range.10", 25: "meet.range.25", 50: "meet.range.50" };
+const DEFAULT_RANGE: AreaRange = AREA_RANGES.find((km) => km === 10) ?? AREA_RANGES[0];
+type Reach = AreaRange | "any";
+
+// Where a person is, as a neighbourhood and a point about 1 km wide, and how far to look from there. Their
+// browser's exact position is rounded by the server before anything is kept, and a typed place is never stored.
+// "Anywhere" keeps no area at all: people are then found by language and interests only.
+export function AreaEditor({ value, onChange }: { value: Area | null; onChange: (area: Area | null) => void }) {
+  const { t, errorText, dir } = useI18n();
+  const sign = dir === "rtl" ? -1 : 1;
+  const [query, setQuery] = useState("");
+  const [busy, setBusy] = useState<"search" | "locate" | null>(null);
+  const [places, setPlaces] = useState<Place[] | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  // The last place picked here, so Anywhere and then a distance again doesn't ask for the place a second time.
+  const [kept, setKept] = useState<Area | null>(value);
+  // A distance picked before any place: it's used as soon as a place is.
+  const [want, setWant] = useState<AreaRange | null>(null);
+  const reach: Reach = value ? value.range : (want ?? "any");
+  const titleId = useId();
+
+  const save = (area: Area | null) => {
+    if (area) setKept(area);
+    onChange(area);
+  };
+
+  const choose = (place: Place) => {
+    save({ label: place.label, lat: place.lat, lng: place.lng, range: value?.range ?? want ?? kept?.range ?? DEFAULT_RANGE });
+    setWant(null);
+    setPlaces(null);
+    setQuery("");
+    setNotice(null);
+    setEditing(false);
+  };
+
+  const pickReach = (next: Reach) => {
+    if (next === "any") {
+      setWant(null);
+      setEditing(false);
+      if (value) onChange(null);
+      return;
+    }
+    if (value) save({ ...value, range: next });
+    else if (kept) save({ ...kept, range: next });
+    else setWant(next);
+  };
+
+  const search = async (e: FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (q.length < 2 || busy) return;
+    setBusy("search");
+    setNotice(null);
+    setPlaces(null);
+    const res = await answered(() => findPlace(q));
+    setBusy(null);
+    if (!res.ok) {
+      setNotice(errorText(res));
+      return;
+    }
+    if (res.places.length === 0) setNotice(t("meet.nearby.noResults", { query: q }));
+    else setPlaces(res.places);
+  };
+
+  const locate = () => {
+    if (busy) return;
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      setNotice(t("meet.nearby.failed"));
+      return;
+    }
+    setBusy("locate");
+    setNotice(null);
+    setPlaces(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        placeAtSpot(pos.coords.latitude, pos.coords.longitude).then(
+          (res) => {
+            setBusy(null);
+            if (!res.ok) setNotice(errorText(res));
+            else if (!res.place) setNotice(t("meet.nearby.failed"));
+            else choose(res.place);
+          },
+          () => {
+            setBusy(null);
+            setNotice(t("meet.nearby.failed"));
+          },
+        );
+      },
+      (err) => {
+        setBusy(null);
+        setNotice(t(err.code === err.PERMISSION_DENIED ? "meet.nearby.denied" : "meet.nearby.failed"));
+      },
+      { timeout: 12_000, maximumAge: 10 * 60_000 },
+    );
+  };
+
+  const stopEditing = () => {
+    setEditing(false);
+    setPlaces(null);
+    setNotice(null);
+    setQuery("");
+  };
+
+  const reaches: { value: Reach; title: string; text: string }[] = [
+    ...AREA_RANGES.map((km) => {
+      const words = RANGE_WORDS[km];
+      return { value: km, title: t("meet.range.km", { km }), text: words ? t(words) : t("meet.within", { km }) };
+    }),
+    { value: "any", title: t("meet.range.any"), text: t("meet.range.anyText") },
+  ];
+
+  return (
+    <div>
+      {value && !editing ? (
+        <div className="glass flex items-center gap-3 rounded-[22px] p-3 ps-3.5">
+          <span className="metal grid size-11 shrink-0 place-items-center rounded-[14px]">
+            <MapPin size={19} strokeWidth={1.9} aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12.5px] font-medium text-muted-foreground">{t("meet.nearby.yourArea")}</span>
+            <span dir="auto" className="block truncate text-[16px] font-semibold">
+              {value.label}
+            </span>
+          </span>
+          <Button variant="glass" size="sm" onClick={() => setEditing(true)}>
+            {t("meet.nearby.change")}
+          </Button>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          <Button variant="glass" onClick={locate} disabled={!!busy} className="h-12 w-full">
+            <LocateFixed size={17} strokeWidth={1.9} aria-hidden />
+            {busy === "locate" ? t("meet.nearby.locating") : t("meet.nearby.useLocation")}
+          </Button>
+          <form role="search" onSubmit={search}>
+            <SearchBox
+              value={query}
+              onChange={setQuery}
+              placeholder={t("meet.nearby.placeholder")}
+              trailing={
+                <Button type="submit" size="sm" disabled={!!busy || query.trim().length < 2} className="h-10 shrink-0">
+                  {busy === "search" ? t("meet.nearby.searching") : t("meet.nearby.search")}
+                </Button>
+              }
+            />
+          </form>
+          <p role="status" aria-live="polite" className={notice ? "px-1 text-[13px] leading-relaxed text-muted-foreground" : "sr-only"}>
+            {notice}
+          </p>
+          {places && places.length > 0 && (
+            <ul role="list" className="glass relative overflow-hidden rounded-[20px]">
+              <AnimatePresence mode="popLayout">
+                {places.map((p, i) => (
+                  <motion.li key={`${p.label}-${p.lat}-${p.lng}`} layout="position" {...rise(i, sign)} className="border-t border-foreground/[0.07] first:border-t-0">
+                    <button type="button" onClick={() => choose(p)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                      <MapPin size={16} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
+                      <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">
+                        {p.label}
+                      </span>
+                    </button>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
+          )}
+          {editing && (
+            <div className="flex justify-end">
+              <Button variant="ghost" size="sm" onClick={stopEditing}>
+                {t("common.cancel")}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="pt-7">
+        <PartLabel id={titleId}>{t("meet.nearby.range")}</PartLabel>
+        <div role="radiogroup" aria-labelledby={titleId} onKeyDown={(e) => radioKeys(e, reaches.map((r) => r.value), reach, pickReach, dir === "rtl")} className="grid grid-cols-2 gap-2.5">
+          {reaches.map((r) => {
+            const on = r.value === reach;
+            return (
+              <button
+                key={r.value}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                tabIndex={on ? 0 : -1}
+                onClick={() => pickReach(r.value)}
+                className={cn(
+                  "flex min-h-[78px] flex-col items-start justify-center rounded-[20px] px-4 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
+                  on ? "metal hover:brightness-110" : "glass hover:bg-foreground/[0.05]",
+                )}
+              >
+                <span className="text-[17px] leading-tight font-semibold tracking-[-0.01em]">{r.title}</span>
+                <span className={cn("mt-1 text-[12.5px] leading-snug", on ? "opacity-75" : "text-muted-foreground")}>{r.text}</span>
+              </button>
+            );
+          })}
+        </div>
+        <AnimatePresence initial={false}>
+          {want !== null && !value && (
+            <motion.p key="need" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fadeFast} className="flex items-center gap-1.5 px-1 pt-3 text-[13px] text-muted-foreground">
+              <MapPin size={14} strokeWidth={1.9} aria-hidden className="shrink-0" />
+              {t("meet.nearby.needPlace")}
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Who can find you ----------
+
+const VISIBILITY: { value: Visibility; label: Key; text: Key }[] = [
+  { value: "everyone", label: "meet.visibility.everyone", text: "meet.visibility.everyoneText" },
+  { value: "contacts", label: "meet.visibility.contacts", text: "meet.visibility.contactsText" },
+  { value: "nobody", label: "meet.visibility.nobody", text: "meet.visibility.nobodyText" },
+];
+
+// Three choices, one under another, with the chosen one saying in a line what it means.
+export function VisibilityChoice({ id, value, onChange }: { id: string; value: Visibility; onChange: (v: Visibility) => void }) {
+  const { t, dir } = useI18n();
+  return (
+    <div
+      role="radiogroup"
+      aria-label={t("meet.visibility.label")}
+      onKeyDown={(e) => radioKeys(e, VISIBILITY.map((o) => o.value), value, onChange, dir === "rtl")}
+      className="glass overflow-hidden rounded-[22px]"
+    >
+      {VISIBILITY.map((o, i) => {
+        const on = o.value === value;
+        const textId = `${id}-${o.value}`;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            aria-label={t(o.label)}
+            aria-describedby={on ? textId : undefined}
+            tabIndex={on ? 0 : -1}
+            onClick={() => onChange(o.value)}
+            className={cn(
+              "focus-inset flex w-full items-start gap-3.5 px-4 py-3.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+              i > 0 && "border-t border-foreground/[0.07]",
+            )}
+          >
+            <span aria-hidden className={cn("mt-px grid size-[22px] shrink-0 place-items-center rounded-full transition-colors duration-base", on ? "metal" : "border-[1.5px] border-foreground/25")}>
+              {on && <motion.span initial={{ scale: 0.3 }} animate={{ scale: 1 }} transition={popSpring} className="size-2 rounded-full bg-(--metal-text)" />}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15.5px] leading-snug font-medium">{t(o.label)}</span>
+              <AnimatePresence initial={false}>
+                {on && (
+                  <motion.span
+                    key="text"
+                    id={textId}
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={spring}
+                    className="block overflow-hidden"
+                  >
+                    <span className="block pt-1 text-[13.5px] leading-snug text-muted-foreground">{t(o.text)}</span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// ---------- What others see, and what Parley keeps ----------
+
+// `bare` leaves out the card and heading, for when the caller already has a heading (a sheet's title).
+export function TransparencyPanel({ footer, bare = false }: { footer?: ReactNode; bare?: boolean }) {
+  const { t } = useI18n();
+  const items: { icon: LucideIcon; title: Key; text: Key }[] = [
+    { icon: Eye, title: "meet.transparency.shows", text: "meet.transparency.showsText" },
+    { icon: ShieldCheck, title: "meet.transparency.keeps", text: "meet.transparency.keepsText" },
+    { icon: Info, title: "meet.transparency.why", text: "meet.transparency.whyText" },
+  ];
+  const body = (
+    <>
+      <ul className={cn("space-y-4", !bare && "mt-3")}>
+        {items.map((item) => (
+          <li key={item.title} className="flex gap-3">
+            <span className="metal grid size-8 shrink-0 place-items-center rounded-[10px]">
+              <item.icon size={16} strokeWidth={1.9} aria-hidden />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[14.5px] font-medium">{t(item.title)}</span>
+              <span className="mt-0.5 block text-[13.5px] leading-relaxed text-muted-foreground">{t(item.text)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {footer ? <div className="mt-4 border-t border-foreground/[0.08] pt-3 text-[13px] leading-relaxed text-muted-foreground">{footer}</div> : null}
+    </>
+  );
+  if (bare) return <div>{body}</div>;
+  return (
+    <section aria-labelledby="meet-transparency" className="glass rounded-[22px] p-4">
+      <h3 id="meet-transparency" className="text-[15px] font-semibold tracking-tight">
+        {t("meet.transparency.title")}
+      </h3>
+      {body}
+    </section>
+  );
+}
+
+// ---------- Settings → Meet people ----------
+
+type MeetSheet = "languages" | "interests" | "area" | "visibility" | "about";
+
+// The Meet people profile as four rows that say what's set, each opening its picker in a sheet, and one row for
+// what others see and what Parley keeps. Each change is saved as it's made, the way the switches in Privacy are.
+export function MeetSettings({ value, onChange, onDownload }: { value: MeetProfile; onChange: (patch: Partial<MeetProfile>) => void; onDownload: () => void }) {
+  const { t, lang } = useI18n();
+  const [open, setOpen] = useState<MeetSheet | null>(null);
+  const close = () => setOpen(null);
+  const none = t("meet.section.none");
+  const rows: { key: Exclude<MeetSheet, "about">; icon: LucideIcon; title: string; value: string }[] = [
+    { key: "languages", icon: Languages, title: t("meet.section.languages"), value: value.languages.length ? joinNames(value.languages.map(nativeName), lang) : none },
+    { key: "interests", icon: Heart, title: t("meet.section.interests"), value: value.interests.length ? joinNames(value.interests.map((k) => interestLabel(t, k)), lang) : none },
+    { key: "area", icon: MapPin, title: t("meet.section.area"), value: value.area ? `${value.area.label} · ${t("meet.within", { km: value.area.range })}` : t("meet.range.any") },
+    { key: "visibility", icon: Eye, title: t("meet.visibility.label"), value: t(VISIBILITY.find((o) => o.value === value.visibility)?.label ?? "meet.visibility.everyone") },
+  ];
+  const editors: Record<Exclude<MeetSheet, "about">, ReactNode> = {
+    languages: <LanguagesEditor value={value.languages} onChange={(languages) => onChange({ languages })} />,
+    interests: <InterestsEditor value={value.interests} onChange={(interests) => onChange({ interests })} />,
+    area: <AreaEditor value={value.area} onChange={(area) => onChange({ area })} />,
+    visibility: <VisibilityChoice id="meet-visibility" value={value.visibility} onChange={(visibility) => onChange({ visibility })} />,
+  };
+  return (
+    <>
+      <Group>
+        {rows.map((r) => (
+          <Row key={r.key} icon={r.icon} title={r.title} subtitle={<span dir="auto">{r.value}</span>} onClick={() => setOpen(r.key)} />
+        ))}
+      </Group>
+      <Group>
+        <Row icon={ShieldCheck} title={t("meet.transparency.title")} onClick={() => setOpen("about")} />
+      </Group>
+
+      {rows.map((r) => (
+        <Sheet key={r.key} open={open === r.key} onClose={close} title={r.title} bodyClassName="px-5 pt-3.5 pb-6">
+          {editors[r.key]}
+          <Button className="mt-7 w-full" onClick={close}>
+            {t("common.done")}
+          </Button>
+        </Sheet>
+      ))}
+      <Sheet open={open === "about"} onClose={close} title={t("meet.transparency.title")} bodyClassName="px-5 pt-2 pb-6">
+        <TransparencyPanel bare />
+        <Button variant="glass" className="mt-6 w-full" onClick={onDownload}>
+          <Download size={17} strokeWidth={1.9} aria-hidden />
+          {t("meet.transparency.export")}
+        </Button>
+      </Sheet>
+    </>
+  );
+}

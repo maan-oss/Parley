@@ -1,0 +1,718 @@
+@import "tailwindcss";
+
+/* One theme: light, a warm cream like Claude's. Nothing adds the .dark class, so the dark: variants never apply,
+   and the device's own dark setting can't reach the app. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-dusk: var(--dusk);
+  --color-foreground: var(--foreground);
+  /* Sora, then Noto Sans Devanagari and Noto Sans Arabic for Hindi and Arabic (built in app/layout.tsx). */
+  --font-sans: var(--font-stack, var(--font-sora));
+  --font-heading: var(--font-stack, var(--font-sora));
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Layout. Below `split` (900px) the chat list and the conversation are one screen each, as on a phone,
+     with the rail still at the side from md (768px). From `trio` (1260px) a chat's info sits beside the
+     conversation; below it, the info takes the conversation's place. */
+  --breakpoint-split: 56.25rem;
+  --breakpoint-trio: 78.75rem;
+
+  /* Motion. One curve and one set of durations for every transition in the app (the springs that go with
+     them are in components/parley/ui.tsx). Plain `transition` utilities pick these up by default. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The durations behind the motion tokens: quick feedback (a press, a hover), the usual change (a fade, a
+   colour), and a screen or panel moving in. */
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+}
+@utility duration-fast {
+  --tw-duration: var(--dur-fast);
+  transition-duration: var(--dur-fast);
+}
+@utility duration-base {
+  --tw-duration: var(--dur-base);
+  transition-duration: var(--dur-base);
+}
+@utility duration-slow {
+  --tw-duration: var(--dur-slow);
+  transition-duration: var(--dur-slow);
+}
+
+/* Light: Claude's cream. Ink is a warm near-black, never a hue. */
+:root {
+  --background: #f5f1e8;
+  --foreground: #1f1d1a;
+  --card: #fbf8f2;
+  --card-foreground: #1f1d1a;
+  --popover: #fbf8f2;
+  --popover-foreground: #1f1d1a;
+  --primary: #1f1d1a;
+  --primary-foreground: #f5f1e8;
+  --secondary: #ece6d8;
+  --secondary-foreground: #1f1d1a;
+  --muted: #ebe5d6;
+  --muted-foreground: #6b655a;
+  --accent: #ebe5d6;
+  --accent-foreground: #1f1d1a;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #ddd5c2;
+  --input: #d3caB5;
+  --ring: #8a8373;
+  --dusk: #1f1d1a;
+  --chart-1: #1f1d1a;
+  --chart-2: #6b655a;
+  --chart-3: #9a9384;
+  --chart-4: #c4bcaa;
+  --chart-5: #e4dccb;
+  --radius: 0.75rem;
+  --sidebar: #efe9dc;
+  --sidebar-foreground: #1f1d1a;
+  --sidebar-primary: #1f1d1a;
+  --sidebar-primary-foreground: #f5f1e8;
+  --sidebar-accent: #e4ddcc;
+  --sidebar-accent-foreground: #1f1d1a;
+  --sidebar-border: #ddd5c2;
+  --sidebar-ring: #8a8373;
+  /* Metallic glass. Glass is a warm tint over the cream, metal is ink with a bright top edge. */
+  --sheen: #fffdf7;
+  --glass: rgb(251 248 242 / 0.7);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --glass-line: rgb(31 29 26 / 0.1);
+  --glass-shadow: rgb(31 29 26 / 0.22);
+  --metal-top: #4a4742;
+  --metal-mid: #1f1d1a;
+  --metal-bottom: #12110f;
+  --metal-text: #f5f1e8;
+  --chrome-fill: #fbf8f2;
+  --logo: #000000;
+}
+
+/* Message bubbles. Sent is the ink tone, received is a near-white card, so both read at a glance. */
+:root {
+  --bubble-in: #fffdf8;
+  --bubble-out: #2b2824;
+  --bubble-out-text: #f7f3ea;
+  --read-on-out: #a9c2ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    /* Native checkboxes, radios and sliders take the neutral gray, not the browser's blue. */
+    accent-color: var(--ring);
+  }
+  p,
+  h1,
+  h2,
+  h3 {
+    text-wrap: pretty;
+  }
+}
+
+/* One focus ring for everything that takes the keyboard: a 2px ring in the ring colour, just outside the
+   control. Rows that run edge to edge in a card or a list (`focus-inset`) draw it just inside, so the card
+   doesn't clip it. Unlayered, so it wins over `outline-none` on any control. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: var(--focus-offset, 2px);
+}
+@utility focus-inset {
+  --focus-offset: -2px;
+}
+/* The chat list's resize edge lights its own bar when focused, instead of a ring round a 12px strip. */
+[role="separator"]:focus-visible {
+  outline: none;
+}
+/* On a dark stage (a call, a status update, a photo) the ring is white, so it shows on any picture. */
+@utility focus-light {
+  --ring: rgb(255 255 255 / 0.85);
+}
+
+/* Fields show no browser outline, and browser autofill keeps the page's own colours. Focus is the border.
+   Sliders, checkboxes and radios aren't fields: they keep the ring. */
+input:not([type="range"], [type="checkbox"], [type="radio"]):focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--background) inset;
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  transition: background-color 9999s;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+/* The operating system's reduced-motion setting is always respected. There is no in-app switch. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The app's canvas: a soft sheen at the top over the flat background. No logo behind the content. */
+@utility app-canvas {
+  background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
+  background-color: var(--background);
+}
+
+/* Glass: a translucent surface with a blur, a light top edge and a soft shadow. */
+@utility glass {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 18px 40px -20px var(--glass-shadow);
+}
+
+/* Metal: a glossy ink (or bright, on charcoal) fill with a bevel. Used for the active and primary controls. */
+@utility metal {
+  background-image: linear-gradient(180deg, var(--metal-top) 0%, var(--metal-mid) 55%, var(--metal-bottom) 100%);
+  color: var(--metal-text);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 10px 22px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Chrome ring: a thin bright metal border around a surface, with light sweeping round it. */
+@utility chrome-ring {
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(var(--chrome-fill), var(--chrome-fill)),
+    conic-gradient(from 200deg, #ffffff, #8c8c93, #f7f7f9, #55555c, #e9e9ee, #7b7b83, #ffffff);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Banners in a chat (pinned message, call, scheduled call): a full-width band that fades into the
+   messages scrolling under it, the way the translucent banners in TikTok do. The fade is a pseudo
+   element with a blur, so the content on the band stays sharp. */
+.banner-band {
+  position: relative;
+  isolation: isolate;
+}
+.banner-band::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -16px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 90%, transparent) 0%,
+    color-mix(in oklab, var(--background) 62%, transparent) 62%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent);
+  mask-image: linear-gradient(180deg, #000 58%, transparent);
+}
+
+/* A chat's colour band (the header of its info page, a bump card): a soft wash of the chat's hue. Dark mode
+   lowers the lightness so the band sits quietly under the dark surfaces instead of glaring. */
+:root {
+  --tone-sat: 55%;
+  --tone-hi: 88%;
+  --tone-lo: 70%;
+}
+:root.dark {
+  --tone-sat: 32%;
+  --tone-hi: 30%;
+  --tone-lo: 22%;
+}
+
+/* ---- Parley additions ---- */
+:root {
+  --read: #3d6df2;
+  --read-text: #ffffff;
+  --glass-strong: rgb(251 248 242 / 0.88);
+  /* The quiet actions behind a swiped chat row (pin, mute), each its own grey under white words. */
+  --swipe-pin: #77716a;
+  --swipe-mute: #5a554e;
+}
+:root.dark {
+  --read: #7ea2ff;
+  --read-text: #10131a;
+  --glass-strong: rgb(40 40 40 / 0.86);
+  --swipe-pin: #5b5b5b;
+  --swipe-mute: #474747;
+}
+
+/* The text size setting. Message text, the chat list and the composer are set in rem so they follow it. */
+html {
+  font-size: calc(100% * var(--text-scale, 1));
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-contrast="high"] {
+  --glass-line: rgb(31 29 26 / 0.45);
+}
+html[data-contrast="high"].dark {
+  --glass-line: rgb(255 255 255 / 0.4);
+}
+
+/* Stronger surface for sheets, toasts, and the composer. Blur is the same on every platform. */
+@utility glass-strong {
+  background-color: var(--glass-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 24px 50px -28px var(--glass-shadow);
+}
+
+/* A text field: the glass surface with a lighter shadow. Focus changes the edge and nothing else: the edge darkens to
+   the ink colour, with no glow around the field, so nothing around a field has to leave room for one.
+   data-invalid="true" turns the edge to the error colour. */
+@utility field {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 1px 2px rgb(0 0 0 / 0.04);
+  transition:
+    border-color var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1);
+  &:focus-within {
+    border-color: color-mix(in oklab, var(--foreground) 42%, transparent);
+  }
+  /* An error is the border and the message under it. No halo: that read as a glow, not a warning. */
+  &[data-invalid="true"] {
+    border-color: color-mix(in oklab, var(--destructive) 70%, transparent);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+  }
+}
+/* With Increase contrast on, the focused field's edge takes the ink colour at full strength. */
+html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
+  border-color: var(--foreground);
+}
+
+/* Destructive actions: delete, sign out, block, exit. One warm red for the words and the icon tiles, and a
+   filled metal button of the same red for the confirmation that does it. */
+:root {
+  --danger: #c2410c;
+  --danger-top: #dd5a24;
+  --danger-bottom: #9c330b;
+  --danger-text: #ffffff;
+}
+:root.dark {
+  --danger: #ff8a6b;
+  --danger-top: #ffa68d;
+  --danger-bottom: #e8694a;
+  --danger-text: #1d1b19;
+}
+
+@utility danger-metal {
+  background-image: linear-gradient(180deg, var(--danger-top) 0%, var(--danger) 55%, var(--danger-bottom) 100%);
+  color: var(--danger-text);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 10px 22px -12px color-mix(in oklab, var(--danger) 70%, black);
+}
+
+/* On a dark stage (a status update, a photo, a video) the primary control is the bright metal in either
+   theme, and the others sit on a dark glass, so both read on any picture. */
+@utility metal-bright {
+  background-image: linear-gradient(180deg, #ffffff 0%, #ececec 55%, #bdbdbd 100%);
+  color: #1f1d1a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 10px 22px -12px rgb(0 0 0 / 0.8);
+}
+@utility metal-ink {
+  background-image: linear-gradient(180deg, #4a4742 0%, #1f1d1a 55%, #12110f 100%);
+  color: #f5f1e8;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 10px 22px -12px rgb(0 0 0 / 0.6);
+}
+/* A primary button's light: one soft band of white crosses the metal as the pointer arrives. The band sits off the
+   right edge at rest and is swept across on hover, so nothing is clipped and no pseudo-element is needed (the
+   touch target of a button is a pseudo-element of its own). */
+@utility metal-sheen {
+  background-image:
+    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.34) 50%, transparent 60%),
+    linear-gradient(180deg, var(--metal-top) 0%, var(--metal-mid) 55%, var(--metal-bottom) 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 100% 0, 0 0;
+  background-repeat: no-repeat;
+  color: var(--metal-text);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 10px 22px -12px rgb(0 0 0 / 0.6);
+  /* The sweep is an animation, not a transition: a button's own duration class would otherwise cut it to 200ms. */
+  &:hover:not(:disabled) {
+    animation: sheen-sweep 900ms var(--ease-out);
+  }
+}
+@keyframes sheen-sweep {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+  to {
+    background-position: 0% 0, 0 0;
+  }
+}
+
+@utility glass-dark {
+  background-color: rgb(18 18 17 / 0.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 14px 34px -18px rgb(0 0 0 / 0.7);
+  color: #fff;
+}
+
+/* The tile behind a destructive row's icon: the red, softly, on the glass. */
+@utility danger-tile {
+  background-color: color-mix(in oklab, var(--danger) 13%, transparent);
+  color: var(--danger);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 18%, transparent);
+}
+
+/* Unread counts, the online dot and other "something new" marks: the one colour that isn't ink.
+   --fresh-ink is the same green deep enough to read as small text (a chat's time when it has news), and
+   --badge / --badge-text are a count's pill and its number. Both pass WCAG AA (4.5:1) on every surface in
+   both themes: a deep green under white on the cream, the bright green under near-black on the charcoal. */
+:root {
+  --fresh: #34c77b;
+  --fresh-ink: #0f7a46;
+  --badge: #0f7a46;
+  --badge-text: #ffffff;
+}
+:root.dark {
+  --fresh-ink: #4fd18b;
+  --badge: #34c77b;
+  --badge-text: #0b1d13;
+}
+
+/* Calls: the red that ends one and the green that answers it. The same in both themes, since they sit on the
+   call's dark stage or on their own glass. */
+:root {
+  --call-end: #e5484d;
+  --call-accept: #2fb36f;
+}
+
+/* A person's name over their message in a group, in their colour. OKLCH keeps every hue at the same
+   lightness, so yellow and green names read as well as blue ones (AA on the bubble in both themes). --nh is
+   the person's hue. `name-ink-bright` is for a name quoted inside one of your own (dark) bubbles. */
+@utility name-ink {
+  color: oklch(0.5 0.13 calc(var(--nh, 0) + 25));
+  &:where(.dark, .dark *) {
+    color: oklch(0.79 0.11 calc(var(--nh, 0) + 25));
+  }
+}
+@utility name-ink-bright {
+  color: oklch(0.86 0.09 calc(var(--nh, 0) + 25));
+}
+
+/* Touch targets: on a phone every control answers to at least 44 x 44 px, even when it is drawn smaller
+   (a 36px header button, a 32px tab). The hit area is an invisible layer centred on the control, so the
+   look doesn't change. The control must be positioned (relative, absolute or fixed). */
+@utility hit-area {
+  @media (width < 48rem) {
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Calls: rings spreading out from the picture while a call rings, and a soft breath on the answer button.
+   Both stop under reduced motion (the rules above cut every animation short). */
+/* Empty states: the tile floats a few pixels, two glass plates behind it drift the other way, and its shadow
+   breathes with the height. Slow on purpose. The reduced-motion rule above ends each one at once. */
+@keyframes empty-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes empty-plate-a {
+  0%,
+  100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-10deg) translateY(-3px);
+  }
+}
+@keyframes empty-plate-b {
+  0%,
+  100% {
+    transform: rotate(6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(8deg) translateY(2px);
+  }
+}
+@keyframes empty-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scaleX(0.8);
+    opacity: 0.11;
+  }
+}
+.empty-float {
+  animation: empty-float 6.5s var(--ease-in-out) infinite;
+}
+.empty-plate-a {
+  animation: empty-plate-a 8s var(--ease-in-out) infinite;
+}
+.empty-plate-b {
+  animation: empty-plate-b 9.5s var(--ease-in-out) infinite;
+}
+.empty-shadow {
+  animation: empty-shadow 6.5s var(--ease-in-out) infinite;
+}
+
+/* Scroll-linked rise: a card or group lifts in as it enters the scroll area, tied to the scroll position itself
+   (no timer). Browsers without scroll-driven animations show the card at rest, which is still complete. Scroll-driven
+   animations ignore animation-duration, so the reduced-motion rules below switch them off on their own. */
+@supports (animation-timeline: view()) {
+  .scroll-rise {
+    animation: scroll-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 42%;
+  }
+}
+@keyframes scroll-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-rise {
+    animation: none !important;
+  }
+}
+html[data-reduce-motion="true"] .scroll-rise {
+  animation: none !important;
+}
+
+/* A hero that recedes as the page scrolls away from it: it eases back, softens and fades, so the content below
+   takes the eye. Only plays while the element leaves the top; at rest it is exactly as it was. */
+@supports (animation-timeline: view()) {
+  .scroll-recede {
+    animation: scroll-recede linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 70%;
+  }
+}
+@keyframes scroll-recede {
+  to {
+    opacity: 0.4;
+    transform: translateY(-14px) scale(0.965);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-recede {
+    animation: none !important;
+  }
+}
+html[data-reduce-motion="true"] .scroll-recede {
+  animation: none !important;
+}
+
+/* One staggered rise when the sign-in screen opens: each block arrives a beat after the one above it. Plays once on
+   load (not on scroll); the global reduced-motion rule shortens it to nothing. */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter-stagger > * {
+  animation: enter-rise 640ms var(--ease-out) both;
+}
+.enter-stagger > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.enter-stagger > :nth-child(3) {
+  animation-delay: 140ms;
+}
+.enter-stagger > :nth-child(4) {
+  animation-delay: 210ms;
+}
+.enter-stagger > :nth-child(n + 5) {
+  animation-delay: 280ms;
+}
+
+@keyframes call-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+.call-ring {
+  opacity: 0;
+  animation: call-ring 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+@keyframes call-answer {
+  0%,
+  100% {
+    box-shadow: 0 14px 30px -10px rgb(47 179 111 / 0.85), 0 0 0 0 rgb(47 179 111 / 0.45);
+  }
+  50% {
+    box-shadow: 0 14px 30px -10px rgb(47 179 111 / 0.85), 0 0 0 14px rgb(47 179 111 / 0);
+  }
+}
+.call-answer {
+  animation: call-answer 1.8s ease-out infinite;
+}
+
+/* While a call is minimised on a computer, its bar floats at the foot of the window. Pages scroll far
+   enough for their last rows to clear it. */
+@media (min-width: 768px) {
+  html:has([data-call-mini]) [data-scroll-page] {
+    padding-bottom: 7rem;
+  }
+  /* Toasts share that corner, so they rise above the call's bar. */
+  html:has([data-call-mini]) [data-toasts] {
+    bottom: 11rem;
+  }
+}

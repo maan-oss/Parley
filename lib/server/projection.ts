@@ -1,0 +1,57 @@
+import { newestPage } from "../message-pages";
+import { userFor } from "./accounts";
+import { readDoc } from "./docs";
+import { adminsOf, chatPhotoFor, chatRow, isMember, permissionsOf } from "./engine";
+import { statusesFor } from "./statuses";
+import { meetOf } from "./meet-profile";
+import { callMax } from "./sfu";
+import { reduce } from "../ops";
+import type { State } from "../types";
+
+// The state a signed-in person sees right now: their saved copy (brought up to date by readDoc, so settings
+// added since it was saved have their defaults), with people's presence, profile and
+// photos worked out afresh (each owner's privacy choices applied), so a reload never shows a stale value.
+// How many messages of a chat the first load carries. The older ones come a page at a time (olderMessages).
+export const HISTORY_PAGE = Number(process.env.PARLEY_HISTORY_PAGE) || 200;
+
+export async function projectState(userId: string): Promise<State | null> {
+  const doc = await readDoc(userId);
+  if (!doc) return null;
+  // Status updates come from the statuses table, filtered by each owner's choice at this moment, so someone
+  // left out never gets one, and a privacy change, block or deletion holds after a reload.
+  const statuses = await statusesFor(userId);
+  const users: State["users"] = {};
+  const people = new Set(Object.keys(doc.users));
+  for (const s of statuses) {
+    people.add(s.userId);
+    for (const v of s.viewers ?? []) people.add(v.id);
+    for (const r of s.reactions ?? []) people.add(r.id);
+  }
+  for (const id of people) {
+    const fresh = await userFor(userId, id);
+    if (fresh) users[id] = fresh;
+  }
+  // Group photos come from the chat itself, and only for the people still in it. So do a group's name,
+  // description, admins and rules, so a reload always shows them as they are now.
+  const chats = await Promise.all(
+    doc.chats.map(async (c) => {
+      if (c.kind === "direct") return c;
+      const row = await chatRow(c.id);
+      if (!row) return { ...c, photo: "" };
+      const photo = await chatPhotoFor(userId, row);
+      if (!(await isMember(c.id, userId))) return { ...c, photo };
+      return {
+        ...c,
+        photo,
+        name: row.name,
+        description: row.description,
+        admins: await adminsOf(c.id),
+        ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
+      };
+    }),
+  );
+  // Applying the fresh profiles also refreshes each one-to-one chat's name, colour and photo.
+  const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users: Object.values(users) });
+  // Meet people is kept in the database, so the copy here is always the saved one.
+  return { ...newestPage(state, HISTORY_PAGE), meet: await meetOf(userId), callMax: callMax() };
+}

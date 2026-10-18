@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Restores a Parley backup into a NEW database, so the live one is never overwritten. Check the new database, then
+# point Parley at it (DATABASE_URL in /etc/parley/parley.env) and restart. On the VM:
+#   sudo parley-restore /var/backups/parley/parley-20261018-031700.dump.enc parley_restored
+# It needs the encryption key in /etc/parley/backup.key (or PARLEY_BACKUP_KEY). PARLEY_PG_DIRECT=1 runs the Postgres
+# commands as the current user, for a server reached by PGHOST, PGPORT and PGUSER.
+set -euo pipefail
+umask 077
+
+src="${1:?usage: parley-restore <backup.dump.enc> <new-database-name>}"
+name="${2:?usage: parley-restore <backup.dump.enc> <new-database-name>}"
+key="${PARLEY_BACKUP_KEY:-/etc/parley/backup.key}"
+
+if ! [[ "$name" =~ ^[a-z_][a-z0-9_]{0,62}$ ]]; then echo "the database name must be lowercase letters, digits and underscores" >&2; exit 1; fi
+if [ "$name" = parley ]; then echo "refusing to restore over the live database, parley. Choose another name." >&2; exit 1; fi
+if [ ! -s "$key" ]; then echo "there is no key at $key" >&2; exit 1; fi
+
+as_db() { if [ -n "${PARLEY_PG_DIRECT:-}" ]; then "$@"; else runuser -u postgres -- "$@"; fi; }
+
+plain="$(mktemp)"
+trap 'rm -f "$plain"' EXIT
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass "file:$key" -in "$src" -out "$plain"
+
+as_db createdb "$name"
+as_db pg_restore --no-owner --dbname="$name" "$plain"
+echo "restored into the new database $name"

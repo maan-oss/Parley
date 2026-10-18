@@ -1,0 +1,96 @@
+// Places for Meet people. A typed address or a spot on the map is turned into a neighbourhood label and a point
+// rounded to about 1 km (lib/meet.ts). The typed text is never stored, and lookups are cached and rate limited.
+//
+// The lookup service is OpenStreetMap's Nominatim unless PARLEY_GEOCODER_URL points at another service that
+// speaks the same API (/search and /reverse).
+import { roundCoord } from "../meet";
+
+export interface Place {
+  label: string;
+  lat: number;
+  lng: number;
+}
+
+const BASE = () => (process.env.PARLEY_GEOCODER_URL ?? "https://nominatim.openstreetmap.org").replace(/\/$/, "");
+const TIMEOUT_MS = 6000;
+const TTL_MS = 24 * 60 * 60 * 1000;
+const MAX_CACHE = 500;
+
+type Cached = { at: number; value: Place[] };
+const cache = new Map<string, Cached>();
+
+// A small allowance per person, so one account can't use the lookup service as a free proxy.
+const hits = new Map<string, number[]>();
+export function lookupAllowed(userId: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(userId) ?? []).filter((t) => now - t < 60_000);
+  if (recent.length >= 12) {
+    hits.set(userId, recent);
+    return false;
+  }
+  recent.push(now);
+  hits.set(userId, recent);
+  return true;
+}
+
+// The name a person would recognise: the suburb or neighbourhood first, then the city.
+function labelFrom(address: Record<string, string> | undefined, fallback: string): string {
+  const a = address ?? {};
+  const local = a.suburb ?? a.neighbourhood ?? a.quarter ?? a.city_district ?? a.town ?? a.village ?? a.hamlet ?? a.locality;
+  const city = a.city ?? a.municipality ?? a.town ?? a.county ?? a.state;
+  const parts = [local, city].filter((p, i, all) => !!p && all.indexOf(p) === i);
+  if (parts.length > 0) return parts.join(", ").slice(0, 80);
+  return fallback.split(",").slice(0, 2).join(",").trim().slice(0, 80);
+}
+
+async function call(path: string, params: Record<string, string>, lang: string): Promise<unknown> {
+  const url = new URL(`${BASE()}${path}`);
+  url.searchParams.set("format", "jsonv2");
+  url.searchParams.set("addressdetails", "1");
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  const res = await fetch(url, {
+    headers: { "User-Agent": "Parley/1.0", "Accept-Language": lang },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`geocoder ${res.status}`);
+  return res.json();
+}
+
+function remember(key: string, value: Place[]) {
+  if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value as string);
+  cache.set(key, { at: Date.now(), value });
+}
+
+// Places matching what someone typed (up to five), in the reader's language.
+export async function searchPlaces(query: string, lang: string): Promise<Place[]> {
+  const q = query.trim().slice(0, 120);
+  const key = `s|${lang}|${q.toLowerCase()}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
+  const rows = (await call("/search", { q, limit: "5" }, lang)) as { lat: string; lon: string; display_name: string; address?: Record<string, string> }[];
+  const places = rows
+    .map((r) => ({ label: labelFrom(r.address, r.display_name), lat: roundCoord(Number(r.lat)), lng: roundCoord(Number(r.lon)) }))
+    .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+  // Two results with the same label and point are the same place.
+  const unique = places.filter((p, i) => places.findIndex((o) => o.label === p.label && o.lat === p.lat && o.lng === p.lng) === i);
+  remember(key, unique);
+  return unique;
+}
+
+// The neighbourhood label for a spot, from a point the browser found (already rounded by the caller).
+export async function placeAt(lat: number, lng: number, lang: string): Promise<Place | null> {
+  const point = { lat: roundCoord(lat), lng: roundCoord(lng) };
+  const key = `r|${lang}|${point.lat},${point.lng}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.value[0] ?? null;
+  const row = (await call("/reverse", { lat: String(point.lat), lon: String(point.lng), zoom: "14" }, lang)) as {
+    display_name?: string;
+    address?: Record<string, string>;
+    error?: string;
+  };
+  if (!row || row.error || !row.display_name) return null;
+  const place = { label: labelFrom(row.address, row.display_name), ...point };
+  remember(key, [place]);
+  return place;
+}

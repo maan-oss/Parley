@@ -1,0 +1,461 @@
+import { exec } from "./pg";
+import { moveLegacyMedia } from "./blobs";
+
+// The schema of the Postgres database. A new database gets every table and column here; `migrate()` runs at start-up and
+// does nothing when the tables already exist. Integers are BIGINT (timestamps are milliseconds). File bytes are not kept
+// here any more: they live in files (lib/server/blobs.ts), and `data` stays empty for files stored that way.
+export const SCHEMA = `
+  CREATE TABLE IF NOT EXISTS users (
+    id TEXT PRIMARY KEY,
+    handle TEXT NOT NULL UNIQUE,
+    phone TEXT UNIQUE,
+    name TEXT NOT NULL,
+    about TEXT NOT NULL DEFAULT '',
+    hue BIGINT NOT NULL,
+    password_hash TEXT NOT NULL,
+    recovery_hash TEXT NOT NULL,
+    totp_secret TEXT,
+    totp_enabled BIGINT NOT NULL DEFAULT 0,
+    last_seen BIGINT,
+    created_at BIGINT NOT NULL,
+    photo TEXT,
+    banner TEXT,
+    handle_changed_at BIGINT,
+    lock_pin TEXT,
+    lock_fails BIGINT NOT NULL DEFAULT 0,
+    lock_retry_at BIGINT,
+    languages TEXT NOT NULL DEFAULT '[]',
+    interests TEXT NOT NULL DEFAULT '[]',
+    area_label TEXT NOT NULL DEFAULT '',
+    area_lat DOUBLE PRECISION,
+    area_lng DOUBLE PRECISION,
+    area_range BIGINT NOT NULL DEFAULT 10,
+    meet_visibility TEXT NOT NULL DEFAULT 'everyone',
+    totp_last_step BIGINT
+  );
+  CREATE INDEX IF NOT EXISTS users_photo ON users(photo) WHERE photo IS NOT NULL;
+  CREATE INDEX IF NOT EXISTS users_banner ON users(banner) WHERE banner IS NOT NULL;
+
+  CREATE TABLE IF NOT EXISTS sessions (
+    token_hash TEXT PRIMARY KEY,
+    id TEXT NOT NULL UNIQUE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    device TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    last_seen BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+
+  CREATE TABLE IF NOT EXISTS docs (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    json TEXT NOT NULL,
+    call_at BIGINT
+  );
+
+  -- One row per message in each person's copy (lib/server/docs.ts).
+  CREATE TABLE IF NOT EXISTS messages (
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    chat_id TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    json TEXT NOT NULL,
+    -- Insertion order, the tie-break for messages sent in the same millisecond (SQLite's rowid).
+    seq BIGINT GENERATED ALWAYS AS IDENTITY,
+    PRIMARY KEY (user_id, id)
+  );
+  CREATE INDEX IF NOT EXISTS messages_time ON messages(user_id, created_at);
+
+  CREATE TABLE IF NOT EXISTS media (
+    id TEXT PRIMARY KEY,
+    owner_id TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    data BYTEA NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  -- Bytes move to files (lib/server/blobs.ts): size is kept here, and data is cleared once the file is written.
+  ALTER TABLE media ADD COLUMN IF NOT EXISTS size BIGINT NOT NULL DEFAULT 0;
+  ALTER TABLE media ALTER COLUMN data DROP NOT NULL;
+
+  CREATE TABLE IF NOT EXISTS chats (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    hue BIGINT NOT NULL,
+    community_id TEXT,
+    created_by TEXT,
+    created_at BIGINT NOT NULL,
+    photo TEXT,
+    perm_edit TEXT NOT NULL DEFAULT 'admins',
+    advanced_privacy BIGINT NOT NULL DEFAULT 0,
+    join_approval BIGINT NOT NULL DEFAULT 0,
+    perm_send TEXT NOT NULL DEFAULT 'all',
+    perm_add TEXT NOT NULL DEFAULT 'all'
+  );
+  CREATE INDEX IF NOT EXISTS chats_photo ON chats(photo) WHERE photo IS NOT NULL;
+
+  CREATE TABLE IF NOT EXISTS chat_members (
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    role TEXT NOT NULL DEFAULT 'member',
+    joined_at BIGINT NOT NULL,
+    -- Insertion order. Members who joined in the same millisecond keep the order they were added in (the heir to an admin's
+    -- place is the longest-standing one), as SQLite's rowid did.
+    seq BIGINT GENERATED ALWAYS AS IDENTITY,
+    PRIMARY KEY (chat_id, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS chat_members_user ON chat_members(user_id);
+
+  CREATE TABLE IF NOT EXISTS invites (
+    chat_id TEXT PRIMARY KEY REFERENCES chats(id) ON DELETE CASCADE,
+    token TEXT NOT NULL UNIQUE,
+    created_at BIGINT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS communities (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    hue BIGINT NOT NULL,
+    announcement_chat_id TEXT NOT NULL,
+    created_by TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+
+  -- People who asked to join a group that approves new members (their invite link led here), until an admin decides.
+  CREATE TABLE IF NOT EXISTS join_requests (
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    requested_at BIGINT NOT NULL,
+    PRIMARY KEY (chat_id, user_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS blocks (
+    user_id TEXT NOT NULL,
+    blocked_id TEXT NOT NULL,
+    PRIMARY KEY (user_id, blocked_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS push_subscriptions (
+    endpoint TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    p256dh TEXT NOT NULL,
+    auth TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS push_user ON push_subscriptions(user_id);
+
+  CREATE TABLE IF NOT EXISTS reports (
+    id TEXT PRIMARY KEY,
+    chat_id TEXT NOT NULL,
+    reporter_id TEXT NOT NULL,
+    at BIGINT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS config (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS contacts (
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    contact_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (user_id, contact_id)
+  );
+  CREATE INDEX IF NOT EXISTS contacts_contact ON contacts(contact_id);
+
+  -- "Say hi" requests. Pending until the recipient answers; the note is the first line of the chat if accepted.
+  CREATE TABLE IF NOT EXISTS connections (
+    id TEXT PRIMARY KEY,
+    from_id TEXT NOT NULL,
+    to_id TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS connections_to ON connections (to_id, status);
+  CREATE INDEX IF NOT EXISTS connections_from ON connections (from_id, status);
+
+  -- "Not now": a suggestion left out of someone's Meet people until this time.
+  CREATE TABLE IF NOT EXISTS meet_hidden (
+    user_id TEXT NOT NULL,
+    other_id TEXT NOT NULL,
+    until BIGINT NOT NULL,
+    PRIMARY KEY (user_id, other_id)
+  );
+
+  -- Machine translations, shared between everyone who asks for the same message in the same language.
+  CREATE TABLE IF NOT EXISTS translations (
+    message_id TEXT NOT NULL,
+    target TEXT NOT NULL,
+    text TEXT NOT NULL,
+    source TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (message_id, target)
+  );
+
+  -- Status updates, who has seen them and who reacted (lib/server/statuses.ts).
+  CREATE TABLE IF NOT EXISTS statuses (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    body TEXT NOT NULL,
+    bg TEXT NOT NULL,
+    meta TEXT NOT NULL DEFAULT '{}',
+    media TEXT,
+    poster TEXT,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS statuses_user ON statuses(user_id, created_at);
+  CREATE INDEX IF NOT EXISTS statuses_media ON statuses(media) WHERE media IS NOT NULL;
+  CREATE INDEX IF NOT EXISTS statuses_poster ON statuses(poster) WHERE poster IS NOT NULL;
+
+  CREATE TABLE IF NOT EXISTS status_views (
+    status_id TEXT NOT NULL REFERENCES statuses(id) ON DELETE CASCADE,
+    viewer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (status_id, viewer_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS status_reactions (
+    status_id TEXT NOT NULL REFERENCES statuses(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    emoji TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (status_id, user_id)
+  );
+
+  -- View once photos and videos (lib/server/view-once.ts): which file belongs to which message, and who has opened it.
+  CREATE TABLE IF NOT EXISTS view_once (
+    media_id TEXT PRIMARY KEY,
+    message_id TEXT NOT NULL UNIQUE,
+    chat_id TEXT NOT NULL,
+    sender_id TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS view_once_opens (
+    message_id TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    opened_at BIGINT NOT NULL,
+    served_at BIGINT,
+    PRIMARY KEY (message_id, user_id)
+  );
+
+  -- Link previews (lib/server/link-preview.ts): what a page's card held, kept for a day per address.
+  CREATE TABLE IF NOT EXISTS link_previews (
+    url TEXT PRIMARY KEY,
+    data TEXT NOT NULL,
+    fetched_at BIGINT NOT NULL
+  );
+
+  -- Call links (lib/server/call-links.ts): only a hash of each link's token is kept.
+  CREATE TABLE IF NOT EXISTS call_links (
+    id TEXT PRIMARY KEY,
+    token_hash TEXT NOT NULL UNIQUE,
+    creator_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    media TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    expires_at BIGINT NOT NULL,
+    ended_at BIGINT
+  );
+  CREATE INDEX IF NOT EXISTS call_links_creator ON call_links(creator_id);
+
+  CREATE TABLE IF NOT EXISTS call_link_guests (
+    link_id TEXT NOT NULL REFERENCES call_links(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    joined_at BIGINT NOT NULL,
+    PRIMARY KEY (link_id, user_id)
+  );
+
+  -- Device links (lib/server/device-link.ts): a code shown on a signed-in browser that lets a new browser sign in once
+  -- it is approved there. Codes, QR tokens and the new browser's secret are kept as hashes.
+  CREATE TABLE IF NOT EXISTS device_links (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    code_hash TEXT NOT NULL,
+    qr_hash TEXT NOT NULL UNIQUE,
+    created_at BIGINT NOT NULL,
+    expires_at BIGINT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'open',
+    claim_hash TEXT UNIQUE,
+    device TEXT,
+    claimed_at BIGINT,
+    decided_at BIGINT
+  );
+  CREATE INDEX IF NOT EXISTS device_links_code ON device_links(code_hash);
+
+  -- End-to-end encryption (lib/server/e2e.ts). One device per signed-in browser; its public keys and the one-time keys
+  -- other people's devices claim to start a session with it. The server holds no private keys.
+  CREATE TABLE IF NOT EXISTS e2e_devices (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    session_id TEXT NOT NULL UNIQUE REFERENCES sessions(id) ON DELETE CASCADE,
+    curve25519 TEXT NOT NULL,
+    ed25519 TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS e2e_devices_user ON e2e_devices(user_id);
+
+  CREATE TABLE IF NOT EXISTS e2e_keys (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    device_id TEXT NOT NULL REFERENCES e2e_devices(id) ON DELETE CASCADE,
+    key_id TEXT NOT NULL,
+    public_key TEXT NOT NULL,
+    signature TEXT NOT NULL,
+    fallback BIGINT NOT NULL DEFAULT 0,
+    claimed_at BIGINT
+  );
+  CREATE INDEX IF NOT EXISTS e2e_keys_device ON e2e_keys(device_id, fallback, claimed_at);
+
+  -- Files in parts (lib/server/uploads.ts, lib/e2e/chunks.ts). A file's media row holds no bytes; media_chunks says how many
+  -- parts it takes and whether it is finished, and media_parts holds each part as it was sealed.
+  CREATE TABLE IF NOT EXISTS media_chunks (
+    media_id TEXT PRIMARY KEY REFERENCES media(id) ON DELETE CASCADE,
+    owner_id TEXT NOT NULL,
+    format BIGINT NOT NULL,
+    size BIGINT NOT NULL,
+    parts BIGINT NOT NULL,
+    complete BIGINT NOT NULL DEFAULT 0,
+    created_at BIGINT NOT NULL,
+    touched_at BIGINT NOT NULL DEFAULT 0
+  );
+
+  CREATE TABLE IF NOT EXISTS media_parts (
+    media_id TEXT NOT NULL REFERENCES media(id) ON DELETE CASCADE,
+    idx BIGINT NOT NULL,
+    data BYTEA NOT NULL,
+    PRIMARY KEY (media_id, idx)
+  );
+  ALTER TABLE media_parts ADD COLUMN IF NOT EXISTS size BIGINT NOT NULL DEFAULT 0;
+  ALTER TABLE media_parts ALTER COLUMN data DROP NOT NULL;
+
+  -- Native app push tokens (lib/server/native-push.ts): one row per app install that signed in, tied to its session.
+  CREATE TABLE IF NOT EXISTS native_push (
+    token TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    platform TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS native_push_user ON native_push(user_id);
+
+  -- Earlier messages for a new device (lib/server/history.ts).
+  CREATE TABLE IF NOT EXISTS history_requests (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    device_id TEXT NOT NULL,
+    label TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    expires_at BIGINT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'open',
+    approver_device TEXT
+  );
+  CREATE INDEX IF NOT EXISTS history_requests_user ON history_requests(user_id, state);
+
+  CREATE TABLE IF NOT EXISTS history_batches (
+    request_id TEXT NOT NULL REFERENCES history_requests(id) ON DELETE CASCADE,
+    seq BIGINT NOT NULL,
+    cipher TEXT NOT NULL,
+    PRIMARY KEY (request_id, seq)
+  );
+
+  CREATE TABLE IF NOT EXISTS resends (
+    id TEXT PRIMARY KEY,
+    requester_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    device_id TEXT NOT NULL,
+    message_id TEXT NOT NULL,
+    sender_id TEXT NOT NULL,
+    state TEXT NOT NULL DEFAULT 'open',
+    cipher TEXT,
+    created_at BIGINT NOT NULL,
+    expires_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS resends_sender ON resends(sender_id, state);
+  CREATE INDEX IF NOT EXISTS resends_requester ON resends(requester_id, state);
+
+  CREATE TABLE IF NOT EXISTS passkeys (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    public_key TEXT NOT NULL,
+    counter BIGINT NOT NULL,
+    transports TEXT NOT NULL DEFAULT '[]',
+    name TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    last_used_at BIGINT
+  );
+  CREATE INDEX IF NOT EXISTS passkeys_user ON passkeys(user_id);
+
+  CREATE TABLE IF NOT EXISTS webauthn_challenges (
+    challenge TEXT PRIMARY KEY,
+    purpose TEXT NOT NULL,
+    user_id TEXT,
+    expires_at BIGINT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS scheduled_messages (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL,
+    message_id TEXT NOT NULL UNIQUE,
+    send_at BIGINT NOT NULL,
+    op TEXT NOT NULL,
+    failed TEXT,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS scheduled_messages_due ON scheduled_messages(send_at);
+  CREATE INDEX IF NOT EXISTS scheduled_messages_user ON scheduled_messages(user_id, chat_id);
+  -- A machine that is sending a scheduled message holds it until this time, so no other machine sends it too.
+  ALTER TABLE scheduled_messages ADD COLUMN IF NOT EXISTS claimed_until BIGINT;
+
+  -- Scheduled-call reminders already sent, one row each, so one machine sends each reminder.
+  CREATE TABLE IF NOT EXISTS call_reminders (key TEXT PRIMARY KEY, sent_at BIGINT NOT NULL);
+  CREATE INDEX IF NOT EXISTS call_reminders_sent ON call_reminders(sent_at);
+
+  -- Sign-in and link-code attempt counts (lib/server/security.ts), kept across restarts.
+  CREATE TABLE IF NOT EXISTS attempts (
+    key TEXT PRIMARY KEY,
+    count BIGINT NOT NULL,
+    reset_at BIGINT NOT NULL
+  );
+
+  -- What people tell the Parley team (components/parley/feedback.tsx). Never any message text.
+  CREATE TABLE IF NOT EXISTS feedback (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    category TEXT,
+    body TEXT NOT NULL DEFAULT '',
+    chat_id TEXT,
+    context TEXT NOT NULL DEFAULT '{}',
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS feedback_time ON feedback(kind, created_at);
+
+`;
+
+let migrated: Promise<void> | undefined;
+
+// Creates every table and index the server needs, and moves any file bytes an older database kept in its rows out to
+// files. Safe to call again, and concurrent callers share one run.
+export function migrate(): Promise<void> {
+  migrated ??= exec(SCHEMA)
+    .then(() => moveLegacyMedia())
+    .then(() => undefined)
+    .catch((err) => {
+      migrated = undefined;
+      throw err;
+    });
+  return migrated;
+}
+
+// The latest time of a scheduled call, when the person wants call reminders; null otherwise (see docs.ts).
+export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean } }; scheduled?: { at: number }[] }): number | null {
+  if (!doc.settings?.notifications?.calls) return null;
+  let latest: number | null = null;
+  for (const c of doc.scheduled ?? []) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
+  return latest;
+}

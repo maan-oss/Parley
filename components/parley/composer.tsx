@@ -1,0 +1,1667 @@
+"use client";
+
+import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { createPortal } from "react-dom";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Images, Keyboard, MapPin, Mic, MicOff, Music, Pencil, Plus, Reply, Send, Smile, Trash2, Video as VideoIcon, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { hueGradient } from "@/lib/look";
+import { failure, type Failure } from "@/lib/i18n/errors";
+import type { AlbumItem, Chat, Id, Message, User } from "@/lib/types";
+import { EVERYONE, findMentions } from "@/lib/message-meta";
+import { useApp, type SendInput, type UploadJob } from "./provider";
+import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
+import { ScheduleMessageSheet } from "./schedule";
+import { ScheduledBar } from "./scheduled-bar";
+import { captionOf, previewBody, quoteThumb } from "./messages";
+import { EASE, fade, fadeFast, Avatar, Button, Sheet, ViewOnceIcon, spring, useIsDesktop, useLayer, useMounted } from "./ui";
+import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
+import { rememberLiveShare } from "./live-location";
+import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, uploadBlob as uploadBlobRaw } from "./upload";
+
+// Every file in a message is encrypted before it goes up (lib/e2e/media.ts).
+const uploadMessageBlob = (id: string, blob: Blob, opts: Parameters<typeof uploadBlobRaw>[2] = {}) => uploadBlobRaw(id, blob, { ...opts, encrypt: true });
+import { HoldBar, LockPill, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecorder, type VoiceNote } from "./voice-recorder";
+import { useI18n } from "./i18n";
+import { SPEECH_LANG } from "./transcript";
+
+// The same picture as a JPEG Blob, the way photos in an album go up.
+async function imageToBlob(file: File, maxSide = 1280): Promise<{ blob: Blob; w: number; h: number }> {
+  const { canvas, w, h } = await drawImage(file, maxSide);
+  return { blob: await canvasToJpeg(canvas, 0.86), w, h };
+}
+
+async function drawImage(file: File, maxSide: number) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * scale);
+  const h = Math.round(bmp.height * scale);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d")?.drawImage(bmp, 0, 0, w, h);
+  bmp.close();
+  return { canvas, w, h };
+}
+
+// A still frame of a video, taken a moment in, so the chat has something to show before playback.
+async function grabFrame(file: File): Promise<{ canvas: HTMLCanvasElement; w: number; h: number; duration: number }> {
+  const url = URL.createObjectURL(file);
+  try {
+    const video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.src = url;
+    await new Promise<void>((resolve, reject) => {
+      video.onloadeddata = () => resolve();
+      video.onerror = () => reject(new Error("unreadable video"));
+    });
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    if (duration > 0.4) {
+      await new Promise<void>((resolve) => {
+        video.onseeked = () => resolve();
+        video.currentTime = Math.min(0.5, duration / 2);
+      });
+    }
+    const w = video.videoWidth;
+    const h = video.videoHeight;
+    if (!w || !h) throw new Error("unreadable video");
+    const scale = Math.min(1, 720 / Math.max(w, h));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
+    return { canvas, w, h, duration };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+// The still frame as a data: URL (status updates).
+export async function videoPoster(file: File): Promise<{ poster: string; w: number; h: number; duration: number }> {
+  const { canvas, w, h, duration } = await grabFrame(file);
+  return { poster: canvas.toDataURL("image/jpeg", 0.82), w, h, duration };
+}
+
+// Runs fn over items with at most `limit` in flight. Results keep the order of items.
+async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
+  const out = new Array<R>(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i], i);
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}
+
+const MAX_PHOTOS = 100;
+
+// Where the caret goes once the new words are on screen (the layout effect in Composer moves it there).
+function placeCaret(ref: { current: number | null }, at: number) {
+  ref.current = at;
+}
+
+interface Props {
+  chat: Chat;
+  replyTo: Message | null;
+  onCancelReply: () => void;
+  editing: Message | null;
+  onCancelEdit: () => void;
+  // Writing to a broadcast list: messages go through the list instead of a chat, with no drafts or typing,
+  // and only words, photos and voice messages.
+  broadcast?: { send: (input: SendInput) => void; upload: (input: SendInput, job: UploadJob, cleanup?: () => void) => void };
+}
+
+// How far a held microphone slides before it cancels (towards the start of the line) or locks (upwards).
+const CANCEL_AT = 110;
+const LOCK_AT = 80;
+
+export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
+  const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
+  const { t, format, errorText, dir } = useI18n();
+  const megabytes = (n: number) => t("common.size.megabytes", { n: format.number(n) });
+  const sendTo = (input: SendInput): string | null => {
+    if (!broadcast) return send(chat.id, input);
+    broadcast.send(input);
+    return null;
+  };
+  const typingNow = useCallback(
+    (kind: "typing" | "recording" | null) => {
+      if (!broadcast) notifyTyping(chat.id, kind);
+    },
+    [broadcast, notifyTyping, chat.id],
+  );
+  const desktop = useIsDesktop();
+  const [text, setText] = useState(chat.draft);
+  // The saved copy is opened after the first render (lib/e2e/flow.ts), so a draft can arrive after the box opened, and a draft
+  // can be cleared elsewhere (a message sent from another device, or resent after a reload). The box follows the chat's draft
+  // while the person hasn't typed in it: it takes a draft that arrives, and clears what it took when the draft is cleared.
+  const typedHere = useRef(false);
+  const taken = useRef(chat.draft);
+  useEffect(() => {
+    if (typedHere.current) return;
+    // The update runs later, during the next render, so the value it compares with is taken now.
+    const previous = taken.current;
+    taken.current = chat.draft;
+    setText((current) => (current === previous ? chat.draft : current));
+  }, [chat.draft]);
+  // One popover at a time over the box: emoji (with GIFs and stickers), or the attach menu.
+  const [panel, setPanel] = useState<null | "emoji" | "attach">(null);
+  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule">(null);
+  // Bumped when a message is booked or changed from the bar, so the bar reloads its list.
+  const [bookings, setBookings] = useState(0);
+  // The photo editor, for one chosen photo. `seed` is the composer's words, carried in as the caption.
+  const [editor, setEditor] = useState<{ file: File; viewOnce: boolean; seed: string } | null>(null);
+  // The photo tray: several photos chosen at once, before they go (PhotoTray).
+  const [tray, setTray] = useState<TrayPhoto[] | null>(null);
+  // The @ list in a group: where the "@" is, what has been typed after it, and which row is picked.
+  const [mention, setMention] = useState<{ start: number; query: string } | null>(null);
+  const [mentionIndex, setMentionIndex] = useState(0);
+  // A problem worth more than a passing notice (the microphone refused), above the box until dismissed.
+  const [notice, setNotice] = useState<Failure | null>(null);
+  // A short tip over the microphone ("Hold to record, release to send").
+  const [hint, setHint] = useState<string | null>(null);
+  const taRef = useRef<HTMLTextAreaElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const draftTimer = useRef<number | undefined>(undefined);
+  const hintTimer = useRef<number | undefined>(undefined);
+  const noticeTimer = useRef<number | undefined>(undefined);
+
+  // A draft typed in the last moment before leaving the chat is saved on the way out, not lost with the timer.
+  const pendingDraft = useRef<{ chatId: string; value: string } | null>(null);
+  useEffect(
+    () => () => {
+      const pending = pendingDraft.current;
+      if (!pending) return;
+      window.clearTimeout(draftTimer.current);
+      pendingDraft.current = null;
+      act({ type: "chat", chatId: pending.chatId, patch: { draft: pending.value } });
+    },
+    [act],
+  );
+
+  // The unsent words in the box are kept while an edit uses the box, and put back when the edit ends.
+  const [seenEditId, setSeenEditId] = useState<string | null>(null);
+  const [beforeEdit, setBeforeEdit] = useState<string | null>(null);
+  if ((editing?.id ?? null) !== seenEditId) {
+    setSeenEditId(editing?.id ?? null);
+    if (editing) {
+      if (beforeEdit === null) setBeforeEdit(text);
+      // A photo's or clip's words are its caption.
+      setText(captionOf(editing));
+    } else if (beforeEdit !== null) {
+      setText(beforeEdit);
+      setBeforeEdit(null);
+    }
+  }
+
+  useEffect(() => {
+    if (editing) requestAnimationFrame(() => taRef.current?.focus());
+  }, [editing]);
+
+  // Choosing Reply puts you straight into the message box, as editing does.
+  useEffect(() => {
+    if (replyTo) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
+  }, [replyTo]);
+
+  // The box grows with the words, up to about seven lines, then scrolls.
+  useLayoutEffect(() => {
+    const ta = taRef.current;
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = `${Math.min(ta.scrollHeight, 168)}px`;
+  }, [text]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(draftTimer.current);
+      window.clearTimeout(hintTimer.current);
+      window.clearTimeout(noticeTimer.current);
+    },
+    [],
+  );
+
+  // An open popover closes on Escape and on a tap anywhere outside the composer. Escape in a search field with
+  // words in it clears the words first.
+  useEffect(() => {
+    if (!panel) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const el = e.target as HTMLElement | null;
+      if (el instanceof HTMLInputElement && el.value && panelRef.current?.contains(el)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setPanel(null);
+      if (desktop) taRef.current?.focus({ preventScroll: true });
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setPanel(null);
+    };
+    window.addEventListener("keydown", onKey, true);
+    document.addEventListener("pointerdown", onDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("pointerdown", onDown, true);
+    };
+  }, [panel, desktop]);
+
+  const showHint = (words: string) => {
+    window.clearTimeout(hintTimer.current);
+    setHint(words);
+    hintTimer.current = window.setTimeout(() => setHint(null), 2200);
+  };
+  const showNotice = useCallback((problem: Failure) => {
+    window.clearTimeout(noticeTimer.current);
+    setNotice(problem);
+    noticeTimer.current = window.setTimeout(() => setNotice(null), 9000);
+  }, []);
+
+  const isGroup = chat.kind === "group";
+  const isAdmin = chat.admins.includes(state.me.id);
+  const members = chat.memberIds.filter((id) => id !== state.me.id).map((id) => state.users[id]).filter((u): u is User => !!u);
+  const reply = replyTo?.id ?? null;
+
+  // ----- Files -----
+
+  // A message with files. It shows at once, its upload's progress on the bubble, and goes once the files are up:
+  // in a chat through components/parley/provider.tsx, to a broadcast list through the list's own thread.
+  const sendFiles = (input: SendInput, job: UploadJob, cleanup?: () => void) => {
+    if (broadcast) {
+      broadcast.upload(input, job, cleanup);
+      return;
+    }
+    sendWithUpload(chat.id, input, job, cleanup);
+    onCancelReply();
+  };
+
+  // ----- Voice messages -----
+
+  const sendVoice = (note: VoiceNote) => {
+    const preview = URL.createObjectURL(note.blob);
+    const meta = { duration: note.duration, wave: note.wave, ...(note.transcript ? { transcript: note.transcript } : {}) };
+    sendFiles(
+      { kind: "voice", meta: { src: preview, ...meta }, replyToId: reply },
+      async (report, signal) => {
+        const id = mediaIdFor(note.blob);
+        const res = await uploadMessageBlob(id, note.blob, { signal, onProgress: report });
+        return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+      },
+      () => URL.revokeObjectURL(preview),
+    );
+  };
+  const voice = useVoiceRecorder({
+    onSend: sendVoice,
+    onProblem: showNotice,
+    onLimit: () => showNotice(failure("media.voiceLimit", { mb: MAX_UPLOAD_BYTES / 1024 / 1024 })),
+    transcribe: state.settings.voiceTranscripts ? SPEECH_LANG[state.settings.language] : null,
+  });
+  const recState = voice.state;
+  const recording = recState.phase === "starting" || recState.phase === "recording";
+  const holding = recording && recState.mode === "hold";
+  const lockedRec = recording && recState.mode === "locked";
+
+  // The other people in the chat see "recording audio…" for as long as the microphone is on.
+  useEffect(() => {
+    if (!recording) return;
+    typingNow("recording");
+    const id = window.setInterval(() => typingNow("recording"), 2600);
+    return () => {
+      window.clearInterval(id);
+      typingNow(null);
+    };
+  }, [recording, typingNow]);
+
+  // The held microphone follows the finger: towards the start of the line to cancel, up to lock.
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  const sign = dir === "rtl" ? -1 : 1;
+  const micX = useTransform(dragX, (v) => v * sign);
+  const gesture = useRef<{ id: number; x0: number; y0: number; t0: number; done: boolean } | null>(null);
+  // When a finger last came off the microphone: the click the browser sends after it is the same tap.
+  // (Never, to begin with: a click in the page's first moments is a real click, not a tap's echo.)
+  const touchEnded = useRef(Number.NEGATIVE_INFINITY);
+  const settleMic = () => {
+    void animate(dragX, 0, spring);
+    void animate(dragY, 0, spring);
+  };
+
+  const micDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "mouse" || e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    gesture.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), done: false };
+    setHint(null);
+    navigator.vibrate?.(12);
+    void voice.start("hold");
+  };
+  const micMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId || g.done) return;
+    const dx = (e.clientX - g.x0) * sign;
+    const dy = e.clientY - g.y0;
+    // Mostly one way or the other, as WhatsApp does: a slide sideways doesn't also lift the lock.
+    if (Math.abs(dx) > Math.abs(dy)) {
+      dragX.set(Math.min(0, dx));
+      dragY.set(0);
+    } else {
+      dragY.set(Math.min(0, dy));
+      dragX.set(0);
+    }
+    if (dx < -CANCEL_AT) {
+      g.done = true;
+      navigator.vibrate?.([10, 40, 10]);
+      voice.stop("cancel");
+      settleMic();
+      showHint(t("thread.voice.cancelled"));
+    } else if (dy < -LOCK_AT) {
+      g.done = true;
+      navigator.vibrate?.(12);
+      voice.lock();
+      settleMic();
+    }
+  };
+  const micUp = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    gesture.current = null;
+    touchEnded.current = performance.now();
+    settleMic();
+    if (g.done) return;
+    const held = performance.now() - g.t0;
+    if (held < 450) {
+      // A tap: recording needs a hold. Say so, as WhatsApp does.
+      voice.stop("cancel");
+      showHint(t("thread.voice.holdHint"));
+      return;
+    }
+    voice.stop("send");
+  };
+  const micCancel = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    gesture.current = null;
+    touchEnded.current = performance.now();
+    settleMic();
+    if (!g.done) voice.stop("cancel");
+  };
+  // A mouse click, Enter or Space, or a screen reader's activation: one click starts a recording that stays on
+  // until it's sent or deleted. The click a browser adds after a finger's hold or tap is ignored.
+  const micClick = (e: ReactMouseEvent<HTMLButtonElement>) => {
+    if (e.detail > 0 && performance.now() - touchEnded.current < 800) return;
+    void voice.start("locked");
+  };
+
+  // ----- Words -----
+
+  // An "@" at the start of a word, with the caret after it, opens the list of people in the group.
+  const detectMention = (value: string, caret: number | null) => {
+    if (!isGroup || caret === null) return setMention(null);
+    const match = /(^|\s)@([^\s@]{0,32})$/.exec(value.slice(0, caret));
+    if (!match) return setMention(null);
+    const next = { start: caret - match[2].length - 1, query: match[2] };
+    if (mention?.query === next.query && mention.start === next.start) return;
+    setMentionIndex(0);
+    setMention(next);
+  };
+
+  const mentionOptions: { id: string; name: string; sub: string; user?: User }[] = (() => {
+    if (!mention) return [];
+    const q = mention.query.toLowerCase();
+    const people = members
+      .filter((u) => !q || u.name.toLowerCase().split(/\s+/).some((w) => w.startsWith(q)) || u.name.toLowerCase().startsWith(q) || u.handle.startsWith(q))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((u) => ({ id: u.id, name: u.name, sub: `@${u.handle}`, user: u }));
+    const all = isAdmin && EVERYONE.startsWith(q) ? [{ id: EVERYONE, name: EVERYONE, sub: t("thread.mention.everyone") }] : [];
+    return [...people, ...all].slice(0, 30);
+  })();
+  const mentionOpen = !!mention && mentionOptions.length > 0;
+  const activeMention = mentionOpen ? mentionOptions[Math.min(mentionIndex, mentionOptions.length - 1)] : null;
+
+  const chooseMention = (option: { id: string; name: string }) => {
+    const ta = taRef.current;
+    if (!mention || !ta) return;
+    const caret = ta.selectionStart ?? text.length;
+    const insert = `@${option.name} `;
+    const next = text.slice(0, mention.start) + insert + text.slice(caret);
+    setMention(null);
+    onTextChange(next, false);
+    // The caret goes after the name as soon as the new text is on screen, before the next key lands.
+    caretAfter.current = mention.start + insert.length;
+  };
+
+  const caretAfter = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const at = caretAfter.current;
+    const ta = taRef.current;
+    if (at === null || !ta) return;
+    caretAfter.current = null;
+    // On a phone with the emoji panel up, the caret moves without bringing the keyboard back over it.
+    if (desktop || panel !== "emoji") ta.focus();
+    ta.setSelectionRange(at, at);
+  }, [text, desktop, panel]);
+
+  const onTextChange = (value: string, detect = true) => {
+    typedHere.current = true;
+    setText(value);
+    if (detect) detectMention(value, taRef.current?.selectionStart ?? value.length);
+    typingNow(value.trim().length > 0 ? "typing" : null);
+    if (editing || broadcast) return;
+    window.clearTimeout(draftTimer.current);
+    const chatId = chat.id;
+    pendingDraft.current = { chatId, value };
+    draftTimer.current = window.setTimeout(() => {
+      pendingDraft.current = null;
+      act({ type: "chat", chatId, patch: { draft: value } });
+    }, 350);
+  };
+
+  // The @ mentions in a group's words, as a message carries them (none outside a group).
+  const mentionsFor = (body: string) => {
+    const found = isGroup ? findMentions(body, members, isAdmin) : { mentions: [], mentionAll: false };
+    return found.mentions.length || found.mentionAll ? { ...(found.mentions.length ? { mentions: found.mentions } : {}), ...(found.mentionAll ? { mentionAll: true } : {}) } : undefined;
+  };
+
+  const submit = () => {
+    const body = text.trim();
+    if (!body) return;
+    typingNow(null);
+    if (editing) {
+      // The box goes back to the unsent words it held before the edit (see above).
+      act({ type: "edit", messageId: editing.id, body });
+      onCancelEdit();
+    } else {
+      sendTo({ kind: "text", body, meta: mentionsFor(body), replyToId: reply });
+      onCancelReply();
+      window.clearTimeout(draftTimer.current);
+      pendingDraft.current = null;
+      if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
+      setText("");
+    }
+    setMention(null);
+    // The emoji panel stays up on a phone after sending, as the emoji keyboard does in WhatsApp.
+    if (desktop || panel !== "emoji") taRef.current?.focus();
+  };
+
+  // Books the box's words to go at sendAt, then clears the box. Resolves to whether the server took the message.
+  const scheduleLater = async (sendAt: number): Promise<boolean> => {
+    const body = text.trim();
+    if (!body) return false;
+    let res: Awaited<ReturnType<typeof scheduleSend>>;
+    try {
+      res = await scheduleSend(chat.id, { kind: "text", body, meta: mentionsFor(body), replyToId: reply }, sendAt);
+    } catch {
+      toast(t("errors.sync.offline"));
+      return false;
+    }
+    if (!res.ok) {
+      toast(errorText(res));
+      return false;
+    }
+    setText("");
+    setMention(null);
+    onCancelReply();
+    window.clearTimeout(draftTimer.current);
+    if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
+    setBookings((n) => n + 1);
+    toast(t("thread.schedule.booked", { when: `${format.date(sendAt)}, ${format.clock(sendAt)}` }));
+    return true;
+  };
+
+  // Wraps the selected words in a text mark (Ctrl+B and the rest). With nothing selected, the caret sits between the marks.
+  const wrapWith = (mark: string) => {
+    const ta = taRef.current;
+    if (!ta) return;
+    const start = ta.selectionStart ?? text.length;
+    const end = ta.selectionEnd ?? text.length;
+    const next = `${text.slice(0, start)}${mark}${text.slice(start, end)}${mark}${text.slice(end)}`;
+    onTextChange(next);
+    placeCaret(caretAfter, start === end ? start + mark.length : end + 2 * mark.length);
+  };
+
+  const insertEmoji = (emoji: string) => {
+    const ta = taRef.current;
+    if (!ta) return setText((x) => x + emoji);
+    const start = ta.selectionStart ?? text.length;
+    const end = ta.selectionEnd ?? text.length;
+    const next = text.slice(0, start) + emoji + text.slice(end);
+    onTextChange(next);
+    placeCaret(caretAfter, start + emoji.length);
+  };
+
+  const toggleEmoji = () => {
+    if (panel === "emoji") {
+      setPanel(null);
+      taRef.current?.focus();
+      return;
+    }
+    // On a phone the emoji panel takes the keyboard's place.
+    if (!desktop) taRef.current?.blur();
+    setPanel("emoji");
+  };
+
+  const caption = text.trim();
+  const consumeCaption = () => {
+    setText("");
+    if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
+    return caption || undefined;
+  };
+
+  // Photos chosen in the gallery or taken with the camera. One opens the editor (crop, turn, view once). Several open the
+  // tray, where more can be added, any can be taken out, and they go together as one album with a caption. While the tray
+  // is open, photos chosen again join it. The words in the box stay where they are: a photo's caption is written with it.
+  const onImages = (files: FileList) => {
+    const all = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    if (!all.length) return;
+    setPanel(null);
+    if (!tray && all.length === 1) {
+      setEditor({ file: all[0], viewOnce: false, seed: "" });
+      return;
+    }
+    const have = tray?.length ?? 0;
+    const room = Math.max(0, MAX_PHOTOS - have);
+    if (all.length > room) toast(t("errors.media.tooManyPhotos", { max: MAX_PHOTOS }));
+    const added = all.slice(0, room).map((file) => ({ id: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 8)}`, file, url: URL.createObjectURL(file), w: 4, h: 3 }));
+    if (!added.length) return;
+    setTray((items) => [...(items ?? []), ...added]);
+  };
+
+  // The tray's photos as one message: an album, or a photo when one is left. It shows at once from this device while
+  // the photos upload, at their real shapes.
+  const sendPhotos = (picked: TrayPhoto[], caption: string) => {
+    if (!picked.length) return;
+    const cap = caption.trim() || undefined;
+    const previews = picked.map((p) => p.url);
+    const shown = picked.map((p) => ({ src: p.url, w: p.w, h: p.h }));
+    sendFiles(
+      picked.length === 1
+        ? { kind: "image", body: "", meta: { ...shown[0], ...(cap ? { caption: cap } : {}) }, replyToId: reply }
+        : { kind: "album", body: "", meta: { items: shown, ...(cap ? { caption: cap } : {}) }, replyToId: reply },
+      async (report, signal) => {
+        const done = new Array<number>(picked.length).fill(0);
+        const tick = () => report(done.reduce((a, b) => a + b, 0) / picked.length);
+        let problem: Failure | null = null;
+        const results = await mapLimit(picked, 3, async ({ file: f }, i): Promise<AlbumItem | null> => {
+          if (signal.aborted) return null;
+          try {
+            const { blob, w, h } = await imageToBlob(f);
+            done[i] = 0.15;
+            tick();
+            const id = mediaIdFor(blob);
+            const res = await uploadMessageBlob(id, blob, {
+              signal,
+              onProgress: (p) => {
+                done[i] = 0.15 + 0.85 * p;
+                tick();
+              },
+            });
+            if (!res.ok) {
+              problem ??= res;
+              return null;
+            }
+            done[i] = 1;
+            tick();
+            return { src: `/media/${id}`, w, h };
+          } catch {
+            problem ??= failure("media.someSkipped");
+            return null;
+          }
+        });
+        const items = results.filter((r): r is AlbumItem => r !== null);
+        if (signal.aborted || items.length === 0) return problem ?? failure("media.uploadFailed");
+        if (items.length < picked.length) toast(t("errors.media.someSkipped"));
+        const withCaption = cap ? { caption: cap } : {};
+        return items.length === 1 ? { ok: true, kind: "image", meta: { ...items[0], ...withCaption } } : { ok: true, kind: "album", meta: { items, ...withCaption } };
+      },
+      () => previews.forEach((u) => URL.revokeObjectURL(u)),
+    );
+  };
+
+  // Previews are let go once the tray has faded away, so nothing on it blanks while it goes.
+  const letGo = (urls: string[]) => window.setTimeout(() => urls.forEach((u) => URL.revokeObjectURL(u)), 600);
+  const closeTray = () => {
+    if (tray) letGo(tray.map((p) => p.url));
+    setTray(null);
+    requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
+  };
+
+  // A clip up to 100 MB, with its still frame made here (a view once clip: 12 MB, and no still frame). A clip this browser
+  // can't read still goes, without one.
+  const sendVideo = async (f: File, viewOnce: boolean) => {
+    if (!f.type.startsWith("video/")) return toast(t("errors.media.notVideo"));
+    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: megabytes(100) }));
+    if (viewOnce && f.size > VIEW_ONCE_MAX_BYTES) return toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }));
+    const cap = viewOnce ? undefined : consumeCaption();
+    let frame: { blob: Blob; w: number; h: number; duration: number } | null = null;
+    try {
+      const g = await grabFrame(f);
+      frame = { blob: await canvasToJpeg(g.canvas, 0.82), w: g.w, h: g.h, duration: g.duration };
+    } catch {
+      frame = null;
+    }
+    const src = URL.createObjectURL(f);
+    // A view once clip carries no still frame and no caption, so nothing of it shows before it's opened.
+    const still = frame && !viewOnce ? frame.blob : null;
+    const poster = still ? URL.createObjectURL(still) : undefined;
+    const base = {
+      w: frame?.w ?? 16,
+      h: frame?.h ?? 9,
+      ...(frame?.duration ? { duration: Math.round(frame.duration) } : {}),
+      ...(cap ? { caption: cap } : {}),
+      ...(viewOnce ? { viewOnce: true } : {}),
+    };
+    sendFiles(
+      { kind: "video", body: "", meta: { src, ...(poster ? { poster } : {}), ...base }, replyToId: reply },
+      async (report, signal) => {
+        const total = f.size + (still?.size ?? 0);
+        let posterSrc: string | undefined;
+        if (still) {
+          const pid = mediaIdFor(still);
+          const pr = await uploadMessageBlob(pid, still, { signal, onProgress: (p) => report((p * still.size) / total) });
+          if (!pr.ok) return pr;
+          posterSrc = `/media/${pid}`;
+        }
+        const id = mediaIdFor(f);
+        const res = await uploadMessageBlob(id, f, { signal, once: viewOnce, onProgress: (p) => report(((still?.size ?? 0) + p * f.size) / total) });
+        if (!res.ok) return res;
+        return { ok: true, meta: { src: `/media/${id}`, ...(posterSrc ? { poster: posterSrc } : {}), ...base } };
+      },
+      () => {
+        URL.revokeObjectURL(src);
+        if (poster) URL.revokeObjectURL(poster);
+      },
+    );
+  };
+
+  const onVideo = (files: FileList) => {
+    if (files[0]) void sendVideo(files[0], false);
+  };
+
+  const closeEditor = useCallback(() => {
+    setEditor(null);
+    requestAnimationFrame(() => taRef.current?.focus());
+  }, []);
+  // The editor reports its problems as codes. A photo that can't be read can't be edited, so the editor closes.
+  const editorError = useCallback(
+    (problem: PhotoEditorError) => {
+      toast(errorText(problem));
+      if (problem.code === "media.photoUnreadable") setEditor(null);
+    },
+    [toast, errorText],
+  );
+
+  // The photo from the editor: the edited picture (cropped, zoomed and turned in the browser) is what's uploaded.
+  const onEdited = (photo: EditedPhoto, seed: string) => {
+    setEditor(null);
+    if (seed) {
+      setText("");
+      if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
+    }
+    const preview = URL.createObjectURL(photo.blob);
+    const meta = { w: photo.w, h: photo.h, ...(photo.caption ? { caption: photo.caption } : {}), ...(photo.viewOnce ? { viewOnce: true } : {}) };
+    sendFiles(
+      { kind: "image", body: "", meta: { src: preview, ...meta }, replyToId: reply },
+      async (report, signal) => {
+        const id = mediaIdFor(photo.blob);
+        const res = await uploadMessageBlob(id, photo.blob, { signal, once: photo.viewOnce, onProgress: report });
+        return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+      },
+      () => URL.revokeObjectURL(preview),
+    );
+  };
+
+  // View once from the attach menu: a photo goes through the editor with view once on; a video goes straight out.
+  const onViewOnce = (files: FileList) => {
+    const f = files[0];
+    if (!f) return;
+    if (f.type.startsWith("image/")) return setEditor({ file: f, viewOnce: true, seed: "" });
+    if (!f.type.startsWith("video/")) return toast(t("errors.media.viewOnceKind"));
+    void sendVideo(f, true);
+  };
+
+  const onDocs = (files: FileList) => {
+    const f = files[0];
+    if (!f) return;
+    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: megabytes(100) }));
+    const meta = { name: f.name, size: f.size };
+    sendFiles({ kind: "document", meta, replyToId: reply }, async (report, signal) => {
+      const id = mediaIdFor(f);
+      const res = await uploadMessageBlob(id, f, { signal, onProgress: report });
+      return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+    });
+  };
+
+  const onAudioFile = (files: FileList) => {
+    const f = files[0];
+    if (!f) return;
+    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: megabytes(100) }));
+    const preview = URL.createObjectURL(f);
+    const meta = { duration: 0, wave: wave(28, f.size % 97) };
+    sendFiles(
+      { kind: "voice", meta: { src: preview, ...meta }, replyToId: reply },
+      async (report, signal) => {
+        const id = mediaIdFor(f);
+        const res = await uploadMessageBlob(id, f, { signal, onProgress: report });
+        return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+      },
+      () => URL.revokeObjectURL(preview),
+    );
+  };
+
+  const photos = useFileInput("image/*", true, onImages);
+  const camera = useFileInput("image/*;capture=camera", false, onImages);
+  const docs = useFileInput(".pdf,.doc,.docx,.txt,.xlsx,.pptx,.zip", false, onDocs);
+  const audio = useFileInput("audio/*", false, onAudioFile);
+  const video = useFileInput("video/*", false, onVideo);
+  const viewOnce = useFileInput("image/*,video/mp4,video/webm,video/quicktime", false, onViewOnce);
+
+  // Only the real position is shared (see LocationSheet). A live share is remembered by this browser,
+  // which keeps sending its position until the share ends (live-location.tsx). The place names below are
+  // markers that travel with the message; each reader sees them in their own language (placeLabel). A pin
+  // carries the name of the place the sheet found for it, when it found one.
+  const sendPin = (pos: { lat: number; lng: number; place?: string }) => {
+    setSheet(null);
+    sendTo({ kind: "location", meta: { place: pos.place || "My current location", lat: pos.lat, lng: pos.lng }, replyToId: reply });
+    onCancelReply();
+  };
+  const shareLive = (pos: { lat: number; lng: number }, ms: number) => {
+    setSheet(null);
+    const now = Date.now();
+    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: { until: now + ms, at: now } }, replyToId: reply });
+    if (id) rememberLiveShare(id);
+    onCancelReply();
+  };
+
+  // WhatsApp's order: the gallery and the camera first, then files, then everything else.
+  const allItems = [
+    { key: "photos", label: t("media.attach.photos"), icon: Images, hue: 205, run: () => photos.open() },
+    { key: "camera", label: t("media.attach.camera"), icon: Camera, hue: 330, run: () => camera.open() },
+    { key: "video", label: t("thread.preview.video"), icon: VideoIcon, hue: 350, run: () => video.open() },
+    { key: "document", label: t("thread.preview.document"), icon: FileText, hue: 232, run: () => docs.open() },
+    { key: "audio", label: t("media.attach.audio"), icon: Music, hue: 24, run: () => audio.open() },
+    { key: "location", label: t("thread.preview.location"), icon: MapPin, hue: 150, run: () => setSheet("location") },
+    { key: "contact", label: t("thread.preview.contact"), icon: Contact, hue: 190, run: () => setSheet("contact") },
+    { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, hue: 45, run: () => setSheet("poll") },
+    { key: "event", label: t("thread.event.new"), icon: CalendarDays, hue: 12, run: () => setSheet("event") },
+    { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, hue: 262, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
+    { key: "viewOnce", label: t("media.viewOnce.title"), icon: ViewOnceIcon, hue: 268, run: () => viewOnce.open() },
+  ];
+  // Events are for groups only: a one-to-one chat or a broadcast doesn't offer them.
+  const attachItems = broadcast
+    ? allItems.filter((i) => i.key === "photos" || i.key === "camera")
+    : allItems.filter((i) => i.key !== "event" || isGroup);
+
+  const disabled = chat.exited;
+
+  if (disabled) {
+    return (
+      <div className="pointer-events-none flex justify-center px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:px-6 md:pb-5">
+        <p className="glass-strong pointer-events-auto max-w-full rounded-full px-4 py-2.5 text-center text-[13.5px] text-muted-foreground shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]">
+          {t("thread.composer.exited")}
+        </p>
+      </div>
+    );
+  }
+
+  const hasWords = !!text.trim() || !!editing;
+  const reviewing = recState.phase === "review";
+  const voiceBusy = recording || reviewing;
+  const emojiOpen = panel === "emoji";
+  const keyboardIcon = emojiOpen && !desktop;
+
+  return (
+    // The composer floats over the foot of the chat (thread.tsx): only its own pieces take touches, so the messages
+    // under the gaps around it still scroll.
+    <div ref={rootRef} className="pointer-events-none relative px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] *:pointer-events-auto md:px-6 md:pb-5">
+      {photos.input}
+      {camera.input}
+      {docs.input}
+      {audio.input}
+      {video.input}
+      {viewOnce.input}
+
+      {!broadcast && <ScheduledBar chatId={chat.id} refreshKey={bookings} />}
+
+      <AnimatePresence initial={false}>
+        {notice && (
+          <motion.div
+            key="notice"
+            // Folds open; once open, nothing clips its shadow.
+            initial={{ opacity: 0, y: 8, height: 0, overflow: "hidden" }}
+            animate={{ opacity: 1, y: 0, height: "auto", transitionEnd: { overflow: "visible" } }}
+            exit={{ opacity: 0, y: 6, height: 0, overflow: "hidden" }}
+            transition={spring}
+          >
+            <div role="alert" className="glass-strong mb-2 flex items-start gap-3 rounded-2xl py-2.5 ps-3.5 pe-2" data-composer-notice>
+              <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full danger-tile">
+                <MicOff size={16} strokeWidth={2} />
+              </span>
+              <p className="min-w-0 flex-1 py-1 text-[13.5px] leading-snug">{errorText(notice)}</p>
+              <button type="button" aria-label={t("common.close")} onClick={() => setNotice(null)} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground">
+                <X size={16} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence initial={false}>
+        {(replyTo || editing) && (
+          <motion.div
+            key={editing ? `e-${editing.id}` : `r-${replyTo?.id}`}
+            // Folds open; once open, nothing clips its shadow.
+            initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
+            animate={{ opacity: 1, y: 0, height: "auto", transitionEnd: { overflow: "visible" } }}
+            exit={{ opacity: 0, y: 6, height: 0, overflow: "hidden" }}
+            transition={spring}
+          >
+            {(() => {
+              // Replying: whose message ("You" for your own) in their colour, a line of it, and a thumbnail for
+              // a photo or video. Editing: the words being changed.
+              const target = (editing ?? replyTo) as Message;
+              const own = target.senderId === state.me.id;
+              const hue = own ? state.me.hue : (state.users[target.senderId]?.hue ?? 0);
+              const thumb = editing ? null : quoteThumb(target);
+              return (
+                <div className="glass-strong mb-2 flex items-center gap-3 overflow-hidden rounded-2xl py-2 ps-3 pe-2" style={{ "--nh": hue } as CSSProperties}>
+                  <span className="h-10 w-[3px] shrink-0 rounded-full" style={{ background: editing ? "var(--dusk)" : hueGradient(hue) }} />
+                  <div className="min-w-0 flex-1">
+                    <p className={cn("flex items-center gap-1.5 text-[12.5px] font-semibold", !editing && "name-ink")}>
+                      {editing ? (
+                        <>
+                          <Pencil size={12} /> {t("thread.composer.editing")}
+                        </>
+                      ) : (
+                        <>
+                          <Reply size={12} className="shrink-0 rtl:-scale-x-100" />
+                          <span className="truncate">{own ? t("common.you") : (state.users[target.senderId]?.name ?? t("common.unknown"))}</span>
+                        </>
+                      )}
+                    </p>
+                    <p dir="auto" className="truncate text-start text-[13px] text-muted-foreground">{editing ? captionOf(editing) : captionOf(target) || previewBody(target, t)}</p>
+                  </div>
+                  {thumb && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={thumb} alt="" className="size-10 shrink-0 rounded-[9px] object-cover" />
+                  )}
+                  <button
+                    type="button"
+                    aria-label={t("common.cancel")}
+                    onClick={() => (editing ? onCancelEdit() : onCancelReply())}
+                    className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-90"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              );
+            })()}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* The dock: the attach button, the message pill, and the menus that open from them. It is its own layer above
+          the scheduled list and the reply bar, so a menu opening from it covers them rather than hiding behind them. */}
+      <div data-composer-dock className="relative z-20">
+        <AnimatePresence>
+          {mentionOpen && (
+            <motion.div
+              key="mentions"
+              className="absolute inset-x-0 bottom-full z-30 mb-2 md:end-auto md:w-[360px]"
+              initial={{ opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.98 }}
+              transition={spring}
+            >
+              <ul
+                id={`mentions-${chat.id}`}
+                role="listbox"
+                aria-label={t("thread.mention.list")}
+                className="glass-strong max-h-[268px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5 shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]"
+              >
+                {mentionOptions.map((o, i) => {
+                  const active = activeMention?.id === o.id;
+                  return (
+                    <li
+                      key={o.id}
+                      id={`mention-${chat.id}-${o.id}`}
+                      role="option"
+                      aria-selected={active}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onMouseEnter={() => setMentionIndex(i)}
+                      onClick={() => chooseMention(o)}
+                      className={cn("flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors", active ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.05]")}
+                    >
+                      {o.user ? (
+                        <Avatar name={o.user.name} hue={o.user.hue} photo={o.user.photo} size={34} />
+                      ) : (
+                        <span className="metal grid size-[34px] shrink-0 place-items-center rounded-full"><AtSign size={16} /></span>
+                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[14.5px] font-medium">{o.id === EVERYONE ? "@everyone" : o.name}</span>
+                        <span className="block truncate text-[12.5px] text-muted-foreground" dir={o.id === EVERYONE ? undefined : "ltr"}>{o.sub}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.div>
+          )}
+          {emojiOpen && (
+            <motion.div
+              key="emoji"
+              ref={panelRef}
+              className="absolute inset-x-0 bottom-full z-30 mb-2 origin-bottom md:end-auto md:w-[420px] md:origin-bottom-left rtl:md:origin-bottom-right"
+              initial={{ opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.97, transition: fadeFast }}
+              transition={spring}
+            >
+              <EmojiPanel
+                onPick={insertEmoji}
+                onSticker={
+                  broadcast
+                    ? undefined
+                    : (glyph, hue, m) => {
+                        setPanel(null);
+                        sendTo({ kind: "sticker", meta: { glyph, hue, motion: m }, replyToId: reply });
+                        onCancelReply();
+                      }
+                }
+                onGif={(gif) => {
+                  setPanel(null);
+                  sendTo({ kind: "image", body: "", meta: { src: gif.src, w: gif.w, h: gif.h }, replyToId: reply });
+                  onCancelReply();
+                }}
+              />
+            </motion.div>
+          )}
+          {panel === "attach" && !desktop && (
+            <motion.div key="attach-scrim" aria-hidden className="fixed inset-0 z-10 bg-black/20 backdrop-blur-[1.5px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} onClick={() => setPanel(null)} />
+          )}
+          {panel === "attach" && (
+            <motion.div
+              key="attach"
+              ref={panelRef}
+              role="group"
+              aria-label={t("thread.composer.attach")}
+              className={cn("absolute bottom-full z-30 mb-2", desktop ? "start-0 w-[236px] origin-bottom-left rtl:origin-bottom-right" : "inset-x-0 origin-bottom-left rtl:origin-bottom-right")}
+              initial={{ opacity: 0, y: 14, scale: desktop ? 0.92 : 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96, transition: fadeFast }}
+              transition={spring}
+            >
+              {desktop ? (
+                <div className="glass-strong flex flex-col rounded-[20px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! p-1.5 shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]">
+                  {attachItems.map((item, i) => (
+                    <motion.button
+                      key={item.key}
+                      type="button"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ ...spring, delay: 0.015 * (attachItems.length - i) }}
+                      onClick={() => {
+                        setPanel(null);
+                        item.run();
+                      }}
+                      onKeyDown={(e) => {
+                        const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+                        if (!step) return;
+                        e.preventDefault();
+                        const list = [...(panelRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
+                        list[(list.indexOf(e.currentTarget) + step + list.length) % list.length]?.focus();
+                      }}
+                      className="focus-inset group flex items-center gap-3 rounded-[14px] px-2 py-1.5 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]"
+                    >
+                      <span
+                        className="grid size-8 shrink-0 place-items-center rounded-[10px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_6px_12px_-8px_rgb(0_0_0/0.6)] transition-transform duration-150 group-active:scale-90"
+                        style={{ background: hueGradient(item.hue) }}
+                      >
+                        <item.icon size={16} strokeWidth={1.9} />
+                      </span>
+                      {item.label}
+                    </motion.button>
+                  ))}
+                </div>
+              ) : (
+                <div className="glass-strong grid grid-cols-3 gap-y-4 rounded-[26px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! px-3 pt-5 pb-4 shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]">
+                  {attachItems.map((item, i) => (
+                    <motion.button
+                      key={item.key}
+                      type="button"
+                      initial={{ opacity: 0, scale: 0.6, y: 10 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      transition={{ ...spring, delay: 0.025 * i }}
+                      onClick={() => {
+                        setPanel(null);
+                        item.run();
+                      }}
+                      className="group flex flex-col items-center gap-2 rounded-2xl py-0.5"
+                    >
+                      <span
+                        className="grid size-[54px] place-items-center rounded-[20px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_10px_20px_-12px_rgb(0_0_0/0.6)] transition-transform duration-200 group-active:scale-90"
+                        style={{ background: hueGradient(item.hue) }}
+                      >
+                        <item.icon size={22} strokeWidth={1.8} />
+                      </span>
+                      <span className="text-[12.5px] font-medium text-muted-foreground">{item.label}</span>
+                    </motion.button>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          )}
+          {hint && (
+            <motion.div
+              key="hint"
+              role="status"
+              className="glass-strong pointer-events-none absolute end-0 bottom-full z-30 mb-2 rounded-full px-3.5 py-2 text-[13px] font-medium shadow-[0_12px_28px_-14px_rgb(0_0_0/0.5)]"
+              initial={{ opacity: 0, y: 8, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 4, scale: 0.97 }}
+              transition={spring}
+            >
+              {hint}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="relative z-20 flex items-end gap-2">
+          {/* Attach: its own round button at the start of the dock, the same height as the pill beside it. */}
+          <AnimatePresence initial={false} mode="popLayout">
+            {!voiceBusy && (
+              <motion.button
+                key="attach-button"
+                type="button"
+                aria-label={panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach")}
+                aria-expanded={panel === "attach"}
+                data-attach-button
+                onClick={() => setPanel((p) => (p === "attach" ? null : "attach"))}
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.6 }}
+                transition={spring}
+                className="glass-strong hit-area relative grid size-12 shrink-0 place-items-center rounded-full text-foreground shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)] transition-transform duration-150 active:scale-90"
+              >
+                <Plus size={24} strokeWidth={1.9} className={cn("transition-transform duration-300 ease-out", panel === "attach" && "rotate-45")} />
+              </motion.button>
+            )}
+          </AnimatePresence>
+
+          <div
+            className={cn("glass-strong relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] p-1 shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]", voiceBusy ? "items-center" : "items-end")}
+          >
+            {holding ? (
+              <HoldBar elapsed={voice.elapsed} dragX={dragX} starting={recState.phase === "starting"} />
+            ) : lockedRec ? (
+              <LockedBar elapsed={recState.phase === "recording" ? voice.elapsed : 0} levels={voice.levels} onDelete={() => voice.stop("cancel")} onStop={() => voice.stop("review")} />
+            ) : reviewing ? (
+              <ReviewBar url={recState.url} duration={recState.duration} wave={recState.wave} onDelete={voice.discardReview} />
+            ) : (
+              <>
+                {/* Emoji, stickers and GIFs: at the start of the pill. On a phone, while its panel is up, the same button
+                    brings the keyboard back. The two faces cross-fade in place. */}
+                <button
+                  type="button"
+                  aria-label={keyboardIcon ? t("thread.composer.keyboard") : t("thread.composer.emoji")}
+                  aria-expanded={emojiOpen}
+                  data-emoji-button
+                  onMouseDown={(e) => desktop && e.preventDefault()}
+                  onClick={toggleEmoji}
+                  className={cn(
+                    "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-90",
+                    emojiOpen ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  <Smile size={22} strokeWidth={1.8} aria-hidden className={cn("col-start-1 row-start-1 transition-[opacity,transform] duration-200", keyboardIcon ? "scale-50 opacity-0" : "scale-100 opacity-100")} />
+                  <Keyboard size={22} strokeWidth={1.8} aria-hidden className={cn("col-start-1 row-start-1 transition-[opacity,transform] duration-200", keyboardIcon ? "scale-100 opacity-100" : "scale-50 opacity-0")} />
+                </button>
+                <textarea
+                  ref={taRef}
+                  value={text}
+                  rows={1}
+                  onChange={(e) => onTextChange(e.target.value)}
+                  onSelect={(e) => detectMention(e.currentTarget.value, e.currentTarget.selectionStart)}
+                  onBlur={() => setMention(null)}
+                  onFocus={() => {
+                    if (!desktop && panel) setPanel(null);
+                  }}
+                  aria-autocomplete={isGroup ? "list" : undefined}
+                  aria-controls={mentionOpen ? `mentions-${chat.id}` : undefined}
+                  aria-activedescendant={activeMention ? `mention-${chat.id}-${activeMention.id}` : undefined}
+                  onKeyDown={(e) => {
+                    // The @ list: arrows move, Enter or Tab picks, Escape closes it.
+                    if (mentionOpen) {
+                      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        const n = mentionOptions.length;
+                        setMentionIndex((i) => (Math.min(i, n - 1) + (e.key === "ArrowDown" ? 1 : n - 1)) % n);
+                        return;
+                      }
+                      if ((e.key === "Enter" && !e.shiftKey) || e.key === "Tab") {
+                        e.preventDefault();
+                        if (activeMention) chooseMention(activeMention);
+                        return;
+                      }
+                      if (e.key === "Escape") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setMention(null);
+                        return;
+                      }
+                    }
+                    // WhatsApp's marks: Ctrl+B bold, Ctrl+I italic, Ctrl+Shift+X strikethrough, Ctrl+Shift+M monospace (⌘ on a Mac).
+                    if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+                      const key = e.key.toLowerCase();
+                      const mark = e.shiftKey ? (key === "x" ? "~" : key === "m" ? "```" : "") : key === "b" ? "*" : key === "i" ? "_" : "";
+                      if (mark) {
+                        e.preventDefault();
+                        wrapWith(mark);
+                        return;
+                      }
+                    }
+                    // Enter sends when "Enter sends" is on; Ctrl+Enter (⌘+Enter on a Mac) always sends.
+                    // Never while an input method is still composing a word (Hindi, Arabic and other keyboards use Enter to pick it).
+                    const sendKey = e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && ((desktop && state.settings.enterToSend) || e.ctrlKey || e.metaKey);
+                    if (sendKey) {
+                      e.preventDefault();
+                      submit();
+                    }
+                    // Escape lets go of an edit (and its words) or a reply, as in WhatsApp.
+                    if (e.key === "Escape" && editing) {
+                      onCancelEdit();
+                    } else if (e.key === "Escape" && replyTo) {
+                      e.preventDefault();
+                      onCancelReply();
+                    }
+                  }}
+                  placeholder={editing ? t("thread.composer.editPlaceholder") : t("thread.composer.placeholder")}
+                  aria-label={t("thread.composer.placeholder")}
+                  dir="auto"
+                  className="max-h-[168px] min-h-10 flex-1 resize-none bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-muted-foreground"
+                />
+              </>
+            )}
+            <AnimatePresence>{holding && recState.phase === "recording" && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
+            <AnimatePresence initial={false} mode="popLayout">
+              {lockedRec ? (
+                <SendVoiceButton key="send-voice" onClick={() => voice.stop("send")} />
+              ) : reviewing ? (
+                <SendVoiceButton key="send-review" onClick={voice.sendReview} />
+              ) : hasWords ? (
+                <motion.button
+                  key="send"
+                  type="button"
+                  aria-label={editing ? t("thread.composer.saveEdit") : t("thread.composer.send")}
+                  onMouseDown={(e) => desktop && e.preventDefault()}
+                  onClick={submit}
+                  initial={{ scale: 0.5, opacity: 0, rotate: -45 }}
+                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                  exit={{ scale: 0.5, opacity: 0, rotate: 30 }}
+                  transition={spring}
+                  className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-90"
+                >
+                  {editing ? <Check size={18} strokeWidth={2.2} /> : <Send size={17} strokeWidth={2} className="rtl:-scale-x-100" />}
+                </motion.button>
+              ) : (
+                <motion.button
+                  key="mic"
+                  type="button"
+                  aria-label={t("thread.voice.record")}
+                  title={desktop ? t("thread.voice.record") : t("thread.voice.holdHint")}
+                  onPointerDown={micDown}
+                  onPointerMove={micMove}
+                  onPointerUp={micUp}
+                  onPointerCancel={micCancel}
+                  onClick={micClick}
+                  onContextMenu={(e) => e.preventDefault()}
+                  style={{ x: micX, y: dragY, touchAction: "none" }}
+                  initial={{ scale: 0.5, opacity: 0, rotate: 45 }}
+                  animate={{ scale: holding ? 1.45 : 1, opacity: 1, rotate: 0 }}
+                  exit={{ scale: 0.5, opacity: 0 }}
+                  transition={spring}
+                  className={cn("metal hit-area relative z-10 grid size-10 shrink-0 place-items-center rounded-full select-none [-webkit-touch-callout:none]", holding && "shadow-[0_0_0_8px_rgb(229_72_77/0.14),0_10px_22px_-12px_rgb(0_0_0/0.6)]")}
+                >
+                  <Mic size={19} strokeWidth={1.9} />
+                </motion.button>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+
+      <ShareContactSheet
+        open={sheet === "contact"}
+        onClose={() => setSheet(null)}
+        onSend={(ids) => {
+          ids.forEach((userId, i) => sendTo({ kind: "contact", meta: { contactId: userId }, replyToId: i === 0 ? reply : null }));
+          setSheet(null);
+          onCancelReply();
+        }}
+      />
+      <PollSheet open={sheet === "poll"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "poll", meta })} />
+      <EventSheet open={sheet === "event"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "event", meta })} />
+      <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
+      <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
+      <AnimatePresence>
+        {tray && (
+          <PhotoTray
+            key="tray"
+            items={tray}
+            max={MAX_PHOTOS}
+            onAdd={() => photos.open()}
+            onMeasure={(id, w, h) => setTray((items) => items?.map((p) => (p.id === id && (p.w !== w || p.h !== h) ? { ...p, w, h } : p)) ?? null)}
+            onRemove={(id) => {
+              const gone = tray.find((p) => p.id === id);
+              if (gone) letGo([gone.url]);
+              const rest = tray.filter((p) => p.id !== id);
+              setTray(rest.length ? rest : null);
+            }}
+            onClose={closeTray}
+            onSend={(caption) => {
+              sendPhotos(tray, caption);
+              setTray(null);
+            }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {editor && (
+          <PhotoEditor
+            key="editor"
+            file={editor.file}
+            initialCaption={editor.seed}
+            initialViewOnce={editor.viewOnce}
+            allowViewOnce={!broadcast}
+            onCancel={closeEditor}
+            onError={editorError}
+            onSend={(photo) => onEdited(photo, editor.seed)}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ----- The photo tray -----
+
+// One photo chosen for the tray: the file, a preview address made from it on this device, and its shape once the
+// preview has loaded (4:3 until then).
+export interface TrayPhoto {
+  id: string;
+  file: File;
+  url: string;
+  w: number;
+  h: number;
+}
+
+// Several photos before they go: the one being looked at large, the rest in a strip under it with a tile to add more,
+// and a caption for them all. The strip, a swipe, the arrows or the arrow keys move between them, and each change is
+// one short cross-fade and slide. The tray comes up in a single motion with no bounce, and the thumbnails of added
+// photos fade and grow in place.
+function PhotoTray({
+  items,
+  max,
+  onAdd,
+  onMeasure,
+  onRemove,
+  onClose,
+  onSend,
+}: {
+  items: TrayPhoto[];
+  max: number;
+  onAdd: () => void;
+  onMeasure: (id: string, w: number, h: number) => void;
+  onRemove: (id: string) => void;
+  onClose: () => void;
+  onSend: (caption: string) => void;
+}) {
+  const mounted = useMounted();
+  const { t, dir } = useI18n();
+  const sign = dir === "rtl" ? -1 : 1;
+  const [caption, setCaption] = useState("");
+  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
+  // Which way the last move went (1 on, -1 back), so the photos slide the way the person moved.
+  const [step, setStep] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const counted = useRef(items.length);
+  useLayer(true, onClose, rootRef);
+  const index = Math.max(0, items.findIndex((p) => p.id === activeId));
+  const current = items[index];
+  const count = items.length;
+
+  const go = (to: number) => {
+    if (to < 0 || to >= count || to === index) return;
+    setStep(to > index ? 1 : -1);
+    setActiveId(items[to].id);
+  };
+  const remove = () => {
+    if (!current) return;
+    const next = items[index + 1] ?? items[index - 1];
+    if (next) {
+      setStep(items[index + 1] ? 1 : -1);
+      setActiveId(next.id);
+    }
+    onRemove(current.id);
+  };
+  const send = () => onSend(caption);
+
+  // The strip keeps the photo being looked at in view, and shows the end of the strip when photos are added.
+  useEffect(() => {
+    stripRef.current?.querySelector<HTMLElement>(`[data-tray-id="${CSS.escape(activeId)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+  }, [activeId]);
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (strip && count > counted.current) strip.querySelector<HTMLElement>("[data-tray-add]")?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    counted.current = count;
+  }, [count]);
+
+  if (!mounted || !current) return null;
+  return createPortal(
+    <motion.div
+      ref={rootRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("thread.preview.photos", { count })}
+      tabIndex={-1}
+      data-photo-tray
+      className="fixed inset-0 z-[60] flex flex-col bg-[#0c0c0b] text-white outline-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={fade}
+      onKeyDown={(e) => {
+        if (e.target instanceof HTMLInputElement) return;
+        if (e.key === "ArrowRight") go(index + sign);
+        else if (e.key === "ArrowLeft") go(index - sign);
+      }}
+    >
+      <motion.div
+        className="flex min-h-0 flex-1 flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+        initial={{ y: 28 }}
+        animate={{ y: 0 }}
+        exit={{ y: 16 }}
+        transition={{ duration: 0.34, ease: EASE }}
+      >
+        <header className="flex items-center gap-2 px-3 pt-2.5 pb-2 md:px-5">
+          <button type="button" onClick={onClose} aria-label={t("common.close")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+            <X size={20} strokeWidth={1.8} />
+          </button>
+          <p className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold" aria-live="polite">
+            {t("thread.preview.photos", { count })}
+          </p>
+          <button type="button" onClick={remove} aria-label={t("thread.tray.remove")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+            <Trash2 size={18} strokeWidth={1.8} />
+          </button>
+        </header>
+
+        <div className="relative min-h-0 flex-1 overflow-hidden">
+          <AnimatePresence initial={false} custom={step * sign}>
+            <motion.img
+              key={current.id}
+              src={current.url}
+              alt={t("thread.tray.photo", { index: index + 1, total: count })}
+              custom={step * sign}
+              variants={{
+                enter: (d: number) => ({ opacity: 0, x: 44 * d }),
+                center: { opacity: 1, x: 0 },
+                exit: (d: number) => ({ opacity: 0, x: -44 * d }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.26, ease: EASE }}
+              drag={count > 1 ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.18}
+              onDragEnd={(_, info) => {
+                if (info.offset.x * sign < -60) go(index + 1);
+                else if (info.offset.x * sign > 60) go(index - 1);
+              }}
+              draggable={false}
+              className="absolute inset-0 m-auto max-h-full max-w-full touch-pan-y object-contain px-3 py-2 select-none md:px-20"
+            />
+          </AnimatePresence>
+          {count > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => go(index - 1)}
+                disabled={index === 0}
+                aria-label={t("thread.tray.previous")}
+                className="glass-dark absolute start-4 top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full transition-opacity disabled:opacity-0 md:grid"
+              >
+                <ChevronLeft size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(index + 1)}
+                disabled={index === count - 1}
+                aria-label={t("thread.tray.next")}
+                className="glass-dark absolute end-4 top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full transition-opacity disabled:opacity-0 md:grid"
+              >
+                <ChevronRight size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
+              </button>
+            </>
+          )}
+        </div>
+
+        <div className="mx-auto w-full max-w-[720px] px-3 pt-3 pb-3 md:px-5">
+          <div ref={stripRef} className="no-scrollbar flex gap-2 overflow-x-auto px-0.5 py-1" role="group" aria-label={t("thread.preview.photos", { count })}>
+            {items.map((p, i) => (
+              <motion.button
+                key={p.id}
+                type="button"
+                data-tray-id={p.id}
+                onClick={() => go(i)}
+                aria-label={t("thread.tray.show", { index: i + 1, total: count })}
+                aria-current={i === index}
+                initial={{ opacity: 0, scale: 0.86 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.22, ease: EASE }}
+                className="relative size-14 shrink-0 rounded-[12px]"
+              >
+                <span className="absolute inset-0 overflow-hidden rounded-[12px] bg-white/10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.url}
+                    alt=""
+                    draggable={false}
+                    onLoad={(e) => onMeasure(p.id, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
+                    className={cn("size-full object-cover transition-opacity duration-200", i === index ? "opacity-100" : "opacity-55 hover:opacity-85")}
+                  />
+                </span>
+                {i === index && <motion.span layoutId="tray-ring" aria-hidden className="pointer-events-none absolute inset-0 rounded-[12px] ring-2 ring-white ring-inset" transition={{ duration: 0.22, ease: EASE }} />}
+              </motion.button>
+            ))}
+            {count < max && (
+              <button
+                type="button"
+                data-tray-add
+                onClick={onAdd}
+                aria-label={t("thread.tray.add")}
+                className="grid size-14 shrink-0 place-items-center rounded-[12px] border border-dashed border-white/35 text-white/85 transition-colors hover:bg-white/10 active:scale-95"
+              >
+                <Plus size={22} strokeWidth={1.8} />
+              </button>
+            )}
+          </div>
+          <div className="mt-3 flex items-end gap-2">
+            <label className="glass-dark flex min-h-12 min-w-0 flex-1 items-center rounded-[24px] px-4">
+              <input
+                value={caption}
+                onChange={(e) => setCaption(e.target.value)}
+                maxLength={1000}
+                dir="auto"
+                placeholder={t("thread.tray.caption")}
+                aria-label={t("thread.tray.caption")}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    send();
+                  }
+                }}
+                className="min-w-0 flex-1 bg-transparent py-3 text-start text-[15px] text-white outline-none placeholder:text-white/55"
+              />
+            </label>
+            <button type="button" onClick={send} aria-label={t("thread.composer.send")} className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+              <Send size={19} strokeWidth={2} className="rtl:-scale-x-100" />
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>,
+    document.body,
+  );
+}
+
+// ----- Sharing contacts -----
+
+const SHARE_MAX = 10;
+
+// Choose people to share: your contacts in alphabetical order under their letters, then anyone on Parley who matches
+// the search. Each row is a tick box; Send shares everyone ticked, each as their own contact card.
+function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: () => void; onSend: (ids: Id[]) => void }) {
+  const { state } = useApp();
+  const { t, locale } = useI18n();
+  const [q, setQ] = useState("");
+  const [picked, setPicked] = useState<User[]>([]);
+  const { results, searching } = useDirectory(q);
+  const needle = q.trim().toLowerCase();
+  const collator = new Intl.Collator(locale, { sensitivity: "base" });
+  const people = Object.values(state.users)
+    .filter((u) => !u.isMe && !state.blocked.includes(u.id))
+    .sort((a, b) => collator.compare(a.name, b.name));
+  const contacts = needle ? people.filter((u) => u.name.toLowerCase().includes(needle) || u.handle.toLowerCase().includes(needle) || (!!u.phone && u.phone.replace(/\D/g, "").includes(needle.replace(/\D/g, "") || "\u0000"))) : people;
+  const others = results.filter((u) => !u.isMe && !state.users[u.id]);
+  const nothing = contacts.length === 0 && others.length === 0;
+  const ids = picked.map((u) => u.id);
+
+  const toggle = (u: User) => setPicked((list) => (list.some((x) => x.id === u.id) ? list.filter((x) => x.id !== u.id) : list.length >= SHARE_MAX ? list : [...list, u]));
+  const reset = () => {
+    setQ("");
+    setPicked([]);
+  };
+  const close = () => {
+    onClose();
+    reset();
+  };
+
+  // Under their first letter, while the whole list shows; a search shows one list.
+  const groups: { letter: string; list: User[] }[] = [];
+  for (const u of contacts) {
+    const letter = needle ? "" : (u.name.trim()[0] ?? "#").toLocaleUpperCase(locale);
+    const last = groups.at(-1);
+    if (last && last.letter === letter) last.list.push(u);
+    else groups.push({ letter, list: [u] });
+  }
+
+  const row = (u: User) => {
+    const on = ids.includes(u.id);
+    return (
+      <li key={u.id}>
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={on}
+          onClick={() => toggle(u)}
+          className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+        >
+          <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
+            <span className="block truncate text-[13px] text-muted-foreground">
+              <bdi dir="ltr">@{u.handle}</bdi>
+            </span>
+          </span>
+          <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", on ? "metal border-transparent" : "border-foreground/25")}>
+            <AnimatePresence initial={false}>
+              {on && (
+                <motion.span key="on" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                  <Check size={14} strokeWidth={2.8} />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </span>
+        </button>
+      </li>
+    );
+  };
+
+  return (
+    <Sheet open={open} onClose={close} title={t("thread.contactSheet.title")}>
+      <div className="flex min-h-full flex-col">
+        <div className="sticky top-0 z-10 bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-0.5 pb-3 backdrop-blur-xl">
+          <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
+          <AnimatePresence initial={false}>
+            {picked.length > 0 && (
+              <motion.div key="picked" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-5 overflow-hidden px-5">
+                <ul role="list" className="no-scrollbar -mx-1 flex gap-3 overflow-x-auto px-1 pt-3">
+                  {picked.map((u) => (
+                    <li key={u.id} className="shrink-0">
+                      <button type="button" onClick={() => toggle(u)} aria-label={t("thread.contactSheet.unpick", { name: u.name })} className="flex w-14 flex-col items-center gap-1">
+                        <span className="relative">
+                          <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} />
+                          <span className="glass-strong absolute -end-1 -top-1 grid size-5 place-items-center rounded-full text-foreground">
+                            <X size={11} strokeWidth={2.6} />
+                          </span>
+                        </span>
+                        <span className="w-full truncate text-center text-[11.5px] text-muted-foreground">{u.name.split(" ")[0]}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="flex-1 px-3 pb-3">
+          {contacts.length > 0 && <h4 className="px-2 pt-1 pb-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.contactSheet.contacts")}</h4>}
+          {groups.map((g) => (
+            <section key={g.letter || "all"} aria-label={g.letter || undefined}>
+              {g.letter && <h5 aria-hidden className="px-2 pt-2 pb-0.5 text-[12.5px] font-semibold text-muted-foreground/80">{g.letter}</h5>}
+              <ul role="list" className="flex flex-col">{g.list.map(row)}</ul>
+            </section>
+          ))}
+          {others.length > 0 && (
+            <>
+              <h4 className="px-2 pt-4 pb-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("chats.new.onParley")}</h4>
+              <ul role="list" className="flex flex-col">{others.map(row)}</ul>
+            </>
+          )}
+          {searching && <p className="px-2 pt-3 text-[13px] text-muted-foreground">{t("common.searching")}</p>}
+          {!searching && nothing && <p className="px-4 pt-8 pb-4 text-center text-[14px] leading-relaxed text-muted-foreground">{needle ? t("thread.contactSheet.noMatch") : t("thread.contactSheet.empty")}</p>}
+        </div>
+
+        <div className="sticky bottom-0 border-t border-foreground/[0.07] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">
+          <Button
+            className="w-full"
+            disabled={picked.length === 0}
+            onClick={() => {
+              onSend(ids);
+              reset();
+            }}
+          >
+            <Send size={16} className="rtl:-scale-x-100" />
+            {picked.length ? t("thread.contactSheet.send", { count: picked.length }) : t("thread.contactSheet.pick")}
+          </Button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+function wave(n: number, seed: number): number[] {
+  const out: number[] = [];
+  let x = seed * 9301 + 49297;
+  for (let i = 0; i < n; i++) {
+    x = (x * 9301 + 49297) % 233280;
+    out.push(0.2 + (x / 233280) * 0.8);
+  }
+  return out;
+}

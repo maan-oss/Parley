@@ -1,0 +1,549 @@
+// End-to-end encryption, the browser side. Each browser is a device with its own Olm account (libolm, via
+// @matrix-org/olm). A message is encrypted once for each device that should read it. Each device keeps the text it
+// has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has been read.
+// Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
+import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed } from "@/app/actions";
+import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
+import { clearAll, deleteItem, getItem, sealStore, setItem } from "./store";
+import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
+import * as OlmLib from "@matrix-org/olm";
+
+// Topped up when the server holds fewer than this many one-time keys for this device.
+const LOW_KEYS = 20;
+const KEYS_PER_BATCH = 40;
+const DEVICE_CACHE_MS = 60_000;
+
+export class E2EError extends Error {
+  constructor(public readonly code: string) {
+    super(code);
+  }
+}
+
+type Olm = typeof OlmLib;
+type Account = InstanceType<Olm["Account"]>;
+type Session = InstanceType<Olm["Session"]>;
+type Device = { deviceId: string; userId: string; curve25519: string; ed25519: string };
+
+// Encryption work runs one piece at a time. Web Locks also keep it to one piece at a time across tabs, since
+// every tab shares the same store. Code inside a piece must call the unlocked helpers, never the locked ones.
+let chain: Promise<unknown> = Promise.resolve();
+function exclusive<T>(work: () => Promise<T>): Promise<T> {
+  const run: Promise<T> = chain.then(() => {
+    if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request("parley-e2e", () => work()) as Promise<T>;
+    return work();
+  });
+  chain = run.catch(() => undefined);
+  return run;
+}
+
+let olmReady: Promise<Olm> | null = null;
+function loadOlm(): Promise<Olm> {
+  olmReady ??= OlmLib.init({ locateFile: () => "/e2e/olm.wasm" }).then(() => liveOlm());
+  return olmReady;
+}
+
+// libolm adds its classes (Account, Session, ...) to the object it exports once it has started. A namespace import is
+// a copy taken before that, so the classes are read from the live export (the namespace's `default`) instead.
+function liveOlm(): Olm {
+  const exported = (OlmLib as unknown as { default?: Olm }).default;
+  if (!exported || typeof exported.Account !== "function") throw new E2EError("e2e.badKeys");
+  return exported;
+}
+
+function randomId(bytes: number): string {
+  return toBase64(crypto.getRandomValues(new Uint8Array(bytes))).replace(/[+/=]/g, (c) => ({ "+": "-", "/": "_", "=": "" })[c] ?? "");
+}
+
+interface Identity {
+  deviceId: string;
+  pickleKey: string;
+  curve25519: string;
+  ed25519: string;
+}
+
+let identityCache: Identity | null = null;
+// Set by sign-out and never cleared: the page goes to the sign-in page next (a full load), so it is not used again.
+let leaving = false;
+// Set by sign-out. Until the app mounts again (ownDevice, from the provider), nothing may create a device: work still in
+// flight from the old session must not write a new identity into the store that sign-out just cleared.
+let signedOut = false;
+// Set when this browser has just registered its keys, so the account's other devices are asked for the messages from
+// before it (lib/e2e/history.ts). Read once, by takeNewRegistration.
+let newlyRegistered = false;
+export function takeNewRegistration(): boolean {
+  const was = newlyRegistered;
+  newlyRegistered = false;
+  return was;
+}
+
+// Makes sure this browser has a device, registered with the server and holding enough one-time keys.
+// Unlocked: call only from inside exclusive().
+async function identityUnlocked(): Promise<Identity> {
+  if (identityCache) return identityCache;
+  if (signedOut) throw new E2EError("session.signInAgain");
+  const Olm = await loadOlm();
+  let deviceId = await getItem<string>("kv", "deviceId");
+  let pickleKey = await getItem<string>("kv", "pickleKey");
+  let pickled = await getItem<string>("kv", "account");
+  if (!deviceId || !pickleKey || !pickled) {
+    deviceId = randomId(16);
+    pickleKey = randomId(32);
+    const fresh = new Olm.Account();
+    try {
+      fresh.create();
+      pickled = fresh.pickle(pickleKey);
+    } finally {
+      fresh.free();
+    }
+    await setItem("kv", "pickleKey", pickleKey);
+    await setItem("kv", "account", pickled);
+    await setItem("kv", "deviceId", deviceId);
+  }
+  const account = new Olm.Account();
+  try {
+    account.unpickle(pickleKey, pickled);
+    const id = JSON.parse(account.identity_keys()) as { curve25519: string; ed25519: string };
+    // The server forgets a device when its session ends, so a browser that signs in again registers afresh, even though
+    // it remembers having registered before.
+    const unclaimed = await e2eUnclaimed();
+    if ((await getItem<string>("kv", "registered")) !== deviceId || unclaimed === null) {
+      await registerUnlocked(account, pickleKey, deviceId, id);
+    } else {
+      await topUpUnlocked(account, pickleKey, unclaimed);
+    }
+    identityCache = { deviceId, pickleKey, curve25519: id.curve25519, ed25519: id.ed25519 };
+    return identityCache;
+  } finally {
+    account.free();
+  }
+}
+
+// The app mounting (on a sign-in, or a page load while signed in) is what makes this browser a device again.
+// The safety number for some people: 60 digits both sides can work out from the same devices, to compare in person.
+// It covers every device of everyone listed (this browser included), so it changes when a device is added or removed.
+export function safetyNumber(userIds: string[]): Promise<string> {
+  return exclusive(async () => {
+    const self = await identityUnlocked();
+    const devices = await devicesUnlocked(userIds, true);
+    const keys = [...new Set([self.ed25519, ...devices.map((d) => d.ed25519)])].sort();
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-512", new TextEncoder().encode(keys.join("\n"))));
+    let digits = "";
+    for (let i = 0; i < 60; i += 5) {
+      // Five bytes make a number under 2^40, which JavaScript holds exactly; its last five digits are one group.
+      let n = 0;
+      for (let j = 0; j < 5; j++) n = n * 256 + digest[i + j];
+      digits += String(n % 100000).padStart(5, "0");
+    }
+    return digits;
+  });
+}
+
+// This browser's device, for the signed-in account. A device made for another account on this browser is not used: its
+// keys and read text are cleared first, so one account never reads with another's keys.
+export function ownDevice(userId: string): Promise<Identity> {
+  // A page that has signed out is only left by going to the sign-in page (which loads the app again), so nothing here may
+  // make a device or open the store again.
+  if (leaving) return Promise.reject(new E2EError("session.signInAgain"));
+  signedOut = false;
+  sealStore(false);
+  return exclusive(async () => {
+    const owner = await getItem<string>("kv", "owner");
+    if (owner !== userId) {
+      if (owner) {
+        identityCache = null;
+        deviceCache.clear();
+        await clearAll();
+      }
+      await setItem("kv", "owner", userId);
+    }
+    return identityUnlocked();
+  });
+}
+
+// True from the start of this browser's sign-out until the app mounts again. Work still in flight then must not send the
+// page away before the wipe has finished.
+export function signingOut(): boolean {
+  return signedOut;
+}
+
+// Sign-out: this browser forgets its device and everything it has read, and the service worker drops the files it
+// has decrypted. The next sign-in on this browser starts a device of its own.
+export function forgetDevice(): Promise<void> {
+  leaving = true;
+  signedOut = true;
+  // Sealed at once, so nothing that is still decrypting can write after the wipe below.
+  sealStore(true);
+  return exclusive(async () => {
+    identityCache = null;
+    deviceCache.clear();
+    navigator.serviceWorker?.controller?.postMessage({ type: "forget" });
+    await clearAll();
+  });
+}
+
+function publishable(account: Account): { keyId: string; publicKey: string; signature: string }[] {
+  const keys = (JSON.parse(account.one_time_keys()) as { curve25519: Record<string, string> }).curve25519 ?? {};
+  return Object.entries(keys).map(([keyId, publicKey]) => ({ keyId, publicKey, signature: account.sign(publicKey) }));
+}
+
+async function registerUnlocked(account: Account, pickleKey: string, deviceId: string, id: { curve25519: string; ed25519: string }) {
+  account.generate_one_time_keys(KEYS_PER_BATCH);
+  account.generate_fallback_key();
+  // The new keys are kept on this browser before the server hears of them, so a message sealed with one of them finds
+  // its private half here.
+  await setItem("kv", "account", account.pickle(pickleKey));
+  const fallbackKeys = (JSON.parse(account.fallback_key()) as { curve25519: Record<string, string> }).curve25519 ?? {};
+  const [fallbackId, fallbackPublic] = Object.entries(fallbackKeys)[0] ?? [];
+  if (!fallbackId || !fallbackPublic) throw new E2EError("e2e.badKeys");
+  const res = await e2eRegisterDevice({
+    deviceId,
+    curve25519: id.curve25519,
+    ed25519: id.ed25519,
+    oneTimeKeys: publishable(account),
+    fallbackKey: { keyId: fallbackId, publicKey: fallbackPublic, signature: account.sign(fallbackPublic) },
+  });
+  if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
+  account.mark_keys_as_published();
+  await setItem("kv", "account", account.pickle(pickleKey));
+  await setItem("kv", "registered", deviceId);
+  newlyRegistered = true;
+}
+
+async function topUpUnlocked(account: Account, pickleKey: string, unclaimed: number) {
+  if (unclaimed >= LOW_KEYS) return;
+  try {
+    account.generate_one_time_keys(KEYS_PER_BATCH);
+  } catch {
+    // The account holds its maximum of unpublished keys already; nothing to add.
+    return;
+  }
+  const fresh = publishable(account);
+  if (fresh.length === 0) return;
+  const res = await e2eAddKeys(fresh);
+  if (res.ok) {
+    account.mark_keys_as_published();
+    await setItem("kv", "account", account.pickle(pickleKey));
+  }
+}
+
+// The devices of some people, cached for a minute. `fresh` asks the server again.
+const deviceCache = new Map<string, { at: number; list: Device[] }>();
+
+async function devicesUnlocked(userIds: string[], fresh = false): Promise<Device[]> {
+  const now = Date.now();
+  const missing = [...new Set(userIds)].filter((id) => fresh || !deviceCache.has(id) || now - deviceCache.get(id)!.at > DEVICE_CACHE_MS);
+  if (missing.length) {
+    const res = await e2eDevices(missing);
+    if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
+    for (const id of missing) deviceCache.set(id, { at: now, list: res.devices.filter((d) => d.userId === id) });
+  }
+  return userIds.flatMap((id) => deviceCache.get(id)?.list ?? []);
+}
+
+// Encrypts a payload for every device of the given people. This browser's own device is left out, since it keeps the
+// text itself. Returns the envelope as a string, ready to send.
+export function sealFor(payload: Payload, userIds: string[], noOthers = false): Promise<string> {
+  return sealText(JSON.stringify(payload), userIds, undefined, false, noOthers);
+}
+
+// The sessions held with one device, most recently used first. A device can hold more than one. When two people send
+// their first messages at once, each side opens a session with the other, and each side must keep the session it opened
+// as well as the one the other side opened: the other side may still be sending with either (decryptUnlocked).
+const MAX_SESSIONS = 4;
+
+async function sessionsWith(deviceId: string): Promise<string[]> {
+  const kept = await getItem<string | string[]>("sessions", deviceId);
+  if (!kept) return [];
+  return Array.isArray(kept) ? kept : [kept];
+}
+
+function saveSessions(deviceId: string, pickles: string[]): Promise<void> {
+  return setItem("sessions", deviceId, pickles.slice(0, MAX_SESSIONS));
+}
+
+// Seals a text for every device of the given people, or only for the one device `onlyDevice` when it is given.
+// Messages go through sealFor; a batch of earlier messages goes to one device (sealHistoryBatch).
+// noOthers: the chat is the sender's own (message yourself). With no other device of theirs, an envelope with no entries is
+// made, and the sender's own copy stands on this device.
+function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false): Promise<string> {
+  return exclusive(async () => {
+    const Olm = await loadOlm();
+    const self = await identityUnlocked();
+    // Asked of the server each time: a device that signed out or was replaced must not be sealed for, and a new one must be.
+    const targets = (await devicesUnlocked(userIds, true)).filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
+    if (targets.length === 0 && !noOthers) throw new E2EError("e2e.noDevices");
+    const account = new Olm.Account();
+    try {
+      account.unpickle(self.pickleKey, (await getItem<string>("kv", "account"))!);
+      const needed: Device[] = [];
+      // A fresh session is made with each device sealed for, even where one is held (a copy sent again, lib/e2e/resend.ts).
+      for (const d of targets) if (fresh || (await sessionsWith(d.deviceId)).length === 0) needed.push(d);
+      if (needed.length) {
+        const res = await e2eClaim(needed.map((d) => d.deviceId));
+        if (!res.ok) throw new E2EError(res.code ?? "e2e.noDevices");
+        for (const d of needed) {
+          const claim = res.claims.find((c) => c.deviceId === d.deviceId);
+          if (!claim) throw new E2EError("e2e.noDevices");
+          // The one-time key must be signed by the device it was claimed for.
+          const utility = new Olm.Utility();
+          try {
+            utility.ed25519_verify(d.ed25519, claim.publicKey, claim.signature);
+          } catch {
+            throw new E2EError("e2e.badKeys");
+          } finally {
+            utility.free();
+          }
+          const session = new Olm.Session();
+          try {
+            session.create_outbound(account, d.curve25519, claim.publicKey);
+            // The new session goes first, so it is the one used to send; the sessions held stay for messages still to come.
+            await saveSessions(d.deviceId, [session.pickle(self.pickleKey), ...(await sessionsWith(d.deviceId))]);
+          } finally {
+            session.free();
+          }
+        }
+      }
+      const entries: Record<string, { t: 0 | 1; b: string }> = {};
+      for (const d of targets) {
+        // The most recent session is the one used to send; the rest are kept for messages still to arrive on them.
+        const held = await sessionsWith(d.deviceId);
+        if (!held[0]) throw new E2EError("e2e.noDevices");
+        const session = new Olm.Session();
+        try {
+          session.unpickle(self.pickleKey, held[0]);
+          const out = session.encrypt(text);
+          entries[d.deviceId] = { t: out.type as 0 | 1, b: out.body };
+          await saveSessions(d.deviceId, [session.pickle(self.pickleKey), ...held.slice(1)]);
+        } finally {
+          session.free();
+        }
+      }
+      return JSON.stringify({ v: ENVELOPE_VERSION, sd: self.deviceId, c: entries });
+    } finally {
+      account.free();
+    }
+  });
+}
+
+// Seals a batch of earlier messages for the one device that asked for them (lib/e2e/history.ts). Made like a message,
+// with the same keys and sessions, but only that device has an entry in it.
+export function sealHistoryBatch(batch: HistoryBatch, userId: string, deviceId: string): Promise<string> {
+  return sealText(JSON.stringify(batch), [userId], deviceId);
+}
+
+// Seals one message's text again for the one device that asked for it (lib/e2e/resend.ts), with a fresh session.
+export function sealForDevice(payload: Payload, userId: string, deviceId: string): Promise<string> {
+  return sealText(JSON.stringify(payload), [userId], deviceId, true);
+}
+
+// The text this browser has read or sent, by message id. Also keeps the keys of the files the text points to.
+export async function rememberPlain(messageId: string, payload: Payload): Promise<void> {
+  await setItem("plain", messageId, payload);
+  for (const [id, m] of Object.entries(payload.media ?? {})) {
+    const record = mediaRecordOf(m);
+    if (record) await rememberMediaKey(id, record);
+  }
+}
+
+export async function plainFor(messageId: string): Promise<Payload | undefined> {
+  return getItem<Payload>("plain", messageId);
+}
+
+// Forgets the text kept here for a message: a send the server refused, or a message deleted for everyone.
+export function forgetPlain(messageId: string): Promise<void> {
+  return deleteItem("plain", messageId);
+}
+
+// Drafts: the words typed in a chat and not sent yet. A draft is sealed to this person's own devices, the same way a message
+// is (the server keeps only the envelope). The browser that wrote it keeps the words with the envelope it sent them in, under
+// kv "draft:<chat>". So it can show them again, and an envelope it already read is not opened a second time (an Olm key is
+// used up once read).
+interface KeptDraft {
+  cipher: string;
+  body: string;
+}
+const draftKey = (chatId: string) => `draft:${chatId}`;
+
+export function keptDraft(chatId: string): Promise<KeptDraft | undefined> {
+  return getItem<KeptDraft>("kv", draftKey(chatId));
+}
+
+// Keeps the words of a draft in this browser, or forgets them when there are none (undefined).
+export function keepDraft(chatId: string, kept: KeptDraft | undefined): Promise<void> {
+  return kept ? setItem("kv", draftKey(chatId), kept) : deleteItem("kv", draftKey(chatId));
+}
+
+// Seals the words of a draft for this person's other devices, and keeps them here. Returns the envelope to send.
+export async function sealDraft(chatId: string, body: string, userId: string): Promise<string> {
+  const cipher = await sealFor({ v: ENVELOPE_VERSION, body, meta: {} }, [userId], true);
+  await keepDraft(chatId, { cipher, body });
+  return cipher;
+}
+
+// The words of a draft from its envelope as the server kept it. "" when the chat has no draft, or when this browser
+// can't read it (a device that signed in after it was written, for one).
+export async function openDraft(chatId: string, cipher: string, userId: string): Promise<string> {
+  if (!cipher) return "";
+  const kept = await keptDraft(chatId);
+  if (kept && kept.cipher === cipher) return kept.body;
+  const payload = await openSealed(cipher, userId);
+  if (payload) {
+    await keepDraft(chatId, { cipher, body: payload.body });
+    return payload.body;
+  }
+  // An envelope this browser sealed, but not a copy it kept: an older draft, from before the newest one. The words kept
+  // here are the newest, so they stand.
+  const self = await thisDeviceId();
+  const sealedHere = self !== null && parseEnvelope(cipher)?.sd === self;
+  return sealedHere ? (kept?.body ?? "") : "";
+}
+
+// Opens a sealed draft. Its text is not kept in the message store, unlike openEnvelope. Null when this device can't read it.
+function openSealed(cipher: string, userId: string): Promise<Payload | null> {
+  return exclusive(async () => {
+    const envelope = parseEnvelope(cipher);
+    if (!envelope) return null;
+    const text = await decryptUnlocked(envelope, userId);
+    return text === null ? null : parsePayload(text);
+  });
+}
+
+// Opens an envelope sent to this device. What is read is kept (rememberPlain), since a message key is used up once it
+// has been read. `fresh` opens an edit, which replaces what was kept. Returns null when this device can't read it.
+export function openEnvelope(messageId: string, senderId: string, cipher: string, fresh = false): Promise<Payload | null> {
+  return exclusive(async () => {
+    if (!fresh) {
+      const kept = await plainFor(messageId);
+      if (kept) return kept;
+    }
+    const envelope = parseEnvelope(cipher);
+    if (!envelope) return null;
+    const text = await decryptUnlocked(envelope, senderId);
+    if (text === null) return null;
+    const payload = parsePayload(text);
+    if (!payload) return null;
+    await rememberPlain(messageId, payload);
+    return payload;
+  });
+}
+
+// Decrypts an envelope sent to this device by one of the devices of `senderId`. Returns the text inside it, or null when
+// this device can't read it. Unlocked: call only from inside exclusive().
+async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<string | null> {
+  const Olm = await loadOlm();
+  const self = await identityUnlocked();
+  const mine = envelope.c[self.deviceId];
+  if (!mine) return null;
+  const sender = (await devicesUnlocked([senderId])).find((d) => d.deviceId === envelope.sd) ?? (await devicesUnlocked([senderId], true)).find((d) => d.deviceId === envelope.sd);
+  if (!sender) return null;
+
+  const account = new Olm.Account();
+  let session: Session | null = null;
+  let text: string | null = null;
+  let rest: string[] = [];
+  try {
+    account.unpickle(self.pickleKey, (await getItem<string>("kv", "account"))!);
+    const held = await sessionsWith(envelope.sd);
+    if (mine.t === 0) {
+      // A pre-key message belongs to a session held already when one matches it (a repeat of the first message).
+      // Otherwise it starts a new session. Sessions held are never replaced, since the other side may still be sending
+      // with one of them.
+      let matched = -1;
+      for (let i = 0; i < held.length && !session; i++) {
+        const candidate = new Olm.Session();
+        candidate.unpickle(self.pickleKey, held[i]);
+        if (candidate.matches_inbound(mine.b)) {
+          session = candidate;
+          matched = i;
+        } else {
+          candidate.free();
+        }
+      }
+      if (!session) {
+        const started = new Olm.Session();
+        started.create_inbound(account, mine.b);
+        // Only a session with the device the server lists for the sender is accepted.
+        if (!started.matches_inbound_from(sender.curve25519, mine.b)) {
+          started.free();
+          return null;
+        }
+        account.remove_one_time_keys(started);
+        await setItem("kv", "account", account.pickle(self.pickleKey));
+        session = started;
+      }
+      text = session.decrypt(mine.t, mine.b);
+      rest = held.filter((_, i) => i !== matched);
+    } else {
+      // A normal message is read by whichever held session it was encrypted with. A session that fails is left as it was.
+      for (let i = 0; i < held.length && !session; i++) {
+        const candidate = new Olm.Session();
+        candidate.unpickle(self.pickleKey, held[i]);
+        try {
+          text = candidate.decrypt(mine.t, mine.b);
+          session = candidate;
+          rest = held.filter((_, j) => j !== i);
+        } catch {
+          candidate.free();
+        }
+      }
+      if (!session) return null;
+    }
+    // The session that read the message goes first, so it is the one used to send next.
+    await saveSessions(envelope.sd, [session.pickle(self.pickleKey), ...rest]);
+  } catch {
+    return null;
+  } finally {
+    session?.free();
+    account.free();
+  }
+  return text;
+}
+
+function isPayload(value: unknown): value is Payload {
+  const p = value as Partial<Payload> | null;
+  return !!p && typeof p === "object" && p.v === ENVELOPE_VERSION && typeof p.body === "string" && !!p.meta && typeof p.meta === "object";
+}
+
+function parsePayload(text: string): Payload | null {
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  return isPayload(value) ? value : null;
+}
+
+// Opens a batch of earlier messages sealed for this device (lib/e2e/history.ts). The text of each message in it is kept,
+// as openEnvelope keeps it. Returns the batch, or null when this device can't read it or it is malformed.
+export function openHistoryBatch(cipher: string, userId: string): Promise<HistoryBatch | null> {
+  return exclusive(async () => {
+    const envelope = parseEnvelope(cipher, MAX_HISTORY_CHARS);
+    if (!envelope) return null;
+    const text = await decryptUnlocked(envelope, userId);
+    if (text === null) return null;
+    let value: Partial<HistoryBatch> | null;
+    try {
+      value = JSON.parse(text) as Partial<HistoryBatch> | null;
+    } catch {
+      return null;
+    }
+    if (!value || value.v !== ENVELOPE_VERSION || !Array.isArray(value.messages)) return null;
+    const messages: HistoryBatch["messages"] = [];
+    for (const m of value.messages) {
+      if (!m || typeof m.id !== "string" || m.id.length === 0 || m.id.length > 100 || !isPayload(m.p)) return null;
+      messages.push({ id: m.id, p: m.p });
+    }
+    for (const m of messages) await rememberPlain(m.id, m.p);
+    return { v: ENVELOPE_VERSION, messages };
+  });
+}
+
+// This browser's device id, or null when it has none (signed out, or its keys couldn't be set up).
+export async function thisDeviceId(): Promise<string | null> {
+  try {
+    return await exclusive(async () => (await identityUnlocked()).deviceId);
+  } catch {
+    return null;
+  }
+}

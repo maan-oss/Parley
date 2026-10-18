@@ -1,0 +1,134 @@
+import webpush from "web-push";
+import { afterCommit, all, inTx, one, run, tx } from "./pg";
+import { isOnline } from "./bus";
+import { sendNative } from "./native-push";
+
+// Web Push: alerts that reach a person's device when Parley has no open tab for them.
+// Keys are generated once and kept in the database, unless the operator sets them in the environment.
+
+interface PushPayload {
+  title: string;
+  body: string;
+  tag: string;
+  url: string;
+}
+
+export interface PushSubscriptionInput {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+}
+
+interface Keys {
+  publicKey: string;
+  privateKey: string;
+}
+
+type Globals = typeof globalThis & { __parleyVapid?: Keys; __parleyPushReady?: boolean };
+const g = globalThis as Globals;
+
+const MAX_DEVICES_PER_ACCOUNT = 20;
+const BASE64URL = /^[A-Za-z0-9_-]{10,200}$/;
+// The push services browsers use (Chrome and Edge, Firefox, Safari, Windows). The server sends to these only: an
+// endpoint is chosen by the browser, so anything else would make the server connect to an address of someone's choosing.
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9-]+\.push\.apple\.com)$/;
+
+async function keys(): Promise<Keys> {
+  if (g.__parleyVapid) return g.__parleyVapid;
+  const publicKey = process.env.PARLEY_VAPID_PUBLIC;
+  const privateKey = process.env.PARLEY_VAPID_PRIVATE;
+  if (publicKey && privateKey) return (g.__parleyVapid = { publicKey, privateKey });
+  // Read, and created when missing, as one write: two servers starting at once keep one pair.
+  return tx(async () => {
+    const row = await one<{ value: string }>("SELECT value FROM config WHERE key = 'vapid'");
+    if (row) return (g.__parleyVapid = JSON.parse(row.value) as Keys);
+    const created = webpush.generateVAPIDKeys();
+    await run("INSERT INTO config (key, value) VALUES ('vapid', ?)", [JSON.stringify(created)]);
+    return (g.__parleyVapid = created);
+  });
+}
+
+export async function vapidPublicKey(): Promise<string> {
+  return (await keys()).publicKey;
+}
+
+async function configure() {
+  if (g.__parleyPushReady) return;
+  const subject = process.env.PARLEY_VAPID_SUBJECT || "mailto:parley-operator@localhost";
+  const k = await keys();
+  webpush.setVapidDetails(subject, k.publicKey, k.privateKey);
+  g.__parleyPushReady = true;
+}
+
+// Remembers one browser's push subscription for the signed-in device. The row goes when that device's session ends.
+export async function saveSubscription(userId: string, sessionId: string, sub: PushSubscriptionInput): Promise<boolean> {
+  let host: URL;
+  try {
+    host = new URL(sub.endpoint);
+  } catch {
+    return false;
+  }
+  if (host.protocol !== "https:" || host.port !== "" || host.username || host.password || sub.endpoint.length > 2048) return false;
+  if (!PUSH_HOSTS.test(host.hostname)) return false;
+  if (!BASE64URL.test(sub.p256dh) || !BASE64URL.test(sub.auth)) return false;
+  // An endpoint already saved for someone else is not taken over: it belongs to them until their session on that device
+  // ends (which removes the row, see push_subscriptions in db.ts). The save and the trim to the newest devices are one write.
+  return tx(async () => {
+    const out = await run(
+      `INSERT INTO push_subscriptions (endpoint, user_id, session_id, p256dh, auth, created_at)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(endpoint) DO UPDATE SET session_id = excluded.session_id, p256dh = excluded.p256dh, auth = excluded.auth
+         WHERE push_subscriptions.user_id = excluded.user_id`,
+      [sub.endpoint, userId, sessionId, sub.p256dh, sub.auth, Date.now()],
+    );
+    if (Number(out.changes) === 0) return false;
+    // Keep only the newest devices for one account.
+    await run(
+      `DELETE FROM push_subscriptions WHERE user_id = ? AND endpoint NOT IN
+         (SELECT endpoint FROM push_subscriptions WHERE user_id = ? ORDER BY created_at DESC LIMIT ?)`,
+      [userId, userId, MAX_DEVICES_PER_ACCOUNT],
+    );
+    return true;
+  });
+}
+
+export async function deleteSubscription(userId: string, endpoint: string) {
+  await run("DELETE FROM push_subscriptions WHERE endpoint = ? AND user_id = ?", [endpoint, userId]);
+}
+
+// Sends to every saved device of one person. Skips people who have Parley open, since they see it in the app.
+// The same alert goes to the person's Capacitor apps (lib/server/native-push.ts), when they have one.
+// Inside a transaction the alert waits for the commit (a retried transaction must not alert twice), and the online check
+// then is the one that holds at send time.
+export function pushToUser(userId: string, payload: PushPayload): Promise<void> {
+  if (inTx()) {
+    afterCommit(() => void pushNow(userId, payload));
+    return Promise.resolve();
+  }
+  return pushNow(userId, payload);
+}
+
+async function pushNow(userId: string, payload: PushPayload): Promise<void> {
+  if (await isOnline(userId)) return;
+  void sendNative(userId, payload);
+  const subs = await all<{
+    endpoint: string;
+    p256dh: string;
+    auth: string;
+  }>("SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = ?", [userId]);
+  if (subs.length === 0) return;
+  await configure();
+  const body = JSON.stringify(payload);
+  await Promise.all(
+    subs.map(async (s) => {
+      try {
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, { TTL: 60 * 60 });
+      } catch (err) {
+        // The device has revoked permission or uninstalled: forget it.
+        const code = (err as { statusCode?: number }).statusCode;
+        if (code === 404 || code === 410) await run("DELETE FROM push_subscriptions WHERE endpoint = ?", [s.endpoint]);
+        else console.error("push failed", code ?? err);
+      }
+    }),
+  );
+}

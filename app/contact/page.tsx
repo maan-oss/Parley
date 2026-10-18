@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { PageShell } from "@/components/marketing/page-shell";
+
+export const metadata: Metadata = {
+  title: "Contact · Parley",
+  description: "Where to take a question about Parley.",
+};
+
+const routes = [
+  { href: "/faq", title: "Questions", body: "Answers about encryption, passwords, your data, finding people and languages." },
+  { href: "/privacy", title: "Privacy details", body: "What is encrypted, what the server sees, the controls you have, and every cookie." },
+  { href: "/welcome", title: "Sign in or create an account", body: "The app itself. The setup screens explain each step as you go." },
+];
+
+// The same three destinations on both layouts. Wide screens: the headline on the left, the list on the right.
+// Phones: the headline, then the list in one column, each row a full tap target.
+export default function ContactRoute() {
+  return (
+    <PageShell>
+      <section className="px-5 pt-20 pb-24 md:pt-36">
+        <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-20">
+          <div className="lg:sticky lg:top-32">
+            <h1 className="max-w-[16ch] text-[clamp(2.8rem,11vw,3.4rem)] leading-[0.98] font-bold tracking-[-0.05em] text-balance sm:text-[4.2rem] lg:text-[clamp(4rem,6vw,5.8rem)]">
+              Questions about Parley.
+            </h1>
+            <p className="mt-7 max-w-[32rem] text-[17px] leading-relaxed text-muted-foreground lg:text-[18px]">
+              This site has no contact form or support inbox yet, so there is no address to write to from here. Most questions are answered on the pages on
+              the right.
+            </p>
+          </div>
+
+          <ul className="border-t border-[var(--glass-line)]">
+            {routes.map((route) => (
+              <li key={route.href} className="border-b border-[var(--glass-line)]">
+                <Link
+                  href={route.href}
+                  className="group flex items-center gap-6 py-7 transition-colors duration-300 hover:text-[var(--foreground)] active:bg-[var(--muted)] lg:py-9"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[22px] font-semibold tracking-[-0.02em] lg:text-[26px]">{route.title}</span>
+                    <span className="mt-2 block text-[15.5px] leading-relaxed text-muted-foreground lg:text-[16px]">{route.body}</span>
+                  </span>
+                  <span className="glass grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight className="size-4" aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </PageShell>
+  );
+}

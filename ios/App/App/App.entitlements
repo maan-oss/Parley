@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Alerts while Parley is closed. "development" signs for the APNs sandbox; the App Store build is signed for production. -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>

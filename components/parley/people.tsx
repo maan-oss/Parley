@@ -1,0 +1,591 @@
+"use client";
+
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { Clock, Heart, Hand, Languages, MapPin, UserRoundPlus, Users } from "lucide-react";
+import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackAsk, type Result } from "@/app/actions";
+import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
+import type { Lang, Translate } from "@/lib/i18n";
+import { ScrollPage } from "./shell";
+import { CONNECTIONS_EVENT, useApp } from "./provider";
+import { Tilt } from "@/components/marketing/motion-kit";
+import { Avatar, Button, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, useNow } from "./ui";
+import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
+import { useFormat, useI18n } from "./i18n";
+import { answered } from "@/lib/i18n/errors";
+
+// Meet people: who might be good to talk with, and the requests between people. Every suggestion says why it is
+// here (the server works the reasons out, so the screen only words them), and nothing is shown that a person has
+// not chosen to be found by. Saying hi sends a short note; the other person can accept or decline, and a decline
+// goes no further than the two of them.
+
+type Filter = "all" | "nearby" | "languages" | "interests";
+type Tab = "for-you" | "requests";
+
+const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
+  all: "all",
+  nearby: "nearby",
+  languages: "languages",
+  interests: "interests",
+};
+
+export function PeopleScreen() {
+  const { state, toast, refresh, refreshRequests, requests } = useApp();
+  const { t, errorText, lang } = useI18n();
+  const f = useFormat();
+  const router = useRouter();
+  const now = useNow(30_000);
+  const [tab, setTab] = useState<Tab>("for-you");
+  const [filter, setFilter] = useState<Filter>("all");
+  const [interest, setInterest] = useState<Interest | null>(null);
+  const [reload, setReload] = useState(0);
+  const [suggested, setSuggested] = useState<{ key: string; cards: PersonCard[] } | { key: string; failed: true } | null>(null);
+  const [lists, setLists] = useState<{ key: number; incoming: PersonCard[]; outgoing: PersonCard[] } | { key: number; failed: true } | null>(null);
+  const [sayHi, setSayHi] = useState<PersonCard | null>(null);
+  const [blocking, setBlocking] = useState<PersonCard | null>(null);
+  const sayHiCard = useHeldCard(sayHi);
+  const blockingCard = useHeldCard(blocking);
+
+  const meet = state.meet;
+  const hasProfile = !!meet.area || meet.languages.length > 0 || meet.interests.length > 0;
+  const pickingInterest = filter === "interests" && !interest;
+  const key = `${filter}|${interest ?? ""}|${reload}|${JSON.stringify(meet)}`;
+
+  // Someone asked, answered or took back a request: the lists are read again.
+  useEffect(() => {
+    const again = () => setReload((n) => n + 1);
+    window.addEventListener(CONNECTIONS_EVENT, again);
+    return () => window.removeEventListener(CONNECTIONS_EVENT, again);
+  }, []);
+
+  useEffect(() => {
+    if (tab !== "for-you" || pickingInterest) return;
+    let live = true;
+    meetPeople(SCOPE[filter], filter === "interests" ? (interest ?? undefined) : undefined).then(
+      (cards) => {
+        if (live) setSuggested({ key, cards });
+      },
+      () => {
+        if (live) setSuggested({ key, failed: true });
+      },
+    );
+    return () => {
+      live = false;
+    };
+    // `key` already stands for filter, interest, reload and the profile; the effect reads the values it names.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, pickingInterest, key]);
+
+  useEffect(() => {
+    let live = true;
+    meetRequests().then(
+      (r) => {
+        if (live) setLists({ key: reload, ...r });
+      },
+      () => {
+        if (live) setLists({ key: reload, failed: true });
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [reload]);
+
+  const cards = suggested && suggested.key === key && "cards" in suggested ? suggested.cards : null;
+  const suggestFailed = !!suggested && suggested.key === key && "failed" in suggested;
+  const listed = lists && lists.key === reload && !("failed" in lists) ? lists : null;
+  const listFailed = !!lists && lists.key === reload && "failed" in lists;
+
+  const bump = () => setReload((n) => n + 1);
+  const drop = (id: string) => setSuggested((s) => (s && "cards" in s ? { ...s, cards: s.cards.filter((c) => c.id !== id) } : s));
+  const first = (name: string) => name.split(" ")[0] || name;
+
+  const notNow = async (card: PersonCard) => {
+    drop(card.id);
+    const res = await notNowPerson(card.id);
+    if (!res.ok) {
+      toast(errorText(res));
+      bump();
+      return;
+    }
+    toast(t("meet.hidden", { name: first(card.name), days: HIDE_DAYS }));
+  };
+
+  const sent = (card: PersonCard) => {
+    setSayHi(null);
+    toast(t("meet.sayHi.sent", { name: card.name }));
+    bump();
+    refreshRequests();
+  };
+
+  const takeBack = async (card: PersonCard) => {
+    if (!card.requestId) return;
+    const res = await takeBackAsk(card.requestId);
+    if (!res.ok) {
+      toast(errorText(res));
+      return;
+    }
+    toast(t("meet.requests.takenBack"));
+    bump();
+    refreshRequests();
+  };
+
+  const answer = async (card: PersonCard, action: "accept" | "decline") => {
+    if (!card.requestId) return;
+    const res = await answerAsk(card.requestId, action);
+    if (!res.ok) {
+      toast(errorText(res));
+      bump();
+      return;
+    }
+    refreshRequests();
+    if (action === "decline") {
+      toast(t("meet.requests.declined"));
+      bump();
+      return;
+    }
+    if (res.chatId) {
+      toast(t("meet.requests.accepted", { name: card.name }));
+      await refresh();
+      router.push(`/chats/${res.chatId}`);
+    }
+  };
+
+  const block = (card: PersonCard, res: Result) => {
+    setBlocking(null);
+    if (!res.ok) {
+      toast(errorText(res));
+      return;
+    }
+    toast(t("meet.requests.blocked", { name: card.name }));
+    bump();
+    refreshRequests();
+  };
+
+  const filters: { value: Filter; label: string }[] = [
+    { value: "all", label: t("meet.people.all") },
+    { value: "nearby", label: t("meet.people.nearby") },
+    { value: "languages", label: t("meet.people.languages") },
+    { value: "interests", label: t("meet.people.interests") },
+  ];
+  const tabs: { value: Tab; label: string }[] = [
+    { value: "for-you", label: t("meet.people.forYou") },
+    { value: "requests", label: requests > 0 ? `${t("meet.people.requests")} · ${f.number(requests)}` : t("meet.people.requests") },
+  ];
+
+  return (
+    <>
+      <PageTitle title={t("meet.people.title")} />
+      <ScrollPage>
+        <div className="px-4 md:px-5">
+          <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
+        </div>
+
+        {tab === "for-you" ? (
+          <div className="mt-4">
+            {/* The bottom padding is room for the chips' shadows, which the scroll row would otherwise cut off; the margin takes it back. */}
+            <div role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex gap-2 overflow-x-auto px-4 pt-2 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+              {filters.map((f) => (
+                <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
+                  {f.label}
+                </Chip>
+              ))}
+            </div>
+
+            {filter === "interests" && (
+              <div role="group" aria-label={t("meet.people.interestPick")} className="mt-3 -mb-5 flex gap-2 overflow-x-auto px-4 pt-1 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+                {INTEREST_ORDER.map((k) => (
+                  <Chip key={k} selected={interest === k} onClick={() => setInterest(interest === k ? null : (k as Interest))} className="ps-3">
+                    <span aria-hidden className="text-[15px] leading-none">
+                      {interestEmoji(k)}
+                    </span>
+                    {interestLabel(t, k)}
+                  </Chip>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-4 px-4 md:px-5">
+              {!hasProfile && (
+                <Reveal>
+                  <Tilt max={3}>
+                    <div className="glass rounded-[24px] p-5">
+                      {/* The same stack as an empty state: a metal tile on two glass plates that drift behind it. */}
+                      <span aria-hidden className="relative grid size-14 place-items-center">
+                        <span className="empty-plate-a glass absolute inset-0 rounded-[18px] opacity-60" />
+                        <span className="empty-plate-b glass absolute inset-0 rounded-[18px] opacity-85" />
+                        <span className="empty-float metal relative grid size-11 place-items-center rounded-[14px]">
+                          <UserRoundPlus size={18} strokeWidth={1.9} aria-hidden />
+                        </span>
+                      </span>
+                      <p className="mt-3 text-[16px] font-semibold tracking-tight">{t("meet.people.setupTitle")}</p>
+                      <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{t("meet.people.setupText")}</p>
+                      {/* The three things setup asks for, so the card says what it will ask before the button is pressed. */}
+                      <ul className="mt-4 divide-y divide-foreground/[0.07] overflow-hidden rounded-[16px] bg-foreground/[0.03]">
+                        {[
+                          { icon: MapPin, label: t("meet.section.area") },
+                          { icon: Languages, label: t("meet.section.languages") },
+                          { icon: Heart, label: t("meet.section.interests") },
+                        ].map(({ icon: Icon, label }) => (
+                          <li key={label} className="flex items-center gap-3 px-3.5 py-2.5 text-[14px] font-medium">
+                            <Icon size={16} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
+                            {label}
+                          </li>
+                        ))}
+                      </ul>
+                      <Button variant="metal" className="mt-4" onClick={() => router.push("/settings/meet")}>
+                        {t("meet.people.setupButton")}
+                      </Button>
+                    </div>
+                  </Tilt>
+                </Reveal>
+              )}
+            </div>
+
+            <div className="mt-4">
+              {pickingInterest ? (
+                <Empty icon={Heart} title={t("meet.people.interestPick")} />
+              ) : suggestFailed ? (
+                <Empty icon={Users} title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+              ) : cards === null ? (
+                <Loading label={t("meet.people.loading")} className="py-16" />
+              ) : cards.length === 0 ? (
+                !hasProfile ? null : <Empty
+                  icon={UserRoundPlus}
+                  title={t("meet.people.emptyTitle")}
+                  text={t("meet.people.emptyText")}
+                  action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
+                />
+              ) : (
+                <ul className="flex flex-col gap-3 px-4 md:px-5">
+                  {cards.map((card) => (
+                    <li key={card.id}>
+                      <PersonView card={card} now={now} lang={lang} t={t} f={f}>
+                        <div className="mt-4 flex gap-2">
+                          <Button variant="metal" size="sm" className="flex-1" onClick={() => setSayHi(card)}>
+                            <Hand size={16} strokeWidth={1.9} aria-hidden />
+                            {t("meet.card.sayHi")}
+                          </Button>
+                          <Button variant="glass" size="sm" onClick={() => void notNow(card)}>
+                            {t("meet.card.notNow")}
+                          </Button>
+                        </div>
+                      </PersonView>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="mt-4 px-4 md:px-5">
+            {listFailed ? (
+              <Empty icon={Users} title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+            ) : !listed ? (
+              <Loading label={t("meet.people.loading")} className="py-16" />
+            ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
+              <Empty icon={Clock} title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
+            ) : (
+              <div className="space-y-7">
+                {listed.incoming.length > 0 && (
+                  <section aria-labelledby="meet-incoming">
+                    <h2 id="meet-incoming" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
+                      {t("meet.requests.incoming")}
+                    </h2>
+                    <ul className="flex flex-col gap-3">
+                      {listed.incoming.map((card) => (
+                        <li key={card.requestId ?? card.id}>
+                          <PersonView card={card} now={now} lang={lang} t={t} f={f}>
+                            {card.note && <Note text={card.note} />}
+                            <div className="mt-4 flex items-center gap-2">
+                              <Button variant="metal" size="sm" className="flex-1" onClick={() => void answer(card, "accept")}>
+                                {t("meet.requests.accept")}
+                              </Button>
+                              <Button variant="glass" size="sm" className="flex-1" onClick={() => void answer(card, "decline")}>
+                                {t("meet.requests.decline")}
+                              </Button>
+                            </div>
+                            <div className="mt-1 flex justify-end">
+                              <Button variant="danger" size="sm" onClick={() => setBlocking(card)}>
+                                {t("meet.requests.block")}
+                              </Button>
+                            </div>
+                          </PersonView>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {listed.outgoing.length > 0 && (
+                  <section aria-labelledby="meet-outgoing">
+                    <h2 id="meet-outgoing" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
+                      {t("meet.requests.outgoing")}
+                    </h2>
+                    <ul className="flex flex-col gap-3">
+                      {listed.outgoing.map((card) => {
+                        const waiting = card.relation === "requested";
+                        return (
+                          <li key={card.requestId ?? card.id}>
+                            <PersonView card={card} now={now} lang={lang} t={t} f={f}>
+                              {card.note && <Note text={card.note} />}
+                              {waiting ? (
+                                <div className="mt-4 flex items-center justify-between gap-3">
+                                  <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
+                                    <Clock size={14} strokeWidth={1.9} aria-hidden />
+                                    {t("meet.requests.waiting")}
+                                  </span>
+                                  <Button variant="glass" size="sm" onClick={() => void takeBack(card)}>
+                                    {t("meet.card.takeBack")}
+                                  </Button>
+                                </div>
+                              ) : (
+                                <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+                                  {t("meet.requests.notAccepted", { days: HIDE_DAYS })}
+                                </p>
+                              )}
+                            </PersonView>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </ScrollPage>
+
+      {sayHiCard && <SayHiSheet open={!!sayHi} card={sayHiCard} onClose={() => setSayHi(null)} onSent={sent} />}
+      {blockingCard && <BlockSheet open={!!blocking} card={blockingCard} onClose={() => setBlocking(null)} onDone={block} />}
+    </>
+  );
+}
+
+// ---------- One person ----------
+
+function PersonView({
+  card,
+  now,
+  lang,
+  t,
+  f,
+  children,
+}: {
+  card: PersonCard;
+  now: number | null;
+  lang: Lang;
+  t: Translate;
+  f: ReturnType<typeof useFormat>;
+  children: ReactNode;
+}) {
+  const name = card.name;
+  const away = card.km === null ? null : card.km < 1 ? t("meet.card.nearAway") : t("meet.card.away", { km: card.km });
+  const where = [card.areaLabel, away].filter(Boolean).join(" · ");
+  return (
+    <article className="glass scroll-rise rounded-[24px] p-4 md:p-[18px]">
+      <div className="flex items-start gap-3.5">
+        <Avatar name={name} hue={card.hue} photo={card.photo} online={card.online} size={52} />
+        <div className="min-w-0 flex-1 pt-0.5">
+          <p className="truncate text-[16px] leading-tight font-semibold">
+            <bdi>{name}</bdi>
+          </p>
+          <p className="mt-0.5 truncate text-[13px] text-muted-foreground">
+            <bdi dir="ltr">@{card.handle}</bdi>
+            {where && <span> · <bdi>{where}</bdi></span>}
+          </p>
+          {card.about && (
+            <p dir="auto" className="mt-1.5 line-clamp-2 text-[14px] leading-snug text-foreground/80">
+              {card.about}
+            </p>
+          )}
+        </div>
+        {card.sentAt !== null && now !== null && (
+          <span className="shrink-0 pt-0.5 text-[12px] text-muted-foreground tabular-nums">{sentAgo(card.sentAt, now, f)}</span>
+        )}
+      </div>
+
+      {card.reasons.length > 0 && (
+        <div>
+          <p className="mt-3.5 mb-1.5 px-0.5 text-[12px] font-medium text-muted-foreground">{t("meet.card.why", { name: firstName(name) })}</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {card.reasons.map((reason, i) => {
+              const Icon = reasonIcon(reason);
+              return (
+                <li key={i} className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] px-2.5 py-1 text-[12.5px] font-medium">
+                  <Icon size={13} strokeWidth={1.9} aria-hidden className="shrink-0 text-(--metal-text)" />
+                  <span dir="auto" className="truncate">
+                    {reasonText(reason, t, lang)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      {children}
+    </article>
+  );
+}
+
+function Note({ text }: { text: string }) {
+  return (
+    <blockquote dir="auto" className="mt-3.5 rounded-[16px] bg-foreground/[0.04] px-3.5 py-2.5 text-[14.5px] leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">
+      {text}
+    </blockquote>
+  );
+}
+
+function firstName(name: string) {
+  return name.split(" ")[0] || name;
+}
+
+function reasonIcon(reason: Reason) {
+  switch (reason.kind) {
+    case "nearby":
+      return MapPin;
+    case "language":
+      return Languages;
+    case "interest":
+      return Heart;
+    case "mutual":
+      return Users;
+  }
+}
+
+// What a reason says, in the reader's language. The server gives the facts; this words them.
+function reasonText(reason: Reason, t: Translate, lang: Lang): string {
+  switch (reason.kind) {
+    case "nearby":
+      return reason.km < 1 ? t("meet.reason.nearbyUnder") : t("meet.reason.nearby", { km: reason.km });
+    case "language":
+      return t("meet.reason.language", { languages: joinNames(reason.codes.map(nativeName), lang) });
+    case "interest":
+      return t("meet.reason.interest", { interests: joinNames(reason.items.map((k) => interestLabel(t, k)), lang) });
+    case "mutual":
+      return t("meet.reason.mutual", { count: reason.count });
+  }
+}
+
+// "3 min ago", "2 days ago", in the reader's language.
+function sentAgo(sentAt: number, now: number, f: ReturnType<typeof useFormat>): string {
+  const minutes = Math.max(0, Math.round((now - sentAt) / 60_000));
+  if (minutes < 1) return f.relative(0, "second");
+  if (minutes < 60) return f.relative(-minutes, "minute");
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return f.relative(-hours, "hour");
+  return f.relative(-Math.round(hours / 24), "day");
+}
+
+// ---------- Saying hi ----------
+
+// The last card shown, held while its sheet slides away: a sheet closed by clearing its card animates out instead
+// of vanishing with the card.
+function useHeldCard(card: PersonCard | null): PersonCard | null {
+  const [held, setHeld] = useState(card);
+  if (card && card !== held) setHeld(card);
+  return card ?? held;
+}
+
+function SayHiSheet({ open, card, onClose, onSent }: { open: boolean; card: PersonCard; onClose: () => void; onSent: (card: PersonCard) => void }) {
+  const { t, errorText, lang } = useI18n();
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const name = firstName(card.name);
+
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => askToTalk(card.id, note));
+    setBusy(false);
+    if (!res.ok) {
+      setError(errorText(res));
+      return;
+    }
+    onSent(card);
+  };
+
+  return (
+    <Sheet open={open} onClose={onClose} title={t("meet.sayHi.title", { name })}>
+      <form onSubmit={send} className="space-y-4 px-5 pt-0.5 pb-6">
+        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("meet.sayHi.text", { name, days: HIDE_DAYS })}</p>
+        <div>
+          <p className="mb-2 px-0.5 text-[12px] font-medium text-muted-foreground">{t("meet.card.why", { name })}</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {card.reasons.map((reason, i) => (
+              <li key={i} className="inline-flex max-w-full items-center rounded-full bg-foreground/[0.06] px-2.5 py-1 text-[12.5px] font-medium">
+                <span dir="auto" className="truncate">
+                  {reasonText(reason, t, lang)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <label htmlFor="meet-note" className="mb-2 block px-0.5 text-[13px] font-medium">
+            {t("meet.sayHi.note")}
+          </label>
+          <textarea
+            id="meet-note"
+            value={note}
+            maxLength={NOTE_MAX}
+            rows={3}
+            dir="auto"
+            placeholder={t("meet.sayHi.notePlaceholder")}
+            onChange={(e) => setNote(e.target.value)}
+            className="field w-full resize-none rounded-[18px] px-4 py-3 text-[16px] leading-relaxed outline-none placeholder:text-muted-foreground"
+          />
+          <p className="mt-1.5 px-0.5 text-end text-[12px] text-muted-foreground tabular-nums">{t("meet.sayHi.count", { count: note.length, max: NOTE_MAX })}</p>
+        </div>
+        {error && (
+          <p role="alert" className="text-[13.5px] text-(--danger)">
+            {error}
+          </p>
+        )}
+        <SheetActions>
+          <Button variant="glass" onClick={onClose}>
+            {t("meet.sayHi.cancel")}
+          </Button>
+          <Button type="submit" variant="metal" disabled={busy}>
+            {busy ? t("meet.sayHi.sending") : t("meet.sayHi.send")}
+          </Button>
+        </SheetActions>
+      </form>
+    </Sheet>
+  );
+}
+
+// ---------- Blocking, from a request ----------
+
+function BlockSheet({ open, card, onClose, onDone }: { open: boolean; card: PersonCard; onClose: () => void; onDone: (card: PersonCard, res: Result) => void }) {
+  const { t } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const name = firstName(card.name);
+  const confirm = async () => {
+    const requestId = card.requestId;
+    if (!requestId || busy) return;
+    setBusy(true);
+    const res = await answered(() => answerAsk(requestId, "block"));
+    setBusy(false);
+    onDone(card, res);
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title={t("meet.requests.blockConfirm", { name })}>
+      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("meet.requests.blockText", { name })}</p>
+        <SheetActions>
+          <Button variant="glass" onClick={onClose}>
+            {t("meet.sayHi.cancel")}
+          </Button>
+          <Button variant="destructive" onClick={() => void confirm()} disabled={busy}>
+            {t("meet.requests.block")}
+          </Button>
+        </SheetActions>
+      </div>
+    </Sheet>
+  );
+}

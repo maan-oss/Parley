@@ -1,0 +1,704 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { createPortal } from "react-dom";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { Camera, Eye, ImagePlus, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { cn } from "@/lib/cn";
+import type { Key } from "@/lib/i18n";
+import { useI18n } from "./i18n";
+import { useApp, uid } from "./provider";
+import { fade, ActionMenu, Avatar, Button, IconButton, spring, useIsDesktop, useLayer, useMounted, type MenuItem } from "./ui";
+import { dataUrlToBlob, uploadBlob } from "./upload";
+import { PhotoViewer } from "./viewer";
+import { ConfirmSheet } from "./thread";
+
+// A photo is cropped in the browser to a square JPEG of at most this many pixels, then uploaded.
+const PHOTO_SIDE = 512;
+const MAX_SOURCE_BYTES = 20 * 1024 * 1024;
+// The server takes up to 512 KB; staying under it leaves room for the base64 wrapping.
+const MAX_JPEG_BYTES = 480 * 1024;
+const MAX_ZOOM = 4;
+// The crop circle's share of the stage's shorter side. The rest shows, dimmed, what falls outside it.
+const CIRCLE = 0.84;
+// A banner is cropped to three to one, and saved at most this wide. Its frame takes this share of the stage.
+const BANNER_ASPECT = 3;
+const BANNER_WIDTH = 1200;
+const BANNER_RADIUS = 22;
+const BANNER_SHARE = 0.9;
+
+interface Picked {
+  bmp: ImageBitmap;
+  url: string;
+}
+
+// Whose photo it is. Each has its own words, since languages don't build "View group photo" the same way.
+type PhotoSubject = "profile" | "group" | "channel";
+
+const SUBJECT = {
+  profile: { title: "media.photo.profile", view: "media.photo.viewProfile", add: "media.photo.addProfile", change: "media.photo.changeProfile", remove: "media.photo.removeProfile" },
+  group: { title: "media.photo.group", view: "media.photo.viewGroup", add: "media.photo.addGroup", change: "media.photo.changeGroup", remove: "media.photo.removeGroup" },
+  channel: { title: "media.photo.channel", view: "media.photo.viewChannel", add: "media.photo.addChannel", change: "media.photo.changeChannel", remove: "media.photo.removeChannel" },
+} as const satisfies Record<PhotoSubject, Record<string, Key>>;
+
+// ----- The editable photo: shown big on a profile or group info screen -----
+
+export function EditablePhoto({
+  name,
+  hue,
+  photo,
+  size,
+  online,
+  canEdit,
+  subject,
+  onSave,
+  still,
+}: {
+  name: string;
+  hue: number;
+  photo: string;
+  size: number;
+  online?: boolean;
+  // The picture stays put when it's pressed (the contact info screen), instead of pressing in.
+  still?: boolean;
+  canEdit: boolean;
+  // What the photo belongs to: a person's profile, a group or a channel.
+  subject: PhotoSubject;
+  // A /media/ path once the new photo is uploaded, or "" to remove it.
+  onSave: (src: string) => void;
+}) {
+  const { toast } = useApp();
+  const { t, format, errorText } = useI18n();
+  const words = SUBJECT[subject];
+  const desktop = useIsDesktop();
+  const gallery = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  const badge = useRef<HTMLButtonElement>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const [viewing, setViewing] = useState(false);
+  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const viewKey = `photo-of-${name}-${photo}`;
+
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
+    if (file.size > MAX_SOURCE_BYTES) return toast(t("errors.media.photoTooLarge", { size: t("common.size.megabytes", { n: format.number(MAX_SOURCE_BYTES / 1024 / 1024) }) }));
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+      setPicked({ bmp, url: URL.createObjectURL(file) });
+    } catch {
+      toast(t("errors.media.photoUnreadableTry"));
+    }
+  };
+
+  const close = useCallback(() => {
+    setPicked((p) => {
+      if (p) {
+        p.bmp.close();
+        URL.revokeObjectURL(p.url);
+      }
+      return null;
+    });
+    requestAnimationFrame(() => badge.current?.focus());
+  }, []);
+
+  const save = async (dataUrl: string) => {
+    const id = uid();
+    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl));
+    if (!res.ok) {
+      toast(errorText(res));
+      return false;
+    }
+    onSave(`/media/${id}`);
+    return true;
+  };
+
+  const openMenu = () => {
+    const r = badge.current?.getBoundingClientRect();
+    setMenu(r ? { x: r.left - 8, y: r.bottom + 8 } : { x: 0, y: 0 });
+  };
+
+  const items: MenuItem[] = [
+    ...(desktop
+      ? [{ key: "upload", label: photo ? t("media.photo.uploadNew") : t("media.photo.upload"), icon: ImagePlus, onSelect: () => gallery.current?.click() }]
+      : [
+          { key: "camera", label: t("media.photo.take"), icon: Camera, onSelect: () => camera.current?.click() },
+          { key: "gallery", label: t("media.photo.gallery"), icon: ImagePlus, onSelect: () => gallery.current?.click() },
+        ]),
+    ...(photo
+      ? [
+          { key: "view", label: t("media.photo.view"), icon: Eye, onSelect: () => setViewing(true) },
+          {
+            key: "remove",
+            label: t("media.photo.remove"),
+            icon: Trash2,
+            danger: true,
+            divider: true,
+            onSelect: () =>
+              setConfirm({
+                title: t(words.remove),
+                body: subject === "profile" ? t("media.photo.removeBodyProfile") : t("media.photo.removeBodyOther"),
+                label: t("media.photo.removeAction"),
+                danger: true,
+                run: () => onSave(""),
+              }),
+          },
+        ]
+      : []),
+  ];
+
+  // Tapping the photo opens it. With no photo, it is a shortcut to adding one.
+  const onAvatar = () => {
+    if (photo) return setViewing(true);
+    if (!canEdit) return;
+    if (desktop) gallery.current?.click();
+    else openMenu();
+  };
+
+  return (
+    <div className="relative" style={{ width: size, height: size }}>
+      <button
+        type="button"
+        onClick={onAvatar}
+        disabled={!photo && !canEdit}
+        aria-label={photo ? t(words.view) : canEdit ? t(words.add) : name}
+        data-photo={viewKey}
+        className={cn("block rounded-full disabled:cursor-default [--focus-offset:4px]", !still && "transition-transform duration-200 enabled:active:scale-[0.97]")}
+      >
+        <Avatar name={name} hue={hue} photo={photo} size={size} online={online} />
+      </button>
+      {canEdit && (
+        <>
+          <button
+            ref={badge}
+            type="button"
+            onClick={openMenu}
+            aria-label={t(words.change)}
+            title={t(words.change)}
+            className="metal hit-area absolute end-0 bottom-0 grid size-9 place-items-center rounded-full ring-4 ring-background transition-transform duration-fast hover:brightness-110 active:scale-90"
+          >
+            <Camera size={16} strokeWidth={2} />
+          </button>
+          <input
+            ref={gallery}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            data-photo-input="gallery"
+            onChange={(e) => {
+              void pick(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+          <input
+            ref={camera}
+            type="file"
+            accept="image/*"
+            capture="user"
+            className="hidden"
+            onChange={(e) => {
+              void pick(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+          <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} title={t(words.title)} />
+          <PhotoCropper picked={picked} title={t(words.title)} aspect={1} onCancel={close} onSave={save} onDone={close} />
+          <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+        </>
+      )}
+      <AnimatePresence>
+        {viewing && photo && (
+          <PhotoViewer key={viewKey} items={[{ key: viewKey, src: photo, w: PHOTO_SIDE, h: PHOTO_SIDE, caption: name }]} onClose={() => setViewing(false)} />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ----- The editable banner: the wide picture behind a profile, framed at three to one -----
+
+export function EditableBanner({ name, hue, banner, onSave }: { name: string; hue: number; banner: string; onSave: (src: string) => void }) {
+  const { toast } = useApp();
+  const { t, format, errorText } = useI18n();
+  const desktop = useIsDesktop();
+  const gallery = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const [viewing, setViewing] = useState(false);
+  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
+    if (file.size > MAX_SOURCE_BYTES) return toast(t("errors.media.photoTooLarge", { size: t("common.size.megabytes", { n: format.number(MAX_SOURCE_BYTES / 1024 / 1024) }) }));
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+      setPicked({ bmp, url: URL.createObjectURL(file) });
+    } catch {
+      toast(t("errors.media.photoUnreadableTry"));
+    }
+  };
+
+  const close = useCallback(() => {
+    setPicked((p) => {
+      if (p) {
+        p.bmp.close();
+        URL.revokeObjectURL(p.url);
+      }
+      return null;
+    });
+    requestAnimationFrame(() => trigger.current?.focus());
+  }, []);
+
+  const save = async (dataUrl: string) => {
+    const id = uid();
+    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl));
+    if (!res.ok) {
+      toast(errorText(res));
+      return false;
+    }
+    onSave(`/media/${id}`);
+    return true;
+  };
+
+  const items: MenuItem[] = [
+    ...(desktop
+      ? [{ key: "upload", label: banner ? t("media.banner.uploadNew") : t("media.banner.upload"), icon: ImagePlus, onSelect: () => gallery.current?.click() }]
+      : [
+          { key: "camera", label: t("media.photo.take"), icon: Camera, onSelect: () => camera.current?.click() },
+          { key: "gallery", label: t("media.photo.gallery"), icon: ImagePlus, onSelect: () => gallery.current?.click() },
+        ]),
+    ...(banner
+      ? [
+          { key: "view", label: t("media.banner.view"), icon: Eye, onSelect: () => setViewing(true) },
+          {
+            key: "remove",
+            label: t("media.banner.remove"),
+            icon: Trash2,
+            danger: true,
+            divider: true,
+            onSelect: () => setConfirm({ title: t("media.banner.remove"), body: t("media.banner.removeBody"), label: t("media.banner.removeAction"), danger: true, run: () => onSave("") }),
+          },
+        ]
+      : []),
+  ];
+
+  // With no banner, a computer goes straight to the file picker. Otherwise the banner's menu opens.
+  const onBanner = () => {
+    if (desktop && !banner) return gallery.current?.click();
+    const r = trigger.current?.getBoundingClientRect();
+    setMenu(r ? { x: r.left + 12, y: r.bottom - 12 } : { x: 0, y: 0 });
+  };
+
+  return (
+    <div className="relative w-full overflow-hidden rounded-[22px]" style={{ aspectRatio: `${BANNER_ASPECT}` }}>
+      <button
+        ref={trigger}
+        type="button"
+        onClick={onBanner}
+        aria-label={banner ? t("media.banner.change") : t("media.banner.add")}
+        data-banner-trigger
+        className="absolute inset-0 block size-full"
+        style={banner ? undefined : { background: bannerTone(hue) }}
+      >
+        {banner && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={banner} alt="" className="size-full object-cover" />
+        )}
+      </button>
+      <span className="metal pointer-events-none absolute end-3 bottom-3 grid size-9 place-items-center rounded-full">
+        <Camera size={16} strokeWidth={2} aria-hidden />
+      </span>
+      <input ref={gallery} type="file" accept="image/*" className="hidden" data-banner-input="gallery" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
+      <input ref={camera} type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} title={t("media.banner.title")} />
+      <PhotoCropper picked={picked} title={t("media.banner.title")} aspect={BANNER_ASPECT} onCancel={close} onSave={save} onDone={close} />
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      <AnimatePresence>
+        {viewing && banner && <PhotoViewer key={`banner-of-${name}-${banner}`} items={[{ key: `banner-of-${name}-${banner}`, src: banner, w: BANNER_WIDTH, h: BANNER_WIDTH / BANNER_ASPECT, caption: name }]} onClose={() => setViewing(false)} />}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// The colour a banner shows before there is a picture: the person's own hue, pale in light mode and deep in dark mode.
+export function bannerTone(hue: number): string {
+  return `linear-gradient(120deg, hsl(${hue} var(--tone-sat) var(--tone-hi)), hsl(${hue} calc(var(--tone-sat) - 5%) var(--tone-lo)))`;
+}
+
+// ----- Cropping: move and scale the picture inside a frame -----
+
+// The frame is a circle for a photo, and a wide rectangle for a banner. Offsets are in frame units (x in frame
+// widths, y in frame heights), so they survive the stage changing size.
+interface View {
+  zoom: number;
+  x: number;
+  y: number;
+}
+
+// How far the picture reaches at zoom 1, in frame widths (rx) and frame heights (ry). It always covers the frame,
+// so no edge of the picture shows inside it.
+function coverOf(w: number, h: number, aspect: number): { k: number; rx: number; ry: number } {
+  const k = Math.max(1 / w, 1 / (aspect * h)); // frame widths per source pixel that cover the frame
+  return { k, rx: w * k, ry: h * k * aspect };
+}
+
+// The frame's size on the stage, in pixels. A circle sits in the stage's shorter side; a banner spans most of it.
+function frameOf(sw: number, sh: number, aspect: number): { fw: number; fh: number } {
+  if (aspect === 1) {
+    const d = Math.min(sw, sh) * CIRCLE;
+    return { fw: d, fh: d };
+  }
+  const fw = Math.min(sw * BANNER_SHARE, sh * BANNER_SHARE * aspect);
+  return { fw, fh: fw / aspect };
+}
+
+function clampView(v: View, rx: number, ry: number): View {
+  const zoom = Math.min(MAX_ZOOM, Math.max(1, v.zoom));
+  const mx = (rx * zoom - 1) / 2;
+  const my = (ry * zoom - 1) / 2;
+  return { zoom, x: Math.min(mx, Math.max(-mx, v.x)), y: Math.min(my, Math.max(-my, v.y)) };
+}
+
+// Zooms while keeping the point at p (relative to the stage centre, in frame units) still.
+function zoomAt(v: View, zoom: number, px: number, py: number, rx: number, ry: number): View {
+  const next = Math.min(MAX_ZOOM, Math.max(1, zoom));
+  const k = next / v.zoom;
+  return clampView({ zoom: next, x: px - (px - v.x) * k, y: py - (py - v.y) * k }, rx, ry);
+}
+
+// A point on the stage, as frame units from its centre.
+function unitsIn(el: HTMLElement, clientX: number, clientY: number, aspect: number): { x: number; y: number } {
+  const r = el.getBoundingClientRect();
+  const { fw, fh } = frameOf(r.width, r.height, aspect);
+  return { x: (clientX - r.left - r.width / 2) / fw, y: (clientY - r.top - r.height / 2) / fh };
+}
+
+function jpegBytes(dataUrl: string) {
+  return Math.floor(((dataUrl.length - dataUrl.indexOf(",") - 1) * 3) / 4);
+}
+
+// The frame's part of the picture as a JPEG: square for a photo (PHOTO_SIDE at most), three to one for a banner
+// (BANNER_WIDTH wide at most).
+function renderCrop(bmp: ImageBitmap, v: View, aspect: number): string {
+  const w = bmp.width;
+  const h = bmp.height;
+  const kz = coverOf(w, h, aspect).k * v.zoom; // frame widths per source pixel, at this zoom
+  const regionW = 1 / kz; // source pixels across the frame
+  const regionH = 1 / (aspect * kz); // source pixels down the frame
+  const sx = Math.min(w - regionW, Math.max(0, w / 2 - v.x * regionW - regionW / 2));
+  const sy = Math.min(h - regionH, Math.max(0, h / 2 - v.y * regionH - regionH / 2));
+  const outW = Math.max(1, Math.min(aspect > 1 ? BANNER_WIDTH : PHOTO_SIDE, Math.round(regionW)));
+  const outH = Math.max(1, Math.round(outW / aspect));
+  const canvas = document.createElement("canvas");
+  canvas.width = outW;
+  canvas.height = outH;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no canvas");
+  // A transparent PNG would turn black as a JPEG; white reads better behind any cut-out.
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, outW, outH);
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bmp, sx, sy, regionW, regionH, 0, 0, outW, outH);
+  for (const q of [0.88, 0.78, 0.66, 0.52]) {
+    const url = canvas.toDataURL("image/jpeg", q);
+    if (jpegBytes(url) <= MAX_JPEG_BYTES) return url;
+  }
+  throw new Error("too large");
+}
+
+function PhotoCropper({
+  picked,
+  title,
+  aspect,
+  onCancel,
+  onSave,
+  onDone,
+}: {
+  picked: Picked | null;
+  title: string;
+  // Width over height of the frame: 1 for a round photo, BANNER_ASPECT for a banner.
+  aspect: number;
+  onCancel: () => void;
+  onSave: (dataUrl: string) => Promise<boolean>;
+  onDone: () => void;
+}) {
+  const mounted = useMounted();
+  const desktop = useIsDesktop();
+  const { toast } = useApp();
+  const { t, locale, dir } = useI18n();
+  const stage = useRef<HTMLDivElement>(null);
+  // The stage is square on desktop and fills the screen between the bars on a phone.
+  const [stageSize, setStageSize] = useState({ w: 0, h: 0 });
+  const [view, setView] = useState<View>({ zoom: 1, x: 0, y: 0 });
+  const [busy, setBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const [seen, setSeen] = useState<Picked | null>(null);
+
+  // A new picture starts centred and unzoomed.
+  if (picked !== seen) {
+    setSeen(picked);
+    setView({ zoom: 1, x: 0, y: 0 });
+    setBusy(false);
+  }
+
+  const w = picked?.bmp.width ?? 1;
+  const h = picked?.bmp.height ?? 1;
+  const { rx, ry } = coverOf(w, h, aspect);
+  const frame = frameOf(stageSize.w, stageSize.h, aspect);
+
+  useEffect(() => {
+    const el = stage.current;
+    if (!picked || !el) return;
+    const measure = () => setStageSize({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    // Wheel zoom needs a non-passive listener so the page doesn't scroll instead.
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const p = unitsIn(el, e.clientX, e.clientY, aspect);
+      setView((v) => zoomAt(v, v.zoom * Math.exp(-e.deltaY * 0.0015), p.x, p.y, rx, ry));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    const focus = window.setTimeout(() => el.focus(), 60);
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("wheel", onWheel);
+      window.clearTimeout(focus);
+    };
+  }, [picked, rx, ry, aspect]);
+
+  // Escape cancels (not while saving), and Tab stays inside the cropper.
+  const panel = useRef<HTMLDivElement>(null);
+  useLayer(!!picked, () => {
+    if (!busy) onCancel();
+  }, panel);
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    setDragging(true);
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const map = pointers.current;
+    const prev = map.get(e.pointerId);
+    if (!prev) return;
+    const el = e.currentTarget;
+    const { fw, fh } = frameOf(el.clientWidth, el.clientHeight, aspect);
+    const now = { x: e.clientX, y: e.clientY };
+    if (map.size === 1) {
+      setView((v) => clampView({ ...v, x: v.x + (now.x - prev.x) / fw, y: v.y + (now.y - prev.y) / fh }, rx, ry));
+    } else if (map.size === 2) {
+      // Pinch: the gap between two fingers sets the zoom, around the point between them.
+      const other = [...map.entries()].find(([id]) => id !== e.pointerId)?.[1];
+      if (other) {
+        const before = Math.hypot(prev.x - other.x, prev.y - other.y);
+        const after = Math.hypot(now.x - other.x, now.y - other.y);
+        if (before > 1) {
+          const mid = unitsIn(el, (now.x + other.x) / 2, (now.y + other.y) / 2, aspect);
+          setView((v) => zoomAt(v, v.zoom * (after / before), mid.x, mid.y, rx, ry));
+        }
+      }
+    }
+    map.set(e.pointerId, now);
+  };
+
+  const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size === 0) setDragging(false);
+  };
+
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 0.08 : 0.02;
+    // The keys move the picture the way a drag would.
+    const moves: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (moves[e.key]) {
+      e.preventDefault();
+      const [dx, dy] = moves[e.key];
+      setView((v) => clampView({ ...v, x: v.x + dx, y: v.y + dy }, rx, ry));
+    } else if (e.key === "+" || e.key === "=") {
+      e.preventDefault();
+      setView((v) => zoomAt(v, v.zoom + 0.15, 0, 0, rx, ry));
+    } else if (e.key === "-" || e.key === "_") {
+      e.preventDefault();
+      setView((v) => zoomAt(v, v.zoom - 0.15, 0, 0, rx, ry));
+    } else if (e.key === "0") {
+      e.preventDefault();
+      setView({ zoom: 1, x: 0, y: 0 });
+    }
+  };
+
+  const save = async () => {
+    if (!picked || busy) return;
+    setBusy(true);
+    let dataUrl: string;
+    try {
+      dataUrl = renderCrop(picked.bmp, view, aspect);
+    } catch {
+      setBusy(false);
+      return toast(t("errors.media.photoNotSaved"));
+    }
+    const ok = await onSave(dataUrl);
+    if (ok) onDone();
+    else setBusy(false);
+  };
+
+  if (!mounted) return null;
+  // The picture's size on the stage: its cover size at this zoom, in frame units times the frame's pixels.
+  const k = coverOf(w, h, aspect).k * view.zoom;
+  const fill = ((view.zoom - 1) / (MAX_ZOOM - 1)) * 100;
+  const circle = aspect === 1;
+
+  return createPortal(
+    <AnimatePresence>
+      {picked && (
+        <div className="fixed inset-0 z-[80] flex items-stretch justify-center md:items-center md:p-6">
+          <motion.div
+            className="absolute inset-0 bg-black/45 backdrop-blur-[3px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={fade}
+            onClick={() => !busy && onCancel()}
+          />
+          <motion.div
+            ref={panel}
+            role="dialog"
+            aria-modal="true"
+            tabIndex={-1}
+            aria-label={t("media.photo.cropLabel", { title })}
+            className="app-canvas relative flex h-dvh w-full flex-col pt-[env(safe-area-inset-top)] outline-none pb-[max(16px,env(safe-area-inset-bottom))] md:glass-strong md:h-auto md:max-w-[440px] md:rounded-[30px] md:bg-none md:p-5"
+            initial={desktop ? { opacity: 0, scale: 0.96, y: 8 } : { y: "100%" }}
+            animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
+            exit={desktop ? { opacity: 0, scale: 0.97 } : { y: "100%" }}
+            transition={spring}
+          >
+            <header className="flex items-center gap-2 px-3 py-2.5 md:px-0 md:pt-0 md:pb-4">
+              <IconButton label={t("common.cancel")} icon={X} tone="ghost" onClick={onCancel} disabled={busy} />
+              <div className="min-w-0 flex-1 text-center md:text-start">
+                <h2 className="text-[17px] font-semibold tracking-tight">{title}</h2>
+                <p className="text-[12.5px] text-muted-foreground">{desktop ? t("media.photo.hintDesktop") : t("media.photo.hintPhone")}</p>
+              </div>
+              <span className="size-10 md:hidden" />
+            </header>
+
+            <div
+              ref={stage}
+              tabIndex={0}
+              role="application"
+              aria-label={t("media.photo.stage")}
+              aria-roledescription={t("media.photo.stageRole")}
+              data-crop-stage
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+              onKeyDown={onKeyDown}
+              onDoubleClick={() => setView((v) => (v.zoom > 1.01 ? { zoom: 1, x: 0, y: 0 } : zoomAt(v, 2, 0, 0, rx, ry)))}
+              className={cn(
+                "relative min-h-0 w-full flex-1 touch-none overflow-hidden bg-black outline-none select-none md:aspect-square md:flex-none md:rounded-[22px]",
+                dragging ? "cursor-grabbing" : "cursor-grab",
+              )}
+            >
+              {stageSize.w > 0 && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={picked.url}
+                  alt=""
+                  draggable={false}
+                  className="pointer-events-none absolute top-1/2 left-1/2 max-w-none"
+                  style={{
+                    width: w * k * frame.fw,
+                    height: h * k * frame.fw,
+                    transform: `translate(calc(-50% + ${view.x * frame.fw}px), calc(-50% + ${view.y * frame.fh}px))`,
+                  }}
+                />
+              )}
+              {/* Everything outside the frame is dimmed. A circle's edge is a thin band of brushed metal; a banner's, a fine white line. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-shadow duration-300"
+                style={{
+                  width: frame.fw,
+                  height: frame.fh,
+                  borderRadius: circle ? "9999px" : `${BANNER_RADIUS}px`,
+                  boxShadow: `0 0 0 9999px rgb(0 0 0 / ${dragging ? 0.42 : 0.6})`,
+                }}
+              />
+              <span
+                aria-hidden
+                className={cn("pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2", !circle && "border-[1.5px] border-white/90")}
+                style={{
+                  width: frame.fw,
+                  height: frame.fh,
+                  borderRadius: circle ? "9999px" : `${BANNER_RADIUS}px`,
+                  ...(circle
+                    ? {
+                        background: "conic-gradient(from 200deg, #ffffff, #8c8c93, #f7f7f9, #55555c, #e9e9ee, #7b7b83, #ffffff)",
+                        WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px))",
+                        mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px))",
+                      }
+                    : {}),
+                }}
+              />
+            </div>
+
+            <div className="flex shrink-0 items-center gap-3 px-5 pt-5 md:px-1">
+              <button
+                type="button"
+                aria-label={t("media.photo.zoomOut")}
+                onClick={() => setView((v) => zoomAt(v, v.zoom - 0.25, 0, 0, rx, ry))}
+                disabled={view.zoom <= 1}
+                className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground disabled:opacity-35"
+              >
+                <ZoomOut size={18} strokeWidth={1.8} />
+              </button>
+              <input
+                type="range"
+                min={1}
+                max={MAX_ZOOM}
+                step={0.01}
+                value={view.zoom}
+                aria-label={t("media.photo.zoom")}
+                aria-valuetext={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(view.zoom)}
+                onChange={(e) => setView((v) => zoomAt(v, Number(e.target.value), 0, 0, rx, ry))}
+                className={cn(
+                  "h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full",
+                  "[&::-webkit-slider-thumb]:size-[22px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[linear-gradient(180deg,var(--metal-top),var(--metal-mid)_55%,var(--metal-bottom))] [&::-webkit-slider-thumb]:shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_4px_10px_-3px_rgb(0_0_0/0.5)]",
+                  "[&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[linear-gradient(180deg,var(--metal-top),var(--metal-mid)_55%,var(--metal-bottom))]",
+                  " [--focus-offset:4px]",
+                )}
+                style={{ background: `linear-gradient(${dir === "rtl" ? "270deg" : "90deg"}, var(--foreground) ${fill}%, color-mix(in oklab, var(--foreground) 16%, transparent) ${fill}%)` }}
+              />
+              <button
+                type="button"
+                aria-label={t("media.photo.zoomIn")}
+                onClick={() => setView((v) => zoomAt(v, v.zoom + 0.25, 0, 0, rx, ry))}
+                disabled={view.zoom >= MAX_ZOOM}
+                className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground disabled:opacity-35"
+              >
+                <ZoomIn size={18} strokeWidth={1.8} />
+              </button>
+            </div>
+
+            <div className="grid shrink-0 grid-cols-2 gap-2.5 px-5 pt-5 md:px-0 md:pt-6">
+              <Button variant="glass" onClick={onCancel} disabled={busy}>
+                {t("common.cancel")}
+              </Button>
+              <Button onClick={() => void save()} disabled={busy || stageSize.w === 0}>
+                {busy ? t("media.photo.saving") : t("media.photo.save")}
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}

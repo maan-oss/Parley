@@ -1,0 +1,239 @@
+// Alerts for the Capacitor apps while closed. Ben's closed "android" shell gets one mock-FCM send (title names Ada, body
+// "Message", no text). Then Ben's closed "ios" shell gets one mock-APNs HTTP/2 request. Port 3298 serves the OAuth route,
+// FCM (HTTP/1.1) and APNs (h2c). Start the server with:
+//   PARLEY_FCM_BASE_URL=http://127.0.0.1:3298 PARLEY_APNS_BASE_URL=http://127.0.0.1:3298
+//   PARLEY_APNS_KEY_FILE=e2e/fixtures/native-push/apns-test.p8 PARLEY_APNS_KEY_ID=TESTKEY123 PARLEY_APNS_TEAM_ID=TEAM123456
+//   PARLEY_FCM_SERVICE_ACCOUNT_FILE=e2e/fixtures/native-push/service-account.json
+import { chromium } from "playwright-core";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import http2 from "node:http2";
+import net from "node:net";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
+const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "native-push");
+const account = JSON.parse(fs.readFileSync(path.join(FIXTURES, "service-account.json"), "utf8"));
+const fcmPub = crypto.createPublicKey(account.private_key);
+const apnsPub = crypto.createPublicKey(crypto.createPrivateKey(fs.readFileSync(path.join(FIXTURES, "apns-test.p8"), "utf8")));
+const R = Date.now().toString(36).slice(-5);
+const ADA = { name: "Ada Native", handle: `adan${R}`, pw: "native-pass-1" };
+const BEN = { name: "Ben Native", handle: `benn${R}`, pw: "native-pass-2" };
+const T = 20_000;
+const ANDROID_TOKEN = `android-test-token-${R}`; // unique per run: a token stays with the account that registered it while its session lasts
+const IOS_TOKEN = `ios-test-token-${R}`;
+const FIRST = `hello-first-${R}`;
+const SECOND = `hello-second-${R}`;
+
+const results = [];
+const check = (label, ok, detail = "") => {
+  results.push(ok);
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${ok || !detail ? "" : ` — ${detail}`}`);
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ----- mock servers -----
+const seen = { fcm: [], apns: [] };
+// Access tokens the OAuth stand-in has handed out. The server keeps one for about an hour, so a later run can be sent a token
+// from an earlier run; the file keeps every one, so such a token is still recognised.
+const TOKENS_FILE = path.join(process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e"), "native-push-tokens.txt");
+fs.mkdirSync(path.dirname(TOKENS_FILE), { recursive: true });
+const issued = new Set(fs.existsSync(TOKENS_FILE) ? fs.readFileSync(TOKENS_FILE, "utf8").split("\n").filter(Boolean) : []);
+
+// Verifies a JWT's signature against a key, and returns its parts.
+function readJwt(jwt, key, alg) {
+  const [h, c, s] = jwt.split(".");
+  const verifyKey = alg === "ES256" ? { key, dsaEncoding: "ieee-p1363" } : key;
+  const ok = crypto.verify("sha256", Buffer.from(`${h}.${c}`), verifyKey, Buffer.from(s ?? "", "base64url"));
+  return { ok, header: JSON.parse(Buffer.from(h, "base64url")), claims: JSON.parse(Buffer.from(c, "base64url")) };
+}
+
+function route(req, body) {
+  const url = new URL(req.url, "http://mock");
+  if (req.method === "POST" && url.pathname === "/token") {
+    const form = new URLSearchParams(body);
+    const jwt = readJwt(form.get("assertion") ?? "", fcmPub, "RS256");
+    const good = jwt.ok && jwt.claims.iss === account.client_email && jwt.claims.aud === account.token_uri;
+    if (!good || form.get("grant_type") !== "urn:ietf:params:oauth:grant-type:jwt-bearer") return { status: 400, json: { error: "invalid_grant" } };
+    const access = `fcm-access-${crypto.randomUUID()}`;
+    issued.add(access);
+    fs.appendFileSync(TOKENS_FILE, `${access}\n`);
+    return { status: 200, json: { access_token: access, expires_in: 3600, token_type: "Bearer" } };
+  }
+  if (req.method === "POST" && url.pathname === "/v1/projects/parley-test/messages:send") {
+    const bearer = String(req.headers.authorization ?? "").replace("Bearer ", "");
+    seen.fcm.push({ bearer, body: JSON.parse(body) });
+    return issued.has(bearer) ? { status: 200, json: { name: "projects/parley-test/messages/1" } } : { status: 401, json: {} };
+  }
+  if (req.method === "POST" && url.pathname.startsWith("/3/device/")) {
+    const jwt = readJwt(String(req.headers.authorization ?? "").replace(/^bearer /, ""), apnsPub, "ES256");
+    seen.apns.push({ token: decodeURIComponent(url.pathname.slice("/3/device/".length)), headers: req.headers, body: JSON.parse(body), jwt });
+    return { status: 200, json: {} };
+  }
+  return { status: 404, json: { reason: "NotFound" } };
+}
+
+function serve(req, res) {
+  let body = "";
+  req.setEncoding("utf8");
+  req.on("data", (chunk) => (body += chunk));
+  req.on("end", () => {
+    const out = route(req, body);
+    res.writeHead(out.status, { "content-type": "application/json" });
+    res.end(JSON.stringify(out.json));
+  });
+}
+
+// A connection that opens with the HTTP/2 preface goes to the HTTP/2 server, anything else to HTTP/1.1.
+const h1 = http.createServer(serve);
+const h2 = http2.createServer(serve);
+const listenOn = (server, port) => new Promise((resolve, reject) => server.once("error", reject).listen(port, "127.0.0.1", () => resolve(server.address().port)));
+const [port1, port2] = [await listenOn(h1, 0), await listenOn(h2, 0)];
+const front = net.createServer((socket) => {
+  socket.on("error", () => {});
+  socket.once("data", (first) => {
+    const upstream = net.connect(first.subarray(0, 3).toString("latin1") === "PRI" ? port2 : port1, "127.0.0.1", () => {
+      upstream.write(first);
+      socket.pipe(upstream).on("error", () => {});
+      upstream.pipe(socket).on("error", () => {});
+    });
+    upstream.on("error", () => socket.destroy());
+  });
+});
+await listenOn(front, 3298);
+
+// ----- the browser -----
+// Stands in for the Capacitor bridge. The push plugin's calls land here, and "registration" fires after register().
+function nativeShell({ platform, token }) {
+  const listeners = {};
+  if (platform === "android") window.androidBridge = {};
+  else window.webkit = { messageHandlers: { bridge: {} } };
+  const methods = [
+    ["addListener", "callback"],
+    ["removeListener", "promise"],
+    ["requestPermissions", "promise"],
+    ["register", "promise"],
+  ].map(([name, rtype]) => ({ name, rtype }));
+  window.Capacitor = {
+    isNativePlatform: () => true,
+    getPlatform: () => platform,
+    Plugins: {},
+    PluginHeaders: [{ name: "PushNotifications", methods }],
+    nativeCallback(plugin, method, options, callback) {
+      if (method === "addListener") (listeners[options.eventName] ??= []).push(callback);
+    },
+    nativePromise(plugin, method) {
+      if (method === "requestPermissions") return Promise.resolve({ receive: "granted" });
+      if (method === "register") setTimeout(() => (listeners.registration ?? []).forEach((cb) => cb({ value: token })), 50);
+      return Promise.resolve();
+    },
+  };
+}
+
+async function signUp(page, who) {
+  await page.goto(`${BASE}/welcome`);
+  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page.waitForURL("**/setup", { timeout: T });
+  await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+
+async function signIn(page, who) {
+  await page.goto(`${BASE}/welcome`);
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+
+async function openChatWith(page, who) {
+  await page.goto(`${BASE}/new/chat`);
+  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.locator(`button:has-text("${who.name}")`).first().click();
+  await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+}
+
+async function send(page, text) {
+  await page.getByLabel("Message", { exact: true }).fill(text);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await page.getByText(text, { exact: false }).first().waitFor({ timeout: T });
+}
+
+// The app saves its token with a server action; wait for that request, so the test knows the server has it.
+const savedToken = (page, token) =>
+  page.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes(token), { timeout: T });
+
+async function until(what, fn) {
+  const end = Date.now() + T;
+  for (let value = fn(); !value; value = fn()) {
+    if (Date.now() > end) throw new Error(`timed out waiting for ${what}`);
+    await sleep(200);
+  }
+  return fn();
+}
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+try {
+  // Ben on Android. Alerts are on by default, so the shell asks for permission and registers its token.
+  const ctxAndroid = await browser.newContext();
+  await ctxAndroid.addInitScript(nativeShell, { platform: "android", token: ANDROID_TOKEN });
+  const ben = await ctxAndroid.newPage();
+  const androidSaved = savedToken(ben, ANDROID_TOKEN);
+  await signUp(ben, BEN);
+  await androidSaved;
+  await ctxAndroid.close(); // Ben's app is closed: no open connection.
+  check("Ben's Android shell registers its token", true);
+
+  const ctxAda = await browser.newContext();
+  const ada = await ctxAda.newPage();
+  await signUp(ada, ADA);
+  await openChatWith(ada, BEN);
+  await send(ada, FIRST);
+  await until("the FCM send", () => seen.fcm.some((s) => s.body.message?.token === ANDROID_TOKEN));
+  await sleep(1000);
+  const sends = seen.fcm.filter((s) => s.body.message?.token === ANDROID_TOKEN);
+  const m = sends[0]?.body.message ?? {};
+  check("exactly one FCM send for the message", sends.length === 1, `got ${sends.length}`);
+  check("the FCM alert names Ada and says Message, never the text", /Ada/.test(m.notification?.title ?? "") && m.notification?.body === "Message" && !JSON.stringify(sends[0]?.body).includes(FIRST), JSON.stringify(m.notification));
+  check("the FCM alert carries a chat path, a tag and high priority", String(m.data?.url).startsWith("/chats/") && String(m.data?.tag).startsWith("chat-") && m.android?.priority === "high", JSON.stringify(m.data));
+  check("the FCM request used an access token from the OAuth route", issued.has(sends[0]?.bearer));
+
+  // Ben on iPhone: the shell registers its token, then closes again.
+  const ctxIos = await browser.newContext();
+  await ctxIos.addInitScript(nativeShell, { platform: "ios", token: IOS_TOKEN });
+  const benIos = await ctxIos.newPage();
+  const iosSaved = savedToken(benIos, IOS_TOKEN);
+  await signIn(benIos, BEN);
+  await iosSaved;
+  await ctxIos.close();
+  check("Ben's iOS shell registers its token", true);
+
+  await send(ada, SECOND);
+  await until("the APNs request", () => seen.apns.some((r) => r.token === IOS_TOKEN));
+  await sleep(1000);
+  const apns = seen.apns.filter((r) => r.token === IOS_TOKEN);
+  const req = apns[0];
+  check("exactly one APNs request for the iPhone token", apns.length === 1, `got ${apns.length}`);
+  check("the APNs request has the topic, alert type and priority 10", req?.headers["apns-topic"] === "app.parley.messenger" && req.headers["apns-push-type"] === "alert" && req.headers["apns-priority"] === "10", JSON.stringify(req?.headers));
+  check("the APNs JWT is signed with the test key", req?.jwt.ok && req.jwt.header.kid === "TESTKEY123" && req.jwt.claims.iss === "TEAM123456", JSON.stringify(req?.jwt));
+  check("the APNs alert names Ada, says Message, never the text", req?.body.aps?.alert?.body === "Message" && /Ada/.test(req.body.aps.alert.title) && !JSON.stringify(req.body).includes(SECOND) && req.body.url?.startsWith("/chats/"), JSON.stringify(req?.body));
+} catch (err) {
+  check("native push scenario", false, err.message);
+} finally {
+  await browser.close();
+  front.close();
+  h1.close();
+  h2.close();
+}
+
+const failed = results.filter((ok) => !ok).length;
+console.log(failed === 0 ? "All native push checks passed." : `${failed} check(s) failed.`);
+process.exit(failed === 0 ? 0 : 1);

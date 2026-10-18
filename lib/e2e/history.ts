@@ -1,0 +1,129 @@
+// Earlier messages for a new device, the browser side (lib/server/history.ts is the server's part). A browser that has just
+// registered its keys asks the account's other devices for the messages from before it. Once a person approves the request
+// on one of them, that device seals the messages it can read to the new device alone, in batches (shareEarlier). The new
+// device opens each batch, keeps the text in its own store, and deletes the batch from the server (takeEarlier). Nothing is
+// shared without that approval.
+import { ackHistoryBatch, fetchHistoryBatches, requestHistory, sendHistoryBatch } from "@/app/actions";
+import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
+import type { State } from "../types";
+import { ENVELOPE_VERSION, type HistoryBatch } from "./envelope";
+import { E2EError, openHistoryBatch, plainFor, sealHistoryBatch, takeNewRegistration, thisDeviceId } from "./client";
+import { SERVER_META } from "./flow";
+
+type Item = HistoryBatch["messages"][number];
+
+// A batch holds at most this many messages and this many bytes of text, before sealing (which makes it a little larger).
+const BATCH_MESSAGES = 200;
+const BATCH_BYTES = 512 * 1024;
+
+// The messages this browser can read, with their text and details as it shows them now (an edit has changed the text).
+// Deleted messages, and those this browser has no text for, are left out.
+async function readableHistory(state: State): Promise<Item[]> {
+  const out: Item[] = [];
+  for (const list of Object.values(state.messages)) {
+    for (const m of list) {
+      if (m.deleted) continue;
+      const kept = await plainFor(m.id);
+      if (!kept) continue;
+      // What the server keeps for each person is not part of the text, so it is left out.
+      const meta: Record<string, unknown> = { ...kept.meta };
+      for (const [key, value] of Object.entries(m.meta)) {
+        if (key !== "undecryptable" && !(SERVER_META as readonly string[]).includes(key)) meta[key] = value;
+      }
+      out.push({ id: m.id, p: { v: ENVELOPE_VERSION, body: m.body, meta, media: kept.media } });
+    }
+  }
+  return out;
+}
+
+// Splits the messages into batches of at most BATCH_MESSAGES, and BATCH_BYTES of UTF-8 text. There is always at least one
+// batch, which may be empty, so the device that asked learns that the share is over.
+function batchesOf(items: Item[]): Item[][] {
+  const encoder = new TextEncoder();
+  const out: Item[][] = [];
+  let current: Item[] = [];
+  let bytes = 0;
+  for (const item of items) {
+    const size = encoder.encode(JSON.stringify(item)).length;
+    if (current.length > 0 && (current.length >= BATCH_MESSAGES || bytes + size > BATCH_BYTES)) {
+      out.push(current);
+      current = [];
+      bytes = 0;
+    }
+    current.push(item);
+    bytes += size;
+  }
+  out.push(current);
+  return out;
+}
+
+// Shares this browser's readable history with the device that asked. Call only once a person has approved the request.
+// Returns null when every batch went, or the refusal when the share was stopped.
+export async function shareEarlier(state: State, requestId: string, requester: string): Promise<Failure | null> {
+  try {
+    const batches = batchesOf(await readableHistory(state));
+    for (let seq = 0; seq < batches.length; seq++) {
+      const cipher = await sealHistoryBatch({ v: ENVELOPE_VERSION, messages: batches[seq] }, state.me.id, requester);
+      const res = await sendHistoryBatch(requestId, cipher, seq, seq === batches.length - 1);
+      if (!res.ok) return res;
+    }
+    return null;
+  } catch (err) {
+    return failure(err instanceof E2EError ? (err.code as ErrorCode) : "e2e.historyFailed");
+  }
+}
+
+// Takes one batch at a time, in order, across every tab of this browser.
+let queue: Promise<unknown> = Promise.resolve();
+
+// Stores the earlier messages waiting for this device: each batch is opened, its text kept, and the batch deleted from
+// the server. Returns how many messages were stored, so the caller can show them.
+export function takeEarlier(userId: string): Promise<number> {
+  const run = queue.then(() => locked(() => storeWaiting(userId)));
+  queue = run.catch(() => undefined);
+  return run;
+}
+
+function locked<T>(work: () => Promise<T>): Promise<T> {
+  if (typeof navigator !== "undefined" && navigator.locks) return navigator.locks.request("parley-history", () => work()) as Promise<T>;
+  return work();
+}
+
+async function storeWaiting(userId: string): Promise<number> {
+  let stored = 0;
+  for (;;) {
+    const res = await fetchHistoryBatches();
+    if (!res.ok || res.batches.length === 0) return stored;
+    for (const b of res.batches) {
+      try {
+        const batch = await openHistoryBatch(b.cipher, userId);
+        if (batch) stored += batch.messages.length;
+      } catch (err) {
+        // Kept on the server, so the next visit tries it again.
+        console.error("[e2e] an earlier batch could not be opened:", err);
+        return stored;
+      }
+      // A batch this device can't read never will be, so it goes with the rest.
+      const acked = await ackHistoryBatch(b.requestId, b.seq);
+      if (!acked.ok) return stored;
+    }
+  }
+}
+
+// On start: asks for the earlier messages if this browser has just registered its keys, then stores whatever is waiting.
+export async function earlierOnStart(userId: string): Promise<number> {
+  if (takeNewRegistration()) {
+    const res = await requestHistory().catch((err) => {
+      console.error("[e2e] earlier messages could not be asked for:", err);
+      return null;
+    });
+    if (res && !res.ok) console.error("[e2e] earlier messages could not be asked for:", res.error);
+  }
+  return takeEarlier(userId);
+}
+
+// The server says a batch is waiting for the device `to`: only that device takes it.
+export async function takeEarlierFor(to: string, userId: string): Promise<number> {
+  if ((await thisDeviceId()) !== to) return 0;
+  return takeEarlier(userId);
+}

@@ -1,0 +1,1543 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import {
+  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
+  Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode,
+  Settings as SettingsIcon, Mic, Ban, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, type LucideIcon,
+} from "lucide-react";
+import { cn } from "@/lib/cn";
+import type { AutoDownload, Disappearing, Settings, Visibility } from "@/lib/types";
+import {
+  changeChatLockPin,
+  changePassword,
+  changeUsername,
+  chatLockStatus,
+  confirmTwoStep,
+  deleteAccount,
+  disableTwoStep,
+  getDevices,
+  passkeyRegisterFinish,
+  passkeyRegisterOptions,
+  passkeyRemove,
+  passkeysList,
+  turnOffChatLock,
+  usernameStatus,
+  regenerateRecoveryCode,
+  removeDevice,
+  securityStatus,
+  setPhone,
+  setupTwoStep,
+  signOut,
+  signOutOtherDevices,
+} from "@/app/actions";
+import { useApp } from "./provider";
+import { disablePush, enablePush, pushState, type PushState } from "./push";
+import { forgetDevice } from "@/lib/e2e/client";
+import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Loading, Tick } from "./ui";
+import { ScrollPage } from "./shell";
+import { Tilt } from "@/components/marketing/motion-kit";
+import { SECTION_TITLES } from "./settings-sections";
+import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
+import { PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
+import { TONES, previewTone } from "./tones";
+import { ConfirmSheet } from "./thread";
+import { ProfileCard } from "./profile-card";
+import { BumpButton } from "./bump";
+import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
+import { LinkDeviceSheet } from "./device-link";
+import { BackupSheet } from "./backup";
+import { deviceName } from "./link-with-code";
+import { useI18n, useT } from "./i18n";
+import { LanguageList } from "./language-picker";
+import { MeetSettings } from "./meet-editors";
+import type { MeetProfile } from "@/lib/meet";
+import { languageInfo, type Key, type Translate } from "@/lib/i18n";
+import { answered, failure } from "@/lib/i18n/errors";
+import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
+import type { PasskeyInfo } from "@/lib/server/passkeys";
+import { copyToClipboard } from "@/lib/clipboard";
+import { motion } from "motion/react";
+
+// ----- Shared helpers -----
+
+function useSettings() {
+  const { state, act, toast } = useApp();
+  return {
+    s: state.settings,
+    set: (patch: Partial<Settings>) => act({ type: "settings", patch }),
+    toast,
+  };
+}
+
+// A translated sentence with a piece of markup where its {placeholder} is, so the words around it can be
+// in any order: fill(t("settings.home.signedInAs"), { handle: <bdi>@ada</bdi> }).
+function fill(text: string, parts: Record<string, ReactNode>): ReactNode {
+  return text.split(/(\{\w+\})/g).map((piece, i) => {
+    const name = /^\{(\w+)\}$/.exec(piece)?.[1];
+    return name && name in parts ? <Fragment key={i}>{parts[name]}</Fragment> : piece;
+  });
+}
+
+// A username inside a plain-text sentence (a toast) keeps its own left-to-right order in Arabic.
+const isolate = (text: string) => `⁨${text}⁩`;
+
+// A list of choices inside a sheet: a flat card on the sheet's glass, so no shadow is cut by the sheet's edge.
+const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]";
+
+function Pad({ children }: { children: ReactNode }) {
+  return <div className="px-4 pb-10 md:px-8">{children}</div>;
+}
+
+function ErrorLine({ text }: { text: string | null }) {
+  return text ? <p role="alert" className="px-1 text-[13.5px] text-(--danger)">{text}</p> : null;
+}
+
+// ----- Home -----
+
+// The settings list. On a phone it is the Settings tab; on a computer it stays beside the open section,
+// with that section's row lit (`selected`). The order follows WhatsApp's: who you are and who sees it, then
+// how chats behave, then how Parley looks, then help and your other devices, and signing out set apart.
+function SettingsHome({ selected }: { selected?: string }) {
+  const { state } = useApp();
+  const t = useT();
+  const [signingOut, setSigningOut] = useState(false);
+  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+
+  const logout = async () => {
+    setSigningOut(true);
+    try {
+      // Stop alerts for this browser before the session that owns them ends. The push service can be slow to answer, so
+      // this waits at most a few seconds: signing out must not hang on it.
+      await Promise.race([disablePush().catch(() => {}), new Promise<void>((done) => setTimeout(done, 4000))]);
+      // The session ends first, so nothing below can leave the account signed in on this browser.
+      await signOut().catch(() => {});
+      // This browser's encryption keys and read text go with the session.
+      await forgetDevice().catch(() => {});
+      forgetAccountNotes();
+    } finally {
+      // A full load: the wipe above is finished, and nothing from the old page keeps running.
+      window.location.replace("/welcome");
+    }
+  };
+
+  const row = (section: string, icon: LucideIcon, subtitle: ReactNode) => (
+    <Row icon={icon} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={selected === section} />
+  );
+
+  return (
+    <>
+      <PageTitle title={t("settings.title")} />
+      <ScrollPage>
+        {/* Who is signed in, at a glance. It opens nothing: Account is its own row below. */}
+        <Tilt max={4} className="mx-4 md:mx-5">
+          <div className="glass flex items-center gap-4 rounded-[24px] p-4">
+            <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={64} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[18px] leading-tight font-semibold"><bdi>{state.me.name}</bdi></span>
+              <span className="mt-1 block truncate text-[14px] text-muted-foreground"><bdi>{state.me.about || t("settings.home.aboutEmpty")}</bdi></span>
+              <span className="mt-0.5 block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{state.me.handle}</bdi></span>
+            </span>
+          </div>
+        </Tilt>
+
+        <div className="mt-6 flex flex-col px-4 md:px-5">
+          <Group>
+            {row("account", User, t("settings.home.accountSub"))}
+            {row("privacy", Lock, t("settings.home.privacySub"))}
+            {row("meet", UserRound, t("meet.section.sub"))}
+          </Group>
+          <Group>
+            {row("chats", MessageCircle, t("settings.home.chatsSub"))}
+            {row("notifications", Bell, t("settings.home.notificationsSub"))}
+            {row("storage", Database, t("settings.home.storageSub"))}
+          </Group>
+          <Group>
+            {row("accessibility", Accessibility, t("settings.home.accessibilitySub"))}
+            {row("appearance", Palette, <bdi>{languageInfo(state.settings.language).native}</bdi>)}
+          </Group>
+          <Group>
+            {row("help", CircleHelp, t("settings.home.helpSub"))}
+            {row("devices", Smartphone, t("settings.home.devicesSub"))}
+          </Group>
+          <Group note={fill(t("settings.home.signedInAs"), { handle: <bdi dir="ltr">@{state.me.handle}</bdi> })}>
+            <Row
+              icon={LogOut}
+              title={signingOut ? t("settings.home.signingOut") : t("settings.home.signOut")}
+              danger
+              chevron={false}
+              onClick={() => {
+                if (signingOut) return;
+                setConfirm({
+                  title: t("settings.home.signOutTitle"),
+                  body: t("settings.home.signOutBody"),
+                  label: t("settings.home.signOutAction"),
+                  danger: true,
+                  run: () => void logout(),
+                });
+              }}
+            />
+          </Group>
+        </div>
+        <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      </ScrollPage>
+    </>
+  );
+}
+
+// Settings on a computer: the list stays on the start side and the open section fills the rest, as in
+// WhatsApp's desktop app. On a phone one shows at a time, and the section slides in over the list.
+export function SettingsFrame({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const section = /^\/settings\/([^/?#]+)/.exec(pathname)?.[1];
+  const open = !!section;
+  // Two panes from `split` (900px) up; narrower, the list and a section are one screen each, and going from one
+  // to the other slides like any screen change (AppShell).
+  const split = useIsSplit();
+  const pane = useSectionTransition(section, split);
+
+  return (
+    <div className="relative flex min-h-0 min-w-0 flex-1">
+      {/* Beside a section the list is only for wide windows: a phone shows the section alone, so it isn't drawn. */}
+      {(!open || split) && (
+        <div className="flex min-h-0 w-full flex-col split:w-[360px] split:shrink-0 split:border-e split:border-foreground/[0.07] lg:w-[400px]">
+          <SettingsHome selected={section} />
+        </div>
+      )}
+      <div ref={pane} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", open ? "flex" : "hidden split:flex")}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// Opening a section, and moving between sections, on the app's own motion (slideIn in ui.tsx, motion.ts).
+// On a phone the list and a section are separate screens, so AppShell slides the whole screen: forward into a section
+// and back to the list. On a computer the list stays put and only the pane beside it changes, which AppShell leaves
+// still, so the new section glides in here from the end of the line while it fades up. Going up the list it comes
+// from the start instead. Under reduced motion it only fades. Started before paint, so no frame shows it in place first.
+function useSectionTransition(section: string | undefined, split: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { state } = useApp();
+  const { dir } = useI18n();
+  const reduce = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const last = useRef(section);
+  useLayoutEffect(() => {
+    const prev = last.current;
+    last.current = section;
+    const el = ref.current;
+    if (prev === section || !split || !el) return;
+    const order = Object.keys(SECTION_TITLES);
+    const back = !!prev && !!section && order.indexOf(section) < order.indexOf(prev);
+    const x = (dir === "rtl" ? -1 : 1) * (back ? -20 : 28);
+    const from = reduce ? { transform: "none", opacity: 0 } : { transform: `translateX(${x}px)`, opacity: 0 };
+    el.animate([from, { transform: "none", opacity: 1 }], { duration: (reduce ? DUR.base : DUR.slow) * 1000, easing: EASE_CSS });
+  }, [section, split, reduce, dir]);
+  return ref;
+}
+
+// The space beside the list on a computer before a section is chosen.
+export function SettingsPicker() {
+  const { state } = useApp();
+  const t = useT();
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-5 px-10 text-center">
+      <span className="glass grid size-20 place-items-center rounded-[26px] text-muted-foreground">
+        <SettingsIcon size={34} strokeWidth={1.4} />
+      </span>
+      <div>
+        <p className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.title")}</p>
+        <p className="mx-auto mt-1.5 max-w-[36ch] text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.home.pick")}</p>
+      </div>
+      <Link href="/settings/account" className="glass flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4 transition-colors hover:bg-foreground/[0.04]">
+        <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={30} />
+        <span className="text-[13px] text-muted-foreground"><bdi dir="ltr">@{state.me.handle}</bdi></span>
+      </Link>
+    </div>
+  );
+}
+
+// ----- Section router -----
+
+export function SettingsSection({ section }: { section: string }) {
+  const t = useT();
+  const title = Object.hasOwn(SECTION_TITLES, section) ? SECTION_TITLES[section] : undefined;
+  return (
+    <>
+      <SubHeader title={t(title ?? "settings.section.notFound")} />
+      <ScrollPage>
+        {title ? <SectionBody section={section} /> : <Pad><p className="py-10 text-center text-muted-foreground">{t("settings.section.missing")}</p></Pad>}
+      </ScrollPage>
+    </>
+  );
+}
+
+function SubHeader({ title }: { title: string }) {
+  const router = useRouter();
+  const t = useT();
+  return (
+    // On a computer the list is beside the section, so there is nothing to go back to.
+    <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:px-8 md:pt-6 md:pb-4">
+      <IconButton label={t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/settings")} />
+      <h1 className="min-w-0 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[22px]">{title}</h1>
+    </header>
+  );
+}
+
+function SectionBody({ section }: { section: string }) {
+  switch (section) {
+    case "account":
+      return <AccountSection />;
+    case "privacy":
+      return <PrivacySection />;
+    case "meet":
+      return <MeetSection />;
+    case "devices":
+      return <DevicesSection />;
+    case "chats":
+      return <ChatsSection />;
+    case "notifications":
+      return <NotificationsSection />;
+    case "appearance":
+      return <AppearanceSection />;
+    case "accessibility":
+      return <AccessibilitySection />;
+    case "storage":
+      return <StorageSection />;
+    case "help":
+      return <HelpSection />;
+    default:
+      return null;
+  }
+}
+
+// ----- Account -----
+
+function AccountSection() {
+  const { state, toast } = useApp();
+  const t = useT();
+  const [backup, setBackup] = useState(false);
+  return (
+    <Pad>
+      {/* The profile card: tap the banner, the photo, the name or the line to change it. The same card is shared by a bump. */}
+      <div className="scroll-recede mb-8 flex flex-col gap-6">
+        <ProfileCard person={state.me} editable />
+        <BumpButton />
+      </div>
+      <UsernameForm />
+      <PhoneForm phone={state.me.phone} />
+      <Group title={t("settings.password.title")}>
+        <PasswordForm />
+      </Group>
+      <TwoStepPanel />
+      <PasskeysPanel />
+      <RecoveryPanel />
+      <Group title={t("settings.section.storage")}>
+        <Row icon={Download} title={t("settings.data.download")} subtitle={t("settings.data.downloadSub")} chevron={false} onClick={() => downloadData(toast, t)} />
+        <Row icon={ShieldCheck} title={t("settings.backup.title")} subtitle={t("settings.backup.sub")} chevron={false} onClick={() => setBackup(true)} />
+      </Group>
+      <BackupSheet open={backup} onClose={() => setBackup(false)} />
+      {/* Deleting the account stands on its own at the foot of the page, away from everything else. */}
+      <Group className="mt-10 mb-0">
+        <DeleteAccountRow />
+      </Group>
+    </Pad>
+  );
+}
+
+const HANDLE = /^[a-z0-9_.]{3,24}$/;
+
+// Same rules as sign-up. Once every 14 days; the server checks both, and that nobody else has it.
+function UsernameForm() {
+  const { state, toast } = useApp();
+  const { t, locale, errorText } = useI18n();
+  const [value, setValue] = useState(state.me.handle);
+  // When the next change is allowed. Undefined while loading, null when it's allowed now.
+  const [wait, setWait] = useState<number | null | undefined>(undefined);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void usernameStatus().then((r) => alive && setWait(r.nextChangeAt));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const clean = value.trim().replace(/^@/, "");
+  const dirty = clean !== state.me.handle;
+  const valid = HANDLE.test(clean);
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!dirty || !valid || busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => changeUsername(clean));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    setWait(res.nextChangeAt);
+    toast(t("settings.username.changed", { handle: isolate(`@${res.handle}`) }));
+  };
+  const until = wait ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" }).format(wait) : null;
+  return (
+    <Group title={t("settings.username.title")}>
+      <form onSubmit={save} className="flex flex-col gap-3 p-4">
+        {/* A username is written left to right in every language, so its field is too. */}
+        <label dir="ltr" className="field flex h-12 cursor-text items-center gap-1 rounded-2xl px-4">
+          <span className="text-[15.5px] text-muted-foreground" aria-hidden>@</span>
+          <input
+            value={value}
+            onChange={(e) => {
+              setValue(e.target.value.toLowerCase().replace(/\s/g, ""));
+              setError(null);
+            }}
+            disabled={!!wait}
+            maxLength={25}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            aria-label={t("settings.username.title")}
+            aria-describedby="username-rules"
+            className="min-w-0 flex-1 bg-transparent text-[15.5px] outline-none disabled:opacity-60"
+          />
+        </label>
+        <p id="username-rules" suppressHydrationWarning className="px-1 text-[13px] leading-relaxed text-muted-foreground">
+          {until
+            ? t("settings.username.wait", { date: until })
+            : dirty && clean && !valid
+              ? t("settings.username.invalid")
+              : t("settings.username.rules")}
+        </p>
+        <ErrorLine text={error && errorText(error)} />
+        <Button type="submit" variant="glass" disabled={busy || !dirty || !valid || !!wait}>
+          {busy ? t("settings.account.saving") : t("settings.username.change")}
+        </Button>
+      </form>
+    </Group>
+  );
+}
+
+function PhoneForm({ phone }: { phone: string }) {
+  const { sync, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [value, setValue] = useState(phone);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => setPhone(value));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    await sync();
+    toast(value.trim() ? t("settings.phone.saved") : t("settings.phone.removed"));
+  };
+  return (
+    <Group title={t("settings.phone.title")}>
+      <form onSubmit={save} className="flex flex-col gap-3 p-4">
+        {/* A typed number keeps its left-to-right order and sits on the reading side in Arabic. Empty, the
+            field follows the page, so its hint reads in the page's direction. */}
+        <input
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          inputMode="tel"
+          dir={value ? "ltr" : undefined}
+          placeholder={t("settings.phone.placeholder")}
+          maxLength={24}
+          aria-label={t("settings.phone.title")}
+          className={cn("field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground", value && "rtl:text-end")}
+        />
+        <p className="px-1 text-[13px] text-muted-foreground">{t("settings.phone.hint")}</p>
+        <ErrorLine text={error && errorText(error)} />
+        <Button type="submit" variant="glass" disabled={busy || value === phone}>
+          {busy ? t("settings.account.saving") : t("settings.phone.save")}
+        </Button>
+      </form>
+    </Group>
+  );
+}
+
+const MIN_PASSWORD = 8;
+
+function PasswordForm() {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  // The refusal itself is kept, not its words, so it follows a change of language.
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | "mismatch" | null>(null);
+  const valid = current.length > 0 && next.length >= MIN_PASSWORD && next === confirm;
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    if (next !== confirm) return setError("mismatch");
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => changePassword({ current, next }));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    setCurrent("");
+    setNext("");
+    setConfirm("");
+    toast(t("settings.password.changed"));
+  };
+  const field = "field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground";
+  return (
+    <form onSubmit={save} className="flex flex-col gap-3 p-4">
+      <input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={field} />
+      <input type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} aria-label={t("settings.password.new")} className={field} />
+      <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.againPlaceholder")} aria-label={t("settings.password.confirm")} className={field} />
+      <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : error && errorText(error)} />
+      <Button type="submit" variant="glass" disabled={!valid || busy}>
+        {busy ? t("settings.password.changing") : t("settings.password.change")}
+      </Button>
+    </form>
+  );
+}
+
+// Passkeys: sign in with a fingerprint, face or screen lock instead of the password. Each one is listed with when it was
+// added and last used. Removing one stops it signing anyone in; the device's own copy is left for the person to delete.
+function PasskeysPanel() {
+  const { toast } = useApp();
+  const { t, errorText, format } = useI18n();
+  // Read from the browser once it runs (the server has no such check, so it starts as not supported).
+  const supported = useSyncExternalStore(noopSubscribe, browserSupportsWebAuthn, () => false);
+  const [list, setList] = useState<PasskeyInfo[] | null>(null);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const [removing, setRemoving] = useState<PasskeyInfo | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void passkeysList().then((r) => alive && setList(r.passkeys));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const add = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const started = await answered(() => passkeyRegisterOptions());
+      if (!started.ok) return setError(started);
+      const response = await startRegistration({ optionsJSON: started.options });
+      const res = await answered(() => passkeyRegisterFinish(response, name.trim() || t("settings.passkeys.defaultName")));
+      if (!res.ok) return setError(res);
+      setList((l) => [...(l ?? []), res.passkey]);
+      setName("");
+      toast(t("settings.passkeys.added"));
+    } catch (err) {
+      // Closing the browser's prompt adds nothing, and isn't an error worth showing.
+      if (!(err instanceof Error && err.name === "NotAllowedError")) setError(failure("network"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const remove = async (p: PasskeyInfo) => {
+    const res = await answered(() => passkeyRemove(p.id));
+    if (!res.ok) return setError(res);
+    setList((l) => (l ?? []).filter((x) => x.id !== p.id));
+    toast(t("settings.passkeys.removed"));
+  };
+
+  const errorLine = <ErrorLine text={error && errorText(error)} />;
+
+  return (
+    <Group title={t("settings.passkeys.title")}>
+      <div className="flex flex-col gap-3 p-4">
+        {!supported ? (
+          <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.unsupported")}</p>
+        ) : (
+          <>
+            <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.intro")}</p>
+            {list !== null && list.length === 0 && <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.none")}</p>}
+            {list !== null && list.length > 0 && (
+              <ul role="list" className="flex flex-col gap-2">
+                {list.map((p) => (
+                  <li key={p.id} className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+                    <KeyRound size={18} className="shrink-0 text-muted-foreground" aria-hidden />
+                    <div className="min-w-0 flex-1">
+                      <p dir="auto" className="truncate text-[15px] font-medium">{p.name}</p>
+                      <p className="text-[12.5px] text-muted-foreground">
+                        {t("settings.passkeys.addedOn", { date: format.date(p.createdAt) })}
+                        {" · "}
+                        {p.lastUsedAt ? t("settings.passkeys.lastUsed", { date: format.date(p.lastUsedAt) }) : t("settings.passkeys.neverUsed")}
+                      </p>
+                    </div>
+                    <Button variant="glass" onClick={() => setRemoving(p)}>{t("settings.passkeys.remove")}</Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void add();
+              }}
+              className="flex flex-col gap-2"
+            >
+              <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("settings.passkeys.namePlaceholder")} aria-label={t("settings.passkeys.namePlaceholder")} maxLength={40} className="field h-12 rounded-2xl px-4 text-[15px] outline-none" />
+              {errorLine}
+              <Button type="submit" disabled={busy || list === null}>{t("settings.passkeys.add")}</Button>
+            </form>
+          </>
+        )}
+      </div>
+      <ConfirmSheet
+        state={removing ? { title: t("settings.passkeys.removeTitle"), body: t("settings.passkeys.removeText"), label: t("settings.passkeys.remove"), danger: true, run: () => void remove(removing) } : null}
+        onClose={() => setRemoving(null)}
+      />
+    </Group>
+  );
+}
+
+function TwoStepPanel() {
+  const { toast, sync } = useApp();
+  const { t, errorText } = useI18n();
+  const [on, setOn] = useState<boolean | null>(null);
+  const [setup, setSetup] = useState<{ secret: string; uri: string } | null>(null);
+  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [askPassword, setAskPassword] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void securityStatus().then((r) => alive && setOn(r.twoStep));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const start = async () => {
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => setupTwoStep());
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    setSetup({ secret: res.secret, uri: res.uri });
+  };
+
+  const confirm = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => confirmTwoStep(code.replace(/\s/g, "")));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    setSetup(null);
+    setCode("");
+    setOn(true);
+    toast(t("settings.twoStep.turnedOn"));
+  };
+
+  const turnOff = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => disableTwoStep(password));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    setPassword("");
+    setAskPassword(false);
+    setOn(false);
+    toast(t("settings.twoStep.turnedOff"));
+    await sync();
+  };
+
+  const errorLine = <ErrorLine text={error && errorText(error)} />;
+
+  return (
+    <Group title={t("settings.twoStep.title")}>
+      <div className="flex flex-col gap-3 p-4">
+        {on === null ? (
+          <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.checking")}</p>
+        ) : on ? (
+          <>
+            <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.onText")}</p>
+            {askPassword ? (
+              <form onSubmit={turnOff} className="flex flex-col gap-3">
+                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.twoStep.passwordLabel")} className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground" />
+                {errorLine}
+                <div className="grid grid-cols-2 gap-2">
+                  <Button variant="glass" onClick={() => setAskPassword(false)}>{t("common.cancel")}</Button>
+                  <Button type="submit" variant="destructive" disabled={!password || busy}>{t("settings.twoStep.turnOff")}</Button>
+                </div>
+              </form>
+            ) : (
+              <Button variant="glass" onClick={() => setAskPassword(true)}>{t("settings.twoStep.turnOffButton")}</Button>
+            )}
+          </>
+        ) : setup ? (
+          <form onSubmit={confirm} className="flex flex-col gap-3">
+            <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.setupText")}</p>
+            <div className="glass flex items-center gap-2 rounded-2xl py-2 ps-4 pe-2">
+              <code dir="ltr" className="min-w-0 flex-1 truncate text-start font-mono text-[14px] tracking-wider">{setup.secret}</code>
+              <IconButton label={t("settings.twoStep.copyKey")} icon={Copy} size="sm" tone="metal" onClick={() => void copyToClipboard(setup.secret).then((ok) => toast(t(ok ? "settings.twoStep.keyCopied" : "common.copyFailed")))} />
+            </div>
+            <input inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={(e) => setCode(e.target.value.slice(0, 8))} placeholder={t("settings.twoStep.codePlaceholder")} aria-label={t("settings.twoStep.codeLabel")} className="field h-12 rounded-2xl px-4 text-center font-mono text-[18px] tracking-[0.3em] outline-none placeholder:tracking-normal placeholder:text-muted-foreground" />
+            {errorLine}
+            <Button type="submit" disabled={code.replace(/\s/g, "").length < 6 || busy}>{t("settings.twoStep.turnOn")}</Button>
+          </form>
+        ) : (
+          <>
+            <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.offText")}</p>
+            {errorLine}
+            <Button variant="glass" onClick={() => void start()} disabled={busy}>{t("settings.twoStep.setUp")}</Button>
+          </>
+        )}
+      </div>
+    </Group>
+  );
+}
+
+// What this browser noted about the account (its call links, live shares and loaded media) goes with the session, so the
+// next person on a shared browser doesn't see it. Preferences (theme, layout, emoji) stay.
+function forgetAccountNotes() {
+  for (const key of ["parley:call-links", "parley.liveShares", "parley.loadedMedia"]) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // Blocked storage: there is nothing kept to remove.
+    }
+  }
+}
+
+function RecoveryPanel() {
+  const { t, errorText } = useI18n();
+  const [password, setPassword] = useState("");
+  const [askPassword, setAskPassword] = useState(false);
+  const [code, setCode] = useState<string | null>(null);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const { toast } = useApp();
+
+  const copyCode = (text: string) => void copyToClipboard(text).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed")));
+
+  const regenerate = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => regenerateRecoveryCode(password));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    setPassword("");
+    setAskPassword(false);
+    setCode(res.recoveryCode);
+    toast(t("settings.recovery.created"));
+  };
+
+  return (
+    <Group title={t("settings.recovery.title")}>
+      <div className="flex flex-col gap-3 p-4">
+        <p className="text-[14px] text-muted-foreground">{t("settings.recovery.text")}</p>
+        {askPassword ? (
+          <form onSubmit={regenerate} className="flex flex-col gap-3">
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.recovery.passwordLabel")} className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground" />
+            <ErrorLine text={error && errorText(error)} />
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="glass" onClick={() => setAskPassword(false)}>{t("common.cancel")}</Button>
+              <Button type="submit" disabled={!password || busy}>{t("settings.recovery.createCode")}</Button>
+            </div>
+          </form>
+        ) : (
+          <Button variant="glass" onClick={() => setAskPassword(true)}>
+            <KeyRound size={16} /> {t("settings.recovery.createNew")}
+          </Button>
+        )}
+      </div>
+      {/* The code is shown once. The sheet closes only from its "Saved" button, not from Escape, a drag or a tap outside,
+          so the code can't be dismissed before it is written down. */}
+      <Sheet open={!!code} onClose={() => undefined} title={t("settings.recovery.sheetTitle")}>
+        <div className="flex flex-col gap-4 px-5 pb-6">
+          <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.recovery.sheetText")}</p>
+          <p dir="ltr" className="glass rounded-2xl py-4 text-center font-mono text-[20px] tracking-[0.12em] select-all">{code}</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <Button variant="glass" onClick={() => copyCode(code ?? "")}><Copy size={15} /> {t("common.copy")}</Button>
+            <Button onClick={() => setCode(null)}><Check size={15} /> {t("settings.recovery.saved")}</Button>
+          </div>
+        </div>
+      </Sheet>
+    </Group>
+  );
+}
+
+// The server builds the ZIP and streams it as a download, so the page stays where it is.
+function downloadData(toast: (text: string) => void, t: Translate) {
+  const a = document.createElement("a");
+  a.href = "/api/export";
+  a.download = "";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast(t("settings.data.preparing"));
+}
+
+function DeleteAccountRow() {
+  const router = useRouter();
+  const { t, errorText } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const remove = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => deleteAccount(password));
+    if (!res.ok) {
+      setBusy(false);
+      return setError(res);
+    }
+    await forgetDevice().catch(() => {});
+    forgetAccountNotes();
+    router.replace("/welcome");
+  };
+
+  return (
+    <>
+      <Row icon={Trash2} title={t("settings.deleteAccount.row")} subtitle={t("settings.deleteAccount.rowSub")} danger chevron={false} onClick={() => setOpen(true)} />
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("settings.deleteAccount.title")}>
+        <form onSubmit={remove} className="flex flex-col gap-4 px-5 pb-6">
+          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.deleteAccount.body")}</p>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.deleteAccount.passwordLabel")} className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground" />
+          <ErrorLine text={error && errorText(error)} />
+          <div className="grid grid-cols-2 gap-2.5">
+            <Button variant="glass" onClick={() => setOpen(false)}>{t("settings.deleteAccount.keep")}</Button>
+            <Button type="submit" variant="destructive" disabled={!password || busy}>{busy ? t("settings.deleteAccount.deleting") : t("common.delete")}</Button>
+          </div>
+        </form>
+      </Sheet>
+    </>
+  );
+}
+
+// ----- Privacy -----
+
+type PrivacyPick = "lastSeen" | "photo" | "about" | "status" | "groups" | "messages";
+
+// Updates' lock button opens Privacy at the status choice (/settings/privacy#status), which opens its sheet.
+function subscribeHash(cb: () => void) {
+  window.addEventListener("hashchange", cb);
+  return () => window.removeEventListener("hashchange", cb);
+}
+const readHash = () => window.location.hash;
+
+function PrivacySection() {
+  const { state, act, toast } = useApp();
+  const { s, set } = useSettings();
+  const { t, locale } = useI18n();
+  const [pick, setPick] = useState<PrivacyPick | null>(null);
+  // The choice sheet keeps showing the last one picked while it slides away.
+  const [last, setLast] = useState<Exclude<PrivacyPick, "status">>("lastSeen");
+  const choose = (p: PrivacyPick) => {
+    setPick(p);
+    if (p !== "status") setLast(p);
+  };
+  const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
+  const [hashDone, setHashDone] = useState(false);
+  const open = pick ?? (hash === "#status" && !hashDone ? "status" : null);
+  const close = () => {
+    setPick(null);
+    setHashDone(true);
+  };
+  const shown: Record<Visibility, string> = {
+    everyone: t("settings.visibility.everyone"),
+    contacts: t("settings.visibility.contacts"),
+    nobody: t("settings.visibility.nobody"),
+  };
+  // Who sees each part of your profile, and who can add you to groups: one row each, opening its choices.
+  const sheets: Record<Exclude<PrivacyPick, "status">, { title: string; value: Visibility; note?: string; nobody: string; save: (v: Visibility) => void }> = {
+    lastSeen: { title: t("settings.privacy.lastSeen"), value: s.lastSeen, note: t("settings.privacy.lastSeenNote"), nobody: t("settings.privacy.hiddenSub"), save: (v) => set({ lastSeen: v }) },
+    photo: { title: t("settings.privacy.photo"), value: s.photoVisibility, note: t("settings.privacy.photoNote"), nobody: t("settings.privacy.hiddenSub"), save: (v) => set({ photoVisibility: v }) },
+    about: { title: t("settings.privacy.about"), value: s.aboutVisibility, nobody: t("settings.privacy.hiddenSub"), save: (v) => set({ aboutVisibility: v }) },
+    groups: { title: t("settings.privacy.groupsQuestion"), value: s.groupsAdd, note: t("settings.privacy.groupsNote"), nobody: t("settings.privacy.noAddSub"), save: (v) => set({ groupsAdd: v }) },
+    messages: { title: t("settings.privacy.messagesQuestion"), value: s.messagesFrom, note: t("settings.privacy.messagesNote"), nobody: t("settings.privacy.noMessagesSub"), save: (v) => set({ messagesFrom: v }) },
+  };
+  const sheet = sheets[last];
+  const blocked = state.blocked.length;
+
+  // WhatsApp's order: what people see of you (status included), read receipts, who can add you to groups, calls,
+  // then the people you've blocked.
+  return (
+    <Pad>
+      <Group title={t("settings.privacy.seen")} note={t("settings.privacy.seenNote")}>
+        <Row icon={Clock} title={t("settings.privacy.lastSeen")} subtitle={shown[s.lastSeen]} onClick={() => choose("lastSeen")} />
+        <Row icon={CircleUserRound} title={t("settings.privacy.photo")} subtitle={shown[s.photoVisibility]} onClick={() => choose("photo")} />
+        <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={() => choose("about")} />
+        <div id="status" className="scroll-mt-4">
+          <Row icon={CircleDashed} title={t("status.privacy.title")} subtitle={statusAudienceLabel(s, state.users, t, locale)} onClick={() => choose("status")} />
+        </div>
+      </Group>
+      <Group title={t("settings.privacy.messages")}>
+        <Row icon={Lock} title={t("settings.privacy.messagesQuestion")} subtitle={shown[s.messagesFrom]} onClick={() => choose("messages")} />
+        <Row icon={Check} title={t("settings.privacy.readReceipts")} subtitle={t("settings.privacy.readReceiptsSub")} chevron={false} trailing={<Switch checked={s.readReceipts} onChange={(v) => set({ readReceipts: v })} label={t("settings.privacy.readReceipts")} />} />
+        <Row icon={MessageCircle} title={t("settings.privacy.typing")} subtitle={t("settings.privacy.typingSub")} chevron={false} trailing={<Switch checked={s.typingIndicator} onChange={(v) => set({ typingIndicator: v })} label={t("settings.privacy.typing")} />} />
+      </Group>
+      <Group title={t("settings.privacy.groups")}>
+        <Row icon={Users} title={t("settings.privacy.groupsQuestion")} subtitle={shown[s.groupsAdd]} onClick={() => choose("groups")} />
+      </Group>
+      <Group title={t("settings.privacy.calls")}>
+        <Row icon={PhoneOff} title={t("settings.privacy.silenceCalls")} subtitle={t("settings.privacy.silenceCallsSub")} chevron={false} trailing={<Switch checked={s.silenceUnknownCalls} onChange={(v) => set({ silenceUnknownCalls: v })} label={t("settings.privacy.silenceCalls")} />} />
+      </Group>
+      {/* The people who can't reach you: one plain line on what blocking does, and each person with an Unblock button. */}
+      <Group title={blocked ? t("settings.privacy.blocked", { count: blocked }) : t("settings.privacy.blockedTitle")} note={t("settings.privacy.blockedNote")} className="mb-0">
+        {blocked === 0 && <Reveal><Row icon={Ban} title={t("settings.privacy.noneBlocked")} subtitle={t("settings.privacy.howToBlock")} chevron={false} /></Reveal>}
+        {state.blocked.map((id) => {
+          const u = state.users[id];
+          const name = u?.name ?? t("settings.privacy.unknownPerson");
+          return (
+            <div key={id} className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 md:min-h-[56px]">
+              <Avatar name={u?.name ?? "?"} hue={u?.hue ?? 0} photo={u?.photo} size={40} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15.5px] font-medium"><bdi>{name}</bdi></span>
+                {u?.handle && <span className="block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{u.handle}</bdi></span>}
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="shrink-0 border border-foreground/[0.14]"
+                aria-label={t("settings.privacy.unblockName", { name })}
+                onClick={() => {
+                  act({ type: "block", userId: id, value: false });
+                  toast(t("settings.privacy.unblocked"));
+                }}
+              >
+                {t("settings.privacy.unblock")}
+              </Button>
+            </div>
+          );
+        })}
+      </Group>
+
+      <PickerSheet open={!!open && open !== "status"} onClose={close} title={sheet.title}>
+        <div className={SHEET_CARD}>
+          <Choices
+            label={sheet.title}
+            value={sheet.value}
+            options={[
+              { value: "everyone", label: shown.everyone, sub: t("settings.privacy.everyoneSub") },
+              { value: "contacts", label: shown.contacts, sub: t("settings.privacy.contactsSub") },
+              { value: "nobody", label: shown.nobody, sub: sheet.nobody },
+            ]}
+            onChange={(v) => {
+              sheet.save(v);
+              close();
+            }}
+          />
+        </div>
+        {sheet.note && <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{sheet.note}</p>}
+      </PickerSheet>
+      <PickerSheet open={open === "status"} onClose={close} title={t("status.privacy.title")}>
+        <StatusPrivacy inSheet />
+      </PickerSheet>
+    </Pad>
+  );
+}
+
+// ----- Meet people -----
+
+// Four rows that say what's set (languages, interests, area, who can find you), each opening the same picker as
+// setup in a sheet, and one row for what others see and what Parley keeps (meet-editors.tsx MeetSettings). Each
+// change is saved as it's made, the way the switches in Privacy are.
+function MeetSection() {
+  const { state, act, toast } = useApp();
+  const t = useT();
+  const save = (patch: Partial<MeetProfile>) => act({ type: "meet", patch });
+  return (
+    <Pad>
+      <MeetSettings value={state.meet} onChange={save} onDownload={() => downloadData(toast, t)} />
+    </Pad>
+  );
+}
+
+// ----- Devices -----
+
+interface DeviceRow {
+  id: string;
+  device: string;
+  lastSeen: number;
+  createdAt: number;
+  current: boolean;
+}
+
+function DevicesSection() {
+  const { toast } = useApp();
+  const { t, format: f, errorText } = useI18n();
+  const [devices, setDevices] = useState<DeviceRow[] | null>(null);
+  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const [linking, setLinking] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void getDevices().then((r) => alive && setDevices(r.devices));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const reload = async () => setDevices((await getDevices()).devices);
+
+  const remove = async (id: string) => {
+    const res = await removeDevice(id);
+    if (!res.ok) return toast(errorText(res));
+    toast(t("settings.devices.signedOut"));
+    await reload();
+  };
+
+  const others = devices?.filter((d) => !d.current).length ?? 0;
+
+  return (
+    <Pad>
+      <section className="glass mb-6 flex flex-col items-start gap-4 rounded-[24px] p-5 md:flex-row md:items-center">
+        <span className="metal grid size-12 shrink-0 place-items-center rounded-[16px]">
+          <QrCode size={24} strokeWidth={1.7} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[16px] font-semibold">{t("settings.devices.title")}</p>
+          <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted-foreground">{t("settings.devices.text")}</p>
+        </div>
+        <Button className="w-full shrink-0 md:w-auto" onClick={() => setLinking(true)}>
+          {t("calls.device.title")}
+        </Button>
+      </section>
+      <Group title={t("settings.devices.signedIn")}>
+        {devices === null && <Loading className="py-5" />}
+        {devices?.map((d) => {
+          const name = deviceName(d.device, t);
+          const since = f.listTime(d.createdAt);
+          return (
+            <Row
+              key={d.id}
+              icon={Smartphone}
+              title={d.current ? t("settings.devices.thisDevice", { device: name }) : name}
+              subtitle={<span suppressHydrationWarning>{d.current ? t("settings.devices.activeNow", { since }) : t("settings.devices.lastActive", { when: f.listTime(d.lastSeen), since })}</span>}
+              chevron={false}
+              trailing={d.current ? undefined : <IconButton label={t("settings.devices.signOut", { device: name })} icon={LogOut} size="sm" tone="ghost" mirror onClick={() => void remove(d.id)} />}
+            />
+          );
+        })}
+      </Group>
+      {others > 0 && (
+        <Group className="mb-0">
+          <Row
+            icon={LogOut}
+            title={t("settings.devices.signOutAll")}
+            danger
+            chevron={false}
+            onClick={() =>
+              setConfirm({
+                title: t("settings.devices.othersTitle"),
+                body: t("settings.devices.othersBody"),
+                label: t("settings.devices.othersAction"),
+                danger: true,
+                run: () =>
+                  void signOutOtherDevices().then(async (r) => {
+                    toast(r.ok ? t("settings.devices.othersDone") : errorText(r));
+                    await reload();
+                  }),
+              })
+            }
+          />
+        </Group>
+      )}
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      <LinkDeviceSheet open={linking} onClose={() => setLinking(false)} onLinked={() => void reload()} />
+    </Pad>
+  );
+}
+
+// ----- Chats -----
+
+function timerOptions(t: Translate): { value: Disappearing; label: string; sub: string }[] {
+  return [
+    { value: "off", label: t("settings.timer.off"), sub: t("settings.timer.offSub") },
+    { value: "24h", label: t("settings.timer.24h"), sub: t("settings.timer.24hSub") },
+    { value: "7d", label: t("settings.timer.7d"), sub: t("settings.timer.7dSub") },
+    { value: "90d", label: t("settings.timer.90d"), sub: t("settings.timer.90dSub") },
+  ];
+}
+
+function downloadOptions(t: Translate): { value: AutoDownload; label: string; sub: string }[] {
+  return [
+    { value: "cellular", label: t("settings.download.cellular"), sub: t("settings.download.cellularSub") },
+    { value: "wifi", label: t("settings.download.wifi"), sub: t("settings.download.wifiSub") },
+    { value: "never", label: t("settings.download.never"), sub: t("settings.download.neverSub") },
+  ];
+}
+
+// A list of choices where exactly one is picked. Arrow keys aren't needed: each choice is its own button.
+function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub: string }[]; onChange: (v: T) => void }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="divide-y divide-foreground/[0.07]">
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            onClick={() => onChange(o.value)}
+            className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+          >
+            <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+              <Tick on={on} size={13} strokeWidth={2.6} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15.5px] leading-snug font-medium">{o.label}</span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{o.sub}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function ChatsSection() {
+  const { state, act, toast } = useApp();
+  const { s, set } = useSettings();
+  const { t, locale } = useI18n();
+  const [wall, setWall] = useState(false);
+  const [timer, setTimer] = useState(false);
+  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const timers = timerOptions(t);
+  const current = wallpaperName(s.wallpaperDefault, t);
+  const filters: { value: Settings["listFilter"]; label: string }[] = [
+    { value: "all", label: t("chats.filter.all") },
+    { value: "unread", label: t("chats.filter.unread") },
+    { value: "groups", label: t("chats.filter.groups") },
+    { value: "personal", label: t("chats.filter.personal") },
+  ];
+  // "New chats start with 24 hours": the length reads as part of the sentence.
+  const startsWith = (v: Disappearing) => t("settings.chats.timerOn", { length: (timers.find((o) => o.value === v)?.label ?? "").toLocaleLowerCase(locale) });
+  return (
+    <Pad>
+      <Group title={t("settings.chats.display")}>
+        <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={current} onClick={() => setWall(true)} />
+        <Row icon={Type} title={t("settings.chats.enterSends")} subtitle={t("settings.chats.enterSendsSub")} chevron={false} trailing={<Switch checked={s.enterToSend} onChange={(v) => set({ enterToSend: v })} label={t("settings.chats.enterSends")} />} />
+      </Group>
+      <Group title={t("settings.chats.listOpensOn")} plain>
+        <Segmented id="lists-default" label={t("settings.chats.listOpensOn")} options={filters} value={s.listFilter} onChange={(v) => set({ listFilter: v })} />
+      </Group>
+      <Group title={t("settings.chats.newChats")} note={t("settings.chats.timerNote")}>
+        <Row
+          icon={Timer}
+          title={t("settings.chats.timer")}
+          subtitle={s.defaultDisappearing === "off" ? t("settings.chats.timerOffSub") : startsWith(s.defaultDisappearing)}
+          onClick={() => setTimer(true)}
+        />
+      </Group>
+      <Group title={t("settings.chats.archive")}>
+        <Row
+          icon={Archive}
+          title={t("settings.chats.keepArchived")}
+          subtitle={s.keepArchived ? t("settings.chats.keepArchivedOn") : t("settings.chats.keepArchivedOff")}
+          chevron={false}
+          trailing={<Switch checked={s.keepArchived} onChange={(v) => set({ keepArchived: v })} label={t("settings.chats.keepArchived")} />}
+        />
+      </Group>
+      <Group title={t("settings.chats.autoDownload")} note={t("settings.chats.autoDownloadNote")}>
+        <Choices label={t("settings.chats.autoDownload")} value={s.mediaAutoDownload} options={downloadOptions(t)} onChange={(v) => set({ mediaAutoDownload: v })} />
+      </Group>
+      <Group title={t("settings.chats.voiceTranscripts")} note={t("settings.chats.voiceTranscriptsNote")}>
+        <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} subtitle={s.voiceTranscripts ? t("settings.chats.voiceTranscriptsOn") : t("settings.chats.voiceTranscriptsOff")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
+      </Group>
+      <Group title={t("settings.chats.links")} note={t("settings.chats.linkPreviewsNote")}>
+        <Row icon={Link2} title={t("settings.chats.linkPreviews")} subtitle={s.linkPreviews ? t("settings.chats.linkPreviewsOn") : t("settings.chats.linkPreviewsOff")} chevron={false} trailing={<Switch checked={s.linkPreviews} onChange={(v) => set({ linkPreviews: v })} label={t("settings.chats.linkPreviews")} />} />
+      </Group>
+      <LockedChatsSettings />
+      <Group title={t("settings.chats.history")} className="mb-0">
+        <Row
+          icon={Trash2}
+          title={t("settings.chats.clearAll")}
+          subtitle={t("settings.chats.clearAllSub")}
+          danger
+          chevron={false}
+          onClick={() =>
+            setConfirm({
+              title: t("settings.chats.clearAllTitle"),
+              body: t("settings.chats.clearAllBody"),
+              label: t("settings.chats.clearAllAction"),
+              danger: true,
+              run: () => {
+                for (const c of state.chats) act({ type: "clear", chatId: c.id });
+                toast(t("settings.chats.cleared"));
+              },
+            })
+          }
+        />
+      </Group>
+      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
+      <PickerSheet open={timer} onClose={() => setTimer(false)} title={t("settings.chats.timer")}>
+        <div className={SHEET_CARD}>
+          <Choices
+            label={t("settings.chats.timer")}
+            value={s.defaultDisappearing}
+            options={timers}
+            onChange={(v) => {
+              set({ defaultDisappearing: v });
+              setTimer(false);
+              toast(v === "off" ? t("settings.chats.timerOff") : startsWith(v));
+            }}
+          />
+        </div>
+      </PickerSheet>
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+    </Pad>
+  );
+}
+
+// Locked chats: open them, show or hide their row in Chats, change the PIN, or turn chat lock off.
+function LockedChatsSettings() {
+  const { state, sync, toast, lockedOpen, setListView } = useApp();
+  const { s, set } = useSettings();
+  const t = useT();
+  const router = useRouter();
+  const openLocked = useOpenLocked();
+  const [hasPin, setHasPin] = useState<boolean | null>(null);
+  const [ask, setAsk] = useState<null | "change" | "off">(null);
+  const count = state.chats.filter((c) => c.locked).length;
+
+  useEffect(() => {
+    let alive = true;
+    void chatLockStatus().then((r) => alive && setHasPin(r.hasPin));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const view = () => {
+    if (!lockedOpen) return openLocked.ask(true);
+    setListView("locked");
+    router.push("/chats");
+  };
+
+  return (
+    <>
+      <Group title={t("chats.locked")} note={t("settings.locked.note")}>
+        <Row
+          icon={Lock}
+          title={t("chats.locked")}
+          subtitle={count ? t("settings.locked.count", { count }) : hasPin ? t("settings.locked.none") : t("settings.locked.start")}
+          chevron={count > 0}
+          onClick={count > 0 ? view : undefined}
+        />
+        <Row
+          icon={Eye}
+          title={t("settings.locked.show")}
+          subtitle={s.lockedChatsInList ? t("settings.locked.showOn") : t("settings.locked.showOff")}
+          chevron={false}
+          trailing={<Switch checked={s.lockedChatsInList} onChange={(v) => set({ lockedChatsInList: v })} label={t("settings.locked.showLabel")} />}
+        />
+        {hasPin && <Reveal><Row icon={KeyRound} title={t("settings.locked.changePin")} subtitle={t("settings.locked.changePinSub")} chevron={false} onClick={() => setAsk("change")} /></Reveal>}
+        {hasPin && <Reveal><Row icon={LockOpen} title={t("settings.locked.turnOff")} subtitle={t("settings.locked.turnOffSub")} danger chevron={false} onClick={() => setAsk("off")} /></Reveal>}
+      </Group>
+      {openLocked.sheet}
+      <PinSheet
+        open={ask === "change"}
+        onClose={() => setAsk(null)}
+        title={t("settings.locked.changePin")}
+        steps={[
+          { key: "current", title: t("settings.locked.currentPin"), hint: t("settings.locked.currentPinHint") },
+          { key: "next", title: t("settings.locked.newPin"), hint: t("settings.locked.newPinHint") },
+          { key: "again", title: t("settings.locked.newPinAgain"), hint: t("info.lock.againHint"), confirms: "next" },
+        ]}
+        submitLabel={t("settings.locked.changePin")}
+        onSubmit={({ current, next }) => changeChatLockPin(current, next)}
+        onDone={() => toast(t("settings.locked.pinChanged"))}
+      />
+      <PinSheet
+        open={ask === "off"}
+        onClose={() => setAsk(null)}
+        title={t("settings.locked.turnOff")}
+        steps={[{ key: "pin", title: t("info.pin.enter"), hint: t("settings.locked.turnOffHint") }]}
+        submitLabel={t("settings.locked.turnOff")}
+        onSubmit={async ({ pin }) => {
+          const res = await turnOffChatLock(pin);
+          if (res.ok) await sync();
+          return res;
+        }}
+        onDone={() => {
+          setHasPin(false);
+          toast(t("settings.locked.turnedOff"));
+        }}
+      />
+    </>
+  );
+}
+
+// ----- Notifications -----
+
+const noopSubscribe = () => () => {};
+function readPermission(): NotificationPermission | "unsupported" {
+  return typeof window !== "undefined" && "Notification" in window ? Notification.permission : "unsupported";
+}
+
+function NotificationsSection() {
+  const { s, set, toast } = useSettings();
+  const t = useT();
+  const perm = useSyncExternalStore(noopSubscribe, readPermission, () => "unsupported" as const);
+  const [, bump] = useState(0);
+  const [push, setPush] = useState<PushState>("off");
+  const [pushBusy, setPushBusy] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void pushState().then((v) => {
+      if (alive) setPush(v);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const allow = async () => {
+    const result = await Notification.requestPermission();
+    bump((n) => n + 1);
+    toast(result === "granted" ? t("settings.notify.desktopOn") : t("settings.notify.stayOff"));
+  };
+  const togglePush = async (on: boolean) => {
+    setPushBusy(true);
+    if (on) {
+      const problem = await enablePush();
+      toast(problem ? t(`errors.push.${problem}`) : t("settings.notify.pushOn"));
+    } else {
+      await disablePush().catch(() => {});
+      toast(t("settings.notify.pushOff"));
+    }
+    setPush(await pushState());
+    setPushBusy(false);
+  };
+  const pushText: Record<PushState, string> = {
+    on: t("settings.notify.closedOn"),
+    off: t("settings.notify.closedOff"),
+    denied: t("settings.notify.blocked"),
+    unsupported: t("settings.notify.closedUnsupported"),
+  };
+  // Each kind of alert, and how alerts look: a name, one line, a switch.
+  type Item = { key: keyof Settings["notifications"]; icon: LucideIcon; title: string; sub: string };
+  const kinds: Item[] = [
+    { key: "messages", icon: MessageCircle, title: t("settings.notify.messages"), sub: t("settings.notify.messagesSub") },
+    { key: "groups", icon: Users, title: t("settings.notify.groups"), sub: t("settings.notify.groupsSub") },
+    { key: "calls", icon: Phone, title: t("settings.notify.calls"), sub: t("settings.notify.callsSub") },
+  ];
+  const style: Item[] = [
+    { key: "previews", icon: Eye, title: t("settings.notify.previews"), sub: t("settings.notify.previewsSub") },
+    { key: "sounds", icon: Volume2, title: t("settings.notify.sounds"), sub: t("settings.notify.soundsSub") },
+  ];
+  const toggle = (i: Item) => (
+    <Row
+      key={i.key}
+      icon={i.icon}
+      title={i.title}
+      subtitle={i.sub}
+      chevron={false}
+      trailing={<Switch checked={s.notifications[i.key]} onChange={(v) => set({ notifications: { ...s.notifications, [i.key]: v } })} label={i.title} />}
+    />
+  );
+  const permText =
+    perm === "granted"
+      ? t("settings.notify.permGranted")
+      : perm === "denied"
+        ? t("settings.notify.blocked")
+        : perm === "unsupported"
+          ? t("settings.notify.permUnsupported")
+          : t("settings.notify.permDefault");
+  return (
+    <Pad>
+      <Group note={t("settings.notify.footer")}>
+        <Row
+          icon={Bell}
+          title={t("settings.notify.desktop")}
+          subtitle={permText}
+          chevron={false}
+          onClick={perm === "default" ? allow : undefined}
+          trailing={perm === "default" ? <Button size="sm" onClick={allow}>{t("settings.notify.allow")}</Button> : <span className="text-[14px] text-muted-foreground">{perm === "granted" ? t("settings.notify.on") : t("settings.notify.off")}</span>}
+        />
+        <Row
+          icon={Smartphone}
+          title={t("settings.notify.closed")}
+          subtitle={pushText[push]}
+          chevron={false}
+          trailing={<Switch checked={push === "on"} disabled={pushBusy || push === "unsupported" || push === "denied"} onChange={(v) => void togglePush(v)} label={t("settings.notify.closed")} />}
+        />
+      </Group>
+      <Group title={t("settings.notify.sendFor")}>{kinds.map(toggle)}</Group>
+      <Group title={t("settings.notify.style")}>{style.map(toggle)}</Group>
+      <Group title={t("settings.notify.tone")} className="mb-0" note={s.notifications.sounds ? t("settings.notify.toneOn") : t("settings.notify.toneOff")}>
+        <div role="radiogroup" aria-label={t("settings.notify.tone")} className={cn("divide-y divide-foreground/[0.07] transition-opacity", !s.notifications.sounds && "opacity-60")}>
+          {TONES.map((tone) => {
+            const on = s.tone === tone.id;
+            const name = t(tone.label);
+            return (
+              <div key={tone.id} className="flex items-center gap-2 pe-3">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => {
+                    set({ tone: tone.id });
+                    void previewTone(tone.id);
+                  }}
+                  className="flex min-w-0 flex-1 items-center gap-3.5 py-3 ps-4 text-start md:py-2.5"
+                >
+                  <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+                    <Tick on={on} size={13} strokeWidth={2.6} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[15.5px] font-medium">{name}</span>
+                    <span className="mt-0.5 block text-[13px] text-muted-foreground">{t(tone.hint)}</span>
+                  </span>
+                </button>
+                <IconButton label={t("settings.notify.play", { tone: name })} icon={Play} size="sm" tone="ghost" iconSize={14} className="bg-foreground/[0.06]" onClick={() => void previewTone(tone.id)} />
+              </div>
+            );
+          })}
+        </div>
+      </Group>
+    </Pad>
+  );
+}
+
+// ----- Storage -----
+
+function StorageSection() {
+  const { state, toast } = useApp();
+  const { t, format: f } = useI18n();
+  const all = Object.values(state.messages).flat();
+  const media = all.filter((m) => m.kind === "image" || m.kind === "sticker" || m.kind === "voice");
+  const docs = all.filter((m) => m.kind === "document");
+  const docBytes = docs.reduce((n, m) => n + (m.meta.size ?? 0), 0);
+  const texts = all.filter((m) => m.kind === "text").length;
+  const mine = state.statuses.filter((s) => s.userId === state.me.id).length;
+  const rows = [
+    { key: "chats", label: t("settings.storage.chats"), value: f.number(state.chats.length) },
+    { key: "texts", label: t("settings.storage.texts"), value: f.number(texts) },
+    { key: "media", label: t("settings.storage.media"), value: f.number(media.length) },
+    { key: "docs", label: t("settings.storage.documents"), value: docs.length ? t("settings.storage.documentsValue", { count: f.number(docs.length), size: f.bytes(docBytes) }) : t("settings.storage.none") },
+    { key: "statuses", label: t("settings.storage.statuses"), value: t("settings.storage.statusesValue", { mine, others: state.statuses.length - mine }) },
+    { key: "calls", label: t("settings.storage.calls"), value: f.number(state.calls.length) },
+  ];
+  return (
+    <Pad>
+      <Group title={t("settings.storage.saved")} note={t("settings.storage.note")}>
+        {rows.map((r) => (
+          <div key={r.key} className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">
+            <span className="text-[15px] font-medium">{r.label}</span>
+            <span className="text-end text-[14px] tabular-nums text-muted-foreground">{r.value}</span>
+          </div>
+        ))}
+      </Group>
+      <Group note={t("settings.storage.zipNote")} className="mb-0">
+        <Row icon={Download} title={t("settings.data.download")} subtitle={t("settings.data.downloadSub")} chevron={false} onClick={() => downloadData(toast, t)} />
+      </Group>
+    </Pad>
+  );
+}
+
+// ----- Appearance and accessibility -----
+
+function AppearanceSection() {
+  const t = useT();
+  return (
+    <Pad>
+      <Group title={t("common.language")} note={t("settings.appearance.languageHint")} className="mb-0">
+        <LanguageList />
+      </Group>
+    </Pad>
+  );
+}
+
+// The text sizes Settings → Accessibility offers. The setup's Look step has the same three.
+function textSizeOptions(t: Translate): { value: string; label: string }[] {
+  return [
+    { value: "1", label: t("settings.a11y.sizeDefault") },
+    { value: "1.12", label: t("settings.a11y.sizeLarger") },
+    { value: "1.25", label: t("settings.a11y.sizeLargest") },
+  ];
+}
+
+function AccessibilitySection() {
+  const { s, set } = useSettings();
+  const t = useT();
+  return (
+    <Pad>
+      <Group title={t("settings.a11y.motion")}>
+        <Row icon={Zap} title={t("settings.a11y.reduceMotion")} subtitle={t("settings.a11y.reduceMotionSub")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
+        <Row icon={Contrast} title={t("settings.a11y.highContrast")} subtitle={t("settings.a11y.highContrastSub")} chevron={false} trailing={<Switch checked={s.highContrast} onChange={(v) => set({ highContrast: v })} label={t("settings.a11y.highContrast")} />} />
+      </Group>
+      <Group title={t("settings.a11y.textSize")} note={t("settings.a11y.textNote")} plain className="mb-0">
+        <Segmented
+          id="text-scale"
+          label={t("settings.a11y.textSize")}
+          options={textSizeOptions(t)}
+          value={String(s.textScale)}
+          onChange={(v) => set({ textScale: Number(v) as Settings["textScale"] })}
+        />
+      </Group>
+    </Pad>
+  );
+}
+
+// ----- Help -----
+
+const FAQS: [Key, Key][] = [
+  ["settings.help.q1", "settings.help.a1"],
+  ["settings.help.q2", "settings.help.a2"],
+  ["settings.help.q3", "settings.help.a3"],
+  ["settings.help.q4", "settings.help.a4"],
+  ["settings.help.q5", "settings.help.a5"],
+  ["settings.help.q6", "settings.help.a6"],
+];
+
+function HelpSection() {
+  const t = useT();
+  const [open, setOpen] = useState<number | null>(0);
+  const [keys, setKeys] = useState(false);
+  return (
+    <Pad>
+      <Group>
+        <Row icon={ListChecks} title={t("setup.labelAgain")} subtitle={t("settings.help.setupSub")} href="/setup" />
+        <Row icon={Keyboard} title={t("chats.menu.keyboard")} subtitle={t("settings.help.shortcutsSub")} onClick={() => setKeys(true)} />
+      </Group>
+      <ShortcutsSheet open={keys} onClose={() => setKeys(false)} />
+      <Group title={t("settings.help.questions")}>
+        {FAQS.map(([q, a], i) => (
+          <div key={q}>
+            <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]">
+              <span className="flex-1 text-[15px] leading-snug font-medium">{t(q)}</span>
+              <ChevronRight size={18} aria-hidden className={cn("shrink-0 text-muted-foreground/60 transition-transform duration-200", open === i ? "rotate-90" : "rtl:-scale-x-100")} />
+            </button>
+            <motion.div initial={false} animate={{ height: open === i ? "auto" : 0, opacity: open === i ? 1 : 0 }} transition={spring} className="overflow-hidden">
+              <p className="px-4 pb-4 text-[14px] leading-relaxed text-muted-foreground">{t(a)}</p>
+            </motion.div>
+          </div>
+        ))}
+      </Group>
+      <Group title={t("settings.help.does")}>
+        <div className="flex flex-col gap-3 px-4 py-4 text-[14.5px] leading-relaxed text-muted-foreground">
+          <p>{t("settings.help.does1")}</p>
+          <p>{t("settings.help.does2")}</p>
+          <p>{t("settings.help.does3")}</p>
+          <p>{t("settings.help.does4")}</p>
+        </div>
+      </Group>
+      <Group title={t("settings.help.doesnt")} note={t("settings.help.version", { version: "1.0" })} className="mb-0">
+        <div className="flex flex-col gap-3 px-4 py-4 text-[14.5px] leading-relaxed text-muted-foreground">
+          <p>{t("settings.help.doesnt1")}</p>
+          <p>{t("settings.help.doesnt2")}</p>
+        </div>
+      </Group>
+    </Pad>
+  );
+}

@@ -1,0 +1,92 @@
+import type { Id, Message, Meta, User } from "./types";
+
+// Rules about message extras that the browser and the server both need: live location timing,
+// the web link a preview is built for, and the names a mention shows as.
+
+const MIN_MS = 60_000;
+
+// How long a live location can be shared for.
+export const LIVE_DURATIONS = [
+  { ms: 15 * MIN_MS, label: "15 minutes" },
+  { ms: 60 * MIN_MS, label: "1 hour" },
+  { ms: 8 * 60 * MIN_MS, label: "8 hours" },
+] as const;
+
+// How often a sharing device sends a new position, at most.
+export const LIVE_EVERY_MS = 15_000;
+
+// "live" while it runs, "ended" once it ran out or was stopped, null for a plain pin.
+export function liveState(meta: Meta, now: number): "live" | "ended" | null {
+  const live = meta.live;
+  if (!live) return null;
+  return live.ended || now >= live.until ? "ended" : "live";
+}
+
+const LINK = /https?:\/\/[^\s<>"]+/i;
+
+// The first http or https link in a message, without the punctuation that often follows one in a
+// sentence ("see https://example.com."). Null when there is none.
+export function firstLink(body: string): string | null {
+  const match = LINK.exec(body);
+  if (!match) return null;
+  let url = match[0];
+  // Trailing punctuation, and a closing bracket that doesn't close one inside the link.
+  for (;;) {
+    const last = url.at(-1) ?? "";
+    if (".,;:!?'".includes(last)) url = url.slice(0, -1);
+    else if (last === ")" && (url.match(/\(/g)?.length ?? 0) < (url.match(/\)/g)?.length ?? 0)) url = url.slice(0, -1);
+    else if (last === "]" && !url.includes("[")) url = url.slice(0, -1);
+    else break;
+  }
+  if (url.length > 2048) return null;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+export const EVERYONE = "everyone";
+
+// The words each mention in a message shows as: "@Ben Pin" for a person, "@everyone" for everyone.
+// Longest first, so "@Ben Pinto" isn't read as "@Ben Pin" followed by "to".
+export function mentionLabels(m: Pick<Message, "meta">, users: Record<Id, User | undefined>): { label: string; id: Id }[] {
+  const out: { label: string; id: Id }[] = [];
+  for (const id of m.meta.mentions ?? []) {
+    const name = users[id]?.name;
+    if (name) out.push({ label: `@${name}`, id });
+  }
+  if (m.meta.mentionAll) out.push({ label: `@${EVERYONE}`, id: EVERYONE });
+  return out.sort((a, b) => b.label.length - a.label.length);
+}
+
+// Whether a message names this person, directly or with @everyone.
+export function mentionsUser(m: Pick<Message, "meta" | "senderId" | "kind">, userId: Id): "direct" | "everyone" | null {
+  if (m.senderId === userId || m.kind !== "text") return null;
+  if (m.meta.mentions?.includes(userId)) return "direct";
+  if (m.meta.mentionAll) return "everyone";
+  return null;
+}
+
+// The people a composer's text mentions: every "@Name" of someone in the group, and "@everyone" when allowed.
+export function findMentions(text: string, members: User[], allowEveryone: boolean): { mentions: Id[]; mentionAll: boolean } {
+  const mentions: Id[] = [];
+  const lower = text.toLowerCase();
+  for (const u of [...members].sort((a, b) => b.name.length - a.name.length)) {
+    const label = `@${u.name}`.toLowerCase();
+    let at = lower.indexOf(label);
+    while (at !== -1) {
+      // A mention starts the text or follows a space, and ends at a word boundary.
+      const before = at === 0 ? " " : lower[at - 1];
+      const after = lower[at + label.length] ?? " ";
+      if (/\s|[(“"']/.test(before) && !/[\p{L}\p{N}_]/u.test(after)) {
+        mentions.push(u.id);
+        break;
+      }
+      at = lower.indexOf(label, at + 1);
+    }
+  }
+  const mentionAll = allowEveryone && /(^|\s)@everyone(?![\p{L}\p{N}_])/iu.test(text);
+  return { mentions: Array.from(new Set(mentions)), mentionAll };
+}

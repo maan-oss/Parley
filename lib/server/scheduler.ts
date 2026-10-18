@@ -1,0 +1,117 @@
+import { parseLang, t } from "../i18n";
+import { normaliseState } from "../defaults";
+import { all, one, run } from "./pg";
+import { moveLegacyMessages } from "./docs";
+import { pushToUser } from "./push";
+import { sweepStatuses } from "./statuses";
+import { deliverDue } from "./scheduled";
+import { sweepStaleUploads } from "./uploads";
+import { sweepAttempts } from "./security";
+import type { State } from "../types";
+
+// Reminders for scheduled calls: five minutes before, and for ten minutes after the start time.
+// Runs inside the Node server (see instrumentation.ts). People with Parley open get an in-app reminder instead.
+// The alert is written in the language saved in the person's own settings (the one their app shows), so the
+// service worker can show it as it comes.
+// The same tick clears out status updates once they are a day old, abandoned uploads, and expired sign-in attempt counts.
+// Scheduled messages are sent on their own tick, every five seconds, so one goes within about that of its time.
+
+type Globals = typeof globalThis & { __parleyScheduler?: ReturnType<typeof setInterval>; __parleyDue?: ReturnType<typeof setInterval> };
+const g = globalThis as Globals;
+
+// A timer's job runs to its end before the next one starts, as each did when the database was synchronous.
+function once(job: () => Promise<void>): () => void {
+  let running = false;
+  return () => {
+    if (running) return;
+    running = true;
+    void job().finally(() => {
+      running = false;
+    });
+  };
+}
+
+async function tick() {
+  const now = Date.now();
+  // Only the saved copies whose latest scheduled call is not yet 10 minutes past (docs.call_at, kept by writeDoc).
+  const rows = await all<{ user_id: string; json: string }>("SELECT user_id, json FROM docs WHERE call_at IS NOT NULL AND call_at >= ?", [now - 10 * 60_000]);
+  for (const row of rows) {
+    // One copy that doesn't read must not stop the others from being checked.
+    let doc: State;
+    try {
+      doc = normaliseState(JSON.parse(row.json) as State);
+    } catch {
+      continue;
+    }
+    if (!doc.settings.notifications.calls) continue;
+    for (const call of doc.scheduled) {
+      const key = `${row.user_id}:${call.id}`;
+      const minutes = (call.at - now) / 60_000;
+      if (minutes > 5 || minutes < -10) continue;
+      // Recorded before the alert goes out. Only the first machine to record a reminder sends it.
+      const first = await one<{ key: string }>("INSERT INTO call_reminders (key, sent_at) VALUES (?, ?) ON CONFLICT (key) DO NOTHING RETURNING key", [key, now]);
+      if (!first) continue;
+      const lang = parseLang(doc.settings.language);
+      const who = doc.users[call.userId]?.name.split(" ")[0] ?? t(lang, "calls.link.someone");
+      void pushToUser(row.user_id, {
+        title: t(lang, call.media === "video" ? "calls.reminder.videoWith" : "calls.reminder.voiceWith", { name: who }),
+        body: minutes > 0.5 ? t(lang, "calls.reminder.startsIn", { count: Math.round(minutes) }) : t(lang, "calls.schedule.startingNow"),
+        tag: `sched-${call.id}`,
+        url: "/calls",
+      });
+    }
+  }
+  await run("DELETE FROM call_reminders WHERE sent_at < ?", [now - 2 * 24 * 60 * 60_000]);
+}
+
+// Stops the timers (on shutdown). A tick already running finishes first.
+export function stopScheduler() {
+  if (g.__parleyScheduler) clearInterval(g.__parleyScheduler);
+  if (g.__parleyDue) clearInterval(g.__parleyDue);
+  g.__parleyScheduler = undefined;
+  g.__parleyDue = undefined;
+}
+
+export function startScheduler() {
+  if (g.__parleyScheduler) return;
+  // Copies saved before messages had rows move over in the background, a few at a time, and the work stops when done.
+  const moveOlder = async () => {
+    try {
+      if ((await moveLegacyMessages(50)) > 0) setImmediate(() => void moveOlder());
+    } catch (err) {
+      console.error("moving older copies", err);
+    }
+  };
+  setTimeout(() => void moveOlder(), 1000);
+  g.__parleyScheduler = setInterval(
+    once(async () => {
+      try {
+        await tick();
+      } catch (err) {
+        console.error("scheduler", err);
+      }
+      try {
+        await sweepStatuses();
+      } catch (err) {
+        console.error("status sweep", err);
+      }
+      try {
+        await sweepStaleUploads();
+        await sweepAttempts();
+      } catch (err) {
+        console.error("upload and attempt sweep", err);
+      }
+    }),
+    30_000,
+  );
+  g.__parleyDue = setInterval(
+    once(async () => {
+      try {
+        await deliverDue();
+      } catch (err) {
+        console.error("scheduled messages", err);
+      }
+    }),
+    5_000,
+  );
+}

@@ -1,0 +1,1924 @@
+import { randomBytes, randomUUID } from "node:crypto";
+import { failure, type ErrorCode, type Failure } from "../i18n/errors";
+import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
+import { t } from "../i18n";
+import { all, one, run, tx } from "./pg";
+import { emit } from "./bus";
+import { saveMeet } from "./meet-profile";
+import { applyOps, readDoc } from "./docs";
+import { userFor, userRow } from "./accounts";
+import { addToContacts, audienceOf, contactListOf, mayAddToGroups, mayMessage } from "./contacts";
+import {
+  STATUS_SETTING_KEYS,
+  deleteStatus,
+  postStatus,
+  reactToStatus,
+  statusAudienceChanged,
+  statusPairBefore,
+  statusPairChanged,
+  statusQuote,
+  statusRule,
+  statusSettingsProblem,
+  viewStatus,
+} from "./statuses";
+import { pushToUser } from "./push";
+import { checkEnvelope, envelopeFor, ownersOf } from "./e2e";
+import { clearMeta, encryptsKind } from "../e2e/envelope";
+import { hasOpened, isViewOnceMedia, recordOpen, registerViewOnce, viewOnceByMessage } from "./view-once";
+import { mediaUnusable, removeMedia } from "./uploads";
+import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
+import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, pinSpanOk } from "../message-policy";
+import { LOCAL_OPS, type Op } from "../ops";
+import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "../folders";
+import {
+  BROADCAST_ID,
+  BROADCAST_KINDS,
+  BROADCAST_MAX,
+  BROADCAST_NAME_MAX,
+  GROUP_DESCRIPTION_MAX,
+  GROUP_NAME_MAX,
+  GROUP_WHO,
+  permissionNotice,
+  type GroupAction,
+} from "../groups";
+import { notice, noticeText, type NoticeKey, type NoticeVars } from "../notices";
+import { messagePreview } from "../preview";
+import { isMuted } from "../mute";
+import type { ServerEvent, TypingKind } from "../protocol";
+import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Settings, State, Ticks, ToneName, User, Visibility } from "../types";
+
+// ----- Chat and membership lookups (the authoritative copy lives in Postgres) -----
+
+interface ChatRow {
+  id: string;
+  kind: "direct" | "group" | "announcement";
+  name: string;
+  description: string;
+  hue: number;
+  photo: string | null;
+  community_id: string | null;
+  created_by: string | null;
+  created_at: number;
+  // A group's rules: 'all' or 'admins' (lib/groups.ts).
+  perm_edit: string;
+  // Advanced chat privacy: 1 when export, forwarding and saving media are off in this chat (commitChatPrivacy).
+  advanced_privacy: number;
+  // Group setting: 1 when people who join with the invite link wait for an admin to approve them.
+  join_approval: number;
+  perm_send: string;
+  perm_add: string;
+}
+
+export function chatRow(id: string): Promise<ChatRow | undefined> {
+  return one<ChatRow>("SELECT * FROM chats WHERE id = ?", [id]);
+}
+
+async function memberRows(chatId: string): Promise<{ user_id: string; role: string }[]> {
+  // Longest-standing first. People who joined together keep the order they were added in.
+  // Ties on joined_at fall back to the primary key (user_id): Postgres has no rowid to keep insertion order.
+  return all<{ user_id: string; role: string }>("SELECT user_id, role FROM chat_members WHERE chat_id = ? ORDER BY joined_at, seq", [chatId]);
+}
+
+export async function memberIds(chatId: string): Promise<string[]> {
+  return (await memberRows(chatId)).map((r) => r.user_id);
+}
+
+async function roleOf(chatId: string, userId: string): Promise<string | null> {
+  const row = await one<{ role: string }>("SELECT role FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, userId]);
+  return row?.role ?? null;
+}
+
+export async function isMember(chatId: string, userId: string): Promise<boolean> {
+  return (await roleOf(chatId, userId)) !== null;
+}
+
+export async function isBlocked(by: string, who: string): Promise<boolean> {
+  return (await one("SELECT 1 FROM blocks WHERE user_id = ? AND blocked_id = ?", [by, who])) !== undefined;
+}
+
+// Whether a one-to-one chat has a block either way between its two people (groups never do).
+async function blockedInChat(chatId: string, actor: string): Promise<boolean> {
+  const row = await chatRow(chatId);
+  if (!row || row.kind !== "direct") return false;
+  const other = (await memberIds(chatId)).find((x) => x !== actor);
+  return !!other && ((await isBlocked(other, actor)) || (await isBlocked(actor, other)));
+}
+
+function directId(a: string, b: string): string {
+  return `d_${[a, b].sort().join("_")}`;
+}
+
+// A person's chat with themselves ("Message yourself"): a direct chat of one. Their other devices see it too.
+export function selfChatId(userId: string): string {
+  return directId(userId, userId);
+}
+
+// Whether a chat may carry an envelope with no other recipients: the chat of one person (their own), or a chat where
+// the sender is now the only member (everyone else left). Nobody else can read such a message, so it may be empty.
+export async function chatAllowsEmpty(chatId: string, userId: string): Promise<boolean> {
+  return chatId === selfChatId(userId) || (await memberIds(chatId)).every((id) => id === userId);
+}
+
+// Everyone who shares at least one chat with this person.
+export async function contactsOf(userId: string): Promise<string[]> {
+  const rows = await all<{ id: string }>(
+    `SELECT DISTINCT b.user_id AS id FROM chat_members a
+       JOIN chat_members b ON a.chat_id = b.chat_id
+       WHERE a.user_id = ? AND b.user_id != ?`,
+    [userId, userId],
+  );
+  return rows.map((r) => r.id);
+}
+
+async function hasChat(viewer: string, chatId: string): Promise<boolean> {
+  const doc = await readDoc(viewer);
+  return !!doc && doc.chats.some((c) => c.id === chatId);
+}
+
+// A person's first name, for the lines a chat shows. "" when they're gone; the line then says "Someone" in
+// the reader's language (lib/notices.ts).
+async function nameOf(userId: string): Promise<string> {
+  return (await userRow(userId))?.name.split(" ")[0] ?? "";
+}
+
+// The language a person reads Parley in, for the few words the server writes for them alone.
+async function langOf(userId: string): Promise<Lang> {
+  return parseLang((await settingsOf(userId))?.language);
+}
+
+// ----- Building what each person should see -----
+
+export async function adminsOf(chatId: string): Promise<string[]> {
+  return (await all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND role = 'admin' ORDER BY joined_at, seq", [chatId])).map((r) => r.user_id);
+}
+
+const who = (v: string | null | undefined): GroupWho => (v === "admins" ? "admins" : "all");
+
+// A group's rules as saved. Rows from before the rules existed read as the defaults.
+export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "perm_add">): GroupPermissions {
+  return { editInfo: row.perm_edit === "all" ? "all" : "admins", send: who(row.perm_send), addMembers: who(row.perm_add) };
+}
+
+// Whether this person may do this in a chat by its rules: admins always may, other members of a group
+// when the rule says everyone. Announcement channels are for admins.
+// A draft is kept only as its envelope, sealed to this person's own devices (lib/e2e/client.ts). Plain text from a browser
+// that predates that is dropped rather than stored. A draftCipher must be an envelope from this person's devices, or "" for
+// no draft. Returns the patch to apply, or null when the draft is malformed.
+type ChatPatch = Extract<Op, { type: "chat" }>["patch"];
+async function checkedDraft(userId: string, patch: ChatPatch): Promise<ChatPatch | null> {
+  const kept: ChatPatch = { ...patch };
+  delete kept.draft;
+  if (kept.draftCipher === undefined || kept.draftCipher === "") return kept;
+  return (await checkEnvelope(userId, kept.draftCipher, undefined, true)).ok ? kept : null;
+}
+
+async function allowedIn(row: ChatRow, actor: string, action: GroupAction): Promise<boolean> {
+  const role = await roleOf(row.id, actor);
+  if (role === null || row.kind === "direct") return false;
+  if (role === "admin") return true;
+  return row.kind === "group" && permissionsOf(row)[action] === "all";
+}
+
+// A group's photo as a /media/ path, for the people in it. "" when there is none.
+export async function chatPhotoFor(viewer: string, row: Pick<ChatRow, "id" | "photo">): Promise<string> {
+  return row.photo && (await isMember(row.id, viewer)) ? `/media/${row.photo}` : "";
+}
+
+async function chatView(viewer: string, row: ChatRow, members: string[], lastAt: number): Promise<Chat> {
+  let name = row.name;
+  let hue = row.hue;
+  let photo = await chatPhotoFor(viewer, row);
+  if (row.kind === "direct" && row.id === selfChatId(viewer)) {
+    // Message yourself is named for what it is, with the viewer's own photo and colour.
+    const me = await userFor(viewer, viewer);
+    name = t(await langOf(viewer), "chats.messageYourself");
+    hue = me?.hue ?? row.hue;
+    photo = me?.photo ?? "";
+  } else if (row.kind === "direct") {
+    const other = members.find((m) => m !== viewer);
+    const u = other ? await userFor(viewer, other) : null;
+    name = u?.name ?? t(await langOf(viewer), "settings.deleteAccount.name");
+    hue = u?.hue ?? row.hue;
+    photo = u?.photo ?? "";
+  }
+  return {
+    id: row.id,
+    kind: row.kind,
+    name,
+    hue,
+    photo,
+    description: row.description,
+    memberIds: members,
+    admins: await adminsOf(row.id),
+    communityId: row.community_id,
+    pinned: false,
+    archived: false,
+    mutedUntil: 0,
+    locked: false,
+    advancedPrivacy: row.advanced_privacy === 1,
+    joinApproval: row.join_approval === 1,
+    unread: 0,
+    draft: "",
+    lastAt,
+    wallpaper: "default",
+    // A chat new to this person starts with their default timer. One they already have keeps its own (see ops.ts).
+    disappearing: (await settingsOf(viewer))?.defaultDisappearing ?? "off",
+    exited: false,
+    ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
+  };
+}
+
+async function usersOp(viewer: string, ids: string[]): Promise<Op[]> {
+  const users: User[] = [];
+  for (const id of ids) {
+    const u = await userFor(viewer, id);
+    if (u) users.push(u);
+  }
+  return users.length ? [{ type: "upsertUsers", users }] : [];
+}
+
+// Ops that bring a viewer up to date on one chat: the people in it, and the chat itself.
+async function chatOps(viewer: string, chatId: string, messages: Message[] = []): Promise<Op[]> {
+  const row = await chatRow(chatId);
+  if (!row) return [];
+  const members = await memberIds(chatId);
+  return [...(await usersOp(viewer, members)), { type: "newChat", chat: await chatView(viewer, row, members, Date.now()), messages }];
+}
+
+// A system line: a key in the notices namespace and its values, which each reader's screen puts into their
+// own language (lib/notices.ts). The body keeps the English, for copies that can't read the notice.
+type Line = { key: NoticeKey; vars?: NoticeVars };
+
+function lineFields(line: Line): Pick<Message, "body" | "meta"> {
+  const n = notice(line.key, line.vars);
+  return { body: noticeText("en", n, "", false), meta: { notice: n } };
+}
+
+// The same line (same id), worded for one reader.
+function withLine(base: Message, line: Line): Message {
+  return { ...base, ...lineFields(line) };
+}
+
+// One system line, worded for each person: "You changed…" for whoever did it, "Ada changed…" for everyone
+// else. Every copy has the same id, so the line shows once however it arrives.
+function lineFor(base: Message, actor: string, viewer: string, line: (you: boolean) => Line): Message {
+  return withLine(base, line(viewer === actor));
+}
+
+function systemMessage(chatId: string, senderId: string, line: Line): Message {
+  return {
+    id: randomUUID(),
+    chatId,
+    senderId,
+    kind: "system",
+    ...lineFields(line),
+    replyToId: null,
+    forwarded: false,
+    createdAt: Date.now(),
+    ticks: "read",
+    starred: false,
+    deleted: false,
+    edited: false,
+    reactions: {},
+  };
+}
+
+// Writes ops into one person's saved copy and pushes them to their open tabs.
+// Returns how many tabs received them.
+export async function send(viewer: string, ops: Op[], exceptClientId?: string): Promise<number> {
+  if (ops.length === 0) return 0;
+  await applyOps(viewer, ops);
+  return emit(viewer, { type: "ops", ops }, exceptClientId);
+}
+
+async function setTicks(owner: string, messageIds: string[], ticks: Ticks) {
+  if (messageIds.length) await send(owner, [{ type: "ticks", messageIds, ticks, at: Date.now() }]);
+}
+
+async function settingsOf(userId: string): Promise<Settings | null> {
+  return (await readDoc(userId))?.settings ?? null;
+}
+
+// ----- Messages -----
+
+const KINDS: MessageKind[] = ["text", "image", "document", "voice", "contact", "poll", "location", "sticker", "album", "video", "event"];
+const RSVP_CHOICES = ["yes", "maybe", "no"];
+const MAX_ALBUM = 100;
+
+function cleanMeta(meta: Message["meta"]): Message["meta"] {
+  const out: Message["meta"] = { ...meta };
+  // A status quote is built by the server (see commitInsert), never taken from the browser.
+  delete out.status;
+  // So are link previews, who has opened a view once message, and a live location's timing.
+  delete out.preview;
+  delete out.openedBy;
+  delete out.live;
+  delete out.copies;
+  // Who is going to an event is recorded by rsvp, never taken from the message.
+  delete out.rsvps;
+  // And a system line's notice: only the server writes those.
+  delete out.notice;
+  if (out.viewOnce !== true) delete out.viewOnce;
+  if (out.mentionAll !== true) delete out.mentionAll;
+  if (out.mentions !== undefined && (!Array.isArray(out.mentions) || out.mentions.some((id) => typeof id !== "string"))) delete out.mentions;
+  if (out.src !== undefined && !out.src.startsWith("/media/")) delete out.src;
+  if (out.poster !== undefined && !out.poster.startsWith("/media/")) delete out.poster;
+  if (out.items !== undefined) {
+    out.items = out.items
+      .filter((i) => typeof i.src === "string" && i.src.startsWith("/media/"))
+      .slice(0, MAX_ALBUM)
+      .map((i) => ({ src: i.src, w: Math.max(1, Math.round(i.w)), h: Math.max(1, Math.round(i.h)) }));
+  }
+  return out;
+}
+
+// A shared contact card needs the shared person's profile on the reader's side too.
+async function contactOps(viewer: string, message: Message): Promise<Op[]> {
+  const id = message.kind === "contact" ? message.meta.contactId : undefined;
+  return id ? usersOp(viewer, [id]) : [];
+}
+
+// A message as one person keeps it. An encrypted message keeps only that person's entries (lib/server/e2e.ts).
+async function copyFor(message: Message, userId: string): Promise<Message> {
+  if (!message.cipher) return message;
+  const envelope = JSON.parse(message.cipher) as Parameters<typeof envelopeFor>[0];
+  return { ...message, cipher: envelopeFor(envelope, await ownersOf(Object.keys(envelope.c)), userId) };
+}
+
+async function deliverMessage(actor: string, chatId: string, message: Message, clientId: string) {
+  const members = await memberIds(chatId);
+  const sent: Message = { ...message, senderId: actor, ticks: "sent" };
+
+  // The sender's own copy: already on screen, so skip the tab that sent it.
+  const senderOps = [
+    ...((await hasChat(actor, chatId)) ? [] : await chatOps(actor, chatId)),
+    ...(await contactOps(actor, sent)),
+    { type: "insert" as const, message: await copyFor(sent, actor), bumpUnread: false },
+  ];
+  await send(actor, senderOps, clientId);
+
+  let reached = false;
+  for (const m of members) {
+    if (m === actor) continue;
+    const ops: Op[] = [
+      ...((await hasChat(m, chatId)) ? [] : await chatOps(m, chatId)),
+      ...(await contactOps(m, sent)),
+      { type: "insert", message: await copyFor(sent, m), bumpUnread: true },
+    ];
+    if ((await send(m, ops)) > 0) reached = true;
+    else await alertWhileClosed(m, chatId, sent);
+  }
+  // "Delivered" means at least one other person's open tab received it.
+  if (reached) await setTicks(actor, [message.id], "delivered");
+}
+
+// Someone with no open tab gets a Web Push alert, if their own settings allow it for this chat.
+// Runs after the message is applied to their copy, so the chat and sender are already in it.
+// Being mentioned by name gets through a muted group, as it does on the open-tab alerts.
+async function alertWhileClosed(recipient: string, chatId: string, message: Message) {
+  if ((await isBlocked(recipient, message.senderId)) || (await isBlocked(message.senderId, recipient))) return;
+  const doc = await readDoc(recipient);
+  const chat = doc?.chats.find((c) => c.id === chatId);
+  if (!doc || !chat) return;
+  const mention = mentionsUser(message, recipient);
+  if (isMuted(chat) && mention !== "direct") return;
+  const enabled = chat.kind === "direct" ? doc.settings.notifications.messages : doc.settings.notifications.groups;
+  if (!enabled) return;
+  // In the language the person reads Parley in, as the open-tab alerts are.
+  const lang = parseLang(doc.settings.language);
+  // A locked chat's alert names neither the chat nor the sender, and shows no text.
+  if (chat.locked) {
+    void pushToUser(recipient, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
+    return;
+  }
+  const sender = doc.users[message.senderId]?.name.split(" ")[0] ?? chat.name;
+  const text = doc.settings.notifications.previews ? messagePreview(message, lang) : t(lang, "chats.alert.newMessage");
+  if (mention) {
+    const me = doc.me.name;
+    void pushToUser(recipient, {
+      title: t(lang, "chats.alert.mentioned", { name: sender, chat: chat.name }),
+      body: doc.settings.notifications.previews ? text : mention === "direct" ? `@${me}` : "@everyone",
+      tag: `chat-${chatId}`,
+      url: `/chats/${chatId}`,
+    });
+    return;
+  }
+  void pushToUser(recipient, {
+    title: chat.kind === "direct" ? sender : chat.name,
+    body: chat.kind === "direct" ? text : t(lang, "chats.alert.fromSender", { name: sender, text }),
+    tag: `chat-${chatId}`,
+    url: `/chats/${chatId}`,
+  });
+}
+
+function findMessage(state: State, messageId: string): { chatId: string; message: Message } | null {
+  for (const [chatId, list] of Object.entries(state.messages)) {
+    const message = list.find((m) => m.id === messageId);
+    if (message) return { chatId, message };
+  }
+  return null;
+}
+
+// A refusal carries a code when the browser has words for it in the errors namespace (lib/i18n/errors.ts).
+export type Result = { ok: true } | Failure;
+
+// Why this person can't send to this chat right now, by its rules and by blocks; null when they can. A scheduled
+// message is checked here when it is booked, and again when it goes, the same as a send.
+export async function sendRefusal(actor: string, chatId: string): Promise<ErrorCode | null> {
+  const row = await chatRow(chatId);
+  if (!row) return "chats.gone";
+  if (!(await isMember(row.id, actor))) return "chats.notMember";
+  if (row.kind === "announcement" && (await roleOf(row.id, actor)) !== "admin") return "groups.announcementAdminsOnly";
+  if (row.kind === "group" && !(await allowedIn(row, actor, "send"))) return "groups.sendAdminsOnly";
+  if (await blockedInChat(row.id, actor)) return "chats.blocked";
+  return null;
+}
+
+// Sends a message from the actor to a chat they belong to.
+// A message id is chosen by the browser that sends it: 8 to 64 letters, digits, dashes or underscores.
+const MESSAGE_ID = /^[A-Za-z0-9_-]{8,64}$/;
+const MAX_META_CHARS = 32_000;
+
+// The time a message carries: the browser's, unless it is far off (an outbox sent much later is still kept, but a
+// clock set wrong or a message dated to the future can't reorder a chat or outlive its disappearing timer).
+function sentAt(at: unknown): number {
+  const now = Date.now();
+  return typeof at === "number" && Number.isFinite(at) ? Math.min(Math.max(at, now - 7 * 24 * 3_600_000), now + 60_000) : now;
+}
+
+async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, clientId: string): Promise<Result> {
+  const m = op.message;
+  if (!KINDS.includes(m.kind)) return failure("message.kindUnsupported");
+  if (typeof m.body !== "string" || m.body.length > 4000) return failure("message.tooLong");
+  if (typeof m.id !== "string" || !MESSAGE_ID.test(m.id) || typeof m.chatId !== "string") return failure("sync.failed");
+  // Sent again (a retry after a dropped connection): the first copy stands, and nothing is sent twice.
+  const own = await readDoc(actor);
+  if (own && findMessage(own, m.id)) return { ok: true };
+  const refused = await sendRefusal(actor, m.chatId);
+  if (refused) return failure(refused);
+  const row = (await chatRow(m.chatId)) as ChatRow;
+  // What only the server sets: a new message starts unstarred, unreacted, unedited, undeleted and unpinned, whatever the
+  // browser sent. Its time is checked (see sentAt).
+  const message: Message = {
+    ...m,
+    meta: cleanMeta(m.meta ?? {}),
+    senderId: actor,
+    createdAt: sentAt(m.createdAt),
+    starred: false,
+    deleted: false,
+    edited: false,
+    reactions: {},
+    pinnedAt: undefined,
+    ticksAt: undefined,
+  };
+  if (JSON.stringify(message.meta).length > MAX_META_CHARS) return failure("message.tooLong");
+  // An encrypted message: the text and its details are in the envelope, and only the media pointers are in the clear.
+  if (m.cipher !== undefined) {
+    if (!encryptsKind(message.kind, message.meta)) return failure("e2e.badEnvelope");
+    const checked = await checkEnvelope(actor, m.cipher, undefined, await chatAllowsEmpty(row.id, actor));
+    if (!checked.ok) return failure(checked.code);
+    message.cipher = JSON.stringify(checked.envelope);
+    message.body = "";
+    message.meta = clearMeta(message.meta);
+  } else if (encryptsKind(message.kind, message.meta) && !(message.kind === "location" && m.meta?.live)) {
+    // Text, photos, files and the other encrypted kinds only arrive sealed: the server never keeps their words in the clear.
+    // A live location is the exception, sent in the clear as it always was. Only a location can ask for one (checkLocation
+    // below checks the request), so text can't slip past this by carrying a live flag.
+    return failure("e2e.badEnvelope");
+  }
+  if (message.kind === "album" && (message.meta.items?.length ?? 0) < 2) return failure("media.albumTooSmall");
+  if (message.kind === "image" && !message.meta.src) return failure("media.photoNotUploaded");
+  if (message.kind === "video" && !message.meta.src) return failure("media.videoNotUploaded");
+  if (message.kind === "event") {
+    const event = checkEvent(row, message);
+    if (event) return failure(event);
+  }
+  // A view once file is never sent again in another message, forwarded or not.
+  for (const src of [message.meta.src, message.meta.poster, ...(message.meta.items ?? []).map((i) => i.src)]) {
+    const id = mediaIdOf(src);
+    if (id && (await isViewOnceMedia(id))) return failure("media.viewOnceShared");
+    // A file in parts must be finished before a message can use it (lib/server/uploads.ts).
+    if (id) {
+      const unusable = await mediaUnusable(id, message.meta.viewOnce === true);
+      if (unusable) return unusable;
+    }
+  }
+  const viewOnce = await checkViewOnce(actor, message);
+  if (viewOnce) return failure(viewOnce);
+  const live = checkLocation(message, m.meta?.live);
+  if (live) return failure(live);
+  const mentions = await checkMentions(actor, row, message);
+  if (mentions) return failure(mentions);
+  // A reply to a status update quotes it. Only someone who may see the update can, in their chat with its owner.
+  // A forwarded reply goes on as plain words.
+  const ref = m.meta?.status?.id;
+  if (ref !== undefined && !m.forwarded) {
+    const quote = await statusQuote(actor, ref);
+    if ("error" in quote) return failure(quote.error);
+    if (row.kind !== "direct" || !(await isMember(row.id, quote.ownerId)) || message.kind !== "text") return failure("status.replyInChat");
+    message.meta.status = quote;
+  }
+  if (message.meta.viewOnce && !(await registerViewOnce(mediaIdOf(message.meta.src)!, message.id, row.id, actor))) return failure("media.viewOnceAlreadySent");
+  await deliverMessage(actor, row.id, message, clientId);
+  return { ok: true };
+}
+
+// An event is a card in a group: a name, a start time that is not long past (nor more than two years away), and an
+// optional place. Its answers come later, one at a time (commitShared), so none are kept here.
+const EVENT_LOOKAHEAD_MS = 2 * 365 * 24 * 3_600_000;
+const EVENT_GRACE_MS = 6 * 3_600_000;
+function checkEvent(row: ChatRow, message: Message): ErrorCode | null {
+  if (row.kind !== "group") return "message.eventGroupsOnly";
+  const meta = message.meta;
+  const title = typeof meta.title === "string" ? meta.title.trim() : "";
+  if (!title || title.length > 120) return "message.eventTitle";
+  const starts = Number(meta.startsAt);
+  const now = Date.now();
+  if (!Number.isFinite(starts) || starts < now - EVENT_GRACE_MS || starts > now + EVENT_LOOKAHEAD_MS) return "message.eventTime";
+  const place = typeof meta.place === "string" ? meta.place.trim() : "";
+  if (place.length > 120) return "message.eventPlace";
+  meta.title = title;
+  meta.startsAt = Math.round(starts);
+  if (place) meta.place = place;
+  else delete meta.place;
+  message.body = "";
+  return null;
+}
+
+const mediaIdOf = (src: string | undefined) => (src ? (/^\/media\/([A-Za-z0-9_-]{8,64})$/.exec(src)?.[1] ?? null) : null);
+
+// View once: one photo or video of the sender's own, sent fresh. It carries no caption and no still frame,
+// so nothing of it shows before it is opened.
+async function checkViewOnce(actor: string, message: Message): Promise<ErrorCode | null> {
+  if (!message.meta.viewOnce) return null;
+  if (message.kind !== "image" && message.kind !== "video") return "media.viewOnceOnlyMedia";
+  if (message.forwarded) return "media.viewOnceForward";
+  const id = mediaIdOf(message.meta.src);
+  const owner = id ? await one<{ owner_id: string }>("SELECT owner_id FROM media WHERE id = ?", [id]) : undefined;
+  if (!id || owner?.owner_id !== actor) return "media.photoNotUploaded";
+  delete message.meta.caption;
+  delete message.meta.poster;
+  delete message.meta.items;
+  message.body = "";
+  return null;
+}
+
+// A pin is a place. A live location also runs until a set time: 15 minutes, an hour or 8 hours from now.
+// The browser asks for an end time; the server picks the nearest allowed length and starts it now.
+function checkLocation(message: Message, requested: Message["meta"]["live"] | undefined): ErrorCode | null {
+  if (message.kind !== "location") return null;
+  // An encrypted location keeps its coordinates inside the envelope, which the server can't read, so there is nothing here to check.
+  if (message.cipher === undefined) {
+    const { lat, lng } = message.meta;
+    if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+      return "location.invalid";
+    }
+  }
+  if (requested === undefined) return null;
+  if (message.forwarded) return "location.liveForward";
+  const now = Date.now();
+  const until = Number(requested?.until);
+  const length = LIVE_DURATIONS.find((d) => Number.isFinite(until) && Math.abs(until - message.createdAt - d.ms) < 2 * 60_000);
+  if (!length) return "location.liveLength";
+  message.meta.live = { until: now + length.ms, at: now };
+  message.meta.place = "Live location";
+  return null;
+}
+
+// Mentions are for groups. Only people in the group count; anyone else is dropped. Only admins can mention everyone.
+async function checkMentions(actor: string, row: ChatRow, message: Message): Promise<ErrorCode | null> {
+  const meta = message.meta;
+  if (!meta.mentions && !meta.mentionAll) return null;
+  if (row.kind !== "group" || message.kind !== "text") {
+    delete meta.mentions;
+    delete meta.mentionAll;
+    return null;
+  }
+  if (meta.mentionAll && (await roleOf(row.id, actor)) !== "admin") return "groups.mentionAllAdminsOnly";
+  const members = new Set(await memberIds(row.id));
+  const ids = Array.from(new Set(meta.mentions ?? [])).filter((id) => id !== actor && members.has(id)).slice(0, 64);
+  if (ids.length) meta.mentions = ids;
+  else delete meta.mentions;
+  return null;
+}
+
+// React, edit, vote and delete-for-everyone change one message in every copy of its chat.
+async function commitShared(actor: string, op: Op, clientId: string): Promise<Result> {
+  const messageId = "messageId" in op ? op.messageId : null;
+  if (!messageId) return failure("message.nothingToChange");
+  const own = await readDoc(actor);
+  if (!own) return failure("session.missingData");
+  const found = findMessage(own, messageId);
+  if (!found) return failure("message.gone");
+  if (!(await isMember(found.chatId, actor))) return failure("chats.notMember");
+  if ((op.type === "react" || op.type === "vote" || op.type === "rsvp") && (await blockedInChat(found.chatId, actor))) return failure("chats.blocked");
+  if (op.type === "edit" && found.message.senderId !== actor) return failure("message.editOwnOnly");
+  // The windows are kept here too, not only in the browser: a sender can edit for EDIT_WINDOW_MS and unsend for
+  // UNSEND_WINDOW_MS. An admin can delete anyone's message for everyone at any time.
+  const age = Date.now() - found.message.createdAt;
+  if (op.type === "edit" && age > EDIT_WINDOW_MS) return failure("message.editWindowClosed");
+  if (op.type === "delete" && op.forEveryone) {
+    if (found.message.senderId !== actor) {
+      if ((await roleOf(found.chatId, actor)) !== "admin") return failure("message.deleteForEveryone");
+    } else if (age > UNSEND_WINDOW_MS) {
+      return failure("message.unsendWindowClosed");
+    }
+  }
+  if (op.type === "edit" && (op.body.length > 4000 || found.message.deleted || found.message.kind === "system" || found.message.kind === "event")) return failure("message.cantEdit");
+  if (op.type === "vote" && found.message.kind !== "poll") return failure("message.notPoll");
+  if (op.type === "rsvp") {
+    if (found.message.deleted) return failure("message.gone");
+    if (found.message.kind !== "event") return failure("message.notEvent");
+    if (op.choice !== null && !RSVP_CHOICES.includes(op.choice)) return failure("message.rsvpChoice");
+  }
+
+  // An encrypted message's words change only as a sealed edit.
+  if (op.type === "edit" && op.cipher === undefined && encryptsKind(found.message.kind, found.message.meta)) return failure("e2e.badEnvelope");
+  if (op.type === "edit" && op.cipher !== undefined) {
+    if (!encryptsKind(found.message.kind, found.message.meta)) return failure("e2e.badEnvelope");
+    const checked = await checkEnvelope(actor, op.cipher, undefined, await chatAllowsEmpty(found.chatId, actor));
+    if (!checked.ok) return failure(checked.code);
+    for (const m of await memberIds(found.chatId)) {
+      const copy: Op = { ...op, body: "", cipher: envelopeFor(checked.envelope, checked.owners, m) };
+      await send(m, [copy], m === actor ? clientId : undefined);
+    }
+    return { ok: true };
+  }
+
+  const shared: Op =
+    op.type === "react" || op.type === "vote" || op.type === "rsvp" ? { ...op, userId: actor } : op;
+  for (const m of await memberIds(found.chatId)) {
+    await send(m, [shared], m === actor ? clientId : undefined);
+  }
+  return { ok: true };
+}
+
+// ----- Live location -----
+
+// The sharing device sends a new position about every 15 seconds, and the sender can stop early.
+// Only the sender's own live share changes; a share that has ended stays ended.
+const LIVE_MIN_GAP_MS = 5_000;
+
+async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" | "liveStop" }>, clientId: string): Promise<Result> {
+  const own = await readDoc(actor);
+  const found = own ? findMessage(own, op.messageId) : null;
+  if (!found || found.message.kind !== "location" || !found.message.meta.live) return failure("location.notLive");
+  if (found.message.senderId !== actor) return failure("location.notYours");
+  if (!(await isMember(found.chatId, actor))) return failure("chats.notMember");
+  if (op.type === "liveLocation" && (await blockedInChat(found.chatId, actor))) return failure("chats.blocked");
+  const live = found.message.meta.live;
+  const now = Date.now();
+  // Ended already, or too soon after the last position: nothing to do.
+  if (live.ended || now >= live.until) return { ok: true };
+  let shared: Op;
+  if (op.type === "liveStop") {
+    shared = { type: "liveStop", messageId: op.messageId, at: now };
+  } else {
+    const { lat, lng } = op;
+    if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+      return failure("location.invalid");
+    }
+    if (now - live.at < LIVE_MIN_GAP_MS) return { ok: true };
+    shared = { type: "liveLocation", messageId: op.messageId, lat, lng, at: now };
+  }
+  for (const m of await memberIds(found.chatId)) await send(m, [shared], m === actor ? clientId : undefined);
+  return { ok: true };
+}
+
+// ----- View once -----
+
+// Opens a view once photo or video, once. Records the open (so the media route serves the file this one
+// time), and tells the opener's other devices and the sender. A second open is refused, on any device.
+export async function openViewOnce(actor: string, messageId: string): Promise<Result & { src?: string; kind?: "image" | "video" }> {
+  try {
+    return await tx(async (): Promise<Result & { src?: string; kind?: "image" | "video" }> => {
+      const own = await readDoc(actor);
+      const found = own ? findMessage(own, messageId) : null;
+      if (!found || found.message.deleted || !found.message.meta.viewOnce) return failure("media.viewOnceGone");
+      const m = found.message;
+      if (m.senderId === actor) return failure("media.viewOnceOwn");
+      if (!(await isMember(found.chatId, actor))) return failure("chats.notMember");
+      const row = await viewOnceByMessage(messageId);
+      if (!row || row.chat_id !== found.chatId || `/media/${row.media_id}` !== m.meta.src) return failure("media.viewOnceGone");
+      if (await hasOpened(messageId, actor)) return failure("media.viewOnceOpened");
+      const at = Date.now();
+      await recordOpen(messageId, actor, at);
+      const op: Op = { type: "viewOnceOpened", messageId, userId: actor, at };
+      await send(actor, [op]);
+      if (await isMember(found.chatId, m.senderId)) await send(m.senderId, [op]);
+      return { ok: true as const, src: m.meta.src!, kind: m.kind === "video" ? ("video" as const) : ("image" as const) };
+    });
+  } catch (err) {
+    console.error("view once", err);
+    return failure("media.viewOnceFailed");
+  }
+}
+
+// Read receipts: the other person's messages turn blue for them, if they allow it.
+async function markRead(actor: string, chatId: string, clientId: string) {
+  await send(actor, [{ type: "read", chatId }], clientId);
+  const row = await chatRow(chatId);
+  if (!row || row.kind !== "direct") return;
+  const me = await readDoc(actor);
+  if (!me || !me.settings.readReceipts) return;
+  const other = (await memberIds(chatId)).find((x) => x !== actor);
+  if (!other) return;
+  const ids = (me.messages[chatId] ?? []).filter((m) => m.senderId === other && !m.deleted).map((m) => m.id);
+  await setTicks(other, ids, "read");
+}
+
+// Marks messages as delivered to a person who has just come online, so senders see the second tick.
+export function markDeliveredFor(userId: string): Promise<void> {
+  return tx(async () => {
+    const doc = await readDoc(userId);
+    if (!doc) return;
+    const bySender = new Map<string, string[]>();
+    for (const [chatId, list] of Object.entries(doc.messages)) {
+      if (!doc.chats.some((c) => c.id === chatId && c.kind !== "announcement")) continue;
+      for (const m of list) {
+        if (m.senderId === userId || m.ticks !== "sent") continue;
+        bySender.set(m.senderId, [...(bySender.get(m.senderId) ?? []), m.id]);
+      }
+    }
+    for (const [sender, ids] of bySender) {
+      const copy = await readDoc(sender);
+      if (!copy) continue;
+      const pending = ids.filter((id) => Object.values(copy.messages).some((list) => list.some((m) => m.id === id && m.ticks === "sent")));
+      await setTicks(sender, pending, "delivered");
+    }
+  });
+}
+
+// Tells a person's contacts when they come online or go offline (their own last-seen rules still apply).
+export async function broadcastPresence(userId: string) {
+  for (const contact of await contactsOf(userId)) {
+    const u = await userFor(contact, userId);
+    if (!u) continue;
+    emit(contact, {
+      type: "ops",
+      ops: [{ type: "presence", users: [{ id: userId, online: u.online, lastSeen: u.lastSeen }] }],
+    });
+  }
+}
+
+// ----- Profile and group photos -----
+
+const VISIBILITY: Visibility[] = ["everyone", "contacts", "nobody"];
+const DISAPPEARING: Disappearing[] = ["off", "24h", "7d", "90d"];
+const TONES: ToneName[] = ["glass", "pop", "chime", "drop"];
+const AUTO_DOWNLOAD: AutoDownload[] = ["cellular", "wifi", "never"];
+
+// The chat settings that take a fixed set of values. A patch with anything else is refused.
+function settingsProblem(patch: Partial<Settings>): ErrorCode | null {
+  if (patch.tone !== undefined && !TONES.includes(patch.tone)) return "settings.toneUnavailable";
+  if (patch.defaultDisappearing !== undefined && !DISAPPEARING.includes(patch.defaultDisappearing)) return "settings.timerUnavailable";
+  if (patch.mediaAutoDownload !== undefined && !AUTO_DOWNLOAD.includes(patch.mediaAutoDownload)) return "settings.downloadUnavailable";
+  for (const k of ["keepArchived", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls"] as const) {
+    if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
+  }
+  if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
+  if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
+  return null;
+}
+// The browser crops a photo to a square JPEG of at most 512 pixels, which comes to well under this.
+const PHOTO_MAX_BYTES = 512 * 1024;
+
+// The media id behind a photo the actor uploaded for their profile or a group. "" removes the photo.
+async function photoMedia(actor: string, src: string): Promise<{ id: string | null } | { error: ErrorCode }> {
+  if (src === "") return { id: null };
+  const id = /^\/media\/([A-Za-z0-9_-]{8,64})$/.exec(src)?.[1];
+  const row = id
+    ? await one<{ owner_id: string; mime: string; size: number }>("SELECT owner_id, mime, size FROM media WHERE id = ?", [id])
+    : undefined;
+  if (!id || !row || row.owner_id !== actor) return { error: "media.photoNotUploaded" };
+  if (row.mime !== "image/jpeg") return { error: "media.photoUnusable" };
+  if (row.size > PHOTO_MAX_BYTES) return { error: "media.photoOverLimit" };
+  return { id };
+}
+
+// A replaced or removed photo is deleted, unless a profile or group still shows it.
+async function dropPhotoMedia(id: string | null) {
+  if (!id) return;
+  const used = await one("SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? LIMIT 1", [id, id, id]);
+  if (!used) await removeMedia(id);
+}
+
+// A group's photo is set or removed by its admins, or by anyone in it when its rules allow everyone to edit
+// its info. Everyone in the group gets it, with a line saying who changed it.
+async function commitChatPhoto(actor: string, op: Extract<Op, { type: "chatPhoto" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind === "direct") return failure("groups.photoGroupsOnly");
+  if (!(await isMember(row.id, actor))) return failure("groups.notMember");
+  if (!(await allowedIn(row, actor, "editInfo"))) return failure("groups.photoAdminsOnly");
+  const media = await photoMedia(actor, op.src);
+  if ("error" in media) return failure(media.error);
+  if (media.id === row.photo) return { ok: true };
+  await run("UPDATE chats SET photo = ? WHERE id = ?", [media.id, row.id]);
+  const key = row.kind === "announcement" ? (media.id ? "channelPhotoChanged" : "channelPhotoRemoved") : media.id ? "photoChanged" : "photoRemoved";
+  const actorName = await nameOf(actor);
+  const line = (you: boolean): Line => (you ? { key: `${key}You` } : { key, vars: { who: actorName } });
+  const base = systemMessage(row.id, actor, line(false));
+  const src = media.id ? `/media/${media.id}` : "";
+  for (const m of await memberIds(row.id)) await send(m, [{ type: "chatPhoto", chatId: row.id, src, message: lineFor(base, actor, m, line) }]);
+  await dropPhotoMedia(row.photo);
+  return { ok: true };
+}
+
+// The name or description of a group, changed by its admins or, when its rules allow, by anyone in it.
+async function commitGroupInfo(actor: string, op: Extract<Op, { type: "groupInfo" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind !== "group") return failure("groups.infoGroupsOnly");
+  if (!(await isMember(row.id, actor))) return failure("groups.notMember");
+  if (!(await allowedIn(row, actor, "editInfo"))) return failure("groups.editInfoAdminsOnly");
+  const patch = op.patch ?? {};
+  const name = typeof patch.name === "string" ? patch.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX) : undefined;
+  const description = typeof patch.description === "string" ? patch.description.trim().slice(0, GROUP_DESCRIPTION_MAX) : undefined;
+  if (name === "") return failure("groups.nameMissing");
+  const who = await nameOf(actor);
+  const changes: { patch: { name?: string; description?: string }; line: (you: boolean) => Line }[] = [];
+  if (name !== undefined && name !== row.name) {
+    await run("UPDATE chats SET name = ? WHERE id = ?", [name, row.id]);
+    changes.push({ patch: { name }, line: (you): Line => (you ? { key: "renamedYou", vars: { name } } : { key: "renamed", vars: { who, name } }) });
+  }
+  if (description !== undefined && description !== row.description) {
+    await run("UPDATE chats SET description = ? WHERE id = ?", [description, row.id]);
+    const key = description ? "descriptionChanged" : "descriptionDeleted";
+    changes.push({ patch: { description }, line: (you): Line => (you ? { key: `${key}You` } : { key, vars: { who } }) });
+  }
+  if (changes.length === 0) return { ok: true };
+  const lines = changes.map((c) => systemMessage(row.id, actor, c.line(false)));
+  for (const m of await memberIds(row.id)) {
+    await send(m, changes.map((c, i) => ({ type: "groupInfo" as const, chatId: row.id, patch: c.patch, message: lineFor(lines[i], actor, m, c.line) })));
+  }
+  return { ok: true };
+}
+
+// A group's rules: who may edit its info, send messages and add people. Only admins change them.
+async function commitPermissions(actor: string, op: Extract<Op, { type: "groupPermissions" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
+  if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
+  const current = permissionsOf(row);
+  const columns: Record<GroupAction, string> = { editInfo: "perm_edit", send: "perm_send", addMembers: "perm_add" };
+  const changes: { action: GroupAction; value: GroupWho }[] = [];
+  for (const action of Object.keys(columns) as GroupAction[]) {
+    const value = op.patch?.[action];
+    if (value === undefined) continue;
+    if (!GROUP_WHO.includes(value)) return failure("settings.unavailable");
+    if (value !== current[action]) changes.push({ action, value });
+  }
+  if (changes.length === 0) return { ok: true };
+  for (const c of changes) await run(`UPDATE chats SET ${columns[c.action]} = ? WHERE id = ?`, [c.value, row.id]);
+  const who = await nameOf(actor);
+  const line = (c: (typeof changes)[number]) => (you: boolean): Line => ({ key: permissionNotice(c.action, c.value, you), ...(you ? {} : { vars: { who } }) });
+  const lines = changes.map((c) => systemMessage(row.id, actor, line(c)(false)));
+  for (const m of await memberIds(row.id)) {
+    await send(
+      m,
+      changes.map((c, i) => ({
+        type: "groupPermissions" as const,
+        chatId: row.id,
+        patch: { [c.action]: c.value },
+        message: lineFor(lines[i], actor, m, line(c)),
+      })),
+    );
+  }
+  return { ok: true };
+}
+
+// Two switches everyone in a chat shares. Advanced chat privacy: export, forwarding and saving media are off in the chat; the
+// app holds the rules and hides those actions. Join approval: people who join with the invite link wait for an admin.
+// In a group only admins can change either; in a one-to-one chat either person can change advanced chat privacy.
+async function commitChatSwitch(actor: string, op: Extract<Op, { type: "chatPrivacy" | "joinApproval" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || !(await isMember(row.id, actor))) return failure("chats.notMember");
+  if (op.type === "joinApproval" && row.kind !== "group") return failure("groups.settingsGroupsOnly");
+  if (row.kind !== "direct" && (await roleOf(row.id, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
+  if (typeof op.value !== "boolean") return failure("settings.unavailable");
+  const column = op.type === "joinApproval" ? "join_approval" : "advanced_privacy";
+  if ((row[column] === 1) === op.value) return { ok: true };
+  await run(`UPDATE chats SET ${column} = ? WHERE id = ?`, [op.value ? 1 : 0, row.id]);
+  for (const m of await memberIds(row.id)) {
+    await send(m, [op.type === "joinApproval" ? { type: "joinApproval", chatId: row.id, value: op.value } : { type: "chatPrivacy", chatId: row.id, value: op.value }]);
+  }
+  return { ok: true };
+}
+
+// Admins make someone else an admin, or dismiss one. A group always keeps at least one admin.
+// Only the person it happens to gets a line about it, as in WhatsApp.
+async function commitAdmin(actor: string, op: Extract<Op, { type: "admin" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind !== "group") return failure("groups.adminsGroupsOnly");
+  if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.adminsAdminsOnly");
+  const role = await roleOf(row.id, op.userId);
+  if (role === null) return failure("groups.personNotMember");
+  const value = op.value === true;
+  if (value === (role === "admin")) return { ok: true };
+  if (!value && (await adminsOf(row.id)).length <= 1) return failure("groups.lastAdmin");
+  await run("UPDATE chat_members SET role = ? WHERE chat_id = ? AND user_id = ?", [value ? "admin" : "member", row.id, op.userId]);
+  const who = await nameOf(actor);
+  const line = systemMessage(row.id, actor, op.userId === actor ? { key: "noLongerAdmin" } : { key: value ? "madeYouAdmin" : "dismissedYouAdmin", vars: { who } });
+  for (const m of await memberIds(row.id)) await send(m, [{ type: "admin", chatId: row.id, userId: op.userId, value, message: m === op.userId ? line : null }]);
+  return { ok: true };
+}
+
+// An admin removes someone from a group. They get the group as someone who has left it.
+async function commitRemoveMember(actor: string, op: Extract<Op, { type: "removeMember" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind !== "group") return failure("groups.removeGroupsOnly");
+  if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.removeAdminsOnly");
+  if (op.userId === actor) return failure("groups.removeSelf");
+  if (!(await isMember(row.id, op.userId))) return { ok: true };
+  await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [row.id, op.userId]);
+  const remaining = await memberIds(row.id);
+  const who = await nameOf(actor);
+  const them = await nameOf(op.userId);
+  const line = (you: boolean): Line => (you ? { key: "removedYou", vars: { them } } : { key: "removed", vars: { who, them } });
+  const base = systemMessage(row.id, actor, line(false));
+  await send(op.userId, [{ type: "exit", chatId: row.id, userId: op.userId, message: withLine(base, { key: "removedYouBy", vars: { who } }) }, ...(await usersOp(op.userId, remaining))]);
+  for (const m of remaining) {
+    await send(m, [...(await usersOp(m, [op.userId])), { type: "removeMember", chatId: row.id, userId: op.userId, message: lineFor(base, actor, m, line) }]);
+  }
+  return { ok: true };
+}
+
+// ----- Broadcast lists -----
+
+// The people who can go on a broadcast list: the owner's contacts (lib/server/contacts.ts), leaving out
+// anyone blocked either way.
+export async function broadcastCandidates(owner: string): Promise<User[]> {
+  const out: User[] = [];
+  for (const id of await contactListOf(owner)) {
+    if ((await isBlocked(owner, id)) || (await isBlocked(id, owner))) continue;
+    const u = await userFor(owner, id);
+    if (u) out.push(u);
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function ownList(actor: string, id: string): Promise<BroadcastList | undefined> {
+  return (await readDoc(actor))?.broadcasts.find((b) => b.id === id);
+}
+
+// Makes or changes a broadcast list. Recipients must be the owner's contacts: up to 256 of them.
+async function commitBroadcastList(actor: string, op: Extract<Op, { type: "broadcastList" }>): Promise<Result> {
+  const input = op.list;
+  if (!input || typeof input.id !== "string" || !BROADCAST_ID.test(input.id)) return failure("broadcast.cantSave");
+  const name = typeof input.name === "string" ? input.name.replace(/\s+/g, " ").trim().slice(0, BROADCAST_NAME_MAX) : "";
+  if (!name) return failure("broadcast.nameMissing");
+  const recipients = Array.isArray(input.recipients) ? Array.from(new Set(input.recipients.filter((id): id is string => typeof id === "string" && id !== actor))) : [];
+  if (recipients.length === 0) return failure("broadcast.pickSomeone");
+  if (recipients.length > BROADCAST_MAX) return failure("broadcast.tooMany", { count: BROADCAST_MAX });
+  const existing = await ownList(actor, input.id);
+  const contacts = new Set(await contactListOf(actor));
+  // People already on the list may stay on it; anyone new must be a contact who hasn't blocked you.
+  let ok = true;
+  for (const id of recipients) {
+    if (existing?.recipients.includes(id)) continue;
+    if (!contacts.has(id) || (await isBlocked(id, actor)) || (await isBlocked(actor, id))) {
+      ok = false;
+      break;
+    }
+  }
+  if (!ok) return failure("broadcast.contactsOnly");
+  const now = Date.now();
+  const list: BroadcastList = { id: input.id, name, recipients, createdAt: existing?.createdAt ?? now, lastAt: existing?.lastAt ?? now };
+  await send(actor, [...(await usersOp(actor, recipients)), { type: "broadcastList", list }]);
+  return { ok: true };
+}
+
+// Sends one message to a broadcast list: a new message in each recipient's one-to-one chat with the owner
+// (started if there isn't one), so nobody sees who else got it. The list's own thread keeps a copy that
+// knows where each one went. Text, photos and voice messages only.
+const COPY_ID = /^[A-Za-z0-9-]{8,64}$/;
+
+async function commitBroadcastMessage(actor: string, op: Extract<Op, { type: "broadcastMessage" }>): Promise<Result> {
+  const list = await ownList(actor, op.listId);
+  if (!list) return failure("broadcast.gone");
+  const m = op.message;
+  if (!m || !BROADCAST_KINDS.includes(m.kind)) return failure("broadcast.kinds");
+  if (typeof m.body !== "string" || m.body.length > 4000) return failure("message.tooLong");
+  if (m.meta?.viewOnce) return failure("broadcast.viewOnce");
+  const meta = cleanMeta(m.meta ?? {});
+  delete meta.mentions;
+  delete meta.mentionAll;
+  delete meta.status;
+  // An encrypted broadcast: one envelope for every recipient's devices. Each copy keeps its own entries.
+  let cipher: string | null = null;
+  let envelopeOf: Awaited<ReturnType<typeof checkEnvelope>> | null = null;
+  if (m.cipher !== undefined) {
+    if (!encryptsKind(m.kind, meta)) return failure("e2e.badEnvelope");
+    envelopeOf = await checkEnvelope(actor, m.cipher);
+    if (!envelopeOf.ok) return failure(envelopeOf.code);
+    cipher = JSON.stringify(envelopeOf.envelope);
+  }
+  if (cipher === null && encryptsKind(m.kind, meta)) return failure("e2e.badEnvelope");
+  if (cipher === null && m.kind === "text" && !m.body.trim()) return failure("message.empty");
+  if (m.kind === "image" && !meta.src) return failure("media.photoNotUploaded");
+  if (m.kind === "voice" && !meta.src) return failure("media.voiceNotUploaded");
+  if (m.kind === "album" && (meta.items?.length ?? 0) < 2) return failure("media.albumTooSmall");
+  for (const src of [meta.src, ...(meta.items ?? []).map((i) => i.src)]) {
+    const id = mediaIdOf(src);
+    if (id && (await isViewOnceMedia(id))) return failure("media.viewOnceShared");
+    if (id) {
+      const unusable = await mediaUnusable(id, meta.viewOnce === true);
+      if (unusable) return unusable;
+    }
+  }
+  const createdAt = Number.isFinite(m.createdAt) ? m.createdAt : Date.now();
+  const copies: BroadcastCopy[] = [];
+  for (const userId of list.recipients) {
+    if (!(await userRow(userId)) || (await isBlocked(userId, actor)) || (await isBlocked(actor, userId))) continue;
+    // A recipient whose "Messages" privacy keeps them to their contacts gets no copy from a stranger.
+    if (!(await mayMessage(userId, actor))) continue;
+    const chatId = await ensureDirectChat(actor, userId);
+    const copy: Message = {
+      id: op.copyIds?.[userId] && COPY_ID.test(op.copyIds[userId]) ? op.copyIds[userId] : randomUUID(),
+      chatId,
+      senderId: actor,
+      kind: m.kind,
+      body: cipher === null ? m.body : "",
+      ...(cipher === null ? {} : { cipher }),
+      meta: cipher === null ? { ...meta } : clearMeta(meta),
+      replyToId: null,
+      forwarded: false,
+      createdAt,
+      ticks: "sent",
+      starred: false,
+      deleted: false,
+      edited: false,
+      reactions: {},
+    };
+    // Every tab of the owner gets the one-to-one copy, the one that sent it too.
+    await deliverMessage(actor, chatId, copy, "");
+    copies.push({ userId, chatId, messageId: copy.id });
+  }
+  if (copies.length === 0) return failure("broadcast.noneReachable");
+  const sent: Message = {
+    id: m.id,
+    chatId: list.id,
+    senderId: actor,
+    kind: m.kind,
+    body: cipher === null ? m.body : "",
+    ...(cipher === null ? {} : { cipher }),
+    meta: cipher === null ? { ...meta, copies } : { ...clearMeta(meta), copies },
+    replyToId: null,
+    forwarded: false,
+    createdAt,
+    ticks: "sent",
+    starred: false,
+    deleted: false,
+    edited: false,
+    reactions: {},
+  };
+  await send(actor, [{ type: "broadcastMessage", listId: list.id, message: await copyFor(sent, actor) }]);
+  return { ok: true };
+}
+
+// ----- Usernames -----
+
+export const HANDLE = /^[a-z0-9_.]{3,24}$/;
+const HANDLE_COOLDOWN = 14 * 24 * 3_600_000;
+
+// When this person may next change their username. Null when they may now.
+export function nextHandleChange(row: { handle_changed_at: number | null }, now = Date.now()): number | null {
+  const next = row.handle_changed_at ? row.handle_changed_at + HANDLE_COOLDOWN : 0;
+  return next > now ? next : null;
+}
+
+// A new username, with the sign-up rules, once every 14 days. The old one is free for anyone at once.
+// Everyone who has this person on screen gets the new handle live.
+export async function changeHandle(actor: string, raw: string): Promise<Result & { handle?: string; nextChangeAt?: number }> {
+  const row = await userRow(actor);
+  if (!row) return failure("session.signInAgain");
+  const handle = raw.trim().replace(/^@/, "").toLowerCase();
+  if (handle === row.handle) return failure("settings.usernameSame");
+  if (!HANDLE.test(handle)) return failure("settings.usernameInvalid");
+  const wait = nextHandleChange(row);
+  if (wait) {
+    // The date in the language the person reads Parley in.
+    const locale = languageInfo(parseLang((await readDoc(actor))?.settings.language)).locale;
+    return failure("settings.usernameWait", { date: new Date(wait).toLocaleDateString(locale, { day: "numeric", month: "long" }) });
+  }
+  const now = Date.now();
+  try {
+    const taken = await tx(async () => {
+      const other = await one("SELECT id FROM users WHERE handle = ? AND id != ?", [handle, actor]);
+      if (other) return true;
+      await run("UPDATE users SET handle = ?, handle_changed_at = ? WHERE id = ?", [handle, now, actor]);
+      return false;
+    });
+    if (taken) return failure("settings.usernameTaken", { handle: `@${handle}` });
+  } catch {
+    // Two people asking for the same name at once: the unique index lets one through.
+    return failure("settings.usernameTaken", { handle: `@${handle}` });
+  }
+  await send(actor, await usersOp(actor, [actor]));
+  for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+  return { ok: true, handle, nextChangeAt: now + HANDLE_COOLDOWN };
+}
+
+// ----- Generic commit: the single entry point for changes made in the browser -----
+
+export async function commitOp(actor: string, op: Op, clientId: string): Promise<Result> {
+  try {
+    return await tx(() => dispatch(actor, op, clientId));
+  } catch (err) {
+    console.error("commit failed", op.type, err);
+    return failure("sync.failed");
+  }
+}
+
+async function dispatch(actor: string, op: Op, clientId: string): Promise<Result> {
+  switch (op.type) {
+    case "insert":
+      return commitInsert(actor, op, clientId);
+
+    case "react":
+    case "edit":
+    case "vote":
+    case "rsvp":
+      return commitShared(actor, op, clientId);
+
+    case "delete":
+      if (op.forEveryone) return commitShared(actor, op, clientId);
+      await send(actor, [op], clientId);
+      return { ok: true };
+
+    case "read":
+      await markRead(actor, op.chatId, clientId);
+      return { ok: true };
+
+    case "liveLocation":
+    case "liveStop":
+      return commitLive(actor, op, clientId);
+
+    case "block": {
+      if (op.userId === actor || !(await userRow(op.userId))) return failure("contacts.cantBlock");
+      const statusesBefore = await statusPairBefore(actor, op.userId);
+      if (op.value) await run("INSERT INTO blocks (user_id, blocked_id) VALUES (?, ?) ON CONFLICT (user_id, blocked_id) DO NOTHING", [actor, op.userId]);
+      else await run("DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?", [actor, op.userId]);
+      await send(actor, [op], clientId);
+      // Blocking works both ways for status updates: each side's leave the other's screen, and come back on unblock.
+      await statusPairChanged(actor, op.userId, statusesBefore);
+      // Someone blocked stops seeing the photo, about and last seen; unblocking gives them back.
+      if ((await readDoc(op.userId))?.users[actor]) await send(op.userId, await usersOp(op.userId, [actor]));
+      return { ok: true };
+    }
+
+    case "report": {
+      if (!(await chatRow(op.chatId))) return failure("chats.gone");
+      await run("INSERT INTO reports (id, chat_id, reporter_id, at) VALUES (?, ?, ?, ?)", [randomUUID(), op.chatId, actor, op.at]);
+      await send(actor, [op], clientId);
+      return { ok: true };
+    }
+
+    case "profile": {
+      const name = op.name.trim().slice(0, 40);
+      const about = op.about.trim().slice(0, 140);
+      if (!name) return failure("settings.nameEmpty");
+      await run("UPDATE users SET name = ?, about = ? WHERE id = ?", [name, about, actor]);
+      await send(actor, [{ type: "profile", name, about }], clientId);
+      for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+      return { ok: true };
+    }
+
+    case "photo": {
+      const media = await photoMedia(actor, op.src);
+      if ("error" in media) return failure(media.error);
+      const before = (await userRow(actor))?.photo ?? null;
+      await run("UPDATE users SET photo = ? WHERE id = ?", [media.id, actor]);
+      await send(actor, [{ type: "photo", src: media.id ? `/media/${media.id}` : "" }], clientId);
+      // Each person gets the photo only if the owner's privacy choice lets them see it.
+      for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+      if (before !== media.id) await dropPhotoMedia(before);
+      return { ok: true };
+    }
+
+    case "banner": {
+      // The banner is a wide picture above the photo. It uses the same upload and the same privacy rule as the photo.
+      const media = await photoMedia(actor, op.src);
+      if ("error" in media) return failure(media.error);
+      const before = (await userRow(actor))?.banner ?? null;
+      await run("UPDATE users SET banner = ? WHERE id = ?", [media.id, actor]);
+      await send(actor, [{ type: "banner", src: media.id ? `/media/${media.id}` : "" }], clientId);
+      for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+      if (before !== media.id) await dropPhotoMedia(before);
+      return { ok: true };
+    }
+
+    case "chatPhoto":
+      return commitChatPhoto(actor, op);
+
+    case "groupInfo":
+      return commitGroupInfo(actor, op);
+
+    case "groupPermissions":
+      return commitPermissions(actor, op);
+
+    case "chatPrivacy":
+    case "joinApproval":
+      return commitChatSwitch(actor, op);
+
+    case "admin":
+      return commitAdmin(actor, op);
+
+    case "removeMember":
+      return commitRemoveMember(actor, op);
+
+    case "broadcastList":
+      return commitBroadcastList(actor, op);
+
+    case "removeBroadcast":
+      if (typeof op.id !== "string" || !(await ownList(actor, op.id))) return { ok: true };
+      await send(actor, [op], clientId);
+      return { ok: true };
+
+    case "broadcastMessage":
+      return commitBroadcastMessage(actor, op);
+
+    // Status updates: who may see each one is decided in lib/server/statuses.ts.
+    case "addStatus":
+      return postStatus(actor, op.status, clientId);
+
+    case "removeStatus":
+      return deleteStatus(actor, op.id, clientId);
+
+    case "statusReact":
+      return reactToStatus(actor, op.statusId, op.emoji, clientId);
+
+    case "schedule": {
+      const call = op.call;
+      const partner = call.userId;
+      if (partner === actor || !(await userRow(partner))) return failure("calls.pickPerson");
+      if ((await isBlocked(partner, actor)) || (await isBlocked(actor, partner))) return failure("calls.blocked");
+      if (!Number.isFinite(call.at)) return failure("calls.pickTime");
+      if (call.media !== "voice" && call.media !== "video") return failure("calls.pickMedia");
+      const note = typeof call.note === "string" ? call.note.slice(0, 120) : "";
+      if (!(await chatRow(directId(actor, partner)))) {
+        if (!(await mayMessage(partner, actor))) return failure("contacts.messagesRefused", { name: (await userRow(partner))?.name ?? "" });
+        await ensureDirectChat(actor, partner);
+      }
+      await send(actor, [{ type: "schedule", call: { ...call, note } }]);
+      await send(partner, [{ type: "schedule", call: { ...call, userId: actor, note } }]);
+      return { ok: true };
+    }
+
+    case "reschedule": {
+      const mine = (await readDoc(actor))?.scheduled.find((s) => s.id === op.call.id);
+      if (!mine) return failure("calls.scheduledGone");
+      const partner = mine.userId;
+      await send(actor, [{ type: "reschedule", call: { ...op.call, userId: partner } }]);
+      await send(partner, [{ type: "reschedule", call: { ...op.call, userId: actor } }]);
+      return { ok: true };
+    }
+
+    case "unschedule": {
+      const mine = (await readDoc(actor))?.scheduled.find((s) => s.id === op.id);
+      if (mine) await send(mine.userId, [{ type: "unschedule", id: op.id }]);
+      await send(actor, [op]);
+      return { ok: true };
+    }
+
+    case "members":
+      return commitMembers(actor, op);
+
+    case "exit":
+      return leaveChat(actor, op.chatId);
+
+    case "pin": {
+      // Pins are shared: everyone in the chat gets the same change. A pin lasts a day, a week or a month (the
+      // server sets its start and end), and a chat keeps at most MAX_PINS at once.
+      const doc = await readDoc(actor);
+      const found = doc ? findMessage(doc, op.messageId) : null;
+      if (!found || !(await isMember(found.chatId, actor))) return failure("message.notInYourChats");
+      let shared: Op;
+      if (op.value) {
+        if (op.until === undefined || !pinSpanOk(op.until - op.at)) return failure("message.pinUnavailable");
+        const now = Date.now();
+        const duration = Object.values(PIN_DURATIONS).find((d) => Math.abs(op.until! - op.at - d) < 2 * 60_000) ?? 0;
+        const active = (doc!.messages[found.chatId] ?? []).filter((m) => m.id !== op.messageId && isPinned(m, now)).length;
+        if (active >= MAX_PINS && !isPinned(found.message, now)) return failure("message.pinLimit");
+        shared = { type: "pin", messageId: op.messageId, value: true, at: now, until: now + duration };
+      } else {
+        shared = { type: "pin", messageId: op.messageId, value: false, at: op.at };
+      }
+      for (const m of await memberIds(found.chatId)) await send(m, [shared]);
+      return { ok: true };
+    }
+
+    case "viewStatus":
+      // Tells the owner who looked, once per person.
+      return viewStatus(actor, op.id, clientId);
+
+    case "muteUpdates":
+      if (typeof op.userId !== "string" || op.userId === actor || typeof op.value !== "boolean") return failure("status.cantMute");
+      await send(actor, [op], clientId);
+      return { ok: true };
+
+    case "settings": {
+      if ("language" in op.patch && !isLang(op.patch.language)) return failure("settings.languageUnavailable");
+      const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in op.patch);
+      if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch);
+      if (bad) return failure(bad);
+      const statusChange = STATUS_SETTING_KEYS.some((k) => k in op.patch);
+      const statusBefore = statusChange ? await statusRule(actor) : null;
+      await send(actor, [op], clientId);
+      // A status privacy change applies to updates already shared: people it now leaves out lose them at once,
+      // and people it now lets in get them.
+      if (statusBefore) await statusAudienceChanged(actor, statusBefore);
+      // A privacy change takes effect at once: everyone who has this person on screen gets their view again.
+      if (privacy.length) for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+      // Hiding your own last seen also hides other people's from you, so your own view is refreshed too.
+      if ("lastSeen" in op.patch) {
+        const known = Object.keys((await readDoc(actor))?.users ?? {}).filter((id) => id !== actor);
+        await send(actor, await usersOp(actor, known));
+      }
+      return { ok: true };
+    }
+
+    case "meet": {
+      const saved = await saveMeet(actor, op.patch);
+      if (!saved.ok) return saved;
+      await send(actor, [{ type: "meet", patch: saved.profile }], clientId);
+      return { ok: true };
+    }
+
+    case "chat": {
+      // Locking and unlocking a chat need the PIN, so they go through lib/server/chat-lock.ts instead.
+      if ("locked" in op.patch) return failure("chats.lockFromInfo");
+      const m = op.patch.mutedUntil;
+      if (m !== undefined && m !== "always" && !(typeof m === "number" && Number.isFinite(m) && m >= 0)) return failure("chats.muteUnavailable");
+      if (op.patch.disappearing !== undefined && !DISAPPEARING.includes(op.patch.disappearing)) return failure("settings.timerUnavailable");
+      const patch = await checkedDraft(actor, op.patch);
+      if (!patch) return failure("e2e.badEnvelope");
+      await send(actor, [{ ...op, patch }], clientId);
+      return { ok: true };
+    }
+
+    case "folders": {
+      const folders = await checkedFolders(actor, op.folders);
+      if (typeof folders === "string") return failure(folders);
+      await send(actor, [{ ...op, folders }], clientId);
+      return { ok: true };
+    }
+
+    case "favorite":
+    case "shortcut":
+    case "removeCall":
+    case "clearCalls":
+    case "star":
+    case "clear":
+    case "remove":
+    case "onboarded":
+      await send(actor, [op], clientId);
+      return { ok: true };
+
+    default:
+      if (LOCAL_OPS.has(op.type)) return { ok: true };
+      return failure("sync.notAllowed");
+  }
+}
+
+// The folders a person sends back, checked: at most MAX_FOLDERS, each with a name and an id, and only chats they are in.
+// Returns the error to show, or the list as it is kept.
+async function checkedFolders(actor: string, folders: ChatFolder[]): Promise<ChatFolder[] | ErrorCode> {
+  if (!Array.isArray(folders)) return "folders.nameUnavailable";
+  if (folders.length > MAX_FOLDERS) return "folders.tooMany";
+  const ids = new Set<string>();
+  const kept: ChatFolder[] = [];
+  for (const f of folders) {
+    const name = typeof f?.name === "string" ? f.name.trim() : "";
+    if (typeof f?.id !== "string" || !FOLDER_ID.test(f.id) || ids.has(f.id)) return "folders.nameUnavailable";
+    if (!name || name.length > FOLDER_NAME_MAX) return "folders.nameUnavailable";
+    if (!Array.isArray(f.chatIds) || f.chatIds.length > MAX_FOLDER_CHATS) return "folders.nameUnavailable";
+    ids.add(f.id);
+    const chatIds: string[] = [];
+    for (const c of new Set(f.chatIds)) if (typeof c === "string" && (await isMember(c, actor))) chatIds.push(c);
+    kept.push({ id: f.id, name, chatIds });
+  }
+  return kept;
+}
+
+// ----- Creating chats, groups and communities -----
+
+// Whether `viewer` can call `other` right now, and their card as `viewer` sees it. A search result is callable before it is a
+// contact: placing the call makes them one (startCall), so nothing contacts-only is shown here. Nothing is written.
+export async function callableUser(viewer: string, other: string): Promise<{ ok: true; user: User } | Failure> {
+  if (viewer === other || !(await userRow(other))) return failure("calls.notOnParley");
+  if ((await isBlocked(viewer, other)) || (await isBlocked(other, viewer))) return failure("calls.blocked");
+  const user = await userFor(viewer, other);
+  return user ? { ok: true, user } : failure("calls.notOnParley");
+}
+
+// Makes `other` one of `viewer`'s contacts. A call does this both ways when it is placed (lib/server/calls.ts).
+// The status pair check before and after the contact is one write.
+export async function makeContact(viewer: string, other: string): Promise<Result> {
+  return tx(async (): Promise<Result> => {
+    if (viewer === other || !(await userRow(other))) return failure("contacts.notOnParley");
+    if ((await isBlocked(viewer, other)) || (await isBlocked(other, viewer))) return failure("contacts.unreachable");
+    const statusesBefore = await statusPairBefore(viewer, other);
+    await addToContacts(viewer, other);
+    await statusPairChanged(viewer, other, statusesBefore);
+    await send(viewer, await usersOp(viewer, [other]));
+    // They are now this person's contact, so their view of this person may show more (photo, about, last seen).
+    if ((await readDoc(other))?.users[viewer]) await send(other, await usersOp(other, [viewer]));
+    return { ok: true };
+  });
+}
+
+// The one-to-one chat between two people, made if it isn't there yet. Checked and made as one write, so two callers
+// can't both make it.
+export async function ensureDirectChat(a: string, b: string): Promise<string> {
+  return tx(async (): Promise<string> => {
+    const id = directId(a, b);
+    if (await chatRow(id)) return id;
+    const now = Date.now();
+    if (a === b) {
+      await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'direct', '', '', 0, NULL, ?, ?)", [id, a, now]);
+      await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [id, a, now]);
+      await send(a, await chatOps(a, id));
+      return id;
+    }
+    const statusesBefore = await statusPairBefore(a, b);
+    await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'direct', '', '', 0, NULL, ?, ?)", [id, a, now]);
+    for (const m of [a, b]) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [id, m, now]);
+    await send(a, await chatOps(a, id));
+    await send(b, await chatOps(b, id));
+    // A new one-to-one chat makes them each other's contacts, so their status updates show at once.
+    await statusPairChanged(a, b, statusesBefore);
+    return id;
+  });
+}
+
+export async function createDirect(actor: string, partner: string): Promise<Result & { chatId?: string }> {
+  // A chat with someone else needs them to exist and not be blocked either way; a chat with yourself skips those checks.
+  if (partner !== actor) {
+    const them = await userRow(partner);
+    if (!them) return failure("contacts.notOnParley");
+    if (await isBlocked(actor, partner)) return failure("contacts.youBlocked");
+    if (await isBlocked(partner, actor)) return failure("contacts.unreachable");
+    // Someone who takes new chats only from contacts, or from nobody, isn't opened one by a stranger.
+    if (!(await mayMessage(partner, actor))) return failure("contacts.messagesRefused", { name: them.name });
+  }
+  // ensureDirectChat makes the chat in one write, so two callers can't both make it.
+  return { ok: true, chatId: await ensureDirectChat(actor, partner) };
+}
+
+// People someone tried to put in a group whose "Groups" privacy choice doesn't allow it, with their names.
+export type Refused = { id: string; name: string }[];
+
+// Splits the people someone wants in a group into those who may be added and those whose privacy refuses it.
+async function screenAdds(actor: string, ids: string[]): Promise<{ allowed: string[]; refused: Refused }> {
+  const allowed: string[] = [];
+  const refused: Refused = [];
+  for (const id of ids) {
+    if (await mayAddToGroups(id, actor)) allowed.push(id);
+    else refused.push({ id, name: (await userRow(id))?.name ?? "" });
+  }
+  return { allowed, refused };
+}
+
+export async function createGroup(
+  actor: string,
+  input: { name: string; description: string; memberIds: string[]; communityId: string | null; hue: number },
+): Promise<Result & { chatId?: string; refused?: Refused }> {
+  const name = input.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX);
+  if (!name) return failure("groups.nameMissing");
+  const wanted: string[] = [];
+  for (const id of Array.from(new Set(input.memberIds))) {
+    if (id !== actor && (await userRow(id)) && !(await isBlocked(id, actor)) && !(await isBlocked(actor, id))) wanted.push(id);
+  }
+  // Someone whose "Groups" privacy doesn't allow this person isn't added. The rest are.
+  const { allowed: others, refused } = await screenAdds(actor, wanted);
+  if (others.length === 0) {
+    if (!refused.length) return failure("groups.addSomeone");
+    // The names are listed the way the person's language lists them ("Ben and Cy", "Ben y Cy").
+    const names = new Intl.ListFormat(languageInfo(await langOf(actor)).locale, { type: "conjunction" }).format(refused.map((r) => r.name));
+    return failure("groups.allRefused", { count: refused.length, names });
+  }
+  if (input.communityId) {
+    const community = await communityRow(input.communityId);
+    if (!community || !(await isMember(community.announcement_chat_id, actor))) return failure("community.joinFirst");
+  }
+  return tx(async () => {
+    const id = `g_${randomUUID()}`;
+    const now = Date.now();
+    await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'group', ?, ?, ?, ?, ?, ?)", [
+      id,
+      name,
+      input.description.trim().slice(0, GROUP_DESCRIPTION_MAX),
+      input.hue,
+      input.communityId,
+      actor,
+      now,
+    ]);
+    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'admin', ?)", [id, actor, now]);
+    for (const m of others) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [id, m, now + 1]);
+    const members = await memberIds(id);
+    const who = await nameOf(actor);
+    const line = (you: boolean): Line => (you ? { key: "createdYou", vars: { name } } : { key: "created", vars: { who, name } });
+    const created = systemMessage(id, actor, line(false));
+    for (const v of members) {
+      await send(v, [...(await chatOps(v, id)), { type: "insert", message: lineFor(created, actor, v, line), bumpUnread: v !== actor }]);
+    }
+    return { ok: true as const, chatId: id, refused };
+  });
+}
+
+// Adds people to a group, or lets someone join an open group inside a community they belong to.
+async function commitMembers(actor: string, op: Extract<Op, { type: "members" }>): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row) return failure("chats.gone");
+  if (row.kind === "direct") return failure("groups.addToDirect");
+  const selfJoin = op.memberIds.length === 1 && op.memberIds[0] === actor && row.community_id !== null;
+  if (selfJoin) {
+    const community = await communityRow(row.community_id!);
+    if (!community || !(await isMember(community.announcement_chat_id, actor))) return failure("community.joinFirst");
+    if ((await roleOf(row.id, actor)) === null) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [row.id, actor, Date.now()]);
+    const members = await memberIds(row.id);
+    await send(actor, await chatOps(actor, row.id, []));
+    for (const m of members) if (m !== actor) await send(m, [...(await usersOp(m, [actor])), { type: "setMembers", chatId: row.id, memberIds: members, message: null }]);
+    return { ok: true };
+  }
+  const out = await addPeople(actor, row, op.memberIds);
+  return out.ok ? { ok: true } : out;
+}
+
+// Adds people to a group, from its info screen. Who may add is set by the group's rules. Anyone whose
+// "Groups" privacy doesn't allow it is left out and named in the result; everyone else is added.
+export async function addMembers(actor: string, chatId: string, ids: string[]): Promise<Result & { added?: string[]; refused?: Refused }> {
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) return failure("groups.pickToAdd");
+  return tx(async (): Promise<Result & { added?: string[]; refused?: Refused }> => {
+    const row = await chatRow(chatId);
+    if (!row) return failure("chats.gone");
+    if (row.kind === "direct") return failure("groups.addToDirect");
+    return addPeople(actor, row, ids.slice(0, BROADCAST_MAX));
+  });
+}
+
+async function addPeople(actor: string, row: ChatRow, ids: string[]): Promise<Result & { added?: string[]; refused?: Refused }> {
+  if (!(await isMember(row.id, actor))) return failure("chats.notMember");
+  if (!(await allowedIn(row, actor, "addMembers"))) return failure("groups.addAdminsOnly");
+  const wanted: string[] = [];
+  for (const id of Array.from(new Set(ids))) {
+    if (id !== actor && (await userRow(id)) && !(await isMember(row.id, id)) && !(await isBlocked(id, actor)) && !(await isBlocked(actor, id))) wanted.push(id);
+  }
+  const { allowed: adds, refused } = await screenAdds(actor, wanted);
+  if (adds.length === 0) return { ok: true, added: [], refused };
+  const now = Date.now();
+  for (const id of adds) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [row.id, id, now]);
+  const members = await memberIds(row.id);
+  // "You added Ben and Cy" for whoever added them, "Ada added you" for each of them, "Ada added Ben and Cy" for the rest.
+  const who = await nameOf(actor);
+  const names: string[] = [];
+  for (const id of adds) names.push(await nameOf(id));
+  const sys = systemMessage(row.id, actor, { key: "added", vars: { who, names } });
+  for (const m of members) {
+    if (adds.includes(m)) {
+      await send(m, [...(await chatOps(m, row.id, [])), { type: "insert", message: withLine(sys, { key: "addedYouTo", vars: { who } }), bumpUnread: true }]);
+    } else {
+      const line = m === actor ? withLine(sys, { key: "addedYou", vars: { names } }) : sys;
+      await send(m, [...(await usersOp(m, adds)), { type: "setMembers", chatId: row.id, memberIds: members, message: line }]);
+    }
+  }
+  return { ok: true, added: adds, refused };
+}
+
+// ----- Invite links -----
+
+// The group's current invite link. Anyone in the group can read it; resetting it stops the old one working.
+// Read and write are one write, so two resets can't leave two tokens.
+export async function inviteLinkFor(actor: string, chatId: string, reset: boolean): Promise<Result & { token?: string }> {
+  return tx(async (): Promise<Result & { token?: string }> => {
+    const row = await chatRow(chatId);
+    if (!row || row.kind !== "group") return failure("invite.groupsOnly");
+    if (!(await isMember(chatId, actor))) return failure("groups.notMember");
+    // The link adds people, so it follows the group's "Add members" rule.
+    if (!(await allowedIn(row, actor, "addMembers"))) return failure("invite.adminsOnly");
+    const existing = await one<{ token: string }>("SELECT token FROM invites WHERE chat_id = ?", [chatId]);
+    if (existing && !reset) return { ok: true, token: existing.token };
+    const token = randomBytes(18).toString("base64url");
+    await run("INSERT INTO invites (chat_id, token, created_at) VALUES (?, ?, ?) ON CONFLICT(chat_id) DO UPDATE SET token = excluded.token, created_at = excluded.created_at", [chatId, token, Date.now()]);
+    return { ok: true, token };
+  });
+}
+
+// A private invite for people a group couldn't take because of their privacy: a message in your one-to-one
+// chat with each of them, holding the group's invite link. Follows the group's "Add members" rule.
+export async function sendGroupInvites(actor: string, chatId: string, ids: string[], origin: string): Promise<Result & { sent?: number }> {
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) return failure("invite.pickSomeone");
+  return tx(async (): Promise<Result & { sent?: number }> => {
+    const link = await inviteLinkFor(actor, chatId, false);
+    if (!link.ok) return link;
+    const row = (await chatRow(chatId))!;
+    let sent = 0;
+    for (const id of Array.from(new Set(ids)).slice(0, 64)) {
+      if (id === actor || !(await userRow(id)) || (await isMember(chatId, id)) || (await isBlocked(id, actor)) || (await isBlocked(actor, id))) continue;
+      if (!(await mayMessage(id, actor))) continue;
+      const direct = await ensureDirectChat(actor, id);
+      const message: Message = {
+        id: randomUUID(),
+        chatId: direct,
+        senderId: actor,
+        kind: "text",
+        // Sent as the inviter's own message, so it's in the language they use Parley in.
+        body: t(await langOf(actor), "groups.invite.message", { name: row.name, url: `${origin}/join/${link.token}` }),
+        meta: {},
+        replyToId: null,
+        forwarded: false,
+        createdAt: Date.now(),
+        ticks: "sent",
+        starred: false,
+        deleted: false,
+        edited: false,
+        reactions: {},
+      };
+      await deliverMessage(actor, direct, message, "");
+      sent += 1;
+    }
+    if (sent === 0) return failure("invite.noneReachable");
+    return { ok: true as const, sent };
+  });
+}
+
+export interface InvitePreview {
+  chatId: string;
+  name: string;
+  description: string;
+  hue: number;
+  // The group photo, shown to signed-in people holding the link.
+  photo: string;
+  memberCount: number;
+  alreadyIn: boolean;
+  // The group approves new members: joining sends a request instead of joining.
+  approval: boolean;
+  // This person has already asked to join, and is waiting.
+  requested: boolean;
+}
+
+// What a person sees before joining. Null when the link is wrong or has been reset.
+export async function invitePreview(viewer: string | null, token: string): Promise<InvitePreview | null> {
+  const link = await one<{ chat_id: string }>("SELECT chat_id FROM invites WHERE token = ?", [token]);
+  const row = link ? await chatRow(link.chat_id) : undefined;
+  if (!row || row.kind !== "group") return null;
+  const members = await memberIds(row.id);
+  const requested = !!viewer && !!(await one("SELECT 1 FROM join_requests WHERE chat_id = ? AND user_id = ?", [row.id, viewer]));
+  return {
+    chatId: row.id,
+    name: row.name,
+    description: row.description,
+    hue: row.hue,
+    photo: viewer && row.photo ? `/media/${row.photo}` : "",
+    memberCount: members.length,
+    alreadyIn: !!viewer && members.includes(viewer),
+    approval: row.join_approval === 1,
+    requested,
+  };
+}
+
+export async function joinByInvite(actor: string, token: string): Promise<Result & { chatId?: string; pending?: boolean }> {
+  // Read, then admitted or asked, as one write: two joins can't both take the same seat.
+  return tx(async (): Promise<Result & { chatId?: string; pending?: boolean }> => {
+    const preview = await invitePreview(actor, token);
+    if (!preview) return failure("invite.invalid");
+    if (preview.alreadyIn) return { ok: true, chatId: preview.chatId };
+    const chatId = preview.chatId;
+    for (const m of await memberIds(chatId)) if (await isBlocked(m, actor)) return failure("invite.blocked");
+    // A group that approves new members keeps this person out until an admin lets them in.
+    if (preview.approval) {
+      await run("INSERT INTO join_requests (chat_id, user_id, requested_at) VALUES (?, ?, ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [chatId, actor, Date.now()]);
+      return { ok: true, chatId, pending: true };
+    }
+    await admit(chatId, actor);
+    return { ok: true, chatId };
+  });
+}
+
+// Puts someone in a group, and tells everyone in it. Used when they join with the link, or an admin lets them in.
+async function admit(chatId: string, joiner: string) {
+  await run("DELETE FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, joiner]);
+  await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [chatId, joiner, Date.now()]);
+  const everyone = await memberIds(chatId);
+  const sys = systemMessage(chatId, joiner, { key: "joinedByLink", vars: { who: await nameOf(joiner) } });
+  for (const m of everyone) {
+    if (m === joiner) {
+      await send(joiner, [...(await chatOps(joiner, chatId, [])), { type: "insert", message: withLine(sys, { key: "joinedByLinkYou" }), bumpUnread: false }]);
+    } else {
+      await send(m, [...(await usersOp(m, [joiner])), { type: "setMembers", chatId, memberIds: everyone, message: sys }]);
+    }
+  }
+}
+
+// The people waiting to join a group that approves new members. Admins only.
+export async function joinRequestsFor(actor: string, chatId: string): Promise<Result & { requests?: { user: User; at: number }[] }> {
+  const row = await chatRow(chatId);
+  if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
+  if ((await roleOf(chatId, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
+  const rows = await all<{ user_id: string; requested_at: number }>("SELECT user_id, requested_at FROM join_requests WHERE chat_id = ? ORDER BY requested_at", [chatId]);
+  const requests: { user: User; at: number }[] = [];
+  for (const r of rows) {
+    const user = await userFor(actor, r.user_id);
+    if (user) requests.push({ user, at: r.requested_at });
+  }
+  return { ok: true, requests };
+}
+
+// An admin lets a waiting person in, or turns them away (the request is removed, and they can ask again).
+export async function decideJoin(actor: string, chatId: string, userId: string, approve: boolean): Promise<Result> {
+  return tx(async (): Promise<Result> => {
+    const row = await chatRow(chatId);
+    if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
+    if ((await roleOf(chatId, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
+    const waiting = await one("SELECT 1 FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, userId]);
+    if (!waiting) return failure("groups.requestGone");
+    if (!approve) {
+      await run("DELETE FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, userId]);
+      return { ok: true };
+    }
+    for (const m of await memberIds(chatId)) if (await isBlocked(m, userId)) return failure("invite.blocked");
+    await admit(chatId, userId);
+    return { ok: true };
+  });
+}
+
+async function historyFor(chatId: string, excludeUser: string): Promise<Message[]> {
+  for (const m of await memberIds(chatId)) {
+    if (m === excludeUser) continue;
+    const doc = await readDoc(m);
+    // Encrypted messages are only readable by the people they were sent to, so a new member isn't given them.
+    if (doc?.messages[chatId]) return doc.messages[chatId].filter((x) => !x.cipher).slice(-50);
+  }
+  return [];
+}
+
+export async function leaveChat(actor: string, chatId: string): Promise<Result> {
+  const row = await chatRow(chatId);
+  if (!row) return failure("chats.gone");
+  if (row.kind === "direct") return failure("groups.leaveDirect");
+  if (!(await isMember(chatId, actor))) return { ok: true };
+  await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, actor]);
+  const remaining = await memberIds(chatId);
+  // The last admin leaving hands the group to whoever has been in it longest, as WhatsApp does.
+  const heir = row.kind === "group" && remaining.length > 0 && (await adminsOf(chatId)).length === 0 ? remaining[0] : null;
+  if (heir) await run("UPDATE chat_members SET role = 'admin' WHERE chat_id = ? AND user_id = ?", [chatId, heir]);
+  const sys = systemMessage(chatId, actor, { key: "left", vars: { who: await nameOf(actor) } });
+  const crowned = heir ? systemMessage(chatId, heir, { key: "nowAdmin" }) : null;
+  // Leaving can end being someone's contact, so both sides get their view of each other again.
+  await send(actor, [{ type: "exit", chatId, userId: actor, message: withLine(sys, { key: "leftYou" }) }, ...(await usersOp(actor, remaining))]);
+  for (const m of remaining) {
+    const ops: Op[] = [...(await usersOp(m, [actor])), { type: "setMembers", chatId, memberIds: remaining, message: sys }];
+    if (heir) ops.push({ type: "admin", chatId, userId: heir, value: true, message: m === heir ? crowned : null });
+    await send(m, ops);
+  }
+  return { ok: true };
+}
+
+// ----- Communities -----
+
+interface CommunityRow {
+  id: string;
+  name: string;
+  description: string;
+  hue: number;
+  announcement_chat_id: string;
+  created_by: string;
+  created_at: number;
+}
+
+function communityRow(id: string): Promise<CommunityRow | undefined> {
+  return one<CommunityRow>("SELECT * FROM communities WHERE id = ?", [id]);
+}
+
+async function communityFor(viewer: string, row: CommunityRow): Promise<Community> {
+  return {
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    hue: row.hue,
+    announcementChatId: row.announcement_chat_id,
+    joined: await isMember(row.announcement_chat_id, viewer),
+  };
+}
+
+export async function createCommunity(actor: string, input: { name: string; description: string; hue: number }): Promise<Result & { communityId?: string }> {
+  const name = input.name.trim().slice(0, 60);
+  if (!name) return failure("community.nameMissing");
+  return tx(async (): Promise<Result & { communityId?: string }> => {
+    const id = `cm_${randomUUID()}`;
+    const annId = `ann_${randomUUID()}`;
+    const now = Date.now();
+    await run("INSERT INTO communities (id, name, description, hue, announcement_chat_id, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)", [
+      id,
+      name,
+      input.description.trim().slice(0, 300),
+      input.hue,
+      annId,
+      actor,
+      now,
+    ]);
+    // The announcements channel carries the community's name; screens label it "Announcements" in each
+    // reader's language (thread.channelSubtitle, groups.community.announcements).
+    await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'announcement', ?, ?, ?, ?, ?, ?)", [
+      annId,
+      name,
+      "",
+      input.hue,
+      id,
+      actor,
+      now,
+    ]);
+    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'admin', ?)", [annId, actor, now]);
+    await send(actor, [{ type: "upsertCommunity", community: await communityFor(actor, (await communityRow(id))!) }, ...(await chatOps(actor, annId))]);
+    return { ok: true as const, communityId: id };
+  });
+}
+
+export async function setCommunityMembership(actor: string, communityId: string, value: boolean): Promise<Result> {
+  const row = await communityRow(communityId);
+  if (!row) return failure("community.gone");
+  return tx(async (): Promise<Result> => {
+    const ann = row.announcement_chat_id;
+    if (value) {
+      if (!(await isMember(ann, actor))) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [ann, actor, Date.now()]);
+      const members = await memberIds(ann);
+      await send(actor, [...(await chatOps(actor, ann, await historyFor(ann, actor))), { type: "upsertCommunity", community: await communityFor(actor, row) }]);
+      for (const m of members) if (m !== actor) await send(m, [{ type: "setMembers", chatId: ann, memberIds: members, message: null }]);
+      return { ok: true };
+    }
+    // Leaving a community leaves its announcements and any groups inside it.
+    const groups = await all<{ id: string }>("SELECT id FROM chats WHERE community_id = ? AND kind = 'group'", [communityId]);
+    for (const g of groups) await leaveChat(actor, g.id);
+    await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [ann, actor]);
+    const remaining = await memberIds(ann);
+    for (const m of remaining) await send(m, [{ type: "setMembers", chatId: ann, memberIds: remaining, message: null }]);
+    await send(actor, [{ type: "remove", chatId: ann }, { type: "removeCommunity", id: communityId }]);
+    return { ok: true };
+  });
+}
+
+export async function listCommunities(viewer: string): Promise<(Community & { members: number })[]> {
+  const rows = await all<CommunityRow>("SELECT * FROM communities ORDER BY created_at DESC LIMIT 200");
+  const out: (Community & { members: number })[] = [];
+  for (const row of rows) {
+    out.push({
+      ...(await communityFor(viewer, row)),
+      members: (await memberIds(row.announcement_chat_id)).length,
+    });
+  }
+  return out;
+}
+
+export async function communityGroups(viewer: string, communityId: string): Promise<{ id: string; name: string; members: number; joined: boolean; hue: number }[]> {
+  // COLLATE "C" keeps SQLite's byte order for names.
+  const rows = await all<{ id: string; name: string; hue: number }>(`SELECT id, name, hue FROM chats WHERE community_id = ? AND kind = 'group' ORDER BY name COLLATE "C"`, [communityId]);
+  const out: { id: string; name: string; members: number; joined: boolean; hue: number }[] = [];
+  for (const r of rows) out.push({ ...r, members: (await memberIds(r.id)).length, joined: await isMember(r.id, viewer) });
+  return out;
+}
+
+// ----- Typing and presence -----
+
+// Who is typing or recording a voice message, per chat. Kept in memory: each entry ends itself when the browser
+// stops refreshing it (it refreshes every few seconds while it lasts), so a closed tab or a dropped connection
+// never leaves "typing…" or "recording audio…" showing on the other side.
+const TYPING_TTL = 6000;
+type TypingEntry = { kind: TypingKind; timer: ReturnType<typeof setTimeout> };
+const typingGlobals = globalThis as typeof globalThis & { __parleyTyping?: Map<string, TypingEntry> };
+const typingState: Map<string, TypingEntry> = (typingGlobals.__parleyTyping ??= new Map());
+
+async function emitTyping(actor: string, chatId: string, on: boolean, kind: TypingKind) {
+  for (const m of await memberIds(chatId)) {
+    if (m !== actor) emit(m, { type: "typing", chatId, userId: actor, on, kind } satisfies ServerEvent);
+  }
+}
+
+// `kind` is what the person is doing now, or null once they've stopped (sent, cleared the box, ended or
+// cancelled a recording). Switching from typing to recording tells the others straight away.
+export async function setTyping(actor: string, chatId: string, kind: TypingKind | null): Promise<Result> {
+  if (!(await isMember(chatId, actor))) return failure("chats.notMember");
+  if (await blockedInChat(chatId, actor)) return { ok: true };
+  // Read before the in-memory state is touched, so nothing waits between the check and the change.
+  const enabled = kind === null ? true : ((await settingsOf(actor))?.typingIndicator ?? true);
+  const key = `${chatId}:${actor}`;
+  const current = typingState.get(key);
+  if (current) clearTimeout(current.timer);
+  if (kind === null) {
+    typingState.delete(key);
+    if (current) await emitTyping(actor, chatId, false, current.kind);
+    return { ok: true };
+  }
+  if (!enabled) {
+    typingState.delete(key);
+    return { ok: true };
+  }
+  const timer = setTimeout(() => {
+    if (typingState.get(key)?.timer !== timer) return;
+    typingState.delete(key);
+    void emitTyping(actor, chatId, false, kind);
+  }, TYPING_TTL);
+  typingState.set(key, { kind, timer });
+  await emitTyping(actor, chatId, true, kind);
+  return { ok: true };
+}

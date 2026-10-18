@@ -1,0 +1,25 @@
+[Unit]
+Description=Parley (web, live events and calls)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=parley
+Group=parley
+WorkingDirectory=/opt/parley
+EnvironmentFile=/etc/parley/parley.env
+ExecStart=/usr/local/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+# instrumentation.ts closes the database and stops its timers on SIGTERM, so stop the service with that signal
+# and give it time to finish.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=always
+RestartSec=2
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

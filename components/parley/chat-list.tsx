@@ -1,0 +1,990 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { AlertCircle, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { translator, type Lang, type Translate } from "@/lib/i18n";
+import { systemText } from "@/lib/notices";
+import { folderFilter, folderOf } from "@/lib/folders";
+import { plainMarks } from "@/lib/format-text";
+import { isMuted, muteLeftShort } from "@/lib/mute";
+import type { Chat, ChatFolder, Message, State } from "@/lib/types";
+import { liveState, mentionsUser } from "@/lib/message-meta";
+import { useApp } from "./provider";
+import { hasFreshUpdates } from "@/lib/status";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow } from "./ui";
+import { ActivityMark, activityLine, placeLabel } from "./messages";
+import { ConfirmSheet } from "./thread";
+import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
+import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked } from "./chat-controls";
+import { BroadcastSection } from "./broadcast";
+import { FolderSheet } from "./folders";
+import { useI18n } from "./i18n";
+
+type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
+
+const ENGLISH = translator("en");
+
+// The last message, as the chat list shows it. Your own name in a mention reads "@you".
+// `t` and `lang` are the reader's language; callers not yet converted get English.
+export function previewOf(m: Message | undefined, state: State, now: number | null = null, t: Translate = ENGLISH, lang: Lang = "en"): { icon?: PreviewIcon; text: string; you?: string } {
+  if (!m) return { text: "" };
+  if (m.deleted) return { text: t("thread.preview.deleted") };
+  if (m.meta.viewOnce) {
+    const opened = m.senderId === state.me.id ? (m.meta.openedBy?.length ?? 0) > 0 : !!m.meta.openedBy?.includes(state.me.id);
+    return { icon: ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
+  }
+  switch (m.kind) {
+    case "text": {
+      const mine = mentionsUser(m, state.me.id) === "direct" ? `@${state.me.name}` : undefined;
+      return { text: plainMarks(m.body), you: mine && m.body.includes(mine) ? mine : undefined };
+    }
+    case "image":
+      return { icon: ImageIcon, text: m.meta.caption || t("thread.preview.photo") };
+    case "album":
+      return { icon: ImageIcon, text: m.meta.caption || t("thread.preview.photos", { count: m.meta.items?.length ?? 0 }) };
+    case "video":
+      return { icon: Video, text: m.meta.caption || t("thread.preview.video") };
+    case "document":
+      return { icon: FileText, text: m.meta.name || t("thread.preview.document") };
+    case "voice":
+      return { icon: Mic, text: t("thread.preview.voiceLength", { seconds: Math.round(m.meta.duration ?? 0) }) };
+    case "contact":
+      return { icon: Contact, text: t("thread.preview.contactNamed", { name: state.users[m.meta.contactId ?? ""]?.name ?? "" }) };
+    case "poll":
+      return { icon: BarChart3, text: t("thread.preview.pollNamed", { question: m.meta.question ?? "" }) };
+    case "event":
+      return { icon: CalendarDays, text: t("thread.preview.eventNamed", { title: m.meta.title ?? "" }) };
+    case "location":
+      if (m.meta.live) return { icon: MapPin, text: now !== null && liveState(m.meta, now) === "ended" ? t("thread.preview.liveEnded") : t("thread.preview.live") };
+      return { icon: MapPin, text: placeLabel(m.meta.place, t) };
+    case "sticker":
+      return { icon: Sticker, text: t("thread.preview.sticker") };
+    case "system":
+      // A group's own lines ("Ada added Ben") in the reader's language. Old ones keep their saved words.
+      return { text: systemText(m, lang) };
+  }
+}
+
+const MAX_SHORTCUTS = 6;
+
+const FILTERS: { value: State["settings"]["listFilter"]; label: "chats.filter.all" | "chats.filter.unread" | "chats.filter.groups" | "chats.filter.personal" }[] = [
+  { value: "all", label: "chats.filter.all" },
+  { value: "unread", label: "chats.filter.unread" },
+  { value: "groups", label: "chats.filter.groups" },
+  { value: "personal", label: "chats.filter.personal" },
+];
+
+type ConfirmState = { title: string; body: string; label: string; danger?: boolean; run: () => void } | null;
+
+// What can be done to a chat. The row menu (right-click, long-press, the hover chevron) and the swipe
+// actions both use these, so the two always agree.
+interface RowActions {
+  pin: () => void;
+  mute: () => void;
+  read: () => void;
+  archive: () => void;
+  remove: () => void;
+}
+
+// Each swipe action is this wide; the row opens to show two at its start and three at its end.
+const SWIPE_W = 76;
+const START_ACTIONS = 2;
+const END_ACTIONS = 3;
+
+export function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
+  const { state, act, typing, toast, refresh, listView, setListView, lockedOpen, setLockedOpen, outbox } = useApp();
+  const { t, dir, locale, format } = useI18n();
+  const router = useRouter();
+  const desktop = useIsDesktop();
+  const now = useNow(30_000);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<string>(state.settings.listFilter);
+  const [folderSheet, setFolderSheet] = useState<{ open: boolean; folder: ChatFolder | null }>({ open: false, folder: null });
+  const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
+  const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [confirm, setConfirm] = useState<ConfirmState>(null);
+  // The one row whose swipe actions are showing. Opening another, or scrolling, closes it.
+  const [swiped, setSwiped] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const mute = useMuteToggle();
+  const openLocked = useOpenLocked();
+  // Deleting a chat asks what the person wants first (delete, block, report, archive), as its info screen does.
+  const decisions = useChatDecisions({ onGone: (chat) => selectedId === chat.id && router.push("/chats") });
+
+  // Locked chats only show once opened with the PIN; until then the list falls back to Chats.
+  const view = listView === "locked" && !lockedOpen ? "chats" : listView;
+  const showArchived = view === "archived";
+  const q = query.trim().toLowerCase();
+  const searching = q.length > 0;
+  const archivedChats = state.chats.filter((c) => c.archived && !c.locked);
+  const archivedCount = archivedChats.length;
+  const archivedUnread = archivedChats.filter((c) => c.unread > 0).length;
+  const lockedChats = state.chats.filter((c) => c.locked);
+  const lockedUnread = lockedChats.some((c) => c.unread > 0);
+  // Filters belong to Chats; Archived and Locked chats show everything in them.
+  // A folder that was deleted, or a filter that doesn't exist, falls back to All.
+  const folder = folderOf(filter, state.folders);
+  const liveFilter = folder || FILTERS.some((f) => f.value === filter) ? filter : "all";
+  const activeFilter = view === "chats" ? liveFilter : "all";
+  const showLockedRow = lockedChats.length > 0 && state.settings.lockedChatsInList && view === "chats" && !searching && activeFilter === "all";
+  const hasChats = state.chats.some((c) => !c.locked);
+  // The filter tabs: the built-in filters, then the person's folders.
+  const tabs: { value: string; label: string }[] = [
+    ...FILTERS.map((f) => ({ value: f.value, label: t(f.label) })),
+    ...state.folders.map((f) => ({ value: folderFilter(f.id), label: f.name })),
+  ];
+
+  // The chats this view searches and lists. Searching Chats also finds archived chats, as in WhatsApp;
+  // locked chats stay out of Chats, Archived and search, and are only listed inside Locked chats.
+  const scoped = useMemo(
+    () =>
+      state.chats
+        .filter((c) => (view === "locked" ? c.locked : !c.locked && (view === "archived" ? c.archived : searching || !c.archived)))
+        .filter((c) => {
+          if (activeFilter === "all") return true;
+          if (activeFilter === "unread") return c.unread > 0;
+          if (activeFilter === "groups") return c.kind !== "direct";
+          if (activeFilter === "personal") return c.kind === "direct";
+          return folderOf(activeFilter, state.folders)?.chatIds.includes(c.id) ?? false;
+        }),
+    [state.chats, state.folders, view, searching, activeFilter],
+  );
+  // A chat with a message still going up (on this screen) sorts by that message, as it will once it's sent.
+  const chats = useMemo(() => {
+    const sendingAt = new Map<string, number>();
+    for (const o of Object.values(outbox)) sendingAt.set(o.message.chatId, Math.max(sendingAt.get(o.message.chatId) ?? 0, o.message.createdAt));
+    const at = (c: Chat) => Math.max(c.lastAt, sendingAt.get(c.id) ?? 0);
+    return scoped.filter((c) => !q || c.name.toLowerCase().includes(q)).sort((a, b) => Number(b.pinned) - Number(a.pinned) || at(b) - at(a));
+  }, [scoped, q, outbox]);
+  const messageHits = useMemo(() => (searching ? searchMessages(state, scoped, q) : []), [searching, state, scoped, q]);
+
+  const openMenuFor = (chat: Chat, x: number, y: number) => {
+    setSwiped(null);
+    setMenu({ chat, x, y });
+  };
+
+  const toggleShortcut = (chatId: string) => {
+    const on = state.shortcuts.includes(chatId);
+    if (!on && state.shortcuts.length >= MAX_SHORTCUTS) return toast(t("errors.chats.shortcutsFull", { max: MAX_SHORTCUTS }));
+    act({ type: "shortcut", chatId, value: !on });
+    toast(on ? t("chats.shortcut.removed") : t("chats.shortcut.added"));
+  };
+  const shortcutChats = state.shortcuts
+    .map((id) => state.chats.find((c) => c.id === id))
+    .filter((c): c is Chat => !!c && !c.exited && !c.archived && !c.locked);
+
+  const actionsFor = (chat: Chat): RowActions => ({
+    pin: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }),
+    mute: () => mute.toggle(chat),
+    read: () => (chat.unread ? act({ type: "read", chatId: chat.id }) : act({ type: "chat", chatId: chat.id, patch: { unread: 1 } })),
+    archive: () => act({ type: "chat", chatId: chat.id, patch: { archived: !chat.archived } }),
+    // As from the chat's info: asked first, with the choices around it. A group is left before it's removed, so
+    // it doesn't come back with the next message.
+    remove: () => decisions.remove(chat),
+  });
+
+  // Deleting a folder takes only the folder: its chats stay where they are. Asked first, as the other removals are.
+  const deleteFolder = (f: ChatFolder) => {
+    setFolderSheet({ open: false, folder: null });
+    setConfirm({
+      title: t("chats.folders.deleteTitle"),
+      body: t("chats.folders.deleteBody"),
+      label: t("chats.folders.deleteAction"),
+      danger: true,
+      run: () => {
+        act({ type: "folders", folders: state.folders.filter((x) => x.id !== f.id) });
+        if (filter === folderFilter(f.id)) setFilter("all");
+      },
+    });
+  };
+
+  // The list's menu: making things first (a group, a broadcast list, a folder), then looking after the list
+  // (refresh, mark all as read, the archive). Under a line, what only sometimes applies: the folder on screen,
+  // Locked chats once there are some, Starred messages, and on a computer the keyboard shortcuts.
+  const unreadChats = state.chats.filter((c) => c.unread > 0 && !c.locked).length;
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const headerItems: MenuItem[] = [
+    { key: "group", label: t("chats.menu.newGroup"), icon: Users, onSelect: () => router.push("/new/group") },
+    { key: "broadcast", label: t("chats.menu.newBroadcast"), icon: Megaphone, onSelect: () => router.push("/new/broadcast") },
+    { key: "newFolder", label: t("chats.folders.new"), icon: FolderPlus, onSelect: () => setFolderSheet({ open: true, folder: null }) },
+    { key: "refresh", label: t("chats.menu.refresh"), icon: RefreshCw, onSelect: () => void refresh() },
+    {
+      key: "read",
+      label: t("chats.menu.markAllRead"),
+      icon: CheckCheck,
+      hint: unreadChats ? format.number(unreadChats) : undefined,
+      onSelect: () => {
+        state.chats.forEach((c) => c.unread > 0 && !c.locked && act({ type: "read", chatId: c.id }));
+        toast(unreadChats ? t("chats.menu.allReadDone") : t("chats.menu.allReadAlready"));
+      },
+    },
+    { key: "archived", label: showArchived ? t("chats.backToChats") : t("chats.menu.archive"), icon: Archive, hint: !showArchived && archivedCount ? format.number(archivedCount) : undefined, onSelect: () => setListView(showArchived ? "chats" : "archived") },
+    ...(folder ? [{ key: "editFolder", label: t("chats.folders.edit"), icon: FolderPen, divider: true, onSelect: () => setFolderSheet({ open: true, folder }) }] : []),
+    ...(lockedChats.length > 0
+      ? [{ key: "locked", label: view === "locked" ? t("chats.backToChats") : t("chats.locked"), icon: Lock, divider: !folder, onSelect: () => (view === "locked" ? setListView("chats") : lockedOpen ? setListView("locked") : openLocked.ask()) }]
+      : []),
+    { key: "starred", label: t("chats.starred"), icon: Star, divider: !folder && lockedChats.length === 0, onSelect: () => router.push("/starred") },
+    { key: "feedback", label: t("chats.feedback.title"), icon: Bug, divider: true, onSelect: () => setFeedbackOpen(true) },
+    ...(desktop ? [{ key: "keys", label: t("chats.menu.keyboard"), icon: Keyboard, onSelect: () => setShortcutsOpen(true) }] : []),
+  ];
+
+  const chatItems = (chat: Chat): MenuItem[] => {
+    const a = actionsFor(chat);
+    return [
+      { key: "shortcut", label: state.shortcuts.includes(chat.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: Zap, onSelect: () => toggleShortcut(chat.id) },
+      { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, onSelect: a.pin },
+      { key: "mute", label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"), icon: isMuted(chat) ? Bell : BellOff, onSelect: a.mute },
+      { key: "read", label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"), icon: chat.unread ? Eye : EyeOff, onSelect: a.read },
+      ...(chat.locked ? [] : [{ key: "archive", label: chat.archived ? t("chats.row.unarchive") : t("chats.row.archive"), icon: chat.archived ? ArchiveRestore : Archive, divider: true, onSelect: a.archive }]),
+      { key: "delete", label: t("chats.row.delete"), icon: Trash2, danger: true, onSelect: a.remove },
+    ];
+  };
+
+  // Up and down move between rows (and from the search field into the list); the context-menu key or
+  // Shift+F10 opens the focused row's menu.
+  const rows = () => [...(scrollRef.current?.querySelectorAll<HTMLElement>("a[data-row]") ?? [])];
+  const onListKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const list = rows();
+    if (!list.length) return;
+    const at = list.indexOf(document.activeElement as HTMLElement);
+    if (at < 0) return;
+    e.preventDefault();
+    const to = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : Math.max(0, Math.min(list.length - 1, at + (e.key === "ArrowDown" ? 1 : -1)));
+    if (to === 0 && e.key === "ArrowUp" && at === 0) return searchRef.current?.focus();
+    list[to].focus();
+    list[to].scrollIntoView({ block: "nearest" });
+  };
+
+  const moreButton = (
+    <IconButton
+      label={t("common.more")}
+      icon={EllipsisVertical}
+      tone="ghost"
+      aria-haspopup="menu"
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        // The menu opens under the button, towards the middle of the screen.
+        setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+      }}
+    />
+  );
+
+  const rowProps = (chat: Chat) => ({
+    chat,
+    selected: selectedId === chat.id,
+    desktop,
+    now,
+    query: q,
+    open: swiped === chat.id,
+    onSwipe: (on: boolean) => setSwiped((id) => (on ? chat.id : id === chat.id ? null : id)),
+    onMenu: (x: number, y: number) => openMenuFor(chat, x, y),
+    actions: actionsFor(chat),
+    typers: (typing[chat.id] ?? []).flatMap((x) => {
+      const name = state.users[x.id]?.name.split(" ")[0];
+      return name ? [{ name, kind: x.kind }] : [];
+    }),
+    locale,
+  });
+
+  const noMatch = searching && chats.length === 0 && messageHits.length === 0;
+
+  return (
+    <aside className={cn("flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
+      {view === "chats" ? (
+        <PageTitle
+          title={t("chats.title")}
+          trailing={
+            <>
+              {moreButton}
+              <IconButton label={t("chats.newChat")} icon={SquarePen} size="md" tone="glass" onClick={() => router.push("/new/chat")} />
+            </>
+          }
+        />
+      ) : (
+        // Archived and Locked chats are a step in from Chats, with a way back, like a settings page.
+        <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-4 md:pt-6 md:pb-4">
+          <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" onClick={() => setListView("chats")} />
+          <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em]">{view === "archived" ? t("chats.archived") : t("chats.locked")}</h1>
+          {view === "locked" && (
+            <IconButton
+              label={t("chats.lockAgain")}
+              icon={Lock}
+              tone="ghost"
+              size="sm"
+              onClick={() => {
+                setLockedOpen(false);
+                setListView("chats");
+                toast(t("chats.lockedHidden"));
+              }}
+            />
+          )}
+          {moreButton}
+        </header>
+      )}
+
+      <div className="px-4 md:px-5">
+        <label className="field flex h-11 items-center gap-2.5 rounded-full px-4">
+          <Search size={17} className="shrink-0 text-muted-foreground" />
+          <input
+            ref={searchRef}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSwiped(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setQuery("");
+                e.currentTarget.blur();
+              } else if (e.key === "ArrowDown") {
+                const first = rows()[0];
+                if (first) {
+                  e.preventDefault();
+                  first.focus();
+                }
+              }
+            }}
+            placeholder={view === "locked" ? t("chats.search.locked") : view === "archived" ? t("chats.search.archived") : t("chats.search.placeholder")}
+            className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+            aria-label={t("chats.search.label")}
+            enterKeyHint="search"
+            autoComplete="off"
+          />
+          <AnimatePresence>
+            {query && (
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.6 }}
+                transition={fadeFast}
+                aria-label={t("chats.search.clear")}
+                onClick={() => {
+                  setQuery("");
+                  searchRef.current?.focus();
+                }}
+                className="hit-area relative grid size-6 shrink-0 place-items-center rounded-full bg-foreground/10 text-muted-foreground transition-colors hover:bg-foreground/15 hover:text-foreground"
+              >
+                <X size={13} />
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </label>
+      </div>
+
+      {view === "chats" && hasChats ? (
+        <div
+          className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-3 md:px-5"
+          role="tablist"
+          aria-label={t("chats.filter.label")}
+          // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
+          onKeyDown={(e) => {
+            const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            if (!step) return;
+            e.preventDefault();
+            const at = tabs.findIndex((f) => f.value === liveFilter);
+            const to = (at + (dir === "rtl" ? -step : step) + tabs.length) % tabs.length;
+            setFilter(tabs[to].value);
+            setSwiped(null);
+            e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
+          }}
+        >
+          {tabs.map((f) => {
+            const active = liveFilter === f.value;
+            return (
+              <button
+                key={f.value}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                tabIndex={active ? 0 : -1}
+                onClick={() => {
+                  setFilter(f.value);
+                  setSwiped(null);
+                }}
+                className={cn(
+                  "hit-area relative shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-[color,transform] duration-base active:scale-[0.96]",
+                  active ? "text-(--metal-text)" : "glass text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {active && <motion.span layoutId="filter-pill" className="metal absolute inset-0 rounded-full" transition={spring} />}
+                <span className="relative">
+                  {f.label}
+                  {f.value === "unread" && state.chats.some((c) => c.unread && !c.archived && !c.locked) && !active && (
+                    <span className="ms-1.5 inline-block size-1.5 rounded-full bg-(--fresh) align-middle" />
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="h-3" />
+      )}
+
+      {shortcutChats.length > 0 && view === "chats" && !searching && (
+        <div className="no-scrollbar flex gap-4 overflow-x-auto px-5 pt-1 pb-3 md:px-5" aria-label={t("chats.shortcut.list")}>
+          {shortcutChats.map((c, i) => (
+            <motion.button
+              key={c.id}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ ...spring, delay: i * 0.04 }}
+              onClick={() => router.push(`/chats/${c.id}`)}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                openMenuFor(c, e.clientX, e.clientY);
+              }}
+              className="group flex w-[64px] shrink-0 flex-col items-center gap-1.5"
+              aria-label={t("chats.shortcut.open", { name: c.name })}
+            >
+              <span className="rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
+                <Avatar name={c.name} hue={c.hue} photo={c.photo} size={54} online={!!(c.kind === "direct" && state.users[c.memberIds.find((id) => id !== state.me.id) ?? ""]?.online)} />
+              </span>
+              <span className="w-full truncate text-center text-[12px] font-medium">{c.name.split(" ")[0]}</span>
+            </motion.button>
+          ))}
+        </div>
+      )}
+
+      <div
+        ref={scrollRef}
+        onKeyDown={onListKey}
+        onScroll={() => swiped && setSwiped(null)}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
+      >
+        {view !== "chats" && (
+          <p className="mx-5 mb-2 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground md:mx-4">
+            {view === "locked" ? <Lock size={14} className="mt-0.5 shrink-0" /> : <Archive size={14} className="mt-0.5 shrink-0" />}
+            {view === "locked" ? t("chats.lockedNote") : state.settings.keepArchived ? t("chats.archivedKeep") : t("chats.archivedReturn")}
+          </p>
+        )}
+        {showLockedRow && (
+          <ShelfRow
+            icon={Lock}
+            label={t("chats.locked")}
+            ariaLabel={lockedUnread ? t("chats.lockedNew") : t("chats.locked")}
+            onClick={() => (lockedOpen ? setListView("locked") : openLocked.ask())}
+            trailing={
+              <>
+                {lockedUnread && <span className="size-2.5 rounded-full bg-(--fresh)" aria-hidden />}
+                <ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />
+              </>
+            }
+          />
+        )}
+        {view === "chats" && !searching && activeFilter === "all" && (
+          <>
+            <ShelfRow
+              icon={CircleDashed}
+              label={t("chats.nav.updates")}
+              ariaLabel={hasFreshUpdates(state) ? t("chats.nav.updatesNew", { label: t("chats.nav.updates") }) : undefined}
+              onClick={() => router.push("/updates")}
+              trailing={hasFreshUpdates(state) ? <span className="size-2.5 rounded-full bg-(--fresh)" aria-hidden /> : <ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
+            />
+            <ShelfRow
+              icon={Users}
+              label={t("groups.community.title")}
+              onClick={() => router.push("/communities")}
+              trailing={<ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
+            />
+          </>
+        )}
+        {archivedCount > 0 && view === "chats" && !searching && activeFilter === "all" && (
+          <ShelfRow
+            icon={Archive}
+            label={t("chats.archived")}
+            onClick={() => setListView("archived")}
+            trailing={
+              archivedUnread > 0 ? (
+                <span className="text-[12.5px] font-semibold text-(--fresh-ink) tabular-nums">{format.number(archivedUnread)}</span>
+              ) : (
+                <span className="text-[12.5px] text-muted-foreground tabular-nums">{format.number(archivedCount)}</span>
+              )
+            }
+          />
+        )}
+
+        {searching && chats.length > 0 && <ResultsHeading>{t("chats.title")}</ResultsHeading>}
+        {/* The list is drawn fresh for each view and for search, so switching shows a new list rising in. */}
+        <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
+
+        {messageHits.length > 0 && (
+          <section aria-labelledby="chat-search-messages">
+            <ResultsHeading id="chat-search-messages" className="pt-4">
+              {t("chats.search.messages")}
+            </ResultsHeading>
+            <ul role="list" className="flex flex-col">
+              {messageHits.map((hit) => (
+                <li key={hit.message.id}>
+                  <MessageHitRow hit={hit} query={q} desktop={desktop} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {view === "chats" && filter === "all" && <BroadcastSection query={query} selectedId={selectedId} compact={!desktop} />}
+
+        {!hasChats && view === "chats" && !searching && (
+          <Empty
+            icon={MessageCircle}
+            title={t("chats.empty.title")}
+            text={t("chats.empty.text")}
+            action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
+          />
+        )}
+        {noMatch && (
+          <div className="flex flex-col items-center gap-3 px-8 py-14 text-center">
+            <SearchX size={28} strokeWidth={1.6} className="text-muted-foreground/70" />
+            <p className="max-w-[30ch] text-[14px] text-muted-foreground">{t("chats.empty.noMatch", { query })}</p>
+          </div>
+        )}
+        {!searching && chats.length === 0 && hasChats && (
+          <div className="flex flex-col items-center gap-4 px-8 py-14 text-center">
+            <p className="max-w-[30ch] text-[14px] text-muted-foreground">
+              {view === "archived" ? t("chats.empty.archived") : view === "locked" ? t("chats.empty.locked") : t("chats.empty.filter")}
+            </p>
+            {view === "chats" && activeFilter !== "all" && (
+              <Button variant="glass" size="sm" onClick={() => setFilter("all")}>
+                {t("chats.empty.showAll")}
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+      {mute.sheet}
+      {openLocked.sheet}
+      <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      <FolderSheet open={folderSheet.open} onClose={() => setFolderSheet((s) => ({ ...s, open: false }))} folder={folderSheet.folder} onDelete={deleteFolder} />
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      {decisions.sheets}
+      <FeedbackSheet open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+
+      <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} title={t("chats.title")} />
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? chatItems(menu.chat) : []} anchor={menu ? { x: menu.x, y: menu.y } : null} title={menu?.chat.name} />
+    </aside>
+  );
+}
+
+type RowProps = Parameters<typeof ChatRow>[0];
+
+// The rows of one view. A new message moves its row to the top with a short spring; a row that is archived,
+// deleted or filtered out slides away and the rows below close the gap. On first show the rows rise in turn.
+function ChatRows({ chats, rowProps, sign, listKey, label }: { chats: Chat[]; rowProps: (chat: Chat) => RowProps; sign: number; listKey: string; label: string }) {
+  // The rise plays the first time each list shows in a visit; coming back to Chats later, it is simply there.
+  // A chat that arrives afterwards still rises in on its own.
+  const firstShow = useFirstShow(`chat-rows-${listKey}`);
+  return (
+    <ul role="list" aria-label={label} className="relative flex flex-col">
+      <AnimatePresence mode="popLayout" initial={firstShow}>
+        {chats.map((chat, i) => (
+          <motion.li
+            key={chat.id}
+            layout="position"
+            initial={{ opacity: 0, y: 8 }}
+            // The delay only plays when a row first appears; after that the row only moves (layout) or leaves.
+            animate={{ opacity: 1, y: 0, transition: { ...spring, delay: stagger(i, 0.022, 12) } }}
+            exit={{ opacity: 0, x: -32 * sign, transition: fadeFast }}
+            transition={spring}
+          >
+            <ChatRow {...rowProps(chat)} />
+          </motion.li>
+        ))}
+      </AnimatePresence>
+    </ul>
+  );
+}
+
+// Archived and Locked chats: a quiet row above the chats, its icon in the avatar column.
+function ShelfRow({ icon: Icon, label, ariaLabel, onClick, trailing }: { icon: LucideIcon; label: string; ariaLabel?: string; onClick: () => void; trailing: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={ariaLabel}
+      className="focus-inset flex w-full items-center gap-3.5 px-5 py-2.5 text-start transition-colors duration-150 outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.06] md:mx-2 md:w-[calc(100%-16px)] md:rounded-2xl md:px-3 md:py-2"
+    >
+      <span className="grid w-[52px] shrink-0 place-items-center text-muted-foreground md:w-[46px]">
+        <Icon size={20} strokeWidth={1.8} />
+      </span>
+      <span className="flex-1 text-[0.96875rem] font-medium tracking-[-0.01em]">{label}</span>
+      <span className="flex shrink-0 items-center gap-2">{trailing}</span>
+    </button>
+  );
+}
+
+// One message found by the search: the chat it's in, who said it, and the words around the match.
+function MessageHitRow({ hit, query, desktop }: { hit: MessageHit; query: string; desktop: boolean }) {
+  const { state } = useApp();
+  const { format } = useI18n();
+  const { chat, message: m } = hit;
+  const mine = m.senderId === state.me.id;
+  const sender = !mine && chat.kind !== "direct" ? state.users[m.senderId]?.name.split(" ")[0] : null;
+  return (
+    <Link
+      href={`/chats/${chat.id}#m-${m.id}`}
+      data-row=""
+      className="focus-inset flex items-center gap-3.5 px-5 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
+    >
+      <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
+      <span className="min-w-0 flex-1">
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="truncate text-[0.96875rem] font-semibold tracking-[-0.01em]">{chat.name}</span>
+          <span suppressHydrationWarning className="shrink-0 text-[12px] text-muted-foreground">
+            {format.listTime(m.createdAt)}
+          </span>
+        </span>
+        <span className="mt-0.5 flex items-center gap-1.5">
+          {mine && <Ticks ticks={m.ticks} className="shrink-0 text-muted-foreground" />}
+          <span dir="auto" className="min-w-0 flex-1 truncate text-start text-[0.875rem] text-muted-foreground">
+            {sender && <span className="text-foreground/70">{sender}: </span>}
+            <Highlight text={snippet(messageText(m), query)} query={query} />
+          </span>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+type SwipeTone = "read" | "pin" | "mute" | "delete" | "archive";
+const SWIPE_TONE: Record<SwipeTone, string> = {
+  read: "bg-(--read) text-(--read-text)",
+  pin: "bg-(--swipe-pin) text-white",
+  mute: "bg-(--swipe-mute) text-white",
+  delete: "bg-(--destructive) text-(--destructive-foreground)",
+  archive: "metal",
+};
+
+function SwipeButton({ tone, icon: Icon, label, onClick }: { tone: SwipeTone; icon: LucideIcon; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      tabIndex={-1}
+      onClick={onClick}
+      className={cn("flex h-full flex-col items-center justify-center gap-1 text-[11.5px] font-medium transition-[filter] active:brightness-90", SWIPE_TONE[tone])}
+      style={{ width: SWIPE_W }}
+    >
+      <Icon size={19} strokeWidth={1.9} />
+      <span className="max-w-full truncate px-1">{label}</span>
+    </button>
+  );
+}
+
+function ChatRow({
+  chat,
+  selected,
+  desktop,
+  now,
+  query,
+  open,
+  onSwipe,
+  onMenu,
+  actions,
+  typers,
+  locale,
+}: {
+  chat: Chat;
+  selected: boolean;
+  desktop: boolean;
+  // Null until mounted; a mute then shows without its time left.
+  now: number | null;
+  query: string;
+  // This row's swipe actions are showing.
+  open: boolean;
+  onSwipe: (open: boolean) => void;
+  onMenu: (x: number, y: number) => void;
+  actions: RowActions;
+  typers: { name: string; kind: "typing" | "recording" }[];
+  locale: string;
+}) {
+  const { state, markRead, outbox } = useApp();
+  const { t, lang, dir, format } = useI18n();
+  const activity = activityLine(typers, chat.kind === "direct", "list", t, locale);
+  // Swipes and the actions under them follow the reading direction: "end" actions sit at the row's end.
+  const sign = dir === "rtl" ? -1 : 1;
+  const startW = SWIPE_W * START_ACTIONS;
+  const endW = SWIPE_W * END_ACTIONS;
+  const x = useMotionValue(0);
+  // The row only needs a solid background (and the actions only show) while it is pulled aside.
+  const rowBg = useTransform(x, (v) => (v === 0 ? "transparent" : "var(--background)"));
+  const startVisible = useTransform(x, (v) => (v * sign > 0 ? "visible" : "hidden"));
+  const endVisible = useTransform(x, (v) => (v * sign < 0 ? "visible" : "hidden"));
+  const dragged = useRef(false);
+  const dragFrom = useRef(0);
+  // Long press: a held touch opens the row's menu, as a right-click does with a mouse.
+  const press = useRef<{ timer: number; x: number; y: number } | null>(null);
+  const held = useRef(false);
+  const [holding, setHolding] = useState(false);
+
+  const messages = state.messages[chat.id] ?? [];
+  // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
+  // chat's latest, with a clock or a red mark, until it's sent.
+  const outgoing = Object.values(outbox)
+    .filter((o) => o.message.chatId === chat.id)
+    .sort((a, b) => a.message.createdAt - b.message.createdAt)
+    .at(-1);
+  const sentLast = messages.at(-1);
+  const pendingLast = outgoing && (!sentLast || outgoing.message.createdAt >= sentLast.createdAt) ? outgoing : undefined;
+  const last = pendingLast?.message ?? sentLast;
+  const lastAt = pendingLast ? Math.max(chat.lastAt, pendingLast.message.createdAt) : chat.lastAt;
+  const preview = previewOf(last, state, now, t, lang);
+  // Someone mentioned you in a message you haven't read yet: an "@" sits by the count, as in WhatsApp.
+  const unreadMention = chat.kind !== "direct" && chat.unread > 0 && messages.slice(-chat.unread).some((m) => !m.deleted && mentionsUser(m, state.me.id) !== null);
+  const fromMe = last?.senderId === state.me.id;
+  // System lines ("Ada changed the group photo") already name who did it.
+  const senderName = last && !fromMe && chat.kind !== "direct" && last.kind !== "system" ? state.users[last.senderId]?.name.split(" ")[0] : null;
+  const direct = chat.kind === "direct" ? state.users[chat.memberIds.find((id) => id !== state.me.id) ?? ""] : undefined;
+  // Message yourself: your own picture (your initials without a photo), and a "You" tag by its name.
+  const selfChat = chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id);
+  const muted = now === null ? chat.mutedUntil !== 0 : isMuted(chat, now);
+  const muteLeft = now === null ? null : muteLeftShort(chat, now, lang);
+
+  const snap = (to: number) => animate(x, to, spring);
+
+  // Another row opened, the list scrolled, or a menu took over: this one closes.
+  useEffect(() => {
+    if (!open && x.get() !== 0) snap(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  const close = () => {
+    snap(0);
+    onSwipe(false);
+  };
+  const run = (fn: () => void) => () => {
+    close();
+    fn();
+  };
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    // Where the row would come to rest, from where it is and how fast it was moving, in reading direction.
+    const at = x.get() * sign;
+    const projected = at + info.velocity.x * sign * 0.12;
+    const stops = dragFrom.current < 0 ? [-endW, 0] : dragFrom.current > 0 ? [0, startW] : [-endW, 0, startW];
+    const to = stops.reduce((best, s) => (Math.abs(s - projected) < Math.abs(best - projected) ? s : best), 0);
+    snap(to * sign);
+    onSwipe(to !== 0);
+  };
+
+  const cancelPress = () => {
+    if (press.current) window.clearTimeout(press.current.timer);
+    press.current = null;
+    setHolding(false);
+  };
+
+  const onPointerDown = (e: ReactPointerEvent) => {
+    dragged.current = false;
+    held.current = false;
+    if (e.pointerType === "mouse") return;
+    const target = e.currentTarget as HTMLElement;
+    cancelPress();
+    setHolding(true);
+    press.current = {
+      x: e.clientX,
+      y: e.clientY,
+      timer: window.setTimeout(() => {
+        held.current = true;
+        press.current = null;
+        setHolding(false);
+        navigator.vibrate?.(10);
+        const r = target.getBoundingClientRect();
+        onMenu(r.left + 24, r.bottom);
+      }, 460),
+    };
+  };
+  const onPointerMove = (e: ReactPointerEvent) => {
+    const p = press.current;
+    if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 8) cancelPress();
+  };
+
+  const onContextMenu = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    cancelPress();
+    if (held.current) return;
+    // From the keyboard's context-menu key there's no pointer, so the menu opens under the row.
+    if (e.clientX === 0 && e.clientY === 0) {
+      const r = e.currentTarget.getBoundingClientRect();
+      return onMenu(sign === 1 ? r.left + 56 : r.right - 320, r.bottom - 6);
+    }
+    onMenu(e.clientX, e.clientY);
+  };
+
+  return (
+    <div className="scroll-rise relative overflow-hidden md:overflow-visible">
+      {!desktop && (
+        <>
+          <motion.div className="absolute inset-y-0 start-0 flex" style={{ width: startW, visibility: startVisible }} aria-hidden={!open}>
+            <SwipeButton tone="read" icon={chat.unread ? Eye : EyeOff} label={chat.unread ? t("chats.swipe.read") : t("chats.swipe.unread")} onClick={run(actions.read)} />
+            <SwipeButton tone="pin" icon={chat.pinned ? PinOff : Pin} label={chat.pinned ? t("chats.swipe.unpin") : t("chats.swipe.pin")} onClick={run(actions.pin)} />
+          </motion.div>
+          <motion.div className="absolute inset-y-0 end-0 flex" style={{ width: endW, visibility: endVisible }} aria-hidden={!open}>
+            <SwipeButton tone="mute" icon={muted ? Bell : BellOff} label={muted ? t("chats.swipe.unmute") : t("chats.swipe.mute")} onClick={run(actions.mute)} />
+            <SwipeButton tone="delete" icon={Trash2} label={t("common.delete")} onClick={run(actions.remove)} />
+            {chat.locked ? (
+              <SwipeButton tone="archive" icon={Lock} label={t("chats.locked")} onClick={close} />
+            ) : (
+              <SwipeButton tone="archive" icon={chat.archived ? ArchiveRestore : Archive} label={chat.archived ? t("chats.swipe.restore") : t("chats.swipe.archive")} onClick={run(actions.archive)} />
+            )}
+          </motion.div>
+        </>
+      )}
+      <motion.div
+        style={{ x: desktop ? 0 : x, backgroundColor: desktop ? undefined : rowBg }}
+        drag={desktop ? false : "x"}
+        dragConstraints={sign === 1 ? { left: -endW, right: startW } : { left: -startW, right: endW }}
+        dragElastic={0.08}
+        dragDirectionLock
+        dragMomentum={false}
+        onDragStart={() => {
+          dragged.current = true;
+          dragFrom.current = x.get() * sign;
+          cancelPress();
+          if (!open) onSwipe(true);
+        }}
+        onDragEnd={onDragEnd}
+        animate={{ scale: holding ? 0.985 : 1 }}
+        transition={{ duration: holding ? 0.42 : 0.18, ease: "easeOut" }}
+        className="group relative md:bg-transparent"
+      >
+        {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-2 inset-y-0 rounded-2xl" transition={spring} />}
+        <Link
+          href={`/chats/${chat.id}`}
+          data-row=""
+          draggable={false}
+          aria-current={selected ? "page" : undefined}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={cancelPress}
+          onPointerCancel={cancelPress}
+          onPointerLeave={cancelPress}
+          onContextMenu={onContextMenu}
+          onClick={(e) => {
+            // A tap that ended a drag or a long press, or a tap on a row whose actions are showing, isn't a visit.
+            if (dragged.current || held.current || x.get() !== 0) {
+              e.preventDefault();
+              if (!dragged.current && x.get() !== 0) close();
+              dragged.current = false;
+              held.current = false;
+              return;
+            }
+            if (e.metaKey || e.ctrlKey) return;
+            markRead(chat.id);
+          }}
+          className={cn(
+            "relative flex items-center gap-3.5 px-5 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5",
+            !selected && "md:hover:bg-foreground/[0.04]",
+            "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
+          )}
+        >
+          <Avatar name={selfChat ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} online={!!direct?.online} />
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline justify-between gap-2">
+              <span className="flex min-w-0 items-center gap-1.5">
+                <span className="truncate text-[0.96875rem] leading-snug font-semibold tracking-[-0.01em]">
+                  <Highlight text={chat.name} query={query} />
+                </span>
+                {selfChat && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-1.5 py-px text-[10.5px] leading-[16px] font-semibold text-muted-foreground">{t("common.you")}</span>}
+                {muted && <MuteMark chat={chat} left={muteLeft} />}
+              </span>
+              {lastAt > 0 && (
+                <span suppressHydrationWarning className={cn("shrink-0 text-[12px] leading-snug whitespace-nowrap tabular-nums", chat.unread && !muted ? "font-semibold text-(--fresh-ink)" : "text-muted-foreground", desktop && "group-hover:invisible group-focus-within:invisible")}>
+                  {format.listTime(lastAt)}
+                </span>
+              )}
+            </span>
+            <span className="mt-0.5 flex items-center gap-1.5 transition-[padding] duration-150 md:group-hover:pe-7 md:group-focus-within:pe-7">
+              <AnimatePresence initial={false} mode="popLayout">
+                {activity ? (
+                  <motion.span
+                    key={activity.kind}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={fadeFast}
+                    className="flex min-w-0 flex-1 items-center gap-2 text-[0.875rem] font-medium text-(--fresh-ink)"
+                  >
+                    <ActivityMark kind={activity.kind} className="shrink-0" />
+                    <span className="truncate">{activity.text}</span>
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="preview"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={fadeFast}
+                    className="flex min-w-0 flex-1 items-center gap-1.5"
+                  >
+                    {pendingLast?.error ? (
+                      <AlertCircle size={14} aria-label={t("thread.send.notSent")} className="shrink-0 text-(--danger)" />
+                    ) : (
+                      fromMe && last && last.kind !== "system" && <Ticks ticks={last.ticks} className="shrink-0 text-muted-foreground" />
+                    )}
+                    <span dir="auto" className="min-w-0 flex-1 truncate text-start text-[0.875rem] leading-snug text-muted-foreground">
+                      {senderName && <span className="text-foreground/70">{senderName}: </span>}
+                      {preview.icon && <preview.icon size={14} className="me-1 -mt-0.5 inline align-middle" />}
+                      {!last ? (
+                        // Nothing said here yet: a quiet line rather than an empty one.
+                        <span className="text-muted-foreground/75">{selfChat ? t("chats.messageYourselfHint") : t("chats.palette.noMessages")}</span>
+                      ) : preview.you ? (
+                        preview.text.split(preview.you).map((part, i) => (
+                          <span key={i}>
+                            {i > 0 && <span className="font-semibold text-foreground">{t("chats.mentionYou")}</span>}
+                            {part}
+                          </span>
+                        ))
+                      ) : (
+                        preview.text
+                      )}
+                    </span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              {chat.pinned && <Pin size={14} strokeWidth={1.8} aria-hidden className="shrink-0 rotate-45 fill-current text-muted-foreground" />}
+              {unreadMention && (
+                <span aria-label={t("chats.mentioned")} title={t("chats.mentioned")} className={cn("grid size-[21px] shrink-0 place-items-center rounded-full text-[12px] font-bold", muted ? "bg-muted-foreground text-background" : "bg-(--badge) text-(--badge-text)")}>
+                  @
+                </span>
+              )}
+              {chat.unread > 0 && (
+                // A muted chat still counts what's new, in grey, and leaves it out of the Chats tab badge.
+                <span
+                  data-unread={muted ? "muted" : "loud"}
+                  aria-label={muted ? t("chats.unreadMuted", { count: chat.unread }) : t("chats.unread", { count: chat.unread })}
+                  className={cn(
+                    "grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums",
+                    muted ? "bg-muted-foreground text-background" : "bg-(--badge) text-(--badge-text)",
+                  )}
+                >
+                  {format.number(chat.unread)}
+                </span>
+              )}
+            </span>
+          </span>
+        </Link>
+        {desktop && (
+          <button
+            type="button"
+            aria-label={t("chats.row.options", { name: chat.name })}
+            onClick={(e) => {
+              e.stopPropagation();
+              const r = e.currentTarget.getBoundingClientRect();
+              onMenu(sign === 1 ? r.right - 240 : r.left, r.bottom + 4);
+            }}
+            className="hit-area absolute end-3 top-1 grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
+          >
+            <ChevronDown size={17} />
+          </button>
+        )}
+      </motion.div>
+    </div>
+  );
+}

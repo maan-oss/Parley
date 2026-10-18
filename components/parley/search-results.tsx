@@ -1,0 +1,73 @@
+"use client";
+
+import type { ReactNode } from "react";
+import type { Chat, Message, State } from "@/lib/types";
+import { cn } from "@/lib/cn";
+
+// Search shared by the chat list and the Ctrl+K palette: which chats and which messages match, and how a
+// match is drawn. Messages people write are matched as typed; the query is matched without regard to case.
+
+export interface MessageHit {
+  chat: Chat;
+  message: Message;
+}
+
+// Text messages (and captions) in these chats that contain the query, newest first.
+export function searchMessages(state: State, chats: Chat[], query: string, limit = 50): MessageHit[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const hits: MessageHit[] = [];
+  for (const chat of chats) {
+    for (const message of state.messages[chat.id] ?? []) {
+      if (message.deleted || message.kind === "system") continue;
+      const text = messageText(message);
+      if (text && text.toLowerCase().includes(q)) hits.push({ chat, message });
+    }
+  }
+  return hits.sort((a, b) => b.message.createdAt - a.message.createdAt).slice(0, limit);
+}
+
+// The words a message can be found by: its text, or a photo's or video's caption.
+export function messageText(m: Message): string {
+  if (m.kind === "text") return m.body;
+  return m.meta.caption ?? "";
+}
+
+// A long message is cut so the match shows: the start is dropped, up to a word, with an ellipsis.
+export function snippet(text: string, query: string, lead = 28): string {
+  const q = query.trim().toLowerCase();
+  const flat = text.replace(/\s+/g, " ");
+  const at = q ? flat.toLowerCase().indexOf(q) : -1;
+  if (at <= lead) return flat;
+  const from = flat.lastIndexOf(" ", at - lead / 2);
+  return `…${flat.slice(from > 0 ? from + 1 : at - lead / 2)}`;
+}
+
+// The text with each match of the query in bold ink.
+export function Highlight({ text, query }: { text: string; query: string }) {
+  const q = query.trim().toLowerCase();
+  if (!q) return <>{text}</>;
+  const lower = text.toLowerCase();
+  const parts: ReactNode[] = [];
+  let from = 0;
+  for (let at = lower.indexOf(q); at >= 0 && lower.length === text.length; at = lower.indexOf(q, from)) {
+    if (at > from) parts.push(text.slice(from, at));
+    parts.push(
+      <mark key={at} className="rounded-[4px] bg-foreground/[0.09] font-semibold text-foreground [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+        {text.slice(at, at + q.length)}
+      </mark>,
+    );
+    from = at + q.length;
+  }
+  parts.push(text.slice(from));
+  return <>{parts}</>;
+}
+
+// "Chats", "Messages": the small heading over each group of results.
+export function ResultsHeading({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
+  return (
+    <h2 id={id} className={cn("px-5 pt-3 pb-1.5 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-5", className)}>
+      {children}
+    </h2>
+  );
+}

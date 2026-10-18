@@ -1,0 +1,230 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+
+import { cn } from "@/lib/cn";
+import { ChatList } from "./chat-list";
+import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
+import { screenEnter, useWide, type ScreenMove } from "./shell";
+import { useApp } from "./provider";
+import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
+import { useI18n } from "./i18n";
+
+// The pull tab's outline, in a 60 by 120 box whose divider sits at x 5.5. From the divider it dips out to x 56 between
+// y 28 and 92, with rounded corners where it turns. PULL_LINE is that outline without the divider itself; PULL_FILL
+// closes it along the divider, so the tab takes the list's white and no line cuts across it.
+const PULL_LINE = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13.5 Q5.5 92 5.5 100";
+const PULL_FILL = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13.5 Q5.5 92 5.5 100 H5 V20 Z";
+
+// The list never takes more than this share of the room beside the rail, so the open chat keeps space.
+const LIST_SHARE = 0.46;
+const RAIL = 76;
+// The divider's track is 12px wide (w-3). Half of it is pulled back so the line sits on the list's edge.
+const TRACK_HALF = 6;
+
+function useViewportWidth() {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("resize", cb);
+      return () => window.removeEventListener("resize", cb);
+    },
+    () => window.innerWidth,
+    () => 1280,
+  );
+}
+
+// Phones and narrow windows (under 900px) show one pane at a time: the list, or the open chat as a second
+// screen. Wider windows show the list beside the open chat. The divider between them is a line that can be dragged
+// (or moved with the arrow keys) to make the list wider or narrower, and it carries one round button, low down on
+// the line, that folds the list away. Folded, the button sits on the rail's edge and points back out. Going from
+// one layout to the other slides like any screen change (AppShell).
+export function ChatsFrame({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const selectedId = /^\/chats\/([^/]+)/.exec(pathname)?.[1];
+  const open = !!selectedId;
+  const split = useIsSplit();
+  const hidden = useListHidden();
+  const saved = useListWidth();
+  const viewport = useViewportWidth();
+  const { t, dir } = useI18n();
+  const { state } = useApp();
+  const [dragging, setDragging] = useState(false);
+  const trio = useWide("(min-width: 78.75rem)");
+  const reduce = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const paneRef = useRef<HTMLDivElement>(null);
+  const shownPath = useRef(pathname);
+
+  // Beside the list, the chat pane moves on its own while the list stays put: a chat's info slides in over the
+  // conversation and back out, and another chat swaps in with a quick fade. On the widest windows the info is a
+  // third pane that joins by itself (PanelIn). Phones move the whole screen instead (AppShell).
+  useLayoutEffect(() => {
+    const prev = shownPath.current;
+    shownPath.current = pathname;
+    if (prev === pathname || !split) return;
+    const chatOf = (p: string) => /^\/chats\/([^/]+)/.exec(p)?.[1];
+    const infoOf = (p: string) => /^\/chats\/[^/]+\/info$/.test(p);
+    const from = chatOf(prev);
+    const to = chatOf(pathname);
+    if (!to) return;
+    let move: ScreenMove;
+    if (from === to) {
+      if (trio) return;
+      move = infoOf(pathname) ? "forward" : "back";
+    } else move = "swap";
+    screenEnter(paneRef.current, move, dir === "rtl", reduce);
+  }, [pathname, split, trio, reduce, dir]);
+  const collapsed = split && hidden;
+  const width = Math.min(saved, Math.max(LIST_MIN, Math.round((viewport - RAIL) * LIST_SHARE)));
+  // Where the divider sits, measured from the frame's start edge. Folded, that edge is the rail's edge. The divider
+  // moves with the list on the same spring, so the line and its button travel together.
+  const edge = collapsed ? 0 : width;
+  const dividerX = dir === "rtl" ? TRACK_HALF - edge : edge - TRACK_HALF;
+
+  const startDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = width;
+    const s = dir === "rtl" ? -1 : 1;
+    setDragging(true);
+    const body = document.body.style;
+    body.cursor = "col-resize";
+    body.userSelect = "none";
+    const move = (ev: PointerEvent) => setListWidth(startW + (ev.clientX - startX) * s, false);
+    const up = (ev: PointerEvent) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      setListWidth(startW + (ev.clientX - startX) * s, true);
+      setDragging(false);
+      body.cursor = "";
+      body.userSelect = "";
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+
+  const onHandleKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const s = dir === "rtl" ? -1 : 1;
+    const step = e.shiftKey ? 48 : 16;
+    let next: number | null = null;
+    if (e.key === "ArrowRight") next = width + step * s;
+    else if (e.key === "ArrowLeft") next = width - step * s;
+    else if (e.key === "Home") next = LIST_MIN;
+    else if (e.key === "End") next = LIST_MAX;
+    else if (e.key === "Enter") next = LIST_WIDTH;
+    if (next === null) return;
+    e.preventDefault();
+    setListWidth(clampListWidth(next));
+  };
+
+  return (
+    <div className="relative flex min-h-0 min-w-0 flex-1" style={{ "--list-w": `${width}px` } as CSSProperties}>
+      <motion.div
+        initial={false}
+        animate={{ width: collapsed ? 0 : width }}
+        transition={dragging ? { duration: 0 } : paneSpring}
+        className={cn(
+          // Beside the chat pane the list is plain white, so it reads as its own panel rather than more cream.
+          "min-h-0 min-w-0 shrink-0 overflow-hidden max-split:!w-full split:bg-white",
+          // The list's edge is on its end side: right in English, left in Arabic. (e2e/chat-list.mjs finds this
+          // column by its md:border-r class, so the physical class stays, right-to-left swaps it, and a window
+          // too narrow for two panes drops it.)
+          "md:border-r md:border-foreground/[0.07] rtl:md:border-r-0 rtl:md:border-l max-split:!border-0",
+          open && "max-split:hidden",
+        )}
+        aria-hidden={collapsed || undefined}
+        inert={collapsed || undefined}
+      >
+        <div className="flex h-full min-h-0 w-full flex-col split:w-(--list-w)">
+          <ChatList selectedId={selectedId} className="min-h-0 flex-1" />
+        </div>
+      </motion.div>
+      {split && (
+        <motion.div
+          initial={false}
+          animate={{ x: dividerX }}
+          transition={dragging ? { duration: 0 } : paneSpring}
+          className="absolute inset-y-0 start-0 z-30 w-3"
+        >
+          {!collapsed && (
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label={t("chats.resizeList")}
+              aria-valuemin={LIST_MIN}
+              aria-valuemax={LIST_MAX}
+              aria-valuenow={width}
+              tabIndex={0}
+              onPointerDown={startDrag}
+              onDoubleClick={() => setListWidth(LIST_WIDTH)}
+              onKeyDown={onHandleKey}
+              title={t("chats.resizeList")}
+              className="group absolute inset-0 cursor-col-resize touch-none outline-none"
+            >
+              <span
+                className={cn(
+                  "absolute inset-y-0 start-1/2 w-[2px] -translate-x-1/2 rounded-full transition-colors duration-150 rtl:translate-x-1/2",
+                  dragging ? "bg-foreground/35" : "focus-inset bg-transparent group-hover:bg-foreground/20 group-focus-visible:bg-foreground/40",
+                )}
+              />
+            </div>
+          )}
+          {/* The pull tab: the divider dips out to the right around a pocket, and the panel toggle sits inside it. The
+              pocket is the list's white, so it reads as part of the list, and it is pinned low, clear of the message
+              bar. Folded, the toggle points the other way: out, to bring the list back. The tab is drawn in its own
+              box, mirrored for right-to-left, so the pocket always opens into the chat. */}
+          <div className="pointer-events-none absolute start-0 bottom-[72px] h-[120px] w-[60px] rtl:-scale-x-100" style={{ transformOrigin: "5.5px 50%" }}>
+            <svg aria-hidden width="60" height="120" viewBox="0 0 60 120" className="absolute inset-0 overflow-visible text-foreground/[0.07]">
+              <path d={PULL_FILL} className="fill-white" />
+              <path d={PULL_LINE} fill="none" stroke="currentColor" strokeWidth={1} />
+            </svg>
+            <button
+              type="button"
+              onClick={() => setListHidden(!collapsed)}
+              aria-label={collapsed ? t("chats.showList") : t("chats.hideList")}
+              aria-expanded={!collapsed}
+              title={collapsed ? t("chats.showList") : t("chats.hideList")}
+              className="focus-inset pointer-events-auto absolute left-[11px] top-[40px] grid size-10 place-items-center rounded-full text-foreground transition-colors duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
+            >
+              {collapsed ? <PanelLeftOpen size={24} strokeWidth={1.8} aria-hidden /> : <PanelLeftClose size={24} strokeWidth={1.8} aria-hidden />}
+            </button>
+          </div>
+        </motion.div>
+      )}
+      <div ref={paneRef} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", open ? "flex" : "hidden split:flex")}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function DesktopEmpty() {
+  const { state } = useApp();
+  const { t } = useI18n();
+  const mod = useModKey();
+  // "Use Ctrl+K to search…": the keys sit inside the sentence wherever the language puts them.
+  const [before, after = ""] = t("chats.desktop.hint").split("{keys}");
+  return (
+    <div className="hidden flex-1 flex-col items-center justify-center gap-6 px-10 text-center split:flex">
+      <Logo size={96} className="drop-shadow-[0_22px_28px_rgb(0_0_0/0.22)]" />
+      <div>
+        <h2 className="text-[26px] font-bold tracking-[-0.02em]">{t("chats.desktop.title")}</h2>
+        <p className="mx-auto mt-2 max-w-[38ch] text-[14.5px] leading-relaxed text-muted-foreground">
+          {before}
+          <bdi dir="ltr" className="inline-flex translate-y-[-1px] items-center gap-1 align-middle">
+            <Kbd>{mod}</Kbd>
+            <Kbd>K</Kbd>
+          </bdi>
+          {after}
+        </p>
+      </div>
+      <div className="glass flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4">
+        <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={30} />
+        <span className="text-[13px] text-muted-foreground">{t("chats.desktop.signedIn", { name: state.me.name })}</span>
+      </div>
+    </div>
+  );
+}

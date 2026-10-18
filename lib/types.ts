@@ -1,0 +1,425 @@
+import type { Lang } from "./i18n/languages";
+import type { MeetProfile } from "./meet";
+
+export type Id = string;
+
+export type MessageKind =
+  | "text"
+  | "image"
+  | "document"
+  | "voice"
+  | "contact"
+  | "poll"
+  | "location"
+  | "sticker"
+  | "album"
+  | "video"
+  | "event"
+  | "system";
+
+export type Ticks = "sending" | "sent" | "delivered" | "read";
+export type ChatKind = "direct" | "group" | "announcement";
+export type CallMedia = "voice" | "video";
+export type CallResult = "answered" | "missed" | "declined";
+export type MotionName = "wave" | "pop" | "spin" | "bounce" | "pulse" | "shake" | "float" | "flicker";
+// The app is white only, so light is the one theme.
+export type ThemeMode = "light";
+export type Disappearing = "off" | "24h" | "7d" | "90d";
+// The short sounds an incoming message can play. Each is made with the Web Audio API (components/parley/tones.ts).
+export type ToneName = "glass" | "pop" | "chime" | "drop";
+// When photos and videos from other people load by themselves: on any network, only on Wi-Fi, or only when tapped.
+export type AutoDownload = "cellular" | "wifi" | "never";
+// Who may see a part of someone's profile. "contacts" is defined once, in lib/server/contacts.ts.
+export type Visibility = "everyone" | "contacts" | "nobody";
+// Who sees your status updates: all your contacts, your contacts except some, or only some of them.
+export type StatusAudience = "contacts" | "except" | "only";
+
+export interface User {
+  id: Id;
+  name: string;
+  handle: string;
+  phone: string;
+  hue: number;
+  // The about line, or "" when there is none or its owner hides it from this viewer.
+  about: string;
+  // The profile photo (a /media/ path), or "" when there is none or its owner hides it from this viewer.
+  photo: string;
+  // The profile banner (a /media/ path), shown behind the photo. Same rule as the photo: "" when there is none or its owner hides it.
+  banner: string;
+  online: boolean;
+  lastSeen: number | null;
+  isMe: boolean;
+}
+
+// One photo inside an album message. Every src is an uploaded file on the server.
+export interface AlbumItem {
+  src: string;
+  w: number;
+  h: number;
+}
+
+// A group event's answer: going, maybe, or not going.
+export type RsvpChoice = "yes" | "maybe" | "no";
+
+export interface PollOption {
+  text: string;
+  votes: Id[];
+}
+
+export interface Meta {
+  // Set on this browser when an encrypted message can't be read here (lib/e2e/flow.ts). Never sent.
+  undecryptable?: boolean;
+  // A voice message's words, written down by the sender's browser (components/parley/transcript.ts).
+  transcript?: string;
+  // images, stickers, videos
+  src?: string;
+  w?: number;
+  h?: number;
+  caption?: string;
+  // albums: two to one hundred photos sent together
+  items?: AlbumItem[];
+  // videos: a still frame shown before playback
+  poster?: string;
+  // documents
+  name?: string;
+  size?: number;
+  pages?: number;
+  // voice notes
+  duration?: number;
+  wave?: number[];
+  // location
+  place?: string;
+  lat?: number;
+  lng?: number;
+  // contact cards
+  contactId?: Id;
+  // events: a name, when it starts (ms), and who said what (the place is `place` above)
+  title?: string;
+  startsAt?: number;
+  rsvps?: Record<Id, RsvpChoice>;
+  // polls
+  question?: string;
+  options?: PollOption[];
+  multi?: boolean;
+  // stickers and text backgrounds
+  glyph?: string;
+  hue?: number;
+  motion?: MotionName;
+  // A reply to a status update: what the update looked like, filled in by the server.
+  status?: StatusQuote;
+  // View once: a photo or video each recipient can open one time. The server refuses the file after that.
+  viewOnce?: boolean;
+  // Who has opened a view once photo or video. A recipient's copy holds their own open; the sender's holds everyone's.
+  openedBy?: Id[];
+  // Mentions in a group: the people named with @, checked against the group by the server. Admins can mention everyone.
+  mentions?: Id[];
+  mentionAll?: boolean;
+  // A card for the first web link in a text message. Built by the server, never taken from the browser.
+  preview?: LinkPreview;
+  // Live location: where the sender is now, until the share runs out or they stop it.
+  live?: LiveShare;
+  // A message in a broadcast list's own thread: the one-to-one copy each recipient got. Built by the server.
+  copies?: BroadcastCopy[];
+  // A system line ("Ada added Ben"), as a key and its values, so each person reads it in their own language
+  // (lib/notices.ts). Written by the server only. The message's body keeps the English, for older copies.
+  notice?: Notice;
+}
+
+export interface Notice {
+  // A key in the "notices" namespace: "notices.renamed".
+  key: string;
+  // Its {placeholders}. A list of names is joined the reader's way ("Ben and Cy", "Ben y Cy").
+  vars?: Record<string, string | number | string[]>;
+}
+
+export interface BroadcastCopy {
+  userId: Id;
+  chatId: Id;
+  messageId: Id;
+}
+
+export interface LinkPreview {
+  // The link as the sender wrote it. The card opens it.
+  url: string;
+  title: string;
+  description?: string;
+  site?: string;
+  // The page's picture, copied onto Parley's own storage (a /media/ path), and its size.
+  image?: string;
+  w?: number;
+  h?: number;
+}
+
+export interface LiveShare {
+  // When the share ends by itself (ms).
+  until: number;
+  // When the position was last updated.
+  at: number;
+  // Set when the sender stopped sharing early.
+  ended?: number;
+}
+
+// The small picture of a status update that a reply to it carries into the chat.
+export interface StatusQuote {
+  id: Id;
+  ownerId: Id;
+  kind: Status["kind"];
+  // The words of a text update, or a photo's or video's caption.
+  text: string;
+  bg: string;
+  // A tiny JPEG (a data: URL) of a photo or a video's still frame. Kept with the message, so the
+  // quote still shows after the update itself has gone.
+  thumb?: string;
+}
+
+export interface Message {
+  id: Id;
+  chatId: Id;
+  senderId: Id;
+  kind: MessageKind;
+  body: string;
+  meta: Meta;
+  replyToId: Id | null;
+  forwarded: boolean;
+  createdAt: number;
+  ticks: Ticks;
+  starred: boolean;
+  deleted: boolean;
+  edited: boolean;
+  reactions: Record<string, Id[]>;
+  // When the message reached the other side, and when they read it. Shown in Message info.
+  ticksAt?: { delivered?: number; read?: number };
+  // Set while the message is pinned at the top of its chat. Everyone in the chat sees the same pins.
+  pinnedAt?: number;
+  // When a timed pin ends (ms). Missing on pins made before timed pins, which stay until unpinned.
+  pinnedUntil?: number;
+  // The encrypted text and details (lib/e2e/envelope.ts). Stored by the server, and only in the browser after it
+  // is opened, when the text and meta are filled in and this is removed.
+  cipher?: string;
+}
+
+export interface Chat {
+  id: Id;
+  kind: ChatKind;
+  name: string;
+  hue: number;
+  // A group's photo, or for a one-to-one chat the other person's photo as this viewer may see it. "" for none.
+  photo: string;
+  description: string;
+  memberIds: Id[];
+  // Who can post in an announcement channel, and who manages a group. Set when the chat is created.
+  admins: Id[];
+  communityId: Id | null;
+  pinned: boolean;
+  archived: boolean;
+  // Alerts and sounds for this chat are off until this time (ms), for good ("always"), or on (0).
+  // Copies saved before timed mute had a `muted` flag instead; lib/defaults.ts turns it into this.
+  mutedUntil: number | "always";
+  // Hidden from the chat list and search until the person opens Locked chats with their PIN.
+  // Changed only through the PIN actions in app/actions.ts, never by a plain "chat" op.
+  locked: boolean;
+  unread: number;
+  // The unsent words in this chat. Only the browser that typed them has them: the server keeps the envelope in
+  // `draftCipher`, sealed to this person's devices (lib/e2e/client.ts), and the browser opens it into `draft`.
+  draft: string;
+  draftCipher?: string;
+  // Older messages of this chat are still on the server, to be loaded a page at a time (lib/message-pages.ts).
+  historyMore?: boolean;
+  lastAt: number;
+  wallpaper: string;
+  disappearing: Disappearing;
+  // Translate incoming messages into this person's reading language, as they arrive. Their choice, for this chat only.
+  autoTranslate?: boolean;
+  // Advanced chat privacy: export, forwarding and saving media are off in this chat, for everyone in it.
+  advancedPrivacy?: boolean;
+  // A group that approves new members: people who join with the invite link wait for an admin.
+  joinApproval?: boolean;
+  exited: boolean;
+  // A group's rules, set by its admins. Missing on one-to-one chats and on copies saved before they existed
+  // (see groupPermissions in lib/groups.ts for the defaults).
+  permissions?: GroupPermissions;
+}
+
+// Who may do something in a group: everyone in it, or only its admins.
+export type GroupWho = "all" | "admins";
+
+export interface GroupPermissions {
+  // Change the name, description and photo.
+  editInfo: GroupWho;
+  // Send messages.
+  send: GroupWho;
+  // Add people and share the invite link.
+  addMembers: GroupWho;
+}
+
+// A broadcast list: one message from you goes to each recipient's own one-to-one chat with you.
+// Only its owner has it; recipients never see the list or each other.
+export interface BroadcastList {
+  id: Id;
+  name: string;
+  recipients: Id[];
+  createdAt: number;
+  lastAt: number;
+}
+
+export interface Status {
+  id: Id;
+  userId: Id;
+  kind: "text" | "photo" | "video";
+  // The words of a text update, or the /media/ path of the photo or the video clip.
+  body: string;
+  bg: string;
+  createdAt: number;
+  viewed: boolean;
+  // Photos and videos: the size, a caption, a tiny preview for replies, and for a video its still frame and length.
+  meta?: StatusMeta;
+  // Who has looked at your update, and when. Only filled in on your own copy.
+  viewers?: { id: Id; at: number }[];
+  // Reactions to your update, one per person (their latest). Only filled in on your own copy.
+  reactions?: { id: Id; emoji: string; at: number }[];
+  // The emoji you reacted with, on someone else's update.
+  myReaction?: string;
+}
+
+export interface StatusMeta {
+  w?: number;
+  h?: number;
+  caption?: string;
+  // A tiny JPEG as a data: URL, made when the update is shared. Replies quote it.
+  thumb?: string;
+  // Videos: the still frame (a /media/ path) and the length in seconds.
+  poster?: string;
+  duration?: number;
+  // Text updates: the face the words are set in (STATUS_FONTS in lib/look.ts). Missing means the default.
+  font?: string;
+}
+
+export interface CallLog {
+  id: Id;
+  // The other person. For a group call this is the group's chat id, and chatId is set.
+  // For a call link it is the person who made the link, and link is set.
+  userId: Id;
+  chatId?: Id;
+  media: CallMedia;
+  direction: "in" | "out";
+  result: CallResult;
+  at: number;
+  duration: number;
+  link?: CallLinkInfo;
+}
+
+// A call link as it shows in the call log, for the person who made it and for everyone who opened it.
+// One entry per link per person; it is updated after each call through the link. The link itself
+// (its token) is never in here: the server keeps only a hash of it.
+export interface CallLinkInfo {
+  // The link's own room id. Not secret: the room still refuses anyone who hasn't opened the link.
+  id: Id;
+  creatorId: Id;
+  expiresAt: number;
+  // When the person who made it revoked it.
+  endedAt?: number;
+}
+
+export interface ScheduledCall {
+  id: Id;
+  userId: Id;
+  media: CallMedia;
+  at: number;
+  note: string;
+}
+
+export interface Community {
+  id: Id;
+  name: string;
+  description: string;
+  hue: number;
+  announcementChatId: Id;
+  joined: boolean;
+}
+
+export interface Settings {
+  theme: ThemeMode;
+  // The language of menus and labels (lib/i18n/languages.ts). Messages are never translated.
+  language: Lang;
+  wallpaperDefault: string;
+  lastSeen: Visibility;
+  photoVisibility: Visibility;
+  aboutVisibility: Visibility;
+  readReceipts: boolean;
+  typingIndicator: boolean;
+  enterToSend: boolean;
+  textScale: 1 | 1.12 | 1.25;
+  reduceMotion: boolean;
+  highContrast: boolean;
+  notifications: {
+    messages: boolean;
+    groups: boolean;
+    calls: boolean;
+    previews: boolean;
+    sounds: boolean;
+  };
+  listFilter: "all" | "unread" | "groups" | "personal";
+  // The sound an incoming message plays while Parley is open, when Sounds is on.
+  tone: ToneName;
+  // New chats start with this disappearing-messages timer. Each chat can still change its own.
+  defaultDisappearing: Disappearing;
+  // On: an archived chat stays archived when a message arrives. Off: it comes back to Chats.
+  keepArchived: boolean;
+  mediaAutoDownload: AutoDownload;
+  // On: links you send get a preview card (the server fetches the page), and cards show in your chats.
+  // Off: nothing is fetched for links you send, and no cards show.
+  linkPreviews: boolean;
+  // On: a voice message made in Chrome or Edge gets a written version, made by the browser's speech service (which gets the
+  // audio). Off: voice messages go without one.
+  voiceTranscripts: boolean;
+  // Show the Locked chats row at the top of Chats. Off: open them from Settings → Chats.
+  lockedChatsInList: boolean;
+  // Who sees your status updates, and the people picked for "except" and "only". Both lists are kept,
+  // so switching between the choices doesn't lose either. Applied by the server (lib/server/statuses.ts).
+  statusAudience: StatusAudience;
+  statusExcept: Id[];
+  statusOnly: Id[];
+  // Who can add you to a group. Anyone else is refused by the server, by name, when they try.
+  groupsAdd: Visibility;
+  // Who can open a new one-to-one chat with you. Someone who may not is refused when they try, by name. A chat you
+  // already share with them stays open.
+  messagesFrom: Visibility;
+  // On: calls from people who aren't your contacts don't ring, and show in Calls as missed.
+  silenceUnknownCalls: boolean;
+}
+
+// A chat folder: a name and the chats in it. Only the person who made it sees it.
+export interface ChatFolder {
+  id: Id;
+  name: string;
+  chatIds: Id[];
+}
+
+export interface State {
+  version: 1;
+  me: User;
+  users: Record<Id, User>;
+  chats: Chat[];
+  // Messages by chat id. A broadcast list's own thread is kept here too, under the list's id.
+  messages: Record<Id, Message[]>;
+  broadcasts: BroadcastList[];
+  statuses: Status[];
+  // People whose status updates you've muted. They move to Muted updates at the bottom of Updates.
+  mutedUpdates: Id[];
+  calls: CallLog[];
+  // The most people in one group call or call-link room (PARLEY_CALL_MAX). Set when the state is sent to a browser.
+  callMax?: number;
+  scheduled: ScheduledCall[];
+  shortcuts: Id[];
+  folders: ChatFolder[];
+  communities: Community[];
+  favorites: Id[];
+  blocked: Id[];
+  reports: { chatId: Id; at: number }[];
+  settings: Settings;
+  // First-run setup. A new account starts "pending" and turns "done" once the setup is finished or skipped.
+  // Accounts made before the setup existed have no value, and never see it.
+  onboarding?: "pending" | "done";
+  // Meet people: languages, interests, area and visibility. Kept in the database and copied in on every load.
+  meet: MeetProfile;
+}

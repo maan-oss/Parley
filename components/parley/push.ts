@@ -1,0 +1,75 @@
+"use client";
+
+import { pushPublicKey, removePushSubscription, savePushSubscription } from "@/app/actions";
+
+// Alerts that arrive when Parley is closed. Each browser turns them on for itself.
+// The service worker is public/sw.js; the server sends alerts to every subscribed device.
+
+export type PushState = "unsupported" | "denied" | "off" | "on";
+
+// Why alerts couldn't be turned on: a key under errors.push in the catalogue (t(`errors.push.${problem}`)).
+export type PushProblem = "unsupported" | "blocked" | "notAllowed" | "signIn" | "failed";
+
+// Whether this browser can get alerts while Parley is closed (a service worker with Web Push).
+export function pushSupported(): boolean {
+  return typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+}
+
+function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
+  const padding = "=".repeat((4 - (base64url.length % 4)) % 4);
+  const base64 = (base64url + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(base64);
+  const out = new Uint8Array(new ArrayBuffer(raw.length));
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+
+export async function pushState(): Promise<PushState> {
+  if (!pushSupported()) return "unsupported";
+  if (Notification.permission === "denied") return "denied";
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = await reg?.pushManager.getSubscription();
+  return sub && Notification.permission === "granted" ? "on" : "off";
+}
+
+// Returns null on success, or the reason it couldn't be turned on.
+export async function enablePush(): Promise<PushProblem | null> {
+  if (!pushSupported()) return "unsupported";
+  if (Notification.permission === "denied") return "blocked";
+  if (Notification.permission === "default") {
+    const answer = await Notification.requestPermission();
+    if (answer !== "granted") return "notAllowed";
+  }
+  try {
+    const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/sw.js"));
+    await navigator.serviceWorker.ready;
+    const key = await pushPublicKey();
+    if (!key) return "signIn";
+    // Replace any older subscription, so the server always has the key this build uses.
+    const old = await reg.pushManager.getSubscription();
+    if (old) {
+      await removePushSubscription(old.endpoint);
+      await old.unsubscribe();
+    }
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) });
+    const json = sub.toJSON();
+    const saved = await savePushSubscription({ endpoint: sub.endpoint, p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" });
+    if (!saved.ok) {
+      await sub.unsubscribe();
+      return saved.code === "session.signInAgain" ? "signIn" : "failed";
+    }
+    return null;
+  } catch {
+    return "failed";
+  }
+}
+
+// Stops alerts on this browser and forgets its subscription on the server.
+export async function disablePush(): Promise<void> {
+  if (!pushSupported()) return;
+  const reg = await navigator.serviceWorker.getRegistration();
+  const sub = await reg?.pushManager.getSubscription();
+  if (!sub) return;
+  await removePushSubscription(sub.endpoint);
+  await sub.unsubscribe();
+}

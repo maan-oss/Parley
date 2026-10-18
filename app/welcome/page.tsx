@@ -1,0 +1,14 @@
+import { connection } from "next/server";
+import { AuthScreen } from "@/components/parley/auth-screen";
+
+// Not redirected on the server: creating an account sets the session cookie, which re-renders this page,
+// and a server redirect here would skip the one-time recovery code. The screen checks on mount instead.
+export const instant = false;
+
+// `link` is the token in a link code's QR code, when the code was scanned with a phone's own camera.
+export default async function WelcomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await connection();
+  const { link } = await searchParams;
+  const token = typeof link === "string" && /^[A-Za-z0-9_-]{32,128}$/.test(link) ? link : null;
+  return <AuthScreen linkToken={token} />;
+}

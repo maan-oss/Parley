@@ -1,0 +1,172 @@
+/* The marketing page scrolls the page itself. The app's shell is a fixed-height column with its own scrolling, so
+   while the landing page is shown the shell gives the height back. */
+body:has(.landing) {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+html:has(.landing) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-behavior: auto;
+  }
+}
+.landing [id] {
+  scroll-margin-top: 96px;
+}
+
+/* ReactBits Scroll Stack: the cards take the page's glass and ink rather than the component's dark grey. */
+.landing .scroll-stack-card {
+  height: auto;
+  min-height: 26rem;
+  padding: clamp(1.5rem, 3.6vw, 3.25rem);
+  border-radius: 32px;
+  border: 1px solid var(--glass-line);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 -18px 50px -24px rgb(31 29 26 / 0.3),
+    0 30px 60px -30px rgb(31 29 26 / 0.45);
+}
+.landing .scroll-stack-card__shade {
+  border-radius: 32px;
+  background: var(--foreground);
+}
+@media (min-width: 900px) {
+  .landing .scroll-stack-card {
+    min-height: 30rem;
+  }
+}
+
+/* The rotating headline word sits on the headline's own line box, so the headline keeps its height as the word turns. */
+.landing .gradient-text {
+  display: inline-block;
+  line-height: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* The loading screen: the mark comes into focus, the words follow, and a line fills. */
+@keyframes intro-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+/* The loading screen lifts away on its own timer, so it runs whether or not the page's scripts have loaded yet.
+   A visitor who has seen it in this tab, or who asks for less motion, never gets it (see intro-script.ts). */
+.intro-screen {
+  animation: intro-lift 650ms cubic-bezier(0.22, 1, 0.36, 1) 1150ms both;
+}
+@keyframes intro-lift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+html[data-intro="seen"] .intro-screen {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen {
+    display: none;
+  }
+}
+/* The cookie notice comes up from the bottom edge. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The white theme. The marketing pages are always light, whatever the device's setting, so the tokens are set here for
+   everything inside the landing scope. Black stays on the actions and device frames so they still read as controls. */
+/* Set on the page root, not the landing element, so the dialogs (which render at the end of the page) are white too. */
+html:root:has(.landing) {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0b0b0c;
+  --card: #ffffff;
+  --card-foreground: #0b0b0c;
+  --muted: #f4f4f6;
+  --muted-foreground: #6b6b73;
+  --ring: #9a9aa3;
+  --glass: rgb(255 255 255 / 0.82);
+  --glass-strong: rgb(255 255 255 / 0.92);
+  --glass-edge: rgb(255 255 255 / 1);
+  --glass-line: rgb(15 15 20 / 0.09);
+  --glass-shadow: rgb(15 15 20 / 0.14);
+  --metal-top: #2c2c2e;
+  --metal-mid: #111112;
+  --metal-bottom: #000000;
+  --metal-text: #ffffff;
+  --bubble-in: #f2f2f5;
+  --bubble-out: #111112;
+  --bubble-out-text: #ffffff;
+}
+html:has(.landing),
+body:has(.landing) {
+  background-color: #ffffff;
+  color-scheme: light;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
