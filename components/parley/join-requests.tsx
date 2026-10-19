@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { decideJoinRequest, joinRequests } from "@/app/actions";
-import type { User } from "@/lib/types";
+import { keyEnvelopeForPeople } from "@/lib/e2e/group";
+import type { Chat, User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Avatar, Button, Sheet } from "./ui";
 
-// The people waiting to join a group that approves new members. An admin lets each one in, or turns them away.
-export function JoinRequestsSheet({ open, onClose, chatId }: { open: boolean; onClose: () => void; chatId: string }) {
+// The people waiting to join a group that approves new members. An admin lets each one in, or turns them away. Letting someone in
+// sends them the group's key, when this browser holds it (lib/e2e/group.ts).
+export function JoinRequestsSheet({ open, onClose, chat }: { open: boolean; onClose: () => void; chat: Chat }) {
+  const chatId = chat.id;
   const { t, errorText } = useI18n();
   const { toast } = useApp();
   const [list, setList] = useState<{ user: User; at: number }[] | null>(null);
@@ -36,7 +39,8 @@ export function JoinRequestsSheet({ open, onClose, chatId }: { open: boolean; on
 
   const decide = async (userId: string, approve: boolean) => {
     setBusy(userId);
-    const res = await decideJoinRequest(chatId, userId, approve);
+    const keyEnvelope = approve ? await keyEnvelopeForPeople(chat, [userId]) : undefined;
+    const res = await decideJoinRequest(chatId, userId, approve, keyEnvelope);
     setBusy(null);
     if (!res.ok) return toast(errorText(res));
     await refresh();

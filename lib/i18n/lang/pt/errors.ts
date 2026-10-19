@@ -305,4 +305,5 @@ export const pt: Translation<typeof en> = {
   "pin.wrongWait_one": "PIN errado. Muitas tentativas: aguarde {count} segundo antes da próxima.",
   "pin.wrongWait_other": "PIN errado. Muitas tentativas: aguarde {count} segundos antes da próxima.",
   "export.unreadable": "Não foi possível ler seus dados.",
+  "appLock.storage": "Este navegador não guarda o PIN do bloqueio do app, então o bloqueio do app não pode ser ativado aqui.",
 };

@@ -16,8 +16,10 @@ fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read and change the stored documents");
 const R = Date.now().toString(36).slice(-5);
 // Phone numbers unique to this run, so no account from an earlier run shares one (digits only, as sign-up stores them).
-const NUM = String(Date.now()).slice(-7);
-// Ann's own number gives the country code for numbers her contacts hold without one (the same national length as hers).
+// Each is a valid Indian mobile number: 91, then ten national digits. A number with too few digits has no country, so
+// the import couldn't read Ben's number without his country code.
+const NUM = String(Date.now()).slice(-8);
+// Ann's own number gives the country code for numbers her contacts hold without one.
 const ANN = { name: "Ann Importer", handle: `ann${R}`, pw: "message-pass-1", phone: `9196${NUM}` };
 const BEN = { name: "Ben Closed", handle: `ben${R}`, pw: "message-pass-2", phone: `9198${NUM}` };
 const CAT = { name: "Cat Earlier", handle: `cat${R}`, pw: "message-pass-3" };

@@ -76,7 +76,7 @@ async function newGroup(page, name, people) {
     await page.getByPlaceholder("Search people").fill(who.handle);
     await page.getByText(who.name, { exact: false }).first().click();
   }
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByPlaceholder("Group name").fill(name);
   await page.getByRole("button", { name: "Create group" }).click();
 }
@@ -133,7 +133,9 @@ try {
   log(refusedName.includes("Only admins can edit this group"), "the server refuses a member's rename", refusedName.slice(0, 100).replace(/\s+/g, " "));
   await B.reload();
   await member(B, ADA).waitFor({ timeout: T });
-  log((await infoPanel(B).getByRole("heading", { name: GROUP }).count()) === 1 && (await B.getByText("Hijacked").count()) === 0, "after the refused rename and a reload, the name is unchanged");
+  // The name is decrypted once the page has loaded, so wait for it to show before counting.
+  const named = await infoPanel(B).getByRole("heading", { name: GROUP }).first().waitFor({ timeout: T }).then(() => true, () => false);
+  log(named && (await infoPanel(B).getByRole("heading", { name: GROUP }).count()) === 1 && (await B.getByText("Hijacked").count()) === 0, "after the refused rename and a reload, the name is unchanged");
   await shot(B, "1-ben-member-info.png");
 
   // 3. Ada makes Ben an admin, with a confirmation. Ben's screen gets the admin's controls live.
@@ -162,12 +164,13 @@ try {
   await nameSheet.getByRole("button", { name: "Save", exact: true }).click();
   await A.goto(groupUrl);
   await C.goto(groupUrl);
-  const line = `Ben changed the group name to “${RENAMED}”`;
+  // The group is encrypted (made from the New group screen), so its lines don't name it (encrypt-group.mjs).
+  const line = "Ben changed the group name";
   await check("Ada sees the line saying Ben renamed the group", thread(A).getByText(line, { exact: true }).waitFor({ timeout: T }));
   await check("Cy sees the same line", thread(C).getByText(line, { exact: true }).waitFor({ timeout: T }));
   await check("Ada's chat header shows the new name", A.locator("button[data-chat-header]").getByText(RENAMED, { exact: true }).waitFor({ timeout: T }));
   await B.goto(groupUrl);
-  await check("Ben's own copy reads “You changed the group name”", thread(B).getByText(`You changed the group name to “${RENAMED}”`, { exact: true }).waitFor({ timeout: T }));
+  await check("Ben's own copy reads “You changed the group name”", thread(B).getByText("You changed the group name", { exact: true }).waitFor({ timeout: T }));
   await check("Ben's copy says Ada made him an admin", thread(B).getByText("Ada made you an admin", { exact: true }).waitFor({ timeout: T }));
 
   // 5. Ada sets Send messages to Only admins. Cy can't write (bar and server); Ada and Ben still can.
@@ -211,7 +214,7 @@ try {
   for (const who of [BEN, CY]) await A.getByRole("checkbox", { name: new RegExp(who.name) }).click();
   await A.getByText("2 of 256 selected", { exact: true }).waitFor({ timeout: T });
   await shot(A, "8-ada-new-broadcast.png");
-  await A.getByRole("button", { name: "Next" }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await A.getByLabel("List name").fill(LIST);
   await shot(A, "8b-ada-name-broadcast.png");
   await A.getByRole("button", { name: "Create broadcast list" }).click();

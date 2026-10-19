@@ -11,6 +11,7 @@ export const es: Translation<typeof en> = {
   "invite.reset": "Restablecer enlace",
   "invite.resetDone": "Se creó un enlace nuevo. El anterior ya no funciona.",
   "invite.message": "Abre este enlace para unirte a mi grupo de Parley «{name}»: {url}",
+  "invite.linkMessage": "Abre este enlace para unirte a mi grupo de Parley: {url}",
   "join.invalidTitle": "Este enlace de invitación ya no es válido",
   "join.invalidText": "Pide uno nuevo a alguien del grupo.",
   "join.members_one": "{count} miembro",

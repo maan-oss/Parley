@@ -13,6 +13,7 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { User } from "@/lib/types";
 import { bumpAccept, bumpListen, bumpRechannel, bumpReport, bumpStop } from "@/app/actions";
 import { closeMic, hearTones, openMic, playTone, soundSupported, unlockSound } from "./bump-sound";
+import { buzz } from "@/lib/buzz";
 
 // How long a phone listens, in milliseconds. The server stops listening at the same time.
 const LISTEN_MS = 60_000;
@@ -208,7 +209,7 @@ export function cancelBump() {
 export function bumpMatched(id: string, person: User) {
   if (phase.kind !== "listening") return;
   halt();
-  if (typeof navigator !== "undefined") navigator.vibrate?.([30, 40, 90]);
+  buzz([30, 40, 90]);
   set({ kind: "matched", id, person });
 }
 

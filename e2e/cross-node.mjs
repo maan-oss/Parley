@@ -15,7 +15,10 @@ const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "cross-pass-1" };
 const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "cross-pass-2" };
 const T = 60000;
 
-const log = (ok, label, extra = "") => console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+const log = (ok, label, extra = "") => {
+  if (!ok) process.exitCode = 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
 
 async function signUp(page, who, base) {
   await page.goto(`${base}/welcome`);

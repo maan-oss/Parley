@@ -16,14 +16,13 @@ import {
   statusAudienceChanged,
   statusPairBefore,
   statusPairChanged,
-  statusQuote,
-  statusRule,
   statusSettingsProblem,
   viewStatus,
 } from "./statuses";
+import { statusRule } from "./status-audience";
 import { pushToUser } from "./push";
-import { checkEnvelope, envelopeFor, ownersOf } from "./e2e";
-import { clearMeta, encryptsKind } from "../e2e/envelope";
+import { checkEnvelope, copyOrNull, envelopeFor, ownersOf } from "./e2e";
+import { clearMeta, encryptsKind, type Envelope } from "../e2e/envelope";
 import { hasOpened, isViewOnceMedia, recordOpen, registerViewOnce, viewOnceByMessage } from "./view-once";
 import { mediaUnusable, removeMedia } from "./uploads";
 import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
@@ -45,7 +44,7 @@ import { notice, noticeText, type NoticeKey, type NoticeVars } from "../notices"
 import { messagePreview } from "../preview";
 import { isMuted } from "../mute";
 import type { ServerEvent, TypingKind } from "../protocol";
-import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Settings, State, Ticks, ToneName, User, Visibility } from "../types";
+import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 
 // ----- Chat and membership lookups (the authoritative copy lives in Postgres) -----
 
@@ -67,6 +66,18 @@ interface ChatRow {
   join_approval: number;
   perm_send: string;
   perm_add: string;
+  // An encrypted group's name and description, sealed under the group's key (lib/e2e/group.ts). Null for a legacy group. The plain
+  // name and description of an encrypted group are left empty.
+  name_cipher: string | null;
+  description_cipher: string | null;
+}
+
+// A sealed name or description as the browser sends it: "nonce.ciphertext" in base64url, of a size no longer than a name or
+// description could seal to.
+const SEALED_TEXT = /^[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}$/;
+const SEALED_TEXT_MAX = 4_096;
+export function sealedTextOk(value: unknown): value is string {
+  return typeof value === "string" && value.length <= SEALED_TEXT_MAX && SEALED_TEXT.test(value);
 }
 
 export function chatRow(id: string): Promise<ChatRow | undefined> {
@@ -184,6 +195,33 @@ export async function chatPhotoFor(viewer: string, row: Pick<ChatRow, "id" | "ph
   return row.photo && (await isMember(row.id, viewer)) ? `/media/${row.photo}` : "";
 }
 
+// Whether a group is encrypted: its name and description are sealed under its key (lib/e2e/group.ts), and it has no plain ones.
+export function isSealedGroup(row: Pick<ChatRow, "name_cipher">): boolean {
+  return typeof row.name_cipher === "string";
+}
+
+// A group's name as one person reads it. An encrypted group's name is not known to the server, so it reads as "Group" in their language.
+export async function labelFor(viewer: string, row: Pick<ChatRow, "name" | "name_cipher">): Promise<string> {
+  return isSealedGroup(row) ? t(await langOf(viewer), "chats.palette.group") : row.name;
+}
+
+// An encrypted group's sealed fields, and what this person holds of its key: their own copy of the key envelope, and the members who
+// have no copy yet (keyless), to whom a member with the key can send it.
+export async function groupKeyFields(row: ChatRow, viewer: string): Promise<Pick<Chat, "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless">> {
+  const rows = await all<{ user_id: string; key_envelope: string | null; key_from: string | null }>(
+    "SELECT user_id, key_envelope, key_from FROM chat_members WHERE chat_id = ? ORDER BY joined_at, seq",
+    [row.id],
+  );
+  const mine = rows.find((r) => r.user_id === viewer);
+  return {
+    nameCipher: row.name_cipher ?? "",
+    descriptionCipher: row.description_cipher ?? "",
+    keyEnvelope: mine?.key_envelope ?? undefined,
+    keyFrom: mine?.key_from ?? undefined,
+    keyless: rows.filter((r) => r.key_envelope === null).map((r) => r.user_id),
+  };
+}
+
 async function chatView(viewer: string, row: ChatRow, members: string[], lastAt: number): Promise<Chat> {
   let name = row.name;
   let hue = row.hue;
@@ -225,6 +263,7 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
     disappearing: (await settingsOf(viewer))?.defaultDisappearing ?? "off",
     exited: false,
     ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
+    ...(isSealedGroup(row) ? await groupKeyFields(row, viewer) : {}),
   };
 }
 
@@ -307,15 +346,16 @@ const MAX_ALBUM = 100;
 
 function cleanMeta(meta: Message["meta"]): Message["meta"] {
   const out: Message["meta"] = { ...meta };
-  // A status quote is built by the server (see commitInsert), never taken from the browser.
+  // A status quote is sealed in a reply's payload (lib/e2e/flow.ts). One sent in the clear is dropped, so no quote is kept unsealed.
   delete out.status;
   // So are link previews, who has opened a view once message, and a live location's timing.
   delete out.preview;
   delete out.openedBy;
   delete out.live;
   delete out.copies;
-  // Who is going to an event is recorded by rsvp, never taken from the message.
+  // Who is going to an event is recorded by rsvp, never taken from the message. Votes are recorded by vote the same way.
   delete out.rsvps;
+  delete out.votes;
   // And a system line's notice: only the server writes those.
   delete out.notice;
   if (out.viewOnce !== true) delete out.viewOnce;
@@ -391,12 +431,14 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
     void pushToUser(recipient, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
     return;
   }
-  const sender = doc.users[message.senderId]?.name.split(" ")[0] ?? chat.name;
+  // An encrypted group's name is not known to the server, so its alerts say "Group" (in the reader's language).
+  const label = chat.nameCipher !== undefined ? t(lang, "chats.palette.group") : chat.name;
+  const sender = doc.users[message.senderId]?.name.split(" ")[0] ?? label;
   const text = doc.settings.notifications.previews ? messagePreview(message, lang) : t(lang, "chats.alert.newMessage");
   if (mention) {
     const me = doc.me.name;
     void pushToUser(recipient, {
-      title: t(lang, "chats.alert.mentioned", { name: sender, chat: chat.name }),
+      title: t(lang, "chats.alert.mentioned", { name: sender, chat: label }),
       body: doc.settings.notifications.previews ? text : mention === "direct" ? `@${me}` : "@everyone",
       tag: `chat-${chatId}`,
       url: `/chats/${chatId}`,
@@ -404,11 +446,29 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
     return;
   }
   void pushToUser(recipient, {
-    title: chat.kind === "direct" ? sender : chat.name,
+    title: chat.kind === "direct" ? sender : label,
     body: chat.kind === "direct" ? text : t(lang, "chats.alert.fromSender", { name: sender, text }),
     tag: `chat-${chatId}`,
     url: `/chats/${chatId}`,
   });
+}
+
+// Someone reacting to my message alerts me only when Reactions is on (it is off by default). The alert names the reactor
+// and shows the emoji, and never the words of the message. A muted or locked chat stays quiet or says nothing about it.
+async function alertReaction(recipient: string, reactor: string, chatId: string, emoji: string) {
+  if (recipient === reactor || (await isBlocked(recipient, reactor)) || (await isBlocked(reactor, recipient))) return;
+  const doc = await readDoc(recipient);
+  const chat = doc?.chats.find((c) => c.id === chatId);
+  if (!doc || !chat || !doc.settings.notifications.reactions) return;
+  if (chat.kind === "group" && !doc.settings.notifications.groups) return;
+  if (isMuted(chat)) return;
+  const lang = parseLang(doc.settings.language);
+  if (chat.locked) {
+    void pushToUser(recipient, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
+    return;
+  }
+  const who = doc.users[reactor]?.name.split(" ")[0] ?? "Parley";
+  void pushToUser(recipient, { title: who, body: emoji.slice(0, 16), tag: `react-${chatId}`, url: `/chats/${chatId}` });
 }
 
 function findMessage(state: State, messageId: string): { chatId: string; message: Message } | null {
@@ -509,15 +569,6 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   if (live) return failure(live);
   const mentions = await checkMentions(actor, row, message);
   if (mentions) return failure(mentions);
-  // A reply to a status update quotes it. Only someone who may see the update can, in their chat with its owner.
-  // A forwarded reply goes on as plain words.
-  const ref = m.meta?.status?.id;
-  if (ref !== undefined && !m.forwarded) {
-    const quote = await statusQuote(actor, ref);
-    if ("error" in quote) return failure(quote.error);
-    if (row.kind !== "direct" || !(await isMember(row.id, quote.ownerId)) || message.kind !== "text") return failure("status.replyInChat");
-    message.meta.status = quote;
-  }
   if (message.meta.viewOnce && !(await registerViewOnce(mediaIdOf(message.meta.src)!, message.id, row.id, actor))) return failure("media.viewOnceAlreadySent");
   await deliverMessage(actor, row.id, message, clientId);
   return { ok: true };
@@ -602,6 +653,9 @@ async function checkMentions(actor: string, row: ChatRow, message: Message): Pro
   return null;
 }
 
+// The longest sealed vote the server keeps: a voter's whole selection, a few dozen characters in practice.
+const MAX_VOTE_CHARS = 2_000;
+
 // React, edit, vote and delete-for-everyone change one message in every copy of its chat.
 async function commitShared(actor: string, op: Op, clientId: string): Promise<Result> {
   const messageId = "messageId" in op ? op.messageId : null;
@@ -626,6 +680,13 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   }
   if (op.type === "edit" && (op.body.length > 4000 || found.message.deleted || found.message.kind === "system" || found.message.kind === "event")) return failure("message.cantEdit");
   if (op.type === "vote" && found.message.kind !== "poll") return failure("message.notPoll");
+  if (op.type === "vote") {
+    // An encrypted poll takes a vote only as its sealed selection, and a plain poll only as an option. The selection is not
+    // read here: the server neither counts it nor checks the option it names.
+    const sealed = "cipher" in op;
+    if (sealed !== (found.message.cipher !== undefined)) return failure("e2e.badEnvelope");
+    if ("cipher" in op && (typeof op.cipher !== "string" || op.cipher.length === 0 || op.cipher.length > MAX_VOTE_CHARS)) return failure("e2e.badEnvelope");
+  }
   if (op.type === "rsvp") {
     if (found.message.deleted) return failure("message.gone");
     if (found.message.kind !== "event") return failure("message.notEvent");
@@ -650,6 +711,10 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   for (const m of await memberIds(found.chatId)) {
     await send(m, [shared], m === actor ? clientId : undefined);
   }
+  // A new reaction (not taking one back) can alert the sender of the message, if their Reactions alerts are on.
+  if (op.type === "react" && !(found.message.reactions?.[op.emoji] ?? []).includes(actor)) {
+    void alertReaction(found.message.senderId, actor, found.chatId, op.emoji);
+  }
   return { ok: true };
 }
 
@@ -658,6 +723,8 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
 // The sharing device sends a new position about every 15 seconds, and the sender can stop early.
 // Only the sender's own live share changes; a share that has ended stays ended.
 const LIVE_MIN_GAP_MS = 5_000;
+// The longest sealed position the server keeps (a few dozen characters in practice).
+const MAX_POSITION_CHARS = 2_000;
 
 async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" | "liveStop" }>, clientId: string): Promise<Result> {
   const own = await readDoc(actor);
@@ -673,7 +740,15 @@ async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" 
   let shared: Op;
   if (op.type === "liveStop") {
     shared = { type: "liveStop", messageId: op.messageId, at: now };
+  } else if ("cipher" in op) {
+    // An encrypted share: its position is sealed with the share's key, so the server keeps the sealed text and can't check the place.
+    if (found.message.cipher === undefined) return failure("e2e.badEnvelope");
+    if (typeof op.cipher !== "string" || op.cipher.length === 0 || op.cipher.length > MAX_POSITION_CHARS) return failure("e2e.badEnvelope");
+    if (now - live.at < LIVE_MIN_GAP_MS) return { ok: true };
+    shared = { type: "liveLocation", messageId: op.messageId, cipher: op.cipher, at: now };
   } else {
+    // A share started in the clear, before encryption: its position is checked and kept as it always was.
+    if (found.message.cipher !== undefined) return failure("e2e.badEnvelope");
     const { lat, lng } = op;
     if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
       return failure("location.invalid");
@@ -769,11 +844,17 @@ const TONES: ToneName[] = ["glass", "pop", "chime", "drop"];
 const AUTO_DOWNLOAD: AutoDownload[] = ["cellular", "wifi", "never"];
 
 // The chat settings that take a fixed set of values. A patch with anything else is refused.
-function settingsProblem(patch: Partial<Settings>): ErrorCode | null {
+function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.tone !== undefined && !TONES.includes(patch.tone)) return "settings.toneUnavailable";
   if (patch.defaultDisappearing !== undefined && !DISAPPEARING.includes(patch.defaultDisappearing)) return "settings.timerUnavailable";
-  if (patch.mediaAutoDownload !== undefined && !AUTO_DOWNLOAD.includes(patch.mediaAutoDownload)) return "settings.downloadUnavailable";
-  for (const k of ["keepArchived", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls"] as const) {
+  if (patch.callLogKeep !== undefined && !DISAPPEARING.includes(patch.callLogKeep)) return "settings.timerUnavailable";
+  if (patch.mediaAutoDownload !== undefined) {
+    // A patch may name one kind or all three. Each kind it names must get one of the choices; any other key is refused.
+    const choices = patch.mediaAutoDownload as Record<string, unknown> | null;
+    const ok = !!choices && typeof choices === "object" && Object.entries(choices).every(([k, v]) => ["photos", "videos", "audio"].includes(k) && AUTO_DOWNLOAD.includes(v as AutoDownload));
+    if (!ok) return "settings.downloadUnavailable";
+  }
+  for (const k of ["keepArchived", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
@@ -831,19 +912,38 @@ async function commitGroupInfo(actor: string, op: Extract<Op, { type: "groupInfo
   if (!(await isMember(row.id, actor))) return failure("groups.notMember");
   if (!(await allowedIn(row, actor, "editInfo"))) return failure("groups.editInfoAdminsOnly");
   const patch = op.patch ?? {};
-  const name = typeof patch.name === "string" ? patch.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX) : undefined;
-  const description = typeof patch.description === "string" ? patch.description.trim().slice(0, GROUP_DESCRIPTION_MAX) : undefined;
-  if (name === "") return failure("groups.nameMissing");
+  const sealed = isSealedGroup(row);
   const who = await nameOf(actor);
-  const changes: { patch: { name?: string; description?: string }; line: (you: boolean) => Line }[] = [];
-  if (name !== undefined && name !== row.name) {
-    await run("UPDATE chats SET name = ? WHERE id = ?", [name, row.id]);
-    changes.push({ patch: { name }, line: (you): Line => (you ? { key: "renamedYou", vars: { name } } : { key: "renamed", vars: { who, name } }) });
-  }
-  if (description !== undefined && description !== row.description) {
-    await run("UPDATE chats SET description = ? WHERE id = ?", [description, row.id]);
-    const key = description ? "descriptionChanged" : "descriptionDeleted";
-    changes.push({ patch: { description }, line: (you): Line => (you ? { key: `${key}You` } : { key, vars: { who } }) });
+  const changes: { patch: { name?: string; description?: string; nameCipher?: string; descriptionCipher?: string }; line: (you: boolean) => Line }[] = [];
+  if (sealed) {
+    // An encrypted group takes its name and description only as sealed copies, and their notices say nothing of the words.
+    if (patch.name !== undefined || patch.description !== undefined) return failure("e2e.badKeys");
+    if (patch.nameCipher !== undefined) {
+      if (!sealedTextOk(patch.nameCipher)) return failure("e2e.badEnvelope");
+      await run("UPDATE chats SET name_cipher = ? WHERE id = ?", [patch.nameCipher, row.id]);
+      changes.push({ patch: { nameCipher: patch.nameCipher }, line: (you): Line => (you ? { key: "renamedSecretYou" } : { key: "renamedSecret", vars: { who } }) });
+    }
+    if (patch.descriptionCipher !== undefined) {
+      if (patch.descriptionCipher !== "" && !sealedTextOk(patch.descriptionCipher)) return failure("e2e.badEnvelope");
+      const cleared = patch.descriptionCipher === "";
+      await run("UPDATE chats SET description_cipher = ? WHERE id = ?", [patch.descriptionCipher, row.id]);
+      const key = cleared ? "descriptionDeleted" : "descriptionChanged";
+      changes.push({ patch: { descriptionCipher: patch.descriptionCipher }, line: (you): Line => (you ? { key: `${key}You` } : { key, vars: { who } }) });
+    }
+  } else {
+    if (patch.nameCipher !== undefined || patch.descriptionCipher !== undefined) return failure("e2e.badKeys");
+    const name = typeof patch.name === "string" ? patch.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX) : undefined;
+    const description = typeof patch.description === "string" ? patch.description.trim().slice(0, GROUP_DESCRIPTION_MAX) : undefined;
+    if (name === "") return failure("groups.nameMissing");
+    if (name !== undefined && name !== row.name) {
+      await run("UPDATE chats SET name = ? WHERE id = ?", [name, row.id]);
+      changes.push({ patch: { name }, line: (you): Line => (you ? { key: "renamedYou", vars: { name } } : { key: "renamed", vars: { who, name } }) });
+    }
+    if (description !== undefined && description !== row.description) {
+      await run("UPDATE chats SET description = ? WHERE id = ?", [description, row.id]);
+      const key = description ? "descriptionChanged" : "descriptionDeleted";
+      changes.push({ patch: { description }, line: (you): Line => (you ? { key: `${key}You` } : { key, vars: { who } }) });
+    }
   }
   if (changes.length === 0) return { ok: true };
   const lines = changes.map((c) => systemMessage(row.id, actor, c.line(false)));
@@ -1480,12 +1580,44 @@ async function screenAdds(actor: string, ids: string[]): Promise<{ allowed: stri
   return { allowed, refused };
 }
 
+// The group key a browser sent with a change (lib/e2e/group.ts), checked: the envelope and who owns each of its devices. Null when none.
+export type SealedKeys = { envelope: Envelope; owners: Map<string, string> };
+
+// What a member keeps of a group's key: their copy of the envelope, and who sealed it. Neither when the key hasn't reached them.
+function keyColumns(keys: SealedKeys | null, userId: string, sealedBy: string): [string | null, string | null] {
+  const copy = keys ? copyOrNull(keys.envelope, keys.owners, userId) : null;
+  return [copy, copy ? sealedBy : null];
+}
+
+// Checks the envelope that carries a group's key: it must come from one of the actor's devices, and holds entries for devices
+// of the people it is for (lib/server/e2e.ts). Ok with no keys when none was sent.
+// `allowEmpty`: an envelope with no entries for anyone but the sender is accepted (the person then has no copy of the key yet, and a member sends it later).
+async function keysFrom(actor: string, raw: string | undefined, allowEmpty = true): Promise<{ ok: true; keys: SealedKeys | null } | Failure> {
+  if (raw === undefined) return { ok: true, keys: null };
+  const checked = await checkEnvelope(actor, raw, undefined, allowEmpty);
+  if (!checked.ok) return failure(checked.code);
+  return { ok: true, keys: { envelope: checked.envelope, owners: checked.owners } };
+}
+
 export async function createGroup(
   actor: string,
-  input: { name: string; description: string; memberIds: string[]; communityId: string | null; hue: number },
+  input: {
+    name: string;
+    description: string;
+    memberIds: string[];
+    communityId: string | null;
+    hue: number;
+    // An encrypted group (lib/e2e/group.ts): its sealed name and description, and the envelope that carries its key.
+    nameCipher?: string;
+    descriptionCipher?: string;
+    keyEnvelope?: string;
+  },
 ): Promise<Result & { chatId?: string; refused?: Refused }> {
-  const name = input.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX);
-  if (!name) return failure("groups.nameMissing");
+  const sealed = input.nameCipher !== undefined;
+  const descriptionCipher = input.descriptionCipher ?? "";
+  if (sealed && (!sealedTextOk(input.nameCipher) || (descriptionCipher !== "" && !sealedTextOk(descriptionCipher)))) return failure("e2e.badEnvelope");
+  const name = sealed ? "" : input.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX);
+  if (!sealed && !name) return failure("groups.nameMissing");
   const wanted: string[] = [];
   for (const id of Array.from(new Set(input.memberIds))) {
     if (id !== actor && (await userRow(id)) && !(await isBlocked(id, actor)) && !(await isBlocked(actor, id))) wanted.push(id);
@@ -1502,23 +1634,35 @@ export async function createGroup(
     const community = await communityRow(input.communityId);
     if (!community || !(await isMember(community.announcement_chat_id, actor))) return failure("community.joinFirst");
   }
+  const checked = await keysFrom(actor, input.keyEnvelope, true);
+  if (!checked.ok) return checked;
+  if (sealed && !checked.keys) return failure("e2e.badKeys");
+  const keys = sealed ? checked.keys : null;
   return tx(async () => {
     const id = `g_${randomUUID()}`;
     const now = Date.now();
-    await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'group', ?, ?, ?, ?, ?, ?)", [
+    await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at, name_cipher, description_cipher) VALUES (?, 'group', ?, ?, ?, ?, ?, ?, ?, ?)", [
       id,
       name,
-      input.description.trim().slice(0, GROUP_DESCRIPTION_MAX),
+      sealed ? "" : input.description.trim().slice(0, GROUP_DESCRIPTION_MAX),
       input.hue,
       input.communityId,
       actor,
       now,
+      sealed ? input.nameCipher! : null,
+      sealed ? descriptionCipher : null,
     ]);
-    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'admin', ?)", [id, actor, now]);
-    for (const m of others) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [id, m, now + 1]);
+    const [adminKey, adminFrom] = keyColumns(keys, actor, actor);
+    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'admin', ?, ?, ?)", [id, actor, now, adminKey, adminFrom]);
+    for (const m of others) {
+      const [key, from] = keyColumns(keys, m, actor);
+      await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'member', ?, ?, ?)", [id, m, now + 1, key, from]);
+    }
     const members = await memberIds(id);
     const who = await nameOf(actor);
-    const line = (you: boolean): Line => (you ? { key: "createdYou", vars: { name } } : { key: "created", vars: { who, name } });
+    // An encrypted group's lines don't name it: its name is known only to its members.
+    const line = (you: boolean): Line =>
+      sealed ? (you ? { key: "createdSecretYou" } : { key: "createdSecret", vars: { who } }) : you ? { key: "createdYou", vars: { name } } : { key: "created", vars: { who, name } };
     const created = systemMessage(id, actor, line(false));
     for (const v of members) {
       await send(v, [...(await chatOps(v, id)), { type: "insert", message: lineFor(created, actor, v, line), bumpUnread: v !== actor }]);
@@ -1540,25 +1684,38 @@ async function commitMembers(actor: string, op: Extract<Op, { type: "members" }>
     const members = await memberIds(row.id);
     await send(actor, await chatOps(actor, row.id, []));
     for (const m of members) if (m !== actor) await send(m, [...(await usersOp(m, [actor])), { type: "setMembers", chatId: row.id, memberIds: members, message: null }]);
+    // Someone who joins a community's group by themselves has no key yet, unless they joined with one (lib/server/engine.ts).
+    if (isSealedGroup(row)) askForKeys(row.id, [actor], members);
     return { ok: true };
   }
-  const out = await addPeople(actor, row, op.memberIds);
+  const out = await addPeople(actor, row, op.memberIds, null);
   return out.ok ? { ok: true } : out;
+}
+
+// Tells the members of an encrypted group that these people have no copy of its key yet. A member whose browser holds the key sends
+// it to them (lib/e2e/group.ts). Live only: nothing is kept for it.
+function askForKeys(chatId: string, userIds: string[], members: string[]) {
+  for (const userId of userIds) {
+    for (const m of members) if (m !== userId) emit(m, { type: "ops", ops: [{ type: "keyNeeded", chatId, userId }] });
+  }
 }
 
 // Adds people to a group, from its info screen. Who may add is set by the group's rules. Anyone whose
 // "Groups" privacy doesn't allow it is left out and named in the result; everyone else is added.
-export async function addMembers(actor: string, chatId: string, ids: string[]): Promise<Result & { added?: string[]; refused?: Refused }> {
+// `keyEnvelope` carries an encrypted group's key to the people added (lib/e2e/group.ts). Without it they are added with no key yet.
+export async function addMembers(actor: string, chatId: string, ids: string[], keyEnvelope?: string): Promise<Result & { added?: string[]; refused?: Refused }> {
   if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) return failure("groups.pickToAdd");
   return tx(async (): Promise<Result & { added?: string[]; refused?: Refused }> => {
     const row = await chatRow(chatId);
     if (!row) return failure("chats.gone");
     if (row.kind === "direct") return failure("groups.addToDirect");
-    return addPeople(actor, row, ids.slice(0, BROADCAST_MAX));
+    const checked = await keysFrom(actor, keyEnvelope);
+    if (!checked.ok) return checked;
+    return addPeople(actor, row, ids.slice(0, BROADCAST_MAX), checked.keys);
   });
 }
 
-async function addPeople(actor: string, row: ChatRow, ids: string[]): Promise<Result & { added?: string[]; refused?: Refused }> {
+async function addPeople(actor: string, row: ChatRow, ids: string[], keys: SealedKeys | null): Promise<Result & { added?: string[]; refused?: Refused }> {
   if (!(await isMember(row.id, actor))) return failure("chats.notMember");
   if (!(await allowedIn(row, actor, "addMembers"))) return failure("groups.addAdminsOnly");
   const wanted: string[] = [];
@@ -1568,8 +1725,15 @@ async function addPeople(actor: string, row: ChatRow, ids: string[]): Promise<Re
   const { allowed: adds, refused } = await screenAdds(actor, wanted);
   if (adds.length === 0) return { ok: true, added: [], refused };
   const now = Date.now();
-  for (const id of adds) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [row.id, id, now]);
+  const sealed = isSealedGroup(row);
+  const keyless: string[] = [];
+  for (const id of adds) {
+    const [key, from] = sealed ? keyColumns(keys, id, actor) : [null, null];
+    if (sealed && key === null) keyless.push(id);
+    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'member', ?, ?, ?)", [row.id, id, now, key, from]);
+  }
   const members = await memberIds(row.id);
+  if (keyless.length) askForKeys(row.id, keyless, members);
   // "You added Ben and Cy" for whoever added them, "Ada added you" for each of them, "Ada added Ben and Cy" for the rest.
   const who = await nameOf(actor);
   const names: string[] = [];
@@ -1589,57 +1753,56 @@ async function addPeople(actor: string, row: ChatRow, ids: string[]): Promise<Re
 // ----- Invite links -----
 
 // The group's current invite link. Anyone in the group can read it; resetting it stops the old one working.
-// Read and write are one write, so two resets can't leave two tokens.
-export async function inviteLinkFor(actor: string, chatId: string, reset: boolean): Promise<Result & { token?: string }> {
-  return tx(async (): Promise<Result & { token?: string }> => {
+// Read and write are one write, so two resets can't leave two tokens. An encrypted group's link keeps its key outside the server
+// (lib/e2e/group.ts): `keys` is the group's key sealed under the link's own key, and that key sealed under the group's key. The
+// server keeps both and never the link's key itself.
+export async function inviteLinkFor(
+  actor: string,
+  chatId: string,
+  reset: boolean,
+  keys?: { keyCipher: string; linkCipher: string },
+): Promise<Result & { token?: string; linkCipher?: string }> {
+  return tx(async (): Promise<Result & { token?: string; linkCipher?: string }> => {
     const row = await chatRow(chatId);
     if (!row || row.kind !== "group") return failure("invite.groupsOnly");
     if (!(await isMember(chatId, actor))) return failure("groups.notMember");
     // The link adds people, so it follows the group's "Add members" rule.
     if (!(await allowedIn(row, actor, "addMembers"))) return failure("invite.adminsOnly");
-    const existing = await one<{ token: string }>("SELECT token FROM invites WHERE chat_id = ?", [chatId]);
-    if (existing && !reset) return { ok: true, token: existing.token };
+    const sealed = isSealedGroup(row);
+    if (sealed && (!keys || !sealedTextOk(keys.keyCipher) || !sealedTextOk(keys.linkCipher))) return failure("e2e.badKeys");
+    const existing = await one<{ token: string; link_cipher: string | null }>("SELECT token, link_cipher FROM invites WHERE chat_id = ?", [chatId]);
+    // A link made before the group was encrypted has no key kept outside the server, so it is replaced.
+    const usable = !!existing && (!sealed || existing.link_cipher !== null);
+    if (existing && usable && !reset) return { ok: true, token: existing.token, linkCipher: existing.link_cipher ?? undefined };
     const token = randomBytes(18).toString("base64url");
-    await run("INSERT INTO invites (chat_id, token, created_at) VALUES (?, ?, ?) ON CONFLICT(chat_id) DO UPDATE SET token = excluded.token, created_at = excluded.created_at", [chatId, token, Date.now()]);
-    return { ok: true, token };
+    const keyCipher = sealed && keys ? keys.keyCipher : null;
+    const linkCipher = sealed && keys ? keys.linkCipher : null;
+    await run(
+      "INSERT INTO invites (chat_id, token, created_at, key_cipher, link_cipher) VALUES (?, ?, ?, ?, ?) ON CONFLICT(chat_id) DO UPDATE SET token = excluded.token, created_at = excluded.created_at, key_cipher = excluded.key_cipher, link_cipher = excluded.link_cipher",
+      [chatId, token, Date.now(), keyCipher, linkCipher],
+    );
+    return { ok: true, token, linkCipher: linkCipher ?? undefined };
   });
 }
 
-// A private invite for people a group couldn't take because of their privacy: a message in your one-to-one
-// chat with each of them, holding the group's invite link. Follows the group's "Add members" rule.
-export async function sendGroupInvites(actor: string, chatId: string, ids: string[], origin: string): Promise<Result & { sent?: number }> {
+// The people a group's invite link can be sent to, who couldn't be added for their privacy: those who may be messaged, who aren't in the
+// group, and the one-to-one chat each is sent it in. The browser sends the message, since the link carries its key after #, which the
+// server must not see (lib/e2e/group.ts). Follows the group's "Add members" rule.
+export async function inviteTargets(actor: string, chatId: string, ids: string[]): Promise<Result & { targets?: { userId: string; chatId: string }[] }> {
   if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) return failure("invite.pickSomeone");
-  return tx(async (): Promise<Result & { sent?: number }> => {
-    const link = await inviteLinkFor(actor, chatId, false);
-    if (!link.ok) return link;
-    const row = (await chatRow(chatId))!;
-    let sent = 0;
+  return tx(async (): Promise<Result & { targets?: { userId: string; chatId: string }[] }> => {
+    const row = await chatRow(chatId);
+    if (!row || row.kind !== "group") return failure("invite.groupsOnly");
+    if (!(await isMember(chatId, actor))) return failure("groups.notMember");
+    if (!(await allowedIn(row, actor, "addMembers"))) return failure("invite.adminsOnly");
+    const targets: { userId: string; chatId: string }[] = [];
     for (const id of Array.from(new Set(ids)).slice(0, 64)) {
       if (id === actor || !(await userRow(id)) || (await isMember(chatId, id)) || (await isBlocked(id, actor)) || (await isBlocked(actor, id))) continue;
       if (!(await mayMessage(id, actor))) continue;
-      const direct = await ensureDirectChat(actor, id);
-      const message: Message = {
-        id: randomUUID(),
-        chatId: direct,
-        senderId: actor,
-        kind: "text",
-        // Sent as the inviter's own message, so it's in the language they use Parley in.
-        body: t(await langOf(actor), "groups.invite.message", { name: row.name, url: `${origin}/join/${link.token}` }),
-        meta: {},
-        replyToId: null,
-        forwarded: false,
-        createdAt: Date.now(),
-        ticks: "sent",
-        starred: false,
-        deleted: false,
-        edited: false,
-        reactions: {},
-      };
-      await deliverMessage(actor, direct, message, "");
-      sent += 1;
+      targets.push({ userId: id, chatId: await ensureDirectChat(actor, id) });
     }
-    if (sent === 0) return failure("invite.noneReachable");
-    return { ok: true as const, sent };
+    if (targets.length === 0) return failure("invite.noneReachable");
+    return { ok: true as const, targets };
   });
 }
 
@@ -1656,29 +1819,37 @@ export interface InvitePreview {
   approval: boolean;
   // This person has already asked to join, and is waiting.
   requested: boolean;
+  // An encrypted group: its name and description are sealed, and the key in the link's fragment opens them (lib/e2e/group.ts). The
+  // name and description above are then empty. Absent for a legacy group.
+  keyCipher?: string;
+  nameCipher?: string;
+  descriptionCipher?: string;
 }
 
 // What a person sees before joining. Null when the link is wrong or has been reset.
 export async function invitePreview(viewer: string | null, token: string): Promise<InvitePreview | null> {
-  const link = await one<{ chat_id: string }>("SELECT chat_id FROM invites WHERE token = ?", [token]);
+  const link = await one<{ chat_id: string; key_cipher: string | null }>("SELECT chat_id, key_cipher FROM invites WHERE token = ?", [token]);
   const row = link ? await chatRow(link.chat_id) : undefined;
   if (!row || row.kind !== "group") return null;
   const members = await memberIds(row.id);
   const requested = !!viewer && !!(await one("SELECT 1 FROM join_requests WHERE chat_id = ? AND user_id = ?", [row.id, viewer]));
+  const sealed = isSealedGroup(row);
   return {
     chatId: row.id,
-    name: row.name,
-    description: row.description,
+    name: sealed ? "" : row.name,
+    description: sealed ? "" : row.description,
     hue: row.hue,
     photo: viewer && row.photo ? `/media/${row.photo}` : "",
     memberCount: members.length,
     alreadyIn: !!viewer && members.includes(viewer),
     approval: row.join_approval === 1,
     requested,
+    ...(sealed ? { keyCipher: link?.key_cipher ?? undefined, nameCipher: row.name_cipher ?? undefined, descriptionCipher: row.description_cipher ?? "" } : {}),
   };
 }
 
-export async function joinByInvite(actor: string, token: string): Promise<Result & { chatId?: string; pending?: boolean }> {
+// `keyEnvelope` is the joiner's own copy of the group's key, sealed to their devices by the browser that opened the link.
+export async function joinByInvite(actor: string, token: string, keyEnvelope?: string): Promise<Result & { chatId?: string; pending?: boolean }> {
   // Read, then admitted or asked, as one write: two joins can't both take the same seat.
   return tx(async (): Promise<Result & { chatId?: string; pending?: boolean }> => {
     const preview = await invitePreview(actor, token);
@@ -1691,16 +1862,23 @@ export async function joinByInvite(actor: string, token: string): Promise<Result
       await run("INSERT INTO join_requests (chat_id, user_id, requested_at) VALUES (?, ?, ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [chatId, actor, Date.now()]);
       return { ok: true, chatId, pending: true };
     }
-    await admit(chatId, actor);
+    const checked = await keysFrom(actor, keyEnvelope);
+    if (!checked.ok) return checked;
+    await admit(chatId, actor, checked.keys, actor);
     return { ok: true, chatId };
   });
 }
 
-// Puts someone in a group, and tells everyone in it. Used when they join with the link, or an admin lets them in.
-async function admit(chatId: string, joiner: string) {
+// Puts someone in a group, and tells everyone in it. Used when they join with the link, or an admin lets them in. `keys` is the
+// group's key for the person, sealed by `sealedBy` (the joiner, or the admin who lets them in). Without it, the person has no key yet.
+async function admit(chatId: string, joiner: string, keys: SealedKeys | null, sealedBy: string) {
   await run("DELETE FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, joiner]);
-  await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [chatId, joiner, Date.now()]);
+  const row = await chatRow(chatId);
+  const sealed = !!row && isSealedGroup(row);
+  const [key, from] = sealed ? keyColumns(keys, joiner, sealedBy) : [null, null];
+  await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'member', ?, ?, ?)", [chatId, joiner, Date.now(), key, from]);
   const everyone = await memberIds(chatId);
+  if (sealed && key === null) askForKeys(chatId, [joiner], everyone);
   const sys = systemMessage(chatId, joiner, { key: "joinedByLink", vars: { who: await nameOf(joiner) } });
   for (const m of everyone) {
     if (m === joiner) {
@@ -1725,8 +1903,9 @@ export async function joinRequestsFor(actor: string, chatId: string): Promise<Re
   return { ok: true, requests };
 }
 
-// An admin lets a waiting person in, or turns them away (the request is removed, and they can ask again).
-export async function decideJoin(actor: string, chatId: string, userId: string, approve: boolean): Promise<Result> {
+// An admin lets a waiting person in, or turns them away (the request is removed, and they can ask again). `keyEnvelope` is the group's
+// key sealed to the person's devices by the admin's browser, when it holds the key (lib/e2e/group.ts).
+export async function decideJoin(actor: string, chatId: string, userId: string, approve: boolean, keyEnvelope?: string): Promise<Result> {
   return tx(async (): Promise<Result> => {
     const row = await chatRow(chatId);
     if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
@@ -1738,7 +1917,30 @@ export async function decideJoin(actor: string, chatId: string, userId: string, 
       return { ok: true };
     }
     for (const m of await memberIds(chatId)) if (await isBlocked(m, userId)) return failure("invite.blocked");
-    await admit(chatId, userId);
+    const checked = await keysFrom(actor, keyEnvelope);
+    if (!checked.ok) return checked;
+    await admit(chatId, userId, checked.keys, actor);
+    return { ok: true };
+  });
+}
+
+// A member who holds an encrypted group's key sends it to a member who has none yet (lib/e2e/group.ts). The first copy a person
+// gets is the one they keep. The member's chat is sent again, so their browser can open the group's name.
+export async function grantGroupKey(actor: string, chatId: string, userId: string, keyEnvelope: string): Promise<Result> {
+  return tx(async (): Promise<Result> => {
+    const row = await chatRow(chatId);
+    if (!row || !isSealedGroup(row)) return failure("e2e.badKeys");
+    if (!(await isMember(chatId, actor)) || !(await isMember(chatId, userId))) return failure("chats.notMember");
+    const checked = await keysFrom(actor, keyEnvelope);
+    if (!checked.ok) return checked;
+    if (!checked.keys) return failure("e2e.badKeys");
+    const [key, from] = keyColumns(checked.keys, userId, actor);
+    if (key === null) return failure("e2e.noDevices");
+    const member = await one<{ key_envelope: string | null }>("SELECT key_envelope FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, userId]);
+    if (member && member.key_envelope === null) {
+      await run("UPDATE chat_members SET key_envelope = ?, key_from = ? WHERE chat_id = ? AND user_id = ?", [key, from, chatId, userId]);
+      await send(userId, await chatOps(userId, chatId));
+    }
     return { ok: true };
   });
 }
@@ -1870,11 +2072,21 @@ export async function listCommunities(viewer: string): Promise<(Community & { me
   return out;
 }
 
-export async function communityGroups(viewer: string, communityId: string): Promise<{ id: string; name: string; members: number; joined: boolean; hue: number }[]> {
-  // COLLATE "C" keeps SQLite's byte order for names.
-  const rows = await all<{ id: string; name: string; hue: number }>(`SELECT id, name, hue FROM chats WHERE community_id = ? AND kind = 'group' ORDER BY name COLLATE "C"`, [communityId]);
-  const out: { id: string; name: string; members: number; joined: boolean; hue: number }[] = [];
-  for (const r of rows) out.push({ ...r, members: (await memberIds(r.id)).length, joined: await isMember(r.id, viewer) });
+export async function communityGroups(
+  viewer: string,
+  communityId: string,
+): Promise<{ id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean }[]> {
+  // COLLATE "C" keeps SQLite's byte order for names. An encrypted group's name is not known here: it has no name in this list,
+  // and those groups come after the others, in the order they were made.
+  const rows = await all<{ id: string; name: string; hue: number; name_cipher: string | null }>(
+    `SELECT id, name, hue, name_cipher FROM chats WHERE community_id = ? AND kind = 'group' ORDER BY (name_cipher IS NOT NULL), name COLLATE "C", created_at`,
+    [communityId],
+  );
+  const out: { id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean }[] = [];
+  for (const r of rows) {
+    const encrypted = r.name_cipher !== null;
+    out.push({ id: r.id, name: encrypted ? "" : r.name, hue: r.hue, encrypted, members: (await memberIds(r.id)).length, joined: await isMember(r.id, viewer) });
+  }
   return out;
 }
 

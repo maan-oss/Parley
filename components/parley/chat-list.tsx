@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { buzz } from "@/lib/buzz";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
@@ -23,6 +24,7 @@ import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggl
 import { BroadcastSection } from "./broadcast";
 import { FolderSheet } from "./folders";
 import { useI18n } from "./i18n";
+import { SIDEBAR_ITEMS } from "./shell";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
 
@@ -79,6 +81,9 @@ const FILTERS: { value: State["settings"]["listFilter"]; label: "chats.filter.al
 ];
 
 type ConfirmState = { title: string; body: string; label: string; danger?: boolean; run: () => void } | null;
+
+// One item the list's menu can hold. `section` sets the lines between groups; `phone: false` keeps it off a phone.
+type MenuEntry = MenuItem & { section: 1 | 2 | 3; phone?: boolean };
 
 // What can be done to a chat. The row menu (right-click, long-press, the hover chevron) and the swipe
 // actions both use these, so the two always agree.
@@ -204,35 +209,49 @@ export function ChatList({ className, selectedId }: { className?: string; select
     });
   };
 
-  // The list's menu: making things first (a group, a broadcast list, a folder), then looking after the list
-  // (refresh, mark all as read, the archive). Under a line, what only sometimes applies: the folder on screen,
-  // Locked chats once there are some, Starred messages, and on a computer the keyboard shortcuts.
+  // The list's menu. Which items it holds depends on the screen, and the same breakpoint as the sidebar decides it
+  // (useIsDesktop: 768px, where the rail appears). On a computer it holds everything the sidebar doesn't already show.
+  // On a phone, with no sidebar, it holds only what a phone can't reach another way: New group and New broadcast
+  // list are rows on the compose screen, Archived chats is a row in the list, Locked chats is a row unless the
+  // setting that shows it is off, and Keyboard shortcuts is for a computer only.
+  // Items in one section sit together; a line goes between two sections that are both shown.
   const unreadChats = state.chats.filter((c) => c.unread > 0 && !c.locked).length;
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  const headerItems: MenuItem[] = [
-    { key: "group", label: t("chats.menu.newGroup"), icon: Users, onSelect: () => router.push("/new/group") },
-    { key: "broadcast", label: t("chats.menu.newBroadcast"), icon: Megaphone, onSelect: () => router.push("/new/broadcast") },
-    { key: "newFolder", label: t("chats.folders.new"), icon: FolderPlus, onSelect: () => setFolderSheet({ open: true, folder: null }) },
-    { key: "refresh", label: t("chats.menu.refresh"), icon: RefreshCw, onSelect: () => void refresh() },
+  const menuEntries: MenuEntry[] = [
+    { key: "group", label: t("chats.menu.newGroup"), icon: Users, section: 1, phone: false, onSelect: () => router.push("/new/group") },
+    { key: "broadcast", label: t("chats.menu.newBroadcast"), icon: Megaphone, section: 1, phone: false, onSelect: () => router.push("/new/broadcast") },
+    { key: "newFolder", label: t("chats.folders.new"), icon: FolderPlus, section: 1, onSelect: () => setFolderSheet({ open: true, folder: null }) },
+    { key: "refresh", label: t("chats.menu.refresh"), icon: RefreshCw, section: 1, onSelect: () => void refresh() },
     {
       key: "read",
       label: t("chats.menu.markAllRead"),
       icon: CheckCheck,
+      section: 1,
       hint: unreadChats ? format.number(unreadChats) : undefined,
       onSelect: () => {
         state.chats.forEach((c) => c.unread > 0 && !c.locked && act({ type: "read", chatId: c.id }));
         toast(unreadChats ? t("chats.menu.allReadDone") : t("chats.menu.allReadAlready"));
       },
     },
-    { key: "archived", label: showArchived ? t("chats.backToChats") : t("chats.menu.archive"), icon: Archive, hint: !showArchived && archivedCount ? format.number(archivedCount) : undefined, onSelect: () => setListView(showArchived ? "chats" : "archived") },
-    ...(folder ? [{ key: "editFolder", label: t("chats.folders.edit"), icon: FolderPen, divider: true, onSelect: () => setFolderSheet({ open: true, folder }) }] : []),
+    { key: "archived", label: showArchived ? t("chats.backToChats") : t("chats.menu.archive"), icon: Archive, section: 1, phone: false, hint: !showArchived && archivedCount ? format.number(archivedCount) : undefined, onSelect: () => setListView(showArchived ? "chats" : "archived") },
+    ...(folder ? [{ key: "editFolder", label: t("chats.folders.edit"), icon: FolderPen, section: 2 as const, onSelect: () => setFolderSheet({ open: true, folder }) }] : []),
     ...(lockedChats.length > 0
-      ? [{ key: "locked", label: view === "locked" ? t("chats.backToChats") : t("chats.locked"), icon: Lock, divider: !folder, onSelect: () => (view === "locked" ? setListView("chats") : lockedOpen ? setListView("locked") : openLocked.ask()) }]
+      ? [{ key: "locked", label: view === "locked" ? t("chats.backToChats") : t("chats.locked"), icon: Lock, section: 2 as const, phone: !state.settings.lockedChatsInList, onSelect: () => (view === "locked" ? setListView("chats") : lockedOpen ? setListView("locked") : openLocked.ask()) }]
       : []),
-    { key: "starred", label: t("chats.starred"), icon: Star, divider: !folder && lockedChats.length === 0, onSelect: () => router.push("/starred") },
-    { key: "feedback", label: t("chats.feedback.title"), icon: Bug, divider: true, onSelect: () => setFeedbackOpen(true) },
-    ...(desktop ? [{ key: "keys", label: t("chats.menu.keyboard"), icon: Keyboard, onSelect: () => setShortcutsOpen(true) }] : []),
+    { key: "starred", label: t("chats.starred"), icon: Star, section: 2, onSelect: () => router.push("/starred") },
+    { key: "feedback", label: t("chats.feedback.title"), icon: Bug, section: 3, onSelect: () => setFeedbackOpen(true) },
+    { key: "keys", label: t("chats.menu.keyboard"), icon: Keyboard, section: 3, phone: false, onSelect: () => setShortcutsOpen(true) },
   ];
+  // A computer's menu leaves out what the sidebar shows. A phone's keeps only what it can't reach another way.
+  const shown = menuEntries.filter((e) => (desktop ? !SIDEBAR_ITEMS.includes(e.key) : e.phone !== false));
+  const headerItems: MenuItem[] = shown.map((e, i) => ({
+    key: e.key,
+    label: e.label,
+    icon: e.icon,
+    hint: e.hint,
+    onSelect: e.onSelect,
+    divider: i > 0 && shown[i - 1].section !== e.section,
+  }));
 
   const chatItems = (chat: Chat): MenuItem[] => {
     const a = actionsFor(chat);
@@ -794,7 +813,7 @@ function ChatRow({
         held.current = true;
         press.current = null;
         setHolding(false);
-        navigator.vibrate?.(10);
+        buzz(10);
         const r = target.getBoundingClientRect();
         onMenu(r.left + 24, r.bottom);
       }, 460),

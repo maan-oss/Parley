@@ -13,6 +13,8 @@ interface NativePayload {
   body: string;
   tag: string;
   url: string;
+  // An incoming call: sent at high priority and shown as time-sensitive, so it reaches the person while the app is closed.
+  ring?: boolean;
 }
 
 type NativePlatform = "android" | "ios";
@@ -158,7 +160,7 @@ async function sendAndroid(token: string, payload: NativePayload): Promise<void>
         token,
         notification: { title: payload.title, body: payload.body },
         data: { url: payload.url, tag: payload.tag },
-        android: { priority: "high", notification: { tag: payload.tag } },
+        android: { priority: "high", ...(payload.ring ? { ttl: "60s" } : {}), notification: { tag: payload.tag } },
       },
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -229,7 +231,12 @@ async function sendIos(token: string, payload: NativePayload): Promise<void> {
   const cfg = apnsConfig();
   if (!cfg) return;
   const body = JSON.stringify({
-    aps: { alert: { title: payload.title, body: payload.body }, sound: "default", "thread-id": payload.tag },
+    aps: {
+      alert: { title: payload.title, body: payload.body },
+      sound: "default",
+      "thread-id": payload.tag,
+      ...(payload.ring ? { "interruption-level": "time-sensitive" } : {}),
+    },
     url: payload.url,
   });
   const res = await postApns(cfg, token, body);

@@ -78,6 +78,7 @@ export const gu: Translation<typeof en> = {
   "react.open": "પ્રતિક્રિયા આપો",
   "msg.reply": "જવાબ આપો",
   "msg.forward": "ફૉરવર્ડ કરો",
+  "msg.saveToFiles": "મારી ફાઇલોમાં સેવ કરો",
   "msg.star": "સ્ટાર કરો",
   "msg.unstar": "સ્ટાર હટાવો",
   "msg.pin": "પિન કરો",

@@ -14,7 +14,10 @@ const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "album-pass-1" };
 const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "album-pass-2" };
 const T = 240000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
-const log = (ok, label, extra = "") => console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+const log = (ok, label, extra = "") => {
+  if (!ok) process.exitCode = 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);

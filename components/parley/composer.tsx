@@ -1,12 +1,14 @@
 "use client";
 
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
+import { buzz } from "@/lib/buzz";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Images, Keyboard, MapPin, Mic, MicOff, Music, Pencil, Plus, Reply, Send, Smile, Trash2, Video as VideoIcon, X } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, CodeXml, Contact, FileText, Images, Keyboard, MapPin, Mic, MicOff, Music, Pencil, Plus, Reply, Send, Smile, Trash2, Video as VideoIcon, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
 import { failure, type Failure } from "@/lib/i18n/errors";
+import { newKey } from "@/lib/e2e/secret";
 import type { AlbumItem, Chat, Id, Message, User } from "@/lib/types";
 import { EVERYONE, findMentions } from "@/lib/message-meta";
 import { useApp, type SendInput, type UploadJob } from "./provider";
@@ -25,8 +27,14 @@ import { HoldBar, LockPill, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecor
 import { useI18n } from "./i18n";
 import { SPEECH_LANG } from "./transcript";
 
-// The same picture as a JPEG Blob, the way photos in an album go up.
-async function imageToBlob(file: File, maxSide = 1280): Promise<{ blob: Blob; w: number; h: number }> {
+// The same picture as a JPEG Blob, the way photos in an album go up. In full quality the file goes up as it was taken.
+async function imageToBlob(file: File, fullQuality: boolean, maxSide = 1280): Promise<{ blob: Blob; w: number; h: number }> {
+  if (fullQuality) {
+    const bmp = await createImageBitmap(file);
+    const size = { w: bmp.width, h: bmp.height };
+    bmp.close();
+    return { blob: file, ...size };
+  }
   const { canvas, w, h } = await drawImage(file, maxSide);
   return { blob: await canvasToJpeg(canvas, 0.86), w, h };
 }
@@ -336,7 +344,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     e.currentTarget.setPointerCapture(e.pointerId);
     gesture.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), done: false };
     setHint(null);
-    navigator.vibrate?.(12);
+    buzz(12);
     void voice.start("hold");
   };
   const micMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -354,13 +362,13 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     }
     if (dx < -CANCEL_AT) {
       g.done = true;
-      navigator.vibrate?.([10, 40, 10]);
+      buzz([10, 40, 10]);
       voice.stop("cancel");
       settleMic();
       showHint(t("thread.voice.cancelled"));
     } else if (dy < -LOCK_AT) {
       g.done = true;
-      navigator.vibrate?.(12);
+      buzz(12);
       voice.lock();
       settleMic();
     }
@@ -523,6 +531,21 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     placeCaret(caretAfter, start === end ? start + mark.length : end + 2 * mark.length);
   };
 
+  // Inserts a code block: a line of ``` above and below the code, each on a line of its own. The selected words become the
+  // code; with nothing selected the caret sits inside an empty block. Afterwards the caret is on the line below the block.
+  const insertCodeBlock = () => {
+    const ta = taRef.current;
+    const start = ta?.selectionStart ?? text.length;
+    const end = ta?.selectionEnd ?? text.length;
+    const code = text.slice(start, end);
+    const after = text.slice(end);
+    const lead = start > 0 && text[start - 1] !== "\n" ? "\n" : "";
+    const trail = after !== "" && after[0] !== "\n" ? "\n" : "";
+    const block = `${lead}\`\`\`\n${code}\n\`\`\`${trail}`;
+    onTextChange(text.slice(0, start) + block + after);
+    placeCaret(caretAfter, code ? start + block.length : start + lead.length + 4);
+  };
+
   const insertEmoji = (emoji: string) => {
     const ta = taRef.current;
     if (!ta) return setText((x) => x + emoji);
@@ -574,6 +597,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // the photos upload, at their real shapes.
   const sendPhotos = (picked: TrayPhoto[], caption: string) => {
     if (!picked.length) return;
+    if (state.settings.fullQualityPhotos && picked.some((p) => p.file.size > MAX_UPLOAD_BYTES)) return toast(t("errors.media.fileTooBig", { size: megabytes(100) }));
     const cap = caption.trim() || undefined;
     const previews = picked.map((p) => p.url);
     const shown = picked.map((p) => ({ src: p.url, w: p.w, h: p.h }));
@@ -588,7 +612,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         const results = await mapLimit(picked, 3, async ({ file: f }, i): Promise<AlbumItem | null> => {
           if (signal.aborted) return null;
           try {
-            const { blob, w, h } = await imageToBlob(f);
+            const { blob, w, h } = await imageToBlob(f, state.settings.fullQualityPhotos);
             done[i] = 0.15;
             tick();
             const id = mediaIdFor(blob);
@@ -771,7 +795,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const shareLive = (pos: { lat: number; lng: number }, ms: number) => {
     setSheet(null);
     const now = Date.now();
-    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: { until: now + ms, at: now } }, replyToId: reply });
+    // The share's own key: the message carries it to the people it is sent to, and each position is sealed with it.
+    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: { until: now + ms, at: now }, key: newKey() }, replyToId: reply });
     if (id) rememberLiveShare(id);
     onCancelReply();
   };
@@ -788,12 +813,21 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, hue: 45, run: () => setSheet("poll") },
     { key: "event", label: t("thread.event.new"), icon: CalendarDays, hue: 12, run: () => setSheet("event") },
     { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, hue: 262, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
+    // The code block (a line of ``` either side of the code). Its label is the app's word for the mark in the shortcuts sheet.
+    { key: "code", label: t("info.keys.mono"), icon: CodeXml, hue: 96, run: null },
     { key: "viewOnce", label: t("media.viewOnce.title"), icon: ViewOnceIcon, hue: 268, run: () => viewOnce.open() },
   ];
   // Events are for groups only: a one-to-one chat or a broadcast doesn't offer them.
   const attachItems = broadcast
     ? allItems.filter((i) => i.key === "photos" || i.key === "camera")
     : allItems.filter((i) => i.key !== "event" || isGroup);
+  // Closes the menu, then does the item's work. The code block reads the words in the box, so it is run here, from the
+  // tap, rather than from the list above (which is built while rendering).
+  const runAttach = (item: { key: string; run: (() => void) | null }) => {
+    setPanel(null);
+    if (item.key === "code") insertCodeBlock();
+    else item.run?.();
+  };
 
   const disabled = chat.exited;
 
@@ -1003,10 +1037,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ ...spring, delay: 0.015 * (attachItems.length - i) }}
-                      onClick={() => {
-                        setPanel(null);
-                        item.run();
-                      }}
+                      onClick={() => runAttach(item)}
                       onKeyDown={(e) => {
                         const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
                         if (!step) return;
@@ -1035,10 +1066,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                       initial={{ opacity: 0, scale: 0.6, y: 10 }}
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       transition={{ ...spring, delay: 0.025 * i }}
-                      onClick={() => {
-                        setPanel(null);
-                        item.run();
-                      }}
+                      onClick={() => runAttach(item)}
                       className="group flex flex-col items-center gap-2 rounded-2xl py-0.5"
                     >
                       <span
@@ -1271,6 +1299,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       <AnimatePresence>
         {editor && (
           <PhotoEditor
+            keepOriginal={state.settings.fullQualityPhotos}
             key="editor"
             file={editor.file}
             initialCaption={editor.seed}

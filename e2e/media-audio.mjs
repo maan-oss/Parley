@@ -47,6 +47,25 @@ const composer = (p) => p.getByLabel("Message", { exact: true });
 const mediaGroup = (p) => p.getByRole("group", { name: "Media, links and docs", exact: true });
 const mediaSheet = (p) => p.getByRole("dialog", { name: "Media, links and docs", exact: true });
 
+// The info sections rise into place as the page loads (a scroll-linked entrance, about half a second). A tap is only
+// reliable once the control has stopped moving, so the test waits for that before it clicks.
+async function settled(locator) {
+  await locator.evaluate((el) => new Promise((res) => {
+    let last = "";
+    let still = 0;
+    const t0 = performance.now();
+    const tick = () => {
+      const r = el.getBoundingClientRect();
+      const k = [r.x, r.y, r.width, r.height].map(Math.round).join(",");
+      still = k === last ? still + 1 : 0;
+      last = k;
+      if (still >= 12 || performance.now() - t0 > 5000) return res();
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }));
+}
+
 async function recordNote(p) {
   await p.getByRole("button", { name: "Record a voice message", exact: true }).click();
   await p.waitForTimeout(1200);
@@ -92,6 +111,7 @@ try {
   const chipText = (await chip.textContent()) ?? "";
   // The count sits above the label, so the chip reads "1 Audio".
   log(/1\s*Audio/.test(chipText.replace(/\s+/g, " ")), "the Audio chip counts the voice note", chipText.replace(/\s+/g, " ").trim());
+  await settled(chip);
   await chip.click();
   const sheet = mediaSheet(A);
   await sheet.waitFor({ timeout: T });
@@ -117,6 +137,7 @@ try {
   await B.goto(`${BASE}/chats/${chatId}/info`);
   const benChip = mediaGroup(B).getByRole("button", { name: /Audio$/ }).first();
   await benChip.waitFor({ timeout: T });
+  await settled(benChip);
   await benChip.click();
   const benSheet = mediaSheet(B);
   await benSheet.locator("ul[role=list] > li").first().waitFor({ timeout: T });

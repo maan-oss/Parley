@@ -137,7 +137,8 @@ try {
   await A.waitForURL(/\/chats\/g_[^/?]+$/, { timeout: T });
   const groupId = new URL(A.url()).pathname.split("/")[2];
   const groupUrl = `${BASE}/chats/${groupId}`;
-  await check("Ada's line: आपने “…” ग्रुप बनाया (you created)", line(A, `आपने “${GROUP}” ग्रुप बनाया`).waitFor({ timeout: T }));
+  // A group made now has a sealed name, so its notice names no group: the secret form (notices.createdSecretYou).
+  await check("Ada's line: आपने ग्रुप बनाया (you created)", line(A, "आपने ग्रुप बनाया").waitFor({ timeout: T }));
 
   // ----- 2. She renames it -----
   await A.goto(`${groupUrl}/info`);
@@ -151,9 +152,11 @@ try {
   await A.getByRole("button", { name: "लोग जोड़ें", exact: true }).click();
   const addSheet = A.getByRole("dialog", { name: "लोग जोड़ें" });
   await addSheet.getByRole("textbox").fill(BEN.handle);
+  // The sheet closes once the person is added. Leaving the page before that would lose the add.
   await addSheet.getByRole("button", { name: new RegExp(BEN.name) }).first().click();
+  await addSheet.waitFor({ state: "detached", timeout: T });
   await A.goto(groupUrl);
-  await check("Ada's line: आपने ग्रुप का नाम बदलकर “…” कर दिया (you renamed)", line(A, `आपने ग्रुप का नाम बदलकर “${RENAMED}” कर दिया`).waitFor({ timeout: T }));
+  await check("Ada's line: आपने ग्रुप का नाम बदला (you renamed)", line(A, "आपने ग्रुप का नाम बदला").waitFor({ timeout: T }));
   await check("Ada's line: आपने Ben को जोड़ा (you added Ben)", line(A, `आपने ${benFirst} को जोड़ा`).waitFor({ timeout: T }));
   await B.goto(groupUrl);
   await check("Ben's line: Ada te añadió (Ada added you)", line(B, `${adaFirst} te añadió`).waitFor({ timeout: T }));
@@ -242,7 +245,7 @@ try {
   // keep it before the page reloads, so the reload reads what was chosen.
   await waitForLanguageStored(ADA.handle, "es");
   await A.goto(groupUrl);
-  await check("switched to Spanish, Ada's rename line reads “Cambiaste el nombre del grupo a «…»”", line(A, `Cambiaste el nombre del grupo a «${RENAMED}»`).waitFor({ timeout: T }));
+  await check("switched to Spanish, Ada's rename line reads “Cambiaste el nombre del grupo”", line(A, "Cambiaste el nombre del grupo").waitFor({ timeout: T }));
   await check("and Ben's leaving reads “Ben salió del grupo”", line(A, `${benFirst} salió del grupo`).waitFor({ timeout: T }));
 
   // ----- 8. Download my data: field names stay English (they're data), the lines are in Ada's language -----
@@ -252,9 +255,10 @@ try {
   const start = 30 + nameLength + zip.readUInt16LE(28);
   const data = JSON.parse(zip.subarray(start, start + zip.readUInt32LE(18)).toString("utf8"));
   const exported = (data.chats ?? []).find((c) => c.id === groupId)?.messages ?? [];
-  const renamedLine = exported.find((m) => m.kind === "system" && m.notice?.key === "notices.renamedYou");
-  log(renamedLine?.text === `Cambiaste el nombre del grupo a «${RENAMED}»`, "the export writes the rename line in Ada's language (Spanish now)", renamedLine?.text ?? "missing");
-  log(renamedLine?.notice?.vars?.name === RENAMED, "with its key and values kept as data");
+  const renamedLine = exported.find((m) => m.kind === "system" && m.notice?.key === "notices.renamedSecretYou");
+  log(renamedLine?.text === "Cambiaste el nombre del grupo", "the export writes the rename line in Ada's language (Spanish now)", renamedLine?.text ?? "missing");
+  // The new name is sealed, so the export carries the notice without the name in the clear.
+  log(renamedLine !== undefined && !JSON.stringify(renamedLine.notice ?? {}).includes(RENAMED), "the export keeps the rename notice's key, and the sealed name stays out of it");
   if (DB_URL) log(exported.some((m) => m.text === `${benFirst} changed the group description (old line ${R})`), "an old line keeps its saved words in the export");
   const signedOut = await fetch(`${BASE}/api/export`, { headers: { cookie: "parley_lang=hi" } });
   const refusal = await signedOut.text();

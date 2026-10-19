@@ -19,6 +19,8 @@ import { Highlight, ResultsHeading, messageText, searchMessages, snippet } from 
 import type { Key, Translate } from "@/lib/i18n";
 import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
+import { matchesAtWidth } from "@/lib/viewport";
+import { useServerHint } from "./viewport";
 
 interface RootTab {
   href: string;
@@ -387,6 +389,10 @@ function screenTitle(pathname: string, state: State, t: Translate): string | nul
   }
 }
 
+// Every item the rail shows, by key. The chats list's "..." menu reads this on a computer and leaves these out, so a
+// computer never shows the same item in both places. Keep it in step with the rail below.
+export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "settings", "feedback", "search"];
+
 // The rail beside every screen on a computer. At the top, you (your photo and first name, to your profile) and the
 // tabs; at the foot, Report a bug and search. Every item is the same size, an icon
 // over its name, so the column reads as one. It scrolls on a window too short for all of it, so nothing is cut off.
@@ -708,6 +714,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
 
 // Whether the window matches a media query, live. False on the server.
 export function useWide(query: string) {
+  const { width } = useServerHint();
   return useSyncExternalStore(
     (cb) => {
       const mq = window.matchMedia(query);
@@ -715,7 +722,7 @@ export function useWide(query: string) {
       return () => mq.removeEventListener("change", cb);
     },
     () => window.matchMedia(query).matches,
-    () => false,
+    () => matchesAtWidth(query, width),
   );
 }
 

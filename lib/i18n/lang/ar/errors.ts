@@ -329,4 +329,5 @@ export const ar: Translation<typeof en> = {
   "pin.wrongWait_many": "رمز PIN خاطئ. محاولات كثيرة جدًا، لذا انتظر {count} ثانية قبل المحاولة التالية.",
   "pin.wrongWait_other": "رمز PIN خاطئ. محاولات كثيرة جدًا، لذا انتظر {count} ثانية قبل المحاولة التالية.",
   "export.unreadable": "تعذّرت قراءة بياناتك.",
+  "appLock.storage": "هذا المتصفح لا يحفظ رمز PIN لقفل التطبيق، لذلك لا يمكن تشغيل قفل التطبيق هنا.",
 };

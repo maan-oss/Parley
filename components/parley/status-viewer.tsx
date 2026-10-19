@@ -325,6 +325,8 @@ function Story({
   const [muted, setMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const isVideo = current.kind === "video";
+  // An update this browser has no key for yet (lib/e2e/flow.ts): nothing of it shows, only that it is on its way.
+  const waiting = current.meta?.undecryptable === true;
   const sheetOpen = viewersOpen || confirm;
   // The story holds still while you hold it, pause it, type, react, a menu or sheet is over it, or the tab is away.
   const holding = held || stopped || typing || reactOpen || moreOpen || sheetOpen || !!menu || away;
@@ -527,7 +529,12 @@ function Story({
       onContextMenu={(e) => e.preventDefault()}
     >
       {/* The update itself. */}
-      {current.kind === "text" && (
+      {waiting && (
+        <div className="absolute inset-0 grid place-items-center px-8 py-28 text-center text-white" role="status">
+          <p className="text-[15px] text-white/75">{t("thread.waiting")}</p>
+        </div>
+      )}
+      {!waiting && current.kind === "text" && (
         <div className="absolute inset-0 grid place-items-center overflow-hidden px-8 py-28" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -543,11 +550,11 @@ function Story({
           </AnimatePresence>
         </div>
       )}
-      {current.kind === "photo" && (
+      {!waiting && current.kind === "photo" && (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={current.id} src={current.body} alt={current.meta?.caption || t("status.story.photoFrom", { name })} draggable={false} className={cn("absolute inset-0 size-full", fit)} />
       )}
-      {isVideo &&
+      {!waiting && isVideo &&
         (started ? (
           <video
             key={current.id}
@@ -575,7 +582,7 @@ function Story({
       <button type="button" aria-label={t("status.story.next")} aria-hidden={desktop || undefined} tabIndex={desktop ? -1 : undefined} className="absolute inset-y-0 end-0 z-[5] w-2/3 cursor-default outline-none" onClick={tap(goNext)} />
 
       {/* The play button over a video's still frame. */}
-      {isVideo && !started && (
+      {!waiting && isVideo && !started && (
         <button
           type="button"
           data-no-hold

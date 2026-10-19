@@ -2,7 +2,7 @@
 // @matrix-org/olm). A message is encrypted once for each device that should read it. Each device keeps the text it
 // has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has been read.
 // Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
-import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed } from "@/app/actions";
+import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
 import { clearAll, deleteItem, getItem, sealStore, setItem } from "./store";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
@@ -22,7 +22,7 @@ export class E2EError extends Error {
 type Olm = typeof OlmLib;
 type Account = InstanceType<Olm["Account"]>;
 type Session = InstanceType<Olm["Session"]>;
-type Device = { deviceId: string; userId: string; curve25519: string; ed25519: string };
+export type Device = { deviceId: string; userId: string; curve25519: string; ed25519: string };
 
 // Encryption work runs one piece at a time. Web Locks also keep it to one piece at a time across tabs, since
 // every tab shares the same store. Code inside a piece must call the unlocked helpers, never the locked ones.
@@ -265,12 +265,14 @@ function saveSessions(deviceId: string, pickles: string[]): Promise<void> {
 // Messages go through sealFor; a batch of earlier messages goes to one device (sealHistoryBatch).
 // noOthers: the chat is the sender's own (message yourself). With no other device of theirs, an envelope with no entries is
 // made, and the sender's own copy stands on this device.
-function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false): Promise<string> {
+function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null): Promise<string> {
   return exclusive(async () => {
     const Olm = await loadOlm();
     const self = await identityUnlocked();
     // Asked of the server each time: a device that signed out or was replaced must not be sealed for, and a new one must be.
-    const targets = (await devicesUnlocked(userIds, true)).filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
+    // `known` is the device list already asked for (a status update's audience), used instead of the people's devices.
+    const listed = known ?? (await devicesUnlocked(userIds, true));
+    const targets = listed.filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
     if (targets.length === 0 && !noOthers) throw new E2EError("e2e.noDevices");
     const account = new Olm.Account();
     try {
@@ -279,7 +281,7 @@ function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = 
       // A fresh session is made with each device sealed for, even where one is held (a copy sent again, lib/e2e/resend.ts).
       for (const d of targets) if (fresh || (await sessionsWith(d.deviceId)).length === 0) needed.push(d);
       if (needed.length) {
-        const res = await e2eClaim(needed.map((d) => d.deviceId));
+        const res = await e2eClaim(needed.map((d) => d.deviceId), group);
         if (!res.ok) throw new E2EError(res.code ?? "e2e.noDevices");
         for (const d of needed) {
           const claim = res.claims.find((c) => c.deviceId === d.deviceId);
@@ -329,6 +331,21 @@ function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = 
 // with the same keys and sessions, but only that device has an entry in it.
 export function sealHistoryBatch(batch: HistoryBatch, userId: string, deviceId: string): Promise<string> {
   return sealText(JSON.stringify(batch), [userId], deviceId);
+}
+
+// Seals a payload for the given devices: an envelope with an entry for each of them except this browser's own. Used for a
+// group's key (lib/e2e/group.ts), whose recipients the server checks one by one before the browser seals to them. An envelope
+// with no entries is fine here: the key is kept on this browser when it is the only device.
+export function sealKeyFor(payload: Payload, devices: Device[], chatId: string | null = null): Promise<string> {
+  return sealText(JSON.stringify(payload), [], undefined, false, true, devices, { chatId });
+}
+
+// Seals a status update's key for everyone who may see the update: the devices the server lists for its audience, this person's
+// own other devices included (lib/server/e2e.ts, audienceDevicesOf). An update with nobody else to see it is sealed to nothing.
+export async function sealForAudience(payload: Payload): Promise<string> {
+  const res = await statusAudienceDevices();
+  if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
+  return sealText(JSON.stringify(payload), [], undefined, false, true, res.devices);
 }
 
 // Seals one message's text again for the one device that asked for it (lib/e2e/resend.ts), with a fresh session.
@@ -534,8 +551,15 @@ export function openHistoryBatch(cipher: string, userId: string): Promise<Histor
       if (!m || typeof m.id !== "string" || m.id.length === 0 || m.id.length > 100 || !isPayload(m.p)) return null;
       messages.push({ id: m.id, p: m.p });
     }
+    const keys: NonNullable<HistoryBatch["keys"]> = [];
+    for (const k of Array.isArray(value.keys) ? value.keys : []) {
+      if (!k || typeof k.chatId !== "string" || k.chatId.length === 0 || k.chatId.length > 100 || typeof k.key !== "string") return null;
+      keys.push({ chatId: k.chatId, key: k.key });
+    }
     for (const m of messages) await rememberPlain(m.id, m.p);
-    return { v: ENVELOPE_VERSION, messages };
+    // A group's key is kept under its own id (lib/e2e/group.ts), so it is read back the same way.
+    for (const k of keys) await rememberPlain(`group:${k.chatId}`, { v: ENVELOPE_VERSION, body: "", meta: { key: k.key } });
+    return { v: ENVELOPE_VERSION, messages, ...(keys.length ? { keys } : {}) };
   });
 }
 

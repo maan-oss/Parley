@@ -15,6 +15,8 @@ export const en = {
   "invite.reset": "Reset link",
   "invite.resetDone": "New link made. The old one no longer works.",
   "invite.message": "Follow this link to join my Parley group “{name}”: {url}",
+  // The invite message of an encrypted group: the link alone, since the group's name is sealed.
+  "invite.linkMessage": "Follow this link to join my Parley group: {url}",
   "join.invalidTitle": "This invite link isn’t valid anymore",
   "join.invalidText": "Ask someone in the group for a new one.",
   "join.members_one": "{count} member",

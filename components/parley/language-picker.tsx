@@ -1,73 +1,199 @@
 "use client";
 
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { ChevronDown, Globe, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { LANGUAGES, type Lang } from "@/lib/i18n";
+import { LANGUAGES, languageInfo, type Lang } from "@/lib/i18n";
 import { useI18n } from "./i18n";
-import { Tick } from "./ui";
+import { SectionLabel, Sheet, Tick } from "./ui";
 
 // Every language is shown written in itself, so someone can find theirs without reading the one on screen.
-// <bdi> keeps an Arabic name from pulling a left-to-right row around it, and the other way round.
+// <bdi> keeps a right-to-left name from pulling a left-to-right row around it, and the other way round.
 
-// The languages under the sign-in form: two columns, so the names line up in rows rather than breaking unevenly.
-export function LanguageChips({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
-  const { t } = useI18n();
+// The list is in order of the English names, the same on the server and in the browser, so it never shifts when the
+// page takes over from the server's copy.
+const BY_NAME = [...LANGUAGES].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+
+// Browser tags that don't match a Parley code by their first part: Chinese by region, Tagalog, Norwegian variants.
+const TAG_ALIASES: Record<string, Lang> = {
+  "zh-hk": "zh-TW",
+  "zh-mo": "zh-TW",
+  "zh-sg": "zh-CN",
+  "pt-br": "pt",
+  "pt-pt": "pt-PT",
+  zh: "zh-CN",
+  tl: "fil",
+  no: "nb",
+  nn: "nb",
+};
+
+// The Parley languages a browser asks for, in the order it asks: "pt-BR" → pt, "en-GB" → en, "zh-HK" → zh-TW.
+export function suggestedLanguages(tags: readonly string[]): Lang[] {
+  const out: Lang[] = [];
+  for (const tag of tags) {
+    const t = tag.toLowerCase();
+    const exact = LANGUAGES.find((l) => l.code.toLowerCase() === t);
+    const alias = TAG_ALIASES[t] ?? TAG_ALIASES[t.split("-")[0]];
+    const base = LANGUAGES.find((l) => l.code.toLowerCase() === t.split("-")[0]);
+    const code = (exact ?? (alias ? { code: alias } : undefined) ?? base)?.code as Lang | undefined;
+    if (code && !out.includes(code)) out.push(code);
+  }
+  return out;
+}
+
+// Accents and case don't count when searching: "francais" finds Français.
+function fold(text: string): string {
+  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}
+
+// The languages the browser asks for. The server draws none; the browser reads its own list once the page takes over,
+// so the server's copy and the browser's agree.
+const NO_LANGUAGES: Lang[] = [];
+function subscribeNothing() {
+  return () => {};
+}
+function useSuggested(): Lang[] {
+  const tags = useSyncExternalStore(
+    subscribeNothing,
+    () => (navigator.languages?.length ? navigator.languages : [navigator.language]).join(","),
+    () => "",
+  );
+  return useMemo(() => (tags ? suggestedLanguages(tags.split(",")) : NO_LANGUAGES), [tags]);
+}
+
+// One language as a row: its name in itself, and its name in the current language under it when those differ.
+function LanguageRow({ code, native, here, locale, on, onPick }: { code: Lang; native: string; here: string; locale: string; on: boolean; onPick: (lang: Lang) => void }) {
   return (
-    <div role="radiogroup" aria-label={t("common.language")} className="grid w-full grid-cols-2 gap-1.5">
-      {LANGUAGES.map((l) => {
-        const on = l.code === value;
-        return (
-          <button
-            key={l.code}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            lang={l.locale}
-            onClick={() => onChange(l.code)}
-            className={cn(
-              // An odd count leaves the last language alone in its row, so it takes the whole row rather than half of it.
-              "h-8 w-full rounded-full px-3 text-[13px] font-medium transition-[color,background-color,transform] duration-200 active:scale-[0.96] odd:last:col-span-2",
-              on ? "metal" : "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground",
-            )}
-          >
-            <bdi>{l.native}</bdi>
-          </button>
-        );
-      })}
+    <button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      data-lang={code}
+      onClick={() => onPick(code)}
+      className="focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] md:py-2.5"
+    >
+      <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+        <Tick on={on} size={13} strokeWidth={2.6} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15.5px] font-medium">
+          <bdi lang={locale}>{native}</bdi>
+        </span>
+        {here !== native && <span className="mt-0.5 block text-[13px] text-muted-foreground">{here}</span>}
+      </span>
+    </button>
+  );
+}
+
+// The rows: the languages the browser asks for first, then the rest, or only the matches when something is typed.
+function LanguageOptions({ value, query, onPick }: { value: Lang; query: string; onPick: (lang: Lang) => void }) {
+  const { t } = useI18n();
+  const suggested = useSuggested();
+  const q = fold(query.trim());
+  const shown = BY_NAME.filter((l) => {
+    if (!q) return true;
+    return [l.native, l.name, t(`common.languageName.${l.code}`), l.code].some((s) => fold(s).includes(q));
+  });
+  const top = q ? [] : suggested.map((c) => shown.find((l) => l.code === c)).filter((l): l is (typeof shown)[number] => Boolean(l));
+  const rest = shown.filter((l) => !top.includes(l));
+  const row = (l: (typeof shown)[number]) => (
+    <LanguageRow
+      key={l.code}
+      code={l.code}
+      native={l.native}
+      here={t(`common.languageName.${l.code}`)}
+      locale={l.locale}
+      on={l.code === value}
+      onPick={onPick}
+    />
+  );
+
+  if (shown.length === 0) {
+    return <p className="px-5 py-8 text-center text-[14px] text-muted-foreground">{t("common.languageNone", { query: query.trim() })}</p>;
+  }
+  return (
+    <div role="radiogroup" aria-label={t("common.language")} className="pb-2">
+      {top.length > 0 && (
+        <>
+          <SectionLabel className="px-4 pb-1 pt-2">{t("common.languageSuggested")}</SectionLabel>
+          <div className="divide-y divide-foreground/[0.07]">{top.map(row)}</div>
+          {rest.length > 0 && <SectionLabel className="px-4 pb-1 pt-4">{t("common.languageAll")}</SectionLabel>}
+        </>
+      )}
+      <div className="divide-y divide-foreground/[0.07]">{rest.map(row)}</div>
     </div>
   );
 }
 
-// The list in Settings → Appearance: each language in itself, with its name in the current language under it.
-export function LanguageList() {
-  const { lang, setLang, t } = useI18n();
+// The search field and the list. Used in Settings and in the sheet on the sign-in screen.
+function LanguagePicker({ value, onPick }: { value: Lang; onPick: (lang: Lang) => void }) {
+  const { t } = useI18n();
+  const [query, setQuery] = useState("");
   return (
-    <div role="radiogroup" aria-label={t("common.language")} className="divide-y divide-foreground/[0.07]">
-      {LANGUAGES.map((l) => {
-        const on = l.code === lang;
-        const here = t(`common.languageName.${l.code}`);
-        return (
-          <button
-            key={l.code}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            onClick={() => {
-              if (!on) setLang(l.code);
-            }}
-            className="focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] md:py-2.5"
-          >
-            <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
-              <Tick on={on} size={13} strokeWidth={2.6} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[15.5px] font-medium">
-                <bdi lang={l.locale}>{l.native}</bdi>
-              </span>
-              {here !== l.native && <span className="mt-0.5 block text-[13px] text-muted-foreground">{here}</span>}
-            </span>
-          </button>
-        );
-      })}
+    <div>
+      <div className="px-4 pb-2 pt-1">
+        <div className="relative">
+          <Search aria-hidden size={16} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t("common.languageSearch")}
+            aria-label={t("common.languageSearch")}
+            autoComplete="off"
+            spellCheck={false}
+            className="focus-inset h-10 w-full rounded-full bg-foreground/[0.06] ps-10 pe-4 text-[15px] outline-none placeholder:text-muted-foreground"
+          />
+        </div>
+      </div>
+      <LanguageOptions value={value} query={query} onPick={onPick} />
     </div>
+  );
+}
+
+// Settings → Appearance → Language: the list, always open. Picking a row changes the language at once.
+export function LanguageList() {
+  const { lang, setLang } = useI18n();
+  return (
+    <LanguagePicker
+      value={lang}
+      onPick={(code) => {
+        if (code !== lang) setLang(code);
+      }}
+    />
+  );
+}
+
+// The sign-in screen: one control with the current language's name, which opens the full list in a sheet. Thirty
+// languages in a row of chips would take the whole screen, and this way the list still fits a phone.
+export function LanguageButton({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const current = languageInfo(value);
+  const name = t(`common.languageName.${value}`);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={t("common.languageButton", { name })}
+        className="focus-inset mx-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+      >
+        <Globe aria-hidden size={15} />
+        <bdi lang={current.locale}>{current.native}</bdi>
+        <ChevronDown aria-hidden size={14} />
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("common.language")}>
+        <LanguagePicker
+          value={value}
+          onPick={(code) => {
+            onChange(code);
+            setOpen(false);
+          }}
+        />
+      </Sheet>
+    </>
   );
 }

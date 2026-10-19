@@ -8,6 +8,7 @@ import { AppShell } from "@/components/parley/shell";
 import { IncomingCall, IncomingGroupCall } from "@/components/parley/incoming-call";
 import { LiveLocationSharer } from "@/components/parley/live-location";
 import { NativePush } from "@/components/parley/native-push";
+import { AppLockGate } from "@/components/parley/app-lock";
 
 export const instant = false;
 
@@ -19,7 +20,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   if (!state) redirect("/welcome");
   return (
     <AppProvider initial={state}>
-      <AppShell>{children}</AppShell>
+      <AppLockGate>
+        <AppShell>{children}</AppShell>
+      </AppLockGate>
       <IncomingCall />
       <IncomingGroupCall />
       <LiveLocationSharer />

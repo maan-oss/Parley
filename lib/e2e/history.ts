@@ -7,6 +7,7 @@ import { ackHistoryBatch, fetchHistoryBatches, requestHistory, sendHistoryBatch 
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import type { State } from "../types";
 import { ENVELOPE_VERSION, type HistoryBatch } from "./envelope";
+import { groupKeyOf, isEncryptedGroup } from "./group";
 import { E2EError, openHistoryBatch, plainFor, sealHistoryBatch, takeNewRegistration, thisDeviceId } from "./client";
 import { SERVER_META } from "./flow";
 
@@ -57,13 +58,27 @@ function batchesOf(items: Item[]): Item[][] {
   return out;
 }
 
+// The keys of the encrypted groups this browser holds, so the device that asked can read their names (lib/e2e/group.ts).
+async function groupKeysOf(state: State): Promise<{ chatId: string; key: string }[]> {
+  const out: { chatId: string; key: string }[] = [];
+  for (const chat of state.chats) {
+    if (!isEncryptedGroup(chat)) continue;
+    const key = await groupKeyOf(chat).catch(() => null);
+    if (key) out.push({ chatId: chat.id, key });
+  }
+  return out;
+}
+
 // Shares this browser's readable history with the device that asked. Call only once a person has approved the request.
 // Returns null when every batch went, or the refusal when the share was stopped.
 export async function shareEarlier(state: State, requestId: string, requester: string): Promise<Failure | null> {
   try {
     const batches = batchesOf(await readableHistory(state));
+    // The first batch also carries the groups' keys (sealed to the device like the rest of it).
+    const keys = await groupKeysOf(state);
     for (let seq = 0; seq < batches.length; seq++) {
-      const cipher = await sealHistoryBatch({ v: ENVELOPE_VERSION, messages: batches[seq] }, state.me.id, requester);
+      const batch: HistoryBatch = { v: ENVELOPE_VERSION, messages: batches[seq], ...(seq === 0 && keys.length ? { keys } : {}) };
+      const cipher = await sealHistoryBatch(batch, state.me.id, requester);
       const res = await sendHistoryBatch(requestId, cipher, seq, seq === batches.length - 1);
       if (!res.ok) return res;
     }

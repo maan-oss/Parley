@@ -300,6 +300,7 @@ export const en = {
   "calls.pickPerson": "Pick someone to call.",
   "calls.pickTime": "Pick a time.",
   "calls.scheduledGone": "That call no longer exists.",
+  "appLock.storage": "This browser won’t keep the app lock PIN, so the app lock can’t be turned on here.",
   "pin.notSet": "Set a chat lock PIN first.",
   "pin.digitsPin": "Use 4 to 6 digits for your PIN.",
   "pin.digitsNew": "Use 4 to 6 digits for your new PIN.",

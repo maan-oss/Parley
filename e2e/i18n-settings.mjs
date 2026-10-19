@@ -235,7 +235,9 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: display group`, page.getByRole("heading", { name: s.chats.display, exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: enter-sends switch`, page.getByRole("switch", { name: s.chats.enter }).waitFor({ timeout: T }));
   await check(`${lang}: chat list filter`, page.getByRole("tablist", { name: s.chats.opensOn }).getByRole("tab", { name: s.chats.unread }).waitFor({ timeout: T }));
-  await check(`${lang}: media download choices`, page.getByRole("radiogroup", { name: s.chats.download }).getByRole("radio", { name: new RegExp(`^${s.chats.wifi}`) }).waitFor({ timeout: T }));
+  // Each kind (photos, video, audio) has its own choice, so three groups offer Wi-Fi only.
+  const wifiGroups = page.getByRole("radiogroup").filter({ has: page.getByRole("radio", { name: new RegExp(`^${s.chats.wifi}`) }) });
+  await check(`${lang}: media download choices, one for each kind`, wifiGroups.nth(2).waitFor({ timeout: T }));
   await check(`${lang}: locked chats switch`, page.getByRole("switch", { name: s.chats.lockedShow }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: s.chats.timer }).click();
   const timer = page.getByRole("dialog", { name: s.chats.timerSheet });

@@ -305,4 +305,5 @@ export const hi: Translation<typeof en> = {
   "pin.wrongWait_one": "गलत PIN। बहुत बार कोशिश हो गई, इसलिए अगली बार से पहले {count} सेकंड रुकें।",
   "pin.wrongWait_other": "गलत PIN। बहुत बार कोशिश हो गई, इसलिए अगली बार से पहले {count} सेकंड रुकें।",
   "export.unreadable": "आपका डेटा पढ़ा नहीं जा सका।",
+  "appLock.storage": "यह ब्राउज़र ऐप लॉक का PIN नहीं रखता, इसलिए यहाँ ऐप लॉक चालू नहीं हो सकता।",
 };

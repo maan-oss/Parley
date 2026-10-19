@@ -342,4 +342,7 @@ export const ar: Translation<typeof en> = {
   "log.noAnswer": "لم يتم الرد",
   "toast.missedVoice": "مكالمة صوتية فائتة من {name}",
   "toast.missedVideo": "مكالمة فيديو فائتة من {name}",
+  "push.incomingVoice": "مكالمة صوتية واردة",
+  "push.incomingVideo": "مكالمة فيديو واردة",
+  "control.pip": "صورة داخل صورة",
 };

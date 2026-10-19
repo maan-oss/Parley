@@ -17,7 +17,10 @@ const [ADA, BEN] = PEOPLE;
 const OTHERS = PEOPLE.slice(1);
 const GROUP = `Crew ${R}`;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
-const log = (ok, label, extra = "") => console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+const log = (ok, label, extra = "") => {
+  if (!ok) process.exitCode = 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
@@ -86,7 +89,7 @@ try {
     await A.getByPlaceholder("Search people").fill(who.handle);
     await A.getByText(who.name, { exact: false }).first().click();
   }
-  await A.getByRole("button", { name: "Next" }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await A.getByPlaceholder("Group name").fill(GROUP);
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
@@ -132,7 +135,13 @@ try {
   await Promise.all(ctxs.slice(2).map((c) => c.close()));
   await B.goto(`${BASE}/chats/${chatId}`);
   await A.goto(`${BASE}/chats/${chatId}`);
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  // The button's click handler is attached when the page hydrates, so wait for that: a click before then does nothing.
+  const videoCall = A.getByRole("button", { name: "Video call", exact: true });
+  await videoCall.waitFor({ timeout: T });
+  await videoCall.evaluate(async (el) => {
+    for (let i = 0; i < 400 && !Object.keys(el).some((k) => k.startsWith("__reactProps")); i++) await new Promise((r) => setTimeout(r, 25));
+  });
+  await videoCall.click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: /Incoming group/ });
   await ring.waitFor({ timeout: T });

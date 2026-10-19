@@ -1,6 +1,7 @@
 import { isLang } from "./i18n/languages";
-import type { Chat, Settings, State, User } from "./types";
+import type { AutoDownload, Chat, MediaAutoDownload, Settings, State, User } from "./types";
 import { EMPTY_MEET } from "./meet";
+import { readMediaAutoDownload } from "./settings-merge";
 
 const MIN = 60_000;
 export const DAY = 24 * 60 * MIN;
@@ -19,12 +20,15 @@ export function defaultSettings(): Settings {
     textScale: 1,
     reduceMotion: false,
     highContrast: false,
-    notifications: { messages: true, groups: true, calls: true, previews: true, sounds: true },
+    // Alerts show "New message", not the words, until someone turns previews on. Reactions alert only when asked for.
+    notifications: { messages: true, groups: true, calls: true, previews: false, sounds: true, reactions: false },
     listFilter: "all",
     tone: "glass",
     defaultDisappearing: "off",
+    callLogKeep: "off",
+    fullQualityPhotos: false,
     keepArchived: true,
-    mediaAutoDownload: "cellular",
+    mediaAutoDownload: { photos: "cellular", videos: "wifi", audio: "cellular" },
     linkPreviews: true,
     voiceTranscripts: true,
     lockedChatsInList: true,
@@ -45,6 +49,8 @@ export function normaliseState(s: State): State {
   const base = defaultSettings();
   const settings: Settings = { ...base, ...s.settings, notifications: { ...base.notifications, ...s.settings?.notifications } };
   if (!isLang(settings.language)) settings.language = base.language;
+  const saved = s.settings?.mediaAutoDownload as AutoDownload | Partial<MediaAutoDownload> | undefined;
+  settings.mediaAutoDownload = readMediaAutoDownload(saved, base.mediaAutoDownload);
   const chats = s.chats.map((c) => {
     const legacy = c as Chat & { muted?: boolean };
     if (legacy.mutedUntil !== undefined && legacy.locked !== undefined && legacy.muted === undefined) return c;

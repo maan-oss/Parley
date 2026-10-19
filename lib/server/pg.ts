@@ -19,6 +19,11 @@ const g = globalThis as Globals;
 
 // Serialization failure and deadlock: the database rolled the transaction back, so running it again is safe.
 const RETRY_CODES = new Set(["40001", "40P01"]);
+// A connection that dropped during a transaction: the server rolled that transaction back, so running it again is safe.
+const TX_RETRY_CODES = new Set([...RETRY_CODES, "CONNECTION_DESTROYED", "CONNECTION_CLOSED"]);
+// Raised when a statement was handed to a connection that had already closed (the pool closes idle ones). The statement
+// never reached the database, so running it again on a fresh connection is safe.
+const NEVER_SENT = "CONNECTION_DESTROYED";
 const MAX_ATTEMPTS = 200;
 
 // The connection, made once per server process. DATABASE_URL is the Postgres address (Supabase's connection string).
@@ -32,7 +37,8 @@ function connect(): Sql {
     // "Already exists, skipping" notices from the idempotent schema (db.ts) are routine, so they aren't logged.
     onnotice: () => {},
     max: Number(process.env.PARLEY_DB_POOL ?? 10),
-    idle_timeout: 20,
+    // Seconds an unused connection is kept before the pool closes it. PARLEY_DB_IDLE exists so a test can close them quickly.
+    idle_timeout: Number(process.env.PARLEY_DB_IDLE ?? 20),
     connect_timeout: 15,
     // Integers come back as numbers. Timestamps in milliseconds fit well inside a JavaScript number.
     types: {
@@ -43,14 +49,23 @@ function connect(): Sql {
   return sql;
 }
 
-// The transaction this code runs inside, if any. Statements inside tx() use it without being passed it.
-const inTransaction = new AsyncLocalStorage<Sql>();
+// The transaction this code runs inside, if any. Statements inside tx() use it without being passed it. The scope ends when
+// the function given to tx() finishes. Work that outlives it (a timer set inside, or a call made without await) carries the
+// scope along, but by then its connection has been returned to the pool, so it must go back to the pool too.
+type Scope = { sql: Sql; open: boolean };
+const inTransaction = new AsyncLocalStorage<Scope>();
 // The sends waiting for the enclosing transaction to commit. Set while a top-level transaction runs.
 const pendingSends = new AsyncLocalStorage<(() => void)[]>();
 
+// The transaction's connection, while its scope is still open. Otherwise undefined.
+function openScope(): Sql | undefined {
+  const scope = inTransaction.getStore();
+  return scope?.open ? scope.sql : undefined;
+}
+
 // True inside tx(), where effects must wait for the commit (see afterCommit).
 export function inTx(): boolean {
-  return inTransaction.getStore() !== undefined;
+  return openScope() !== undefined;
 }
 
 // Runs fn once the enclosing transaction has committed, in the order given. Outside a transaction it runs now.
@@ -77,12 +92,25 @@ function toPositional(text: string): string {
 }
 
 function handle(): Sql {
-  return inTransaction.getStore() ?? connect();
+  return openScope() ?? connect();
+}
+
+// Runs one statement. Outside a transaction, a statement that met a connection the pool had just closed is run again.
+async function attempt<T>(run: () => Promise<T>): Promise<T> {
+  for (let n = 1; ; n += 1) {
+    try {
+      return await run();
+    } catch (err) {
+      const code = (err as { code?: string } | null)?.code;
+      if (code !== NEVER_SENT || n >= 3 || openScope()) throw err;
+      await new Promise((done) => setTimeout(done, 20 * n));
+    }
+  }
 }
 
 // Every row a statement returns.
 export async function all<T = Row>(text: string, params: readonly unknown[] = []): Promise<T[]> {
-  const rows = await handle().unsafe(toPositional(text), params as never[]);
+  const rows = await attempt(() => handle().unsafe(toPositional(text), params as never[]));
   return [...rows] as unknown as T[];
 }
 
@@ -94,19 +122,29 @@ export async function one<T = Row>(text: string, params: readonly unknown[] = []
 
 // A statement that changes rows. `changes` is how many rows it touched.
 export async function run(text: string, params: readonly unknown[] = []): Promise<{ changes: number }> {
-  const res = await handle().unsafe(toPositional(text), params as never[]);
+  const res = await attempt(() => handle().unsafe(toPositional(text), params as never[]));
   return { changes: res.count ?? 0 };
 }
 
 // Runs the function as one atomic write. Rolls back if it throws, and the rollbacks' listeners (onRollback) run after.
-// Called inside another tx(), it joins that transaction.
+// Called inside another tx(), it joins that transaction. A transaction that fails because its connection dropped is run
+// again from the start: the database has already undone whatever it had written.
 export async function tx<T>(fn: () => Promise<T>): Promise<T> {
-  if (inTransaction.getStore()) return fn();
-  for (let attempt = 1; ; attempt += 1) {
+  if (openScope()) return fn();
+  for (let attemptNo = 1; ; attemptNo += 1) {
     const sends: (() => void)[] = [];
     try {
       const out = await pendingSends.run(sends, () =>
-        connect().begin("isolation level serializable", (trx) => inTransaction.run(trx as unknown as Sql, fn)),
+        connect().begin("isolation level serializable", (trx) => {
+          const scope: Scope = { sql: trx as unknown as Sql, open: true };
+          return inTransaction.run(scope, async () => {
+            try {
+              return await fn();
+            } finally {
+              scope.open = false;
+            }
+          });
+        }),
       );
       // Committed: now the sends go out, in the order they were made.
       for (const send of sends) {
@@ -121,9 +159,9 @@ export async function tx<T>(fn: () => Promise<T>): Promise<T> {
       // Anything kept in memory by the rolled-back attempt is dropped before the transaction runs again.
       for (const listener of rollbacks()) listener();
       const code = (err as { code?: string } | null)?.code;
-      if (!code || !RETRY_CODES.has(code) || attempt >= MAX_ATTEMPTS) throw err;
+      if (!code || !TX_RETRY_CODES.has(code) || attemptNo >= MAX_ATTEMPTS) throw err;
       // A short, random wait spreads out transactions that collided, so they don't collide again in step.
-      await new Promise((done) => setTimeout(done, Math.random() * Math.min(60, 2 + attempt * 2)));
+      await new Promise((done) => setTimeout(done, Math.random() * Math.min(60, 2 + attemptNo * 2)));
     }
   }
 }

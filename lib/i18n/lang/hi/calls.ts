@@ -303,4 +303,7 @@ export const hi: Translation<typeof en> = {
   "log.noAnswer": "जवाब नहीं मिला",
   "toast.missedVoice": "{name} की मिस्ड वॉइस कॉल",
   "toast.missedVideo": "{name} की मिस्ड वीडियो कॉल",
+  "push.incomingVoice": "आने वाली वॉइस कॉल",
+  "push.incomingVideo": "आने वाली वीडियो कॉल",
+  "control.pip": "पिक्चर-इन-पिक्चर",
 };

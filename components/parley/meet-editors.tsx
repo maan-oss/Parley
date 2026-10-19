@@ -13,6 +13,7 @@ import {
   WORLD_LANGUAGES,
   englishName,
   nativeName,
+  roundCoord,
   type Area,
   type AreaRange,
   type MeetProfile,
@@ -348,7 +349,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
     setPlaces(null);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        placeAtSpot(pos.coords.latitude, pos.coords.longitude).then(
+        placeAtSpot(roundCoord(pos.coords.latitude), roundCoord(pos.coords.longitude)).then(
           (res) => {
             setBusy(null);
             if (!res.ok) setNotice(errorText(res));

@@ -48,6 +48,10 @@ function extension(mime: string): string {
 const mediaId = (src: string | undefined) => (src ? /^\/media\/([A-Za-z0-9_-]{8,64})$/.exec(src)?.[1] ?? null : null);
 const iso = (ms: number | null | undefined) => (typeof ms === "number" && ms > 0 ? new Date(ms).toISOString() : null);
 
+// An encrypted group's name is sealed (lib/e2e/group.ts), so the export says so rather than give a name the server can't read.
+const shownName = (c: { nameCipher?: string; name: string }) => (c.nameCipher !== undefined ? "(encrypted)" : c.name);
+const groupLabel = (c: { nameCipher?: string; name: string } | undefined, chatId: string) => (c ? shownName(c) : chatId);
+
 // Runs an async step over each item in turn, keeping the order (the export's lists must stay in their order).
 async function many<T, R>(items: readonly T[], step: (item: T) => Promise<R>): Promise<R[]> {
   const out: R[] = [];
@@ -155,9 +159,10 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
   };
 
   const message = async (m: Message) => {
-    const attachment = m.deleted ? {} : await meta(m.meta);
     // An end-to-end encrypted message's words are only on the devices that were sent them, so the server has none to export.
     const encrypted = m.cipher !== undefined;
+    // An encrypted poll's question and options, and who chose what, are the same: only on the devices, never on the server.
+    const attachment = m.deleted || (encrypted && m.kind === "poll") ? {} : await meta(m.meta);
     return {
       id: m.id,
       kind: m.kind,
@@ -217,8 +222,8 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
     chats: await many(doc.chats, async (c) => ({
       id: c.id,
       kind: c.kind,
-      name: c.name,
-      description: c.description,
+      name: shownName(c),
+      description: c.descriptionCipher ? "(encrypted)" : c.description,
       members: await many(c.memberIds, personOf),
       admins: await handles(c.admins),
       community: c.communityId ? doc.communities.find((x) => x.id === c.communityId)?.name ?? c.communityId : null,
@@ -240,7 +245,7 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
       messages: await many(doc.messages[b.id] ?? [], message),
     })),
     calls: await many(doc.calls, async (call) => ({
-      with: call.chatId ? { group: doc.chats.find((c) => c.id === call.chatId)?.name ?? call.chatId } : await personOf(call.userId),
+      with: call.chatId ? { group: groupLabel(doc.chats.find((c) => c.id === call.chatId), call.chatId) } : await personOf(call.userId),
       // A call link's entry names who made the link. The link itself isn't kept anywhere, so it isn't here.
       ...(call.link ? { callLink: { expiresAt: iso(call.link.expiresAt), revokedAt: call.link.endedAt ? iso(call.link.endedAt) : null } } : {}),
       media: call.media,
@@ -252,15 +257,20 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
     scheduledCalls: await many(doc.scheduled, async (s) => ({ with: await personOf(s.userId), media: s.media, at: iso(s.at), note: s.note })),
     // Meet people: what the person chose, and the requests they sent or got.
     meet: meetData,
-    statuses: await many(statusList, async (s) => ({
-      kind: s.kind,
-      text: s.kind === "text" ? s.body : (s.meta?.caption ?? null),
-      file: s.kind === "text" ? null : file(s.body),
-      background: s.bg,
-      postedAt: iso(s.createdAt),
-      viewedBy: await many(s.viewers ?? [], async (v) => ({ ...(await personOf(v.id)), at: iso(v.at) })),
-      reactions: await many(s.reactions ?? [], async (r) => ({ ...(await personOf(r.id)), emoji: r.emoji, at: iso(r.at) })),
-    })),
+    statuses: await many(statusList, async (s) => {
+      // An encrypted update's words, look and picture are only on the devices it was shared with, so the export has none of them.
+      const encrypted = s.cipher !== undefined;
+      return {
+        kind: s.kind,
+        text: encrypted ? null : s.kind === "text" ? s.body : (s.meta?.caption ?? null),
+        file: encrypted || s.kind === "text" ? null : file(s.body),
+        background: encrypted ? null : s.bg,
+        ...(encrypted ? { encrypted: true } : {}),
+        postedAt: iso(s.createdAt),
+        viewedBy: await many(s.viewers ?? [], async (v) => ({ ...(await personOf(v.id)), at: iso(v.at) })),
+        reactions: await many(s.reactions ?? [], async (r) => ({ ...(await personOf(r.id)), emoji: r.emoji, at: iso(r.at) })),
+      };
+    }),
     communities: doc.communities.map((c) => ({ id: c.id, name: c.name, description: c.description, joined: c.joined })),
     blocked: await many(doc.blocked, personOf),
     favourites: await many(doc.favorites, personOf),

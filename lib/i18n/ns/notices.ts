@@ -25,6 +25,11 @@ export const en = {
   nowAdmin: "You’re now an admin",
   renamed: "{who} changed the group name to “{name}”",
   renamedYou: "You changed the group name to “{name}”",
+  // The lines for an encrypted group, whose name is sealed (lib/e2e/group.ts): no name in them.
+  createdSecret: "{who} created the group",
+  createdSecretYou: "You created the group",
+  renamedSecret: "{who} changed the group name",
+  renamedSecretYou: "You changed the group name",
   descriptionChanged: "{who} changed the group description",
   descriptionChangedYou: "You changed the group description",
   descriptionDeleted: "{who} deleted the group description",

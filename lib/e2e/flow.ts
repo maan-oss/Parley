@@ -1,17 +1,25 @@
 // Where encryption meets the operations: what the browser encrypts before it sends an operation, and what it opens
 // when one arrives. The rest of the app keeps working with plain text; only the wire format changes.
 import type { Op } from "../ops";
-import type { Chat, LinkPreview, Message, Meta, State } from "../types";
+import type { Chat, LinkPreview, Message, Meta, State, Status, StatusMeta } from "../types";
 import { firstLink } from "../message-meta";
 import { linkPreviewFor } from "@/app/actions";
-import { encryptsKind, clearMeta, type Payload } from "./envelope";
-import { mediaKey, payloadMediaOf } from "./media";
-import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor } from "./client";
+import { ENVELOPE_VERSION, encryptsKind, clearMeta, type Payload, type PayloadMedia } from "./envelope";
+import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
+import { newKey, openWith, sealWith } from "./secret";
+import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience } from "./client";
+import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openGroupInfo, type GroupInfoPatch } from "./group";
+import type { Lang } from "../i18n/languages";
 
 const MEDIA = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 
-// Meta that the server writes itself, so it isn't part of what the sender encrypts.
-export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "status"] as const;
+// Meta that the server writes itself, so it isn't part of what the sender encrypts. A poll's votes are recorded by the server
+// (lib/ops.ts), each voter's sealed selection in its own copy. A reply's status quote is not one of these: the browser builds
+// it and it travels sealed in the reply.
+export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "votes"] as const;
+
+// The most a status update's words may run to, as it is typed.
+const STATUS_TEXT_MAX = 700;
 
 function payloadMeta(meta: Meta): Record<string, unknown> {
   const out: Record<string, unknown> = { ...meta };
@@ -19,10 +27,9 @@ function payloadMeta(meta: Meta): Record<string, unknown> {
   return out;
 }
 
-// The keys of the files a message points to, so the people it is sent to can open them.
-async function mediaKeysFor(meta: Meta): Promise<Payload["media"]> {
+// The keys of the files some /media/ paths point to, so the people they are sent to can open them.
+async function mediaKeysOf(srcs: unknown[], once: boolean): Promise<NonNullable<Payload["media"]>> {
   const ids = new Set<string>();
-  const srcs = [meta.src, meta.poster, ...((meta.items as { src?: string }[] | undefined) ?? []).map((i) => i.src)];
   for (const src of srcs) {
     const id = typeof src === "string" ? MEDIA.exec(src)?.[1] : undefined;
     if (id) ids.add(id);
@@ -30,9 +37,15 @@ async function mediaKeysFor(meta: Meta): Promise<Payload["media"]> {
   const out: NonNullable<Payload["media"]> = {};
   for (const id of ids) {
     const key = await mediaKey(id);
-    if (key) out[id] = payloadMediaOf(key, !!meta.viewOnce);
+    if (key) out[id] = payloadMediaOf(key, once);
   }
   return out;
+}
+
+// The keys of the files a message points to, so the people it is sent to can open them.
+function mediaKeysFor(meta: Meta): Promise<Payload["media"]> {
+  const srcs = [meta.src, meta.poster, ...((meta.items as { src?: string }[] | undefined) ?? []).map((i) => i.src)];
+  return mediaKeysOf(srcs, !!meta.viewOnce);
 }
 
 // The card for the first link in a text message, so the people it is sent to see it too. The server fetches the page for
@@ -41,7 +54,8 @@ const PREVIEW_WAIT_MS = 4000;
 async function previewCard(kind: string, body: string): Promise<LinkPreview | null> {
   if (kind !== "text") return null;
   const url = firstLink(body);
-  if (!url) return null;
+  // An invite link carries its key after # (lib/e2e/group.ts). The server must not fetch that address, so no card is made for it.
+  if (!url || /\/join\/[^#\s]+#/.test(url)) return null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<null>((resolve) => {
     timer = setTimeout(() => resolve(null), PREVIEW_WAIT_MS);
@@ -57,6 +71,13 @@ async function payloadFor(body: string, meta: Meta, preview: LinkPreview | null 
   const kept = payloadMeta(meta);
   if (preview) kept.preview = preview;
   return { v: 1, body, meta: kept, media: await mediaKeysFor(meta) };
+}
+
+// What the server reads of a message's meta: its clear parts (clearMeta), and a live share's timing, which the server starts and
+// ends the share by. The share's position and key are not in it.
+function wireMetaOf(meta: Meta): Partial<Meta> {
+  const clear = clearMeta(meta);
+  return meta.live ? { ...clear, live: meta.live } : clear;
 }
 
 interface SealFailure {
@@ -88,6 +109,9 @@ export async function sealOp(op: Op, state: State): Promise<Op | SealFailure> {
     if (op.type === "insert" && encryptsKind(op.message.kind, op.message.meta)) {
       const chat = state.chats.find((c) => c.id === op.message.chatId);
       if (!chat) return op;
+      // A poll's votes are sealed with its key, which the poll is made with (lib/e2e/poll.ts). A poll without one would have
+      // votes this browser can't read back, so it isn't sent.
+      if (op.message.kind === "poll" && typeof op.message.meta.key !== "string") return { ok: false, code: "e2e.badEnvelope" };
       const id = op.message.id;
       const payload = await payloadFor(op.message.body, op.message.meta, await previewCard(op.message.kind, op.message.body));
       const cipher = await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
@@ -96,10 +120,19 @@ export async function sealOp(op: Op, state: State): Promise<Op | SealFailure> {
       // copy of the draft read back after a reload (one sent before the server cleared it) doesn't bring it back.
       const draftBefore = await keptDraft(op.message.chatId);
       await keepDraft(op.message.chatId, undefined);
-      return sealedWith({ ...op, message: { ...op.message, body: "", meta: clearMeta(op.message.meta), cipher } }, async () => {
+      return sealedWith({ ...op, message: { ...op.message, body: "", meta: wireMetaOf(op.message.meta), cipher } }, async () => {
         await forgetPlain(id);
         await keepDraft(op.message.chatId, draftBefore);
       });
+    }
+    if (op.type === "liveLocation" && "lat" in op) {
+      // A position of an encrypted live share is sealed with the share's key, which the message carries. A share started in the
+      // clear (before encryption) keeps sending its position as it did.
+      const message = findMessage(state, op.messageId);
+      const key = message?.meta.key;
+      if (typeof key === "string") return { type: "liveLocation", messageId: op.messageId, at: op.at, cipher: await sealWith(key, { lat: op.lat, lng: op.lng }) };
+      if (message?.cipher !== undefined) return { ok: false, code: "e2e.badEnvelope" };
+      return op;
     }
     if (op.type === "broadcastMessage" && encryptsKind(op.message.kind, op.message.meta)) {
       const list = state.broadcasts.find((b) => b.id === op.listId);
@@ -132,6 +165,19 @@ export async function sealOp(op: Op, state: State): Promise<Op | SealFailure> {
       await rememberPlain(op.messageId, payload);
       return sealedWith({ ...op, body: "", cipher }, () => (before ? rememberPlain(op.messageId, before) : forgetPlain(op.messageId)));
     }
+    if (op.type === "addStatus" && op.status.cipher === undefined) return await sealStatus(op.status);
+    if (op.type === "groupInfo" && (op.patch.name !== undefined || op.patch.description !== undefined)) {
+      // An encrypted group's name and description are sealed with the group's key (lib/e2e/group.ts). A legacy group keeps its plain text.
+      const chat = state.chats.find((c) => c.id === op.chatId);
+      if (!chat || !isEncryptedGroup(chat)) return op;
+      const key = await groupKeyOf(chat);
+      if (!key) return { ok: false, code: "e2e.badKeys" };
+      const { name, description, ...rest } = op.patch;
+      const patch: GroupInfoPatch = { ...rest };
+      if (name !== undefined) patch.nameCipher = await sealWith(key, name);
+      if (description !== undefined) patch.descriptionCipher = description ? await sealWith(key, description) : "";
+      return { ...op, patch };
+    }
     if (op.type === "chat" && op.patch.draft !== undefined) {
       // A draft leaves the browser only as its envelope, sealed to this person's devices. The words stay here.
       const { draft, ...rest } = op.patch;
@@ -146,6 +192,54 @@ export async function sealOp(op: Op, state: State): Promise<Op | SealFailure> {
     if (err instanceof E2EError) return { ok: false, code: err.code };
     return { ok: false, code: "e2e.badEnvelope" };
   }
+}
+
+// The content of a status update as it is sealed: its words and look, its caption and the picture's or clip's paths, and the
+// keys of those files (lib/e2e/media.ts), by media id.
+interface StatusContent {
+  body: string;
+  bg: string;
+  meta: StatusMeta;
+  media: Record<string, PayloadMedia>;
+}
+
+// The part of an update's meta that is its look and words, which goes inside the sealed content. The file paths are not in it:
+// they are in the update's body and meta.poster, and go in the clear to the server (see sealStatus).
+function contentMetaOf(meta: StatusMeta | undefined): StatusMeta {
+  const { caption, w, h, thumb, font, duration, poster } = meta ?? {};
+  return { caption, w, h, thumb, font, duration, poster };
+}
+
+// Seals a status update. Its content is one ciphertext under the update's own key, which is made here. That key goes to each person
+// who may see the update, in an envelope to their devices (lib/server/statuses.ts keeps each person's copy). The server keeps the
+// update's kind, times and file paths, so it can see the files and who may have them. It never reads the words or the key.
+async function sealStatus(s: Status): Promise<Op | SealFailure> {
+  if (s.body.length > STATUS_TEXT_MAX) return { ok: false, code: "status.tooLong" };
+  const key = newKey();
+  const content: StatusContent = {
+    body: s.body,
+    bg: s.bg,
+    meta: contentMetaOf(s.meta),
+    media: await mediaKeysOf([s.kind === "text" ? undefined : s.body, s.meta?.poster], false),
+  };
+  const sealed = await sealWith(key, content);
+  const payload: Payload = { v: ENVELOPE_VERSION, body: "", meta: { key } };
+  const envelope = await sealForAudience(payload);
+  // This browser keeps the key for its own copy, so its own update opens here without its envelope.
+  await rememberPlain(s.id, payload);
+  const wire: Status = {
+    id: s.id,
+    userId: s.userId,
+    kind: s.kind,
+    body: "",
+    bg: "",
+    createdAt: s.createdAt,
+    viewed: true,
+    cipher: sealed,
+    envelope,
+    ...(s.kind === "text" ? {} : { meta: { src: s.body, ...(s.meta?.poster ? { poster: s.meta.poster } : {}) } }),
+  };
+  return sealedWith({ type: "addStatus", status: wire }, () => forgetPlain(s.id));
 }
 
 // Whether a chat is the sender's own alone (message yourself): nobody else is in it.
@@ -173,22 +267,60 @@ export async function openMessage(m: Message): Promise<Message> {
   return { ...rest, body: payload.body, meta };
 }
 
-// Opens the messages in what the server sent, the text of an edit, and a draft. Operations without encrypted parts pass
-// through. `userId` is the person whose devices sealed the drafts.
-export async function openOps(ops: Op[], senderOf: (messageId: string) => string | undefined, userId: string): Promise<Op[]> {
+// An update as this browser shows it. An encrypted update is opened with the key its envelope carries, and its words, look and
+// file keys become this browser's. The file keys go to the store the service worker reads (lib/e2e/media.ts), so its picture or
+// clip opens. An update this browser can't open stays, marked undecryptable, until it has a key. An update sent in the clear is
+// returned as it is.
+export async function openStatus(s: Status): Promise<Status> {
+  const { cipher, envelope, ...rest } = s;
+  if (cipher === undefined) return s;
+  const payload = await openEnvelope(s.id, s.userId, envelope ?? "");
+  const key = payload?.meta.key;
+  const content = typeof key === "string" ? await openWith<StatusContent>(key, cipher) : null;
+  if (!content || typeof content.body !== "string") return { ...rest, body: "", bg: "", meta: { undecryptable: true } };
+  for (const [id, m] of Object.entries(content.media ?? {})) {
+    try {
+      const record = mediaRecordOf(m);
+      if (record) await rememberMediaKey(id, record);
+    } catch {
+      // A file key that doesn't read is left out; the rest of the update still opens.
+    }
+  }
+  return { ...rest, body: content.body, bg: content.bg, meta: content.meta ?? {} };
+}
+
+// What opening the operations needs from the screen: who sent a message, the chat with an id (from this browser's copy), the
+// person whose devices sealed the drafts, and the language a placeholder name is shown in.
+export interface OpsContext {
+  senderOf: (messageId: string) => string | undefined;
+  chatOf: (chatId: string) => Chat | undefined;
+  userId: string;
+  lang: Lang;
+}
+
+// Opens the messages in what the server sent, the text of an edit, a draft, and an encrypted group's name and description.
+// Operations without encrypted parts pass through.
+export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
   const out: Op[] = [];
   for (const op of ops) {
     if (op.type === "chat" && op.patch.draftCipher !== undefined) {
       const { draftCipher, ...rest } = op.patch;
-      out.push({ ...op, patch: { ...rest, draft: await openDraft(op.chatId, draftCipher, userId) } });
+      out.push({ ...op, patch: { ...rest, draft: await openDraft(op.chatId, draftCipher, ctx.userId) } });
     } else if (op.type === "insert" && op.message.cipher) {
       out.push({ ...op, message: await openMessage(op.message) });
     } else if (op.type === "broadcastMessage" && op.message.cipher) {
       out.push({ ...op, message: await openMessage(op.message) });
-    } else if (op.type === "newChat" && op.messages.some((m) => m.cipher)) {
-      out.push({ ...op, messages: await Promise.all(op.messages.map(openMessage)) });
+    } else if (op.type === "addStatus" && op.status.cipher !== undefined) {
+      out.push({ ...op, status: await openStatus(op.status) });
+    } else if (op.type === "newChat" && (op.chat.nameCipher !== undefined || op.messages.some((m) => m.cipher))) {
+      const chat = await openChatText(op.chat, ctx.lang);
+      out.push({ ...op, chat, messages: await Promise.all(op.messages.map(openMessage)) });
+    } else if (op.type === "groupInfo" && (op.patch.nameCipher !== undefined || op.patch.descriptionCipher !== undefined)) {
+      const chat = ctx.chatOf(op.chatId);
+      const key = chat ? await groupKeyOf(chat) : await keptGroupKey(op.chatId);
+      out.push({ ...op, patch: await openGroupInfo(key, op.patch, ctx.lang) });
     } else if (op.type === "edit" && op.cipher) {
-      const sender = senderOf(op.messageId);
+      const sender = ctx.senderOf(op.messageId);
       const payload = sender ? await openEnvelope(op.messageId, sender, op.cipher, true) : null;
       // An edit this browser can't read is left out, so the message keeps the text it had.
       if (payload) out.push({ type: "edit", messageId: op.messageId, body: payload.body });
@@ -211,7 +343,10 @@ export async function openState(state: State): Promise<State> {
   }
   const chats: Chat[] = [];
   for (const { draftCipher, ...chat } of state.chats) {
-    chats.push({ ...chat, draft: await openDraft(chat.id, draftCipher ?? "", state.me.id) });
+    const opened = await openChatText(chat, state.settings.language);
+    chats.push({ ...opened, draft: await openDraft(chat.id, draftCipher ?? "", state.me.id) });
   }
-  return { ...state, chats, messages };
+  const statuses: Status[] = [];
+  for (const s of state.statuses) statuses.push(await openStatus(s));
+  return { ...state, chats, messages, statuses };
 }

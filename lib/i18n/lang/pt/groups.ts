@@ -11,6 +11,7 @@ export const pt: Translation<typeof en> = {
   "invite.reset": "Redefinir link",
   "invite.resetDone": "Novo link criado. O antigo não funciona mais.",
   "invite.message": "Abra este link para entrar no meu grupo do Parley “{name}”: {url}",
+  "invite.linkMessage": "Abra este link para entrar no meu grupo do Parley: {url}",
   "join.invalidTitle": "Este link de convite não é mais válido",
   "join.invalidText": "Peça um novo a alguém do grupo.",
   "join.members_one": "{count} membro",

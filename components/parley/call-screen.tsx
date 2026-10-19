@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ChevronDown, Mic, MicOff, MonitorOff, MonitorUp, Phone, PhoneOff, RotateCw, SwitchCamera, Video, VideoOff, X } from "lucide-react";
+import { ChevronDown, Mic, MicOff, MessageSquare, MonitorOff, MonitorUp, Phone, PhoneOff, PictureInPicture2, RotateCw, SwitchCamera, Video, VideoOff, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id, User } from "@/lib/types";
-import { callableUser, type Result } from "@/app/actions";
+import { callableUser, openDirect, type Result } from "@/app/actions";
 import type { Failure } from "@/lib/i18n/errors";
 import { END_KEY } from "./call-controller";
 import { DEVICE_FIX, problemDevice } from "./call-media";
@@ -22,15 +22,18 @@ export function callBackdrop(hue: number) {
 }
 
 // A stream in a video element. Its audio plays through the same element, so each stream is played once.
-export function StreamView({ stream, muted, fit = "cover", mirror, className }: { stream: MediaStream | null; muted?: boolean; fit?: "cover" | "contain"; mirror?: boolean; className?: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
+export function StreamView({ stream, muted, fit = "cover", mirror, className, elementRef }: { stream: MediaStream | null; muted?: boolean; fit?: "cover" | "contain"; mirror?: boolean; className?: string; elementRef?: (el: HTMLVideoElement | null) => void }) {
+  const ref = useRef<HTMLVideoElement | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (el && el.srcObject !== stream) el.srcObject = stream;
   }, [stream]);
   return (
     <video
-      ref={ref}
+      ref={(el) => {
+        ref.current = el;
+        elementRef?.(el);
+      }}
       autoPlay
       playsInline
       muted={muted}
@@ -46,6 +49,39 @@ export function useCanShareScreen() {
     () => typeof navigator.mediaDevices?.getDisplayMedia === "function",
     () => false,
   );
+}
+
+// Whether this browser can float a video in a small window over other apps (picture in picture): the standard API, or
+// the WebKit one that iPhone and iPad Safari use for video.
+export function useCanPip() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => (typeof document !== "undefined" && document.pictureInPictureEnabled === true) || (typeof HTMLVideoElement !== "undefined" && "webkitSupportsPresentationMode" in HTMLVideoElement.prototype),
+    () => false,
+  );
+}
+
+// Floats the other person's picture in a small window, or brings it back. Returns false when the browser refuses.
+export async function togglePip(el: HTMLVideoElement | null): Promise<boolean> {
+  if (!el) return false;
+  try {
+    if (document.pictureInPictureElement) {
+      await document.exitPictureInPicture();
+      return true;
+    }
+    if (document.pictureInPictureEnabled && typeof el.requestPictureInPicture === "function") {
+      await el.requestPictureInPicture();
+      return true;
+    }
+    const webkit = el as HTMLVideoElement & { webkitSupportsPresentationMode?: (mode: string) => boolean; webkitPresentationMode?: string; webkitSetPresentationMode?: (mode: string) => void };
+    if (webkit.webkitSupportsPresentationMode?.("picture-in-picture")) {
+      webkit.webkitSetPresentationMode?.(webkit.webkitPresentationMode === "picture-in-picture" ? "inline" : "picture-in-picture");
+      return true;
+    }
+  } catch {
+    // The browser refused (no video playing yet, or the window is not allowed): nothing to float.
+  }
+  return false;
 }
 
 // How many cameras the device has, kept up to date as they come and go. Two or more means a phone's front
@@ -279,6 +315,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const router = useRouter();
   const desktop = useIsDesktop();
   const canShare = useCanShareScreen();
+  const canPip = useCanPip();
+  const remoteVideoEl = useRef<HTMLVideoElement | null>(null);
   const started = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
   const now = useNow(1000);
@@ -372,6 +410,12 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
 
   // The call keeps going: the floating call bar takes over once this screen is left.
   const minimise = () => router.push("/chats");
+  // Opens this person's chat while the call goes on: the call bar stays at the top until the call ends.
+  const messageDuringCall = async () => {
+    const r = await openDirect(id);
+    if (!r.ok) return toast(errorText(r));
+    router.push(`/chats/${r.chatId}`);
+  };
 
   if (!person) {
     return (
@@ -402,6 +446,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {onThisCall && call.remoteStream && (
         <StreamView
           stream={call.remoteStream}
+          elementRef={(el) => (remoteVideoEl.current = el)}
           fit={call.remoteScreen ? "contain" : "cover"}
           className={remoteVideoOn ? "absolute inset-0 size-full" : "pointer-events-none absolute size-px opacity-0"}
         />
@@ -488,6 +533,10 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
               disabled={!hasCamera && !active && call.phase !== "connecting"}
               onClick={() => controller.toggleCamera()}
             />
+            <CallButton label={t("thread.contact.message")} icon={MessageSquare} onClick={() => void messageDuringCall()} />
+            {canPip && remoteVideoOn && (
+              <CallButton label={t("calls.control.pip")} icon={PictureInPicture2} onClick={() => void togglePip(remoteVideoEl.current)} />
+            )}
             {canShare && (
               <CallButton
                 label={call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen")}

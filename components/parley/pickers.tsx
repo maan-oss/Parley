@@ -9,6 +9,7 @@ import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiC
 import type { Chat, Id, Meta, MotionName, User } from "@/lib/types";
 import { findPeople, placeAtSpot, saveGif, searchGifs, type GifResult } from "@/app/actions";
 import { LIVE_DURATIONS } from "@/lib/message-meta";
+import { roundCoord } from "@/lib/meet";
 import { useApp } from "./provider";
 import { Avatar, Button, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
 import { MapArt, PinMark, mapSeed } from "./messages";
@@ -1185,11 +1186,12 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
   const pos = fix.status === "ok" ? { lat: fix.lat, lng: fix.lng } : null;
   const key = pos ? placeKey(pos.lat, pos.lng) : null;
 
-  // The place's name, from the server (app/actions.ts placeAtSpot, which rounds the point first and is rate limited).
+  // The place's name, from the server (app/actions.ts placeAtSpot, which is rate limited). The spot is rounded to 0.01 degrees here,
+  // before it leaves the browser, so the server never receives the exact position for a name.
   useEffect(() => {
     if (!key || !pos) return;
     let alive = true;
-    placeAtSpot(pos.lat, pos.lng).then(
+    placeAtSpot(roundCoord(pos.lat), roundCoord(pos.lng)).then(
       (res) => alive && setPlace({ key, label: res.ok ? (res.place?.label ?? null) : null }),
       () => alive && setPlace({ key, label: null }),
     );

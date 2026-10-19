@@ -11,6 +11,7 @@ export const ar: Translation<typeof en> = {
   "invite.reset": "إعادة تعيين الرابط",
   "invite.resetDone": "تم إنشاء رابط جديد، ولم يعد الرابط القديم يعمل.",
   "invite.message": "افتح هذا الرابط للانضمام إلى مجموعتي «{name}» على Parley: {url}",
+  "invite.linkMessage": "افتح هذا الرابط للانضمام إلى مجموعتي على Parley: {url}",
   "join.invalidTitle": "رابط الدعوة هذا لم يعد صالحًا",
   "join.invalidText": "اطلب رابطًا جديدًا من أحد أعضاء المجموعة.",
   "join.members_one": "عضو واحد",

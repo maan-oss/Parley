@@ -305,9 +305,14 @@ try {
   await A.goto(cyChat);
   await send(A, `Export me ${R}`);
 
-  // ----- 5. Media auto-download: Never holds Cy's photo back until tapped -----
+  // ----- 5. Media auto-download: Never for photos holds Cy's photo back until tapped -----
   await A.goto(`${BASE}/settings/chats`);
-  await A.getByRole("radio", { name: /^Never/ }).click();
+  // Each kind has its own choice, so this is the Photos group's Never. Wait for the save itself before leaving the page.
+  const photosNever = A.getByRole("radiogroup", { name: "Photos", exact: true }).getByRole("radio", { name: /^Never/ });
+  await Promise.all([
+    A.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes("mediaAutoDownload"), { timeout: T }),
+    photosNever.click(),
+  ]);
   const cyThread = await openChatWith(C, { ...ADA, handle: NEW_HANDLE });
   await C.locator('input[type=file][accept="image/*"]').first().setInputFiles(await makePhoto(C));
   // One photo opens the photo editor first; send it from there.
@@ -337,7 +342,13 @@ try {
 
   // ----- 7. Download my data -----
   await A.goto(`${BASE}/settings/account`);
-  const [download] = await Promise.all([A.waitForEvent("download", { timeout: T }), A.getByText("Download my data", { exact: true }).click()]);
+  // The row's click handler is attached when the page hydrates, so wait for that before clicking (a click before it does nothing).
+  const dataRow = A.getByText("Download my data", { exact: true });
+  await dataRow.waitFor({ timeout: T });
+  await dataRow.evaluate(async (el) => {
+    for (let i = 0; i < 400 && !Object.keys(el).some((k) => k.startsWith("__reactProps")); i++) await new Promise((r) => setTimeout(r, 25));
+  });
+  const [download] = await Promise.all([A.waitForEvent("download", { timeout: T }), dataRow.click()]);
   const zipPath = path.join(OUT, "export.zip");
   await download.saveAs(zipPath);
   log(/^parley-.+\.zip$/.test(download.suggestedFilename()), "Download my data saves a .zip", download.suggestedFilename());

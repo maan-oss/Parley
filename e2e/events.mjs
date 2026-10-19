@@ -92,7 +92,7 @@ try {
   await A.goto(`${BASE}/new/group`);
   await A.getByPlaceholder("Search people").fill(BEN.handle);
   await A.getByText(BEN.name, { exact: false }).first().click();
-  await A.getByRole("button", { name: "Next" }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await A.getByPlaceholder("Group name").fill(`Crew ${R}`);
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });

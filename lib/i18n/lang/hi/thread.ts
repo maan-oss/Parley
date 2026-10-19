@@ -78,6 +78,7 @@ export const hi: Translation<typeof en> = {
   "react.open": "प्रतिक्रिया दें",
   "msg.reply": "जवाब दें",
   "msg.forward": "फ़ॉरवर्ड करें",
+  "msg.saveToFiles": "मेरी फ़ाइलों में सेव करें",
   "msg.star": "स्टार करें",
   "msg.unstar": "स्टार हटाएँ",
   "msg.pin": "पिन करें",

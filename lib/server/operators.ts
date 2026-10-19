@@ -31,7 +31,7 @@ export async function reportedChats(): Promise<ReportedChat[]> {
   );
   const out: ReportedChat[] = [];
   for (const row of rows) {
-    const found = await one<{ kind: string; name: string }>("SELECT kind, name FROM chats WHERE id = ?", [row.id]);
+    const found = await one<{ kind: string; name: string; name_cipher: string | null }>("SELECT kind, name, name_cipher FROM chats WHERE id = ?", [row.id]);
     const reporters: string[] = [];
     for (const id of row.reporters.split(",").filter(Boolean)) {
       reporters.push((await one<{ handle: string }>("SELECT handle FROM users WHERE id = ?", [id]))?.handle ?? "deleted account");
@@ -44,7 +44,8 @@ export async function reportedChats(): Promise<ReportedChat[]> {
     out.push({
       id: row.id,
       kind: found?.kind ?? null,
-      name: found?.name ?? "",
+      // An encrypted group's name is sealed, so its report shows the chat's id instead.
+      name: typeof found?.name_cipher === "string" ? row.id : (found?.name ?? ""),
       members,
       count: Number(row.count),
       reporters,

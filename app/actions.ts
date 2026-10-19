@@ -51,7 +51,8 @@ import {
   nextHandleChange,
   addMembers,
   broadcastCandidates,
-  sendGroupInvites,
+  inviteTargets,
+  grantGroupKey as grantGroupKeyEngine,
   type Refused,
 } from "@/lib/server/engine";
 import {
@@ -88,12 +89,12 @@ import { forgetMeet } from "@/lib/server/meet-profile";
 import { answerRequest, cancelRequest, hideSuggestion, incomingCount, requestsFor, sendRequest, suggestionsFor, type Scope } from "@/lib/server/meet";
 import { translateFor, type Translated } from "@/lib/server/translate";
 import { requestLanguage } from "@/lib/server/language";
-import type { PersonCard } from "@/lib/meet";
+import { roundCoord, type PersonCard } from "@/lib/meet";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { isLang, parseLang } from "@/lib/i18n/languages";
 import { t } from "@/lib/i18n";
 import type { Op } from "@/lib/ops";
-import { addKeys, claimKeys, devicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
+import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
 import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/history";
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
 import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
@@ -102,6 +103,7 @@ import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finis
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import type { SignalPayload, TypingKind } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
+import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
 // so a converted screen can show it in the person's language (lib/i18n/errors.ts).
@@ -117,12 +119,6 @@ async function requireUser(): Promise<string | null> {
   return currentUserId();
 }
 
-function cleanPhone(raw: string): string | null | "invalid" {
-  const digits = raw.replace(/\D/g, "");
-  if (!digits) return null;
-  if (digits.length < 6 || digits.length > 15) return "invalid";
-  return digits;
-}
 
 // ----- Accounts -----
 
@@ -197,7 +193,7 @@ async function settleLanguage(userId: string, picked: unknown) {
 }
 
 // `language` is the one on screen while signing up; the new account starts with it.
-export async function signUp(input: { name: string; handle: string; password: string; phone: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
+export async function signUp(input: { name: string; handle: string; password: string; phone: string; region?: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
   const address = clientAddress(await headers());
   if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
@@ -206,7 +202,7 @@ export async function signUp(input: { name: string; handle: string; password: st
   if (bot === "failed" || bot === "unreachable") return failure("auth.botCheck");
   const name = input.name.trim().slice(0, 40);
   const handle = input.handle.trim().toLowerCase();
-  const phone = cleanPhone(input.phone);
+  const phone = storedFromTyped(input.phone, readingCountries(null, input.region));
   const language = parseLang(input.language);
   if (!name) return failure("auth.nameMissing");
   if (!HANDLE.test(handle)) return failure("auth.handleInvalid");
@@ -347,10 +343,11 @@ export async function disableTwoStep(password: string): Promise<Result> {
   return { ok: true };
 }
 
-export async function setPhone(raw: string): Promise<Result> {
+export async function setPhone(raw: string, region?: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  const phone = cleanPhone(raw);
+  const current = (await one<{ phone: string | null }>("SELECT phone FROM users WHERE id = ?", [userId]))?.phone ?? null;
+  const phone = storedFromTyped(raw, readingCountries(current, region));
   if (phone === "invalid") return failure("auth.phoneInvalid");
   // Checking that the number is free and saving it are one write, so two people can't take the same number at once.
   return tx<Result>(async () => {
@@ -654,28 +651,20 @@ const IMPORT_MAX = 500;
 
 // Finds the people on Parley among numbers picked from the phone's contacts. Nothing is kept: the numbers are checked and
 // dropped, and no list of them is written. Each person found comes back as search shows them.
-export async function findByNumbers(numbers: string[]): Promise<Result<{ people: User[] }>> {
+export async function findByNumbers(numbers: string[], region?: string): Promise<Result<{ people: User[] }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (!Array.isArray(numbers) || numbers.some((n) => typeof n !== "string")) return failure("contacts.noNumbers");
   if (numbers.length > IMPORT_MAX) return failure("contacts.tooMany", { max: IMPORT_MAX });
   if (!takeTurn(`import:${userId}`, 10, 60 * 60_000)) return failure("contacts.importLimited");
-  // The person's own number gives their country code. A contact saved without one ("98450 12345", or "098450 12345" with
-  // the trunk 0) is also tried with that code, when its national number is as long as the person's own (the same
-  // country's). Nothing else is guessed, so a number from another country is only found by its full form.
+  // Each number is read in the person's own country (from their number) and then in the browser's region, so "0412 345 678",
+  // "412345678" and "+61 412 345 678" find the same person (lib/server/phone.ts). The digits as typed are tried too, since
+  // older numbers were stored that way.
   const own = (await one<{ phone: string | null }>("SELECT phone FROM users WHERE id = ?", [userId]))?.phone ?? "";
+  const countries = readingCountries(own, region);
   const phones = new Set<string>();
   for (const raw of numbers) {
-    const typed = raw.slice(0, 40).trim();
-    const phone = cleanPhone(typed);
-    if (!phone || phone === "invalid") continue;
-    phones.add(phone);
-    if (typed.startsWith("+")) continue;
-    // "00" is the international prefix some phones save numbers with.
-    if (phone.startsWith("00")) phones.add(phone.slice(2));
-    const national = phone.replace(/^0+/, "");
-    const code = own.length - national.length;
-    if (own && national.length >= 6 && code >= 1 && code <= 3) phones.add(own.slice(0, code) + national);
+    for (const form of matchForms(raw.slice(0, 40).trim(), countries)) phones.add(form);
   }
   if (phones.size === 0) return failure("contacts.noNumbers");
   return { ok: true, people: await usersByPhones(userId, Array.from(phones)) };
@@ -693,7 +682,18 @@ export async function openDirect(otherId: string): Promise<Result<{ chatId: stri
 // person's language (RefusedSheet in components/parley/group-admin.tsx).
 type RefusedAdds = { refused: Refused };
 
-export async function newGroup(input: { name: string; description: string; memberIds: string[]; communityId: string | null; hue: number }): Promise<Result<{ chatId: string } & RefusedAdds>> {
+// An encrypted group (lib/e2e/group.ts) sends its sealed name and description, and the envelope that carries its key; a legacy one sends
+// its plain name and description.
+export async function newGroup(input: {
+  name: string;
+  description: string;
+  memberIds: string[];
+  communityId: string | null;
+  hue: number;
+  nameCipher?: string;
+  descriptionCipher?: string;
+  keyEnvelope?: string;
+}): Promise<Result<{ chatId: string } & RefusedAdds>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   const out = await createGroup(userId, input);
@@ -702,12 +702,13 @@ export async function newGroup(input: { name: string; description: string; membe
   return { ok: true, chatId: out.chatId!, refused };
 }
 
-// Adds people to a group from its info screen. Anyone their own privacy keeps out is named; the rest are added.
-export async function addGroupMembers(chatId: string, memberIds: string[]): Promise<Result<{ added: string[] } & RefusedAdds>> {
+// Adds people to a group from its info screen. Anyone their own privacy keeps out is named; the rest are added. In an encrypted group,
+// `keyEnvelope` carries the group's key to them.
+export async function addGroupMembers(chatId: string, memberIds: string[], keyEnvelope?: string): Promise<Result<{ added: string[] } & RefusedAdds>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (typeof chatId !== "string") return failure("chats.gone");
-  const out = await addMembers(userId, chatId, memberIds);
+  const out = await addMembers(userId, chatId, memberIds, keyEnvelope);
   if (!out.ok) return out;
   const refused = out.refused ?? [];
   return { ok: true, added: out.added ?? [], refused };
@@ -726,14 +727,41 @@ async function requestOrigin(): Promise<string> {
   return `${proto}://${host}`;
 }
 
-// Sends the group's invite link to people their privacy kept out, each in their one-to-one chat with you.
-export async function inviteRefused(chatId: string, userIds: string[]): Promise<Result<{ sent: number }>> {
+// The people their privacy kept out of a group, who can be sent its invite link: each one's one-to-one chat with you. The browser sends
+// the message (lib/e2e/group.ts), since the link's key must not reach the server.
+export async function inviteRefused(chatId: string, userIds: string[]): Promise<Result<{ targets: { userId: string; chatId: string }[] }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  if (typeof chatId !== "string") return failure("chats.gone");
-  const out = await sendGroupInvites(userId, chatId, userIds, await requestOrigin());
+  if (typeof chatId !== "string" || !Array.isArray(userIds) || userIds.some((x) => typeof x !== "string")) return failure("chats.gone");
+  const out = await inviteTargets(userId, chatId, userIds);
   if (!out.ok) return out;
-  return { ok: true, sent: out.sent ?? 0 };
+  return { ok: true, targets: out.targets ?? [] };
+}
+
+// The devices a group's key is sealed to, for the people given (lib/server/e2e.ts groupDevicesOf). chatId is null for a group not made yet.
+export async function groupDevices(chatId: string | null, userIds: string[]): Promise<Result<{ devices: DeviceInfo[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (chatId !== null && typeof chatId !== "string") return failure("chats.gone");
+  if (!Array.isArray(userIds) || userIds.length > 500 || userIds.some((x) => typeof x !== "string")) return failure("e2e.badKeys");
+  const devices = await groupDevicesOf(userId, chatId, userIds);
+  if (!devices) return failure("e2e.notAllowed");
+  return { ok: true, devices };
+}
+
+// This person's own devices, to seal a group's key to them when they join (lib/e2e/group.ts). Read-only.
+export async function ownDevices(): Promise<Result<{ devices: DeviceInfo[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, devices: await devicesOf(userId, [userId]) };
+}
+
+// Sends a group's key to a member who has none yet (lib/e2e/group.ts). The first copy they get is the one they keep.
+export async function grantGroupKey(chatId: string, userId: string, keyEnvelope: string): Promise<Result> {
+  const actor = await requireUser();
+  if (!actor) return failure("session.signInAgain");
+  if (typeof chatId !== "string" || typeof userId !== "string" || typeof keyEnvelope !== "string") return failure("e2e.badKeys");
+  return await grantGroupKeyEngine(actor, chatId, userId, keyEnvelope);
 }
 
 // The people who can go on a broadcast list: your contacts, as the server counts them.
@@ -743,19 +771,22 @@ export async function broadcastContacts(): Promise<User[]> {
   return await broadcastCandidates(userId);
 }
 
-export async function inviteLink(chatId: string, reset: boolean): Promise<Result<{ token: string }>> {
+// The group's invite link. An encrypted group's link (lib/e2e/group.ts) comes with its key sealed both ways (keys), and the browser
+// keeps the link's own key in the link's fragment; the server gets neither.
+export async function inviteLink(chatId: string, reset: boolean, keys?: { keyCipher: string; linkCipher: string }): Promise<Result<{ token: string; linkCipher?: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  const out = await inviteLinkFor(userId, chatId, reset);
+  const out = await inviteLinkFor(userId, chatId, reset, keys);
   if (!out.ok) return out;
-  return { ok: true, token: out.token! };
+  return { ok: true, token: out.token!, linkCipher: out.linkCipher };
 }
 
-// Joins with an invite link. In a group that approves new members, this sends the request instead (pending: true).
-export async function joinInvite(token: string): Promise<Result<{ chatId: string; pending: boolean }>> {
+// Joins with an invite link. In a group that approves new members, this sends the request instead (pending: true). `keyEnvelope` is the
+// joiner's copy of an encrypted group's key, sealed to their own devices.
+export async function joinInvite(token: string, keyEnvelope?: string): Promise<Result<{ chatId: string; pending: boolean }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  const out = await joinByInvite(userId, token);
+  const out = await joinByInvite(userId, token, keyEnvelope);
   if (!out.ok) return out;
   return { ok: true, chatId: out.chatId!, pending: out.pending === true };
 }
@@ -771,11 +802,12 @@ export async function joinRequests(chatId: string): Promise<Result<{ requests: {
 }
 
 // An admin lets a waiting person in (approve), or turns them away.
-export async function decideJoinRequest(chatId: string, userId: string, approve: boolean): Promise<Result> {
+// `keyEnvelope` is the group's key sealed to the waiting person's devices, when the admin's browser holds the key (lib/e2e/group.ts).
+export async function decideJoinRequest(chatId: string, userId: string, approve: boolean, keyEnvelope?: string): Promise<Result> {
   const actor = await requireUser();
   if (!actor) return failure("session.signInAgain");
   if (typeof chatId !== "string" || typeof userId !== "string" || chatId.length > 100 || userId.length > 100) return failure("groups.requestGone");
-  return await decideJoin(actor, chatId, userId, approve === true);
+  return await decideJoin(actor, chatId, userId, approve === true, typeof keyEnvelope === "string" ? keyEnvelope : undefined);
 }
 
 export async function newCommunity(input: { name: string; description: string; hue: number }): Promise<Result<{ communityId: string }>> {
@@ -1133,14 +1165,15 @@ export async function findPlace(query: string): Promise<Result<{ places: Place[]
   }
 }
 
-// The neighbourhood for a spot the browser found. The point is rounded before it is looked up or kept.
+// The neighbourhood for a spot the browser found. The browser rounds the spot to 0.01 degrees before it sends it (see the callers),
+// and the point is rounded again before it is looked up or kept (lib/server/geo.ts).
 export async function placeAtSpot(lat: number, lng: number): Promise<Result<{ place: Place | null }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return failure("meet.placeFailed");
   if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
   try {
-    return { ok: true, place: await placeAt(lat, lng, await requestLanguage()) };
+    return { ok: true, place: await placeAt(roundCoord(lat), roundCoord(lng), await requestLanguage()) };
   } catch {
     return failure("meet.placeFailed");
   }
@@ -1234,12 +1267,20 @@ export async function e2eDevices(userIds: string[]): Promise<Result<{ devices: D
   return { ok: true, devices: await devicesOf(userId, userIds.filter((x) => typeof x === "string")) };
 }
 
+// The devices a status update is sealed to: this person's own, and those of everyone who may see their updates now. Read-only.
+export async function statusAudienceDevices(): Promise<Result<{ devices: DeviceInfo[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, devices: await audienceDevicesOf(userId) };
+}
+
 // One key per device, to start a session with it.
-export async function e2eClaim(deviceIds: string[]): Promise<Result<{ claims: KeyClaim[] }>> {
+export async function e2eClaim(deviceIds: string[], group: { chatId: string | null } | null = null): Promise<Result<{ claims: KeyClaim[] }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (!Array.isArray(deviceIds) || deviceIds.length > 1000) return failure("e2e.badKeys");
-  const out = await claimKeys(userId, deviceIds.filter((x) => typeof x === "string"));
+  if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
+  const out = await claimKeys(userId, deviceIds.filter((x) => typeof x === "string"), group);
   return out.ok ? { ok: true, claims: out.claims } : failure(out.code);
 }
 

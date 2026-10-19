@@ -32,7 +32,9 @@ const ALERTS_Q = "Get alerts?";
 const DONE_Q = "You’re all set";
 const T = 20000;
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+// The Get alerts step needs the browser to be asked, not refused: the bundled headless shell refuses notifications
+// by default, so this suite uses the full Chromium the other suites use when CHROME_PATH isn't set.
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
 let failed = 0;
 const log = (ok, label, extra = "") => {
   if (!ok) failed += 1;
@@ -381,7 +383,9 @@ try {
   log((await staysOn(D2, "/chats")) && (await button(D2, "Skip setup").count()) === 0, "an account made before the setup existed signs in to Chats, with no setup");
   await ctxD2.close();
 } catch (err) {
-  log(false, "stopped", err.message.split("\n")[0]);
+  // The first line alone says only "Timeout exceeded"; the lines after it say what the click was waiting for.
+  const why = err.message.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 8).join(" | ");
+  log(false, "stopped", why.slice(0, 900));
   await A.screenshot({ path: path.join(OUT, "fail-a.png") }).catch(() => {});
   await B.screenshot({ path: path.join(OUT, "fail-b.png") }).catch(() => {});
   await C.screenshot({ path: path.join(OUT, "fail-c.png") }).catch(() => {});

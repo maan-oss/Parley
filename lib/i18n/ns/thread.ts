@@ -81,6 +81,7 @@ export const en = {
   "react.open": "React",
   "msg.reply": "Reply",
   "msg.forward": "Forward",
+  "msg.saveToFiles": "Save to my files",
   "msg.star": "Star",
   "msg.unstar": "Unstar",
   "msg.pin": "Pin",

@@ -4,7 +4,7 @@
 import type { Lang } from "@/lib/i18n";
 
 // The language the recognizer listens for, from the account's language.
-export const SPEECH_LANG: Record<Lang, string> = { en: "en-US", hi: "hi-IN", es: "es-ES", fr: "fr-FR", pt: "pt-BR", ar: "ar-SA", gu: "gu-IN" };
+export const SPEECH_LANG: Record<Lang, string> = { en: "en-US", hi: "hi-IN", gu: "gu-IN", es: "es-ES", fr: "fr-FR", pt: "pt-BR", ar: "ar-SA", af: "af-ZA", sq: "sq-AL", az: "az-AZ", be: "be-BY", bn: "bn-IN", bg: "bg-BG", ca: "ca-ES", "zh-CN": "zh-CN", "zh-TW": "zh-TW", hr: "hr-HR", cs: "cs-CZ", da: "da-DK", nl: "nl-NL", et: "et-EE", fil: "fil-PH", fi: "fi-FI", ka: "ka-GE", de: "de-DE", el: "el-GR", ha: "ha-NG", he: "he-IL", hu: "hu-HU", id: "id-ID", ga: "ga-IE", it: "it-IT", ja: "ja-JP", kn: "kn-IN", kk: "kk-KZ", rw: "rw-RW", ko: "ko-KR", ky: "ky-KG", lo: "lo-LA", lv: "lv-LV", lt: "lt-LT", mk: "mk-MK", ms: "ms-MY", ml: "ml-IN", mr: "mr-IN", nb: "nb-NO", ps: "ps-AF", fa: "fa-IR", pl: "pl-PL", "pt-PT": "pt-PT", pa: "pa-IN", ro: "ro-RO", ru: "ru-RU", sr: "sr-RS", si: "si-LK", sk: "sk-SK", sl: "sl-SI", sw: "sw-KE", sv: "sv-SE", ta: "ta-IN", te: "te-IN", th: "th-TH", tr: "tr-TR", uk: "uk-UA", ur: "ur-PK", uz: "uz-UZ", vi: "vi-VN", zu: "zu-ZA" };
 
 export interface Transcript {
   // Stops listening and gives the words heard so far (at most a moment after the recording ends).

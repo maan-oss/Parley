@@ -165,7 +165,7 @@ export function CommunityDetail({ id }: { id: string }) {
   const { t, errorText } = useI18n();
   const router = useRouter();
   const community = state.communities.find((c) => c.id === id);
-  const [open, setOpen] = useState<{ id: string; name: string; members: number; joined: boolean; hue: number }[] | null>(null);
+  const [open, setOpen] = useState<{ id: string; name: string; members: number; joined: boolean; hue: number; encrypted: boolean }[] | null>(null);
   const [confirmLeave, setConfirmLeave] = useState(false);
 
   useEffect(() => {
@@ -184,9 +184,12 @@ export function CommunityDetail({ id }: { id: string }) {
   const joinable = (open ?? []).filter((g) => !g.joined);
   const members = announcement?.memberIds.length ?? 0;
 
-  const join = (g: { id: string; name: string }) => {
+  // An encrypted group's name is not known to someone outside it, so it is shown as the placeholder (lib/server/engine.ts communityGroups).
+  const nameOf = (g: { name: string; encrypted: boolean }) => (g.encrypted ? t("chats.palette.group") : g.name);
+
+  const join = (g: { id: string; name: string; encrypted: boolean }) => {
     act({ type: "members", chatId: g.id, memberIds: [state.me.id], message: null });
-    toast(t("groups.community.joined", { name: g.name }));
+    toast(t("groups.community.joined", { name: nameOf(g) }));
   };
 
   const leave = async () => {
@@ -220,7 +223,7 @@ export function CommunityDetail({ id }: { id: string }) {
             <Row key={g.id} icon={Hash} title={g.name} subtitle={t("groups.community.members", { count: g.memberIds.length })} href={`/chats/${g.id}`} />
           ))}
           {joinable.map((g) => (
-            <Row key={g.id} icon={Plus} title={g.name} subtitle={t("groups.community.tapToJoin", { count: g.members })} chevron={false} onClick={() => join(g)} />
+            <Row key={g.id} icon={Plus} title={nameOf(g)} subtitle={t("groups.community.tapToJoin", { count: g.members })} chevron={false} onClick={() => join(g)} />
           ))}
           {!announcement && groups.length === 0 && joinable.length === 0 && (open === null ? <Loading className="py-5" /> : <p className="px-4 py-5 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>)}
           <Row icon={Plus} title={t("groups.community.newGroup")} href={`/new/group?community=${community.id}`} />

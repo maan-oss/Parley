@@ -1,0 +1,12 @@
+import type { Translation } from "../../types";
+import type { en } from "../../ns/history";
+
+export const sr: Translation<typeof en> = {
+  title: "Podelite ranije poruke sa ovim uređajem?",
+  newDevice: "Novi uređaj",
+  asked: "Zatraženo u {time}",
+  onlyKnown: "Delite samo sa uređajem koji prepoznajete. Ranije poruke su zaključane samo za taj uređaj i samo on ih može otvoriti.",
+  share: "Podelite",
+  notNow: "Ne sada",
+  sharing: "Delimo ranije poruke…",
+};

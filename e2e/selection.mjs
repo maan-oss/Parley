@@ -14,7 +14,10 @@ const BEN = { name: "Ben Select", handle: `ben${R}`, pw: "select-pass-2" };
 const CY = { name: "Cy Select", handle: `cy${R}`, pw: "select-pass-3" };
 const T = 20000;
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
-const log = (ok, label, extra = "") => console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+const log = (ok, label, extra = "") => {
+  if (!ok) process.exitCode = 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
@@ -155,6 +158,8 @@ try {
   await B.goto(`${BASE}/chats`);
   await B.locator("aside").getByText(ADA.name, { exact: true }).first().click();
   await B.getByText("This message was deleted").first().waitFor({ timeout: T });
+  // Both deletes arrive on their own; wait for the second placeholder rather than counting the moment the first shows.
+  await B.waitForFunction(() => document.body.innerText.split("This message was deleted").length - 1 >= 2, null, { timeout: T }).catch(() => {});
   const deletedForBen = await B.getByText("This message was deleted").count();
   log(deletedForBen >= 2, "delete for everyone removes both messages on Ben's side", `${deletedForBen} placeholders`);
 

@@ -305,4 +305,5 @@ export const gu: Translation<typeof en> = {
   "pin.wrongWait_one": "ખોટો PIN. ઘણા પ્રયાસો થઈ ગયા, તેથી આગળનો પ્રયાસ કરતાં પહેલાં {count} સેકંડ રાહ જુઓ.",
   "pin.wrongWait_other": "ખોટો PIN. ઘણા પ્રયાસો થઈ ગયા, તેથી આગળનો પ્રયાસ કરતાં પહેલાં {count} સેકંડ રાહ જુઓ.",
   "export.unreadable": "તમારો ડેટા વાંચી શકાયો નહીં.",
+  "appLock.storage": "આ બ્રાઉઝર ઍપ લૉકનો PIN સાચવતું નથી, તેથી અહીં ઍપ લૉક ચાલુ કરી શકાતું નથી.",
 };

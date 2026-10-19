@@ -11,6 +11,8 @@ interface PushPayload {
   body: string;
   tag: string;
   url: string;
+  // An incoming call: urgent, and dropped after a minute (a ring lasts 40 seconds).
+  ring?: boolean;
 }
 
 export interface PushSubscriptionInput {
@@ -122,7 +124,7 @@ async function pushNow(userId: string, payload: PushPayload): Promise<void> {
   await Promise.all(
     subs.map(async (s) => {
       try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, { TTL: 60 * 60 });
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, payload.ring ? { TTL: 60, urgency: "high" } : { TTL: 60 * 60 });
       } catch (err) {
         // The device has revoked permission or uninstalled: forget it.
         const code = (err as { statusCode?: number }).statusCode;

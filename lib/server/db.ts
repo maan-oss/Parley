@@ -93,6 +93,10 @@ export const SCHEMA = `
     perm_add TEXT NOT NULL DEFAULT 'all'
   );
   CREATE INDEX IF NOT EXISTS chats_photo ON chats(photo) WHERE photo IS NOT NULL;
+  -- End-to-end encrypted groups (lib/e2e/group.ts): the name and description sealed under the group's key. Null for a
+  -- legacy group, which keeps its plain name and description.
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS name_cipher TEXT;
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS description_cipher TEXT;
 
   CREATE TABLE IF NOT EXISTS chat_members (
     chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
@@ -105,12 +109,20 @@ export const SCHEMA = `
     PRIMARY KEY (chat_id, user_id)
   );
   CREATE INDEX IF NOT EXISTS chat_members_user ON chat_members(user_id);
+  -- The group's key for each member, as an envelope to that member's devices (null until a member has it), and the
+  -- person who sealed it (lib/server/engine.ts, grantGroupKey).
+  ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS key_envelope TEXT;
+  ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS key_from TEXT;
 
   CREATE TABLE IF NOT EXISTS invites (
     chat_id TEXT PRIMARY KEY REFERENCES chats(id) ON DELETE CASCADE,
     token TEXT NOT NULL UNIQUE,
     created_at BIGINT NOT NULL
   );
+  -- An encrypted group's invite link: the group's key sealed under the link's key (the fragment), and the link's key sealed
+  -- under the group's key, so any member can show the link again. Null for a legacy group's link.
+  ALTER TABLE invites ADD COLUMN IF NOT EXISTS key_cipher TEXT;
+  ALTER TABLE invites ADD COLUMN IF NOT EXISTS link_cipher TEXT;
 
   CREATE TABLE IF NOT EXISTS communities (
     id TEXT PRIMARY KEY,
@@ -212,6 +224,17 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS statuses_user ON statuses(user_id, created_at);
   CREATE INDEX IF NOT EXISTS statuses_media ON statuses(media) WHERE media IS NOT NULL;
   CREATE INDEX IF NOT EXISTS statuses_poster ON statuses(poster) WHERE poster IS NOT NULL;
+  -- An encrypted update's content, sealed under its own key (lib/e2e/flow.ts). Null for an update from before that.
+  ALTER TABLE statuses ADD COLUMN IF NOT EXISTS cipher TEXT;
+
+  -- The key of an encrypted update, for each person who may see it: an envelope trimmed to that person's devices.
+  CREATE TABLE IF NOT EXISTS status_envelopes (
+    status_id TEXT NOT NULL REFERENCES statuses(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    envelope TEXT NOT NULL,
+    PRIMARY KEY (status_id, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS status_envelopes_user ON status_envelopes(user_id);
 
   CREATE TABLE IF NOT EXISTS status_views (
     status_id TEXT NOT NULL REFERENCES statuses(id) ON DELETE CASCADE,

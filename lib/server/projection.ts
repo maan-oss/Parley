@@ -1,7 +1,7 @@
 import { newestPage } from "../message-pages";
 import { userFor } from "./accounts";
 import { readDoc } from "./docs";
-import { adminsOf, chatPhotoFor, chatRow, isMember, permissionsOf } from "./engine";
+import { adminsOf, chatPhotoFor, chatRow, groupKeyFields, isMember, isSealedGroup, permissionsOf } from "./engine";
 import { statusesFor } from "./statuses";
 import { meetOf } from "./meet-profile";
 import { callMax } from "./sfu";
@@ -47,6 +47,8 @@ export async function projectState(userId: string): Promise<State | null> {
         description: row.description,
         admins: await adminsOf(c.id),
         ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
+        // An encrypted group's sealed name and description, and this person's copy of its key (lib/e2e/group.ts).
+        ...(isSealedGroup(row) ? await groupKeyFields(row, userId) : {}),
       };
     }),
   );

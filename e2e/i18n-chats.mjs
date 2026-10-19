@@ -157,7 +157,9 @@ try {
   // The chat list's own menu.
   await B.getByRole("button", { name: "المزيد", exact: true }).click();
   const menuB = B.getByRole("menu");
-  await check("the chat list menu opens in Arabic", menuB.getByRole("menuitem", { name: "مجموعة جديدة" }).waitFor({ timeout: T }));
+  // On a phone the menu holds only what the phone can't reach another way (New group is a row on the compose screen), so
+  // the check looks for an item the phone menu does show.
+  await check("the chat list menu opens in Arabic", menuB.getByRole("menuitem", { name: "تحديث", exact: true }).waitFor({ timeout: T }));
   left = await englishLeft(menuB, omarWords);
   log(left.length === 0, "no English in the chat list menu", left.join(", "));
   await shot(B, "04-arabic-list-menu.png");

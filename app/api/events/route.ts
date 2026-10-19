@@ -74,7 +74,7 @@ export async function GET(request: Request) {
       const wasOnline = isOnlineHere(userId);
       const conn: Connection = { id: connId, userId, clientId, sessionId, send: push, end: close, seen: Date.now() };
       addConnection(conn);
-      push({ type: "hello" });
+      push({ type: "hello", at: Date.now() });
       // What comes next is read from the database, so it runs in the background while the stream is already open.
       // If that fails, the tab is closed, so the browser reconnects and asks again.
       void (async () => {

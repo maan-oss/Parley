@@ -2,10 +2,12 @@
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
+import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
 import { useOffline } from "next/offline";
 import { keepUnsent, reduce, type Op } from "@/lib/ops";
+import { mergeSettings } from "@/lib/settings-merge";
 import type { ServerEvent, TypingKind } from "@/lib/protocol";
-import type { Chat, Id, Message, MessageKind, Meta, State, User } from "@/lib/types";
+import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
@@ -17,6 +19,8 @@ import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import { openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
+import { grantKeylessKeys, grantKeysTo } from "@/lib/e2e/group";
+import { pollMeta } from "@/lib/e2e/poll";
 import { keepLoadedHistory } from "@/lib/message-pages";
 import { ownDevice, signingOut } from "@/lib/e2e/client";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
@@ -201,6 +205,11 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   // Counts the changes made here and the updates that came from the server. A fresh copy that was asked for before one of
   // them can be older than it, so resync checks this before it replaces anything.
   const changes = useRef(0);
+  // Settings changes the server hasn't confirmed yet. A copy of the state that was taken before one of them (the first load
+  // decrypts the state for a while, and a switch can be flipped in that time) must not put the old value back over it.
+  const unsettled = useRef<SettingsPatch[]>([]);
+  const withUnsettled = (fresh: State): State =>
+    unsettled.current.reduce<State>((acc, patch) => ({ ...acc, settings: mergeSettings(acc.settings, patch) }), fresh);
   // Incoming operations are opened (decrypted) one batch at a time, in the order they came.
   const inbound = useRef<Promise<void>>(Promise.resolve());
   // Updates from the server are handled one at a time, in order. One that fails is reported and skipped, so the ones after
@@ -326,6 +335,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     if (op.type === "delete") removedIds.current.add(op.messageId);
   }, []);
   const backfilling = useRef(false);
+  const clockWarned = useRef(false);
   const loadOlder = useCallback(async (chatId: string) => {
     const oldestAt = () => {
       const list = stateRef.current.messages[chatId];
@@ -390,7 +400,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         const fresh = await fetchState();
         const opened = keepUnsent(keepLoadedHistory(await openState(fresh), stateRef.current), stateRef.current);
         if (changes.current === before) {
-          dispatch({ type: "replace", state: opened });
+          dispatch({ type: "replace", state: withUnsettled(opened) });
+          grantKeylessKeys(opened.chats, opened.me.id);
           void startBackfill();
           return;
         }
@@ -412,6 +423,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const persist = useCallback(
     (op: Op, resumeKey?: string) => {
       changes.current += 1;
+      if (op.type === "settings") unsettled.current = [...unsettled.current, op.patch];
       const kept = keepsAcrossReload(op);
       // Kept the moment it is queued, not when the queue reaches it: a send queued behind a request that is cut off
       // (going offline) would otherwise be lost on a reload (lib/outbox.ts).
@@ -419,7 +431,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       // A settings change is kept the same way until the server has it, and is sent again after a reload (lib/outbox.ts).
       const settingKey = op.type === "settings" ? (resumeKey ?? uid()) : undefined;
       if (op.type === "settings" && settingKey && !resumeKey) void keepPendingSetting(settingKey, op);
-      const settled = () => (settingKey ? forgetPendingSetting(settingKey) : undefined);
+      const settled = () => {
+        if (op.type === "settings") unsettled.current = unsettled.current.filter((patch) => patch !== op.patch);
+        return settingKey ? forgetPendingSetting(settingKey) : undefined;
+      };
       // A text that fails is marked, so it waits for a Retry after a reload (lib/outbox.ts).
       const failedHere = async () => {
         if (kept && op.type === "insert") await markPendingFailed(op.message.id);
@@ -576,7 +591,9 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     );
     queueInbound(async () => {
       const opened = await openState(stateRef.current);
-      dispatch({ type: "replace", state: opened });
+      const merged = withUnsettled(opened);
+      dispatch({ type: "replace", state: merged });
+      grantKeylessKeys(opened.chats, opened.me.id);
       void startBackfill();
     });
   }, [queueInbound, resync, startBackfill]);
@@ -599,6 +616,16 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       const event = JSON.parse(raw.data) as ServerEvent;
       switch (event.type) {
         case "hello":
+          if (typeof event.at === "number") {
+            learnServerTime(event.at);
+            // A clock more than two minutes off puts wrong times on what this device sends. Said once a session.
+            const off = clockOffset();
+            if (Math.abs(off) > 120_000 && !clockWarned.current) {
+              clockWarned.current = true;
+              const lang = stateRef.current.settings.language;
+              toast(t(lang, "settings.clockOff", { minutes: Math.round(Math.abs(off) / 60_000) }));
+            }
+          }
           setStreamUp(true);
           setLinkUp(true);
           // A fresh copy once whatever waited for the connection has gone, so nothing sent meanwhile is
@@ -615,13 +642,23 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         case "ops":
           changes.current += 1;
           queueInbound(async () => {
-            const ops = await openOps(event.ops, (id) => findMessage(stateRef.current, id)?.senderId, stateRef.current.me.id);
+            const ops = await openOps(event.ops, {
+              senderOf: (id) => findMessage(stateRef.current, id)?.senderId,
+              chatOf: (id) => stateRef.current.chats.find((c) => c.id === id),
+              userId: stateRef.current.me.id,
+              lang: stateRef.current.settings.language,
+            });
             for (const op of ops) {
               noteOp(op);
               dispatch(op);
               notifyIncoming(op);
               // A message from someone who was typing or recording ends that at once, before the server's "off".
               if (op.type === "insert") dropTyper(op.message.chatId, op.message.senderId);
+              // A member joined without the group's key: this browser sends it, when it holds the key (lib/e2e/group.ts).
+              if (op.type === "keyNeeded") {
+                const chat = stateRef.current.chats.find((c) => c.id === op.chatId);
+                if (chat) void grantKeysTo(chat, stateRef.current.me.id, op.userId).catch(() => undefined);
+              }
             }
           });
           return;
@@ -859,10 +896,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         senderId: current.me.id,
         kind: input.kind,
         body: input.body ?? "",
-        meta: input.meta ?? {},
+        meta: input.kind === "poll" ? pollMeta(input.meta) : (input.meta ?? {}),
         replyToId: input.replyToId ?? null,
         forwarded: input.forwarded ?? false,
-        createdAt: Date.now(),
+        createdAt: serverNow(),
         ticks: "sending",
         starred: false,
         deleted: false,
@@ -958,7 +995,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           meta: out.meta,
           replyToId: job.input.replyToId ?? null,
           forwarded: job.input.forwarded ?? false,
-          createdAt: Date.now(),
+          createdAt: serverNow(),
           ticks: "sending",
           starred: false,
           deleted: false,
@@ -992,7 +1029,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         meta: input.meta ?? {},
         replyToId: input.replyToId ?? null,
         forwarded: input.forwarded ?? false,
-        createdAt: Date.now(),
+        createdAt: serverNow(),
         ticks: "sending",
         starred: false,
         deleted: false,
@@ -1018,7 +1055,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         delete next[id];
         return next;
       });
-      act({ type: "insert", message: { ...found, createdAt: Date.now(), ticks: "sending" }, bumpUnread: false });
+      act({ type: "insert", message: { ...found, createdAt: serverNow(), ticks: "sending" }, bumpUnread: false });
     },
     [act, runUpload],
   );

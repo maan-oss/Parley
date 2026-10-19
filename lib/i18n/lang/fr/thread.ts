@@ -78,6 +78,7 @@ export const fr: Translation<typeof en> = {
   "react.open": "Réagir",
   "msg.reply": "Répondre",
   "msg.forward": "Transférer",
+  "msg.saveToFiles": "Enregistrer dans mes fichiers",
   "msg.star": "Ajouter aux favoris",
   "msg.unstar": "Retirer des favoris",
   "msg.pin": "Épingler",

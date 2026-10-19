@@ -355,7 +355,7 @@ try {
     await A.getByPlaceholder("Search people").fill(who.handle);
     await A.getByText(who.name, { exact: false }).first().click();
   }
-  await A.getByRole("button", { name: "Next" }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await A.getByPlaceholder("Group name").fill(GROUP);
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
@@ -468,17 +468,37 @@ try {
   await sheet.getByRole("button", { name: "Send your current location" }).click();
   await check("a plain location arrives in Ben's chat", PLAIN.nth(plainBefore).waitFor({ timeout: T }));
 
-  // A second share ends by itself at its time. A third Ben screen runs a fake clock and jumps 16 minutes.
-  await attach(A, "Location");
-  await sheet.waitFor({ timeout: T });
-  await sheet.getByRole("button", { name: "Share live location", exact: true }).click();
-  await B.locator('[data-live-location][data-live-state="live"]').waitFor({ timeout: T });
+  // A second share ends by itself at its time. A third Ben screen runs a fake clock and jumps 16 minutes. The screen is a device
+  // of its own, signed in before the share starts, so the share is sealed to it: a device that signs in after a share can't
+  // read it until earlier messages are shared with it, and would show "Waiting for this message" instead.
   const ctxClock = await browser.newContext(desk);
   const K = await ctxClock.newPage();
   K.on("pageerror", (e) => errors.push(`K: ${e.message}`));
   await K.clock.install();
   await signIn(K, BEN);
   await K.goto(benChat);
+  for (let i = 0; i < 150; i++) {
+    // The database is only opened once it exists: opening it first would create an empty one, which the app then can't use.
+    const saved = await K.evaluate(() => new Promise(async (resolve) => {
+      const known = indexedDB.databases ? await indexedDB.databases() : [];
+      if (!known.some((d) => d.name === "parley-e2e")) return resolve(false);
+      const req = indexedDB.open("parley-e2e");
+      req.onerror = () => resolve(false);
+      req.onsuccess = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains("kv")) return (db.close(), resolve(false));
+        const r = db.transaction("kv", "readonly").objectStore("kv").get("registered");
+        r.onsuccess = () => (db.close(), resolve(!!r.result));
+        r.onerror = () => (db.close(), resolve(false));
+      };
+    })).catch(() => false);
+    if (saved) break;
+    await K.waitForTimeout(200);
+  }
+  await attach(A, "Location");
+  await sheet.waitFor({ timeout: T });
+  await sheet.getByRole("button", { name: "Share live location", exact: true }).click();
+  await B.locator('[data-live-location][data-live-state="live"]').waitFor({ timeout: T });
   const liveK = K.locator("[data-live-location]").last();
   await liveK.getByText(/^Live until /).waitFor({ timeout: T });
   await K.clock.fastForward("16:00");

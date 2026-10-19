@@ -1,5 +1,5 @@
 // Alerts for the Capacitor apps while closed. Ben's closed "android" shell gets one mock-FCM send (title names Ada, body
-// "Message", no text). Then Ben's closed "ios" shell gets one mock-APNs HTTP/2 request. Port 3298 serves the OAuth route,
+// "New message", no text). Then Ben's closed "ios" shell gets one mock-APNs HTTP/2 request. Port 3298 serves the OAuth route,
 // FCM (HTTP/1.1) and APNs (h2c). Start the server with:
 //   PARLEY_FCM_BASE_URL=http://127.0.0.1:3298 PARLEY_APNS_BASE_URL=http://127.0.0.1:3298
 //   PARLEY_APNS_KEY_FILE=e2e/fixtures/native-push/apns-test.p8 PARLEY_APNS_KEY_ID=TESTKEY123 PARLEY_APNS_TEAM_ID=TEAM123456
@@ -202,7 +202,7 @@ try {
   const sends = seen.fcm.filter((s) => s.body.message?.token === ANDROID_TOKEN);
   const m = sends[0]?.body.message ?? {};
   check("exactly one FCM send for the message", sends.length === 1, `got ${sends.length}`);
-  check("the FCM alert names Ada and says Message, never the text", /Ada/.test(m.notification?.title ?? "") && m.notification?.body === "Message" && !JSON.stringify(sends[0]?.body).includes(FIRST), JSON.stringify(m.notification));
+  check("the FCM alert names Ada and says New message, never the text", /Ada/.test(m.notification?.title ?? "") && m.notification?.body === "New message" && !JSON.stringify(sends[0]?.body).includes(FIRST), JSON.stringify(m.notification));
   check("the FCM alert carries a chat path, a tag and high priority", String(m.data?.url).startsWith("/chats/") && String(m.data?.tag).startsWith("chat-") && m.android?.priority === "high", JSON.stringify(m.data));
   check("the FCM request used an access token from the OAuth route", issued.has(sends[0]?.bearer));
 
@@ -224,7 +224,7 @@ try {
   check("exactly one APNs request for the iPhone token", apns.length === 1, `got ${apns.length}`);
   check("the APNs request has the topic, alert type and priority 10", req?.headers["apns-topic"] === "app.parley.messenger" && req.headers["apns-push-type"] === "alert" && req.headers["apns-priority"] === "10", JSON.stringify(req?.headers));
   check("the APNs JWT is signed with the test key", req?.jwt.ok && req.jwt.header.kid === "TESTKEY123" && req.jwt.claims.iss === "TEAM123456", JSON.stringify(req?.jwt));
-  check("the APNs alert names Ada, says Message, never the text", req?.body.aps?.alert?.body === "Message" && /Ada/.test(req.body.aps.alert.title) && !JSON.stringify(req.body).includes(SECOND) && req.body.url?.startsWith("/chats/"), JSON.stringify(req?.body));
+  check("the APNs alert names Ada, says New message, never the text", req?.body.aps?.alert?.body === "New message" && /Ada/.test(req.body.aps.alert.title) && !JSON.stringify(req.body).includes(SECOND) && req.body.url?.startsWith("/chats/"), JSON.stringify(req?.body));
 } catch (err) {
   check("native push scenario", false, err.message);
 } finally {

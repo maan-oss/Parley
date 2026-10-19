@@ -103,6 +103,7 @@ export const ar: Translation<typeof en> = {
   "react.open": "تفاعل",
   "msg.reply": "رد",
   "msg.forward": "إعادة توجيه",
+  "msg.saveToFiles": "حفظ في ملفاتي",
   "msg.star": "تمييز بنجمة",
   "msg.unstar": "إلغاء التمييز بنجمة",
   "msg.pin": "تثبيت",

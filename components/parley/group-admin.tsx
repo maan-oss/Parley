@@ -1,15 +1,16 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Link2, MessageSquare, Pencil, UserPlus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueFor } from "@/lib/look";
 import { groupPermissions, type GroupAction } from "@/lib/groups";
 import type { Chat, GroupWho } from "@/lib/types";
 import { inviteRefused } from "@/app/actions";
+import { sendInviteLink } from "@/lib/e2e/group";
 import { translator, type Key, type Translate } from "@/lib/i18n";
-import { answered } from "@/lib/i18n/errors";
+import { answered, failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
 import { Avatar, Button, Sheet, spring } from "./ui";
 import { useI18n, useT } from "./i18n";
@@ -188,9 +189,14 @@ export interface RefusedResult {
 
 // Names everyone whose "Groups" privacy refused the add, and offers to send them the invite link instead.
 export function RefusedSheet({ result, onClose }: { result: RefusedResult | null; onClose: () => void }) {
-  const { state, toast } = useApp();
-  const { t, locale, errorText } = useI18n();
+  const { state, toast, send, sync } = useApp();
+  const { t, lang, locale, errorText } = useI18n();
   const [busy, setBusy] = useState(false);
+  // The latest state, for the invite's messages: each one goes to a chat this screen already knows (lib/e2e/group.ts sendInviteLink).
+  const latest = useRef(state);
+  useLayoutEffect(() => {
+    latest.current = state;
+  }, [state]);
   const people = result?.refused ?? [];
   const title = people.length === 1 ? t("groups.refused.titleOne", { name: people[0].name.split(" ")[0] }) : t("groups.refused.titleMany", { count: people.length });
   // The sentence is made here from the names, in the person's language.
@@ -199,9 +205,21 @@ export function RefusedSheet({ result, onClose }: { result: RefusedResult | null
     if (!result) return;
     setBusy(true);
     const res = await answered(() => inviteRefused(result.chatId, people.map((p) => p.id)));
+    if (!res.ok) {
+      setBusy(false);
+      return toast(errorText(res));
+    }
+    const chat = latest.current.chats.find((c) => c.id === result.chatId);
+    const sent = chat
+      ? await sendInviteLink(chat, res.targets.map((x) => x.chatId), lang, {
+          send: (chatId, body) => send(chatId, { kind: "text", body }),
+          sync,
+          known: (chatId) => latest.current.chats.some((c) => c.id === chatId),
+        })
+      : failure("chats.gone");
     setBusy(false);
-    if (!res.ok) return toast(errorText(res));
-    toast(res.sent === 1 ? t("groups.refused.sent") : t("groups.refused.sentTo", { count: res.sent }));
+    if (!sent.ok) return toast(errorText(sent));
+    toast(sent.sent === 1 ? t("groups.refused.sent") : t("groups.refused.sentTo", { count: sent.sent }));
     onClose();
   };
   return (

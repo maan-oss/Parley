@@ -2,18 +2,26 @@ import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import { applyOps, readDoc } from "./docs";
 import { userFor } from "./accounts";
-import { removeMedia } from "./uploads";
-import { contactListOf, isContact, listedBy } from "./contacts";
-import { STATUS_BACKGROUNDS, isStatusFont } from "../look";
-import { SINGLE_EMOJI, STATUS_TTL, STATUS_VIDEO_MAX_SECONDS, THUMB_MAX_CHARS, THUMB_PATTERN, isLive } from "../status";
+import { removeMedia, mediaUnusable } from "./uploads";
+import { listedBy, contactListOf } from "./contacts";
+import { isViewOnceMedia } from "./view-once";
+import { checkEnvelope, envelopeFor } from "./e2e";
+import { audienceOf, statusRule, statusVisibleTo, type StatusRule } from "./status-audience";
+import { MAX_ENVELOPE_CHARS } from "../e2e/envelope";
+import { SINGLE_EMOJI, STATUS_TTL, isLive } from "../status";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import type { Op } from "../ops";
-import type { Settings, Status, StatusAudience, StatusMeta, StatusQuote, User } from "../types";
+import type { SettingsPatch, Status, StatusMeta, User } from "../types";
 
 // Status updates. The statuses table is the one true list; each person's saved copy gets the updates they
-// may see as ops, like everything else. Who may see an update is decided here, by statusVisibleTo, and
-// nowhere else: posting, privacy changes, blocking, the projection a reload gets, and the media route
-// all ask it. Someone who may not see an update never receives it, not even its id.
+// may see as ops, like everything else. Who may see an update is decided in lib/server/status-audience.ts, and
+// asked for here: posting, privacy changes, blocking, the projection a reload gets, and the media route all ask it.
+// Someone who may not see an update never receives it, not even its id.
+//
+// An update is sent sealed (lib/e2e/flow.ts): its words, look and picture are one ciphertext under the update's own key,
+// and that key comes in an envelope for each person who may see it. The server keeps that envelope trimmed to the
+// person's devices, and never reads the content. Its kind, times, files, who may see it, and the views and reactions
+// are plain. Updates from before this, which were sent in the clear, have no cipher and are read as they were.
 
 // Refusals carry a code (errors.status.*), so each person reads them in their own language.
 type Result = { ok: true } | Failure;
@@ -29,43 +37,8 @@ interface StatusRow {
   media: string | null;
   poster: string | null;
   created_at: number;
-}
-
-interface StatusRule {
-  audience: StatusAudience;
-  except: Set<string>;
-  only: Set<string>;
-}
-
-// The owner's choice, read from their saved settings. Accounts from before the choice existed share with all contacts.
-export async function statusRule(owner: string): Promise<StatusRule> {
-  const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [owner]);
-  const s = (row ? (JSON.parse(row.json) as { settings?: Partial<Settings> | null }).settings ?? {} : {}) as Partial<Settings>;
-  const audience: StatusAudience = s.statusAudience === "except" || s.statusAudience === "only" ? s.statusAudience : "contacts";
-  return { audience, except: new Set(s.statusExcept ?? []), only: new Set(s.statusOnly ?? []) };
-}
-
-async function blockedEitherWay(a: string, b: string): Promise<boolean> {
-  return (await one("SELECT 1 FROM blocks WHERE (user_id = ? AND blocked_id = ?) OR (user_id = ? AND blocked_id = ?)", [a, b, b, a])) !== undefined;
-}
-
-// Whether this viewer may see the owner's updates: they must be on the owner's contact list
-// (lib/server/contacts.ts), allowed by the owner's choice, and neither may have blocked the other.
-async function statusVisibleTo(owner: string, viewer: string, known?: StatusRule): Promise<boolean> {
-  if (owner === viewer) return true;
-  const rule = known ?? (await statusRule(owner));
-  if (rule.audience === "except" && rule.except.has(viewer)) return false;
-  if (rule.audience === "only" && !rule.only.has(viewer)) return false;
-  if (await blockedEitherWay(owner, viewer)) return false;
-  return await isContact(owner, viewer);
-}
-
-// Everyone who may see this owner's updates right now.
-async function audienceOf(owner: string): Promise<string[]> {
-  const rule = await statusRule(owner);
-  const out: string[] = [];
-  for (const c of await contactListOf(owner)) if (await statusVisibleTo(owner, c, rule)) out.push(c);
-  return out;
+  // The sealed content of an encrypted update (null for one sent in the clear).
+  cipher: string | null;
 }
 
 // Writes ops into one person's saved copy and pushes them to their open tabs.
@@ -102,12 +75,21 @@ function parseMeta(raw: string): StatusMeta | undefined {
 }
 
 // One update as this viewer sees it. The owner's copy carries who viewed it and who reacted; anyone
-// else's carries only whether they've seen it and their own reaction. Every object is built fresh, so
-// it can be passed from the server to the browser.
+// else's carries only whether they've seen it and their own reaction. For an encrypted update, the viewer's
+// envelope comes with it (their copy of the key), and nothing else about its content is in the clear.
+// Every object is built fresh, so it can be passed from the server to the browser.
 async function toStatus(viewer: string, row: StatusRow): Promise<Status> {
   const s: Status = { id: row.id, userId: row.user_id, kind: row.kind, body: row.body, bg: row.bg, createdAt: row.created_at, viewed: false };
-  const meta = parseMeta(row.meta);
-  if (meta) s.meta = meta;
+  if (row.cipher !== null) {
+    s.body = "";
+    s.bg = "";
+    s.cipher = row.cipher;
+    const kept = await one<{ envelope: string }>("SELECT envelope FROM status_envelopes WHERE status_id = ? AND user_id = ?", [row.id, viewer]);
+    if (kept) s.envelope = kept.envelope;
+  } else {
+    const meta = parseMeta(row.meta);
+    if (meta) s.meta = meta;
+  }
   if (row.user_id === viewer) {
     s.viewed = true;
     const views = await all<{ viewer_id: string; at: number }>("SELECT viewer_id, at FROM status_views WHERE status_id = ? ORDER BY at", [row.id]);
@@ -122,13 +104,24 @@ async function toStatus(viewer: string, row: StatusRow): Promise<Status> {
   return s;
 }
 
+// The update as this person is given it, or null when they can't have it. An encrypted update reaches a person only with a key
+// in their envelope, which is kept when the update is posted for each person who may see it then (postStatus).
+async function deliverable(viewer: string, row: StatusRow): Promise<Status | null> {
+  const s = await toStatus(viewer, row);
+  if (s.cipher !== undefined && s.envelope === undefined && row.user_id !== viewer) return null;
+  return s;
+}
+
 // Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts).
 export async function statusesFor(viewer: string): Promise<Status[]> {
   const now = Date.now();
   const out: Status[] = [];
   for (const owner of new Set([viewer, ...(await listedBy(viewer))])) {
     if (owner !== viewer && !(await statusVisibleTo(owner, viewer))) continue;
-    for (const row of await liveRowsOf(owner, now)) out.push(await toStatus(viewer, row));
+    for (const row of await liveRowsOf(owner, now)) {
+      const s = await deliverable(viewer, row);
+      if (s) out.push(s);
+    }
   }
   return out.sort((a, b) => b.createdAt - a.createdAt);
 }
@@ -147,64 +140,63 @@ export async function statusContactsFor(viewer: string): Promise<User[]> {
 
 const MEDIA_SRC = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 
-// The media id behind a file the actor uploaded, if its type fits.
-async function ownMedia(actor: string, src: unknown, type: RegExp): Promise<string | null> {
+// The most a sealed update may hold: its words, look and small preview, sealed. Anything bigger is refused.
+const MAX_STATUS_CIPHER_CHARS = 200_000;
+
+// A file of the actor's that is finished, for an update. An update's files are encrypted, so their type isn't known here.
+async function ownedFile(actor: string, src: unknown): Promise<string | null> {
   const id = typeof src === "string" ? MEDIA_SRC.exec(src)?.[1] : undefined;
   if (!id) return null;
-  const row = await one<{ owner_id: string; mime: string }>("SELECT owner_id, mime FROM media WHERE id = ?", [id]);
-  return row && row.owner_id === actor && type.test(row.mime) ? id : null;
+  const row = await one<{ owner_id: string }>("SELECT owner_id FROM media WHERE id = ?", [id]);
+  if (!row || row.owner_id !== actor) return null;
+  if (await isViewOnceMedia(id)) return null;
+  return (await mediaUnusable(id, false)) ? null : id;
 }
 
-const finite = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n);
-
-function cleanMeta(meta: StatusMeta | undefined): StatusMeta {
-  const out: StatusMeta = {};
-  if (!meta || typeof meta !== "object") return out;
-  if (typeof meta.caption === "string" && meta.caption.trim()) out.caption = meta.caption.trim().slice(0, 700);
-  if (finite(meta.w) && finite(meta.h) && meta.w > 0 && meta.h > 0) {
-    out.w = Math.min(10_000, Math.round(meta.w));
-    out.h = Math.min(10_000, Math.round(meta.h));
-  }
-  if (typeof meta.thumb === "string" && meta.thumb.length <= THUMB_MAX_CHARS && THUMB_PATTERN.test(meta.thumb)) out.thumb = meta.thumb;
-  if (isStatusFont(meta.font) && meta.font !== "sans") out.font = meta.font;
-  return out;
+// Whether an envelope holds a key for at least one device. A person without one is given no copy.
+function hasEntries(envelope: string): boolean {
+  return Object.keys((JSON.parse(envelope) as { c: Record<string, unknown> }).c).length > 0;
 }
 
+async function storeKey(statusId: string, userId: string, envelope: string) {
+  await run("INSERT INTO status_envelopes (status_id, user_id, envelope) VALUES (?, ?, ?)", [statusId, userId, envelope]);
+}
+
+// Posts an update, sealed by the browser. Its envelope is checked as a message's is (it comes from one of the poster's devices),
+// its files must be the poster's and finished, and each person who may see the update keeps their own trimmed copy of the key.
+// A plain update is refused: nothing the server could read is kept for a new one.
 export async function postStatus(actor: string, s: Status, clientId: string): Promise<Result> {
   if (!s || typeof s.id !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(s.id)) return failure("status.cantShare");
   if (s.kind !== "text" && s.kind !== "photo" && s.kind !== "video") return failure("status.kindUnsupported");
-  // The check for an update with this id, the media checks and the insert are one write, so a repeated post can't insert twice.
+  if (typeof s.cipher !== "string" || s.cipher.length === 0 || s.cipher.length > MAX_STATUS_CIPHER_CHARS) return failure("e2e.badEnvelope");
+  if (typeof s.envelope !== "string") return failure("e2e.badEnvelope");
+  // Empty is allowed: an update with nobody else to see it still keeps the poster's own copy.
+  const sent = await checkEnvelope(actor, s.envelope, MAX_ENVELOPE_CHARS, true);
+  if (!sent.ok) return failure(sent.code);
+  let media: string | null = null;
+  let poster: string | null = null;
+  if (s.kind !== "text") {
+    media = await ownedFile(actor, s.meta?.src);
+    if (!media) return failure(s.kind === "photo" ? "media.photoNotUploaded" : "media.videoNotUploaded");
+  }
+  if (s.kind === "video") {
+    poster = await ownedFile(actor, s.meta?.poster);
+    if (!poster) return failure("media.posterNotUploaded");
+  }
+  // The check for an update with this id, and the insert, are one write, so a repeated post can't insert twice.
   return tx<Result>(async () => {
     const existing = await statusRow(s.id);
     if (existing) return existing.user_id === actor ? ok : failure("status.cantShare");
-    const meta = cleanMeta(s.meta);
-    let body = typeof s.body === "string" ? s.body : "";
-    let media: string | null = null;
-    let poster: string | null = null;
-    if (s.kind === "text") {
-      body = body.trim();
-      if (!body) return failure("status.empty");
-      if (body.length > 700) return failure("status.tooLong");
-    } else if (s.kind === "photo") {
-      media = await ownMedia(actor, body, /^image\//);
-      if (!media) return failure("media.photoNotUploaded");
-    } else {
-      media = await ownMedia(actor, body, /^video\/(mp4|webm|quicktime)$/);
-      if (!media) return failure("media.videoNotUploaded");
-      poster = await ownMedia(actor, s.meta?.poster, /^image\/jpeg$/);
-      if (!poster) return failure("media.posterNotUploaded");
-      const duration = s.meta?.duration;
-      if (!finite(duration) || duration <= 0) return failure("media.videoLengthUnreadable");
-      if (duration > STATUS_VIDEO_MAX_SECONDS + 0.5) return failure("status.videoTooLong", { count: STATUS_VIDEO_MAX_SECONDS });
-      meta.poster = `/media/${poster}`;
-      meta.duration = Math.round(duration * 10) / 10;
-    }
-    const bg = typeof s.bg === "string" && STATUS_BACKGROUNDS[s.bg] ? s.bg : "dusk";
-    const now = Date.now();
-    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", [s.id, actor, s.kind, body, bg, JSON.stringify(meta), media, poster, now]);
+    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, created_at, cipher) VALUES (?, ?, ?, '', '', '{}', ?, ?, ?, ?)", [s.id, actor, s.kind, media, poster, Date.now(), s.cipher]);
     const row = (await statusRow(s.id))!;
+    await storeKey(s.id, actor, envelopeFor(sent.envelope, sent.owners, actor));
     await deliver(actor, [{ type: "addStatus", status: await toStatus(actor, row) }], clientId);
-    for (const c of await audienceOf(actor)) await deliver(c, [...(await profileOps(c, actor)), { type: "addStatus", status: await toStatus(c, row) }]);
+    for (const c of await audienceOf(actor)) {
+      const copy = envelopeFor(sent.envelope, sent.owners, c);
+      if (!hasEntries(copy)) continue;
+      await storeKey(s.id, c, copy);
+      await deliver(c, [...(await profileOps(c, actor)), { type: "addStatus", status: await toStatus(c, row) }]);
+    }
     return ok;
   });
 }
@@ -294,23 +286,14 @@ export async function reactToStatus(actor: string, statusId: string, emoji: stri
 
 // ----- Replies -----
 
-// What a reply to an update shows of it. The server builds it, so a quote can't be made up, and only
-// someone who may see the update can reply to it.
-export async function statusQuote(actor: string, statusId: unknown): Promise<StatusQuote | { error: ErrorCode }> {
-  const row = typeof statusId === "string" ? await statusRow(statusId) : undefined;
-  if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor))) return { error: "status.gone" };
-  if (row.user_id === actor) return { error: "status.replyOwn" };
-  const meta = parseMeta(row.meta) ?? {};
-  const quote: StatusQuote = { id: row.id, ownerId: row.user_id, kind: row.kind, text: row.kind === "text" ? row.body : (meta.caption ?? ""), bg: row.bg };
-  if (meta.thumb) quote.thumb = meta.thumb;
-  return quote;
-}
+// A reply to an update is built by the browser from what it has opened, and sent sealed in the reply (lib/e2e/flow.ts), so the
+// server has no quote of an update to check. The reply itself is an ordinary encrypted message.
 
 // ----- Privacy -----
 
-const AUDIENCES: StatusAudience[] = ["contacts", "except", "only"];
+const AUDIENCES: StatusRule["audience"][] = ["contacts", "except", "only"];
 
-export function statusSettingsProblem(patch: Partial<Settings>): ErrorCode | null {
+export function statusSettingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.statusAudience !== undefined && !AUDIENCES.includes(patch.statusAudience)) return "settings.statusAudienceUnavailable";
   for (const key of ["statusExcept", "statusOnly"] as const) {
     const list = patch[key];
@@ -329,7 +312,10 @@ async function resync(owner: string, viewer: string, was: boolean, now: boolean)
   if (live.length === 0) return;
   if (now) {
     const ops: Op[] = await profileOps(viewer, owner);
-    for (const row of live) ops.push({ type: "addStatus", status: await toStatus(viewer, row) });
+    for (const row of live) {
+      const s = await deliverable(viewer, row);
+      if (s) ops.push({ type: "addStatus", status: s });
+    }
     await deliver(viewer, ops);
   } else {
     await deliver(viewer, live.map((row): Op => ({ type: "removeStatus", id: row.id })));

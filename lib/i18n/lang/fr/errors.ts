@@ -305,4 +305,5 @@ export const fr: Translation<typeof en> = {
   "pin.wrongWait_one": "Code PIN erroné. Trop d’essais\u00a0: patientez {count}\u00a0seconde avant le prochain.",
   "pin.wrongWait_other": "Code PIN erroné. Trop d’essais\u00a0: patientez {count}\u00a0secondes avant le prochain.",
   "export.unreadable": "Impossible de lire vos données.",
+  "appLock.storage": "Ce navigateur ne conserve pas le code PIN du verrouillage de l’application, donc le verrouillage ne peut pas être activé ici.",
 };

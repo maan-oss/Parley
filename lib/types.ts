@@ -27,8 +27,14 @@ export type ThemeMode = "light";
 export type Disappearing = "off" | "24h" | "7d" | "90d";
 // The short sounds an incoming message can play. Each is made with the Web Audio API (components/parley/tones.ts).
 export type ToneName = "glass" | "pop" | "chime" | "drop";
-// When photos and videos from other people load by themselves: on any network, only on Wi-Fi, or only when tapped.
+// When media from other people loads by itself: on any network, only on Wi-Fi, or only when tapped.
 export type AutoDownload = "cellular" | "wifi" | "never";
+// The kinds of media with their own setting. Documents aren't among them: a browser can't keep a document on the device
+// except by downloading it, so a document always waits for a tap.
+export type AutoMediaKind = "photos" | "videos" | "audio";
+export type MediaAutoDownload = Record<AutoMediaKind, AutoDownload>;
+// A change to the settings. It may name one kind of media alone; the rest of the choices stay as they are.
+export type SettingsPatch = Omit<Partial<Settings>, "mediaAutoDownload"> & { mediaAutoDownload?: Partial<MediaAutoDownload> };
 // Who may see a part of someone's profile. "contacts" is defined once, in lib/server/contacts.ts.
 export type Visibility = "everyone" | "contacts" | "nobody";
 // Who sees your status updates: all your contacts, your contacts except some, or only some of them.
@@ -97,10 +103,13 @@ export interface Meta {
   title?: string;
   startsAt?: number;
   rsvps?: Record<Id, RsvpChoice>;
-  // polls
+  // polls. An encrypted poll's question, options and multi are sealed in its message, so the server's copy has none of them.
   question?: string;
   options?: PollOption[];
   multi?: boolean;
+  // An encrypted poll's votes: each voter's whole selection, sealed with the poll's key (lib/e2e/poll.ts). The server keeps these
+  // in each copy and never reads them; a plain poll keeps its votes in options instead.
+  votes?: Record<Id, string>;
   // stickers and text backgrounds
   glyph?: string;
   hue?: number;
@@ -118,6 +127,12 @@ export interface Meta {
   preview?: LinkPreview;
   // Live location: where the sender is now, until the share runs out or they stop it.
   live?: LiveShare;
+  // The share's latest position, sealed with the share's key (lib/e2e/secret.ts). The server keeps this in each copy instead of
+  // lat and lng, and the browser opens it with `key`.
+  liveCipher?: string;
+  // The content key of a message's sealed parts, as its payload carries it (base64). Set in the browser only: the server
+  // never keeps it.
+  key?: string;
   // A message in a broadcast list's own thread: the one-to-one copy each recipient got. Built by the server.
   copies?: BroadcastCopy[];
   // A system line ("Ada added Ben"), as a key and its values, so each person reads it in their own language
@@ -238,6 +253,16 @@ export interface Chat {
   // A group's rules, set by its admins. Missing on one-to-one chats and on copies saved before they existed
   // (see groupPermissions in lib/groups.ts for the defaults).
   permissions?: GroupPermissions;
+  // An encrypted group (lib/e2e/group.ts): its name and description are sealed under the group's key. The server keeps
+  // "" for `name` and `description`; the browser fills them in from these. A legacy group has none of the fields below.
+  nameCipher?: string;
+  // "" when the group has no description.
+  descriptionCipher?: string;
+  // This person's envelope for the group's key, and who sealed it. "" when this person has no key yet.
+  keyEnvelope?: string;
+  keyFrom?: Id;
+  // The members who still have no key, listed to the members only, so one of them can send it (lib/e2e/group.ts).
+  keyless?: Id[];
 }
 
 // Who may do something in a group: everyone in it, or only its admins.
@@ -266,8 +291,10 @@ export interface Status {
   id: Id;
   userId: Id;
   kind: "text" | "photo" | "video";
-  // The words of a text update, or the /media/ path of the photo or the video clip.
+  // The words of a text update, or the /media/ path of the photo or the video clip. Empty for an encrypted update until the browser
+  // has opened it (lib/e2e/flow.ts).
   body: string;
+  // The background. Empty for an encrypted update until it is opened, as body is.
   bg: string;
   createdAt: number;
   viewed: boolean;
@@ -279,6 +306,10 @@ export interface Status {
   reactions?: { id: Id; emoji: string; at: number }[];
   // The emoji you reacted with, on someone else's update.
   myReaction?: string;
+  // An encrypted update's content, sealed under the update's own key (lib/e2e/secret.ts). Opened into body, bg and meta.
+  cipher?: string;
+  // An encrypted update's key, for the person whose copy this is: an envelope (lib/e2e/envelope.ts) trimmed to their devices.
+  envelope?: string;
 }
 
 export interface StatusMeta {
@@ -292,6 +323,11 @@ export interface StatusMeta {
   duration?: number;
   // Text updates: the face the words are set in (STATUS_FONTS in lib/look.ts). Missing means the default.
   font?: string;
+  // Photos and videos: the /media/ path of the file. Sent with an encrypted update so the server can keep and check it; the copies
+  // people see carry it inside the sealed content instead.
+  src?: string;
+  // Set on an encrypted update this browser can't open yet (it has no key for it).
+  undecryptable?: boolean;
 }
 
 export interface CallLog {
@@ -357,15 +393,22 @@ export interface Settings {
     calls: boolean;
     previews: boolean;
     sounds: boolean;
+    // An alert when someone reacts to a message of mine. Separate from messages, so reactions can stay quiet.
+    reactions: boolean;
   };
   listFilter: "all" | "unread" | "groups" | "personal";
   // The sound an incoming message plays while Parley is open, when Sounds is on.
   tone: ToneName;
   // New chats start with this disappearing-messages timer. Each chat can still change its own.
   defaultDisappearing: Disappearing;
+  // How long call logs are kept, on the timers that messages use. Off keeps them until they're deleted.
+  callLogKeep: Disappearing;
+  // Photos go up as they were taken, not reduced to 1280 pixels. Videos and documents always go up as they are.
+  fullQualityPhotos: boolean;
   // On: an archived chat stays archived when a message arrives. Off: it comes back to Chats.
   keepArchived: boolean;
-  mediaAutoDownload: AutoDownload;
+  // When photos, videos and voice messages from other people load by themselves, per kind. A document waits for a tap.
+  mediaAutoDownload: MediaAutoDownload;
   // On: links you send get a preview card (the server fetches the page), and cards show in your chats.
   // Off: nothing is fetched for links you send, and no cards show.
   linkPreviews: boolean;

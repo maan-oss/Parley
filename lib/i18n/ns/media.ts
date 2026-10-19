@@ -27,6 +27,8 @@ export const en = {
   loadPhotos_one: "Load {count} photo",
   loadPhotos_other: "Load {count} photos",
   loadVideo: "Load video",
+  "sendOriginal": "Send original",
+  "sendOriginalOn": "Sending the original file, as it was taken",
   "viewOnce.title": "View once",
   "viewOnce.photoTitle": "View once photo",
   "viewOnce.videoTitle": "View once video",
@@ -131,4 +133,13 @@ export const en = {
   "photo.zoom": "Zoom",
   "photo.saving": "Saving…",
   "photo.save": "Save photo",
+  // Files: the personal library in Message yourself (saved-files.tsx).
+  "files.title": "Files",
+  "files.add": "Add file",
+  "files.empty": "No files saved yet",
+  "files.emptyText": "Save photos, videos, voice messages and documents from any chat with Save to my files, or add a file here. Only you can see them.",
+  "files.total_one": "{count} file · {size}",
+  "files.total_other": "{count} files · {size}",
+  "files.saved": "Saved to my files",
+  "files.uploading": "Uploading…",
 } satisfies Messages;

@@ -1,6 +1,7 @@
 import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
-import type { BroadcastList, Chat, ChatFolder, Community, GroupPermissions, Id, LinkPreview, Message, Settings, State, Status, CallLog, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
+import type { BroadcastList, Chat, ChatFolder, Community, GroupPermissions, Id, LinkPreview, Message, SettingsPatch, State, Status, CallLog, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
+import { mergeSettings } from "./settings-merge";
 
 // Every change to a person's view of Parley is one of these operations.
 // Client-made changes are applied at once (optimistic) and sent to the server, which
@@ -13,7 +14,10 @@ export type Op =
   | { type: "star"; messageId: Id; value: boolean }
   | { type: "pin"; messageId: Id; value: boolean; at: number; until?: number }
   | { type: "edit"; messageId: Id; body: string; cipher?: string }
+  // A vote on a plain poll (before encryption): the option picked. A vote on an encrypted poll is the voter's whole selection,
+  // sealed with the poll's key; the server keeps it as meta.votes[userId] and does not read it.
   | { type: "vote"; messageId: Id; index: number; userId: Id }
+  | { type: "vote"; messageId: Id; cipher: string; userId: Id }
   // A person answers a group event. `choice: null` takes the answer back.
   | { type: "rsvp"; messageId: Id; userId: Id; choice: RsvpChoice | null }
   | { type: "ticks"; messageIds: Id[]; ticks: Ticks; at?: number }
@@ -21,8 +25,10 @@ export type Op =
   | { type: "viewOnceOpened"; messageId: Id; userId: Id; at: number }
   // The card for a message's web link, or null to drop it. Sent by the server only.
   | { type: "linkPreview"; messageId: Id; preview: LinkPreview | null }
-  // A new position for a live location, and the sender stopping it early.
+  // A new position for a live location, and the sender stopping it early. An encrypted share's position travels sealed with
+  // the share's key (cipher); a share started in the clear, before encryption, still sends lat and lng.
   | { type: "liveLocation"; messageId: Id; lat: number; lng: number; at: number }
+  | { type: "liveLocation"; messageId: Id; cipher: string; at: number }
   | { type: "liveStop"; messageId: Id; at: number }
   // Your own settings for one chat. `locked` is set by the server only, after the PIN is checked.
   | { type: "older"; chatId: Id; messages: Message[]; more: boolean }
@@ -36,7 +42,7 @@ export type Op =
   | { type: "setMembers"; chatId: Id; memberIds: Id[]; message: Message | null }
   | { type: "block"; userId: Id; value: boolean }
   | { type: "report"; chatId: Id; at: number }
-  | { type: "settings"; patch: Partial<Settings> }
+  | { type: "settings"; patch: SettingsPatch }
   | { type: "profile"; name: string; about: string }
   // Meet people: languages, interests, area, and who can find you. The server checks it and sends back the whole profile.
   | { type: "meet"; patch: Partial<MeetProfile> }
@@ -47,7 +53,11 @@ export type Op =
   // A group's photo, set by one of its admins. The server adds the "changed the group photo" line.
   | { type: "chatPhoto"; chatId: Id; src: string; message: Message | null }
   // A group's name or description, and its rules. The server checks who may, and adds the line saying who did it.
-  | { type: "groupInfo"; chatId: Id; patch: { name?: string; description?: string }; message: Message | null }
+  // A group's name or description. An encrypted group carries them sealed (nameCipher, descriptionCipher; "" for no description),
+  // and the server never sees them in clear; a legacy group carries them plain.
+  | { type: "groupInfo"; chatId: Id; patch: { name?: string; description?: string; nameCipher?: string; descriptionCipher?: string }; message: Message | null }
+  // Sent to a group's members when someone in it has no key yet. A member whose browser has the key sends it (lib/e2e/group.ts).
+  | { type: "keyNeeded"; chatId: Id; userId: Id }
   | { type: "groupPermissions"; chatId: Id; patch: Partial<GroupPermissions>; message: Message | null }
   // Someone made a group admin, or dismissed as one. Only the person it happens to gets a line.
   | { type: "admin"; chatId: Id; userId: Id; value: boolean; message: Message | null }
@@ -119,7 +129,18 @@ export function reduce(state: State, op: Op): State {
     case "insert": {
       // A message already here is not added twice: a send that is repeated after a reload (its copy arrived first), or one
       // the server echoes back.
-      if ((state.messages[op.message.chatId] ?? []).some((m) => m.id === op.message.id)) return state;
+      const existing = (state.messages[op.message.chatId] ?? []).find((m) => m.id === op.message.id);
+      if (existing) {
+        // The server's copy carries the server's time. A copy sent from this device was stamped with its own clock, so
+        // it takes the server's time here: a device whose clock is off then shows the right time for what it sent.
+        if (existing.createdAt === op.message.createdAt) return state;
+        const retimed = { ...existing, createdAt: op.message.createdAt };
+        return {
+          ...state,
+          messages: { ...state.messages, [op.message.chatId]: state.messages[op.message.chatId].map((m) => (m.id === existing.id ? retimed : m)) },
+          chats: state.chats.map((c) => (c.id === op.message.chatId && c.lastAt === existing.createdAt ? { ...c, lastAt: op.message.createdAt } : c)),
+        };
+      }
       const list = [...(state.messages[op.message.chatId] ?? []), op.message];
       const chats = state.chats.map((c) =>
         c.id !== op.message.chatId
@@ -186,7 +207,10 @@ export function reduce(state: State, op: Op): State {
 
     case "vote":
       return mapMessage(state, op.messageId, (m) => {
-        // Single-choice polls: a new pick replaces the old one. Multi-choice polls: each option toggles on its own.
+        // An encrypted poll: the voter's whole selection replaces their last one. Only the sealed form is kept here; the browser
+        // opens it with the poll's key when it draws the tally (components/parley/messages.tsx).
+        if ("cipher" in op) return { ...m, meta: { ...m.meta, votes: { ...(m.meta.votes ?? {}), [op.userId]: op.cipher } } };
+        // Plain polls. Single-choice polls: a new pick replaces the old one. Multi-choice polls: each option toggles on its own.
         const multi = !!m.meta.multi;
         const options = (m.meta.options ?? []).map((o, i) => {
           const has = o.votes.includes(op.userId);
@@ -243,7 +267,18 @@ export function reduce(state: State, op: Op): State {
       return mapMessage(state, op.messageId, (m) => {
         const live = m.meta.live;
         if (m.deleted || !live || live.ended || op.at < live.at) return m;
-        return { ...m, meta: { ...m.meta, lat: op.lat, lng: op.lng, live: { ...live, at: op.at } } };
+        const meta = { ...m.meta, live: { ...live, at: op.at } };
+        if ("cipher" in op) {
+          // An encrypted position replaces any plain one, so the server's copy keeps only the sealed position.
+          delete meta.lat;
+          delete meta.lng;
+          meta.liveCipher = op.cipher;
+        } else {
+          delete meta.liveCipher;
+          meta.lat = op.lat;
+          meta.lng = op.lng;
+        }
+        return { ...m, meta };
       });
 
     case "liveStop":
@@ -329,7 +364,7 @@ export function reduce(state: State, op: Op): State {
       return { ...state, reports: [...state.reports, { chatId: op.chatId, at: op.at }] };
 
     case "settings":
-      return { ...state, settings: { ...state.settings, ...op.patch } };
+      return { ...state, settings: mergeSettings(state.settings, op.patch) };
 
     case "meet":
       return { ...state, meet: { ...state.meet, ...op.patch } };
@@ -362,8 +397,14 @@ export function reduce(state: State, op: Op): State {
       const patch: Partial<Chat> = {};
       if (op.patch.name !== undefined) patch.name = op.patch.name;
       if (op.patch.description !== undefined) patch.description = op.patch.description;
+      if (op.patch.nameCipher !== undefined) patch.nameCipher = op.patch.nameCipher;
+      if (op.patch.descriptionCipher !== undefined) patch.descriptionCipher = op.patch.descriptionCipher;
       return withLine({ ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, ...patch } : c)) }, op.chatId, op.message);
     }
+
+    // Handled by the browser (lib/e2e/group.ts); a saved copy has nothing to change.
+    case "keyNeeded":
+      return state;
 
     case "groupPermissions":
       return withLine(

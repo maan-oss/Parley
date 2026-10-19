@@ -7,6 +7,7 @@ import { Copy, Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucid
 import { recoverAccount, signIn, signUp, accountStatus, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { cn } from "@/lib/cn";
+import { browserRegion } from "@/lib/region";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import type { Failure } from "@/lib/i18n/errors";
@@ -14,7 +15,7 @@ import { CharCount, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Se
 import { LinkWithCode } from "./link-with-code";
 import { copyToClipboard } from "@/lib/clipboard";
 import { useI18n } from "./i18n";
-import { LanguageChips } from "./language-picker";
+import { LanguageButton } from "./language-picker";
 
 // The bot check (Cloudflare Turnstile) is shown only when the server has it set up (botCheckSiteKey). Each token works
 // once, so the check is reset after every refused try.
@@ -316,7 +317,7 @@ export function AuthScreen({ linkToken = null }: { linkToken?: string | null }) 
         return done();
       }
       if (mode === "up") {
-        const res = await signUp({ name, handle, password, phone, language: lang, botToken: botToken.current });
+        const res = await signUp({ name, handle, password, phone, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current });
         if (!res.ok) return refuse(res);
         setCreated(true);
         return setRecoveryCode(res.recoveryCode);
@@ -610,7 +611,7 @@ export function AuthScreen({ linkToken = null }: { linkToken?: string | null }) 
         )}
       </div>
 
-      <LanguageChips value={lang} onChange={chooseLanguage} />
+      <LanguageButton value={lang} onChange={chooseLanguage} />
     </Shell>
   );
 }

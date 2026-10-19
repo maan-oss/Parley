@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { Check, Crop, RotateCw, Send, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Check, Crop, Maximize2, RotateCw, Send, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { useI18n } from "./i18n";
@@ -140,6 +140,10 @@ function fit(w: number, h: number, maxW: number, maxH: number) {
   return { width: Math.max(1, w * scale), height: Math.max(1, h * scale) };
 }
 
+// The formats a browser can show, and the largest file that goes up as the original (the same limit as a clip).
+const ORIGINAL_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const MAX_ORIGINAL_BYTES = 100 * 1024 * 1024;
+
 function toJpeg(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("canvas"))), "image/jpeg", quality));
 }
@@ -153,6 +157,7 @@ export function sendIconNudge(size: number, rtl: boolean) {
 
 export function PhotoEditor({
   file,
+  keepOriginal = false,
   initialCaption = "",
   initialViewOnce = false,
   allowViewOnce = true,
@@ -164,6 +169,8 @@ export function PhotoEditor({
   onError,
 }: {
   file: File;
+  // Sent as the file was taken when nothing was cropped or turned (the full quality setting).
+  keepOriginal?: boolean;
   initialCaption?: string;
   initialViewOnce?: boolean;
   // Off where view once can't be sent (a broadcast list): the "1" button isn't shown.
@@ -187,6 +194,8 @@ export function PhotoEditor({
   const [cropping, setCropping] = useState(false);
   const [caption, setCaption] = useState(initialCaption);
   const [viewOnce, setViewOnce] = useState(initialViewOnce);
+  // Send original: the file goes up exactly as it is, edits set aside (README: Send original). Starts as the Settings choice.
+  const [original, setOriginal] = useState(keepOriginal);
   const [stage, setStage] = useState({ w: 0, h: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -438,6 +447,12 @@ export function PhotoEditor({
     if (!bmp) return;
     const text = viewOnce ? "" : caption.trim();
     const { rw: w, rh: h } = rotatedSize(bmp, rotation);
+    if (original) {
+      if (!ORIGINAL_TYPES.includes(file.type)) return onError(failure("media.originalType"));
+      if (file.size > MAX_ORIGINAL_BYTES) return onError(failure("media.originalTooBig", { size: "100 MB" }));
+      onSend({ blob: file, w: bmp.width, h: bmp.height, caption: text, viewOnce });
+      return;
+    }
     const cw = crop.w * w;
     const ch = crop.h * h;
     const scale = Math.min(1, MAX_SIDE / Math.max(cw, ch));
@@ -622,6 +637,16 @@ export function PhotoEditor({
                     dir="auto"
                     className="min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-white/50 disabled:cursor-not-allowed"
                   />
+                  <button
+                    type="button"
+                    aria-label={t("media.sendOriginal")}
+                    aria-pressed={original}
+                    title={original ? t("media.sendOriginalOn") : t("media.sendOriginal")}
+                    onClick={() => setOriginal((v) => !v)}
+                    className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-colors", original ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
+                  >
+                    <Maximize2 size={19} strokeWidth={original ? 2.1 : 1.8} />
+                  </button>
                   {allowViewOnce && (
                     <button
                       type="button"

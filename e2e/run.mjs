@@ -194,7 +194,7 @@ try {
   step = "group";
   await A.goto(`${BASE}/new/group`);
   await A.getByText(BEN.name, { exact: false }).first().click();
-  await A.getByRole("button", { name: "Next" }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await A.getByPlaceholder("Group name").fill("Ada and Ben group");
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });

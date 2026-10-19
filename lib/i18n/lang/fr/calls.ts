@@ -303,4 +303,7 @@ export const fr: Translation<typeof en> = {
   "log.noAnswer": "pas de réponse",
   "toast.missedVoice": "Appel vocal manqué de {name}",
   "toast.missedVideo": "Appel vidéo manqué de {name}",
+  "push.incomingVoice": "Appel vocal entrant",
+  "push.incomingVideo": "Appel vidéo entrant",
+  "control.pip": "Image dans l’image",
 };

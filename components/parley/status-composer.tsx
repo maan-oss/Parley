@@ -456,7 +456,8 @@ export function PhotoComposer({ file, onClose }: { file: File; onClose: () => vo
       item: { key, kind: "photo", preview, progress: 0, error: null },
       job: async (report) => {
         const id = uid();
-        const res = await uploadBlob(id, photo.blob, { onProgress: report });
+        // Encrypted before it goes up (lib/e2e/media.ts): the key travels in the update's sealed content, to the people who may see it.
+        const res = await uploadBlob(id, photo.blob, { onProgress: report, encrypt: true });
         if (!res.ok) return res;
         const meta: Status["meta"] = { w: photo.w, h: photo.h, caption: photo.caption.trim() || undefined, thumb: await makeThumb(preview) };
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "photo", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
@@ -502,11 +503,11 @@ export function VideoComposer({ video, onClose, onPickAnother }: { video: Picked
       item: { key, kind: "video", preview: v.poster, progress: 0, error: null },
       job: async (report) => {
         const posterId = uid();
-        const posterRes = await uploadBlob(posterId, await dataUrlToBlob(v.poster));
+        const posterRes = await uploadBlob(posterId, await dataUrlToBlob(v.poster), { encrypt: true });
         if (!posterRes.ok) return posterRes;
         report(0.06);
         const id = uid();
-        const res = await uploadBlob(id, v.file, { onProgress: (p) => report(0.06 + p * 0.94) });
+        const res = await uploadBlob(id, v.file, { onProgress: (p) => report(0.06 + p * 0.94), encrypt: true });
         if (!res.ok) return res;
         const meta: Status["meta"] = {
           w: v.w,

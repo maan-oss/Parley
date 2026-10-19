@@ -250,7 +250,7 @@ try {
     await A.getByPlaceholder("Search people").fill(who.handle);
     await A.getByText(who.name, { exact: false }).first().click();
   }
-  await A.getByRole("button", { name: "Next" }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await A.getByPlaceholder("Group name").fill(GROUP);
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/g_[^/?]+$/, { timeout: T });
@@ -320,7 +320,18 @@ try {
 
   // 11. Ada removes the photo. Ben sees initials live and after a reload; the old file is gone.
   await A.goto(`${BASE}/settings/account`);
-  await A.getByRole("button", { name: "Change profile photo", exact: true }).click();
+  // On a computer the account screen first draws in the phone layout, and the desktop layout takes over a moment later
+  // (useIsDesktop has no server value). The button moves across in that moment, so a click taken then misses it.
+  // Wait until the button has stopped moving: four reads, 150 ms apart, all the same.
+  const badge = A.getByRole("button", { name: "Change profile photo", exact: true });
+  await badge.waitFor({ timeout: T });
+  for (let tries = 0, same = 0, last = ""; same < 3 && tries < 60; tries++) {
+    await A.waitForTimeout(150);
+    const now = JSON.stringify(await badge.boundingBox());
+    same = now === last ? same + 1 : 0;
+    last = now;
+  }
+  await badge.click();
   await A.getByRole("menuitem", { name: "Remove photo" }).click();
   await A.getByRole("dialog", { name: "Remove profile photo?" }).getByRole("button", { name: "Remove", exact: true }).click();
   await check("Ada's own profile shows initials after removing the photo", waitAvatar(A, `button[aria-label="Add profile photo"]`, "initials"));
@@ -337,7 +348,8 @@ try {
   log((await avatarState(A, `button[aria-label="Add profile photo"]`)).kind === "initials", "after a reload Ada's profile still shows initials");
   await B.screenshot({ path: path.join(OUT, "10-ben-initials-again.png") });
 } catch (err) {
-  log(false, "stopped", err.message.split("\n")[0]);
+  // The first lines of Playwright's message name the locator that timed out, so they are kept.
+  log(false, "stopped", err.message.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 4).join(" | "));
   await A.screenshot({ path: path.join(OUT, "fail-a.png") }).catch(() => {});
   await B.screenshot({ path: path.join(OUT, "fail-b.png") }).catch(() => {});
   await C.screenshot({ path: path.join(OUT, "fail-c.png") }).catch(() => {});

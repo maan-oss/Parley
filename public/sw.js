@@ -21,6 +21,8 @@ self.addEventListener("push", (event) => {
       body: data.body || "",
       tag: data.tag || "parley",
       renotify: false,
+      // An incoming call stays on screen until it is answered, declined or times out, instead of fading after a few seconds.
+      requireInteraction: data.ring === true,
       icon: "/icon-192.png",
       badge: "/icon-192.png",
       data: { url: data.url || "/chats" },
@@ -83,8 +85,20 @@ async function keyFor(id) {
   });
 }
 
+// A file kept decrypted is handed out only while the server still allows it: the server decides who may have it now
+// (a deleted, expired or hidden update is refused at once). One byte is enough for that answer, and the body is dropped.
+async function kept(id) {
+  const entry = decrypted.get(id);
+  if (!entry) return null;
+  const res = await fetch(`/media/${encodeURIComponent(id)}`, { headers: { Range: "bytes=0-0" }, credentials: "same-origin", cache: "no-store" });
+  if (res.body) res.body.cancel().catch(() => {});
+  if (res.ok || res.status === 416) return entry;
+  decrypted.delete(id);
+  return null;
+}
+
 async function plainFile(id, record) {
-  const cached = decrypted.get(id);
+  const cached = await kept(id);
   if (cached) return cached;
   const res = await fetch(`/media/${encodeURIComponent(id)}`, { credentials: "same-origin" });
   if (!res.ok) return null;
@@ -198,7 +212,7 @@ async function serveLarge(request, id, record) {
   if (span.partial) headers["Content-Range"] = `bytes ${span.start}-${span.end}/${record.size}`;
   const status = span.partial ? 206 : 200;
   if (record.size <= SMALL_FILE) {
-    let entry = decrypted.get(id);
+    let entry = await kept(id);
     if (!entry) {
       const buffer = new Uint8Array(record.size);
       for (let idx = 0; idx * PART < record.size; idx++) buffer.set(await openPart(id, record, key, idx), idx * PART);

@@ -57,7 +57,7 @@ export type TypingKind = "typing" | "recording";
 export type BumpEvent = { kind: "matched"; id: string; person: User; at: number };
 
 export type ServerEvent =
-  | { type: "hello" }
+  | { type: "hello"; at?: number }
   | { type: "ops"; ops: Op[] }
   // Someone typing, or recording a voice message, in a chat. "on" is refreshed while it lasts; the server
   // sends "off" itself when it hasn't been refreshed for a few seconds (lib/server/engine.ts, setTyping).

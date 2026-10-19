@@ -1,0 +1,57 @@
+import type { Translation } from "../../types";
+import type { en } from "../../ns/notices";
+
+// The lines Parley writes into a chat when something happens in it: a group is made, renamed or given a new
+// photo, someone is added, leaves or becomes an admin, a rule changes. The server saves each one as a key and
+// its values (meta.notice, lib/notices.ts), and every screen draws it in the reader's language. "…You" is the
+// line the person who did it reads. {who} and {them} are people's first names; {names} is a list of them,
+// joined the language's own way. "rule.*" are the group permission changes (lib/groups.ts).
+
+export const it: Translation<typeof en> = {
+  created: "{who} ha creato “{name}”",
+  createdYou: "Ha creato “{name}”",
+  added: "{who} ha aggiunto {names}",
+  addedYou: "Ha aggiunto {names}",
+  addedYouTo: "{who} ha aggiunto Lei",
+  joinedByLink: "{who} è entrato tramite un link di invito",
+  joinedByLinkYou: "Ha usato un link di invito per entrare",
+  left: "{who} ha lasciato il gruppo",
+  leftYou: "Ha lasciato il gruppo",
+  removed: "{who} ha rimosso {them}",
+  removedYou: "Ha rimosso {them}",
+  removedYouBy: "{who} ha rimosso Lei",
+  madeYouAdmin: "{who} ha nominato Lei amministratore",
+  dismissedYouAdmin: "{who} ha tolto a Lei il ruolo di amministratore",
+  noLongerAdmin: "Non è più amministratore",
+  nowAdmin: "Ora è amministratore",
+  renamed: "{who} ha cambiato il nome del gruppo in “{name}”",
+  renamedYou: "Ha cambiato il nome del gruppo in “{name}”",
+  createdSecret: "{who} ha creato il gruppo",
+  createdSecretYou: "Ha creato il gruppo",
+  renamedSecret: "{who} ha cambiato il nome del gruppo",
+  renamedSecretYou: "Ha cambiato il nome del gruppo",
+  descriptionChanged: "{who} ha cambiato la descrizione del gruppo",
+  descriptionChangedYou: "Ha cambiato la descrizione del gruppo",
+  descriptionDeleted: "{who} ha eliminato la descrizione del gruppo",
+  descriptionDeletedYou: "Ha eliminato la descrizione del gruppo",
+  photoChanged: "{who} ha cambiato la foto del gruppo",
+  photoChangedYou: "Ha cambiato la foto del gruppo",
+  photoRemoved: "{who} ha rimosso la foto del gruppo",
+  photoRemovedYou: "Ha rimosso la foto del gruppo",
+  channelPhotoChanged: "{who} ha cambiato la foto del canale",
+  channelPhotoChangedYou: "Ha cambiato la foto del canale",
+  channelPhotoRemoved: "{who} ha rimosso la foto del canale",
+  channelPhotoRemovedYou: "Ha rimosso la foto del canale",
+  "rule.sendAdmins": "{who} ha modificato le impostazioni di questo gruppo: solo gli amministratori possono inviare messaggi",
+  "rule.sendAdminsYou": "Ha modificato le impostazioni di questo gruppo: solo gli amministratori possono inviare messaggi",
+  "rule.sendAll": "{who} ha modificato le impostazioni di questo gruppo: tutti i membri possono inviare messaggi",
+  "rule.sendAllYou": "Ha modificato le impostazioni di questo gruppo: tutti i membri possono inviare messaggi",
+  "rule.editInfoAdmins": "{who} ha modificato le impostazioni di questo gruppo: solo gli amministratori possono modificarne le informazioni",
+  "rule.editInfoAdminsYou": "Ha modificato le impostazioni di questo gruppo: solo gli amministratori possono modificarne le informazioni",
+  "rule.editInfoAll": "{who} ha modificato le impostazioni di questo gruppo: tutti i membri possono modificarne le informazioni",
+  "rule.editInfoAllYou": "Ha modificato le impostazioni di questo gruppo: tutti i membri possono modificarne le informazioni",
+  "rule.addMembersAdmins": "{who} ha modificato le impostazioni di questo gruppo: solo gli amministratori possono aggiungere altre persone",
+  "rule.addMembersAdminsYou": "Ha modificato le impostazioni di questo gruppo: solo gli amministratori possono aggiungere altre persone",
+  "rule.addMembersAll": "{who} ha modificato le impostazioni di questo gruppo: tutti i membri possono aggiungere altre persone",
+  "rule.addMembersAllYou": "Ha modificato le impostazioni di questo gruppo: tutti i membri possono aggiungere altre persone",
+};

@@ -164,7 +164,7 @@ export const pt: Translation<typeof en> = {
   "requests.block": "Bloquear",
   "requests.blockText": "{name} não vai poder mandar mensagem nem ligar para você, e não vai te ver em Pessoas.",
   "requests.blockConfirm": "Bloquear {name}",
-  "requests.accepted": "Agora vocês podem conversar.",
+  "requests.accepted": "Agora você pode conversar com {name}.",
   "requests.declined": "Recusado. Ninguém mais é avisado.",
   "requests.blocked": "{name} foi bloqueado.",
   "requests.takenBack": "Pedido retirado.",

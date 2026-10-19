@@ -47,14 +47,14 @@ async function attemptCount() {
   });
 }
 
-// One sign-in try from a browser that isn't signed in. Resolves once the server has answered.
+// One sign-in try from a browser that isn't signed in. Resolves once the page shows the answer. The answer is shown only
+// after the server has decided the try, and the try is counted before it is decided, so the count can be read then.
 async function tryPassword(password) {
   await guest.goto(`${BASE}/welcome`);
   await guest.getByLabel("Username", { exact: true }).fill(WHO.handle);
   await guest.getByLabel("Password", { exact: true }).fill(password);
-  const answered = guest.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/welcome"), { timeout: T });
   await guest.locator("form button[type=submit]").click();
-  await answered;
+  await guest.getByText(/That username and password don't match\.|Too many attempts/).first().waitFor({ timeout: T });
 }
 const refused = () => guest.getByText("Too many attempts", { exact: false }).waitFor({ timeout: 5000 }).then(() => true, () => false);
 

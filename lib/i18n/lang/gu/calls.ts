@@ -303,4 +303,7 @@ export const gu: Translation<typeof en> = {
   "log.noAnswer": "કોઈ જવાબ નહીં",
   "toast.missedVoice": "{name} તરફથી ચૂકી ગયેલો વૉઇસ કૉલ",
   "toast.missedVideo": "{name} તરફથી ચૂકી ગયેલો વિડિયો કૉલ",
+  "push.incomingVoice": "આવતો વૉઇસ કૉલ",
+  "push.incomingVideo": "આવતો વીડિયો કૉલ",
+  "control.pip": "પિક્ચર ઇન પિક્ચર",
 };

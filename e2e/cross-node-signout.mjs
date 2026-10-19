@@ -14,7 +14,10 @@ const R = Date.now().toString(36).slice(-5);
 const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "signout-pass-1" };
 const T = 60000;
 
-const log = (ok, label, extra = "") => console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+const log = (ok, label, extra = "") => {
+  if (!ok) process.exitCode = 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const ctxFirst = await browser.newContext({ viewport: { width: 1280, height: 820 } });

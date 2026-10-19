@@ -11,6 +11,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { DB_URL, withDb } from "./support/db.mjs";
+import { storedFinds } from "./support/stored.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "encrypt");
@@ -158,10 +159,14 @@ async function newGroup(page, name, people) {
     await page.getByPlaceholder("Search people").fill(who.handle);
     await page.getByText(who.name, { exact: false }).first().click();
   }
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByPlaceholder("Group name").fill(name);
   await page.getByRole("button", { name: "Create group" }).click();
-  await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  // If the group is not made, say what the page shows instead of a bare timeout.
+  await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T }).catch(async (e) => {
+    const shown = (await page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 400);
+    throw new Error(`group not created: ${e.message.split("\n")[0]} | page: ${shown}`);
+  });
   await composer(page).waitFor({ timeout: T });
   return page.url();
 }
@@ -237,34 +242,6 @@ async function blobBytes(key) {
   }
   const file = path.join(BLOB_ROOT, key.slice(0, 2), key);
   return fs.existsSync(file) ? fs.readFileSync(file) : null;
-}
-// Every blob the database names: a whole file's key when it has no parts, and one key per part.
-async function blobKeys() {
-  return withDb(async (db) =>
-    (await db.all("SELECT id AS k FROM media WHERE NOT EXISTS (SELECT 1 FROM media_parts p WHERE p.media_id = media.id) UNION ALL SELECT media_id || '.' || idx AS k FROM media_parts")).map((r) => r.k),
-  );
-}
-async function blobText() {
-  const out = [];
-  for (const key of await blobKeys()) {
-    const bytes = await blobBytes(key);
-    if (bytes) out.push(bytes.toString("latin1"));
-  }
-  return out.join("\n");
-}
-
-async function everythingStored() {
-  const rows = await withDb(async (db) => {
-    const tables = (await db.all("SELECT table_name AS name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'")).map((r) => r.name);
-    const text = [];
-    for (const t of tables) {
-      for (const row of await db.all(`SELECT * FROM "${t}"`)) {
-        text.push(JSON.stringify(row, (_k, v) => (v instanceof Uint8Array ? `<bytes ${v.length}>` : v)));
-      }
-    }
-    return text.join("\n");
-  });
-  return `${rows}\n${await blobText()}`;
 }
 
 // ===== 1. Three people, three devices =====
@@ -435,10 +412,10 @@ log(probe.includes("e2e.badEnvelope"), "a text sent without encryption is refuse
 if (!DB_URL) {
   log(false, "DATABASE_URL is set so the stored data can be checked", "DATABASE_URL is not set");
 } else {
-  const stored = await everythingStored();
-  log(stored.includes("cipher"), "positive control: the stored chat data carries the encrypted copies");
+  const stored = await storedFinds([...Object.values(WORDS), "cipher"]);
+  log(stored.has("cipher"), "positive control: the stored chat data carries the encrypted copies");
   for (const [label, word] of Object.entries(WORDS)) {
-    log(!stored.includes(word), `the server's storage holds no trace of the ${label} text`, stored.includes(word) ? "FOUND" : "");
+    log(!stored.has(word), `the server's storage holds no trace of the ${label} text`, stored.has(word) ? "FOUND" : "");
   }
   const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
   const rows = mediaId ? await withDb(async (db) => db.all("SELECT mime, size FROM media WHERE id = ?", mediaId)) : [];

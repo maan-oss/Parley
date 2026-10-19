@@ -50,3 +50,41 @@ export function plainMarks(text: string): string {
   const words = (nodes: Inline[]): string => nodes.map((n) => (typeof n === "string" ? n : words(n.children))).join("");
   return words(parseMarks(text));
 }
+
+// A code block: a line of ``` on its own, or ``` with a language after it (```js), the lines of code, and a line of ```
+// to close it. The code is taken as written: no marks, links or mentions inside it. A fence with no closing line, or
+// with nothing but blank lines inside, is ordinary words. The words around blocks come back trimmed, without empty parts.
+export type Part = { code: false; text: string } | { code: true; lang: string; text: string };
+
+const OPEN_FENCE = /^```([A-Za-z0-9_+#.-]{0,24})[ \t]*$/;
+const CLOSE_FENCE = /^```[ \t]*$/;
+
+export function splitCodeBlocks(body: string): Part[] {
+  const lines = body.replace(/\r\n?/g, "\n").split("\n");
+  const parts: Part[] = [];
+  let words: string[] = [];
+  const pushWords = () => {
+    const text = words.join("\n").trim();
+    if (text) parts.push({ code: false, text });
+    words = [];
+  };
+  let i = 0;
+  while (i < lines.length) {
+    const open = OPEN_FENCE.exec(lines[i]);
+    if (open) {
+      let close = i + 1;
+      while (close < lines.length && !CLOSE_FENCE.test(lines[close])) close += 1;
+      const code = lines.slice(i + 1, close);
+      if (close < lines.length && code.some((line) => line.trim() !== "")) {
+        pushWords();
+        parts.push({ code: true, lang: open[1], text: code.join("\n") });
+        i = close + 1;
+        continue;
+      }
+    }
+    words.push(lines[i]);
+    i += 1;
+  }
+  pushWords();
+  return parts;
+}

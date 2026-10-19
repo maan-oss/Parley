@@ -1,0 +1,12 @@
+import type { Translation } from "../../types";
+import type { en } from "../../ns/history";
+
+export const az: Translation<typeof en> = {
+  title: "Bu cihazla əvvəlki mesajlar paylaşılsın?",
+  newDevice: "Yeni cihaz",
+  asked: "{time} vaxtında soruşulub",
+  onlyKnown: "Yalnız tanıdığınız cihazla paylaşın. Əvvəlki mesajlar yalnız həmin cihaz üçün şifrələnir və yalnız o, onları aça bilir.",
+  share: "Paylaşın",
+  notNow: "İndi yox",
+  sharing: "Əvvəlki mesajlar paylaşılır…",
+};

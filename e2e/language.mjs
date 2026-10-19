@@ -58,6 +58,14 @@ async function skipSetup(page) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 
+// The sign-in screen has one language button; it opens the full list in a sheet, where each row is named by its own
+// language (and by its English name too, when that differs).
+async function pickWelcomeLanguage(page, native) {
+  await page.locator('button[aria-haspopup="dialog"]').first().click();
+  await page.getByRole("dialog").getByRole("radio", { name: new RegExp(native) }).click();
+  await page.getByRole("dialog").waitFor({ state: "detached", timeout: T });
+}
+
 const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
 const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const A = track(await ctxA.newPage(), "asha");
@@ -68,12 +76,12 @@ try {
   await A.goto(`${BASE}/welcome`);
   const first = await htmlAttrs(A);
   log(first.lang === "en-AU" && first.dir === "ltr", "with no choice made, the welcome screen is English, left to right", JSON.stringify(first));
-  await A.getByRole("radio", { name: "हिन्दी", exact: true }).click();
+  await pickWelcomeLanguage(A, "हिन्दी");
   await check("picking हिन्दी turns the welcome screen to Hindi at once", A.getByText("मैसेज, कॉल और अपडेट, एक ही सुकून भरी जगह पर।").waitFor({ timeout: T }));
   await expectHtml(A, "hi", "ltr");
   log(true, 'the document says lang="hi" dir="ltr"');
   log((await langCookie(ctxA)) === "hi", "the choice is kept in the parley_lang cookie", await langCookie(ctxA));
-  log((await A.getByRole("radio", { name: "हिन्दी" }).getAttribute("aria-checked")) === "true", "हिन्दी is the checked language");
+  log((await A.locator('button[aria-haspopup="dialog"]').first().textContent()).includes("हिन्दी"), "the language button now names हिन्दी");
 
   // The server draws the next page in Hindi from the cookie, so nothing shows in English first.
   const res = await A.goto(`${BASE}/welcome`);
@@ -108,7 +116,7 @@ try {
   await A.goto(`${BASE}/settings/appearance`);
   await check("Settings → Appearance is in Hindi", A.getByRole("heading", { name: "रूप-रंग" }).waitFor({ timeout: T }));  const hiRow = A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio", { name: /हिन्दी/ });
   log((await hiRow.getAttribute("aria-checked")) === "true", "the new account's language is Hindi, checked in the list");
-  log((await A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio").count()) === 7, "the list has all seven languages");
+  log((await A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio").count()) === 68, "the list has all 68 languages");
   const attrsA = await htmlAttrs(A);
   log(attrsA.lang === "hi" && attrsA.dir === "ltr", "the document has lang hi and dir ltr", JSON.stringify(attrsA));
   const devanagari = await A.evaluate(async () => {
@@ -131,14 +139,11 @@ try {
 
   // ----- 3. Omar picks Arabic on a phone -----
   await B.goto(`${BASE}/welcome`);
-  await B.getByRole("radio", { name: "العربية", exact: true }).click();
+  await pickWelcomeLanguage(B, "العربية");
   await expectHtml(B, "ar", "rtl");
   log(true, 'picking العربية makes the document lang="ar" dir="rtl"');
   await check("the welcome screen is in Arabic", B.getByText("الرسائل والمكالمات والتحديثات، في مكان واحد هادئ.").waitFor({ timeout: T }));
-  // Mirrored: English, the first language, sits at the right end of its row (beside हिन्दी, which comes second), and fields run right to left.
-  const en = await box(B.getByRole("radio", { name: "English", exact: true }));
-  const hi = await box(B.getByRole("radio", { name: "हिन्दी", exact: true }));
-  log(en.x > hi.x && Math.abs(en.y - hi.y) < 4, "the language row runs right to left (English on the right of हिन्दी)", `English x=${Math.round(en.x)}, हिन्दी x=${Math.round(hi.x)}`);
+  // Mirrored: fields run right to left, and the sign-in / create-account switch reads from the right.
   const signInTab = await box(B.getByRole("tab", { name: "تسجيل الدخول", exact: true }));
   const signUpTab = await box(B.getByRole("tab", { name: "إنشاء حساب", exact: true }));
   log(signInTab.x > signUpTab.x, "the sign-in / create-account switch is mirrored");
@@ -224,7 +229,7 @@ try {
   log((await langCookie(ctxB)) === "hi", "and this browser's cookie now says Hindi");
 
   // A language picked on the sign-in screen becomes the account's, and reaches her other device live.
-  await A.getByRole("radio", { name: "Español", exact: true }).click();
+  await pickWelcomeLanguage(A, "Español");
   await check("Asha's sign-in screen turns Spanish", A.getByRole("button", { name: "Iniciar sesión", exact: true }).waitFor({ timeout: T }));
   await A.getByLabel("Nombre de usuario", { exact: true }).fill(ASHA.handle);
   await A.getByLabel("Contraseña", { exact: true }).fill(ASHA.pw);

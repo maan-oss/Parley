@@ -32,6 +32,9 @@ export function useNow(every = 30_000): number | null {
 export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
 import { DUR, EASE, EASE_CSS, spring, popSpring, fade, fadeFast } from "./motion";
 import { MARK } from "./mark";
+import { buzz } from "@/lib/buzz";
+import { matchesAtWidth } from "@/lib/viewport";
+import { useServerHint } from "./viewport";
 
 // Lists rise in row by row the first time they show in a visit, not every time a screen is opened again: the
 // second visit to Calls should feel instant, as it does in WhatsApp. `key` names the list.
@@ -132,6 +135,7 @@ export function useLayer(open: boolean, onClose: () => void, ref?: RefObject<HTM
 
 // Matches Tailwind's md breakpoint. Server render assumes mobile; the client corrects after hydration.
 export function useIsDesktop() {
+  const { width } = useServerHint();
   return useSyncExternalStore(
     (cb) => {
       const mq = window.matchMedia("(min-width: 768px)");
@@ -139,11 +143,12 @@ export function useIsDesktop() {
       return () => mq.removeEventListener("change", cb);
     },
     () => window.matchMedia("(min-width: 768px)").matches,
-    () => false,
+    () => matchesAtWidth("(min-width: 768px)", width),
   );
 }
 
 function useMedia(query: string) {
+  const { width } = useServerHint();
   return useSyncExternalStore(
     (cb) => {
       const mq = window.matchMedia(query);
@@ -151,7 +156,7 @@ function useMedia(query: string) {
       return () => mq.removeEventListener("change", cb);
     },
     () => window.matchMedia(query).matches,
-    () => false,
+    () => matchesAtWidth(query, width),
   );
 }
 
@@ -178,6 +183,7 @@ export function slideIn(el: HTMLElement | null, direction: "forward" | "back" | 
 
 // The operating system's reduced-motion setting, live. False on the server.
 export function usePrefersReducedMotion() {
+  const { reduceMotion } = useServerHint();
   return useSyncExternalStore(
     (cb) => {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -185,17 +191,18 @@ export function usePrefersReducedMotion() {
       return () => mq.removeEventListener("change", cb);
     },
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false,
+    () => reduceMotion,
   );
 }
 
 // The key that goes with K, N and the other shortcuts: ⌘ on a Mac, iPhone or iPad, Ctrl everywhere else.
 export function useModKey() {
   const { t } = useI18n();
+  const { apple: appleOnServer } = useServerHint();
   const apple = useSyncExternalStore(
     () => () => {},
     () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent),
-    () => false,
+    () => appleOnServer,
   );
   return apple ? "⌘" : t("chats.keys.ctrl");
 }
@@ -571,7 +578,7 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
         onAnimationComplete={() => {
           if (!live.current) return;
           release();
-          navigator.vibrate?.(12);
+          buzz(12);
           onConfirm();
         }}
       />

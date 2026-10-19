@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { buzz } from "@/lib/buzz";
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { AnswerButtons, CallHalo, callBackdrop } from "./call-screen";
@@ -14,15 +15,15 @@ function useRingtone(active: boolean) {
   useEffect(() => {
     if (!active || typeof window === "undefined") return;
     const ctx = window.AudioContext ? new AudioContext() : null;
-    const buzz = () => {
+    const vibrate = (pattern: number | number[]) => {
       try {
-        navigator.vibrate?.([380, 180, 380]);
+        buzz(pattern);
       } catch {
         // Not allowed before the first tap; the ring still plays.
       }
     };
     const beep = () => {
-      buzz();
+      vibrate([380, 180, 380]);
       if (!ctx) return;
       const t = ctx.currentTime;
       for (const offset of [0, 0.25]) {
@@ -42,7 +43,7 @@ function useRingtone(active: boolean) {
     return () => {
       clearInterval(timer);
       try {
-        navigator.vibrate?.(0);
+        vibrate(0);
       } catch {
         // Nothing to stop.
       }
@@ -176,6 +177,9 @@ export function IncomingGroupCall() {
   if (!ringing || !group.chatId || !group.from) return null;
   const chatId = group.chatId;
   const video = group.media === "video";
+  // The server names an encrypted group only by its generic label. This device holds the group's key, so it shows
+  // the name it has decrypted, and falls back to the server's label when the chat isn't in the list yet.
+  const chat = state.chats.find((c) => c.id === chatId);
 
   const accept = async () => {
     await controller.accept();
@@ -186,9 +190,9 @@ export function IncomingGroupCall() {
     <RingScreen
       label={t("group-call.incoming.label")}
       kind={video ? t("group-call.incoming.video") : t("group-call.incoming.voice")}
-      name={group.chatName}
+      name={chat?.name || group.chatName}
       hue={group.chatHue}
-      photo={state.chats.find((c) => c.id === chatId)?.photo}
+      photo={chat?.photo}
       from={t("group-call.incoming.from", { name: group.from.name })}
       video={video}
       onAccept={() => void accept()}

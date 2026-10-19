@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValue, useTransform, animate, type PanInfo } from "motion/react";
+import { buzz } from "@/lib/buzz";
 import { Fragment, createContext, useContext, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
+import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { STATUS_BACKGROUNDS, hueGradient, isLightStatus } from "@/lib/look";
@@ -10,9 +11,12 @@ import { StickerArt } from "./sticker-art";
 import { clock } from "@/lib/format";
 import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
-import type { AlbumItem, Id, LinkPreview, Message, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
+import { openWith } from "@/lib/e2e/secret";
+import { castVote, openVotes, sealVote } from "@/lib/e2e/poll";
+import type { AlbumItem, Id, LinkPreview, Message, Meta, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
 import { EVERYONE, liveState, mentionLabels } from "@/lib/message-meta";
-import { parseMarks, type Inline } from "@/lib/format-text";
+import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
+import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { Avatar, Sheet, Ticks, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
 import { useApp } from "./provider";
@@ -790,20 +794,14 @@ function Content({
               {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
               <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine, tail) : undefined} />
               <div className="px-[9px] pt-1.5">
-                <p dir="auto" className="text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
-                  <RichText m={m} text={m.body} state={state} mine={mine} onOpenContact={onOpenContact} />
-                  <Stamp m={m} mine={mine} inline />
-                </p>
+                <TextBody m={m} state={state} mine={mine} onOpenContact={onOpenContact} />
                 {translated}
               </div>
             </>
           ) : (
             <>
               {header}
-              <p dir="auto" className="text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
-                <RichText m={m} text={m.body} state={state} mine={mine} onOpenContact={onOpenContact} />
-                <Stamp m={m} mine={mine} inline />
-              </p>
+              <TextBody m={m} state={state} mine={mine} onOpenContact={onOpenContact} />
               {translated}
             </>
           )}
@@ -899,7 +897,7 @@ function fitPhoto(w: number, h: number) {
 
 // A photo or album, or, when auto-download holds it back, a placeholder of the same size until tapped.
 function PhotoMedia({ id, items, mine, onOpen }: { id: Id; items: AlbumItem[]; mine: boolean; onOpen: (index: number) => void }) {
-  const gate = useMediaGate(id, mine);
+  const gate = useMediaGate(id, mine, "photos");
   const { t } = useI18n();
   if (items.length === 0) {
     return <div className="grid h-[120px] w-[260px] place-items-center text-muted-foreground"><span className="text-[13px]">{t("media.photoUnavailable")}</span></div>;
@@ -998,7 +996,7 @@ function Album({ items, layoutKey, mine, onOpen }: { items: AlbumItem[]; layoutK
 function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; overlay?: ReactNode; onOpen?: () => void }) {
   const { t, format } = useI18n();
   const [playing, setPlaying] = useState(false);
-  const gate = useMediaGate(m.id, mine);
+  const gate = useMediaGate(m.id, mine, "videos");
   const w = m.meta.w ?? 16;
   const h = m.meta.h ?? 9;
   const size = fitPhoto(w, h);
@@ -1317,14 +1315,60 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
   );
 }
 
+// The votes of an encrypted poll, opened with its key (lib/e2e/poll.ts): each voter's selection as option indexes. Null until
+// they have opened, which keeps the last tally on screen meanwhile. A poll with no votes has nothing to open.
+function usePollVotes(m: Message): Record<Id, number[]> | null {
+  const votes = m.meta.votes;
+  const key = m.meta.key;
+  const [opened, setOpened] = useState<Record<Id, number[]> | null>(null);
+  useEffect(() => {
+    if (!votes || key === undefined) return;
+    let alive = true;
+    void openVotes(key, votes).then((picks) => {
+      if (alive) setOpened(picks);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [votes, key]);
+  return votes ? opened : {};
+}
+
+// Who chose an option, from each voter's selection.
+function votersOf(picks: Record<Id, number[]> | null, index: number): Id[] {
+  return picks ? Object.keys(picks).filter((id) => picks[id].includes(index)) : [];
+}
+
 // A poll: the question, each option with its share of the votes as a bar, the count, and once anyone has
 // voted, who voted for what.
 function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: State; stamp: ReactNode }) {
   const { act } = useApp();
   const { t } = useI18n();
   const [results, setResults] = useState(false);
-  const options = m.meta.options ?? [];
+  // An encrypted poll (its key is in its payload) counts the votes it opens. A plain poll counts the votes in its options.
+  const key = m.meta.key;
+  const picks = usePollVotes(m);
+  const ready = key === undefined || (picks !== null && m.ticks !== "sending");
+  const options = (m.meta.options ?? []).map((o, i) => (key === undefined ? o : { ...o, votes: votersOf(picks, i) }));
   const total = options.reduce((n, o) => n + o.votes.length, 0);
+  // Ticking an option adds it (multi) or moves the vote to it (single); ticking the one already picked takes it back. An
+  // encrypted poll sends the voter's whole selection, sealed.
+  const choose = (i: number) => {
+    if (key === undefined) {
+      act({ type: "vote", messageId: m.id, index: i, userId: state.me.id });
+      return;
+    }
+    const multi = !!m.meta.multi;
+    castVote(
+      m.id,
+      picks?.[state.me.id] ?? [],
+      (current) => (multi ? (current.includes(i) ? current.filter((x) => x !== i) : [...current, i]) : current.includes(i) ? [] : [i]),
+      async (choices) => {
+        const cipher = await sealVote(key, choices);
+        act({ type: "vote", messageId: m.id, cipher, userId: state.me.id });
+      },
+    );
+  };
   return (
     <div className="flex w-[268px] max-w-full flex-col">
       <p dir="auto" className="text-start text-[15px] leading-snug font-semibold">{m.meta.question}</p>
@@ -1342,7 +1386,8 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
               type="button"
               role={m.meta.multi ? "checkbox" : "radio"}
               aria-checked={voted}
-              onClick={() => act({ type: "vote", messageId: m.id, index: i, userId: state.me.id })}
+              disabled={!ready}
+              onClick={() => choose(i)}
               className="group/opt flex flex-col gap-1.5 rounded-lg text-start"
             >
               <span className="flex w-full items-center gap-2.5">
@@ -1535,6 +1580,16 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
     audio.current.playbackRate = rate.current;
     return audio.current;
   };
+
+  // Voice messages that load by themselves (Settings → Chats → Media auto-download) get their audio made now, so the
+  // file starts coming in before anyone taps play. Otherwise the audio is made on the first tap.
+  const gate = useMediaGate(m.id, mine, "audio");
+  const prefetch = gate.show;
+  useEffect(() => {
+    if (prefetch && m.meta.src) player();
+    // player is rebuilt on every render. Only the message and its setting decide when the audio is fetched.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefetch, m.meta.src]);
 
   // One loop for both: the audio's own clock, or a stand-in clock for a note without a file.
   const frame = (now: number) => {
@@ -1854,7 +1909,7 @@ function useLongPress(onLong: (x: number, y: number) => void, disabled: boolean)
       start.current = { x: e.clientX, y: e.clientY };
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
-        navigator.vibrate?.(8);
+        buzz(8);
         onLong(start.current?.x ?? 0, start.current?.y ?? 0);
       }, 420);
     },
@@ -1923,6 +1978,142 @@ function RichText({ m, text, state, mine, onOpenContact }: { m: Message; text: s
       })}
     </>
   );
+}
+
+// The words of a text message. Without a code block it is the paragraph it always was. With one, the words and the blocks
+// stack in the order they were written, and the time sits after the last words, or under a block that ends the message.
+function TextBody({ m, state, mine, onOpenContact }: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
+  const parts = splitCodeBlocks(m.body);
+  if (!parts.some((p) => p.code)) {
+    return (
+      <p dir="auto" className="text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+        <RichText m={m} text={m.body} state={state} mine={mine} onOpenContact={onOpenContact} />
+        <Stamp m={m} mine={mine} inline />
+      </p>
+    );
+  }
+  const last = parts.length - 1;
+  return (
+    <div className="flex min-w-0 max-w-full flex-col gap-1.5">
+      {parts.map((part, i) =>
+        part.code ? (
+          <CodeBlock key={i} code={part.text} lang={part.lang} mine={mine} />
+        ) : (
+          <p key={i} dir="auto" className="text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+            <RichText m={m} text={part.text} state={state} mine={mine} onOpenContact={onOpenContact} />
+            {i === last && <Stamp m={m} mine={mine} inline />}
+          </p>
+        ),
+      )}
+      {parts[last].code && (
+        <div className="-mt-0.5 flex justify-end">
+          <Stamp m={m} mine={mine} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// A code block: monospace, each line as written, in a panel of the bubble's own ink. It shows its language when one was
+// given, and a Copy action that copies the code without its fences. A line too long for the bubble scrolls sideways
+// rather than wrapping.
+function CodeBlock({ code, lang, mine }: { code: string; lang: string; mine: boolean }) {
+  const { t } = useI18n();
+  const { toast } = useApp();
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  const scroller = useRef<HTMLPreElement>(null);
+  useCodeScroll(scroller);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = () => {
+    void copyToClipboard(code).then((ok) => {
+      if (!ok) return toast(t("common.copyFailed"));
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 1600);
+    });
+  };
+  return (
+    <div
+      dir="ltr"
+      className={cn(
+        "min-w-0 max-w-full overflow-hidden rounded-[12px] text-start shadow-[inset_0_0_0_1px_rgb(127_127_127/0.14)]",
+        mine ? "bg-current/[0.1]" : "bg-current/[0.055]",
+      )}
+    >
+      <div className="flex items-center justify-between gap-2 ps-3 pe-1.5 pt-1">
+        <span className="min-w-0 truncate font-mono text-[11px] opacity-60">{lang}</span>
+        <button
+          type="button"
+          aria-live="polite"
+          onClick={(e) => {
+            e.stopPropagation();
+            copy();
+          }}
+          onPointerDown={(e) => e.stopPropagation()}
+          className="flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] font-medium opacity-75 transition-[opacity,background-color,transform] duration-150 hover:bg-current/[0.08] hover:opacity-100 active:scale-95"
+        >
+          {copied ? <Check size={12} strokeWidth={2.2} aria-hidden /> : <Copy size={12} strokeWidth={1.9} aria-hidden />}
+          {copied ? t("common.copied") : t("common.copy")}
+        </button>
+      </div>
+      <pre
+        ref={scroller}
+        tabIndex={0}
+        className="focus-inset overflow-x-auto px-3 pt-1 pb-2.5 font-mono text-[13px] leading-[1.5] whitespace-pre [tab-size:2] [scrollbar-width:thin]"
+      >
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
+}
+
+// On a phone the bubble can be dragged sideways (swipe to reply). A sideways swipe that starts on a code block wider than
+// the bubble scrolls the block instead: the bubble's drag never starts there, and the block moves with the finger. A
+// swipe that is mostly up or down goes to the chat as usual.
+function useCodeScroll(ref: { current: HTMLPreElement | null }) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let active = false;
+    let sideways = false;
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "touch" || el.scrollWidth <= el.clientWidth) return;
+      active = true;
+      sideways = false;
+      startX = lastX = e.clientX;
+      startY = e.clientY;
+      e.stopPropagation();
+    };
+    const move = (e: PointerEvent) => {
+      if (!active) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      if (!sideways) {
+        const across = Math.abs(e.clientX - startX);
+        if (across < 6 || across < Math.abs(e.clientY - startY)) return;
+        sideways = true;
+      }
+      el.scrollLeft -= dx;
+    };
+    const up = () => {
+      active = false;
+      sideways = false;
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+    };
+  }, [ref]);
 }
 
 function Mention({ id, label, state, mine, onOpen }: { id: Id; label: string; state: State; mine: boolean; onOpen: (id: Id) => void }) {
@@ -2294,6 +2485,28 @@ export function PinMark({ waiting = false }: { waiting?: boolean }) {
   );
 }
 
+// Where a location points. A live share's latest position is sealed (meta.liveCipher) and opens with the share's key, which
+// the message carries; until it opens there is no point, so no coordinates are drawn. A pin or a share in the clear has its
+// position in meta.lat and meta.lng.
+function usePosition(meta: Meta): { lat: number; lng: number } | null {
+  const sealed = meta.liveCipher;
+  const key = meta.key;
+  const [opened, setOpened] = useState<{ lat: number; lng: number } | null>(null);
+  useEffect(() => {
+    if (!sealed || !key) return;
+    let alive = true;
+    void openWith<{ lat: number; lng: number }>(key, sealed).then((p) => {
+      const ok = !!p && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
+      if (alive) setOpened(ok ? p : null);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [sealed, key]);
+  if (sealed) return key ? opened : null;
+  return typeof meta.lat === "number" && typeof meta.lng === "number" ? { lat: meta.lat, lng: meta.lng } : null;
+}
+
 function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: State; mine: boolean; tail: boolean; header: ReactNode }) {
   const { act } = useApp();
   // The live pin's ripples stop under reduced motion; the green dot still says it's live.
@@ -2302,9 +2515,8 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
   const live = m.meta.live;
   const now = useLiveNow(live && !live.ended ? live.until : null);
   const status = live ? (now === null ? (live.ended ? "ended" : "live") : liveState(m.meta, now)) : null;
-  const lat = m.meta.lat ?? 0;
-  const lng = m.meta.lng ?? 0;
-  const maps = `https://maps.google.com/?q=${lat},${lng}`;
+  const point = usePosition(m.meta);
+  const maps = point ? `https://maps.google.com/?q=${point.lat},${point.lng}` : undefined;
   const sender = state.users[m.senderId];
 
   if (!live) {
@@ -2313,7 +2525,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
         {header && <div className="px-2 pt-1">{header}</div>}
         <div className="flex w-[262px] max-w-full flex-col">
           <a href={maps} target="_blank" rel="noreferrer" aria-label={t("thread.location.openMaps")} className={cn("block overflow-hidden rounded-[14px]", !header && tailCorner(mine, tail))}>
-            <MapArt id={m.id} seed={mapSeed(lat, lng)}>
+            <MapArt id={m.id} seed={point ? mapSeed(point.lat, point.lng) : undefined}>
               <PinMark />
             </MapArt>
           </a>
@@ -2341,7 +2553,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
   return (
     <Bubble mine={mine} tail={tail} className="p-1">
       {header && <div className="px-2 pt-1">{header}</div>}
-      <div className="flex w-[262px] max-w-full flex-col" data-live-location={m.id} data-live-state={status ?? "none"} data-live-point={`${lat.toFixed(4)},${lng.toFixed(4)}`}>
+      <div className="flex w-[262px] max-w-full flex-col" data-live-location={m.id} data-live-state={status ?? "none"} data-live-point={point ? `${point.lat.toFixed(4)},${point.lng.toFixed(4)}` : undefined}>
         <MapArt id={m.id} dim={!running}>
           <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             {running && !still && (

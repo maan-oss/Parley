@@ -1,6 +1,7 @@
 import { callAtOf } from "./db";
 import { all, one, onRollback, run, tx } from "./pg";
 import { DAY, normaliseState } from "../defaults";
+import { TIMER_MS, keptCallLogs } from "./retention";
 import { isLive } from "../status";
 import { reduce, type Op } from "../ops";
 import type { Message, Settings, State, Visibility } from "../types";
@@ -12,20 +13,20 @@ import type { Message, Settings, State, Visibility } from "../types";
 // (messages), so saving a message writes that message, not the whole history. The copies used most recently are
 // kept in memory, so a change doesn't read them again; every save still goes to the database at once.
 
-const TTL: Record<string, number> = { "24h": DAY, "7d": 7 * DAY, "90d": 90 * DAY };
 
-// Drops statuses older than 24 hours and messages past a chat's disappearing timer.
+// Drops statuses older than 24 hours, messages past a chat's disappearing timer, and call logs past the call history timer.
 function pruneState(s: State): State {
   const now = Date.now();
   const statuses = s.statuses.filter((st) => isLive(st, now));
+  const calls = keptCallLogs(s.calls, s.settings?.callLogKeep, now);
   const chats = new Map(s.chats.map((c) => [c.id, c] as const));
   const messages: State["messages"] = {};
   for (const [chatId, list] of Object.entries(s.messages)) {
     const chat = chats.get(chatId);
-    const ttl = chat && chat.disappearing !== "off" ? TTL[chat.disappearing] : undefined;
+    const ttl = chat && chat.disappearing !== "off" ? TIMER_MS[chat.disappearing] : undefined;
     messages[chatId] = ttl ? list.filter((m) => m.starred || now - m.createdAt < ttl) : list;
   }
-  return { ...s, statuses, messages };
+  return { ...s, statuses, messages, calls };
 }
 
 // One copy in memory. `lists` and `refs` remember what was last saved, so a save writes only what changed.

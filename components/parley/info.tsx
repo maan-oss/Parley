@@ -58,7 +58,8 @@ import { nativeName } from "@/lib/meet";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isMuted, muteSummary } from "@/lib/mute";
-import { addGroupMembers, chatLockStatus, inviteLink, lockChat, openDirect, unlockChat } from "@/app/actions";
+import { addGroupMembers, chatLockStatus, lockChat, openDirect, unlockChat } from "@/app/actions";
+import { inviteLinkOf, inviteText, keyEnvelopeForPeople } from "@/lib/e2e/group";
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
@@ -111,6 +112,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [safety, setSafety] = useState(false);
   const [sharing, setSharing] = useState(false);
   // The group's invite link while its sheet is open.
+  // The invite link's address, as shown and copied (with its key after #, for an encrypted group).
   const [invite, setInvite] = useState<string | null>(null);
   const [translating, setTranslating] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(false);
@@ -198,7 +200,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // Anyone whose "Groups" privacy refuses the add is named in a sheet, with a link to send instead.
   const addPeople = async (id: Id) => {
     setAddOpen(false);
-    const res = await addGroupMembers(chat.id, [id]);
+    // An encrypted group's key goes to the people added, sealed to their devices (lib/e2e/group.ts).
+    const res = await addGroupMembers(chat.id, [id], await keyEnvelopeForPeople(chat, [id]));
     if (!res.ok) return toast(errorText(res));
     if (res.refused.length) {
       setRefused({ chatId: chat.id, chatName: chat.name, refused: res.refused, canInvite: chat.kind === "group" && canAddPeople });
@@ -208,11 +211,12 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     }
   };
 
-  // The group's invite link is loaded first, so its sheet opens with the QR code already drawn.
+  // The group's invite link is loaded first, so its sheet opens with the QR code already drawn. An encrypted group's link carries its key
+  // after # (lib/e2e/group.ts).
   const openInvite = async () => {
-    const res = await answered(() => inviteLink(chat.id, false));
+    const res = await answered(() => inviteLinkOf(chat, false));
     if (!res.ok) return toast(errorText(res));
-    setInvite(res.token);
+    setInvite(res.url);
   };
 
   const messagePerson = async (id: Id) => {
@@ -393,7 +397,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             </div>
           </Group>
         )}
-        {isGroup && (chat.description || canEditText) && (
+        {isGroup && (chat.description || (canEditText && !chat.descriptionCipher)) && (
           <Group className="mb-0">
             {chat.description ? (
               <div className="px-4 pt-3 pb-3.5">
@@ -403,7 +407,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                 </div>
                 <p className="mt-0.5 text-[14.5px] leading-relaxed whitespace-pre-wrap break-words" dir="auto">{chat.description}</p>
               </div>
-            ) : (
+            ) : chat.descriptionCipher ? null : (
+              // A description sealed to the group that this device hasn't opened yet is not "none": offering to add one
+              // here would write over it. Nothing is offered until it opens.
               <Row icon={Plus} title={t("info.description.add")} subtitle={t("info.description.addHint")} chevron={false} onClick={() => setEditText("description")} />
             )}
           </Group>
@@ -605,7 +611,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       <WallpaperSheet open={wall} onClose={() => setWall(false)} chat={chat} />
       {chat.kind === "direct" && partner && <SafetyNumberSheet open={safety} onClose={() => setSafety(false)} name={first} userIds={[state.me.id, partner.id]} />}
       {shareUser && <ShareContactSheet open={sharing} onClose={() => setSharing(false)} user={shareUser} />}
-      {canInvite && <InviteSheet token={invite} onToken={setInvite} onClose={() => setInvite(null)} chat={chat} />}
+      {canInvite && <InviteSheet url={invite} onUrl={setInvite} onClose={() => setInvite(null)} chat={chat} />}
       <ContactSheet open={addOpen} onClose={() => setAddOpen(false)} title={t("info.action.addPeople")} exclude={chat.memberIds} emptyText={t("info.addNoMatch")} onPick={(id) => void addPeople(id)} />
       <ActionMenu
         open={!!memberMenu}
@@ -647,7 +653,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       {amAdmin && <GroupPermissionsSheet open={rulesOpen} onClose={() => setRulesOpen(false)} chat={chat} />}
       <RefusedSheet result={refused} onClose={() => setRefused(null)} />
       <AnimatePresence>
-        <JoinRequestsSheet open={requestsOpen} onClose={() => setRequestsOpen(false)} chatId={chat.id} />
+        <JoinRequestsSheet open={requestsOpen} onClose={() => setRequestsOpen(false)} chat={chat} />
         {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} />}
         {bannerOpen && banner && (
           <PhotoViewer key={`banner-${banner}`} items={[{ key: `banner-${banner}`, src: banner, w: 1500, h: 500, caption: shareUser?.name ?? chat.name }]} onClose={() => setBannerOpen(false)} canSave={false} />
@@ -966,30 +972,29 @@ function LinkField({ url, onCopy }: { url: string; onCopy: () => void }) {
 
 // "Invite via link": the group's link as a QR code to scan and a link to copy, send in one of your chats or hand to
 // another app, with Reset to make a new one (the old link and code stop working). It opens once the link is loaded
-// (`token`), from a tap, never from an effect.
-function InviteSheet({ token, onToken, onClose, chat }: { token: string | null; onToken: (token: string) => void; onClose: () => void; chat: Chat }) {
+// (`url`), from a tap, never from an effect.
+function InviteSheet({ url, onUrl, onClose, chat }: { url: string | null; onUrl: (url: string) => void; onClose: () => void; chat: Chat }) {
   const { t } = useI18n();
   return (
-    <Sheet open={!!token} onClose={onClose} title={t("groups.invite.title")}>
-      {token && <InviteBody chat={chat} token={token} onToken={onToken} />}
+    <Sheet open={!!url} onClose={onClose} title={t("groups.invite.title")}>
+      {url && <InviteBody chat={chat} url={url} onUrl={onUrl} />}
     </Sheet>
   );
 }
 
-function InviteBody({ chat, token, onToken }: { chat: Chat; token: string; onToken: (token: string) => void }) {
+function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url: string) => void }) {
   const { state, send, toast } = useApp();
-  const { t, errorText } = useI18n();
+  const { t, lang, errorText } = useI18n();
   const [busy, setBusy] = useState(false);
   const [picking, setPicking] = useState(false);
-  const url = `${window.location.origin}/join/${token}`;
   const native = canShareNatively();
 
   const reset = async () => {
     setBusy(true);
-    const res = await answered(() => inviteLink(chat.id, true));
+    const res = await answered(() => inviteLinkOf(chat, true));
     setBusy(false);
     if (!res.ok) return toast(errorText(res));
-    onToken(res.token);
+    onUrl(res.url);
     toast(t("groups.invite.resetDone"));
   };
 
@@ -1030,7 +1035,7 @@ function InviteBody({ chat, token, onToken }: { chat: Chat; token: string; onTok
         onPick={(chatId) => {
           setPicking(false);
           const target = state.chats.find((c) => c.id === chatId)?.name ?? "";
-          if (send(chatId, { kind: "text", body: t("groups.invite.message", { name: chat.name, url }) })) toast(t("groups.invite.sent", { chat: target }));
+          if (send(chatId, { kind: "text", body: inviteText(chat, url, lang) })) toast(t("groups.invite.sent", { chat: target }));
         }}
       />
     </div>

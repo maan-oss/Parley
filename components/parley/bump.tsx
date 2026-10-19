@@ -9,6 +9,7 @@
 //
 // The screens take the whole phone and say as little as they can: a moving picture, one line, and one or two buttons.
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { buzz } from "@/lib/buzz";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { Smartphone } from "lucide-react";
@@ -233,7 +234,7 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
     const timers = [
       window.setTimeout(() => {
         setTimed("impact");
-        navigator.vibrate?.(16);
+        buzz(16);
       }, IMPACT_MS),
       window.setTimeout(() => setTimed("merge"), MERGE_MS),
       window.setTimeout(() => setTimed("reveal"), REVEAL_MS),
@@ -369,7 +370,7 @@ function Saved({ person }: { person: User }) {
   const stage = useRef<HTMLDivElement>(null);
   const box = useStageSize(stage);
   useEffect(() => {
-    navigator.vibrate?.([12, 60, 12]);
+    buzz([12, 60, 12]);
   }, []);
   return (
     <div ref={stage} className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-6 pb-[24%] text-center text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.4)]">

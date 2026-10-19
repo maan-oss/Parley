@@ -1,5 +1,6 @@
 "use client";
 
+import { serverNow } from "@/lib/clock";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -375,7 +376,7 @@ function useListUploads(listId: Id) {
       if (job.cleanup) window.setTimeout(job.cleanup, 60_000);
       const message: Message = {
         id, chatId: listId, senderId: state.me.id, kind: out.kind ?? job.input.kind, body: job.input.body ?? "", meta: out.meta, replyToId: null, forwarded: false,
-        createdAt: Date.now(), ticks: "sending", starred: false, deleted: false, edited: false, reactions: {},
+        createdAt: serverNow(), ticks: "sending", starred: false, deleted: false, edited: false, reactions: {},
       };
       act({ type: "broadcastMessage", listId, message });
     });
@@ -388,7 +389,7 @@ function useListUploads(listId: Id) {
     }
     const message: Message = {
       id: uid(), chatId: listId, senderId: state.me.id, kind: input.kind, body: input.body ?? "", meta: input.meta ?? {}, replyToId: null, forwarded: false,
-      createdAt: Date.now(), ticks: "sending", starred: false, deleted: false, edited: false, reactions: {},
+      createdAt: serverNow(), ticks: "sending", starred: false, deleted: false, edited: false, reactions: {},
     };
     jobs.current.set(message.id, { input, job, cleanup, abort: null });
     setPending((p) => ({ ...p, [message.id]: { message, progress: 0, error: null } }));
@@ -452,7 +453,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
     if (input.meta?.viewOnce) return toast(t("groups.broadcast.noViewOnce"));
     const message: Message = {
       id: uid(), chatId: list.id, senderId: state.me.id, kind: input.kind, body: input.body ?? "", meta: input.meta ?? {}, replyToId: null, forwarded: false,
-      createdAt: Date.now(), ticks: "sending", starred: false, deleted: false, edited: false, reactions: {},
+      createdAt: serverNow(), ticks: "sending", starred: false, deleted: false, edited: false, reactions: {},
     };
     act({ type: "broadcastMessage", listId: list.id, message });
   };

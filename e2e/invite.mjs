@@ -17,7 +17,10 @@ const EVE = { name: "Eve Invite", handle: `eve${R}`, pw: "invite-pass-5" };
 const GROUP = `Invite Club ${R}`;
 const T = 20000;
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
-const log = (ok, label, extra = "") => console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+const log = (ok, label, extra = "") => {
+  if (!ok) process.exitCode = 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
 
 async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
@@ -64,7 +67,7 @@ try {
   await A.goto(`${BASE}/new/group`);
   await A.getByPlaceholder("Search people").fill(BEN.handle);
   await A.getByText(BEN.name, { exact: false }).first().click();
-  await A.getByRole("button", { name: "Next" }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await A.getByPlaceholder("Group name").fill(GROUP);
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });

@@ -2,33 +2,35 @@
 
 import { useState } from "react";
 import { Link2 } from "lucide-react";
-import { inviteLink } from "@/app/actions";
+import { inviteLinkOf } from "@/lib/e2e/group";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
+import type { Chat } from "@/lib/types";
 import { useApp } from "./provider";
 import { Button, Row, Sheet } from "./ui";
 import { useI18n } from "./i18n";
 
-// "Invite via link" in a group's info. The link opens a page that shows the group and a Join button.
-export function InviteLinkRow({ chatId, chatName }: { chatId: string; chatName: string }) {
+// "Invite via link" in a group's info. The link opens a page that shows the group and a Join button. An encrypted group's link carries
+// its key after # (lib/e2e/group.ts).
+export function InviteLinkRow({ chat }: { chat: Chat }) {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const [open, setOpen] = useState(false);
-  const [token, setToken] = useState<string | null>(null);
+  const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
-  const url = token ? `${window.location.origin}/join/${token}` : "";
+  const chatName = chat.name;
   const canShare = typeof navigator !== "undefined" && "share" in navigator;
 
   // Loads the group's link, or makes a new one. Called from a tap, never from an effect.
   const fetchLink = async (reset: boolean) => {
     setBusy(true);
-    const res = await answered(() => inviteLink(chatId, reset));
+    const res = await answered(() => inviteLinkOf(chat, reset));
     setBusy(false);
     if (!res.ok) {
       toast(errorText(res));
       return false;
     }
-    setToken(res.token);
+    setUrl(res.url);
     return true;
   };
 

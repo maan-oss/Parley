@@ -1,4 +1,6 @@
 import { all, one, run, tx } from "./pg";
+import { audienceOf, statusReaches } from "./status-audience";
+import { mayAddToGroups } from "./contacts";
 import { MAX_ENVELOPE_CHARS, parseEnvelope, type Envelope } from "../e2e/envelope";
 
 // End-to-end encryption, server side (lib/e2e/client.ts is the browser side). The server keeps each device's
@@ -107,11 +109,29 @@ async function unclaimedCount(deviceId: string): Promise<number> {
   return row?.n ?? 0;
 }
 
-// Whether two people share a chat, which is what lets one see the other's devices and start a session with them.
+// Whether two people share a chat, or one may see the other's status updates, which is what lets one see the other's devices
+// and start a session with them. A status update's key is sealed to the devices of the people who may see it.
 async function mayReach(viewer: string, other: string): Promise<boolean> {
   if (viewer === other) return true;
   const row = await one("SELECT 1 FROM chat_members a JOIN chat_members b ON a.chat_id = b.chat_id WHERE a.user_id = ? AND b.user_id = ? LIMIT 1", [viewer, other]);
-  return !!row;
+  if (row) return true;
+  return statusReaches(viewer, other);
+}
+
+// Whether a group's key may be claimed for this device, as groupDevicesOf lists it: for a chat, the viewer must be a member
+// and the owner a member or join request; for a new group, the owner must allow being added to groups by the viewer.
+async function mayClaimForGroup(viewer: string, owner: string, chatId: string | null): Promise<boolean> {
+  if (chatId === null) return mayAddToGroups(owner, viewer);
+  if (!(await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, viewer]))) return false;
+  const known =
+    (await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, owner])) !== undefined ||
+    (await one("SELECT 1 FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, owner])) !== undefined;
+  return known || (await mayAddToGroups(owner, viewer));
+}
+
+// The devices a status update is sealed to: this person's own, and those of everyone who may see their updates now.
+export async function audienceDevicesOf(owner: string): Promise<DeviceInfo[]> {
+  return devicesOf(owner, [owner, ...(await audienceOf(owner))]);
 }
 
 // The devices of the given people, for those the viewer may reach.
@@ -128,8 +148,10 @@ export async function devicesOf(viewer: string, userIds: string[]): Promise<Devi
 }
 
 // One key for each device, to start a session with it. A one-time key is used up by the claim; when none is left,
-// the device's fallback key is given instead, and it is not used up.
-export async function claimKeys(viewer: string, deviceIds: string[]): Promise<{ ok: true; claims: KeyClaim[] } | Extract<Outcome, { ok: false }>> {
+// the device's fallback key is given instead, and it is not used up. A group's key (group) may also be claimed where
+// groupDevicesOf would list the device: the chat's members and join requests, or anyone the viewer may add to groups
+// (a new group has no shared chat yet).
+export async function claimKeys(viewer: string, deviceIds: string[], group: { chatId: string | null } | null = null): Promise<{ ok: true; claims: KeyClaim[] } | Extract<Outcome, { ok: false }>> {
   const claims: KeyClaim[] = [];
   for (const deviceId of new Set(deviceIds)) {
     if (typeof deviceId !== "string" || !DEVICE_ID.test(deviceId)) return { ok: false, code: "e2e.badKeys" };
@@ -137,7 +159,8 @@ export async function claimKeys(viewer: string, deviceIds: string[]): Promise<{ 
     // who has just left the chat.
     const claim = await tx<KeyClaim | "notAllowed" | null>(async () => {
       const row = await one<{ user_id: string }>("SELECT user_id FROM e2e_devices WHERE id = ?", [deviceId]);
-      if (!row || !(await mayReach(viewer, row.user_id))) return "notAllowed";
+      if (!row) return "notAllowed";
+      if (!(await mayReach(viewer, row.user_id)) && !(group && (await mayClaimForGroup(viewer, row.user_id, group.chatId)))) return "notAllowed";
       const key = await one<{ id: number; key_id: string; public_key: string; signature: string }>(
         "SELECT id, key_id, public_key, signature FROM e2e_keys WHERE device_id = ? AND fallback = 0 AND claimed_at IS NULL ORDER BY id LIMIT 1",
         [deviceId],
@@ -196,4 +219,29 @@ export function envelopeFor(envelope: Envelope, owners: Map<string, string>, use
   const c: Envelope["c"] = {};
   for (const [device, entry] of Object.entries(envelope.c)) if (owners.get(device) === userId) c[device] = entry;
   return JSON.stringify({ v: envelope.v, sd: envelope.sd, c });
+}
+
+// The copy of an envelope one person keeps, or null when it holds none of their devices (they then have no copy yet).
+export function copyOrNull(envelope: Envelope, owners: Map<string, string>, userId: string): string | null {
+  const copy = envelopeFor(envelope, owners, userId);
+  return Object.keys((JSON.parse(copy) as Envelope).c).length > 0 ? copy : null;
+}
+
+// The devices a group's key may be sealed to, for the browser to seal it to (lib/e2e/group.ts). The actor must be in the group
+// when there is one (chatId; null for a group not made yet). Each person must be in the group, be waiting to join it, or be
+// someone the adding rule (lib/server/contacts.ts) lets the actor add: anyone else is left out.
+export async function groupDevicesOf(actor: string, chatId: string | null, userIds: string[]): Promise<DeviceInfo[] | null> {
+  if (chatId !== null && !(await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, actor]))) return null;
+  if (!Array.isArray(userIds) || userIds.some((id) => typeof id !== "string")) return null;
+  const out: DeviceInfo[] = [];
+  for (const id of new Set(userIds)) {
+    const known =
+      chatId !== null &&
+      ((await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, id])) !== undefined ||
+        (await one("SELECT 1 FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, id])) !== undefined);
+    if (!known && !(await mayAddToGroups(id, actor))) continue;
+    const rows = await all<{ id: string; user_id: string; curve25519: string; ed25519: string }>("SELECT id, user_id, curve25519, ed25519 FROM e2e_devices WHERE user_id = ?", [id]);
+    for (const row of rows) out.push({ deviceId: row.id, userId: row.user_id, curve25519: row.curve25519, ed25519: row.ed25519 });
+  }
+  return out;
 }

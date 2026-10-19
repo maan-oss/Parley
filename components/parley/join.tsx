@@ -2,9 +2,10 @@
 
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link2Off } from "lucide-react";
 import { joinInvite } from "@/app/actions";
+import { linkKeyOf, openInvitePreview, ownKeyEnvelope, rememberGroupKey } from "@/lib/e2e/group";
 import type { InvitePreview } from "@/lib/server/engine";
 import { Avatar, Button, Empty, spring } from "./ui";
 import { useI18n } from "./i18n";
@@ -19,6 +20,19 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
   const [error, setError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
   // Asked to join a group that approves new members: waiting for an admin (set once the request is sent).
   const [requested, setRequested] = useState(preview?.requested ?? false);
+  // An encrypted group's name and description, opened with the link's key from the address's fragment (it never reaches the server).
+  const [shown, setShown] = useState<{ key: string; name: string; description: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void openInvitePreview(linkKeyOf(window.location.hash), preview ?? {}).then((opened) => {
+      if (live && opened) setShown(opened);
+    });
+    return () => {
+      live = false;
+    };
+  }, [preview]);
+  const name = preview?.keyCipher ? (shown?.name ?? t("chats.palette.group")) : (preview?.name ?? "");
+  const description = preview?.keyCipher ? (shown?.description ?? "") : (preview?.description ?? "");
 
   if (!preview) {
     return (
@@ -37,7 +51,10 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
     if (preview.alreadyIn) return router.push(`/chats/${preview.chatId}`);
     setBusy(true);
     setError(null);
-    const res = await joinInvite(token);
+    // The group's key goes to this person's own devices, so their other browsers can read its name too (lib/e2e/group.ts). A group that
+    // approves new members sends the key later, from an admin.
+    const keyEnvelope = shown && !preview.approval ? await ownKeyEnvelope(shown.key).catch(() => undefined) : undefined;
+    const res = await joinInvite(token, keyEnvelope);
     if (!res.ok) {
       setBusy(false);
       return setError(res);
@@ -46,6 +63,7 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
       setBusy(false);
       return setRequested(true);
     }
+    if (shown) await rememberGroupKey(res.chatId, shown.key).catch(() => undefined);
     router.replace(`/chats/${res.chatId}`);
   };
 
@@ -57,13 +75,13 @@ export function JoinCard({ token, preview }: { token: string; preview: InvitePre
         transition={spring}
         className="glass-strong flex w-full max-w-[380px] flex-col items-center rounded-[28px] px-7 pt-9 pb-7 text-center"
       >
-        <Avatar name={preview.name} hue={preview.hue} photo={preview.photo} size={84} />
-        <h1 className="mt-5 text-[22px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{preview.name}</h1>
+        <Avatar name={name} hue={preview.hue} photo={preview.photo} size={84} />
+        <h1 className="mt-5 text-[22px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{name}</h1>
         <p className="mt-1 text-[13.5px] text-muted-foreground tabular-nums">
           {t("groups.join.members", { count: preview.memberCount })}
         </p>
-        {preview.description && (
-          <p className="mt-4 text-[14.5px] leading-relaxed text-foreground/85" dir="auto">{preview.description}</p>
+        {description && (
+          <p className="mt-4 text-[14.5px] leading-relaxed text-foreground/85" dir="auto">{description}</p>
         )}
         <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
           {preview.alreadyIn

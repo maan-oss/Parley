@@ -9,7 +9,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Users, Video, Wallpaper,
-  X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages,
+  X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen,
 } from "lucide-react";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
@@ -31,6 +31,7 @@ import { GroupCallBanner, groupCallHref } from "./group-call-screen";
 import { Band } from "./banner";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { LockGate, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { SavedFilesSheet, isFileMessage, useSaveToFiles } from "./saved-files";
 import { ScamWarning } from "./scam-warning";
 import { strangerWarning } from "@/lib/scam";
 import { useI18n } from "./i18n";
@@ -78,6 +79,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [nowAtMount] = useState(() => Date.now());
   const [focus, setFocus] = useState<Focus | null>(null);
   const [forwardMsgs, setForwardMsgs] = useState<Message[] | null>(null);
+  // Message yourself's Files view, and saving a message from another chat into it (saved-files.tsx).
+  const [filesOpen, setFilesOpen] = useState(false);
+  const saveToFiles = useSaveToFiles();
   // Selection mode. Remembers which chat it belongs to, so it can't leak into another chat.
   const [pick, setPick] = useState<{ chatId: Id; ids: Id[] } | null>(null);
   const [deleting, setDeleting] = useState<Deleting | null>(null);
@@ -602,6 +606,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const once = !!m.meta.viewOnce;
     // With advanced chat privacy on, a message from this chat isn't forwarded anywhere.
     if (!once && !m.meta.live && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
+    // A photo, video, voice message or document can be kept in Message yourself: a forward there, saved to the Files view.
+    if (!selfChat && forwardable(m) && isFileMessage(m) && !chat.advancedPrivacy) items.push({ key: "saveFiles", label: t("thread.msg.saveToFiles"), icon: FolderDown, onSelect: () => void saveToFiles({ ...forwardInput(m), forwarded: true }) });
     if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
     if (!chat.exited) {
       // Unpinning is at once; pinning asks for how long it should stay at the top.
@@ -710,6 +716,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                       <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" onClick={() => router.push(groupCallHref(chat.id, "voice", liveGroupCall))} />
                     </>
                   )}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" onClick={() => setFilesOpen(true)} />}
                   {desktop && <IconButton label={t("thread.search.inChat")} icon={Search} tone="ghost" onClick={() => setSearch(search === null ? "" : null)} />}
                   <IconButton
                     label={t("thread.moreOptions")}
@@ -1027,6 +1034,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         onUnpin={(id) => act({ type: "pin", messageId: id, value: false, at: Date.now() })}
       />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
+      {selfChat && (
+        <SavedFilesSheet open={filesOpen} onClose={() => setFilesOpen(false)} chatId={chat.id} onDelete={(m) => setDeleting({ messages: [m], everyone: false, fromPick: false })} />
+      )}
       <DisappearingSheet open={disOpen} onClose={() => setDisOpen(false)} chat={chat} />
       <AnimatePresence>
         {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} />}
@@ -1049,7 +1059,7 @@ function forwardable(m: Message): boolean {
 // marks such as "couldn't be opened". The server builds the card and checks the files again for the new chat.
 function forwardInput(m: Message): SendInput {
   const meta: Meta = { ...m.meta };
-  for (const key of ["preview", "mentions", "mentionAll", "status", "openedBy", "copies", "notice", "rsvps", "live", "undecryptable", "viewOnce"] as const) {
+  for (const key of ["preview", "mentions", "mentionAll", "status", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce"] as const) {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));

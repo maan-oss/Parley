@@ -5,11 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
-  Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode,
+  Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
   Settings as SettingsIcon, Mic, Ban, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type { AutoDownload, Disappearing, Settings, Visibility } from "@/lib/types";
+import { browserRegion } from "@/lib/region";
+import type { AutoDownload, Disappearing, MediaAutoDownload, Settings, SettingsPatch, Visibility } from "@/lib/types";
 import {
   changeChatLockPin,
   changePassword,
@@ -42,6 +43,7 @@ import { Tilt } from "@/components/marketing/motion-kit";
 import { SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
 import { PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
+import { AppLockSettings } from "./app-lock";
 import { TONES, previewTone } from "./tones";
 import { ConfirmSheet } from "./thread";
 import { ProfileCard } from "./profile-card";
@@ -67,7 +69,7 @@ function useSettings() {
   const { state, act, toast } = useApp();
   return {
     s: state.settings,
-    set: (patch: Partial<Settings>) => act({ type: "settings", patch }),
+    set: (patch: SettingsPatch) => act({ type: "settings", patch }),
     toast,
   };
 }
@@ -430,7 +432,7 @@ function PhoneForm({ phone }: { phone: string }) {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const res = await answered(() => setPhone(value));
+    const res = await answered(() => setPhone(value, browserRegion() ?? undefined));
     setBusy(false);
     if (!res.ok) return setError(res);
     await sync();
@@ -505,8 +507,9 @@ function PasswordForm() {
 function PasskeysPanel() {
   const { toast } = useApp();
   const { t, errorText, format } = useI18n();
-  // Read from the browser once it runs (the server has no such check, so it starts as not supported).
-  const supported = useSyncExternalStore(noopSubscribe, browserSupportsWebAuthn, () => false);
+  // Read from the browser once it runs. The server assumes a browser that has passkeys (every current one does), so the
+  // section is drawn as the person will see it, and a browser without them changes it once it runs.
+  const supported = useSyncExternalStore(noopSubscribe, browserSupportsWebAuthn, () => true);
   const [list, setList] = useState<PasskeyInfo[] | null>(null);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -558,6 +561,7 @@ function PasskeysPanel() {
         ) : (
           <>
             <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.intro")}</p>
+            {list === null && <div aria-hidden className="h-5" />}
             {list !== null && list.length === 0 && <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.none")}</p>}
             {list !== null && list.length > 0 && (
               <ul role="list" className="flex flex-col gap-2">
@@ -890,6 +894,7 @@ function PrivacySection() {
       <Group title={t("settings.privacy.calls")}>
         <Row icon={PhoneOff} title={t("settings.privacy.silenceCalls")} subtitle={t("settings.privacy.silenceCallsSub")} chevron={false} trailing={<Switch checked={s.silenceUnknownCalls} onChange={(v) => set({ silenceUnknownCalls: v })} label={t("settings.privacy.silenceCalls")} />} />
       </Group>
+      <AppLockSettings />
       {/* The people who can't reach you: one plain line on what blocking does, and each person with an Unblock button. */}
       <Group title={blocked ? t("settings.privacy.blocked", { count: blocked }) : t("settings.privacy.blockedTitle")} note={t("settings.privacy.blockedNote")} className="mb-0">
         {blocked === 0 && <Reveal><Row icon={Ban} title={t("settings.privacy.noneBlocked")} subtitle={t("settings.privacy.howToBlock")} chevron={false} /></Reveal>}
@@ -1111,6 +1116,7 @@ function ChatsSection() {
   const { t, locale } = useI18n();
   const [wall, setWall] = useState(false);
   const [timer, setTimer] = useState(false);
+  const [callLog, setCallLog] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const timers = timerOptions(t);
   const current = wallpaperName(s.wallpaperDefault, t);
@@ -1139,6 +1145,23 @@ function ChatsSection() {
           onClick={() => setTimer(true)}
         />
       </Group>
+      <Group title={t("settings.chats.fullQuality")} note={t("settings.chats.fullQualityNote")}>
+        <Row
+          icon={ImageIcon}
+          title={t("settings.chats.fullQuality")}
+          subtitle={t("settings.chats.fullQualitySub")}
+          chevron={false}
+          trailing={<Switch checked={s.fullQualityPhotos} onChange={(v) => set({ fullQualityPhotos: v })} label={t("settings.chats.fullQuality")} />}
+        />
+      </Group>
+      <Group title={t("settings.chats.callLog")} note={t("settings.chats.callLogNote")}>
+        <Row
+          icon={History}
+          title={t("settings.chats.callLog")}
+          subtitle={timers.find((o) => o.value === s.callLogKeep)?.label ?? t("settings.timer.off")}
+          onClick={() => setCallLog(true)}
+        />
+      </Group>
       <Group title={t("settings.chats.archive")}>
         <Row
           icon={Archive}
@@ -1149,7 +1172,18 @@ function ChatsSection() {
         />
       </Group>
       <Group title={t("settings.chats.autoDownload")} note={t("settings.chats.autoDownloadNote")}>
-        <Choices label={t("settings.chats.autoDownload")} value={s.mediaAutoDownload} options={downloadOptions(t)} onChange={(v) => set({ mediaAutoDownload: v })} />
+        {(
+          [
+            ["photos", t("media.attach.photos")],
+            ["videos", t("info.action.video")],
+            ["audio", t("info.action.audio")],
+          ] as const
+        ).map(([kind, name]) => (
+          <div key={kind}>
+            <p className="px-4 pt-3 text-[13px] font-semibold text-foreground/60">{name}</p>
+            <Choices label={name} value={s.mediaAutoDownload[kind]} options={downloadOptions(t)} onChange={(v) => set({ mediaAutoDownload: { [kind]: v } as Partial<MediaAutoDownload> })} />
+          </div>
+        ))}
       </Group>
       <Group title={t("settings.chats.voiceTranscripts")} note={t("settings.chats.voiceTranscriptsNote")}>
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} subtitle={s.voiceTranscripts ? t("settings.chats.voiceTranscriptsOn") : t("settings.chats.voiceTranscriptsOff")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
@@ -1180,6 +1214,20 @@ function ChatsSection() {
         />
       </Group>
       <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
+      <PickerSheet open={callLog} onClose={() => setCallLog(false)} title={t("settings.chats.callLog")}>
+        <div className={SHEET_CARD}>
+          <Choices
+            label={t("settings.chats.callLog")}
+            value={s.callLogKeep}
+            options={timers}
+            onChange={(v) => {
+              set({ callLogKeep: v });
+              setCallLog(false);
+              toast(v === "off" ? t("settings.chats.callLogOff") : t("settings.chats.callLogOn", { length: (timers.find((o) => o.value === v)?.label ?? "").toLocaleLowerCase(locale) }));
+            }}
+          />
+        </div>
+      </PickerSheet>
       <PickerSheet open={timer} onClose={() => setTimer(false)} title={t("settings.chats.timer")}>
         <div className={SHEET_CARD}>
           <Choices
@@ -1330,6 +1378,7 @@ function NotificationsSection() {
     { key: "messages", icon: MessageCircle, title: t("settings.notify.messages"), sub: t("settings.notify.messagesSub") },
     { key: "groups", icon: Users, title: t("settings.notify.groups"), sub: t("settings.notify.groupsSub") },
     { key: "calls", icon: Phone, title: t("settings.notify.calls"), sub: t("settings.notify.callsSub") },
+    { key: "reactions", icon: SmilePlus, title: t("settings.notify.reactions"), sub: t("settings.notify.reactionsSub") },
   ];
   const style: Item[] = [
     { key: "previews", icon: Eye, title: t("settings.notify.previews"), sub: t("settings.notify.previewsSub") },

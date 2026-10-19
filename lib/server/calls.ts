@@ -3,7 +3,7 @@ import { liveFn } from "./live";
 import { emit, isOnline } from "./bus";
 import { userFor, userRow } from "./accounts";
 import { isContact } from "./contacts";
-import { chatRow, isBlocked, isMember, makeContact, memberIds, send } from "./engine";
+import { chatRow, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
 import { one, tx } from "./pg";
 import { readDoc } from "./docs";
 import { pushToUser } from "./push";
@@ -110,6 +110,8 @@ async function finish(call: LiveCall, reason: "hangup" | "missed" | "timeout" | 
   const endReason = reason === "timeout" ? "timeout" : reason === "missed" ? "missed" : "hangup";
   callEvent(call.callerId, { kind: "ended", callId: call.id, reason: endReason });
   callEvent(call.calleeId, { kind: "ended", callId: call.id, reason: endReason });
+  // Nobody picked up: the callee hears of it afterwards (a person with a tab open is not sent this, pushNow checks).
+  if (!call.answeredAt && reason === "missed") void alertMissed(call.calleeId, call.callerId, call.media, call.id);
 }
 
 // A call to someone with no open tab is logged as missed. They get a Web Push alert, if their call alerts are on.
@@ -124,6 +126,22 @@ async function alertMissed(callee: string, caller: string, media: CallMedia, cal
     body: t(lang, "calls.push.from", { name: who }),
     tag: `call-${callId}`,
     url: "/calls",
+  });
+}
+
+// A call to someone with no open tab rings their devices (a Capacitor app or a browser's push) for as long as an
+// online call would. It is marked ring, so the alert goes out as urgent. Opening Parley in time shows the ring (connectionBack).
+async function alertIncoming(callee: string, caller: string, media: CallMedia, callId: string) {
+  const doc = await readDoc(callee);
+  if (!doc?.settings.notifications.calls) return;
+  const lang = parseLang(doc.settings.language);
+  const who = (await userRow(caller))?.name.split(" ")[0] ?? t(lang, "calls.link.someone");
+  void pushToUser(callee, {
+    title: t(lang, media === "video" ? "calls.push.incomingVideo" : "calls.push.incomingVoice"),
+    body: t(lang, "calls.push.from", { name: who }),
+    tag: `call-${callId}`,
+    url: "/calls",
+    ring: true,
   });
 }
 
@@ -155,16 +173,14 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
     callEvent(caller, { kind: "ended", callId: id, reason: "busy" });
     return { ok: true, callId: id, status: "busy" };
   }
-  if (!(await isOnline(callee))) {
-    await tx(() => logCall(call, "missed", 0));
-    await alertMissed(callee, caller, media, id);
-    callEvent(caller, { kind: "ended", callId: id, reason: "unavailable" });
-    return { ok: true, callId: id, status: "unavailable" };
-  }
-
   live.set(id, call);
-  const from = await userFor(callee, caller);
-  if (from) callEvent(callee, { kind: "ring", callId: id, from, media });
+  if (await isOnline(callee)) {
+    const from = await userFor(callee, caller);
+    if (from) callEvent(callee, { kind: "ring", callId: id, from, media });
+  } else {
+    // No tab open: the devices ring, and a tab that opens while it rings gets the ring (connectionBack).
+    await alertIncoming(callee, caller, media, id);
+  }
   call.timer = setTimeout(() => {
     if (live.has(id) && !call.answeredAt) finish(call, "missed").catch(logBackground("ending a call"));
   }, RING_MS);
@@ -249,15 +265,31 @@ function connectionLost$impl(userId: string) {
   }
 }
 
-function connectionBack$impl(userId: string) {
+async function connectionBack$impl(userId: string) {
   for (const call of live.values()) {
     if (call.callerId !== userId && call.calleeId !== userId) continue;
     if (call.graceTimer) {
       clearTimeout(call.graceTimer);
       call.graceTimer = null;
     }
+    // A call still ringing for this person (started while they had no tab) rings on the tab that just opened.
+    if (call.calleeId === userId && !call.answeredAt) {
+      const from = await userFor(userId, call.callerId);
+      if (from && live.has(call.id) && !call.answeredAt) callEvent(userId, { kind: "ring", callId: call.id, from, media: call.media });
+    }
   }
-  for (const grp of groupsByChat.values()) clearGrace(grp, userId);
+  for (const grp of groupsByChat.values()) {
+    clearGrace(grp, userId);
+    if (grp.missed.has(userId) && grp.invited.has(userId)) await reinvite(grp, userId);
+  }
+}
+
+// A group call that started while this person had no tab rings again on the tab that just opened, until it ends or they decline.
+async function reinvite(grp: LiveGroup, userId: string) {
+  const chat = await chatRow(grp.chatId);
+  const from = await userFor(userId, grp.startedBy);
+  if (!chat || !from || groupsByChat.get(grp.chatId) !== grp || !grp.invited.has(userId)) return;
+  groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: await labelFor(userId, chat), chatHue: chat.hue, from, media: grp.media });
 }
 
 // ----- Group calls -----
@@ -286,6 +318,8 @@ interface LiveGroup {
   attended: Set<string>;
   // Rung and still deciding, and the people who turned the ring down.
   invited: Set<string>;
+  // Invited while they had no tab open: a tab that opens while the call rings gets the ring again.
+  missed: Set<string>;
   declined: Set<string>;
   timer: ReturnType<typeof setTimeout> | null;
   // A call link's room closes when the link's 24 hours run out.
@@ -369,6 +403,7 @@ async function alertGroupCall(member: string, who: string, chatId: string, chatN
     body: chatName,
     tag: `group-call-${chatId}`,
     url: `/chats/${chatId}`,
+    ring: true,
   });
 }
 
@@ -390,6 +425,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     members: new Map([[caller, { video: media === "video", screen: false }]]),
     attended: new Set([caller]),
     invited: new Set(),
+    missed: new Set(),
     declined: new Set(),
     timer: null,
     expiry: null,
@@ -401,12 +437,16 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     if (m === caller || busy(m)) continue;
     const from = await userFor(m, caller);
     if (!from) continue;
+    // An encrypted group's name reads as "Group" here (lib/server/engine.ts labelFor).
+    const label = await labelFor(m, chat);
+    grp.invited.add(m);
     if (!(await isOnline(m))) {
-      await alertGroupCall(m, from.name, chatId, chat.name);
+      // No tab was open, so the push rings the phone. The invite is kept, and a tab that opens while the call rings gets it again.
+      grp.missed.add(m);
+      await alertGroupCall(m, from.name, chatId, label);
       continue;
     }
-    grp.invited.add(m);
-    groupEvent(m, { kind: "invite", callId: grp.id, chatId, chatName: chat.name, chatHue: chat.hue, from, media });
+    groupEvent(m, { kind: "invite", callId: grp.id, chatId, chatName: label, chatHue: chat.hue, from, media });
   }
   // Nobody has joined after the ring time: the call ends.
   grp.timer = setTimeout(() => {
@@ -755,6 +795,7 @@ async function joinCallLink$impl(userId: string, linkId: string): Promise<GroupJ
       members: new Map(),
       attended: new Set(),
       invited: new Set(),
+      missed: new Set(),
       declined: new Set(),
       timer: null,
       expiry: null,

@@ -5,16 +5,18 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, UserPlus, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/look";
 import type { User } from "@/lib/types";
 import { findByNumbers, newGroup, openDirect } from "@/app/actions";
+import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
 import { Avatar, Button, Empty, IconButton, Row, spring, Tick, useMounted } from "./ui";
 import { SearchField, useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
 import { useI18n } from "./i18n";
-import { answered, type Failure } from "@/lib/i18n/errors";
+import { answered, failure, type Failure } from "@/lib/i18n/errors";
 
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
   return (
@@ -88,7 +90,7 @@ function NewChat() {
     const numbers = picked.flatMap((c) => c.tel ?? []);
     if (numbers.length === 0) return;
     setImporting(true);
-    const res = await answered(() => findByNumbers(numbers));
+    const res = await answered(() => findByNumbers(numbers, browserRegion() ?? undefined));
     setImporting(false);
     if (!res.ok) return toast(errorText(res));
     setImported(res.people);
@@ -222,9 +224,30 @@ function NewGroup() {
   const create = async () => {
     setBusy(true);
     setError(null);
-    const res = await answered(() => newGroup({ name, description: about, memberIds: pickedList.map((u) => u.id), communityId: community?.id ?? null, hue: hueFor(name) }));
+    // The name and description are sealed under a new key, which goes to the members' devices. The server keeps neither in the clear
+    // (lib/e2e/group.ts).
+    const memberIds = pickedList.map((u) => u.id);
+    const sealed = await sealNewGroup(name.trim(), about, [state.me.id, ...memberIds]).catch(() => null);
+    if (!sealed) {
+      setBusy(false);
+      return setError(failure("e2e.badKeys"));
+    }
+    const res = await answered(() =>
+      newGroup({
+        name: "",
+        description: "",
+        memberIds,
+        communityId: community?.id ?? null,
+        // The colour is not from the name, which the server doesn't know.
+        hue: hueFor(crypto.randomUUID()),
+        nameCipher: sealed.nameCipher,
+        descriptionCipher: sealed.descriptionCipher,
+        keyEnvelope: sealed.keyEnvelope,
+      }),
+    );
     setBusy(false);
     if (!res.ok) return setError(res);
+    await rememberGroupKey(res.chatId, sealed.key);
     await sync();
     toast(t("chats.group.created", { name: name.trim() }));
     if (res.refused.length) {

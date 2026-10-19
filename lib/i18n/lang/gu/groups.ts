@@ -11,6 +11,7 @@ export const gu: Translation<typeof en> = {
   "invite.reset": "લિંક રીસેટ કરો",
   "invite.resetDone": "નવી લિંક બની ગઈ. જૂની લિંક હવે કામ કરતી નથી.",
   "invite.message": "મારા Parley ગ્રુપ “{name}” માં જોડાવા માટે આ લિંક ખોલો: {url}",
+  "invite.linkMessage": "મારા Parley ગ્રુપમાં જોડાવા માટે આ લિંક ખોલો: {url}",
   "join.invalidTitle": "આ આમંત્રણ લિંક હવે માન્ય નથી",
   "join.invalidText": "ગ્રુપમાંના કોઈની પાસેથી નવી લિંક માગો.",
   "join.members_one": "{count} સભ્ય",

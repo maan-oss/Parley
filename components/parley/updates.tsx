@@ -478,7 +478,7 @@ function PersonRow({
   const { t, dir } = useI18n();
   const when = useStatusTime();
   const { user, latest: s, items } = person;
-  const what = s.kind === "photo" ? t("status.tile.photo") : s.kind === "video" ? t("status.tile.video") : s.body;
+  const what = s.meta?.undecryptable ? t("thread.waiting") : s.kind === "photo" ? t("status.tile.photo") : s.kind === "video" ? t("status.tile.video") : s.body;
   const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
   return (
     <motion.li

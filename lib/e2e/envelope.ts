@@ -46,8 +46,8 @@ export interface PayloadMedia {
 }
 
 // The parts of a message's meta the server still reads, so they are sent in the clear. Everything else in a
-// message's meta travels inside the ciphertext.
-const CLEAR_META_KEYS = ["src", "poster", "items", "viewOnce", "status", "contactId"] as const;
+// message's meta travels inside the ciphertext, a reply's status quote included.
+const CLEAR_META_KEYS = ["src", "poster", "items", "viewOnce", "contactId"] as const;
 
 export function clearMeta<T extends object>(meta: T): Partial<T> {
   const source = meta as Record<string, unknown>;
@@ -66,6 +66,8 @@ export const MAX_HISTORY_CHARS = 1_000_000;
 export interface HistoryBatch {
   v: typeof ENVELOPE_VERSION;
   messages: { id: string; p: Payload }[];
+  // The keys of encrypted groups (lib/e2e/group.ts), so a new device can read their names. Sent in the first batch only.
+  keys?: { chatId: string; key: string }[];
 }
 
 // Checks an envelope's shape. The server uses it before storing; the browser uses it before decrypting.
@@ -93,8 +95,11 @@ export function parseEnvelope(raw: unknown, maxChars = MAX_ENVELOPE_CHARS): Enve
   return e as Envelope;
 }
 
-// Whether a message is sent encrypted. Polls, events and live locations stay as they are for now: their updates are
-// small operations the server has to read and count.
+// Whether a message is sent encrypted. Events and system lines stay as they are for now: their answers and notices are small
+// operations the server has to read. A poll is encrypted like a text: its question and options are sealed in the message, and
+// each vote is a sealed selection the server keeps without reading (lib/e2e/poll.ts). A live location is encrypted like a
+// pin, and its position is sealed with the share's own key (lib/e2e/secret.ts); only a live flag on another kind keeps a
+// message in the clear.
 export function encryptsKind(kind: string, meta: { live?: unknown }): boolean {
-  return kind !== "poll" && kind !== "event" && kind !== "system" && !meta.live;
+  return kind !== "event" && kind !== "system" && (kind === "location" || !meta.live);
 }
