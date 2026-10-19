@@ -1,0 +1,134 @@
+package app.parley.messenger;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+// The full-screen ring: shown over the lock screen, with the two answers. Accept opens the app at the call (the web app
+// takes it from there); Decline, or going back, stops the ring.
+public class IncomingCallActivity extends Activity {
+    private String tag = "";
+    private String url = "/calls";
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        Intent in = getIntent();
+        String title = text(in, CallRing.EXTRA_TITLE, "Parley");
+        String body = text(in, CallRing.EXTRA_BODY, "");
+        String accept = text(in, CallRing.EXTRA_ACCEPT, "Accept");
+        String decline = text(in, CallRing.EXTRA_DECLINE, "Decline");
+        tag = text(in, CallRing.EXTRA_TAG, "");
+        url = text(in, CallRing.EXTRA_URL, "/calls");
+        String choice = text(in, CallRing.EXTRA_CHOICE, CallRing.CHOICE_SHOW);
+
+        // The notification's own buttons answer without showing this screen.
+        if (CallRing.CHOICE_ACCEPT.equals(choice)) {
+            accept();
+            return;
+        }
+        if (CallRing.CHOICE_DECLINE.equals(choice)) {
+            decline();
+            return;
+        }
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setGravity(Gravity.CENTER);
+        root.setBackgroundColor(Color.rgb(17, 17, 19));
+        int pad = dp(24);
+        root.setPadding(pad, pad, pad, pad);
+
+        TextView heading = new TextView(this);
+        heading.setText(title);
+        heading.setTextColor(Color.WHITE);
+        heading.setTextSize(28);
+        heading.setTypeface(Typeface.DEFAULT_BOLD);
+        heading.setGravity(Gravity.CENTER);
+        root.addView(heading, wrap());
+
+        TextView detail = new TextView(this);
+        detail.setText(body);
+        detail.setTextColor(Color.argb(200, 255, 255, 255));
+        detail.setTextSize(17);
+        detail.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams detailParams = wrap();
+        detailParams.topMargin = dp(8);
+        detailParams.bottomMargin = dp(48);
+        root.addView(detail, detailParams);
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER);
+        row.addView(button(decline, Color.rgb(198, 40, 40), v -> decline()), weighted());
+        View gap = new View(this);
+        row.addView(gap, new LinearLayout.LayoutParams(dp(16), 1));
+        row.addView(button(accept, Color.rgb(46, 125, 50), v -> accept()), weighted());
+        root.addView(row, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        setContentView(root);
+    }
+
+    @Override
+    public void onBackPressed() {
+        decline();
+    }
+
+    private void accept() {
+        CallRing.stop(this, tag);
+        Intent main = new Intent(this, MainActivity.class);
+        main.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        // The push plugin reports a launch that carries a message id as a tap on that message. Its data holds the path
+        // to open ("url", for example "/calls"), and the web app routes there, as it does for a tap on any alert.
+        main.putExtra("google.message_id", "ring-" + tag);
+        main.putExtra(CallRing.EXTRA_URL, url);
+        main.putExtra(CallRing.EXTRA_TAG, tag);
+        startActivity(main);
+        finish();
+    }
+
+    private void decline() {
+        CallRing.stop(this, tag);
+        finish();
+    }
+
+    private Button button(String label, int color, View.OnClickListener onClick) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setTextColor(Color.WHITE);
+        b.setTextSize(18);
+        b.setBackgroundColor(color);
+        b.setOnClickListener(onClick);
+        b.setMinHeight(dp(56));
+        return b;
+    }
+
+    private LinearLayout.LayoutParams wrap() {
+        return new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+    }
+
+    private LinearLayout.LayoutParams weighted() {
+        return new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private static String text(Intent in, String key, String fallback) {
+        String v = in.getStringExtra(key);
+        return v == null || v.isEmpty() ? fallback : v;
+    }
+}

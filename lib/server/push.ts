@@ -13,6 +13,8 @@ interface PushPayload {
   url: string;
   // An incoming call: urgent, and dropped after a minute (a ring lasts 40 seconds).
   ring?: boolean;
+  // The two buttons of an incoming call, in the person's language (the Android ring shows them).
+  actions?: { accept: string; decline: string };
 }
 
 export interface PushSubscriptionInput {

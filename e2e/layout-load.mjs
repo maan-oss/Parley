@@ -19,6 +19,9 @@ const ARGS = ["--no-sandbox"];
 // A control may move this far between two frames: a phone's bottom bar rises into place on load (a deliberate entrance).
 // Anything bigger is a jump.
 const MAX_MOVE = 40;
+// The scrolling area may not change height by more than this between two frames once it is drawn. Rows that arrive
+// with their data are drawn at their height in advance, so none of them changes it.
+const GROW_MAX = 2;
 let failed = 0;
 const log = (ok, label, extra = "") => {
   if (!ok) {
@@ -40,13 +43,35 @@ const RECORDER = () => {
         const r = e.getBoundingClientRect();
         return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
       });
+  // The height of the screen's scrolling area, on every frame: a row below the first screen that is drawn only when its
+  // data arrives changes it. (The app scrolls inside one region, not the page.)
+  window.__heights = [];
+  const scroller = () => {
+    let best = 0;
+    document.querySelectorAll("main, section, div").forEach((e) => {
+      const oy = getComputedStyle(e).overflowY;
+      if ((oy === "auto" || oy === "scroll") && e.scrollHeight > best) best = e.scrollHeight;
+    });
+    return best;
+  };
   const tick = () => {
     const s = sig();
     if (s.length) window.__frames.push(s);
+    // From the hydration mark on: the rows arrive with the data, which the app fetches once it is running.
+    if (document.documentElement.dataset.hydrated === "true") window.__heights.push(scroller());
     if (window.__frames.length < 400) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 };
+
+// The largest change in the height of the scrolling area between two frames.
+function biggestGrowth(heights) {
+  // No scrolling area found: nothing can be measured, which is a failure, not a pass.
+  if (!heights.some((h) => h > 0)) return Infinity;
+  let worst = 0;
+  for (let f = 1; f < heights.length; f++) worst = Math.max(worst, Math.abs(heights[f] - heights[f - 1]));
+  return worst;
+}
 
 // The largest move any control makes between two frames. An entrance animation moves a control a little each frame; a
 // jump moves it a lot in one. A layout that is drawn once and kept has no move at all.
@@ -66,8 +91,9 @@ async function sampleLoad(page, url) {
   await page.waitForFunction(() => document.documentElement.dataset.hydrated === "true", null, { timeout: T });
   await page.waitForTimeout(900);
   const frames = await page.evaluate(() => window.__frames);
+  const heights = await page.evaluate(() => window.__heights);
   const { worst, why } = biggestMove(frames);
-  return { worst, why, frames: frames.length };
+  return { worst, why, frames: frames.length, grow: biggestGrowth(heights) };
 }
 
 async function signUp(page, who = ADA) {
@@ -94,6 +120,7 @@ try {
   log(deskChats1.worst <= MAX_MOVE, "desktop chats: nothing jumps at load", `biggest move ${deskChats1.worst}px over ${deskChats1.frames} frames`);
   const deskAcc1 = await sampleLoad(d, `${BASE}/settings/account`);
   log(deskAcc1.worst <= MAX_MOVE, "desktop account screen: nothing jumps at load", `biggest move ${deskAcc1.worst}px over ${deskAcc1.frames} frames`);
+  log(deskAcc1.grow <= GROW_MAX, "desktop account screen: the whole page keeps its height as its rows load", `biggest change ${deskAcc1.grow}px`);
   const deskChats2 = await sampleLoad(d, `${BASE}/chats`);
   log(deskChats2.worst <= MAX_MOVE, "desktop chats, again: nothing jumps at load", `biggest move ${deskChats2.worst}px over ${deskChats2.frames} frames`);
   const cookies = (await desk.cookies()).filter((c) => c.name !== "parley-vw" && c.name !== "parley-rm");
@@ -107,6 +134,7 @@ try {
   await sampleLoad(m, `${BASE}/chats`);
   const midSecond = await sampleLoad(m, `${BASE}/settings/account`);
   log(midSecond.worst <= MAX_MOVE, "a 1000 px window: after its first visit, nothing jumps at load", `biggest move ${midSecond.worst}px over ${midSecond.frames} frames`);
+  log(midSecond.grow <= GROW_MAX, "a 1000 px window: the whole account page keeps its height on a later visit", `biggest change ${midSecond.grow}px`);
   const midThird = await sampleLoad(m, `${BASE}/chats`);
   log(midThird.worst <= MAX_MOVE, "a 1000 px window: chats on a later visit, nothing jumps at load", `biggest move ${midThird.worst}px over ${midThird.frames} frames`);
   await mid.close();
@@ -119,6 +147,7 @@ try {
   log(phoneChats.worst <= MAX_MOVE, "phone chats: nothing jumps at load", `biggest move ${phoneChats.worst}px over ${phoneChats.frames} frames`);
   const phoneAcc = await sampleLoad(p, `${BASE}/settings/account`);
   log(phoneAcc.worst <= MAX_MOVE, "phone account screen: nothing jumps at load", `biggest move ${phoneAcc.worst}px over ${phoneAcc.frames} frames`);
+  log(phoneAcc.grow <= GROW_MAX, "phone account screen: the whole page keeps its height as its rows load", `biggest change ${phoneAcc.grow}px`);
   await phone.close();
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);

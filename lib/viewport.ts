@@ -3,16 +3,49 @@
 // layout) before the app is drawn. A first visit has no cookies yet, so the server guesses from the user agent.
 export const WIDTH_COOKIE = "parley-vw";
 export const MOTION_COOKIE = "parley-rm";
+// How many passkeys and devices the account page listed last time, and whether two-step sign-in was on. The account page
+// keeps room for those rows while they load, so nothing below the first screen jumps when its data arrives.
+export const ROWS_COOKIE = "parley-rows";
 
-export type ServerHint = { width: number; reduceMotion: boolean; apple: boolean };
+export type AccountRows = { passkeys: number; devices: number; twoStep: boolean };
+export type ServerHint = { width: number; reduceMotion: boolean; apple: boolean; rows: AccountRows };
 
-export function serverHint(cookies: { width?: string; reduceMotion?: string }, userAgent: string | null): ServerHint {
+export function serverHint(cookies: { width?: string; reduceMotion?: string; rows?: string }, userAgent: string | null): ServerHint {
   const ua = userAgent ?? "";
   return {
     width: widthGuess(cookies.width, ua),
     reduceMotion: cookies.reduceMotion === "1",
     apple: /Mac|iPhone|iPad/.test(ua),
+    rows: accountRows(cookies.rows),
   };
+}
+
+// A first visit has no saved rows: one device (the one in use), no passkeys, two-step off. Those are the usual values.
+export const DEFAULT_ROWS: AccountRows = { passkeys: 0, devices: 1, twoStep: false };
+
+export function accountRows(value: string | undefined): AccountRows {
+  const m = /^p(\d{1,2})d(\d{1,2})s([01])$/.exec(value ?? "");
+  if (!m) return DEFAULT_ROWS;
+  return { passkeys: Math.min(20, Number(m[1])), devices: Math.min(20, Math.max(1, Number(m[2]))), twoStep: m[3] === "1" };
+}
+
+// Saves the rows the account page just listed, for its next visit. Only the part given changes. Browser-side only.
+export function rememberAccountRows(patch: Partial<AccountRows>): void {
+  if (typeof document === "undefined") return;
+  try {
+    const current = accountRows(readCookie(ROWS_COOKIE));
+    const next = { ...current, ...patch };
+    const value = `p${next.passkeys}d${next.devices}s${next.twoStep ? 1 : 0}`;
+    if (value !== `p${current.passkeys}d${current.devices}s${current.twoStep ? 1 : 0}`) {
+      document.cookie = `${ROWS_COOKIE}=${value};path=/;max-age=31536000;samesite=lax`;
+    }
+  } catch {
+    // Without the cookie the next visit reserves the usual rows; nothing else depends on it.
+  }
+}
+
+function readCookie(name: string): string | undefined {
+  return document.cookie.split("; ").find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1);
 }
 
 function widthGuess(cookie: string | undefined, ua: string): number {

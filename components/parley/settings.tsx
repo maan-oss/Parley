@@ -9,6 +9,8 @@ import {
   Settings as SettingsIcon, Mic, Ban, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { rememberAccountRows } from "@/lib/viewport";
+import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
 import type { AutoDownload, Disappearing, MediaAutoDownload, Settings, SettingsPatch, Visibility } from "@/lib/types";
 import {
@@ -37,7 +39,7 @@ import {
 import { useApp } from "./provider";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Loading, Tick } from "./ui";
+import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick } from "./ui";
 import { ScrollPage } from "./shell";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { SECTION_TITLES } from "./settings-sections";
@@ -515,10 +517,15 @@ function PasskeysPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
   const [removing, setRemoving] = useState<PasskeyInfo | null>(null);
+  const { rows } = useServerHint();
 
   useEffect(() => {
     let alive = true;
-    void passkeysList().then((r) => alive && setList(r.passkeys));
+    void passkeysList().then((r) => {
+      if (!alive) return;
+      setList(r.passkeys);
+      rememberAccountRows({ passkeys: r.passkeys.length });
+    });
     return () => {
       alive = false;
     };
@@ -561,7 +568,24 @@ function PasskeysPanel() {
         ) : (
           <>
             <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.intro")}</p>
-            {list === null && <div aria-hidden className="h-5" />}
+            {list === null && (
+              // The rows it had last time, drawn but hidden, so the list keeps its height while it loads.
+              <div aria-hidden className="invisible flex flex-col gap-2">
+                {rows.passkeys === 0 ? (
+                  <p className="text-[14px] text-muted-foreground">&nbsp;</p>
+                ) : (
+                  Array.from({ length: rows.passkeys }, (_, i) => (
+                    <div key={i} className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+                      <KeyRound size={18} className="shrink-0" aria-hidden />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[15px] font-medium">&nbsp;</p>
+                        <p className="text-[12.5px] text-muted-foreground">&nbsp;</p>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
             {list !== null && list.length === 0 && <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.none")}</p>}
             {list !== null && list.length > 0 && (
               <ul role="list" className="flex flex-col gap-2">
@@ -606,6 +630,7 @@ function PasskeysPanel() {
 function TwoStepPanel() {
   const { toast, sync } = useApp();
   const { t, errorText } = useI18n();
+  const { rows } = useServerHint();
   const [on, setOn] = useState<boolean | null>(null);
   const [setup, setSetup] = useState<{ secret: string; uri: string } | null>(null);
   const [code, setCode] = useState("");
@@ -616,7 +641,11 @@ function TwoStepPanel() {
 
   useEffect(() => {
     let alive = true;
-    void securityStatus().then((r) => alive && setOn(r.twoStep));
+    void securityStatus().then((r) => {
+      if (!alive) return;
+      setOn(r.twoStep);
+      rememberAccountRows({ twoStep: r.twoStep });
+    });
     return () => {
       alive = false;
     };
@@ -664,7 +693,13 @@ function TwoStepPanel() {
     <Group title={t("settings.twoStep.title")}>
       <div className="flex flex-col gap-3 p-4">
         {on === null ? (
-          <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.checking")}</p>
+          <>
+            <span className="sr-only">{t("settings.twoStep.checking")}</span>
+            <div aria-hidden className="invisible flex flex-col gap-3">
+              <p className="text-[14px] text-muted-foreground">{t(rows.twoStep ? "settings.twoStep.onText" : "settings.twoStep.offText")}</p>
+              <Button variant="glass" disabled>{t(rows.twoStep ? "settings.twoStep.turnOffButton" : "settings.twoStep.setUp")}</Button>
+            </div>
+          </>
         ) : on ? (
           <>
             <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.onText")}</p>
@@ -982,10 +1017,15 @@ function DevicesSection() {
   const [devices, setDevices] = useState<DeviceRow[] | null>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [linking, setLinking] = useState(false);
+  const { rows } = useServerHint();
 
   useEffect(() => {
     let alive = true;
-    void getDevices().then((r) => alive && setDevices(r.devices));
+    void getDevices().then((r) => {
+      if (!alive) return;
+      setDevices(r.devices);
+      rememberAccountRows({ devices: r.devices.length });
+    });
     return () => {
       alive = false;
     };
@@ -1017,7 +1057,16 @@ function DevicesSection() {
         </Button>
       </section>
       <Group title={t("settings.devices.signedIn")}>
-        {devices === null && <Loading className="py-5" />}
+        {devices === null && (
+          <>
+            <span className="sr-only">{t("common.loading")}</span>
+            {Array.from({ length: rows.devices }, (_, i) => (
+              <div key={i} aria-hidden className="invisible">
+                <Row icon={Smartphone} title={"\u00A0"} subtitle={"\u00A0"} chevron={false} />
+              </div>
+            ))}
+          </>
+        )}
         {devices?.map((d) => {
           const name = deviceName(d.device, t);
           const since = f.listTime(d.createdAt);
@@ -1278,7 +1327,7 @@ function LockedChatsSettings() {
         <Row
           icon={Lock}
           title={t("chats.locked")}
-          subtitle={count ? t("settings.locked.count", { count }) : hasPin ? t("settings.locked.none") : t("settings.locked.start")}
+          subtitle={count ? t("settings.locked.count", { count }) : hasPin === null ? "\u00A0" : hasPin ? t("settings.locked.none") : t("settings.locked.start")}
           chevron={count > 0}
           onClick={count > 0 ? view : undefined}
         />

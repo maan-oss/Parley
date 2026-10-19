@@ -180,7 +180,8 @@ async function until(what, fn) {
   return fn();
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+// The fake camera and microphone let a call start: a call needs a microphone before it rings anyone.
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
 try {
   // Ben on Android. Alerts are on by default, so the shell asks for permission and registers its token.
   const ctxAndroid = await browser.newContext();
@@ -225,6 +226,20 @@ try {
   check("the APNs request has the topic, alert type and priority 10", req?.headers["apns-topic"] === "app.parley.messenger" && req.headers["apns-push-type"] === "alert" && req.headers["apns-priority"] === "10", JSON.stringify(req?.headers));
   check("the APNs JWT is signed with the test key", req?.jwt.ok && req.jwt.header.kid === "TESTKEY123" && req.jwt.claims.iss === "TEAM123456", JSON.stringify(req?.jwt));
   check("the APNs alert names Ada, says New message, never the text", req?.body.aps?.alert?.body === "New message" && /Ada/.test(req.body.aps.alert.title) && !JSON.stringify(req.body).includes(SECOND) && req.body.url?.startsWith("/chats/"), JSON.stringify(req?.body));
+  // A call to Ben while his app is closed. His Android phone gets a data-only ring: its own service rings and shows the
+  // full-screen alert (CallRing.java), so the message carries no notification of its own, which the system would show as
+  // a plain banner. It carries the two buttons in his language, and it lasts a minute.
+  // Ben counts as online until his last connection is stale (PARLEY_STREAM_STALE_MS), so wait that out: a closed app is
+  // not connected, and only then does the server send the ring by push.
+  await sleep(Number(process.env.PARLEY_STREAM_STALE_MS ?? 60000) + 5000);
+  await ada.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await until("the ring for Ben's Android phone", () => seen.fcm.some((s) => s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1"));
+  const rings = seen.fcm.filter((s) => s.body.message?.token === ANDROID_TOKEN && s.body.message?.data?.ring === "1");
+  const ring = rings[0]?.body.message ?? {};
+  check("a call rings Ben's Android phone once", rings.length === 1, `got ${rings.length}`);
+  check("the ring is data only, with no notification of its own", ring.notification === undefined && ring.data?.ring === "1", JSON.stringify(ring));
+  check("the ring is high priority and lasts a minute", ring.android?.priority === "high" && ring.android?.ttl === "60s", JSON.stringify(ring.android));
+  check("the ring opens the calls page and carries the two buttons", ring.data?.url === "/calls" && ring.data?.accept === "Accept" && ring.data?.decline === "Decline", JSON.stringify(ring.data));
 } catch (err) {
   check("native push scenario", false, err.message);
 } finally {

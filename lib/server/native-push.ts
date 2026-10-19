@@ -15,6 +15,8 @@ interface NativePayload {
   url: string;
   // An incoming call: sent at high priority and shown as time-sensitive, so it reaches the person while the app is closed.
   ring?: boolean;
+  // The two buttons of an incoming call, in the person's language (the Android ring shows them).
+  actions?: { accept: string; decline: string };
 }
 
 type NativePlatform = "android" | "ios";
@@ -156,12 +158,28 @@ async function sendAndroid(token: string, payload: NativePayload): Promise<void>
     method: "POST",
     headers: { authorization: `Bearer ${access}`, "content-type": "application/json" },
     body: JSON.stringify({
-      message: {
-        token,
-        notification: { title: payload.title, body: payload.body },
-        data: { url: payload.url, tag: payload.tag },
-        android: { priority: "high", ...(payload.ring ? { ttl: "60s" } : {}), notification: { tag: payload.tag } },
-      },
+      message: payload.ring
+        ? {
+            // A call rings through the app's own service (CallRing.java), so it carries no notification of its own: the
+            // system would show a plain banner and never ring. Data only, at high priority, and only for a minute.
+            token,
+            data: {
+              url: payload.url,
+              tag: payload.tag,
+              title: payload.title,
+              body: payload.body,
+              ring: "1",
+              accept: payload.actions?.accept ?? "Accept",
+              decline: payload.actions?.decline ?? "Decline",
+            },
+            android: { priority: "high", ttl: "60s" },
+          }
+        : {
+            token,
+            notification: { title: payload.title, body: payload.body },
+            data: { url: payload.url, tag: payload.tag },
+            android: { priority: "high", notification: { tag: payload.tag } },
+          },
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });

@@ -24,7 +24,8 @@ import {
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
 import { requestLanguage } from "@/lib/server/language";
-import { MOTION_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } from "@/lib/viewport";
+import { MOTION_COOKIE, ROWS_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } from "@/lib/viewport";
+import { EARLY_TAP_SCRIPT } from "@/lib/early-taps";
 import { cookies, headers } from "next/headers";
 import { I18nProvider } from "@/components/parley/i18n";
 import { RootMotion } from "@/components/parley/root-motion";
@@ -127,7 +128,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const strings = lang === "en" ? undefined : stringsFor(lang);
   const { locale, dir } = languageInfo(lang);
   const jar = await cookies();
-  const hint = serverHint({ width: jar.get(WIDTH_COOKIE)?.value, reduceMotion: jar.get(MOTION_COOKIE)?.value }, (await headers()).get("user-agent"));
+  const hint = serverHint({ width: jar.get(WIDTH_COOKIE)?.value, reduceMotion: jar.get(MOTION_COOKIE)?.value, rows: jar.get(ROWS_COOKIE)?.value }, (await headers()).get("user-agent"));
   return (
     <html
       lang={locale}
@@ -138,6 +139,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: WIDTH_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
       </head>
       <body className="flex h-dvh flex-col overflow-hidden">
         <ViewportHint hint={hint}>

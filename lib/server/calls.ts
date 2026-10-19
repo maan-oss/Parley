@@ -142,6 +142,7 @@ async function alertIncoming(callee: string, caller: string, media: CallMedia, c
     tag: `call-${callId}`,
     url: "/calls",
     ring: true,
+    actions: { accept: t(lang, "calls.accept"), decline: t(lang, "calls.decline") },
   });
 }
 
@@ -404,6 +405,7 @@ async function alertGroupCall(member: string, who: string, chatId: string, chatN
     tag: `group-call-${chatId}`,
     url: `/chats/${chatId}`,
     ring: true,
+    actions: { accept: t(lang, "calls.accept"), decline: t(lang, "calls.decline") },
   });
 }
 

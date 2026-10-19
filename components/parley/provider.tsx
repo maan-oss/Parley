@@ -583,7 +583,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           (stored) => {
             if (stored) void resync();
           },
-          (err) => console.error("[e2e] earlier messages could not be stored:", err),
+          (err) => {
+            // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
+            if (!signingOut()) console.error("[e2e] earlier messages could not be stored:", err);
+          },
         ),
       (e) => {
         if (!signingOut()) console.error("[e2e] this browser could not set up its device:", e);
@@ -636,7 +639,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
             (stored) => {
               if (stored) void resync();
             },
-            (err) => console.error("[e2e] earlier messages could not be stored:", err),
+            (err) => {
+            // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
+            if (!signingOut()) console.error("[e2e] earlier messages could not be stored:", err);
+          },
           );
           return;
         case "ops":
@@ -711,7 +717,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
               (stored) => {
                 if (stored) void resync();
               },
-              (err) => console.error("[e2e] earlier messages could not be stored:", err),
+              (err) => {
+            // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
+            if (!signingOut()) console.error("[e2e] earlier messages could not be stored:", err);
+          },
             );
           } else {
             window.dispatchEvent(new CustomEvent(HISTORY_EVENT, { detail: e }));
