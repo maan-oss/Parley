@@ -114,6 +114,8 @@ try {
   await A.getByRole("menuitem", { name: "Message privately", exact: true }).click();
   await check("Message privately opens a private chat, not the group", A.waitForURL((u) => /\/chats\/[^/?]+/.test(u.pathname) && !u.pathname.endsWith(`/${gid}`), { timeout: T }));
   await check("the private chat has a composer", A.getByLabel("Message", { exact: true }).first().waitFor({ timeout: T }));
+  // The message it came from is quoted in the reply box, so Ann can answer it there.
+  await check("the private chat quotes the group message it came from", A.getByText("Hello from Ben", { exact: true }).first().waitFor({ timeout: T }));
 
   await A.goto(`${BASE}/chats/${gid}`);
   await annBubble.waitFor({ timeout: T });

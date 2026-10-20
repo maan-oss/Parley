@@ -10,6 +10,7 @@ import { hueGradient } from "@/lib/look";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
 import type { AlbumItem, Chat, Id, Message, User } from "@/lib/types";
+import { quoteOf } from "@/lib/private-reply";
 import { EVERYONE, findMentions } from "@/lib/message-meta";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
@@ -132,8 +133,12 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
   const { t, format, errorText, dir } = useI18n();
   const megabytes = (n: number) => t("common.size.megabytes", { n: format.number(n) });
+  // A reply to a message in this chat points at it. One to a message in another chat (Message privately) carries a copy.
+  const reply = replyTo && replyTo.chatId === chat.id ? replyTo.id : null;
+  const quote = replyTo && replyTo.chatId !== chat.id ? quoteOf(replyTo) : null;
+  const withQuote = (input: SendInput): SendInput => (quote ? { ...input, meta: { ...(input.meta ?? {}), quote } } : input);
   const sendTo = (input: SendInput): string | null => {
-    if (!broadcast) return send(chat.id, input);
+    if (!broadcast) return send(chat.id, withQuote(input));
     broadcast.send(input);
     return null;
   };
@@ -272,7 +277,6 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const isGroup = chat.kind === "group";
   const isAdmin = chat.admins.includes(state.me.id);
   const members = chat.memberIds.filter((id) => id !== state.me.id).map((id) => state.users[id]).filter((u): u is User => !!u);
-  const reply = replyTo?.id ?? null;
 
   // ----- Files -----
 
@@ -283,7 +287,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       broadcast.upload(input, job, cleanup);
       return;
     }
-    sendWithUpload(chat.id, input, job, cleanup);
+    sendWithUpload(chat.id, withQuote(input), job, cleanup);
     onCancelReply();
   };
 
@@ -501,7 +505,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     if (!body) return false;
     let res: Awaited<ReturnType<typeof scheduleSend>>;
     try {
-      res = await scheduleSend(chat.id, { kind: "text", body, meta: mentionsFor(body), replyToId: reply }, sendAt);
+      res = await scheduleSend(chat.id, withQuote({ kind: "text", body, meta: mentionsFor(body), replyToId: reply }), sendAt);
     } catch {
       toast(t("errors.sync.offline"));
       return false;

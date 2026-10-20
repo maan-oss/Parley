@@ -102,7 +102,7 @@ import { dropSessions } from "@/lib/server/bus";
 import { purgeVault } from "@/lib/server/vault";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
-import type { SignalPayload, TypingKind } from "@/lib/protocol";
+import type { SealedSignal, TypingKind } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 
@@ -1024,7 +1024,7 @@ export async function hangUp(callId: string): Promise<Result> {
   return await endCall(userId, callId);
 }
 
-export async function signal(callId: string, payload: SignalPayload): Promise<Result> {
+export async function signal(callId: string, payload: SealedSignal): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return relaySignal(userId, callId, payload);

@@ -7,14 +7,21 @@ export type CallEvent =
   | { kind: "accepted"; callId: Id }
   | { kind: "declined"; callId: Id }
   | { kind: "ended"; callId: Id; reason: "hangup" | "missed" | "unavailable" | "busy" | "timeout" }
-  | { kind: "signal"; callId: Id; payload: SignalPayload };
+  | { kind: "signal"; callId: Id; payload: SealedSignal };
 
-// "video" tells the other side whether this person is sending video now, and whether it is a screen share.
+// What two people in a one-to-one call tell each other to set up the connection. "video" tells the other side whether
+// this person is sending video now, and whether it is a screen share. These are only ever read on the two devices: they
+// travel sealed (SealedSignal), so the server carries them without reading the SDP or the candidates.
 export type SignalPayload =
   | { kind: "offer"; sdp: string }
   | { kind: "answer"; sdp: string }
   | { kind: "ice"; candidate: RTCIceCandidateInit }
   | { kind: "video"; on: boolean; screen: boolean };
+
+// A SignalPayload sealed to the other person's devices (lib/call-signal.ts, sealCallSignal). The server relays it as it is.
+export type SealedSignal = { kind: "sealed"; cipher: string };
+// The longest sealed signal the server passes on. An SDP is a few kilobytes; a candidate is a few hundred bytes.
+export const MAX_SIGNAL_CHARS = 200_000;
 
 // Group calls and call-link rooms. Media goes through the media server (lib/server/sfu.ts), and these events say who
 // is in the call and which of their tracks are going up: "producer" when someone starts sending one, and

@@ -6,7 +6,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, type LucideIcon,
+  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
@@ -64,6 +64,7 @@ import { answered, failure } from "@/lib/i18n/errors";
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import type { PasskeyInfo } from "@/lib/server/passkeys";
 import { copyToClipboard } from "@/lib/clipboard";
+import { getServerUsage, getUsage, resetUsage, subscribeUsage } from "@/lib/usage";
 import { motion } from "motion/react";
 
 // ----- Shared helpers -----
@@ -1553,7 +1554,15 @@ function NotificationsSection() {
 
 function StorageSection() {
   const { state, toast } = useApp();
-  const { t, format: f } = useI18n();
+  const { s, set } = useSettings();
+  const { t, format: f, locale } = useI18n();
+  const usage = useSyncExternalStore(subscribeUsage, getUsage, getServerUsage);
+  const usageRows = [
+    { key: "sent", label: t("settings.storage.sent"), value: f.bytes(usage.sent) },
+    { key: "received", label: t("settings.storage.received"), value: f.bytes(usage.received) },
+    { key: "mediaSent", label: t("settings.storage.mediaSent"), value: f.bytes(usage.mediaSent) },
+    { key: "mediaReceived", label: t("settings.storage.mediaReceived"), value: f.bytes(usage.mediaReceived) },
+  ];
   const all = Object.values(state.messages).flat();
   const media = all.filter((m) => m.kind === "image" || m.kind === "sticker" || m.kind === "voice");
   const docs = all.filter((m) => m.kind === "document");
@@ -1580,6 +1589,18 @@ function StorageSection() {
       </Group>
       <Group>
         <Row icon={FileUp} title={t("settings.import.row.title")} subtitle={t("settings.import.row.sub")} href="/imports" />
+      </Group>
+      <Group note={t("settings.storage.lessDataNote")}>
+        <Row icon={Phone} title={t("settings.storage.lessData")} subtitle={s.lessDataCalls ? t("settings.storage.lessDataOn") : t("settings.storage.lessDataOff")} chevron={false} trailing={<Switch checked={s.lessDataCalls} onChange={(v) => set({ lessDataCalls: v })} label={t("settings.storage.lessData")} />} />
+      </Group>
+      <Group title={t("settings.storage.usage")} note={usage.since ? t("settings.storage.usageNote", { date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(usage.since) }) : undefined}>
+        {usageRows.map((r) => (
+          <div key={r.key} className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">
+            <span className="text-[15px] font-medium">{r.label}</span>
+            <span className="text-end text-[14px] tabular-nums text-muted-foreground">{r.value}</span>
+          </div>
+        ))}
+        <Row icon={RotateCcw} title={t("settings.storage.resetUsage")} chevron={false} onClick={resetUsage} />
       </Group>
       <Group note={t("settings.storage.zipNote")} className="mb-0">
         <Row icon={Download} title={t("settings.data.download")} subtitle={t("settings.data.downloadSub")} chevron={false} onClick={() => downloadData(toast, t)} />

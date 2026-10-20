@@ -1,4 +1,4 @@
-import type { CallEvent, SignalPayload } from "@/lib/protocol";
+import type { CallEvent, SealedSignal, SignalPayload } from "@/lib/protocol";
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -46,9 +46,17 @@ interface CallApi {
   placeCall(otherId: string, media: CallMedia): Promise<{ ok: true; callId?: string; status?: "ringing" | "unavailable" | "busy" } | Failure>;
   answerCall(callId: string, accept: boolean): Promise<{ ok: true } | Failure>;
   hangUp(callId: string): Promise<{ ok: true } | Failure>;
-  signal(callId: string, payload: SignalPayload): Promise<{ ok: true } | Failure>;
+  // The setup signals go to the server sealed (lib/call-signal.ts): `seal` for the other person's devices, `open` for
+  // what they sent. `seal` throws when that person can't receive one yet, with the reason as its code.
+  signal(callId: string, payload: SealedSignal): Promise<{ ok: true } | Failure>;
+  seal(to: string, payload: SignalPayload): Promise<SealedSignal>;
+  open(from: string, sealed: SealedSignal): Promise<SignalPayload | null>;
   iceServers(): Promise<RTCIceServer[]>;
 }
+
+// "Use less data for calls": the most each side sends. A video picture at this rate is still clear on a phone screen.
+const LESS_VIDEO_BPS = 300_000;
+const LESS_AUDIO_BPS = 32_000;
 
 const EMPTY: CallView = {
   phase: "idle",
@@ -96,9 +104,18 @@ export class CallController {
   private ice: RTCIceServer[] | null = null;
   private api: CallApi;
   private disconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  // The signals not yet sent, one after another (see send).
+  private outbox: Promise<void> = Promise.resolve();
+  private lessData = false;
 
   constructor(api: CallApi) {
     this.api = api;
+  }
+
+  // Turned on or off from Settings → Storage and data. Applies to the call in progress as well.
+  setLessData(on: boolean) {
+    this.lessData = on;
+    void this.capBitrate();
   }
 
   getView = (): CallView => this.view;
@@ -312,7 +329,8 @@ export class CallController {
             await this.sendOn(pc);
             const offer = await pc.createOffer();
             await pc.setLocalDescription(offer);
-            await this.api.signal(event.callId, { kind: "offer", sdp: offer.sdp ?? "" });
+            await this.capBitrate();
+            this.send(event.callId, { kind: "offer", sdp: offer.sdp ?? "" });
           })
           .catch(() => this.failCall(event.callId));
         return;
@@ -326,9 +344,36 @@ export class CallController {
         this.finish(event.reason === "missed" ? "missed" : event.reason);
         return;
       case "signal":
-        void this.onSignal(event.callId, event.payload);
+        void this.onSealed(event.callId, event.payload);
         return;
     }
+  }
+
+  // Signals go out one at a time, in the order they were made, so the other side reads the offer before the candidates
+  // that follow it. A signal that can't be sealed ends the call, with the reason.
+  private send(callId: string, payload: SignalPayload) {
+    const to = this.view.other?.id;
+    if (!to) return;
+    this.outbox = this.outbox
+      .then(async () => {
+        if (this.view.callId !== callId || this.view.phase === "ended" || this.view.phase === "idle") return;
+        let sealed: SealedSignal;
+        try {
+          sealed = await this.api.seal(to, payload);
+        } catch (err) {
+          const code = (err as { code?: unknown })?.code;
+          return this.failCall(callId, failure((typeof code === "string" ? code : "e2e.badKeys") as Parameters<typeof failure>[0]));
+        }
+        await this.api.signal(callId, sealed);
+      })
+      .catch(() => {});
+  }
+
+  private async onSealed(callId: string, sealed: SealedSignal) {
+    const from = this.view.other?.id;
+    if (!from || callId !== this.view.callId) return;
+    const payload = await this.api.open(from, sealed);
+    if (payload) await this.onSignal(callId, payload);
   }
 
   private async onSignal(callId: string, payload: SignalPayload) {
@@ -350,7 +395,8 @@ export class CallController {
       await this.afterRemoteDescription();
       const answer = await pc.createAnswer();
       await pc.setLocalDescription(answer);
-      await this.api.signal(callId, { kind: "answer", sdp: answer.sdp ?? "" });
+      await this.capBitrate();
+      this.send(callId, { kind: "answer", sdp: answer.sdp ?? "" });
       return;
     }
     if (payload.kind === "answer") {
@@ -386,7 +432,7 @@ export class CallController {
       this.set({ remoteStream: new MediaStream([...this.remoteTracks.values()]) });
     };
     pc.onicecandidate = (event) => {
-      if (event.candidate) void this.api.signal(callId, { kind: "ice", candidate: event.candidate.toJSON() });
+      if (event.candidate) this.send(callId, { kind: "ice", candidate: event.candidate.toJSON() });
     };
     pc.onconnectionstatechange = () => {
       const state = pc.connectionState;
@@ -418,6 +464,29 @@ export class CallController {
       t.direction = "sendrecv";
       await t.sender.replaceTrack(isAudio ? mic : cam);
     }
+    await this.capBitrate();
+  }
+
+  // Sets the most each sender may send: with "use less data" on, the picture and the sound are capped; otherwise the
+  // browser picks, as before.
+  private async capBitrate() {
+    const pc = this.pc;
+    if (!pc) return;
+    for (const t of pc.getTransceivers()) {
+      const sender = t.sender;
+      const max = this.lessData ? (t.receiver.track.kind === "video" ? LESS_VIDEO_BPS : LESS_AUDIO_BPS) : undefined;
+      try {
+        const params = sender.getParameters();
+        if (!params.encodings?.length) continue;
+        for (const e of params.encodings) {
+          if (max) e.maxBitrate = max;
+          else delete e.maxBitrate;
+        }
+        await sender.setParameters(params);
+      } catch {
+        // The browser refused the change; the call goes on at its own rate.
+      }
+    }
   }
 
   // Tells the other side what this person is sending, so their screen shows the right picture.
@@ -425,7 +494,7 @@ export class CallController {
     const { callId, sharing, localStream, cameraOff } = this.view;
     if (!callId || !this.pc) return;
     const on = sharing || (!!localStream?.getVideoTracks()[0] && !cameraOff);
-    void this.api.signal(callId, { kind: "video", on, screen: sharing });
+    this.send(callId, { kind: "video", on, screen: sharing });
   }
 
   private endScreenTrack() {
@@ -435,10 +504,10 @@ export class CallController {
   }
 
   // The connection couldn't be made or kept. The call ends here, and the server is told so the other person's side ends too.
-  private failCall(callId: string | null | undefined) {
+  private failCall(callId: string | null | undefined, detail?: CallProblem) {
     if (this.view.phase === "idle" || this.view.phase === "ended") return;
     if (callId) void this.api.hangUp(callId).catch(() => {});
-    this.finish("failed");
+    this.finish("failed", detail);
   }
 
   private finish(reason: string, detail?: CallProblem) {

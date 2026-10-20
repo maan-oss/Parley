@@ -30,6 +30,7 @@ export function defaultSettings(): Settings {
     keepArchived: true,
     showUpdates: true,
     mediaAutoDownload: { photos: "cellular", videos: "wifi", audio: "cellular" },
+    lessDataCalls: false,
     linkPreviews: true,
     voiceTranscripts: true,
     lockedChatsInList: true,

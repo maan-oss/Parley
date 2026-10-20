@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
+import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
 import { cn } from "@/lib/cn";
 import { EMOJI_QUICK, findWallpaper } from "@/lib/look";
 import { sameDay } from "@/lib/format";
@@ -74,7 +75,12 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     return list[Math.max(0, list.length - n)]?.id ?? null;
   });
   const [unreadAtOpen] = useState(() => chat?.unread ?? 0);
-  const [replyTo, setReplyTo] = useState<Message | null>(null);
+  // A private chat opened from a group message ("Message privately") starts with that message quoted in the reply box.
+  // The waiting message is read once, when this chat opens, and then cleared so it can't turn up again later.
+  const [replyTo, setReplyTo] = useState<Message | null>(() => (chat ? peekPrivateReply({ id: chatId, kind: chat.kind }) : null));
+  useEffect(() => {
+    clearPrivateReply();
+  }, [chatId]);
   const [editing, setEditing] = useState<Message | null>(null);
   const [nowAtMount] = useState(() => Date.now());
   const [focus, setFocus] = useState<Focus | null>(null);
@@ -584,7 +590,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const items: MenuItem[] = [];
     if (canReply) items.push({ key: "reply", label: t("thread.msg.reply"), icon: Reply, onSelect: () => setReplyTo(m) });
     // In a group, the person who sent a message can be messaged privately from it.
-    if (chat.kind === "group" && !mine && !chat.exited) items.push({ key: "private", label: t("thread.msg.privately"), icon: MessageCircle, onSelect: () => void messageContact(m.senderId) });
+    if (chat.kind === "group" && !mine && !chat.exited) items.push({ key: "private", label: t("thread.msg.privately"), icon: MessageCircle, onSelect: () => { setPrivateReply(m); void messageContact(m.senderId); } });
     // React: on a computer, the row of quick reactions over the message; on a phone that row is already showing,
     // so this opens every emoji.
     if (!chat.exited) items.push({ key: "react", label: t("thread.react.open"), icon: Smile, onSelect: () => (desktop ? setFocus({ ...f, showMenu: false }) : setMoreFor(m.id)) });
@@ -875,7 +881,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           onJump={jump}
                           onOpenMedia={(items, index) => setViewer({ items, start: index })}
                           onOpenContact={(id) => void messageContact(id)}
-                          quoted={m.replyToId ? messages.find((x) => x.id === m.replyToId) ?? null : null}
+                          quoted={quotedFrom(m, messages)}
                           pinned={pinnedIds.has(m.id)}
                           picking={!!picked}
                           picked={!!picked?.includes(m.id)}

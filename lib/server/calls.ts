@@ -9,7 +9,7 @@ import { readDoc } from "./docs";
 import { pushToUser } from "./push";
 import { addGuest, audience, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, type CallLinkRow, type LinkState } from "./call-links";
 import type { CallLog, CallMedia, CallResult, User } from "../types";
-import type { CallEvent, GroupEvent, SignalPayload } from "../protocol";
+import { MAX_SIGNAL_CHARS, type CallEvent, type GroupEvent, type SealedSignal } from "../protocol";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { parseLang, t } from "../i18n";
 import { isMuted } from "../mute";
@@ -223,13 +223,14 @@ async function endCall$impl(actor: string, callId: string): Promise<Outcome> {
   return { ok: true, callId };
 }
 
-function relaySignal$impl(actor: string, callId: string, payload: SignalPayload): Outcome {
+function relaySignal$impl(actor: string, callId: string, payload: SealedSignal): Outcome {
   const call = live.get(callId);
   if (!call) return failure("calls.ended");
   const other = partyOf(call, actor);
   if (!other) return failure("calls.notYours");
-  // Only the known kinds are passed on. Anything else from a browser is dropped.
-  const known = payload.kind === "offer" || payload.kind === "answer" || payload.kind === "ice" || payload.kind === "video";
+  // Only sealed signals are passed on, and only as ciphertext of a sane size: the server can't read them, and it
+  // doesn't try to. Anything else from a browser is dropped.
+  const known = payload?.kind === "sealed" && typeof payload.cipher === "string" && payload.cipher.length > 0 && payload.cipher.length <= MAX_SIGNAL_CHARS;
   if (!known) return failure("calls.badSignal");
   callEvent(other, { kind: "signal", callId, payload });
   return { ok: true, callId };

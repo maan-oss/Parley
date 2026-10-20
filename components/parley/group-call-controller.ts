@@ -6,6 +6,10 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 import type { CallProblem } from "./call-controller";
 import { captureForCall, deviceProblem } from "./call-media";
 
+// "Use less data for calls": the most each sender may send. The same limits as the one-to-one calls (call-controller.ts).
+const LESS_VIDEO_BPS = 300_000;
+const LESS_AUDIO_BPS = 32_000;
+
 // Browser side of a group call, and of a call link's room. Each person sends their microphone and camera (or screen)
 // to the media server once, and receives everyone else's from it: a mediasoup selective forwarding unit
 // (lib/server/sfu.ts). So each browser has two connections to the server, one to send and one to receive. The
@@ -117,6 +121,9 @@ export class GroupCallController {
   private sendT: ms.Transport | null = null;
   private recvT: ms.Transport | null = null;
   private videoP: ms.Producer | null = null;
+  private audioP: ms.Producer | null = null;
+  // "Use less data for calls": the most each of this person's producers sends (see setLessData).
+  private lessData = false;
   // The remote producers received, by producer id, with the person who sent each.
   private consumers = new Map<Id, { userId: Id; consumer: ms.Consumer }>();
   // Producer ids being received (or received), so an announcement and the room's list don't both start one.
@@ -130,6 +137,31 @@ export class GroupCallController {
 
   constructor(api: GroupApi) {
     this.api = api;
+  }
+
+  // Turned on or off from Settings → Storage and data. The producers in the call take the new limit at once.
+  setLessData(on: boolean) {
+    this.lessData = on;
+    for (const p of [this.audioP, this.videoP]) if (p) void this.capProducer(p);
+  }
+
+  // Sets the most a producer sends: the sound and the picture are capped with "use less data" on, and left to the browser
+  // otherwise. The limit is on the producer's own sender, so it holds through a camera or screen change.
+  private async capProducer(p: ms.Producer) {
+    const sender = p.rtpSender;
+    if (!sender) return;
+    try {
+      const params = sender.getParameters();
+      if (!params.encodings?.length) return;
+      const max = this.lessData ? (p.kind === "video" ? LESS_VIDEO_BPS : LESS_AUDIO_BPS) : undefined;
+      for (const e of params.encodings) {
+        if (max) e.maxBitrate = max;
+        else delete e.maxBitrate;
+      }
+      await sender.setParameters(params);
+    } catch {
+      // The browser refused the change; the call goes on at its own rate.
+    }
   }
 
   getView = (): GroupView => this.view;
@@ -413,7 +445,7 @@ export class GroupCallController {
       this.recvT = recvT;
       this.markMediaReady?.();
       const audio = this.view.localStream?.getAudioTracks()[0];
-      if (audio) await sendT.produce({ track: audio, stopTracks: false });
+      if (audio) this.audioP = await sendT.produce({ track: audio, stopTracks: false, ...this.limit("audio") });
       await this.putVideo(this.outgoingVideo());
       await Promise.all(room.producers.map((p) => this.receive(session, callId, p.producerId, p.userId)));
     } catch {
@@ -479,6 +511,12 @@ export class GroupCallController {
     }
   }
 
+  // The encodings a new producer is made with: a cap on what it sends when "use less data" is on.
+  private limit(kind: "audio" | "video"): { encodings?: ms.RtpEncodingParameters[] } {
+    if (!this.lessData) return {};
+    return { encodings: [{ maxBitrate: kind === "video" ? LESS_VIDEO_BPS : LESS_AUDIO_BPS }] };
+  }
+
   // The camera or the screen goes out on the one video producer. The first track makes it, and later ones take its
   // place. These run one after another, and only for the session they were asked in.
   private putVideo(track: MediaStreamTrack | null): Promise<void> {
@@ -488,7 +526,10 @@ export class GroupCallController {
       if (!sendT || session !== this.session) return;
       try {
         if (this.videoP) await this.videoP.replaceTrack({ track });
-        else if (track) this.videoP = await sendT.produce({ track, stopTracks: false });
+        else if (track) {
+          this.videoP = await sendT.produce({ track, stopTracks: false, ...this.limit("video") });
+          await this.capProducer(this.videoP);
+        }
       } catch {
         // The track couldn't be used, so the picture stays as it was.
       }
@@ -593,6 +634,7 @@ export class GroupCallController {
     this.recvT = null;
     this.device = null;
     this.videoP = null;
+    this.audioP = null;
     this.consumers.clear();
     this.seen.clear();
     this.endScreenTrack();

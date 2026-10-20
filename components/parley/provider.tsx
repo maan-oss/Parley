@@ -23,6 +23,8 @@ import { grantKeylessKeys, grantKeysTo } from "@/lib/e2e/group";
 import { pollMeta } from "@/lib/e2e/poll";
 import { keepLoadedHistory } from "@/lib/message-pages";
 import { ownDevice, signingOut } from "@/lib/e2e/client";
+import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
+import { startUsage } from "@/lib/usage";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
 import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
 import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
@@ -182,7 +184,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "joinApproval",
 ]);
 
-const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers };
+const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, seal: sealCallSignal, open: openCallSignal };
 const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume };
 
 // Linking a new browser: the sheet showing the code listens for these (see LinkDeviceSheet in settings).
@@ -225,6 +227,14 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const call = useSyncExternalStore(controller.subscribe, controller.getView, controller.getView);
   const [groupController] = useState(() => new GroupCallController(GROUP_API));
   const group = useSyncExternalStore(groupController.subscribe, groupController.getView, groupController.getView);
+  // "Use less data for calls" applies to the call in progress, and to every call after it.
+  const lessDataCalls = state.settings.lessDataCalls;
+  useEffect(() => {
+    controller.setLessData(lessDataCalls);
+    groupController.setLessData(lessDataCalls);
+  }, [controller, groupController, lessDataCalls]);
+  // Counts what this browser sends and receives, for Settings → Storage and data (lib/usage.ts).
+  useEffect(() => startUsage(), []);
   const [listView, setListView] = useState<ListView>("chats");
   const [lockedOpen, setLockedOpen] = useState(false);
   const [outbox, setOutbox] = useState<Record<Id, Outgoing>>({});

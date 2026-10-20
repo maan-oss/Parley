@@ -1,0 +1,52 @@
+import { MAX_SIGNAL_CHARS, type SealedSignal, type SignalPayload } from "./protocol";
+import { openSignalText, sealSignalText } from "./e2e/client";
+
+// The setup messages of a one-to-one call, sealed for the other person's devices. The server relays them as ciphertext,
+// so it can't read an SDP or a candidate, or put its own in place of one: the connection's keys are then set up between
+// the two devices alone. A signal that doesn't read as one of the four known kinds is dropped.
+
+// An SDP is a few kilobytes. Anything much larger is not a real one.
+const MAX_SDP_CHARS = 100_000;
+
+// Checks what came out of a sealed signal before the call uses it.
+export function parseSignal(value: unknown): SignalPayload | null {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Record<string, unknown>;
+  switch (v.kind) {
+    case "offer":
+    case "answer":
+      return typeof v.sdp === "string" && v.sdp.length > 0 && v.sdp.length <= MAX_SDP_CHARS ? { kind: v.kind, sdp: v.sdp } : null;
+    case "ice": {
+      const c = v.candidate as Record<string, unknown> | null | undefined;
+      if (!c || typeof c !== "object" || typeof c.candidate !== "string") return null;
+      if (c.sdpMid != null && typeof c.sdpMid !== "string") return null;
+      if (c.sdpMLineIndex != null && typeof c.sdpMLineIndex !== "number") return null;
+      return { kind: "ice", candidate: c as RTCIceCandidateInit };
+    }
+    case "video":
+      return typeof v.on === "boolean" && typeof v.screen === "boolean" ? { kind: "video", on: v.on, screen: v.screen } : null;
+    default:
+      return null;
+  }
+}
+
+// Seals a signal for the other person's devices. Throws (with the reason as its code) when that person can't receive it yet.
+export async function sealCallSignal(userId: string, payload: SignalPayload): Promise<SealedSignal> {
+  const cipher = await sealSignalText(userId, JSON.stringify(payload));
+  if (cipher.length > MAX_SIGNAL_CHARS) throw Object.assign(new Error("signal too large"), { code: "calls.badSignal" });
+  return { kind: "sealed", cipher };
+}
+
+// Opens a signal sent by the other person. Null when this device can't read it, or it isn't a signal.
+export async function openCallSignal(userId: string, sealed: SealedSignal): Promise<SignalPayload | null> {
+  if (sealed?.kind !== "sealed" || typeof sealed.cipher !== "string") return null;
+  const text = await openSignalText(userId, sealed.cipher);
+  if (text === null) return null;
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  return parseSignal(value);
+}

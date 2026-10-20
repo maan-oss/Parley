@@ -72,9 +72,20 @@ export interface PollOption {
   votes: Id[];
 }
 
+// A message a reply quotes when that message is in another chat ("Message privately", lib/private-reply.ts): the copy the
+// reply carries, since the original lives in the other chat.
+export interface Quote {
+  id: Id;
+  senderId: Id;
+  kind: MessageKind;
+  body: string;
+}
+
 export interface Meta {
   // Set on this browser when an encrypted message can't be read here (lib/e2e/flow.ts). Never sent.
   undecryptable?: boolean;
+  // A reply to a message from another chat: the copy the reply quotes (see Quote).
+  quote?: Quote;
   // A voice message's words, written down by the sender's browser (components/parley/transcript.ts).
   transcript?: string;
   // images, stickers, videos
@@ -411,6 +422,8 @@ export interface Settings {
   showUpdates: boolean;
   // When photos, videos and voice messages from other people load by themselves, per kind. A document waits for a tap.
   mediaAutoDownload: MediaAutoDownload;
+  // On: calls send a smaller picture and sound, so they use less data. Off: the browser picks the rate, as usual.
+  lessDataCalls: boolean;
   // On: links you send get a preview card (the server fetches the page), and cards show in your chats.
   // Off: nothing is fetched for links you send, and no cards show.
   linkPreviews: boolean;

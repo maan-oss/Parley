@@ -4,6 +4,7 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 import { MAX_FILE_BYTES, PART_BYTES, SINGLE_FILE_BYTES, partCount, partKey, plainPartBytes, randomPrefix, sealPart } from "@/lib/e2e/chunks";
 import { encryptFile, mediaKey, rememberMediaKey } from "@/lib/e2e/media";
 import { finishMedia, startMedia } from "@/app/actions";
+import { countSent } from "@/lib/usage";
 
 // Uploads one file as binary, never as text. Three ways, by what the file is:
 // - Not encrypted (profile photos, statuses): one request, PUT /media/<id>, up to 12 MB.
@@ -138,10 +139,19 @@ function putBytes(url: string, body: Blob | Uint8Array<ArrayBuffer>, type: strin
     xhr.open("PUT", url);
     xhr.setRequestHeader("Content-Type", type);
     xhr.responseType = "json";
+    // The bytes sent count toward Settings → Storage and data as they go, and the rest when the upload ends.
+    const size = body instanceof Blob ? body.size : body.byteLength;
+    let counted = 0;
+    const count = (to: number) => {
+      if (to > counted) countSent(to - counted, true);
+      counted = Math.max(counted, to);
+    };
     xhr.upload.onprogress = (e) => {
+      if (e.loaded > 0) count(e.loaded);
       if (e.lengthComputable && e.total > 0) opts.onProgress?.(Math.min(1, e.loaded / e.total));
     };
     xhr.onload = () => {
+      count(size);
       const body = xhr.response as UploadResult | null;
       if (xhr.status >= 200 && xhr.status < 300) {
         opts.onProgress?.(1);

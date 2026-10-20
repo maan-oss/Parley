@@ -2,6 +2,7 @@
 // @matrix-org/olm). A message is encrypted once for each device that should read it. Each device keeps the text it
 // has read in its own store (lib/e2e/store.ts), because an Olm message key is used up once it has been read.
 // Private keys never leave the browser. The server only holds public keys and one-time keys (lib/server/e2e.ts).
+import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
 import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
 import { clearAll, deleteItem, getItem, sealStore, setItem } from "./store";
@@ -532,6 +533,22 @@ function parsePayload(text: string): Payload | null {
     return null;
   }
   return isPayload(value) ? value : null;
+}
+
+// Seals the text of one call signal (lib/call-signal.ts) to every device of the other person, the way a message is sealed.
+// Nothing is kept: a signal is set up and read on the two devices, and never stored as text here.
+export function sealSignalText(userId: string, text: string): Promise<string> {
+  return sealText(text, [userId]);
+}
+
+// Opens a call signal sealed to this device by one of the devices of `userId`. Returns its text, or null when this device
+// can't read it. Not kept either.
+export function openSignalText(userId: string, cipher: string): Promise<string | null> {
+  return exclusive(async () => {
+    const envelope = parseEnvelope(cipher, MAX_SIGNAL_CHARS);
+    if (!envelope) return null;
+    return decryptUnlocked(envelope, userId);
+  });
 }
 
 // Opens a batch of earlier messages sealed for this device (lib/e2e/history.ts). The text of each message in it is kept,
