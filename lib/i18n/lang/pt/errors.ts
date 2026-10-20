@@ -93,7 +93,6 @@ export const pt: Translation<typeof en> = {
   "calls.openLinkFirst": "Abra o link de ligação para entrar nesta ligação. Peça para quem enviou compartilhá-lo com você de novo.",
   "calls.linkGone": "Este link de ligação não é mais válido.",
   "calls.mediaFailed": "O Parley não conseguiu conectar esta ligação. Saia dela e entre novamente.",
-  "calls.encryptUnsupported": "Este navegador não consegue criptografar chamadas em grupo, então a chamada não foi iniciada. Tente outro navegador.",
   "calls.openLink": "Abra o link de ligação para entrar nesta ligação.",
   "calls.onlyCreator": "Só quem criou este link pode revogá-lo.",
   "calls.signInToJoin": "Entre na sua conta para participar desta ligação.",

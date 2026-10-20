@@ -93,7 +93,6 @@ export const ca: Translation<typeof en> = {
   "calls.openLinkFirst": "Obri l’enllaç de trucada per unir-se a aquesta trucada. Demani a qui l’ha enviat que el torni a compartir amb vostè.",
   "calls.linkGone": "Aquest enllaç de trucada ja no és vàlid.",
   "calls.mediaFailed": "Parley no ha pogut connectar aquesta trucada. Surti’n i torni-s’hi a unir.",
-  "calls.encryptUnsupported": "Aquest navegador no pot xifrar les trucades de grup, així que la trucada no ha començat. Prova un altre navegador.",
   "calls.openLink": "Obri l’enllaç de trucada per unir-se a aquesta trucada.",
   "calls.onlyCreator": "Només la persona que ha creat aquest enllaç el pot revocar.",
   "calls.signInToJoin": "Iniciï sessió per unir-se a aquesta trucada.",

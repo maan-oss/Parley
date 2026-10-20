@@ -97,7 +97,6 @@ export const sl: Translation<typeof en> = {
   "calls.openLinkFirst": "Za pridružitev temu klicu odprite povezavo do klica. Prosite pošiljatelja, naj vam jo ponovno deli.",
   "calls.linkGone": "Ta povezava do klica ni več veljavna.",
   "calls.mediaFailed": "Parley ni mogel povezati tega klica. Zapustite ga in se ponovno pridružite.",
-  "calls.encryptUnsupported": "Ta brskalnik ne more šifrirati skupinskih klicev, zato klic ni bil začet. Poskusite z drugim brskalnikom.",
   "calls.openLink": "Za pridružitev temu klicu odprite povezavo do klica.",
   "calls.onlyCreator": "To povezavo lahko razveljavi le oseba, ki jo je ustvarila.",
   "calls.signInToJoin": "Za pridružitev temu klicu se prijavite.",

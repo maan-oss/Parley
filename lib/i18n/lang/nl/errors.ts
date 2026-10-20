@@ -93,7 +93,6 @@ export const nl: Translation<typeof en> = {
   "calls.openLinkFirst": "Open de oproeplink om aan deze oproep deel te nemen. Vraag degene die hem heeft gestuurd om hem opnieuw met u te delen.",
   "calls.linkGone": "Deze oproeplink is niet meer geldig.",
   "calls.mediaFailed": "Parley kon deze oproep niet verbinden. Verlaat hem en neem opnieuw deel.",
-  "calls.encryptUnsupported": "Deze browser kan groepsgesprekken niet versleutelen, dus het gesprek is niet gestart. Probeer een andere browser.",
   "calls.openLink": "Open de oproeplink om aan deze oproep deel te nemen.",
   "calls.onlyCreator": "Alleen de persoon die deze link heeft gemaakt, kan hem intrekken.",
   "calls.signInToJoin": "Log in om aan deze oproep deel te nemen.",

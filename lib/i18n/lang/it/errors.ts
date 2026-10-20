@@ -92,7 +92,6 @@ export const it: Translation<typeof en> = {
   "calls.openLinkFirst": "Apra il link di chiamata per partecipare. Chieda di nuovo a chi glielo ha inviato di condividerlo con Lei.",
   "calls.linkGone": "Questo link di chiamata non è più valido.",
   "calls.mediaFailed": "Parley non è riuscito a connettere questa chiamata. Esca e partecipi di nuovo.",
-  "calls.encryptUnsupported": "Questo browser non può cifrare le chiamate di gruppo, quindi la chiamata non è iniziata. Prova con un altro browser.",
   "calls.openLink": "Apra il link di chiamata per partecipare a questa chiamata.",
   "calls.onlyCreator": "Solo chi ha creato questo link può revocarlo.",
   "calls.signInToJoin": "Acceda per partecipare a questa chiamata.",

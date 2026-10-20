@@ -74,9 +74,11 @@ import {
   respondCall,
   setGroupState,
   groupKey as relayGroupKey,
+  groupSignal as relayGroupSignal,
   startCall,
   startGroupCall as startGroup,
   type GroupJoin,
+  type GroupStart,
 } from "@/lib/server/calls";
 import { cancelLink, claimLink, decideLink, linked, pollLink, startLink, withdrawLink, type LinkCode } from "@/lib/server/device-link";
 import { deleteSubscription, saveSubscription, sendTestPush, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
@@ -1031,17 +1033,18 @@ export async function signal(callId: string, payload: SealedSignal): Promise<Res
   return relaySignal(userId, callId, payload);
 }
 
-// Group calls: anyone in a group can start one or join the one going on.
-export async function startGroupCall(chatId: string, media: CallMedia): Promise<Result<{ callId?: string }>> {
+// Group calls: anyone in a group can start one or join the one going on. `plain` is true for a browser that can't
+// encrypt media through the media server, so its call (and everyone in it) connects directly instead.
+export async function startGroupCall(chatId: string, media: CallMedia, plain: boolean): Promise<GroupStart> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await startGroup(userId, chatId, media);
+  return await startGroup(userId, chatId, media, plain === true);
 }
 
-export async function joinGroupCall(callId: string): Promise<GroupJoin> {
+export async function joinGroupCall(callId: string, plain: boolean): Promise<GroupJoin> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await joinGroup(userId, callId);
+  return await joinGroup(userId, callId, plain === true);
 }
 
 export async function leaveGroupCall(callId: string): Promise<Result> {
@@ -1097,6 +1100,13 @@ export async function groupKey(callId: string, to: string[], cipher: string): Pr
   return relayGroupKey(userId, callId, Array.isArray(to) ? to : [], cipher);
 }
 
+// Passes a sealed WebRTC offer or answer to one person in a mesh group call (lib/server/calls.ts groupSignal).
+export async function groupSignal(callId: string, to: string, cipher: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return relayGroupSignal(userId, callId, typeof to === "string" ? to : "", typeof cipher === "string" ? cipher : "");
+}
+
 // ----- Call links (lib/server/call-links.ts and the room in lib/server/calls.ts) -----
 
 export async function newCallLink(media: CallMedia): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
@@ -1126,10 +1136,10 @@ export async function openCallLink(token: string): Promise<Result<{ linkId: stri
   });
 }
 
-export async function joinCallLink(linkId: string): Promise<GroupJoin> {
+export async function joinCallLink(linkId: string, plain: boolean): Promise<GroupJoin> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await joinLinkRoom(userId, typeof linkId === "string" ? linkId : "");
+  return await joinLinkRoom(userId, typeof linkId === "string" ? linkId : "", plain === true);
 }
 
 export async function revokeCallLink(linkId: string): Promise<Result> {

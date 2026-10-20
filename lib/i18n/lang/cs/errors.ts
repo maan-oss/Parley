@@ -96,7 +96,6 @@ export const cs: Translation<typeof en> = {
   "calls.openLinkFirst": "Pro připojení k tomuto hovoru otevřete odkaz na hovor. Požádejte toho, kdo vám ho poslal, aby vám ho znovu sdílel.",
   "calls.linkGone": "Tento odkaz na hovor už není platný.",
   "calls.mediaFailed": "Parley nemohl tento hovor připojit. Opusťte ho a připojte se znovu.",
-  "calls.encryptUnsupported": "Tento prohlížeč nedokáže šifrovat skupinové hovory, takže hovor nezačal. Zkuste jiný prohlížeč.",
   "calls.openLink": "Pro připojení k tomuto hovoru otevřete odkaz na hovor.",
   "calls.onlyCreator": "Zrušit tento odkaz může jen osoba, která ho vytvořila.",
   "calls.signInToJoin": "Pro připojení k tomuto hovoru se přihlaste.",

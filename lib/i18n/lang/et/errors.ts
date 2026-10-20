@@ -93,7 +93,6 @@ export const et: Translation<typeof en> = {
   "calls.openLinkFirst": "Kõnega liitumiseks avage kõnelink. Paluge saatjalt see uuesti jagada.",
   "calls.linkGone": "See kõnelink ei kehti enam.",
   "calls.mediaFailed": "Parley ei suutnud seda kõnet ühendada. Lahkuge ja liituge uuesti.",
-  "calls.encryptUnsupported": "See brauser ei saa grupikõnesid krüpteerida, seetõttu kõne ei alanud. Proovige teist brauserit.",
   "calls.openLink": "Kõnega liitumiseks avage kõnelink.",
   "calls.onlyCreator": "Ainult selle lingi loonud inimene saab selle tühistada.",
   "calls.signInToJoin": "Kõnega liitumiseks logige sisse.",

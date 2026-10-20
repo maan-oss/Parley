@@ -1,10 +1,11 @@
 import type { Device, types as ms } from "mediasoup-client";
-import type { GroupEvent } from "@/lib/protocol";
+import type { CallMode, GroupEvent } from "@/lib/protocol";
 import type { CallMedia, Id, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import type { CallProblem } from "./call-controller";
 import { captureForCall, deviceProblem } from "./call-media";
+import { MeshCall } from "./group-call-mesh";
 import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64 } from "@/lib/call-keys";
 
 // "Use less data for calls": the most each sender may send. The same limits as the one-to-one calls (call-controller.ts).
@@ -86,14 +87,23 @@ export interface GroupView {
 }
 
 type Res = { ok: true } | Failure;
-type Joined = { ok: true; callId: string; participants: { userId: string; video: boolean; screen: boolean }[] } | Failure;
+type Joined = { ok: true; callId: string; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean }[] } | Failure;
 
 // The server's side of a call, as the browser calls it. The media server's parameters are passed through as
 // they came (`unknown` here); mediasoup-client's types are applied where they're read.
 interface GroupApi {
-  startGroupCall(chatId: Id, media: CallMedia): Promise<{ ok: true; callId?: string } | Failure>;
-  joinGroupCall(callId: Id): Promise<Joined>;
-  joinCallLink(linkId: Id): Promise<Joined>;
+  // `plain` is true for a browser that can't encrypt media through the media server: the call then runs in mesh mode.
+  startGroupCall(
+    chatId: Id,
+    media: CallMedia,
+    plain: boolean,
+  ): Promise<
+    | { ok: true; callId: string; status: "ringing" }
+    | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: Id; video: boolean; screen: boolean }[] }
+    | Failure
+  >;
+  joinGroupCall(callId: Id, plain: boolean): Promise<Joined>;
+  joinCallLink(linkId: Id, plain: boolean): Promise<Joined>;
   leaveGroupCall(callId: Id): Promise<Res>;
   groupState(callId: Id, video: boolean, screen: boolean): Promise<Res>;
   groupMediaRoom(callId: Id): Promise<{ ok: true; rtpCapabilities: unknown; producers: { producerId: Id; userId: Id; kind: string }[] } | Failure>;
@@ -103,6 +113,8 @@ interface GroupApi {
   groupMediaConsume(callId: Id, producerIds: Id[], rtpCapabilities: unknown): Promise<{ ok: true; consumers: ({ id: Id; producerId: Id; kind: string; rtpParameters: unknown } | null)[] } | Failure>;
   // Sends a sealed frame-encryption key (or a request for one) to people in the call, one message for all of them.
   sendKey(callId: Id, to: Id[], cipher: string): Promise<Res>;
+  // Sends a sealed WebRTC offer or answer to one person in a mesh call (group-call-mesh.ts).
+  sendSignal(callId: Id, to: Id, cipher: string): Promise<Res>;
   iceServers(): Promise<RTCIceServer[]>;
 }
 
@@ -166,6 +178,13 @@ export class GroupCallController {
   private worker: Worker | null = null;
   private ownKey: { keyId: number; raw: Uint8Array } | null = null;
   private askedAt = new Map<Id, number>();
+  // Producers announced but not yet asked for, and the loop that asks for them (see wantReceive).
+  private pendingReceive: { producerId: Id; userId: Id }[] = [];
+  private receiving: Promise<void> | null = null;
+  // How this call's media travels: "sfu" through the media server, or "mesh" directly between the people in it
+  // (group-call-mesh.ts). A browser that can't encrypt through the media server makes the call mesh for everyone in it.
+  private mode: CallMode = "sfu";
+  private mesh: MeshCall | null = null;
 
   constructor(api: GroupApi) {
     this.api = api;
@@ -175,6 +194,7 @@ export class GroupCallController {
   setLessData(on: boolean) {
     this.lessData = on;
     for (const p of [this.audioP, this.videoP]) if (p) void this.capProducer(p);
+    this.mesh?.setLessData(on);
   }
 
   // Sets the most a producer sends: the sound and the picture are capped with "use less data" on, and left to the browser
@@ -215,23 +235,34 @@ export class GroupCallController {
     this.reset();
     // The call shows as live before the server answers. Its id arrives on the event that announces the call.
     this.set({ phase: "live", chatId, chatName, chatHue, media, startedAt: Date.now(), endReason: null, error: null });
-    if (!this.startCrypto()) return this.finish("failed", failure("calls.encryptUnsupported"));
+    // A browser that can't encrypt media through the media server starts a call in mesh mode, for everyone in it.
+    const plain = !this.startCrypto();
+    this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
     const { stream: local, problem } = await captureForCall(media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
     if (!local) return this.finish("permission", problem ?? undefined);
     this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.startGroupCall(chatId, media);
+    const res = await this.api.startGroupCall(chatId, media, plain);
     if (session !== this.session) {
       // Left while the call was being started: the server is told, so the person isn't left seated in it.
       if (res.ok && res.callId) void this.api.leaveGroupCall(res.callId).catch(() => {});
       return;
     }
     if (!res.ok) return this.finish("failed", res);
+    if (res.status === "joined") {
+      // The person is already in this chat's call (back on the page after a reload): they are joined again, as a join does it.
+      this.mode = res.mode;
+      this.set({ callId: res.callId });
+      this.seat(res.participants);
+      await this.connectCall(res.callId, res.participants.map((p) => p.userId));
+      if (this.live(session)) this.announce();
+      return;
+    }
     if (res.callId) this.set({ callId: res.callId });
     if (!this.view.callId) return this.finish("failed", failure("calls.ended"));
     if (this.live(session)) this.announce();
-    await this.connectMedia(this.view.callId);
+    await this.connectCall(this.view.callId, []);
   }
 
   async join(chatId: Id, chatName: string, chatHue: number): Promise<void> {
@@ -239,21 +270,24 @@ export class GroupCallController {
     if (!live || this.view.phase === "live") return;
     this.reset();
     this.set({ phase: "live", callId: live.callId, chatId, chatName, chatHue, media: live.media, startedAt: Date.now(), endReason: null, error: null });
-    if (!this.startCrypto()) return this.finish("failed", failure("calls.encryptUnsupported"));
+    const plain = !this.startCrypto();
+    this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
     const { stream: local, problem } = await captureForCall(live.media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
     if (!local) return this.finish("permission", problem ?? undefined);
     this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.joinGroupCall(live.callId);
+    const res = await this.api.joinGroupCall(live.callId, plain);
     if (session !== this.session) {
       // Left while the join was on its way: the server is told, so the person isn't left seated in the call.
       if (res.ok) void this.api.leaveGroupCall(res.callId).catch(() => {});
       return;
     }
     if (!res.ok) return this.finish("failed", res);
+    // The server says how this call travels: a call that a browser like this one joined is mesh for everyone in it.
+    this.mode = res.mode;
     this.seat(res.participants);
-    await this.connectMedia(res.callId);
+    await this.connectCall(res.callId, res.participants.map((p) => p.userId));
     if (this.live(session)) this.announce();
   }
 
@@ -264,13 +298,14 @@ export class GroupCallController {
     if (this.view.phase === "live" || this.view.phase === "incoming") return;
     this.reset();
     this.set({ phase: "live", room: "link", callId: null, chatId: linkId, chatName: name, chatHue: hue, media, startedAt: Date.now(), endReason: null, error: null });
-    if (!this.startCrypto()) return this.finish("failed", failure("calls.encryptUnsupported"));
+    const plain = !this.startCrypto();
+    this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
     const { stream: local, problem } = await captureForCall(media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
     if (!local) return this.finish("permission", problem ?? undefined);
     this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.joinCallLink(linkId);
+    const res = await this.api.joinCallLink(linkId, plain);
     if (!res.ok) return this.finish("failed", res);
     // Left (or ended) while the join was on its way.
     const after = this.getView();
@@ -278,9 +313,10 @@ export class GroupCallController {
       void this.api.leaveGroupCall(res.callId);
       return;
     }
+    this.mode = res.mode;
     this.set({ callId: res.callId });
     this.seat(res.participants);
-    await this.connectMedia(res.callId);
+    await this.connectCall(res.callId, res.participants.map((p) => p.userId));
     this.announce();
   }
 
@@ -422,18 +458,32 @@ export class GroupCallController {
       case "joined":
         if (event.callId !== this.view.callId || this.view.phase !== "live") return;
         this.upsertPeer(event.userId, { video: event.video, screen: event.screen, connected: false, failed: false });
-        // The newcomer is sent this person's key, to decrypt their media with.
-        this.shareKey(event.callId, [event.userId]);
+        // The newcomer is sent this person's key, to decrypt their media with. A mesh call has no keys: WebRTC encrypts
+        // each connection, and the newcomer makes the connection to this person.
+        if (this.mode === "sfu") this.shareKey(event.callId, [event.userId]);
         return;
       case "left":
         if (event.callId !== this.view.callId) return;
         this.dropPeer(event.userId);
+        this.mesh?.drop(event.userId);
         this.set({ peers: this.view.peers.filter((p) => p.id !== event.userId) });
         // Whoever left may still hold this person's key, so everyone still in the call gets a new one.
-        if (this.view.phase === "live") this.rotateKey(event.callId);
+        if (this.view.phase === "live" && this.mode === "sfu") this.rotateKey(event.callId);
         return;
-      case "keys":
+      case "mode":
+        // The call moved from the media server to direct connections, because a browser that can't encrypt joined it.
         if (event.callId !== this.view.callId || this.view.phase !== "live") return;
+        this.connectMesh(event.callId, event.offerTo);
+        return;
+      case "signal": {
+        if (event.callId !== this.view.callId || this.view.phase !== "live" || !this.mesh) return;
+        // From someone in the call only: a signal that arrives late from someone who has left is ignored.
+        if (!this.view.peers.some((p) => p.id === event.from)) return;
+        void this.mesh.onSignal(event.from, event.payload);
+        return;
+      }
+      case "keys":
+        if (event.callId !== this.view.callId || this.view.phase !== "live" || this.mode !== "sfu") return;
         void this.onKeys(event.callId, event.from, event.cipher);
         return;
       case "state":
@@ -441,10 +491,8 @@ export class GroupCallController {
         this.updatePeer(event.userId, { video: event.video, screen: event.screen });
         return;
       case "producer": {
-        if (event.callId !== this.view.callId || this.view.phase !== "live") return;
-        const { callId, producerId, userId } = event;
-        const session = this.session;
-        void this.mediaReady?.then(() => this.receive(session, callId, [{ producerId, userId }]));
+        if (event.callId !== this.view.callId || this.view.phase !== "live" || this.mode !== "sfu") return;
+        this.wantReceive(this.session, event.callId, [{ producerId: event.producerId, userId: event.userId }]);
         return;
       }
       case "producerClosed":
@@ -465,11 +513,11 @@ export class GroupCallController {
   // camera or screen, and receives everyone already sending. Anyone who starts sending after this is announced.
   private async connectMedia(callId: Id): Promise<void> {
     const session = this.session;
-    if (!this.live(session)) return;
+    if (!this.sfuLive(session)) return;
     this.mediaReady = new Promise<void>((resolve) => (this.markMediaReady = () => resolve()));
     try {
       const room = await this.api.groupMediaRoom(callId);
-      if (!this.live(session)) return;
+      if (!this.sfuLive(session)) return;
       if (!room.ok) return this.leaveFailed(callId, room);
       // The media library is large and only group calls use it, so it loads when a call's media connects.
       const { Device } = await import("mediasoup-client");
@@ -478,7 +526,7 @@ export class GroupCallController {
       this.ice ??= await this.api.iceServers();
       const sendT = await this.openTransport(callId, "send", device);
       const recvT = await this.openTransport(callId, "recv", device);
-      if (!this.live(session)) {
+      if (!this.sfuLive(session)) {
         sendT.close();
         recvT.close();
         return;
@@ -494,7 +542,7 @@ export class GroupCallController {
       await this.putVideo(this.outgoingVideo());
       await this.receive(session, callId, room.producers);
     } catch {
-      if (this.live(session)) this.leaveFailed(callId, failure("calls.mediaFailed"));
+      if (this.sfuLive(session)) this.leaveFailed(callId, failure("calls.mediaFailed"));
     }
   }
 
@@ -530,6 +578,26 @@ export class GroupCallController {
     return transport;
   }
 
+  // Producers to receive, asked for together. While one request is in flight, the next announcements gather here, and the
+  // next request takes them all: a call of seven people sends a dozen announcements in a few moments, and each person's
+  // page can only make one request at a time (server actions queue up behind each other).
+  private wantReceive(session: number, callId: Id, producers: { producerId: Id; userId: Id }[]) {
+    this.pendingReceive.push(...producers);
+    if (this.receiving) return;
+    this.receiving = this.drainReceive(session, callId).finally(() => {
+      this.receiving = null;
+    });
+  }
+
+  private async drainReceive(session: number, callId: Id): Promise<void> {
+    await this.mediaReady;
+    while (this.pendingReceive.length > 0 && this.sfuLive(session)) {
+      const batch = this.pendingReceive.splice(0);
+      await this.receive(session, callId, batch);
+    }
+    if (!this.sfuLive(session)) this.pendingReceive = [];
+  }
+
   // Starts receiving some of the call's producers, unless each is already being received. They're asked for in one request:
   // every request from this page waits its turn behind the others, so asking one at a time made each stream wait for all the rest.
   private async receive(session: number, callId: Id, producers: { producerId: Id; userId: Id }[]): Promise<void> {
@@ -548,7 +616,7 @@ export class GroupCallController {
       forget();
       return;
     }
-    if (!this.live(session)) return;
+    if (!this.sfuLive(session)) return;
     if (!res.ok) return forget();
     for (const [i, { producerId, userId }] of wanted.entries()) {
       const item = res.consumers[i];
@@ -559,7 +627,7 @@ export class GroupCallController {
       }
       try {
         const consumer = await recvT.consume({ id: item.id, producerId: item.producerId, kind: item.kind as ms.MediaKind, rtpParameters: item.rtpParameters as ms.RtpParameters });
-        if (!this.live(session)) {
+        if (!this.sfuLive(session)) {
           consumer.close();
           return;
         }
@@ -594,7 +662,7 @@ export class GroupCallController {
   }
 
   // Readies the encryption for a call that is starting: the worker, and this person's own key. False when this browser
-  // can't encrypt media, and the call then doesn't start rather than going on unencrypted.
+  // can't encrypt media through the media server, and the call then runs in mesh mode instead.
   private startCrypto(): boolean {
     if (!frameCryptoSupported()) return false;
     try {
@@ -684,6 +752,11 @@ export class GroupCallController {
   // The camera or the screen goes out on the one video producer. The first track makes it, and later ones take its
   // place. These run one after another, and only for the session they were asked in.
   private putVideo(track: MediaStreamTrack | null): Promise<void> {
+    // In a mesh call the camera or screen goes straight to the connections.
+    if (this.mode === "mesh") {
+      this.mesh?.setVideo(track);
+      return Promise.resolve();
+    }
     const session = this.session;
     this.videoChain = this.videoChain.then(async () => {
       const sendT = this.sendT;
@@ -709,6 +782,68 @@ export class GroupCallController {
 
   private live(session: number): boolean {
     return session === this.session && this.view.phase === "live";
+  }
+
+  // The media server path is still wanted: the call is live, on the server, and hasn't moved to mesh.
+  private sfuLive(session: number): boolean {
+    return this.live(session) && this.mode === "sfu";
+  }
+
+  // Connects the call's media: through the media server, or directly to the people in it when the call is mesh.
+  // `offerTo` are the people this person makes the connection to (the ones who joined before, in a mesh call).
+  private async connectCall(callId: Id, offerTo: Id[]): Promise<void> {
+    if (this.mode === "mesh") return this.connectMesh(callId, offerTo);
+    return this.connectMedia(callId);
+  }
+
+  // A mesh call: this person's microphone and camera go to each connection, and each connection is set up with an offer
+  // from this person to each of `offerTo`. Anyone who joins later makes their own offer to this person.
+  private connectMesh(callId: Id, offerTo: Id[]) {
+    if (this.mesh) return;
+    this.leaveMediaServer();
+    this.mode = "mesh";
+    const mesh = new MeshCall(
+      callId,
+      this.api,
+      {
+        stream: (userId, stream) => this.updatePeer(userId, { stream, connected: true, failed: false }),
+        state: (userId, state) => this.updatePeer(userId, { connected: state === "connected", failed: state === "failed" }),
+      },
+      () => this.iceFor(),
+    );
+    this.mesh = mesh;
+    mesh.setLessData(this.lessData);
+    mesh.setAudio(this.view.localStream?.getAudioTracks()[0] ?? null);
+    mesh.setVideo(this.outgoingVideo());
+    for (const id of offerTo) void mesh.connect(id);
+  }
+
+  // The ice servers (the routes between two browsers), fetched once.
+  private async iceFor(): Promise<RTCIceServer[]> {
+    if (!this.ice) this.ice = await this.api.iceServers().catch(() => []);
+    return this.ice;
+  }
+
+  // Takes this person off the media server: their transports close with their producers and consumers, and the frame
+  // worker and key go with them. Local tracks stay, since a mesh call still sends them.
+  private leaveMediaServer() {
+    this.mediaReady = null;
+    this.markMediaReady = null;
+    this.pendingReceive = [];
+    this.receiving = null;
+    this.sendT?.close();
+    this.recvT?.close();
+    this.sendT = null;
+    this.recvT = null;
+    this.device = null;
+    this.videoP = null;
+    this.audioP = null;
+    this.consumers.clear();
+    this.seen.clear();
+    this.worker?.terminate();
+    this.worker = null;
+    this.ownKey = null;
+    this.askedAt.clear();
   }
 
   // A producer closed: its track stops, and the person's picture or voice goes with it.
@@ -789,22 +924,10 @@ export class GroupCallController {
 
   private teardown() {
     this.session++;
-    this.mediaReady = null;
-    this.markMediaReady = null;
-    // Closing a transport closes the producers and consumers on it.
-    this.sendT?.close();
-    this.recvT?.close();
-    this.sendT = null;
-    this.recvT = null;
-    this.device = null;
-    this.videoP = null;
-    this.audioP = null;
-    this.consumers.clear();
-    this.seen.clear();
-    this.worker?.terminate();
-    this.worker = null;
-    this.ownKey = null;
-    this.askedAt.clear();
+    this.leaveMediaServer();
+    this.mesh?.close();
+    this.mesh = null;
+    this.mode = "sfu";
     this.endScreenTrack();
     this.view.localStream?.getTracks().forEach((t) => t.stop());
   }

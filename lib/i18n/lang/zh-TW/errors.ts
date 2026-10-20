@@ -92,7 +92,6 @@ export const zhTW: Translation<typeof en> = {
   "calls.openLinkFirst": "請開啟通話連結才能加入此通話。請向傳送者要求再次分享給你。",
   "calls.linkGone": "此通話連結已不再有效。",
   "calls.mediaFailed": "Parley 無法連接此通話。請離開後重新加入。",
-  "calls.encryptUnsupported": "此瀏覽器無法加密群組通話，因此通話未能開始。請改用其他瀏覽器。",
   "calls.openLink": "請開啟通話連結以加入此通話。",
   "calls.onlyCreator": "只有建立此連結的人可以撤銷。",
   "calls.signInToJoin": "請登入以加入此通話。",

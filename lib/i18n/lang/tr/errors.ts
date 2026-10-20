@@ -92,7 +92,6 @@ export const tr: Translation<typeof en> = {
   "calls.openLinkFirst": "Bu aramaya katılmak için arama bağlantısını açın. Bağlantıyı gönderen kişiden onu yeniden paylaşmasını isteyin.",
   "calls.linkGone": "Bu arama bağlantısı artık geçerli değil.",
   "calls.mediaFailed": "Parley bu aramayı bağlayamadı. Aramadan ayrılıp yeniden katılın.",
-  "calls.encryptUnsupported": "Bu tarayıcı grup aramalarını şifreleyemiyor, bu yüzden arama başlamadı. Başka bir tarayıcı deneyin.",
   "calls.openLink": "Bu aramaya katılmak için arama bağlantısını açın.",
   "calls.onlyCreator": "Bu bağlantıyı yalnızca onu oluşturan kişi iptal edebilir.",
   "calls.signInToJoin": "Bu aramaya katılmak için oturum açın.",

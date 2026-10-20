@@ -92,7 +92,6 @@ export const rw: Translation<typeof en> = {
   "calls.openLinkFirst": "Fungura umurongo w’ihamagarwa kugira ngo winjire muri iri hamagarwa. Saba uwawohereje kongera kuwukugezaho.",
   "calls.linkGone": "Uyu murongo w’ihamagarwa ntukiri ukora.",
   "calls.mediaFailed": "Parley ntiyashoboye guhuza iri hamagarwa. Rivemo hanyuma wongere uryinjiremo.",
-  "calls.encryptUnsupported": "Iyi browser ntishobora gushyira mu banga ibiganiro by’itsinda, bityo ikiganiro ntigitangiye. Gerageza indi browser.",
   "calls.openLink": "Fungura umurongo w’ihamagarwa kugira ngo winjire muri iri hamagarwa.",
   "calls.onlyCreator": "Uwakoze uyu murongo ni we wenyine ushobora kuwukuraho.",
   "calls.signInToJoin": "Injira kugira ngo winjire muri iri hamagarwa.",

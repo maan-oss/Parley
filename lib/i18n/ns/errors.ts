@@ -96,7 +96,6 @@ export const en = {
   "calls.openLinkFirst": "Open the call link to join this call. Ask whoever sent it to share it with you again.",
   "calls.linkGone": "This call link isn't valid anymore.",
   "calls.mediaFailed": "Parley couldn’t connect this call. Leave it and join again.",
-  "calls.encryptUnsupported": "This browser can’t encrypt group calls, so the call didn’t start. Try another browser.",
   "calls.openLink": "Open the call link to join this call.",
   "calls.onlyCreator": "Only the person who made this link can revoke it.",
   "calls.signInToJoin": "Sign in to join this call.",

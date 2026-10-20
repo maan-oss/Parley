@@ -92,7 +92,6 @@ export const da: Translation<typeof en> = {
   "calls.openLinkFirst": "Åbn opkaldslinket for at deltage i opkaldet. Bed den, der sendte det, om at dele det med dig igen.",
   "calls.linkGone": "Dette opkaldslink er ikke gyldigt længere.",
   "calls.mediaFailed": "Parley kunne ikke forbinde dette opkald. Forlad det, og deltag igen.",
-  "calls.encryptUnsupported": "Denne browser kan ikke kryptere gruppeopkald, så opkaldet startede ikke. Prøv en anden browser.",
   "calls.openLink": "Åbn opkaldslinket for at deltage i opkaldet.",
   "calls.onlyCreator": "Kun den person, der lavede dette link, kan tilbagekalde det.",
   "calls.signInToJoin": "Log ind for at deltage i opkaldet.",

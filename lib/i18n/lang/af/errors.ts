@@ -91,7 +91,6 @@ export const af: Translation<typeof en> = {
   "calls.openLinkFirst": "Maak die oproepskakel oop om by hierdie oproep aan te sluit. Vra die persoon wat dit gestuur het om dit weer met u te deel.",
   "calls.linkGone": "Hierdie oproepskakel is nie meer geldig nie.",
   "calls.mediaFailed": "Parley kon nie hierdie oproep verbind nie. Verlaat dit en sluit weer aan.",
-  "calls.encryptUnsupported": "Hierdie blaaier kan nie groepoproepe enkripteer nie, dus het die oproep nie begin nie. Probeer ’n ander blaaier.",
   "calls.openLink": "Maak die oproepskakel oop om by hierdie oproep aan te sluit.",
   "calls.onlyCreator": "Net die persoon wat hierdie skakel gemaak het, kan dit herroep.",
   "calls.signInToJoin": "Meld aan om by hierdie oproep aan te sluit.",

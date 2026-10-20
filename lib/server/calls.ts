@@ -9,7 +9,7 @@ import { readDoc } from "./docs";
 import { pushToUser } from "./push";
 import { addGuest, audience, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, type CallLinkRow, type LinkState } from "./call-links";
 import type { CallLog, CallMedia, CallResult, User } from "../types";
-import { MAX_SIGNAL_CHARS, type CallEvent, type GroupEvent, type SealedSignal } from "../protocol";
+import { MAX_SIGNAL_CHARS, type CallEvent, type CallMode, type GroupEvent, type SealedSignal } from "../protocol";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { parseLang, t } from "../i18n";
 import { isMuted } from "../mute";
@@ -304,6 +304,9 @@ interface GroupMember {
   screen: boolean;
 }
 
+// The most people a mesh call holds. Each person in a mesh call connects directly to every other, so it stays small.
+export const MESH_MAX = 8;
+
 interface LiveGroup {
   id: string;
   // The group's chat id, or for a call link the link's own room id.
@@ -316,6 +319,9 @@ interface LiveGroup {
   // When a second person joined. The length of the call is counted from here.
   answeredAt: number | null;
   members: Map<string, GroupMember>;
+  // "mesh" once anyone joins from a browser that can't frame-encrypt media (they can't use the media server), and then
+  // for the rest of the call: everyone connects directly. Otherwise "sfu", through the media server.
+  mode: CallMode;
   // Everyone who has joined at any point, for the call log.
   attended: Set<string>;
   // Rung and still deciding, and the people who turned the ring down.
@@ -333,7 +339,14 @@ type GroupGlobals = typeof globalThis & { __parleyGroupCalls?: Map<string, LiveG
 const groupsByChat: Map<string, LiveGroup> = ((globalThis as GroupGlobals).__parleyGroupCalls ??= new Map());
 
 export type GroupJoin =
-  | { ok: true; callId: string; participants: { userId: string; video: boolean; screen: boolean }[] }
+  | { ok: true; callId: string; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean }[] }
+  | Failure;
+
+// Starting a group call: a new call that rings, or, for someone already in this chat's call (back on the page after a
+// reload, say), the call they are in, joined again the way a join does it.
+export type GroupStart =
+  | { ok: true; callId: string; status: "ringing" }
+  | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean }[] }
   | Failure;
 
 function groupEvent(userId: string, event: GroupEvent) {
@@ -410,10 +423,16 @@ async function alertGroupCall(member: string, who: string, chatId: string, chatN
   });
 }
 
-async function startGroupCall$impl(caller: string, chatId: string, media: CallMedia): Promise<Outcome> {
+async function startGroupCall$impl(caller: string, chatId: string, media: CallMedia, plain: boolean): Promise<GroupStart> {
   if (media !== "voice" && media !== "video") return failure("calls.pickMedia");
   const chat = await chatRow(chatId);
   if (!chat || chat.kind !== "group" || !(await isMember(chatId, caller))) return failure("calls.notInGroup");
+  // Someone already in this chat's call who starts it again (the page reloaded mid-call, say) is put back into that call.
+  const current = groupsByChat.get(chatId);
+  if (current?.members.has(caller)) {
+    const joined = await enterRoom(current, caller, plain === true);
+    return joined.ok ? { ok: true, status: "joined", callId: joined.callId, mode: joined.mode, participants: joined.participants } : joined;
+  }
   if (busy(caller)) return failure("calls.busy");
   if (groupsByChat.has(chatId)) return failure("calls.groupBusy");
 
@@ -426,6 +445,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     startedAt: Date.now(),
     answeredAt: null,
     members: new Map([[caller, { video: media === "video", screen: false }]]),
+    mode: plain === true ? "mesh" : "sfu",
     attended: new Set([caller]),
     invited: new Set(),
     missed: new Set(),
@@ -459,20 +479,24 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
   return { ok: true, callId: grp.id, status: "ringing" };
 }
 
-async function joinGroupCall$impl(userId: string, callId: string): Promise<GroupJoin> {
+async function joinGroupCall$impl(userId: string, callId: string, plain: boolean): Promise<GroupJoin> {
   const grp = groupById(callId);
   if (!grp) return failure("calls.ended");
   const refused = await mayEnter(grp, userId);
   if (refused) return failure(refused);
-  return enterRoom(grp, userId);
+  return enterRoom(grp, userId, plain === true);
 }
 
-async function enterRoom(grp: LiveGroup, userId: string): Promise<GroupJoin> {
+// Someone who can't frame-encrypt media (plain) joins in mesh mode, and so does anyone once the call is mesh. A mesh call
+// holds fewer people, since each one connects directly to every other.
+async function enterRoom(grp: LiveGroup, userId: string, plain: boolean): Promise<GroupJoin> {
   const callId = grp.id;
   const rejoining = grp.members.has(userId);
+  const meshing = grp.mode === "mesh" || plain;
+  const cap = meshing ? Math.min(MESH_MAX, callMax()) : callMax();
   if (!rejoining) {
     if (busy(userId)) return failure("calls.busy");
-    if (grp.members.size >= callMax()) return failure("calls.full", { count: callMax() });
+    if (grp.members.size >= cap) return failure("calls.full", { count: cap });
     // Someone in a call-link room who has blocked (or been blocked by) a person already in it can't join it.
     if (grp.link) {
       for (const m of grp.members.keys()) {
@@ -484,14 +508,29 @@ async function enterRoom(grp: LiveGroup, userId: string): Promise<GroupJoin> {
   // privacy allows) before the call links them, and the tiles show names rather than "Someone".
   if (grp.link) await introduce(userId, [...grp.members.keys()].filter((id) => id !== userId));
   // The waits above let others act: the room and the person are checked again before the join is recorded.
-  if (!rejoining && (busy(userId) || grp.members.size >= callMax())) {
-    return busy(userId) ? failure("calls.busy") : failure("calls.full", { count: callMax() });
+  if (!rejoining) {
+    if (busy(userId)) return failure("calls.busy");
+    if (grp.members.size >= cap) return failure("calls.full", { count: cap });
   }
   const others = [...grp.members.entries()].filter(([id]) => id !== userId);
+
+  // A call that was on the media server moves to direct connections for everyone, once a browser that can't encrypt
+  // media joins it. Each person already in the call is told to connect to the people who joined before them; the
+  // person who joins connects to all of them (the join's participants), so every pair has exactly one offer.
+  const switching = grp.mode === "sfu" && meshing;
+  if (switching) {
+    grp.mode = "mesh";
+    for (const [i, [id]] of others.entries()) {
+      groupEvent(id, { kind: "mode", callId, mode: "mesh", offerTo: others.slice(0, i).map(([o]) => o) });
+    }
+    for (const [id] of others) dropMedia(grp, id);
+  }
   // Someone who joins again (after a reload, say) has lost their media. Everyone drops it, then gets it again.
   if (rejoining) {
     dropMedia(grp, userId);
     for (const [id] of others) groupEvent(id, { kind: "left", callId, userId });
+    // Out of the order and back in: a rejoiner connects to everyone, so they come last.
+    grp.members.delete(userId);
   }
   clearGrace(grp, userId);
   grp.members.set(userId, { video: false, screen: false });
@@ -504,7 +543,12 @@ async function enterRoom(grp: LiveGroup, userId: string): Promise<GroupJoin> {
   }
   for (const [id] of others) groupEvent(id, { kind: "joined", callId, userId, video: false, screen: false });
   await tellRoom(grp, liveEvent(grp));
-  return { ok: true, callId, participants: others.map(([id, f]) => ({ userId: id, video: f.video, screen: f.screen })) };
+  return {
+    ok: true,
+    callId,
+    mode: grp.mode,
+    participants: others.map(([id, f]) => ({ userId: id, video: f.video, screen: f.screen })),
+  };
 }
 
 async function introduce(userId: string, others: string[]) {
@@ -589,6 +633,14 @@ function callOf(callId: string, userId: string): LiveGroup | null {
   return grp && grp.members.has(userId) ? grp : null;
 }
 
+// Why the media server won't carry this person's media, or null when it will. Once a call is mesh, the people in it
+// connect directly, so the server carries none of its media.
+function mediaRefusal(callId: string, userId: string): ErrorCode | null {
+  const grp = callOf(callId, userId);
+  if (!grp) return "calls.ended";
+  return grp.mode === "mesh" ? "calls.mediaFailed" : null;
+}
+
 // A media worker that died took its rooms with it: the calls in them end for everyone, rather than sitting on screen.
 onRoomLost((roomId) => {
   const grp = groupById(roomId);
@@ -597,11 +649,13 @@ onRoomLost((roomId) => {
 
 // The media server's codecs, and everyone already sending, for someone who has just joined. Opens the room if it isn't yet.
 async function mediaRoom$impl(userId: string, callId: string): Promise<MediaResult<{ rtpCapabilities: unknown; producers: RemoteProducer[] }>> {
-  if (!callOf(callId, userId)) return failure("calls.ended");
+  const refused = mediaRefusal(callId, userId);
+  if (refused) return failure(refused);
   try {
     await openRoom(callId);
-    // The call may have ended while its room was being made.
-    if (!callOf(callId, userId)) return failure("calls.ended");
+    // The call may have ended, or moved to mesh, while its room was being made.
+    const again = mediaRefusal(callId, userId);
+    if (again) return failure(again);
     return { ok: true, rtpCapabilities: routerCapabilities(callId), producers: producersOf(callId, userId) };
   } catch {
     return failure(callOf(callId, userId) ? "calls.mediaFailed" : "calls.ended");
@@ -609,7 +663,8 @@ async function mediaRoom$impl(userId: string, callId: string): Promise<MediaResu
 }
 
 async function mediaTransport$impl(userId: string, callId: string, direction: "send" | "recv"): Promise<MediaResult<TransportParams>> {
-  if (!callOf(callId, userId)) return failure("calls.ended");
+  const refused = mediaRefusal(callId, userId);
+  if (refused) return failure(refused);
   try {
     return { ok: true, ...(await createTransport(callId, userId, direction)) };
   } catch {
@@ -618,7 +673,8 @@ async function mediaTransport$impl(userId: string, callId: string, direction: "s
 }
 
 async function mediaConnect$impl(userId: string, callId: string, direction: "send" | "recv", dtlsParameters: unknown): Promise<MediaResult> {
-  if (!callOf(callId, userId)) return failure("calls.ended");
+  const refused = mediaRefusal(callId, userId);
+  if (refused) return failure(refused);
   try {
     await connectTransport(callId, userId, direction, dtlsParameters);
     return { ok: true };
@@ -629,12 +685,17 @@ async function mediaConnect$impl(userId: string, callId: string, direction: "sen
 
 // Starts this person's microphone, or camera or screen, going up. Everyone else in the call is told of it.
 async function mediaProduce$impl(userId: string, callId: string, track: "audio" | "video", rtpParameters: unknown): Promise<MediaResult<{ id: string }>> {
-  if (!callOf(callId, userId)) return failure("calls.ended");
+  const refused = mediaRefusal(callId, userId);
+  if (refused) return failure(refused);
   try {
     const producerId = await produce(callId, userId, track, rtpParameters);
-    // Checked again after the wait: the person may have left while their track was being made.
+    // Checked again after the wait: the person may have left, or the call moved to mesh, while their track was being made.
     const grp = callOf(callId, userId);
     if (!grp) return failure("calls.ended");
+    if (grp.mode === "mesh") {
+      closePeer(callId, userId);
+      return failure("calls.mediaFailed");
+    }
     for (const id of grp.members.keys()) if (id !== userId) groupEvent(id, { kind: "producer", callId, userId, producerId, track });
     return { ok: true, id: producerId };
   } catch {
@@ -645,7 +706,8 @@ async function mediaProduce$impl(userId: string, callId: string, track: "audio" 
 // Starts receiving some of someone else's producers, all in one request. Each one that can't be received (it has already
 // closed, say) is null in the list, and the browser skips it.
 async function mediaConsume$impl(userId: string, callId: string, producerIds: string[], rtpCapabilities: unknown): Promise<MediaResult<{ consumers: (ConsumerParams | null)[] }>> {
-  if (!callOf(callId, userId)) return failure("calls.ended");
+  const refused = mediaRefusal(callId, userId);
+  if (refused) return failure(refused);
   if (!Array.isArray(producerIds) || producerIds.length === 0 || producerIds.length > MAX_CONSUMERS) return failure("calls.mediaFailed");
   const consumers = await Promise.all(producerIds.map((producerId) => consume(callId, userId, String(producerId), rtpCapabilities).catch(() => null)));
   return { ok: true, consumers };
@@ -672,6 +734,18 @@ function groupKey$impl(actor: string, callId: string, to: string[], cipher: stri
   for (const person of to) if (typeof person !== "string" || person === actor || !grp.members.has(person)) return failure("calls.notYours");
   if (typeof cipher !== "string" || cipher.length === 0 || cipher.length > MAX_SIGNAL_CHARS) return failure("calls.badSignal");
   for (const person of new Set(to)) groupEvent(person, { kind: "keys", callId, from: actor, cipher });
+  return { ok: true, callId };
+}
+
+// Passes a sealed WebRTC offer or answer (lib/call-signal.ts) from one person in a mesh call to another. The server
+// relays ciphertext only, and only while the call is mesh: the two then connect directly.
+function groupSignal$impl(actor: string, callId: string, to: string, cipher: string): Outcome {
+  const grp = groupById(callId);
+  if (!grp || !grp.members.has(actor)) return failure("calls.ended");
+  if (grp.mode !== "mesh") return failure("calls.badSignal");
+  if (typeof to !== "string" || to === actor || !grp.members.has(to)) return failure("calls.notYours");
+  if (typeof cipher !== "string" || cipher.length === 0 || cipher.length > MAX_SIGNAL_CHARS) return failure("calls.badSignal");
+  groupEvent(to, { kind: "signal", callId, from: actor, payload: { kind: "sealed", cipher } });
   return { ok: true, callId };
 }
 
@@ -791,7 +865,7 @@ async function callLinkRoomInfo$impl(userId: string, linkId: string): Promise<Ca
 }
 
 // Joins the link's room, opening it if nobody is in it yet. Refused without the link, or once it has stopped working.
-async function joinCallLink$impl(userId: string, linkId: string): Promise<GroupJoin> {
+async function joinCallLink$impl(userId: string, linkId: string, plain: boolean): Promise<GroupJoin> {
   const row = await linkById(linkId);
   if (!row || !(await hasAccess(row, userId))) return failure("calls.openLink");
   const refused = linkRefusal(linkState(row));
@@ -808,6 +882,8 @@ async function joinCallLink$impl(userId: string, linkId: string): Promise<GroupJ
       startedAt: Date.now(),
       answeredAt: null,
       members: new Map(),
+      // A plain browser that joins first makes it mesh (enterRoom); until then it's the media server's.
+      mode: "sfu",
       attended: new Set(),
       invited: new Set(),
       missed: new Set(),
@@ -820,7 +896,7 @@ async function joinCallLink$impl(userId: string, linkId: string): Promise<GroupJ
     groupsByChat.set(row.id, room);
     grp = room;
   }
-  const out = await enterRoom(grp, userId);
+  const out = await enterRoom(grp, userId, plain === true);
   if (!out.ok && grp.members.size === 0) {
     groupsByChat.delete(grp.chatId);
     if (grp.expiry) clearTimeout(grp.expiry);
@@ -865,6 +941,7 @@ export const mediaProduce = liveFn("calls.mediaProduce", mediaProduce$impl);
 export const mediaConsume = liveFn("calls.mediaConsume", mediaConsume$impl);
 export const setGroupState = liveFn("calls.setGroupState", setGroupState$impl);
 export const groupKey = liveFn("calls.groupKey", groupKey$impl);
+export const groupSignal = liveFn("calls.groupSignal", groupSignal$impl);
 export const createCallLink = liveFn("calls.createCallLink", createCallLink$impl);
 export const callLinkPreview = liveFn("calls.callLinkPreview", callLinkPreview$impl);
 export const openCallLink = liveFn("calls.openCallLink", openCallLink$impl);

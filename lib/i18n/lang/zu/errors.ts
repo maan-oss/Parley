@@ -91,7 +91,6 @@ export const zu: Translation<typeof en> = {
   "calls.openLinkFirst": "Vula ixhumanisi lekholi ukuze ujoyine le kholi. Cela lowo owalithumele ukuthi alabelane nawe futhi.",
   "calls.linkGone": "Leli xhumanisi lekholi aseliseliyasebenza.",
   "calls.mediaFailed": "I-Parley ayikwazanga ukuxhuma le kholi. Yishiye bese uyijoyina futhi.",
-  "calls.encryptUnsupported": "Lesi sisheshi asikwazi ukubethela amakholi eqembu, ngakho ikholi ayiqalanga. Zama esinye isisheshi.",
   "calls.openLink": "Vula ixhumanisi lekholi ukuze ujoyine le kholi.",
   "calls.onlyCreator": "Umuntu owenza leli xhumanisi kuphela ongalihoxisa.",
   "calls.signInToJoin": "Ngena ukuze ujoyine le kholi.",

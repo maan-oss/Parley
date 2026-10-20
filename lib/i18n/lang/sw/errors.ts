@@ -91,7 +91,6 @@ export const sw: Translation<typeof en> = {
   "calls.openLinkFirst": "Fungua kiungo cha simu ili ujiunge na simu hii. Mwombe aliyekutumia akushirikishe tena.",
   "calls.linkGone": "Kiungo hiki cha simu hakifanyi kazi tena.",
   "calls.mediaFailed": "Parley haikuweza kuunganisha simu hii. Ondoka kisha ujiunge tena.",
-  "calls.encryptUnsupported": "Kivinjari hiki hakiwezi kusimba simu za kikundi, kwa hivyo simu haikuanza. Jaribu kivinjari kingine.",
   "calls.openLink": "Fungua kiungo cha simu ili ujiunge na simu hii.",
   "calls.onlyCreator": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kukibatilisha.",
   "calls.signInToJoin": "Ingia ili ujiunge na simu hii.",

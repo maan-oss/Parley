@@ -1,8 +1,8 @@
 // Encrypted group calls and call-link rooms. Three people (Ada, Ben, Cy) take a group video call: each person's
 // microphone and camera go out encrypted, and each person decrypts everyone else's. Ben reloads mid-call and gets back in,
 // then leaves, so the others change their keys. Ada makes a call link, and Ben joins her room from it. A fourth person's
-// browser can't encrypt calls, so its group call doesn't start. Throughout, no media key may appear in any request the
-// browsers send to the server. Screenshots go to OUT.
+// browser can't encrypt media through the media server, so her call runs in mesh mode: she and Ben connect directly.
+// Throughout, no media key may appear in any request the browsers send to the server. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -233,7 +233,8 @@ try {
   await A.locator('[data-peer="Ben"]').waitFor({ state: "detached", timeout: T });
   await A.getByRole("button", { name: "Leave call", exact: true }).click();
 
-  // Dee's browser can't encrypt calls. Her group call doesn't start, and she's told why.
+  // Dee's browser can't encrypt media through the media server. Her call still starts, in mesh mode: Ben is rung, joins,
+  // and the two of them connect directly, with no media key involved.
   await signUp(D, DEE);
   await D.goto(`${BASE}/new/group`);
   await D.getByPlaceholder("Search people").fill(BEN.handle);
@@ -245,12 +246,16 @@ try {
   const deeChat = new URL(D.url()).pathname.split("/").pop();
   await D.goto(`${BASE}/chats/${deeChat}`);
   await D.getByRole("button", { name: "Video call", exact: true }).click();
-  await D.getByText(/can.t encrypt group calls/).first().waitFor({ timeout: T });
-  await B.waitForTimeout(1500);
-  const rang = await B.getByRole("dialog", { name: "Incoming group call" }).count();
-  log(rang === 0, "a browser that can't encrypt calls is told so, and the call doesn't ring anyone");
+  await D.waitForURL(/\/group-call\//, { timeout: T });
+  const ringBen = B.getByRole("dialog", { name: "Incoming group call" });
+  await ringBen.waitFor({ timeout: T });
+  await ringBen.getByRole("button", { name: "Accept", exact: true }).click();
+  await B.waitForURL(/\/group-call\//, { timeout: T });
+  await picture(D, "Ben");
+  await picture(B, "Dee");
+  log(true, "a browser that can't encrypt media still starts a call: it rings Ben, and their pictures come through in mesh mode");
   await D.waitForTimeout(400);
-  await D.screenshot({ path: path.join(OUT, "3-no-encryption.png") });
+  await D.screenshot({ path: path.join(OUT, "3-mesh-call.png") });
 
   // No media key was in any request the browsers sent.
   await harvest(A, B, C, D);

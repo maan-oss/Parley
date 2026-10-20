@@ -37,7 +37,16 @@ export type GroupEvent =
   // A media key from someone in the call, sealed to this person's devices (lib/call-keys.ts). The server carries it as it is.
   | { kind: "keys"; callId: Id; from: Id; cipher: string }
   // "revoked" and "expired" end a call link's room: its maker turned the link off, or its 24 hours ran out.
-  | { kind: "ended"; callId: Id; reason: "hangup" | "timeout" | "revoked" | "expired" };
+  | { kind: "ended"; callId: Id; reason: "hangup" | "timeout" | "revoked" | "expired" }
+  // The call's media moved from the media server to direct connections (mesh): someone joined from a browser that can't
+  // encrypt media through the server. `offerTo` are the people this person connects to, each by sending the offer.
+  | { kind: "mode"; callId: Id; mode: "mesh"; offerTo: Id[] }
+  // A sealed WebRTC offer or answer from someone in a mesh call (lib/call-signal.ts), for this person.
+  | { kind: "signal"; callId: Id; from: Id; payload: SealedSignal };
+
+// How a group call's media travels. "sfu": through the media server, end to end encrypted per frame (public/call-frames.mjs).
+// "mesh": directly between the people in the call, encrypted by WebRTC itself, for browsers that can't frame-encrypt.
+export type CallMode = "sfu" | "mesh";
 
 // Linking a new browser (lib/server/device-link.ts). Sent to the account's open tabs, so the sheet showing
 // the code can ask whether to allow the new browser, and close once it's done.

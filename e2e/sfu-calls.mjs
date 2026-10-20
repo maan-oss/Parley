@@ -1,4 +1,4 @@
-// Group calls past six people, through the media server. Ada starts a voice call in a group of seven: the other six
+// Group calls past six people, through the media server (and a reload back into a call on the server). Ada starts a voice call in a group of seven: the other six
 // accept the ring, every page shows seven people, and Ada's connection carries six remote audio streams. Then the
 // others leave, and Ada and Ben start a video call through the same server, where each picture plays on the other side.
 import { chromium } from "playwright-core";
@@ -197,6 +197,12 @@ try {
   await picture(A, BEN.name.split(" ")[0]);
   await picture(B, ADA.name.split(" ")[0]);
   log(true, "a video call through the server: each side's picture plays on the other");
+
+  // Ben reloads mid-call: he is back in the same call, and both pictures come back.
+  await B.reload();
+  await picture(B, ADA.name.split(" ")[0]);
+  await picture(A, BEN.name.split(" ")[0]);
+  log(true, "Ben reloads mid-call through the server, gets back in, and both pictures come back");
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);
   console.log("urls:", pages.map((p) => p.url().replace(BASE, "")).join(" | "));

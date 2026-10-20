@@ -93,7 +93,6 @@ export const zhCN: Translation<typeof en> = {
   "calls.openLinkFirst": "请打开通话链接以加入此通话。请让发送者重新分享给你。",
   "calls.linkGone": "此通话链接已不再有效。",
   "calls.mediaFailed": "Parley 无法连接此通话。请离开后重新加入。",
-  "calls.encryptUnsupported": "此浏览器无法加密群组通话，因此通话未能开始。请换用其他浏览器。",
   "calls.openLink": "请打开通话链接以加入此通话。",
   "calls.onlyCreator": "只有创建此链接的人才能撤销它。",
   "calls.signInToJoin": "请登录以加入此通话。",

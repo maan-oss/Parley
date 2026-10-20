@@ -95,7 +95,6 @@ export const ro: Translation<typeof en> = {
   "calls.openLinkFirst": "Deschideți linkul de apel ca să intrați în acest apel. Cereți celui care vi l-a trimis să vi-l trimită din nou.",
   "calls.linkGone": "Acest link de apel nu mai este valid.",
   "calls.mediaFailed": "Parley nu a putut conecta acest apel. Părăsiți-l și alăturați-vă din nou.",
-  "calls.encryptUnsupported": "Acest browser nu poate cripta apelurile de grup, așa că apelul nu a pornit. Încearcă alt browser.",
   "calls.openLink": "Deschideți linkul de apel ca să intrați în acest apel.",
   "calls.onlyCreator": "Doar persoana care a creat acest link îl poate revoca.",
   "calls.signInToJoin": "Conectați-vă ca să intrați în acest apel.",

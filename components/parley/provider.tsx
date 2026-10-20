@@ -11,7 +11,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { answerCall, commit, fetchState, olderMessages, groupKey, groupMediaConnect, groupMediaConsume, groupMediaProduce, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, scheduleMessage, sendTyping, signal, startGroupCall } from "@/app/actions";
+import { answerCall, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaProduce, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, scheduleMessage, sendTyping, signal, startGroupCall } from "@/app/actions";
 import { CallController, type CallView } from "./call-controller";
 import { GroupCallController, type GroupView } from "./group-call-controller";
 import { playTone, primeAudio } from "./tones";
@@ -185,7 +185,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
 ]);
 
 const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, seal: sealCallSignal, open: openCallSignal };
-const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume, sendKey: groupKey };
+const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume, sendKey: groupKey, sendSignal: groupSignal };
 
 // Linking a new browser: the sheet showing the code listens for these (see LinkDeviceSheet in settings).
 export const LINK_EVENT = "parley:link";

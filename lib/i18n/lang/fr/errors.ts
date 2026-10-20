@@ -93,7 +93,6 @@ export const fr: Translation<typeof en> = {
   "calls.openLinkFirst": "Ouvrez le lien d’appel pour rejoindre cet appel. Demandez à la personne qui l’a envoyé de vous le partager à nouveau.",
   "calls.linkGone": "Ce lien d’appel n’est plus valide.",
   "calls.mediaFailed": "Parley n’a pas pu connecter cet appel. Quittez-le et rejoignez-le à nouveau.",
-  "calls.encryptUnsupported": "Ce navigateur ne peut pas chiffrer les appels de groupe, donc l’appel n’a pas démarré. Essayez un autre navigateur.",
   "calls.openLink": "Ouvrez le lien d’appel pour rejoindre cet appel.",
   "calls.onlyCreator": "Seule la personne qui a créé ce lien peut le révoquer.",
   "calls.signInToJoin": "Connectez-vous pour rejoindre cet appel.",
