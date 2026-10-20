@@ -364,4 +364,5 @@ export const ga: Translation<typeof en> = {
   "schedule.minute": "Nóiméad",
   "schedule.period": "AM nó PM",
   "info.noTime": "Ní taifeadadh an t-am",
+  "msg.privately": "Teachtaireacht phríobháideach",
 };

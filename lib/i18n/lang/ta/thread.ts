@@ -328,4 +328,5 @@ export const ta: Translation<typeof en> = {
   "schedule.minute": "நிமிடம்",
   "schedule.period": "AM அல்லது PM",
   "info.noTime": "நேரம் பதிவு செய்யப்படவில்லை",
+  "msg.privately": "தனிப்பட்ட முறையில் செய்தி அனுப்பவும்",
 };

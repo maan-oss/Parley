@@ -468,4 +468,10 @@ export const hu: Translation<typeof en> = {
   "appLock.lockedSub": "A megnyitáshoz adja meg az alkalmazászár PIN-kódját",
   "appLock.unlock": "Feloldás",
   "clockOff": "Az eszköze órája {minutes} perccel téved, ezért az Ön által küldött üzenetek időpontjai hibásak lehetnek. Kapcsolja be az automatikus dátumot és időt az eszköz beállításaiban.",
+  "home.invite": "Barát meghívása",
+  "home.inviteSub": "Küldj valakinek egy Parley-linket",
+  "home.inviteText": "Csatlakozz hozzám a Parleyn",
+  "help.feedbackSub": "Mondd meg a csapatnak, mi működik és mi nem",
+  "help.privacy": "Adatvédelmi szabályzat",
+  "help.privacySub": "Hogyan kezeli a Parley az adataidat",
 };

@@ -328,4 +328,5 @@ export const gu: Translation<typeof en> = {
   "schedule.minute": "મિનિટ",
   "schedule.period": "AM કે PM",
   "info.noTime": "સમય નોંધાયો નથી",
+  "msg.privately": "ખાનગી રીતે સંદેશ મોકલો",
 };

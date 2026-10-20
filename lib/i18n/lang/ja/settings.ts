@@ -468,4 +468,10 @@ export const ja: Translation<typeof en> = {
   "appLock.lockedSub": "開くには、アプリロックの PIN を入力してください",
   "appLock.unlock": "ロック解除",
   "clockOff": "端末の時計が {minutes} 分ずれているため、送信するメッセージの時刻が正しくない場合があります。端末の設定で日付と時刻の自動設定をオンにしてください。",
+  "home.invite": "友だちを招待",
+  "home.inviteSub": "Parley のリンクを送る",
+  "home.inviteText": "Parley で一緒にチャットしよう",
+  "help.feedbackSub": "うまくいっていることと、そうでないことをチームに伝えます",
+  "help.privacy": "プライバシーポリシー",
+  "help.privacySub": "Parley がデータをどのように扱うか",
 };

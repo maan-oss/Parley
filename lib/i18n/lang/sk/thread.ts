@@ -343,4 +343,5 @@ export const sk: Translation<typeof en> = {
   "schedule.minute": "Minúta",
   "schedule.period": "AM alebo PM",
   "info.noTime": "Čas sa nezaznamenal",
+  "msg.privately": "Napísať súkromne",
 };

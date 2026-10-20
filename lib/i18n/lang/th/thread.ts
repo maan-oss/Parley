@@ -328,4 +328,5 @@ export const th: Translation<typeof en> = {
   "schedule.minute": "นาที",
   "schedule.period": "AM หรือ PM",
   "info.noTime": "ไม่ได้บันทึกเวลา",
+  "msg.privately": "ส่งข้อความส่วนตัว",
 };

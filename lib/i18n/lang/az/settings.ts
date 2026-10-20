@@ -468,4 +468,10 @@ export const az: Translation<typeof en> = {
   "appLock.lockedSub": "Açmaq üçün tətbiq kilidi PIN-ini daxil edin",
   "appLock.unlock": "Kilidi aç",
   "clockOff": "Cihazınızın saatı {minutes} dəqiqə səhvdir, buna görə göndərdiyiniz mesajların vaxtı yanlış ola bilər. Cihaz parametrlərində tarix və vaxtı avtomatik aktivləşdirin.",
+  "home.invite": "Dostunu dəvət et",
+  "home.inviteSub": "Kiməsə Parley linkini göndər",
+  "home.inviteText": "Parley-də mənimlə qoşul",
+  "help.feedbackSub": "Komandaya nəyin işlədiyini və nəyin işləmədiyini de",
+  "help.privacy": "Məxfilik siyasəti",
+  "help.privacySub": "Parley məlumatlarınızla necə davranır",
 };

@@ -328,4 +328,5 @@ export const el: Translation<typeof en> = {
   "schedule.minute": "Λεπτό",
   "schedule.period": "π.μ. ή μ.μ.",
   "info.noTime": "Η ώρα δεν έχει καταγραφεί",
+  "msg.privately": "Ιδιωτικό μήνυμα",
 };

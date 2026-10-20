@@ -490,4 +490,10 @@ export const ar: Translation<typeof en> = {
   "appLock.lockedSub": "أدخل رمز PIN لقفل التطبيق لفتحه",
   "appLock.unlock": "فتح القفل",
   "clockOff": "ساعة جهازك غير دقيقة بمقدار {minutes} دقيقة، لذلك قد تكون الأوقات على الرسائل التي ترسلها خاطئة. فعّل التاريخ والوقت التلقائيين في إعدادات جهازك.",
+  "home.invite": "ادعُ صديقًا",
+  "home.inviteSub": "أرسل إلى أحد رابط Parley",
+  "home.inviteText": "انضم إليّ على Parley",
+  "help.feedbackSub": "أخبر الفريق بما يعمل وما لا يعمل",
+  "help.privacy": "سياسة الخصوصية",
+  "help.privacySub": "كيف يتعامل Parley مع بياناتك",
 };

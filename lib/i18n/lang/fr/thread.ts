@@ -328,4 +328,5 @@ export const fr: Translation<typeof en> = {
   "schedule.minute": "Minute",
   "schedule.period": "Matin ou après-midi",
   "info.noTime": "Heure non enregistrée",
+  "msg.privately": "Envoyer un message en privé",
 };

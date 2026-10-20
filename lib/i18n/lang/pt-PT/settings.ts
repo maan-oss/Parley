@@ -470,4 +470,10 @@ export const ptPT: Translation<typeof en> = {
   "appLock.lockedSub": "Introduza o PIN do bloqueio da aplicação para o abrir",
   "appLock.unlock": "Desbloquear",
   "clockOff": "O relógio do seu dispositivo está {minutes} minutos desfasado, pelo que as horas das mensagens que envia podem estar erradas. Ative a data e a hora automáticas nas definições do dispositivo.",
+  "home.invite": "Convidar um amigo",
+  "home.inviteSub": "Enviar a alguém a ligação para o Parley",
+  "home.inviteText": "Junta-te a mim no Parley",
+  "help.feedbackSub": "Diga à equipa o que funciona e o que não funciona",
+  "help.privacy": "Política de privacidade",
+  "help.privacySub": "Como o Parley trata os seus dados",
 };

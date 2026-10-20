@@ -478,4 +478,10 @@ export const cs: Translation<typeof en> = {
   "appLock.lockedSub": "Pro otevření zadejte PIN zámku aplikace",
   "appLock.unlock": "Odemknout",
   "clockOff": "Hodiny zařízení se liší o {minutes} minut, takže časy u odesílaných zpráv mohou být nesprávné. Zapněte v nastavení zařízení automatické datum a čas.",
+  "home.invite": "Pozvat přítele",
+  "home.inviteSub": "Pošlete někomu odkaz na Parley",
+  "home.inviteText": "Připoj se ke mně na Parley",
+  "help.feedbackSub": "Řekněte týmu, co funguje a co ne",
+  "help.privacy": "Zásady ochrany osobních údajů",
+  "help.privacySub": "Jak Parley nakládá s vašimi údaji",
 };

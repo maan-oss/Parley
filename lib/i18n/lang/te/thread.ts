@@ -328,4 +328,5 @@ export const te: Translation<typeof en> = {
   "schedule.minute": "నిమిషం",
   "schedule.period": "AM లేదా PM",
   "info.noTime": "సమయం నమోదు కాలేదు",
+  "msg.privately": "ప్రైవేట్‌గా సందేశం పంపండి",
 };

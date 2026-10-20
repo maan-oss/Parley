@@ -468,4 +468,10 @@ export const vi: Translation<typeof en> = {
   "appLock.lockedSub": "Nhập mã PIN khóa ứng dụng để mở",
   "appLock.unlock": "Mở khóa",
   "clockOff": "Đồng hồ thiết bị của bạn lệch {minutes} phút, nên thời gian trên tin nhắn bạn gửi có thể không đúng. Hãy bật ngày và giờ tự động trong cài đặt thiết bị.",
+  "home.invite": "Mời bạn bè",
+  "home.inviteSub": "Gửi cho ai đó liên kết Parley",
+  "home.inviteText": "Tham gia Parley cùng mình nhé",
+  "help.feedbackSub": "Cho nhóm biết điều gì đang hoạt động tốt và điều gì chưa",
+  "help.privacy": "Chính sách quyền riêng tư",
+  "help.privacySub": "Cách Parley xử lý dữ liệu của bạn",
 };

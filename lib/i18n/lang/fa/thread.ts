@@ -328,4 +328,5 @@ export const fa: Translation<typeof en> = {
   "schedule.minute": "دقیقه",
   "schedule.period": "قبل از ظهر یا بعد از ظهر",
   "info.noTime": "زمان ثبت نشده",
+  "msg.privately": "ارسال پیام خصوصی",
 };

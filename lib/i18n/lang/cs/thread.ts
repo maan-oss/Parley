@@ -345,4 +345,5 @@ export const cs: Translation<typeof en> = {
   "schedule.minute": "Minuta",
   "schedule.period": "AM nebo PM",
   "info.noTime": "Čas nebyl zaznamenán",
+  "msg.privately": "Napsat soukromě",
 };

@@ -328,4 +328,5 @@ export const bg: Translation<typeof en> = {
   "schedule.minute": "Минута",
   "schedule.period": "AM или PM",
   "info.noTime": "Часът не е записан",
+  "msg.privately": "Пиши лично",
 };

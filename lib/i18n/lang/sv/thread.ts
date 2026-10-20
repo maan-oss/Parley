@@ -328,4 +328,5 @@ export const sv: Translation<typeof en> = {
   "schedule.minute": "Minut",
   "schedule.period": "FM eller EM",
   "info.noTime": "Tiden har inte registrerats",
+  "msg.privately": "Skriv privat",
 };

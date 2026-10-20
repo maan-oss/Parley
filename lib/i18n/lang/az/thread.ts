@@ -328,4 +328,5 @@ export const az: Translation<typeof en> = {
   "schedule.minute": "Dəqiqə",
   "schedule.period": "AM və ya PM",
   "info.noTime": "Vaxt qeyd edilməyib",
+  "msg.privately": "Şəxsi mesaj göndər",
 };

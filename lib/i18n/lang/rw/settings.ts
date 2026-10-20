@@ -468,4 +468,10 @@ export const rw: Translation<typeof en> = {
   "appLock.lockedSub": "Andika PIN yo gufunga porogaramu kugira ngo uyifungure",
   "appLock.unlock": "Kuramo gufunga",
   "clockOff": "Isaha y’igikoresho cyawe ifite iminota {minutes} itari yo, bityo ibihe biri ku butumwa wohereza bishobora kuba si byo. Fungura itariki n’igihe byikora mu igenamiterere ry’igikoresho cyawe.",
+  "home.invite": "Himbira inshuti",
+  "home.inviteSub": "Ohereza umuntu umurongo wa Parley",
+  "home.inviteText": "Ngwino tuganire kuri Parley",
+  "help.feedbackSub": "Bwira itsinda icyakora n’icyidakora",
+  "help.privacy": "Politiki y’ibanga",
+  "help.privacySub": "Uko Parley ikoresha amakuru yawe",
 };

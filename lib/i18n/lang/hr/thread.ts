@@ -347,4 +347,5 @@ export const hr: Translation<typeof en> = {
   "schedule.minute": "Minuta",
   "schedule.period": "AM ili PM",
   "info.noTime": "Vrijeme nije zabilježeno",
+  "msg.privately": "Pošalji privatnu poruku",
 };

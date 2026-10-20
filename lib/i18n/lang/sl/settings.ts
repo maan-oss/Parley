@@ -493,4 +493,10 @@ export const sl: Translation<typeof en> = {
   "appLock.lockedSub": "Za odpiranje vnesite PIN zaklepa aplikacije",
   "appLock.unlock": "Odkleni",
   "clockOff": "Ura v vaši napravi je za {minutes} minut narobe, zato so časi na sporočilih, ki jih pošiljate, lahko napačni. V nastavitvah naprave vklopite samodejni datum in čas.",
+  "home.invite": "Povabi prijatelja",
+  "home.inviteSub": "Pošlji nekomu povezavo do Parleyja",
+  "home.inviteText": "Pridruži se mi v Parleyju",
+  "help.feedbackSub": "Povej ekipi, kaj deluje in kaj ne",
+  "help.privacy": "Politika zasebnosti",
+  "help.privacySub": "Kako Parley ravna s tvojimi podatki",
 };

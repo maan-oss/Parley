@@ -328,4 +328,5 @@ export const mr: Translation<typeof en> = {
   "schedule.minute": "मिनिट",
   "schedule.period": "AM किंवा PM",
   "info.noTime": "वेळ नोंदवलेली नाही",
+  "msg.privately": "खाजगीत संदेश पाठवा",
 };

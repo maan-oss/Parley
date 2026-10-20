@@ -476,4 +476,10 @@ export const ro: Translation<typeof en> = {
   "appLock.lockedSub": "Introduceți PIN-ul blocării aplicației pentru a-l deschide",
   "appLock.unlock": "Deblocați",
   "clockOff": "Ceasul dispozitivului dvs. are o diferență de {minutes} minute, așa că orele mesajelor pe care le trimiteți pot fi greșite. Activați data și ora automate din setările dispozitivului.",
+  "home.invite": "Invită un prieten",
+  "home.inviteSub": "Trimite cuiva linkul către Parley",
+  "home.inviteText": "Alătură-te mie pe Parley",
+  "help.feedbackSub": "Spune echipei ce funcționează și ce nu",
+  "help.privacy": "Politica de confidențialitate",
+  "help.privacySub": "Cum tratează Parley datele tale",
 };

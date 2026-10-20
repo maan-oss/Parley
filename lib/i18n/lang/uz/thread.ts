@@ -328,4 +328,5 @@ export const uz: Translation<typeof en> = {
   "schedule.minute": "Daqiqa",
   "schedule.period": "AM yoki PM",
   "info.noTime": "Vaqt qayd etilmagan",
+  "msg.privately": "Shaxsiy xabar yuborish",
 };

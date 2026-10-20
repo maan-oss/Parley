@@ -328,4 +328,5 @@ export const kn: Translation<typeof en> = {
   "schedule.minute": "ನಿಮಿಷ",
   "schedule.period": "AM ಅಥವಾ PM",
   "info.noTime": "ಸಮಯ ದಾಖಲಾಗಿಲ್ಲ",
+  "msg.privately": "ಖಾಸಗಿಯಾಗಿ ಸಂದೇಶ ಕಳುಹಿಸಿ",
 };

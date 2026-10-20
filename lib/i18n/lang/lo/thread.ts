@@ -328,4 +328,5 @@ export const lo: Translation<typeof en> = {
   "schedule.minute": "ນາທີ",
   "schedule.period": "AM ຫຼື PM",
   "info.noTime": "ບໍ່ໄດ້ບັນທຶກເວລາ",
+  "msg.privately": "ສົ່ງຂໍ້ຄວາມສ່ວນຕົວ",
 };

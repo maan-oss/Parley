@@ -328,4 +328,5 @@ export const hi: Translation<typeof en> = {
   "schedule.minute": "मिनट",
   "schedule.period": "पूर्वाह्न या अपराह्न",
   "info.noTime": "समय दर्ज नहीं हुआ",
+  "msg.privately": "निजी तौर पर संदेश भेजें",
 };

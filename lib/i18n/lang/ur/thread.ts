@@ -328,4 +328,5 @@ export const ur: Translation<typeof en> = {
   "schedule.minute": "منٹ",
   "schedule.period": "AM یا PM",
   "info.noTime": "وقت درج نہیں ہے",
+  "msg.privately": "نجی طور پر پیغام بھیجیں",
 };

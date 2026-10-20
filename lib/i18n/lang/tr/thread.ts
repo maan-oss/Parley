@@ -328,4 +328,5 @@ export const tr: Translation<typeof en> = {
   "schedule.minute": "Dakika",
   "schedule.period": "ÖÖ veya ÖS",
   "info.noTime": "Zaman kaydedilmedi",
+  "msg.privately": "Özel mesaj gönder",
 };

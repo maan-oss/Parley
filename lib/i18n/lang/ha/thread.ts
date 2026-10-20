@@ -328,4 +328,5 @@ export const ha: Translation<typeof en> = {
   "schedule.minute": "Minti",
   "schedule.period": "AM ko PM",
   "info.noTime": "Ba a rubuta lokaci ba",
+  "msg.privately": "Aika saƙon sirri",
 };

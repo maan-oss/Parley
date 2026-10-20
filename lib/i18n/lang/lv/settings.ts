@@ -472,4 +472,10 @@ export const lv: Translation<typeof en> = {
   "appLock.lockedSub": "Lai atvērtu, ievadiet lietotnes bloķēšanas PIN kodu",
   "appLock.unlock": "Atbloķēt",
   "clockOff": "Jūsu ierīces pulkstenis ir par {minutes} minūtēm novirzījies, tāpēc jūsu nosūtīto ziņu laiks var būt nepareizs. Ierīces iestatījumos ieslēdziet automātisku datumu un laiku.",
+  "home.invite": "Uzaicini draugu",
+  "home.inviteSub": "Nosūtīt kādam saiti uz Parley",
+  "home.inviteText": "Pievienojies man Parley",
+  "help.feedbackSub": "Pastāsti komandai, kas darbojas un kas ne",
+  "help.privacy": "Privātuma politika",
+  "help.privacySub": "Kā Parley apstrādā tavus datus",
 };

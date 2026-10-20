@@ -6,7 +6,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, type LucideIcon,
+  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
@@ -45,7 +45,7 @@ import { ScrollPage } from "./shell";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
-import { PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
+import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
 import { AppLockSettings } from "./app-lock";
 import { TONES, previewTone } from "./tones";
 import { ConfirmSheet } from "./thread";
@@ -106,7 +106,7 @@ function ErrorLine({ text }: { text: string | null }) {
 // with that section's row lit (`selected`). The order follows WhatsApp's: who you are and who sees it, then
 // how chats behave, then how Parley looks, then help and your other devices, and signing out set apart.
 function SettingsHome({ selected }: { selected?: string }) {
-  const { state } = useApp();
+  const { state, toast } = useApp();
   const t = useT();
   const [signingOut, setSigningOut] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
@@ -166,6 +166,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           <Group>
             {row("help", CircleHelp, t("settings.home.helpSub"))}
             {row("devices", Smartphone, t("settings.home.devicesSub"))}
+            <Row icon={UserPlus} title={t("settings.home.invite")} subtitle={t("settings.home.inviteSub")} chevron={false} onClick={() => void inviteFriend(toast, t)} />
           </Group>
           <Group note={fill(t("settings.home.signedInAs"), { handle: <bdi dir="ltr">@{state.me.handle}</bdi> })}>
             <Row
@@ -809,6 +810,23 @@ function RecoveryPanel() {
       </Sheet>
     </Group>
   );
+}
+
+// Sends the Parley address to someone: the device's share sheet where there is one, otherwise a copy of the text and link.
+async function inviteFriend(toast: (text: string) => void, t: Translate) {
+  const url = `${window.location.origin}/`;
+  const text = t("settings.home.inviteText");
+  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title: "Parley", text, url });
+      return;
+    } catch (err) {
+      // Closing the share sheet is not a failure; anything else falls through to copying.
+      if (err instanceof DOMException && err.name === "AbortError") return;
+    }
+  }
+  const ok = await copyToClipboard(`${text} ${url}`);
+  toast(t(ok ? "groups.invite.copied" : "common.copyFailed"));
 }
 
 // The server builds the ZIP and streams it as a download, so the page stays where it is.
@@ -1629,6 +1647,7 @@ function HelpSection() {
   const t = useT();
   const [open, setOpen] = useState<number | null>(0);
   const [keys, setKeys] = useState(false);
+  const [feedback, setFeedback] = useState(false);
   return (
     <Pad>
       <Group>
@@ -1636,6 +1655,11 @@ function HelpSection() {
         <Row icon={Keyboard} title={t("chats.menu.keyboard")} subtitle={t("settings.help.shortcutsSub")} onClick={() => setKeys(true)} />
       </Group>
       <ShortcutsSheet open={keys} onClose={() => setKeys(false)} />
+      <Group>
+        <Row icon={MessageSquare} title={t("chats.feedback.title")} subtitle={t("settings.help.feedbackSub")} chevron={false} onClick={() => setFeedback(true)} />
+        <Row icon={FileText} title={t("settings.help.privacy")} subtitle={t("settings.help.privacySub")} href="/privacy" />
+      </Group>
+      <FeedbackSheet open={feedback} onClose={() => setFeedback(false)} />
       <Group title={t("settings.help.questions")}>
         {FAQS.map(([q, a], i) => (
           <div key={q}>

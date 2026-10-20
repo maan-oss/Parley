@@ -471,4 +471,10 @@ export const gu: Translation<typeof en> = {
   "appLock.lockedSub": "ખોલવા માટે ઍપ લૉકનો PIN લખો",
   "appLock.unlock": "અનલૉક કરો",
   "clockOff": "તમારા ડિવાઇસની ઘડિયાળ {minutes} મિનિટ ખોટી છે, તેથી તમે મોકલેલા મેસેજના સમય ખોટા હોઈ શકે છે. ડિવાઇસની સેટિંગમાં આપમેળે તારીખ અને સમય ચાલુ કરો.",
+  "home.invite": "મિત્રને આમંત્રણ આપો",
+  "home.inviteSub": "કોઈને Parley ની લિંક મોકલો",
+  "home.inviteText": "Parley પર મારી સાથે જોડાઓ",
+  "help.feedbackSub": "ટીમને જણાવો કે શું સારું ચાલે છે અને શું નથી",
+  "help.privacy": "ગોપનીયતા નીતિ",
+  "help.privacySub": "Parley તમારા ડેટાને કેવી રીતે સંભાળે છે",
 };

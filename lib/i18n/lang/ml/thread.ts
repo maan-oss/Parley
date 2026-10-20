@@ -328,4 +328,5 @@ export const ml: Translation<typeof en> = {
   "schedule.minute": "മിനിറ്റ്",
   "schedule.period": "AM അല്ലെങ്കിൽ PM",
   "info.noTime": "സമയം രേഖപ്പെടുത്തിയിട്ടില്ല",
+  "msg.privately": "സ്വകാര്യമായി സന്ദേശമയയ്ക്കുക",
 };

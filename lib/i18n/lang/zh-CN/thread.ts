@@ -328,4 +328,5 @@ export const zhCN: Translation<typeof en> = {
   "schedule.minute": "分钟",
   "schedule.period": "上午或下午",
   "info.noTime": "未记录时间",
+  "msg.privately": "私下发消息",
 };

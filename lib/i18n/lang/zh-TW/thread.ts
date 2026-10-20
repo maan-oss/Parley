@@ -328,4 +328,5 @@ export const zhTW: Translation<typeof en> = {
   "schedule.minute": "分",
   "schedule.period": "上午或下午",
   "info.noTime": "未記錄時間",
+  "msg.privately": "私下傳訊息",
 };

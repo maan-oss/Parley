@@ -470,4 +470,10 @@ export const lo: Translation<typeof en> = {
   "appLock.lockedSub": "ໃສ່ PIN ລັອກແອັບເພື່ອເປີດ",
   "appLock.unlock": "ປົດລັອກ",
   "clockOff": "ໂມງຂອງອຸປະກອນທ່ານຜິດໄປ {minutes} ນາທີ, ສະນັ້ນເວລາໃນຂໍ້ຄວາມທີ່ທ່ານສົ່ງອາດຜິດໄດ້. ເປີດວັນທີ ແລະ ເວລາອັດຕະໂນມັດໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ.",
+  "home.invite": "ເຊີນໝູ່",
+  "home.inviteSub": "ສົ່ງລິ້ງ Parley ໃຫ້ຜູ້ໃດຜູ້ໜຶ່ງ",
+  "home.inviteText": "ມາຮ່ວມໃຊ້ Parley ນຳກັນ",
+  "help.feedbackSub": "ບອກທີມວ່າຫຍັງໃຊ້ໄດ້ດີ ແລະ ຫຍັງບໍ່ໄດ້",
+  "help.privacy": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
+  "help.privacySub": "Parley ຈັດການຂໍ້ມູນຂອງທ່ານແນວໃດ",
 };

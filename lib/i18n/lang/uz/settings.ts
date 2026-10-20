@@ -468,4 +468,10 @@ export const uz: Translation<typeof en> = {
   "appLock.lockedSub": "Ochish uchun ilova qulfi PIN’ini kiriting",
   "appLock.unlock": "Qulfni ochish",
   "clockOff": "Qurilmangizdagi soat {minutes} daqiqaga noto‘g‘ri, shuning uchun yuborgan xabarlaringizdagi vaqt noto‘g‘ri bo‘lishi mumkin. Qurilma sozlamalarida sana va vaqtni avtomatik rejimga o‘tkazing.",
+  "home.invite": "Do‘stni taklif qilish",
+  "home.inviteSub": "Kimgadir Parley havolasini yuborish",
+  "home.inviteText": "Parley’da menga qo‘shiling",
+  "help.feedbackSub": "Jamoaga nima ishlayotgani va nima ishlamayotganini ayting",
+  "help.privacy": "Maxfiylik siyosati",
+  "help.privacySub": "Parley ma’lumotlaringizni qanday boshqaradi",
 };

@@ -476,4 +476,10 @@ export const en = {
   "privacy.unblock": "Unblock",
   "privacy.unblockName": "Unblock {name}",
   "notify.style": "Alert style",
+  "home.invite": "Invite a friend",
+  "home.inviteSub": "Send someone the link to Parley",
+  "home.inviteText": "Join me on Parley",
+  "help.feedbackSub": "Tell the team what works and what doesn’t",
+  "help.privacy": "Privacy policy",
+  "help.privacySub": "How Parley handles your data",
 } satisfies Messages;

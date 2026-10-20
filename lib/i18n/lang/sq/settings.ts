@@ -470,4 +470,10 @@ export const sq: Translation<typeof en> = {
   "appLock.lockedSub": "Shkruani PIN-in e kyçjes së aplikacionit për ta hapur",
   "appLock.unlock": "Zhbllokoje",
   "clockOff": "Ora e pajisjes suaj është {minutes} minuta e gabuar, kështu që oraret e mesazheve që dërgoni mund të jenë të pasakta. Aktivizoni datën dhe orën automatike te cilësimet e pajisjes.",
+  "home.invite": "Fto një shok",
+  "home.inviteSub": "Dërgo te dikush lidhjen e Parley",
+  "home.inviteText": "Bashkohu me mua në Parley",
+  "help.feedbackSub": "Thuaji ekipit çfarë funksionon dhe çfarë jo",
+  "help.privacy": "Politika e privatësisë",
+  "help.privacySub": "Si e trajton Parley të dhënat e tua",
 };

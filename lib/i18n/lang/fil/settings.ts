@@ -468,4 +468,10 @@ export const fil: Translation<typeof en> = {
   "appLock.lockedSub": "Ilagay ang PIN ng app lock para buksan ito",
   "appLock.unlock": "I-unlock",
   "clockOff": "{minutes} minuto ang mali ng orasan ng device mo, kaya maaaring mali ang mga oras sa mga mensaheng ipinapadala mo. I-on ang awtomatikong petsa at oras sa mga setting ng device mo.",
+  "home.invite": "Mag-imbita ng kaibigan",
+  "home.inviteSub": "Ipadala sa isang tao ang link ng Parley",
+  "home.inviteText": "Sumali ka sa akin sa Parley",
+  "help.feedbackSub": "Sabihin sa team kung ano ang gumagana at ano ang hindi",
+  "help.privacy": "Patakaran sa privacy",
+  "help.privacySub": "Paano hinahawakan ng Parley ang iyong data",
 };

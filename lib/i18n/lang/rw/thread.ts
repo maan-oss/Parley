@@ -328,4 +328,5 @@ export const rw: Translation<typeof en> = {
   "schedule.minute": "Umunota",
   "schedule.period": "AM cyangwa PM",
   "info.noTime": "Igihe ntikandikwa",
+  "msg.privately": "Ohereza ubutumwa mu ibanga",
 };

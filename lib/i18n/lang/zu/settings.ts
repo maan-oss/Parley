@@ -468,4 +468,10 @@ export const zu: Translation<typeof en> = {
   "appLock.lockedSub": "Faka i-PIN yokukhiya uhlelo lokusebenza ukuze uyivule",
   "appLock.unlock": "Vula ukukhiya",
   "clockOff": "Iwashi ledivayisi yakho lilahlekile ngemizuzu engu-{minutes}, ngakho isikhathi emilayezweni oyithumelayo singase singabi yiso. Vula usuku nesikhathi ngokuzenzakalelayo kuzilungiselelo zedivayisi yakho.",
+  "home.invite": "Mema umngane",
+  "home.inviteSub": "Thumela umuntu isixhumanisi se-Parley",
+  "home.inviteText": "Joyina mina ku-Parley",
+  "help.feedbackSub": "Tshela ithimba okusebenza nokungasebenzi",
+  "help.privacy": "Inqubomgomo yobumfihlo",
+  "help.privacySub": "Indlela i-Parley ephatha ngayo idatha yakho",
 };

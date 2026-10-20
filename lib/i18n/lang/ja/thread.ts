@@ -328,4 +328,5 @@ export const ja: Translation<typeof en> = {
   "schedule.minute": "分",
   "schedule.period": "午前または午後",
   "info.noTime": "時刻は記録されていません",
+  "msg.privately": "個別にメッセージを送る",
 };

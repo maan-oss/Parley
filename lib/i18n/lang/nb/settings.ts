@@ -468,4 +468,10 @@ export const nb: Translation<typeof en> = {
   "appLock.lockedSub": "Skriv inn PIN-koden for applås for å åpne den",
   "appLock.unlock": "Lås opp",
   "clockOff": "Klokken på enheten din er {minutes} minutter feil, så tidspunktene på meldingene du sender kan være feil. Slå på automatisk dato og klokkeslett i innstillingene på enheten.",
+  "home.invite": "Inviter en venn",
+  "home.inviteSub": "Send noen lenken til Parley",
+  "home.inviteText": "Bli med meg på Parley",
+  "help.feedbackSub": "Fortell teamet hva som fungerer, og hva som ikke gjør det",
+  "help.privacy": "Personvernerklæring",
+  "help.privacySub": "Slik håndterer Parley dataene dine",
 };

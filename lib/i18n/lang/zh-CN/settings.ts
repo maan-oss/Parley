@@ -468,4 +468,10 @@ export const zhCN: Translation<typeof en> = {
   "appLock.lockedSub": "输入应用锁 PIN 码以打开",
   "appLock.unlock": "解锁",
   "clockOff": "你的设备时钟快了或慢了 {minutes} 分钟，因此你发送的消息时间可能不准确。请在设备设置中开启自动设置日期和时间。",
+  "home.invite": "邀请朋友",
+  "home.inviteSub": "把 Parley 的链接发给别人",
+  "home.inviteText": "来 Parley 和我一起聊天吧",
+  "help.feedbackSub": "告诉团队哪些地方好用，哪些不好用",
+  "help.privacy": "隐私政策",
+  "help.privacySub": "Parley 如何处理你的数据",
 };

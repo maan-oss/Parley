@@ -9,7 +9,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Users, Video, Wallpaper,
-  X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen,
+  X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
 } from "lucide-react";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
@@ -583,6 +583,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     if (m.deleted) return [];
     const items: MenuItem[] = [];
     if (canReply) items.push({ key: "reply", label: t("thread.msg.reply"), icon: Reply, onSelect: () => setReplyTo(m) });
+    // In a group, the person who sent a message can be messaged privately from it.
+    if (chat.kind === "group" && !mine && !chat.exited) items.push({ key: "private", label: t("thread.msg.privately"), icon: MessageCircle, onSelect: () => void messageContact(m.senderId) });
     // React: on a computer, the row of quick reactions over the message; on a phone that row is already showing,
     // so this opens every emoji.
     if (!chat.exited) items.push({ key: "react", label: t("thread.react.open"), icon: Smile, onSelect: () => (desktop ? setFocus({ ...f, showMenu: false }) : setMoreFor(m.id)) });

@@ -468,4 +468,10 @@ export const fr: Translation<typeof en> = {
   "appLock.lockedSub": "Saisissez votre code PIN de verrouillage pour l’ouvrir",
   "appLock.unlock": "Déverrouiller",
   "clockOff": "L’horloge de votre appareil est décalée de {minutes} minutes, les heures de vos messages peuvent donc être fausses. Activez la date et l’heure automatiques dans les réglages de votre appareil.",
+  "home.invite": "Inviter un ami",
+  "home.inviteSub": "Envoyez à quelqu’un le lien vers Parley",
+  "home.inviteText": "Rejoins-moi sur Parley",
+  "help.feedbackSub": "Dites à l’équipe ce qui marche et ce qui ne marche pas",
+  "help.privacy": "Politique de confidentialité",
+  "help.privacySub": "Comment Parley traite vos données",
 };

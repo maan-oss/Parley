@@ -468,4 +468,10 @@ export const ha: Translation<typeof en> = {
   "appLock.lockedSub": "Shigar da PIN na kullen manhaja don buɗe shi",
   "appLock.unlock": "Buɗe",
   "clockOff": "Agogon na’urarka ya bambanta da {minutes} minti, don haka lokutan saƙonnin da kake aikawa na iya zama ba daidai ba. Kunna kwanan wata da lokaci na atomatik a saitunan na’urarka.",
+  "home.invite": "Gayyaci aboki",
+  "home.inviteSub": "Aika wa wani hanyar Parley",
+  "home.inviteText": "Shiga Parley tare da ni",
+  "help.feedbackSub": "Gaya wa ƙungiya abin da ke aiki da abin da ba ya aiki",
+  "help.privacy": "Manufar sirri",
+  "help.privacySub": "Yadda Parley ke amfani da bayanan ku",
 };

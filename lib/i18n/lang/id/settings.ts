@@ -468,4 +468,10 @@ export const id: Translation<typeof en> = {
   "appLock.lockedSub": "Masukkan PIN kunci aplikasi untuk membukanya",
   "appLock.unlock": "Buka kunci",
   "clockOff": "Jam perangkat Anda meleset {minutes} menit, jadi waktu pada pesan yang Anda kirim mungkin salah. Aktifkan tanggal dan waktu otomatis di pengaturan perangkat Anda.",
+  "home.invite": "Undang teman",
+  "home.inviteSub": "Kirim tautan Parley ke seseorang",
+  "home.inviteText": "Gabung di Parley bersamaku",
+  "help.feedbackSub": "Beri tahu tim apa yang berjalan baik dan apa yang belum",
+  "help.privacy": "Kebijakan privasi",
+  "help.privacySub": "Cara Parley menangani data Anda",
 };

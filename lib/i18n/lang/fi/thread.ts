@@ -328,4 +328,5 @@ export const fi: Translation<typeof en> = {
   "schedule.minute": "Minuutti",
   "schedule.period": "AM tai PM",
   "info.noTime": "Aikaa ei ole tallennettu",
+  "msg.privately": "Lähetä yksityisviesti",
 };

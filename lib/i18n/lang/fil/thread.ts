@@ -328,4 +328,5 @@ export const fil: Translation<typeof en> = {
   "schedule.minute": "Minuto",
   "schedule.period": "AM o PM",
   "info.noTime": "Hindi naitala ang oras",
+  "msg.privately": "Mag-mensahe nang pribado",
 };

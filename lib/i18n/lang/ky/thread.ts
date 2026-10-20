@@ -328,4 +328,5 @@ export const ky: Translation<typeof en> = {
   "schedule.minute": "Мүнөт",
   "schedule.period": "AM же PM",
   "info.noTime": "Убакыт жазылган эмес",
+  "msg.privately": "Жеке билдирүү жазуу",
 };

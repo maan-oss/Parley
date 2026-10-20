@@ -468,4 +468,10 @@ export const mr: Translation<typeof en> = {
   "appLock.lockedSub": "उघडण्यासाठी अ‍ॅप लॉक PIN टाका",
   "appLock.unlock": "अनलॉक करा",
   "clockOff": "तुमच्या डिव्हाइसचे घड्याळ {minutes} मिनिटे चुकीचे आहे, त्यामुळे तुम्ही पाठवलेल्या मेसेजवरील वेळ चुकीची असू शकते. डिव्हाइसच्या सेटिंग्जमध्ये स्वयंचलित तारीख आणि वेळ चालू करा.",
+  "home.invite": "मित्राला आमंत्रित करा",
+  "home.inviteSub": "कोणाला तरी Parley ची लिंक पाठवा",
+  "home.inviteText": "Parley वर माझ्यासोबत या",
+  "help.feedbackSub": "काय चांगले चालते आणि काय चालत नाही ते टीमला सांगा",
+  "help.privacy": "गोपनीयता धोरण",
+  "help.privacySub": "Parley तुमच्या डेटाची हाताळणी कशी करते",
 };

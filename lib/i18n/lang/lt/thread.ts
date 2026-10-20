@@ -342,4 +342,5 @@ export const lt: Translation<typeof en> = {
   "schedule.minute": "Minutė",
   "schedule.period": "AM arba PM",
   "info.noTime": "Laikas neįrašytas",
+  "msg.privately": "Rašyti privačiai",
 };

@@ -468,4 +468,10 @@ export const ur: Translation<typeof en> = {
   "appLock.lockedSub": "کھولنے کے لیے ایپ لاک کا PIN لکھیں",
   "appLock.unlock": "ان لاک کریں",
   "clockOff": "آپ کے آلے کی گھڑی {minutes} منٹ غلط ہے، اس لیے آپ کے بھیجے ہوئے پیغامات کے اوقات غلط ہو سکتے ہیں۔ آلے کی ترتیبات میں خودکار تاریخ اور وقت آن کریں۔",
+  "home.invite": "کسی دوست کو مدعو کریں",
+  "home.inviteSub": "کسی کو Parley کا لنک بھیجیں",
+  "home.inviteText": "Parley پر میرے ساتھ شامل ہوں",
+  "help.feedbackSub": "ٹیم کو بتائیں کہ کیا ٹھیک کام کر رہا ہے اور کیا نہیں",
+  "help.privacy": "رازداری کی پالیسی",
+  "help.privacySub": "Parley آپ کے ڈیٹا کو کیسے سنبھالتا ہے",
 };

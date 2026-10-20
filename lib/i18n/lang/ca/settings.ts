@@ -470,4 +470,10 @@ export const ca: Translation<typeof en> = {
   "appLock.lockedSub": "Introdueixi el PIN del bloqueig de l’aplicació per obrir-lo",
   "appLock.unlock": "Desbloqueja",
   "clockOff": "El rellotge del dispositiu està desfasat {minutes} minuts, per la qual cosa les hores dels missatges que envieu poden ser incorrectes. Activi la data i l’hora automàtiques a la configuració del dispositiu.",
+  "home.invite": "Convida un amic",
+  "home.inviteSub": "Envia a algú l’enllaç de Parley",
+  "home.inviteText": "Uneix-te a mi a Parley",
+  "help.feedbackSub": "Explica a l’equip què funciona i què no",
+  "help.privacy": "Política de privadesa",
+  "help.privacySub": "Com tracta Parley les teves dades",
 };

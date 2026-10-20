@@ -345,4 +345,5 @@ export const ro: Translation<typeof en> = {
   "schedule.minute": "Minutul",
   "schedule.period": "AM sau PM",
   "info.noTime": "Ora nu a fost înregistrată",
+  "msg.privately": "Scrie în privat",
 };

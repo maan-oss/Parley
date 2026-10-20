@@ -468,4 +468,10 @@ export const sw: Translation<typeof en> = {
   "appLock.lockedSub": "Weka PIN ya kufuli ya programu ili kuifungua",
   "appLock.unlock": "Fungua",
   "clockOff": "Saa ya kifaa chako imechelewa au imetangulia kwa dakika {minutes}, kwa hivyo saa kwenye ujumbe unaotuma huenda zikawa si sahihi. Washa tarehe na saa otomatiki kwenye mipangilio ya kifaa chako.",
+  "home.invite": "Mwalike rafiki",
+  "home.inviteSub": "Mtumie mtu kiungo cha Parley",
+  "home.inviteText": "Jiunge nami kwenye Parley",
+  "help.feedbackSub": "Iambie timu kinachofanya kazi na kisichofanya kazi",
+  "help.privacy": "Sera ya faragha",
+  "help.privacySub": "Jinsi Parley inavyoshughulikia data yako",
 };

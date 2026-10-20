@@ -328,4 +328,5 @@ export const zu: Translation<typeof en> = {
   "schedule.minute": "Umzuzu",
   "schedule.period": "AM noma PM",
   "info.noTime": "Isikhathi asirekhodiwe",
+  "msg.privately": "Thumela umlayezo ngokuzimela",
 };

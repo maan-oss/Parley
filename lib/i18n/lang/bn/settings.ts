@@ -468,4 +468,10 @@ export const bn: Translation<typeof en> = {
   "appLock.lockedSub": "খুলতে অ্যাপ লকের PIN লিখুন",
   "appLock.unlock": "আনলক করুন",
   "clockOff": "আপনার ডিভাইসের ঘড়ি {minutes} মিনিট ভুল সময় দেখাচ্ছে, তাই আপনার পাঠানো মেসেজের সময় ভুল হতে পারে। ডিভাইসের সেটিংসে স্বয়ংক্রিয় তারিখ ও সময় চালু করুন।",
+  "home.invite": "একজন বন্ধুকে আমন্ত্রণ জানান",
+  "home.inviteSub": "কাউকে Parley-এর লিংক পাঠান",
+  "home.inviteText": "Parley-তে আমার সাথে যোগ দিন",
+  "help.feedbackSub": "কী ভালো চলছে আর কী চলছে না, দলকে জানান",
+  "help.privacy": "গোপনীয়তা নীতি",
+  "help.privacySub": "Parley কীভাবে আপনার তথ্য ব্যবহার করে",
 };

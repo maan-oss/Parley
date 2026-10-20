@@ -331,4 +331,5 @@ export const en = {
   "schedule.minute": "Minute",
   "schedule.period": "AM or PM",
   "info.noTime": "Time not recorded",
+  "msg.privately": "Message privately",
 } satisfies Messages;

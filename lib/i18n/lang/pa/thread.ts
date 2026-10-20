@@ -328,4 +328,5 @@ export const pa: Translation<typeof en> = {
   "schedule.minute": "ਮਿੰਟ",
   "schedule.period": "AM ਜਾਂ PM",
   "info.noTime": "ਸਮਾਂ ਦਰਜ ਨਹੀਂ",
+  "msg.privately": "ਨਿੱਜੀ ਤੌਰ ’ਤੇ ਸੁਨੇਹਾ ਭੇਜੋ",
 };

@@ -332,4 +332,5 @@ export const ka: Translation<typeof en> = {
   "schedule.minute": "წუთი",
   "schedule.period": "AM ან PM",
   "info.noTime": "დრო არ არის ჩაწერილი",
+  "msg.privately": "პირადად მიწერა",
 };

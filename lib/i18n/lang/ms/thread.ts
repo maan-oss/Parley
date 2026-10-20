@@ -328,4 +328,5 @@ export const ms: Translation<typeof en> = {
   "schedule.minute": "Minit",
   "schedule.period": "AM atau PM",
   "info.noTime": "Masa tidak direkodkan",
+  "msg.privately": "Hantar mesej secara peribadi",
 };

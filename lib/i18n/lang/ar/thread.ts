@@ -380,4 +380,5 @@ export const ar: Translation<typeof en> = {
   "schedule.minute": "الدقيقة",
   "schedule.period": "ص أو م",
   "info.noTime": "لم يُسجَّل الوقت",
+  "msg.privately": "راسله على انفراد",
 };

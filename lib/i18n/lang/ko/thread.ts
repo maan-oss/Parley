@@ -328,4 +328,5 @@ export const ko: Translation<typeof en> = {
   "schedule.minute": "분",
   "schedule.period": "오전 또는 오후",
   "info.noTime": "시간이 기록되지 않음",
+  "msg.privately": "개인 메시지 보내기",
 };

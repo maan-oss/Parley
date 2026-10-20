@@ -470,4 +470,10 @@ export const fi: Translation<typeof en> = {
   "appLock.lockedSub": "Avaa Parley kirjoittamalla sovelluslukon PIN-koodi",
   "appLock.unlock": "Avaa lukitus",
   "clockOff": "Laitteesi kello on {minutes} minuuttia väärässä, joten lähettämiesi viestien ajat voivat olla vääriä. Ota laitteen asetuksista automaattinen päivämäärä ja kellonaika käyttöön.",
+  "home.invite": "Kutsu ystävä",
+  "home.inviteSub": "Lähetä jollekulle linkki Parleyyn",
+  "home.inviteText": "Liity minun kanssani Parleyyn",
+  "help.feedbackSub": "Kerro tiimille, mikä toimii ja mikä ei",
+  "help.privacy": "Tietosuojakäytäntö",
+  "help.privacySub": "Miten Parley käsittelee tietojasi",
 };

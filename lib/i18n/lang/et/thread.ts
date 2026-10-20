@@ -328,4 +328,5 @@ export const et: Translation<typeof en> = {
   "schedule.minute": "Minut",
   "schedule.period": "AM või PM",
   "info.noTime": "Aega pole salvestatud",
+  "msg.privately": "Saada eraviisiliselt sõnum",
 };

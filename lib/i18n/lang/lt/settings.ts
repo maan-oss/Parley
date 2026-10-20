@@ -476,4 +476,10 @@ export const lt: Translation<typeof en> = {
   "appLock.lockedSub": "Įveskite programėlės užrakto PIN kodą, kad atidarytumėte",
   "appLock.unlock": "Atrakinti",
   "clockOff": "Jūsų įrenginio laikrodis rodo {minutes} min. neteisingą laiką, todėl jūsų siunčiamų žinučių laikas gali būti neteisingas. Įjunkite automatinę datą ir laiką įrenginio nustatymuose.",
+  "home.invite": "Pakviesti draugą",
+  "home.inviteSub": "Nusiųsti kam nors Parley nuorodą",
+  "home.inviteText": "Prisijunk prie manęs Parley",
+  "help.feedbackSub": "Pasakykite komandai, kas veikia, o kas ne",
+  "help.privacy": "Privatumo politika",
+  "help.privacySub": "Kaip Parley tvarko jūsų duomenis",
 };

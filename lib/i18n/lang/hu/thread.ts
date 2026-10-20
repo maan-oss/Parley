@@ -328,4 +328,5 @@ export const hu: Translation<typeof en> = {
   "schedule.minute": "Perc",
   "schedule.period": "de. vagy du.",
   "info.noTime": "Az időpont nincs feljegyezve",
+  "msg.privately": "Üzenet privátban",
 };

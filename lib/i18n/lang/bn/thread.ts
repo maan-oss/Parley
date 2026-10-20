@@ -328,4 +328,5 @@ export const bn: Translation<typeof en> = {
   "schedule.minute": "মিনিট",
   "schedule.period": "AM বা PM",
   "info.noTime": "সময় লেখা নেই",
+  "msg.privately": "ব্যক্তিগতভাবে বার্তা পাঠান",
 };

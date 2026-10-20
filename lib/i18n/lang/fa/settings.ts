@@ -468,4 +468,10 @@ export const fa: Translation<typeof en> = {
   "appLock.lockedSub": "برای باز کردن آن، PIN قفل برنامه را وارد کنید",
   "appLock.unlock": "باز کردن قفل",
   "clockOff": "ساعت دستگاه شما {minutes} دقیقه اختلاف دارد، بنابراین زمان پیام‌هایی که می‌فرستید ممکن است درست نباشد. تاریخ و ساعت خودکار را در تنظیمات دستگاه روشن کنید.",
+  "home.invite": "دعوت از یک دوست",
+  "home.inviteSub": "ارسال پیوند Parley برای کسی",
+  "home.inviteText": "به من در Parley بپیوند",
+  "help.feedbackSub": "به تیم بگویید چه چیزی خوب کار می‌کند و چه چیزی نه",
+  "help.privacy": "سیاست حفظ حریم خصوصی",
+  "help.privacySub": "Parley چگونه داده‌های شما را مدیریت می‌کند",
 };

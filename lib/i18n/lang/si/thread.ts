@@ -328,4 +328,5 @@ export const si: Translation<typeof en> = {
   "schedule.minute": "මිනිත්තුව",
   "schedule.period": "AM හෝ PM",
   "info.noTime": "වේලාව සටහන් වී නැත",
+  "msg.privately": "පෞද්ගලිකව පණිවිඩයක් යවන්න",
 };

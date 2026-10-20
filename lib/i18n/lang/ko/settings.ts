@@ -468,4 +468,10 @@ export const ko: Translation<typeof en> = {
   "appLock.lockedSub": "열려면 앱 잠금 PIN을 입력하세요",
   "appLock.unlock": "잠금 해제",
   "clockOff": "기기 시계가 {minutes}분 틀려서, 보내는 메시지의 시간이 잘못 표시될 수 있어요. 기기 설정에서 날짜 및 시간 자동 설정을 켜 주세요.",
+  "home.invite": "친구 초대하기",
+  "home.inviteSub": "누군가에게 Parley 링크 보내기",
+  "home.inviteText": "Parley에서 나랑 같이 해요",
+  "help.feedbackSub": "잘 되는 것과 안 되는 것을 팀에 알려 주세요",
+  "help.privacy": "개인정보 처리방침",
+  "help.privacySub": "Parley가 데이터를 다루는 방법",
 };

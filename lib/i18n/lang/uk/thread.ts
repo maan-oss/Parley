@@ -362,4 +362,5 @@ export const uk: Translation<typeof en> = {
   "schedule.minute": "Хвилина",
   "schedule.period": "AM або PM",
   "info.noTime": "Час не записано",
+  "msg.privately": "Написати особисто",
 };

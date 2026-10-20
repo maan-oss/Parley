@@ -348,4 +348,5 @@ export const be: Translation<typeof en> = {
   "schedule.minute": "Хвіліна",
   "schedule.period": "AM або PM",
   "info.noTime": "Час не запісаны",
+  "msg.privately": "Напісаць асабіста",
 };

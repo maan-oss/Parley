@@ -468,4 +468,10 @@ export const ps: Translation<typeof en> = {
   "appLock.lockedSub": "د پرانیستلو لپاره د اپلیکیشن قفل PIN ولیکئ",
   "appLock.unlock": "قفل پرانیزئ",
   "clockOff": "ستاسو د وسیلې ساعت {minutes} دقیقې ځنډ لري، نو ستاسو د لیږل شویو پیغامونو وختونه ښایي سم نه وي. د وسیلې تنظیماتو کې اتوماتیک نیټه او وخت چالان کړئ.",
+  "home.invite": "ملګری ته بلنه ورکړئ",
+  "home.inviteSub": "چاته د Parley لینک ولېږئ",
+  "home.inviteText": "په Parley کې زما سره یوځای شئ",
+  "help.feedbackSub": "ټیم ته ووایاست چې څه کار کوي او څه نه کوي",
+  "help.privacy": "د محرمیت پالیسي",
+  "help.privacySub": "Parley ستاسو معلومات څنګه اداره کوي",
 };

@@ -468,4 +468,10 @@ export const zhTW: Translation<typeof en> = {
   "appLock.lockedSub": "輸入應用程式鎖定 PIN 碼以開啟",
   "appLock.unlock": "解除鎖定",
   "clockOff": "你的裝置時鐘快了或慢了 {minutes} 分鐘，因此你傳送的訊息時間可能不準確。請在裝置設定中開啟自動設定日期和時間。",
+  "home.invite": "邀請朋友",
+  "home.inviteSub": "把 Parley 的連結傳給別人",
+  "home.inviteText": "來 Parley 和我一起聊吧",
+  "help.feedbackSub": "告訴團隊哪些地方好用，哪些不好用",
+  "help.privacy": "隱私權政策",
+  "help.privacySub": "Parley 如何處理你的資料",
 };

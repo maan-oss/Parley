@@ -328,4 +328,5 @@ export const he: Translation<typeof en> = {
   "schedule.minute": "דקה",
   "schedule.period": "AM או PM",
   "info.noTime": "הזמן לא נרשם",
+  "msg.privately": "שלח הודעה בפרטי",
 };

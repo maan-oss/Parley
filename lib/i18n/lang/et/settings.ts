@@ -468,4 +468,10 @@ export const et: Translation<typeof en> = {
   "appLock.lockedSub": "Avamiseks sisestage rakenduse luku PIN-kood",
   "appLock.unlock": "Ava lukk",
   "clockOff": "Teie seadme kell on {minutes} minutit valesti, seega võivad teie saadetud sõnumite kellaajad olla valed. Lülitage seadme seadetes sisse automaatne kuupäev ja kellaaeg.",
+  "home.invite": "Kutsu sõber",
+  "home.inviteSub": "Saada kellelegi Parley link",
+  "home.inviteText": "Liitu minuga Parleys",
+  "help.feedbackSub": "Ütle meeskonnale, mis töötab ja mis mitte",
+  "help.privacy": "Privaatsuspoliitika",
+  "help.privacySub": "Kuidas Parley sinu andmeid käsitleb",
 };

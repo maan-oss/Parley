@@ -328,4 +328,5 @@ export const sw: Translation<typeof en> = {
   "schedule.minute": "Dakika",
   "schedule.period": "AM au PM",
   "info.noTime": "Muda haujarekodiwa",
+  "msg.privately": "Tuma ujumbe kwa faragha",
 };

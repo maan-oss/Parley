@@ -328,4 +328,5 @@ export const ptPT: Translation<typeof en> = {
   "schedule.minute": "Minuto",
   "schedule.period": "AM ou PM",
   "info.noTime": "Hora não registada",
+  "msg.privately": "Enviar mensagem em privado",
 };

@@ -343,4 +343,5 @@ export const lv: Translation<typeof en> = {
   "schedule.minute": "Minūte",
   "schedule.period": "Priekšpusdiena vai pēcpusdiena",
   "info.noTime": "Laiks nav reģistrēts",
+  "msg.privately": "Rakstīt privāti",
 };

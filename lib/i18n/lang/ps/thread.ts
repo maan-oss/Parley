@@ -328,4 +328,5 @@ export const ps: Translation<typeof en> = {
   "schedule.minute": "دقیقه",
   "schedule.period": "AM یا PM",
   "info.noTime": "وخت ثبت نه دی",
+  "msg.privately": "خپلواکه توګه پیغام ولیږئ",
 };

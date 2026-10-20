@@ -328,4 +328,5 @@ export const vi: Translation<typeof en> = {
   "schedule.minute": "Phút",
   "schedule.period": "SA hoặc CH",
   "info.noTime": "Chưa ghi nhận thời gian",
+  "msg.privately": "Nhắn tin riêng",
 };

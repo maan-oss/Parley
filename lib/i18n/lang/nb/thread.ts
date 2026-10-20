@@ -328,4 +328,5 @@ export const nb: Translation<typeof en> = {
   "schedule.minute": "Minutt",
   "schedule.period": "AM eller PM",
   "info.noTime": "Tid ikke registrert",
+  "msg.privately": "Send en melding privat",
 };

@@ -468,4 +468,10 @@ export const nl: Translation<typeof en> = {
   "appLock.lockedSub": "Voer de pincode van de appvergrendeling in om te openen",
   "appLock.unlock": "Ontgrendelen",
   "clockOff": "De klok van uw apparaat wijkt {minutes} minuten af, dus de tijden bij de berichten die u verstuurt kunnen onjuist zijn. Zet automatische datum en tijd aan in de instellingen van uw apparaat.",
+  "home.invite": "Nodig een vriend uit",
+  "home.inviteSub": "Stuur iemand de link naar Parley",
+  "home.inviteText": "Doe mee op Parley",
+  "help.feedbackSub": "Vertel het team wat goed werkt en wat niet",
+  "help.privacy": "Privacybeleid",
+  "help.privacySub": "Hoe Parley met je gegevens omgaat",
 };

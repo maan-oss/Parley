@@ -480,4 +480,10 @@ export const ga: Translation<typeof en> = {
   "appLock.lockedSub": "Cuir isteach PIN ghlas na haipe chun é a oscailt",
   "appLock.unlock": "Díghlasáil",
   "clockOff": "Tá clog do ghléis {minutes} nóiméad mícheart, mar sin d’fhéadfadh go mbeadh na hamanna ar do theachtaireachtaí mícheart. Cas ar an dáta agus an t-am uathoibríoch i socruithe do ghléis.",
+  "home.invite": "Tabhair cuireadh do chara",
+  "home.inviteSub": "Seol nasc Parley chuig duine éigin",
+  "home.inviteText": "Bí linn ar Parley",
+  "help.feedbackSub": "Inis don fhoireann cad a oibríonn agus cad nach n-oibríonn",
+  "help.privacy": "Beartas príobháideachta",
+  "help.privacySub": "Conas a láimhseálann Parley do chuid sonraí",
 };

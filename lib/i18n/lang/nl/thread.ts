@@ -328,4 +328,5 @@ export const nl: Translation<typeof en> = {
   "schedule.minute": "Minuut",
   "schedule.period": "AM of PM",
   "info.noTime": "Tijd niet vastgelegd",
+  "msg.privately": "Privé een bericht sturen",
 };

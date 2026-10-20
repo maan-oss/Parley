@@ -468,4 +468,10 @@ export const de: Translation<typeof en> = {
   "appLock.lockedSub": "Geben Sie die PIN der App-Sperre ein, um Parley zu öffnen",
   "appLock.unlock": "Entsperren",
   "clockOff": "Die Uhr Ihres Geräts weicht um {minutes} Minuten ab, daher können die Zeiten Ihrer gesendeten Nachrichten falsch sein. Aktivieren Sie in den Geräteeinstellungen die automatische Datums- und Uhrzeiteinstellung.",
+  "home.invite": "Freund einladen",
+  "home.inviteSub": "Jemandem den Link zu Parley schicken",
+  "home.inviteText": "Komm auf Parley, dann chatten wir dort",
+  "help.feedbackSub": "Sag dem Team, was gut funktioniert und was nicht",
+  "help.privacy": "Datenschutzerklärung",
+  "help.privacySub": "Wie Parley mit deinen Daten umgeht",
 };

@@ -328,4 +328,5 @@ export const mk: Translation<typeof en> = {
   "schedule.minute": "Минута",
   "schedule.period": "AM или PM",
   "info.noTime": "Времето не е забележано",
+  "msg.privately": "Пишувај приватно",
 };

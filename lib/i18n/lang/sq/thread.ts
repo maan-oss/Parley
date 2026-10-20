@@ -328,4 +328,5 @@ export const sq: Translation<typeof en> = {
   "schedule.minute": "Minuta",
   "schedule.period": "AM ose PM",
   "info.noTime": "Koha nuk u regjistrua",
+  "msg.privately": "Shkruaj privatisht",
 };

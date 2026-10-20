@@ -468,4 +468,10 @@ export const th: Translation<typeof en> = {
   "appLock.lockedSub": "ใส่รหัส PIN ของการล็อกแอปเพื่อเปิด",
   "appLock.unlock": "ปลดล็อก",
   "clockOff": "นาฬิกาของอุปกรณ์คุณคลาดเคลื่อนไป {minutes} นาที เวลาในข้อความที่คุณส่งจึงอาจไม่ถูกต้อง เปิดการตั้งวันที่และเวลาอัตโนมัติในการตั้งค่าอุปกรณ์ของคุณ",
+  "home.invite": "เชิญเพื่อน",
+  "home.inviteSub": "ส่งลิงก์ Parley ให้ใครสักคน",
+  "home.inviteText": "มาคุยกันบน Parley",
+  "help.feedbackSub": "บอกทีมว่าอะไรใช้ได้ดีและอะไรยังใช้ไม่ได้",
+  "help.privacy": "นโยบายความเป็นส่วนตัว",
+  "help.privacySub": "Parley จัดการข้อมูลของคุณอย่างไร",
 };
