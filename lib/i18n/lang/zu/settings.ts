@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zu: Translation<typeof en> = {
+  "appLock.biometric": "Vula ngesigxivizo somunwe noma ngobuso",
+  "appLock.useBiometric": "Sebenzisa isigxivizo somunwe noma ubuso",
+  "appLock.biometricReason": "Vula i-Parley",
+  "import.media.clear": "Sula imidiya",
+  "import.media.clearTitle": "Sula imidiya kulo divayisi?",
+  "import.media.clearText": "Izithombe, amavidiyo namafayela kule ngxoxo zizosuswa kulo divayisi. Imilayezo izohlala.",
+  "import.media.clearConfirm": "Sula imidiya",
+  "import.media.cleared": "Imidiya isusiwe kulo divayisi",
   "import.contacts.title": "Oxhumana ngefayela",
   "import.contacts.text": "Sebenzisa ifayela loxhumana (.vcf) elivela efonini yakho, ku-iCloud noma ku-Google Contacts.",
   "import.contacts.choose": "Khetha ifayela loxhumana",

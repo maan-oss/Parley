@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ro: Translation<typeof en> = {
+  "appLock.biometric": "Deblocați cu amprenta sau fața",
+  "appLock.useBiometric": "Folosiți amprenta sau fața",
+  "appLock.biometricReason": "Deblocați Parley",
+  "import.media.clear": "Goliți fișierele media",
+  "import.media.clearTitle": "Goliți fișierele media de pe acest dispozitiv?",
+  "import.media.clearText": "Fotografiile, videoclipurile și fișierele din această conversație sunt eliminate de pe acest dispozitiv. Mesajele rămân.",
+  "import.media.clearConfirm": "Goliți fișierele media",
+  "import.media.cleared": "Fișierele media au fost golite de pe acest dispozitiv",
   "import.contacts.title": "Contacte dintr-un fișier",
   "import.contacts.text": "Folosește un fișier de contacte (.vcf) de pe telefon, din iCloud sau din Google Contacts.",
   "import.contacts.choose": "Alege un fișier de contacte",

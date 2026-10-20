@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sw: Translation<typeof en> = {
+  "appLock.biometric": "Fungua kwa alama ya kidole au uso",
+  "appLock.useBiometric": "Tumia alama ya kidole au uso",
+  "appLock.biometricReason": "Fungua Parley",
+  "import.media.clear": "Futa midia",
+  "import.media.clearTitle": "Futa midia kwenye kifaa hiki?",
+  "import.media.clearText": "Picha, video na faili katika mazungumzo haya zitaondolewa kwenye kifaa hiki. Ujumbe utabaki.",
+  "import.media.clearConfirm": "Futa midia",
+  "import.media.cleared": "Midia imefutwa kwenye kifaa hiki",
   "import.contacts.title": "Anwani kutoka faili",
   "import.contacts.text": "Tumia faili la anwani (.vcf) kutoka kwenye simu yako, iCloud au Google Contacts.",
   "import.contacts.choose": "Chagua faili la anwani",

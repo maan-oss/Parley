@@ -2,6 +2,13 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const uk: Translation<typeof en> = {
+  "new.chooseContacts": "Виберіть контакти",
+  "new.checkContacts_one": "Перевірити {count} контакт",
+  "new.checkContacts_few": "Перевірити {count} контакти",
+  "new.checkContacts_many": "Перевірити {count} контактів",
+  "new.checkContacts_other": "Перевірити {count} контакту",
+  "new.noNumbers": "Жоден з ваших контактів не має номера.",
+  "new.contactsDenied": "Parley потрібен доступ до ваших контактів. Дозвольте його в налаштуваннях телефона.",
   "imported": "Імпортовані чати",
   "new.fromContacts": "З контактів вашого телефона",
   "new.fromContactsHint": "Перевірити номери з ваших контактів",

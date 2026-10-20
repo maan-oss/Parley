@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const he: Translation<typeof en> = {
+  "appLock.biometric": "ביטול נעילה באמצעות טביעת אצבע או זיהוי פנים",
+  "appLock.useBiometric": "שימוש בטביעת אצבע או בזיהוי פנים",
+  "appLock.biometricReason": "ביטול הנעילה של Parley",
+  "import.media.clear": "ניקוי מדיה",
+  "import.media.clearTitle": "לנקות מדיה מהמכשיר הזה?",
+  "import.media.clearText": "התמונות, הסרטונים והקבצים בצ'אט הזה יוסרו מהמכשיר הזה. ההודעות יישארו.",
+  "import.media.clearConfirm": "ניקוי מדיה",
+  "import.media.cleared": "המדיה נוקתה מהמכשיר הזה",
   "import.contacts.title": "אנשי קשר מקובץ",
   "import.contacts.text": "השתמשו בקובץ אנשי קשר (.vcf) מהטלפון, מ-iCloud או מ-Google Contacts.",
   "import.contacts.choose": "בחרו קובץ אנשי קשר",

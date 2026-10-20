@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const kn: Translation<typeof en> = {
+  "appLock.biometric": "ಬೆರಳಚ್ಚು ಅಥವಾ ಮುಖದಿಂದ ಅನ್‌ಲಾಕ್ ಮಾಡಿ",
+  "appLock.useBiometric": "ಬೆರಳಚ್ಚು ಅಥವಾ ಮುಖ ಬಳಸಿ",
+  "appLock.biometricReason": "Parley ಅನ್‌ಲಾಕ್ ಮಾಡಿ",
+  "import.media.clear": "ಮಾಧ್ಯಮ ತೆರವುಗೊಳಿಸಿ",
+  "import.media.clearTitle": "ಈ ಸಾಧನದಿಂದ ಮಾಧ್ಯಮವನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೇ?",
+  "import.media.clearText": "ಈ ಚಾಟ್‌ನಲ್ಲಿರುವ ಚಿತ್ರಗಳು, ವೀಡಿಯೊಗಳು ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಈ ಸಾಧನದಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಸಂದೇಶಗಳು ಉಳಿಯುತ್ತವೆ.",
+  "import.media.clearConfirm": "ಮಾಧ್ಯಮ ತೆರವುಗೊಳಿಸಿ",
+  "import.media.cleared": "ಈ ಸಾಧನದಿಂದ ಮಾಧ್ಯಮ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ",
   "import.contacts.title": "ಫೈಲಿನಿಂದ ಸಂಪರ್ಕಗಳು",
   "import.contacts.text": "ನಿಮ್ಮ ಫೋನ್, iCloud ಅಥವಾ Google Contacts ನಿಂದ ಸಂಪರ್ಕಗಳ ಫೈಲ್ (.vcf) ಬಳಸಿ.",
   "import.contacts.choose": "ಸಂಪರ್ಕಗಳ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ",

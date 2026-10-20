@@ -31,7 +31,7 @@ export function useChatImport() {
 
   const chosen = plan ? plan.chats.filter((c) => c.include).length : 0;
 
-  const pick = async (file: File) => {
+  const pick = async (file: Blob & { name: string }) => {
     setPhase("reading");
     setProblem(null);
     try {

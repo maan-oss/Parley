@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sr: Translation<typeof en> = {
+  "appLock.biometric": "Otključaj otiskom prsta ili licem",
+  "appLock.useBiometric": "Koristi otisak prsta ili lice",
+  "appLock.biometricReason": "Otključaj Parley",
+  "import.media.clear": "Obriši medije",
+  "import.media.clearTitle": "Obrisati medije sa ovog uređaja?",
+  "import.media.clearText": "Fotografije, video-snimci i fajlovi u ovom ćaskanju biće obrisani sa ovog uređaja. Poruke ostaju.",
+  "import.media.clearConfirm": "Obriši medije",
+  "import.media.cleared": "Mediji su obrisani sa ovog uređaja",
   "import.contacts.title": "Контакти из датотеке",
   "import.contacts.text": "Користите датотеку контаката (.vcf) са телефона, iCloud или Google Contacts.",
   "import.contacts.choose": "Изаберите датотеку контаката",

@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const th: Translation<typeof en> = {
+  "new.chooseContacts": "เลือกรายชื่อติดต่อ",
+  "new.checkContacts_one": "ตรวจสอบ {count} รายชื่อติดต่อ",
+  "new.checkContacts_other": "ตรวจสอบ {count} รายชื่อติดต่อ",
+  "new.noNumbers": "รายชื่อติดต่อของคุณไม่มีเบอร์โทรศัพท์เลย",
+  "new.contactsDenied": "Parley ต้องการสิทธิ์เข้าถึงรายชื่อติดต่อของคุณ โปรดอนุญาตในการตั้งค่าโทรศัพท์",
   "imported": "แชทที่นำเข้า",
   "new.fromContacts": "จากรายชื่อติดต่อในโทรศัพท์ของคุณ",
   "new.fromContactsHint": "ตรวจสอบหมายเลขจากรายชื่อติดต่อของคุณ",

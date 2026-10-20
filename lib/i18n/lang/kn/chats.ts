@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const kn: Translation<typeof en> = {
+  "new.chooseContacts": "ಸಂಪರ್ಕಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+  "new.checkContacts_one": "{count} ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ",
+  "new.checkContacts_other": "{count} ಸಂಪರ್ಕಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+  "new.noNumbers": "ನಿಮ್ಮ ಯಾವುದೇ ಸಂಪರ್ಕದಲ್ಲಿ ಸಂಖ್ಯೆ ಇಲ್ಲ.",
+  "new.contactsDenied": "Parley ಗೆ ನಿಮ್ಮ ಸಂಪರ್ಕಗಳ ಪ್ರವೇಶ ಬೇಕು. ಫೋನ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.",
   "imported": "ಆಮದು ಮಾಡಿದ ಚಾಟ್ಗಳು",
   "new.fromContacts": "ನಿಮ್ಮ ಫೋನ್‌ನ ಸಂಪರ್ಕಗಳಿಂದ",
   "new.fromContactsHint": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಿಂದ ಸಂಖ್ಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",

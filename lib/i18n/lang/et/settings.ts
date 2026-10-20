@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const et: Translation<typeof en> = {
+  "appLock.biometric": "Ava sõrmejäljega või näoga",
+  "appLock.useBiometric": "Kasuta sõrmejälge või nägu",
+  "appLock.biometricReason": "Ava Parley",
+  "import.media.clear": "Kustuta meedia",
+  "import.media.clearTitle": "Kas kustutada meedia sellest seadmest?",
+  "import.media.clearText": "Selles vestluses olevad fotod, videod ja failid eemaldatakse sellest seadmest. Sõnumid jäävad alles.",
+  "import.media.clearConfirm": "Kustuta meedia",
+  "import.media.cleared": "Meedia on sellest seadmest kustutatud",
   "import.contacts.title": "Kontaktid failist",
   "import.contacts.text": "Kasuta kontaktifaili (.vcf), mis on pärit telefonist, iCloudist või Google Contacts'ist.",
   "import.contacts.choose": "Vali kontaktifail",

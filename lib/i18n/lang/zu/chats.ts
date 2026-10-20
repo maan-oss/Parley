@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const zu: Translation<typeof en> = {
+  "new.chooseContacts": "Khetha oxhumana nabo",
+  "new.checkContacts_one": "Hlola uxhumana naye ongu-{count}",
+  "new.checkContacts_other": "Hlola oxhumana nabo abayi-{count}",
+  "new.noNumbers": "Akekho kubo oxhumana nabo ababa nenombolo.",
+  "new.contactsDenied": "I-Parley idinga ukufinyelela oxhumana nabo. Vumela lokho kumasethingi wefoni yakho.",
   "imported": "Izingxoxo ezingeniswe",
   "new.fromContacts": "Kusuka kuoxhumana nabo befoni yakho",
   "new.fromContactsHint": "Hlola izinombolo zoxhumana nabo",

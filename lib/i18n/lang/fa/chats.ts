@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const fa: Translation<typeof en> = {
+  "new.chooseContacts": "انتخاب مخاطبین",
+  "new.checkContacts_one": "بررسی {count} مخاطب",
+  "new.checkContacts_other": "بررسی {count} مخاطب",
+  "new.noNumbers": "هیچ‌کدام از مخاطبین شما شماره ندارد.",
+  "new.contactsDenied": "Parley به دسترسی به مخاطبین شما نیاز دارد. آن را در تنظیمات تلفن خود مجاز کنید.",
   "imported": "گفتگوهای واردشده",
   "new.fromContacts": "از مخاطبین تلفن شما",
   "new.fromContactsHint": "بررسی شماره‌ها از مخاطبین شما",

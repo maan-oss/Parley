@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const hu: Translation<typeof en> = {
+  "new.chooseContacts": "Névjegyek kiválasztása",
+  "new.checkContacts_one": "{count} névjegy ellenőrzése",
+  "new.checkContacts_other": "{count} névjegy ellenőrzése",
+  "new.noNumbers": "Egyik névjegyének sincs telefonszáma.",
+  "new.contactsDenied": "A Parley-nak hozzáférésre van szüksége a névjegyeihez. Engedélyezze a telefon beállításaiban.",
   "imported": "Importált csevegések",
   "new.fromContacts": "A telefonja névjegyeiből",
   "new.fromContactsHint": "Névjegyei számainak ellenőrzése",

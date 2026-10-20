@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ru: Translation<typeof en> = {
+  "appLock.biometric": "Разблокировать отпечатком или лицом",
+  "appLock.useBiometric": "Использовать отпечаток или лицо",
+  "appLock.biometricReason": "Разблокировать Parley",
+  "import.media.clear": "Очистить медиа",
+  "import.media.clearTitle": "Очистить медиафайлы на этом устройстве?",
+  "import.media.clearText": "Фото, видео и файлы из этого чата будут удалены с этого устройства. Сообщения останутся.",
+  "import.media.clearConfirm": "Очистить медиа",
+  "import.media.cleared": "Медиафайлы удалены с этого устройства",
   "import.contacts.title": "Контакты из файла",
   "import.contacts.text": "Используйте файл контактов (.vcf) с телефона, iCloud или Google Contacts.",
   "import.contacts.choose": "Выберите файл контактов",

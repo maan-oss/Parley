@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { ArrowLeft, FileText, FileUp, FileX, Lock, Trash2 } from "lucide-react";
+import { ArrowLeft, FileText, FileUp, FileX, ImageOff, Lock, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { deleteChat, listChats, loadMessages, mediaUrl, type ChatDetails, type StoredMessage } from "@/lib/import/store";
+import { clearChatMedia, deleteChat, listChats, loadMessages, mediaUrl, type ChatDetails, type StoredMessage } from "@/lib/import/store";
+import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
+import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
 import { Empty, Group, IconButton, Loading, Row, Sheet, Button } from "./ui";
 import { ScrollPage } from "./shell";
 import { ImportPanel, useChatImport } from "./import-chats";
@@ -26,6 +28,45 @@ export function ImportsScreen() {
   const t = useT();
   const flow = useChatImport();
   const [chats, setChats] = useState<ChatDetails[] | null>(null);
+  // A contacts file that was shared to Parley, read by the contacts panel.
+  const [sharedContacts, setSharedContacts] = useState<SharedFileInfo | null>(null);
+  // The file on the device that this screen is importing (shared to Parley). It is discarded once imported, or when the
+  // screen is left before that, so it doesn't come back on the next start.
+  const sharedRef = useRef<SharedFileInfo | null>(null);
+  const phaseRef = useRef(flow.phase);
+  const pickRef = useRef(flow.pick);
+  // The handover listener below is set up once for this screen, so it reads the latest phase and picker from these.
+  useEffect(() => {
+    phaseRef.current = flow.phase;
+    pickRef.current = flow.pick;
+  });
+
+  const dropShared = () => {
+    const old = sharedRef.current;
+    sharedRef.current = null;
+    if (old) void discardSharedFile(old.id);
+  };
+  // Takes each file handed over: a contacts file to the contacts panel, anything else to the import.
+  useEffect(() => {
+    const takeNext = () => {
+      const next = takeHandedOver();
+      if (!next || phaseRef.current === "saving") return;
+      dropShared();
+      sharedRef.current = next;
+      if (next.name.toLowerCase().endsWith(".vcf")) setSharedContacts(next);
+      else void pickRef.current(sharedFileOf(next));
+    };
+    takeNext();
+    const stop = onHandedOver(takeNext);
+    return () => {
+      stop();
+      if (phaseRef.current !== "saving") dropShared();
+    };
+  }, []);
+  // A finished import's file is no longer needed.
+  useEffect(() => {
+    if (flow.phase === "done") dropShared();
+  }, [flow.phase]);
 
   const refresh = () =>
     listChats()
@@ -73,7 +114,13 @@ export function ImportsScreen() {
         </section>
         <section className="px-4 pt-6 pb-2 md:px-6" aria-label={t("settings.import.contacts.title")}>
           <div className="glass rounded-[22px] p-4">
-            <ContactsFilePanel />
+            <ContactsFilePanel
+              incoming={sharedContacts}
+              onRead={(id) => {
+                void discardSharedFile(id);
+                setSharedContacts(null);
+              }}
+            />
           </div>
         </section>
       </ScrollPage>
@@ -89,6 +136,8 @@ export function ImportedChatScreen({ id }: { id: string }) {
   const [messages, setMessages] = useState<StoredMessage[]>([]);
   const [asking, setAsking] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [askingClear, setAskingClear] = useState(false);
+  const [clearing, setClearing] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -105,6 +154,18 @@ export function ImportedChatScreen({ id }: { id: string }) {
       alive = false;
     };
   }, [id]);
+
+  // Removes the chat's files from this device and keeps its messages, then shows the messages again.
+  const clearMedia = async () => {
+    setClearing(true);
+    try {
+      await clearChatMedia(id);
+      setMessages(await loadMessages(id));
+    } finally {
+      setClearing(false);
+      setAskingClear(false);
+    }
+  };
 
   const remove = async () => {
     setRemoving(true);
@@ -148,9 +209,25 @@ export function ImportedChatScreen({ id }: { id: string }) {
             </ul>
             <div className="px-4 pt-10 md:px-6">
               <Group>
+                {messages.some((m) => m.mediaKey) && (
+                  <Row icon={ImageOff} title={t("settings.import.media.clear")} chevron={false} onClick={() => setAskingClear(true)} />
+                )}
                 <Row icon={Trash2} title={t("settings.import.remove")} danger chevron={false} onClick={() => setAsking(true)} />
               </Group>
             </div>
+            <Sheet open={askingClear} onClose={() => setAskingClear(false)} title={t("settings.import.media.clearTitle")}>
+              <div className="flex flex-col gap-4 px-5 pb-6">
+                <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.media.clearText")}</p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Button variant="glass" onClick={() => setAskingClear(false)}>
+                    {t("common.cancel")}
+                  </Button>
+                  <Button variant="destructive" onClick={() => void clearMedia()} disabled={clearing}>
+                    {t("settings.import.media.clearConfirm")}
+                  </Button>
+                </div>
+              </div>
+            </Sheet>
             <Sheet open={asking} onClose={() => setAsking(false)} title={t("settings.import.remove.title")}>
               <div className="flex flex-col gap-4 px-5 pb-6">
                 <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.remove.text")}</p>
@@ -237,7 +314,14 @@ function ImportedMedia({ m }: { m: StoredMessage }) {
   const mime = m.mime ?? "";
 
   let body: ReactNode;
-  if (!m.mediaKey || m.missing) {
+  if (m.cleared) {
+    body = (
+      <div className="flex items-center gap-2 rounded-[12px] border border-dashed border-current/25 px-3 py-2.5 text-[13px] opacity-80">
+        <ImageOff size={16} strokeWidth={1.8} aria-hidden />
+        {t("settings.import.media.cleared")}
+      </div>
+    );
+  } else if (!m.mediaKey || m.missing) {
     body = (
       <div className="flex items-center gap-2 rounded-[12px] border border-dashed border-current/25 px-3 py-2.5 text-[13px] opacity-80">
         <FileX size={16} strokeWidth={1.8} aria-hidden />
@@ -322,3 +406,4 @@ function useMediaUrl(key: string | null) {
   }, [key]);
   return url;
 }
+

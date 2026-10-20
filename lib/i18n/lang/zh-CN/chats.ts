@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const zhCN: Translation<typeof en> = {
+  "new.chooseContacts": "选择联系人",
+  "new.checkContacts_one": "检查 {count} 个联系人",
+  "new.checkContacts_other": "检查 {count} 个联系人",
+  "new.noNumbers": "你的联系人中没有任何人有号码。",
+  "new.contactsDenied": "Parley 需要访问你的联系人。请在手机设置中允许访问。",
   "imported": "已导入的聊天",
   "new.fromContacts": "来自手机通讯录",
   "new.fromContactsHint": "检查通讯录中的号码",

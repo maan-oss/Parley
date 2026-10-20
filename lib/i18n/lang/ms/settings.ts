@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ms: Translation<typeof en> = {
+  "appLock.biometric": "Buka kunci dengan cap jari atau wajah",
+  "appLock.useBiometric": "Guna cap jari atau wajah",
+  "appLock.biometricReason": "Buka kunci Parley",
+  "import.media.clear": "Kosongkan media",
+  "import.media.clearTitle": "Kosongkan media daripada peranti ini?",
+  "import.media.clearText": "Foto, video dan fail dalam sembang ini akan dialih keluar daripada peranti ini. Mesej akan kekal.",
+  "import.media.clearConfirm": "Kosongkan media",
+  "import.media.cleared": "Media dikosongkan daripada peranti ini",
   "import.contacts.title": "Kenalan daripada fail",
   "import.contacts.text": "Gunakan fail kenalan (.vcf) daripada telefon, iCloud atau Google Contacts anda.",
   "import.contacts.choose": "Pilih fail kenalan",

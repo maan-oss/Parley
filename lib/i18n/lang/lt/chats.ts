@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lt: Translation<typeof en> = {
+  "new.chooseContacts": "Pasirinkite kontaktus",
+  "new.checkContacts_one": "Patikrinti {count} kontaktą",
+  "new.checkContacts_few": "Patikrinti {count} kontaktus",
+  "new.checkContacts_other": "Patikrinti {count} kontaktų",
+  "new.noNumbers": "Nė vienas iš jūsų kontaktų neturi numerio.",
+  "new.contactsDenied": "Parley reikia prieigos prie jūsų kontaktų. Leiskite ją telefono nustatymuose.",
   "imported": "Importuoti pokalbiai",
   "new.fromContacts": "Iš jūsų telefono kontaktų",
   "new.fromContactsHint": "Patikrinti kontaktų numerius",

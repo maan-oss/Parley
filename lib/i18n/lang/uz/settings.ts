@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const uz: Translation<typeof en> = {
+  "appLock.biometric": "Barmoq izi yoki yuz bilan qulfni ochish",
+  "appLock.useBiometric": "Barmoq izi yoki yuzdan foydalanish",
+  "appLock.biometricReason": "Parley qulfini ochish",
+  "import.media.clear": "Mediani tozalash",
+  "import.media.clearTitle": "Bu qurilmadan media tozalansinmi?",
+  "import.media.clearText": "Ushbu suhbatdagi rasmlar, videolar va fayllar bu qurilmadan o‘chiriladi. Xabarlar saqlanib qoladi.",
+  "import.media.clearConfirm": "Mediani tozalash",
+  "import.media.cleared": "Media bu qurilmadan tozalandi",
   "import.contacts.title": "Fayldan kontaktlar",
   "import.contacts.text": "Telefoningiz, iCloud yoki Google Contacts'dan olingan kontaktlar faylidan (.vcf) foydalaning.",
   "import.contacts.choose": "Kontaktlar faylini tanlang",

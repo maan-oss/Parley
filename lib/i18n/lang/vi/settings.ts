@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const vi: Translation<typeof en> = {
+  "appLock.biometric": "Mở khóa bằng vân tay hoặc khuôn mặt",
+  "appLock.useBiometric": "Dùng vân tay hoặc khuôn mặt",
+  "appLock.biometricReason": "Mở khóa Parley",
+  "import.media.clear": "Xóa phương tiện",
+  "import.media.clearTitle": "Xóa phương tiện khỏi thiết bị này?",
+  "import.media.clearText": "Ảnh, video và tệp trong trò chuyện này sẽ bị xóa khỏi thiết bị này. Tin nhắn vẫn được giữ lại.",
+  "import.media.clearConfirm": "Xóa phương tiện",
+  "import.media.cleared": "Đã xóa phương tiện khỏi thiết bị này",
   "import.contacts.title": "Liên hệ từ tệp",
   "import.contacts.text": "Dùng tệp liên hệ (.vcf) từ điện thoại, iCloud hoặc Google Contacts của bạn.",
   "import.contacts.choose": "Chọn tệp liên hệ",

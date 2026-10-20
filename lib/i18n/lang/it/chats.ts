@@ -8,6 +8,11 @@ import type { en } from "../../ns/chats";
 // "feedback.*" is the Report a bug sheet the rail opens (FeedbackSheet in chat-controls.tsx).
 
 export const it: Translation<typeof en> = {
+  "new.chooseContacts": "Scelga i contatti",
+  "new.checkContacts_one": "Verifichi {count} contatto",
+  "new.checkContacts_other": "Verifichi {count} contatti",
+  "new.noNumbers": "Nessuno dei Suoi contatti ha un numero.",
+  "new.contactsDenied": "Parley ha bisogno dell’accesso ai Suoi contatti. Lo consenta nelle impostazioni del telefono.",
   "imported": "Chat importate",
   "new.fromContacts": "Dai contatti del telefono",
   "new.fromContactsHint": "Verifica i numeri in rubrica",

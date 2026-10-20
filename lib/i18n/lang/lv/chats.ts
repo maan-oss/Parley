@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lv: Translation<typeof en> = {
+  "new.chooseContacts": "Izvēlieties kontaktus",
+  "new.checkContacts_zero": "Pārbaudīt {count} kontaktu",
+  "new.checkContacts_one": "Pārbaudīt {count} kontaktu",
+  "new.checkContacts_other": "Pārbaudīt {count} kontaktus",
+  "new.noNumbers": "Nevienam no jūsu kontaktiem nav numura.",
+  "new.contactsDenied": "Parley vajag piekļuvi jūsu kontaktiem. Atļaujiet to tālruņa iestatījumos.",
   "imported": "Importētās tērzēšanas",
   "new.fromContacts": "No jūsu tālruņa kontaktiem",
   "new.fromContactsHint": "Pārbaudiet numurus no kontaktiem",

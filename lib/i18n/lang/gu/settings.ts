@@ -3,6 +3,14 @@ import type { en } from "../../ns/settings";
 
 // Every settings screen and the sheets it opens. Keys are grouped by section, as in the English file.
 export const gu: Translation<typeof en> = {
+  "appLock.biometric": "ફિંગરપ્રિન્ટ અથવા ચહેરાથી અનલૉક કરો",
+  "appLock.useBiometric": "ફિંગરપ્રિન્ટ અથવા ચહેરો વાપરો",
+  "appLock.biometricReason": "Parley અનલૉક કરો",
+  "import.media.clear": "મીડિયા સાફ કરો",
+  "import.media.clearTitle": "આ ડિવાઇસ પરથી મીડિયા સાફ કરીએ?",
+  "import.media.clearText": "આ ચૅટના ફોટો, વીડિયો અને ફાઇલ આ ડિવાઇસ પરથી કાઢી નખાશે. સંદેશા રહેશે.",
+  "import.media.clearConfirm": "મીડિયા સાફ કરો",
+  "import.media.cleared": "આ ડિવાઇસ પરથી મીડિયા સાફ થયું",
   "import.contacts.title": "ફાઇલમાંથી સંપર્કો",
   "import.contacts.text": "તમારા ફોન, iCloud અથવા Google Contacts માંથી સંપર્ક ફાઇલ (.vcf) વાપરો.",
   "import.contacts.choose": "સંપર્ક ફાઇલ પસંદ કરો",

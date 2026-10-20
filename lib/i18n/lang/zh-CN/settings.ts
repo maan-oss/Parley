@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zhCN: Translation<typeof en> = {
+  "appLock.biometric": "使用指纹或人脸解锁",
+  "appLock.useBiometric": "使用指纹或人脸",
+  "appLock.biometricReason": "解锁 Parley",
+  "import.media.clear": "清空媒体文件",
+  "import.media.clearTitle": "要清空此设备上的媒体文件吗？",
+  "import.media.clearText": "此聊天中的图片、视频和文件将从此设备中移除，消息会保留。",
+  "import.media.clearConfirm": "清空媒体文件",
+  "import.media.cleared": "已清空此设备上的媒体文件",
   "import.contacts.title": "来自文件的联系人",
   "import.contacts.text": "使用来自手机、iCloud 或 Google Contacts 的联系人文件（.vcf）。",
   "import.contacts.choose": "选择联系人文件",

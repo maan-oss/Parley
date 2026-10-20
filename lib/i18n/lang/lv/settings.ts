@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lv: Translation<typeof en> = {
+  "appLock.biometric": "Atbloķēt ar pirksta nospiedumu vai seju",
+  "appLock.useBiometric": "Izmantot pirksta nospiedumu vai seju",
+  "appLock.biometricReason": "Atbloķēt Parley",
+  "import.media.clear": "Notīrīt multividi",
+  "import.media.clearTitle": "Notīrīt multividi no šīs ierīces?",
+  "import.media.clearText": "Šajā tērzēšanā esošie attēli, video un faili tiks noņemti no šīs ierīces. Ziņojumi paliks.",
+  "import.media.clearConfirm": "Notīrīt multividi",
+  "import.media.cleared": "Multivide notīrīta no šīs ierīces",
   "import.contacts.title": "Kontakti no faila",
   "import.contacts.text": "Izmantojiet kontaktu failu (.vcf) no sava tālruņa, iCloud vai Google Contacts.",
   "import.contacts.choose": "Izvēlieties kontaktu failu",

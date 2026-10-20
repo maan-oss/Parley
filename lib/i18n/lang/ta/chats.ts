@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ta: Translation<typeof en> = {
+  "new.chooseContacts": "தொடர்புகளைத் தேர்ந்தெடுக்கவும்",
+  "new.checkContacts_one": "{count} தொடர்பைச் சரிபார்",
+  "new.checkContacts_other": "{count} தொடர்புகளைச் சரிபார்",
+  "new.noNumbers": "உங்கள் தொடர்புகளில் எதற்கும் எண் இல்லை.",
+  "new.contactsDenied": "Parley-க்கு உங்கள் தொடர்புகளை அணுக அனுமதி தேவை. உங்கள் ஃபோன் அமைப்புகளில் அனுமதியுங்கள்.",
   "imported": "இறக்குமதி செய்யப்பட்ட அரட்டைகள்",
   "new.fromContacts": "உங்கள் தொலைபேசித் தொடர்புகளிலிருந்து",
   "new.fromContactsHint": "உங்கள் தொடர்புகளின் எண்களைச் சரிபார்",

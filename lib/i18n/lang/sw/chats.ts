@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const sw: Translation<typeof en> = {
+  "new.chooseContacts": "Chagua anwani",
+  "new.checkContacts_one": "Angalia anwani {count}",
+  "new.checkContacts_other": "Angalia anwani {count}",
+  "new.noNumbers": "Hakuna anwani yako yenye nambari.",
+  "new.contactsDenied": "Parley inahitaji ruhusa ya kufikia anwani zako. Iruhusu kwenye mipangilio ya simu yako.",
   "imported": "Mazungumzo yaliyoingizwa",
   "new.fromContacts": "Kutoka kwenye anwani za simu yako",
   "new.fromContactsHint": "Kagua namba kutoka kwenye anwani zako",

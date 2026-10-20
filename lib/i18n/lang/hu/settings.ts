@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const hu: Translation<typeof en> = {
+  "appLock.biometric": "Feloldás ujjlenyomattal vagy arccal",
+  "appLock.useBiometric": "Ujjlenyomat vagy arc használata",
+  "appLock.biometricReason": "A Parley feloldása",
+  "import.media.clear": "Médiatartalmak törlése",
+  "import.media.clearTitle": "Törli a médiatartalmakat ezen az eszközön?",
+  "import.media.clearText": "A beszélgetés képei, videói és fájljai törlődnek ezen az eszközön. Az üzenetek megmaradnak.",
+  "import.media.clearConfirm": "Médiatartalmak törlése",
+  "import.media.cleared": "A médiatartalmak törölve lettek ezen az eszközön",
   "import.contacts.title": "Névjegyek fájlból",
   "import.contacts.text": "Használjon névjegyfájlt (.vcf) telefonjáról, iCloudról vagy Google Contacts-ból.",
   "import.contacts.choose": "Válasszon névjegyfájlt",

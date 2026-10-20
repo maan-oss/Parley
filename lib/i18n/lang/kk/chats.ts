@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const kk: Translation<typeof en> = {
+  "new.chooseContacts": "Контактілерді таңдаңыз",
+  "new.checkContacts_one": "{count} контактіні тексеріңіз",
+  "new.checkContacts_other": "{count} контактіні тексеріңіз",
+  "new.noNumbers": "Контактілеріңіздің ешқайсысында нөмір жоқ.",
+  "new.contactsDenied": "Parley-ге контактілеріңізге қол жеткізу керек. Телефон параметрлерінде рұқсат беріңіз.",
   "imported": "Импортталған чаттар",
   "new.fromContacts": "Телефон контактілерінен",
   "new.fromContactsHint": "Контактілеріңіздегі нөмірлерді тексеру",

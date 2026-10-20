@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ms: Translation<typeof en> = {
+  "new.chooseContacts": "Pilih kenalan",
+  "new.checkContacts_one": "Semak {count} kenalan",
+  "new.checkContacts_other": "Semak {count} kenalan",
+  "new.noNumbers": "Tiada kenalan anda yang mempunyai nombor.",
+  "new.contactsDenied": "Parley memerlukan akses kepada kenalan anda. Benarkan akses itu dalam tetapan telefon anda.",
   "imported": "Sembang yang diimport",
   "new.fromContacts": "Daripada kenalan telefon anda",
   "new.fromContactsHint": "Semak nombor daripada kenalan anda",

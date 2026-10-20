@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ko: Translation<typeof en> = {
+  "appLock.biometric": "지문 또는 얼굴로 잠금 해제",
+  "appLock.useBiometric": "지문 또는 얼굴 사용",
+  "appLock.biometricReason": "Parley 잠금 해제",
+  "import.media.clear": "미디어 지우기",
+  "import.media.clearTitle": "이 기기에서 미디어를 지울까요?",
+  "import.media.clearText": "이 채팅의 사진, 동영상, 파일이 이 기기에서 삭제돼요. 메시지는 그대로 남아요.",
+  "import.media.clearConfirm": "미디어 지우기",
+  "import.media.cleared": "이 기기에서 미디어를 지웠어요",
   "import.contacts.title": "파일에서 연락처",
   "import.contacts.text": "휴대폰, iCloud 또는 Google Contacts의 연락처 파일(.vcf)을 사용하세요.",
   "import.contacts.choose": "연락처 파일 선택",

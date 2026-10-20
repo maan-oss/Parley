@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ro: Translation<typeof en> = {
+  "new.chooseContacts": "Alegeți contactele",
+  "new.checkContacts_one": "Verificați {count} contact",
+  "new.checkContacts_few": "Verificați {count} contacte",
+  "new.checkContacts_other": "Verificați {count} de contacte",
+  "new.noNumbers": "Niciunul dintre contactele dumneavoastră nu are un număr.",
+  "new.contactsDenied": "Parley are nevoie de acces la contactele dumneavoastră. Permiteți accesul în setările telefonului.",
   "imported": "Conversații importate",
   "new.fromContacts": "Din agenda telefonului",
   "new.fromContactsHint": "Verificați numerele din agendă",

@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ha: Translation<typeof en> = {
+  "appLock.biometric": "Buɗe da yatsa ko fuska",
+  "appLock.useBiometric": "Yi amfani da yatsa ko fuska",
+  "appLock.biometricReason": "Buɗe Parley",
+  "import.media.clear": "Goge kafofin watsa labarai",
+  "import.media.clearTitle": "Goge kafofin watsa labarai daga wannan na'ura?",
+  "import.media.clearText": "Hotuna, bidiyo da fayiloli da ke cikin wannan hira za a cire su daga wannan na'ura. Saƙonni za su kasance.",
+  "import.media.clearConfirm": "Goge kafofin watsa labarai",
+  "import.media.cleared": "An goge kafofin watsa labarai daga wannan na'ura",
   "import.contacts.title": "Lambobin sadarwa daga fayil",
   "import.contacts.text": "Yi amfani da fayil ɗin lambobin sadarwa (.vcf) daga wayarka, iCloud ko Google Contacts.",
   "import.contacts.choose": "Zaɓi fayil ɗin lambobin sadarwa",

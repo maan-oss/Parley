@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const kk: Translation<typeof en> = {
+  "appLock.biometric": "Саусақ ізімен немесе бетпен құлыпты ашу",
+  "appLock.useBiometric": "Саусақ ізін немесе бетті пайдалану",
+  "appLock.biometricReason": "Parley құлпын ашу",
+  "import.media.clear": "Медианы тазалау",
+  "import.media.clearTitle": "Бұл құрылғыдан медианы тазалайсыз ба?",
+  "import.media.clearText": "Осы чаттағы фотолар, бейнелер және файлдар осы құрылғыдан жойылады. Хабарлар сақталады.",
+  "import.media.clearConfirm": "Медианы тазалау",
+  "import.media.cleared": "Медиа осы құрылғыдан тазаланды",
   "import.contacts.title": "Файлдан контактілер",
   "import.contacts.text": "Телефоныңыздан, iCloud-дан немесе Google Contacts-тан контактілер файлын (.vcf) пайдаланыңыз.",
   "import.contacts.choose": "Контактілер файлын таңдаңыз",

@@ -15,8 +15,11 @@
     "test:e2e:push": "node e2e/push-path.mjs"
   },
   "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "10.0.0",
     "@aws-sdk/client-s3": "^3.1152.0",
+    "@capacitor-community/contacts": "8.0.0",
     "@capacitor/android": "8.5.3",
+    "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.5.3",
     "@capacitor/ios": "8.5.3",
     "@capacitor/push-notifications": "8.1.3",

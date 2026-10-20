@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ga: Translation<typeof en> = {
+  "appLock.biometric": "Díghlasáil le méarloirg nó aghaidh",
+  "appLock.useBiometric": "Úsáid méarloirg nó aghaidh",
+  "appLock.biometricReason": "Díghlasáil Parley",
+  "import.media.clear": "Glan na meáin",
+  "import.media.clearTitle": "An nglanfaidh tú na meáin ón ngléas seo?",
+  "import.media.clearText": "Baintfear na pictiúir, na físeáin agus na comhaid sa comhrá seo ón ngléas seo. Fanfaidh na teachtaireachtaí.",
+  "import.media.clearConfirm": "Glan na meáin",
+  "import.media.cleared": "Glanadh na meáin ón ngléas seo",
   "import.contacts.title": "Teagmhálacha ó chomhad",
   "import.contacts.text": "Úsáid comhad teagmhálacha (.vcf) ó do ghuthán, iCloud nó Google Contacts.",
   "import.contacts.choose": "Roghnaigh comhad teagmhálacha",

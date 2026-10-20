@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const fi: Translation<typeof en> = {
+  "new.chooseContacts": "Valitse yhteystiedot",
+  "new.checkContacts_one": "Tarkista {count} yhteystieto",
+  "new.checkContacts_other": "Tarkista {count} yhteystietoa",
+  "new.noNumbers": "Yhdelläkään yhteystiedollanne ei ole numeroa.",
+  "new.contactsDenied": "Parley tarvitsee pääsyn yhteystietoihinne. Salli se puhelimen asetuksista.",
   "imported": "Tuodut keskustelut",
   "new.fromContacts": "Puhelimenne yhteystiedoista",
   "new.fromContactsHint": "Tarkista yhteystietojenne numerot",

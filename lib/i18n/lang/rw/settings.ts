@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const rw: Translation<typeof en> = {
+  "appLock.biometric": "Kuramo gufunga ukoresheje urutoki cyangwa isura",
+  "appLock.useBiometric": "Koresha urutoki cyangwa isura",
+  "appLock.biometricReason": "Kuramo gufunga Parley",
+  "import.media.clear": "Siba media",
+  "import.media.clearTitle": "Siba media kuri iki gikoresho?",
+  "import.media.clearText": "Amafoto, amashusho n'amadosiye biri muri iki kiganiro bikurwa kuri iki gikoresho. Ubutumwa buguma aho buri.",
+  "import.media.clearConfirm": "Siba media",
+  "import.media.cleared": "Media yasibwe kuri iki gikoresho",
   "import.contacts.title": "Abantu bo muri dosiye",
   "import.contacts.text": "Koresha dosiye y'abantu (.vcf) iva kuri telefoni yawe, kuri iCloud cyangwa kuri Google Contacts.",
   "import.contacts.choose": "Hitamo dosiye y'abantu",

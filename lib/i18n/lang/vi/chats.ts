@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const vi: Translation<typeof en> = {
+  "new.chooseContacts": "Chọn liên hệ",
+  "new.checkContacts_one": "Kiểm tra {count} liên hệ",
+  "new.checkContacts_other": "Kiểm tra {count} liên hệ",
+  "new.noNumbers": "Không có liên hệ nào của bạn có số điện thoại.",
+  "new.contactsDenied": "Parley cần quyền truy cập danh bạ của bạn. Hãy cho phép trong cài đặt điện thoại.",
   "imported": "Trò chuyện đã nhập",
   "new.fromContacts": "Từ danh bạ điện thoại của bạn",
   "new.fromContactsHint": "Kiểm tra số trong danh bạ của bạn",

@@ -31,7 +31,7 @@ async function textOf(archive: { file: Blob; entries: ZipEntry[] }, entry: ZipEn
 }
 
 // Reads the file's chats. Throws when the file is not a WhatsApp or Telegram export.
-export async function planFile(file: File, profileName: string): Promise<ImportPlan> {
+export async function planFile(file: Blob & { name: string }, profileName: string): Promise<ImportPlan> {
   const name = file.name;
   const lower = name.toLowerCase();
   let chats: ParsedChat[];

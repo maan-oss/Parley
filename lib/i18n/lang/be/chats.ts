@@ -8,6 +8,13 @@ import type { en } from "../../ns/chats";
 // "feedback.*" is the Report a bug sheet the rail opens (FeedbackSheet in chat-controls.tsx).
 
 export const be: Translation<typeof en> = {
+  "new.chooseContacts": "Выберыце кантакты",
+  "new.checkContacts_one": "Праверыць {count} кантакт",
+  "new.checkContacts_few": "Праверыць {count} кантакты",
+  "new.checkContacts_many": "Праверыць {count} кантактаў",
+  "new.checkContacts_other": "Праверыць {count} кантакта",
+  "new.noNumbers": "Ні ў аднаго з вашых кантактаў няма нумара.",
+  "new.contactsDenied": "Parley патрабуе доступ да вашых кантактаў. Дазвольце яго ў наладах тэлефона.",
   "imported": "Імпартаваныя чаты",
   "new.fromContacts": "З кантактаў вашага тэлефона",
   "new.fromContactsHint": "Праверыць нумары з кантактаў",

@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const fr: Translation<typeof en> = {
+  "new.chooseContacts": "Choisir des contacts",
+  "new.checkContacts_one": "Vérifier {count} contact",
+  "new.checkContacts_other": "Vérifier {count} contacts",
+  "new.noNumbers": "Aucun de vos contacts n’a de numéro.",
+  "new.contactsDenied": "Parley a besoin d’accéder à vos contacts. Autorisez-le dans les paramètres de votre téléphone.",
   "imported": "Discussions importées",
   "new.fromContacts": "Depuis les contacts de votre téléphone",
   "new.fromContactsHint": "Vérifier les numéros de vos contacts",

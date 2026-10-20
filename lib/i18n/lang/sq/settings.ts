@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sq: Translation<typeof en> = {
+  "appLock.biometric": "Zhbllokoje me gjurmën e gishtit ose fytyrën",
+  "appLock.useBiometric": "Përdor gjurmën e gishtit ose fytyrën",
+  "appLock.biometricReason": "Zhbllokoje Parley",
+  "import.media.clear": "Pastro mediat",
+  "import.media.clearTitle": "Të pastrohen mediat nga kjo pajisje?",
+  "import.media.clearText": "Fotot, videot dhe skedarët në këtë bisedë do të hiqen nga kjo pajisje. Mesazhet mbeten.",
+  "import.media.clearConfirm": "Pastro mediat",
+  "import.media.cleared": "Mediat u pastruan nga kjo pajisje",
   "import.contacts.title": "Kontakte nga një skedar",
   "import.contacts.text": "Përdor një skedar kontaktesh (.vcf) nga telefoni yt, iCloud ose Google Contacts.",
   "import.contacts.choose": "Zgjidh një skedar kontaktesh",

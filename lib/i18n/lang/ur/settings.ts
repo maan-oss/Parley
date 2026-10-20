@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ur: Translation<typeof en> = {
+  "appLock.biometric": "فنگر پرنٹ یا چہرے سے ان لاک کریں",
+  "appLock.useBiometric": "فنگر پرنٹ یا چہرہ استعمال کریں",
+  "appLock.biometricReason": "Parley ان لاک کریں",
+  "import.media.clear": "میڈیا صاف کریں",
+  "import.media.clearTitle": "اس ڈیوائس سے میڈیا صاف کریں؟",
+  "import.media.clearText": "اس چیٹ کی تصاویر، ویڈیوز اور فائلیں اس ڈیوائس سے ہٹا دی جائیں گی۔ پیغامات برقرار رہیں گے۔",
+  "import.media.clearConfirm": "میڈیا صاف کریں",
+  "import.media.cleared": "اس ڈیوائس سے میڈیا صاف ہو گیا",
   "import.contacts.title": "فائل سے رابطے",
   "import.contacts.text": "اپنے فون، iCloud یا Google Contacts سے رابطوں کی فائل (.vcf) استعمال کریں۔",
   "import.contacts.choose": "رابطوں کی فائل منتخب کریں",

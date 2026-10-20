@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const he: Translation<typeof en> = {
+  "new.chooseContacts": "בחר אנשי קשר",
+  "new.checkContacts_one": "בדוק {count} איש קשר",
+  "new.checkContacts_other": "בדוק {count} אנשי קשר",
+  "new.noNumbers": "לאף אחד מאנשי הקשר שלך אין מספר.",
+  "new.contactsDenied": "Parley צריך גישה לאנשי הקשר שלך. אשר את הגישה בהגדרות הטלפון שלך.",
   "imported": "צ'אטים שיובאו",
   "new.fromContacts": "מאנשי הקשר בטלפון שלך",
   "new.fromContactsHint": "בדוק מספרים מאנשי הקשר שלך",

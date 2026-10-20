@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fr: Translation<typeof en> = {
+  "appLock.biometric": "Déverrouiller avec l’empreinte ou le visage",
+  "appLock.useBiometric": "Utiliser l’empreinte ou le visage",
+  "appLock.biometricReason": "Déverrouiller Parley",
+  "import.media.clear": "Vider les médias",
+  "import.media.clearTitle": "Vider les médias de cet appareil ?",
+  "import.media.clearText": "Les photos, vidéos et fichiers de cette discussion seront supprimés de cet appareil. Les messages sont conservés.",
+  "import.media.clearConfirm": "Vider les médias",
+  "import.media.cleared": "Médias vidés de cet appareil",
   "import.contacts.title": "Contacts depuis un fichier",
   "import.contacts.text": "Utilisez un fichier de contacts (.vcf) de votre téléphone, d'iCloud ou de Google Contacts.",
   "import.contacts.choose": "Choisir un fichier de contacts",

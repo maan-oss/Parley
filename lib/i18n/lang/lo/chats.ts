@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lo: Translation<typeof en> = {
+  "new.chooseContacts": "ເລືອກລາຍຊື່ຜູ້ຕິດຕໍ່",
+  "new.checkContacts_one": "ກວດ {count} ລາຍຊື່ຜູ້ຕິດຕໍ່",
+  "new.checkContacts_other": "ກວດ {count} ລາຍຊື່ຜູ້ຕິດຕໍ່",
+  "new.noNumbers": "ບໍ່ມີລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານທີ່ມີເບີໂທ.",
+  "new.contactsDenied": "Parley ຕ້ອງການສິດເຂົ້າເຖິງລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ. ກະລຸນາອະນຸຍາດໃນການຕັ້ງຄ່າໂທລະສັບ.",
   "imported": "ແຊັດທີ່ນຳເຂົ້າແລ້ວ",
   "new.fromContacts": "ຈາກລາຍຊື່ຜູ້ຕິດຕໍ່ໃນໂທລະສັບຂອງທ່ານ",
   "new.fromContactsHint": "ກວດເບີຈາກລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",

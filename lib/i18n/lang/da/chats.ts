@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const da: Translation<typeof en> = {
+  "new.chooseContacts": "Vælg kontakter",
+  "new.checkContacts_one": "Tjek {count} kontakt",
+  "new.checkContacts_other": "Tjek {count} kontakter",
+  "new.noNumbers": "Ingen af dine kontakter har et nummer.",
+  "new.contactsDenied": "Parley har brug for adgang til dine kontakter. Tillad det i telefonens indstillinger.",
   "imported": "Importerede chats",
   "new.fromContacts": "Fra dine telefonkontakter",
   "new.fromContactsHint": "Tjek numre fra dine kontakter",

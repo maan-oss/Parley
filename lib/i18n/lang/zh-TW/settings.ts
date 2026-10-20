@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zhTW: Translation<typeof en> = {
+  "appLock.biometric": "使用指紋或臉部解除鎖定",
+  "appLock.useBiometric": "使用指紋或臉部",
+  "appLock.biometricReason": "解除 Parley 鎖定",
+  "import.media.clear": "清除媒體",
+  "import.media.clearTitle": "要清除此裝置上的媒體嗎？",
+  "import.media.clearText": "此聊天中的照片、影片和檔案將從此裝置移除，訊息會保留。",
+  "import.media.clearConfirm": "清除媒體",
+  "import.media.cleared": "已清除此裝置上的媒體",
   "import.contacts.title": "來自檔案的聯絡人",
   "import.contacts.text": "使用來自手機、iCloud 或 Google Contacts 的聯絡人檔案（.vcf）。",
   "import.contacts.choose": "選擇聯絡人檔案",

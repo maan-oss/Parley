@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lt: Translation<typeof en> = {
+  "appLock.biometric": "Atrakinti pirštų atspaudu arba veidu",
+  "appLock.useBiometric": "Naudoti pirštų atspaudą arba veidą",
+  "appLock.biometricReason": "Atrakinti Parley",
+  "import.media.clear": "Išvalyti mediją",
+  "import.media.clearTitle": "Išvalyti mediją iš šio įrenginio?",
+  "import.media.clearText": "Šiame pokalbyje esančios nuotraukos, vaizdo įrašai ir failai bus pašalinti iš šio įrenginio. Žinutės liks.",
+  "import.media.clearConfirm": "Išvalyti mediją",
+  "import.media.cleared": "Medija išvalyta iš šio įrenginio",
   "import.contacts.title": "Kontaktai iš failo",
   "import.contacts.text": "Naudokite kontaktų failą (.vcf) iš telefono, iCloud arba Google Contacts.",
   "import.contacts.choose": "Pasirinkite kontaktų failą",

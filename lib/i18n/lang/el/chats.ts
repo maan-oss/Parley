@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const el: Translation<typeof en> = {
+  "new.chooseContacts": "Επιλογή επαφών",
+  "new.checkContacts_one": "Έλεγχος {count} επαφής",
+  "new.checkContacts_other": "Έλεγχος {count} επαφών",
+  "new.noNumbers": "Καμία από τις επαφές σας δεν έχει αριθμό.",
+  "new.contactsDenied": "Το Parley χρειάζεται πρόσβαση στις επαφές σας. Επιτρέψτε την πρόσβαση από τις ρυθμίσεις του τηλεφώνου σας.",
   "imported": "Εισαγόμενες συνομιλίες",
   "new.fromContacts": "Από τις επαφές του τηλεφώνου σας",
   "new.fromContactsHint": "Ελέγξτε αριθμούς από τις επαφές σας",

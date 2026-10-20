@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const te: Translation<typeof en> = {
+  "new.chooseContacts": "కాంటాక్ట్‌లను ఎంచుకోండి",
+  "new.checkContacts_one": "{count} కాంటాక్ట్‌ను తనిఖీ చేయండి",
+  "new.checkContacts_other": "{count} కాంటాక్ట్‌లను తనిఖీ చేయండి",
+  "new.noNumbers": "మీ కాంటాక్ట్‌లలో ఎవరికీ నంబర్ లేదు.",
+  "new.contactsDenied": "Parley కి మీ కాంటాక్ట్‌లకు యాక్సెస్ అవసరం. మీ ఫోన్ సెట్టింగ్‌లలో అనుమతించండి.",
   "imported": "దిగుమతి చేసిన చాట్‌లు",
   "new.fromContacts": "మీ ఫోన్ కాంటాక్ట్‌ల నుండి",
   "new.fromContactsHint": "మీ కాంటాక్ట్‌ల నుండి నంబర్లు తనిఖీ చేయండి",

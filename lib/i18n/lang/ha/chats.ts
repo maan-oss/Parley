@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ha: Translation<typeof en> = {
+  "new.chooseContacts": "Zaɓi lambobin sadarwa",
+  "new.checkContacts_one": "Duba {count} lambar sadarwa",
+  "new.checkContacts_other": "Duba {count} lambobin sadarwa",
+  "new.noNumbers": "Babu ɗaya daga cikin lambobin sadarwarku da ke da lamba.",
+  "new.contactsDenied": "Parley yana buƙatar izinin shiga lambobin sadarwarku. Ba da izini a saitunan wayarku.",
   "imported": "Hirarrakin da aka shigo da su",
   "new.fromContacts": "Daga lambobin sadarwar wayarku",
   "new.fromContactsHint": "Duba lambobin da ke cikin lambobin sadarwarku",

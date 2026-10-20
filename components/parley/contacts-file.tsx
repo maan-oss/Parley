@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircleAlert, FileUp } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { findByNumbers, openDirect } from "@/app/actions";
 import { parseVCard, type VCardContact } from "@/lib/import/vcard";
 import { answered } from "@/lib/i18n/errors";
+import { sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
 import { browserRegion } from "@/lib/region";
 import type { User } from "@/lib/types";
 import { useApp } from "./provider";
@@ -19,7 +20,8 @@ import { useI18n, useT } from "./i18n";
 
 export const VCARD_ACCEPT = ".vcf,text/vcard,text/x-vcard";
 
-export function ContactsFilePanel() {
+// `incoming` is a contacts file shared to Parley: it is read as soon as it arrives, then `onRead` lets the screen discard it.
+export function ContactsFilePanel({ incoming, onRead }: { incoming?: SharedFileInfo | null; onRead?: (id: string) => void }) {
   const t = useT();
   const { errorText } = useI18n();
   const { sync, toast } = useApp();
@@ -33,22 +35,29 @@ export function ContactsFilePanel() {
   // Only the contacts with a number can be checked.
   const withNumbers = contacts?.filter((c) => c.phones.length > 0) ?? [];
 
-  const pick = async (file: File) => {
-    setProblem(false);
-    setFound(null);
-    let parsed: VCardContact[] = [];
-    try {
-      parsed = parseVCard(await file.text());
-    } catch {
-      parsed = [];
-    }
-    if (parsed.filter((c) => c.phones.length > 0).length === 0) {
-      setContacts(null);
-      setProblem(true);
-      return;
-    }
-    setContacts(parsed);
-  };
+  // Reads a contacts file, then shows the contacts that have a number. A file with none shows the error.
+  const pick = (file: Blob) =>
+    file
+      .text()
+      .then((text) => parseVCard(text))
+      .catch((): VCardContact[] => [])
+      .then((parsed) => {
+        setProblem(false);
+        setFound(null);
+        if (parsed.filter((c) => c.phones.length > 0).length === 0) {
+          setContacts(null);
+          setProblem(true);
+          return;
+        }
+        setContacts(parsed);
+      });
+
+  // A shared contacts file is read once, when it arrives.
+  useEffect(() => {
+    if (!incoming) return;
+    void pick(sharedFileOf(incoming)).finally(() => onRead?.(incoming.id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reads a file once per arrival
+  }, [incoming]);
 
   const check = async () => {
     const numbers = withNumbers.flatMap((c) => c.phones);

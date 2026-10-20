@@ -76,6 +76,28 @@ const storedChats = (page) =>
       }),
   );
 
+// The number of files in this browser's import store (its media), read straight from IndexedDB.
+const storedMedia = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const req = indexedDB.open("parley-imports");
+        req.onsuccess = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("media")) {
+            db.close();
+            return resolve(0);
+          }
+          const count = db.transaction("media").objectStore("media").count();
+          count.onsuccess = () => {
+            db.close();
+            resolve(count.result);
+          };
+        };
+        req.onerror = () => resolve(-1);
+      }),
+  );
+
 // Passes when the store holds exactly n chats.
 const expectStored = (page, n) =>
   storedChats(page).then((got) => {
@@ -156,9 +178,18 @@ try {
     }, "IMG-20240312-WA0001.jpg", { timeout: T }),
   ));
 
-  // It's still there after a reload: it's kept on this device.
+  // Clear the chat's media: its pictures go from this device, its messages stay, and the file message says so.
+  await A.getByRole("button", { name: "Clear media", exact: true }).click();
+  const sheet = A.getByRole("dialog");
+  await sheet.getByRole("button", { name: "Clear media", exact: true }).click();
+  await check("a cleared file says so", A.getByText("Media cleared from this device", { exact: true }).first().waitFor({ timeout: T }));
+  await check("clearing media takes its files off the device", storedMedia(A).then((n) => (n === 0 ? undefined : Promise.reject(new Error(`${n} files left`)))));
+  await check("clearing media keeps the messages", A.getByText("Hello there", { exact: true }).waitFor({ timeout: T }));
+
+  // It's still there after a reload: it's kept on this device, and its cleared file stays cleared.
   await A.reload();
   await check("the chat is still there after a reload", A.getByText("Hello there", { exact: true }).waitFor({ timeout: T }));
+  await check("a cleared file is still cleared after a reload", A.getByText("Media cleared from this device", { exact: true }).first().waitFor({ timeout: T }));
 
   // Remove it. Its file goes too, and the list is empty.
   await A.getByRole("button", { name: "Remove chat", exact: true }).click();

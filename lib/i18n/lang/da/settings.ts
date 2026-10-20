@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const da: Translation<typeof en> = {
+  "appLock.biometric": "Lås op med fingeraftryk eller ansigt",
+  "appLock.useBiometric": "Brug fingeraftryk eller ansigt",
+  "appLock.biometricReason": "Lås Parley op",
+  "import.media.clear": "Ryd medier",
+  "import.media.clearTitle": "Ryd medier fra denne enhed?",
+  "import.media.clearText": "Billederne, videoerne og filerne i denne chat fjernes fra denne enhed. Beskederne bliver.",
+  "import.media.clearConfirm": "Ryd medier",
+  "import.media.cleared": "Medier er ryddet fra denne enhed",
   "import.contacts.title": "Kontakter fra en fil",
   "import.contacts.text": "Brug en kontaktfil (.vcf) fra din telefon, iCloud eller Google Contacts.",
   "import.contacts.choose": "Vælg en kontaktfil",

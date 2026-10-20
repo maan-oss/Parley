@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ml: Translation<typeof en> = {
+  "new.chooseContacts": "കോൺടാക്റ്റുകൾ തിരഞ്ഞെടുക്കുക",
+  "new.checkContacts_one": "{count} കോൺടാക്റ്റ് പരിശോധിക്കുക",
+  "new.checkContacts_other": "{count} കോൺടാക്റ്റുകൾ പരിശോധിക്കുക",
+  "new.noNumbers": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ആർക്കും നമ്പറില്ല.",
+  "new.contactsDenied": "കോൺടാക്റ്റുകൾ ആക്‌സസ് ചെയ്യാൻ Parley-ക്ക് അനുമതി വേണം. ഫോണിന്റെ ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.",
   "imported": "ഇമ്പോർട്ട് ചെയ്ത ചാറ്റുകൾ",
   "new.fromContacts": "നിങ്ങളുടെ ഫോണിലെ കോൺടാക്റ്റുകളിൽ നിന്ന്",
   "new.fromContactsHint": "കോൺടാക്റ്റുകളിലെ നമ്പറുകൾ പരിശോധിക്കുക",

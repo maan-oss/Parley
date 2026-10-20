@@ -8,6 +8,7 @@ import { AppShell } from "@/components/parley/shell";
 import { IncomingCall, IncomingGroupCall } from "@/components/parley/incoming-call";
 import { LiveLocationSharer } from "@/components/parley/live-location";
 import { NativePush } from "@/components/parley/native-push";
+import { IncomingFiles } from "@/components/parley/incoming-files";
 import { AppLockGate } from "@/components/parley/app-lock";
 
 export const instant = false;
@@ -27,6 +28,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       <IncomingGroupCall />
       <LiveLocationSharer />
       <NativePush />
+      <IncomingFiles />
     </AppProvider>
   );
 }

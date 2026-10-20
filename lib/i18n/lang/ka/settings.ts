@@ -9,6 +9,14 @@ import type { en } from "../../ns/settings";
 // the message tones (setup.tsx, tones.ts). Server refusals are in the errors namespace under "settings.*".
 
 export const ka: Translation<typeof en> = {
+  "appLock.biometric": "განბლოკვა თითის ანაბეჭდით ან სახით",
+  "appLock.useBiometric": "თითის ანაბეჭდის ან სახის გამოყენება",
+  "appLock.biometricReason": "Parley-ის განბლოკვა",
+  "import.media.clear": "მედიის გასუფთავება",
+  "import.media.clearTitle": "გავასუფთავოთ მედია ამ მოწყობილობიდან?",
+  "import.media.clearText": "ამ ჩატის ფოტოები, ვიდეოები და ფაილები ამ მოწყობილობიდან წაიშლება. შეტყობინებები დარჩება.",
+  "import.media.clearConfirm": "მედიის გასუფთავება",
+  "import.media.cleared": "მედია გასუფთავდა ამ მოწყობილობიდან",
   "import.contacts.title": "ფაილიდან კონტაქტები",
   "import.contacts.text": "გამოიყენეთ კონტაქტების ფაილი (.vcf) თქვენი ტელეფონიდან, iCloud-იდან ან Google Contacts-იდან.",
   "import.contacts.choose": "აირჩიეთ კონტაქტების ფაილი",

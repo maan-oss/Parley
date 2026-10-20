@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fa: Translation<typeof en> = {
+  "appLock.biometric": "باز کردن قفل با اثر انگشت یا چهره",
+  "appLock.useBiometric": "استفاده از اثر انگشت یا چهره",
+  "appLock.biometricReason": "باز کردن قفل Parley",
+  "import.media.clear": "پاک کردن رسانه‌ها",
+  "import.media.clearTitle": "رسانه‌های این دستگاه پاک شوند؟",
+  "import.media.clearText": "عکس‌ها، ویدیوها و فایل‌های این گفتگو از این دستگاه حذف می‌شوند. پیام‌ها باقی می‌مانند.",
+  "import.media.clearConfirm": "پاک کردن رسانه‌ها",
+  "import.media.cleared": "رسانه‌ها از این دستگاه پاک شدند",
   "import.contacts.title": "مخاطبین از یک فایل",
   "import.contacts.text": "از فایل مخاطبین (.vcf) تلفن، iCloud یا Google Contacts استفاده کنید.",
   "import.contacts.choose": "انتخاب فایل مخاطبین",

@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ga: Translation<typeof en> = {
+  "new.chooseContacts": "Roghnaigh teagmhálacha",
+  "new.checkContacts_one": "Seiceáil {count} teagmháil",
+  "new.checkContacts_two": "Seiceáil {count} theagmháil",
+  "new.checkContacts_few": "Seiceáil {count} theagmháil",
+  "new.checkContacts_many": "Seiceáil {count} dteagmhálacha",
+  "new.checkContacts_other": "Seiceáil {count} teagmháil",
+  "new.noNumbers": "Níl uimhir ag aon cheann de do theagmhálacha.",
+  "new.contactsDenied": "Teastaíonn rochtain ar do theagmhálacha ó Parley. Ceadaigh é i socruithe do ghutháin.",
   "imported": "Comhráite iompórtáilte",
   "new.fromContacts": "Ó theagmhálacha do ghutháin",
   "new.fromContactsHint": "Seiceáil uimhreacha ó do theagmhálacha",

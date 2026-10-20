@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const el: Translation<typeof en> = {
+  "appLock.biometric": "Ξεκλείδωμα με δακτυλικό αποτύπωμα ή πρόσωπο",
+  "appLock.useBiometric": "Χρήση δακτυλικού αποτυπώματος ή προσώπου",
+  "appLock.biometricReason": "Ξεκλείδωμα του Parley",
+  "import.media.clear": "Εκκαθάριση πολυμέσων",
+  "import.media.clearTitle": "Εκκαθάριση πολυμέσων από αυτή τη συσκευή;",
+  "import.media.clearText": "Οι φωτογραφίες, τα βίντεο και τα αρχεία σε αυτή τη συνομιλία θα αφαιρεθούν από αυτή τη συσκευή. Τα μηνύματα παραμένουν.",
+  "import.media.clearConfirm": "Εκκαθάριση πολυμέσων",
+  "import.media.cleared": "Τα πολυμέσα αφαιρέθηκαν από αυτή τη συσκευή",
   "import.contacts.title": "Επαφές από αρχείο",
   "import.contacts.text": "Χρησιμοποιήστε ένα αρχείο επαφών (.vcf) από το τηλέφωνό σας, το iCloud ή τις Google Contacts.",
   "import.contacts.choose": "Επιλέξτε αρχείο επαφών",

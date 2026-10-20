@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const af: Translation<typeof en> = {
+  "appLock.biometric": "Ontsluit met vingerafdruk of gesig",
+  "appLock.useBiometric": "Gebruik vingerafdruk of gesig",
+  "appLock.biometricReason": "Ontsluit Parley",
+  "import.media.clear": "Vee media uit",
+  "import.media.clearTitle": "Vee media van hierdie toestel uit?",
+  "import.media.clearText": "Die foto's, video's en lêers in hierdie klets word van hierdie toestel verwyder. Die boodskappe bly.",
+  "import.media.clearConfirm": "Vee media uit",
+  "import.media.cleared": "Media is van hierdie toestel uitgevee",
   "import.contacts.title": "Kontakte uit 'n lêer",
   "import.contacts.text": "Gebruik 'n kontaklêer (.vcf) van jou foon, iCloud of Google Contacts.",
   "import.contacts.choose": "Kies 'n kontaklêer",

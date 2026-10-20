@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const cs: Translation<typeof en> = {
+  "new.chooseContacts": "Vyberte kontakty",
+  "new.checkContacts_one": "Ověřit {count} kontakt",
+  "new.checkContacts_few": "Ověřit {count} kontakty",
+  "new.checkContacts_other": "Ověřit {count} kontaktů",
+  "new.noNumbers": "Žádný z vašich kontaktů nemá číslo.",
+  "new.contactsDenied": "Parley potřebuje přístup k vašim kontaktům. Povolte ho v nastavení telefonu.",
   "imported": "Importované chaty",
   "new.fromContacts": "Z kontaktů v telefonu",
   "new.fromContactsHint": "Ověřte čísla z vašich kontaktů",

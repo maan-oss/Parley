@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const de: Translation<typeof en> = {
+  "appLock.biometric": "Mit Fingerabdruck oder Gesicht entsperren",
+  "appLock.useBiometric": "Fingerabdruck oder Gesicht verwenden",
+  "appLock.biometricReason": "Parley entsperren",
+  "import.media.clear": "Medien löschen",
+  "import.media.clearTitle": "Medien von diesem Gerät löschen?",
+  "import.media.clearText": "Die Fotos, Videos und Dateien in diesem Chat werden von diesem Gerät entfernt. Die Nachrichten bleiben erhalten.",
+  "import.media.clearConfirm": "Medien löschen",
+  "import.media.cleared": "Medien wurden von diesem Gerät gelöscht",
   "import.contacts.title": "Kontakte aus einer Datei",
   "import.contacts.text": "Verwende eine Kontaktdatei (.vcf) von deinem Telefon, aus iCloud oder Google Contacts.",
   "import.contacts.choose": "Kontaktdatei auswählen",

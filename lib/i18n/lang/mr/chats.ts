@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const mr: Translation<typeof en> = {
+  "new.chooseContacts": "संपर्क निवडा",
+  "new.checkContacts_one": "{count} संपर्क तपासा",
+  "new.checkContacts_other": "{count} संपर्क तपासा",
+  "new.noNumbers": "तुमच्या एकाही संपर्कात नंबर नाही.",
+  "new.contactsDenied": "Parley ला तुमच्या संपर्कांचा अ‍ॅक्सेस हवा आहे. फोनच्या सेटिंग्जमध्ये परवानगी द्या.",
   "imported": "इंपोर्ट केलेल्या चॅट",
   "new.fromContacts": "तुमच्या फोनच्या संपर्कांमधून",
   "new.fromContactsHint": "तुमच्या संपर्कांमधील नंबर तपासा",

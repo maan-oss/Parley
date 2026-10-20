@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ps: Translation<typeof en> = {
+  "new.chooseContacts": "اړیکې وټاکئ",
+  "new.checkContacts_one": "{count} اړیکه وګورئ",
+  "new.checkContacts_other": "{count} اړیکې وګورئ",
+  "new.noNumbers": "ستاسو هیڅ اړیکه شمېره نلري۔",
+  "new.contactsDenied": "Parley ته ستاسو د اړیکو لاسرسي اړتیا ده. د تلیفون په تنظیماتو کې یې اجازه ورکړئ۔",
   "imported": "وارد شوي چتونه",
   "new.fromContacts": "د تلیفون له اړیکو څخه",
   "new.fromContactsHint": "د خپلو اړیکو شمېرې وګورئ",

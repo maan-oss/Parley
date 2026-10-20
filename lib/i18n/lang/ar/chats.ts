@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ar: Translation<typeof en> = {
+  "new.chooseContacts": "اختر جهات الاتصال",
+  "new.checkContacts_one": "التحقق من {count} جهة اتصال",
+  "new.checkContacts_two": "التحقق من {count} جهتي اتصال",
+  "new.checkContacts_few": "التحقق من {count} جهات اتصال",
+  "new.checkContacts_many": "التحقق من {count} جهة اتصال",
+  "new.checkContacts_other": "التحقق من {count} جهة اتصال",
+  "new.noNumbers": "لا يوجد رقم لأي من جهات اتصالك.",
+  "new.contactsDenied": "يحتاج Parley إلى إذن للوصول إلى جهات اتصالك. اسمح بذلك من إعدادات هاتفك.",
   "imported": "المحادثات المستوردة",
   "new.fromContacts": "من جهات اتصال هاتفك",
   "new.fromContactsHint": "التحقق من أرقام جهات اتصالك",

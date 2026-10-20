@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const sq: Translation<typeof en> = {
+  "new.chooseContacts": "Zgjidh kontaktet",
+  "new.checkContacts_one": "Kontrollo {count} kontakt",
+  "new.checkContacts_other": "Kontrollo {count} kontakte",
+  "new.noNumbers": "Asnjë nga kontaktet tuaja nuk ka numër.",
+  "new.contactsDenied": "Parley ka nevojë për qasje te kontaktet tuaja. Lejoje në cilësimet e telefonit tuaj.",
   "imported": "Biseda të importuara",
   "new.fromContacts": "Nga kontaktet e telefonit tuaj",
   "new.fromContactsHint": "Kontrolloni numrat nga kontaktet tuaja",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, UserPlus, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -9,12 +9,15 @@ import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/look";
 import type { User } from "@/lib/types";
 import { findByNumbers, newGroup, openDirect } from "@/app/actions";
+import { isNativeShell } from "@/lib/native/files";
+import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
 import { Avatar, Button, Empty, IconButton, Row, spring, Tick, useMounted } from "./ui";
 import { SearchField, useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
+import { PhoneContactsSheet } from "./phone-contacts";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 
@@ -76,9 +79,39 @@ function NewChat() {
   // People found among the numbers picked from the phone's contacts. Kept only while this screen is open.
   const [imported, setImported] = useState<User[] | null>(null);
   const [importing, setImporting] = useState(false);
-  const canImport = useMounted() && contactsApi() !== null;
+  // In the Capacitor apps the phone's contacts come from the contacts plugin, and the person ticks who to check.
+  const [native, setNative] = useState(false);
+  const [phoneList, setPhoneList] = useState<PhoneContact[] | null>(null);
+  useEffect(() => {
+    void isNativeShell().then(setNative);
+  }, []);
+  const canImport = useMounted() && (native || contactsApi() !== null);
+
+  // Checks the numbers once on the server; the people found are listed, and nothing else is kept.
+  const checkNumbers = async (numbers: string[]) => {
+    if (numbers.length === 0 || importing) return;
+    setImporting(true);
+    const res = await answered(() => findByNumbers(numbers, browserRegion() ?? undefined));
+    setImporting(false);
+    if (!res.ok) return toast(errorText(res));
+    setImported(res.people);
+  };
 
   const importFromContacts = async () => {
+    if (native) {
+      if (importing) return;
+      let access;
+      try {
+        access = await phoneContacts();
+      } catch {
+        return toast(t("chats.new.contactsDenied"));
+      }
+      if (!access) return;
+      if (!access.ok) return toast(t("chats.new.contactsDenied"));
+      if (access.contacts.length === 0) return toast(t("chats.new.noNumbers"));
+      setPhoneList(access.contacts);
+      return;
+    }
     const api = contactsApi();
     if (!api || importing) return;
     let picked: { tel?: string[] }[];
@@ -87,13 +120,7 @@ function NewChat() {
     } catch {
       return; // Cancelled, or the browser refused the picker.
     }
-    const numbers = picked.flatMap((c) => c.tel ?? []);
-    if (numbers.length === 0) return;
-    setImporting(true);
-    const res = await answered(() => findByNumbers(numbers, browserRegion() ?? undefined));
-    setImporting(false);
-    if (!res.ok) return toast(errorText(res));
-    setImported(res.people);
+    await checkNumbers(picked.flatMap((c) => c.tel ?? []));
   };
 
   const contacts = useMemo(() => {
@@ -144,6 +171,16 @@ function NewChat() {
               ))}
             </ul>
           </>
+        )}
+        {phoneList && (
+          <PhoneContactsSheet
+            contacts={phoneList}
+            onClose={() => setPhoneList(null)}
+            onCheck={(numbers) => {
+              setPhoneList(null);
+              void checkNumbers(numbers);
+            }}
+          />
         )}
         {imported && (
           <>

@@ -23,7 +23,8 @@ export type ChatDetails = {
 };
 
 // A message as it is kept: a file is a key into the media store, and a file the export left out is marked missing.
-export type StoredMessage = ImportedMessage & { mediaKey?: string; mime?: string; size?: number; missing?: boolean };
+// `cleared` marks a file that was removed from this device with its chat's media (clearChatMedia).
+export type StoredMessage = ImportedMessage & { mediaKey?: string; mime?: string; size?: number; missing?: boolean; cleared?: boolean };
 
 let opening: Promise<IDBDatabase> | null = null;
 
@@ -101,6 +102,17 @@ export async function deleteChat(chatId: string): Promise<void> {
     tx.objectStore("messages").delete(chatId);
     const range = IDBKeyRange.bound(`${chatId}/`, `${chatId}/￿`);
     tx.objectStore("media").delete(range);
+  });
+}
+
+// Removes a chat's files from this device and keeps its messages. Each file message is marked cleared, so it says so
+// instead of showing a picture that is no longer kept.
+export async function clearChatMedia(chatId: string): Promise<void> {
+  const messages = await loadMessages(chatId);
+  const kept: StoredMessage[] = messages.map((m) => (m.mediaKey ? { ...m, mediaKey: undefined, mime: undefined, size: undefined, cleared: true } : m));
+  await run(["messages", "media"], "readwrite", (tx) => {
+    tx.objectStore("messages").put(kept, chatId);
+    tx.objectStore("media").delete(IDBKeyRange.bound(`${chatId}/`, `${chatId}/￿`));
   });
 }
 

@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fil: Translation<typeof en> = {
+  "appLock.biometric": "I-unlock gamit ang fingerprint o mukha",
+  "appLock.useBiometric": "Gamitin ang fingerprint o mukha",
+  "appLock.biometricReason": "I-unlock ang Parley",
+  "import.media.clear": "Burahin ang media",
+  "import.media.clearTitle": "Burahin ang media sa device na ito?",
+  "import.media.clearText": "Mabubura sa device na ito ang mga larawan, video, at file sa chat na ito. Mananatili ang mga mensahe.",
+  "import.media.clearConfirm": "Burahin ang media",
+  "import.media.cleared": "Nabura na ang media sa device na ito",
   "import.contacts.title": "Mga contact mula sa file",
   "import.contacts.text": "Gamitin ang contacts file (.vcf) mula sa iyong telepono, iCloud, o Google Contacts.",
   "import.contacts.choose": "Pumili ng contacts file",

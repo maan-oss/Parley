@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const af: Translation<typeof en> = {
+  "new.chooseContacts": "Kies kontakte",
+  "new.checkContacts_one": "Kontroleer {count} kontak",
+  "new.checkContacts_other": "Kontroleer {count} kontakte",
+  "new.noNumbers": "Geen van u kontakte het 'n nommer nie.",
+  "new.contactsDenied": "Parley benodig toegang tot u kontakte. Laat dit toe in u foon se instellings.",
   "imported": "Ingevoerde klets",
   "new.fromContacts": "Van u foon se kontakte",
   "new.fromContactsHint": "Kontroleer nommers uit u kontakte",

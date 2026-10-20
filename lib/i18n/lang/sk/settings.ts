@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sk: Translation<typeof en> = {
+  "appLock.biometric": "Odomknúť odtlačkom prsta alebo tvárou",
+  "appLock.useBiometric": "Použiť odtlačok prsta alebo tvár",
+  "appLock.biometricReason": "Odomknúť Parley",
+  "import.media.clear": "Vymazať médiá",
+  "import.media.clearTitle": "Vymazať médiá z tohto zariadenia?",
+  "import.media.clearText": "Fotky, videá a súbory v tomto chate sa odstránia z tohto zariadenia. Správy zostanú.",
+  "import.media.clearConfirm": "Vymazať médiá",
+  "import.media.cleared": "Médiá boli z tohto zariadenia vymazané",
   "import.contacts.title": "Kontakty zo súboru",
   "import.contacts.text": "Použite súbor kontaktov (.vcf) z telefónu, iCloud alebo Google Contacts.",
   "import.contacts.choose": "Vyberte súbor kontaktov",

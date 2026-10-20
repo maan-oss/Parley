@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ja: Translation<typeof en> = {
+  "appLock.biometric": "指紋または顔でロック解除",
+  "appLock.useBiometric": "指紋または顔を使う",
+  "appLock.biometricReason": "Parley のロックを解除",
+  "import.media.clear": "メディアを消去",
+  "import.media.clearTitle": "この端末からメディアを消去しますか？",
+  "import.media.clearText": "このチャットの写真、動画、ファイルはこの端末から削除されます。メッセージはそのまま残ります。",
+  "import.media.clearConfirm": "メディアを消去",
+  "import.media.cleared": "この端末からメディアを消去しました",
   "import.contacts.title": "ファイルから連絡先",
   "import.contacts.text": "スマートフォン、iCloud、Google Contacts の連絡先ファイル（.vcf）を使用します。",
   "import.contacts.choose": "連絡先ファイルを選択",

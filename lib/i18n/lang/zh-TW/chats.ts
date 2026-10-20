@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const zhTW: Translation<typeof en> = {
+  "new.chooseContacts": "選擇聯絡人",
+  "new.checkContacts_one": "檢查 {count} 個聯絡人",
+  "new.checkContacts_other": "檢查 {count} 個聯絡人",
+  "new.noNumbers": "你的聯絡人中沒有任何人有號碼。",
+  "new.contactsDenied": "Parley 需要存取你的聯絡人。請在手機設定中允許存取。",
   "imported": "已匯入的聊天",
   "new.fromContacts": "來自你手機的聯絡人",
   "new.fromContactsHint": "檢查聯絡人中的電話號碼",

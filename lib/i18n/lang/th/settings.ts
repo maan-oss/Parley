@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const th: Translation<typeof en> = {
+  "appLock.biometric": "ปลดล็อกด้วยลายนิ้วมือหรือใบหน้า",
+  "appLock.useBiometric": "ใช้ลายนิ้วมือหรือใบหน้า",
+  "appLock.biometricReason": "ปลดล็อก Parley",
+  "import.media.clear": "ล้างสื่อ",
+  "import.media.clearTitle": "ล้างสื่อออกจากอุปกรณ์นี้ไหม",
+  "import.media.clearText": "รูปภาพ วิดีโอ และไฟล์ในแชทนี้จะถูกลบออกจากอุปกรณ์นี้ ข้อความจะยังคงอยู่",
+  "import.media.clearConfirm": "ล้างสื่อ",
+  "import.media.cleared": "ล้างสื่อออกจากอุปกรณ์นี้แล้ว",
   "import.contacts.title": "รายชื่อจากไฟล์",
   "import.contacts.text": "ใช้ไฟล์รายชื่อ (.vcf) จากโทรศัพท์ iCloud หรือ Google Contacts ของคุณ",
   "import.contacts.choose": "เลือกไฟล์รายชื่อ",

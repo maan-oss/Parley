@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const sv: Translation<typeof en> = {
+  "new.chooseContacts": "Välj kontakter",
+  "new.checkContacts_one": "Kontrollera {count} kontakt",
+  "new.checkContacts_other": "Kontrollera {count} kontakter",
+  "new.noNumbers": "Ingen av era kontakter har ett nummer.",
+  "new.contactsDenied": "Parley behöver åtkomst till era kontakter. Tillåt det i telefonens inställningar.",
   "imported": "Importerade chattar",
   "new.fromContacts": "Från telefonens kontakter",
   "new.fromContactsHint": "Kontrollera nummer från era kontakter",

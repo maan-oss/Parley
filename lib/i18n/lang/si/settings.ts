@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const si: Translation<typeof en> = {
+  "appLock.biometric": "ඇඟිලි සලකුණ හෝ මුහුණ මගින් අගුළු ඇරින්න",
+  "appLock.useBiometric": "ඇඟිලි සලකුණ හෝ මුහුණ භාවිත කරන්න",
+  "appLock.biometricReason": "Parley අගුළු ඇරින්න",
+  "import.media.clear": "මාධ්‍ය හිස් කරන්න",
+  "import.media.clearTitle": "මෙම උපකරණයෙන් මාධ්‍ය ඉවත් කරන්නද?",
+  "import.media.clearText": "මෙම චැට් එකේ ඡායාරූප, වීඩියෝ සහ ගොනු මෙම උපකරණයෙන් ඉවත් කෙරේ. පණිවිඩ රැඳී පවතී.",
+  "import.media.clearConfirm": "මාධ්‍ය හිස් කරන්න",
+  "import.media.cleared": "මෙම උපකරණයෙන් මාධ්‍ය හිස් කරන ලදී",
   "import.contacts.title": "ගොනුවෙන් සම්බන්ධතා",
   "import.contacts.text": "ඔබේ දුරකථනය, iCloud හෝ Google Contacts වෙතින් සම්බන්ධතා ගොනුවක් (.vcf) භාවිත කරන්න.",
   "import.contacts.choose": "සම්බන්ධතා ගොනුවක් තෝරන්න",

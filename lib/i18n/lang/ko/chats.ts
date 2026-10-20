@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ko: Translation<typeof en> = {
+  "new.chooseContacts": "연락처 선택",
+  "new.checkContacts_one": "연락처 {count}개 확인",
+  "new.checkContacts_other": "연락처 {count}개 확인",
+  "new.noNumbers": "연락처에 번호가 있는 사람이 없어요.",
+  "new.contactsDenied": "Parley가 연락처에 접근하려면 권한이 필요해요. 휴대폰 설정에서 허용해 주세요.",
   "imported": "가져온 채팅",
   "new.fromContacts": "휴대폰 연락처에서",
   "new.fromContactsHint": "연락처의 번호를 확인해요",

@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const mr: Translation<typeof en> = {
+  "appLock.biometric": "फिंगरप्रिंट किंवा चेहऱ्याने अनलॉक करा",
+  "appLock.useBiometric": "फिंगरप्रिंट किंवा चेहरा वापरा",
+  "appLock.biometricReason": "Parley अनलॉक करा",
+  "import.media.clear": "मीडिया साफ करा",
+  "import.media.clearTitle": "या डिव्हाइसवरील मीडिया साफ करायचा?",
+  "import.media.clearText": "या चॅटमधील फोटो, व्हिडिओ आणि फाइल्स या डिव्हाइसवरून काढल्या जातील. संदेश तसेच राहतील.",
+  "import.media.clearConfirm": "मीडिया साफ करा",
+  "import.media.cleared": "या डिव्हाइसवरील मीडिया साफ झाला",
   "import.contacts.title": "फाईलमधून संपर्क",
   "import.contacts.text": "तुमचा फोन, iCloud किंवा Google Contacts मधील संपर्कांची फाईल (.vcf) वापरा.",
   "import.contacts.choose": "संपर्कांची फाईल निवडा",

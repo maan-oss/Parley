@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const nl: Translation<typeof en> = {
+  "appLock.biometric": "Ontgrendelen met vingerafdruk of gezicht",
+  "appLock.useBiometric": "Vingerafdruk of gezicht gebruiken",
+  "appLock.biometricReason": "Parley ontgrendelen",
+  "import.media.clear": "Media wissen",
+  "import.media.clearTitle": "Media van dit apparaat wissen?",
+  "import.media.clearText": "De foto’s, video’s en bestanden in deze chat worden van dit apparaat verwijderd. De berichten blijven staan.",
+  "import.media.clearConfirm": "Media wissen",
+  "import.media.cleared": "Media gewist van dit apparaat",
   "import.contacts.title": "Contacten uit een bestand",
   "import.contacts.text": "Gebruik een contactenbestand (.vcf) van je telefoon, iCloud of Google Contacts.",
   "import.contacts.choose": "Kies een contactenbestand",

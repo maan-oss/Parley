@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const fil: Translation<typeof en> = {
+  "new.chooseContacts": "Pumili ng mga contact",
+  "new.checkContacts_one": "Suriin ang {count} contact",
+  "new.checkContacts_other": "Suriin ang {count} na contact",
+  "new.noNumbers": "Walang numero ang alinman sa iyong mga contact.",
+  "new.contactsDenied": "Kailangan ng Parley ng access sa iyong mga contact. Payagan ito sa settings ng telepono mo.",
   "imported": "Mga na-import na chat",
   "new.fromContacts": "Mula sa contacts ng iyong telepono",
   "new.fromContactsHint": "Tingnan ang mga numero mula sa iyong contacts",

@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ka: Translation<typeof en> = {
+  "new.chooseContacts": "აირჩიეთ კონტაქტები",
+  "new.checkContacts_one": "შეამოწმეთ {count} კონტაქტი",
+  "new.checkContacts_other": "შეამოწმეთ {count} კონტაქტი",
+  "new.noNumbers": "თქვენს კონტაქტებს შორის არცერთს ნომერი არ აქვს.",
+  "new.contactsDenied": "Parley-ს თქვენს კონტაქტებზე წვდომა სჭირდება. ტელეფონის პარამეტრებში დართეთ ნებართვა.",
   "imported": "იმპორტირებული ჩატები",
   "new.fromContacts": "ტელეფონის კონტაქტებიდან",
   "new.fromContactsHint": "შეამოწმეთ ნომრები თქვენი კონტაქტებიდან",

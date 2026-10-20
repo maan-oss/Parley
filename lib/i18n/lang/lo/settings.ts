@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lo: Translation<typeof en> = {
+  "appLock.biometric": "ປົດລັອກດ້ວຍລາຍນິ້ວມື ຫຼື ໃບໜ້າ",
+  "appLock.useBiometric": "ໃຊ້ລາຍນິ້ວມື ຫຼື ໃບໜ້າ",
+  "appLock.biometricReason": "ປົດລັອກ Parley",
+  "import.media.clear": "ລຶບສື່",
+  "import.media.clearTitle": "ລຶບສື່ຈາກອຸປະກອນນີ້ບໍ?",
+  "import.media.clearText": "ຮູບ, ວິດີໂອ ແລະ ໄຟລ໌ໃນແຊັດນີ້ຈະຖືກລຶບອອກຈາກອຸປະກອນນີ້. ຂໍ້ຄວາມຈະຍັງຄົງຢູ່.",
+  "import.media.clearConfirm": "ລຶບສື່",
+  "import.media.cleared": "ລຶບສື່ອອກຈາກອຸປະກອນນີ້ແລ້ວ",
   "import.contacts.title": "ລາຍຊື່ຈາກໄຟລ໌",
   "import.contacts.text": "ໃຊ້ໄຟລ໌ລາຍຊື່ (.vcf) ຈາກໂທລະສັບ, iCloud ຫຼື Google Contacts ຂອງທ່ານ.",
   "import.contacts.choose": "ເລືອກໄຟລ໌ລາຍຊື່",

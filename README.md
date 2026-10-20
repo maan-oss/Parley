@@ -192,6 +192,14 @@ cd android && ./gradlew assembleRelease    # or assembleDebug for a development 
 
 The debug build may also use plain http, for a development server on the local network; the release build allows only https. Without `PARLEY_APP_URL`, the app opens `http://10.0.2.2:3100`, which is an Android emulator's address for the computer running a development server. For iOS, run `PARLEY_APP_URL=https://<our server> npx cap sync ios` and open `ios/App` in Xcode (it needs a Mac with Xcode).
 
+**What the shells add on top of the web app** (`android/app/src/main/java/app/parley/messenger/ParleyFilesPlugin.java`, `ios/App/App/ParleyFilesPlugin.swift`, and the `lib/native/` modules that call them):
+
+- **Share to Parley.** A WhatsApp or Telegram export, or a contacts file (.vcf), shared from another app's share sheet, or opened with Parley from a file manager or the iPhone's Files app, opens the import screen with the file already read. The file is copied into the app's cache and kept there until it is imported or the screen is left, so it survives a sign-in that happens later. Android: intent filters in `AndroidManifest.xml`. iPhone: document types in `Info.plist`, with a file-open URL handled by Capacitor's App plugin.
+- **Face or fingerprint for the app lock.** Turned on in Settings → Privacy → App lock, and only shown on a device that has one. The PIN always works.
+- **The phone's contacts.** On the New chat screen, the contacts plugin lists the people with a number, the person ticks who to check, and only those numbers are sent to the server for matching.
+
+Nothing in these three is sent anywhere except the numbers checked on the server. iPhone code has not been compiled yet: it needs a Mac with Xcode, and it is unverified until a build there passes.
+
 **Alerts while the app is closed.** A signed-in app asks for notification permission and registers its install with the platform's push service. The server sends the same alerts it sends to browsers (`pushToUser` in `lib/server/push.ts` calls `lib/server/native-push.ts`): the sender's first name as the title and "Message" for an encrypted text, never its words. Tapping an alert opens its chat or page. An install's token goes when its sign-in ends. Each provider is off until its settings are in the environment; while it is off, its alerts are skipped and the server logs that once.
 
 | Variable | Needed? | What it does |

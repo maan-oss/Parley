@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ta: Translation<typeof en> = {
+  "appLock.biometric": "கைரேகை அல்லது முகம் மூலம் திற",
+  "appLock.useBiometric": "கைரேகை அல்லது முகத்தைப் பயன்படுத்து",
+  "appLock.biometricReason": "Parley-ஐத் திற",
+  "import.media.clear": "மீடியாவை அழி",
+  "import.media.clearTitle": "இந்தச் சாதனத்திலிருந்து மீடியாவை அழிக்கவா?",
+  "import.media.clearText": "இந்த உரையாடலில் உள்ள படங்கள், வீடியோக்கள் மற்றும் கோப்புகள் இந்தச் சாதனத்திலிருந்து நீக்கப்படும். செய்திகள் இருக்கும்.",
+  "import.media.clearConfirm": "மீடியாவை அழி",
+  "import.media.cleared": "இந்தச் சாதனத்திலிருந்து மீடியா அழிக்கப்பட்டது",
   "import.contacts.title": "கோப்பிலிருந்து தொடர்புகள்",
   "import.contacts.text": "உங்கள் தொலைபேசி, iCloud அல்லது Google Contacts-இலிருந்து தொடர்புகள் கோப்பை (.vcf) பயன்படுத்துங்கள்.",
   "import.contacts.choose": "தொடர்புகள் கோப்பைத் தேர்ந்தெடுக்கவும்",

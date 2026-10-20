@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ky: Translation<typeof en> = {
+  "appLock.biometric": "Манжа изи же жүз менен кулпусун ачуу",
+  "appLock.useBiometric": "Манжа изин же жүздү колдонуу",
+  "appLock.biometricReason": "Parley кулпусун ачуу",
+  "import.media.clear": "Медиаларды тазалоо",
+  "import.media.clearTitle": "Бул түзмөктөн медиаларды тазалайсызбы?",
+  "import.media.clearText": "Бул чаттагы сүрөттөр, видеолор жана файлдар бул түзмөктөн өчүрүлөт. Билдирүүлөр калат.",
+  "import.media.clearConfirm": "Медиаларды тазалоо",
+  "import.media.cleared": "Бул түзмөктөн медиалар тазаланды",
   "import.contacts.title": "Файлдан байланыштар",
   "import.contacts.text": "Телефонуңуздан, iCloud-дан же Google Contacts'тан байланыштар файлын (.vcf) колдонуңуз.",
   "import.contacts.choose": "Байланыштар файлын тандаңыз",

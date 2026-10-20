@@ -2,6 +2,12 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const sr: Translation<typeof en> = {
+  "new.chooseContacts": "Izaberi kontakte",
+  "new.checkContacts_one": "Proveri {count} kontakt",
+  "new.checkContacts_few": "Proveri {count} kontakta",
+  "new.checkContacts_other": "Proveri {count} kontakata",
+  "new.noNumbers": "Nijedan od vaših kontakata nema broj.",
+  "new.contactsDenied": "Parley treba pristup vašim kontaktima. Dozvolite ga u podešavanjima telefona.",
   "imported": "Uvezena ćaskanja",
   "new.fromContacts": "Iz kontakata na telefonu",
   "new.fromContactsHint": "Proverite brojeve iz kontakata",

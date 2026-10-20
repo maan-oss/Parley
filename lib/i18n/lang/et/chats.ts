@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const et: Translation<typeof en> = {
+  "new.chooseContacts": "Vali kontaktid",
+  "new.checkContacts_one": "Kontrolli {count} kontakt",
+  "new.checkContacts_other": "Kontrolli {count} kontakti",
+  "new.noNumbers": "Ühelgi teie kontaktil ei ole numbrit.",
+  "new.contactsDenied": "Parley vajab juurdepääsu teie kontaktidele. Lubage see telefoni seadetes.",
   "imported": "Imporditud vestlused",
   "new.fromContacts": "Telefoni kontaktidest",
   "new.fromContactsHint": "Kontrollige oma kontaktide numbreid",

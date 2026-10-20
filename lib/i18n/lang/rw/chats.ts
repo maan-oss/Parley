@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const rw: Translation<typeof en> = {
+  "new.chooseContacts": "Hitamo abo muvugana",
+  "new.checkContacts_one": "Reba abo muvugana {count}",
+  "new.checkContacts_other": "Reba abo muvugana {count}",
+  "new.noNumbers": "Nta n'umwe mu bo muvugana ufite nimero.",
+  "new.contactsDenied": "Parley ikeneye uburenganzira bwo kubona abo muvugana. Bwemerere mu igenamiterere rya telefone yawe.",
   "imported": "Ibiganiro byinjijwe",
   "new.fromContacts": "Kuva mu bitabo bya telefoni yawe",
   "new.fromContactsHint": "Reba nimero ziri mu bitabo byawe",

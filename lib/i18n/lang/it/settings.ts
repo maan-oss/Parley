@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const it: Translation<typeof en> = {
+  "appLock.biometric": "Sblocchi con l’impronta o il volto",
+  "appLock.useBiometric": "Usi impronta o volto",
+  "appLock.biometricReason": "Sblocchi Parley",
+  "import.media.clear": "Cancella contenuti multimediali",
+  "import.media.clearTitle": "Cancellare i contenuti multimediali da questo dispositivo?",
+  "import.media.clearText": "Le foto, i video e i file di questa chat vengono rimossi da questo dispositivo. I messaggi restano.",
+  "import.media.clearConfirm": "Cancella contenuti multimediali",
+  "import.media.cleared": "Contenuti multimediali cancellati da questo dispositivo",
   "import.contacts.title": "Contatti da un file",
   "import.contacts.text": "Usa un file di contatti (.vcf) dal tuo telefono, iCloud o Google Contacts.",
   "import.contacts.choose": "Scegli un file di contatti",

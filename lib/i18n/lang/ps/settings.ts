@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ps: Translation<typeof en> = {
+  "appLock.biometric": "د ګوتې نښې یا مخ سره قفل پرانیزئ",
+  "appLock.useBiometric": "د ګوتې نښه یا مخ وکاروئ",
+  "appLock.biometricReason": "Parley قفل پرانیزئ",
+  "import.media.clear": "میډیا پاک کړئ",
+  "import.media.clearTitle": "میډیا د دې وسیلې څخه پاک کړم؟",
+  "import.media.clearText": "په دې چت کې عکسونه، ویډیوګانې او فایلونه د دې وسیلې څخه لرې کېږي. پیغامونه پاتې کېږي۔",
+  "import.media.clearConfirm": "میډیا پاک کړئ",
+  "import.media.cleared": "میډیا د دې وسیلې څخه پاک شوه",
   "import.contacts.title": "د فایل څخه اړیکې",
   "import.contacts.text": "د خپل تلیفون، iCloud یا Google Contacts څخه د اړیکو فایل (.vcf) وکاروئ۔",
   "import.contacts.choose": "د اړیکو فایل وټاکئ",

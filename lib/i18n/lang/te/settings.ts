@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const te: Translation<typeof en> = {
+  "appLock.biometric": "వేలిముద్ర లేదా ముఖంతో అన్‌లాక్ చేయండి",
+  "appLock.useBiometric": "వేలిముద్ర లేదా ముఖాన్ని ఉపయోగించండి",
+  "appLock.biometricReason": "Parley ను అన్‌లాక్ చేయండి",
+  "import.media.clear": "మీడియాను క్లియర్ చేయండి",
+  "import.media.clearTitle": "ఈ పరికరం నుండి మీడియాను క్లియర్ చేయాలా?",
+  "import.media.clearText": "ఈ చాట్‌లోని ఫోటోలు, వీడియోలు మరియు ఫైళ్లు ఈ పరికరం నుండి తీసివేయబడతాయి. మెసేజ్‌లు అలాగే ఉంటాయి.",
+  "import.media.clearConfirm": "మీడియాను క్లియర్ చేయండి",
+  "import.media.cleared": "ఈ పరికరం నుండి మీడియా క్లియర్ చేయబడింది",
   "import.contacts.title": "ఫైల్ నుండి పరిచయాలు",
   "import.contacts.text": "మీ ఫోన్, iCloud లేదా Google Contacts నుండి పరిచయాల ఫైల్ (.vcf) ఉపయోగించండి.",
   "import.contacts.choose": "పరిచయాల ఫైల్‌ను ఎంచుకోండి",

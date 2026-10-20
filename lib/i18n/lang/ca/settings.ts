@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ca: Translation<typeof en> = {
+  "appLock.biometric": "Desbloqueja amb l’empremta digital o la cara",
+  "appLock.useBiometric": "Fes servir l’empremta digital o la cara",
+  "appLock.biometricReason": "Desbloqueja Parley",
+  "import.media.clear": "Esborra el contingut multimèdia",
+  "import.media.clearTitle": "Voleu esborrar el contingut multimèdia d’aquest dispositiu?",
+  "import.media.clearText": "Les imatges, els vídeos i els fitxers d’aquest xat se suprimiran d’aquest dispositiu. Els missatges es mantindran.",
+  "import.media.clearConfirm": "Esborra el contingut multimèdia",
+  "import.media.cleared": "El contingut multimèdia s’ha esborrat d’aquest dispositiu",
   "import.contacts.title": "Contactes d'un fitxer",
   "import.contacts.text": "Utilitza un fitxer de contactes (.vcf) del teu telèfon, d'iCloud o de Google Contacts.",
   "import.contacts.choose": "Tria un fitxer de contactes",

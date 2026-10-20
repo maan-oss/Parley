@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fi: Translation<typeof en> = {
+  "appLock.biometric": "Avaa sormenjäljellä tai kasvoilla",
+  "appLock.useBiometric": "Käytä sormenjälkeä tai kasvoja",
+  "appLock.biometricReason": "Avaa Parley",
+  "import.media.clear": "Tyhjennä media",
+  "import.media.clearTitle": "Tyhjennetäänkö media tältä laitteelta?",
+  "import.media.clearText": "Tämän keskustelun kuvat, videot ja tiedostot poistetaan tältä laitteelta. Viestit säilyvät.",
+  "import.media.clearConfirm": "Tyhjennä media",
+  "import.media.cleared": "Media tyhjennetty tältä laitteelta",
   "import.contacts.title": "Yhteystiedot tiedostosta",
   "import.contacts.text": "Käytä yhteystiedostoa (.vcf) puhelimestasi, iCloudista tai Google Contactsista.",
   "import.contacts.choose": "Valitse yhteystiedosto",

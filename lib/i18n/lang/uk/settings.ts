@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const uk: Translation<typeof en> = {
+  "appLock.biometric": "Розблокувати відбитком пальця або обличчям",
+  "appLock.useBiometric": "Використовувати відбиток пальця або обличчя",
+  "appLock.biometricReason": "Розблокувати Parley",
+  "import.media.clear": "Очистити медіа",
+  "import.media.clearTitle": "Очистити медіа з цього пристрою?",
+  "import.media.clearText": "Фото, відео та файли з цього чату буде видалено з цього пристрою. Повідомлення залишаться.",
+  "import.media.clearConfirm": "Очистити медіа",
+  "import.media.cleared": "Медіа очищено з цього пристрою",
   "import.contacts.title": "Контакти з файлу",
   "import.contacts.text": "Використайте файл контактів (.vcf) з телефона, iCloud або Google Contacts.",
   "import.contacts.choose": "Виберіть файл контактів",

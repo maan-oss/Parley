@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ar: Translation<typeof en> = {
+  "appLock.biometric": "فتح القفل ببصمة الإصبع أو الوجه",
+  "appLock.useBiometric": "استخدام بصمة الإصبع أو الوجه",
+  "appLock.biometricReason": "فتح قفل Parley",
+  "import.media.clear": "مسح الوسائط",
+  "import.media.clearTitle": "هل تريد مسح الوسائط من هذا الجهاز؟",
+  "import.media.clearText": "ستُزال الصور والفيديوهات والملفات في هذه الدردشة من هذا الجهاز. ستبقى الرسائل.",
+  "import.media.clearConfirm": "مسح الوسائط",
+  "import.media.cleared": "تم مسح الوسائط من هذا الجهاز",
   "import.contacts.title": "جهات الاتصال من ملف",
   "import.contacts.text": "استخدم ملف جهات الاتصال (.vcf) من هاتفك أو iCloud أو Google Contacts.",
   "import.contacts.choose": "اختر ملف جهات الاتصال",

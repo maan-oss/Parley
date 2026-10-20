@@ -2,6 +2,14 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const pt: Translation<typeof en> = {
+  "appLock.biometric": "Desbloquear com impressão digital ou rosto",
+  "appLock.useBiometric": "Usar impressão digital ou rosto",
+  "appLock.biometricReason": "Desbloquear o Parley",
+  "import.media.clear": "Limpar mídia",
+  "import.media.clearTitle": "Limpar mídia deste dispositivo?",
+  "import.media.clearText": "As fotos, vídeos e arquivos desta conversa serão removidos deste dispositivo. As mensagens serão mantidas.",
+  "import.media.clearConfirm": "Limpar mídia",
+  "import.media.cleared": "Mídia limpa deste dispositivo",
   "import.contacts.title": "Contatos de um arquivo",
   "import.contacts.text": "Use um arquivo de contatos (.vcf) do seu celular, iCloud ou Google Contacts.",
   "import.contacts.choose": "Escolher um arquivo de contatos",

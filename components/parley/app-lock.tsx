@@ -2,9 +2,10 @@
 
 // The app lock's screen and its settings. The PIN and its rules live in lib/app-lock.ts; this only shows them.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { KeyRound, ShieldCheck, Timer } from "lucide-react";
-import { LOCK_AFTER, changeAppPin, checkAppPin, readAppLock, setAppPin, setLockAfter, turnOffAppLock, type AppLock, type LockAfter } from "@/lib/app-lock";
-import { Group, Reveal, Row, Switch } from "./ui";
+import { Fingerprint, KeyRound, ShieldCheck, Timer } from "lucide-react";
+import { LOCK_AFTER, changeAppPin, checkAppPin, readAppLock, setAppPin, setBiometricUnlock, setLockAfter, turnOffAppLock, type AppLock, type LockAfter } from "@/lib/app-lock";
+import { biometricsAvailable, unlockWithBiometrics } from "@/lib/native/biometric";
+import { Button, Group, Reveal, Row, Switch } from "./ui";
 import { PinFlow, PinSheet } from "./chat-controls";
 import { useApp } from "./provider";
 import { useT } from "./i18n";
@@ -15,6 +16,8 @@ export function AppLockGate({ children }: { children: ReactNode }) {
   const [locked, setLocked] = useState(false);
   const awayAt = useRef<number | null>(null);
   useEffect(() => {
+    // The lock lives in localStorage, which exists only after mount, so it is read here once.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocked(readAppLock() !== null);
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
@@ -39,6 +42,24 @@ export function AppLockGate({ children }: { children: ReactNode }) {
 
 function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   const t = useT();
+  const [biometric, setBiometric] = useState(false);
+  const reason = t("settings.appLock.biometricReason");
+  const tryBiometric = async () => {
+    if (await unlockWithBiometrics(reason)) onUnlock();
+  };
+  // With face or fingerprint on, the prompt opens by itself once for each lock. A cancel leaves the PIN and the button.
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      if (!readAppLock()?.biometric || !(await biometricsAvailable()) || !alive) return;
+      setBiometric(true);
+      await tryBiometric();
+    })();
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per lock screen
+  }, []);
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="app-lock-title" className="fixed inset-0 z-[400] grid place-items-center overflow-y-auto bg-background px-6 py-10">
       <div className="w-full max-w-[320px]">
@@ -54,6 +75,12 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
             onSubmit={({ pin }) => checkAppPin(pin)}
             onDone={onUnlock}
           />
+          {biometric && (
+            <Button variant="ghost" onClick={() => void tryBiometric()} className="mt-3 w-full">
+              <Fingerprint size={17} strokeWidth={1.9} aria-hidden />
+              {t("settings.appLock.useBiometric")}
+            </Button>
+          )}
         </div>
       </div>
     </div>
@@ -66,7 +93,13 @@ export function AppLockSettings() {
   const { toast } = useApp();
   const [lock, setLock] = useState<AppLock | null>(null);
   const [ask, setAsk] = useState<"set" | "change" | "off" | null>(null);
+  const [canBiometric, setCanBiometric] = useState(false);
+  // The lock lives in localStorage, which exists only after mount, so it is read here once.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setLock(readAppLock()), []);
+  useEffect(() => {
+    void biometricsAvailable().then(setCanBiometric);
+  }, []);
   const refresh = () => setLock(readAppLock());
   const after = (v: LockAfter) => (v === 0 ? t("settings.appLock.now") : v === 60_000 ? t("settings.appLock.oneMinute") : t("settings.appLock.fiveMinutes"));
   const cycle = () => {
@@ -87,6 +120,27 @@ export function AppLockSettings() {
       {lock && (
         <Reveal>
           <Row icon={KeyRound} title={t("settings.appLock.change")} subtitle={t("settings.appLock.changeSub")} chevron={false} onClick={() => setAsk("change")} />
+        </Reveal>
+      )}
+      {lock && canBiometric && (
+        <Reveal>
+          <Row
+            icon={Fingerprint}
+            title={t("settings.appLock.biometric")}
+            chevron={false}
+            trailing={
+              <Switch
+                checked={lock.biometric}
+                onChange={async (v) => {
+                  // Turning it on asks for the face or fingerprint once, so it's known to work before it's relied on.
+                  if (v && !(await unlockWithBiometrics(t("settings.appLock.biometricReason")))) return;
+                  setBiometricUnlock(v);
+                  refresh();
+                }}
+                label={t("settings.appLock.biometric")}
+              />
+            }
+          />
         </Reveal>
       )}
       {lock && (

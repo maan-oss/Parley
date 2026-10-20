@@ -2,6 +2,11 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ja: Translation<typeof en> = {
+  "new.chooseContacts": "連絡先を選択",
+  "new.checkContacts_one": "{count} 件の連絡先を確認",
+  "new.checkContacts_other": "{count} 件の連絡先を確認",
+  "new.noNumbers": "電話番号が登録されている連絡先はありません。",
+  "new.contactsDenied": "Parley が連絡先にアクセスするには許可が必要です。スマートフォンの設定で許可してください。",
   "imported": "読み込んだチャット",
   "new.fromContacts": "スマホの連絡先から",
   "new.fromContactsHint": "連絡先の番号を確認します",

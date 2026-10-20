@@ -20,6 +20,8 @@ export interface AppLock {
   lockAfter: LockAfter;
   fails: number;
   retryAt: number | null;
+  // Unlock with the face or fingerprint too (the Capacitor apps only). The PIN always works.
+  biometric: boolean;
 }
 
 export type AppLockResult = { ok: true } | (Failure & { retryAt?: number });
@@ -51,7 +53,7 @@ export function readAppLock(): AppLock | null {
     const v = JSON.parse(raw) as Partial<AppLock>;
     if (typeof v.salt !== "string" || typeof v.hash !== "string") return null;
     const after = (LOCK_AFTER as readonly number[]).includes(v.lockAfter as number) ? (v.lockAfter as LockAfter) : 60_000;
-    return { salt: v.salt, hash: v.hash, lockAfter: after, fails: Number(v.fails) || 0, retryAt: typeof v.retryAt === "number" ? v.retryAt : null };
+    return { salt: v.salt, hash: v.hash, lockAfter: after, fails: Number(v.fails) || 0, retryAt: typeof v.retryAt === "number" ? v.retryAt : null, biometric: v.biometric === true };
   } catch {
     return null;
   }
@@ -94,7 +96,8 @@ export async function setAppPin(pin: string, lockAfter: LockAfter): Promise<AppL
   if (!PIN.test(pin)) return failure("pin.digitsPin");
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await derive(pin, salt);
-  if (!writeAppLock({ salt: toBase64(salt), hash, lockAfter, fails: 0, retryAt: null })) return failure("appLock.storage");
+  // A new PIN keeps the choice of face or fingerprint that was already made.
+  if (!writeAppLock({ salt: toBase64(salt), hash, lockAfter, fails: 0, retryAt: null, biometric: readAppLock()?.biometric ?? false })) return failure("appLock.storage");
   return { ok: true };
 }
 
@@ -112,6 +115,11 @@ export async function turnOffAppLock(pin: string): Promise<AppLockResult> {
   if (!checked.ok) return checked;
   writeAppLock(null);
   return { ok: true };
+}
+
+export function setBiometricUnlock(on: boolean): void {
+  const lock = readAppLock();
+  if (lock) writeAppLock({ ...lock, biometric: on });
 }
 
 export function setLockAfter(lockAfter: LockAfter): void {

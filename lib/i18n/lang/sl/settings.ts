@@ -9,6 +9,14 @@ import type { en } from "../../ns/settings";
 // the message tones (setup.tsx, tones.ts). Server refusals are in the errors namespace under "settings.*".
 
 export const sl: Translation<typeof en> = {
+  "appLock.biometric": "Odkleni s prstnim odtisom ali obrazom",
+  "appLock.useBiometric": "Uporabi prstni odtis ali obraz",
+  "appLock.biometricReason": "Odkleni Parley",
+  "import.media.clear": "Počisti predstavnosti",
+  "import.media.clearTitle": "Želite počistiti predstavnosti iz te naprave?",
+  "import.media.clearText": "Slike, videoposnetki in datoteke v tem klepetu bodo odstranjeni iz te naprave. Sporočila ostanejo.",
+  "import.media.clearConfirm": "Počisti predstavnosti",
+  "import.media.cleared": "Predstavnosti so počiščene iz te naprave",
   "import.contacts.title": "Stiki iz datoteke",
   "import.contacts.text": "Uporabite datoteko stikov (.vcf) iz telefona, iCloud ali Google Contacts.",
   "import.contacts.choose": "Izberite datoteko stikov",
