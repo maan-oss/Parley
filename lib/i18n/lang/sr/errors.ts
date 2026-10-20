@@ -96,6 +96,7 @@ export const sr: Translation<typeof en> = {
   "calls.openLinkFirst": "Otvorite vezu za poziv da biste se pridružili. Zamolite onoga ko ju je poslao da vam je ponovo podeli.",
   "calls.linkGone": "Ova veza za poziv više nije ispravna.",
   "calls.mediaFailed": "Parley nije mogao da poveže ovaj poziv. Napustite ga i pridružite se ponovo.",
+  "calls.encryptUnsupported": "Овај прегледач не може да шифрује групне позиве, па позив није почео. Пробајте други прегледач.",
   "calls.openLink": "Otvorite vezu za poziv da biste se pridružili ovom pozivu.",
   "calls.onlyCreator": "Samo osoba koja je napravila ovu vezu može da je opozove.",
   "calls.signInToJoin": "Prijavite se da biste se pridružili ovom pozivu.",

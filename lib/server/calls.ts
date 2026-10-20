@@ -13,7 +13,7 @@ import { MAX_SIGNAL_CHARS, type CallEvent, type GroupEvent, type SealedSignal } 
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { parseLang, t } from "../i18n";
 import { isMuted } from "../mute";
-import { callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, producersOf, produce, routerCapabilities, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
+import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, producersOf, produce, routerCapabilities, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
 
 // Live calls live in memory on the server: who is ringing whom, and whether it has been answered.
 // Audio and video travel directly between the two browsers (WebRTC); the server only relays setup messages.
@@ -642,14 +642,13 @@ async function mediaProduce$impl(userId: string, callId: string, track: "audio" 
   }
 }
 
-// Starts receiving someone else's producer. One that has already closed is refused, and the browser skips it.
-async function mediaConsume$impl(userId: string, callId: string, producerId: string, rtpCapabilities: unknown): Promise<MediaResult<ConsumerParams>> {
+// Starts receiving some of someone else's producers, all in one request. Each one that can't be received (it has already
+// closed, say) is null in the list, and the browser skips it.
+async function mediaConsume$impl(userId: string, callId: string, producerIds: string[], rtpCapabilities: unknown): Promise<MediaResult<{ consumers: (ConsumerParams | null)[] }>> {
   if (!callOf(callId, userId)) return failure("calls.ended");
-  try {
-    return { ok: true, ...(await consume(callId, userId, producerId, rtpCapabilities)) };
-  } catch {
-    return failure("calls.mediaFailed");
-  }
+  if (!Array.isArray(producerIds) || producerIds.length === 0 || producerIds.length > MAX_CONSUMERS) return failure("calls.mediaFailed");
+  const consumers = await Promise.all(producerIds.map((producerId) => consume(callId, userId, String(producerId), rtpCapabilities).catch(() => null)));
+  return { ok: true, consumers };
 }
 
 // Tells the others whether this person's camera or screen is on, so their tile shows the right picture.
@@ -660,6 +659,19 @@ function setGroupState$impl(actor: string, callId: string, video: boolean, scree
   me.video = video;
   me.screen = screen;
   for (const id of grp.members.keys()) if (id !== actor) groupEvent(id, { kind: "state", callId, userId: actor, video, screen });
+  return { ok: true, callId };
+}
+
+// Passes a sealed media key (lib/call-keys.ts) from one person in a group call, or a call link's room, to another. Only
+// people in the call can send or receive one, and only as ciphertext of a sane size: the server never reads it.
+// The same sealed message goes to each of these people, so it's sent in one request. Everyone is checked before any is sent.
+function groupKey$impl(actor: string, callId: string, to: string[], cipher: string): Outcome {
+  const grp = groupById(callId);
+  if (!grp || !grp.members.has(actor)) return failure("calls.ended");
+  if (!Array.isArray(to) || to.length === 0 || to.length > grp.members.size) return failure("calls.notYours");
+  for (const person of to) if (typeof person !== "string" || person === actor || !grp.members.has(person)) return failure("calls.notYours");
+  if (typeof cipher !== "string" || cipher.length === 0 || cipher.length > MAX_SIGNAL_CHARS) return failure("calls.badSignal");
+  for (const person of new Set(to)) groupEvent(person, { kind: "keys", callId, from: actor, cipher });
   return { ok: true, callId };
 }
 
@@ -852,6 +864,7 @@ export const mediaConnect = liveFn("calls.mediaConnect", mediaConnect$impl);
 export const mediaProduce = liveFn("calls.mediaProduce", mediaProduce$impl);
 export const mediaConsume = liveFn("calls.mediaConsume", mediaConsume$impl);
 export const setGroupState = liveFn("calls.setGroupState", setGroupState$impl);
+export const groupKey = liveFn("calls.groupKey", groupKey$impl);
 export const createCallLink = liveFn("calls.createCallLink", createCallLink$impl);
 export const callLinkPreview = liveFn("calls.callLinkPreview", callLinkPreview$impl);
 export const openCallLink = liveFn("calls.openCallLink", openCallLink$impl);

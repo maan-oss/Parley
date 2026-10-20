@@ -181,8 +181,9 @@ export function IncomingGroupCall() {
   // the name it has decrypted, and falls back to the server's label when the chat isn't in the list yet.
   const chat = state.chats.find((c) => c.id === chatId);
 
-  const accept = async () => {
-    await controller.accept();
+  // The call screen opens and starts the join once it is on screen (GroupCallScreen). The join isn't started from here:
+  // its requests queue ahead of the navigation, so the screen wouldn't open until every one of them had finished.
+  const accept = () => {
     router.push(`/group-call/${chatId}?media=${group.media}&dir=in`);
   };
 
@@ -195,7 +196,7 @@ export function IncomingGroupCall() {
       photo={chat?.photo}
       from={t("group-call.incoming.from", { name: group.from.name })}
       video={video}
-      onAccept={() => void accept()}
+      onAccept={accept}
       onDecline={() => void controller.decline()}
     />
   );

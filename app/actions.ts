@@ -73,6 +73,7 @@ import {
   relaySignal,
   respondCall,
   setGroupState,
+  groupKey as relayGroupKey,
   startCall,
   startGroupCall as startGroup,
   type GroupJoin,
@@ -1075,16 +1076,25 @@ export async function groupMediaProduce(callId: string, track: "audio" | "video"
   return mediaProduce(userId, callId, track === "video" ? "video" : "audio", rtpParameters);
 }
 
-export async function groupMediaConsume(callId: string, producerId: string, rtpCapabilities: unknown): Promise<Result<{ id: string; producerId: string; kind: string; rtpParameters: unknown }>> {
+// Receives several of the call's producers in one request (the browser asks for them together). Each entry is null if
+// that one can't be received.
+export async function groupMediaConsume(callId: string, producerIds: string[], rtpCapabilities: unknown): Promise<Result<{ consumers: ({ id: string; producerId: string; kind: string; rtpParameters: unknown } | null)[] }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return mediaConsume(userId, callId, typeof producerId === "string" ? producerId : "", rtpCapabilities);
+  return mediaConsume(userId, callId, Array.isArray(producerIds) ? producerIds.filter((id) => typeof id === "string") : [], rtpCapabilities);
 }
 
 export async function groupState(callId: string, video: boolean, screen: boolean): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return setGroupState(userId, callId, video, screen);
+}
+
+// Passes a sealed media key to each of these people in the group call or call-link room (lib/call-keys.ts).
+export async function groupKey(callId: string, to: string[], cipher: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return relayGroupKey(userId, callId, Array.isArray(to) ? to : [], cipher);
 }
 
 // ----- Call links (lib/server/call-links.ts and the room in lib/server/calls.ts) -----

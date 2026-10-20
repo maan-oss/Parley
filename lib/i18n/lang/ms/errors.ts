@@ -92,6 +92,7 @@ export const ms: Translation<typeof en> = {
   "calls.openLinkFirst": "Buka pautan panggilan untuk menyertai panggilan ini. Minta orang yang menghantarnya untuk berkongsinya semula dengan anda.",
   "calls.linkGone": "Pautan panggilan ini tidak lagi sah.",
   "calls.mediaFailed": "Parley tidak dapat menyambungkan panggilan ini. Keluar dan sertai semula.",
+  "calls.encryptUnsupported": "Pelayar ini tidak dapat menyulitkan panggilan kumpulan, jadi panggilan tidak dimulakan. Cuba pelayar lain.",
   "calls.openLink": "Buka pautan panggilan untuk menyertai panggilan ini.",
   "calls.onlyCreator": "Hanya orang yang membuat pautan ini boleh membatalkannya.",
   "calls.signInToJoin": "Log masuk untuk menyertai panggilan ini.",

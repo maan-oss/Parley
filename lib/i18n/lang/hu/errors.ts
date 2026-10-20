@@ -93,6 +93,7 @@ export const hu: Translation<typeof en> = {
   "calls.openLinkFirst": "A hívásba való csatlakozáshoz nyissa meg a hívási hivatkozást. Kérje meg, aki küldte, hogy ossza meg Önnel újra.",
   "calls.linkGone": "Ez a hívási hivatkozás már nem érvényes.",
   "calls.mediaFailed": "A Parley nem tudta csatlakoztatni ezt a hívást. Lépjen ki belőle, és csatlakozzon újra.",
+  "calls.encryptUnsupported": "Ez a böngésző nem tud csoportos hívásokat titkosítani, ezért a hívás nem indult el. Próbálj meg egy másik böngészőt.",
   "calls.openLink": "A hívásba való csatlakozáshoz nyissa meg a hívási hivatkozást.",
   "calls.onlyCreator": "Csak az a személy vonhatja vissza ezt a hivatkozást, aki létrehozta.",
   "calls.signInToJoin": "A hívásba való csatlakozáshoz jelentkezzen be.",

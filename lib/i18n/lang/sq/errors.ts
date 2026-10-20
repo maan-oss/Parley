@@ -93,6 +93,7 @@ export const sq: Translation<typeof en> = {
   "calls.openLinkFirst": "Hapni linkun e telefonatës për t’u bashkuar. Kërkojini atij që e dërgoi ta ndajë sërish me ju.",
   "calls.linkGone": "Ky link telefonate nuk është më i vlefshëm.",
   "calls.mediaFailed": "Parley nuk arriti ta lidhë këtë telefonatë. Largohuni dhe bashkohuni sërish.",
+  "calls.encryptUnsupported": "Ky shfletues nuk mund të enkriptojë telefonatat në grup, ndaj telefonata nuk u nis. Provo një shfletues tjetër.",
   "calls.openLink": "Hapni linkun e telefonatës për t’u bashkuar me këtë telefonatë.",
   "calls.onlyCreator": "Vetëm personi që e krijoi këtë link mund ta tërheqë.",
   "calls.signInToJoin": "Hyni në llogari për t’u bashkuar me këtë telefonatë.",

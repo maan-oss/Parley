@@ -93,6 +93,7 @@ export const he: Translation<typeof en> = {
   "calls.openLinkFirst": "פתח את קישור השיחה כדי להצטרף לשיחה. בקש ממי ששלח אותו לשתף אותו איתך שוב.",
   "calls.linkGone": "קישור השיחה הזה כבר אינו תקין.",
   "calls.mediaFailed": "Parley לא הצליח לחבר את השיחה הזו. עזוב והצטרף שוב.",
+  "calls.encryptUnsupported": "הדפדפן הזה לא יכול להצפין שיחות קבוצתיות, ולכן השיחה לא התחילה. נסו דפדפן אחר.",
   "calls.openLink": "פתח את קישור השיחה כדי להצטרף לשיחה הזו.",
   "calls.onlyCreator": "רק מי שיצר את הקישור הזה יכול לבטל אותו.",
   "calls.signInToJoin": "היכנס כדי להצטרף לשיחה הזו.",

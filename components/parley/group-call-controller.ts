@@ -5,10 +5,35 @@ import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import type { CallProblem } from "./call-controller";
 import { captureForCall, deviceProblem } from "./call-media";
+import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64 } from "@/lib/call-keys";
 
 // "Use less data for calls": the most each sender may send. The same limits as the one-to-one calls (call-controller.ts).
 const LESS_VIDEO_BPS = 300_000;
 const LESS_AUDIO_BPS = 32_000;
+// The least time between asks for the same person's key (see onWorkerMessage).
+const ASK_EVERY_MS = 1500;
+
+// A track with nothing in it: silence for the microphone, black for the camera. It is only ever a producer's first track,
+// before the real one takes its place.
+function blankTrack(kind: "audio" | "video"): { track: MediaStreamTrack; stop: () => void } {
+  if (kind === "audio") {
+    const ctx = new AudioContext();
+    const track = ctx.createMediaStreamDestination().stream.getAudioTracks()[0] as MediaStreamTrack;
+    return {
+      track,
+      stop: () => {
+        track.stop();
+        void ctx.close();
+      },
+    };
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = 2;
+  canvas.height = 2;
+  canvas.getContext("2d")?.fillRect(0, 0, 2, 2);
+  const track = canvas.captureStream(1).getVideoTracks()[0] as MediaStreamTrack;
+  return { track, stop: () => track.stop() };
+}
 
 // Browser side of a group call, and of a call link's room. Each person sends their microphone and camera (or screen)
 // to the media server once, and receives everyone else's from it: a mediasoup selective forwarding unit
@@ -75,7 +100,9 @@ interface GroupApi {
   groupMediaTransport(callId: Id, direction: "send" | "recv"): Promise<{ ok: true; id: Id; iceParameters: unknown; iceCandidates: unknown; dtlsParameters: unknown } | Failure>;
   groupMediaConnect(callId: Id, direction: "send" | "recv", dtlsParameters: unknown): Promise<Res>;
   groupMediaProduce(callId: Id, track: "audio" | "video", rtpParameters: unknown): Promise<{ ok: true; id: Id } | Failure>;
-  groupMediaConsume(callId: Id, producerId: Id, rtpCapabilities: unknown): Promise<{ ok: true; id: Id; producerId: Id; kind: string; rtpParameters: unknown } | Failure>;
+  groupMediaConsume(callId: Id, producerIds: Id[], rtpCapabilities: unknown): Promise<{ ok: true; consumers: ({ id: Id; producerId: Id; kind: string; rtpParameters: unknown } | null)[] } | Failure>;
+  // Sends a sealed frame-encryption key (or a request for one) to people in the call, one message for all of them.
+  sendKey(callId: Id, to: Id[], cipher: string): Promise<Res>;
   iceServers(): Promise<RTCIceServer[]>;
 }
 
@@ -134,6 +161,11 @@ export class GroupCallController {
   // Camera and screen changes go out one at a time, so two at once can't make two video producers.
   private videoChain: Promise<void> = Promise.resolve();
   private screenTrack: MediaStreamTrack | null = null;
+  // Frame encryption (public/call-frames.mjs): the worker that encrypts and decrypts this call's media, this person's
+  // own key, and when each person was last asked for their key.
+  private worker: Worker | null = null;
+  private ownKey: { keyId: number; raw: Uint8Array } | null = null;
+  private askedAt = new Map<Id, number>();
 
   constructor(api: GroupApi) {
     this.api = api;
@@ -183,6 +215,7 @@ export class GroupCallController {
     this.reset();
     // The call shows as live before the server answers. Its id arrives on the event that announces the call.
     this.set({ phase: "live", chatId, chatName, chatHue, media, startedAt: Date.now(), endReason: null, error: null });
+    if (!this.startCrypto()) return this.finish("failed", failure("calls.encryptUnsupported"));
     const session = this.session;
     const { stream: local, problem } = await captureForCall(media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
@@ -206,6 +239,7 @@ export class GroupCallController {
     if (!live || this.view.phase === "live") return;
     this.reset();
     this.set({ phase: "live", callId: live.callId, chatId, chatName, chatHue, media: live.media, startedAt: Date.now(), endReason: null, error: null });
+    if (!this.startCrypto()) return this.finish("failed", failure("calls.encryptUnsupported"));
     const session = this.session;
     const { stream: local, problem } = await captureForCall(live.media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
@@ -230,6 +264,7 @@ export class GroupCallController {
     if (this.view.phase === "live" || this.view.phase === "incoming") return;
     this.reset();
     this.set({ phase: "live", room: "link", callId: null, chatId: linkId, chatName: name, chatHue: hue, media, startedAt: Date.now(), endReason: null, error: null });
+    if (!this.startCrypto()) return this.finish("failed", failure("calls.encryptUnsupported"));
     const session = this.session;
     const { stream: local, problem } = await captureForCall(media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
@@ -387,11 +422,19 @@ export class GroupCallController {
       case "joined":
         if (event.callId !== this.view.callId || this.view.phase !== "live") return;
         this.upsertPeer(event.userId, { video: event.video, screen: event.screen, connected: false, failed: false });
+        // The newcomer is sent this person's key, to decrypt their media with.
+        this.shareKey(event.callId, [event.userId]);
         return;
       case "left":
         if (event.callId !== this.view.callId) return;
         this.dropPeer(event.userId);
         this.set({ peers: this.view.peers.filter((p) => p.id !== event.userId) });
+        // Whoever left may still hold this person's key, so everyone still in the call gets a new one.
+        if (this.view.phase === "live") this.rotateKey(event.callId);
+        return;
+      case "keys":
+        if (event.callId !== this.view.callId || this.view.phase !== "live") return;
+        void this.onKeys(event.callId, event.from, event.cipher);
         return;
       case "state":
         if (event.callId !== this.view.callId) return;
@@ -401,7 +444,7 @@ export class GroupCallController {
         if (event.callId !== this.view.callId || this.view.phase !== "live") return;
         const { callId, producerId, userId } = event;
         const session = this.session;
-        void this.mediaReady?.then(() => this.receive(session, callId, producerId, userId));
+        void this.mediaReady?.then(() => this.receive(session, callId, [{ producerId, userId }]));
         return;
       }
       case "producerClosed":
@@ -444,10 +487,12 @@ export class GroupCallController {
       this.sendT = sendT;
       this.recvT = recvT;
       this.markMediaReady?.();
+      // This person's key is sent to everyone already in the call before any of their media goes out.
+      this.shareKey(callId, this.view.peers.map((p) => p.id));
       const audio = this.view.localStream?.getAudioTracks()[0];
-      if (audio) this.audioP = await sendT.produce({ track: audio, stopTracks: false, ...this.limit("audio") });
+      if (audio) this.audioP = await this.produceSecure(sendT, "audio", audio);
       await this.putVideo(this.outgoingVideo());
-      await Promise.all(room.producers.map((p) => this.receive(session, callId, p.producerId, p.userId)));
+      await this.receive(session, callId, room.producers);
     } catch {
       if (this.live(session)) this.leaveFailed(callId, failure("calls.mediaFailed"));
     }
@@ -485,29 +530,148 @@ export class GroupCallController {
     return transport;
   }
 
-  // Starts receiving one of the call's producers, unless it's already being received.
-  private async receive(session: number, callId: Id, producerId: Id, userId: Id): Promise<void> {
+  // Starts receiving some of the call's producers, unless each is already being received. They're asked for in one request:
+  // every request from this page waits its turn behind the others, so asking one at a time made each stream wait for all the rest.
+  private async receive(session: number, callId: Id, producers: { producerId: Id; userId: Id }[]): Promise<void> {
     const recvT = this.recvT;
     const device = this.device;
-    if (!recvT || !device || this.seen.has(producerId)) return;
-    this.seen.add(producerId);
+    const wanted = producers.filter((p) => !this.seen.has(p.producerId));
+    if (!recvT || !device || wanted.length === 0) return;
+    for (const p of wanted) this.seen.add(p.producerId);
+    const forget = () => {
+      for (const p of wanted) this.seen.delete(p.producerId);
+    };
+    let res: Awaited<ReturnType<GroupApi["groupMediaConsume"]>>;
     try {
-      const res = await this.api.groupMediaConsume(callId, producerId, device.rtpCapabilities);
-      if (!this.live(session)) return;
-      if (!res.ok) {
-        // Closed before it arrived (its sender left): nothing to receive.
-        this.seen.delete(producerId);
-        return;
-      }
-      const consumer = await recvT.consume({ id: res.id, producerId: res.producerId, kind: res.kind as ms.MediaKind, rtpParameters: res.rtpParameters as ms.RtpParameters });
-      if (!this.live(session)) {
-        consumer.close();
-        return;
-      }
-      this.consumers.set(producerId, { userId, consumer });
-      this.upsertPeer(userId, { stream: this.streamOf(userId), connected: true, failed: false });
+      res = await this.api.groupMediaConsume(callId, wanted.map((p) => p.producerId), device.rtpCapabilities);
     } catch {
-      this.seen.delete(producerId);
+      forget();
+      return;
+    }
+    if (!this.live(session)) return;
+    if (!res.ok) return forget();
+    for (const [i, { producerId, userId }] of wanted.entries()) {
+      const item = res.consumers[i];
+      // Closed before it arrived (its sender left): nothing to receive.
+      if (!item) {
+        this.seen.delete(producerId);
+        continue;
+      }
+      try {
+        const consumer = await recvT.consume({ id: item.id, producerId: item.producerId, kind: item.kind as ms.MediaKind, rtpParameters: item.rtpParameters as ms.RtpParameters });
+        if (!this.live(session)) {
+          consumer.close();
+          return;
+        }
+        // Frames are decrypted with the sender's key before the browser decodes them.
+        const receiver = consumer.rtpReceiver;
+        if (!receiver) {
+          consumer.close();
+          throw new Error("no receiver");
+        }
+        receiver.transform = new RTCRtpScriptTransform(this.frames(), { mode: "decrypt", senderId: userId });
+        this.consumers.set(producerId, { userId, consumer });
+        this.upsertPeer(userId, { stream: this.streamOf(userId), connected: true, failed: false });
+      } catch {
+        this.seen.delete(producerId);
+      }
+    }
+  }
+
+  // ----- Frame encryption -----
+  // Every frame of this person's media is encrypted with their own key before it leaves the browser, and every frame
+  // received is decrypted with its sender's key (public/call-frames.mjs). Keys reach the others sealed to their devices,
+  // through the server, which only carries them and can't read them.
+
+  // The worker that encrypts and decrypts this call's media. Made when the call starts.
+  private frames(): Worker {
+    if (!this.worker) {
+      const worker = new Worker("/call-frames.mjs", { type: "module" });
+      worker.onmessage = (event: MessageEvent) => this.onWorkerMessage(event.data);
+      this.worker = worker;
+    }
+    return this.worker;
+  }
+
+  // Readies the encryption for a call that is starting: the worker, and this person's own key. False when this browser
+  // can't encrypt media, and the call then doesn't start rather than going on unencrypted.
+  private startCrypto(): boolean {
+    if (!frameCryptoSupported()) return false;
+    try {
+      this.frames();
+    } catch {
+      return false;
+    }
+    this.ownKey = newFrameKey();
+    this.sendOwnKey();
+    return true;
+  }
+
+  private sendOwnKey() {
+    const own = this.ownKey;
+    if (own) this.frames().postMessage({ type: "send", keyId: own.keyId, raw: own.raw });
+  }
+
+  // A new key for this person's media, sent to everyone still in the call.
+  private rotateKey(callId: Id) {
+    this.ownKey = newFrameKey();
+    this.sendOwnKey();
+    this.shareKey(callId, this.view.peers.map((p) => p.id));
+  }
+
+  // Sends this person's current key to each of these people, sealed to their devices. Someone who can't take it simply
+  // doesn't get it; they ask again when they need it.
+  private shareKey(callId: Id, userIds: Id[]) {
+    const own = this.ownKey;
+    if (!own || userIds.length === 0) return;
+    const msg = { kind: "key" as const, callId, keyId: own.keyId, key: toBase64(own.raw) };
+    // One sealed message for all of them, since it's the same key for each: every device opens its own part of it.
+    void sealCallKeyFor(userIds, msg)
+      .then((cipher) => this.api.sendKey(callId, userIds, cipher))
+      .catch(() => {});
+  }
+
+  // A key message from someone in the call. A key goes to the worker, to decrypt that person's media with. An ask gets
+  // this person's key sent back.
+  private async onKeys(callId: Id, from: Id, cipher: string) {
+    const msg = await openCallKey(from, cipher).catch(() => null);
+    if (!msg || msg.callId !== callId || this.view.phase !== "live" || this.view.callId !== callId) return;
+    if (msg.kind === "ask") return this.shareKey(callId, [from]);
+    this.frames().postMessage({ type: "recv", senderId: from, keyId: msg.keyId, raw: fromBase64(msg.key) });
+  }
+
+  // The worker has frames from someone whose key it doesn't have, so that person is asked for their key again. Asks are
+  // spaced out, so a key that never comes doesn't flood the server.
+  private onWorkerMessage(msg: { type?: string; senderId?: Id }) {
+    if (msg?.type !== "need" || !msg.senderId) return;
+    const callId = this.view.callId;
+    if (!callId || this.view.phase !== "live") return;
+    const senderId = msg.senderId;
+    const now = Date.now();
+    if (now - (this.askedAt.get(senderId) ?? 0) < ASK_EVERY_MS) return;
+    this.askedAt.set(senderId, now);
+    void sealCallKey(senderId, { kind: "ask", callId })
+      .then((cipher) => this.api.sendKey(callId, [senderId], cipher))
+      .catch(() => {});
+  }
+
+  // Sends one of this person's tracks. The producer's first track is a blank one, and the encryption is put on its sender
+  // before the real track takes its place, so none of the person's own media goes out unencrypted.
+  private async produceSecure(sendT: ms.Transport, kind: "audio" | "video", real: MediaStreamTrack): Promise<ms.Producer> {
+    const blank = blankTrack(kind);
+    let producer: ms.Producer | null = null;
+    try {
+      producer = await sendT.produce({ track: blank.track, stopTracks: false, ...this.limit(kind) });
+      const sender = producer.rtpSender;
+      if (!sender) throw new Error("no sender");
+      sender.transform = new RTCRtpScriptTransform(this.frames(), { mode: "encrypt", kind });
+      await producer.replaceTrack({ track: real });
+      return producer;
+    } catch (err) {
+      producer?.close();
+      throw err;
+    } finally {
+      blank.stop();
     }
   }
 
@@ -527,7 +691,7 @@ export class GroupCallController {
       try {
         if (this.videoP) await this.videoP.replaceTrack({ track });
         else if (track) {
-          this.videoP = await sendT.produce({ track, stopTracks: false, ...this.limit("video") });
+          this.videoP = await this.produceSecure(sendT, "video", track);
           await this.capProducer(this.videoP);
         }
       } catch {
@@ -637,6 +801,10 @@ export class GroupCallController {
     this.audioP = null;
     this.consumers.clear();
     this.seen.clear();
+    this.worker?.terminate();
+    this.worker = null;
+    this.ownKey = null;
+    this.askedAt.clear();
     this.endScreenTrack();
     this.view.localStream?.getTracks().forEach((t) => t.stop());
   }

@@ -93,7 +93,7 @@ interface Sfu {
 
 // Most tracks one person may send (microphone, camera, screen, and a spare), and most they may receive.
 const MAX_PRODUCERS = 6;
-const MAX_CONSUMERS = 2 * 32 + 8;
+export const MAX_CONSUMERS = 2 * 32 + 8;
 
 export function onRoomLost(handler: (roomId: string) => void) {
   sfu.roomLost = handler;

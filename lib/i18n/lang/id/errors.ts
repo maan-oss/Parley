@@ -93,6 +93,7 @@ export const id: Translation<typeof en> = {
   "calls.openLinkFirst": "Buka tautan panggilan untuk bergabung ke panggilan ini. Minta kepada orang yang mengirimnya untuk membagikannya lagi.",
   "calls.linkGone": "Tautan panggilan ini sudah tidak valid lagi.",
   "calls.mediaFailed": "Parley tidak dapat menghubungkan panggilan ini. Keluar lalu gabung lagi.",
+  "calls.encryptUnsupported": "Browser ini tidak bisa mengenkripsi panggilan grup, jadi panggilan tidak dimulai. Coba browser lain.",
   "calls.openLink": "Buka tautan panggilan untuk bergabung ke panggilan ini.",
   "calls.onlyCreator": "Hanya orang yang membuat tautan ini yang bisa mencabutnya.",
   "calls.signInToJoin": "Masuk untuk bergabung ke panggilan ini.",

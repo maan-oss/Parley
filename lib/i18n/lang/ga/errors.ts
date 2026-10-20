@@ -95,6 +95,7 @@ export const ga: Translation<typeof en> = {
   "calls.openLinkFirst": "Oscail an nasc glao chun dul isteach sa ghlao seo. Iarr ar an duine a sheol é é a roinnt leat arís.",
   "calls.linkGone": "Níl an nasc glao seo bailí a thuilleadh.",
   "calls.mediaFailed": "Níorbh fhéidir le Parley an glao seo a nascadh. Fág é agus téigh isteach arís.",
+  "calls.encryptUnsupported": "Ní féidir leis an mbrabhsálaí seo glaonna grúpa a chriptiú, mar sin níor thosaigh an glao. Bain triail as brabhsálaí eile.",
   "calls.openLink": "Oscail an nasc glao chun dul isteach sa ghlao seo.",
   "calls.onlyCreator": "Ní féidir ach leis an duine a rinne an nasc seo é a chúlghairm.",
   "calls.signInToJoin": "Logáil isteach chun dul isteach sa ghlao seo.",

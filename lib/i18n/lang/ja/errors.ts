@@ -91,6 +91,7 @@ export const ja: Translation<typeof en> = {
   "calls.openLinkFirst": "この通話に参加するには、通話リンクを開いてください。送ってくれた人に、もう一度共有してもらってください。",
   "calls.linkGone": "この通話リンクは、もう有効ではありません。",
   "calls.mediaFailed": "Parley はこの通話に接続できませんでした。退出してから、もう一度参加してください。",
+  "calls.encryptUnsupported": "このブラウザではグループ通話を暗号化できないため、通話を開始できませんでした。別のブラウザをお試しください。",
   "calls.openLink": "この通話に参加するには、通話リンクを開いてください。",
   "calls.onlyCreator": "このリンクを取り消せるのは、作成した人だけです。",
   "calls.signInToJoin": "この通話に参加するには、サインインしてください。",

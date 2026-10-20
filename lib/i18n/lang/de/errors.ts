@@ -92,6 +92,7 @@ export const de: Translation<typeof en> = {
   "calls.openLinkFirst": "Öffnen Sie den Anruf-Link, um diesem Anruf beizutreten. Bitten Sie die Person, die ihn geschickt hat, ihn Ihnen erneut zu teilen.",
   "calls.linkGone": "Dieser Anruf-Link ist nicht mehr gültig.",
   "calls.mediaFailed": "Parley konnte diesen Anruf nicht verbinden. Verlassen Sie ihn und treten Sie erneut bei.",
+  "calls.encryptUnsupported": "Dieser Browser kann Gruppenanrufe nicht verschlüsseln, deshalb wurde der Anruf nicht gestartet. Probiere einen anderen Browser.",
   "calls.openLink": "Öffnen Sie den Anruf-Link, um diesem Anruf beizutreten.",
   "calls.onlyCreator": "Nur die Person, die diesen Link erstellt hat, kann ihn widerrufen.",
   "calls.signInToJoin": "Melden Sie sich an, um diesem Anruf beizutreten.",

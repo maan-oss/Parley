@@ -93,6 +93,7 @@ export const sv: Translation<typeof en> = {
   "calls.openLinkFirst": "Öppna samtalslänken för att ansluta till samtalet. Be den som skickade den dela den med er igen.",
   "calls.linkGone": "Den här samtalslänken är inte längre giltig.",
   "calls.mediaFailed": "Parley kunde inte ansluta samtalet. Lämna det och anslut igen.",
+  "calls.encryptUnsupported": "Den här webbläsaren kan inte kryptera gruppsamtal, så samtalet startade inte. Prova en annan webbläsare.",
   "calls.openLink": "Öppna samtalslänken för att ansluta till samtalet.",
   "calls.onlyCreator": "Bara personen som skapade länken kan återkalla den.",
   "calls.signInToJoin": "Logga in för att ansluta till samtalet.",

@@ -93,6 +93,7 @@ export const fil: Translation<typeof en> = {
   "calls.openLinkFirst": "Buksan ang link ng tawag para sumali sa tawag na ito. Pakisabihan ang nagpadala nito na ibahagi itong muli sa inyo.",
   "calls.linkGone": "Hindi na wasto ang link ng tawag na ito.",
   "calls.mediaFailed": "Hindi maikonekta ng Parley ang tawag na ito. Umalis dito at sumali muli.",
+  "calls.encryptUnsupported": "Hindi kayang i-encrypt ng browser na ito ang group call, kaya hindi nagsimula ang tawag. Subukan ang ibang browser.",
   "calls.openLink": "Buksan ang link ng tawag para sumali sa tawag na ito.",
   "calls.onlyCreator": "Ang gumawa lang ng link na ito ang maaaring magbawi nito.",
   "calls.signInToJoin": "Mag-sign in para sumali sa tawag na ito.",

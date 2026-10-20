@@ -93,6 +93,7 @@ export const az: Translation<typeof en> = {
   "calls.openLinkFirst": "Bu zənglə qoşulmaq üçün zəng keçidini açın. Göndərən şəxsdən onu yenidən paylaşmasını xahiş edin.",
   "calls.linkGone": "Bu zəng keçidi artıq etibarlı deyil.",
   "calls.mediaFailed": "Parley bu zəngi qoşa bilmədi. Zəngdən çıxın və yenidən qoşulun.",
+  "calls.encryptUnsupported": "Bu brauzer qrup zənglərini şifrələyə bilmir, ona görə zəng başlamadı. Başqa brauzer sınayın.",
   "calls.openLink": "Bu zənglə qoşulmaq üçün zəng keçidini açın.",
   "calls.onlyCreator": "Bu keçidi yalnız onu yaradan şəxs ləğv edə bilər.",
   "calls.signInToJoin": "Bu zənglə qoşulmaq üçün daxil olun.",

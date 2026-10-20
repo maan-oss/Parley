@@ -256,6 +256,12 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
       started.current = true;
       return;
     }
+    // Accepted on the ring: the join starts here, once this page is on screen (see IncomingGroupCall).
+    if (dir === "in" && onThis && group.phase === "incoming") {
+      started.current = true;
+      void controller.accept();
+      return;
+    }
     if (group.phase === "live" || group.phase === "incoming") return;
     if (dir === "start") {
       started.current = true;

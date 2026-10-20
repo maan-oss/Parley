@@ -63,21 +63,35 @@ const inboundAudio = (page) =>
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ARGS });
 const ctxs = await Promise.all(PEOPLE.map(() => browser.newContext({ viewport: { width: 1000, height: 700 } })));
-// Ada's page keeps every RTCPeerConnection it opens, so the test can read their stats.
-await ctxs[0].addInitScript(() => {
-  window.__pcs = [];
-  const Native = window.RTCPeerConnection;
-  window.RTCPeerConnection = class extends Native {
-    constructor(...args) {
-      super(...args);
-      window.__pcs.push(this);
-    }
-  };
-});
+// Every page keeps the RTCPeerConnections it opens, so the test can read their stats.
+for (const c of ctxs) {
+  await c.addInitScript(() => {
+    window.__pcs = [];
+    const Native = window.RTCPeerConnection;
+    window.RTCPeerConnection = class extends Native {
+      constructor(...args) {
+        super(...args);
+        window.__pcs.push(this);
+      }
+    };
+  });
+}
 const pages = await Promise.all(ctxs.map((c) => c.newPage()));
 const [A, B] = pages;
 const errors = [];
 pages.forEach((p, i) => p.on("pageerror", (e) => errors.push(`${PEOPLE[i].name}: ${e.message}`)));
+// Warnings and errors each page logs, so a join that stalls shows what the browser said about it.
+const consoleLines = pages.map(() => []);
+pages.forEach((p, i) => p.on("console", (m) => {
+  if (m.type() === "error" || m.type() === "warning") consoleLines[i].push(m.text().slice(0, 240));
+}));
+// Requests each page has started and not yet finished, so a join that stalls shows what it was still waiting on.
+const inFlight = pages.map(() => new Map());
+pages.forEach((p, i) => {
+  p.on("request", (r) => inFlight[i].set(r, Date.now()));
+  p.on("requestfinished", (r) => inFlight[i].delete(r));
+  p.on("requestfailed", (r) => inFlight[i].delete(r));
+});
 
 try {
   await Promise.all(PEOPLE.map((who, i) => signUp(pages[i], who)));
@@ -102,11 +116,19 @@ try {
   await A.waitForURL(/\/group-call\//, { timeout: T });
   await A.getByText("Ringing…", { exact: true }).waitFor({ timeout: T });
   await Promise.all(
-    pages.slice(1).map(async (page) => {
+    pages.slice(1).map(async (page, j) => {
       const ring = page.getByRole("dialog", { name: /Incoming group/ });
       await ring.waitFor({ timeout: T });
+      const accepted = Date.now();
       await ring.getByRole("button", { name: "Accept", exact: true }).click();
-      await page.waitForURL(/\/group-call\//, { timeout: T });
+      // Diagnostic: if the call screen hasn't opened after 8 s, show what this page is still waiting on.
+      const slow = setTimeout(() => {
+        const now = Date.now();
+        console.log(`slow ${PEOPLE[j + 1].name}: still on ${page.url().replace(BASE, "")} after ${now - accepted} ms`);
+        for (const [r, at] of inFlight[j + 1]) console.log(`  waiting ${PEOPLE[j + 1].name}: ${r.method()} ${r.url().replace(BASE, "").slice(0, 120)} for ${now - at} ms`);
+      }, 8000);
+      await page.waitForURL(/\/group-call\//, { timeout: T }).finally(() => clearTimeout(slow));
+      console.log(`accept ${PEOPLE[j + 1].name}: call screen open ${Date.now() - accepted} ms after accepting`);
     }),
   );
   log(true, "six people accept the ring and join");
@@ -114,16 +136,41 @@ try {
   for (const page of pages) {
     await page.waitForFunction(() => document.querySelectorAll("[data-peer]").length === 7, null, { timeout: T });
   }
+  console.log(`seven shown ${Date.now() % 1000000}`);
   log(true, "every page shows seven people in the call");
 
   // Ada's connection receives six remote audio streams that carry packets. Give the media a few seconds to settle.
   const deadline = Date.now() + 60000;
   let streams = 0;
+  // The clock is printed with each change in the count, so a slow stream shows when it arrived.
+  console.log(`media wait starts ${Date.now() % 1000000}`);
+  let shown = -1;
   while (Date.now() < deadline && streams < 6) {
     await A.waitForTimeout(1000);
     streams = await inboundAudio(A);
+    if (streams !== shown) { console.log(`streams ${streams} at ${Date.now() % 1000000}`); shown = streams; }
   }
   log(streams === 6, "Ada's connection carries six remote audio streams", `${streams} carrying packets`);
+  if (streams !== 6) {
+    // Diagnostic: what each page sent and received on audio, to tell a sender that never sent from a receiver that never got it.
+    for (const [i, page] of pages.entries()) {
+      const report = await page.evaluate(async () => {
+        const out = [];
+        for (const pc of window.__pcs) {
+          const stats = await pc.getStats();
+          const rows = [];
+          stats.forEach((r) => {
+            if ((r.kind ?? r.mediaType) !== "audio") return;
+            if (r.type === "outbound-rtp") rows.push(`out sent=${r.packetsSent ?? 0}`);
+            if (r.type === "inbound-rtp") rows.push(`in recv=${r.packetsReceived ?? 0}`);
+          });
+          out.push(`${pc.connectionState}: ${rows.join(", ")}`);
+        }
+        return out;
+      }).catch((err) => [`error ${err.message.split("\n")[0]}`]);
+      console.log(`audio ${PEOPLE[i].name}: ${report.join(" | ")}`);
+    }
+  }
   await A.screenshot({ path: path.join(OUT, "1-seven-in-call.png") });
 
   // The others leave. Ada is left alone, so the call ends for her.
@@ -152,6 +199,13 @@ try {
   log(true, "a video call through the server: each side's picture plays on the other");
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);
+  console.log("urls:", pages.map((p) => p.url().replace(BASE, "")).join(" | "));
+  consoleLines.forEach((lines, i) => {
+    if (lines.length) console.log(`console ${PEOPLE[i].name}:`, lines.slice(-4).join(" || "));
+  });
+  inFlight.forEach((reqs, i) => {
+    for (const [r, at] of reqs) console.log(`in flight ${PEOPLE[i].name}: ${r.method()} ${r.url().replace(BASE, "").slice(0, 140)} for ${Date.now() - at} ms`);
+  });
   for (const [i, p] of [A, B].entries()) await p.screenshot({ path: path.join(OUT, `fail-${i}.png`) }).catch(() => {});
   process.exitCode = 1;
 } finally {

@@ -93,6 +93,7 @@ export const vi: Translation<typeof en> = {
   "calls.openLinkFirst": "Hãy mở liên kết cuộc gọi để tham gia cuộc gọi này. Hãy nhờ người đã gửi chia sẻ lại cho bạn.",
   "calls.linkGone": "Liên kết cuộc gọi này không còn hợp lệ nữa.",
   "calls.mediaFailed": "Parley không thể kết nối cuộc gọi này. Hãy rời đi và tham gia lại.",
+  "calls.encryptUnsupported": "Trình duyệt này không thể mã hóa cuộc gọi nhóm, nên cuộc gọi chưa bắt đầu. Hãy thử trình duyệt khác.",
   "calls.openLink": "Hãy mở liên kết cuộc gọi để tham gia cuộc gọi này.",
   "calls.onlyCreator": "Chỉ người đã tạo liên kết này mới có thể thu hồi nó.",
   "calls.signInToJoin": "Hãy đăng nhập để tham gia cuộc gọi này.",

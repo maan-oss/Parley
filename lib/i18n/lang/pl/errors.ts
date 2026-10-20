@@ -99,6 +99,7 @@ export const pl: Translation<typeof en> = {
   "calls.openLinkFirst": "Otwórz link do rozmowy, aby do niej dołączyć. Poproś osobę, która go wysłała, o ponowne udostępnienie.",
   "calls.linkGone": "Ten link do rozmowy nie jest już ważny.",
   "calls.mediaFailed": "Parley nie może połączyć tej rozmowy. Wyjdź z niej i dołącz ponownie.",
+  "calls.encryptUnsupported": "Ta przeglądarka nie potrafi szyfrować połączeń grupowych, więc połączenie się nie rozpoczęło. Spróbuj innej przeglądarki.",
   "calls.openLink": "Otwórz link do rozmowy, aby do niej dołączyć.",
   "calls.onlyCreator": "Tylko osoba, która utworzyła ten link, może go cofnąć.",
   "calls.signInToJoin": "Zaloguj się, aby dołączyć do tej rozmowy.",

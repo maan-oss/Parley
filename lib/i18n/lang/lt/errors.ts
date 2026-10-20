@@ -95,6 +95,7 @@ export const lt: Translation<typeof en> = {
   "calls.openLinkFirst": "Atidarykite skambučio nuorodą, kad prisijungtumėte prie šio skambučio. Paprašykite to, kas ją atsiuntė, bendrinti ją su jumis dar kartą.",
   "calls.linkGone": "Ši skambučio nuoroda nebegalioja.",
   "calls.mediaFailed": "Parley nepavyko prijungti šio skambučio. Palikite jį ir prisijunkite dar kartą.",
+  "calls.encryptUnsupported": "Ši naršyklė negali šifruoti grupinių skambučių, todėl skambutis nepradėtas. Pabandykite kitą naršyklę.",
   "calls.openLink": "Atidarykite skambučio nuorodą, kad prisijungtumėte prie šio skambučio.",
   "calls.onlyCreator": "Tik asmuo, sukūręs šią nuorodą, gali ją panaikinti.",
   "calls.signInToJoin": "Prisijunkite, kad galėtumėte prisijungti prie šio skambučio.",

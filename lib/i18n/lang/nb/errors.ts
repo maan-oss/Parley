@@ -93,6 +93,7 @@ export const nb: Translation<typeof en> = {
   "calls.openLinkFirst": "Åpne samtalelenken for å bli med i denne samtalen. Be den som sendte den, om å dele den med deg på nytt.",
   "calls.linkGone": "Denne samtalelenken er ikke gyldig lenger.",
   "calls.mediaFailed": "Parley kunne ikke koble til denne samtalen. Forlat den, og bli med igjen.",
+  "calls.encryptUnsupported": "Denne nettleseren kan ikke kryptere gruppesamtaler, så samtalen startet ikke. Prøv en annen nettleser.",
   "calls.openLink": "Åpne samtalelenken for å bli med i denne samtalen.",
   "calls.onlyCreator": "Bare personen som laget denne lenken kan trekke den tilbake.",
   "calls.signInToJoin": "Logg inn for å bli med i denne samtalen.",

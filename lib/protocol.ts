@@ -34,6 +34,8 @@ export type GroupEvent =
   | { kind: "state"; callId: Id; userId: Id; video: boolean; screen: boolean }
   | { kind: "producer"; callId: Id; userId: Id; producerId: Id; track: "audio" | "video" }
   | { kind: "producerClosed"; callId: Id; userId: Id; producerId: Id }
+  // A media key from someone in the call, sealed to this person's devices (lib/call-keys.ts). The server carries it as it is.
+  | { kind: "keys"; callId: Id; from: Id; cipher: string }
   // "revoked" and "expired" end a call link's room: its maker turned the link off, or its 24 hours ran out.
   | { kind: "ended"; callId: Id; reason: "hangup" | "timeout" | "revoked" | "expired" };
 

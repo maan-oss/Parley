@@ -93,6 +93,7 @@ export const fi: Translation<typeof en> = {
   "calls.openLinkFirst": "Avaa puhelulinkki liittyäksenne tähän puheluun. Pyydä linkin lähettäjää jakamaan se teille uudelleen.",
   "calls.linkGone": "Tämä puhelulinkki ei ole enää kelvollinen.",
   "calls.mediaFailed": "Parley ei voinut yhdistää tätä puhelua. Poistu ja liity uudelleen.",
+  "calls.encryptUnsupported": "Tämä selain ei voi salata ryhmäpuheluita, joten puhelu ei alkanut. Kokeile toista selainta.",
   "calls.openLink": "Avaa puhelulinkki liittyäksenne tähän puheluun.",
   "calls.onlyCreator": "Vain linkin luoja voi peruuttaa sen.",
   "calls.signInToJoin": "Kirjaudu sisään liittyäksenne tähän puheluun.",

@@ -541,6 +541,11 @@ export function sealSignalText(userId: string, text: string): Promise<string> {
   return sealText(text, [userId]);
 }
 
+// Seals one text for every device of these people at once, in one envelope. Each device opens only its own part.
+export function sealSignalTextFor(userIds: string[], text: string): Promise<string> {
+  return sealText(text, userIds);
+}
+
 // Opens a call signal sealed to this device by one of the devices of `userId`. Returns its text, or null when this device
 // can't read it. Not kept either.
 export function openSignalText(userId: string, cipher: string): Promise<string | null> {

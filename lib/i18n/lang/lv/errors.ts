@@ -95,6 +95,7 @@ export const lv: Translation<typeof en> = {
   "calls.openLinkFirst": "Lai pievienotos šim zvanam, atveriet zvana saiti. Lūdziet personai, kas to nosūtīja, kopīgot to ar jums vēlreiz.",
   "calls.linkGone": "Šī zvana saite vairs nav derīga.",
   "calls.mediaFailed": "Parley nevarēja savienoties ar šo zvanu. Atstājiet to un pievienojieties vēlreiz.",
+  "calls.encryptUnsupported": "Šis pārlūks nevar šifrēt grupas zvanus, tāpēc zvans netika sākts. Izmēģiniet citu pārlūku.",
   "calls.openLink": "Lai pievienotos šim zvanam, atveriet zvana saiti.",
   "calls.onlyCreator": "Tikai persona, kas izveidoja šo saiti, to var atsaukt.",
   "calls.signInToJoin": "Pieteikties, lai pievienotos šim zvanam.",

@@ -91,6 +91,7 @@ export const uz: Translation<typeof en> = {
   "calls.openLinkFirst": "Bu qo‘ng‘iroqqa qo‘shilish uchun qo‘ng‘iroq havolasini oching. Uni yuborgan odamdan havolani yana ulashishini so‘rang.",
   "calls.linkGone": "Bu qo‘ng‘iroq havolasi endi to‘g‘ri emas.",
   "calls.mediaFailed": "Parley bu qo‘ng‘iroqni ulay olmadi. Undan chiqib, qayta qo‘shiling.",
+  "calls.encryptUnsupported": "Bu brauzer guruh qo‘ng‘iroqlarini shifrlay olmaydi, shu sababli qo‘ng‘iroq boshlanmadi. Boshqa brauzerni sinab ko‘ring.",
   "calls.openLink": "Bu qo‘ng‘iroqqa qo‘shilish uchun qo‘ng‘iroq havolasini oching.",
   "calls.onlyCreator": "Bu havolani faqat uni yaratgan odam bekor qila oladi.",
   "calls.signInToJoin": "Bu qo‘ng‘iroqqa qo‘shilish uchun kiring.",

@@ -92,6 +92,7 @@ export const ko: Translation<typeof en> = {
   "calls.openLinkFirst": "이 통화에 참여하려면 통화 링크를 여세요. 보낸 사람에게 링크를 다시 공유해 달라고 요청하세요.",
   "calls.linkGone": "이 통화 링크는 더 이상 유효하지 않아요.",
   "calls.mediaFailed": "Parley가 이 통화를 연결하지 못했어요. 나간 뒤 다시 참여하세요.",
+  "calls.encryptUnsupported": "이 브라우저는 그룹 통화를 암호화할 수 없어서 통화를 시작하지 못했습니다. 다른 브라우저를 사용해 보세요.",
   "calls.openLink": "이 통화에 참여하려면 통화 링크를 여세요.",
   "calls.onlyCreator": "링크를 만든 사람만 취소할 수 있어요.",
   "calls.signInToJoin": "이 통화에 참여하려면 로그인하세요.",

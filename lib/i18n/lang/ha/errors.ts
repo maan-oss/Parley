@@ -92,6 +92,7 @@ export const ha: Translation<typeof en> = {
   "calls.openLinkFirst": "Ku buɗe hanyar haɗin kira don shiga wannan kira. Ku nemi wanda ya aiko ta ya sake raba muku ita.",
   "calls.linkGone": "Wannan hanyar haɗin kira ba ta da inganci yanzu.",
   "calls.mediaFailed": "Parley ba ta iya haɗa wannan kira ba. Ku bar shi, sannan ku sake shiga.",
+  "calls.encryptUnsupported": "Wannan burauza ba zai iya ɓoye kiran rukuni ba, don haka kiran bai fara ba. Gwada wata burauza.",
   "calls.openLink": "Ku buɗe hanyar haɗin kira don shiga wannan kira.",
   "calls.onlyCreator": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya soke ta.",
   "calls.signInToJoin": "Ku shiga don shiga wannan kira.",
