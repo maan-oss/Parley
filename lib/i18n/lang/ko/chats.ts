@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ko: Translation<typeof en> = {
+  "imported": "가져온 채팅",
   "new.fromContacts": "휴대폰 연락처에서",
   "new.fromContactsHint": "연락처의 번호를 확인해요",
   "new.importing": "확인하는 중…",

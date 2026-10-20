@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const si: Translation<typeof en> = {
+  "imported": "ආයාත කළ චැට්",
   "new.fromContacts": "දුරකථනයේ සම්බන්ධතාවලින්",
   "new.fromContactsHint": "ඔබේ සම්බන්ධතාවල අංක පරීක්ෂා කරන්න",
   "new.importing": "පරීක්ෂා කරමින්…",

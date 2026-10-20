@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const te: Translation<typeof en> = {
+  "step.chats": "దిగుమతి",
+  "chats.title": "మీ చాట్‌లను తీసుకురావాలా?",
+  "chats.text": "WhatsApp లేదా Telegram నుండి చాట్‌లను దిగుమతి చేయండి. అవి ఈ పరికరంలోనే ఉంటాయి.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "పేరు",
   "step.about": "గురించి",

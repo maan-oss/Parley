@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ja: Translation<typeof en> = {
+  "imported": "読み込んだチャット",
   "new.fromContacts": "スマホの連絡先から",
   "new.fromContactsHint": "連絡先の番号を確認します",
   "new.importing": "確認しています…",

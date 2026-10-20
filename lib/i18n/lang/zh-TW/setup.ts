@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const zhTW: Translation<typeof en> = {
+  "step.chats": "匯入",
+  "chats.title": "匯入您的聊天？",
+  "chats.text": "從 WhatsApp 或 Telegram 匯入聊天。它們會保存在這台裝置上。",
   "step.name": "名稱",
   "step.about": "自我介紹",
   "step.interests": "興趣",

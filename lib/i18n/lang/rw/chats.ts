@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const rw: Translation<typeof en> = {
+  "imported": "Ibiganiro byinjijwe",
   "new.fromContacts": "Kuva mu bitabo bya telefoni yawe",
   "new.fromContactsHint": "Reba nimero ziri mu bitabo byawe",
   "new.importing": "Birimo gusuzumwa…",

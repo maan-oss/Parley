@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const th: Translation<typeof en> = {
+  "imported": "แชทที่นำเข้า",
   "new.fromContacts": "จากรายชื่อติดต่อในโทรศัพท์ของคุณ",
   "new.fromContactsHint": "ตรวจสอบหมายเลขจากรายชื่อติดต่อของคุณ",
   "new.importing": "กำลังตรวจสอบ…",

@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const ka: Translation<typeof en> = {
+  "step.chats": "იმპორტი",
+  "chats.title": "შემოვიტანოთ თქვენი ჩატები?",
+  "chats.text": "შემოიტანეთ ჩატები WhatsApp-იდან ან Telegram-იდან. ისინი ამ მოწყობილობაზე დარჩება.",
   "step.name": "სახელი",
   "step.about": "შესახებ",
   "step.interests": "ინტერესები",

@@ -151,7 +151,7 @@ const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, d
 const A = track(await ctxA.newPage(), "fleur");
 const B = track(await ctxB.newPage(), "ravi");
 // Words people wrote (names, the status texts, the list and group names) are never translated.
-const names = [FLEUR.name, RAVI.name, FLEUR.handle, RAVI.handle, "Bonjour de Paris", "Famille", "Équipe"];
+const names = [FLEUR.name, RAVI.name, FLEUR.handle, RAVI.handle, "Bonjour de Paris", "Famille", "Équipe", "WhatsApp", "Telegram"];
 
 // The left-over-words check for a page: Latin words in Hindi, English words in French.
 async function noEnglish(page, lang, where) {

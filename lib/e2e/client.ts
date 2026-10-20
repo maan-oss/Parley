@@ -6,6 +6,7 @@ import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, stat
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
 import { clearAll, deleteItem, getItem, sealStore, setItem } from "./store";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
+import { clearImports } from "@/lib/import/store";
 import * as OlmLib from "@matrix-org/olm";
 
 // Topped up when the server holds fewer than this many one-time keys for this device.
@@ -153,6 +154,7 @@ export function ownDevice(userId: string): Promise<Identity> {
         identityCache = null;
         deviceCache.clear();
         await clearAll();
+        await clearImports();
       }
       await setItem("kv", "owner", userId);
     }
@@ -178,6 +180,7 @@ export function forgetDevice(): Promise<void> {
     deviceCache.clear();
     navigator.serviceWorker?.controller?.postMessage({ type: "forget" });
     await clearAll();
+    await clearImports();
   });
 }
 

@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const ur: Translation<typeof en> = {
+  "step.chats": "درآمد",
+  "chats.title": "کیا اپنی چیٹس لانی ہیں؟",
+  "chats.text": "WhatsApp یا Telegram سے چیٹس درآمد کریں۔ وہ اسی ڈیوائس پر رہیں گی۔",
   "step.name": "نام",
   "step.about": "تعارف",
   "step.interests": "دلچسپیاں",

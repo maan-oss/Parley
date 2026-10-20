@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const sw: Translation<typeof en> = {
+  "imported": "Mazungumzo yaliyoingizwa",
   "new.fromContacts": "Kutoka kwenye anwani za simu yako",
   "new.fromContactsHint": "Kagua namba kutoka kwenye anwani zako",
   "new.importing": "Inakagua…",

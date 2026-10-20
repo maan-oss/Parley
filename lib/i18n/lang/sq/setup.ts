@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const sq: Translation<typeof en> = {
+  "step.chats": "Importo",
+  "chats.title": "Të sjellim bisedat e tua?",
+  "chats.text": "Importo biseda nga WhatsApp ose Telegram. Ato qëndrojnë në këtë pajisje.",
   "step.name": "Emri",
   "step.about": "Rreth jush",
   "step.interests": "Pëlqimet",

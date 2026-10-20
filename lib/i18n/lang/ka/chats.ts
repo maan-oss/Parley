@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ka: Translation<typeof en> = {
+  "imported": "იმპორტირებული ჩატები",
   "new.fromContacts": "ტელეფონის კონტაქტებიდან",
   "new.fromContactsHint": "შეამოწმეთ ნომრები თქვენი კონტაქტებიდან",
   "new.importing": "მოწმდება…",

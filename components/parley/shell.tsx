@@ -374,6 +374,8 @@ function screenTitle(pathname: string, state: State, t: Translate): string | nul
       return id && Object.hasOwn(SECTION_TITLES, id) ? t(SECTION_TITLES[id]) : t("settings.title");
     case "starred":
       return t("chats.starred");
+    case "imports":
+      return t("settings.import.title");
     case "new":
       return id === "group" ? t("chats.menu.newGroup") : id === "broadcast" ? t("chats.menu.newBroadcast") : t("chats.newChat");
     case "setup":

@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const tr: Translation<typeof en> = {
+  "step.chats": "İçe aktar",
+  "chats.title": "Sohbetlerini getirelim mi?",
+  "chats.text": "WhatsApp veya Telegram'dan sohbet içe aktar. Sohbetler bu cihazda kalır.",
   "step.name": "Ad",
   "step.about": "Hakkında",
   "step.interests": "İlgi alanları",

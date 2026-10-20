@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const af: Translation<typeof en> = {
+  "imported": "Ingevoerde klets",
   "new.fromContacts": "Van u foon se kontakte",
   "new.fromContactsHint": "Kontroleer nommers uit u kontakte",
   "new.importing": "Kontroleer…",

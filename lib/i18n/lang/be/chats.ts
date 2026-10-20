@@ -8,6 +8,7 @@ import type { en } from "../../ns/chats";
 // "feedback.*" is the Report a bug sheet the rail opens (FeedbackSheet in chat-controls.tsx).
 
 export const be: Translation<typeof en> = {
+  "imported": "Імпартаваныя чаты",
   "new.fromContacts": "З кантактаў вашага тэлефона",
   "new.fromContactsHint": "Праверыць нумары з кантактаў",
   "new.importing": "Правяраем…",

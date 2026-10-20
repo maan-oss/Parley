@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const vi: Translation<typeof en> = {
+  "imported": "Trò chuyện đã nhập",
   "new.fromContacts": "Từ danh bạ điện thoại của bạn",
   "new.fromContactsHint": "Kiểm tra số trong danh bạ của bạn",
   "new.importing": "Đang kiểm tra…",

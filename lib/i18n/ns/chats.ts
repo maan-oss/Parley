@@ -7,6 +7,7 @@ import type { Messages } from "../types";
 // "feedback.*" is the Report a bug sheet the rail opens (FeedbackSheet in chat-controls.tsx).
 
 export const en = {
+  "imported": "Imported chats",
   "new.fromContacts": "From your phone’s contacts",
   "new.fromContactsHint": "Check numbers from your contacts",
   "new.importing": "Checking…",

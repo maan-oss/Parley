@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const hu: Translation<typeof en> = {
+  "step.chats": "Importálás",
+  "chats.title": "Importálod a csevegéseidet?",
+  "chats.text": "Csevegések importálása WhatsAppból vagy Telegramból. Ezen az eszközön maradnak.",
   "step.name": "Név",
   "step.about": "Bemutatkozás",
   "step.interests": "Érdeklődési körök",

@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const fa: Translation<typeof en> = {
+  "step.chats": "وارد کردن",
+  "chats.title": "گفتگوهایتان را وارد کنید؟",
+  "chats.text": "گفتگوها را از WhatsApp یا Telegram وارد کنید. روی همین دستگاه می‌مانند.",
   "step.name": "نام",
   "step.about": "درباره",
   "step.interests": "علاقه‌مندی‌ها",

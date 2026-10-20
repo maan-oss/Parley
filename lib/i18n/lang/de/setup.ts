@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const de: Translation<typeof en> = {
+  "step.chats": "Importieren",
+  "chats.title": "Deine Chats importieren?",
+  "chats.text": "Importiere Chats aus WhatsApp oder Telegram. Sie bleiben auf diesem Gerät.",
   "step.name": "Name",
   "step.about": "Info",
   "step.interests": "Interessen",

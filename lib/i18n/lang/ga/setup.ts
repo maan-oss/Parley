@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const ga: Translation<typeof en> = {
+  "step.chats": "Iompórtáil",
+  "chats.title": "Tabhair do chomhráite isteach?",
+  "chats.text": "Iompórtáil comhráite ó WhatsApp nó Telegram. Fanfaidh siad ar an bhfeiste seo.",
   "step.name": "Ainm",
   "step.about": "Faoi",
   "step.interests": "Spéiseanna",

@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const vi: Translation<typeof en> = {
+  "step.chats": "Nhập",
+  "chats.title": "Nhập trò chuyện của bạn?",
+  "chats.text": "Nhập trò chuyện từ WhatsApp hoặc Telegram. Chúng sẽ ở lại trên thiết bị này.",
   "step.name": "Tên",
   "step.about": "Giới thiệu",
   "step.interests": "Sở thích",

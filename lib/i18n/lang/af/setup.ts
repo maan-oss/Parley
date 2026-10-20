@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const af: Translation<typeof en> = {
+  "step.chats": "Voer in",
+  "chats.title": "Wil jy jou klets invoer?",
+  "chats.text": "Voer klets in vanaf WhatsApp of Telegram. Hulle bly op hierdie toestel.",
   "step.name": "Naam",
   "step.about": "Oor",
   "step.interests": "Belangstellings",

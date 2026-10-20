@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const az: Translation<typeof en> = {
+  "step.chats": "İdxal",
+  "chats.title": "Söhbətlərinizi gətirmək istəyirsiniz?",
+  "chats.text": "WhatsApp və ya Telegram-dan söhbətləri idxal edin. Onlar bu cihazda qalır.",
   "step.name": "Ad",
   "step.about": "Haqqında",
   "step.interests": "Maraqlar",

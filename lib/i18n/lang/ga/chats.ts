@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ga: Translation<typeof en> = {
+  "imported": "Comhráite iompórtáilte",
   "new.fromContacts": "Ó theagmhálacha do ghutháin",
   "new.fromContactsHint": "Seiceáil uimhreacha ó do theagmhálacha",
   "new.importing": "Ag seiceáil…",

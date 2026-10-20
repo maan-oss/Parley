@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ru: Translation<typeof en> = {
+  "imported": "Импортированные чаты",
   "new.fromContacts": "Из контактов телефона",
   "new.fromContactsHint": "Проверить номера из контактов",
   "new.importing": "Проверяем…",

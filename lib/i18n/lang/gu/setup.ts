@@ -4,6 +4,9 @@ import type { en } from "../../ns/setup";
 // The first-run setup, one question a screen, then a finish screen. Words it shares with Settings come from the
 // settings namespace.
 export const gu: Translation<typeof en> = {
+  "step.chats": "આયાત",
+  "chats.title": "તમારી ચેટ લાવીએ?",
+  "chats.text": "WhatsApp અથવા Telegram માંથી ચેટ આયાત કરો. તે આ ડિવાઇસ પર રહેશે.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "નામ",
   "step.about": "વિશે",

@@ -5,6 +5,9 @@ import type { Messages } from "../types";
 // sizes, theme names) come from the settings namespace.
 
 export const en = {
+  "step.chats": "Import",
+  "chats.title": "Bring in your chats?",
+  "chats.text": "Import chats from WhatsApp or Telegram. They stay on this device.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Name",
   "step.about": "About",

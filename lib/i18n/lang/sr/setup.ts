@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const sr: Translation<typeof en> = {
+  "step.chats": "Uvoz",
+  "chats.title": "Uvezi svoja ćaskanja?",
+  "chats.text": "Uvezi ćaskanja iz WhatsApp-a ili Telegrama. Ostaju na ovom uređaju.",
   "step.name": "Ime",
   "step.about": "O vama",
   "step.interests": "Interesovanja",

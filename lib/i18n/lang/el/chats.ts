@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const el: Translation<typeof en> = {
+  "imported": "Εισαγόμενες συνομιλίες",
   "new.fromContacts": "Από τις επαφές του τηλεφώνου σας",
   "new.fromContactsHint": "Ελέγξτε αριθμούς από τις επαφές σας",
   "new.importing": "Έλεγχος…",

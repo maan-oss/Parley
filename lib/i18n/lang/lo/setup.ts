@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const lo: Translation<typeof en> = {
+  "step.chats": "ນຳເຂົ້າ",
+  "chats.title": "ນຳເຂົ້າແຊັດຂອງທ່ານບໍ?",
+  "chats.text": "ນຳເຂົ້າແຊັດຈາກ WhatsApp ຫຼື Telegram. ແຊັດຈະຢູ່ໃນອຸປະກອນນີ້.",
   // ການຕັ້ງຄ່າທຳອິດ
   "step.name": "ຊື່",
   "step.about": "ກ່ຽວກັບ",

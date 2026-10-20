@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const zhTW: Translation<typeof en> = {
+  "imported": "已匯入的聊天",
   "new.fromContacts": "來自你手機的聯絡人",
   "new.fromContactsHint": "檢查聯絡人中的電話號碼",
   "new.importing": "檢查中…",

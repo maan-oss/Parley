@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const hu: Translation<typeof en> = {
+  "imported": "Importált csevegések",
   "new.fromContacts": "A telefonja névjegyeiből",
   "new.fromContactsHint": "Névjegyei számainak ellenőrzése",
   "new.importing": "Ellenőrzés…",

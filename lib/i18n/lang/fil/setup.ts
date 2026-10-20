@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const fil: Translation<typeof en> = {
+  "step.chats": "Import",
+  "chats.title": "Dalhin ang mga chat mo?",
+  "chats.text": "Mag-import ng chat mula sa WhatsApp o Telegram. Mananatili sila sa device na ito.",
   "step.name": "Pangalan",
   "step.about": "Tungkol",
   "step.interests": "Mga hilig",

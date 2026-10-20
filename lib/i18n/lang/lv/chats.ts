@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lv: Translation<typeof en> = {
+  "imported": "Importētās tērzēšanas",
   "new.fromContacts": "No jūsu tālruņa kontaktiem",
   "new.fromContactsHint": "Pārbaudiet numurus no kontaktiem",
   "new.importing": "Pārbauda…",

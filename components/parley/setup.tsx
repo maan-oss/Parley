@@ -13,6 +13,7 @@ import { Avatar, Button, CharCount, DUR, EASE, fade, fadeFast, IconButton, nearL
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { AreaEditor, Chip, InterestsEditor, LanguagesEditor, PartLabel, VisibilityChoice } from "./meet-editors";
 import { useI18n, useT } from "./i18n";
+import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
 import type { Key, Translate } from "@/lib/i18n";
 
 // The first-run setup: one question a screen, then a finish screen. Next saves what changed on that screen, Skip
@@ -22,6 +23,7 @@ import type { Key, Translate } from "@/lib/i18n";
 const STEPS = [
   { key: "name", label: "setup.step.name" },
   { key: "about", label: "setup.step.about" },
+  { key: "chats", label: "setup.step.chats" },
   { key: "speak", label: "setup.step.speak" },
   { key: "interests", label: "setup.step.interests" },
   { key: "nearby", label: "setup.step.nearby" },
@@ -110,6 +112,9 @@ export function Setup({ next }: { next: string | null }) {
   const key = STEPS[step].key;
   const last = step === STEPS.length - 1;
   const alerts = useAlerts(key === "alerts" && !finished);
+  const imports = useChatImport();
+  // While a file is being read or saved on the chats screen, Next and Skip wait for it.
+  const importBusy = key === "chats" && (imports.phase === "reading" || imports.phase === "saving");
   // On the alerts screen, until the browser has been asked, the main button asks it.
   const asking = key === "alerts" && (alerts.status.kind === "checking" || alerts.status.kind === "ready" || alerts.status.kind === "busy");
   const name = profile.name ?? state.me.name;
@@ -162,6 +167,7 @@ export function Setup({ next }: { next: string | null }) {
   const discard = () => {
     if (key === "name" || key === "about") setProfile({});
     else if (key === "privacy") setPrivacy({});
+    else if (key === "chats") imports.reset();
     else clearMeet(MEET_KEYS[key] ?? []);
   };
 
@@ -220,6 +226,7 @@ export function Setup({ next }: { next: string | null }) {
       />
     ),
     about: <AboutStep focus={moved} about={about} onAbout={(v) => setProfile((p) => ({ ...p, about: v }))} onEnter={onNext} />,
+    chats: <ChatsStep focus={moved} flow={imports} />,
     speak: <SpeakStep focus={moved} value={shownMeet} onChange={editMeet} />,
     interests: <InterestsStep focus={moved} value={shownMeet} onChange={editMeet} />,
     nearby: <NearbyStep focus={moved} value={shownMeet} onChange={editMeet} />,
@@ -232,8 +239,13 @@ export function Setup({ next }: { next: string | null }) {
       <Bell size={17} strokeWidth={1.9} aria-hidden />
       {alerts.status.kind === "busy" ? t("setup.alerts.turningOn") : t("setup.alerts.turnOn")}
     </Button>
+  ) : key === "chats" && imports.phase === "review" ? (
+    // The file's chats are chosen; this brings them in, and the footer's Next waits until then.
+    <Button onClick={() => void imports.save()} disabled={!imports.ready || leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
+      {imports.chosen > 0 ? t("settings.import.review.import", { count: imports.chosen }) : t("settings.import.review.none")}
+    </Button>
   ) : (
-    <Button onClick={onNext} disabled={leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
+    <Button onClick={onNext} disabled={leaving || importBusy} className="w-full md:order-last md:w-auto md:min-w-[112px]">
       {last ? t("setup.finish") : t("common.next")}
     </Button>
   );
@@ -283,7 +295,7 @@ export function Setup({ next }: { next: string | null }) {
                   )}
                   <span className="flex-1" />
                   {(!last || asking) && (
-                    <Button variant="ghost" onClick={onSkip} disabled={leaving} className="-me-2 md:me-0">
+                    <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 md:me-0">
                       {step === 0 ? t("setup.skipSetup") : asking ? t("setup.alerts.notNow") : t("common.skip")}
                     </Button>
                   )}
@@ -563,6 +575,25 @@ function NearbyStep({ focus, value, onChange }: StepProps) {
       <Part title={t("meet.visibility.label")}>
         <VisibilityChoice id="meet-visibility" value={value.visibility} onChange={(visibility) => onChange({ visibility })} />
       </Part>
+    </>
+  );
+}
+
+// ----- 3. Chats (optional): bring in a WhatsApp or Telegram export -----
+
+// The heading follows the import's own step; the picker, the review and the progress are in ImportPanel. Skipping
+// the screen keeps nothing from it.
+function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
+  const t = useT();
+  const title =
+    flow.phase === "done" ? "settings.import.done.title" : flow.phase === "review" || flow.phase === "saving" ? "settings.import.review.title" : "setup.chats.title";
+  const idle = flow.phase === "idle" || flow.phase === "reading";
+  return (
+    <>
+      <StepHead title={t(title)} focus={focus}>
+        {idle ? t("setup.chats.text") : undefined}
+      </StepHead>
+      <ImportPanel flow={flow} inline={false} heading={false} />
     </>
   );
 }

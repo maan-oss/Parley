@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ta: Translation<typeof en> = {
+  "imported": "இறக்குமதி செய்யப்பட்ட அரட்டைகள்",
   "new.fromContacts": "உங்கள் தொலைபேசித் தொடர்புகளிலிருந்து",
   "new.fromContactsHint": "உங்கள் தொடர்புகளின் எண்களைச் சரிபார்",
   "new.importing": "சரிபார்க்கிறது…",

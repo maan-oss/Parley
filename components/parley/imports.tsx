@@ -1,0 +1,324 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { ArrowLeft, FileText, FileUp, FileX, Lock, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { cn } from "@/lib/cn";
+import { deleteChat, listChats, loadMessages, mediaUrl, type ChatDetails, type StoredMessage } from "@/lib/import/store";
+import { Empty, Group, IconButton, Loading, Row, Sheet, Button } from "./ui";
+import { ScrollPage } from "./shell";
+import { ImportPanel, useChatImport } from "./import-chats";
+import { ContactsFilePanel } from "./contacts-file";
+import { useI18n, useT } from "./i18n";
+
+// The chats brought in from other apps, kept on this device. The list opens one chat at a time; a chat reads
+// as it was in the export, and nothing in it is sent anywhere.
+
+const SOURCE = { whatsapp: "WhatsApp", telegram: "Telegram" } as const;
+
+function back(router: ReturnType<typeof useRouter>) {
+  if (window.history.length > 1) router.back();
+  else router.push("/imports");
+}
+
+export function ImportsScreen() {
+  const router = useRouter();
+  const t = useT();
+  const flow = useChatImport();
+  const [chats, setChats] = useState<ChatDetails[] | null>(null);
+
+  const refresh = () =>
+    listChats()
+      .then((all) => setChats([...all].sort((a, b) => b.importedAt - a.importedAt)))
+      .catch(() => setChats([]));
+
+  useEffect(() => {
+    void refresh();
+  }, []);
+  // A save that just finished shows up in the list without a reload.
+  useEffect(() => {
+    if (flow.phase === "done") void refresh();
+  }, [flow.phase]);
+
+  return (
+    <>
+      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router)} />
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("settings.import.title")}</h1>
+        </div>
+      </header>
+      <ScrollPage>
+        {chats === null ? (
+          <Loading className="py-12" />
+        ) : chats.length === 0 ? (
+          <Empty icon={FileUp} title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />
+        ) : (
+          <Group>
+            {chats.map((c) => (
+              <Row
+                key={c.id}
+                icon={FileText}
+                title={c.title}
+                subtitle={[t("settings.import.count", { count: c.messageCount }), SOURCE[c.source]].join(" · ")}
+                href={`/imports/${encodeURIComponent(c.id)}`}
+              />
+            ))}
+          </Group>
+        )}
+        <section className="px-4 pt-6 md:px-6" aria-label={t("settings.import.row.title")}>
+          <div className="glass rounded-[22px] p-4">
+            <ImportPanel flow={flow} inline />
+          </div>
+        </section>
+        <section className="px-4 pt-6 pb-2 md:px-6" aria-label={t("settings.import.contacts.title")}>
+          <div className="glass rounded-[22px] p-4">
+            <ContactsFilePanel />
+          </div>
+        </section>
+      </ScrollPage>
+    </>
+  );
+}
+
+export function ImportedChatScreen({ id }: { id: string }) {
+  const router = useRouter();
+  const t = useT();
+  // undefined while loading, null when there is no such chat on this device.
+  const [chat, setChat] = useState<ChatDetails | null | undefined>(undefined);
+  const [messages, setMessages] = useState<StoredMessage[]>([]);
+  const [asking, setAsking] = useState(false);
+  const [removing, setRemoving] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void Promise.all([listChats(), loadMessages(id)])
+      .then(([all, msgs]) => {
+        if (!alive) return;
+        setChat(all.find((c) => c.id === id) ?? null);
+        setMessages(msgs);
+      })
+      .catch(() => {
+        if (alive) setChat(null);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [id]);
+
+  const remove = async () => {
+    setRemoving(true);
+    try {
+      await deleteChat(id);
+      router.replace("/imports");
+    } catch {
+      setRemoving(false);
+      setAsking(false);
+    }
+  };
+
+  return (
+    <>
+      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
+        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => back(router)} />
+        <div className="min-w-0 flex-1">
+          <h1 dir="auto" className="truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">
+            {chat ? chat.title : t("settings.import.title")}
+          </h1>
+          {chat && (
+            <p className="truncate text-[13px] text-muted-foreground tabular-nums">
+              {[t("settings.import.count", { count: chat.messageCount }), SOURCE[chat.source]].join(" · ")}
+            </p>
+          )}
+        </div>
+      </header>
+      <ScrollPage>
+        {chat === undefined && <Loading className="py-12" />}
+        {chat === null && <Empty icon={FileX} title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />}
+        {chat && (
+          <>
+            <p className="mx-5 mb-4 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground md:mx-4">
+              <Lock size={14} className="mt-0.5 shrink-0" aria-hidden />
+              {t("settings.import.viewer.note")}
+            </p>
+            <ul role="list" className="flex flex-col px-4 md:px-6">
+              {messages.map((m, i) => (
+                <ImportedLine key={`${i}`} m={m} chat={chat} prev={messages[i - 1]} />
+              ))}
+            </ul>
+            <div className="px-4 pt-10 md:px-6">
+              <Group>
+                <Row icon={Trash2} title={t("settings.import.remove")} danger chevron={false} onClick={() => setAsking(true)} />
+              </Group>
+            </div>
+            <Sheet open={asking} onClose={() => setAsking(false)} title={t("settings.import.remove.title")}>
+              <div className="flex flex-col gap-4 px-5 pb-6">
+                <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.remove.text")}</p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Button variant="glass" onClick={() => setAsking(false)}>
+                    {t("common.cancel")}
+                  </Button>
+                  <Button variant="destructive" onClick={() => void remove()} disabled={removing}>
+                    {t("settings.import.remove.confirm")}
+                  </Button>
+                </div>
+              </div>
+            </Sheet>
+          </>
+        )}
+      </ScrollPage>
+    </>
+  );
+}
+
+// One line of the chat: a day divider when the day changes, a note from WhatsApp or Telegram, or a message
+// bubble. A message from the person who imported it sits on the right, as in Parley's own chats.
+function ImportedLine({ m, chat, prev }: { m: StoredMessage; chat: ChatDetails; prev: StoredMessage | undefined }) {
+  const { format: f } = useI18n();
+  const dayBreak = !prev || new Date(prev.at).toDateString() !== new Date(m.at).toDateString();
+  const divider = dayBreak ? (
+    <li className="flex justify-center pt-4 pb-2">
+      <span className="glass rounded-full px-3 py-1 text-[12px] font-medium text-muted-foreground">{f.dayLabel(m.at)}</span>
+    </li>
+  ) : null;
+
+  if (m.kind === "system") {
+    return (
+      <>
+        {divider}
+        <li className="flex justify-center py-1.5">
+          <p dir="auto" className="max-w-[80%] text-center text-[12.5px] leading-snug text-muted-foreground">
+            {m.text}
+          </p>
+        </li>
+      </>
+    );
+  }
+
+  const mine = chat.me !== "" && m.from === chat.me;
+  const showName = !mine && m.from !== "" && (dayBreak || prev?.from !== m.from || prev?.kind === "system") && chat.senders.length > 1;
+  return (
+    <>
+      {divider}
+      <li className={cn("flex flex-col py-[3px]", mine ? "items-end" : "items-start")}>
+        {showName && (
+          <span dir="auto" className="px-2.5 pb-0.5 text-[12px] font-semibold text-muted-foreground">
+            {m.from}
+          </span>
+        )}
+        <div
+          className={cn(
+            "max-w-[84%] overflow-hidden rounded-[18px] px-3 py-2 text-[15px] leading-snug md:max-w-[min(64%,480px)]",
+            mine ? "rounded-ee-[5px] bg-(--bubble-out) text-(--bubble-out-text)" : "rounded-es-[5px] bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]",
+          )}
+        >
+          {m.kind === "media" && <ImportedMedia m={m} />}
+          {m.text && (
+            <p dir="auto" className={cn("whitespace-pre-wrap break-words", m.kind === "media" && "mt-1.5")}>
+              {m.text}
+            </p>
+          )}
+        </div>
+        <span className="px-1.5 pt-0.5 text-[11px] text-muted-foreground tabular-nums">{f.clock(m.at)}</span>
+      </li>
+    </>
+  );
+}
+
+// A file from the export. Pictures, video and sound play where they are; other files open or download. A file the
+// export doesn't contain says so. Files load when they scroll near the screen, so a long chat stays light.
+function ImportedMedia({ m }: { m: StoredMessage }) {
+  const t = useT();
+  const { format: f } = useI18n();
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useVisible(ref);
+  const url = useMediaUrl(visible && m.mediaKey ? m.mediaKey : null);
+  const name = m.media ?? "";
+  const mime = m.mime ?? "";
+
+  let body: ReactNode;
+  if (!m.mediaKey || m.missing) {
+    body = (
+      <div className="flex items-center gap-2 rounded-[12px] border border-dashed border-current/25 px-3 py-2.5 text-[13px] opacity-80">
+        <FileX size={16} strokeWidth={1.8} aria-hidden />
+        {t("settings.import.media.missing")}
+      </div>
+    );
+  } else if (!url) {
+    body = <div aria-hidden className="h-40 w-[260px] max-w-full animate-pulse rounded-[12px] bg-current/10" />;
+  } else if (mime.startsWith("image/")) {
+    // The picture's own name is what a screen reader hears; the export doesn't describe the picture. It's a blob URL on
+    // this device, which the image optimiser can't serve, so a plain <img> is right here.
+    // eslint-disable-next-line @next/next/no-img-element
+    body = <img src={url} alt={name} className="max-h-[360px] w-[260px] max-w-full rounded-[12px] object-cover" />;
+  } else if (mime.startsWith("video/")) {
+    body = <video src={url} controls preload="metadata" aria-label={name} className="w-[260px] max-w-full rounded-[12px]" />;
+  } else if (mime.startsWith("audio/")) {
+    body = <audio src={url} controls preload="metadata" aria-label={name} className="w-[260px] max-w-full" />;
+  } else {
+    body = (
+      <a href={url} download={name} className="flex items-center gap-3 rounded-[12px] bg-current/[0.06] p-2.5 hover:bg-current/[0.1]">
+        <FileText size={20} strokeWidth={1.8} aria-hidden />
+        <span dir="auto" className="min-w-0 flex-1 truncate text-[14px]">
+          {name}
+        </span>
+        <span className="shrink-0 text-[12px] opacity-70 tabular-nums">{f.bytes(m.size ?? 0)}</span>
+        <span className="sr-only">{t("settings.import.media.open")}</span>
+      </a>
+    );
+  }
+
+  return (
+    <div ref={ref} className="max-w-full">
+      {body}
+    </div>
+  );
+}
+
+// Whether an element has come near the screen. Once it has, it stays so.
+function useVisible(ref: RefObject<HTMLElement | null>) {
+  // Without an observer (very old browsers), everything counts as visible at once.
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || visible) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, visible]);
+  return visible;
+}
+
+// A link to a file's bytes, made when it's needed and released when the file leaves the screen.
+function useMediaUrl(key: string | null) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!key) return;
+    let alive = true;
+    let made: string | null = null;
+    void mediaUrl(key)
+      .then((u) => {
+        if (!u) return;
+        if (alive) {
+          made = u;
+          setUrl(u);
+        } else {
+          URL.revokeObjectURL(u);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+      if (made) URL.revokeObjectURL(made);
+    };
+  }, [key]);
+  return url;
+}

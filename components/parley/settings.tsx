@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
-  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
+  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
   Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, type LucideIcon,
 } from "lucide-react";
@@ -1559,6 +1559,9 @@ function StorageSection() {
             <span className="text-end text-[14px] tabular-nums text-muted-foreground">{r.value}</span>
           </div>
         ))}
+      </Group>
+      <Group>
+        <Row icon={FileUp} title={t("settings.import.row.title")} subtitle={t("settings.import.row.sub")} href="/imports" />
       </Group>
       <Group note={t("settings.storage.zipNote")} className="mb-0">
         <Row icon={Download} title={t("settings.data.download")} subtitle={t("settings.data.downloadSub")} chevron={false} onClick={() => downloadData(toast, t)} />

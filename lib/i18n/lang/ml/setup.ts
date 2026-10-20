@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const ml: Translation<typeof en> = {
+  "step.chats": "ഇമ്പോർട്ട്",
+  "chats.title": "നിങ്ങളുടെ ചാറ്റുകൾ കൊണ്ടുവരണോ?",
+  "chats.text": "WhatsApp അല്ലെങ്കിൽ Telegram-ൽ നിന്ന് ചാറ്റുകൾ ഇമ്പോർട്ട് ചെയ്യുക. അവ ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.",
   "step.name": "പേര്",
   "step.about": "വിവരം",
   "step.interests": "താൽപ്പര്യങ്ങൾ",

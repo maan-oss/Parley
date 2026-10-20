@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const zu: Translation<typeof en> = {
+  "step.chats": "Ngenisa",
+  "chats.title": "Ufuna ukuletha izingxoxo zakho?",
+  "chats.text": "Ngenisa izingxoxo ezivela ku-WhatsApp noma ku-Telegram. Zizohlala kule divayisi.",
   "step.name": "Igama",
   "step.about": "Mayelana",
   "step.interests": "Izintandokazi",

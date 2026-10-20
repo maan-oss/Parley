@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const ur: Translation<typeof en> = {
+  "imported": "درآمد شدہ چیٹس",
   "new.fromContacts": "آپ کے فون کے رابطوں سے",
   "new.fromContactsHint": "اپنے رابطوں کے نمبر چیک کریں",
   "new.importing": "چیک ہو رہا ہے…",

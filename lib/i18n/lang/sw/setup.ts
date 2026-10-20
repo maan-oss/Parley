@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const sw: Translation<typeof en> = {
+  "step.chats": "Ingiza",
+  "chats.title": "Ungependa kuleta mazungumzo yako?",
+  "chats.text": "Ingiza mazungumzo kutoka WhatsApp au Telegram. Yatabaki kwenye kifaa hiki.",
   "step.name": "Jina",
   "step.about": "Kuhusu",
   "step.interests": "Mambo unayopenda",

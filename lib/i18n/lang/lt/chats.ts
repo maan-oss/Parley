@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const lt: Translation<typeof en> = {
+  "imported": "Importuoti pokalbiai",
   "new.fromContacts": "Iš jūsų telefono kontaktų",
   "new.fromContactsHint": "Patikrinti kontaktų numerius",
   "new.importing": "Tikrinama…",

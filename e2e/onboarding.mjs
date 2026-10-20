@@ -21,9 +21,10 @@ const CY = { name: "Cy Onboard", handle: `cyo${R}`, pw: "setup-pass-3" };
 const DEE = { name: "Dee Before", handle: `deeo${R}`, pw: "setup-pass-4" };
 const ABOUT = "Tuning the difference engine";
 const ABOUT2 = "Back from the workshop";
-const TOTAL = 7; // name, about, languages, interests, nearby, privacy, alerts (then the finish screen)
+const TOTAL = 8; // name, about, chats (optional import), languages, interests, nearby, privacy, alerts (then the finish screen)
 const NAME_Q = "What should people call you?";
 const ABOUT_Q = "Say a little about you";
+const CHATS_Q = "Bring in your chats?";
 const SPEAK_Q = "What languages do you speak?";
 const INTERESTS_Q = "What are you into?";
 const NEARBY_Q = "Where are you?";
@@ -205,21 +206,23 @@ try {
   await A.waitForTimeout(300);
   await shot(A, "3-desktop-about.png");
   await button(A, "Next").click();
-  await atStep(A, 3, SPEAK_Q);
+  await atStep(A, 3, CHATS_Q);
+  await button(A, "Skip").click();
+  await atStep(A, 4, SPEAK_Q);
   await check("Next saves the about line", waitDoc(ADA.handle, (d) => d.me.about === ABOUT, "Ada's about"));
 
   // Languages: English from the quick picks, kept on Next.
   await pickLanguage(A, "English");
   await shot(A, "3b-desktop-languages.png");
   await button(A, "Next").click();
-  await atStep(A, 4, INTERESTS_Q);
+  await atStep(A, 5, INTERESTS_Q);
   await check("Next saves the language Ada picked", waitUser(ADA.handle, (u) => u.languages.includes('"en"'), "Ada's language"));
 
   // Interests: skipped, so none are saved. Nearby: skipped, so no area is saved.
   await button(A, "Skip").click();
-  await atStep(A, 5, NEARBY_Q);
+  await atStep(A, 6, NEARBY_Q);
   await button(A, "Skip").click();
-  await atStep(A, 6, PRIVACY_Q);
+  await atStep(A, 7, PRIVACY_Q);
   const skipped = await userOf(ADA.handle);
   log(!skipped.area_label && (!skipped.interests || skipped.interests === "[]"), "Skip on interests and nearby saves neither");
 
@@ -231,7 +234,7 @@ try {
   await A.waitForTimeout(300);
   await shot(A, "4-desktop-privacy.png");
   await button(A, "Next").click();
-  await atStep(A, 7, ALERTS_Q);
+  await atStep(A, 8, ALERTS_Q);
   await check("Next saves the privacy choice, and only that", waitDoc(ADA.handle, (d) => d.settings.lastSeen === "contacts" && d.settings.photoVisibility === "everyone" && d.settings.readReceipts === true, "lastSeen contacts"));
 
   // 5. Alerts: the browser hasn't been asked yet. Ada allows notifications when it asks, and alerts are on.
@@ -278,13 +281,15 @@ try {
   await button(C, "Next").click();
   await atStep(C, 2, ABOUT_Q);
   await button(C, "Next").click();
-  await atStep(C, 3, SPEAK_Q);
+  await atStep(C, 3, CHATS_Q);
+  await button(C, "Skip").click();
+  await atStep(C, 4, SPEAK_Q);
   await button(C, "Next").click();
-  await atStep(C, 4, INTERESTS_Q);
+  await atStep(C, 5, INTERESTS_Q);
   await button(C, "Next").click();
-  await atStep(C, 5, NEARBY_Q);
+  await atStep(C, 6, NEARBY_Q);
   await button(C, "Next").click();
-  await atStep(C, 6, PRIVACY_Q);
+  await atStep(C, 7, PRIVACY_Q);
   await waitDoc(CY.handle, (d) => d.me.name === "Cy Partway", "Cy's name");
   await shot(C, "8-phone-privacy.png");
   await C.close();
@@ -299,16 +304,18 @@ try {
   await button(C, "Next").click();
   await atStep(C, 2, ABOUT_Q);
   await button(C, "Skip").click();
-  await atStep(C, 3, SPEAK_Q);
+  await atStep(C, 3, CHATS_Q);
   await button(C, "Skip").click();
-  await atStep(C, 4, INTERESTS_Q);
+  await atStep(C, 4, SPEAK_Q);
   await button(C, "Skip").click();
-  await atStep(C, 5, NEARBY_Q);
+  await atStep(C, 5, INTERESTS_Q);
   await button(C, "Skip").click();
-  await atStep(C, 6, PRIVACY_Q);
+  await atStep(C, 6, NEARBY_Q);
+  await button(C, "Skip").click();
+  await atStep(C, 7, PRIVACY_Q);
   await C.getByRole("tablist", { name: "Who can see when you were last online" }).getByRole("tab", { name: "Nobody", exact: true }).click();
   await button(C, "Skip").click();
-  await atStep(C, 7, ALERTS_Q);
+  await atStep(C, 8, ALERTS_Q);
   // Cy's browser hasn't allowed notifications. The screen says so plainly, and the setup carries on.
   await button(C, "Get alerts").click();
   await check(
@@ -342,17 +349,19 @@ try {
   log((await A.getByLabel("About", { exact: true }).inputValue()) === ABOUT, "the replay shows the saved about line");
   await A.getByLabel("About", { exact: true }).fill(ABOUT2);
   await button(A, "Next").click();
-  await atStep(A, 3, SPEAK_Q);
+  await atStep(A, 3, CHATS_Q);
+  await button(A, "Skip").click();
+  await atStep(A, 4, SPEAK_Q);
   log((await A.getByRole("button", { name: "Remove English", exact: true }).count()) === 1, "the replay shows the language already picked");
   await button(A, "Skip").click();
-  await atStep(A, 4, INTERESTS_Q);
+  await atStep(A, 5, INTERESTS_Q);
   await button(A, "Skip").click();
-  await atStep(A, 5, NEARBY_Q);
+  await atStep(A, 6, NEARBY_Q);
   await button(A, "Skip").click();
-  await atStep(A, 6, PRIVACY_Q);
+  await atStep(A, 7, PRIVACY_Q);
   log(await tabSelected(A, "Who can see when you were last online", "My contacts"), "the replay shows the saved privacy choice");
   await button(A, "Next").click();
-  await atStep(A, 7, ALERTS_Q);
+  await atStep(A, 8, ALERTS_Q);
   log((await A.getByText("Alerts are on for messages and calls", { exact: true }).count()) === 1, "the replay shows alerts already on");
   await shot(A, "12-desktop-replay-alerts.png");
   await button(A, "Finish").click();

@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const si: Translation<typeof en> = {
+  "step.chats": "ආයාත",
+  "chats.title": "ඔබේ චැට් ගෙන එන්නද?",
+  "chats.text": "WhatsApp හෝ Telegram වලින් චැට් ආයාත කරන්න. ඒවා මෙම උපාංගයේ පවතී.",
   "step.name": "නම",
   "step.about": "ගැන",
   "step.interests": "රුචිකත්ව",

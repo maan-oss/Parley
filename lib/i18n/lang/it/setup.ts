@@ -6,6 +6,9 @@ import type { en } from "../../ns/setup";
 // sizes, theme names) come from the settings namespace.
 
 export const it: Translation<typeof en> = {
+  "step.chats": "Importa",
+  "chats.title": "Vuoi importare le tue chat?",
+  "chats.text": "Importa chat da WhatsApp o Telegram. Restano su questo dispositivo.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Nome",
   "step.about": "Info",

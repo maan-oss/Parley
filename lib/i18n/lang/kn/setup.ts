@@ -2,6 +2,9 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/setup";
 
 export const kn: Translation<typeof en> = {
+  "step.chats": "ಆಮದು",
+  "chats.title": "ನಿಮ್ಮ ಚಾಟ್ಗಳನ್ನು ತರಬೇಕೇ?",
+  "chats.text": "WhatsApp ಅಥವಾ Telegram ನಿಂದ ಚಾಟ್ಗಳನ್ನು ಆಮದು ಮಾಡಿ. ಅವು ಈ ಸಾಧನದಲ್ಲಿಯೇ ಉಳಿಯುತ್ತವೆ.",
   "step.name": "ಹೆಸರು",
   "step.about": "ಬಗ್ಗೆ",
   "step.interests": "ಆಸಕ್ತಿಗಳು",

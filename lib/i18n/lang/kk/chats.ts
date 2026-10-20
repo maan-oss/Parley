@@ -2,6 +2,7 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/chats";
 
 export const kk: Translation<typeof en> = {
+  "imported": "Импортталған чаттар",
   "new.fromContacts": "Телефон контактілерінен",
   "new.fromContactsHint": "Контактілеріңіздегі нөмірлерді тексеру",
   "new.importing": "Тексерілуде…",

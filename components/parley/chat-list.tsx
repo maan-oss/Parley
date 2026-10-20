@@ -5,7 +5,7 @@ import { buzz } from "@/lib/buzz";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug } from "lucide-react";
+import { AlertCircle, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { systemText } from "@/lib/notices";
@@ -24,6 +24,7 @@ import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggl
 import { BroadcastSection } from "./broadcast";
 import { FolderSheet } from "./folders";
 import { useI18n } from "./i18n";
+import { useImportedCount } from "./import-chats";
 import { SIDEBAR_ITEMS } from "./shell";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
@@ -104,6 +105,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const { state, act, typing, toast, refresh, listView, setListView, lockedOpen, setLockedOpen, outbox } = useApp();
   const { t, dir, locale, format } = useI18n();
   const router = useRouter();
+  const importedCount = useImportedCount();
   const desktop = useIsDesktop();
   const now = useNow(30_000);
   const [query, setQuery] = useState("");
@@ -508,6 +510,14 @@ export function ChatList({ className, selectedId }: { className?: string; select
                 ariaLabel={hasFreshUpdates(state) ? t("chats.nav.updatesNew", { label: t("chats.nav.updates") }) : undefined}
                 onClick={() => router.push("/updates")}
                 trailing={hasFreshUpdates(state) ? <span className="size-2.5 rounded-full bg-(--fresh)" aria-hidden /> : <ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
+              />
+            )}
+            {importedCount > 0 && (
+              <ShelfRow
+                icon={FileUp}
+                label={t("chats.imported")}
+                onClick={() => router.push("/imports")}
+                trailing={<span className="text-[12.5px] text-muted-foreground tabular-nums">{format.number(importedCount)}</span>}
               />
             )}
             <ShelfRow
