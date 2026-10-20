@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { ArrowLeft, FileText, FileUp, FileX, ImageOff, Lock, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { clearChatMedia, deleteChat, listChats, loadMessages, mediaUrl, type ChatDetails, type StoredMessage } from "@/lib/import/store";
+import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type ChatDetails, type StoredMessage } from "@/lib/import/store";
+import { clearImportedMedia, removeImportedChat } from "@/lib/import/vault";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
 import { Empty, Group, IconButton, Loading, Row, Sheet, Button } from "./ui";
@@ -54,7 +55,8 @@ export function ImportsScreen() {
       dropShared();
       sharedRef.current = next;
       if (next.name.toLowerCase().endsWith(".vcf")) setSharedContacts(next);
-      else void pickRef.current(sharedFileOf(next));
+      // A file shared to Parley is imported straight away, all of its chats, and sent to the other devices.
+      else void pickRef.current(sharedFileOf(next), { save: true });
     };
     takeNext();
     const stop = onHandedOver(takeNext);
@@ -76,10 +78,11 @@ export function ImportsScreen() {
   useEffect(() => {
     void refresh();
   }, []);
-  // A save that just finished shows up in the list without a reload.
+  // A save that just finished shows up in the list without a reload, and so does a chat that arrives from another device.
   useEffect(() => {
     if (flow.phase === "done") void refresh();
   }, [flow.phase]);
+  useEffect(() => subscribeImports(() => void refresh()), []);
 
   return (
     <>
@@ -95,6 +98,12 @@ export function ImportsScreen() {
         ) : chats.length === 0 ? (
           <Empty icon={FileUp} title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />
         ) : (
+          <>
+            {chats.some((c) => c.pending) && (
+              <p role="status" className="px-5 pt-1 pb-3 text-[13px] text-muted-foreground md:px-6">
+                {t("settings.import.syncing")}
+              </p>
+            )}
           <Group>
             {chats.map((c) => (
               <Row
@@ -106,6 +115,7 @@ export function ImportsScreen() {
               />
             ))}
           </Group>
+          </>
         )}
         <section className="px-4 pt-6 md:px-6" aria-label={t("settings.import.row.title")}>
           <div className="glass rounded-[22px] p-4">
@@ -139,38 +149,45 @@ export function ImportedChatScreen({ id }: { id: string }) {
   const [askingClear, setAskingClear] = useState(false);
   const [clearing, setClearing] = useState(false);
 
+  // Reads the chat and its messages again: when they change here, and when the vault brings a change from another device.
   useEffect(() => {
     let alive = true;
-    void Promise.all([listChats(), loadMessages(id)])
-      .then(([all, msgs]) => {
-        if (!alive) return;
-        setChat(all.find((c) => c.id === id) ?? null);
-        setMessages(msgs);
-      })
-      .catch(() => {
-        if (alive) setChat(null);
-      });
+    const read = () =>
+      Promise.all([chatDetails(id), loadMessages(id)])
+        .then(([details, msgs]) => {
+          if (!alive) return;
+          setChat(details ?? null);
+          setMessages(msgs);
+        })
+        .catch(() => {
+          if (alive) setChat(null);
+        });
+    void read();
+    const off = subscribeImports(() => {
+      void read();
+    });
     return () => {
       alive = false;
+      off();
     };
   }, [id]);
 
-  // Removes the chat's files from this device and keeps its messages, then shows the messages again.
+  // Removes the chat's files from this device and from the account's other devices, and keeps its messages.
   const clearMedia = async () => {
     setClearing(true);
     try {
-      await clearChatMedia(id);
-      setMessages(await loadMessages(id));
+      await clearImportedMedia(id);
     } finally {
       setClearing(false);
       setAskingClear(false);
     }
   };
 
+  // Removes the chat here and on the account's other devices.
   const remove = async () => {
     setRemoving(true);
     try {
-      await deleteChat(id);
+      await removeImportedChat(id);
       router.replace("/imports");
     } catch {
       setRemoving(false);
@@ -209,7 +226,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
             </ul>
             <div className="px-4 pt-10 md:px-6">
               <Group>
-                {messages.some((m) => m.mediaKey) && (
+                {messages.some((m) => m.mediaKey || m.vault) && (
                   <Row icon={ImageOff} title={t("settings.import.media.clear")} chevron={false} onClick={() => setAskingClear(true)} />
                 )}
                 <Row icon={Trash2} title={t("settings.import.remove")} danger chevron={false} onClick={() => setAsking(true)} />
@@ -321,6 +338,9 @@ function ImportedMedia({ m }: { m: StoredMessage }) {
         {t("settings.import.media.cleared")}
       </div>
     );
+  } else if (!m.mediaKey && m.vault && !m.missing) {
+    // A file the account has, which this device is still fetching.
+    body = <div aria-hidden className="h-40 w-[260px] max-w-full animate-pulse rounded-[12px] bg-current/10" />;
   } else if (!m.mediaKey || m.missing) {
     body = (
       <div className="flex items-center gap-2 rounded-[12px] border border-dashed border-current/25 px-3 py-2.5 text-[13px] opacity-80">

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const id: Translation<typeof en> = {
   "step.chats": "Impor",
   "chats.title": "Impor chat kamu?",
-  "chats.text": "Impor chat dari WhatsApp atau Telegram. Chat tetap berada di perangkat ini.",
+  "chats.text": "Impor chat dari WhatsApp atau Telegram. Chat dienkripsi secara end-to-end dan tampil di semua perangkat Anda.",
   "step.name": "Nama",
   "step.about": "Tentang",
   "step.interests": "Minat",

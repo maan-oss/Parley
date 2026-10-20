@@ -33,9 +33,10 @@ Parley runs on our servers. Each one needs:
 5. The server settings below.
 6. Group calls and call links send their media to the server itself, so the media ports (`PARLEY_SFU_MIN_PORT` to `PARLEY_SFU_MAX_PORT`, UDP and TCP, 40000 to 40100 by default) are open to browsers, and `PARLEY_SFU_ANNOUNCED_IP` is the address they use to reach the server. A reverse proxy doesn't carry these ports.
 
-nginx needs two extra lines: send the header, and turn off buffering for the live event stream.
+nginx needs two extra lines: send the header, and turn off buffering for the live event stream. It also needs `client_max_body_size 110m;` (as above) so that imported chats and their files can be uploaded to the account's vault; without it nginx refuses the upload with 413.
 
 ```nginx
+client_max_body_size 110m;
 location / {
   proxy_pass http://127.0.0.1:3000;
   proxy_set_header Host $host;
@@ -195,6 +196,7 @@ The debug build may also use plain http, for a development server on the local n
 **What the shells add on top of the web app** (`android/app/src/main/java/app/parley/messenger/ParleyFilesPlugin.java`, `ios/App/App/ParleyFilesPlugin.swift`, and the `lib/native/` modules that call them):
 
 - **Share to Parley.** A WhatsApp or Telegram export, or a contacts file (.vcf), shared from another app's share sheet, or opened with Parley from a file manager or the iPhone's Files app, opens the import screen with the file already read. The file is copied into the app's cache and kept there until it is imported or the screen is left, so it survives a sign-in that happens later. Android: intent filters in `AndroidManifest.xml`. iPhone: document types in `Info.plist`, with a file-open URL handled by Capacitor's App plugin.
+- **Imported chats on all your devices.** A chat you import (a WhatsApp or Telegram export, from the setup or the import screen, or shared into Parley) is encrypted on the device with its pictures, videos and files, and kept in the account's vault on the server as sealed data. Only your own devices can open it: the vault key is sealed to each device with the same per-device encryption as messages, so a device that signs in gets the chats as soon as one of your other devices has sent it the key. A chat removed or with its media cleared on one device leaves the others as they sync, live while they are open. A chat imported while the device is offline waits on it and is sent when the connection comes back. Limits: a chat's text up to 64 MB, and a file up to 100 MB; a larger file stays on the device that imported it. The server can see how large each upload is and when it happens, not what it holds. If every device that holds the vault key loses its browser data, the vault can no longer be opened, so keep at least two devices signed in.
 - **Face or fingerprint for the app lock.** Turned on in Settings → Privacy → App lock, and only shown on a device that has one. The PIN always works.
 - **The phone's contacts.** On the New chat screen, the contacts plugin lists the people with a number, the person ticks who to check, and only those numbers are sent to the server for matching.
 

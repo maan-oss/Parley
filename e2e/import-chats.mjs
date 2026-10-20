@@ -178,31 +178,32 @@ try {
     }, "IMG-20240312-WA0001.jpg", { timeout: T }),
   ));
 
-  // Clear the chat's media: its pictures go from this device, its messages stay, and the file message says so.
+  // Clear the chat's media: its pictures go from every device, its messages stay, and the file message says so.
   await A.getByRole("button", { name: "Clear media", exact: true }).click();
   const sheet = A.getByRole("dialog");
   await sheet.getByRole("button", { name: "Clear media", exact: true }).click();
-  await check("a cleared file says so", A.getByText("Media cleared from this device", { exact: true }).first().waitFor({ timeout: T }));
+  await check("a cleared file says so", A.getByText("Media cleared", { exact: true }).first().waitFor({ timeout: T }));
   await check("clearing media takes its files off the device", storedMedia(A).then((n) => (n === 0 ? undefined : Promise.reject(new Error(`${n} files left`)))));
   await check("clearing media keeps the messages", A.getByText("Hello there", { exact: true }).waitFor({ timeout: T }));
 
   // It's still there after a reload: it's kept on this device, and its cleared file stays cleared.
   await A.reload();
   await check("the chat is still there after a reload", A.getByText("Hello there", { exact: true }).waitFor({ timeout: T }));
-  await check("a cleared file is still cleared after a reload", A.getByText("Media cleared from this device", { exact: true }).first().waitFor({ timeout: T }));
+  await check("a cleared file is still cleared after a reload", A.getByText("Media cleared", { exact: true }).first().waitFor({ timeout: T }));
 
   // Remove it. Its file goes too, and the list is empty.
   await A.getByRole("button", { name: "Remove chat", exact: true }).click();
   await A.getByRole("button", { name: "Remove", exact: true }).click();
   await A.waitForURL("**/imports", { timeout: T });
-  await check("removing a chat empties the list", A.getByText("No imported chats", { exact: true }).waitFor({ timeout: T }));
+  // The chat page and the list both say so for a moment while the page changes.
+  await check("removing a chat empties the list", A.getByText("No imported chats", { exact: true }).first().waitFor({ timeout: T }));
   await check("removing a chat takes it off the device", expectStored(A, 0));
 
   // Import again, from the Imported chats page this time.
   await picker(A).setInputFiles(fixture);
   await check("the page offers the same chat again", A.getByRole("checkbox", { name: "Ben Test", exact: true }).waitFor({ timeout: T }));
   await A.getByRole("button", { name: "Import 1 chat", exact: true }).click();
-  await check("the page says the chat is imported", A.getByText("They're on this device now, under Imported chats.", { exact: false }).waitFor({ timeout: T }));
+  await check("the page says the chat is imported", A.getByText("They're here now, and they reach your other devices as they sync.", { exact: false }).waitFor({ timeout: T }));
   await check("the list shows the chat again", A.getByRole("link", { name: /Ben Test/ }).waitFor({ timeout: T }));
 
   // A contacts file: its number is checked once, and it isn't on Parley, so the page says so.
@@ -218,7 +219,15 @@ try {
   await A.getByText("Sign out", { exact: true }).first().click();
   await A.getByRole("button", { name: "Sign out", exact: true }).last().click();
   await A.waitForURL("**/welcome", { timeout: T });
-  await check("signing out clears the imported chats", expectStored(A, 0));
+  await A.waitForLoadState("load", { timeout: T });
+  await check("signing out clears the imported chats", (async () => {
+    const end = Date.now() + T;
+    while (Date.now() < end) {
+      if ((await storedChats(A).catch(() => -1)) === 0) return;
+      await A.waitForTimeout(300);
+    }
+    throw new Error(`${await storedChats(A).catch(() => -1)} chats still stored`);
+  })());
 } catch (err) {
   log(false, "the import flow runs to the end", err.message.split("\n")[0]);
   if (page) {

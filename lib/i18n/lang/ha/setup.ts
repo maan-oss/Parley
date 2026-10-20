@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ha: Translation<typeof en> = {
   "step.chats": "Shigo da",
   "chats.title": "Kawo hirarrakinka?",
-  "chats.text": "Shigo da hirarraki daga WhatsApp ko Telegram. Za su zauna a wannan na'ura.",
+  "chats.text": "Shigo da hirarraki daga WhatsApp ko Telegram. Ana rufe su daga ƙarshe zuwa ƙarshe kuma suna bayyana a kan dukkan na'urorinka.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Suna",
   "step.about": "Game da ku",

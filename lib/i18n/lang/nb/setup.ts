@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const nb: Translation<typeof en> = {
   "step.chats": "Importer",
   "chats.title": "Vil du importere chattene dine?",
-  "chats.text": "Importer chatter fra WhatsApp eller Telegram. De blir på denne enheten.",
+  "chats.text": "Importer chatter fra WhatsApp eller Telegram. De er ende-til-ende-kryptert og vises på alle enhetene dine.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Navn",
   "step.about": "Om deg",

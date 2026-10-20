@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ja: Translation<typeof en> = {
   "step.chats": "読み込み",
   "chats.title": "チャットを読み込みますか？",
-  "chats.text": "WhatsApp または Telegram からチャットを読み込めます。デバイス内に保存されます。",
+  "chats.text": "WhatsApp または Telegram からチャットをインポートできます。エンドツーエンドで暗号化され、すべての端末に表示されます。",
   "step.name": "名前",
   "step.about": "自己紹介",
   "step.interests": "興味",

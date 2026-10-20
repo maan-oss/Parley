@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ta: Translation<typeof en> = {
   "step.chats": "இறக்குமதி",
   "chats.title": "உங்கள் அரட்டைகளைக் கொண்டு வரவா?",
-  "chats.text": "WhatsApp அல்லது Telegram-இலிருந்து அரட்டைகளை இறக்குமதி செய்யுங்கள். அவை இந்தச் சாதனத்திலேயே இருக்கும்.",
+  "chats.text": "WhatsApp அல்லது Telegram-இலிருந்து அரட்டைகளை இறக்குமதி செய்யுங்கள். அவை முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டு உங்கள் எல்லா சாதனங்களிலும் தோன்றும்.",
   "step.name": "பெயர்",
   "step.about": "பற்றி",
   "step.interests": "ஆர்வங்கள்",

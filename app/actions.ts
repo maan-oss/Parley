@@ -99,6 +99,7 @@ import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/h
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
 import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
 import { dropSessions } from "@/lib/server/bus";
+import { purgeVault } from "@/lib/server/vault";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import type { SignalPayload, TypingKind } from "@/lib/protocol";
@@ -537,6 +538,8 @@ export async function deleteAccount(password: string): Promise<Result> {
     // A group photo they set stays with the group.
     for (const { id } of await all<{ id: string }>("SELECT id FROM media WHERE owner_id = ? AND id NOT IN (SELECT photo FROM chats WHERE photo IS NOT NULL)", [row.id])) await removeMedia(id);
     await forgetMeet(row.id);
+    // Imported chats kept for the devices of the account: their stored bytes go with the account.
+    await purgeVault(row.id);
     await run("DELETE FROM users WHERE id = ?", [row.id]);
     forgetDoc(row.id);
     return ids;

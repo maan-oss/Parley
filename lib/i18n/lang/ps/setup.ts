@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ps: Translation<typeof en> = {
   "step.chats": "وارد کول",
   "chats.title": "خپل چتونه وارد کړم؟",
-  "chats.text": "له WhatsApp یا Telegram څخه چتونه راوړئ. هغه پر همدې وسیله پاتې کیږي.",
+  "chats.text": "له WhatsApp یا Telegram څخه چاټونه وارد کړئ. دا له پیل تر پایه کوډ شوي دي او په ټولو وسیلو کې ښکاري.",
   "step.name": "نوم",
   "step.about": "په اړه",
   "step.interests": "علاقې",

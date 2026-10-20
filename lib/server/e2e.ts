@@ -1,4 +1,6 @@
 import { all, one, run, tx } from "./pg";
+import { emit } from "./bus";
+import type { ServerEvent } from "../protocol";
 import { audienceOf, statusReaches } from "./status-audience";
 import { mayAddToGroups } from "./contacts";
 import { MAX_ENVELOPE_CHARS, parseEnvelope, type Envelope } from "../e2e/envelope";
@@ -70,7 +72,7 @@ export async function registerDevice(userId: string, sessionId: string, input: D
   if (!validKey(input.fallbackKey)) return { ok: false, code: "e2e.badKeys" };
   // The check that the device id is free (or already this person's) and the write are one transaction, so two people
   // can't register the same device id between them.
-  return tx<Outcome>(async () => {
+  const out = await tx<Outcome>(async () => {
     const taken = await one<{ user_id: string }>("SELECT user_id FROM e2e_devices WHERE id = ?", [input.deviceId]);
     if (taken && taken.user_id !== userId) return { ok: false, code: "e2e.badKeys" };
     await run("DELETE FROM e2e_devices WHERE session_id = ?", [sessionId]);
@@ -83,6 +85,9 @@ export async function registerDevice(userId: string, sessionId: string, input: D
     await insertKeys(input.deviceId, [input.fallbackKey], true);
     return { ok: true };
   });
+  // A new device may need the account's imported chats' key: the other devices of the account are told, and one of them sends it.
+  if (out.ok) emit(userId, { type: "vault" } satisfies ServerEvent);
+  return out;
 }
 
 // Adds one-time keys to this session's device. Returns how many are unclaimed afterwards.

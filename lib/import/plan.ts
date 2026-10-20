@@ -129,6 +129,8 @@ export async function saveImport(
       firstAt: Number.isFinite(firstAt) ? firstAt : 0,
       lastAt: Number.isFinite(lastAt) ? lastAt : 0,
       importedAt: Date.now(),
+      // Not in the account's vault yet: the vault sync sends it (lib/import/vault.ts).
+      pending: true,
     };
     await putChat(details, stored);
     result.chats += 1;

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const zhCN: Translation<typeof en> = {
   "step.chats": "导入",
   "chats.title": "导入您的聊天？",
-  "chats.text": "从 WhatsApp 或 Telegram 导入聊天。它们会保存在此设备上。",
+  "chats.text": "从 WhatsApp 或 Telegram 导入聊天。它们采用端到端加密，并会显示在你的所有设备上。",
   "step.name": "名字",
   "step.about": "简介",
   "step.interests": "兴趣",

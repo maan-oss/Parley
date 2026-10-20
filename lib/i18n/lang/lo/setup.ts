@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const lo: Translation<typeof en> = {
   "step.chats": "ນຳເຂົ້າ",
   "chats.title": "ນຳເຂົ້າແຊັດຂອງທ່ານບໍ?",
-  "chats.text": "ນຳເຂົ້າແຊັດຈາກ WhatsApp ຫຼື Telegram. ແຊັດຈະຢູ່ໃນອຸປະກອນນີ້.",
+  "chats.text": "ນຳເຂົ້າແຊັດຈາກ WhatsApp ຫຼື Telegram. ມັນຖືກເຂົ້າລະຫັດແບບ end-to-end ແລະ ສະແດງຢູ່ທຸກອຸປະກອນຂອງທ່ານ.",
   // ການຕັ້ງຄ່າທຳອິດ
   "step.name": "ຊື່",
   "step.about": "ກ່ຽວກັບ",

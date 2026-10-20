@@ -28,6 +28,7 @@ import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
 import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
 import { HISTORY_EVENT, HistoryShare } from "./history-share";
 import { bumpMatched } from "./bump-store";
+import { syncVault } from "@/lib/import/vault";
 
 interface Toast {
   id: string;
@@ -631,6 +632,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           }
           setStreamUp(true);
           setLinkUp(true);
+          // Imported chats: whatever changed while this device was away is fetched now (lib/import/vault.ts).
+          void syncVault().catch(() => undefined);
           // A fresh copy once whatever waited for the connection has gone, so nothing sent meanwhile is
           // briefly missing from it.
           void queue.current.then(() => resync(), () => resync());
@@ -704,6 +707,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         case "bump":
           // The server paired this phone with another one (lib/server/bump.ts). The sheet shows the other card.
           bumpMatched(event.event.id, event.event.person);
+          return;
+        // Imported chats changed on one of this person's devices, or a device needs the key to them (lib/import/vault.ts).
+        case "vault":
+          void syncVault().catch(() => undefined);
           return;
         case "connections":
           refreshRequests();

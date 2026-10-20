@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const fa: Translation<typeof en> = {
   "step.chats": "وارد کردن",
   "chats.title": "گفتگوهایتان را وارد کنید؟",
-  "chats.text": "گفتگوها را از WhatsApp یا Telegram وارد کنید. روی همین دستگاه می‌مانند.",
+  "chats.text": "گفتگوها را از WhatsApp یا Telegram وارد کنید. آن‌ها سرتاسر رمزنگاری می‌شوند و روی همه دستگاه‌های شما نمایش داده می‌شوند.",
   "step.name": "نام",
   "step.about": "درباره",
   "step.interests": "علاقه‌مندی‌ها",

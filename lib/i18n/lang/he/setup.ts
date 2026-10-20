@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const he: Translation<typeof en> = {
   "step.chats": "ייבוא",
   "chats.title": "לייבא את הצ'אטים שלך?",
-  "chats.text": "ייבא צ'אטים מ-WhatsApp או מ-Telegram. הם יישארו במכשיר הזה.",
+  "chats.text": "ייבא צ'אטים מ-WhatsApp או מ-Telegram. הם מוצפנים מקצה לקצה ומופיעים בכל המכשירים שלך.",
   "step.name": "שם",
   "step.about": "אודות",
   "step.interests": "תחומי עניין",

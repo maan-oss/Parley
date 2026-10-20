@@ -4,7 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { CircleAlert, FileUp, Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { planFile, saveImport, type ImportPlan, type PlanChat, type SaveResult } from "@/lib/import/plan";
-import { listChats } from "@/lib/import/store";
+import { listChats, subscribeImports } from "@/lib/import/store";
+import { syncVault } from "@/lib/import/vault";
 import { useApp } from "./provider";
 import { Button, Loading, Tick } from "./ui";
 import { PartLabel } from "./meet-editors";
@@ -31,33 +32,39 @@ export function useChatImport() {
 
   const chosen = plan ? plan.chats.filter((c) => c.include).length : 0;
 
-  const pick = async (file: Blob & { name: string }) => {
+  // Opens a file and reads its chats. With `save`, the chats are stored straight away, all of them (the one-tap route for a
+  // file shared to Parley); otherwise the person reviews them first.
+  const pick = async (file: Blob & { name: string }, options: { save?: boolean } = {}) => {
     setPhase("reading");
     setProblem(null);
+    let next: ImportPlan;
     try {
-      const next = await planFile(file, state.me.name);
+      next = await planFile(file, state.me.name);
       if (next.chats.length === 0) throw new Error("not an export");
-      setPlan(next);
-      setPhase("review");
     } catch (e) {
       // A file that can't be read at all is a read problem; anything else isn't an export this app knows.
       setProblem(e instanceof DOMException ? "read" : "notExport");
       setPhase("idle");
+      return;
     }
+    setPlan(next);
+    if (options.save) await storeChats(next);
+    else setPhase("review");
   };
 
   const edit = (key: number, patch: Partial<Pick<PlanChat, "include" | "me">>) =>
     setPlan((p) => (p ? { ...p, chats: p.chats.map((c) => (c.key === key ? { ...c, ...patch } : c)) } : p));
 
-  const save = async () => {
-    if (!plan || running.current || chosen === 0) return;
+  // Stores the chosen chats on this device, then starts sending them to the account's other devices (lib/import/vault.ts).
+  const storeChats = async (target: ImportPlan) => {
+    if (running.current || target.chats.filter((c) => c.include).length === 0) return;
     running.current = true;
     setPhase("saving");
     setProblem(null);
     setProgress({ done: 0, total: 0 });
     try {
       const res = await saveImport(
-        plan,
+        target,
         (done, total) => setProgress({ done, total }),
         // A chat that's stored is unticked, so trying again after a failure doesn't store it twice.
         (key) => edit(key, { include: false }),
@@ -65,6 +72,7 @@ export function useChatImport() {
       setResult(res);
       setPlan(null);
       setPhase("done");
+      void syncVault().catch(() => undefined);
     } catch {
       setProblem("read");
       setPhase("review");
@@ -72,6 +80,8 @@ export function useChatImport() {
       running.current = false;
     }
   };
+
+  const save = () => (plan ? storeChats(plan) : Promise.resolve());
 
   const reset = () => {
     if (running.current) return;
@@ -92,13 +102,19 @@ export function useImportedCount(): number {
   const [count, setCount] = useState(0);
   useEffect(() => {
     let alive = true;
-    listChats()
-      .then((chats) => {
-        if (alive) setCount(chats.length);
-      })
-      .catch(() => {});
+    const read = () =>
+      listChats()
+        .then((chats) => {
+          if (alive) setCount(chats.length);
+        })
+        .catch(() => {});
+    void read();
+    const off = subscribeImports(() => {
+      void read();
+    });
     return () => {
       alive = false;
+      off();
     };
   }, []);
   return count;

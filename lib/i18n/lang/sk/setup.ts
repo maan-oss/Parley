@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const sk: Translation<typeof en> = {
   "step.chats": "Import",
   "chats.title": "Importovať vaše konverzácie?",
-  "chats.text": "Importujte konverzácie z WhatsApp alebo Telegramu. Zostanú v tomto zariadení.",
+  "chats.text": "Importujte chaty z WhatsAppu alebo Telegramu. Sú šifrované end-to-end a zobrazujú sa na všetkých vašich zariadeniach.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Meno",
   "step.about": "O vás",

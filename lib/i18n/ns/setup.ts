@@ -7,7 +7,7 @@ import type { Messages } from "../types";
 export const en = {
   "step.chats": "Import",
   "chats.title": "Bring in your chats?",
-  "chats.text": "Import chats from WhatsApp or Telegram. They stay on this device.",
+  "chats.text": "Import chats from WhatsApp or Telegram. They are end-to-end encrypted and show on all your devices.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Name",
   "step.about": "About",

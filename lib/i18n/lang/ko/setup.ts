@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ko: Translation<typeof en> = {
   "step.chats": "가져오기",
   "chats.title": "채팅을 가져올까요?",
-  "chats.text": "WhatsApp 또는 Telegram에서 채팅을 가져오세요. 이 기기에만 저장됩니다.",
+  "chats.text": "WhatsApp 또는 Telegram에서 대화를 가져오세요. 종단간 암호화되며 모든 기기에 표시됩니다.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "이름",
   "step.about": "소개",

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const kn: Translation<typeof en> = {
   "step.chats": "ಆಮದು",
   "chats.title": "ನಿಮ್ಮ ಚಾಟ್ಗಳನ್ನು ತರಬೇಕೇ?",
-  "chats.text": "WhatsApp ಅಥವಾ Telegram ನಿಂದ ಚಾಟ್ಗಳನ್ನು ಆಮದು ಮಾಡಿ. ಅವು ಈ ಸಾಧನದಲ್ಲಿಯೇ ಉಳಿಯುತ್ತವೆ.",
+  "chats.text": "WhatsApp ಅಥವಾ Telegram ನಿಂದ ಚಾಟ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿ. ಅವು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದ್ದು ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
   "step.name": "ಹೆಸರು",
   "step.about": "ಬಗ್ಗೆ",
   "step.interests": "ಆಸಕ್ತಿಗಳು",

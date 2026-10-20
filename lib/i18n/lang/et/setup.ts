@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const et: Translation<typeof en> = {
   "step.chats": "Import",
   "chats.title": "Kas tuua sinu vestlused sisse?",
-  "chats.text": "Impordi vestlused WhatsAppist või Telegramist. Need jäävad sellesse seadmesse.",
+  "chats.text": "Impordi vestlusi WhatsAppist või Telegramist. Need on läbivalt krüptitud ja kuvatakse kõigis sinu seadmetes.",
   "step.name": "Nimi",
   "step.about": "Teave",
   "step.interests": "Huvid",

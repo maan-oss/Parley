@@ -69,4 +69,7 @@ export type ServerEvent =
   | { type: "resend"; event: ResendEvent }
   | { type: "bump"; event: BumpEvent }
   // A "say hi" request was sent to you, answered, or taken back. The browser refreshes the Meet people badge and lists.
-  | { type: "connections" };
+  | { type: "connections" }
+  // Imported chats changed, or a device of yours needs the key to them (lib/e2e/vault.ts). Each device asks the server what
+  // is new and fetches it; the event carries no content.
+  | { type: "vault" };

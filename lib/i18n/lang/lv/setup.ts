@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const lv: Translation<typeof en> = {
   "step.chats": "Importēt",
   "chats.title": "Importēt savas tērzēšanas?",
-  "chats.text": "Importējiet tērzēšanas no WhatsApp vai Telegram. Tās paliks šajā ierīcē.",
+  "chats.text": "Importējiet tērzēšanas no WhatsApp vai Telegram. Tās ir šifrētas no gala līdz galam un redzamas visās jūsu ierīcēs.",
   "step.name": "Vārds",
   "step.about": "Par jums",
   "step.interests": "Intereses",

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const da: Translation<typeof en> = {
   "step.chats": "Importér",
   "chats.title": "Vil du hente dine chats?",
-  "chats.text": "Importér chats fra WhatsApp eller Telegram. De bliver på denne enhed.",
+  "chats.text": "Importér chats fra WhatsApp eller Telegram. De er end-to-end-krypterede og vises på alle dine enheder.",
   "step.name": "Navn",
   "step.about": "Om dig",
   "step.interests": "Interesser",

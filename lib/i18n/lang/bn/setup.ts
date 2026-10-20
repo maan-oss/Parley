@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const bn: Translation<typeof en> = {
   "step.chats": "আমদানি",
   "chats.title": "আপনার চ্যাট আনবেন?",
-  "chats.text": "WhatsApp বা Telegram থেকে চ্যাট আমদানি করুন। সেগুলো এই ডিভাইসেই থাকবে।",
+  "chats.text": "WhatsApp বা Telegram থেকে চ্যাট আমদানি করুন। সেগুলো এন্ড-টু-এন্ড এনক্রিপ্টেড এবং আপনার সব ডিভাইসে দেখা যায়।",
   "step.name": "নাম",
   "step.about": "পরিচয়",
   "step.interests": "আগ্রহ",

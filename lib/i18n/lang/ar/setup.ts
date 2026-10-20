@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ar: Translation<typeof en> = {
   "step.chats": "استيراد",
   "chats.title": "هل تريد استيراد محادثاتك؟",
-  "chats.text": "استورد المحادثات من WhatsApp أو Telegram. ستبقى على هذا الجهاز.",
+  "chats.text": "استورد الدردشات من WhatsApp أو Telegram. وهي مشفّرة من الطرف إلى الطرف وتظهر على جميع أجهزتك.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "الاسم",
   "step.about": "النبذة",

@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ca: Translation<typeof en> = {
   "step.chats": "Importa",
   "chats.title": "Vols importar els teus xats?",
-  "chats.text": "Importa xats de WhatsApp o Telegram. Es queden en aquest dispositiu.",
+  "chats.text": "Importa xats de WhatsApp o Telegram. Estan xifrats de principi a fi i es mostren a tots els teus dispositius.",
   "step.name": "Nom",
   "step.about": "Sobre vostè",
   "step.interests": "Interessos",

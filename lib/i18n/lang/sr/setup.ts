@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const sr: Translation<typeof en> = {
   "step.chats": "Uvoz",
   "chats.title": "Uvezi svoja ćaskanja?",
-  "chats.text": "Uvezi ćaskanja iz WhatsApp-a ili Telegrama. Ostaju na ovom uređaju.",
+  "chats.text": "Uvezite ćaskanja iz WhatsApp-a ili Telegrama. Šifrovana su od kraja do kraja i prikazuju se na svim vašim uređajima.",
   "step.name": "Ime",
   "step.about": "O vama",
   "step.interests": "Interesovanja",

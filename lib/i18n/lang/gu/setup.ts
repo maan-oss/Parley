@@ -6,7 +6,7 @@ import type { en } from "../../ns/setup";
 export const gu: Translation<typeof en> = {
   "step.chats": "આયાત",
   "chats.title": "તમારી ચેટ લાવીએ?",
-  "chats.text": "WhatsApp અથવા Telegram માંથી ચેટ આયાત કરો. તે આ ડિવાઇસ પર રહેશે.",
+  "chats.text": "WhatsApp અથવા Telegram માંથી ચેટ આયાત કરો. તે એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ છે અને તમારા બધા ઉપકરણો પર દેખાય છે.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "નામ",
   "step.about": "વિશે",

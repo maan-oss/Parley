@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const sw: Translation<typeof en> = {
   "step.chats": "Ingiza",
   "chats.title": "Ungependa kuleta mazungumzo yako?",
-  "chats.text": "Ingiza mazungumzo kutoka WhatsApp au Telegram. Yatabaki kwenye kifaa hiki.",
+  "chats.text": "Leta mazungumzo kutoka WhatsApp au Telegram. Yamesimbwa fiche kutoka mwanzo hadi mwisho na yanaonekana kwenye vifaa vyako vyote.",
   "step.name": "Jina",
   "step.about": "Kuhusu",
   "step.interests": "Mambo unayopenda",

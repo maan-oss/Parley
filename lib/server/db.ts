@@ -334,6 +334,42 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS e2e_keys_device ON e2e_keys(device_id, fallback, claimed_at);
 
+  -- Imported chats, kept for every device of the account (lib/server/vault.ts, lib/e2e/vault.ts). The server keeps only sealed
+  -- bytes: a chat's document and each of its files are blobs under keys that name neither the chat nor the file. The key that
+  -- opens them is sealed to each device in vault_keys. vault_roots says a vault exists, so one device creates it.
+  CREATE TABLE IF NOT EXISTS vault_roots (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    device_id TEXT,
+    created_at BIGINT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS vault_keys (
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    device_id TEXT NOT NULL REFERENCES e2e_devices(id) ON DELETE CASCADE,
+    cipher TEXT NOT NULL,
+    from_device TEXT REFERENCES e2e_devices(id) ON DELETE CASCADE,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (user_id, device_id)
+  );
+  CREATE TABLE IF NOT EXISTS vault_chats (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    rev BIGINT NOT NULL,
+    size BIGINT NOT NULL,
+    blob TEXT NOT NULL,
+    updated_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS vault_chats_user ON vault_chats(user_id);
+  CREATE TABLE IF NOT EXISTS vault_media (
+    id TEXT PRIMARY KEY,
+    chat_id TEXT NOT NULL REFERENCES vault_chats(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    size BIGINT NOT NULL,
+    blob TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS vault_media_user ON vault_media(user_id);
+  CREATE INDEX IF NOT EXISTS vault_media_chat ON vault_media(chat_id);
+
   -- Files in parts (lib/server/uploads.ts, lib/e2e/chunks.ts). A file's media row holds no bytes; media_chunks says how many
   -- parts it takes and whether it is finished, and media_parts holds each part as it was sealed.
   CREATE TABLE IF NOT EXISTS media_chunks (

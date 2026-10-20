@@ -4,7 +4,7 @@ import type { en } from "../../ns/setup";
 export const ptPT: Translation<typeof en> = {
   "step.chats": "Importar",
   "chats.title": "Importar as suas conversas?",
-  "chats.text": "Importe conversas do WhatsApp ou do Telegram. Ficam neste dispositivo.",
+  "chats.text": "Importe conversas do WhatsApp ou do Telegram. Estão encriptadas de ponta a ponta e aparecem em todos os seus dispositivos.",
   // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Nome",
   "step.about": "Sobre",
