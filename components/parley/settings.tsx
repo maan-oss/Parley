@@ -6,7 +6,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, type LucideIcon,
+  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
@@ -32,6 +32,7 @@ import {
   removeDevice,
   securityStatus,
   setPhone,
+  sendTestAlert,
   setupTwoStep,
   signOut,
   signOutOtherDevices,
@@ -1219,6 +1220,13 @@ function ChatsSection() {
           chevron={false}
           trailing={<Switch checked={s.keepArchived} onChange={(v) => set({ keepArchived: v })} label={t("settings.chats.keepArchived")} />}
         />
+        <Row
+          icon={CircleDashed}
+          title={t("settings.chats.showUpdates")}
+          subtitle={s.showUpdates ? t("settings.chats.showUpdatesOn") : t("settings.chats.showUpdatesOff")}
+          chevron={false}
+          trailing={<Switch checked={s.showUpdates} onChange={(v) => set({ showUpdates: v })} label={t("settings.chats.showUpdates")} />}
+        />
       </Group>
       <Group title={t("settings.chats.autoDownload")} note={t("settings.chats.autoDownloadNote")}>
         {(
@@ -1385,10 +1393,12 @@ function readPermission(): NotificationPermission | "unsupported" {
 function NotificationsSection() {
   const { s, set, toast } = useSettings();
   const t = useT();
+  const { errorText } = useI18n();
   const perm = useSyncExternalStore(noopSubscribe, readPermission, () => "unsupported" as const);
   const [, bump] = useState(0);
   const [push, setPush] = useState<PushState>("off");
   const [pushBusy, setPushBusy] = useState(false);
+  const [testBusy, setTestBusy] = useState(false);
   useEffect(() => {
     let alive = true;
     void pushState().then((v) => {
@@ -1414,6 +1424,13 @@ function NotificationsSection() {
     }
     setPush(await pushState());
     setPushBusy(false);
+  };
+  const sendTest = async () => {
+    setTestBusy(true);
+    const res = await answered(() => sendTestAlert());
+    setTestBusy(false);
+    if (!res.ok) return toast(errorText(res));
+    toast(res.devices > 0 ? t("settings.notify.testSent") : t("settings.notify.testNone"));
   };
   const pushText: Record<PushState, string> = {
     on: t("settings.notify.closedOn"),
@@ -1468,6 +1485,13 @@ function NotificationsSection() {
           subtitle={pushText[push]}
           chevron={false}
           trailing={<Switch checked={push === "on"} disabled={pushBusy || push === "unsupported" || push === "denied"} onChange={(v) => void togglePush(v)} label={t("settings.notify.closed")} />}
+        />
+        <Row
+          icon={BellRing}
+          title={t("settings.notify.testAlert")}
+          subtitle={push === "on" ? t("settings.notify.testAlertSub") : t("settings.notify.testAlertOff")}
+          chevron={false}
+          trailing={<Button size="sm" disabled={push !== "on" || testBusy} onClick={() => void sendTest()}>{t("settings.notify.testAlertSend")}</Button>}
         />
       </Group>
       <Group title={t("settings.notify.sendFor")}>{kinds.map(toggle)}</Group>

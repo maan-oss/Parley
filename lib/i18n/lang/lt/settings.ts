@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lt: Translation<typeof en> = {
+  "chats.showUpdates": "Rodyti atnaujinimus",
+  "chats.showUpdatesOn": "Atnaujinimai rodomi pokalbių sąraše",
+  "chats.showUpdatesOff": "Atnaujinimai paslėpti iš pokalbių sąrašo",
+  "notify.testAlert": "Siųsti bandomąjį pranešimą",
+  "notify.testAlertSub": "Po vieną išsiunčiama į kiekvieną jūsų įrenginį",
+  "notify.testAlertOff": "Pirmiausia įjunkite pranešimus aukščiau",
+  "notify.testAlertSend": "Siųsti",
+  "notify.testSent": "Bandomasis pranešimas išsiųstas. Jis turėtų pasiekti per kelias sekundes.",
+  "notify.testNone": "Nė vienas įrenginys dar nenustatytas pranešimams gauti.",
+  "notify.testBody": "Pranešimai veikia šiame įrenginyje.",
   "privacy.messagesQuestion": "Kas gali jums rašyti",
   "privacy.messagesNote": "Tas, kas negali jums rašyti, apie tai informuojamas, kai bando pradėti pokalbį. Pokalbis, kurį jau bendrinate, lieka atviras.",
   "privacy.noMessagesSub": "Niekas negali pradėti pokalbio su jumis",

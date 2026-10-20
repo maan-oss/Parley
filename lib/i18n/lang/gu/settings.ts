@@ -3,6 +3,16 @@ import type { en } from "../../ns/settings";
 
 // Every settings screen and the sheets it opens. Keys are grouped by section, as in the English file.
 export const gu: Translation<typeof en> = {
+  "chats.showUpdates": "અપડેટ્સ બતાવો",
+  "chats.showUpdatesOn": "તમારી ચેટ યાદીમાં અપડેટ્સ દેખાશે",
+  "chats.showUpdatesOff": "તમારી ચેટ યાદીમાંથી અપડેટ્સ છુપાવેલા છે",
+  "notify.testAlert": "ટેસ્ટ ચેતવણી મોકલો",
+  "notify.testAlertSub": "તમારા દરેક ઉપકરણ પર એક-એક મોકલાશે",
+  "notify.testAlertOff": "પહેલા ઉપરની ચેતવણીઓ ચાલુ કરો",
+  "notify.testAlertSend": "મોકલો",
+  "notify.testSent": "ટેસ્ટ ચેતવણી મોકલાઈ ગઈ. થોડી સેકન્ડોમાં પહોંચી જવી જોઈએ.",
+  "notify.testNone": "હજી સુધી કોઈ ઉપકરણ ચેતવણીઓ માટે સેટ કરેલું નથી.",
+  "notify.testBody": "આ ઉપકરણ પર ચેતવણીઓ કામ કરી રહી છે.",
   "privacy.messagesQuestion": "તમને કોણ મેસેજ કરી શકે",
   "privacy.messagesNote": "જે તમને મેસેજ નથી કરી શકતા, તેમને ચૅટ શરૂ કરવાનો પ્રયાસ કરતી વખતે એ જણાવવામાં આવે છે. તમે પહેલાંથી જેની સાથે ચૅટ શેર કરો છો તે ખુલ્લી રહે છે.",
   "privacy.noMessagesSub": "કોઈ પણ તમારી સાથે ચૅટ શરૂ કરી શકશે નહીં",

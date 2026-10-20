@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ptPT: Translation<typeof en> = {
+  "chats.showUpdates": "Mostrar atualizações",
+  "chats.showUpdatesOn": "As atualizações aparecem na sua lista de conversas",
+  "chats.showUpdatesOff": "As atualizações estão ocultas na sua lista de conversas",
+  "notify.testAlert": "Enviar alerta de teste",
+  "notify.testAlertSub": "Envia um para cada um dos seus dispositivos",
+  "notify.testAlertOff": "Ative primeiro os alertas acima",
+  "notify.testAlertSend": "Enviar",
+  "notify.testSent": "Alerta de teste enviado. Deverá chegar em poucos segundos.",
+  "notify.testNone": "Ainda não há nenhum dispositivo configurado para alertas.",
+  "notify.testBody": "Os alertas estão a funcionar neste dispositivo.",
   "privacy.messagesQuestion": "Quem lhe pode enviar mensagens",
   "privacy.messagesNote": "Quem não lhe puder enviar mensagens é avisado quando tenta iniciar uma conversa. Uma conversa que já partilha continua aberta.",
   "privacy.noMessagesSub": "Ninguém pode iniciar uma conversa consigo",

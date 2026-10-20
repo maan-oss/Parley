@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const uz: Translation<typeof en> = {
+  "chats.showUpdates": "Yangilanishlarni ko'rsatish",
+  "chats.showUpdatesOn": "Yangilanishlar suhbatlar ro'yxatida ko'rinadi",
+  "chats.showUpdatesOff": "Yangilanishlar suhbatlar ro'yxatida yashirilgan",
+  "notify.testAlert": "Sinov ogohlantirishini yuborish",
+  "notify.testAlertSub": "Har bir qurilmangizga bittadan yuboriladi",
+  "notify.testAlertOff": "Avval yuqoridagi ogohlantirishlarni yoqing",
+  "notify.testAlertSend": "Yuborish",
+  "notify.testSent": "Sinov ogohlantirishi yuborildi. U bir necha soniya ichida yetib borishi kerak.",
+  "notify.testNone": "Hali ogohlantirish uchun birorta qurilma sozlanmagan.",
+  "notify.testBody": "Bu qurilmada ogohlantirishlar ishlamoqda.",
   "privacy.messagesQuestion": "Sizga kim xabar yozishi mumkin",
   "privacy.messagesNote": "Sizga xabar yoza olmaydigan odam suhbat boshlashga uringanda buni bilib oladi. Siz allaqachon ulashgan suhbat ochiq qoladi.",
   "privacy.noMessagesSub": "Hech kim siz bilan suhbat boshlay olmaydi",

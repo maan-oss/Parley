@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fi: Translation<typeof en> = {
+  "chats.showUpdates": "Näytä päivitykset",
+  "chats.showUpdatesOn": "Päivitykset näkyvät keskusteluluettelossa",
+  "chats.showUpdatesOff": "Päivitykset on piilotettu keskusteluluettelosta",
+  "notify.testAlert": "Lähetä testihälytys",
+  "notify.testAlertSub": "Lähettää yhden jokaiseen laitteeseesi",
+  "notify.testAlertOff": "Ota ensin hälytykset käyttöön yllä",
+  "notify.testAlertSend": "Lähetä",
+  "notify.testSent": "Testihälytys lähetetty. Sen pitäisi saapua muutamassa sekunnissa.",
+  "notify.testNone": "Yhtään laitetta ei ole vielä asetettu hälytyksille.",
+  "notify.testBody": "Hälytykset toimivat tällä laitteella.",
   "privacy.messagesQuestion": "Kuka voi lähettää teille viestejä",
   "privacy.messagesNote": "Henkilö, joka ei voi lähettää teille viestejä, saa tiedon siitä, kun hän yrittää aloittaa keskustelun. Keskustelu, jonka jaatte jo, pysyy auki.",
   "privacy.noMessagesSub": "Kukaan ei voi aloittaa keskustelua kanssanne",

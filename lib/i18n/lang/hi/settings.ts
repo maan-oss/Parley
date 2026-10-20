@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const hi: Translation<typeof en> = {
+  "chats.showUpdates": "अपडेट दिखाएं",
+  "chats.showUpdatesOn": "अपडेट आपकी चैट सूची में दिखेंगे",
+  "chats.showUpdatesOff": "अपडेट आपकी चैट सूची से छिपे रहेंगे",
+  "notify.testAlert": "टेस्ट सूचना भेजें",
+  "notify.testAlertSub": "आपके हर डिवाइस पर एक-एक सूचना भेजी जाती है",
+  "notify.testAlertOff": "पहले ऊपर की सूचनाएं चालू करें",
+  "notify.testAlertSend": "भेजें",
+  "notify.testSent": "टेस्ट सूचना भेज दी गई है। कुछ सेकंड में पहुंच जानी चाहिए।",
+  "notify.testNone": "अभी तक सूचनाओं के लिए कोई डिवाइस सेट नहीं है।",
+  "notify.testBody": "इस डिवाइस पर सूचनाएं काम कर रही हैं।",
   "privacy.messagesQuestion": "आपको संदेश कौन भेज सकता है",
   "privacy.messagesNote": "जो आपको संदेश नहीं भेज सकता, उसे चैट शुरू करने की कोशिश पर यह बताया जाता है। जो चैट आप पहले से साझा करते हैं, वह खुली रहती है।",
   "privacy.noMessagesSub": "आपसे कोई नई चैट शुरू नहीं कर सकता",

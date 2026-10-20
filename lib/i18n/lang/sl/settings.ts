@@ -9,6 +9,16 @@ import type { en } from "../../ns/settings";
 // the message tones (setup.tsx, tones.ts). Server refusals are in the errors namespace under "settings.*".
 
 export const sl: Translation<typeof en> = {
+  "chats.showUpdates": "Prikaži posodobitve",
+  "chats.showUpdatesOn": "Posodobitve se prikazujejo na seznamu klepetov",
+  "chats.showUpdatesOff": "Posodobitve so skrite na seznamu klepetov",
+  "notify.testAlert": "Pošlji testno obvestilo",
+  "notify.testAlertSub": "Pošlje eno na vsako vašo napravo",
+  "notify.testAlertOff": "Najprej vklopite obvestila zgoraj",
+  "notify.testAlertSend": "Pošlji",
+  "notify.testSent": "Testno obvestilo je poslano. Prispeti bi moralo v nekaj sekundah.",
+  "notify.testNone": "Še nobena naprava ni nastavljena za obvestila.",
+  "notify.testBody": "Obvestila delujejo na tej napravi.",
   "privacy.messagesQuestion": "Kdo vam lahko piše",
   "privacy.messagesNote": "Osebi, ki vam ne more pisati, se to sporoči, ko poskusi začeti klepet. Klepet, ki ga že delite, ostane odprt.",
   "privacy.noMessagesSub": "Nihče ne more začeti klepeta z vami",

@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sw: Translation<typeof en> = {
+  "chats.showUpdates": "Onyesha masasisho",
+  "chats.showUpdatesOn": "Masasisho yanaonekana kwenye orodha yako ya mazungumzo",
+  "chats.showUpdatesOff": "Masasisho yamefichwa kwenye orodha yako ya mazungumzo",
+  "notify.testAlert": "Tuma arifa ya majaribio",
+  "notify.testAlertSub": "Itatumwa moja kwa kila kifaa chako",
+  "notify.testAlertOff": "Washa arifa zilizo juu kwanza",
+  "notify.testAlertSend": "Tuma",
+  "notify.testSent": "Arifa ya majaribio imetumwa. Inapaswa kufika ndani ya sekunde chache.",
+  "notify.testNone": "Bado hakuna kifaa kilichowekwa kupokea arifa.",
+  "notify.testBody": "Arifa zinafanya kazi kwenye kifaa hiki.",
   "privacy.messagesQuestion": "Nani anaweza kukutumia ujumbe",
   "privacy.messagesNote": "Mtu asiyeweza kukutumia ujumbe anaambiwa hivyo anapojaribu kuanzisha mazungumzo. Mazungumzo unayoshiriki tayari yanabaki wazi.",
   "privacy.noMessagesSub": "Hakuna anayeweza kuanzisha mazungumzo nawe",

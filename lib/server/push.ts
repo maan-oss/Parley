@@ -115,6 +115,22 @@ export function pushToUser(userId: string, payload: PushPayload): Promise<void> 
 async function pushNow(userId: string, payload: PushPayload): Promise<void> {
   if (await isOnline(userId)) return;
   void sendNative(userId, payload);
+  await sendWeb(userId, payload);
+}
+
+// Sends one alert to each device of the person now, whether Parley is open or not, so that "Send a test alert" shows
+// whether this person's devices can get alerts at all. Returns how many devices it was sent to (0 when none is set up).
+export async function sendTestPush(userId: string, payload: PushPayload): Promise<number> {
+  const native = await one<{ n: number }>("SELECT COUNT(*) AS n FROM native_push WHERE user_id = ?", [userId]);
+  const web = await all<{ endpoint: string }>("SELECT endpoint FROM push_subscriptions WHERE user_id = ?", [userId]);
+  const devices = web.length + Number(native?.n ?? 0);
+  if (devices === 0) return 0;
+  void sendNative(userId, payload);
+  await sendWeb(userId, payload);
+  return devices;
+}
+
+async function sendWeb(userId: string, payload: PushPayload): Promise<void> {
   const subs = await all<{
     endpoint: string;
     p256dh: string;

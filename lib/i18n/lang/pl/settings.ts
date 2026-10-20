@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const pl: Translation<typeof en> = {
+  "chats.showUpdates": "Pokaż aktualizacje",
+  "chats.showUpdatesOn": "Aktualizacje pojawiają się na liście czatów",
+  "chats.showUpdatesOff": "Aktualizacje są ukryte na liście czatów",
+  "notify.testAlert": "Wyślij testowe powiadomienie",
+  "notify.testAlertSub": "Wysyła po jednym na każde z Twoich urządzeń",
+  "notify.testAlertOff": "Najpierw włącz powiadomienia powyżej",
+  "notify.testAlertSend": "Wyślij",
+  "notify.testSent": "Testowe powiadomienie wysłane. Powinno dotrzeć w ciągu kilku sekund.",
+  "notify.testNone": "Żadne urządzenie nie jest jeszcze skonfigurowane do powiadomień.",
+  "notify.testBody": "Powiadomienia działają na tym urządzeniu.",
   "privacy.messagesQuestion": "Kto może do Ciebie pisać",
   "privacy.messagesNote": "Osoba, która nie może do Ciebie pisać, zostaje o tym poinformowana, gdy próbuje rozpocząć czat. Czat, który już współdzielicie, pozostaje otwarty.",
   "privacy.noMessagesSub": "Nikt nie może rozpocząć z Tobą czatu",

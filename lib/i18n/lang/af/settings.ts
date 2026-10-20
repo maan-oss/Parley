@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const af: Translation<typeof en> = {
+  "chats.showUpdates": "Wys statusse",
+  "chats.showUpdatesOn": "Statusse verskyn in jou gesprekslys",
+  "chats.showUpdatesOff": "Statusse is versteek in jou gesprekslys",
+  "notify.testAlert": "Stuur 'n toetswaarskuwing",
+  "notify.testAlertSub": "Stuur een na elk van jou toestelle",
+  "notify.testAlertOff": "Skakel eers waarskuwings hierbo aan",
+  "notify.testAlertSend": "Stuur",
+  "notify.testSent": "Toetswaarskuwing gestuur. Dit behoort binne 'n paar sekondes aan te kom.",
+  "notify.testNone": "Nog geen toestel is vir waarskuwings opgestel nie.",
+  "notify.testBody": "Waarskuwings werk op hierdie toestel.",
   "privacy.messagesQuestion": "Wie kan u boodskappe stuur",
   "privacy.messagesNote": "Iemand wat u nie boodskappe kan stuur nie, word daarvan in kennis gestel wanneer hulle probeer om ’n klets te begin. ’n Klets wat u reeds deel, bly oop.",
   "privacy.noMessagesSub": "Niemand kan ’n klets met u begin nie",

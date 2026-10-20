@@ -28,6 +28,7 @@ export function defaultSettings(): Settings {
     callLogKeep: "off",
     fullQualityPhotos: false,
     keepArchived: true,
+    showUpdates: true,
     mediaAutoDownload: { photos: "cellular", videos: "wifi", audio: "cellular" },
     linkPreviews: true,
     voiceTranscripts: true,

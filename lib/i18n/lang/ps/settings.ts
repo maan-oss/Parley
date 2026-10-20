@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ps: Translation<typeof en> = {
+  "chats.showUpdates": "تازه معلومات ښکاره کړئ",
+  "chats.showUpdatesOn": "تازه معلومات ستاسو د خبرو په لیست کې ښکاري",
+  "chats.showUpdatesOff": "تازه معلومات ستاسو د خبرو له لیست څخه پټ دي",
+  "notify.testAlert": "د ازمایښتي خبرداری ولېږئ",
+  "notify.testAlertSub": "د ستاسو هر وسیله ته یو یو ولېږل کېږي",
+  "notify.testAlertOff": "لومړی پورتني خبرداري فعال کړئ",
+  "notify.testAlertSend": "ولېږئ",
+  "notify.testSent": "ازمایښتي خبرداری ولېږل شو. باید په یو څو ثانیو کې ورسیږي.",
+  "notify.testNone": "تر اوسه د خبرداریو لپاره هیڅ وسیله تنظیم شوې نه ده.",
+  "notify.testBody": "خبرداري پدې وسیله کې کار کوي.",
   "privacy.messagesQuestion": "څوک تاسو ته پیغام لیږلی شي",
   "privacy.messagesNote": "هغه څوک چې تاسو ته پیغام نشي لیږلی، کله چې چټ پیلوي، ورته ویل کېږي. هغه چټ چې دمخه شریک شوی، پرانیستی پاتې کېږي.",
   "privacy.noMessagesSub": "هیچا نشي کولی له تاسو سره چټ پیل کړي",

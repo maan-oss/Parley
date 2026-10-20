@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ar: Translation<typeof en> = {
+  "chats.showUpdates": "إظهار التحديثات",
+  "chats.showUpdatesOn": "تظهر التحديثات في قائمة محادثاتك",
+  "chats.showUpdatesOff": "التحديثات مخفية من قائمة محادثاتك",
+  "notify.testAlert": "إرسال تنبيه تجريبي",
+  "notify.testAlertSub": "يُرسل تنبيهًا إلى كل جهاز من أجهزتك",
+  "notify.testAlertOff": "فعّل التنبيهات أعلاه أولاً",
+  "notify.testAlertSend": "إرسال",
+  "notify.testSent": "تم إرسال التنبيه التجريبي. يجب أن يصل خلال بضع ثوانٍ.",
+  "notify.testNone": "لم يتم إعداد أي جهاز لاستقبال التنبيهات بعد.",
+  "notify.testBody": "التنبيهات تعمل على هذا الجهاز.",
   "privacy.messagesQuestion": "من يمكنه مراسلتك",
   "privacy.messagesNote": "من لا يمكنه مراسلتك يُبلَّغ بذلك عند محاولته بدء محادثة. تبقى المحادثة التي تشاركانها مفتوحة.",
   "privacy.noMessagesSub": "لا يستطيع أحد بدء محادثة معك",

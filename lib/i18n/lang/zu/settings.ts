@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zu: Translation<typeof en> = {
+  "chats.showUpdates": "Bonisa izibuyekezo",
+  "chats.showUpdatesOn": "Izibuyekezo zivela ohlwini lwakho lwezingxoxo",
+  "chats.showUpdatesOff": "Izibuyekezo zifihliwe ohlwini lwakho lwezingxoxo",
+  "notify.testAlert": "Thumela isexwayiso sokuhlola",
+  "notify.testAlertSub": "Ithunyelwa eyodwa kwidivayisi ngayinye yakho",
+  "notify.testAlertOff": "Vula kuqala izexwayiso ezingenhla",
+  "notify.testAlertSend": "Thumela",
+  "notify.testSent": "Isexwayiso sokuhlola sithunyelwe. Kufanele sifike emasekhondeni ambalwa.",
+  "notify.testNone": "Asikho idivayisi esethelwe izexwayiso okwamanje.",
+  "notify.testBody": "Izexwayiso ziyasebenza kule divayisi.",
   "privacy.messagesQuestion": "Ubani ongakuthumelela imilayezo",
   "privacy.messagesNote": "Umuntu ongakwazi ukukuthumelela imilayezo uyatshelwa lokho lapho ezama ukuqala ingxoxo. Ingxoxo osevele niyabelana ngayo ihlala ivulekile.",
   "privacy.noMessagesSub": "Akekho ongaqala ingxoxo nawe",

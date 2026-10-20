@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const be: Translation<typeof en> = {
+  "chats.showUpdates": "Паказаць абнаўленні",
+  "chats.showUpdatesOn": "Абнаўленні адлюстроўваюцца ў спісе чатаў",
+  "chats.showUpdatesOff": "Абнаўленні схаваны са спісу чатаў",
+  "notify.testAlert": "Адправіць тэставае апавяшчэнне",
+  "notify.testAlertSub": "Адпраўляецца па аднаму на кожную вашу прыладу",
+  "notify.testAlertOff": "Спачатку ўключыце апавяшчэнні вышэй",
+  "notify.testAlertSend": "Адправіць",
+  "notify.testSent": "Тэставае апавяшчэнне адпраўлена. Яно павінна прыйсці за некалькі секунд.",
+  "notify.testNone": "Ні адна прылада яшчэ не настроена для апавяшчэнняў.",
+  "notify.testBody": "Апавяшчэнні працуюць на гэтай прыладзе.",
   "privacy.messagesQuestion": "Хто можа пісаць вам",
   "privacy.messagesNote": "Той, хто не можа пісаць вам, пра гэта паведамляецца, калі паспрабуе пачаць чат. Чат, якім вы ўжо дзеліцеся, застаецца адкрытым.",
   "privacy.noMessagesSub": "Ніхто не можа пачаць з вамі чат",

@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const nb: Translation<typeof en> = {
+  "chats.showUpdates": "Vis oppdateringer",
+  "chats.showUpdatesOn": "Oppdateringer vises i chatlisten din",
+  "chats.showUpdatesOff": "Oppdateringer er skjult fra chatlisten din",
+  "notify.testAlert": "Send et testvarsel",
+  "notify.testAlertSub": "Sender ett til hver av enhetene dine",
+  "notify.testAlertOff": "Slå på varsler øverst først",
+  "notify.testAlertSend": "Send",
+  "notify.testSent": "Testvarsel sendt. Det bør komme frem i løpet av noen sekunder.",
+  "notify.testNone": "Ingen enhet er satt opp for varsler ennå.",
+  "notify.testBody": "Varsler fungerer på denne enheten.",
   "privacy.messagesQuestion": "Hvem kan sende deg meldinger",
   "privacy.messagesNote": "Den som ikke kan sende deg meldinger, får beskjed om det når de prøver å starte en chat. En chat dere allerede deler, forblir åpen.",
   "privacy.noMessagesSub": "Ingen kan starte en chat med deg",

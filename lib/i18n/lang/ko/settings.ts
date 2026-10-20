@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ko: Translation<typeof en> = {
+  "chats.showUpdates": "업데이트 표시",
+  "chats.showUpdatesOn": "업데이트가 채팅 목록에 표시됩니다",
+  "chats.showUpdatesOff": "업데이트가 채팅 목록에서 숨겨집니다",
+  "notify.testAlert": "테스트 알림 보내기",
+  "notify.testAlertSub": "등록된 기기마다 하나씩 전송됩니다",
+  "notify.testAlertOff": "먼저 위의 알림을 켜세요",
+  "notify.testAlertSend": "보내기",
+  "notify.testSent": "테스트 알림을 보냈습니다. 몇 초 안에 도착해야 합니다.",
+  "notify.testNone": "아직 알림이 설정된 기기가 없습니다.",
+  "notify.testBody": "이 기기에서 알림이 작동하고 있습니다.",
   "privacy.messagesQuestion": "나에게 메시지를 보낼 수 있는 사람",
   "privacy.messagesNote": "나에게 메시지를 보낼 수 없는 사람이 채팅을 시작하려고 하면 그 사실이 알려져요. 이미 함께 쓰는 채팅은 계속 열려 있어요.",
   "privacy.noMessagesSub": "아무도 나와 채팅을 시작할 수 없어요",

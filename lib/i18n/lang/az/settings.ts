@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const az: Translation<typeof en> = {
+  "chats.showUpdates": "Yeniliklər göstər",
+  "chats.showUpdatesOn": "Yeniliklər söhbət siyahınızda görünür",
+  "chats.showUpdatesOff": "Yeniliklər söhbət siyahınızda gizlidir",
+  "notify.testAlert": "Test bildirişi göndərin",
+  "notify.testAlertSub": "Hər cihazınıza biri göndərilir",
+  "notify.testAlertOff": "Əvvəlcə yuxarıda bildirişləri aktiv edin",
+  "notify.testAlertSend": "Göndər",
+  "notify.testSent": "Test bildirişi göndərildi. Bir neçə saniyə ərzində çatmalıdır.",
+  "notify.testNone": "Hələ heç bir cihaz bildirişlər üçün quraşdırılmayıb.",
+  "notify.testBody": "Bu cihazda bildirişlər işləyir.",
   "privacy.messagesQuestion": "Sizə kim mesaj yaza bilər",
   "privacy.messagesNote": "Sizə mesaj yaza bilməyən şəxs söhbət başlatmağa çalışanda bu barədə məlumat alır. Artıq paylaşdığınız söhbət açıq qalır.",
   "privacy.noMessagesSub": "Heç kim sizinlə söhbət başlada bilməz",

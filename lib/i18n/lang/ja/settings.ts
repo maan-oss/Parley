@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ja: Translation<typeof en> = {
+  "chats.showUpdates": "アップデートを表示",
+  "chats.showUpdatesOn": "アップデートがチャット一覧に表示されます",
+  "chats.showUpdatesOff": "アップデートはチャット一覧に表示されません",
+  "notify.testAlert": "テスト通知を送信",
+  "notify.testAlertSub": "登録済みのすべてのデバイスに1件ずつ送信されます",
+  "notify.testAlertOff": "先に上の通知をオンにしてください",
+  "notify.testAlertSend": "送信",
+  "notify.testSent": "テスト通知を送信しました。数秒以内に届くはずです。",
+  "notify.testNone": "通知を設定しているデバイスはまだありません。",
+  "notify.testBody": "このデバイスで通知は正常に動作しています。",
   "privacy.messagesQuestion": "あなたにメッセージを送れる人",
   "privacy.messagesNote": "あなたにメッセージを送れない人がチャットを始めようとすると、その旨が伝えられます。すでに共有しているチャットは、そのまま開いたままです。",
   "privacy.noMessagesSub": "あなたとチャットを始められる人はいません",

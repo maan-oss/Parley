@@ -407,6 +407,8 @@ export interface Settings {
   fullQualityPhotos: boolean;
   // On: an archived chat stays archived when a message arrives. Off: it comes back to Chats.
   keepArchived: boolean;
+  // On: the Updates row shows in the chat list. Off: it is hidden, and the Updates screen goes back to Chats.
+  showUpdates: boolean;
   // When photos, videos and voice messages from other people load by themselves, per kind. A document waits for a tap.
   mediaAutoDownload: MediaAutoDownload;
   // On: links you send get a preview card (the server fetches the page), and cards show in your chats.

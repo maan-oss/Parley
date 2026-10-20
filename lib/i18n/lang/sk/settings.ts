@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sk: Translation<typeof en> = {
+  "chats.showUpdates": "Zobraziť aktualizácie",
+  "chats.showUpdatesOn": "Aktualizácie sa zobrazujú v zozname konverzácií",
+  "chats.showUpdatesOff": "Aktualizácie sú skryté zo zoznamu konverzácií",
+  "notify.testAlert": "Odoslať testovacie upozornenie",
+  "notify.testAlertSub": "Odošle jedno do každého vášho zariadenia",
+  "notify.testAlertOff": "Najprv zapnite upozornenia vyššie",
+  "notify.testAlertSend": "Odoslať",
+  "notify.testSent": "Testovacie upozornenie bolo odoslané. Malo by dorazit za niekoľko sekúnd.",
+  "notify.testNone": "Zatiaľ nie je nastavené žiadne zariadenie na upozornenia.",
+  "notify.testBody": "Upozornenia fungujú na tomto zariadení.",
   "privacy.messagesQuestion": "Kto vám môže písať",
   "privacy.messagesNote": "Ten, kto vám nemôže písať, sa to dozvie, keď sa pokúsi začať konverzáciu. Konverzácia, ktorú už zdieľate, zostane otvorená.",
   "privacy.noMessagesSub": "Nikto nemôže začať konverzáciu s vami",

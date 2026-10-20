@@ -9,6 +9,16 @@ import type { en } from "../../ns/settings";
 // the message tones (setup.tsx, tones.ts). Server refusals are in the errors namespace under "settings.*".
 
 export const ka: Translation<typeof en> = {
+  "chats.showUpdates": "განახლებების ჩვენება",
+  "chats.showUpdatesOn": "განახლებები ჩატების სიაში გამოჩნდება",
+  "chats.showUpdatesOff": "განახლებები ჩატების სიაში დამალულია",
+  "notify.testAlert": "სატესტო შეტყობინების გაგზავნა",
+  "notify.testAlertSub": "თითო შეტყობინება გაიგზავნება თქვენს თითოეულ მოწყობილობაზე",
+  "notify.testAlertOff": "ჯერ ჩართეთ ზემოთ შეტყობინებები",
+  "notify.testAlertSend": "გაგზავნა",
+  "notify.testSent": "სატესტო შეტყობინება გაიგზავნა. რამდენიმე წამში უნდა მიიღოთ.",
+  "notify.testNone": "ჯერ არცერთი მოწყობილობა არ არის შეტყობინებებისთვის დაყენებული.",
+  "notify.testBody": "შეტყობინებები ამ მოწყობილობაზე მუშაობს.",
   "privacy.messagesQuestion": "ვის შეუძლია თქვენთვის მიწერა",
   "privacy.messagesNote": "ვინც ვერ მოგწერთ, ჩატის დაწყებისას ამის შესახებ ეცნობება. უკვე გაზიარებული ჩატი ღია რჩება.",
   "privacy.noMessagesSub": "ვერავინ დაიწყებს თქვენთან ჩატს",

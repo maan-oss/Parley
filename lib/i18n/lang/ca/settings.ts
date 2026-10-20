@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ca: Translation<typeof en> = {
+  "chats.showUpdates": "Mostra les actualitzacions",
+  "chats.showUpdatesOn": "Les actualitzacions apareixen a la llista de xats",
+  "chats.showUpdatesOff": "Les actualitzacions estan amagades de la llista de xats",
+  "notify.testAlert": "Envia una alerta de prova",
+  "notify.testAlertSub": "Envia una a cadascun dels teus dispositius",
+  "notify.testAlertOff": "Activa abans les alertes de dalt",
+  "notify.testAlertSend": "Envia",
+  "notify.testSent": "Alerta de prova enviada. Hauria d'arribar en pocs segons.",
+  "notify.testNone": "Encara no hi ha cap dispositiu configurat per a les alertes.",
+  "notify.testBody": "Les alertes funcionen en aquest dispositiu.",
   "privacy.messagesQuestion": "Qui pot enviar-li missatges",
   "privacy.messagesNote": "Qui no pot enviar-li missatges rep un avís quan intenta començar un xat. Un xat que ja comparteixen continua obert.",
   "privacy.noMessagesSub": "Ningú no pot començar un xat amb vostè",

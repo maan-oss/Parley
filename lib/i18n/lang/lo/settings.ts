@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lo: Translation<typeof en> = {
+  "chats.showUpdates": "ສະແດງອັບເດດ",
+  "chats.showUpdatesOn": "ອັບເດດຈະປາກົດໃນລາຍຊື່ແຊັດຂອງທ່ານ",
+  "chats.showUpdatesOff": "ອັບເດດຖືກເຊື່ອງຈາກລາຍຊື່ແຊັດຂອງທ່ານ",
+  "notify.testAlert": "ສົ່ງການແຈ້ງເຕືອນທົດສອບ",
+  "notify.testAlertSub": "ຈະສົ່ງໃຫ້ອຸປະກອນທຸກເຄື່ອງຂອງທ່ານເຄື່ອງລະໜຶ່ງ",
+  "notify.testAlertOff": "ເປີດການແຈ້ງເຕືອນຂ້າງເທິງກ່ອນ",
+  "notify.testAlertSend": "ສົ່ງ",
+  "notify.testSent": "ສົ່ງການແຈ້ງເຕືອນທົດສອບແລ້ວ. ຄວນຈະມາເຖິງພາຍໃນບໍ່ເທົ່າໃດວິນາທີ.",
+  "notify.testNone": "ຍັງບໍ່ມີອຸປະກອນໃດຖືກຕັ້ງຄ່າສຳລັບການແຈ້ງເຕືອນ.",
+  "notify.testBody": "ການແຈ້ງເຕືອນເຮັດວຽກຢູ່ອຸປະກອນນີ້.",
   "privacy.messagesQuestion": "ໃຜສາມາດສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້",
   "privacy.messagesNote": "ຄົນທີ່ບໍ່ສາມາດສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້ຈະຖືກແຈ້ງເມື່ອເຂົາເຈົ້າພະຍາຍາມເລີ່ມແຊັດ. ແຊັດທີ່ທ່ານແບ່ງປັນຮ່ວມກັນຢູ່ແລ້ວຈະຍັງເປີດຢູ່.",
   "privacy.noMessagesSub": "ບໍ່ມີໃຜສາມາດເລີ່ມແຊັດກັບທ່ານໄດ້",

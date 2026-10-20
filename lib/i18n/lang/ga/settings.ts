@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ga: Translation<typeof en> = {
+  "chats.showUpdates": "Taispeáin nuashonruithe",
+  "chats.showUpdatesOn": "Léirítear nuashonruithe i do liosta comhrá",
+  "chats.showUpdatesOff": "Tá nuashonruithe i bhfolach ó do liosta comhrá",
+  "notify.testAlert": "Seol foláireamh tástála",
+  "notify.testAlertSub": "Seolann sé ceann chuig gach ceann de do ghléasanna",
+  "notify.testAlertOff": "Cas ar na foláirimh thuas ar dtús",
+  "notify.testAlertSend": "Seol",
+  "notify.testSent": "Seoladh an foláireamh tástála. Ba cheart go mbainfeadh sé amach i gceann cúpla soicind.",
+  "notify.testNone": "Níl aon gléas socraithe le haghaidh foláireamh go fóill.",
+  "notify.testBody": "Tá na foláirimh ag obair ar an ngléas seo.",
   "privacy.messagesQuestion": "Cé is féidir teachtaireachtaí a sheoladh chugat",
   "privacy.messagesNote": "Má tá duine nach féidir leis teachtaireachtaí a sheoladh chugat, insítear dóibh sin nuair a dhéanann siad iarracht comhrá a thosú. Fanann comhrá a roinneann tú cheana oscailte.",
   "privacy.noMessagesSub": "Ní féidir le duine ar bith comhrá a thosú leat",

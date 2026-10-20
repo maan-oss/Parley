@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sv: Translation<typeof en> = {
+  "chats.showUpdates": "Visa uppdateringar",
+  "chats.showUpdatesOn": "Uppdateringar visas i din chattlista",
+  "chats.showUpdatesOff": "Uppdateringar är dolda från din chattlista",
+  "notify.testAlert": "Skicka en testavisering",
+  "notify.testAlertSub": "Skickar en till varje av dina enheter",
+  "notify.testAlertOff": "Aktivera aviseringar ovan först",
+  "notify.testAlertSend": "Skicka",
+  "notify.testSent": "Testavisering skickad. Den bör komma fram inom några sekunder.",
+  "notify.testNone": "Ingen enhet är konfigurerad för aviseringar ännu.",
+  "notify.testBody": "Aviseringar fungerar på den här enheten.",
   "privacy.messagesQuestion": "Vem kan skicka meddelanden till er",
   "privacy.messagesNote": "Den som inte kan skicka meddelanden till er får veta det när den försöker starta en chatt. En chatt som ni redan delar förblir öppen.",
   "privacy.noMessagesSub": "Ingen kan starta en chatt med er",

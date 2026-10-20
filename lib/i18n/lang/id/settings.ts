@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const id: Translation<typeof en> = {
+  "chats.showUpdates": "Tampilkan Pembaruan",
+  "chats.showUpdatesOn": "Pembaruan muncul di daftar obrolan Anda",
+  "chats.showUpdatesOff": "Pembaruan disembunyikan dari daftar obrolan Anda",
+  "notify.testAlert": "Kirim peringatan uji coba",
+  "notify.testAlertSub": "Mengirim satu ke setiap perangkat Anda",
+  "notify.testAlertOff": "Aktifkan peringatan di atas terlebih dahulu",
+  "notify.testAlertSend": "Kirim",
+  "notify.testSent": "Peringatan uji coba terkirim. Seharusnya sampai dalam beberapa detik.",
+  "notify.testNone": "Belum ada perangkat yang diatur untuk peringatan.",
+  "notify.testBody": "Peringatan berfungsi di perangkat ini.",
   "privacy.messagesQuestion": "Siapa yang bisa mengirimi Anda pesan",
   "privacy.messagesNote": "Orang yang tidak bisa mengirimi Anda pesan akan diberi tahu saat mencoba memulai chat. Chat yang sudah Anda bagikan tetap terbuka.",
   "privacy.noMessagesSub": "Tidak ada yang bisa memulai chat dengan Anda",

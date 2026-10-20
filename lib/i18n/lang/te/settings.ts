@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const te: Translation<typeof en> = {
+  "chats.showUpdates": "నవీకరణలను చూపించు",
+  "chats.showUpdatesOn": "నవీకరణలు మీ చాట్ జాబితాలో కనిపిస్తాయి",
+  "chats.showUpdatesOff": "నవీకరణలు మీ చాట్ జాబితా నుండి దాచబడ్డాయి",
+  "notify.testAlert": "టెస్ట్ నోటిఫికేషన్ పంపండి",
+  "notify.testAlertSub": "మీ ప్రతి పరికరానికి ఒకటి చొప్పున పంపబడుతుంది",
+  "notify.testAlertOff": "ముందు పైన ఉన్న నోటిఫికేషన్లను ఆన్ చేయండి",
+  "notify.testAlertSend": "పంపండి",
+  "notify.testSent": "టెస్ట్ నోటిఫికేషన్ పంపబడింది. కొన్ని సెకన్లలో చేరాలి.",
+  "notify.testNone": "నోటిఫికేషన్ల కోసం ఇంకా ఏ పరికరమూ సెట్ చేయలేదు.",
+  "notify.testBody": "ఈ పరికరంలో నోటిఫికేషన్లు పనిచేస్తున్నాయి.",
   "privacy.messagesQuestion": "మీకు ఎవరు మెసేజ్ చేయగలరు",
   "privacy.messagesNote": "మీకు మెసేజ్ చేయలేని వ్యక్తి చాట్ ప్రారంభించడానికి ప్రయత్నించినప్పుడు వారికి అలా చెప్పబడుతుంది. మీరు ఇప్పటికే పంచుకుంటున్న చాట్ తెరిచే ఉంటుంది.",
   "privacy.noMessagesSub": "ఎవరూ మీతో చాట్ ప్రారంభించలేరు",

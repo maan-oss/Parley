@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const bn: Translation<typeof en> = {
+  "chats.showUpdates": "আপডেট দেখান",
+  "chats.showUpdatesOn": "আপডেট আপনার চ্যাট তালিকায় দেখা যাবে",
+  "chats.showUpdatesOff": "আপডেট আপনার চ্যাট তালিকা থেকে লুকানো থাকবে",
+  "notify.testAlert": "একটি পরীক্ষামূলক সতর্কবার্তা পাঠান",
+  "notify.testAlertSub": "আপনার প্রতিটি ডিভাইসে একটি করে পাঠানো হবে",
+  "notify.testAlertOff": "আগে উপরের সতর্কবার্তা চালু করুন",
+  "notify.testAlertSend": "পাঠান",
+  "notify.testSent": "পরীক্ষামূলক সতর্কবার্তা পাঠানো হয়েছে। কয়েক সেকেন্ডের মধ্যে পৌঁছানোর কথা।",
+  "notify.testNone": "এখনও কোনো ডিভাইসে সতর্কবার্তা সেট করা হয়নি।",
+  "notify.testBody": "এই ডিভাইসে সতর্কবার্তা কাজ করছে।",
   "privacy.messagesQuestion": "কে আপনাকে মেসেজ পাঠাতে পারবেন",
   "privacy.messagesNote": "যে ব্যক্তি আপনাকে মেসেজ পাঠাতে পারবেন না, চ্যাট শুরু করার চেষ্টা করলে তাঁকে তা জানানো হয়। আপনি যে চ্যাট আগে থেকেই শেয়ার করছেন তা খোলা থাকে।",
   "privacy.noMessagesSub": "কেউ আপনার সঙ্গে চ্যাট শুরু করতে পারবেন না",

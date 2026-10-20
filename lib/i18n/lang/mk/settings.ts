@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const mk: Translation<typeof en> = {
+  "chats.showUpdates": "Прикажи ажурирања",
+  "chats.showUpdatesOn": "Ажурирањата се прикажуваат во вашата листа на разговори",
+  "chats.showUpdatesOff": "Ажурирањата се скриени од вашата листа на разговори",
+  "notify.testAlert": "Испрати тест известување",
+  "notify.testAlertSub": "Испраќа по едно на секој ваш уред",
+  "notify.testAlertOff": "Прво вклучете ги известувањата погоре",
+  "notify.testAlertSend": "Испрати",
+  "notify.testSent": "Тест известувањето е испратено. Треба да пристигне за неколку секунди.",
+  "notify.testNone": "Сè уште нема уред поставен за известувања.",
+  "notify.testBody": "Известувањата работат на овој уред.",
   "privacy.messagesQuestion": "Кој може да ви пишува",
   "privacy.messagesNote": "Некој што не може да ви пишува добива известување кога ќе се обиде да започне разговор. Разговор што веќе го делите останува отворен.",
   "privacy.noMessagesSub": "Никој не може да започне разговор со вас",

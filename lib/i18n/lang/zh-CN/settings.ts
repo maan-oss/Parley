@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zhCN: Translation<typeof en> = {
+  "chats.showUpdates": "显示动态",
+  "chats.showUpdatesOn": "动态会显示在你的聊天列表中",
+  "chats.showUpdatesOff": "动态已从你的聊天列表中隐藏",
+  "notify.testAlert": "发送测试提醒",
+  "notify.testAlertSub": "会向你的每台设备各发送一条",
+  "notify.testAlertOff": "请先打开上方的提醒",
+  "notify.testAlertSend": "发送",
+  "notify.testSent": "测试提醒已发送，应会在几秒内送达。",
+  "notify.testNone": "还没有设置提醒的设备。",
+  "notify.testBody": "此设备上的提醒功能正常。",
   "privacy.messagesQuestion": "谁可以给你发消息",
   "privacy.messagesNote": "无法给你发消息的人在尝试发起聊天时会收到提示。你们已经在聊的聊天仍会保持开放。",
   "privacy.noMessagesSub": "没有人可以与你发起聊天",

@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const hu: Translation<typeof en> = {
+  "chats.showUpdates": "Frissítések megjelenítése",
+  "chats.showUpdatesOn": "A frissítések megjelennek a csevegéslistádban",
+  "chats.showUpdatesOff": "A frissítések el vannak rejtve a csevegéslistádból",
+  "notify.testAlert": "Teszt-értesítés küldése",
+  "notify.testAlertSub": "Minden eszközödre küld egyet",
+  "notify.testAlertOff": "Előbb kapcsold be fent az értesítéseket",
+  "notify.testAlertSend": "Küldés",
+  "notify.testSent": "A teszt-értesítés elküldve. Néhány másodpercen belül meg kell érkeznie.",
+  "notify.testNone": "Még nincs értesítésekre beállított eszköz.",
+  "notify.testBody": "Az értesítések működnek ezen az eszközön.",
   "privacy.messagesQuestion": "Ki üzenhet Önnek",
   "privacy.messagesNote": "Aki nem üzenhet Önnek, azt erről értesítjük, amikor csevegést próbál indítani. A már megosztott csevegések nyitva maradnak.",
   "privacy.noMessagesSub": "Senki sem indíthat csevegést Önnel",

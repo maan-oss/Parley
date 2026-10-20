@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sr: Translation<typeof en> = {
+  "chats.showUpdates": "Прикажи ажурирања",
+  "chats.showUpdatesOn": "Ажурирања се приказују на листи разговора",
+  "chats.showUpdatesOff": "Ажурирања су сакривена са листе разговора",
+  "notify.testAlert": "Пошаљи тест обавештење",
+  "notify.testAlertSub": "Шаље по једно на сваки од ваших уређаја",
+  "notify.testAlertOff": "Прво укључите обавештења изнад",
+  "notify.testAlertSend": "Пошаљи",
+  "notify.testSent": "Тест обавештење је послато. Требало би да стигне за неколико секунди.",
+  "notify.testNone": "Још ниједан уређај није подешен за обавештења.",
+  "notify.testBody": "Обавештења раде на овом уређају.",
   "privacy.messagesQuestion": "Ko vam može slati poruke",
   "privacy.messagesNote": "Osoba koja ne može da vam piše biće obaveštena kada pokuša da započne razgovor. Razgovor koji već delite ostaje otvoren.",
   "privacy.noMessagesSub": "Niko ne može da započne razgovor sa vama",

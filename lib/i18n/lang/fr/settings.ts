@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fr: Translation<typeof en> = {
+  "chats.showUpdates": "Afficher les mises à jour",
+  "chats.showUpdatesOn": "Les mises à jour apparaissent dans votre liste de discussions",
+  "chats.showUpdatesOff": "Les mises à jour sont masquées de votre liste de discussions",
+  "notify.testAlert": "Envoyer une alerte de test",
+  "notify.testAlertSub": "Envoie une alerte sur chacun de vos appareils",
+  "notify.testAlertOff": "Activez d'abord les alertes ci-dessus",
+  "notify.testAlertSend": "Envoyer",
+  "notify.testSent": "Alerte de test envoyée. Elle devrait arriver dans quelques secondes.",
+  "notify.testNone": "Aucun appareil n'est encore configuré pour les alertes.",
+  "notify.testBody": "Les alertes fonctionnent sur cet appareil.",
   "privacy.messagesQuestion": "Qui peut vous écrire",
   "privacy.messagesNote": "Une personne qui ne peut pas vous écrire est prévenue lorsqu’elle essaie de démarrer une discussion. Une discussion déjà partagée reste ouverte.",
   "privacy.noMessagesSub": "Personne ne peut démarrer une discussion avec vous",

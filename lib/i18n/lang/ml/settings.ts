@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ml: Translation<typeof en> = {
+  "chats.showUpdates": "അപ്ഡേറ്റുകൾ കാണിക്കുക",
+  "chats.showUpdatesOn": "അപ്ഡേറ്റുകൾ നിങ്ങളുടെ ചാറ്റ് ലിസ്റ്റിൽ കാണിക്കും",
+  "chats.showUpdatesOff": "അപ്ഡേറ്റുകൾ നിങ്ങളുടെ ചാറ്റ് ലിസ്റ്റിൽ നിന്ന് മറച്ചിരിക്കുന്നു",
+  "notify.testAlert": "ടെസ്റ്റ് അലേർട്ട് അയയ്ക്കുക",
+  "notify.testAlertSub": "നിങ്ങളുടെ ഓരോ ഉപകരണത്തിലേക്കും ഓരോന്ന് വീതം അയയ്ക്കും",
+  "notify.testAlertOff": "ആദ്യം മുകളിലുള്ള അലേർട്ടുകൾ ഓൺ ചെയ്യുക",
+  "notify.testAlertSend": "അയയ്ക്കുക",
+  "notify.testSent": "ടെസ്റ്റ് അലേർട്ട് അയച്ചു. കുറച്ച് സെക്കൻഡുകൾക്കുള്ളിൽ എത്തണം.",
+  "notify.testNone": "അലേർട്ടുകൾക്കായി ഇതുവരെ ഉപകരണമൊന്നും സജ്ജീകരിച്ചിട്ടില്ല.",
+  "notify.testBody": "ഈ ഉപകരണത്തിൽ അലേർട്ടുകൾ പ്രവർത്തിക്കുന്നു.",
   "privacy.messagesQuestion": "ആർക്ക് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാം",
   "privacy.messagesNote": "നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാൻ കഴിയാത്ത ഒരാൾ ചാറ്റ് തുടങ്ങാൻ ശ്രമിക്കുമ്പോൾ അത് അവരെ അറിയിക്കും. നിങ്ങൾ ഇതിനകം പങ്കിടുന്ന ചാറ്റ് തുറന്നുതന്നെയിരിക്കും.",
   "privacy.noMessagesSub": "ആർക്കും നിങ്ങളുമായി ചാറ്റ് തുടങ്ങാനാകില്ല",

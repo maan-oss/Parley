@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ms: Translation<typeof en> = {
+  "chats.showUpdates": "Tunjukkan Kemas Kini",
+  "chats.showUpdatesOn": "Kemas kini muncul dalam senarai sembang anda",
+  "chats.showUpdatesOff": "Kemas kini disembunyikan daripada senarai sembang anda",
+  "notify.testAlert": "Hantar amaran ujian",
+  "notify.testAlertSub": "Menghantar satu kepada setiap peranti anda",
+  "notify.testAlertOff": "Hidupkan amaran di atas dahulu",
+  "notify.testAlertSend": "Hantar",
+  "notify.testSent": "Amaran ujian telah dihantar. Ia sepatutnya tiba dalam beberapa saat.",
+  "notify.testNone": "Belum ada peranti yang disediakan untuk amaran.",
+  "notify.testBody": "Amaran berfungsi pada peranti ini.",
   "privacy.messagesQuestion": "Siapa boleh menghantar mesej kepada anda",
   "privacy.messagesNote": "Seseorang yang tidak boleh menghantar mesej kepada anda akan diberitahu apabila mereka cuba memulakan sembang. Sembang yang telah anda kongsi kekal terbuka.",
   "privacy.noMessagesSub": "Tiada sesiapa boleh memulakan sembang dengan anda",

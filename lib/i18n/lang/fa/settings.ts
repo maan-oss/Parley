@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const fa: Translation<typeof en> = {
+  "chats.showUpdates": "نمایش به‌روزرسانی‌ها",
+  "chats.showUpdatesOn": "به‌روزرسانی‌ها در فهرست گفتگوهای شما نمایش داده می‌شوند",
+  "chats.showUpdatesOff": "به‌روزرسانی‌ها از فهرست گفتگوهای شما پنهان است",
+  "notify.testAlert": "ارسال هشدار آزمایشی",
+  "notify.testAlertSub": "برای هر یک از دستگاه‌های شما یک هشدار ارسال می‌شود",
+  "notify.testAlertOff": "ابتدا هشدارهای بالا را روشن کنید",
+  "notify.testAlertSend": "ارسال",
+  "notify.testSent": "هشدار آزمایشی ارسال شد. باید طی چند ثانیه برسد.",
+  "notify.testNone": "هنوز هیچ دستگاهی برای دریافت هشدار تنظیم نشده است.",
+  "notify.testBody": "هشدارها در این دستگاه کار می‌کنند.",
   "privacy.messagesQuestion": "چه کسی می‌تواند به شما پیام بدهد",
   "privacy.messagesNote": "کسی که نمی‌تواند به شما پیام بدهد، وقتی سعی کند گفتگو شروع کند، از این موضوع آگاه می‌شود. گفتگویی که از قبل مشترک دارید باز می‌ماند.",
   "privacy.noMessagesSub": "هیچ‌کس نمی‌تواند با شما گفتگو شروع کند",

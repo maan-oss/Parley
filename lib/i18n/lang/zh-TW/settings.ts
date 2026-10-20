@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const zhTW: Translation<typeof en> = {
+  "chats.showUpdates": "顯示動態",
+  "chats.showUpdatesOn": "動態會顯示在你的聊天清單中",
+  "chats.showUpdatesOff": "動態已從你的聊天清單中隱藏",
+  "notify.testAlert": "傳送測試提醒",
+  "notify.testAlertSub": "會向你的每台裝置各傳送一則",
+  "notify.testAlertOff": "請先開啟上方的提醒",
+  "notify.testAlertSend": "傳送",
+  "notify.testSent": "測試提醒已傳送，應會在幾秒內送達。",
+  "notify.testNone": "尚未設定任何裝置接收提醒。",
+  "notify.testBody": "此裝置上的提醒功能正常。",
   "privacy.messagesQuestion": "誰可以傳訊給你",
   "privacy.messagesNote": "無法傳訊給你的人，在嘗試開始聊天時會收到提示。你們已共用的聊天會保持開放。",
   "privacy.noMessagesSub": "沒有人可以與你開始聊天",

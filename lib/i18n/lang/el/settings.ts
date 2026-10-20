@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const el: Translation<typeof en> = {
+  "chats.showUpdates": "Εμφάνιση ενημερώσεων",
+  "chats.showUpdatesOn": "Οι ενημερώσεις εμφανίζονται στη λίστα συνομιλιών σας",
+  "chats.showUpdatesOff": "Οι ενημερώσεις είναι κρυφές από τη λίστα συνομιλιών σας",
+  "notify.testAlert": "Αποστολή δοκιμαστικής ειδοποίησης",
+  "notify.testAlertSub": "Στέλνεται μία σε καθεμία από τις συσκευές σας",
+  "notify.testAlertOff": "Ενεργοποιήστε πρώτα τις ειδοποιήσεις παραπάνω",
+  "notify.testAlertSend": "Αποστολή",
+  "notify.testSent": "Η δοκιμαστική ειδοποίηση στάλθηκε. Θα πρέπει να φτάσει σε λίγα δευτερόλεπτα.",
+  "notify.testNone": "Δεν έχει ρυθμιστεί ακόμη καμία συσκευή για ειδοποιήσεις.",
+  "notify.testBody": "Οι ειδοποιήσεις λειτουργούν σε αυτή τη συσκευή.",
   "privacy.messagesQuestion": "Ποιος μπορεί να σας στείλει μήνυμα",
   "privacy.messagesNote": "Όποιος δεν μπορεί να σας στείλει μήνυμα ενημερώνεται όταν προσπαθήσει να ξεκινήσει συνομιλία. Μια συνομιλία που ήδη μοιράζεστε παραμένει ανοιχτή.",
   "privacy.noMessagesSub": "Κανείς δεν μπορεί να ξεκινήσει συνομιλία μαζί σας",

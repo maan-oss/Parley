@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const da: Translation<typeof en> = {
+  "chats.showUpdates": "Vis opdateringer",
+  "chats.showUpdatesOn": "Opdateringer vises på din chatliste",
+  "chats.showUpdatesOff": "Opdateringer er skjult fra din chatliste",
+  "notify.testAlert": "Send en testnotifikation",
+  "notify.testAlertSub": "Sender én til hver af dine enheder",
+  "notify.testAlertOff": "Slå notifikationer til ovenfor først",
+  "notify.testAlertSend": "Send",
+  "notify.testSent": "Testnotifikation sendt. Den skulle komme frem i løbet af få sekunder.",
+  "notify.testNone": "Der er endnu ingen enhed, der er sat op til notifikationer.",
+  "notify.testBody": "Notifikationer virker på denne enhed.",
   "privacy.messagesQuestion": "Hvem kan skrive til dig",
   "privacy.messagesNote": "Nogen, der ikke kan skrive til dig, får besked om det, når de prøver at starte en chat. En chat, du allerede deler, forbliver åben.",
   "privacy.noMessagesSub": "Ingen kan starte en chat med dig",

@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const cs: Translation<typeof en> = {
+  "chats.showUpdates": "Zobrazit aktualizace",
+  "chats.showUpdatesOn": "Aktualizace se zobrazují v seznamu chatů",
+  "chats.showUpdatesOff": "Aktualizace jsou v seznamu chatů skryté",
+  "notify.testAlert": "Odeslat testovací upozornění",
+  "notify.testAlertSub": "Odešle jedno do každého vašeho zařízení",
+  "notify.testAlertOff": "Nejdřív zapněte upozornění nahoře",
+  "notify.testAlertSend": "Odeslat",
+  "notify.testSent": "Testovací upozornění odesláno. Mělo by dorazit během několika sekund.",
+  "notify.testNone": "Zatím není nastaveno žádné zařízení pro upozornění.",
+  "notify.testBody": "Upozornění na tomto zařízení fungují.",
   "privacy.messagesQuestion": "Kdo vám může psát",
   "privacy.messagesNote": "Komu nemůžete psát, to se dozví, když se pokusí začít chat. Chat, který už spolu sdílíte, zůstává otevřený.",
   "privacy.noMessagesSub": "Nikdo nemůže začít chat s vámi",

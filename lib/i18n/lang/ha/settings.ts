@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ha: Translation<typeof en> = {
+  "chats.showUpdates": "Nuna sabuntawa",
+  "chats.showUpdatesOn": "Sabuntawa suna bayyana a jerin hirarrakinka",
+  "chats.showUpdatesOff": "An ɓoye sabuntawa daga jerin hirarrakinka",
+  "notify.testAlert": "Aika sanarwar gwaji",
+  "notify.testAlertSub": "Za a aika ɗaya zuwa kowace na'urarka",
+  "notify.testAlertOff": "Fara kunna sanarwoyi da ke sama tukuna",
+  "notify.testAlertSend": "Aika",
+  "notify.testSent": "An aika sanarwar gwaji. Ya kamata ta isa cikin 'yan daƙiƙu.",
+  "notify.testNone": "Babu wata na'ura da aka saita don sanarwoyi tukuna.",
+  "notify.testBody": "Sanarwoyi suna aiki a wannan na'ura.",
   "privacy.messagesQuestion": "Wa zai iya aika muku saƙo",
   "privacy.messagesNote": "Wanda ba zai iya aika muku saƙo ba, ana sanar da shi haka idan ya yi ƙoƙarin fara hira. Hirar da kuka riga kuke rabawa tana ci gaba da kasancewa a buɗe.",
   "privacy.noMessagesSub": "Babu wanda zai iya fara hira da ku",

@@ -78,7 +78,7 @@ import {
   type GroupJoin,
 } from "@/lib/server/calls";
 import { cancelLink, claimLink, decideLink, linked, pollLink, startLink, withdrawLink, type LinkCode } from "@/lib/server/device-link";
-import { deleteSubscription, saveSubscription, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
+import { deleteSubscription, saveSubscription, sendTestPush, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
 import { saveNativeToken } from "@/lib/server/native-push";
 import { statusContactsFor } from "@/lib/server/statuses";
 import { previewForSend } from "@/lib/server/link-preview";
@@ -312,6 +312,16 @@ export async function regenerateRecoveryCode(password: string): Promise<Result<{
   const code = newRecoveryCode();
   await run("UPDATE users SET recovery_hash = ? WHERE id = ?", [sha256(normaliseCode(code)), row.id]);
   return { ok: true, recoveryCode: code };
+}
+
+// Sends one alert to each of this person's own devices, in their language. It reports how many devices got it, so the
+// screen can say whether alerts are set up at all. It never reaches anyone else.
+export async function sendTestAlert(): Promise<Result<{ devices: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const lang = await accountLanguage(userId);
+  const devices = await sendTestPush(userId, { title: "Parley", body: t(lang, "settings.notify.testBody"), tag: "test-alert", url: "/settings" });
+  return { ok: true, devices };
 }
 
 export async function setupTwoStep(): Promise<Result<{ secret: string; uri: string }>> {

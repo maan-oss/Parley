@@ -9,6 +9,16 @@ import type { en } from "../../ns/settings";
 // the message tones (setup.tsx, tones.ts). Server refusals are in the errors namespace under "settings.*".
 
 export const hr: Translation<typeof en> = {
+  "chats.showUpdates": "Prikaži ažuriranja",
+  "chats.showUpdatesOn": "Ažuriranja se prikazuju na popisu razgovora",
+  "chats.showUpdatesOff": "Ažuriranja su skrivena s popisa razgovora",
+  "notify.testAlert": "Pošalji testnu obavijest",
+  "notify.testAlertSub": "Šalje po jednu na svaki tvoj uređaj",
+  "notify.testAlertOff": "Najprije uključi obavijesti iznad",
+  "notify.testAlertSend": "Pošalji",
+  "notify.testSent": "Testna obavijest poslana. Trebala bi stići za nekoliko sekundi.",
+  "notify.testNone": "Još nijedan uređaj nije postavljen za obavijesti.",
+  "notify.testBody": "Obavijesti rade na ovom uređaju.",
   "privacy.messagesQuestion": "Tko vam može slati poruke",
   "privacy.messagesNote": "Osobi koja vam ne može slati poruke javlja se poruka kad pokuša započeti razgovor. Razgovor koji već dijelite ostaje otvoren.",
   "privacy.noMessagesSub": "Nitko ne može započeti razgovor s vama",

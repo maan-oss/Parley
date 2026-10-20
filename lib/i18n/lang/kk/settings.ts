@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const kk: Translation<typeof en> = {
+  "chats.showUpdates": "Жаңартуларды көрсету",
+  "chats.showUpdatesOn": "Жаңартулар чаттар тізімінде көрсетіледі",
+  "chats.showUpdatesOff": "Жаңартулар чаттар тізімінен жасырылған",
+  "notify.testAlert": "Сынақ ескертуін жіберу",
+  "notify.testAlertSub": "Әр құрылғыңызға бір-бірден жіберіледі",
+  "notify.testAlertOff": "Алдымен жоғарыдағы ескертулерді қосыңыз",
+  "notify.testAlertSend": "Жіберу",
+  "notify.testSent": "Сынақ ескертуі жіберілді. Бірнеше секундта келуі керек.",
+  "notify.testNone": "Ескертулер үшін әлі бірде-бір құрылғы орнатылмаған.",
+  "notify.testBody": "Ескертулер осы құрылғыда жұмыс істеп тұр.",
   "privacy.messagesQuestion": "Сізге кім хабар жаза алады",
   "privacy.messagesNote": "Сізге хабар жаза алмайтын адам чат бастауға әрекет жасағанда осы туралы хабар алады. Сіз бұрыннан бөлісіп жүрген чат ашық қалады.",
   "privacy.noMessagesSub": "Сізбен ешкім чат бастай алмайды",

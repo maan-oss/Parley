@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const nl: Translation<typeof en> = {
+  "chats.showUpdates": "Updates tonen",
+  "chats.showUpdatesOn": "Updates verschijnen in je chatlijst",
+  "chats.showUpdatesOff": "Updates zijn verborgen in je chatlijst",
+  "notify.testAlert": "Testmelding versturen",
+  "notify.testAlertSub": "Stuurt er één naar elk van je apparaten",
+  "notify.testAlertOff": "Zet eerst meldingen hierboven aan",
+  "notify.testAlertSend": "Verstuur",
+  "notify.testSent": "Testmelding verstuurd. Die zou binnen een paar seconden moeten aankomen.",
+  "notify.testNone": "Er is nog geen apparaat ingesteld voor meldingen.",
+  "notify.testBody": "Meldingen werken op dit apparaat.",
   "privacy.messagesQuestion": "Wie u berichten kan sturen",
   "privacy.messagesNote": "Wie u geen berichten kan sturen, krijgt dat te horen als hij een chat probeert te starten. Een chat die u al deelt, blijft open.",
   "privacy.noMessagesSub": "Niemand kan een chat met u starten",

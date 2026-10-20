@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const lv: Translation<typeof en> = {
+  "chats.showUpdates": "Rādīt atjauninājumus",
+  "chats.showUpdatesOn": "Atjauninājumi tiek rādīti jūsu sarunu sarakstā",
+  "chats.showUpdatesOff": "Atjauninājumi ir paslēpti no jūsu sarunu saraksta",
+  "notify.testAlert": "Nosūtīt testa paziņojumu",
+  "notify.testAlertSub": "Tiks nosūtīts pa vienam katrā no jūsu ierīcēm",
+  "notify.testAlertOff": "Vispirms ieslēdziet augstāk esošos paziņojumus",
+  "notify.testAlertSend": "Nosūtīt",
+  "notify.testSent": "Testa paziņojums nosūtīts. Tam vajadzētu ierasties dažu sekunžu laikā.",
+  "notify.testNone": "Vēl nav iestatīta neviena ierīce paziņojumiem.",
+  "notify.testBody": "Paziņojumi šajā ierīcē darbojas.",
   "privacy.messagesQuestion": "Kas var jums rakstīt",
   "privacy.messagesNote": "Ja kāds, kas nevar jums rakstīt, mēģina sākt tērzēšanu, viņam par to tiek paziņots. Tērzēšana, ko jau kopīgojat, paliek atvērta.",
   "privacy.noMessagesSub": "Neviens nevar sākt tērzēšanu ar jums",

@@ -131,6 +131,13 @@ export function UpdatesScreen() {
     };
   }, [compose]);
 
+  // Off in Settings → Chats: this screen goes back to the chat list, and shows nothing meanwhile.
+  const showUpdates = state.settings.showUpdates;
+  useEffect(() => {
+    if (!showUpdates) router.replace("/chats");
+  }, [showUpdates, router]);
+  if (!showUpdates) return null;
+
   const rows = (section: Person[], dim = false) => (
     <ul role="list" className="md:mx-2">
       <AnimatePresence initial={false}>

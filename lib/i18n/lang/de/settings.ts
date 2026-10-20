@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const de: Translation<typeof en> = {
+  "chats.showUpdates": "Updates anzeigen",
+  "chats.showUpdatesOn": "Updates erscheinen in deiner Chatliste",
+  "chats.showUpdatesOff": "Updates sind in deiner Chatliste ausgeblendet",
+  "notify.testAlert": "Test-Benachrichtigung senden",
+  "notify.testAlertSub": "Wird an jedes deiner Geräte gesendet",
+  "notify.testAlertOff": "Schalte zuerst Benachrichtigungen oben ein",
+  "notify.testAlertSend": "Senden",
+  "notify.testSent": "Test-Benachrichtigung gesendet. Sie sollte in wenigen Sekunden ankommen.",
+  "notify.testNone": "Auf noch keinem Gerät sind Benachrichtigungen eingerichtet.",
+  "notify.testBody": "Benachrichtigungen funktionieren auf diesem Gerät.",
   "privacy.messagesQuestion": "Wer Ihnen Nachrichten schreiben kann",
   "privacy.messagesNote": "Wer Ihnen keine Nachrichten schreiben kann, erfährt das, wenn er versucht, einen Chat zu beginnen. Ein Chat, den Sie bereits teilen, bleibt geöffnet.",
   "privacy.noMessagesSub": "Niemand kann einen Chat mit Ihnen beginnen",

@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const sq: Translation<typeof en> = {
+  "chats.showUpdates": "Shfaq përditësimet",
+  "chats.showUpdatesOn": "Përditësimet shfaqen në listën e bisedave",
+  "chats.showUpdatesOff": "Përditësimet janë fshehur nga lista e bisedave",
+  "notify.testAlert": "Dërgo një njoftim provë",
+  "notify.testAlertSub": "Dërgon nga një në çdo pajisje tënde",
+  "notify.testAlertOff": "Aktivizo së pari njoftimet më lart",
+  "notify.testAlertSend": "Dërgo",
+  "notify.testSent": "Njoftimi provë u dërgua. Duhet të arrijë brenda disa sekondave.",
+  "notify.testNone": "Asnjë pajisje nuk është konfiguruar ende për njoftimet.",
+  "notify.testBody": "Njoftimet funksionojnë në këtë pajisje.",
   "privacy.messagesQuestion": "Kush mund t’ju shkruajë",
   "privacy.messagesNote": "Dikush që nuk mund t’ju shkruajë njoftohet kur përpiqet të nisë një bisedë. Një bisedë që tashmë e ndani mbetet e hapur.",
   "privacy.noMessagesSub": "Askush nuk mund të nisë një bisedë me ju",

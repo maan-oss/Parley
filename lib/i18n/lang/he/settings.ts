@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const he: Translation<typeof en> = {
+  "chats.showUpdates": "הצג עדכונים",
+  "chats.showUpdatesOn": "עדכונים מופיעים ברשימת הצ'אטים שלך",
+  "chats.showUpdatesOff": "עדכונים מוסתרים מרשימת הצ'אטים שלך",
+  "notify.testAlert": "שלח התראת בדיקה",
+  "notify.testAlertSub": "נשלחת התראה לכל אחד מהמכשירים שלך",
+  "notify.testAlertOff": "הפעל קודם את ההתראות שלמעלה",
+  "notify.testAlertSend": "שלח",
+  "notify.testSent": "התראת הבדיקה נשלחה. היא אמורה להגיע תוך כמה שניות.",
+  "notify.testNone": "אין עדיין מכשיר שמוגדר לקבלת התראות.",
+  "notify.testBody": "ההתראות פועלות במכשיר הזה.",
   "privacy.messagesQuestion": "מי יכול לשלוח לך הודעות",
   "privacy.messagesNote": "מי שלא יכול לשלוח לך הודעות מקבל הודעה על כך כשהוא מנסה להתחיל צ'אט. צ'אט שכבר משותף איתך נשאר פתוח.",
   "privacy.noMessagesSub": "אף אחד לא יכול להתחיל צ'אט איתך",

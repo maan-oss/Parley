@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ky: Translation<typeof en> = {
+  "chats.showUpdates": "Жаңылыктарды көрсөтүү",
+  "chats.showUpdatesOn": "Жаңылыктар чаттардын тизмесинде көрүнөт",
+  "chats.showUpdatesOff": "Жаңылыктар чаттардын тизмесинде жашырылган",
+  "notify.testAlert": "Сынак билдирмесин жөнөтүү",
+  "notify.testAlertSub": "Ар бир түзмөгүңүзгө бирден жөнөтүлөт",
+  "notify.testAlertOff": "Адегенде жогорудагы билдирмелерди иштетиңиз",
+  "notify.testAlertSend": "Жөнөтүү",
+  "notify.testSent": "Сынак билдирмеси жөнөтүлдү. Бир нече секундда келиши керек.",
+  "notify.testNone": "Билдирмелер үчүн али эч бир түзмөк жөндөлгөн эмес.",
+  "notify.testBody": "Билдирмелер бул түзмөктө иштеп жатат.",
   "privacy.messagesQuestion": "Сизге ким билдирүү жаза алат",
   "privacy.messagesNote": "Сизге билдирүү жаза албаган адам чат баштоого аракет кылганда ага муну айтылат. Сиз мурунтан бөлүшүп жаткан чат ачык бойдон калат.",
   "privacy.noMessagesSub": "Сиз менен эч ким чат баштай албайт",

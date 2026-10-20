@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const kn: Translation<typeof en> = {
+  "chats.showUpdates": "ನವೀಕರಣಗಳನ್ನು ತೋರಿಸಿ",
+  "chats.showUpdatesOn": "ನವೀಕರಣಗಳು ನಿಮ್ಮ ಚಾಟ್ ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ",
+  "chats.showUpdatesOff": "ನವೀಕರಣಗಳು ನಿಮ್ಮ ಚಾಟ್ ಪಟ್ಟಿಯಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ",
+  "notify.testAlert": "ಪರೀಕ್ಷಾ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಿ",
+  "notify.testAlertSub": "ನಿಮ್ಮ ಪ್ರತಿ ಸಾಧನಕ್ಕೂ ಒಂದೊಂದು ಕಳುಹಿಸಲಾಗುತ್ತದೆ",
+  "notify.testAlertOff": "ಮೊದಲು ಮೇಲಿನ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಆನ್ ಮಾಡಿ",
+  "notify.testAlertSend": "ಕಳುಹಿಸಿ",
+  "notify.testSent": "ಪರೀಕ್ಷಾ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ. ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ ತಲುಪಬೇಕು.",
+  "notify.testNone": "ಎಚ್ಚರಿಕೆಗಳಿಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಸಾಧನ ಹೊಂದಿಸಲಾಗಿಲ್ಲ.",
+  "notify.testBody": "ಈ ಸಾಧನದಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿವೆ.",
   "privacy.messagesQuestion": "ನಿಮಗೆ ಯಾರು ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು",
   "privacy.messagesNote": "ನಿಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಲಾಗದವರು ಚಾಟ್ ಪ್ರಾರಂಭಿಸಲು ಪ್ರಯತ್ನಿಸಿದಾಗ ಅದನ್ನು ತಿಳಿಸಲಾಗುತ್ತದೆ. ನೀವು ಈಗಾಗಲೇ ಹಂಚಿಕೊಳ್ಳುತ್ತಿರುವ ಚಾಟ್ ತೆರೆದೇ ಇರುತ್ತದೆ.",
   "privacy.noMessagesSub": "ನಿಮ್ಮೊಂದಿಗೆ ಯಾರೂ ಚಾಟ್ ಪ್ರಾರಂಭಿಸಲಾಗುವುದಿಲ್ಲ",

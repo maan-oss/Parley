@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const si: Translation<typeof en> = {
+  "chats.showUpdates": "යාවත්කාලීන පෙන්වන්න",
+  "chats.showUpdatesOn": "යාවත්කාලීන ඔබේ කතාබස් ලැයිස්තුවේ දිස් වේ",
+  "chats.showUpdatesOff": "යාවත්කාලීන ඔබේ කතාබස් ලැයිස්තුවෙන් සඟවා ඇත",
+  "notify.testAlert": "පරීක්ෂණ දැනුම්දීමක් යවන්න",
+  "notify.testAlertSub": "ඔබේ සෑම උපාංගයකටම එකක් බැගින් යවනු ලැබේ",
+  "notify.testAlertOff": "පළමුව ඉහත දැනුම්දීම් ක්‍රියාත්මක කරන්න",
+  "notify.testAlertSend": "යවන්න",
+  "notify.testSent": "පරීක්ෂණ දැනුම්දීම යවන ලදී. තත්පර කිහිපයකින් ලැබිය යුතුයි.",
+  "notify.testNone": "දැනුම්දීම් සඳහා තවමත් උපාංගයක් සකසා නැත.",
+  "notify.testBody": "මෙම උපාංගයේ දැනුම්දීම් ක්‍රියා කරයි.",
   "privacy.messagesQuestion": "ඔබට පණිවිඩ යැවිය හැක්කේ කවුරුන්ට ද",
   "privacy.messagesNote": "ඔබට පණිවිඩ යැවිය නොහැකි අයෙකු චැට් එකක් ආරම්භ කිරීමට උත්සාහ කළ විට ඒ බව ඔවුන්ට දැනුම් දෙයි. ඔබ දැනටමත් බෙදාගන්නා චැට් විවෘතව පවතී.",
   "privacy.noMessagesSub": "කිසිවෙකුට ඔබ සමඟ චැට් එකක් ආරම්භ කළ නොහැක",

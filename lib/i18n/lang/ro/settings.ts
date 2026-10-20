@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const ro: Translation<typeof en> = {
+  "chats.showUpdates": "Afișează actualizările",
+  "chats.showUpdatesOn": "Actualizările apar în lista ta de conversații",
+  "chats.showUpdatesOff": "Actualizările sunt ascunse din lista ta de conversații",
+  "notify.testAlert": "Trimite o alertă de test",
+  "notify.testAlertSub": "Trimite câte una pe fiecare dintre dispozitivele tale",
+  "notify.testAlertOff": "Activează mai întâi alertele de mai sus",
+  "notify.testAlertSend": "Trimite",
+  "notify.testSent": "Alerta de test a fost trimisă. Ar trebui să ajungă în câteva secunde.",
+  "notify.testNone": "Niciun dispozitiv nu este configurat pentru alerte încă.",
+  "notify.testBody": "Alertele funcționează pe acest dispozitiv.",
   "privacy.messagesQuestion": "Cine vă poate scrie",
   "privacy.messagesNote": "Cine nu vă poate scrie este anunțat când încearcă să înceapă o conversație. O conversație pe care o aveți deja rămâne deschisă.",
   "privacy.noMessagesSub": "Nimeni nu poate începe o conversație cu dumneavoastră",

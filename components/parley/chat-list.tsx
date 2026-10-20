@@ -501,13 +501,15 @@ export function ChatList({ className, selectedId }: { className?: string; select
         )}
         {view === "chats" && !searching && activeFilter === "all" && (
           <>
-            <ShelfRow
-              icon={CircleDashed}
-              label={t("chats.nav.updates")}
-              ariaLabel={hasFreshUpdates(state) ? t("chats.nav.updatesNew", { label: t("chats.nav.updates") }) : undefined}
-              onClick={() => router.push("/updates")}
-              trailing={hasFreshUpdates(state) ? <span className="size-2.5 rounded-full bg-(--fresh)" aria-hidden /> : <ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
-            />
+            {state.settings.showUpdates && (
+              <ShelfRow
+                icon={CircleDashed}
+                label={t("chats.nav.updates")}
+                ariaLabel={hasFreshUpdates(state) ? t("chats.nav.updatesNew", { label: t("chats.nav.updates") }) : undefined}
+                onClick={() => router.push("/updates")}
+                trailing={hasFreshUpdates(state) ? <span className="size-2.5 rounded-full bg-(--fresh)" aria-hidden /> : <ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
+              />
+            )}
             <ShelfRow
               icon={Users}
               label={t("groups.community.title")}

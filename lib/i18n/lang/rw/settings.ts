@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const rw: Translation<typeof en> = {
+  "chats.showUpdates": "Erekana amakuru mashya",
+  "chats.showUpdatesOn": "Amakuru mashya agaragara ku rutonde rw'ibiganiro byawe",
+  "chats.showUpdatesOff": "Amakuru mashya ntagaragara ku rutonde rw'ibiganiro byawe",
+  "notify.testAlert": "Ohereza imenyesha ry'ikigerageza",
+  "notify.testAlertSub": "Rigoherezwa kuri buri gikoresho cyawe",
+  "notify.testAlertOff": "Banza ufungure imenyesha riri hejuru",
+  "notify.testAlertSend": "Ohereza",
+  "notify.testSent": "Imenyesha ry'ikigerageza ryoherejwe. Rigomba kugera mu masegonda make.",
+  "notify.testNone": "Nta gikoresho kiragenwa cyakira imenyesha.",
+  "notify.testBody": "Imenyesha rirakora kuri iki gikoresho.",
   "privacy.messagesQuestion": "Ni nde ushobora kukwandikira",
   "privacy.messagesNote": "Umuntu udashobora kukwandikira abimenyeshwa igihe agerageje gutangiza ikiganiro. Ikiganiro musanzwe musangiye kiguma gifunguye.",
   "privacy.noMessagesSub": "Ntawe ushobora gutangiza ikiganiro nawe",

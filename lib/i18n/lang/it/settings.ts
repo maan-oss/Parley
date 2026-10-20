@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const it: Translation<typeof en> = {
+  "chats.showUpdates": "Mostra aggiornamenti",
+  "chats.showUpdatesOn": "Gli aggiornamenti appaiono nella lista delle chat",
+  "chats.showUpdatesOff": "Gli aggiornamenti sono nascosti nella lista delle chat",
+  "notify.testAlert": "Invia un avviso di prova",
+  "notify.testAlertSub": "Ne invia uno a ciascuno dei tuoi dispositivi",
+  "notify.testAlertOff": "Attiva prima gli avvisi qui sopra",
+  "notify.testAlertSend": "Invia",
+  "notify.testSent": "Avviso di prova inviato. Dovrebbe arrivare in pochi secondi.",
+  "notify.testNone": "Nessun dispositivo è ancora configurato per gli avvisi.",
+  "notify.testBody": "Gli avvisi funzionano su questo dispositivo.",
   "privacy.messagesQuestion": "Chi può inviare messaggi a Lei",
   "privacy.messagesNote": "Chi non può inviare messaggi a Lei viene avvisato quando prova ad avviare una chat. Una chat già condivisa resta aperta.",
   "privacy.noMessagesSub": "Nessuno può avviare una chat con Lei",

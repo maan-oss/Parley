@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const et: Translation<typeof en> = {
+  "chats.showUpdates": "Näita uuendusi",
+  "chats.showUpdatesOn": "Uuendused kuvatakse vestluste loendis",
+  "chats.showUpdatesOff": "Uuendused on vestluste loendist peidetud",
+  "notify.testAlert": "Saada katseteavitus",
+  "notify.testAlertSub": "Saadab ühe igasse teie seadmesse",
+  "notify.testAlertOff": "Lülitage kõigepealt sisse ülal olevad teavitused",
+  "notify.testAlertSend": "Saada",
+  "notify.testSent": "Katseteavitus saadetud. See peaks saabuma mõne sekundi jooksul.",
+  "notify.testNone": "Ühtegi seadet pole teavituste jaoks veel seadistatud.",
+  "notify.testBody": "Teavitused töötavad selles seadmes.",
   "privacy.messagesQuestion": "Kes võib teile sõnumeid saata",
   "privacy.messagesNote": "Kui keegi ei saa teile sõnumeid saata, teatatakse sellest talle vestluse alustamisel. Juba jagatud vestlus jääb avatuks.",
   "privacy.noMessagesSub": "Keegi ei saa teiega vestlust alustada",

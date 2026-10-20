@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const vi: Translation<typeof en> = {
+  "chats.showUpdates": "Hiện cập nhật",
+  "chats.showUpdatesOn": "Cập nhật sẽ hiện trong danh sách trò chuyện",
+  "chats.showUpdatesOff": "Cập nhật đã bị ẩn khỏi danh sách trò chuyện",
+  "notify.testAlert": "Gửi thông báo thử nghiệm",
+  "notify.testAlertSub": "Gửi một thông báo đến mỗi thiết bị của bạn",
+  "notify.testAlertOff": "Hãy bật thông báo ở trên trước",
+  "notify.testAlertSend": "Gửi",
+  "notify.testSent": "Đã gửi thông báo thử nghiệm. Thông báo sẽ đến trong vài giây.",
+  "notify.testNone": "Chưa có thiết bị nào được thiết lập để nhận thông báo.",
+  "notify.testBody": "Thông báo đang hoạt động trên thiết bị này.",
   "privacy.messagesQuestion": "Ai có thể nhắn tin cho bạn",
   "privacy.messagesNote": "Người không thể nhắn tin cho bạn sẽ được thông báo khi họ thử bắt đầu trò chuyện. Trò chuyện bạn đã chia sẻ với họ vẫn mở.",
   "privacy.noMessagesSub": "Không ai có thể bắt đầu trò chuyện với bạn",

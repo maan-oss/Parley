@@ -2,6 +2,16 @@ import type { Translation } from "../../types";
 import type { en } from "../../ns/settings";
 
 export const th: Translation<typeof en> = {
+  "chats.showUpdates": "แสดงอัปเดต",
+  "chats.showUpdatesOn": "อัปเดตจะปรากฏในรายการแชทของคุณ",
+  "chats.showUpdatesOff": "อัปเดตถูกซ่อนจากรายการแชทของคุณ",
+  "notify.testAlert": "ส่งการแจ้งเตือนทดสอบ",
+  "notify.testAlertSub": "จะส่งไปยังอุปกรณ์ของคุณทุกเครื่อง",
+  "notify.testAlertOff": "เปิดการแจ้งเตือนด้านบนก่อน",
+  "notify.testAlertSend": "ส่ง",
+  "notify.testSent": "ส่งการแจ้งเตือนทดสอบแล้ว ควรได้รับภายในไม่กี่วินาที",
+  "notify.testNone": "ยังไม่มีอุปกรณ์ที่ตั้งค่าการแจ้งเตือน",
+  "notify.testBody": "การแจ้งเตือนทำงานบนอุปกรณ์นี้แล้ว",
   "privacy.messagesQuestion": "ใครส่งข้อความหาคุณได้บ้าง",
   "privacy.messagesNote": "ผู้ที่ส่งข้อความหาคุณไม่ได้จะได้รับแจ้งเมื่อพยายามเริ่มแชท แชทที่คุณแชร์กันอยู่แล้วจะยังคงเปิดอยู่",
   "privacy.noMessagesSub": "ไม่มีใครเริ่มแชทกับคุณได้",
