@@ -180,7 +180,7 @@ const dumpVideo = (page) =>
   page.evaluate(async () => {
     const tiles = [...document.querySelectorAll("[data-peer]")].map((el) => ({
       peer: el.dataset.peer,
-      videos: [...el.querySelectorAll("video")].map((v) => ({ w: v.videoWidth, src: !!v.srcObject, tracks: v.srcObject ? v.srcObject.getTracks().map((t) => [t.kind, t.readyState, t.muted]) : null })),
+      videos: [...el.querySelectorAll("video")].map((v) => ({ w: v.videoWidth, src: !!v.srcObject, paused: v.paused, ready: v.readyState, net: v.networkState, err: v.error ? v.error.code : null, tracks: v.srcObject ? v.srcObject.getTracks().map((t) => [t.kind, t.readyState, t.muted]) : null })),
     }));
     const pcs = [];
     for (const pc of window.__pcs ?? []) {
@@ -194,7 +194,7 @@ const dumpVideo = (page) =>
           if (r.type === "outbound-rtp" && r.kind === "video") vout = { encoded: r.framesEncoded, packets: r.packetsSent };
         });
       }
-      pcs.push({ conn: pc.connectionState, sig: pc.signalingState, vin, vout, trans: pc.getTransceivers().map((t) => [t.receiver.track.kind, t.direction, t.currentDirection, t.stopped]) });
+      pcs.push({ conn: pc.connectionState, sig: pc.signalingState, vin, vout, recv: pc.getReceivers().map((r) => [r.track.kind, r.track.muted, r.track.readyState]), trans: pc.getTransceivers().map((t) => [t.receiver.track.kind, t.direction, t.currentDirection, t.stopped]) });
     }
     return { tiles, pcs };
   }).catch((e) => "err " + e.message.slice(0, 80));
@@ -276,14 +276,22 @@ try {
   await C.waitForURL(/\/group-call\//, { timeout: T });
   // Cy's own video can't be checked here: this container's WebKit encodes no video frames at all (a bare loopback sends none),
   // so Ada and Ben can't get a picture of Cy. Cy's audio does go out. What can be checked: Cy sees Ada and Ben, and both see Cy's tile.
-  for (const page of [A, B]) await page.waitForFunction(() => !!document.querySelector('[data-peer="Cy"]'), null, { timeout: T });
-  try {
-    await picture(C, "Ada");
-  } catch (err) {
-    console.log("Cy dump: " + JSON.stringify(await dumpVideo(C)));
-    throw err;
+  for (const [n, page] of [["Ada", A], ["Ben", B]]) {
+    try {
+      await page.waitForFunction(() => !!document.querySelector('[data-peer="Cy"]'), null, { timeout: T });
+    } catch (err) {
+      console.log(`${n} tile for Cy never appeared; dump: ` + JSON.stringify(await dumpVideo(page)));
+      throw err;
+    }
   }
-  await picture(C, "Ben");
+  for (const [label, page, name] of [["Cy sees Ada", C, "Ada"], ["Cy sees Ben", C, "Ben"]]) {
+    try {
+      await picture(page, name);
+    } catch (err) {
+      console.log(`${label} failed; Cy dump: ` + JSON.stringify(await dumpVideo(C)) + " | Ben dump: " + JSON.stringify(await dumpVideo(B)));
+      throw err;
+    }
+  }
   log(true, "Cy in WebKit joins: Cy sees Ada's and Ben's pictures, and both of them have Cy's tile");
 
   await hearsBoth("Ada", A, ["Ben", "Cy"]);

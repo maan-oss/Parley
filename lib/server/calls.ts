@@ -304,8 +304,9 @@ interface GroupMember {
   screen: boolean;
 }
 
-// The most people a mesh call holds. Each person in a mesh call connects directly to every other, so it stays small.
-export const MESH_MAX = 8;
+// The most people a mesh call holds. Each person in a mesh call connects directly to every other and sends each of them a
+// copy of their video, so the cost grows with every person added: each one uses more data and battery as the call grows.
+export const MESH_MAX = 12;
 
 interface LiveGroup {
   id: string;

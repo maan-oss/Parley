@@ -14,6 +14,10 @@ const SEND_TRIES = 4;
 const SEND_EVERY_MS = 1500;
 // How many times a connection that failed is set up again, from the side that made its offer.
 const RESTARTS = 3;
+// An offer that has no answer after this long is sent again (a signal can arrive before the person it is for is ready to take
+// it, and it isn't sent again by the server), up to this many times.
+const OFFER_WAIT_MS = 6000;
+const OFFER_RESENDS = 3;
 // "Use less data for calls": the same caps as the media-server calls (group-call-controller.ts).
 const LESS_VIDEO_BPS = 300_000;
 const LESS_AUDIO_BPS = 32_000;
@@ -94,6 +98,7 @@ export class MeshCall {
         this.cap(link);
         const sdp = pc.localDescription?.sdp;
         if (sdp) await this.send(userId, { kind: "offer", sdp });
+        this.resendOffer(userId, link, 1);
         return;
       } catch {
         // The person's devices can't take the message yet (their keys are still being set up). Tried again, a few times.
@@ -101,6 +106,26 @@ export class MeshCall {
         await new Promise((resolve) => setTimeout(resolve, SEND_EVERY_MS));
       }
     }
+  }
+
+  // Sends the same offer again while it has no answer: an offer can reach the person before they are ready to take it, and
+  // the server doesn't resend it. Stops once the answer is in, or the connection is gone.
+  private resendOffer(userId: Id, link: Link, round: number) {
+    setTimeout(() => void this.resendRound(userId, link, round), OFFER_WAIT_MS);
+  }
+
+  private async resendRound(userId: Id, link: Link, round: number): Promise<void> {
+    if (this.closed || this.links.get(userId) !== link || link.pc.signalingState !== "have-local-offer") return;
+    if (round > OFFER_RESENDS) return;
+    const sdp = link.pc.localDescription?.sdp;
+    if (sdp) {
+      try {
+        await this.send(userId, { kind: "offer", sdp });
+      } catch {
+        // Refused for now: the next round tries again.
+      }
+    }
+    this.resendOffer(userId, link, round + 1);
   }
 
   // A sealed offer or answer from someone in the call. One that doesn't fit the connection (late, or out of order) is dropped.
@@ -135,6 +160,12 @@ export class MeshCall {
     if (this.closed) return;
     const pc = link.pc;
     if (payload.kind === "offer") {
+      // The same offer again: the first answer may not have arrived, so this one is answered again, as it was.
+      if (pc.remoteDescription?.sdp === payload.sdp) {
+        const answer = pc.localDescription;
+        if (answer?.type === "answer" && answer.sdp && pc.signalingState === "stable") await this.send(from, { kind: "answer", sdp: answer.sdp });
+        return;
+      }
       // The offer makes the audio and video transceivers. This side's tracks go on them before the answer is made, so the
       // answer sends them: a transceiver with no track is answered as one that only receives.
       await pc.setRemoteDescription({ type: "offer", sdp: payload.sdp });
@@ -157,11 +188,18 @@ export class MeshCall {
     if (existing) return existing;
     const pc = new RTCPeerConnection({ iceServers });
     const link: Link = { pc, audio: null, video: null, remoteAudio: null, remoteVideo: null, offerer: false, restarts: 0 };
+    // The stream the tile shows: this person's audio and video as they are now.
+    const publish = () => {
+      const tracks = [link.remoteAudio, link.remoteVideo].filter((t): t is MediaStreamTrack => t !== null);
+      this.handlers.stream(userId, new MediaStream(tracks));
+    };
     pc.ontrack = (event) => {
       if (event.track.kind === "audio") link.remoteAudio = event.track;
       else link.remoteVideo = event.track;
-      const tracks = [link.remoteAudio, link.remoteVideo].filter((t): t is MediaStreamTrack => t !== null);
-      this.handlers.stream(userId, new MediaStream(tracks));
+      publish();
+      // A received track is muted until its first packets arrive, and a player that loaded it while muted may not show it
+      // afterwards (WebKit). So the stream is handed over again once the track plays.
+      event.track.addEventListener("unmute", publish);
     };
     pc.onconnectionstatechange = () => {
       if (this.closed || this.links.get(userId) !== link) return;
