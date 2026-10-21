@@ -405,7 +405,6 @@ export const sw: Translation<typeof en> = {
   "help.does3": "Simu za sauti na video, za mtu mmoja mmoja na za vikundi, pamoja na simu zilizopangwa zenye vikumbusho. Arifa za ujumbe na simu zinafika kwenye kivinjari kilichowasha arifa, hata Parley ikiwa imefungwa.",
   "help.does4": "Kuingia kwa nenosiri, misimbo ya hiari ya programu ya uthibitishaji, msimbo wa urejeshaji, na orodha ya vifaa vilivyoingia.",
   "help.doesnt": "Parley bado haifanyi nini",
-  "help.doesnt1": "Simu bado hazijasimbwa fiche kutoka mwisho hadi mwisho. Seva ya Parley husaidia kuziweka, na simu za kikundi na viungo vya simu hupitia seva yake ya midia, ambayo inaweza kusoma sauti na video.",
   "help.doesnt2": "Usimamizi wa maudhui. Ripoti zinahifadhiwa kwa ajili ya mwendeshaji, lakini hakuna anayezipitia ndani ya programu bado.",
   "help.version": "Parley {version}",
   "home.pick": "Chagua sehemu ili uone na ubadilishe mipangilio yake.",

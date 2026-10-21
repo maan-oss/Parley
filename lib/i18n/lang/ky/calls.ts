@@ -70,6 +70,7 @@ export const ky: Translation<typeof en> = {
   "end.permission": "Чалуу үчүн микрофонго жана камерага уруксат бериңиз",
   "screen.connecting": "Бул адам менен туташууда…",
   "screen.gone": "Бул адам мындан ары Parley'де жок.",
+  "screen.encrypted": "Башынан аягына чейин шифрленген",
   "control.minimise": "Чалууну кичирейтүү",
   "control.yourVideo": "Сиздин видеоңуз",
   "control.mute": "Үнүн өчүрүү",

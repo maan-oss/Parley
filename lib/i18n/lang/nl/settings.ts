@@ -405,7 +405,6 @@ export const nl: Translation<typeof en> = {
   "help.does3": "Spraak- en videooproepen, één-op-één en in groepen, en geplande oproepen met herinneringen. Meldingen voor berichten en oproepen bereiken een browser waarop meldingen aan staan, ook als Parley gesloten is.",
   "help.does4": "Inloggen met een wachtwoord, optionele authenticatorcodes, een herstelcode, en een lijst met ingelogde apparaten.",
   "help.doesnt": "Wat Parley nog niet doet",
-  "help.doesnt1": "Gesprekken zijn nog niet eind-tot-eind versleuteld. De Parley-server helpt ze op te zetten, en groepsgesprekken en gesprekslinks lopen via de mediaserver, die audio en video kan lezen.",
   "help.doesnt2": "Moderatie. Meldingen worden voor de beheerder vastgelegd, maar niemand bekijkt ze nog in de app.",
   "help.version": "Parley {version}",
   "home.pick": "Kies een onderdeel om de instellingen ervan te zien en te wijzigen.",

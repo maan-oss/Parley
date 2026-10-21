@@ -70,6 +70,7 @@ export const ka: Translation<typeof en> = {
   "end.permission": "ზარისთვის მიკროფონისა და კამერის ნებართვა მიეცით",
   "screen.connecting": "ამ პირთან უკავშირდება…",
   "screen.gone": "ეს პირი აღარ არის Parley-ზე.",
+  "screen.encrypted": "დაშიფრულია ბოლომდე",
   "control.minimise": "ზარის მინიმიზაცია",
   "control.yourVideo": "თქვენი ვიდეო",
   "control.mute": "გაჩუმება",

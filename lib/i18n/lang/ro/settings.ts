@@ -413,7 +413,6 @@ export const ro: Translation<typeof en> = {
   "help.does3": "Apeluri vocale și video, private și de grup, plus apeluri programate cu memento. Alertele pentru mesaje și apeluri ajung la un browser care are alertele active, chiar și când Parley este închis.",
   "help.does4": "Conectare cu parolă, coduri opționale din aplicația de autentificare, un cod de recuperare și o listă a dispozitivelor conectate.",
   "help.doesnt": "Ce nu face încă Parley",
-  "help.doesnt1": "Apelurile nu sunt încă criptate cap-coadă. Serverul Parley ajută la inițierea lor, iar apelurile de grup și linkurile de apel trec prin serverul său media, care poate citi audio și video.",
   "help.doesnt2": "Moderare. Rapoartele sunt înregistrate pentru operator, dar nimeni nu le analizează încă în aplicație.",
   "help.version": "Parley {version}",
   "home.pick": "Alegeți o secțiune ca să vedeți și să modificați setările ei.",

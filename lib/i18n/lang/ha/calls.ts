@@ -70,6 +70,7 @@ export const ha: Translation<typeof en> = {
   "end.permission": "Ba da izinin makirifo da kyamara don kira",
   "screen.connecting": "Ana haɗawa da wannan mutumin…",
   "screen.gone": "Wannan mutumin ba ya Parley yanzu.",
+  "screen.encrypted": "An rufe daga ƙarshe zuwa ƙarshe",
   "control.minimise": "Rage kira",
   "control.yourVideo": "Bidiyon ku",
   "control.mute": "Kashe murya",

@@ -70,6 +70,7 @@ export const fi: Translation<typeof en> = {
   "end.permission": "Salli mikrofoni ja kamera, jotta voitte soittaa",
   "screen.connecting": "Yhdistetään tähän henkilöön…",
   "screen.gone": "Tämä henkilö ei ole enää Parleyssä.",
+  "screen.encrypted": "Salattu päästä päähän",
   "control.minimise": "Pienennä puhelu",
   "control.yourVideo": "Oma video",
   "control.mute": "Mykistä",

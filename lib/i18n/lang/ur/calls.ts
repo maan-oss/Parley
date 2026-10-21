@@ -70,6 +70,7 @@ export const ur: Translation<typeof en> = {
   "end.permission": "کال کرنے کے لیے مائیکروفون اور کیمرے کی اجازت دیں",
   "screen.connecting": "اس شخص سے کنیکٹ ہو رہا ہے…",
   "screen.gone": "یہ شخص اب Parley پر نہیں ہے۔",
+  "screen.encrypted": "اینڈ ٹو اینڈ انکرپٹڈ",
   "control.minimise": "کال چھوٹی کریں",
   "control.yourVideo": "آپ کی ویڈیو",
   "control.mute": "آواز بند کریں",

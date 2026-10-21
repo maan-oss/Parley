@@ -70,6 +70,7 @@ export const ta: Translation<typeof en> = {
   "end.permission": "அழைக்க மைக்ரோஃபோனையும் கேமராவையும் அனுமதியுங்கள்",
   "screen.connecting": "இந்த நபருடன் இணைகிறது…",
   "screen.gone": "இந்த நபர் இனி Parley இல் இல்லை.",
+  "screen.encrypted": "முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டது",
   "control.minimise": "அழைப்பைச் சிறிதாக்கு",
   "control.yourVideo": "உங்கள் வீடியோ",
   "control.mute": "ஒலியடக்கு",

@@ -417,7 +417,6 @@ export const ga: Translation<typeof en> = {
   "help.does3": "Glaonna gutha agus físe, duine le duine agus i ngrúpaí, agus glaonna sceidealaithe le meabhrúcháin. Sroicheann fógraí do theachtaireachtaí agus do ghlaonna brabhsálaí a bhfuil fógraí air, fiú nuair a bhíonn Parley dúnta.",
   "help.does4": "Logáil isteach le pasfhocal, cóid fíoraithe roghnacha, cód athshlánaithe, agus liosta de ghléasanna logáilte isteach.",
   "help.doesnt": "Cad nach ndéanann Parley fós",
-  "help.doesnt1": "Níl glaonna criptithe ó cheann go ceann fós. Cabhraíonn freastalaí Parley leo a bhunú, agus téann glaonna grúpa agus naisc ghlaonna tríd an bhfreastalaí meán, ar féidir leis fuaim agus físeán a léamh.",
   "help.doesnt2": "Modhnú. Taifeadtar tuairiscí don oibreoir, ach níl duine ar bith ag athbhreithniú orthu laistigh den aip fós.",
   "help.version": "Parley {version}",
   "home.pick": "Roghnaigh cuid chun a socruithe a fheiceáil agus a athrú.",

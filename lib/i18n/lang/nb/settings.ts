@@ -405,7 +405,6 @@ export const nb: Translation<typeof en> = {
   "help.does3": "Tale- og videosamtaler, én-til-én og i grupper, og planlagte samtaler med påminnelser. Varsler om meldinger og samtaler når en nettleser som har varsler på, selv når Parley er lukket.",
   "help.does4": "Innlogging med passord, valgfrie koder fra autentiseringsapp, en gjenopprettingskode, og en liste over innloggede enheter.",
   "help.doesnt": "Hva Parley ikke gjør ennå",
-  "help.doesnt1": "Samtaler er ikke ende-til-ende-kryptert ennå. Parley-serveren hjelper med å sette dem opp, og gruppesamtaler og samtalelenker går gjennom mediaserveren, som kan lese lyd og video.",
   "help.doesnt2": "Moderering. Rapporter registreres for driftsansvarlig, men ingen gjennomgår dem i appen ennå.",
   "help.version": "Parley {version}",
   "home.pick": "Velg en del for å se og endre innstillingene.",

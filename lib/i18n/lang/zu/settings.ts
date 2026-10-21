@@ -405,7 +405,6 @@ export const zu: Translation<typeof en> = {
   "help.does3": "Amakholi ezwi namavidiyo, ngabantu ababili nasemaqenjini, namakholi ahlelwe anezikhumbuzo. Izaziso zemilayezo namakholi ziyafinyelela isiphequluli esinezaziso ezivuliwe, nangesikhathi i-Parley ivaliwe.",
   "help.does4": "Ukungena ngephasiwedi, amakhodi e-authenticator akhethwayo, ikhodi yokubuyisa, nohlu lwamadivayisi angeniwe.",
   "help.doesnt": "Okungakenziwa yi-Parley okwamanje",
-  "help.doesnt1": "Amakholi awakabethelwa ukusukela esandleni kuya esandleni. Iseva ye-Parley isiza ukuwaqala, namakholi eqembu namalayini amakholi adlula kuseva yayo yemidiya, ekwazi ukufunda umsindo nevidiyo.",
   "help.doesnt2": "Ukulawula. Imibiko igcinwa ngomphathi, kodwa akekho oyibheka ngaphakathi kwe-app okwamanje.",
   "help.version": "I-Parley {version}",
   "home.pick": "Khetha isigaba ukuze ubone futhi ushintshe izilungiselelo zaso.",

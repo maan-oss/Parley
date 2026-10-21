@@ -65,17 +65,28 @@ try {
   await B.waitForURL(/\/call\//, { timeout: T });
   log(true, "Ada calls Ben with video, and Ben accepts");
 
-  // The button only appears once Ben's picture is playing on Ada's screen.
-  const pip = A.getByRole("button", { name: "Picture in picture", exact: true });
-  await pip.waitFor({ timeout: T });
-  // The controls fade while the pictures fill the screen. Moving the mouse brings them back, so the button can be pressed.
-  await A.mouse.move(500, 350);
+  // Picture in picture is in the call's ••• menu, and only once Ben's picture is playing on Ada's screen. The controls
+  // fade while the pictures fill the screen; moving the mouse brings them back, so the menu can be opened.
+  const more = A.getByRole("button", { name: "More options", exact: true });
+  const pip = A.getByRole("menuitem", { name: "Picture in picture", exact: true });
+  const openPip = async () => {
+    for (let i = 0; i < 20; i++) {
+      await A.mouse.move(500, 350 + (i % 2));
+      if (await more.getAttribute("aria-expanded") !== "true") await more.click();
+      if (await pip.count()) return;
+      await A.keyboard.press("Escape");
+      await A.waitForTimeout(1000);
+    }
+    throw new Error("no Picture in picture in the call menu");
+  };
+  await more.waitFor({ timeout: T });
+  await openPip();
   await pip.click();
   await A.waitForFunction(() => !!document.pictureInPictureElement, null, { timeout: 15000 }).then(
     () => log(true, "Picture in picture floats Ben's picture in a small window"),
     () => log(false, "Picture in picture floats Ben's picture in a small window", "the browser did not open it"),
   );
-  await A.mouse.move(500, 350);
+  await openPip();
   await pip.click();
   await A.waitForFunction(() => !document.pictureInPictureElement, null, { timeout: 15000 }).then(
     () => log(true, "the same button brings the picture back"),

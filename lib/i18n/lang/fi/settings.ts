@@ -405,7 +405,6 @@ export const fi: Translation<typeof en> = {
   "help.does3": "Ääni- ja videopuhelut kahden hengen keskusteluissa ja ryhmissä sekä ajastetut puhelut muistutuksineen. Viestien ja puheluiden hälytykset tavoittavat selaimen, jossa hälytykset ovat päällä, vaikka Parley on suljettu.",
   "help.does4": "Kirjautuminen salasanalla, valinnaiset todennuskoodit, palautuskoodi ja luettelo kirjautuneista laitteista.",
   "help.doesnt": "Mitä Parley ei vielä tee",
-  "help.doesnt1": "Puheluita ei ole vielä salattu päästä päähän. Parley-palvelin auttaa niiden muodostamisessa, ja ryhmäpuhelut sekä puhelulinkit kulkevat sen mediapalvelimen kautta, joka voi lukea äänen ja videon.",
   "help.doesnt2": "Moderointi. Ilmiannot tallennetaan palvelun ylläpitäjälle, mutta kukaan ei vielä käsittele niitä sovelluksessa.",
   "help.version": "Parley {version}",
   "home.pick": "Valitse osio, jonka asetuksia haluatte nähdä ja muuttaa.",

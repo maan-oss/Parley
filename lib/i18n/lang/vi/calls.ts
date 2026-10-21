@@ -70,6 +70,7 @@ export const vi: Translation<typeof en> = {
   "end.permission": "Hãy cho phép micro và camera để gọi",
   "screen.connecting": "Đang kết nối với người này…",
   "screen.gone": "Người này không còn trên Parley nữa.",
+  "screen.encrypted": "Được mã hóa đầu cuối",
   "control.minimise": "Thu nhỏ cuộc gọi",
   "control.yourVideo": "Video của bạn",
   "control.mute": "Tắt tiếng",

@@ -405,7 +405,6 @@ export const zhCN: Translation<typeof en> = {
   "help.does3": "一对一和群组中的语音及视频通话，以及带提醒的定时通话。当 Parley 关闭时，已开启提醒的浏览器仍会收到消息和通话的提醒。",
   "help.does4": "密码登录、可选的验证器验证码、恢复码，以及已登录设备列表。",
   "help.doesnt": "Parley 尚未支持的功能",
-  "help.doesnt1": "通话尚未端到端加密。Parley 服务器帮助建立通话，群组通话和通话链接会经过其媒体服务器，该服务器可以读取音视频。",
   "help.doesnt2": "内容审核。举报会被记录给运营者，但目前应用内还没有人审核。",
   "help.version": "Parley {version}",
   "home.pick": "选择一个部分以查看和更改其设置。",

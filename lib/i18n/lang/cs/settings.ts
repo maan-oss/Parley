@@ -413,7 +413,6 @@ export const cs: Translation<typeof en> = {
   "help.does3": "Hlasové a video hovory, jeden na jednoho i ve skupinách, a naplánované hovory s připomenutími. Upozornění na zprávy a hovory dojdou do prohlížeče, který je má zapnuté, i když je Parley zavřený.",
   "help.does4": "Přihlášení heslem, volitelné kódy z aplikace pro ověřování, obnovovací kód a seznam přihlášených zařízení.",
   "help.doesnt": "Co Parley zatím neumí",
-  "help.doesnt1": "Hovory zatím nejsou šifrované end-to-end. Server Parley pomáhá s jejich navázáním a skupinové hovory a odkazy na hovory procházejí jeho mediálním serverem, který může číst zvuk a video.",
   "help.doesnt2": "Moderování. Hlášení se ukládají pro provozovatele, ale v aplikaci je zatím nikdo neprohlíží.",
   "help.version": "Parley {version}",
   "home.pick": "Vyberte sekci, abyste viděli a změnili její nastavení.",

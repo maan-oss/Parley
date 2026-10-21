@@ -70,6 +70,7 @@ export const rw: Translation<typeof en> = {
   "end.permission": "Emerera mikoro na kamera kugira ngo uhamagare",
   "screen.connecting": "Birimo guhuza n’uyu muntu…",
   "screen.gone": "Uyu muntu ntakiri kuri Parley.",
+  "screen.encrypted": "Byarinzwe kuva ku ruhande rumwe kugeza ku rundi",
   "control.minimise": "Gabanya ihamagarwa",
   "control.yourVideo": "Video yawe",
   "control.mute": "Funga mikoro",

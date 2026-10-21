@@ -70,6 +70,7 @@ export const fil: Translation<typeof en> = {
   "end.permission": "Payagan ang mikropono at camera para makatawag",
   "screen.connecting": "Kumokonekta sa taong ito…",
   "screen.gone": "Wala na sa Parley ang taong ito.",
+  "screen.encrypted": "Naka-end-to-end encrypt",
   "control.minimise": "I-minimize ang tawag",
   "control.yourVideo": "Ang iyong video",
   "control.mute": "I-mute",

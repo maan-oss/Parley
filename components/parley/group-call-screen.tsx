@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { ChevronDown, Mic, MicOff, MonitorOff, MonitorUp, Phone, Video, VideoOff } from "lucide-react";
+import { Lock, MicOff, MonitorOff, MonitorUp, Phone, Video } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id } from "@/lib/types";
-import { CallButton, CallHalo, ControlBar, EndButton, EndedActions, CallStatusLine, ProblemNote, StreamView, TopButton, callBackdrop, useCanShareScreen } from "./call-screen";
+import { CallButton, CallHalo, ControlBar, EncryptedLine, EndButton, EndedActions, CallStatusLine, MinimiseIcon, ProblemNote, StreamView, TopButton, useCanShareScreen } from "./call-screen";
 import { problemDevice } from "./call-media";
 import { GROUP_END_KEY, type GroupLive, type GroupView } from "./group-call-controller";
 import { useI18n } from "./i18n";
@@ -84,26 +84,44 @@ function useSpeaking(stream: MediaStream | null, off: boolean) {
   return speaking && !!audio && !off;
 }
 
-// One person in the call. Their picture when the camera or a screen is on, otherwise their picture on the
-// call's colours. The stream plays through the element, so a tile with no picture still carries the voice.
-// A light ring shows who is talking.
-function GroupTile({ tile, fit = "cover", avatar, className, style, label }: { tile: Tile; fit?: "cover" | "contain"; avatar: number; className?: string; style?: CSSProperties; label?: string }) {
+// A person's colour on the call's dark stage: the colour of their name in a group chat (name-ink in globals.css, as it
+// is in the dark theme), so someone is the same colour in the call as in the chat.
+const nameInk = (hue: number) => `oklch(0.79 0.11 ${hue + 25})`;
+
+// How high each dot of a voice line rises while the person talks. Uneven, so the line moves like a voice.
+const WAVE = [1.8, 2.6, 3.8, 2.4, 4.6, 3.2, 2, 4, 2.8, 1.8, 3.4, 2.2, 1.6, 2.8, 3.6, 2.2, 4.2, 2.6, 1.8, 3, 2.4, 1.6];
+
+// Someone's voice beside their picture on a tile with no video, as WhatsApp draws it: a dotted line that rises into
+// bars while they talk, with a crossed-out microphone before it while they're muted.
+function VoiceLine({ on, muted }: { on: boolean; muted: boolean }) {
+  const { t } = useI18n();
+  const live = on && !muted;
+  return (
+    <span className="flex min-w-0 flex-1 items-center gap-2">
+      {muted && <MicOff size={16} className="shrink-0 text-(--call-dim)" role="img" aria-label={t("calls.tile.muted")} />}
+      <span aria-hidden data-on={live || undefined} className="call-wave flex h-7 min-w-0 flex-1 items-center gap-[3px] overflow-hidden">
+        {WAVE.map((h, i) => (
+          <span key={i} className={cn("size-[3px] shrink-0 rounded-full transition-colors", live ? "bg-(--call-ink)" : "bg-(--call-dim)/60")} style={{ "--wave": h, animationDelay: `${(i * 0.13) % 0.8}s` } as CSSProperties} />
+        ))}
+      </span>
+    </span>
+  );
+}
+
+// One person in the call, as WhatsApp draws them. With a picture (their camera or a screen), it fills the tile, with
+// their name over its top. Without one, the tile is a slate card: their name across the top in their colour, and their
+// picture at the foot with their voice beside it. A ring in their colour shows who is talking. The stream plays
+// through the element either way, so a tile with no picture still carries the voice. `compact` is the small tile in
+// the strip under a shared screen.
+function GroupTile({ tile, fit = "cover", avatar, className, style, label, compact = false }: { tile: Tile; fit?: "cover" | "contain"; avatar: number; className?: string; style?: CSSProperties; label?: string; compact?: boolean }) {
   const { t } = useI18n();
   const speaking = useSpeaking(tile.stream, !!tile.muted);
   const ref = useRef<HTMLDivElement>(null);
   useTileReport(ref, tile.mine ? null : tile.key, fit);
+  const ink = nameInk(tile.hue);
+  const name = label ?? tile.name;
   return (
-    <div
-      ref={ref}
-      data-peer={tile.name}
-      data-speaking={speaking || undefined}
-      style={style}
-      className={cn(
-        "relative grid min-h-0 min-w-0 place-items-center overflow-hidden rounded-[22px] bg-black/30 ring-1 ring-white/12 transition-[box-shadow] duration-300",
-        speaking && "shadow-[0_0_0_2.5px_rgb(255_255_255/0.9),0_0_0_7px_rgb(255_255_255/0.14)]",
-        className,
-      )}
-    >
+    <div ref={ref} data-peer={tile.name} data-speaking={speaking || undefined} style={style} className={cn("relative min-h-0 min-w-0 overflow-hidden rounded-[18px] bg-(--call-card)", className)}>
       <StreamView
         stream={tile.stream}
         muted={tile.mine}
@@ -111,14 +129,37 @@ function GroupTile({ tile, fit = "cover", avatar, className, style, label }: { t
         mirror={tile.mine && !tile.screen}
         className={cn("absolute inset-0 size-full", !tile.video && "opacity-0")}
       />
-      {!tile.video && <Avatar name={tile.full} hue={tile.hue} photo={tile.photo} size={avatar} />}
-      <span className="absolute start-2.5 bottom-2.5 flex max-w-[calc(100%-20px)] items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[12.5px] font-medium text-white backdrop-blur">
-        {tile.muted && <MicOff size={13} className="shrink-0" aria-label={t("calls.tile.muted")} />}
-        <span className="truncate">
-          {label ?? tile.name}
-          {tile.status ? ` · ${tile.status}` : ""}
-        </span>
-      </span>
+      {tile.video ? (
+        <div className={cn("pointer-events-none absolute inset-x-0 top-0 flex items-center gap-1.5 bg-gradient-to-b from-black/50 to-transparent [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]", compact ? "px-2 pt-1.5 pb-4" : "px-3 pt-2.5 pb-7")}>
+          <span className={cn("min-w-0 truncate font-semibold text-white", compact ? "text-[12px]" : "text-[14px]")}>
+            {name}
+            {tile.status ? ` · ${tile.status}` : ""}
+          </span>
+          {tile.muted && <MicOff size={compact ? 12 : 14} className="shrink-0 text-white" role="img" aria-label={t("calls.tile.muted")} />}
+        </div>
+      ) : compact ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-2">
+          <Avatar name={tile.full} hue={tile.hue} photo={tile.photo} size={avatar} />
+          <span className="flex max-w-full items-center gap-1 text-[12px] font-medium text-(--call-ink)">
+            {tile.muted && <MicOff size={12} className="shrink-0 text-(--call-dim)" role="img" aria-label={t("calls.tile.muted")} />}
+            <span className="truncate">{name}</span>
+          </span>
+        </div>
+      ) : (
+        <>
+          <div className="absolute start-3.5 end-3.5 top-3 min-w-0">
+            <p className="truncate text-[20px] leading-tight font-semibold md:text-[22px]" style={{ color: ink }}>
+              {name}
+            </p>
+            {tile.status && <p className="mt-0.5 truncate text-[13px] text-(--call-dim)">{tile.status}</p>}
+          </div>
+          <div className="absolute start-3 end-3.5 bottom-3 flex items-center gap-3">
+            <Avatar name={tile.full} hue={tile.hue} photo={tile.photo} size={avatar} />
+            <VoiceLine on={speaking} muted={!!tile.muted} />
+          </div>
+        </>
+      )}
+      <span aria-hidden className={cn("pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-200", speaking ? "opacity-100" : "opacity-0")} style={{ boxShadow: `inset 0 0 0 2.5px ${ink}` }} />
     </div>
   );
 }
@@ -182,20 +223,21 @@ export function CallGrid({ tiles }: { tiles: Tile[] }) {
   const spotlight = tiles.find((x) => x.screen && x.stream) ?? null;
   if (spotlight) {
     return (
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-2.5 px-2.5 pt-[calc(env(safe-area-inset-top)+72px)] pb-1 md:px-6">
-        <GroupTile tile={spotlight} fit="contain" avatar={96} className="min-h-0 flex-1 bg-black/70" label={spotlight.mine ? t("calls.tile.yourScreen") : t("calls.tile.screen", { name: spotlight.name })} />
-        <div className="no-scrollbar -my-2 flex shrink-0 justify-center-safe gap-2.5 overflow-x-auto px-2 py-2">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-2 px-2 pt-[calc(env(safe-area-inset-top)+60px)] pb-1 md:gap-2.5 md:px-4">
+        <GroupTile tile={spotlight} fit="contain" avatar={96} className="min-h-0 flex-1 bg-black" label={spotlight.mine ? t("calls.tile.yourScreen") : t("calls.tile.screen", { name: spotlight.name })} />
+        <div className="no-scrollbar -my-1 flex shrink-0 justify-center-safe gap-2 overflow-x-auto px-1 py-1">
           {tiles
             .filter((x) => x !== spotlight)
             .map((x) => (
-              <GroupTile key={x.key} tile={x} avatar={36} className="h-[96px] w-[76px] shrink-0 md:h-[112px] md:w-[168px]" />
+              <GroupTile key={x.key} tile={x} avatar={36} compact className="h-[96px] w-[76px] shrink-0 rounded-[14px] md:h-[112px] md:w-[168px]" />
             ))}
         </div>
       </div>
     );
   }
   const plan = gridPlan(tiles.length, desktop);
-  const avatar = tiles.length === 1 ? (desktop ? 132 : 120) : tiles.length === 2 ? (desktop ? 112 : 88) : desktop ? 84 : 60;
+  // The picture at the foot of a tile with no video: larger while the tiles are few and large.
+  const avatar = tiles.length === 1 ? (desktop ? 112 : 96) : tiles.length === 2 ? (desktop ? 88 : 72) : tiles.length <= 4 ? (desktop ? 72 : 60) : desktop ? 56 : 48;
   // On a phone, nine people or more would make every tile too small to see: the grid keeps about the size it has for eight
   // (two across, four down) and scrolls, with the top of the next row showing so it's plain there are more. It scrolls below
   // the call's title, never under it. A tile scrolled out of view receives no video until it's back (useTileReport).
@@ -204,10 +246,10 @@ export function CallGrid({ tiles }: { tiles: Tile[] }) {
     <div
       data-scroll={scroll || undefined}
       className={cn(
-        "relative z-10 grid min-h-0 flex-1 gap-2.5 px-2.5 pb-1 md:gap-3 md:px-6",
-        scroll ? "no-scrollbar mt-[calc(env(safe-area-inset-top)+72px)] overflow-y-auto overscroll-contain" : "auto-rows-fr pt-[calc(env(safe-area-inset-top)+72px)]",
+        "relative z-10 grid min-h-0 flex-1 gap-2 px-2 pb-1 md:gap-2.5 md:px-4",
+        scroll ? "no-scrollbar mt-[calc(env(safe-area-inset-top)+60px)] overflow-y-auto overscroll-contain" : "auto-rows-fr pt-[calc(env(safe-area-inset-top)+60px)]",
       )}
-      style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))`, gridAutoRows: scroll ? "calc((100% - 4 * 0.625rem) / 4.4)" : undefined }}
+      style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))`, gridAutoRows: scroll ? "calc((100% - 4 * 0.5rem) / 4.4)" : undefined }}
     >
       {tiles.map((x, i) => (
         <GroupTile key={x.key} tile={x} avatar={avatar} style={plan.place(i)} className="min-h-[96px]" />
@@ -250,22 +292,21 @@ export function callTiles(group: GroupView, inCall: boolean, me: { name: string;
   ];
 }
 
-// The controls of a group call or a call link's room: the same as a one-to-one call, with Leave in place of End.
+// The controls of a group call or a call link's room, in WhatsApp's order: camera, mute, then the red key to leave. A
+// computer adds screen sharing before it.
 export function GroupControls() {
   const { group, groupController: controller } = useApp();
   const { t } = useI18n();
   const canShare = useCanShareScreen();
-  // Switched off by the person, as opposed to a voice call that never had a camera on.
-  const switchedOff = !group.cameraOn && !group.sharing && !!group.localStream?.getVideoTracks().length;
   return (
     <ControlBar>
-      <CallButton label={group.muted ? t("calls.control.unmute") : t("calls.control.mute")} icon={group.muted ? MicOff : Mic} lit={group.muted} onClick={() => controller.toggleMute()} />
-      <CallButton label={group.cameraOn ? t("calls.control.cameraOff") : t("calls.control.cameraOn")} icon={switchedOff ? VideoOff : Video} lit={switchedOff} onClick={() => controller.toggleCamera()} />
+      <CallButton label={group.cameraOn ? t("calls.control.cameraOff") : t("calls.control.cameraOn")} icon={Video} on={group.cameraOn} onClick={() => controller.toggleCamera()} />
+      <CallButton label={group.muted ? t("calls.control.unmute") : t("calls.control.mute")} icon={MicOff} on={group.muted} pressed={group.muted} onClick={() => controller.toggleMute()} />
       {canShare && (
         <CallButton
           label={group.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen")}
           icon={group.sharing ? MonitorOff : MonitorUp}
-          lit={group.sharing}
+          on={group.sharing}
           onClick={() => (group.sharing ? void controller.stopScreen() : void controller.startScreen())}
         />
       )}
@@ -366,38 +407,45 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
   const pill = inCall && group.error && group.error !== closed ? group.error : null;
 
   return (
-    <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-black text-white select-none">
-      <div className="absolute inset-0" style={{ background: callBackdrop(chat.hue) }} aria-hidden />
-
-      <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 px-4 pt-[max(14px,env(safe-area-inset-top))]">
+    <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
+      {/* Top bar: fold the call away, and the group's name with its lock and clock (or, before the call is up, "End-to-end
+          encrypted" alone, as WhatsApp shows it). */}
+      <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 px-1.5 pt-[max(8px,env(safe-area-inset-top))] md:px-3">
         {inCall ? (
           <TopButton label={t("calls.control.minimise")} onClick={back}>
-            <ChevronDown size={22} />
+            <MinimiseIcon />
           </TopButton>
         ) : (
           <span className="size-11 shrink-0" />
         )}
-        {inCall && (
-          <div className="min-w-0 pt-0.5 text-center">
-            <p className="truncate text-[15px] font-semibold drop-shadow">{chat.name}</p>
-            <CallStatusLine className="text-[12.5px] tabular-nums text-white/80" text={statusText} running={timerShown} />
-          </div>
-        )}
+        <div className="min-w-0 flex-1 pt-1 text-center">
+          {inCall ? (
+            <>
+              <p className="truncate text-[16px] font-semibold">{chat.name}</p>
+              <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-(--call-dim)">
+                <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
+                <CallStatusLine className="tabular-nums" text={statusText} running={timerShown} />
+              </div>
+            </>
+          ) : (
+            <EncryptedLine className="pt-3.5" />
+          )}
+        </div>
         <span className="size-11 shrink-0" />
       </div>
 
       {inCall && <CallGrid tiles={tiles} />}
 
       {!inCall && (
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-7 px-6 pt-16 text-center">
-          <CallHalo name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 148 : 136} />
+        <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+64px)] text-center">
           <div className="max-w-full">
-            <h1 className="truncate text-[28px] font-semibold tracking-[-0.02em] drop-shadow-sm md:text-[32px]">{chat.name}</h1>
-            {!deviceStop && (
-              <CallStatusLine className="mt-1.5 text-[15.5px] text-white/80 tabular-nums" text={statusText} running={timerShown} />
-            )}
+            <h1 className="truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{chat.name}</h1>
+            {!deviceStop && <CallStatusLine className="mt-1 text-[15px] text-(--call-dim) tabular-nums" text={statusText} running={timerShown} />}
           </div>
-          {deviceStop && group.error && <ProblemNote problem={group.error} className="w-full max-w-[400px]" />}
+          <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-6">
+            <CallHalo name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 168 : 156} />
+            {deviceStop && group.error && <ProblemNote problem={group.error} className="w-full max-w-[400px]" />}
+          </div>
         </div>
       )}
 
@@ -412,7 +460,7 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
       {ended && <EndedActions onDone={done} again={deviceStop ? { label: t("calls.end.tryAgain"), onClick: retry } : undefined} />}
       {(elsewhere || nothingHere) && !ended && (
         <div className="relative z-20 flex justify-center pb-[max(28px,env(safe-area-inset-bottom))]">
-          <button onClick={back} className="metal h-12 rounded-full px-8 text-[15px] font-semibold">
+          <button onClick={back} className="h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
             {t("info.backToChat")}
           </button>
         </div>

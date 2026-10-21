@@ -459,7 +459,6 @@ export const en = {
   "help.does3": "Voice and video calls, one-to-one and in groups, and scheduled calls with reminders. Alerts for messages and calls reach a browser that has alerts turned on, even when Parley is closed.",
   "help.does4": "Sign-in with a password, optional authenticator codes, a recovery code, and a list of signed-in devices.",
   "help.doesnt": "What Parley doesn’t do yet",
-  "help.doesnt1": "Calls are not end-to-end encrypted yet. The Parley server helps set them up, and group calls and call links go through its media server, which can read the audio and video.",
   "help.doesnt2": "Moderation. Reports are recorded for the operator, but nobody reviews them inside the app yet.",
   "help.version": "Parley {version}",
   "home.pick": "Choose a section to see and change its settings.",

@@ -70,6 +70,7 @@ export const ja: Translation<typeof en> = {
   "end.permission": "通話するには、マイクとカメラを許可してください",
   "screen.connecting": "相手に接続しています…",
   "screen.gone": "この人はもう Parley を使っていません。",
+  "screen.encrypted": "エンドツーエンド暗号化",
   "control.minimise": "通話を最小化",
   "control.yourVideo": "自分の映像",
   "control.mute": "ミュート",

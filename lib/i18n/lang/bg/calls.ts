@@ -70,6 +70,7 @@ export const bg: Translation<typeof en> = {
   "end.permission": "Разрешете достъп до микрофона и камерата, за да се обадите",
   "screen.connecting": "Свързване с този човек…",
   "screen.gone": "Този човек вече не е в Parley.",
+  "screen.encrypted": "Шифровано от край до край",
   "control.minimise": "Минимизирай обаждането",
   "control.yourVideo": "Вашето видео",
   "control.mute": "Изключи микрофона",

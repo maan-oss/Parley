@@ -70,6 +70,7 @@ export const id: Translation<typeof en> = {
   "end.permission": "Izinkan mikrofon dan kamera untuk memanggil",
   "screen.connecting": "Menghubungkan ke orang ini…",
   "screen.gone": "Orang ini tidak lagi di Parley.",
+  "screen.encrypted": "Dienkripsi secara end-to-end",
   "control.minimise": "Kecilkan panggilan",
   "control.yourVideo": "Video Anda",
   "control.mute": "Bisukan",

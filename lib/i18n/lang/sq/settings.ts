@@ -405,7 +405,6 @@ export const sq: Translation<typeof en> = {
   "help.does3": "Telefonata zanore dhe video, një me një dhe në grupe, dhe telefonata të planifikuara me kujtesa. Njoftimet për mesazhe dhe telefonata arrijnë te një shfletues që ka njoftimet të aktivizuara, edhe kur Parley është i mbyllur.",
   "help.does4": "Hyrje në llogari me fjalëkalim, kode opsionale autentikimi, një kod rikuperimi dhe një listë e pajisjeve ku jeni futur.",
   "help.doesnt": "Çfarë nuk bën Parley ende",
-  "help.doesnt1": "Thirrjet ende nuk janë të enkriptuara nga skaji në skaj. Serveri i Parley ndihmon t’i nisë, dhe thirrjet e grupit si dhe lidhjet e thirrjeve kalojnë përmes serverit të tij të medias, i cili mund të lexojë zërin dhe videon.",
   "help.doesnt2": "Moderimi. Raportet regjistrohen për operatorin, por askush nuk i shqyrton ende brenda aplikacionit.",
   "help.version": "Parley {version}",
   "home.pick": "Zgjidhni një seksion për të parë dhe ndryshuar cilësimet e tij.",

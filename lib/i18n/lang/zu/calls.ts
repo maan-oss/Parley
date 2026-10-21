@@ -70,6 +70,7 @@ export const zu: Translation<typeof en> = {
   "end.permission": "Vumela imakrofoni nekhamera ukuze ushayele",
   "screen.connecting": "Iyaxhumana nalo muntu…",
   "screen.gone": "Lo muntu akasasekho ku-Parley.",
+  "screen.encrypted": "Zifihliwe ngokuphela kuya kokuphela",
   "control.minimise": "Ncishisa ikholi",
   "control.yourVideo": "Ividiyo yakho",
   "control.mute": "Thulisa",

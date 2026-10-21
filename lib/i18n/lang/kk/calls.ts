@@ -70,6 +70,7 @@ export const kk: Translation<typeof en> = {
   "end.permission": "Қоңырау шалу үшін микрофон мен камераға рұқсат беріңіз",
   "screen.connecting": "Бұл адамға қосылуда…",
   "screen.gone": "Бұл адам енді Parley-де жоқ.",
+  "screen.encrypted": "Соңынан соңына дейін шифрланған",
   "control.minimise": "Қоңырауды кішірейту",
   "control.yourVideo": "Сіздің бейнеңіз",
   "control.mute": "Дыбысын өшіру",

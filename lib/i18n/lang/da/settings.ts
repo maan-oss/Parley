@@ -405,7 +405,6 @@ export const da: Translation<typeof en> = {
   "help.does3": "Tale- og videoopkald, mellem to og i grupper, og planlagte opkald med påmindelser. Notifikationer for beskeder og opkald når en browser, hvor notifikationer er slået til, også når Parley er lukket.",
   "help.does4": "Login med adgangskode, valgfri godkendelseskoder, en gendannelseskode og en liste over enheder, der er logget ind.",
   "help.doesnt": "Hvad Parley ikke gør endnu",
-  "help.doesnt1": "Opkald er endnu ikke ende-til-ende-krypteret. Parley-serveren hjælper med at oprette dem, og gruppeopkald og opkaldslinks går gennem dens medieserver, som kan læse lyd og video.",
   "help.doesnt2": "Moderation. Rapporter registreres for operatøren, men ingen gennemgår dem i appen endnu.",
   "help.version": "Parley {version}",
   "home.pick": "Vælg et afsnit for at se og ændre dets indstillinger.",

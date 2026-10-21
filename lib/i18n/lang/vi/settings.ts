@@ -405,7 +405,6 @@ export const vi: Translation<typeof en> = {
   "help.does3": "Cuộc gọi thoại và video, một-một và trong nhóm, cùng cuộc gọi đã lên lịch có nhắc nhở. Thông báo tin nhắn và cuộc gọi đến trình duyệt đã bật thông báo, ngay cả khi Parley đã đóng.",
   "help.does4": "Đăng nhập bằng mật khẩu, mã xác thực tùy chọn, mã khôi phục, và danh sách các thiết bị đã đăng nhập.",
   "help.doesnt": "Những gì Parley chưa làm được",
-  "help.doesnt1": "Cuộc gọi chưa được mã hóa đầu cuối. Máy chủ Parley giúp thiết lập cuộc gọi, còn cuộc gọi nhóm và liên kết cuộc gọi đi qua máy chủ phương tiện của nó, máy chủ này có thể đọc âm thanh và video.",
   "help.doesnt2": "Kiểm duyệt. Báo cáo được ghi lại cho đơn vị vận hành, nhưng hiện chưa có ai xem xét chúng trong ứng dụng.",
   "help.version": "Parley {version}",
   "home.pick": "Chọn một mục để xem và thay đổi cài đặt của mục đó.",

@@ -405,7 +405,6 @@ export const et: Translation<typeof en> = {
   "help.does3": "Häälkõned ja videokõned, ühe-ühele ja grupis, ning plaanitud kõned meeldetuletustega. Sõnumite ja kõnede teavitused jõuavad brauserisse, kus teavitused on sisse lülitatud, isegi siis, kui Parley on suletud.",
   "help.does4": "Sisselogimine parooliga, valikulised autentimiskoodid, taastekood ja sisselogitud seadmete loend.",
   "help.doesnt": "Mida Parley veel ei tee",
-  "help.doesnt1": "Kõnesid ei krüpteerita veel otsast-lõpuni. Parley server aitab neid luua ning grupikõned ja kõnelingid liiguvad tema meediaserveri kaudu, mis näeb heli ja videot.",
   "help.doesnt2": "Modereerimine. Teated salvestatakse operaatori jaoks, kuid rakenduses neid veel keegi ei vaata.",
   "help.version": "Parley {version}",
   "home.pick": "Valige jaotis, et vaadata ja muuta selle seadeid.",

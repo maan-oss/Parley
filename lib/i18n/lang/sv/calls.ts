@@ -70,6 +70,7 @@ export const sv: Translation<typeof en> = {
   "end.permission": "Tillåt mikrofonen och kameran för att ringa",
   "screen.connecting": "Ansluter till den här personen…",
   "screen.gone": "Den här personen finns inte längre på Parley.",
+  "screen.encrypted": "Krypterat från början till slut",
   "control.minimise": "Minimera samtalet",
   "control.yourVideo": "Er video",
   "control.mute": "Stäng av ljudet",

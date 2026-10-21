@@ -70,6 +70,7 @@ export const ps: Translation<typeof en> = {
   "end.permission": "د زنګ لپاره مایکروفون او کامره ته اجازه ورکړئ",
   "screen.connecting": "له دې کس سره نښلېږي…",
   "screen.gone": "دا کس نور په Parley کې نشته.",
+  "screen.encrypted": "له پیل تر پایه کوډ شوي",
   "control.minimise": "زنګ کوچنی کړئ",
   "control.yourVideo": "ستاسو ویډیو",
   "control.mute": "غږ بند کړئ",

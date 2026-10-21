@@ -70,6 +70,7 @@ export const nl: Translation<typeof en> = {
   "end.permission": "Sta de microfoon en camera toe om te bellen",
   "screen.connecting": "Verbinden met deze persoon…",
   "screen.gone": "Deze persoon staat niet meer op Parley.",
+  "screen.encrypted": "Eind-tot-eind versleuteld",
   "control.minimise": "Oproep verkleinen",
   "control.yourVideo": "Uw video",
   "control.mute": "Dempen",

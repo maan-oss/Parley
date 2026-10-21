@@ -70,6 +70,7 @@ export const cs: Translation<typeof en> = {
   "end.permission": "Pro volání povolte mikrofon a kameru",
   "screen.connecting": "Připojování k této osobě…",
   "screen.gone": "Tato osoba už není na Parley.",
+  "screen.encrypted": "Šifrováno end-to-end",
   "control.minimise": "Minimalizovat hovor",
   "control.yourVideo": "Vaše video",
   "control.mute": "Vypnout mikrofon",

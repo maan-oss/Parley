@@ -70,6 +70,7 @@ export const ro: Translation<typeof en> = {
   "end.permission": "Permiteți accesul la microfon și cameră ca să sunați",
   "screen.connecting": "Se conectează la această persoană…",
   "screen.gone": "Această persoană nu mai este pe Parley.",
+  "screen.encrypted": "Criptare integrală",
   "control.minimise": "Minimizați apelul",
   "control.yourVideo": "Videoclipul dumneavoastră",
   "control.mute": "Dezactivați microfonul",

@@ -70,6 +70,7 @@ export const sw: Translation<typeof en> = {
   "end.permission": "Ruhusu maikrofoni na kamera ili upige simu",
   "screen.connecting": "Inaunganisha na mtu huyu…",
   "screen.gone": "Mtu huyu hayumo tena kwenye Parley.",
+  "screen.encrypted": "Imesimbwa fiche kutoka mwanzo hadi mwisho",
   "control.minimise": "Punguza simu",
   "control.yourVideo": "Video yako",
   "control.mute": "Nyamazisha",

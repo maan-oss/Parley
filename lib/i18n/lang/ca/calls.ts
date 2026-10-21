@@ -70,6 +70,7 @@ export const ca: Translation<typeof en> = {
   "end.permission": "Permeti el micròfon i la càmera per trucar",
   "screen.connecting": "Connectant amb aquesta persona…",
   "screen.gone": "Aquesta persona ja no és a Parley.",
+  "screen.encrypted": "Xifrat de principi a fi",
   "control.minimise": "Minimitza la trucada",
   "control.yourVideo": "El seu vídeo",
   "control.mute": "Silencia",

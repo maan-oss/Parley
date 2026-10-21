@@ -67,8 +67,9 @@ try {
   await A.getByRole("button", { name: "End call", exact: true }).waitFor({ timeout: T });
   log(true, "Ada calls Ben by voice, and Ben accepts");
 
-  // The Message button on Ada's call screen opens her chat with Ben.
-  const message = A.getByRole("button", { name: "Message", exact: true });
+  // Message, in the call's ••• menu on Ada's call screen, opens her chat with Ben.
+  await A.getByRole("button", { name: "More options", exact: true }).click();
+  const message = A.getByRole("menuitem", { name: "Message", exact: true });
   await message.waitFor({ timeout: T });
   await message.click();
   await A.waitForURL(new RegExp(`/chats/${chatId}$`), { timeout: T }).then(

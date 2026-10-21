@@ -70,6 +70,7 @@ export const af: Translation<typeof en> = {
   "end.permission": "Laat mikrofoon en kamera toe om te bel",
   "screen.connecting": "Verbind met hierdie persoon…",
   "screen.gone": "Hierdie persoon is nie meer op Parley nie.",
+  "screen.encrypted": "End-tot-end geënkripteer",
   "control.minimise": "Minimeer oproep",
   "control.yourVideo": "U video",
   "control.mute": "Demp",

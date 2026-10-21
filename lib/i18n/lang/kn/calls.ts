@@ -70,6 +70,7 @@ export const kn: Translation<typeof en> = {
   "end.permission": "ಕರೆ ಮಾಡಲು ಮೈಕ್ರೋಫೋನ್ ಮತ್ತು ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ನೀಡಿ",
   "screen.connecting": "ಈ ವ್ಯಕ್ತಿಗೆ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…",
   "screen.gone": "ಈ ವ್ಯಕ್ತಿ ಇನ್ನು Parley ನಲ್ಲಿ ಇಲ್ಲ.",
+  "screen.encrypted": "ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ",
   "control.minimise": "ಕರೆಯನ್ನು ಚಿಕ್ಕದು ಮಾಡಿ",
   "control.yourVideo": "ನಿಮ್ಮ ವೀಡಿಯೊ",
   "control.mute": "ಮ್ಯೂಟ್ ಮಾಡಿ",

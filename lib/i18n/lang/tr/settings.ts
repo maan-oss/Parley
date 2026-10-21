@@ -405,7 +405,6 @@ export const tr: Translation<typeof en> = {
   "help.does3": "Birebir ve gruplarda sesli ve görüntülü aramalar, hatırlatmalı planlanmış aramalar. Uyarı açık olan bir tarayıcıya, Parley kapalıyken bile mesaj ve arama uyarıları ulaşır.",
   "help.does4": "Parolayla oturum açma, isteğe bağlı kimlik doğrulayıcı kodları, bir kurtarma kodu ve oturum açık cihazların listesi.",
   "help.doesnt": "Parley’in henüz yapamadıkları",
-  "help.doesnt1": "Aramalar henüz uçtan uca şifreli değil. Parley sunucusu aramaların kurulmasına yardımcı olur; grup aramaları ve arama bağlantıları ise ses ve görüntüyü okuyabilen medya sunucusundan geçer.",
   "help.doesnt2": "Moderasyon. Bildirimler işletmen için kaydedilir, ancak uygulama içinde henüz kimse incelemiyor.",
   "help.version": "Parley {version}",
   "home.pick": "Ayarlarını görmek ve değiştirmek için bir bölüm seçin.",

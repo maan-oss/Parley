@@ -70,6 +70,7 @@ export const te: Translation<typeof en> = {
   "end.permission": "కాల్ చేయడానికి మైక్రోఫోన్ మరియు కెమెరాను అనుమతించండి",
   "screen.connecting": "ఈ వ్యక్తికి కనెక్ట్ అవుతోంది…",
   "screen.gone": "ఈ వ్యక్తి ఇక Parleyలో లేరు.",
+  "screen.encrypted": "ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడింది",
   "control.minimise": "కాల్ చిన్నదిగా చేయండి",
   "control.yourVideo": "మీ వీడియో",
   "control.mute": "మ్యూట్",

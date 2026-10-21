@@ -70,6 +70,7 @@ export const ko: Translation<typeof en> = {
   "end.permission": "통화하려면 마이크와 카메라를 허용하세요",
   "screen.connecting": "이 사람에게 연결하는 중…",
   "screen.gone": "이 사람은 더 이상 Parley를 사용하지 않아요.",
+  "screen.encrypted": "종단간 암호화됨",
   "control.minimise": "통화 최소화",
   "control.yourVideo": "내 영상",
   "control.mute": "음소거",

@@ -405,7 +405,6 @@ export const es: Translation<typeof en> = {
   "help.does3": "Llamadas de voz y video, individuales y en grupo, y llamadas programadas con recordatorios. Las notificaciones de mensajes y llamadas llegan a cualquier navegador que las tenga activadas, incluso con Parley cerrado.",
   "help.does4": "Inicio de sesión con contraseña, códigos de autenticación opcionales, un código de recuperación y una lista de dispositivos con sesión iniciada.",
   "help.doesnt": "Lo que Parley aún no hace",
-  "help.doesnt1": "Las llamadas aún no tienen cifrado de extremo a extremo. El servidor de Parley ayuda a establecerlas, y las llamadas de grupo y los enlaces de llamada pasan por su servidor de medios, que puede leer el audio y el vídeo.",
   "help.doesnt2": "Moderación. Los reportes quedan registrados para el operador, pero todavía nadie los revisa dentro de la app.",
   "help.version": "Parley {version}",
   "home.pick": "Elige una sección para ver y cambiar sus ajustes.",

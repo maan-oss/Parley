@@ -70,6 +70,7 @@ export const et: Translation<typeof en> = {
   "end.permission": "Kõnehelistamiseks luba mikrofon ja kaamera",
   "screen.connecting": "Ühendan selle inimesega…",
   "screen.gone": "See inimene ei ole enam Parleys.",
+  "screen.encrypted": "Läbivalt krüptitud",
   "control.minimise": "Minimeeri kõne",
   "control.yourVideo": "Teie video",
   "control.mute": "Vaigista",

@@ -405,7 +405,6 @@ export const ca: Translation<typeof en> = {
   "help.does3": "Trucades de veu i vídeo, d’una a una persona i en grups, i trucades programades amb recordatoris. Les alertes de missatges i trucades arriben a un navegador que les tingui activades, fins i tot quan Parley està tancat.",
   "help.does4": "Inici de sessió amb contrasenya, codis d’autenticació opcionals, un codi de recuperació, i una llista de dispositius amb la sessió iniciada.",
   "help.doesnt": "Què encara no fa Parley",
-  "help.doesnt1": "Les trucades encara no estan xifrades d’extrem a extrem. El servidor de Parley ajuda a establir-les, i les trucades de grup i els enllaços de trucada passen pel seu servidor de mitjans, que pot llegir l’àudio i el vídeo.",
   "help.doesnt2": "Moderació. Els informes es registren per a l’operador, però encara no els revisa ningú des de l’aplicació.",
   "help.version": "Parley {version}",
   "home.pick": "Triï una secció per veure i canviar-ne la configuració.",

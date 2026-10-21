@@ -70,6 +70,7 @@ export const ptPT: Translation<typeof en> = {
   "end.permission": "Permita o acesso ao microfone e à câmara para ligar",
   "screen.connecting": "A ligar a esta pessoa…",
   "screen.gone": "Esta pessoa já não está no Parley.",
+  "screen.encrypted": "Encriptado de ponta a ponta",
   "control.minimise": "Minimizar chamada",
   "control.yourVideo": "O seu vídeo",
   "control.mute": "Silenciar",

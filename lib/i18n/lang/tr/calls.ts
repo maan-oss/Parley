@@ -70,6 +70,7 @@ export const tr: Translation<typeof en> = {
   "end.permission": "Arama yapmak için mikrofona ve kameraya izin verin",
   "screen.connecting": "Bu kişiye bağlanılıyor…",
   "screen.gone": "Bu kişi artık Parley’de değil.",
+  "screen.encrypted": "Uçtan uca şifreli",
   "control.minimise": "Aramayı küçült",
   "control.yourVideo": "Sizin görüntünüz",
   "control.mute": "Sesi kapat",

@@ -405,7 +405,6 @@ export const de: Translation<typeof en> = {
   "help.does3": "Sprach- und Videoanrufe, einzeln und in Gruppen, sowie geplante Anrufe mit Erinnerungen. Benachrichtigungen für Nachrichten und Anrufe erreichen einen Browser, bei dem Benachrichtigungen eingeschaltet sind, auch wenn Parley geschlossen ist.",
   "help.does4": "Anmeldung mit Passwort, optionale Authenticator-Codes, ein Wiederherstellungscode und eine Liste der angemeldeten Geräte.",
   "help.doesnt": "Was Parley noch nicht kann",
-  "help.doesnt1": "Anrufe sind noch nicht Ende-zu-Ende-verschlüsselt. Der Parley-Server hilft beim Aufbau, und Gruppenanrufe sowie Anruflinks laufen über seinen Medienserver, der Ton und Video lesen kann.",
   "help.doesnt2": "Moderation. Meldungen werden für den Betreiber aufgezeichnet, aber in der App prüft sie bisher niemand.",
   "help.version": "Parley {version}",
   "home.pick": "Wählen Sie einen Bereich, um seine Einstellungen zu sehen und zu ändern.",

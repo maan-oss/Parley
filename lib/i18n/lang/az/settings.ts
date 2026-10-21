@@ -405,7 +405,6 @@ export const az: Translation<typeof en> = {
   "help.does3": "Birbaşa və qruplarda səsli və video zənglər, xatırlatmaları olan planlaşdırılmış zənglər. Mesaj və zənglər üçün xəbərdarlıqlar, xəbərdarlıqları aktiv olan brauzerə Parley bağlı olsa da çatır.",
   "help.does4": "Parolla daxil olma, istəyə bağlı autentifikator kodları, bərpa kodu və daxil olunmuş cihazların siyahısı.",
   "help.doesnt": "Parley hələ nə etmir",
-  "help.doesnt1": "Zənglər hələ başdan-başa şifrələnmir. Parley serveri onların qurulmasına kömək edir, qrup zəngləri və zəng linkləri isə onun media serverindən keçir və səsi və videonu oxuya bilər.",
   "help.doesnt2": "Moderasiya. Şikayətlər əməliyyatçı üçün qeydə alınır, lakin tətbiqin daxilində hələ heç kim onlara baxmır.",
   "help.version": "Parley {version}",
   "home.pick": "Parametrlərini görmək və dəyişmək üçün bölmə seçin.",

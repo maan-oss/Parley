@@ -70,6 +70,7 @@ export const lv: Translation<typeof en> = {
   "end.permission": "Lai zvanītu, atļaujiet piekļuvi mikrofonam un kamerai",
   "screen.connecting": "Savienojas ar šo personu…",
   "screen.gone": "Šī persona vairs nav Parley.",
+  "screen.encrypted": "Šifrēts no gala līdz galam",
   "control.minimise": "Samazināt zvanu",
   "control.yourVideo": "Jūsu video",
   "control.mute": "Izslēgt skaņu",

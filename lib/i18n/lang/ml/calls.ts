@@ -70,6 +70,7 @@ export const ml: Translation<typeof en> = {
   "end.permission": "വിളിക്കാൻ മൈക്രോഫോണും ക്യാമറയും അനുവദിക്കുക",
   "screen.connecting": "ഈ വ്യക്തിയുമായി ബന്ധിപ്പിക്കുന്നു…",
   "screen.gone": "ഈ വ്യക്തി ഇനി Parley-യിൽ ഇല്ല.",
+  "screen.encrypted": "എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
   "control.minimise": "കോൾ ചെറുതാക്കുക",
   "control.yourVideo": "നിങ്ങളുടെ വീഡിയോ",
   "control.mute": "മ്യൂട്ട് ചെയ്യുക",

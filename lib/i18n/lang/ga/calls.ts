@@ -70,6 +70,7 @@ export const ga: Translation<typeof en> = {
   "end.permission": "Ceadaigh an micreafón agus an ceamara chun glaoch",
   "screen.connecting": "Ag nascadh leis an duine seo…",
   "screen.gone": "Níl an duine seo ar Parley a thuilleadh.",
+  "screen.encrypted": "Criptithe ó cheann go ceann",
   "control.minimise": "Íoslaghdaigh an glao",
   "control.yourVideo": "Do fhíseán",
   "control.mute": "Ciúnaigh",

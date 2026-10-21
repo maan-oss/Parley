@@ -1,6 +1,6 @@
 // A group call through the media server, where each picture is sent in three sizes and each person asks for the size their
 // tile draws it at. Ada and Ben are on ordinary screens and Cy on a sharp one (two device pixels per CSS pixel), all in a
-// 900 by 640 window to begin with. Checked:
+// 800 by 560 window to begin with. Checked:
 //   - Cy asks for a larger size than Ada for the same tiles, because her screen has twice the pixels;
 //   - Ben's browser only encodes the sizes someone asks for, and turns larger ones on as Cy's window grows;
 //   - a tile out of view gets no video at all (its bytes stop), and gets it back when it's in view again;
@@ -42,7 +42,7 @@ function recordPeers() {
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ARGS });
 const pages = {};
 for (const who of [ADA, BEN, CY]) {
-  const ctx = await browser.newContext({ viewport: { width: 900, height: 640 }, deviceScaleFactor: who === CY ? 2 : 1 });
+  const ctx = await browser.newContext({ viewport: { width: 800, height: 560 }, deviceScaleFactor: who === CY ? 2 : 1 });
   await ctx.addInitScript(recordPeers);
   pages[who.name.split(" ")[0]] = await ctx.newPage();
 }

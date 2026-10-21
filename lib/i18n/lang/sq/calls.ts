@@ -70,6 +70,7 @@ export const sq: Translation<typeof en> = {
   "end.permission": "Lejoni mikrofonin dhe kamerën për të telefonuar",
   "screen.connecting": "Po lidhemi me këtë person…",
   "screen.gone": "Ky person nuk është më në Parley.",
+  "screen.encrypted": "Enkriptim end-to-end",
   "control.minimise": "Minimizo telefonatën",
   "control.yourVideo": "Videoja juaj",
   "control.mute": "Hesht",

@@ -405,7 +405,6 @@ export const uz: Translation<typeof en> = {
   "help.does3": "Shaxsiy va guruh ovozli va video qo‘ng‘iroqlari hamda eslatmali rejalashtirilgan qo‘ng‘iroqlar. Xabar va qo‘ng‘iroqlar haqidagi bildirishnomalar, Parley yopiq bo‘lganda ham, bildirishnomalari yoqilgan brauzerga yetib boradi.",
   "help.does4": "Parol bilan kirish, ixtiyoriy autentifikator kodlari, tiklash kodi va kirilgan qurilmalar ro‘yxati.",
   "help.doesnt": "Parley hali nima qila olmaydi",
-  "help.doesnt1": "Qo‘ng‘iroqlar hali uchdan uchgacha shifrlanmagan. Parley serveri ularni boshlashga yordam beradi, guruhli qo‘ng‘iroqlar va qo‘ng‘iroq havolalari esa uning media serveridan o‘tadi, u audio va videoni o‘qiy oladi.",
   "help.doesnt2": "Moderatsiya. Shikoyatlar operator uchun qayd etiladi, lekin ilova ichida hech kim ularni hali ko‘rib chiqmaydi.",
   "help.version": "Parley {version}",
   "home.pick": "Sozlamalarini ko‘rish va o‘zgartirish uchun bo‘limni tanlang.",

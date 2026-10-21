@@ -405,7 +405,6 @@ export const zhTW: Translation<typeof en> = {
   "help.does3": "一對一和群組的語音與視訊通話，以及附提醒的排程通話。即使 Parley 已關閉，已開啟通知的瀏覽器仍會收到訊息和通話的通知。",
   "help.does4": "以密碼登入、可選用的驗證器代碼、復原碼，以及已登入裝置的清單。",
   "help.doesnt": "Parley 尚未提供的功能",
-  "help.doesnt1": "通話目前尚未採用端對端加密。Parley 伺服器會協助建立通話，群組通話與通話連結則會經過其媒體伺服器，該伺服器可以讀取音訊與影像。",
   "help.doesnt2": "內容審核。檢舉會記錄給營運者，但目前應用程式內尚無人審查。",
   "help.version": "Parley {version}",
   "home.pick": "請選擇一個項目以查看並變更其設定。",

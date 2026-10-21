@@ -70,6 +70,7 @@ export const he: Translation<typeof en> = {
   "end.permission": "אשר גישה למיקרופון ולמצלמה כדי להתקשר",
   "screen.connecting": "מתחבר לאדם הזה…",
   "screen.gone": "האדם הזה כבר לא ב-Parley.",
+  "screen.encrypted": "מוצפן מקצה לקצה",
   "control.minimise": "מזער שיחה",
   "control.yourVideo": "הוידאו שלך",
   "control.mute": "השתק",

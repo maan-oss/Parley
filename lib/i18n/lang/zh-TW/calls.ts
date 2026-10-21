@@ -70,6 +70,7 @@ export const zhTW: Translation<typeof en> = {
   "end.permission": "請允許麥克風和相機權限後再通話",
   "screen.connecting": "正在與對方連線…",
   "screen.gone": "這位使用者已不在 Parley 上。",
+  "screen.encrypted": "端到端加密",
   "control.minimise": "最小化通話",
   "control.yourVideo": "你的視訊",
   "control.mute": "靜音",

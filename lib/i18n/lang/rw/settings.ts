@@ -405,7 +405,6 @@ export const rw: Translation<typeof en> = {
   "help.does3": "Amahamagarwa y’amajwi na video, ay’umuntu umwe n’ay’amatsinda, n’amahamagarwa yateganyijwe afite ibyibutsa. Amatangazo y’ubutumwa n’amahamagarwa agera ku browser ifite amatangazo yafunguwe, na Parley ifunze.",
   "help.does4": "Kwinjira ukoresheje ijambobanga, kode zo kwemeza zidasanzwe, kode yo kugarura, n’urutonde rw’ibikoresho winjiriyemo.",
   "help.doesnt": "Ibyo Parley itarakora",
-  "help.doesnt1": "Telefoni ntizihishwa mu buryo bwa end-to-end. Seriveri ya Parley ifasha kuzitangiza, kandi amatelefoni y'itsinda n'imiyoboro y'amatelefoni binyura kuri seriveri yayo y'itangazamakuru, ishobora gusoma amajwi na videwo.",
   "help.doesnt2": "Kugenzura ibiganiro. Ibirego bibikwa ku bayobozi ba serivisi, ariko nta muntu urabisuzuma muri porogaramu ubu.",
   "help.version": "Parley {version}",
   "home.pick": "Hitamo igice kugira ngo ubone kandi uhindure igenamiterere ryacyo.",

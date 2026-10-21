@@ -70,6 +70,7 @@ export const hi: Translation<typeof en> = {
   "end.permission": "कॉल करने के लिए माइक्रोफ़ोन और कैमरा की अनुमति दें",
   "screen.connecting": "इस व्यक्ति से कनेक्ट हो रहा है…",
   "screen.gone": "यह व्यक्ति अब Parley पर नहीं है।",
+  "screen.encrypted": "एंड-टू-एंड एन्क्रिप्टेड",
   "control.minimise": "कॉल छोटी करें",
   "control.yourVideo": "आपका वीडियो",
   "control.mute": "म्यूट करें",

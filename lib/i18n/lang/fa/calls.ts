@@ -70,6 +70,7 @@ export const fa: Translation<typeof en> = {
   "end.permission": "برای تماس، میکروفون و دوربین را مجاز کنید",
   "screen.connecting": "در حال اتصال به این شخص…",
   "screen.gone": "این شخص دیگر در Parley نیست.",
+  "screen.encrypted": "رمزنگاری سرتاسری",
   "control.minimise": "کوچک کردن تماس",
   "control.yourVideo": "ویدیوی شما",
   "control.mute": "قطع صدا",

@@ -70,6 +70,7 @@ export const hu: Translation<typeof en> = {
   "end.permission": "Engedélyezze a mikrofont és a kamerát a híváshoz",
   "screen.connecting": "Kapcsolódás ehhez a személyhez…",
   "screen.gone": "Ez a személy már nincs a Parleyon.",
+  "screen.encrypted": "Végpontok közötti titkosítás",
   "control.minimise": "Hívás kicsinyítése",
   "control.yourVideo": "Az Ön videója",
   "control.mute": "Némítás",

@@ -405,7 +405,6 @@ export const hu: Translation<typeof en> = {
   "help.does3": "Hang- és videóhívások, egy az egyben és csoportokban, valamint ütemezett hívások emlékeztetőkkel. Az üzenetek és hívások értesítései azokhoz a böngészőkhöz is eljutnak, ahol be vannak kapcsolva, akkor is, ha a Parley be van zárva.",
   "help.does4": "Bejelentkezés jelszóval, opcionális hitelesítő kódokkal, helyreállítási kóddal és a bejelentkezett eszközök listájával.",
   "help.doesnt": "Amit a Parley még nem tud",
-  "help.doesnt1": "A hívások még nincsenek végpontok közötti titkosítással védve. A Parley-szerver segít a létrehozásukban, a csoportos hívások és hívási linkek pedig a médiaszerverén haladnak át, amely olvashatja a hangot és a videót.",
   "help.doesnt2": "Moderálás. A jelentéseket az üzemeltető számára rögzítjük, de az alkalmazáson belül még senki nem nézi át őket.",
   "help.version": "Parley {version}",
   "home.pick": "Válasszon egy szakaszt a beállításainak megtekintéséhez és módosításához.",

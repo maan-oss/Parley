@@ -70,6 +70,7 @@ export const uk: Translation<typeof en> = {
   "end.permission": "Дозвольте доступ до мікрофона й камери, щоб дзвонити",
   "screen.connecting": "Підключаємося до цієї людини…",
   "screen.gone": "Цієї людини більше немає в Parley.",
+  "screen.encrypted": "Наскрізне шифрування",
   "control.minimise": "Згорнути дзвінок",
   "control.yourVideo": "Ваше відео",
   "control.mute": "Вимкнути мікрофон",

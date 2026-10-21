@@ -428,7 +428,6 @@ export const sl: Translation<typeof en> = {
   "help.does3": "Glasovni in video klici, med dvema osebama in v skupinah, ter načrtovani klici z opomniki. Obvestila o sporočilih in klicih dosežejo brskalnik z vklopljenimi obvestili, tudi ko je Parley zaprt.",
   "help.does4": "Prijava z geslom, izbirne kode za overjanje, obnovitvena koda in seznam prijavljenih naprav.",
   "help.doesnt": "Česa Parley še ne počne",
-  "help.doesnt1": "Klici še niso šifrirani od konca do konca. Strežnik Parley pomaga pri njihovi vzpostavitvi, skupinski klici in povezave do klicev pa potekajo prek njegovega medijskega strežnika, ki lahko bere zvok in video.",
   "help.doesnt2": "Moderiranje. Prijave se beležijo za upravitelja, vendar jih v aplikaciji še nihče ne pregleda.",
   "help.version": "Parley {version}",
   "home.pick": "Izberite razdelek, da vidite in spremenite njegove nastavitve.",

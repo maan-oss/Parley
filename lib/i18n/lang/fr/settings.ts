@@ -405,7 +405,6 @@ export const fr: Translation<typeof en> = {
   "help.does3": "Appels vocaux et vidéo, individuels et en groupe, et appels programmés avec rappels. Les alertes de messages et d’appels arrivent dans tout navigateur où elles sont activées, même quand Parley est fermé.",
   "help.does4": "Connexion par mot de passe, codes d’authentification facultatifs, un code de récupération et la liste des appareils connectés.",
   "help.doesnt": "Ce que Parley ne fait pas encore",
-  "help.doesnt1": "Les appels ne sont pas encore chiffrés de bout en bout. Le serveur Parley aide à les établir, et les appels de groupe et les liens d’appel passent par son serveur média, qui peut lire l’audio et la vidéo.",
   "help.doesnt2": "La modération. Les signalements sont enregistrés pour l’opérateur, mais personne ne les examine encore dans l’application.",
   "help.version": "Parley {version}",
   "home.pick": "Choisissez une section pour voir et modifier ses réglages.",

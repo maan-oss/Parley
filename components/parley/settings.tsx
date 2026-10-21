@@ -1704,7 +1704,6 @@ function HelpSection() {
       </Group>
       <Group title={t("settings.help.doesnt")} note={t("settings.help.version", { version: "1.0" })} className="mb-0">
         <div className="flex flex-col gap-3 px-4 py-4 text-[14.5px] leading-relaxed text-muted-foreground">
-          <p>{t("settings.help.doesnt1")}</p>
           <p>{t("settings.help.doesnt2")}</p>
         </div>
       </Group>

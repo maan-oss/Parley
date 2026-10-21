@@ -70,6 +70,7 @@ export const sr: Translation<typeof en> = {
   "end.permission": "Dozvolite pristup mikrofonu i kameri da biste pozvali",
   "screen.connecting": "Povezivanje sa ovom osobom…",
   "screen.gone": "Ova osoba više nije na Parleyju.",
+  "screen.encrypted": "Šifrovano od kraja do kraja",
   "control.minimise": "Umanji poziv",
   "control.yourVideo": "Vaš video",
   "control.mute": "Isključi zvuk",

@@ -70,6 +70,7 @@ export const bn: Translation<typeof en> = {
   "end.permission": "কল করতে মাইক্রোফোন ও ক্যামেরার অনুমতি দিন",
   "screen.connecting": "এই ব্যক্তির সঙ্গে সংযোগ হচ্ছে…",
   "screen.gone": "এই ব্যক্তি আর Parley-তে নেই।",
+  "screen.encrypted": "এন্ড-টু-এন্ড এনক্রিপ্টেড",
   "control.minimise": "কল ছোট করুন",
   "control.yourVideo": "আপনার ভিডিও",
   "control.mute": "মিউট করুন",

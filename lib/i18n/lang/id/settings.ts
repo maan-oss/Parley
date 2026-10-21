@@ -405,7 +405,6 @@ export const id: Translation<typeof en> = {
   "help.does3": "Panggilan suara dan video, satu-satu maupun grup, serta panggilan terjadwal dengan pengingat. Notifikasi untuk pesan dan panggilan sampai ke browser yang notifikasinya aktif, bahkan saat Parley ditutup.",
   "help.does4": "Masuk dengan kata sandi, kode autentikator opsional, kode pemulihan, dan daftar perangkat yang sedang masuk.",
   "help.doesnt": "Yang belum dilakukan Parley",
-  "help.doesnt1": "Panggilan belum terenkripsi secara ujung-ke-ujung. Server Parley membantu memulainya, dan panggilan grup serta tautan panggilan melewati server media-nya, yang dapat membaca audio dan video.",
   "help.doesnt2": "Moderasi. Laporan dicatat untuk operator, tetapi belum ada yang meninjaunya di dalam aplikasi.",
   "help.version": "Parley {version}",
   "home.pick": "Pilih bagian untuk melihat dan mengubah pengaturannya.",

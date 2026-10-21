@@ -70,6 +70,7 @@ export const ms: Translation<typeof en> = {
   "end.permission": "Benarkan mikrofon dan kamera untuk membuat panggilan",
   "screen.connecting": "Menyambung kepada orang ini…",
   "screen.gone": "Orang ini tidak lagi berada di Parley.",
+  "screen.encrypted": "Disulitkan hujung ke hujung",
   "control.minimise": "Kecilkan panggilan",
   "control.yourVideo": "Video anda",
   "control.mute": "Senyapkan",

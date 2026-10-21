@@ -70,6 +70,7 @@ export const zhCN: Translation<typeof en> = {
   "end.permission": "请允许使用麦克风和摄像头以进行通话",
   "screen.connecting": "正在连接对方…",
   "screen.gone": "此人已不再使用 Parley。",
+  "screen.encrypted": "端到端加密",
   "control.minimise": "最小化通话",
   "control.yourVideo": "你的视频",
   "control.mute": "静音",

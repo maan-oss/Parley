@@ -70,6 +70,7 @@ export const si: Translation<typeof en> = {
   "end.permission": "ඇමතීමට මයික්‍රොෆෝනය සහ කැමරාව ඉඩ දෙන්න",
   "screen.connecting": "මෙම පුද්ගලයා වෙත සම්බන්ධ වෙමින්…",
   "screen.gone": "මෙම පුද්ගලයා තවදුරටත් Parley හි නැත.",
+  "screen.encrypted": "අගින් අගටම සංකේතනය කර ඇත",
   "control.minimise": "ඇමතුම කුඩා කරන්න",
   "control.yourVideo": "ඔබේ වීඩියෝව",
   "control.mute": "නිහඬ කරන්න",

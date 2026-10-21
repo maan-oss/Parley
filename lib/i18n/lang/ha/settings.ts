@@ -405,7 +405,6 @@ export const ha: Translation<typeof en> = {
   "help.does3": "Kiran murya da bidiyo, mutum da mutum da kuma na rukuni, da kiran da aka tsara tare da tunatarwa. Faɗakarwa ga saƙonni da kira tana isa burauzar da aka kunna faɗakarwa a cikinta, koda an rufe Parley.",
   "help.does4": "Shiga da kalmar sirri, lambobin tabbatarwa na zaɓi, lambar dawo da asusu, da jerin na'urorin da aka shiga.",
   "help.doesnt": "Abin da Parley ba ta yi ba tukuna",
-  "help.doesnt1": "Ba a ɓoye kiran waya daga ƙarshe zuwa ƙarshe tukuna ba. Sabar Parley tana taimaka wajen kafa su, kuma kiran rukuni da hanyoyin kira suna wucewa ta sabar kafofin watsa labaranta, wadda za ta iya karanta sauti da bidiyo.",
   "help.doesnt2": "Sa ido. Ana rubuta rahotanni don mai aiki, amma babu wanda ke duba su a cikin manhaja tukuna.",
   "help.version": "Parley {version}",
   "home.pick": "Zaɓi sashe don ganin da canza saitunansa.",

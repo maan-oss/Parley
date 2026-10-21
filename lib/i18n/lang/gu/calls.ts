@@ -70,6 +70,7 @@ export const gu: Translation<typeof en> = {
   "end.permission": "કૉલ કરવા માટે માઇક્રોફોન અને કૅમેરાની પરવાનગી આપો",
   "screen.connecting": "આ વ્યક્તિ સાથે કનેક્ટ થઈ રહ્યું છે…",
   "screen.gone": "આ વ્યક્તિ હવે Parley પર નથી.",
+  "screen.encrypted": "એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ",
   "control.minimise": "કૉલ નાનો કરો",
   "control.yourVideo": "તમારો વિડિયો",
   "control.mute": "મ્યૂટ કરો",

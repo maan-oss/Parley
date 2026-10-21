@@ -405,7 +405,6 @@ export const pt: Translation<typeof en> = {
   "help.does3": "Ligações de voz e vídeo, individuais e em grupo, e ligações agendadas com lembretes. Os alertas de mensagens e ligações chegam ao navegador que estiver com alertas ativados, mesmo com o Parley fechado.",
   "help.does4": "Entrada com senha, códigos de autenticação opcionais, um código de recuperação e uma lista de aparelhos conectados.",
   "help.doesnt": "O que o Parley ainda não faz",
-  "help.doesnt1": "As chamadas ainda não têm criptografia de ponta a ponta. O servidor do Parley ajuda a iniciá-las, e as chamadas em grupo e os links de chamada passam pelo servidor de mídia, que consegue ler o áudio e o vídeo.",
   "help.doesnt2": "Moderação. As denúncias ficam registradas para o operador, mas ninguém as analisa dentro do app ainda.",
   "help.version": "Parley {version}",
   "home.pick": "Escolha uma seção para ver e mudar as configurações dela.",

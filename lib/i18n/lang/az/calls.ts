@@ -70,6 +70,7 @@ export const az: Translation<typeof en> = {
   "end.permission": "Zəng etmək üçün mikrofon və kameraya icazə verin",
   "screen.connecting": "Bu şəxslə qoşulur…",
   "screen.gone": "Bu şəxs artıq Parley-də deyil.",
+  "screen.encrypted": "Başdan-sona şifrələnib",
   "control.minimise": "Zəngi kiçilt",
   "control.yourVideo": "Sizin video",
   "control.mute": "Səssiz et",

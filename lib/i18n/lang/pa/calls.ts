@@ -70,6 +70,7 @@ export const pa: Translation<typeof en> = {
   "end.permission": "ਕਾਲ ਕਰਨ ਲਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਅਤੇ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
   "screen.connecting": "ਇਸ ਵਿਅਕਤੀ ਨਾਲ ਜੁੜ ਰਹੇ ਹਾਂ…",
   "screen.gone": "ਇਹ ਵਿਅਕਤੀ ਹੁਣ Parley 'ਤੇ ਨਹੀਂ ਹੈ।",
+  "screen.encrypted": "ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ",
   "control.minimise": "ਕਾਲ ਛੋਟੀ ਕਰੋ",
   "control.yourVideo": "ਤੁਹਾਡੀ ਵੀਡੀਓ",
   "control.mute": "ਮਿਊਟ ਕਰੋ",

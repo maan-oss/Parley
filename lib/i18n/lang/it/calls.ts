@@ -70,6 +70,7 @@ export const it: Translation<typeof en> = {
   "end.permission": "Consenta l’uso del microfono e della fotocamera per chiamare",
   "screen.connecting": "Connessione alla persona…",
   "screen.gone": "Questa persona non è più su Parley.",
+  "screen.encrypted": "Crittografia end-to-end",
   "control.minimise": "Ridurre la chiamata",
   "control.yourVideo": "Il mio video",
   "control.mute": "Disattiva audio",

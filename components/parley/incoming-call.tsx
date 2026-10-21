@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { buzz } from "@/lib/buzz";
 import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
-import { AnswerButtons, CallHalo, callBackdrop } from "./call-screen";
+import { AnswerButtons, CallHalo, EncryptedLine } from "./call-screen";
 import { useT } from "./i18n";
 import { useApp } from "./provider";
 import { fade, Avatar, spring, useIsDesktop } from "./ui";
@@ -64,8 +64,9 @@ interface Ring {
   onDecline: () => void;
 }
 
-// The ring. On a phone it fills the screen, with the answer buttons where a thumb rests. On a computer it is
-// a card in the corner, so the window behind stays in view, as it does for a call in WhatsApp on a desktop.
+// The ring, as WhatsApp shows it. On a phone it fills the screen: "End-to-end encrypted" at the top, who is calling and
+// how under it, their picture large in the middle, and decline and accept at the foot where a thumb rests. On a computer
+// it is a card in the corner, so the window behind stays in view, with decline and accept as two pills.
 function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDecline }: Ring) {
   const desktop = useIsDesktop();
   if (desktop) {
@@ -76,24 +77,21 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
         initial={{ opacity: 0, y: -16, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={spring}
-        className="fixed end-6 top-6 z-[70] w-[340px] overflow-hidden rounded-[28px] text-white shadow-[0_30px_70px_-24px_rgb(0_0_0/0.7)] ring-1 ring-white/12"
+        className="fixed end-6 top-6 z-[70] w-[344px] rounded-[22px] bg-(--call-card) p-4 text-(--call-ink) shadow-[0_30px_70px_-24px_rgb(0_0_0/0.75)] ring-1 ring-white/[0.08]"
       >
-        <div className="absolute inset-0" style={{ background: callBackdrop(hue) }} aria-hidden />
-        <div className="relative flex flex-col items-center gap-3 px-6 pt-6 pb-6 text-center">
-          <p className="text-[12.5px] font-medium tracking-wide text-white/75">{kind}</p>
-          <span className="relative grid place-items-center">
-            {[0, 1].map((i) => <span key={i} aria-hidden className="call-ring pointer-events-none absolute inset-0 rounded-full border border-white/45" style={{ animationDelay: `${i * 1.2}s` }} />)}
-            <span className="relative rounded-full ring-4 ring-white/10">
-              <Avatar name={name} hue={hue} photo={photo} size={76} />
-            </span>
+        <div className="flex items-center gap-3.5">
+          <span className="relative grid shrink-0 place-items-center">
+            {[0, 1].map((i) => <span key={i} aria-hidden className="call-ring pointer-events-none absolute inset-0 rounded-full border border-white/30" style={{ animationDelay: `${i * 1.2}s` }} />)}
+            <Avatar name={name} hue={hue} photo={photo} size={56} />
           </span>
-          <div className="min-w-0 max-w-full">
-            <h2 className="truncate text-[21px] font-semibold tracking-[-0.01em]">{name}</h2>
-            {from && <p className="mt-0.5 truncate text-[13.5px] text-white/75">{from}</p>}
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-[17px] font-semibold text-white">{name}</h2>
+            <p className="truncate text-[13.5px] text-(--call-dim)">{kind}</p>
+            {from && <p className="truncate text-[13px] text-(--call-dim)">{from}</p>}
           </div>
-          <div className="mt-2">
-            <AnswerButtons video={video} onDecline={onDecline} onAccept={onAccept} compact />
-          </div>
+        </div>
+        <div className="mt-4">
+          <AnswerButtons video={video} onDecline={onDecline} onAccept={onAccept} compact />
         </div>
       </motion.div>
     );
@@ -105,17 +103,16 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={fade}
-      className="focus-light fixed inset-0 z-[70] flex flex-col items-center px-6 pt-[calc(env(safe-area-inset-top)+28px)] pb-[calc(env(safe-area-inset-bottom)+44px)] text-white"
+      className="focus-light fixed inset-0 z-[70] flex flex-col items-center bg-(--call-stage) px-6 pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+40px)] text-white"
     >
-      <div className="absolute inset-0" style={{ background: callBackdrop(hue) }} aria-hidden />
-      <p className="relative text-[14px] font-medium tracking-wide text-white/80">{kind}</p>
-      {/* The caller sits in the upper middle of the screen, the answer buttons where a thumb rests. */}
-      <div className="relative flex w-full flex-1 flex-col items-center justify-center gap-9 pb-16 text-center">
-        <CallHalo name={name} hue={hue} photo={photo} size={136} ringing />
-        <div className="min-w-0 max-w-full">
-          <h2 className="truncate text-[30px] font-semibold tracking-[-0.02em]">{name}</h2>
-          {from && <p className="mt-1 text-[15px] text-white/80">{from}</p>}
-        </div>
+      <EncryptedLine />
+      <div className="mt-9 max-w-full text-center">
+        <h2 className="truncate text-[30px] font-semibold tracking-[-0.01em]">{name}</h2>
+        <p className="mt-1 text-[15px] text-(--call-dim)">{kind}</p>
+        {from && <p className="mt-0.5 truncate text-[14px] text-(--call-dim)">{from}</p>}
+      </div>
+      <div className="flex w-full flex-1 items-center justify-center">
+        <CallHalo name={name} hue={hue} photo={photo} size={156} ringing />
       </div>
       <AnswerButtons video={video} onDecline={onDecline} onAccept={onAccept} />
     </motion.div>

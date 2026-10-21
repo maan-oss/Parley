@@ -409,7 +409,6 @@ export const lv: Translation<typeof en> = {
   "help.does3": "Balss un video zvani, divpersonu un grupu, un ieplānoti zvani ar atgādinājumiem. Brīdinājumi par ziņām un zvaniem sasniedz pārlūkprogrammu, kurā tie ir ieslēgti, pat ja Parley ir aizvērts.",
   "help.does4": "Pierakstīšanās ar paroli, pēc izvēles autentifikācijas kodi, atkopšanas kods un pierakstīto ierīču saraksts.",
   "help.doesnt": "Ko Parley vēl nedara",
-  "help.doesnt1": "Zvani vēl nav šifrēti no gala līdz galam. Parley serveris palīdz tos izveidot, un grupu zvani un zvanu saites iet caur tā mediju serveri, kas var nolasīt audio un video.",
   "help.doesnt2": "Moderācija. Ziņojumi tiek reģistrēti operatoram, bet lietotnē tos vēl neviens neskata.",
   "help.version": "Parley {version}",
   "home.pick": "Izvēlieties sadaļu, lai skatītu un mainītu tās iestatījumus.",

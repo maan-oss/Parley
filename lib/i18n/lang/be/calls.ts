@@ -70,6 +70,7 @@ export const be: Translation<typeof en> = {
   "end.permission": "Дазвольце доступ да мікрафона і камеры, каб тэлефанаваць",
   "screen.connecting": "Злучэнне з гэтым чалавекам…",
   "screen.gone": "Гэтага чалавека больш няма ў Parley.",
+  "screen.encrypted": "Шыфраванне скрозь",
   "control.minimise": "Згарнуць выклік",
   "control.yourVideo": "Ваша відэа",
   "control.mute": "Адключыць мікрафон",

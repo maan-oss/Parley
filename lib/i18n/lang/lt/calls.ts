@@ -70,6 +70,7 @@ export const lt: Translation<typeof en> = {
   "end.permission": "Leiskite naudoti mikrofoną ir kamerą, kad galėtumėte skambinti",
   "screen.connecting": "Jungiamasi prie šio asmens…",
   "screen.gone": "Šio asmens nebėra Parley.",
+  "screen.encrypted": "Šifruota visu kelių",
   "control.minimise": "Sumažinti skambutį",
   "control.yourVideo": "Jūsų vaizdas",
   "control.mute": "Nutildyti",

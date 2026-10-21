@@ -405,7 +405,6 @@ export const ms: Translation<typeof en> = {
   "help.does3": "Panggilan suara dan video, satu lawan satu dan dalam kumpulan, serta panggilan yang dijadualkan dengan peringatan. Makluman untuk mesej dan panggilan sampai ke pelayar yang mempunyai makluman dihidupkan, walaupun apabila Parley ditutup.",
   "help.does4": "Log masuk dengan kata laluan, kod pengesah pilihan, kod pemulihan, dan senarai peranti yang telah log masuk.",
   "help.doesnt": "Apa yang Parley belum boleh lakukan",
-  "help.doesnt1": "Panggilan belum disulitkan dari hujung ke hujung. Pelayan Parley membantu memulakannya, dan panggilan kumpulan serta pautan panggilan melalui pelayan media, yang boleh membaca audio dan video.",
   "help.doesnt2": "Penyederhanaan. Laporan direkodkan untuk pengendali, tetapi tiada sesiapa menyemaknya dalam aplikasi lagi.",
   "help.version": "Parley {version}",
   "home.pick": "Pilih satu bahagian untuk melihat dan menukar tetapannya.",

@@ -413,7 +413,6 @@ export const lt: Translation<typeof en> = {
   "help.does3": "Balso ir vaizdo skambučiai, asmeniniai ir grupiniai, bei suplanuoti skambučiai su priminimais. Žinučių ir skambučių įspėjimai pasiekia naršyklę, kurioje įspėjimai įjungti, net kai Parley uždarytas.",
   "help.does4": "Prisijungimas slaptažodžiu, neprivalomi autentifikavimo kodai, atkūrimo kodas ir prisijungusių įrenginių sąrašas.",
   "help.doesnt": "Ko Parley dar nedaro",
-  "help.doesnt1": "Skambučiai dar nėra šifruojami nuo galo iki galo. Parley serveris padeda juos pradėti, o grupiniai skambučiai ir skambučių nuorodos eina per jo medijos serverį, kuris gali skaityti garsą ir vaizdą.",
   "help.doesnt2": "Moderavimas. Pranešimai įrašomi operatoriui, bet programėlėje jų kol kas niekas neperžiūri.",
   "help.version": "Parley {version}",
   "home.pick": "Pasirinkite skiltį, kad pamatytumėte ir pakeistumėte jos nustatymus.",

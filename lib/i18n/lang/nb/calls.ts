@@ -70,6 +70,7 @@ export const nb: Translation<typeof en> = {
   "end.permission": "Tillat mikrofon og kamera for å ringe",
   "screen.connecting": "Kobler til denne personen…",
   "screen.gone": "Denne personen er ikke på Parley lenger.",
+  "screen.encrypted": "Ende-til-ende-kryptert",
   "control.minimise": "Minimer samtalen",
   "control.yourVideo": "Videoen din",
   "control.mute": "Demp",

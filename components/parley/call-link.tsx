@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Copy, Link2, Link2Off, Phone, Send, Share2, Video } from "lucide-react";
+import { Copy, Link2, Link2Off, Lock, Phone, Send, Share2, Video } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { sameDay } from "@/lib/format";
 import type { CallLinkInfo, CallLog, CallMedia, Id } from "@/lib/types";
@@ -14,7 +14,7 @@ import { useApp } from "./provider";
 import { Button, Group, Reveal, Row, Segmented, Sheet, useNow } from "./ui";
 import { ConfirmSheet } from "./thread";
 import { ForwardSheet } from "./pickers";
-import { CallHalo, CallStatusLine, EndedActions, ProblemNote, TopButton, callBackdrop } from "./call-screen";
+import { CallHalo, CallStatusLine, EncryptedLine, EndedActions, MinimiseIcon, ProblemNote, TopButton } from "./call-screen";
 import { problemDevice } from "./call-media";
 import { GROUP_END_KEY, type GroupView } from "./group-call-controller";
 import { CallGrid, GroupControls, callTiles } from "./group-call-screen";
@@ -360,16 +360,15 @@ export function CallLinkRoom({ info }: { info: CallLinkRoomInfo }) {
 
   if (!info.ok) {
     return (
-      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-5 overflow-hidden bg-black px-8 text-center text-white">
-        <div className="absolute inset-0" style={{ background: callBackdrop(hue) }} aria-hidden />
-        <span className="relative grid size-16 place-items-center rounded-[22px] bg-white/14">
+      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-5 overflow-hidden bg-(--call-stage) px-8 text-center text-white">
+        <span className="relative grid size-16 place-items-center rounded-[22px] bg-(--call-key)">
           <Link2Off size={28} strokeWidth={1.6} />
         </span>
         <div className="relative max-w-[34ch]">
           <h1 className="text-[22px] font-semibold tracking-[-0.01em]">{t("calls.room.cantJoin")}</h1>
-          <p role="alert" className="mt-2 text-[15px] leading-relaxed text-white/80">{errorText(info)}</p>
+          <p role="alert" className="mt-2 text-[15px] leading-relaxed text-(--call-dim)">{errorText(info)}</p>
         </div>
-        <button onClick={() => router.replace("/calls")} className="metal relative h-12 rounded-full px-8 text-[15px] font-semibold">
+        <button onClick={() => router.replace("/calls")} className="relative h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
           {t("calls.backToCalls")}
         </button>
       </div>
@@ -403,23 +402,28 @@ export function CallLinkRoom({ info }: { info: CallLinkRoomInfo }) {
   const pill = inCall && group.error && group.error !== closed ? group.error : null;
 
   return (
-    <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-black text-white select-none">
-      <div className="absolute inset-0" style={{ background: callBackdrop(hue) }} aria-hidden />
-
-      <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 px-4 pt-[max(14px,env(safe-area-inset-top))]">
+    <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
+      <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 px-1.5 pt-[max(8px,env(safe-area-inset-top))] md:px-3">
         {inCall ? (
           <TopButton label={t("calls.control.minimise")} onClick={() => router.push("/calls")}>
-            <ChevronDown size={22} />
+            <MinimiseIcon />
           </TopButton>
         ) : (
           <span className="size-11 shrink-0" />
         )}
-        {inCall && (
-          <div className="min-w-0 pt-0.5 text-center">
-            <p className="truncate text-[15px] font-semibold drop-shadow">{title}</p>
-            <CallStatusLine className="text-[12.5px] tabular-nums text-white/80" text={statusText} running={inCall && !alone && !ended && !elsewhere} />
-          </div>
-        )}
+        <div className="min-w-0 flex-1 pt-1 text-center">
+          {inCall ? (
+            <>
+              <p className="truncate text-[16px] font-semibold">{title}</p>
+              <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-(--call-dim)">
+                <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
+                <CallStatusLine className="tabular-nums" text={statusText} running={inCall && !alone && !ended && !elsewhere} />
+              </div>
+            </>
+          ) : (
+            <EncryptedLine className="pt-3.5" />
+          )}
+        </div>
         <TopButton label={t("calls.room.details")} onClick={() => setDetails(true)}>
           <Link2 size={20} />
         </TopButton>
@@ -428,40 +432,42 @@ export function CallLinkRoom({ info }: { info: CallLinkRoomInfo }) {
       {inCall && <CallGrid tiles={tiles} />}
 
       {!inCall && (
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-7 px-6 pt-16 text-center">
-          {info.mine ? (
-            <span className="grid size-[136px] place-items-center rounded-full bg-white/12 ring-1 ring-white/20 md:size-[148px]">
-              <Link2 size={48} strokeWidth={1.6} />
-            </span>
-          ) : (
-            <CallHalo name={info.creator.name} hue={hue} photo={info.creator.photo} size={136} />
-          )}
+        <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+64px)] text-center">
           <div className="max-w-full">
-            <h1 className="truncate text-[26px] font-semibold tracking-[-0.02em] drop-shadow-sm md:text-[30px]">{title}</h1>
+            <h1 className="truncate text-[26px] font-semibold tracking-[-0.01em] md:text-[30px]">{title}</h1>
             {!deviceStop && (
-              <p className="mt-1.5 text-[15.5px] text-white/80" role="status" aria-live="polite">
+              <p className="mt-1 text-[15px] text-(--call-dim)" role="status" aria-live="polite">
                 {statusText}
               </p>
             )}
           </div>
-          {deviceStop && group.error && <ProblemNote problem={group.error} className="w-full max-w-[400px]" />}
+          <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-6">
+            {info.mine ? (
+              <span className="grid size-[156px] place-items-center rounded-full bg-(--call-card) md:size-[168px]">
+                <Link2 size={52} strokeWidth={1.6} className="text-(--call-ink)" />
+              </span>
+            ) : (
+              <CallHalo name={info.creator.name} hue={hue} photo={info.creator.photo} size={156} />
+            )}
+            {deviceStop && group.error && <ProblemNote problem={group.error} className="w-full max-w-[400px]" />}
+          </div>
         </div>
       )}
 
       {/* Alone in the room: how to get people in, right where the call will be. */}
       {alone && (
-        <div className="relative z-20 mx-auto mt-2 w-[calc(100%-32px)] max-w-[420px] rounded-[22px] bg-black/45 p-4 ring-1 ring-white/12 backdrop-blur-xl">
+        <div className="relative z-20 mx-auto mt-2 w-[calc(100%-32px)] max-w-[420px] rounded-[18px] bg-(--call-card) p-4 ring-1 ring-white/[0.06]">
           <p className="text-[15px] font-semibold">{t("calls.room.alone")}</p>
-          <p className="mt-1 text-[13.5px] leading-relaxed text-white/75">
+          <p className="mt-1 text-[13.5px] leading-relaxed text-(--call-dim)">
             {url ? t("calls.room.anyone", { count: maxIn(state) }) : info.mine ? t("calls.room.shareFromDevice") : t("calls.room.anyoneShort")}
           </p>
           {url && (
             <div className="mt-3 flex gap-2">
-              <button type="button" onClick={() => void copy()} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-white text-[14px] font-semibold text-[#1f1d1a] active:scale-[0.98]">
+              <button type="button" onClick={() => void copy()} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-white text-[14px] font-semibold text-(--call-stage) active:scale-[0.98]">
                 <Copy size={16} /> {t("calls.link.copy")}
               </button>
               {canShare && (
-                <button type="button" onClick={() => void shareLink(url, info.media, lang)} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-white/16 text-[14px] font-semibold hover:bg-white/24 active:scale-[0.98]">
+                <button type="button" onClick={() => void shareLink(url, info.media, lang)} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-(--call-key) text-[14px] font-semibold hover:bg-(--call-key-hover) active:scale-[0.98]">
                   <Share2 size={16} /> {t("common.share")}
                 </button>
               )}

@@ -473,11 +473,21 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   --badge-text: #0b1d13;
 }
 
-/* Calls: the red that ends one and the green that answers it. The same in both themes, since they sit on the
-   call's dark stage or on their own glass. */
+/* Calls, in WhatsApp's dark call colours: the stage behind everything, the cards and menus on it, a control key
+   that's off, the black island the controls sit on, text and its quieter grey, and the red that ends a call and
+   the green that answers it. The same in both themes: a call is always on its dark stage. */
 :root {
-  --call-end: #e5484d;
-  --call-accept: #2fb36f;
+  --call-stage: #0b141a;
+  --call-card: #1f2c33;
+  --call-key: #233138;
+  --call-key-hover: #2c3e47;
+  --call-island: rgb(8 10 11 / 0.94);
+  --call-ink: #e9edef;
+  --call-dim: #8696a0;
+  --call-end: #ea0038;
+  --call-end-hover: #d10032;
+  --call-accept: #21c063;
+  --call-accept-hover: #1daa58;
 }
 
 /* A person's name over their message in a group, in their colour. OKLCH keeps every hue at the same
@@ -693,16 +703,46 @@ html[data-reduce-motion="true"] .scroll-recede {
   animation: call-ring 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
 }
 @keyframes call-answer {
-  0%,
-  100% {
-    box-shadow: 0 14px 30px -10px rgb(47 179 111 / 0.85), 0 0 0 0 rgb(47 179 111 / 0.45);
+  0% {
+    box-shadow: 0 0 0 0 rgb(33 192 99 / 0.5);
   }
-  50% {
-    box-shadow: 0 14px 30px -10px rgb(47 179 111 / 0.85), 0 0 0 14px rgb(47 179 111 / 0);
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgb(33 192 99 / 0);
   }
 }
 .call-answer {
   animation: call-answer 1.8s ease-out infinite;
+}
+
+/* A voice's level on a group call tile, as WhatsApp draws it: a dotted line whose dots rise into bars while the
+   person talks. Each dot has its own height (--wave) and delay, so the line moves like a voice, not in step. */
+@keyframes call-wave {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(var(--wave, 3));
+  }
+}
+.call-wave > span {
+  transform-origin: center;
+  transition: transform 0.2s ease-out;
+}
+.call-wave[data-on] > span {
+  animation: call-wave 0.8s ease-in-out infinite;
+}
+/* Without motion, a voice still shows: the dots stand raised, still, while the person talks. */
+@media (prefers-reduced-motion: reduce) {
+  .call-wave[data-on] > span {
+    animation: none !important;
+    transform: scaleY(var(--wave, 3));
+  }
+}
+html[data-reduce-motion="true"] .call-wave[data-on] > span {
+  animation: none !important;
+  transform: scaleY(var(--wave, 3));
 }
 
 /* While a call is minimised on a computer, its bar floats at the foot of the window. Pages scroll far

@@ -70,6 +70,7 @@ export const ru: Translation<typeof en> = {
   "end.permission": "Разрешите доступ к микрофону и камере, чтобы звонить",
   "screen.connecting": "Подключаемся к этому человеку…",
   "screen.gone": "Этого человека больше нет в Parley.",
+  "screen.encrypted": "Сквозное шифрование",
   "control.minimise": "Свернуть звонок",
   "control.yourVideo": "Ваше видео",
   "control.mute": "Выключить микрофон",

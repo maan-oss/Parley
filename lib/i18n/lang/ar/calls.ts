@@ -70,6 +70,7 @@ export const ar: Translation<typeof en> = {
   "end.permission": "اسمح باستخدام الميكروفون والكاميرا لإجراء المكالمة",
   "screen.connecting": "جارٍ الاتصال بهذا الشخص…",
   "screen.gone": "هذا الشخص لم يعد على Parley.",
+  "screen.encrypted": "مشفّرة من الطرف إلى الطرف",
   "control.minimise": "تصغير المكالمة",
   "control.yourVideo": "الفيديو الخاص بك",
   "control.mute": "كتم الصوت",

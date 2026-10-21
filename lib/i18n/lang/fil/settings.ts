@@ -405,7 +405,6 @@ export const fil: Translation<typeof en> = {
   "help.does3": "Voice at video call, one-to-one at sa mga grupo, at mga naka-schedule na tawag na may paalala. Umaabot sa browser na naka-on ang mga alerto ang mga alerto para sa mga mensahe at tawag, kahit sarado ang Parley.",
   "help.does4": "Pag-sign in gamit ang password, opsyonal na authenticator code, recovery code, at listahan ng mga naka-sign in na device.",
   "help.doesnt": "Ang hindi pa kayang gawin ng Parley",
-  "help.doesnt1": "Hindi pa naka-end-to-end encrypt ang mga tawag. Tumutulong ang server ng Parley sa pagsisimula ng mga ito, at dumaraan sa media server nito ang mga group call at call link, na nababasa ang audio at video.",
   "help.doesnt2": "Moderation. Naitatala ang mga report para sa operator, pero wala pang nagsusuri sa mga ito sa loob ng app.",
   "help.version": "Parley {version}",
   "home.pick": "Pumili ng seksyon para makita at mabago ang mga setting nito.",

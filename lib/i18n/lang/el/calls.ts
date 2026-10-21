@@ -70,6 +70,7 @@ export const el: Translation<typeof en> = {
   "end.permission": "Επιτρέψτε το μικρόφωνο και την κάμερα για να καλέσετε",
   "screen.connecting": "Σύνδεση με αυτό το άτομο…",
   "screen.gone": "Αυτό το άτομο δεν είναι πια στο Parley.",
+  "screen.encrypted": "Κρυπτογραφημένο από άκρο σε άκρο",
   "control.minimise": "Ελαχιστοποίηση κλήσης",
   "control.yourVideo": "Το βίντεό σας",
   "control.mute": "Σίγαση",

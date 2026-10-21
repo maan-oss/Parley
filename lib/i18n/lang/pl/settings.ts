@@ -421,7 +421,6 @@ export const pl: Translation<typeof en> = {
   "help.does3": "Połączenia głosowe i wideo, jeden na jeden i grupowe, oraz zaplanowane połączenia z przypomnieniami. Alerty o wiadomościach i połączeniach docierają do przeglądarki z włączonymi alertami, nawet gdy Parley jest zamknięte.",
   "help.does4": "Logowanie hasłem, opcjonalne kody z aplikacji uwierzytelniającej, kod odzyskiwania i lista zalogowanych urządzeń.",
   "help.doesnt": "Czego Parley jeszcze nie robi",
-  "help.doesnt1": "Połączenia nie są jeszcze szyfrowane end-to-end. Serwer Parley pomaga je nawiązać, a połączenia grupowe i linki do połączeń przechodzą przez jego serwer mediów, który może odczytać dźwięk i obraz.",
   "help.doesnt2": "Moderacja. Zgłoszenia są zapisywane dla operatora, ale nikt jeszcze nie sprawdza ich w aplikacji.",
   "help.version": "Parley {version}",
   "home.pick": "Wybierz sekcję, aby zobaczyć i zmienić jej ustawienia.",

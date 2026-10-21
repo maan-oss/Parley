@@ -78,6 +78,7 @@ export const en = {
   "end.permission": "Allow the microphone and camera to call",
   "screen.connecting": "Connecting to this person…",
   "screen.gone": "This person isn’t on Parley any more.",
+  "screen.encrypted": "End-to-end encrypted",
   "control.minimise": "Minimise call",
   "control.yourVideo": "Your video",
   "control.mute": "Mute",

@@ -70,6 +70,7 @@ export const th: Translation<typeof en> = {
   "end.permission": "อนุญาตให้ใช้ไมโครโฟนและกล้องเพื่อโทร",
   "screen.connecting": "กำลังเชื่อมต่อกับคนนี้…",
   "screen.gone": "คนนี้ไม่ได้อยู่บน Parley อีกต่อไป",
+  "screen.encrypted": "เข้ารหัสแบบ end-to-end",
   "control.minimise": "ย่อหน้าต่างการโทร",
   "control.yourVideo": "วิดีโอของคุณ",
   "control.mute": "ปิดเสียง",

@@ -70,6 +70,7 @@ export const lo: Translation<typeof en> = {
   "end.permission": "ອະນຸຍາດໄມໂຄຣໂຟນ ແລະ ກ້ອງເພື່ອໂທ",
   "screen.connecting": "ກຳລັງເຊື່ອມຕໍ່ກັບຄົນນີ້…",
   "screen.gone": "ຄົນນີ້ບໍ່ຢູ່ໃນ Parley ອີກແລ້ວ.",
+  "screen.encrypted": "ເຂົ້າລະຫັດແບບ end-to-end",
   "control.minimise": "ຫຍໍ້ການໂທ",
   "control.yourVideo": "ວິດີໂອຂອງທ່ານ",
   "control.mute": "ປິດສຽງ",

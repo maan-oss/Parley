@@ -405,7 +405,6 @@ export const af: Translation<typeof en> = {
   "help.does3": "Stem- en video-oproepe, een-tot-een en in groepe, en geskeduleerde oproepe met herinneringe. Waarskuwings vir boodskappe en oproepe bereik ’n blaaier wat waarskuwings aan het, selfs wanneer Parley gesluit is.",
   "help.does4": "Aanmelding met ’n wagwoord, opsionele verifikasiekodes, ’n herstelkode, en ’n lys van aangemelde toestelle.",
   "help.doesnt": "Wat Parley nog nie doen nie",
-  "help.doesnt1": "Oproepe is nog nie end-tot-end geënkripteer nie. Die Parley-bediener help om hulle op te stel, en groepsoproepe en oproepskakels gaan deur sy mediabediener, wat die klank en video kan lees.",
   "help.doesnt2": "Modereer. Verslae word vir die operateur aangeteken, maar niemand hersien hulle binne die program nog nie.",
   "help.version": "Parley {version}",
   "home.pick": "Kies ’n afdeling om sy instellings te sien en te verander.",
