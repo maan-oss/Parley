@@ -7,9 +7,9 @@ import type { CallProblem } from "./call-controller";
 import { captureForCall, deviceProblem } from "./call-media";
 import { MeshCall } from "./group-call-mesh";
 import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64 } from "@/lib/call-keys";
+import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor } from "./video-layers";
 
-// "Use less data for calls": the most each sender may send. The same limits as the one-to-one calls (call-controller.ts).
-const LESS_VIDEO_BPS = 300_000;
+// "Use less data for calls": the most the microphone sends. The same limit as the one-to-one calls (call-controller.ts).
 const LESS_AUDIO_BPS = 32_000;
 // The least time between asks for the same person's key (see onWorkerMessage).
 const ASK_EVERY_MS = 1500;
@@ -111,6 +111,8 @@ interface GroupApi {
   groupMediaConnect(callId: Id, direction: "send" | "recv", dtlsParameters: unknown): Promise<Res>;
   groupMediaProduce(callId: Id, track: "audio" | "video", rtpParameters: unknown): Promise<{ ok: true; id: Id } | Failure>;
   groupMediaConsume(callId: Id, producerIds: Id[], rtpCapabilities: unknown): Promise<{ ok: true; consumers: ({ id: Id; producerId: Id; kind: string; rtpParameters: unknown } | null)[] } | Failure>;
+  // Chooses which simulcast layer of one incoming video is sent (0 smallest, 2 largest). See applyLayers.
+  groupMediaLayer(callId: Id, consumerId: Id, layer: number): Promise<{ ok: true } | Failure>;
   // Sends a sealed frame-encryption key (or a request for one) to people in the call, one message for all of them.
   sendKey(callId: Id, to: Id[], cipher: string): Promise<Res>;
   // Sends a sealed WebRTC offer or answer to one person in a mesh call (group-call-mesh.ts).
@@ -164,7 +166,7 @@ export class GroupCallController {
   // "Use less data for calls": the most each of this person's producers sends (see setLessData).
   private lessData = false;
   // The remote producers received, by producer id, with the person who sent each.
-  private consumers = new Map<Id, { userId: Id; consumer: ms.Consumer }>();
+  private consumers = new Map<Id, { userId: Id; consumer: ms.Consumer; layer?: number }>();
   // Producer ids being received (or received), so an announcement and the room's list don't both start one.
   private seen = new Set<Id>();
   // Resolves once this session's transports are up. Announcements that come earlier wait for it.
@@ -205,10 +207,18 @@ export class GroupCallController {
     try {
       const params = sender.getParameters();
       if (!params.encodings?.length) return;
-      const max = this.lessData ? (p.kind === "video" ? LESS_VIDEO_BPS : LESS_AUDIO_BPS) : undefined;
-      for (const e of params.encodings) {
-        if (max) e.maxBitrate = max;
-        else delete e.maxBitrate;
+      if (p.kind === "video") {
+        // Each simulcast layer keeps its own limit; "use less data" lowers all of them.
+        params.encodings.forEach((e, i) => {
+          const layer = Math.min(i, VIDEO_LAYERS.length - 1);
+          e.maxBitrate = this.lessData ? LESS_LAYER_BPS[layer] : VIDEO_LAYERS[layer].maxBitrate;
+        });
+      } else {
+        const max = this.lessData ? LESS_AUDIO_BPS : undefined;
+        for (const e of params.encodings) {
+          if (max) e.maxBitrate = max;
+          else delete e.maxBitrate;
+        }
       }
       await sender.setParameters(params);
     } catch {
@@ -225,6 +235,7 @@ export class GroupCallController {
 
   private set(patch: Partial<GroupView>) {
     this.view = { ...this.view, ...patch };
+    if (patch.peers) this.applyLayers();
     for (const fn of this.listeners) fn();
   }
 
@@ -745,8 +756,38 @@ export class GroupCallController {
 
   // The encodings a new producer is made with: a cap on what it sends when "use less data" is on.
   private limit(kind: "audio" | "video"): { encodings?: ms.RtpEncodingParameters[] } {
+    if (kind === "video") return { encodings: this.videoEncodings() };
     if (!this.lessData) return {};
-    return { encodings: [{ maxBitrate: kind === "video" ? LESS_VIDEO_BPS : LESS_AUDIO_BPS }] };
+    return { encodings: [{ maxBitrate: LESS_AUDIO_BPS }] };
+  }
+
+  // The camera's encodings: one per simulcast layer, with the most each sends (less with "use less data").
+  private videoEncodings(): ms.RtpEncodingParameters[] {
+    return VIDEO_LAYERS.map((layer, i) => ({
+      rid: `r${i}`,
+      scaleResolutionDownBy: layer.scaleResolutionDownBy,
+      maxBitrate: this.lessData ? LESS_LAYER_BPS[i] : layer.maxBitrate,
+    }));
+  }
+
+  // The simulcast layer of each incoming video that the grid needs. Only a change is sent to the media server.
+  private applyLayers() {
+    const callId = this.view.callId;
+    if (!callId || this.mode !== "sfu") return;
+    for (const entry of this.consumers.values()) {
+      if (entry.consumer.kind !== "video") continue;
+      const peer = this.view.peers.find((p) => p.id === entry.userId);
+      if (!peer) continue;
+      const layer = layerFor(this.view.peers.length, peer.screen);
+      if (entry.layer === layer) continue;
+      entry.layer = layer;
+      const reset = () => {
+        entry.layer = undefined;
+      };
+      this.api.groupMediaLayer(callId, entry.consumer.id, layer).then((res) => {
+        if (!res.ok) reset();
+      }, reset);
+    }
   }
 
   // The camera or the screen goes out on the one video producer. The first track makes it, and later ones take its
@@ -754,7 +795,7 @@ export class GroupCallController {
   private putVideo(track: MediaStreamTrack | null): Promise<void> {
     // In a mesh call the camera or screen goes straight to the connections.
     if (this.mode === "mesh") {
-      this.mesh?.setVideo(track);
+      this.mesh?.setVideo(track, this.isScreen(track));
       return Promise.resolve();
     }
     const session = this.session;
@@ -772,6 +813,11 @@ export class GroupCallController {
       }
     });
     return this.videoChain;
+  }
+
+  // Whether a track is the screen being shared, as opposed to the camera.
+  private isScreen(track: MediaStreamTrack | null): boolean {
+    return !!track && track === this.screenTrack;
   }
 
   // What the call should send right now: the screen while sharing, otherwise the camera.
@@ -814,7 +860,8 @@ export class GroupCallController {
     this.mesh = mesh;
     mesh.setLessData(this.lessData);
     mesh.setAudio(this.view.localStream?.getAudioTracks()[0] ?? null);
-    mesh.setVideo(this.outgoingVideo());
+    const video = this.outgoingVideo();
+    mesh.setVideo(video, this.isScreen(video));
     for (const id of offerTo) void mesh.connect(id);
   }
 

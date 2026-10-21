@@ -67,6 +67,7 @@ import {
   leaveGroupCall as leaveGroup,
   mediaConnect,
   mediaConsume,
+  mediaLayer,
   mediaProduce,
   mediaRoom,
   mediaTransport,
@@ -1085,6 +1086,13 @@ export async function groupMediaConsume(callId: string, producerIds: string[], r
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return mediaConsume(userId, callId, Array.isArray(producerIds) ? producerIds.filter((id) => typeof id === "string") : [], rtpCapabilities);
+}
+
+// Chooses the simulcast layer (0 smallest, 2 largest) of one video the call sends this person, by its consumer id.
+export async function groupMediaLayer(callId: string, consumerId: string, layer: number): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return mediaLayer(userId, callId, String(consumerId), Number(layer));
 }
 
 export async function groupState(callId: string, video: boolean, screen: boolean): Promise<Result> {

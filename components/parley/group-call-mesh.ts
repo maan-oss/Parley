@@ -1,6 +1,7 @@
 import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
 import type { SealedSignal, SignalPayload } from "@/lib/protocol";
 import type { Id } from "@/lib/types";
+import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor } from "./video-layers";
 
 // A group call in mesh mode: everyone in it connects directly to everyone else, one connection per person, with WebRTC's
 // own encryption (DTLS-SRTP). That is how a browser that can't encrypt media through the media server still joins a call
@@ -19,7 +20,6 @@ const RESTARTS = 3;
 const OFFER_WAIT_MS = 6000;
 const OFFER_RESENDS = 3;
 // "Use less data for calls": the same caps as the media-server calls (group-call-controller.ts).
-const LESS_VIDEO_BPS = 300_000;
 const LESS_AUDIO_BPS = 32_000;
 
 export interface MeshApi {
@@ -53,6 +53,8 @@ export class MeshCall {
   private audio: MediaStreamTrack | null = null;
   private video: MediaStreamTrack | null = null;
   private lessData = false;
+  // Whether the screen, not the camera, is what this person sends (it's read as text, so it goes at the largest layer).
+  private screen = false;
   // The ice servers are fetched once, and every connection waits for them.
   private ice: Promise<RTCIceServer[]>;
 
@@ -71,14 +73,16 @@ export class MeshCall {
     for (const link of this.links.values()) void link.audio?.sender.replaceTrack(track).catch(() => {});
   }
 
-  setVideo(track: MediaStreamTrack | null) {
+  setVideo(track: MediaStreamTrack | null, screen = false) {
     this.video = track;
+    this.screen = screen;
     for (const link of this.links.values()) void link.video?.sender.replaceTrack(track).catch(() => {});
+    this.recap();
   }
 
   setLessData(on: boolean) {
     this.lessData = on;
-    for (const link of this.links.values()) this.cap(link);
+    this.recap();
   }
 
   // Sets up the connection to this person, making the offer. Gives up if the person leaves meanwhile (their connection is
@@ -146,6 +150,7 @@ export class MeshCall {
     if (!link) return;
     this.links.delete(userId);
     link.pc.close();
+    this.recap();
   }
 
   close() {
@@ -207,6 +212,7 @@ export class MeshCall {
       if (pc.connectionState === "failed" && link.offerer && link.restarts < RESTARTS) void this.connect(userId, true);
     };
     this.links.set(userId, link);
+    this.recap();
     return link;
   }
 
@@ -263,8 +269,15 @@ export class MeshCall {
     if (!res.ok) throw new Error("signal refused");
   }
 
-  // Sets the most each connection's audio and video send, when "use less data" is on.
+  // Sets every connection's send limits again, when the call's people or the picture being sent change.
+  private recap() {
+    for (const link of this.links.values()) this.cap(link);
+  }
+
+  // Sets what one connection's audio and video send. A picture is only as big as its tile, so the more people in the call,
+  // the smaller each picture is sent (layerFor). "Use less data" sends less again.
   private cap(link: Link) {
+    const layer = layerFor(this.links.size, this.screen);
     for (const [transceiver, kind] of [
       [link.audio, "audio"],
       [link.video, "video"],
@@ -274,10 +287,15 @@ export class MeshCall {
         const sender = transceiver.sender;
         const params = sender.getParameters();
         if (!params.encodings?.length) continue;
-        const max = this.lessData ? (kind === "video" ? LESS_VIDEO_BPS : LESS_AUDIO_BPS) : undefined;
         for (const e of params.encodings) {
-          if (max) e.maxBitrate = max;
-          else delete e.maxBitrate;
+          if (kind === "video") {
+            e.scaleResolutionDownBy = VIDEO_LAYERS[layer].scaleResolutionDownBy;
+            e.maxBitrate = this.lessData ? LESS_LAYER_BPS[layer] : VIDEO_LAYERS[layer].maxBitrate;
+          } else if (this.lessData) {
+            e.maxBitrate = LESS_AUDIO_BPS;
+          } else {
+            delete e.maxBitrate;
+          }
         }
         void sender.setParameters(params).catch(() => {});
       } catch {

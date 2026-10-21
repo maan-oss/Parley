@@ -269,6 +269,14 @@ export async function consume(roomId: string, userId: string, producerId: string
   return { id: consumer.id, producerId, kind: consumer.kind, rtpParameters: consumer.rtpParameters };
 }
 
+// Chooses which simulcast layer of a video someone else sends this person receives: 0 is the smallest picture, 2 the largest.
+// The media server then forwards only that layer, so a small tile costs no more than the picture it shows.
+export async function setLayer(roomId: string, userId: string, consumerId: string, layer: 0 | 1 | 2): Promise<void> {
+  const consumer = roomOf(roomId)?.peers.get(userId)?.consumers.get(consumerId);
+  if (!consumer || consumer.kind !== "video") throw new Error("no such consumer");
+  await consumer.setPreferredLayers({ spatialLayer: layer });
+}
+
 function findProducer(room: Room, producerId: string): { userId: string; producer: Producer } | undefined {
   for (const [userId, peer] of room.peers) {
     const producer = peer.producers.get(producerId);

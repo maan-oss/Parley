@@ -13,7 +13,7 @@ import { MAX_SIGNAL_CHARS, type CallEvent, type CallMode, type GroupEvent, type 
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { parseLang, t } from "../i18n";
 import { isMuted } from "../mute";
-import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, producersOf, produce, routerCapabilities, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
+import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, producersOf, produce, routerCapabilities, setLayer, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
 
 // Live calls live in memory on the server: who is ringing whom, and whether it has been answered.
 // Audio and video travel directly between the two browsers (WebRTC); the server only relays setup messages.
@@ -305,8 +305,9 @@ interface GroupMember {
 }
 
 // The most people a mesh call holds. Each person in a mesh call connects directly to every other and sends each of them a
-// copy of their video, so the cost grows with every person added: each one uses more data and battery as the call grows.
-export const MESH_MAX = 12;
+// copy of their video, so the cost grows with every person added. The pictures get smaller as the call grows (layerFor, in
+// components/parley/video-layers.ts), which keeps each copy small. The same as a call through the server.
+export const MESH_MAX = 16;
 
 interface LiveGroup {
   id: string;
@@ -714,6 +715,19 @@ async function mediaConsume$impl(userId: string, callId: string, producerIds: st
   return { ok: true, consumers };
 }
 
+// Asks the media server for one simulcast layer of someone's video (0 smallest, 2 largest). Only people in the call may.
+async function mediaLayer$impl(userId: string, callId: string, consumerId: string, layer: number): Promise<MediaResult> {
+  const refused = mediaRefusal(callId, userId);
+  if (refused) return failure(refused);
+  if (!Number.isInteger(layer) || layer < 0 || layer > 2) return failure("calls.mediaFailed");
+  try {
+    await setLayer(callId, userId, consumerId, layer as 0 | 1 | 2);
+    return { ok: true };
+  } catch {
+    return failure("calls.mediaFailed");
+  }
+}
+
 // Tells the others whether this person's camera or screen is on, so their tile shows the right picture.
 function setGroupState$impl(actor: string, callId: string, video: boolean, screen: boolean): Outcome {
   const grp = groupById(callId);
@@ -940,6 +954,7 @@ export const mediaTransport = liveFn("calls.mediaTransport", mediaTransport$impl
 export const mediaConnect = liveFn("calls.mediaConnect", mediaConnect$impl);
 export const mediaProduce = liveFn("calls.mediaProduce", mediaProduce$impl);
 export const mediaConsume = liveFn("calls.mediaConsume", mediaConsume$impl);
+export const mediaLayer = liveFn("calls.mediaLayer", mediaLayer$impl);
 export const setGroupState = liveFn("calls.setGroupState", setGroupState$impl);
 export const groupKey = liveFn("calls.groupKey", groupKey$impl);
 export const groupSignal = liveFn("calls.groupSignal", groupSignal$impl);
