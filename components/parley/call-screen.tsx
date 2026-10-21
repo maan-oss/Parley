@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import { AnimatePresence, animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ChevronLeft, Ellipsis, Lock, Mic, MicOff, MessageSquare, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, SwitchCamera, Video, VideoOff, X } from "lucide-react";
@@ -8,11 +9,12 @@ import { cn } from "@/lib/cn";
 import type { CallMedia, Id, User } from "@/lib/types";
 import { callableUser, openDirect, type Result } from "@/app/actions";
 import type { Failure } from "@/lib/i18n/errors";
-import { END_KEY } from "./call-controller";
+import { END_KEY, type CallReaction } from "./call-controller";
+import { CALL_REACTIONS } from "@/lib/protocol";
 import { DEVICE_FIX, problemDevice } from "./call-media";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Reveal, spring, useIsDesktop, useNow } from "./ui";
+import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow } from "./ui";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
 
@@ -161,7 +163,7 @@ export function ControlBar({ hidden, children }: { hidden?: boolean; children: R
 
 // The ••• key that opens the call's less-used actions, in a menu that rises above the island. It closes on a choice,
 // a tap elsewhere, or Escape.
-export function CallMenu({ items }: { items: { label: string; icon: typeof Mic; onSelect: () => void }[] }) {
+export function CallMenu({ items, onReact }: { items: { label: string; icon: typeof Mic; onSelect: () => void }[]; onReact?: (emoji: string) => void }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -180,7 +182,7 @@ export function CallMenu({ items }: { items: { label: string; icon: typeof Mic; 
       document.removeEventListener("keydown", key);
     };
   }, [open]);
-  if (items.length === 0) return null;
+  if (items.length === 0 && !onReact) return null;
   return (
     <div ref={box} className="relative">
       <CallButton label={t("thread.moreOptions")} icon={Ellipsis} on={open} expanded={open} onClick={() => setOpen((o) => !o)} />
@@ -193,8 +195,29 @@ export function CallMenu({ items }: { items: { label: string; icon: typeof Mic; 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.16, ease: [0.2, 0.7, 0.3, 1] }}
-            className="absolute start-0 bottom-[calc(100%+16px)] z-30 min-w-[232px] origin-bottom-left overflow-hidden rounded-[18px] bg-(--call-card) py-1.5 shadow-[0_24px_56px_-18px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.06] rtl:origin-bottom-right"
+            className="absolute start-0 bottom-[calc(100%+16px)] z-30 min-w-[264px] origin-bottom-left overflow-hidden rounded-[18px] bg-(--call-card) py-1.5 shadow-[0_24px_56px_-18px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.06] rtl:origin-bottom-right"
           >
+            {/* The reactions first, a row of WhatsApp's six, then the call's other actions. */}
+            {onReact && (
+              <div role="group" aria-label={t("calls.react.label")} className="flex items-center justify-between gap-0.5 px-2.5 pt-1 pb-1.5">
+                {CALL_REACTIONS.map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    role="menuitem"
+                    aria-label={t("calls.react.send", { emoji })}
+                    onClick={() => {
+                      setOpen(false);
+                      onReact(emoji);
+                    }}
+                    className="grid size-10 place-items-center rounded-full text-[24px] leading-none transition-[transform,background-color] hover:bg-white/[0.08] active:scale-90 focus-visible:bg-white/[0.1] focus-visible:outline-none"
+                  >
+                    {emoji}
+                  </button>
+                ))}
+              </div>
+            )}
+            {onReact && items.length > 0 && <div aria-hidden className="mx-3 mb-1 h-px bg-white/[0.08]" />}
             {items.map((item) => (
               <button
                 key={item.label}
@@ -229,6 +252,101 @@ export function TopButton({ label, onClick, children }: { label: string; onClick
     >
       {children}
     </button>
+  );
+}
+
+// A sheet over the call, in its dark colours: from the foot of the screen on a phone, in the middle on a computer. It
+// closes on a tap outside it or on Escape, keeps the focus inside while open, and its first control takes the focus when
+// it opens. It is put on the page's body, so nothing it sits in can clip it.
+export function CallSheet({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
+  const { t } = useI18n();
+  const mounted = useMounted();
+  const panel = useRef<HTMLDivElement>(null);
+  useLayer(open, onClose, panel);
+  useEffect(() => {
+    if (!open) return;
+    const first = requestAnimationFrame(() => panel.current?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(first);
+  }, [open]);
+  if (!mounted) return null;
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div key="sheet" className="fixed inset-0 z-[80] flex items-end justify-center md:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+          <button type="button" tabIndex={-1} aria-label={t("common.close")} className="absolute inset-0 cursor-default bg-black/55" onClick={onClose} />
+          <motion.div
+            ref={panel}
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            tabIndex={-1}
+            initial={{ y: 28, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 28, opacity: 0 }}
+            transition={spring}
+            className="focus-light relative max-h-[78dvh] w-full overflow-y-auto overscroll-contain rounded-t-[24px] bg-(--call-card) pb-[max(14px,env(safe-area-inset-bottom))] text-(--call-ink) shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.85)] outline-none md:w-[400px] md:rounded-[24px] md:pt-3.5 md:pb-3"
+          >
+            <span aria-hidden className="mx-auto mt-2.5 mb-1.5 block h-1 w-9 rounded-full bg-white/20 md:hidden" />
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
+
+// One action in a call sheet: an icon and what it does.
+export function SheetAction({ icon: Icon, label, onClick }: { icon: typeof Mic; label: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="flex w-full items-center gap-4 px-5 py-3.5 text-start text-[15.5px] text-(--call-ink) transition-colors hover:bg-white/[0.06] focus-visible:bg-white/[0.08] focus-visible:outline-none">
+      <Icon size={21} className="shrink-0 text-(--call-dim)" aria-hidden />
+      <span className="min-w-0 truncate">{label}</span>
+    </button>
+  );
+}
+
+// Reactions floating up from a spot on the call screen, each drifting a little its own way, gone after a couple of seconds.
+export function FloatingReactions({ reactions, className }: { reactions: CallReaction[]; className?: string }) {
+  if (reactions.length === 0) return null;
+  return (
+    <div aria-hidden className={cn("pointer-events-none absolute z-20 h-44 w-16", className)}>
+      {reactions.map((r) => (
+        <span key={r.id} className="call-float absolute bottom-0 text-[34px] leading-none drop-shadow-[0_2px_6px_rgb(0_0_0/0.45)]" style={{ insetInlineStart: `${(r.id * 37) % 26}px` }}>
+          {r.emoji}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// The short line over a group call that says who joined or left, who raised a hand, or who muted you. It sits just above
+// the controls, where it covers no one's name, and above the strip of small tiles while one tile is shown large.
+export function CallNotices({ items, lifted = false }: { items: { id: number; text: string }[]; lifted?: boolean }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={cn(
+        "pointer-events-none absolute inset-x-0 z-[15] flex flex-col items-center px-4",
+        lifted ? "bottom-[calc(max(16px,env(safe-area-inset-bottom))+198px)] md:bottom-[calc(max(16px,env(safe-area-inset-bottom))+214px)]" : "bottom-[calc(max(16px,env(safe-area-inset-bottom))+92px)]",
+      )}
+    >
+      <AnimatePresence initial={false} mode="popLayout">
+        {items.map((n) => (
+          <motion.span
+            key={n.id}
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.97 }}
+            transition={{ duration: 0.2 }}
+            className="max-w-full truncate rounded-full bg-black/80 px-3.5 py-1.5 text-[13.5px] font-medium text-white shadow-[0_8px_24px_-10px_rgb(0_0_0/0.8)] ring-1 ring-white/[0.08] backdrop-blur-md"
+          >
+            {n.text}
+          </motion.span>
+        ))}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -443,6 +561,11 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const cameras = useCameraCount(onThisCall && call.cameraOn);
   // A problem the person has read and closed stays closed until a new one comes.
   const [closed, setClosed] = useState<Problem | null>(null);
+  // In a voice call, the other person turning their camera on asks this person whether to switch too, as WhatsApp asks.
+  // The ask is dismissed for as long as their camera stays on, and comes back the next time they turn it on.
+  const remoteOn = onThisCall && call.phase === "active" && call.remoteVideo && !!call.remoteStream;
+  const [switchAsk, setSwitchAsk] = useState({ on: false, dismissed: false });
+  if (switchAsk.on !== remoteOn) setSwitchAsk({ on: remoteOn, dismissed: false });
 
   const knownHere = !!known;
   useEffect(() => {
@@ -589,7 +712,10 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         {remoteVideoOn ? (
           <div className="min-w-0 pt-1 text-center [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
             <p className="truncate text-[16px] font-semibold">{name}</p>
-            <CallStatusLine className="text-[13px] tabular-nums text-white/85" text={call.remoteScreen ? t("calls.status.sharing", { status: statusText }) : statusText} running={timerShown} />
+            <div className="flex items-center justify-center gap-1.5">
+              <CallStatusLine className="text-[13px] tabular-nums text-white/85" text={call.remoteScreen ? t("calls.status.sharing", { status: statusText }) : statusText} running={timerShown} />
+              {active && call.remoteMuted && <MicOff size={13} strokeWidth={2.4} className="text-white/85" role="img" aria-label={t("calls.tile.muted")} />}
+            </div>
           </div>
         ) : (
           <EncryptedLine className="pt-3.5" />
@@ -611,6 +737,12 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
             <h1 className="truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>
             {!deviceStop && <CallStatusLine className="mt-1 text-[15px] text-(--call-dim) tabular-nums" text={statusText} running={timerShown} />}
             {endedHere && call.startedAt && !deviceStop && <p className="mt-0.5 text-[13.5px] text-(--call-dim) tabular-nums">{format.callDuration(elapsed)}</p>}
+            {active && call.remoteMuted && (
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-(--call-key) px-3 py-1 text-[13px] text-(--call-ink)">
+                <MicOff size={14} strokeWidth={2.3} aria-hidden />
+                {t("calls.tile.muted")}
+              </p>
+            )}
           </div>
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 py-6">
             <CallHalo name={name} hue={hue} photo={person.photo} size={desktop ? 168 : 156} ringing={ringing} />
@@ -619,6 +751,37 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         </div>
       )}
       {remoteVideoOn && <div className="flex-1" />}
+
+      {/* Reactions float up the screen: the other person's on the start side, this person's own on the end side. */}
+      {onThisCall && (
+        <>
+          <FloatingReactions reactions={call.reactions.filter((r) => r.from !== "me")} className="start-4 bottom-[calc(env(safe-area-inset-bottom)+112px)]" />
+          <FloatingReactions reactions={call.reactions.filter((r) => r.from === "me")} className="end-4 bottom-[calc(env(safe-area-inset-bottom)+112px)]" />
+        </>
+      )}
+
+      {active && call.media === "voice" && switchAsk.on && !switchAsk.dismissed && !call.cameraOn && !call.sharing && (
+        <Reveal>
+          <div className="relative z-20 mx-auto mb-1 w-[calc(100%-24px)] max-w-[400px] rounded-[22px] bg-(--call-island) p-3.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.06]">
+            <p className="px-1 text-[14.5px] text-(--call-ink)">{t("calls.switch.prompt", { name: name.split(" ")[0] })}</p>
+            <div className="mt-3 flex gap-2.5">
+              <button type="button" onClick={() => setSwitchAsk({ on: true, dismissed: true })} className="h-11 flex-1 rounded-full bg-white text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
+                {t("meet.card.notNow")}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSwitchAsk({ on: true, dismissed: true });
+                  controller.toggleCamera();
+                }}
+                className="h-11 flex-1 rounded-full bg-(--call-accept) text-[15px] font-semibold text-white transition-transform active:scale-[0.97] focus-light"
+              >
+                {t("calls.switch.yes")}
+              </button>
+            </div>
+          </div>
+        </Reveal>
+      )}
 
       {pill && (
         <Reveal>
@@ -634,6 +797,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           {/* WhatsApp's order: more, camera, mute, then hang up. A computer adds screen sharing before the red key. */}
           <ControlBar hidden={!chrome && remoteVideoOn}>
             <CallMenu
+              onReact={active ? (emoji) => controller.react(emoji) : undefined}
               items={[
                 { label: t("thread.contact.message"), icon: MessageSquare, onSelect: () => void messageDuringCall() },
                 ...(canPip && remoteVideoOn ? [{ label: t("calls.control.pip"), icon: PictureInPicture2, onSelect: () => void togglePip(remoteVideoEl.current) }] : []),

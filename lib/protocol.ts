@@ -16,7 +16,16 @@ export type SignalPayload =
   | { kind: "offer"; sdp: string }
   | { kind: "answer"; sdp: string }
   | { kind: "ice"; candidate: RTCIceCandidateInit }
-  | { kind: "video"; on: boolean; screen: boolean };
+  | { kind: "video"; on: boolean; screen: boolean }
+  // Whether this person's microphone is muted, and a reaction they sent (one of CALL_REACTIONS).
+  | { kind: "mic"; muted: boolean }
+  | { kind: "react"; emoji: string };
+
+// The reactions a call offers, as WhatsApp's do. Anything else that arrives as a reaction is dropped.
+export const CALL_REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏"] as const;
+export function isCallReaction(value: unknown): value is (typeof CALL_REACTIONS)[number] {
+  return typeof value === "string" && (CALL_REACTIONS as readonly string[]).includes(value);
+}
 
 // A SignalPayload sealed to the other person's devices (lib/call-signal.ts, sealCallSignal). The server relays it as it is.
 export type SealedSignal = { kind: "sealed"; cipher: string };
@@ -29,9 +38,9 @@ export const MAX_SIGNAL_CHARS = 200_000;
 export type GroupEvent =
   | { kind: "invite"; callId: Id; chatId: Id; chatName: string; chatHue: number; from: User; media: CallMedia }
   | { kind: "live"; chatId: Id; callId: Id | null; media: CallMedia; count: number }
-  | { kind: "joined"; callId: Id; userId: Id; video: boolean; screen: boolean }
+  | { kind: "joined"; callId: Id; userId: Id; video: boolean; screen: boolean; muted: boolean }
   | { kind: "left"; callId: Id; userId: Id }
-  | { kind: "state"; callId: Id; userId: Id; video: boolean; screen: boolean }
+  | { kind: "state"; callId: Id; userId: Id; video: boolean; screen: boolean; muted: boolean }
   | { kind: "producer"; callId: Id; userId: Id; producerId: Id; track: "audio" | "video" }
   | { kind: "producerClosed"; callId: Id; userId: Id; producerId: Id }
   // For the sender of a video: the largest simulcast layer of it anyone in the call receives (0 smallest, 2 largest). The

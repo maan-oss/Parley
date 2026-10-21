@@ -1,4 +1,4 @@
-import type { CallEvent, SealedSignal, SignalPayload } from "@/lib/protocol";
+import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload } from "@/lib/protocol";
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -15,6 +15,14 @@ export type CallPhase = "idle" | "outgoing" | "incoming" | "connecting" | "activ
 
 // Why something went wrong, kept as its code so the screen shows it in the person's language (errorText).
 export type CallProblem = Pick<Failure, "error" | "code" | "vars">;
+
+// A reaction floating up the call screen: who sent it ("me" for this person, "them" for the other person in a one-to-one
+// call, or a person's id in a group call), which one (lib/protocol.ts, CALL_REACTIONS), and a number to tell it apart.
+export interface CallReaction {
+  id: number;
+  from: string;
+  emoji: string;
+}
 
 export interface CallView {
   phase: CallPhase;
@@ -40,6 +48,9 @@ export interface CallView {
   remoteStream: MediaStream | null;
   endReason: string | null;
   error: CallProblem | null;
+  // The other person's microphone is muted; the reactions floating up the screen now.
+  remoteMuted: boolean;
+  reactions: CallReaction[];
 }
 
 interface CallApi {
@@ -78,7 +89,13 @@ const EMPTY: CallView = {
   remoteStream: null,
   endReason: null,
   error: null,
+  remoteMuted: false,
+  reactions: [],
 };
+
+// How long a reaction floats up the screen, and the least time between two from this person.
+const REACTION_MS = 2600;
+const REACT_EVERY_MS = 350;
 
 // How the call ended, as the screen says it (calls.status.ended for anything not listed).
 export const END_KEY: Record<string, Key> = {
@@ -125,6 +142,10 @@ export class CallController {
     return () => this.listeners.delete(fn);
   };
 
+  // When this person last sent a reaction, and the count that numbers reactions.
+  private reactedAt = 0;
+  private reactionSeq = 0;
+
   private set(patch: Partial<CallView>) {
     this.view = { ...this.view, ...patch };
     for (const fn of this.listeners) fn();
@@ -140,7 +161,7 @@ export class CallController {
   async start(other: User, media: CallMedia): Promise<void> {
     if (this.view.phase !== "idle" && this.view.phase !== "ended") return;
     this.reset();
-    this.set({ phase: "outgoing", other, media, direction: "out", endReason: null, error: null });
+    this.set({ phase: "outgoing", other, media, direction: "out", endReason: null, error: null, remoteMuted: false, reactions: [] });
     const { stream: local, problem } = await captureForCall(media);
     // Ended while the devices were being opened (a hang-up can't reach the call before it is placed): they are let go.
     if (this.nowPhase() !== "outgoing") {
@@ -203,6 +224,28 @@ export class CallController {
     const muted = !this.view.muted;
     this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted));
     this.set({ muted });
+    // The other side shows it, sealed like every other signal.
+    if (this.view.callId) this.send(this.view.callId, { kind: "mic", muted });
+  }
+
+  // Sends a reaction to the other person, and floats it up this person's own screen.
+  react(emoji: string) {
+    const { callId, phase } = this.view;
+    if (!callId || phase !== "active" || !isCallReaction(emoji)) return;
+    const now = Date.now();
+    if (now - this.reactedAt < REACT_EVERY_MS) return;
+    this.reactedAt = now;
+    this.showReaction("me", emoji);
+    this.send(callId, { kind: "react", emoji });
+  }
+
+  private showReaction(from: string, emoji: string) {
+    const reaction: CallReaction = { id: ++this.reactionSeq, from, emoji };
+    const callId = this.view.callId;
+    this.set({ reactions: [...this.view.reactions.slice(-19), reaction] });
+    setTimeout(() => {
+      if (this.view.callId === callId) this.set({ reactions: this.view.reactions.filter((r) => r.id !== reaction.id) });
+    }, REACTION_MS);
   }
 
   // With a camera on, this switches it off and on. A voice call has no camera yet, so it turns one on.
@@ -316,7 +359,7 @@ export class CallController {
       case "ring": {
         if (this.view.phase !== "idle" && this.view.phase !== "ended") return;
         this.reset();
-        this.set({ phase: "incoming", callId: event.callId, other: event.from, media: event.media, direction: "in", endReason: null });
+        this.set({ phase: "incoming", callId: event.callId, other: event.from, media: event.media, direction: "in", endReason: null, remoteMuted: false, reactions: [] });
         return;
       }
       case "accepted": {
@@ -382,6 +425,14 @@ export class CallController {
       this.set({ remoteVideo: payload.on, remoteScreen: payload.on && payload.screen });
       return;
     }
+    if (payload.kind === "mic") {
+      this.set({ remoteMuted: payload.muted });
+      return;
+    }
+    if (payload.kind === "react") {
+      if (this.view.phase === "active") this.showReaction("them", payload.emoji);
+      return;
+    }
     if (!this.pc) return;
     const pc = this.pc;
     if (payload.kind === "ice") {
@@ -441,6 +492,8 @@ export class CallController {
         this.disconnectTimer = null;
         if (this.view.phase !== "active") this.set({ phase: "active", startedAt: this.view.startedAt ?? Date.now() });
         this.announceVideo();
+        // A microphone muted while it rang shows on the other side from the start.
+        if (this.view.muted) this.send(callId, { kind: "mic", muted: true });
       } else if (state === "disconnected") {
         this.disconnectTimer = setTimeout(() => {
           if (this.pc === pc && pc.connectionState !== "connected") this.failCall(this.view.callId);
@@ -521,6 +574,8 @@ export class CallController {
       cameraOn: false,
       remoteVideo: false,
       remoteScreen: false,
+      remoteMuted: false,
+      reactions: [],
       endReason: reason,
       error: detail ?? (reason === "permission" ? failure("calls.permission") : null),
       startedAt: this.view.startedAt,

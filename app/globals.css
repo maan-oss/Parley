@@ -733,6 +733,40 @@ html[data-reduce-motion="true"] .scroll-recede {
 .call-wave[data-on] > span {
   animation: call-wave 0.8s ease-in-out infinite;
 }
+/* A reaction in a call rises, swells a little as it appears, and fades as it goes, as WhatsApp's do. */
+@keyframes call-float {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    transform: translateY(-14px) scale(1.12);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-150px) scale(1);
+    opacity: 0;
+  }
+}
+.call-float {
+  opacity: 0;
+  animation: call-float 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+/* Without motion, a reaction shows in place for its moment instead. */
+@media (prefers-reduced-motion: reduce) {
+  .call-float {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+html[data-reduce-motion="true"] .call-float {
+  animation: none !important;
+  opacity: 1;
+}
+
 /* Without motion, a voice still shows: the dots stand raised, still, while the person talks. */
 @media (prefers-reduced-motion: reduce) {
   .call-wave[data-on] > span {

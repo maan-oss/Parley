@@ -302,6 +302,8 @@ async function reinvite(grp: LiveGroup, userId: string) {
 interface GroupMember {
   video: boolean;
   screen: boolean;
+  // Whether their microphone is muted, so the others' tiles can show it.
+  muted: boolean;
 }
 
 // The most people a mesh call holds. Each person in a mesh call connects directly to every other and sends each of them a
@@ -341,14 +343,14 @@ type GroupGlobals = typeof globalThis & { __parleyGroupCalls?: Map<string, LiveG
 const groupsByChat: Map<string, LiveGroup> = ((globalThis as GroupGlobals).__parleyGroupCalls ??= new Map());
 
 export type GroupJoin =
-  | { ok: true; callId: string; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean }[] }
+  | { ok: true; callId: string; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean; muted: boolean }[] }
   | Failure;
 
 // Starting a group call: a new call that rings, or, for someone already in this chat's call (back on the page after a
 // reload, say), the call they are in, joined again the way a join does it.
 export type GroupStart =
   | { ok: true; callId: string; status: "ringing" }
-  | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean }[] }
+  | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean; muted: boolean }[] }
   | Failure;
 
 function groupEvent(userId: string, event: GroupEvent) {
@@ -446,7 +448,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     startedBy: caller,
     startedAt: Date.now(),
     answeredAt: null,
-    members: new Map([[caller, { video: media === "video", screen: false }]]),
+    members: new Map([[caller, { video: media === "video", screen: false, muted: false }]]),
     mode: plain === true ? "mesh" : "sfu",
     attended: new Set([caller]),
     invited: new Set(),
@@ -535,7 +537,7 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean): Promis
     grp.members.delete(userId);
   }
   clearGrace(grp, userId);
-  grp.members.set(userId, { video: false, screen: false });
+  grp.members.set(userId, { video: false, screen: false, muted: false });
   grp.attended.add(userId);
   grp.invited.delete(userId);
   if (!grp.answeredAt && grp.members.size >= 2) {
@@ -543,13 +545,13 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean): Promis
     if (grp.timer) clearTimeout(grp.timer);
     grp.timer = null;
   }
-  for (const [id] of others) groupEvent(id, { kind: "joined", callId, userId, video: false, screen: false });
+  for (const [id] of others) groupEvent(id, { kind: "joined", callId, userId, video: false, screen: false, muted: false });
   await tellRoom(grp, liveEvent(grp));
   return {
     ok: true,
     callId,
     mode: grp.mode,
-    participants: others.map(([id, f]) => ({ userId: id, video: f.video, screen: f.screen })),
+    participants: others.map(([id, f]) => ({ userId: id, video: f.video, screen: f.screen, muted: f.muted })),
   };
 }
 
@@ -739,13 +741,53 @@ function sendLayerNeeds(callId: string) {
 }
 
 // Tells the others whether this person's camera or screen is on, so their tile shows the right picture.
-function setGroupState$impl(actor: string, callId: string, video: boolean, screen: boolean): Outcome {
+function setGroupState$impl(actor: string, callId: string, video: boolean, screen: boolean, muted: boolean): Outcome {
   const grp = groupById(callId);
   const me = grp?.members.get(actor);
   if (!grp || !me) return { ok: true, callId };
-  me.video = video;
-  me.screen = screen;
-  for (const id of grp.members.keys()) if (id !== actor) groupEvent(id, { kind: "state", callId, userId: actor, video, screen });
+  me.video = video === true;
+  me.screen = screen === true;
+  me.muted = muted === true;
+  for (const id of grp.members.keys()) if (id !== actor) groupEvent(id, { kind: "state", callId, userId: actor, video: me.video, screen: me.screen, muted: me.muted });
+  return { ok: true, callId };
+}
+
+// When each person in a group was last rung mid-call, so one person can't be rung over and over (ringGroupMember).
+const rungAt = new WeakMap<LiveGroup, Map<string, number>>();
+// How soon the same person can be rung again.
+const RING_AGAIN_MS = 15_000;
+
+// Rings someone in the group who isn't in its call, from someone who is, as WhatsApp's "Ring" does in a call's list of
+// people. The ring stops after the usual ring time if they don't answer it, and they can still join from the chat.
+async function ringGroupMember$impl(actor: string, callId: string, userId: string): Promise<Outcome> {
+  const grp = groupById(callId);
+  if (!grp || !grp.members.has(actor)) return failure("calls.ended");
+  if (grp.link || typeof userId !== "string" || userId === actor) return failure("calls.notYours");
+  if (grp.members.has(userId)) return { ok: true, callId };
+  if (!(await isMember(grp.chatId, userId))) return failure("calls.notMember");
+  if (busy(userId)) return failure("calls.busy");
+  const times = rungAt.get(grp) ?? new Map<string, number>();
+  rungAt.set(grp, times);
+  if (Date.now() - (times.get(userId) ?? 0) < RING_AGAIN_MS) return { ok: true, callId };
+  times.set(userId, Date.now());
+  const chat = await chatRow(grp.chatId);
+  const from = await userFor(userId, actor);
+  if (!chat || !from || groupsByChat.get(grp.chatId) !== grp) return failure("calls.ended");
+  grp.declined.delete(userId);
+  grp.invited.add(userId);
+  const label = await labelFor(userId, chat);
+  if (!(await isOnline(userId))) {
+    grp.missed.add(userId);
+    await alertGroupCall(userId, from.name, grp.chatId, label);
+  } else {
+    groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: label, chatHue: chat.hue, from, media: grp.media });
+  }
+  // Unanswered, the ring stops: they're told the call is over for them (it isn't for the room, which they can still join).
+  setTimeout(() => {
+    if (groupsByChat.get(grp.chatId) !== grp || grp.members.has(userId) || !grp.invited.delete(userId)) return;
+    grp.missed.delete(userId);
+    groupEvent(userId, { kind: "ended", callId: grp.id, reason: "timeout" });
+  }, RING_MS);
   return { ok: true, callId };
 }
 
@@ -966,6 +1008,7 @@ export const mediaProduce = liveFn("calls.mediaProduce", mediaProduce$impl);
 export const mediaConsume = liveFn("calls.mediaConsume", mediaConsume$impl);
 export const mediaLayer = liveFn("calls.mediaLayer", mediaLayer$impl);
 export const setGroupState = liveFn("calls.setGroupState", setGroupState$impl);
+export const ringGroupMember = liveFn("calls.ringGroupMember", ringGroupMember$impl);
 export const groupKey = liveFn("calls.groupKey", groupKey$impl);
 export const groupSignal = liveFn("calls.groupSignal", groupSignal$impl);
 export const createCallLink = liveFn("calls.createCallLink", createCallLink$impl);

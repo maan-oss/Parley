@@ -74,6 +74,7 @@ import {
   relaySignal,
   respondCall,
   setGroupState,
+  ringGroupMember,
   groupKey as relayGroupKey,
   groupSignal as relayGroupSignal,
   startCall,
@@ -1095,10 +1096,17 @@ export async function groupMediaLayer(callId: string, consumerId: string, layer:
   return mediaLayer(userId, callId, String(consumerId), Number(layer));
 }
 
-export async function groupState(callId: string, video: boolean, screen: boolean): Promise<Result> {
+export async function groupState(callId: string, video: boolean, screen: boolean, muted: boolean): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return setGroupState(userId, callId, video, screen);
+  return setGroupState(userId, callId, video === true, screen === true, muted === true);
+}
+
+// Rings someone in the group who isn't in its call yet, from inside the call.
+export async function groupRing(callId: string, otherId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return ringGroupMember(userId, callId, String(otherId));
 }
 
 // Passes a sealed media key to each of these people in the group call or call-link room (lib/call-keys.ts).

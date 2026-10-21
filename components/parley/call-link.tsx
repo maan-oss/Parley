@@ -17,7 +17,7 @@ import { ForwardSheet } from "./pickers";
 import { CallHalo, CallStatusLine, EncryptedLine, EndedActions, MinimiseIcon, ProblemNote, TopButton } from "./call-screen";
 import { problemDevice } from "./call-media";
 import { GROUP_END_KEY, type GroupView } from "./group-call-controller";
-import { CallGrid, GroupControls, callTiles } from "./group-call-screen";
+import { GroupControls, GroupStage, callTiles } from "./group-call-screen";
 import { copyText, linkUrl, rememberLink, shareLink, useCanShare, useKnownLink } from "./call-link-store";
 
 // How many people a call holds: PARLEY_CALL_MAX on the server, which the state carries (lib/server/sfu.ts).
@@ -336,6 +336,7 @@ export function CallLinkRoom({ info }: { info: CallLinkRoomInfo }) {
   const router = useRouter();
   const now = useNow(1000);
   const [closed, setClosed] = useState<GroupView["error"]>(null);
+  const [people, setPeople] = useState(false);
   const started = useRef(false);
   const linkId = info.ok ? info.linkId : null;
   const url = useKnownLink(linkId);
@@ -429,7 +430,7 @@ export function CallLinkRoom({ info }: { info: CallLinkRoomInfo }) {
         </TopButton>
       </div>
 
-      {inCall && <CallGrid tiles={tiles} />}
+      {inCall && <GroupStage tiles={tiles} others={[]} people={people} onPeople={setPeople} />}
 
       {!inCall && (
         <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+64px)] text-center">
@@ -482,7 +483,7 @@ export function CallLinkRoom({ info }: { info: CallLinkRoomInfo }) {
         </div>
       )}
 
-      {inCall && <GroupControls />}
+      {inCall && <GroupControls onPeople={() => setPeople(true)} />}
 
       {ended && (
         <EndedActions

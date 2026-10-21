@@ -1,4 +1,4 @@
-import { MAX_SIGNAL_CHARS, type SealedSignal, type SignalPayload } from "./protocol";
+import { MAX_SIGNAL_CHARS, isCallReaction, type SealedSignal, type SignalPayload } from "./protocol";
 import { openSignalText, sealSignalText } from "./e2e/client";
 
 // The setup messages of a one-to-one call, sealed for the other person's devices. The server relays them as ciphertext,
@@ -25,6 +25,10 @@ export function parseSignal(value: unknown): SignalPayload | null {
     }
     case "video":
       return typeof v.on === "boolean" && typeof v.screen === "boolean" ? { kind: "video", on: v.on, screen: v.screen } : null;
+    case "mic":
+      return typeof v.muted === "boolean" ? { kind: "mic", muted: v.muted } : null;
+    case "react":
+      return isCallReaction(v.emoji) ? { kind: "react", emoji: v.emoji } : null;
     default:
       return null;
   }

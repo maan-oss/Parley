@@ -1,12 +1,12 @@
 import type { Device, types as ms } from "mediasoup-client";
-import type { CallMode, GroupEvent } from "@/lib/protocol";
+import { isCallReaction, type CallMode, type GroupEvent } from "@/lib/protocol";
 import type { CallMedia, Id, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import type { CallProblem } from "./call-controller";
+import type { CallProblem, CallReaction } from "./call-controller";
 import { cameraVideo, captureForCall, deviceProblem } from "./call-media";
 import { MeshCall } from "./group-call-mesh";
-import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64 } from "@/lib/call-keys";
+import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64, type CallKeyMessage } from "@/lib/call-keys";
 import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor, layerForTile, type TileSize } from "./video-layers";
 
 // "Use less data for calls": the most the microphone sends. The same limit as the one-to-one calls (call-controller.ts).
@@ -63,6 +63,16 @@ export interface GroupPeer {
   stream: MediaStream | null;
   connected: boolean;
   failed: boolean;
+  // Their microphone is muted, and their hand is raised.
+  muted: boolean;
+  hand: boolean;
+}
+
+// A short line over the call: someone joined or left, raised a hand, or muted this person.
+export interface CallNotice {
+  id: number;
+  kind: "joined" | "left" | "hand" | "mutedYou";
+  userId: Id;
 }
 
 export interface GroupLive {
@@ -94,10 +104,14 @@ export interface GroupView {
   live: Record<Id, GroupLive>;
   endReason: string | null;
   error: CallProblem | null;
+  // This person's hand is raised; the reactions floating over the tiles now ("me" for this person's own); the notices up.
+  hand: boolean;
+  reactions: CallReaction[];
+  notices: CallNotice[];
 }
 
 type Res = { ok: true } | Failure;
-type Joined = { ok: true; callId: string; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean }[] } | Failure;
+type Joined = { ok: true; callId: string; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean; muted: boolean }[] } | Failure;
 
 // The server's side of a call, as the browser calls it. The media server's parameters are passed through as
 // they came (`unknown` here); mediasoup-client's types are applied where they're read.
@@ -109,13 +123,15 @@ interface GroupApi {
     plain: boolean,
   ): Promise<
     | { ok: true; callId: string; status: "ringing" }
-    | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: Id; video: boolean; screen: boolean }[] }
+    | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: Id; video: boolean; screen: boolean; muted: boolean }[] }
     | Failure
   >;
   joinGroupCall(callId: Id, plain: boolean): Promise<Joined>;
   joinCallLink(linkId: Id, plain: boolean): Promise<Joined>;
   leaveGroupCall(callId: Id): Promise<Res>;
-  groupState(callId: Id, video: boolean, screen: boolean): Promise<Res>;
+  groupState(callId: Id, video: boolean, screen: boolean, muted: boolean): Promise<Res>;
+  // Rings someone in the group who isn't in the call yet.
+  groupRing(callId: Id, userId: Id): Promise<Res>;
   groupMediaRoom(callId: Id): Promise<{ ok: true; rtpCapabilities: unknown; producers: { producerId: Id; userId: Id; kind: string }[] } | Failure>;
   groupMediaTransport(callId: Id, direction: "send" | "recv"): Promise<{ ok: true; id: Id; iceParameters: unknown; iceCandidates: unknown; dtlsParameters: unknown } | Failure>;
   groupMediaConnect(callId: Id, direction: "send" | "recv", dtlsParameters: unknown): Promise<Res>;
@@ -159,7 +175,16 @@ const EMPTY: GroupView = {
   live: {},
   endReason: null,
   error: null,
+  hand: false,
+  reactions: [],
+  notices: [],
 };
+
+// How long a reaction floats over a tile, and a notice stays at the top of the call.
+const REACTION_MS = 2600;
+const NOTICE_MS = 3600;
+// The least time between two reactions from this person, so a held-down tap can't flood the call.
+const REACT_EVERY_MS = 350;
 
 export class GroupCallController {
   private view: GroupView = EMPTY;
@@ -175,6 +200,9 @@ export class GroupCallController {
   private audioP: ms.Producer | null = null;
   // "Use less data for calls": the most each of this person's producers sends (see setLessData).
   private lessData = false;
+  // When this person last sent a reaction, and the count that numbers reactions and notices.
+  private reactedAt = 0;
+  private seq = 0;
   // The remote producers received, by producer id, with the person who sent each. For a video: the layer this person wants
   // of it (-1 none), the last one the media server took, and whether an ask is on its way (see askLayer).
   private consumers = new Map<Id, Incoming>();
@@ -389,6 +417,75 @@ export class GroupCallController {
     const muted = !this.view.muted;
     this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted));
     this.set({ muted });
+    this.announce();
+  }
+
+  // ----- The call's small moments: reactions, raised hands, muting someone, ringing someone -----
+  // Reactions, hands and mute asks go to the others sealed (lib/call-keys.ts), so the server can't read them.
+
+  // Sends a reaction to everyone in the call, and shows it over this person's own tile.
+  react(emoji: string) {
+    if (!isCallReaction(emoji) || this.view.phase !== "live") return;
+    const now = Date.now();
+    if (now - this.reactedAt < REACT_EVERY_MS) return;
+    this.reactedAt = now;
+    this.showReaction("me", emoji);
+    void this.tell((callId) => ({ kind: "react", callId, emoji }));
+  }
+
+  // Raises this person's hand, or lowers it. Everyone in the call sees it on their tile, and anyone who joins later is told.
+  toggleHand() {
+    if (this.view.phase !== "live") return;
+    const up = !this.view.hand;
+    this.set({ hand: up });
+    void this.tell((callId) => ({ kind: "hand", callId, up }));
+  }
+
+  // Asks someone in the call to mute their microphone, as anyone in a WhatsApp group call can. Their browser mutes it
+  // and tells them who did.
+  muteOther(userId: Id) {
+    if (!this.view.peers.some((p) => p.id === userId)) return;
+    void this.tell((callId) => ({ kind: "mute", callId }), [userId]);
+  }
+
+  // Rings someone in the group who isn't in the call yet.
+  async ring(userId: Id): Promise<Res> {
+    const callId = this.view.callId;
+    if (!callId || this.view.phase !== "live") return failure("calls.ended");
+    return this.api.groupRing(callId, userId);
+  }
+
+  // Seals one of the call's small messages to these people (everyone else in the call by default) and sends it.
+  private async tell(make: (callId: Id) => CallKeyMessage, to?: Id[]) {
+    const callId = this.view.callId;
+    const ids = to ?? this.view.peers.map((p) => p.id);
+    if (!callId || this.view.phase !== "live" || ids.length === 0) return;
+    try {
+      const cipher = await sealCallKeyFor(ids, make(callId));
+      await this.api.sendKey(callId, ids, cipher);
+    } catch {
+      // Someone's devices couldn't be sealed to just now: the moment passes, as a missed reaction would.
+    }
+  }
+
+  // A reaction floats over the tile of whoever sent it for a moment, then goes.
+  private showReaction(from: Id, emoji: string) {
+    const reaction: CallReaction = { id: ++this.seq, from, emoji };
+    this.set({ reactions: [...this.view.reactions.slice(-19), reaction] });
+    const session = this.session;
+    setTimeout(() => {
+      if (this.session === session) this.set({ reactions: this.view.reactions.filter((r) => r.id !== reaction.id) });
+    }, REACTION_MS);
+  }
+
+  // A notice shows over the call for a moment, one at a time: a newer one takes the place of the one up.
+  private notice(kind: CallNotice["kind"], userId: Id) {
+    const notice: CallNotice = { id: ++this.seq, kind, userId };
+    this.set({ notices: [notice] });
+    const session = this.session;
+    setTimeout(() => {
+      if (this.session === session) this.set({ notices: this.view.notices.filter((n) => n.id !== notice.id) });
+    }, NOTICE_MS);
   }
 
   // With a camera on, this switches it off and on. Without one, it turns one on.
@@ -495,13 +592,17 @@ export class GroupCallController {
       }
       case "joined":
         if (event.callId !== this.view.callId || this.view.phase !== "live") return;
-        this.upsertPeer(event.userId, { video: event.video, screen: event.screen, connected: false, failed: false });
+        this.upsertPeer(event.userId, { video: event.video, screen: event.screen, muted: event.muted, hand: false, connected: false, failed: false });
+        this.notice("joined", event.userId);
+        // A raised hand stays raised for the newcomer too.
+        if (this.view.hand) void this.tell((callId) => ({ kind: "hand", callId, up: true }), [event.userId]);
         // The newcomer is sent this person's key, to decrypt their media with. A mesh call has no keys: WebRTC encrypts
         // each connection, and the newcomer makes the connection to this person.
         if (this.mode === "sfu") this.shareKey(event.callId, [event.userId]);
         return;
       case "left":
         if (event.callId !== this.view.callId) return;
+        if (this.view.phase === "live" && this.view.peers.some((p) => p.id === event.userId)) this.notice("left", event.userId);
         this.dropPeer(event.userId);
         this.mesh?.drop(event.userId);
         this.set({ peers: this.view.peers.filter((p) => p.id !== event.userId) });
@@ -521,12 +622,13 @@ export class GroupCallController {
         return;
       }
       case "keys":
-        if (event.callId !== this.view.callId || this.view.phase !== "live" || this.mode !== "sfu") return;
+        // Media keys are for the media server's calls only; reactions, hands and mute asks come this way in either mode.
+        if (event.callId !== this.view.callId || this.view.phase !== "live") return;
         void this.onKeys(event.callId, event.from, event.cipher);
         return;
       case "state":
         if (event.callId !== this.view.callId) return;
-        this.updatePeer(event.userId, { video: event.video, screen: event.screen });
+        this.updatePeer(event.userId, { video: event.video, screen: event.screen, muted: event.muted });
         return;
       case "producer": {
         if (event.callId !== this.view.callId || this.view.phase !== "live" || this.mode !== "sfu") return;
@@ -747,6 +849,25 @@ export class GroupCallController {
   private async onKeys(callId: Id, from: Id, cipher: string) {
     const msg = await openCallKey(from, cipher).catch(() => null);
     if (!msg || msg.callId !== callId || this.view.phase !== "live" || this.view.callId !== callId) return;
+    const inCall = this.view.peers.some((p) => p.id === from);
+    if (msg.kind === "react") {
+      if (inCall) this.showReaction(from, msg.emoji);
+      return;
+    }
+    if (msg.kind === "hand") {
+      if (!inCall) return;
+      const was = this.view.peers.find((p) => p.id === from)?.hand;
+      this.updatePeer(from, { hand: msg.up });
+      if (msg.up && !was) this.notice("hand", from);
+      return;
+    }
+    if (msg.kind === "mute") {
+      if (!inCall) return;
+      if (!this.view.muted) this.toggleMute();
+      this.notice("mutedYou", from);
+      return;
+    }
+    if (this.mode !== "sfu") return;
     if (msg.kind === "ask") return this.shareKey(callId, [from]);
     this.frames().postMessage({ type: "recv", senderId: from, keyId: msg.keyId, raw: fromBase64(msg.key) });
   }
@@ -985,8 +1106,8 @@ export class GroupCallController {
   }
 
   // The people already in the call, as the server listed them when this person joined.
-  private seat(participants: { userId: Id; video: boolean; screen: boolean }[]) {
-    for (const p of participants) this.upsertPeer(p.userId, { video: p.video, screen: p.screen, connected: false, failed: false });
+  private seat(participants: { userId: Id; video: boolean; screen: boolean; muted: boolean }[]) {
+    for (const p of participants) this.upsertPeer(p.userId, { video: p.video, screen: p.screen, muted: p.muted === true, connected: false, failed: false });
   }
 
   private markFailed() {
@@ -998,7 +1119,7 @@ export class GroupCallController {
     if (peers.some((p) => p.id === id)) {
       this.set({ peers: peers.map((p) => (p.id === id ? { ...p, ...patch } : p)) });
     } else {
-      this.set({ peers: [...peers, { id, video: false, screen: false, stream: null, connected: false, failed: false, ...patch }] });
+      this.set({ peers: [...peers, { id, video: false, screen: false, stream: null, connected: false, failed: false, muted: false, hand: false, ...patch }] });
     }
   }
 
@@ -1009,9 +1130,9 @@ export class GroupCallController {
   }
 
   private announce() {
-    const { callId, sharing, cameraOn } = this.view;
+    const { callId, sharing, cameraOn, muted } = this.view;
     if (!callId) return;
-    void this.api.groupState(callId, sharing || cameraOn, sharing);
+    void this.api.groupState(callId, sharing || cameraOn, sharing, muted);
   }
 
   private endScreenTrack() {
@@ -1033,6 +1154,9 @@ export class GroupCallController {
       peers: [],
       endReason: reason,
       error: detail ?? null,
+      hand: false,
+      reactions: [],
+      notices: [],
     });
   }
 

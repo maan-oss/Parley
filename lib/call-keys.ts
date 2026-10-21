@@ -1,4 +1,5 @@
 import { openSignalText, sealSignalText, sealSignalTextFor } from "./e2e/client";
+import { isCallReaction } from "./protocol";
 
 // Group call media keys (public/call-frames-core.mjs has the frame format). Each person in a group call, or in a call
 // link's room, makes a key of their own for their media and sends it to each other person in the room, sealed to that
@@ -6,10 +7,17 @@ import { openSignalText, sealSignalText, sealSignalTextFor } from "./e2e/client"
 // read them. Frames are encrypted with the sender's key, so the other people in the room can decrypt them, and the media
 // server can't. Nobody's key is ever kept on the server.
 //
-// Two kinds of message go this way: "key", the sender's current key for a call, and "ask", which asks the sender to send
-// its key again (a receiver asks when frames from them can't be decrypted).
+// Two kinds of message go this way for the media: "key", the sender's current key for a call, and "ask", which asks the
+// sender to send its key again (a receiver asks when frames from them can't be decrypted). The call's small moments go
+// the same sealed way, so the server can't read them either: "react", a reaction someone sent (one of CALL_REACTIONS);
+// "hand", someone raising or lowering their hand; and "mute", someone asking this person's microphone to go quiet.
 
-export type CallKeyMessage = { kind: "key"; callId: string; keyId: number; key: string } | { kind: "ask"; callId: string };
+export type CallKeyMessage =
+  | { kind: "key"; callId: string; keyId: number; key: string }
+  | { kind: "ask"; callId: string }
+  | { kind: "react"; callId: string; emoji: string }
+  | { kind: "hand"; callId: string; up: boolean }
+  | { kind: "mute"; callId: string };
 
 const KEY_BYTES = 32;
 // 32 bytes in base64, with padding.
@@ -82,6 +90,9 @@ export function parseCallKey(value: unknown): CallKeyMessage | null {
   const v = value as Record<string, unknown>;
   if (typeof v.callId !== "string" || v.callId.length === 0) return null;
   if (v.kind === "ask") return { kind: "ask", callId: v.callId };
+  if (v.kind === "react") return isCallReaction(v.emoji) ? { kind: "react", callId: v.callId, emoji: v.emoji } : null;
+  if (v.kind === "hand") return typeof v.up === "boolean" ? { kind: "hand", callId: v.callId, up: v.up } : null;
+  if (v.kind === "mute") return { kind: "mute", callId: v.callId };
   if (v.kind === "key" && typeof v.keyId === "number" && Number.isInteger(v.keyId) && v.keyId > 0 && v.keyId <= 0xffffffff && typeof v.key === "string" && v.key.length === KEY_BASE64_LENGTH) {
     return { kind: "key", callId: v.callId, keyId: v.keyId, key: v.key };
   }
