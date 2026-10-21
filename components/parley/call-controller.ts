@@ -2,7 +2,7 @@ import type { CallEvent, SealedSignal, SignalPayload } from "@/lib/protocol";
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { cameraFacing, captureForCall, deviceProblem } from "./call-media";
+import { cameraFacing, cameraVideo, captureForCall, deviceProblem } from "./call-media";
 
 // Browser side of a call: capture the microphone and camera, set up a WebRTC connection
 // with the other person, and use the server only to pass setup messages between the two.
@@ -223,7 +223,7 @@ export class CallController {
     if (!this.videoSender || this.view.phase === "ended" || this.view.phase === "idle") return;
     let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+      stream = await navigator.mediaDevices.getUserMedia({ video: cameraVideo() });
     } catch (err) {
       this.set({ error: deviceProblem("camera", err) });
       return;

@@ -16,6 +16,7 @@ type Router = mediasoup.types.Router;
 type WebRtcTransport = mediasoup.types.WebRtcTransport;
 type Producer = mediasoup.types.Producer;
 type Consumer = mediasoup.types.Consumer;
+type ActiveSpeakerObserver = mediasoup.types.ActiveSpeakerObserver;
 type MediaKind = mediasoup.types.MediaKind;
 type RtpCodecCapability = mediasoup.types.RtpCodecCapability;
 type DtlsParameters = mediasoup.types.DtlsParameters;
@@ -77,6 +78,9 @@ interface Room {
   worker: Worker;
   router: Router;
   peers: Map<string, Peer>;
+  // Who is talking (the loudest microphone, over the last few hundred milliseconds), and the observer that says so.
+  speaker: ActiveSpeakerObserver | null;
+  loudest: string | null;
 }
 
 interface Sfu {
@@ -150,7 +154,23 @@ async function makeRoom(id: string): Promise<Room> {
   const pool = await workers();
   const worker = pool[sfu.next++ % pool.length];
   const router = await worker.createRouter({ mediaCodecs: MEDIA_CODECS });
-  return { id, worker, router, peers: new Map() };
+  const room: Room = { id, worker, router, peers: new Map(), speaker: null, loudest: null };
+  // Whoever is talking gets first call on each viewer's bandwidth when there isn't enough for every picture (prioritise).
+  room.speaker = await router.createActiveSpeakerObserver({ interval: 300 }).catch(() => null);
+  room.speaker?.on("dominantspeaker", ({ producer }) => {
+    const userId = typeof producer.appData.userId === "string" ? producer.appData.userId : null;
+    if (!userId || userId === room.loudest) return;
+    room.loudest = userId;
+    for (const peer of room.peers.values()) for (const consumer of peer.consumers.values()) prioritise(room, consumer);
+  });
+  return room;
+}
+
+// A video's share of a viewer's bandwidth when it runs short: the person talking comes before everyone else. The media
+// server then drops the others to smaller layers first.
+function prioritise(room: Room, consumer: Consumer) {
+  if (consumer.kind !== "video" || consumer.closed) return;
+  void consumer.setPriority(consumer.appData.userId === room.loudest ? 2 : 1).catch(() => {});
 }
 
 // The room for a call, made on first use. Resolves with the room once its router is ready.
@@ -243,6 +263,7 @@ export async function produce(roomId: string, userId: string, kind: MediaKind, r
   }
   peer.producers.set(producer.id, producer);
   producer.on("transportclose", () => peer.producers.delete(producer.id));
+  if (kind === "audio") void room.speaker?.addProducer({ producerId: producer.id }).catch(() => {});
   return producer.id;
 }
 
@@ -265,16 +286,54 @@ export async function consume(roomId: string, userId: string, producerId: string
     peer.consumers.delete(consumer.id);
     consumer.close();
   });
+  prioritise(room, consumer);
   if (consumer.kind === "video") await consumer.requestKeyFrame().catch(() => {});
   return { id: consumer.id, producerId, kind: consumer.kind, rtpParameters: consumer.rtpParameters };
 }
 
-// Chooses which simulcast layer of a video someone else sends this person receives: 0 is the smallest picture, 2 the largest.
-// The media server then forwards only that layer, so a small tile costs no more than the picture it shows.
-export async function setLayer(roomId: string, userId: string, consumerId: string, layer: 0 | 1 | 2): Promise<void> {
+// What a viewer wants of one video someone else sends: -1 nothing (its tile is off screen, so it's paused), or the simulcast
+// layer that fills its tile, 0 the smallest picture and 2 the largest. The layer is the most it gets: with too little
+// bandwidth the media server sends a smaller one. The smallest goes at half the frame rate (15 a second), which is smooth
+// enough for a thumbnail. The want is kept on the consumer, for layerChanges.
+export type Want = -1 | 0 | 1 | 2;
+
+export async function setLayer(roomId: string, userId: string, consumerId: string, want: Want): Promise<void> {
   const consumer = roomOf(roomId)?.peers.get(userId)?.consumers.get(consumerId);
   if (!consumer || consumer.kind !== "video") throw new Error("no such consumer");
-  await consumer.setPreferredLayers({ spatialLayer: layer });
+  consumer.appData.want = want;
+  if (want < 0) {
+    await consumer.pause();
+    return;
+  }
+  await consumer.setPreferredLayers({ spatialLayer: want, temporalLayer: want === 0 ? 1 : 2 });
+  if (consumer.paused) await consumer.resume();
+}
+
+// The largest layer anyone in the room wants of each video, for each video where that changed since it was last worked out.
+// Its sender is told (lib/server/calls.ts), and stops encoding the larger pictures nobody receives. The smallest layer always
+// goes, so a new viewer's picture starts at once. A viewer that hasn't said what it wants counts as wanting the largest.
+export function layerChanges(roomId: string): { userId: string; producerId: string; top: number }[] {
+  const room = roomOf(roomId);
+  if (!room) return [];
+  const wanted = new Map<string, number>();
+  for (const peer of room.peers.values()) {
+    for (const consumer of peer.consumers.values()) {
+      if (consumer.kind !== "video" || consumer.closed) continue;
+      const want = typeof consumer.appData.want === "number" ? consumer.appData.want : 2;
+      wanted.set(consumer.producerId, Math.max(wanted.get(consumer.producerId) ?? -1, want));
+    }
+  }
+  const changes: { userId: string; producerId: string; top: number }[] = [];
+  for (const [userId, peer] of room.peers) {
+    for (const producer of peer.producers.values()) {
+      if (producer.kind !== "video" || producer.closed) continue;
+      const top = Math.max(0, wanted.get(producer.id) ?? 0);
+      if (producer.appData.top === top) continue;
+      producer.appData.top = top;
+      changes.push({ userId, producerId: producer.id, top });
+    }
+  }
+  return changes;
 }
 
 function findProducer(room: Room, producerId: string): { userId: string; producer: Producer } | undefined {

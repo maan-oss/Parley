@@ -4,10 +4,10 @@ import type { CallMedia, Id, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import type { CallProblem } from "./call-controller";
-import { captureForCall, deviceProblem } from "./call-media";
+import { cameraVideo, captureForCall, deviceProblem } from "./call-media";
 import { MeshCall } from "./group-call-mesh";
 import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64 } from "@/lib/call-keys";
-import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor } from "./video-layers";
+import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor, layerForTile, type TileSize } from "./video-layers";
 
 // "Use less data for calls": the most the microphone sends. The same limit as the one-to-one calls (call-controller.ts).
 const LESS_AUDIO_BPS = 32_000;
@@ -34,6 +34,16 @@ function blankTrack(kind: "audio" | "video"): { track: MediaStreamTrack; stop: (
   canvas.getContext("2d")?.fillRect(0, 0, 2, 2);
   const track = canvas.captureStream(1).getVideoTracks()[0] as MediaStreamTrack;
   return { track, stop: () => track.stop() };
+}
+
+// A video or sound received from someone in the call. For a video: the layer wanted of it (-1 none), the last one the media
+// server took, and whether an ask is on its way.
+interface Incoming {
+  userId: Id;
+  consumer: ms.Consumer;
+  want?: number;
+  sent?: number;
+  asking?: boolean;
 }
 
 // Browser side of a group call, and of a call link's room. Each person sends their microphone and camera (or screen)
@@ -165,8 +175,16 @@ export class GroupCallController {
   private audioP: ms.Producer | null = null;
   // "Use less data for calls": the most each of this person's producers sends (see setLessData).
   private lessData = false;
-  // The remote producers received, by producer id, with the person who sent each.
-  private consumers = new Map<Id, { userId: Id; consumer: ms.Consumer; layer?: number }>();
+  // The remote producers received, by producer id, with the person who sent each. For a video: the layer this person wants
+  // of it (-1 none), the last one the media server took, and whether an ask is on its way (see askLayer).
+  private consumers = new Map<Id, Incoming>();
+  // How each person's tile shows their picture, reported by the call screen (setTile). Picks the layer each video is sent at.
+  private tiles = new Map<Id, TileSize>();
+  // The largest layer of this person's own video anyone receives, as the media server last said (the "layers" event). The
+  // larger ones are switched off. Until it says, all are on.
+  private videoTop: { producerId: Id; top: number } | null = null;
+  // Changes to the senders' settings go one at a time: each one starts from the settings the last one left.
+  private tuning: Promise<void> = Promise.resolve();
   // Producer ids being received (or received), so an announcement and the room's list don't both start one.
   private seen = new Set<Id>();
   // Resolves once this session's transports are up. Announcements that come earlier wait for it.
@@ -201,17 +219,26 @@ export class GroupCallController {
 
   // Sets the most a producer sends: the sound and the picture are capped with "use less data" on, and left to the browser
   // otherwise. The limit is on the producer's own sender, so it holds through a camera or screen change.
-  private async capProducer(p: ms.Producer) {
+  private capProducer(p: ms.Producer): Promise<void> {
+    const run = this.tuning.then(() => this.tune(p));
+    this.tuning = run.catch(() => {});
+    return run;
+  }
+
+  private async tune(p: ms.Producer) {
     const sender = p.rtpSender;
     if (!sender) return;
     try {
       const params = sender.getParameters();
       if (!params.encodings?.length) return;
       if (p.kind === "video") {
-        // Each simulcast layer keeps its own limit; "use less data" lowers all of them.
+        // Each simulcast layer keeps its own limit ("use less data" lowers all of them), and only the layers someone receives
+        // are encoded. The smallest always is.
+        const top = this.videoTop?.producerId === p.id ? this.videoTop.top : VIDEO_LAYERS.length - 1;
         params.encodings.forEach((e, i) => {
           const layer = Math.min(i, VIDEO_LAYERS.length - 1);
           e.maxBitrate = this.lessData ? LESS_LAYER_BPS[layer] : VIDEO_LAYERS[layer].maxBitrate;
+          e.active = i === 0 || i <= top;
         });
       } else {
         const max = this.lessData ? LESS_AUDIO_BPS : undefined;
@@ -382,7 +409,7 @@ export class GroupCallController {
     if (this.view.phase !== "live") return;
     let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+      stream = await navigator.mediaDevices.getUserMedia({ video: cameraVideo() });
     } catch (err) {
       this.set({ error: deviceProblem("camera", err) });
       return;
@@ -509,6 +536,11 @@ export class GroupCallController {
       case "producerClosed":
         if (event.callId !== this.view.callId) return;
         this.drop(event.producerId);
+        return;
+      case "layers":
+        if (event.callId !== this.view.callId || this.mode !== "sfu") return;
+        this.videoTop = { producerId: event.producerId, top: event.top };
+        if (this.videoP?.id === event.producerId) void this.capProducer(this.videoP);
         return;
       case "ended":
         if (event.callId !== this.view.callId) return;
@@ -740,7 +772,9 @@ export class GroupCallController {
     const blank = blankTrack(kind);
     let producer: ms.Producer | null = null;
     try {
-      producer = await sendT.produce({ track: blank.track, stopTracks: false, ...this.limit(kind) });
+      // Opus sends almost nothing while the microphone hears silence (DTX), and carries enough to rebuild a lost packet (FEC).
+      const codecOptions = kind === "audio" ? { opusDtx: true, opusFec: true } : undefined;
+      producer = await sendT.produce({ track: blank.track, stopTracks: false, codecOptions, ...this.limit(kind) });
       const sender = producer.rtpSender;
       if (!sender) throw new Error("no sender");
       sender.transform = new RTCRtpScriptTransform(this.frames(), { mode: "encrypt", kind });
@@ -761,16 +795,26 @@ export class GroupCallController {
     return { encodings: [{ maxBitrate: LESS_AUDIO_BPS }] };
   }
 
-  // The camera's encodings: one per simulcast layer, with the most each sends (less with "use less data").
+  // The camera's encodings: one per simulcast layer, with the most each sends (less with "use less data"). Each has three
+  // temporal layers (30, 15 and 7.5 frames a second), so the media server can also lower a picture's frame rate.
   private videoEncodings(): ms.RtpEncodingParameters[] {
     return VIDEO_LAYERS.map((layer, i) => ({
       rid: `r${i}`,
       scaleResolutionDownBy: layer.scaleResolutionDownBy,
       maxBitrate: this.lessData ? LESS_LAYER_BPS[i] : layer.maxBitrate,
+      scalabilityMode: "L1T3",
     }));
   }
 
-  // The simulcast layer of each incoming video that the grid needs. Only a change is sent to the media server.
+  // How the call screen shows someone's picture: the tile's size and whether it's on screen, or null when their tile is gone
+  // (the call is minimised, say). The layer their video comes at follows from it.
+  setTile(userId: Id, tile: TileSize | null) {
+    if (tile) this.tiles.set(userId, tile);
+    else this.tiles.delete(userId);
+    this.applyLayers();
+  }
+
+  // The layer of each incoming video this person needs (wantFor). Only a change is sent to the media server.
   private applyLayers() {
     const callId = this.view.callId;
     if (!callId || this.mode !== "sfu") return;
@@ -778,16 +822,39 @@ export class GroupCallController {
       if (entry.consumer.kind !== "video") continue;
       const peer = this.view.peers.find((p) => p.id === entry.userId);
       if (!peer) continue;
-      const layer = layerFor(this.view.peers.length, peer.screen);
-      if (entry.layer === layer) continue;
-      entry.layer = layer;
-      const reset = () => {
-        entry.layer = undefined;
-      };
-      this.api.groupMediaLayer(callId, entry.consumer.id, layer).then((res) => {
-        if (!res.ok) reset();
-      }, reset);
+      entry.want = this.wantFor(peer);
+      if (entry.sent !== entry.want) this.askLayer(callId, entry);
     }
+  }
+
+  // What this person wants of someone's video: nothing while their tile is off screen, the largest layer for a shared
+  // screen, otherwise the smallest layer that fills the tile on this screen. Before the tile is measured, it goes by how many
+  // people are in the call. Pixel density counts up to 2: a sharper screen than that doesn't show a tile's picture better.
+  private wantFor(peer: GroupPeer): number {
+    const tile = this.tiles.get(peer.id);
+    if (!tile) return layerFor(this.view.peers.length, peer.screen);
+    if (!tile.visible) return -1;
+    if (peer.screen) return 2;
+    return layerForTile(tile, Math.min(globalThis.devicePixelRatio || 1, 2));
+  }
+
+  // Asks the media server for one video's layer. One ask at a time per video, so an older ask can't land after a newer one:
+  // a change made meanwhile goes once the ask before it is answered.
+  private askLayer(callId: Id, entry: Incoming) {
+    if (entry.asking || entry.want === undefined) return;
+    const want = entry.want;
+    entry.asking = true;
+    this.api.groupMediaLayer(callId, entry.consumer.id, want).then(
+      (res) => {
+        entry.asking = false;
+        entry.sent = res.ok ? want : undefined;
+        if (res.ok && entry.want !== want && callId === this.view.callId) this.askLayer(callId, entry);
+      },
+      () => {
+        entry.asking = false;
+        entry.sent = undefined;
+      },
+    );
   }
 
   // The camera or the screen goes out on the one video producer. The first track makes it, and later ones take its

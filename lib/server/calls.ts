@@ -13,7 +13,7 @@ import { MAX_SIGNAL_CHARS, type CallEvent, type CallMode, type GroupEvent, type 
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { parseLang, t } from "../i18n";
 import { isMuted } from "../mute";
-import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, producersOf, produce, routerCapabilities, setLayer, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
+import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, layerChanges, producersOf, produce, routerCapabilities, setLayer, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
 
 // Live calls live in memory on the server: who is ringing whom, and whether it has been answered.
 // Audio and video travel directly between the two browsers (WebRTC); the server only relays setup messages.
@@ -621,6 +621,8 @@ function dropMedia(grp: LiveGroup, userId: string) {
   for (const producerId of closePeer(grp.id, userId)) {
     for (const id of grp.members.keys()) if (id !== userId) groupEvent(id, { kind: "producerClosed", callId: grp.id, userId, producerId });
   }
+  // What they were receiving no longer counts, so the others may now send less.
+  sendLayerNeeds(grp.id);
 }
 
 // ----- Media (lib/server/sfu.ts) -----
@@ -715,17 +717,25 @@ async function mediaConsume$impl(userId: string, callId: string, producerIds: st
   return { ok: true, consumers };
 }
 
-// Asks the media server for one simulcast layer of someone's video (0 smallest, 2 largest). Only people in the call may.
+// What this person wants of someone's video: -1 nothing (its tile is off screen), or a simulcast layer, 0 smallest and 2
+// largest (lib/server/sfu.ts, setLayer). Only people in the call may ask. The senders whose videos changed are told.
 async function mediaLayer$impl(userId: string, callId: string, consumerId: string, layer: number): Promise<MediaResult> {
   const refused = mediaRefusal(callId, userId);
   if (refused) return failure(refused);
-  if (!Number.isInteger(layer) || layer < 0 || layer > 2) return failure("calls.mediaFailed");
+  if (!Number.isInteger(layer) || layer < -1 || layer > 2) return failure("calls.mediaFailed");
   try {
-    await setLayer(callId, userId, consumerId, layer as 0 | 1 | 2);
+    await setLayer(callId, userId, consumerId, layer as -1 | 0 | 1 | 2);
+    sendLayerNeeds(callId);
     return { ok: true };
   } catch {
     return failure("calls.mediaFailed");
   }
+}
+
+// Tells each sender which layers of their video anyone in the call still receives, where that changed. Their browser stops
+// encoding the larger pictures nobody receives, and starts again once someone wants them.
+function sendLayerNeeds(callId: string) {
+  for (const { userId, producerId, top } of layerChanges(callId)) groupEvent(userId, { kind: "layers", callId, producerId, top });
 }
 
 // Tells the others whether this person's camera or screen is on, so their tile shows the right picture.

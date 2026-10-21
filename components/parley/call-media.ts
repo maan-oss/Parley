@@ -1,6 +1,7 @@
 import type { CallMedia } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
+import { frameCryptoSupported } from "@/lib/call-keys";
 
 // The microphone and camera for a call, and what to say when one of them can't be used. Shared by the
 // one-to-one and the group call controllers, and by the call screens that explain a problem.
@@ -36,12 +37,21 @@ export function problemDevice(problem: Pick<Failure, "code"> | null | undefined)
 
 // The microphone, and the camera too for a video call. A camera that can't be used doesn't stop the call: it
 // goes on with voice, and the problem says why. Without a microphone there is no call.
+// The camera a call asks for: the front one. In a browser whose group calls go through the media server (it can encrypt each
+// frame, see frameCryptoSupported), at 1280 by 720 (or the nearest the camera has), 30 frames a second: it goes up in three
+// sizes and each person gets the one their tile needs (video-layers.ts). Elsewhere a group call is mesh, which sends a copy
+// to each person, so the camera stays at the browser's own size (640 by 480, usually).
+export function cameraVideo(): MediaTrackConstraints {
+  if (!frameCryptoSupported()) return { facingMode: "user" };
+  return { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
+}
+
 export async function captureForCall(media: CallMedia): Promise<{ stream: MediaStream | null; problem: Problem | null }> {
   const devices = typeof navigator === "undefined" ? undefined : navigator.mediaDevices;
   // Browsers only offer the microphone on a secure page (HTTPS, or localhost).
   if (!devices?.getUserMedia) return { stream: null, problem: failure("calls.micDenied") };
   try {
-    return { stream: await devices.getUserMedia({ audio: true, video: media === "video" ? { facingMode: "user" } : false }), problem: null };
+    return { stream: await devices.getUserMedia({ audio: true, video: media === "video" ? cameraVideo() : false }), problem: null };
   } catch (err) {
     if (media !== "video") return { stream: null, problem: deviceProblem("mic", err) };
     // One of the two failed. Asking for the microphone alone tells which.
@@ -56,7 +66,7 @@ export async function captureForCall(media: CallMedia): Promise<{ stream: MediaS
 // A camera on the other side of the device (the back camera on a phone), when there is one.
 export async function cameraFacing(facing: "user" | "environment"): Promise<MediaStreamTrack | null> {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: facing } } });
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { ...cameraVideo(), facingMode: { exact: facing } } });
     return stream.getVideoTracks()[0] ?? null;
   } catch {
     return null;

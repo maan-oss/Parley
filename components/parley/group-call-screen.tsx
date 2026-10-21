@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ChevronDown, Mic, MicOff, MonitorOff, MonitorUp, Phone, Video, VideoOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id } from "@/lib/types";
@@ -90,8 +90,11 @@ function useSpeaking(stream: MediaStream | null, off: boolean) {
 function GroupTile({ tile, fit = "cover", avatar, className, style, label }: { tile: Tile; fit?: "cover" | "contain"; avatar: number; className?: string; style?: CSSProperties; label?: string }) {
   const { t } = useI18n();
   const speaking = useSpeaking(tile.stream, !!tile.muted);
+  const ref = useRef<HTMLDivElement>(null);
+  useTileReport(ref, tile.mine ? null : tile.key, fit);
   return (
     <div
+      ref={ref}
       data-peer={tile.name}
       data-speaking={speaking || undefined}
       style={style}
@@ -118,6 +121,39 @@ function GroupTile({ tile, fit = "cover", avatar, className, style, label }: { t
       </span>
     </div>
   );
+}
+
+// Tells the call how big someone's picture is drawn and whether any of it is on screen (setTile in group-call-controller.ts),
+// so the media server sends the size the tile needs, and nothing while it can't be seen.
+function useTileReport(ref: RefObject<HTMLDivElement | null>, peerId: Id | null, fit: "cover" | "contain") {
+  const { groupController } = useApp();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !peerId) return;
+    let onScreen = true;
+    const video = el.querySelector("video");
+    const report = () => {
+      const width = el.clientWidth;
+      const height = el.clientHeight;
+      const aspect = video?.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
+      groupController.setTile(peerId, { width, height, aspect, fit, visible: onScreen && width > 0 && height > 0 });
+    };
+    const sizes = new ResizeObserver(report);
+    const seen = new IntersectionObserver((entries) => {
+      onScreen = entries[entries.length - 1]?.isIntersecting ?? onScreen;
+      report();
+    });
+    sizes.observe(el);
+    seen.observe(el);
+    video?.addEventListener("resize", report);
+    report();
+    return () => {
+      sizes.disconnect();
+      seen.disconnect();
+      video?.removeEventListener("resize", report);
+      groupController.setTile(peerId, null);
+    };
+  }, [ref, peerId, fit, groupController]);
 }
 
 // Where each tile goes for two to six people. A phone is tall, so tiles stack, with the first person across
@@ -160,10 +196,18 @@ export function CallGrid({ tiles }: { tiles: Tile[] }) {
   }
   const plan = gridPlan(tiles.length, desktop);
   const avatar = tiles.length === 1 ? (desktop ? 132 : 120) : tiles.length === 2 ? (desktop ? 112 : 88) : desktop ? 84 : 60;
+  // On a phone, nine people or more would make every tile too small to see: the grid keeps about the size it has for eight
+  // (two across, four down) and scrolls, with the top of the next row showing so it's plain there are more. It scrolls below
+  // the call's title, never under it. A tile scrolled out of view receives no video until it's back (useTileReport).
+  const scroll = !desktop && tiles.length > 8;
   return (
     <div
-      className="relative z-10 grid min-h-0 flex-1 auto-rows-fr gap-2.5 px-2.5 pt-[calc(env(safe-area-inset-top)+72px)] pb-1 md:gap-3 md:px-6"
-      style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))` }}
+      data-scroll={scroll || undefined}
+      className={cn(
+        "relative z-10 grid min-h-0 flex-1 gap-2.5 px-2.5 pb-1 md:gap-3 md:px-6",
+        scroll ? "no-scrollbar mt-[calc(env(safe-area-inset-top)+72px)] overflow-y-auto overscroll-contain" : "auto-rows-fr pt-[calc(env(safe-area-inset-top)+72px)]",
+      )}
+      style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))`, gridAutoRows: scroll ? "calc((100% - 4 * 0.625rem) / 4.4)" : undefined }}
     >
       {tiles.map((x, i) => (
         <GroupTile key={x.key} tile={x} avatar={avatar} style={plan.place(i)} className="min-h-[96px]" />
