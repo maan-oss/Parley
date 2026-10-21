@@ -15,9 +15,13 @@ const KEY_BYTES = 32;
 // 32 bytes in base64, with padding.
 const KEY_BASE64_LENGTH = 44;
 
-// Can this browser encrypt call media? It needs encoded-frame transforms in a worker, which every browser this app is
-// built for has now except where it's an old one. Without them an encrypted group call can't start.
+// Can this browser encrypt call media through the media server? It needs encoded-frame transforms in a worker. Firefox has
+// them, but video that goes through them doesn't come out decodable on the other side (tested with Firefox 142: the
+// receiver gets packets it can't turn into frames), while its audio is fine. Until that works, a Firefox call takes the
+// mesh path, where each pair of people connects directly with WebRTC's own encryption. Without either, a call still
+// starts, in mesh mode.
 export function frameCryptoSupported(): boolean {
+  if (typeof navigator !== "undefined" && /Firefox\//.test(navigator.userAgent)) return false;
   return (
     typeof RTCRtpScriptTransform === "function" &&
     "transform" in RTCRtpSender.prototype &&
