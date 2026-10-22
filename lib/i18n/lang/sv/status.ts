@@ -140,17 +140,17 @@ export const sv: Translation<typeof en> = {
   "font.mono": "Skrivmaskin",
   "story.more": "Fler alternativ",
   "story.message": "Skicka meddelande till {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Blågrön",
+  "bg.green": "Grön",
+  "bg.blue": "Blå",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violett",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Rosa",
+  "bg.coral": "Korall",
+  "bg.orange": "Orange",
+  "bg.amber": "Bärnsten",
+  "bg.slate": "Skiffergrå",
+  "bg.midnight": "Midnattsblå",
+  "bg.cream": "Gräddvit",
 };

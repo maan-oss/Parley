@@ -342,17 +342,17 @@ export const ta: Translation<typeof en> = {
   "videoNote.muted": "ஒலி இல்லாமல் இயங்குகிறது",
   "videoNote.yours": "உங்கள் வீடியோ செய்தி",
   "videoNote.theirs": "ஒரு வீடியோ செய்தி",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "செய்திகளும் அழைப்புகளும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டுள்ளன. இந்த உரையாடலில் உள்ளவர்கள் மட்டுமே அவற்றைப் படிக்கவோ கேட்கவோ பகிரவோ முடியும்.",
+  "intro.learnMore": "மேலும் அறிக",
+  "intro.encryptedGroup": "செய்திகளும் அழைப்புகளும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டுள்ளன. இந்தக் குழுவில் உள்ளவர்கள் மட்டுமே அவற்றைப் படிக்கவோ கேட்கவோ பகிரவோ முடியும்.",
+  "event.past": "இன்னும் கடந்துபோகாத நேரத்தைத் தேர்ந்தெடுங்கள்.",
+  "wallpaper.doodles": "கிறுக்கல்கள்",
+  "wallpaper.sage": "இளம்பச்சை",
+  "wallpaper.mint": "புதினா",
+  "wallpaper.sky": "வானம்",
+  "wallpaper.iris": "நீல ஊதா",
+  "wallpaper.lavender": "லாவெண்டர்",
+  "wallpaper.blush": "இளஞ்சிவப்பு",
+  "wallpaper.peach": "பீச்",
+  "wallpaper.butter": "வெண்ணெய்",
 };

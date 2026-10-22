@@ -342,17 +342,17 @@ export const kk: Translation<typeof en> = {
   "videoNote.muted": "Дыбыссыз ойнатылуда",
   "videoNote.yours": "Сіздің бейнехабарыңыз",
   "videoNote.theirs": "Бейнехабар",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Хабарлар мен қоңыраулар соңынан соңына дейін шифрланған. Оларды тек осы чаттағы адамдар ғана оқи, тыңдай немесе бөлісе алады.",
+  "intro.learnMore": "Толығырақ",
+  "intro.encryptedGroup": "Хабарлар мен қоңыраулар соңынан соңына дейін шифрланған. Оларды тек осы топтағы адамдар ғана оқи, тыңдай немесе бөлісе алады.",
+  "event.past": "Әлі өтпеген уақытты таңдаңыз.",
+  "wallpaper.doodles": "Шимайлар",
+  "wallpaper.sage": "Шалфей",
+  "wallpaper.mint": "Жалбыз",
+  "wallpaper.sky": "Аспан",
+  "wallpaper.iris": "Құртқашаш",
+  "wallpaper.lavender": "Лаванда",
+  "wallpaper.blush": "Ал қызғылт",
+  "wallpaper.peach": "Шабдалы",
+  "wallpaper.butter": "Сары май",
 };

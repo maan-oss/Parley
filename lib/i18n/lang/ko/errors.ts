@@ -317,10 +317,10 @@ export const ko: Translation<typeof en> = {
   "media.cameraMissing": "카메라를 찾을 수 없어요. 카메라를 연결한 뒤 다시 시도하세요.",
   "media.cameraBusy": "다른 앱이 카메라를 사용 중이에요. 그 앱을 닫고 다시 시도하세요.",
   "media.cameraUnsupported": "이 브라우저에서는 여기서 동영상을 녹화할 수 없어요. 동영상 메시지는 보안(HTTPS) 연결이 필요해요.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "더 이상 유효하지 않은 QR 코드예요. 새 코드를 요청하세요.",
+  "qr.ownCode": "내 QR 코드예요.",
+  "qr.notParley": "Parley QR 코드가 아니에요.",
+  "qr.noCode": "그 사진에서 QR 코드를 찾지 못했어요. 코드가 선명하고 화면을 더 많이 채우는 사진으로 다시 시도하세요.",
+  "qr.photoUnreadable": "그 사진을 열 수 없어요.",
+  "qr.cameraUnavailable": "카메라를 사용할 수 없어요. 대신 사진에서 스캔하세요.",
 };

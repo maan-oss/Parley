@@ -199,14 +199,14 @@ export const fi: Translation<typeof en> = {
   "recordingVideo": "nauhoittaa videota",
   "recordingVideoNames_one": "{names} nauhoittaa videota",
   "recordingVideoNames_other": "{names} nauhoittavat videota",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Skannaa QR-koodi",
+  "new.scanQrHint": "Lähetä jollekulle viesti skannaamalla hänen koodinsa",
+  "contactLink.message": "Lähetä viesti",
+  "contactLink.opening": "Avataan…",
+  "contactLink.notNow": "Ei nyt",
+  "contactLink.self": "Tämä on oma QR-koodinne. Muut skannaavat sen lähettääkseen teille viestin.",
+  "contactLink.signedOut": "Kirjautukaa Parleyyn lähettääksenne viestin henkilölle {name}.",
+  "contactLink.invalidTitle": "Tämä QR-koodi ei ole enää voimassa",
+  "contactLink.invalidText": "Se on ehkä nollattu. Pyytäkää henkilöltä hänen nykyinen koodinsa tai linkkinsä.",
+  "contactLink.openParley": "Avaa Parley",
 };

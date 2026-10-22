@@ -303,12 +303,12 @@ export const uz: Translation<typeof en> = {
   "delete.reportText": "Parley’ga nima noto‘g‘ri ekanini ayting, so‘ng suhbatni o‘chiring.",
   "delete.groupReport": "Shikoyat qilib, chiqib, o‘chirish",
   "delete.groupReportText": "Ketishingizdan oldin Parley’ga nima noto‘g‘ri ekanini ayting.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan",
+  "encryption.groupExplain": "Ularni faqat shu guruhdagi odamlar o‘qiy, tinglay yoki ulasha oladi. Hatto Parley serveri ham buni qila olmaydi.",
+  "encryption.groupSealed": "Uchdan uchgacha shifrlangan",
+  "encryption.groupMessages": "Xabarlar, rasmlar, videolar, ovozli xabarlar va hujjatlar",
+  "encryption.groupPolls": "So‘rovnomalar va ulashilgan joylashuvlar",
+  "encryption.groupCalls": "Ovozli va video qo‘ng‘iroqlar",
+  "encryption.groupName": "Guruh nomi va tavsifi",
+  "encryption.groupNotYet": "Hali shifrlanmagan: guruh rasmi, guruhda kimlar borligi va uning administratorlari kimligi, tadbirlar, reaksiyalar va mahkamlangan xabarlar.",
 };

@@ -303,12 +303,12 @@ export const ko: Translation<typeof en> = {
   "delete.reportText": "어떤 문제인지 Parley에 알린 뒤 채팅을 삭제해요.",
   "delete.groupReport": "신고하고 나가고 삭제",
   "delete.groupReportText": "나가기 전에 어떤 문제인지 Parley에 알려 주세요.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "메시지와 통화는 종단간 암호화돼요",
+  "encryption.groupExplain": "이 그룹에 있는 사람만 읽거나 듣거나 공유할 수 있어요. Parley 서버도 볼 수 없어요.",
+  "encryption.groupSealed": "종단간 암호화됨",
+  "encryption.groupMessages": "메시지, 사진, 동영상, 음성 메시지, 문서",
+  "encryption.groupPolls": "투표 및 공유된 위치",
+  "encryption.groupCalls": "음성 및 영상 통화",
+  "encryption.groupName": "그룹 이름 및 설명",
+  "encryption.groupNotYet": "아직 암호화되지 않는 항목: 그룹 사진, 그룹 멤버와 관리자, 일정, 반응, 고정된 메시지.",
 };

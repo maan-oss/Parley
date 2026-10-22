@@ -490,28 +490,28 @@ export const ka: Translation<typeof en> = {
   "privacy.filterNeverSub": "ყველა, ვისაც შეუძლია დაგირეკოთ, ჩვეულებრივად დაგირეკავთ.",
   "privacy.filterAsk": "ზარის მიზეზის კითხვა",
   "privacy.filterAskSub": "მათ სთხოვენ, თქვან, ვინ არიან და რატომ რეკავენ. როცა დარეკავს, მათ სიტყვებს ხედავთ და წყვეტთ, უპასუხოთ თუ არა.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "თქვენი სახელი და ფოტო, შემოსატანი ჩატები და შეტყობინებები",
+  "help.a4": "გახსენით „ზარები“ და შეეხეთ ღილაკს „დაგეგმვა“, ან შეეხეთ „დაგეგმვას“ ვინმეს ინფორმაციაში. აირჩიეთ ვისთან, დღე და დრო. Parley ხუთი წუთით ადრე შეგახსენებთ, ზარი კი მისი ბარათიდან იწყება განყოფილებაში „მომავალი“.",
+  "help.a5": "შეეხეთ ზარის ღილაკს ჯგუფში. ხმოვანი ან ვიდეოზარი ურეკავს ჯგუფის ყველა თავისუფალ წევრს; ხმოვანი ჩატი არავის ურეკავს და სხვები შემოუერთდებიან, როცა მოისურვებენ. ჯგუფის ნებისმიერ წევრს შეუძლია მიმდინარე ზარს შემოუერთდეს ჩატის ზედა ნაწილში არსებული ბანერიდან. მაქსიმუმ 16 ადამიანი.",
+  "locked.note": "ჩატის ჩაკეტვა ჩატებს თქვენს ეკრანებზე მალავს, მათი შეტყობინებები კი სახელებსა და ტექსტს არ აჩვენებს. ჩაკეტილი ჩატები ისევე ბოლომდე დაშიფრულია, როგორც ყველა სხვა ჩატი; PIN-კოდი მათ მხოლოდ ამ მოწყობილობაზე მალავს.",
+  "qr.open": "QR კოდი",
+  "qr.title": "QR კოდი",
+  "qr.mine": "ჩემი კოდი",
+  "qr.scan": "კოდის სკანირება",
+  "qr.contact": "Parley-ის კონტაქტი",
+  "qr.codeLabel": "QR კოდი Parley-ზე {name}-თვის მისაწერად",
+  "qr.private": "თქვენი QR კოდი პირადია. ნებისმიერს, ვისაც მას გაუზიარებთ, შეუძლია დაასკანეროს და მოგწეროთ, მაშინაც კი, თუ მოწერა მხოლოდ თქვენს კონტაქტებს შეუძლიათ.",
+  "qr.copyLink": "ბმულის კოპირება",
+  "qr.copied": "ბმული კოპირებულია",
+  "qr.shareText": "მიწერეთ {name}-ს Parley-ზე",
+  "qr.reset": "QR კოდის გადაყენება",
+  "qr.resetTitle": "გადავაყენოთ თქვენი QR კოდი?",
+  "qr.resetBody": "თქვენი ამჟამინდელი QR კოდი და ბმული აღარ იმუშავებს. ვისაც ისინი აქვს, თქვენი ახალი კოდი დასჭირდება.",
+  "qr.resetAction": "გადაყენება",
+  "qr.resetDone": "QR კოდი გადაყენებულია",
+  "qr.pointCamera": "მიმართეთ კამერა Parley-ის QR კოდზე",
+  "qr.scanHint": "დაასკანერეთ ვინმეს Parley QR კოდი, რომ ნახოთ, ვინ არის, და მისწეროთ.",
+  "qr.fromPhoto": "ფოტოდან სკანირება",
+  "qr.scanAgain": "ხელახლა სკანირება",
+  "qr.reading": "ფოტო იკითხება…",
 };

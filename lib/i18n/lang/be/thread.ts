@@ -362,17 +362,17 @@ export const be: Translation<typeof en> = {
   "videoNote.muted": "Прайграецца без гуку",
   "videoNote.yours": "Вашае відэапаведамленне",
   "videoNote.theirs": "Відэапаведамленне",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Паведамленні і выклікі абаронены скразным шыфраваннем. Чытаць і слухаць іх або дзяліцца імі могуць толькі ўдзельнікі гэтага чата.",
+  "intro.learnMore": "Падрабязней",
+  "intro.encryptedGroup": "Паведамленні і выклікі абаронены скразным шыфраваннем. Чытаць і слухаць іх або дзяліцца імі могуць толькі ўдзельнікі гэтай групы.",
+  "event.past": "Выберыце час, які яшчэ не мінуў.",
+  "wallpaper.doodles": "Малюнкі",
+  "wallpaper.sage": "Шалфей",
+  "wallpaper.mint": "Мята",
+  "wallpaper.sky": "Неба",
+  "wallpaper.iris": "Касач",
+  "wallpaper.lavender": "Лаванда",
+  "wallpaper.blush": "Бледна-ружовы",
+  "wallpaper.peach": "Персік",
+  "wallpaper.butter": "Светла-жоўты",
 };

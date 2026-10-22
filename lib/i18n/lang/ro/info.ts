@@ -310,12 +310,12 @@ export const ro: Translation<typeof en> = {
   "delete.reportText": "Spuneți Parley ce nu este în regulă, apoi ștergeți conversația.",
   "delete.groupReport": "Raportați, părăsiți și ștergeți",
   "delete.groupReportText": "Spuneți Parley ce nu este în regulă înainte să plecați.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Mesajele și apelurile sunt criptate cap-coadă",
+  "encryption.groupExplain": "Doar persoanele din acest grup le pot citi, asculta sau distribui. Nici măcar serverul Parley nu poate.",
+  "encryption.groupSealed": "Criptat cap-coadă",
+  "encryption.groupMessages": "Mesaje, fotografii, videoclipuri, mesaje vocale și documente",
+  "encryption.groupPolls": "Sondaje și locații distribuite",
+  "encryption.groupCalls": "Apeluri vocale și video",
+  "encryption.groupName": "Numele și descrierea grupului",
+  "encryption.groupNotYet": "Încă necriptate: fotografia grupului, cine face parte din grup și cine sunt administratorii, evenimentele, reacțiile și mesajele fixate.",
 };

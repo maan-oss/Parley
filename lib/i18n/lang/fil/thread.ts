@@ -342,17 +342,17 @@ export const fil: Translation<typeof en> = {
   "videoNote.muted": "Nagpe-play nang walang tunog",
   "videoNote.yours": "Ang iyong video message",
   "videoNote.theirs": "Isang video message",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa chat na ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
+  "intro.learnMore": "Matuto pa",
+  "intro.encryptedGroup": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
+  "event.past": "Pumili ng oras na hindi pa lumilipas.",
+  "wallpaper.doodles": "Mga guhit",
+  "wallpaper.sage": "Sage",
+  "wallpaper.mint": "Mint",
+  "wallpaper.sky": "Langit",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Lavender",
+  "wallpaper.blush": "Pamumula",
+  "wallpaper.peach": "Peach",
+  "wallpaper.butter": "Mantikilya",
 };

@@ -151,17 +151,17 @@ export const ro: Translation<typeof en> = {
   "font.mono": "Mașină de scris",
   "story.more": "Mai multe opțiuni",
   "story.message": "Trimiteți un mesaj către {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Verde-albăstrui",
+  "bg.green": "Verde",
+  "bg.blue": "Albastru",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violet",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Roz",
+  "bg.coral": "Coral",
+  "bg.orange": "Portocaliu",
+  "bg.amber": "Chihlimbar",
+  "bg.slate": "Ardezie",
+  "bg.midnight": "Miezul nopții",
+  "bg.cream": "Crem",
 };

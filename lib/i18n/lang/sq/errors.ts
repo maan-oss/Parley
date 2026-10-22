@@ -318,10 +318,10 @@ export const sq: Translation<typeof en> = {
   "media.cameraMissing": "Nuk u gjet asnjë kamerë. Lidheni një dhe provoni përsëri.",
   "media.cameraBusy": "Kamera juaj është në përdorim nga një aplikacion tjetër. Mbylleni dhe provoni përsëri.",
   "media.cameraUnsupported": "Ky shfletues nuk mund të regjistrojë video këtu. Mesazhet video kërkojnë një lidhje të sigurt (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Ky kod QR nuk është më i vlefshëm. Kërkoni një të ri.",
+  "qr.ownCode": "Ky është kodi juaj QR.",
+  "qr.notParley": "Ai kod QR nuk është kod i Parley.",
+  "qr.noCode": "Nuk u gjet asnjë kod QR në atë foto. Provoni një ku kodi është i qartë dhe zë më shumë vend në figurë.",
+  "qr.photoUnreadable": "Ajo foto nuk mund të hapet.",
+  "qr.cameraUnavailable": "Kamera nuk është e disponueshme. Skanoni nga një foto në vend të saj.",
 };

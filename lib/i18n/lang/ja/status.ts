@@ -140,17 +140,17 @@ export const ja: Translation<typeof en> = {
   "font.mono": "タイプライター",
   "story.more": "その他のオプション",
   "story.message": "{name}にメッセージ",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "ティール",
+  "bg.green": "グリーン",
+  "bg.blue": "ブルー",
+  "bg.indigo": "藍",
+  "bg.violet": "バイオレット",
+  "bg.magenta": "マゼンタ",
+  "bg.rose": "ローズ",
+  "bg.coral": "コーラル",
+  "bg.orange": "オレンジ",
+  "bg.amber": "琥珀",
+  "bg.slate": "スレート",
+  "bg.midnight": "ミッドナイトブルー",
+  "bg.cream": "クリーム",
 };

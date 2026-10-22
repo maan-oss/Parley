@@ -342,17 +342,17 @@ export const et: Translation<typeof en> = {
   "videoNote.muted": "Esitatakse ilma helita",
   "videoNote.yours": "Teie videosõnum",
   "videoNote.theirs": "Videosõnum",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Sõnumid ja kõned on otsast-lõpuni krüptitud. Ainult selle vestluse inimesed saavad neid lugeda, kuulata või jagada.",
+  "intro.learnMore": "Lisateave",
+  "intro.encryptedGroup": "Sõnumid ja kõned on otsast-lõpuni krüptitud. Ainult selle grupi inimesed saavad neid lugeda, kuulata või jagada.",
+  "event.past": "Valige aeg, mis pole veel möödunud.",
+  "wallpaper.doodles": "Kritseldused",
+  "wallpaper.sage": "Salvei",
+  "wallpaper.mint": "Piparmünt",
+  "wallpaper.sky": "Taevas",
+  "wallpaper.iris": "Iiris",
+  "wallpaper.lavender": "Lavendel",
+  "wallpaper.blush": "Õrnroosa",
+  "wallpaper.peach": "Virsik",
+  "wallpaper.butter": "Võikollane",
 };

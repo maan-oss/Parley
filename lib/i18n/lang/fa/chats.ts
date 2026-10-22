@@ -199,14 +199,14 @@ export const fa: Translation<typeof en> = {
   "recordingVideo": "در حال ضبط ویدیو",
   "recordingVideoNames_one": "{names} در حال ضبط ویدیو",
   "recordingVideoNames_other": "{names} در حال ضبط ویدیو",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "اسکن کد QR",
+  "new.scanQrHint": "با اسکن کد کسی به او پیام بدهید",
+  "contactLink.message": "پیام",
+  "contactLink.opening": "در حال باز کردن…",
+  "contactLink.notNow": "نه الان",
+  "contactLink.self": "این کد QR خود شماست. دیگران آن را اسکن می‌کنند تا به شما پیام بدهند.",
+  "contactLink.signedOut": "برای پیام دادن به {name} وارد Parley شوید.",
+  "contactLink.invalidTitle": "این کد QR دیگر معتبر نیست",
+  "contactLink.invalidText": "ممکن است بازنشانی شده باشد. کد یا پیوند فعلی‌اش را از آن شخص بخواهید.",
+  "contactLink.openParley": "باز کردن Parley",
 };

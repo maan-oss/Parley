@@ -316,10 +316,10 @@ export const ja: Translation<typeof en> = {
   "media.cameraMissing": "カメラが見つかりませんでした。接続してから、もう一度お試しください。",
   "media.cameraBusy": "カメラは別のアプリで使用中です。そのアプリを閉じてから、もう一度お試しください。",
   "media.cameraUnsupported": "このブラウザーではここで録画できません。ビデオメッセージには、安全な（HTTPS）接続が必要です。",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "この QR コードは無効になっています。新しいコードをもらってください。",
+  "qr.ownCode": "これはあなた自身の QR コードです。",
+  "qr.notParley": "その QR コードは Parley のコードではありません。",
+  "qr.noCode": "その写真に QR コードが見つかりませんでした。コードがくっきり写り、画面の大きな部分を占めている写真をお試しください。",
+  "qr.photoUnreadable": "その写真を開けません。",
+  "qr.cameraUnavailable": "カメラを利用できません。代わりに写真からスキャンしてください。",
 };

@@ -303,12 +303,12 @@ export const fil: Translation<typeof en> = {
   "delete.reportText": "Sabihin sa Parley ang problema, saka burahin ang chat.",
   "delete.groupReport": "I-report, umalis, at burahin",
   "delete.groupReportText": "Sabihin sa Parley ang problema bago kayo umalis.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Naka-end-to-end encrypt ang mga mensahe at tawag",
+  "encryption.groupExplain": "Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito. Kahit ang server ng Parley ay hindi.",
+  "encryption.groupSealed": "Naka-end-to-end encrypt",
+  "encryption.groupMessages": "Mga mensahe, larawan, video, voice message at dokumento",
+  "encryption.groupPolls": "Mga poll at ibinahaging lokasyon",
+  "encryption.groupCalls": "Mga voice at video call",
+  "encryption.groupName": "Ang pangalan at paglalarawan ng grupo",
+  "encryption.groupNotYet": "Hindi pa naka-encrypt: ang larawan ng grupo, kung sino ang nasa grupo at sino ang mga admin nito, mga event, mga reaksyon at mga naka-pin na mensahe.",
 };

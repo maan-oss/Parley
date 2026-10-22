@@ -140,17 +140,17 @@ export const vi: Translation<typeof en> = {
   "font.mono": "Đánh máy",
   "story.more": "Tùy chọn khác",
   "story.message": "Nhắn cho {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Xanh mòng két",
+  "bg.green": "Xanh lá",
+  "bg.blue": "Xanh dương",
+  "bg.indigo": "Chàm",
+  "bg.violet": "Tím",
+  "bg.magenta": "Hồng sen",
+  "bg.rose": "Hồng",
+  "bg.coral": "San hô",
+  "bg.orange": "Cam",
+  "bg.amber": "Hổ phách",
+  "bg.slate": "Xám xanh",
+  "bg.midnight": "Xanh đêm",
+  "bg.cream": "Kem",
 };

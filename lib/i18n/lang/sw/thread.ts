@@ -342,17 +342,17 @@ export const sw: Translation<typeof en> = {
   "videoNote.muted": "Inacheza bila sauti",
   "videoNote.yours": "Ujumbe wako wa video",
   "videoNote.theirs": "Ujumbe wa video",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Ujumbe na simu zimesimbwa fiche kutoka mwisho hadi mwisho. Watu walio kwenye mazungumzo haya pekee ndio wanaoweza kuzisoma, kuzisikiliza au kuzishiriki.",
+  "intro.learnMore": "Pata maelezo zaidi",
+  "intro.encryptedGroup": "Ujumbe na simu zimesimbwa fiche kutoka mwisho hadi mwisho. Watu walio kwenye kikundi hiki pekee ndio wanaoweza kuzisoma, kuzisikiliza au kuzishiriki.",
+  "event.past": "Chagua muda ambao bado haujapita.",
+  "wallpaper.doodles": "Michoro",
+  "wallpaper.sage": "Kijani hafifu",
+  "wallpaper.mint": "Mnanaa",
+  "wallpaper.sky": "Anga",
+  "wallpaper.iris": "Urujuani",
+  "wallpaper.lavender": "Lavenda",
+  "wallpaper.blush": "Waridi hafifu",
+  "wallpaper.peach": "Pichi",
+  "wallpaper.butter": "Siagi",
 };

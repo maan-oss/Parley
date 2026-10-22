@@ -303,12 +303,12 @@ export const pa: Translation<typeof en> = {
   "delete.reportText": "Parley ਨੂੰ ਦੱਸੋ ਕਿ ਕੀ ਗ਼ਲਤ ਹੈ, ਫਿਰ ਚੈਟ ਮਿਟਾਓ।",
   "delete.groupReport": "ਰਿਪੋਰਟ ਕਰੋ, ਛੱਡੋ ਅਤੇ ਮਿਟਾਓ",
   "delete.groupReportText": "ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ Parley ਨੂੰ ਦੱਸੋ ਕਿ ਕੀ ਗ਼ਲਤ ਹੈ।",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਹਨ",
+  "encryption.groupExplain": "ਸਿਰਫ਼ ਇਸ ਗਰੁੱਪ ਦੇ ਲੋਕ ਹੀ ਇਹਨਾਂ ਨੂੰ ਪੜ੍ਹ, ਸੁਣ ਜਾਂ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹਨ। Parley ਸਰਵਰ ਵੀ ਨਹੀਂ ਕਰ ਸਕਦਾ।",
+  "encryption.groupSealed": "ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ",
+  "encryption.groupMessages": "ਸੁਨੇਹੇ, ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ, ਵੌਇਸ ਸੁਨੇਹੇ ਅਤੇ ਦਸਤਾਵੇਜ਼",
+  "encryption.groupPolls": "ਪੋਲ ਅਤੇ ਸਾਂਝੇ ਕੀਤੇ ਟਿਕਾਣੇ",
+  "encryption.groupCalls": "ਵੌਇਸ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ",
+  "encryption.groupName": "ਗਰੁੱਪ ਦਾ ਨਾਮ ਅਤੇ ਵੇਰਵਾ",
+  "encryption.groupNotYet": "ਅਜੇ ਐਨਕ੍ਰਿਪਟ ਨਹੀਂ: ਗਰੁੱਪ ਦੀ ਫ਼ੋਟੋ, ਗਰੁੱਪ ਵਿੱਚ ਕੌਣ ਹੈ ਅਤੇ ਇਸਦੇ ਐਡਮਿਨ ਕੌਣ ਹਨ, ਇਵੈਂਟ, ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ ਅਤੇ ਪਿੰਨ ਕੀਤੇ ਸੁਨੇਹੇ।",
 };

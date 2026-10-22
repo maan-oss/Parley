@@ -134,31 +134,31 @@ export const tr: Translation<typeof en> = {
   "files.uploading": "Yükleniyor…",
   "sendOriginal": "Orijinali gönder",
   "sendOriginalOn": "Orijinal dosya çekildiği gibi gönderiliyor",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galeri",
+  "attach.event": "Etkinlik",
+  "videoSend.label": "Video gönder",
+  "videoSend.preview": "Gönderdiğiniz video",
+  "videoSend.close": "Bu videoyu gönderme",
+  "editor.undoStep": "Geri al",
+  "editor.reset": "Sıfırla",
+  "editor.originalNoEdits": "“Orijinali gönder”, fotoğrafı düzenlemeleriniz olmadan, çekildiği gibi gönderir.",
+  "editor.addText": "Metin ekle",
+  "editor.draw": "Çiz",
+  "editor.penSize": "Kalem boyutu",
+  "editor.textSize": "Metin boyutu",
+  "editor.colour": "Renk",
+  "editor.color.white": "Beyaz",
+  "editor.color.black": "Siyah",
+  "editor.color.red": "Kırmızı",
+  "editor.color.orange": "Turuncu",
+  "editor.color.yellow": "Sarı",
+  "editor.color.green": "Yeşil",
+  "editor.color.blue": "Mavi",
+  "editor.color.purple": "Mor",
+  "editor.textBox": "Renkli kutu üzerinde metin",
+  "editor.textField": "Metin",
+  "editor.textPlaceholder": "Bir şeyler yazın",
+  "editor.textItem": "Metin: {text}",
+  "editor.textHint": "Taşımak için sürükleyin, boyutunu değiştirmek veya döndürmek için iki parmakla sıkıştırın, değiştirmek için dokunun. Klavyede ok tuşları taşır, artı ve eksi boyutunu değiştirir, Enter düzenler ve Delete kaldırır.",
+  "editor.releaseToDelete": "Metni silmek için bırakın",
 };

@@ -483,28 +483,28 @@ export const az: Translation<typeof en> = {
   "privacy.filterNeverSub": "Sizə zəng edə bilən hər kəsin zəngi çalır.",
   "privacy.filterAsk": "Niyə zəng etdiklərini soruş",
   "privacy.filterAskSub": "Onlardan kim olduqlarını və niyə zəng etdiklərini demələri xahiş olunur. Zəng çalanda onların sözlərini görür və cavab verib-verməyəcəyinizə qərar verirsiniz.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Adınız və şəkliniz, idxal ediləcək söhbətlər və bildirişlər",
+  "help.a4": "Zənglər bölməsini açıb Planla düyməsinə toxunun və ya kiminsə məlumatında Planla düyməsinə toxunun. Kimi, günü və vaxtı seçin. Parley beş dəqiqə əvvəl sizə xatırladır və zəng Yaxınlaşan bölməsindəki kartından başlayır.",
+  "help.a5": "Qrupda zəng düyməsinə toxunun. Səsli və ya video zəng qrupda boş olan hər kəsə zəng çalır; səsli söhbət heç kimə zəng çalmır və digərləri istədikləri vaxt qoşulur. Qrupdakı hər kəs davam edən zəngə söhbətin yuxarısındakı bannerdən qoşula bilər. 16 nəfərə qədər.",
+  "locked.note": "Söhbət kilidi söhbətləri ekranlarınızda gözdən uzaq saxlayır və onların bildirişlərində ad və ya mətn görünmür. Kilidli söhbətlər digər bütün söhbətlər kimi başdan-sona şifrələnir; PIN onları yalnız bu cihazda gizlədir.",
+  "qr.open": "QR kod",
+  "qr.title": "QR kod",
+  "qr.mine": "Mənim kodum",
+  "qr.scan": "Kodu skan et",
+  "qr.contact": "Parley kontaktı",
+  "qr.codeLabel": "Parley-də {name} ilə yazışmaq üçün QR kod",
+  "qr.private": "QR kodunuz şəxsidir. Onu paylaşdığınız hər kəs sizə mesaj yazmaq üçün onu skan edə bilər, hətta sizə yalnız kontaktlarınız yaza bilsə belə.",
+  "qr.copyLink": "Keçidi kopyala",
+  "qr.copied": "Keçid kopyalandı",
+  "qr.shareText": "Parley-də {name} ilə yazışın",
+  "qr.reset": "QR kodu sıfırla",
+  "qr.resetTitle": "QR kodunuz sıfırlansın?",
+  "qr.resetBody": "Cari QR kodunuz və keçidiniz işləməyi dayandıracaq. Onlar kimdə varsa, yeni kodunuza ehtiyac duyacaq.",
+  "qr.resetAction": "Sıfırla",
+  "qr.resetDone": "QR kod sıfırlandı",
+  "qr.pointCamera": "Kameranı Parley QR koduna tutun",
+  "qr.scanHint": "Kim olduğunu görmək və ona mesaj yazmaq üçün kiminsə Parley QR kodunu skan edin.",
+  "qr.fromPhoto": "Fotoşəkildən skan et",
+  "qr.scanAgain": "Yenidən skan et",
+  "qr.reading": "Fotoşəkil oxunur…",
 };

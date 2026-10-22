@@ -330,10 +330,10 @@ export const be: Translation<typeof en> = {
   "media.cameraMissing": "Камера не знойдзена. Падключыце яе і паспрабуйце яшчэ раз.",
   "media.cameraBusy": "Вашую камеру выкарыстоўвае іншая праграма. Закрыйце яе і паспрабуйце яшчэ раз.",
   "media.cameraUnsupported": "Гэты браўзер тут не можа запісваць відэа. Відэапаведамленням патрэбна бяспечнае злучэнне (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Гэты QR-код больш не дзейнічае. Папрасіце новы.",
+  "qr.ownCode": "Гэта ваш уласны QR-код.",
+  "qr.notParley": "Гэты QR-код не з'яўляецца кодам Parley.",
+  "qr.noCode": "На гэтым фота не знойдзена QR-кода. Паспрабуйце фота, на якім код рэзкі і займае большую частку кадра.",
+  "qr.photoUnreadable": "Не ўдаецца адкрыць гэта фота.",
+  "qr.cameraUnavailable": "Камера недаступная. Адсканіруйце код з фота.",
 };

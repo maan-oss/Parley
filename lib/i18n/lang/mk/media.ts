@@ -134,31 +134,31 @@ export const mk: Translation<typeof en> = {
   "files.uploading": "Се прикачува…",
   "sendOriginal": "Прати оригинал",
   "sendOriginalOn": "Се испраќа оригиналната датотека, како што била снимена",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Галерија",
+  "attach.event": "Настан",
+  "videoSend.label": "Испрати видео",
+  "videoSend.preview": "Видеото што го испраќате",
+  "videoSend.close": "Не го испраќај ова видео",
+  "editor.undoStep": "Врати",
+  "editor.reset": "Ресетирај",
+  "editor.originalNoEdits": "„Прати оригинал“ ја испраќа фотографијата онаква каква што е снимена, без вашите измени.",
+  "editor.addText": "Додај текст",
+  "editor.draw": "Цртај",
+  "editor.penSize": "Големина на пенкалото",
+  "editor.textSize": "Големина на текстот",
+  "editor.colour": "Боја",
+  "editor.color.white": "Бела",
+  "editor.color.black": "Црна",
+  "editor.color.red": "Црвена",
+  "editor.color.orange": "Портокалова",
+  "editor.color.yellow": "Жолта",
+  "editor.color.green": "Зелена",
+  "editor.color.blue": "Сина",
+  "editor.color.purple": "Виолетова",
+  "editor.textBox": "Текст на обоена подлога",
+  "editor.textField": "Текст",
+  "editor.textPlaceholder": "Напишете нешто",
+  "editor.textItem": "Текст: {text}",
+  "editor.textHint": "Повлечете за да го поместите, раширете или соберете со прсти за да му ја промените големината или да го завртите, допрете за да го измените. Со тастатурата, стрелките го поместуваат, плус и минус ја менуваат големината, Enter го менува, а Delete го отстранува.",
+  "editor.releaseToDelete": "Пуштете за да го избришете текстот",
 };

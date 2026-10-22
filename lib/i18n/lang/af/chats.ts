@@ -199,14 +199,14 @@ export const af: Translation<typeof en> = {
   "recordingVideo": "neem tans video op",
   "recordingVideoNames_one": "{names} neem tans video op",
   "recordingVideoNames_other": "{names} neem tans video op",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Skandeer QR-kode",
+  "new.scanQrHint": "Stuur iemand ’n boodskap deur hul kode te skandeer",
+  "contactLink.message": "Boodskap",
+  "contactLink.opening": "Maak oop…",
+  "contactLink.notNow": "Nie nou nie",
+  "contactLink.self": "Dit is u eie QR-kode. Mense skandeer dit om u ’n boodskap te stuur.",
+  "contactLink.signedOut": "Meld by Parley aan om {name} ’n boodskap te stuur.",
+  "contactLink.invalidTitle": "Hierdie QR-kode is nie meer geldig nie",
+  "contactLink.invalidText": "Dit is dalk teruggestel. Vra die persoon vir hul huidige kode of skakel.",
+  "contactLink.openParley": "Maak Parley oop",
 };

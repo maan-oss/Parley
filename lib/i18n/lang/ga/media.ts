@@ -146,31 +146,31 @@ export const ga: Translation<typeof en> = {
   "files.uploading": "Á uaslódáil…",
   "sendOriginal": "Seol an bunchóip",
   "sendOriginalOn": "Comhad bunaidh á sheoladh, mar a glacadh é",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Gailearaí",
+  "attach.event": "Imeacht",
+  "videoSend.label": "Seol físeán",
+  "videoSend.preview": "An físeán atá á sheoladh agat",
+  "videoSend.close": "Ná seol an físeán seo",
+  "editor.undoStep": "Céim siar",
+  "editor.reset": "Athshocraigh",
+  "editor.originalNoEdits": "Seolann “Seol an bunchóip” an grianghraf mar a glacadh é, gan d’athruithe.",
+  "editor.addText": "Cuir téacs leis",
+  "editor.draw": "Tarraing",
+  "editor.penSize": "Méid an phinn",
+  "editor.textSize": "Méid téacs",
+  "editor.colour": "Dath",
+  "editor.color.white": "Bán",
+  "editor.color.black": "Dubh",
+  "editor.color.red": "Dearg",
+  "editor.color.orange": "Oráiste",
+  "editor.color.yellow": "Buí",
+  "editor.color.green": "Glas",
+  "editor.color.blue": "Gorm",
+  "editor.color.purple": "Corcra",
+  "editor.textBox": "Téacs ar bhosca daite",
+  "editor.textField": "Téacs",
+  "editor.textPlaceholder": "Scríobh rud éigin",
+  "editor.textItem": "Téacs: {text}",
+  "editor.textHint": "Tarraing chun é a bhogadh, brúigh le dhá mhéar chun a mhéid a athrú nó é a chasadh, tapáil chun é a athrú. Leis an méarchlár, bogann saigheadeochracha é, athraíonn plus agus mínus a mhéid, athraíonn Enter é agus baineann Delete é.",
+  "editor.releaseToDelete": "Scaoil chun an téacs a scriosadh",
 };

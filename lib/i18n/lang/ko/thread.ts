@@ -342,17 +342,17 @@ export const ko: Translation<typeof en> = {
   "videoNote.muted": "소리 없이 재생 중",
   "videoNote.yours": "내 동영상 메시지",
   "videoNote.theirs": "동영상 메시지",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "메시지와 통화는 종단간 암호화돼요. 이 채팅에 있는 사람만 읽거나 듣거나 공유할 수 있어요.",
+  "intro.learnMore": "자세히 알아보기",
+  "intro.encryptedGroup": "메시지와 통화는 종단간 암호화돼요. 이 그룹에 있는 사람만 읽거나 듣거나 공유할 수 있어요.",
+  "event.past": "아직 지나지 않은 시간을 선택하세요.",
+  "wallpaper.doodles": "낙서",
+  "wallpaper.sage": "세이지",
+  "wallpaper.mint": "민트",
+  "wallpaper.sky": "하늘",
+  "wallpaper.iris": "아이리스",
+  "wallpaper.lavender": "라벤더",
+  "wallpaper.blush": "블러시",
+  "wallpaper.peach": "피치",
+  "wallpaper.butter": "버터",
 };

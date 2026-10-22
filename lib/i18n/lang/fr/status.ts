@@ -140,17 +140,17 @@ export const fr: Translation<typeof en> = {
   "font.mono": "Machine à écrire",
   "story.more": "Plus d’options",
   "story.message": "Envoyer un message à {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Bleu canard",
+  "bg.green": "Vert",
+  "bg.blue": "Bleu",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violet",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Rose",
+  "bg.coral": "Corail",
+  "bg.orange": "Orange",
+  "bg.amber": "Ambre",
+  "bg.slate": "Ardoise",
+  "bg.midnight": "Bleu nuit",
+  "bg.cream": "Crème",
 };

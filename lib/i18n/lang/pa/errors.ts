@@ -317,10 +317,10 @@ export const pa: Translation<typeof en> = {
   "media.cameraMissing": "ਕੋਈ ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ। ਇੱਕ ਜੋੜੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "media.cameraBusy": "ਤੁਹਾਡਾ ਕੈਮਰਾ ਕਿਸੇ ਹੋਰ ਐਪ ਵੱਲੋਂ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਉਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "media.cameraUnsupported": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਇੱਥੇ ਵੀਡੀਓ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਵੀਡੀਓ ਸੁਨੇਹਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ (HTTPS) ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "ਇਹ QR ਕੋਡ ਹੁਣ ਠੀਕ ਨਹੀਂ ਹੈ। ਨਵਾਂ ਕੋਡ ਮੰਗੋ।",
+  "qr.ownCode": "ਇਹ ਤੁਹਾਡਾ ਆਪਣਾ QR ਕੋਡ ਹੈ।",
+  "qr.notParley": "ਉਹ QR ਕੋਡ Parley ਕੋਡ ਨਹੀਂ ਹੈ।",
+  "qr.noCode": "ਉਸ ਫ਼ੋਟੋ ਵਿੱਚ ਕੋਈ QR ਕੋਡ ਨਹੀਂ ਮਿਲਿਆ। ਕੋਈ ਅਜਿਹੀ ਫ਼ੋਟੋ ਅਜ਼ਮਾਓ ਜਿਸ ਵਿੱਚ ਕੋਡ ਸਾਫ਼ ਹੋਵੇ ਅਤੇ ਤਸਵੀਰ ਦਾ ਵੱਧ ਹਿੱਸਾ ਭਰਦਾ ਹੋਵੇ।",
+  "qr.photoUnreadable": "ਉਹ ਫ਼ੋਟੋ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।",
+  "qr.cameraUnavailable": "ਕੈਮਰਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ ਕਿਸੇ ਫ਼ੋਟੋ ਤੋਂ ਸਕੈਨ ਕਰੋ।",
 };

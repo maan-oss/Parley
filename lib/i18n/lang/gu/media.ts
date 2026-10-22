@@ -134,31 +134,31 @@ export const gu: Translation<typeof en> = {
   "files.uploading": "અપલોડ થઈ રહી છે…",
   "sendOriginal": "મૂળ મોકલો",
   "sendOriginalOn": "મૂળ ફાઇલ જેમ લેવાઈ હતી તેમ મોકલાઈ રહી છે",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "ગૅલેરી",
+  "attach.event": "ઇવેન્ટ",
+  "videoSend.label": "વિડિયો મોકલો",
+  "videoSend.preview": "તમે જે વિડિયો મોકલી રહ્યા છો",
+  "videoSend.close": "આ વિડિયો ન મોકલો",
+  "editor.undoStep": "પૂર્વવત્ કરો",
+  "editor.reset": "રીસેટ કરો",
+  "editor.originalNoEdits": "“મૂળ મોકલો” ફોટો જેમ લેવાયો હતો તેમ, તમારા ફેરફારો વિના મોકલે છે.",
+  "editor.addText": "ટેક્સ્ટ ઉમેરો",
+  "editor.draw": "દોરો",
+  "editor.penSize": "પેનનું કદ",
+  "editor.textSize": "ટેક્સ્ટનું કદ",
+  "editor.colour": "રંગ",
+  "editor.color.white": "સફેદ",
+  "editor.color.black": "કાળો",
+  "editor.color.red": "લાલ",
+  "editor.color.orange": "નારંગી",
+  "editor.color.yellow": "પીળો",
+  "editor.color.green": "લીલો",
+  "editor.color.blue": "વાદળી",
+  "editor.color.purple": "જાંબલી",
+  "editor.textBox": "રંગીન બૉક્સ પર ટેક્સ્ટ",
+  "editor.textField": "ટેક્સ્ટ",
+  "editor.textPlaceholder": "કંઈક લખો",
+  "editor.textItem": "ટેક્સ્ટ: {text}",
+  "editor.textHint": "ખસેડવા માટે ખેંચો, કદ બદલવા કે ફેરવવા માટે પિંચ કરો, બદલવા માટે ટૅપ કરો. કીબોર્ડ વડે, ઍરો કી તેને ખસેડે છે, પ્લસ અને માઇનસ તેનું કદ બદલે છે, Enter તેને બદલે છે અને Delete તેને દૂર કરે છે.",
+  "editor.releaseToDelete": "ટેક્સ્ટ ડિલીટ કરવા માટે છોડી દો",
 };

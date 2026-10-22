@@ -140,17 +140,17 @@ export const el: Translation<typeof en> = {
   "font.mono": "Γραφομηχανής",
   "story.more": "Περισσότερες επιλογές",
   "story.message": "Μήνυμα σε {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Γαλαζοπράσινο",
+  "bg.green": "Πράσινο",
+  "bg.blue": "Μπλε",
+  "bg.indigo": "Λουλακί",
+  "bg.violet": "Βιολετί",
+  "bg.magenta": "Ματζέντα",
+  "bg.rose": "Ροζ",
+  "bg.coral": "Κοραλί",
+  "bg.orange": "Πορτοκαλί",
+  "bg.amber": "Κεχριμπαρί",
+  "bg.slate": "Γκριζομπλέ",
+  "bg.midnight": "Σκούρο μπλε",
+  "bg.cream": "Κρεμ",
 };

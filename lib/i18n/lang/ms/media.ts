@@ -134,31 +134,31 @@ export const ms: Translation<typeof en> = {
   "files.uploading": "Sedang memuat naik…",
   "sendOriginal": "Hantar yang asal",
   "sendOriginalOn": "Menghantar fail asal, seperti yang diambil",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galeri",
+  "attach.event": "Acara",
+  "videoSend.label": "Hantar video",
+  "videoSend.preview": "Video yang anda hantar",
+  "videoSend.close": "Jangan hantar video ini",
+  "editor.undoStep": "Buat asal",
+  "editor.reset": "Tetapkan semula",
+  "editor.originalNoEdits": "“Hantar yang asal” menghantar foto seperti yang diambil, tanpa suntingan anda.",
+  "editor.addText": "Tambah teks",
+  "editor.draw": "Lukis",
+  "editor.penSize": "Saiz pen",
+  "editor.textSize": "Saiz teks",
+  "editor.colour": "Warna",
+  "editor.color.white": "Putih",
+  "editor.color.black": "Hitam",
+  "editor.color.red": "Merah",
+  "editor.color.orange": "Oren",
+  "editor.color.yellow": "Kuning",
+  "editor.color.green": "Hijau",
+  "editor.color.blue": "Biru",
+  "editor.color.purple": "Ungu",
+  "editor.textBox": "Teks pada kotak berwarna",
+  "editor.textField": "Teks",
+  "editor.textPlaceholder": "Taip sesuatu",
+  "editor.textItem": "Teks: {text}",
+  "editor.textHint": "Seret untuk mengalihkannya, cubit untuk mengubah saiz atau memusingkannya, ketik untuk mengubahnya. Dengan papan kekunci, kekunci anak panah mengalihkannya, tambah dan tolak mengubah saiznya, Enter mengubahnya dan Delete membuangnya.",
+  "editor.releaseToDelete": "Lepaskan untuk memadam teks",
 };

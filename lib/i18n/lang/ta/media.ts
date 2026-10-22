@@ -134,31 +134,31 @@ export const ta: Translation<typeof en> = {
   "files.uploading": "பதிவேற்றப்படுகிறது…",
   "sendOriginal": "அசல் கோப்பை அனுப்பு",
   "sendOriginalOn": "எடுக்கப்பட்ட அசல் கோப்பு அப்படியே அனுப்பப்படுகிறது",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "கேலரி",
+  "attach.event": "நிகழ்வு",
+  "videoSend.label": "வீடியோவை அனுப்பு",
+  "videoSend.preview": "நீங்கள் அனுப்பும் வீடியோ",
+  "videoSend.close": "இந்த வீடியோவை அனுப்ப வேண்டாம்",
+  "editor.undoStep": "செயல்தவிர்",
+  "editor.reset": "மீட்டமை",
+  "editor.originalNoEdits": "“அசல் கோப்பை அனுப்பு” படத்தை உங்கள் திருத்தங்கள் இல்லாமல், எடுத்தபடியே அனுப்பும்.",
+  "editor.addText": "உரையைச் சேர்",
+  "editor.draw": "வரை",
+  "editor.penSize": "பேனா அளவு",
+  "editor.textSize": "உரை அளவு",
+  "editor.colour": "நிறம்",
+  "editor.color.white": "வெள்ளை",
+  "editor.color.black": "கருப்பு",
+  "editor.color.red": "சிவப்பு",
+  "editor.color.orange": "ஆரஞ்சு",
+  "editor.color.yellow": "மஞ்சள்",
+  "editor.color.green": "பச்சை",
+  "editor.color.blue": "நீலம்",
+  "editor.color.purple": "ஊதா",
+  "editor.textBox": "வண்ணப் பெட்டியில் உரை",
+  "editor.textField": "உரை",
+  "editor.textPlaceholder": "ஏதாவது தட்டச்சு செய்யுங்கள்",
+  "editor.textItem": "உரை: {text}",
+  "editor.textHint": "நகர்த்த இழுக்கவும், அளவை மாற்ற அல்லது சுழற்ற இரு விரல்களால் கிள்ளவும், மாற்ற தட்டவும். விசைப்பலகையில், அம்புக்குறி விசைகள் அதை நகர்த்தும், கூட்டல், கழித்தல் விசைகள் அளவை மாற்றும், Enter அதை மாற்றும், Delete அதை நீக்கும்.",
+  "editor.releaseToDelete": "உரையை நீக்க விடுவியுங்கள்",
 };

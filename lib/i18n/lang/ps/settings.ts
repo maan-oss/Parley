@@ -483,28 +483,28 @@ export const ps: Translation<typeof en> = {
   "privacy.filterNeverSub": "هر هغه څوک چې تاسو ته زنګ وهلی شي، زنګ یې رسېږي.",
   "privacy.filterAsk": "وپوښتئ چې ولې زنګ وهي",
   "privacy.filterAskSub": "له هغوی غوښتل کېږي چې ووایي څوک دي او ولې زنګ وهي. کله چې زنګ وهل کېږي، تاسو د هغوی خبرې وینئ او پرېکړه کوئ چې ځواب ورکړئ که نه.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "ستاسو نوم او عکس، هغه چټونه چې راوړل یې غواړئ، او خبرتیاوې",
+  "help.a4": "زنګونه پرانیزئ او «پلان کړئ» ټک کړئ، یا د یو چا په معلوماتو کې «پلان کړئ» ټک کړئ. څوک، ورځ او وخت وټاکئ. Parley تاسو ته پنځه دقیقې مخکې یادونه کوي، او زنګ د «راتلونکي» لاندې د هغه له کارت څخه پیلېږي.",
+  "help.a5": "په ډله کې د زنګ تڼۍ ټک کړئ. غږیز یا ویډیويي زنګ په ډله کې هر هغه چا ته زنګ وهي چې وزګار وي؛ غږیز چټ هیچا ته زنګ نه وهي او نور چې کله وغواړي ګډون کوي. په ډله کې هر څوک کولی شي د چټ په سر کې له بینر څخه روان زنګ ته ګډون وکړي. تر ۱۶ کسانو پورې.",
+  "locked.note": "د چټ قفل چټونه ستاسو په پردو کې له سترګو پټ ساتي، او د هغوی خبرتیاوې نومونه یا متن نه ښیي. قفل شوي چټونه د نورو ټولو چټونو په څېر له سره تر پایه انکرپت شوي دي؛ PIN یې یوازې په دې وسیله کې پټوي.",
+  "qr.open": "QR کوډ",
+  "qr.title": "QR کوډ",
+  "qr.mine": "زما کوډ",
+  "qr.scan": "کوډ سکین کړئ",
+  "qr.contact": "د Parley اړیکه",
+  "qr.codeLabel": "په Parley کې {name} ته د پیغام لېږلو QR کوډ",
+  "qr.private": "ستاسو QR کوډ شخصي دی. هر هغه څوک چې ورسره یې شریک کړئ، کولی شي سکین یې کړي او تاسو ته پیغام ولېږي، حتی که یوازې ستاسو اړیکې تاسو ته پیغام لېږلی شي.",
+  "qr.copyLink": "لینک کاپي کړئ",
+  "qr.copied": "لینک کاپي شو",
+  "qr.shareText": "په Parley کې {name} ته پیغام ولېږئ",
+  "qr.reset": "QR کوډ بیا تنظیم کړئ",
+  "qr.resetTitle": "خپل QR کوډ بیا تنظیم کوئ؟",
+  "qr.resetBody": "ستاسو اوسنی QR کوډ او لینک به کار پرېږدي. هر هغه څوک چې دا لري، ستاسو نوي کوډ ته به اړتیا ولري.",
+  "qr.resetAction": "بیا تنظیم کړئ",
+  "qr.resetDone": "QR کوډ بیا تنظیم شو",
+  "qr.pointCamera": "کامره د Parley QR کوډ ته ونیسئ",
+  "qr.scanHint": "د یو چا د Parley QR کوډ سکین کړئ ترڅو وګورئ چې څوک دی او هغه ته پیغام ولېږئ.",
+  "qr.fromPhoto": "له عکس څخه سکین کړئ",
+  "qr.scanAgain": "بیا سکین کړئ",
+  "qr.reading": "عکس لوستل کېږي…",
 };

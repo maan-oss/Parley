@@ -342,17 +342,17 @@ export const sq: Translation<typeof en> = {
   "videoNote.muted": "Po luhet pa zë",
   "videoNote.yours": "Mesazhi juaj video",
   "videoNote.theirs": "Një mesazh video",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj. Vetëm personat në këtë bisedë mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë.",
+  "intro.learnMore": "Mëso më shumë",
+  "intro.encryptedGroup": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj. Vetëm personat në këtë grup mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë.",
+  "event.past": "Zgjidhni një orë që nuk ka kaluar ende.",
+  "wallpaper.doodles": "Shkarravina",
+  "wallpaper.sage": "Sherebelë",
+  "wallpaper.mint": "Mente",
+  "wallpaper.sky": "Qiell",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Livando",
+  "wallpaper.blush": "Rozë e zbehtë",
+  "wallpaper.peach": "Pjeshkë",
+  "wallpaper.butter": "Gjalpë",
 };

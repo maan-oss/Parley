@@ -483,28 +483,28 @@ export const rw: Translation<typeof en> = {
   "privacy.filterNeverSub": "Amahamagarwa y’umuntu wese ushobora kuguhamagara avuza nk’ibisanzwe.",
   "privacy.filterAsk": "Babaze impamvu bahamagaye",
   "privacy.filterAskSub": "Basabwa kuvuga abo ari bo n’impamvu bahamagaye. Ubona amagambo yabo iyo telefone irira, ugahitamo kwitaba cyangwa kutitaba.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Izina ryawe n’ifoto, ibiganiro byo kuzana, n’amatangazo",
+  "help.a4": "Fungura Amahamagarwa maze ukande Tegura, cyangwa ukande Tegura mu makuru y’umuntu. Hitamo uwo, umunsi n’igihe. Parley ikwibutsa iminota itanu mbere, kandi ihamagarwa ritangirira ku ikarita yaryo munsi ya Ateganyijwe.",
+  "help.a5": "Kanda buto yo guhamagara mu itsinda. Ihamagarwa ry’amajwi cyangwa rya video rihamagara buri muntu wo muri iryo tsinda udahuze; ikiganiro cy’amajwi nta we gihamagara, kandi abandi binjira igihe bashakiye. Umuntu wese wo mu itsinda ashobora kwinjira mu ihamagarwa rikomeje akoresheje banneri iri hejuru y’ikiganiro. Abantu bagera kuri 16.",
+  "locked.note": "Gufunga ibiganiro bihisha ibiganiro kuri ecran zawe, kandi amatangazo yabyo ntagaragaza amazina cyangwa inyandiko. Ibiganiro bifunze biri mu ibanga kuva ku wohereje kugeza ku wakiriye nk’ibindi biganiro byose; PIN ibihisha gusa kuri iki gikoresho.",
+  "qr.open": "Kode ya QR",
+  "qr.title": "Kode ya QR",
+  "qr.mine": "Kode yanjye",
+  "qr.scan": "Sikana kode",
+  "qr.contact": "Uwo muvugana kuri Parley",
+  "qr.codeLabel": "Kode ya QR yo kwandikira {name} kuri Parley",
+  "qr.private": "Kode yawe ya QR ni iyawe bwite. Uwo wese uyisangije ashobora kuyisikana akakwandikira, nubwo abo muvugana gusa ari bo bashobora kukwandikira.",
+  "qr.copyLink": "Kopi umurongo",
+  "qr.copied": "Umurongo wakopiwe",
+  "qr.shareText": "Andikira {name} kuri Parley",
+  "qr.reset": "Shyiraho kode ya QR nshya",
+  "qr.resetTitle": "Gushyiraho kode nshya ya QR?",
+  "qr.resetBody": "Kode yawe ya QR y’ubu n’umurongo wawe ntibizongera gukora. Uwo wese ubifite azakenera kode yawe nshya.",
+  "qr.resetAction": "Shyiraho nshya",
+  "qr.resetDone": "Kode nshya ya QR yashyizweho",
+  "qr.pointCamera": "Erekeza kamera kuri kode ya QR ya Parley",
+  "qr.scanHint": "Sikana kode ya QR ya Parley y’umuntu kugira ngo urebe uwo ari we kandi umwandikire.",
+  "qr.fromPhoto": "Sikana uhereye ku ifoto",
+  "qr.scanAgain": "Ongera usikane",
+  "qr.reading": "Irimo gusoma ifoto…",
 };

@@ -505,28 +505,28 @@ export const ar: Translation<typeof en> = {
   "privacy.filterNeverSub": "ترنّ مكالمات أي شخص يمكنه الاتصال بك.",
   "privacy.filterAsk": "السؤال عن سبب الاتصال",
   "privacy.filterAskSub": "يُطلب منهم أن يقولوا من هم ولماذا يتصلون. سترى كلماتهم عندما يرن الهاتف، وتقرر ما إذا كنت سترد.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "اسمك وصورتك، والدردشات التي تريد استيرادها، والتنبيهات",
+  "help.a4": "افتح «المكالمات» وانقر على «جدولة»، أو انقر على «جدولة» في معلومات شخص ما. اختر الشخص واليوم والوقت. يذكّرك Parley قبل الموعد بخمس دقائق، وتبدأ المكالمة من بطاقتها ضمن «القادمة».",
+  "help.a5": "انقر على زر الاتصال في مجموعة. ترنّ المكالمة الصوتية أو مكالمة الفيديو لدى كل من هو متاح في المجموعة؛ أما الدردشة الصوتية فلا ترنّ لدى أحد، وينضم الآخرون إليها متى شاؤوا. يمكن لأي شخص في المجموعة الانضمام إلى مكالمة جارية من الشريط في أعلى الدردشة. حتى 16 شخصًا.",
+  "locked.note": "يُبقي «قفل الدردشة» الدردشات بعيدة عن الأنظار على شاشاتك، ولا تُظهر تنبيهاتها أي أسماء أو نصوص. الدردشات المقفلة مشفّرة من الطرف إلى الطرف مثل أي دردشة أخرى؛ ورمز PIN يخفيها على هذا الجهاز فقط.",
+  "qr.open": "رمز QR",
+  "qr.title": "رمز QR",
+  "qr.mine": "رمزي",
+  "qr.scan": "مسح الرمز",
+  "qr.contact": "جهة اتصال على Parley",
+  "qr.codeLabel": "رمز QR لمراسلة {name} على Parley",
+  "qr.private": "رمز QR الخاص بك خاص. يمكن لأي شخص تشاركه معه أن يمسحه لمراسلتك، حتى لو كانت مراسلتك مقتصرة على جهات اتصالك.",
+  "qr.copyLink": "نسخ الرابط",
+  "qr.copied": "تم نسخ الرابط",
+  "qr.shareText": "راسل {name} على Parley",
+  "qr.reset": "إعادة تعيين رمز QR",
+  "qr.resetTitle": "هل تريد إعادة تعيين رمز QR؟",
+  "qr.resetBody": "سيتوقف رمز QR ورابطك الحاليان عن العمل، وسيحتاج كل من لديه أيٌّ منهما إلى رمزك الجديد.",
+  "qr.resetAction": "إعادة تعيين",
+  "qr.resetDone": "تمت إعادة تعيين رمز QR",
+  "qr.pointCamera": "وجّه الكاميرا نحو رمز QR من Parley",
+  "qr.scanHint": "امسح رمز QR من Parley لشخص ما لترى من هو وتراسله.",
+  "qr.fromPhoto": "المسح من صورة",
+  "qr.scanAgain": "المسح مرة أخرى",
+  "qr.reading": "جارٍ قراءة الصورة…",
 };

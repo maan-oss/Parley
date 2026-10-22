@@ -140,17 +140,17 @@ export const id: Translation<typeof en> = {
   "font.mono": "Mesin tik",
   "story.more": "Opsi lainnya",
   "story.message": "Kirim pesan ke {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Hijau toska",
+  "bg.green": "Hijau",
+  "bg.blue": "Biru",
+  "bg.indigo": "Nila",
+  "bg.violet": "Violet",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Merah mawar",
+  "bg.coral": "Koral",
+  "bg.orange": "Oranye",
+  "bg.amber": "Kuning amber",
+  "bg.slate": "Abu-abu biru",
+  "bg.midnight": "Biru malam",
+  "bg.cream": "Krem",
 };

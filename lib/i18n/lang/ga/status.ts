@@ -164,17 +164,17 @@ export const ga: Translation<typeof en> = {
   "font.mono": "Clóscríbhneoireacht",
   "story.more": "Roghanna eile",
   "story.message": "Seol teachtaireacht chuig {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Glasghorm",
+  "bg.green": "Glas",
+  "bg.blue": "Gorm",
+  "bg.indigo": "Indeagó",
+  "bg.violet": "Violait",
+  "bg.magenta": "Maigeanta",
+  "bg.rose": "Rós",
+  "bg.coral": "Coiréal",
+  "bg.orange": "Oráiste",
+  "bg.amber": "Ómra",
+  "bg.slate": "Slinn",
+  "bg.midnight": "Meán oíche",
+  "bg.cream": "Uachtar",
 };

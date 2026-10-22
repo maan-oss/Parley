@@ -199,14 +199,14 @@ export const sw: Translation<typeof en> = {
   "recordingVideo": "anarekodi video",
   "recordingVideoNames_one": "{names} anarekodi video",
   "recordingVideoNames_other": "{names} wanarekodi video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Changanua msimbo wa QR",
+  "new.scanQrHint": "Mtumie mtu ujumbe kwa kuchanganua msimbo wake",
+  "contactLink.message": "Ujumbe",
+  "contactLink.opening": "Inafungua…",
+  "contactLink.notNow": "Si sasa",
+  "contactLink.self": "Huu ni msimbo wako wa QR. Watu huuchanganua ili kukutumia ujumbe.",
+  "contactLink.signedOut": "Ingia kwenye Parley ili umtumie {name} ujumbe.",
+  "contactLink.invalidTitle": "Msimbo huu wa QR si halali tena",
+  "contactLink.invalidText": "Huenda umewekwa upya. Mwombe mhusika msimbo au kiungo chake cha sasa.",
+  "contactLink.openParley": "Fungua Parley",
 };

@@ -342,17 +342,17 @@ export const mr: Translation<typeof en> = {
   "videoNote.muted": "आवाजाशिवाय प्ले होत आहे",
   "videoNote.yours": "तुमचा व्हिडिओ संदेश",
   "videoNote.theirs": "एक व्हिडिओ संदेश",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "संदेश आणि कॉल एंड-टू-एंड एन्क्रिप्टेड आहेत. फक्त या चॅटमधील लोकच ते वाचू, ऐकू किंवा शेअर करू शकतात.",
+  "intro.learnMore": "अधिक जाणून घ्या",
+  "intro.encryptedGroup": "संदेश आणि कॉल एंड-टू-एंड एन्क्रिप्टेड आहेत. फक्त या ग्रुपमधील लोकच ते वाचू, ऐकू किंवा शेअर करू शकतात.",
+  "event.past": "अजून न गेलेली वेळ निवडा.",
+  "wallpaper.doodles": "रेखाटने",
+  "wallpaper.sage": "राखाडी हिरवा",
+  "wallpaper.mint": "पुदिना",
+  "wallpaper.sky": "आकाश",
+  "wallpaper.iris": "आयरिस",
+  "wallpaper.lavender": "लॅव्हेंडर",
+  "wallpaper.blush": "फिकट गुलाबी",
+  "wallpaper.peach": "पीच",
+  "wallpaper.butter": "लोणी",
 };

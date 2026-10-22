@@ -134,31 +134,31 @@ export const sw: Translation<typeof en> = {
   "files.uploading": "Inapakia…",
   "sendOriginal": "Tuma faili asili",
   "sendOriginalOn": "Faili asili linatumwa, kama lilivyopigwa",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Matunzio",
+  "attach.event": "Tukio",
+  "videoSend.label": "Tuma video",
+  "videoSend.preview": "Video unayotuma",
+  "videoSend.close": "Usitume video hii",
+  "editor.undoStep": "Tendua",
+  "editor.reset": "Weka upya",
+  "editor.originalNoEdits": "“Tuma faili asili” hutuma picha kama ilivyopigwa, bila mabadiliko yako.",
+  "editor.addText": "Ongeza maandishi",
+  "editor.draw": "Chora",
+  "editor.penSize": "Ukubwa wa kalamu",
+  "editor.textSize": "Ukubwa wa maandishi",
+  "editor.colour": "Rangi",
+  "editor.color.white": "Nyeupe",
+  "editor.color.black": "Nyeusi",
+  "editor.color.red": "Nyekundu",
+  "editor.color.orange": "Machungwa",
+  "editor.color.yellow": "Njano",
+  "editor.color.green": "Kijani",
+  "editor.color.blue": "Bluu",
+  "editor.color.purple": "Zambarau",
+  "editor.textBox": "Maandishi kwenye kisanduku cha rangi",
+  "editor.textField": "Maandishi",
+  "editor.textPlaceholder": "Andika kitu",
+  "editor.textItem": "Maandishi: {text}",
+  "editor.textHint": "Buruta ili kuyasogeza, bana ili kubadilisha ukubwa au kuyazungusha, gusa ili kuyabadilisha. Kwa kibodi, vitufe vya mishale huyasogeza, plus na minus hubadilisha ukubwa, Enter huyabadilisha na Delete huyaondoa.",
+  "editor.releaseToDelete": "Achilia ili kufuta maandishi",
 };

@@ -342,17 +342,17 @@ export const te: Translation<typeof en> = {
   "videoNote.muted": "శబ్దం లేకుండా ప్లే అవుతోంది",
   "videoNote.yours": "మీ వీడియో మెసేజ్",
   "videoNote.theirs": "ఒక వీడియో మెసేజ్",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి. ఈ చాట్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు.",
+  "intro.learnMore": "మరింత తెలుసుకోండి",
+  "intro.encryptedGroup": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి. ఈ గ్రూప్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు.",
+  "event.past": "ఇంకా గడవని సమయాన్ని ఎంచుకోండి.",
+  "wallpaper.doodles": "డూడుల్స్",
+  "wallpaper.sage": "లేత ఆకుపచ్చ",
+  "wallpaper.mint": "పుదీనా",
+  "wallpaper.sky": "ఆకాశం",
+  "wallpaper.iris": "ఐరిస్",
+  "wallpaper.lavender": "లావెండర్",
+  "wallpaper.blush": "లేత గులాబీ",
+  "wallpaper.peach": "పీచ్",
+  "wallpaper.butter": "వెన్న",
 };

@@ -140,17 +140,17 @@ export const te: Translation<typeof en> = {
   "font.mono": "టైప్‌రైటర్",
   "story.more": "మరిన్ని ఎంపికలు",
   "story.message": "{name}కి మెసేజ్",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "నీలి ఆకుపచ్చ",
+  "bg.green": "ఆకుపచ్చ",
+  "bg.blue": "నీలం",
+  "bg.indigo": "ఇండిగో",
+  "bg.violet": "వైలెట్",
+  "bg.magenta": "మెజెంటా",
+  "bg.rose": "గులాబీ",
+  "bg.coral": "పగడం",
+  "bg.orange": "నారింజ",
+  "bg.amber": "అంబర్",
+  "bg.slate": "నీలి బూడిద",
+  "bg.midnight": "ముదురు నీలం",
+  "bg.cream": "క్రీమ్",
 };

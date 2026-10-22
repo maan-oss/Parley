@@ -199,14 +199,14 @@ export const te: Translation<typeof en> = {
   "recordingVideo": "వీడియో రికార్డ్ చేస్తోంది",
   "recordingVideoNames_one": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
   "recordingVideoNames_other": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR కోడ్ స్కాన్ చేయండి",
+  "new.scanQrHint": "ఎవరి కోడ్‌నైనా స్కాన్ చేసి వారికి మెసేజ్ చేయండి",
+  "contactLink.message": "మెసేజ్",
+  "contactLink.opening": "తెరుస్తోంది…",
+  "contactLink.notNow": "ఇప్పుడు కాదు",
+  "contactLink.self": "ఇది మీ సొంత QR కోడ్. మీకు మెసేజ్ చేయడానికి ఇతరులు దీన్ని స్కాన్ చేస్తారు.",
+  "contactLink.signedOut": "{name}కి మెసేజ్ చేయడానికి Parleyకి సైన్ ఇన్ చేయండి.",
+  "contactLink.invalidTitle": "ఈ QR కోడ్ ఇక చెల్లదు",
+  "contactLink.invalidText": "దీన్ని రీసెట్ చేసి ఉండవచ్చు. వారి ప్రస్తుత కోడ్ లేదా లింక్ కోసం ఆ వ్యక్తిని అడగండి.",
+  "contactLink.openParley": "Parley తెరవండి",
 };

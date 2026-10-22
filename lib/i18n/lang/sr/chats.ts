@@ -203,14 +203,14 @@ export const sr: Translation<typeof en> = {
   "recordingVideo": "snima video",
   "recordingVideoNames_one": "{names} snima video",
   "recordingVideoNames_other": "{names} snimaju video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Skeniraj QR kod",
+  "new.scanQrHint": "Pošaljite nekome poruku skeniranjem njegovog koda",
+  "contactLink.message": "Poruka",
+  "contactLink.opening": "Otvaramo…",
+  "contactLink.notNow": "Ne sada",
+  "contactLink.self": "Ovo je vaš QR kod. Drugi ga skeniraju da bi vam poslali poruku.",
+  "contactLink.signedOut": "Prijavite se na Parley da biste poslali poruku osobi {name}.",
+  "contactLink.invalidTitle": "Ovaj QR kod više nije važeći",
+  "contactLink.invalidText": "Možda je resetovan. Zatražite od te osobe njen trenutni kod ili vezu.",
+  "contactLink.openParley": "Otvori Parley",
 };

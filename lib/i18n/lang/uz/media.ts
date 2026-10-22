@@ -133,31 +133,31 @@ export const uz: Translation<typeof en> = {
   "files.uploading": "Yuklanmoqda…",
   "sendOriginal": "Asl nusxani yuborish",
   "sendOriginalOn": "Asl fayl olingani kabi yuborilmoqda",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galereya",
+  "attach.event": "Tadbir",
+  "videoSend.label": "Videoni yuborish",
+  "videoSend.preview": "Siz yuborayotgan video",
+  "videoSend.close": "Bu videoni yubormaslik",
+  "editor.undoStep": "Ortga qaytarish",
+  "editor.reset": "Asliga qaytarish",
+  "editor.originalNoEdits": "“Asl nusxani yuborish” rasmni o‘zgartirishlaringizsiz, olingani kabi yuboradi.",
+  "editor.addText": "Matn qo‘shish",
+  "editor.draw": "Chizish",
+  "editor.penSize": "Qalam o‘lchami",
+  "editor.textSize": "Matn o‘lchami",
+  "editor.colour": "Rang",
+  "editor.color.white": "Oq",
+  "editor.color.black": "Qora",
+  "editor.color.red": "Qizil",
+  "editor.color.orange": "To‘q sariq",
+  "editor.color.yellow": "Sariq",
+  "editor.color.green": "Yashil",
+  "editor.color.blue": "Ko‘k",
+  "editor.color.purple": "Binafsha",
+  "editor.textBox": "Rangli quti ustida matn",
+  "editor.textField": "Matn",
+  "editor.textPlaceholder": "Biror narsa yozing",
+  "editor.textItem": "Matn: {text}",
+  "editor.textHint": "Ko‘chirish uchun torting, o‘lchamini o‘zgartirish yoki burish uchun ikki barmoq bilan qisib-yoying, o‘zgartirish uchun bosing. Klaviaturada strelka tugmalari uni ko‘chiradi, plyus va minus o‘lchamini o‘zgartiradi, Enter uni o‘zgartiradi, Delete esa o‘chiradi.",
+  "editor.releaseToDelete": "Matnni o‘chirish uchun qo‘yib yuboring",
 };

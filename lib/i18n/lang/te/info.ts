@@ -303,12 +303,12 @@ export const te: Translation<typeof en> = {
   "delete.reportText": "Parleyకి ఏమి తప్పో చెప్పి, ఆ తర్వాత చాట్‌ను తొలగించండి.",
   "delete.groupReport": "నివేదించి, వెళ్ళి తొలగించండి",
   "delete.groupReportText": "మీరు వెళ్ళే ముందు Parleyకి ఏమి తప్పో చెప్పండి.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "మెసేజ్‌లు మరియు కాల్స్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడ్డాయి",
+  "encryption.groupExplain": "ఈ గ్రూప్‌లో ఉన్నవారు మాత్రమే వాటిని చదవగలరు, వినగలరు లేదా షేర్ చేయగలరు. Parley సర్వర్ కూడా చేయలేదు.",
+  "encryption.groupSealed": "ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడింది",
+  "encryption.groupMessages": "మెసేజ్‌లు, ఫోటోలు, వీడియోలు, వాయిస్ మెసేజ్‌లు మరియు డాక్యుమెంట్‌లు",
+  "encryption.groupPolls": "పోల్స్ మరియు షేర్ చేసిన లొకేషన్‌లు",
+  "encryption.groupCalls": "వాయిస్ మరియు వీడియో కాల్స్",
+  "encryption.groupName": "గ్రూప్ పేరు మరియు వివరణ",
+  "encryption.groupNotYet": "ఇంకా ఎన్‌క్రిప్ట్ కానివి: గ్రూప్ ఫోటో, గ్రూప్‌లో ఎవరున్నారు, దాని అడ్మిన్‌లు ఎవరు, ఈవెంట్‌లు, రియాక్షన్‌లు మరియు పిన్ చేసిన మెసేజ్‌లు.",
 };

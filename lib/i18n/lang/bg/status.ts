@@ -140,17 +140,17 @@ export const bg: Translation<typeof en> = {
   "font.mono": "Пишеща машина",
   "story.more": "Още опции",
   "story.message": "Съобщение до {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Синьозелен",
+  "bg.green": "Зелен",
+  "bg.blue": "Син",
+  "bg.indigo": "Индиго",
+  "bg.violet": "Виолетов",
+  "bg.magenta": "Маджента",
+  "bg.rose": "Розов",
+  "bg.coral": "Коралов",
+  "bg.orange": "Оранжев",
+  "bg.amber": "Кехлибарен",
+  "bg.slate": "Синьосив",
+  "bg.midnight": "Тъмносин",
+  "bg.cream": "Кремав",
 };

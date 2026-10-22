@@ -140,17 +140,17 @@ export const hi: Translation<typeof en> = {
   "font.mono": "टाइपराइटर",
   "story.more": "और विकल्प",
   "story.message": "{name} को मैसेज करें",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "टील",
+  "bg.green": "हरा",
+  "bg.blue": "नीला",
+  "bg.indigo": "नील",
+  "bg.violet": "बैंगनी",
+  "bg.magenta": "मैजेंटा",
+  "bg.rose": "गुलाबी",
+  "bg.coral": "मूँगिया",
+  "bg.orange": "नारंगी",
+  "bg.amber": "अंबर",
+  "bg.slate": "स्लेटी",
+  "bg.midnight": "गहरा नीला",
+  "bg.cream": "क्रीम",
 };

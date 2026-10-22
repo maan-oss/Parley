@@ -140,17 +140,17 @@ export const zhTW: Translation<typeof en> = {
   "font.mono": "打字機",
   "story.more": "更多選項",
   "story.message": "傳訊息給 {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "藍綠色",
+  "bg.green": "綠色",
+  "bg.blue": "藍色",
+  "bg.indigo": "靛藍",
+  "bg.violet": "紫羅蘭色",
+  "bg.magenta": "洋紅",
+  "bg.rose": "玫瑰色",
+  "bg.coral": "珊瑚色",
+  "bg.orange": "橘色",
+  "bg.amber": "琥珀色",
+  "bg.slate": "石板灰",
+  "bg.midnight": "午夜藍",
+  "bg.cream": "奶油色",
 };

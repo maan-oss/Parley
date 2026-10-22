@@ -342,17 +342,17 @@ export const sv: Translation<typeof en> = {
   "videoNote.muted": "Spelas upp utan ljud",
   "videoNote.yours": "Ert videomeddelande",
   "videoNote.theirs": "Ett videomeddelande",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Meddelanden och samtal är krypterade från början till slut. Bara personer i den här chatten kan läsa, lyssna på eller dela dem.",
+  "intro.learnMore": "Läs mer",
+  "intro.encryptedGroup": "Meddelanden och samtal är krypterade från början till slut. Bara personer i den här gruppen kan läsa, lyssna på eller dela dem.",
+  "event.past": "Välj en tid som inte har passerat än.",
+  "wallpaper.doodles": "Klotter",
+  "wallpaper.sage": "Salvia",
+  "wallpaper.mint": "Mint",
+  "wallpaper.sky": "Himmel",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Lavendel",
+  "wallpaper.blush": "Rodnad",
+  "wallpaper.peach": "Persika",
+  "wallpaper.butter": "Smör",
 };

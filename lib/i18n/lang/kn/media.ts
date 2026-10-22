@@ -133,31 +133,31 @@ export const kn: Translation<typeof en> = {
   "files.uploading": "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
   "sendOriginal": "ಮೂಲ ಕಳುಹಿಸಿ",
   "sendOriginalOn": "ಮೂಲ ಫೈಲ್ ತೆಗೆದಂತೆಯೇ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "ಗ್ಯಾಲರಿ",
+  "attach.event": "ಕಾರ್ಯಕ್ರಮ",
+  "videoSend.label": "ವೀಡಿಯೊ ಕಳುಹಿಸಿ",
+  "videoSend.preview": "ನೀವು ಕಳುಹಿಸುತ್ತಿರುವ ವೀಡಿಯೊ",
+  "videoSend.close": "ಈ ವೀಡಿಯೊ ಕಳುಹಿಸಬೇಡಿ",
+  "editor.undoStep": "ರದ್ದುಮಾಡಿ",
+  "editor.reset": "ಮರುಹೊಂದಿಸಿ",
+  "editor.originalNoEdits": "“ಮೂಲ ಕಳುಹಿಸಿ” ಫೋಟೋವನ್ನು ನಿಮ್ಮ ಬದಲಾವಣೆಗಳಿಲ್ಲದೆ, ತೆಗೆದಂತೆಯೇ ಕಳುಹಿಸುತ್ತದೆ.",
+  "editor.addText": "ಪಠ್ಯ ಸೇರಿಸಿ",
+  "editor.draw": "ಚಿತ್ರಿಸಿ",
+  "editor.penSize": "ಪೆನ್ ಗಾತ್ರ",
+  "editor.textSize": "ಪಠ್ಯ ಗಾತ್ರ",
+  "editor.colour": "ಬಣ್ಣ",
+  "editor.color.white": "ಬಿಳಿ",
+  "editor.color.black": "ಕಪ್ಪು",
+  "editor.color.red": "ಕೆಂಪು",
+  "editor.color.orange": "ಕಿತ್ತಳೆ",
+  "editor.color.yellow": "ಹಳದಿ",
+  "editor.color.green": "ಹಸಿರು",
+  "editor.color.blue": "ನೀಲಿ",
+  "editor.color.purple": "ನೇರಳೆ",
+  "editor.textBox": "ಬಣ್ಣದ ಬಾಕ್ಸ್ ಮೇಲೆ ಪಠ್ಯ",
+  "editor.textField": "ಪಠ್ಯ",
+  "editor.textPlaceholder": "ಏನಾದರೂ ಟೈಪ್ ಮಾಡಿ",
+  "editor.textItem": "ಪಠ್ಯ: {text}",
+  "editor.textHint": "ಸರಿಸಲು ಎಳೆಯಿರಿ, ಗಾತ್ರ ಬದಲಿಸಲು ಅಥವಾ ತಿರುಗಿಸಲು ಪಿಂಚ್ ಮಾಡಿ, ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ, ಬಾಣದ ಕೀಗಳು ಅದನ್ನು ಸರಿಸುತ್ತವೆ, ಪ್ಲಸ್ ಮತ್ತು ಮೈನಸ್ ಗಾತ್ರ ಬದಲಿಸುತ್ತವೆ, Enter ಅದನ್ನು ಬದಲಿಸುತ್ತದೆ ಮತ್ತು Delete ಅದನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.",
+  "editor.releaseToDelete": "ಪಠ್ಯ ಅಳಿಸಲು ಬಿಡಿ",
 };

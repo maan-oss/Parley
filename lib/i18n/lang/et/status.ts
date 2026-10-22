@@ -140,17 +140,17 @@ export const et: Translation<typeof en> = {
   "font.mono": "Kirjutusmasin",
   "story.more": "Veel valikuid",
   "story.message": "Saada sõnum: {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Sinakasroheline",
+  "bg.green": "Roheline",
+  "bg.blue": "Sinine",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violetne",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Roosa",
+  "bg.coral": "Korall",
+  "bg.orange": "Oranž",
+  "bg.amber": "Merevaik",
+  "bg.slate": "Hallikassinine",
+  "bg.midnight": "Tumesinine",
+  "bg.cream": "Kreem",
 };

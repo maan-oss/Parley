@@ -342,17 +342,17 @@ export const ha: Translation<typeof en> = {
   "videoNote.muted": "Ana kunnawa ba tare da sauti ba",
   "videoNote.yours": "Saƙon bidiyonku",
   "videoNote.theirs": "Saƙon bidiyo",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe. Mutanen da ke cikin wannan hira ne kawai za su iya karanta su, sauraron su ko raba su.",
+  "intro.learnMore": "Ƙara koyo",
+  "intro.encryptedGroup": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe. Mutanen da ke cikin wannan rukuni ne kawai za su iya karanta su, sauraron su ko raba su.",
+  "event.past": "Ku zaɓi lokacin da bai wuce ba tukuna.",
+  "wallpaper.doodles": "Zane-zane",
+  "wallpaper.sage": "Koren ganye",
+  "wallpaper.mint": "Na'a-na'a",
+  "wallpaper.sky": "Sama",
+  "wallpaper.iris": "Shunayya",
+  "wallpaper.lavender": "Shunayya mai haske",
+  "wallpaper.blush": "Ruwan hoda",
+  "wallpaper.peach": "Ruwan lemu",
+  "wallpaper.butter": "Man shanu",
 };

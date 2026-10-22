@@ -325,10 +325,10 @@ export const lt: Translation<typeof en> = {
   "media.cameraMissing": "Kameros nerasta. Prijunkite ją ir bandykite dar kartą.",
   "media.cameraBusy": "Jūsų kamerą naudoja kita programa. Uždarykite ją ir bandykite dar kartą.",
   "media.cameraUnsupported": "Ši naršyklė čia negali įrašyti vaizdo. Vaizdo žinutėms reikalingas saugus (HTTPS) ryšys.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Šis QR kodas nebegalioja. Paprašykite naujo.",
+  "qr.ownCode": "Tai jūsų QR kodas.",
+  "qr.notParley": "Šis QR kodas nėra Parley kodas.",
+  "qr.noCode": "Toje nuotraukoje QR kodo nerasta. Pabandykite nuotrauką, kurioje kodas ryškus ir užima didesnę vaizdo dalį.",
+  "qr.photoUnreadable": "Tos nuotraukos atidaryti nepavyksta.",
+  "qr.cameraUnavailable": "Kamera nepasiekiama. Vietoj to nuskaitykite iš nuotraukos.",
 };

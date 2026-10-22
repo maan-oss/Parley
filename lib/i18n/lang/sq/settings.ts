@@ -485,28 +485,28 @@ export const sq: Translation<typeof en> = {
   "privacy.filterNeverSub": "Telefonatat nga kushdo që mund t’ju telefonojë bien zile si zakonisht.",
   "privacy.filterAsk": "Pyet pse po telefonojnë",
   "privacy.filterAskSub": "U kërkohet të thonë kush janë dhe pse po telefonojnë. Ju i shihni fjalët e tyre kur bie zilja dhe vendosni nëse do të përgjigjeni.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Emri dhe fotoja juaj, bisedat për t’i sjellë dhe njoftimet",
+  "help.a4": "Hapni Telefonata dhe prekni Planifiko, ose prekni Planifiko te informacioni i dikujt. Zgjidhni kë, një ditë dhe një orë. Parley ju kujton pesë minuta përpara dhe telefonata nis nga karta e saj te Të ardhshme.",
+  "help.a5": "Prekni butonin e telefonatës në një grup. Një telefonatë zanore ose me video u bie të gjithëve në grup që janë të lirë; një bisedë zanore nuk i bie askujt dhe të tjerët bashkohen kur të duan. Kushdo në grup mund të bashkohet me një telefonatë në vazhdim nga shiriti në krye të bisedës. Deri në 16 persona.",
+  "locked.note": "Kyçja e bisedave i mban bisedat larg syve në ekranet tuaja dhe njoftimet e tyre nuk shfaqin emra apo tekst. Bisedat e kyçura janë të enkriptuara nga skaji në skaj si çdo bisedë tjetër; PIN-i thjesht i fsheh në këtë pajisje.",
+  "qr.open": "Kodi QR",
+  "qr.title": "Kodi QR",
+  "qr.mine": "Kodi im",
+  "qr.scan": "Skano kodin",
+  "qr.contact": "Kontakt në Parley",
+  "qr.codeLabel": "Kod QR për t’i shkruar {name} në Parley",
+  "qr.private": "Kodi juaj QR është privat. Kushdo me të cilin e ndani mund ta skanojë për t’ju shkruar, edhe nëse vetëm kontaktet tuaja mund t’ju shkruajnë.",
+  "qr.copyLink": "Kopjo linkun",
+  "qr.copied": "Linku u kopjua",
+  "qr.shareText": "Shkruaji {name} në Parley",
+  "qr.reset": "Rivendos kodin QR",
+  "qr.resetTitle": "Të rivendoset kodi juaj QR?",
+  "qr.resetBody": "Kodi juaj aktual QR dhe linku do të ndalojnë së punuari. Kushdo që i ka do të ketë nevojë për kodin tuaj të ri.",
+  "qr.resetAction": "Rivendos",
+  "qr.resetDone": "Kodi QR u rivendos",
+  "qr.pointCamera": "Drejtoni kamerën te një kod QR i Parley",
+  "qr.scanHint": "Skanoni kodin QR të Parley të dikujt për të parë kush është dhe për t’i shkruar.",
+  "qr.fromPhoto": "Skano nga një foto",
+  "qr.scanAgain": "Skano përsëri",
+  "qr.reading": "Duke lexuar foton…",
 };

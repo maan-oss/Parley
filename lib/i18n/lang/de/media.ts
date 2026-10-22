@@ -134,31 +134,31 @@ export const de: Translation<typeof en> = {
   "files.uploading": "Wird hochgeladen…",
   "sendOriginal": "Original senden",
   "sendOriginalOn": "Die Originaldatei wird gesendet, so wie sie aufgenommen wurde",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galerie",
+  "attach.event": "Termin",
+  "videoSend.label": "Video senden",
+  "videoSend.preview": "Das Video, das Sie senden",
+  "videoSend.close": "Dieses Video nicht senden",
+  "editor.undoStep": "Rückgängig",
+  "editor.reset": "Zurücksetzen",
+  "editor.originalNoEdits": "„Original senden“ sendet das Foto so, wie es aufgenommen wurde, ohne Ihre Bearbeitungen.",
+  "editor.addText": "Text hinzufügen",
+  "editor.draw": "Zeichnen",
+  "editor.penSize": "Stiftgröße",
+  "editor.textSize": "Textgröße",
+  "editor.colour": "Farbe",
+  "editor.color.white": "Weiß",
+  "editor.color.black": "Schwarz",
+  "editor.color.red": "Rot",
+  "editor.color.orange": "Orange",
+  "editor.color.yellow": "Gelb",
+  "editor.color.green": "Grün",
+  "editor.color.blue": "Blau",
+  "editor.color.purple": "Lila",
+  "editor.textBox": "Text auf farbigem Hintergrund",
+  "editor.textField": "Text",
+  "editor.textPlaceholder": "Etwas eingeben",
+  "editor.textItem": "Text: {text}",
+  "editor.textHint": "Ziehen zum Verschieben, mit zwei Fingern zum Ändern der Größe oder zum Drehen, Tippen zum Bearbeiten. Mit der Tastatur: Pfeiltasten verschieben, Plus und Minus ändern die Größe, Eingabe bearbeitet und Entf entfernt den Text.",
+  "editor.releaseToDelete": "Loslassen, um den Text zu löschen",
 };

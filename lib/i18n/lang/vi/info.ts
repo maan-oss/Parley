@@ -303,12 +303,12 @@ export const vi: Translation<typeof en> = {
   "delete.reportText": "Hãy cho Parley biết có vấn đề gì, rồi xóa trò chuyện.",
   "delete.groupReport": "Báo cáo, rời và xóa",
   "delete.groupReportText": "Hãy cho Parley biết có vấn đề gì trước khi bạn rời đi.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Tin nhắn và cuộc gọi được mã hóa đầu cuối",
+  "encryption.groupExplain": "Chỉ những người trong nhóm này mới có thể đọc, nghe hoặc chia sẻ. Ngay cả máy chủ Parley cũng không thể.",
+  "encryption.groupSealed": "Được mã hóa đầu cuối",
+  "encryption.groupMessages": "Tin nhắn, ảnh, video, tin nhắn thoại và tài liệu",
+  "encryption.groupPolls": "Bình chọn và vị trí được chia sẻ",
+  "encryption.groupCalls": "Cuộc gọi thoại và video",
+  "encryption.groupName": "Tên và mô tả của nhóm",
+  "encryption.groupNotYet": "Chưa được mã hóa: ảnh nhóm, những ai trong nhóm và ai là quản trị viên, sự kiện, biểu cảm và tin nhắn đã ghim.",
 };

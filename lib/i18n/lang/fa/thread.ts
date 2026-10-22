@@ -342,17 +342,17 @@ export const fa: Translation<typeof en> = {
   "videoNote.muted": "در حال پخش بدون صدا",
   "videoNote.yours": "پیام ویدیویی شما",
   "videoNote.theirs": "یک پیام ویدیویی",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند. فقط افراد این گفتگو می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند.",
+  "intro.learnMore": "بیشتر بدانید",
+  "intro.encryptedGroup": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند. فقط افراد این گروه می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند.",
+  "event.past": "زمانی را انتخاب کنید که هنوز نگذشته باشد.",
+  "wallpaper.doodles": "خط‌خطی",
+  "wallpaper.sage": "مریم‌گلی",
+  "wallpaper.mint": "نعنایی",
+  "wallpaper.sky": "آسمانی",
+  "wallpaper.iris": "زنبقی",
+  "wallpaper.lavender": "اسطوخودوسی",
+  "wallpaper.blush": "صورتی ملایم",
+  "wallpaper.peach": "هلویی",
+  "wallpaper.butter": "کره‌ای",
 };

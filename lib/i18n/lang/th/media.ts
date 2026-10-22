@@ -134,31 +134,31 @@ export const th: Translation<typeof en> = {
   "files.uploading": "กำลังอัปโหลด…",
   "sendOriginal": "ส่งต้นฉบับ",
   "sendOriginalOn": "กำลังส่งไฟล์ต้นฉบับตามที่ถ่ายไว้",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "แกลเลอรี",
+  "attach.event": "กิจกรรม",
+  "videoSend.label": "ส่งวิดีโอ",
+  "videoSend.preview": "วิดีโอที่คุณกำลังส่ง",
+  "videoSend.close": "ไม่ส่งวิดีโอนี้",
+  "editor.undoStep": "เลิกทำ",
+  "editor.reset": "รีเซ็ต",
+  "editor.originalNoEdits": "“ส่งต้นฉบับ” จะส่งรูปภาพตามที่ถ่ายไว้ โดยไม่มีการแก้ไขของคุณ",
+  "editor.addText": "เพิ่มข้อความ",
+  "editor.draw": "วาด",
+  "editor.penSize": "ขนาดปากกา",
+  "editor.textSize": "ขนาดตัวอักษร",
+  "editor.colour": "สี",
+  "editor.color.white": "ขาว",
+  "editor.color.black": "ดำ",
+  "editor.color.red": "แดง",
+  "editor.color.orange": "ส้ม",
+  "editor.color.yellow": "เหลือง",
+  "editor.color.green": "เขียว",
+  "editor.color.blue": "น้ำเงิน",
+  "editor.color.purple": "ม่วง",
+  "editor.textBox": "ข้อความบนกล่องสี",
+  "editor.textField": "ข้อความ",
+  "editor.textPlaceholder": "พิมพ์อะไรสักอย่าง",
+  "editor.textItem": "ข้อความ: {text}",
+  "editor.textHint": "ลากเพื่อย้าย บีบนิ้วเพื่อปรับขนาดหรือหมุน แตะเพื่อแก้ไข เมื่อใช้แป้นพิมพ์ ปุ่มลูกศรใช้ย้าย ปุ่มบวกและลบใช้ปรับขนาด Enter ใช้แก้ไข และ Delete ใช้นำออก",
+  "editor.releaseToDelete": "ปล่อยเพื่อลบข้อความ",
 };

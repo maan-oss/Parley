@@ -199,14 +199,14 @@ export const pa: Translation<typeof en> = {
   "recordingVideo": "ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
   "recordingVideoNames_one": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
   "recordingVideoNames_other": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹਨ",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR ਕੋਡ ਸਕੈਨ ਕਰੋ",
+  "new.scanQrHint": "ਕਿਸੇ ਦਾ ਕੋਡ ਸਕੈਨ ਕਰਕੇ ਉਸਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
+  "contactLink.message": "ਸੁਨੇਹਾ",
+  "contactLink.opening": "ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
+  "contactLink.notNow": "ਹੁਣ ਨਹੀਂ",
+  "contactLink.self": "ਇਹ ਤੁਹਾਡਾ ਆਪਣਾ QR ਕੋਡ ਹੈ। ਲੋਕ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਲਈ ਇਸਨੂੰ ਸਕੈਨ ਕਰਦੇ ਹਨ।",
+  "contactLink.signedOut": "{name} ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਲਈ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ।",
+  "contactLink.invalidTitle": "ਇਹ QR ਕੋਡ ਹੁਣ ਠੀਕ ਨਹੀਂ ਹੈ",
+  "contactLink.invalidText": "ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਰੀਸੈੱਟ ਕੀਤਾ ਗਿਆ ਹੋਵੇ। ਉਸ ਵਿਅਕਤੀ ਤੋਂ ਉਸਦਾ ਮੌਜੂਦਾ ਕੋਡ ਜਾਂ ਲਿੰਕ ਮੰਗੋ।",
+  "contactLink.openParley": "Parley ਖੋਲ੍ਹੋ",
 };

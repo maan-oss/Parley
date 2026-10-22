@@ -140,17 +140,17 @@ export const hu: Translation<typeof en> = {
   "font.mono": "Írógép",
   "story.more": "További lehetőségek",
   "story.message": "Üzenet ide: {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Kékeszöld",
+  "bg.green": "Zöld",
+  "bg.blue": "Kék",
+  "bg.indigo": "Indigó",
+  "bg.violet": "Ibolya",
+  "bg.magenta": "Bíbor",
+  "bg.rose": "Rózsa",
+  "bg.coral": "Korall",
+  "bg.orange": "Narancs",
+  "bg.amber": "Borostyán",
+  "bg.slate": "Palaszürke",
+  "bg.midnight": "Éjkék",
+  "bg.cream": "Krém",
 };

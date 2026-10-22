@@ -483,28 +483,28 @@ export const et: Translation<typeof en> = {
   "privacy.filterNeverSub": "Kõigi kõned, kes saavad teile helistada, helisevad.",
   "privacy.filterAsk": "Küsi, miks nad helistavad",
   "privacy.filterAskSub": "Neil palutakse öelda, kes nad on ja miks nad helistavad. Näete nende sõnu, kui telefon heliseb, ja otsustate, kas vastata.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Teie nimi ja foto, imporditavad vestlused ja teavitused",
+  "help.a4": "Avage Kõned ja puudutage nuppu Plaani või puudutage kellegi teabes nuppu Plaani. Valige, kellega, päev ja kellaaeg. Parley tuletab teile viis minutit varem meelde ja kõne algab selle kaardilt jaotises Tulevased.",
+  "help.a5": "Puudutage grupis kõnenuppu. Hääl- või videokõne heliseb kõigil grupiliikmetel, kes on vabad; häälvestlus ei helise kellelgi ja teised liituvad, millal soovivad. Iga grupiliige saab käimasoleva kõnega liituda vestluse ülaosas olevalt ribalt. Kuni 16 inimest.",
+  "locked.note": "Vestluse lukk hoiab vestlused teie ekraanidel varjul ja nende teavitustes ei kuvata nimesid ega teksti. Lukustatud vestlused on otsast-lõpuni krüptitud nagu iga teine vestlus; PIN-kood peidab need ainult selles seadmes.",
+  "qr.open": "QR-kood",
+  "qr.title": "QR-kood",
+  "qr.mine": "Minu kood",
+  "qr.scan": "Skanni kood",
+  "qr.contact": "Parley kontakt",
+  "qr.codeLabel": "QR-kood, et saata Parleys sõnum kontaktile {name}",
+  "qr.private": "Teie QR-kood on privaatne. Igaüks, kellega seda jagate, saab selle skannida ja teile sõnumi saata, isegi kui muidu saavad teile kirjutada ainult teie kontaktid.",
+  "qr.copyLink": "Kopeeri link",
+  "qr.copied": "Link kopeeriti",
+  "qr.shareText": "Saada Parleys sõnum kontaktile {name}",
+  "qr.reset": "Lähtesta QR-kood",
+  "qr.resetTitle": "Kas lähtestada teie QR-kood?",
+  "qr.resetBody": "Teie praegune QR-kood ja link lakkavad töötamast. Kõik, kellel need on, vajavad teie uut koodi.",
+  "qr.resetAction": "Lähtesta",
+  "qr.resetDone": "QR-kood lähtestati",
+  "qr.pointCamera": "Suunake kaamera Parley QR-koodile",
+  "qr.scanHint": "Skannige kellegi Parley QR-kood, et näha, kes see on, ja talle sõnum saata.",
+  "qr.fromPhoto": "Skanni fotolt",
+  "qr.scanAgain": "Skanni uuesti",
+  "qr.reading": "Foto lugemine…",
 };

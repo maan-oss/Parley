@@ -173,17 +173,17 @@ export const ar: Translation<typeof en> = {
   "font.mono": "آلة كاتبة",
   "story.more": "خيارات أخرى",
   "story.message": "مراسلة {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "أزرق مخضر",
+  "bg.green": "أخضر",
+  "bg.blue": "أزرق",
+  "bg.indigo": "نيلي",
+  "bg.violet": "بنفسجي",
+  "bg.magenta": "فوشيا",
+  "bg.rose": "وردي",
+  "bg.coral": "مرجاني",
+  "bg.orange": "برتقالي",
+  "bg.amber": "كهرماني",
+  "bg.slate": "أردوازي",
+  "bg.midnight": "أزرق ليلي",
+  "bg.cream": "كريمي",
 };

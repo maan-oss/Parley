@@ -140,17 +140,17 @@ export const uz: Translation<typeof en> = {
   "font.mono": "Mashinka",
   "story.more": "Boshqa variantlar",
   "story.message": "{name} ga xabar",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Moviy-yashil",
+  "bg.green": "Yashil",
+  "bg.blue": "Ko‘k",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Binafsha",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Pushti",
+  "bg.coral": "Marjon",
+  "bg.orange": "To‘q sariq",
+  "bg.amber": "Qahrabo",
+  "bg.slate": "Ko‘kimtir kulrang",
+  "bg.midnight": "To‘q ko‘k",
+  "bg.cream": "Krem",
 };

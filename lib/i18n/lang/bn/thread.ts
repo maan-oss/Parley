@@ -342,17 +342,17 @@ export const bn: Translation<typeof en> = {
   "videoNote.muted": "শব্দ ছাড়া চলছে",
   "videoNote.yours": "আপনার ভিডিও মেসেজ",
   "videoNote.theirs": "একটি ভিডিও মেসেজ",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড। শুধু এই চ্যাটের লোকেরাই এগুলো পড়তে, শুনতে বা শেয়ার করতে পারেন।",
+  "intro.learnMore": "আরও জানুন",
+  "intro.encryptedGroup": "মেসেজ ও কল এন্ড-টু-এন্ড এনক্রিপ্টেড। শুধু এই গ্রুপের লোকেরাই এগুলো পড়তে, শুনতে বা শেয়ার করতে পারেন।",
+  "event.past": "এমন একটি সময় বেছে নিন যা এখনও পেরিয়ে যায়নি।",
+  "wallpaper.doodles": "আঁকিবুঁকি",
+  "wallpaper.sage": "ধূসর সবুজ",
+  "wallpaper.mint": "পুদিনা",
+  "wallpaper.sky": "আকাশি",
+  "wallpaper.iris": "আইরিস",
+  "wallpaper.lavender": "ল্যাভেন্ডার",
+  "wallpaper.blush": "হালকা গোলাপি",
+  "wallpaper.peach": "পিচ",
+  "wallpaper.butter": "মাখনরঙা",
 };

@@ -326,10 +326,10 @@ export const ro: Translation<typeof en> = {
   "media.cameraMissing": "Nu s-a găsit nicio cameră. Conectați una și încercați din nou.",
   "media.cameraBusy": "Camera dumneavoastră este folosită de o altă aplicație. Închideți-o și încercați din nou.",
   "media.cameraUnsupported": "Acest browser nu poate înregistra video aici. Mesajele video au nevoie de o conexiune sigură (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Acest cod QR nu mai este valid. Cereți unul nou.",
+  "qr.ownCode": "Acesta este propriul dumneavoastră cod QR.",
+  "qr.notParley": "Acel cod QR nu este un cod Parley.",
+  "qr.noCode": "Nu s-a găsit niciun cod QR în fotografia respectivă. Încercați una în care codul este clar și ocupă o parte mai mare din imagine.",
+  "qr.photoUnreadable": "Fotografia respectivă nu poate fi deschisă.",
+  "qr.cameraUnavailable": "Camera nu este disponibilă. Scanați în schimb dintr-o fotografie.",
 };

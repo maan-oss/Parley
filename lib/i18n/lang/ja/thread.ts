@@ -342,17 +342,17 @@ export const ja: Translation<typeof en> = {
   "videoNote.muted": "音声なしで再生中",
   "videoNote.yours": "あなたのビデオメッセージ",
   "videoNote.theirs": "ビデオメッセージ",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "メッセージと通話はエンドツーエンドで暗号化されています。内容を読んだり、聞いたり、共有したりできるのは、このチャットの参加者だけです。",
+  "intro.learnMore": "詳しく見る",
+  "intro.encryptedGroup": "メッセージと通話はエンドツーエンドで暗号化されています。内容を読んだり、聞いたり、共有したりできるのは、このグループのメンバーだけです。",
+  "event.past": "まだ過ぎていない時刻を選んでください。",
+  "wallpaper.doodles": "落書き",
+  "wallpaper.sage": "セージ",
+  "wallpaper.mint": "ミント",
+  "wallpaper.sky": "空",
+  "wallpaper.iris": "アイリス",
+  "wallpaper.lavender": "ラベンダー",
+  "wallpaper.blush": "ほんのりピンク",
+  "wallpaper.peach": "ピーチ",
+  "wallpaper.butter": "バター",
 };

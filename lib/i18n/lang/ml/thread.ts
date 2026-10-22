@@ -342,17 +342,17 @@ export const ml: Translation<typeof en> = {
   "videoNote.muted": "ശബ്ദമില്ലാതെ പ്ലേ ചെയ്യുന്നു",
   "videoNote.yours": "നിങ്ങളുടെ വീഡിയോ സന്ദേശം",
   "videoNote.theirs": "ഒരു വീഡിയോ സന്ദേശം",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "സന്ദേശങ്ങളും കോളുകളും എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്. ഈ ചാറ്റിലുള്ളവർക്ക് മാത്രമേ അവ വായിക്കാനോ കേൾക്കാനോ പങ്കിടാനോ കഴിയൂ.",
+  "intro.learnMore": "കൂടുതലറിയുക",
+  "intro.encryptedGroup": "സന്ദേശങ്ങളും കോളുകളും എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്. ഈ ഗ്രൂപ്പിലുള്ളവർക്ക് മാത്രമേ അവ വായിക്കാനോ കേൾക്കാനോ പങ്കിടാനോ കഴിയൂ.",
+  "event.past": "ഇതുവരെ കഴിഞ്ഞിട്ടില്ലാത്ത ഒരു സമയം തിരഞ്ഞെടുക്കുക.",
+  "wallpaper.doodles": "കുത്തിവരകൾ",
+  "wallpaper.sage": "ചാരപ്പച്ച",
+  "wallpaper.mint": "പുതിന",
+  "wallpaper.sky": "ആകാശം",
+  "wallpaper.iris": "ഐറിസ്",
+  "wallpaper.lavender": "ലാവെൻഡർ",
+  "wallpaper.blush": "ഇളം റോസ്",
+  "wallpaper.peach": "പീച്ച്",
+  "wallpaper.butter": "വെണ്ണ",
 };

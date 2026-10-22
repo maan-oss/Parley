@@ -151,17 +151,17 @@ export const lv: Translation<typeof en> = {
   "font.mono": "Rakstāmmašīna",
   "story.more": "Papildu iespējas",
   "story.message": "Rakstīt: {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Zilganzaļš",
+  "bg.green": "Zaļš",
+  "bg.blue": "Zils",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violets",
+  "bg.magenta": "Fuksija",
+  "bg.rose": "Rozā",
+  "bg.coral": "Korallis",
+  "bg.orange": "Oranžs",
+  "bg.amber": "Dzintars",
+  "bg.slate": "Pelēkzils",
+  "bg.midnight": "Pusnakts",
+  "bg.cream": "Krēmkrāsa",
 };

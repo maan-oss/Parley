@@ -134,31 +134,31 @@ export const ko: Translation<typeof en> = {
   "files.uploading": "업로드 중…",
   "sendOriginal": "원본 보내기",
   "sendOriginalOn": "찍은 그대로 원본 파일을 보내요",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "갤러리",
+  "attach.event": "일정",
+  "videoSend.label": "동영상 보내기",
+  "videoSend.preview": "보낼 동영상",
+  "videoSend.close": "이 동영상 보내지 않기",
+  "editor.undoStep": "실행 취소",
+  "editor.reset": "초기화",
+  "editor.originalNoEdits": "“원본 보내기”를 켜면 편집 내용 없이 찍은 그대로 사진을 보내요.",
+  "editor.addText": "텍스트 추가",
+  "editor.draw": "그리기",
+  "editor.penSize": "펜 굵기",
+  "editor.textSize": "글자 크기",
+  "editor.colour": "색상",
+  "editor.color.white": "흰색",
+  "editor.color.black": "검은색",
+  "editor.color.red": "빨간색",
+  "editor.color.orange": "주황색",
+  "editor.color.yellow": "노란색",
+  "editor.color.green": "초록색",
+  "editor.color.blue": "파란색",
+  "editor.color.purple": "보라색",
+  "editor.textBox": "텍스트에 배경색 넣기",
+  "editor.textField": "텍스트",
+  "editor.textPlaceholder": "내용을 입력하세요",
+  "editor.textItem": "텍스트: {text}",
+  "editor.textHint": "드래그해서 이동하고, 두 손가락으로 크기를 바꾸거나 회전하고, 탭해서 수정하세요. 키보드에서는 화살표 키로 이동하고, 플러스와 마이너스로 크기를 바꾸고, Enter로 수정하고, Delete로 삭제해요.",
+  "editor.releaseToDelete": "손을 떼면 텍스트가 삭제돼요",
 };

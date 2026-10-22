@@ -317,10 +317,10 @@ export const zhTW: Translation<typeof en> = {
   "media.cameraMissing": "找不到相機。請連接相機後再試一次。",
   "media.cameraBusy": "你的相機正被其他應用程式使用。請關閉該應用程式後再試一次。",
   "media.cameraUnsupported": "此瀏覽器無法在此錄製影片。影片訊息需要安全（HTTPS）連線。",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "這個 QR code 已失效。請索取新的 QR code。",
+  "qr.ownCode": "這是你自己的 QR code。",
+  "qr.notParley": "該 QR code 不是 Parley 的 QR code。",
+  "qr.noCode": "在該照片中找不到 QR code。請改用 QR code 清晰、且在畫面中占比較大的照片。",
+  "qr.photoUnreadable": "無法開啟該照片。",
+  "qr.cameraUnavailable": "無法使用相機。請改為從照片掃描。",
 };

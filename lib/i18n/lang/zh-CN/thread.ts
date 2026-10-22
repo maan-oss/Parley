@@ -342,17 +342,17 @@ export const zhCN: Translation<typeof en> = {
   "videoNote.muted": "正在静音播放",
   "videoNote.yours": "你的视频消息",
   "videoNote.theirs": "一条视频消息",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "消息和通话已端到端加密。只有此聊天中的成员可以阅读、收听或分享它们。",
+  "intro.learnMore": "了解详情",
+  "intro.encryptedGroup": "消息和通话已端到端加密。只有此群组中的成员可以阅读、收听或分享它们。",
+  "event.past": "请选择一个尚未过去的时间。",
+  "wallpaper.doodles": "涂鸦",
+  "wallpaper.sage": "鼠尾草",
+  "wallpaper.mint": "薄荷",
+  "wallpaper.sky": "天空",
+  "wallpaper.iris": "鸢尾",
+  "wallpaper.lavender": "薰衣草",
+  "wallpaper.blush": "腮红",
+  "wallpaper.peach": "蜜桃",
+  "wallpaper.butter": "奶油黄",
 };

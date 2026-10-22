@@ -199,14 +199,14 @@ export const zhTW: Translation<typeof en> = {
   "recordingVideo": "錄製影片中",
   "recordingVideoNames_one": "{names} 正在錄製影片",
   "recordingVideoNames_other": "{names} 正在錄製影片",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "掃描 QR code",
+  "new.scanQrHint": "掃描對方的 QR code 即可傳訊息給對方",
+  "contactLink.message": "傳訊息",
+  "contactLink.opening": "開啟中…",
+  "contactLink.notNow": "稍後再說",
+  "contactLink.self": "這是你自己的 QR code。其他人掃描後即可傳訊息給你。",
+  "contactLink.signedOut": "登入 Parley 即可傳訊息給 {name}。",
+  "contactLink.invalidTitle": "這個 QR code 已失效",
+  "contactLink.invalidText": "這個 QR code 可能已重設。請向對方索取目前的 QR code 或連結。",
+  "contactLink.openParley": "開啟 Parley",
 };

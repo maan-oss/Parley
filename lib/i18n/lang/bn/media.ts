@@ -134,31 +134,31 @@ export const bn: Translation<typeof en> = {
   "files.uploading": "আপলোড হচ্ছে…",
   "sendOriginal": "আসল ফাইল পাঠান",
   "sendOriginalOn": "আসল ফাইল যেভাবে তোলা হয়েছিল সেভাবে পাঠানো হচ্ছে",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "গ্যালারি",
+  "attach.event": "ইভেন্ট",
+  "videoSend.label": "ভিডিও পাঠান",
+  "videoSend.preview": "আপনি যে ভিডিওটি পাঠাচ্ছেন",
+  "videoSend.close": "এই ভিডিওটি পাঠাবেন না",
+  "editor.undoStep": "পূর্বাবস্থায় ফেরান",
+  "editor.reset": "রিসেট করুন",
+  "editor.originalNoEdits": "আসল ফাইল পাঠান চালু থাকলে ছবিটি যেভাবে তোলা হয়েছিল সেভাবেই যায়, আপনার সম্পাদনা ছাড়া।",
+  "editor.addText": "লেখা যোগ করুন",
+  "editor.draw": "আঁকুন",
+  "editor.penSize": "কলমের আকার",
+  "editor.textSize": "লেখার আকার",
+  "editor.colour": "রং",
+  "editor.color.white": "সাদা",
+  "editor.color.black": "কালো",
+  "editor.color.red": "লাল",
+  "editor.color.orange": "কমলা",
+  "editor.color.yellow": "হলুদ",
+  "editor.color.green": "সবুজ",
+  "editor.color.blue": "নীল",
+  "editor.color.purple": "বেগুনি",
+  "editor.textBox": "রঙিন বাক্সে লেখা",
+  "editor.textField": "লেখা",
+  "editor.textPlaceholder": "কিছু লিখুন",
+  "editor.textItem": "লেখা: {text}",
+  "editor.textHint": "সরাতে টেনে আনুন, আকার বদলাতে বা ঘোরাতে দুই আঙুলে পিঞ্চ করুন, বদলাতে ট্যাপ করুন। কিবোর্ডে তীর চিহ্ন দিয়ে সরান, প্লাস ও মাইনাস দিয়ে আকার বদলান, Enter দিয়ে বদলান এবং Delete দিয়ে সরিয়ে দিন।",
+  "editor.releaseToDelete": "লেখা মুছতে ছেড়ে দিন",
 };

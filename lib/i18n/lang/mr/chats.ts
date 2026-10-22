@@ -199,14 +199,14 @@ export const mr: Translation<typeof en> = {
   "recordingVideo": "व्हिडिओ रेकॉर्ड करत आहेत",
   "recordingVideoNames_one": "{names} व्हिडिओ रेकॉर्ड करत आहे",
   "recordingVideoNames_other": "{names} व्हिडिओ रेकॉर्ड करत आहेत",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR कोड स्कॅन करा",
+  "new.scanQrHint": "एखाद्याचा कोड स्कॅन करून त्यांना संदेश पाठवा",
+  "contactLink.message": "संदेश",
+  "contactLink.opening": "उघडत आहे…",
+  "contactLink.notNow": "आत्ता नको",
+  "contactLink.self": "हा तुमचा स्वतःचा QR कोड आहे. तुम्हाला संदेश पाठवण्यासाठी लोक तो स्कॅन करतात.",
+  "contactLink.signedOut": "{name} ला संदेश पाठवण्यासाठी Parley मध्ये साइन इन करा.",
+  "contactLink.invalidTitle": "हा QR कोड आता वैध नाही",
+  "contactLink.invalidText": "तो रीसेट केला गेला असू शकतो. त्या व्यक्तीकडे त्यांचा सध्याचा कोड किंवा लिंक मागा.",
+  "contactLink.openParley": "Parley उघडा",
 };

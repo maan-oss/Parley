@@ -134,31 +134,31 @@ export const kk: Translation<typeof en> = {
   "files.uploading": "Жүктелуде…",
   "sendOriginal": "Түпнұсқаны жіберу",
   "sendOriginalOn": "Түпнұсқа файл түсірілгендей жіберілуде",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Галерея",
+  "attach.event": "Іс-шара",
+  "videoSend.label": "Бейне жіберу",
+  "videoSend.preview": "Жіберіп жатқан бейнеңіз",
+  "videoSend.close": "Бұл бейнені жібермеу",
+  "editor.undoStep": "Болдырмау",
+  "editor.reset": "Қалпына келтіру",
+  "editor.originalNoEdits": "“Түпнұсқаны жіберу” суретті түсірілген күйінде, өңдеулеріңізсіз жібереді.",
+  "editor.addText": "Мәтін қосу",
+  "editor.draw": "Сурет салу",
+  "editor.penSize": "Қалам өлшемі",
+  "editor.textSize": "Мәтін өлшемі",
+  "editor.colour": "Түс",
+  "editor.color.white": "Ақ",
+  "editor.color.black": "Қара",
+  "editor.color.red": "Қызыл",
+  "editor.color.orange": "Қызғылт сары",
+  "editor.color.yellow": "Сары",
+  "editor.color.green": "Жасыл",
+  "editor.color.blue": "Көк",
+  "editor.color.purple": "Күлгін",
+  "editor.textBox": "Түсті фондағы мәтін",
+  "editor.textField": "Мәтін",
+  "editor.textPlaceholder": "Бірдеңе жазыңыз",
+  "editor.textItem": "Мәтін: {text}",
+  "editor.textHint": "Жылжыту үшін сүйреңіз, өлшемін өзгерту немесе бұру үшін екі саусақпен қысыңыз, өзгерту үшін түртіңіз. Пернетақтада бағыт пернелері оны жылжытады, плюс пен минус өлшемін өзгертеді, Enter өзгертеді, ал Delete жояды.",
+  "editor.releaseToDelete": "Мәтінді жою үшін босатыңыз",
 };

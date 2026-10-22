@@ -303,12 +303,12 @@ export const lo: Translation<typeof en> = {
   "delete.reportText": "ບອກ Parley ວ່າມີຫຍັງຜິດ, ແລ້ວຈຶ່ງລຶບແຊັດ.",
   "delete.groupReport": "ລາຍງານ, ອອກ ແລະ ລຶບ",
   "delete.groupReportText": "ບອກ Parley ວ່າມີຫຍັງຜິດ ກ່ອນທ່ານຈະອອກ.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
+  "encryption.groupExplain": "ມີແຕ່ຄົນໃນກຸ່ມນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້. ແມ່ນແຕ່ເຊີບເວີຂອງ Parley ກໍເຮັດບໍ່ໄດ້.",
+  "encryption.groupSealed": "ເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ",
+  "encryption.groupMessages": "ຂໍ້ຄວາມ, ຮູບ, ວິດີໂອ, ຂໍ້ຄວາມສຽງ ແລະ ເອກະສານ",
+  "encryption.groupPolls": "ແບບສຳຫຼວດ ແລະ ສະຖານທີ່ທີ່ແບ່ງປັນ",
+  "encryption.groupCalls": "ການໂທສຽງ ແລະ ວິດີໂອ",
+  "encryption.groupName": "ຊື່ ແລະ ຄຳອະທິບາຍຂອງກຸ່ມ",
+  "encryption.groupNotYet": "ຍັງບໍ່ໄດ້ເຂົ້າລະຫັດ: ຮູບກຸ່ມ, ໃຜຢູ່ໃນກຸ່ມ ແລະ ໃຜເປັນຜູ້ດູແລ, ກິດຈະກຳ, ປະຕິກິລິຍາ ແລະ ຂໍ້ຄວາມທີ່ປັກໝຸດ.",
 };

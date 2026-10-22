@@ -137,31 +137,31 @@ export const lt: Translation<typeof en> = {
   "files.uploading": "Įkeliama…",
   "sendOriginal": "Siųsti originalą",
   "sendOriginalOn": "Siunčiamas originalus failas, kaip jis buvo nufotografuotas",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galerija",
+  "attach.event": "Įvykis",
+  "videoSend.label": "Siųsti vaizdo įrašą",
+  "videoSend.preview": "Vaizdo įrašas, kurį siunčiate",
+  "videoSend.close": "Nesiųsti šio vaizdo įrašo",
+  "editor.undoStep": "Anuliuoti",
+  "editor.reset": "Atkurti",
+  "editor.originalNoEdits": "„Siųsti originalą“ išsiunčia nuotrauką tokią, kokia buvo nufotografuota, be jūsų pakeitimų.",
+  "editor.addText": "Pridėti tekstą",
+  "editor.draw": "Piešti",
+  "editor.penSize": "Rašiklio dydis",
+  "editor.textSize": "Teksto dydis",
+  "editor.colour": "Spalva",
+  "editor.color.white": "Balta",
+  "editor.color.black": "Juoda",
+  "editor.color.red": "Raudona",
+  "editor.color.orange": "Oranžinė",
+  "editor.color.yellow": "Geltona",
+  "editor.color.green": "Žalia",
+  "editor.color.blue": "Mėlyna",
+  "editor.color.purple": "Violetinė",
+  "editor.textBox": "Tekstas spalvotame fone",
+  "editor.textField": "Tekstas",
+  "editor.textPlaceholder": "Įveskite ką nors",
+  "editor.textItem": "Tekstas: {text}",
+  "editor.textHint": "Vilkite, kad perkeltumėte, suspauskite pirštais, kad pakeistumėte dydį ar pasuktumėte, palieskite, kad pakeistumėte. Klaviatūra: rodyklių klavišai jį perkelia, pliusas ir minusas keičia dydį, Enter pakeičia, o Delete pašalina.",
+  "editor.releaseToDelete": "Atleiskite, kad ištrintumėte tekstą",
 };

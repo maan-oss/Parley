@@ -483,28 +483,28 @@ export const fil: Translation<typeof en> = {
   "privacy.filterNeverSub": "Tutunog ang tawag ng sinumang maaaring tumawag sa iyo.",
   "privacy.filterAsk": "Itanong kung bakit sila tumatawag",
   "privacy.filterAskSub": "Hihilingin sa kanilang sabihin kung sino sila at bakit sila tumatawag. Makikita mo ang kanilang mga salita habang nagri-ring, at ikaw ang magpapasya kung sasagutin.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Ang iyong pangalan at larawan, mga chat na ii-import, at mga alerto",
+  "help.a4": "Buksan ang Mga Tawag at i-tap ang Mag-iskedyul, o i-tap ang Mag-iskedyul sa impormasyon ng isang tao. Pumili kung sino, araw at oras. Ipapaalala ito sa iyo ng Parley limang minuto bago, at magsisimula ang tawag mula sa card nito sa ilalim ng Paparating.",
+  "help.a5": "I-tap ang call button sa isang grupo. Nagri-ring ang voice o video call sa lahat ng nasa grupo na libre; walang nire-ring ang voice chat at sasali ang iba kung kailan nila gusto. Puwedeng sumali ang sinuman sa grupo sa kasalukuyang tawag mula sa banner sa itaas ng chat. Hanggang 16 na tao.",
+  "locked.note": "Itinatago ng Chat lock ang mga chat sa iyong mga screen, at walang pangalan o teksto ang mga alerto nito. Naka-end-to-end encrypt ang mga naka-lock na chat gaya ng iba pang chat; itinatago lang sila ng PIN sa device na ito.",
+  "qr.open": "QR code",
+  "qr.title": "QR code",
+  "qr.mine": "Aking code",
+  "qr.scan": "I-scan ang code",
+  "qr.contact": "Contact sa Parley",
+  "qr.codeLabel": "QR code para i-message si {name} sa Parley",
+  "qr.private": "Pribado ang iyong QR code. Ang sinumang pagbahagian mo nito ay maaaring i-scan ito para i-message ka, kahit ang mga contact mo lang ang puwedeng mag-message sa iyo.",
+  "qr.copyLink": "Kopyahin ang link",
+  "qr.copied": "Nakopya na ang link",
+  "qr.shareText": "I-message si {name} sa Parley",
+  "qr.reset": "I-reset ang QR code",
+  "qr.resetTitle": "I-reset ang iyong QR code?",
+  "qr.resetBody": "Hihinto sa paggana ang iyong kasalukuyang QR code at link. Kakailanganin ng sinumang may hawak nito ang iyong bagong code.",
+  "qr.resetAction": "I-reset",
+  "qr.resetDone": "Na-reset ang QR code",
+  "qr.pointCamera": "Itutok ang camera sa isang Parley QR code",
+  "qr.scanHint": "I-scan ang Parley QR code ng isang tao para makita kung sino siya at ma-message siya.",
+  "qr.fromPhoto": "Mag-scan mula sa larawan",
+  "qr.scanAgain": "I-scan ulit",
+  "qr.reading": "Binabasa ang larawan…",
 };

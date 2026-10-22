@@ -486,28 +486,28 @@ export const gu: Translation<typeof en> = {
   "privacy.filterNeverSub": "જે કોઈ તમને કૉલ કરી શકે છે તેમના કૉલ વાગે છે.",
   "privacy.filterAsk": "તેઓ શા માટે કૉલ કરે છે તે પૂછો",
   "privacy.filterAskSub": "તેમને પોતે કોણ છે અને શા માટે કૉલ કરી રહ્યા છે તે કહેવાનું કહેવામાં આવે છે. રિંગ વાગે ત્યારે તમે તેમના શબ્દો જુઓ છો, અને જવાબ આપવો કે નહીં તે નક્કી કરો છો.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "તમારું નામ અને ફોટો, આયાત કરવાની ચૅટ, અને નોટિફિકેશન",
+  "help.a4": "કૉલ ખોલો અને “શેડ્યૂલ કરો” પર ટૅપ કરો, અથવા કોઈની માહિતીમાં “શેડ્યૂલ કરો” પર ટૅપ કરો. કોની સાથે, કયો દિવસ અને કયો સમય પસંદ કરો. Parley તમને પાંચ મિનિટ પહેલાં યાદ અપાવે છે, અને કૉલ “આવનારા” હેઠળ તેના કાર્ડમાંથી શરૂ થાય છે.",
+  "help.a5": "ગ્રુપમાં કૉલ બટન પર ટૅપ કરો. વૉઇસ કે વિડિયો કૉલ ગ્રુપમાંના જે લોકો ફ્રી હોય તે બધાને રિંગ કરે છે; વૉઇસ ચૅટ કોઈને રિંગ કરતી નથી અને બીજા લોકો ઇચ્છે ત્યારે જોડાય છે. ગ્રુપમાંની કોઈ પણ વ્યક્તિ ચૅટની ટોચ પરના બૅનરમાંથી ચાલુ કૉલમાં જોડાઈ શકે છે. વધુમાં વધુ 16 લોકો.",
+  "locked.note": "ચૅટ લૉક ચૅટને તમારી સ્ક્રીન પર નજરથી દૂર રાખે છે, અને તેમના નોટિફિકેશનમાં કોઈ નામ કે લખાણ દેખાતું નથી. લૉક કરેલી ચૅટ બીજી બધી ચૅટની જેમ એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ છે; PIN તેમને ફક્ત આ ડિવાઇસ પર છુપાવે છે.",
+  "qr.open": "QR કોડ",
+  "qr.title": "QR કોડ",
+  "qr.mine": "મારો કોડ",
+  "qr.scan": "કોડ સ્કૅન કરો",
+  "qr.contact": "Parley સંપર્ક",
+  "qr.codeLabel": "Parley પર {name}ને મેસેજ કરવા માટે QR કોડ",
+  "qr.private": "તમારો QR કોડ ખાનગી છે. તમે જેની સાથે તે શેર કરો છો તે કોઈ પણ તેને સ્કૅન કરીને તમને મેસેજ કરી શકે છે, ભલે તમને ફક્ત તમારા સંપર્કો જ મેસેજ કરી શકતા હોય.",
+  "qr.copyLink": "લિંક કૉપી કરો",
+  "qr.copied": "લિંક કૉપી થઈ ગઈ",
+  "qr.shareText": "Parley પર {name}ને મેસેજ કરો",
+  "qr.reset": "QR કોડ રીસેટ કરો",
+  "qr.resetTitle": "તમારો QR કોડ રીસેટ કરશો?",
+  "qr.resetBody": "તમારો હાલનો QR કોડ અને લિંક કામ કરતાં બંધ થઈ જશે. જેમની પાસે તે છે તેમને તમારા નવા કોડની જરૂર પડશે.",
+  "qr.resetAction": "રીસેટ કરો",
+  "qr.resetDone": "QR કોડ રીસેટ થયો",
+  "qr.pointCamera": "કૅમેરાને Parley QR કોડ તરફ રાખો",
+  "qr.scanHint": "કોઈનો Parley QR કોડ સ્કૅન કરીને જુઓ કે તે કોણ છે અને તેમને મેસેજ કરો.",
+  "qr.fromPhoto": "ફોટામાંથી સ્કૅન કરો",
+  "qr.scanAgain": "ફરી સ્કૅન કરો",
+  "qr.reading": "ફોટો વાંચી રહ્યા છીએ…",
 };

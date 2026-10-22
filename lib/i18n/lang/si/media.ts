@@ -134,31 +134,31 @@ export const si: Translation<typeof en> = {
   "files.uploading": "උඩුගත කරමින්…",
   "sendOriginal": "මුල් ගොනුව යවන්න",
   "sendOriginalOn": "ගන්නා ලද ආකාරයටම මුල් ගොනුව යවමින්",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "ගැලරිය",
+  "attach.event": "සිදුවීම",
+  "videoSend.label": "වීඩියෝව යවන්න",
+  "videoSend.preview": "ඔබ යවන වීඩියෝව",
+  "videoSend.close": "මෙම වීඩියෝව යවන්න එපා",
+  "editor.undoStep": "පසුගමනය කරන්න",
+  "editor.reset": "යළි සකසන්න",
+  "editor.originalNoEdits": "“මුල් ගොනුව යවන්න” ඔබේ සංස්කරණ නොමැතිව, ගත් ආකාරයටම ඡායාරූපය යවයි.",
+  "editor.addText": "පෙළ එකතු කරන්න",
+  "editor.draw": "අඳින්න",
+  "editor.penSize": "පෑනේ ප්‍රමාණය",
+  "editor.textSize": "පෙළේ ප්‍රමාණය",
+  "editor.colour": "වර්ණය",
+  "editor.color.white": "සුදු",
+  "editor.color.black": "කළු",
+  "editor.color.red": "රතු",
+  "editor.color.orange": "තැඹිලි",
+  "editor.color.yellow": "කහ",
+  "editor.color.green": "කොළ",
+  "editor.color.blue": "නිල්",
+  "editor.color.purple": "දම්",
+  "editor.textBox": "වර්ණ පෙට්ටියක් මත පෙළ",
+  "editor.textField": "පෙළ",
+  "editor.textPlaceholder": "යමක් ටයිප් කරන්න",
+  "editor.textItem": "පෙළ: {text}",
+  "editor.textHint": "ගෙන යාමට අදින්න, ප්‍රමාණය වෙනස් කිරීමට හෝ කරකැවීමට ඇඟිලි දෙකෙන් පින්ච් කරන්න, වෙනස් කිරීමට තට්ටු කරන්න. යතුරු පුවරුවෙන්, ඊතල යතුරු එය ගෙන යයි, ප්ලස් සහ මයිනස් ප්‍රමාණය වෙනස් කරයි, Enter එය වෙනස් කරයි සහ Delete එය ඉවත් කරයි.",
+  "editor.releaseToDelete": "පෙළ මැකීමට අත හරින්න",
 };

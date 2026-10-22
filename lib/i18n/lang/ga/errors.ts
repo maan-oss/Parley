@@ -332,10 +332,10 @@ export const ga: Translation<typeof en> = {
   "media.cameraMissing": "Níor aimsíodh ceamara. Ceangail ceann agus bain triail eile as.",
   "media.cameraBusy": "Tá do cheamara in úsáid ag aip eile. Dún í agus bain triail eile as.",
   "media.cameraUnsupported": "Ní féidir leis an mbrabhsálaí seo físeán a thaifeadadh anseo. Teastaíonn nasc slán (HTTPS) do nótaí físe.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Níl an cód QR seo bailí a thuilleadh. Iarr ceann nua.",
+  "qr.ownCode": "Is é seo do chód QR féin.",
+  "qr.notParley": "Ní cód Parley é an cód QR sin.",
+  "qr.noCode": "Níor aimsíodh cód QR sa ghrianghraf sin. Bain triail as ceann ina bhfuil an cód géar agus ina líonann sé níos mó den phictiúr.",
+  "qr.photoUnreadable": "Ní féidir an grianghraf sin a oscailt.",
+  "qr.cameraUnavailable": "Níl an ceamara ar fáil. Scan ó ghrianghraf ina ionad sin.",
 };

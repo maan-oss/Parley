@@ -142,31 +142,31 @@ export const sl: Translation<typeof en> = {
   "files.uploading": "Nalaganje…",
   "sendOriginal": "Pošlji original",
   "sendOriginalOn": "Pošilja se izvirna datoteka, kakršna je bila posneta",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galerija",
+  "attach.event": "Dogodek",
+  "videoSend.label": "Pošlji videoposnetek",
+  "videoSend.preview": "Videoposnetek, ki ga pošiljate",
+  "videoSend.close": "Ne pošlji tega videoposnetka",
+  "editor.undoStep": "Razveljavi",
+  "editor.reset": "Ponastavi",
+  "editor.originalNoEdits": "Možnost „Pošlji original“ pošlje fotografijo, kakršna je bila posneta, brez vaših urejanj.",
+  "editor.addText": "Dodaj besedilo",
+  "editor.draw": "Riši",
+  "editor.penSize": "Debelina peresa",
+  "editor.textSize": "Velikost besedila",
+  "editor.colour": "Barva",
+  "editor.color.white": "Bela",
+  "editor.color.black": "Črna",
+  "editor.color.red": "Rdeča",
+  "editor.color.orange": "Oranžna",
+  "editor.color.yellow": "Rumena",
+  "editor.color.green": "Zelena",
+  "editor.color.blue": "Modra",
+  "editor.color.purple": "Vijolična",
+  "editor.textBox": "Besedilo na barvnem polju",
+  "editor.textField": "Besedilo",
+  "editor.textPlaceholder": "Napišite nekaj",
+  "editor.textItem": "Besedilo: {text}",
+  "editor.textHint": "Povlecite, da ga premaknete, s prstoma mu spremenite velikost ali ga zavrtite, dotaknite se ga, da ga spremenite. S tipkovnico ga puščične tipke premikajo, plus in minus mu spreminjata velikost, Enter ga spremeni, Delete pa odstrani.",
+  "editor.releaseToDelete": "Spustite, da izbrišete besedilo",
 };

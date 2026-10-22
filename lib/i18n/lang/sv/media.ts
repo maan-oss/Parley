@@ -134,31 +134,31 @@ export const sv: Translation<typeof en> = {
   "files.uploading": "Laddar upp…",
   "sendOriginal": "Skicka original",
   "sendOriginalOn": "Den ursprungliga filen skickas, så som den togs",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galleri",
+  "attach.event": "Evenemang",
+  "videoSend.label": "Skicka video",
+  "videoSend.preview": "Videon ni skickar",
+  "videoSend.close": "Skicka inte den här videon",
+  "editor.undoStep": "Ångra",
+  "editor.reset": "Återställ",
+  "editor.originalNoEdits": "”Skicka original” skickar fotot så som det togs, utan era ändringar.",
+  "editor.addText": "Lägg till text",
+  "editor.draw": "Rita",
+  "editor.penSize": "Pennstorlek",
+  "editor.textSize": "Textstorlek",
+  "editor.colour": "Färg",
+  "editor.color.white": "Vit",
+  "editor.color.black": "Svart",
+  "editor.color.red": "Röd",
+  "editor.color.orange": "Orange",
+  "editor.color.yellow": "Gul",
+  "editor.color.green": "Grön",
+  "editor.color.blue": "Blå",
+  "editor.color.purple": "Lila",
+  "editor.textBox": "Text på färgad ruta",
+  "editor.textField": "Text",
+  "editor.textPlaceholder": "Skriv något",
+  "editor.textItem": "Text: {text}",
+  "editor.textHint": "Dra för att flytta den, nyp för att ändra storlek eller vrida den, tryck för att ändra den. Med tangentbordet flyttar piltangenterna den, plus och minus ändrar storleken, Enter ändrar den och Delete tar bort den.",
+  "editor.releaseToDelete": "Släpp för att ta bort texten",
 };

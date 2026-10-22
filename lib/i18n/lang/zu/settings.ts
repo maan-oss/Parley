@@ -483,28 +483,28 @@ export const zu: Translation<typeof en> = {
   "privacy.filterNeverSub": "Noma ubani ongakushayela, ikholi yakhe iyaklinga.",
   "privacy.filterAsk": "Buza ukuthi kungani beshayela",
   "privacy.filterAskSub": "Bayacelwa ukuthi basho ukuthi bangobani nokuthi kungani beshayela. Ubona amazwi abo lapho ikholi iklinga, bese unquma ukuthi uyaphendula yini.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Igama nesithombe sakho, izingxoxo ozozingenisa, nezaziso",
+  "help.a4": "Vula Amakholi bese uthepha Hlela, noma uthephe Hlela olwazini lomuntu. Khetha ubani, usuku nesikhathi. I-Parley izokukhumbuza imizuzu emihlanu ngaphambili, futhi ikholi iqala ekhadini layo ngaphansi kokuthi Azayo.",
+  "help.a5": "Thepha inkinobho yekholi eqenjini. Ikholi yezwi noma yevidiyo ikhalela wonke umuntu oseqenjini ongaxakekile; ingxoxo yezwi ayikhaleli muntu futhi abanye bajoyina uma befuna. Noma ubani oseqenjini angajoyina ikholi eqhubekayo esuka kusibhengezo esiphezulu sengxoxo. Kufika kubantu abangu-16.",
+  "locked.note": "Ukukhiya kwengxoxo kufihla izingxoxo ezikrinini zakho, futhi izaziso zazo azikhombisi amagama noma umbhalo. Izingxoxo ezikhiyiwe zibethelwe ukusukela esandleni kuya esandleni njengazo zonke ezinye izingxoxo; i-PIN izifihla kule divayisi kuphela.",
+  "qr.open": "Ikhodi ye-QR",
+  "qr.title": "Ikhodi ye-QR",
+  "qr.mine": "Ikhodi yami",
+  "qr.scan": "Skena ikhodi",
+  "qr.contact": "Oxhumana naye ku-Parley",
+  "qr.codeLabel": "Ikhodi ye-QR yokuthumelela u-{name} umlayezo ku-Parley",
+  "qr.private": "Ikhodi yakho ye-QR iyimfihlo. Noma ubani owabelana naye ngayo angayiskena ukuze akuthumelele umlayezo, ngisho noma oxhumana nabo kuphela abangakuthumelela.",
+  "qr.copyLink": "Kopisha ixhumanisi",
+  "qr.copied": "Ixhumanisi likopishiwe",
+  "qr.shareText": "Thumelela u-{name} umlayezo ku-Parley",
+  "qr.reset": "Setha kabusha ikhodi ye-QR",
+  "qr.resetTitle": "Setha kabusha ikhodi yakho ye-QR?",
+  "qr.resetBody": "Ikhodi yakho ye-QR yamanje nexhumanisi kuzoyeka ukusebenza. Noma ubani onakho uzodinga ikhodi yakho entsha.",
+  "qr.resetAction": "Setha kabusha",
+  "qr.resetDone": "Ikhodi ye-QR isethwe kabusha",
+  "qr.pointCamera": "Khombisa ikhamera kukhodi ye-QR ye-Parley",
+  "qr.scanHint": "Skena ikhodi ye-QR ye-Parley yomuntu ukuze ubone ukuthi ungubani futhi umthumelele umlayezo.",
+  "qr.fromPhoto": "Skena esithombeni",
+  "qr.scanAgain": "Skena futhi",
+  "qr.reading": "Kufundwa isithombe…",
 };

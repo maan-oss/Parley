@@ -342,17 +342,17 @@ export const kn: Translation<typeof en> = {
   "videoNote.muted": "ಧ್ವನಿಯಿಲ್ಲದೆ ಪ್ಲೇ ಆಗುತ್ತಿದೆ",
   "videoNote.yours": "ನಿಮ್ಮ ವೀಡಿಯೊ ಸಂದೇಶ",
   "videoNote.theirs": "ಒಂದು ವೀಡಿಯೊ ಸಂದೇಶ",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ. ಈ ಚಾಟ್‌ನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು.",
+  "intro.learnMore": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+  "intro.encryptedGroup": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ. ಈ ಗುಂಪಿನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು.",
+  "event.past": "ಇನ್ನೂ ಕಳೆಯದ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+  "wallpaper.doodles": "ಡೂಡಲ್",
+  "wallpaper.sage": "ತುಳಸಿ",
+  "wallpaper.mint": "ಪುದೀನ",
+  "wallpaper.sky": "ಆಕಾಶ",
+  "wallpaper.iris": "ನೀಲಕಮಲ",
+  "wallpaper.lavender": "ಲ್ಯಾವೆಂಡರ್",
+  "wallpaper.blush": "ತಿಳಿ ಗುಲಾಬಿ",
+  "wallpaper.peach": "ಪೀಚ್",
+  "wallpaper.butter": "ಬೆಣ್ಣೆ",
 };

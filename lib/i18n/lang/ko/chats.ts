@@ -199,14 +199,14 @@ export const ko: Translation<typeof en> = {
   "recordingVideo": "동영상 녹화 중",
   "recordingVideoNames_one": "{names} 동영상 녹화 중",
   "recordingVideoNames_other": "{names} 동영상 녹화 중",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR 코드 스캔",
+  "new.scanQrHint": "상대방의 코드를 스캔해서 메시지 보내기",
+  "contactLink.message": "메시지",
+  "contactLink.opening": "여는 중…",
+  "contactLink.notNow": "나중에",
+  "contactLink.self": "내 QR 코드예요. 다른 사람이 이 코드를 스캔하면 나에게 메시지를 보낼 수 있어요.",
+  "contactLink.signedOut": "{name}님에게 메시지를 보내려면 Parley에 로그인하세요.",
+  "contactLink.invalidTitle": "더 이상 유효하지 않은 QR 코드예요",
+  "contactLink.invalidText": "재설정되었을 수 있어요. 상대방에게 현재 코드나 링크를 요청하세요.",
+  "contactLink.openParley": "Parley 열기",
 };

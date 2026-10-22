@@ -356,17 +356,17 @@ export const lt: Translation<typeof en> = {
   "videoNote.muted": "Atkuriama be garso",
   "videoNote.yours": "Jūsų vaizdo žinutė",
   "videoNote.theirs": "Vaizdo žinutė",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Žinutės ir skambučiai šifruojami nuo galo iki galo. Juos skaityti, klausytis ar bendrinti gali tik šio pokalbio dalyviai.",
+  "intro.learnMore": "Sužinoti daugiau",
+  "intro.encryptedGroup": "Žinutės ir skambučiai šifruojami nuo galo iki galo. Juos skaityti, klausytis ar bendrinti gali tik šios grupės nariai.",
+  "event.past": "Pasirinkite laiką, kuris dar nepraėjo.",
+  "wallpaper.doodles": "Piešinukai",
+  "wallpaper.sage": "Šalavijas",
+  "wallpaper.mint": "Mėta",
+  "wallpaper.sky": "Dangus",
+  "wallpaper.iris": "Vilkdalgis",
+  "wallpaper.lavender": "Levanda",
+  "wallpaper.blush": "Skaistalai",
+  "wallpaper.peach": "Persikas",
+  "wallpaper.butter": "Sviestas",
 };

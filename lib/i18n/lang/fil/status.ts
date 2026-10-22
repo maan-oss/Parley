@@ -140,17 +140,17 @@ export const fil: Translation<typeof en> = {
   "font.mono": "Typewriter",
   "story.more": "Higit pang opsyon",
   "story.message": "Mag-message kay {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Teal",
+  "bg.green": "Berde",
+  "bg.blue": "Asul",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Biyoleta",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Rosas",
+  "bg.coral": "Koral",
+  "bg.orange": "Kahel",
+  "bg.amber": "Amber",
+  "bg.slate": "Slate",
+  "bg.midnight": "Hatinggabi",
+  "bg.cream": "Krema",
 };

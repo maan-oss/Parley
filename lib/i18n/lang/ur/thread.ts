@@ -342,17 +342,17 @@ export const ur: Translation<typeof en> = {
   "videoNote.muted": "آواز کے بغیر چل رہا ہے",
   "videoNote.yours": "آپ کا ویڈیو پیغام",
   "videoNote.theirs": "ایک ویڈیو پیغام",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "پیغامات اور کالز اینڈ ٹو اینڈ انکرپٹڈ ہیں۔ صرف اس چیٹ کے لوگ انہیں پڑھ، سن یا شیئر کر سکتے ہیں۔",
+  "intro.learnMore": "مزید جانیں",
+  "intro.encryptedGroup": "پیغامات اور کالز اینڈ ٹو اینڈ انکرپٹڈ ہیں۔ صرف اس گروپ کے لوگ انہیں پڑھ، سن یا شیئر کر سکتے ہیں۔",
+  "event.past": "ایسا وقت منتخب کریں جو ابھی گزرا نہ ہو۔",
+  "wallpaper.doodles": "خاکے",
+  "wallpaper.sage": "ہلکا سبز",
+  "wallpaper.mint": "پودینہ",
+  "wallpaper.sky": "آسمان",
+  "wallpaper.iris": "آئرس",
+  "wallpaper.lavender": "لیونڈر",
+  "wallpaper.blush": "ہلکا گلابی",
+  "wallpaper.peach": "آڑو",
+  "wallpaper.butter": "مکھن",
 };

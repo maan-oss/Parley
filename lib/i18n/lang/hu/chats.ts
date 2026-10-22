@@ -199,14 +199,14 @@ export const hu: Translation<typeof en> = {
   "recordingVideo": "videóüzenetet rögzít",
   "recordingVideoNames_one": "{names} videóüzenetet rögzít",
   "recordingVideoNames_other": "{names} videóüzenetet rögzít",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR-kód beolvasása",
+  "new.scanQrHint": "Üzenetküldés valakinek a kódja beolvasásával",
+  "contactLink.message": "Üzenet",
+  "contactLink.opening": "Megnyitás…",
+  "contactLink.notNow": "Most nem",
+  "contactLink.self": "Ez az Ön saját QR-kódja. Mások ennek beolvasásával küldhetnek Önnek üzenetet.",
+  "contactLink.signedOut": "Jelentkezzen be a Parleyba, ha üzenetet szeretne küldeni {name} számára.",
+  "contactLink.invalidTitle": "Ez a QR-kód már nem érvényes",
+  "contactLink.invalidText": "Lehet, hogy visszaállították. Kérje el az illetőtől az aktuális kódját vagy hivatkozását.",
+  "contactLink.openParley": "Parley megnyitása",
 };

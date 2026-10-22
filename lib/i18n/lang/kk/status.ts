@@ -140,17 +140,17 @@ export const kk: Translation<typeof en> = {
   "font.mono": "Машинка",
   "story.more": "Басқа опциялар",
   "story.message": "{name} адамына хабар",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Көгілдір-жасыл",
+  "bg.green": "Жасыл",
+  "bg.blue": "Көк",
+  "bg.indigo": "Индиго",
+  "bg.violet": "Күлгін",
+  "bg.magenta": "Маджента",
+  "bg.rose": "Қызғылт",
+  "bg.coral": "Маржан",
+  "bg.orange": "Қызғылт сары",
+  "bg.amber": "Кәріптас",
+  "bg.slate": "Көкшіл сұр",
+  "bg.midnight": "Түнгі көк",
+  "bg.cream": "Кілегей",
 };

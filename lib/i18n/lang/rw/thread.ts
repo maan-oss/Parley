@@ -342,17 +342,17 @@ export const rw: Translation<typeof en> = {
   "videoNote.muted": "Irimo gukina nta jwi",
   "videoNote.yours": "Ubutumwa bwawe bwa video",
   "videoNote.theirs": "Ubutumwa bwa video",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye. Abari muri iki kiganiro gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza.",
+  "intro.learnMore": "Menya byinshi",
+  "intro.encryptedGroup": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye. Abari muri iri tsinda gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza.",
+  "event.past": "Hitamo igihe kitarahita.",
+  "wallpaper.doodles": "Udushushanyo",
+  "wallpaper.sage": "Icyatsi cy’ivu",
+  "wallpaper.mint": "Icyatsi cyoroshye",
+  "wallpaper.sky": "Ijuru",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Lavanda",
+  "wallpaper.blush": "Iroza ryoroshye",
+  "wallpaper.peach": "Icunga ryoroshye",
+  "wallpaper.butter": "Amavuta",
 };

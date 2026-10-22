@@ -318,10 +318,10 @@ export const fi: Translation<typeof en> = {
   "media.cameraMissing": "Kameraa ei löytynyt. Liitä kamera ja yritä uudelleen.",
   "media.cameraBusy": "Toinen sovellus käyttää kameraanne. Sulje se ja yritä uudelleen.",
   "media.cameraUnsupported": "Tämä selain ei voi tallentaa videota täällä. Videoviestit vaativat suojatun (HTTPS) yhteyden.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Tämä QR-koodi ei ole enää voimassa. Pyydä uusi.",
+  "qr.ownCode": "Tämä on oma QR-koodinne.",
+  "qr.notParley": "Tämä QR-koodi ei ole Parley-koodi.",
+  "qr.noCode": "Kuvasta ei löytynyt QR-koodia. Kokeile kuvaa, jossa koodi on tarkka ja täyttää suuremman osan kuvasta.",
+  "qr.photoUnreadable": "Kuvaa ei voi avata.",
+  "qr.cameraUnavailable": "Kamera ei ole käytettävissä. Skannaa koodi kuvasta.",
 };

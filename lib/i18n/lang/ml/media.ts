@@ -134,31 +134,31 @@ export const ml: Translation<typeof en> = {
   "files.uploading": "അപ്‌ലോഡ് ചെയ്യുന്നു…",
   "sendOriginal": "ഒറിജിനൽ അയയ്ക്കുക",
   "sendOriginalOn": "എടുത്തപ്പോഴുള്ള അതേ ഒറിജിനൽ ഫയൽ അയയ്ക്കുന്നു",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "ഗാലറി",
+  "attach.event": "ഇവന്റ്",
+  "videoSend.label": "വീഡിയോ അയയ്ക്കുക",
+  "videoSend.preview": "നിങ്ങൾ അയയ്ക്കുന്ന വീഡിയോ",
+  "videoSend.close": "ഈ വീഡിയോ അയയ്ക്കരുത്",
+  "editor.undoStep": "പഴയപടിയാക്കുക",
+  "editor.reset": "റീസെറ്റ് ചെയ്യുക",
+  "editor.originalNoEdits": "“ഒറിജിനൽ അയയ്ക്കുക” നിങ്ങളുടെ എഡിറ്റുകൾ ഇല്ലാതെ, എടുത്തപ്പോഴുള്ളതുപോലെ ഫോട്ടോ അയയ്ക്കും.",
+  "editor.addText": "ടെക്സ്റ്റ് ചേർക്കുക",
+  "editor.draw": "വരയ്ക്കുക",
+  "editor.penSize": "പേനയുടെ വലുപ്പം",
+  "editor.textSize": "ടെക്സ്റ്റിന്റെ വലുപ്പം",
+  "editor.colour": "നിറം",
+  "editor.color.white": "വെള്ള",
+  "editor.color.black": "കറുപ്പ്",
+  "editor.color.red": "ചുവപ്പ്",
+  "editor.color.orange": "ഓറഞ്ച്",
+  "editor.color.yellow": "മഞ്ഞ",
+  "editor.color.green": "പച്ച",
+  "editor.color.blue": "നീല",
+  "editor.color.purple": "പർപ്പിൾ",
+  "editor.textBox": "നിറമുള്ള ബോക്സിൽ ടെക്സ്റ്റ്",
+  "editor.textField": "ടെക്സ്റ്റ്",
+  "editor.textPlaceholder": "എന്തെങ്കിലും ടൈപ്പ് ചെയ്യുക",
+  "editor.textItem": "ടെക്സ്റ്റ്: {text}",
+  "editor.textHint": "നീക്കാൻ വലിച്ചിടുക, വലുപ്പം മാറ്റാനോ തിരിക്കാനോ പിഞ്ച് ചെയ്യുക, മാറ്റാൻ ടാപ്പ് ചെയ്യുക. കീബോർഡിൽ, അമ്പടയാള കീകൾ അത് നീക്കും, പ്ലസും മൈനസും വലുപ്പം മാറ്റും, Enter അത് മാറ്റും, Delete അത് നീക്കം ചെയ്യും.",
+  "editor.releaseToDelete": "ടെക്സ്റ്റ് ഡിലീറ്റ് ചെയ്യാൻ വിടുക",
 };

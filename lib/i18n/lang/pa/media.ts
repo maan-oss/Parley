@@ -134,31 +134,31 @@ export const pa: Translation<typeof en> = {
   "files.uploading": "ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
   "sendOriginal": "ਅਸਲੀ ਭੇਜੋ",
   "sendOriginalOn": "ਅਸਲੀ ਫ਼ਾਈਲ ਜਿਵੇਂ ਲਈ ਗਈ ਸੀ, ਉਸੇ ਤਰ੍ਹਾਂ ਭੇਜੀ ਜਾ ਰਹੀ ਹੈ",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "ਗੈਲਰੀ",
+  "attach.event": "ਇਵੈਂਟ",
+  "videoSend.label": "ਵੀਡੀਓ ਭੇਜੋ",
+  "videoSend.preview": "ਜੋ ਵੀਡੀਓ ਤੁਸੀਂ ਭੇਜ ਰਹੇ ਹੋ",
+  "videoSend.close": "ਇਹ ਵੀਡੀਓ ਨਾ ਭੇਜੋ",
+  "editor.undoStep": "ਵਾਪਸ ਕਰੋ",
+  "editor.reset": "ਰੀਸੈੱਟ ਕਰੋ",
+  "editor.originalNoEdits": "“ਅਸਲੀ ਭੇਜੋ” ਫ਼ੋਟੋ ਨੂੰ ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਤੋਂ ਬਿਨਾਂ, ਜਿਵੇਂ ਲਈ ਗਈ ਸੀ ਉਸੇ ਤਰ੍ਹਾਂ ਭੇਜਦਾ ਹੈ।",
+  "editor.addText": "ਟੈਕਸਟ ਜੋੜੋ",
+  "editor.draw": "ਡਰਾਅ ਕਰੋ",
+  "editor.penSize": "ਪੈੱਨ ਦਾ ਆਕਾਰ",
+  "editor.textSize": "ਟੈਕਸਟ ਦਾ ਆਕਾਰ",
+  "editor.colour": "ਰੰਗ",
+  "editor.color.white": "ਚਿੱਟਾ",
+  "editor.color.black": "ਕਾਲਾ",
+  "editor.color.red": "ਲਾਲ",
+  "editor.color.orange": "ਸੰਤਰੀ",
+  "editor.color.yellow": "ਪੀਲਾ",
+  "editor.color.green": "ਹਰਾ",
+  "editor.color.blue": "ਨੀਲਾ",
+  "editor.color.purple": "ਜਾਮਨੀ",
+  "editor.textBox": "ਰੰਗਦਾਰ ਡੱਬੇ 'ਤੇ ਟੈਕਸਟ",
+  "editor.textField": "ਟੈਕਸਟ",
+  "editor.textPlaceholder": "ਕੁਝ ਲਿਖੋ",
+  "editor.textItem": "ਟੈਕਸਟ: {text}",
+  "editor.textHint": "ਹਿਲਾਉਣ ਲਈ ਘਸੀਟੋ, ਆਕਾਰ ਬਦਲਣ ਜਾਂ ਘੁਮਾਉਣ ਲਈ ਚੂੰਢੀ ਕਰੋ, ਬਦਲਣ ਲਈ ਦਬਾਓ। ਕੀਬੋਰਡ ਨਾਲ, ਤੀਰ ਵਾਲੇ ਬਟਨ ਇਸਨੂੰ ਹਿਲਾਉਂਦੇ ਹਨ, ਪਲੱਸ ਅਤੇ ਮਾਈਨਸ ਆਕਾਰ ਬਦਲਦੇ ਹਨ, Enter ਇਸਨੂੰ ਬਦਲਦਾ ਹੈ ਅਤੇ Delete ਇਸਨੂੰ ਹਟਾਉਂਦਾ ਹੈ।",
+  "editor.releaseToDelete": "ਟੈਕਸਟ ਮਿਟਾਉਣ ਲਈ ਛੱਡੋ",
 };

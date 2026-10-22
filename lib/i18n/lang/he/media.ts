@@ -134,31 +134,31 @@ export const he: Translation<typeof en> = {
   "files.uploading": "מעלה…",
   "sendOriginal": "שלח את המקור",
   "sendOriginalOn": "הקובץ המקורי נשלח, כפי שצולם",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "גלריה",
+  "attach.event": "אירוע",
+  "videoSend.label": "שלח וידאו",
+  "videoSend.preview": "הווידאו שאתה שולח",
+  "videoSend.close": "אל תשלח את הווידאו הזה",
+  "editor.undoStep": "ביטול פעולה",
+  "editor.reset": "איפוס",
+  "editor.originalNoEdits": "'שלח את המקור' שולח את התמונה כפי שצולמה, בלי העריכות שלך.",
+  "editor.addText": "הוסף טקסט",
+  "editor.draw": "ציור",
+  "editor.penSize": "גודל העט",
+  "editor.textSize": "גודל טקסט",
+  "editor.colour": "צבע",
+  "editor.color.white": "לבן",
+  "editor.color.black": "שחור",
+  "editor.color.red": "אדום",
+  "editor.color.orange": "כתום",
+  "editor.color.yellow": "צהוב",
+  "editor.color.green": "ירוק",
+  "editor.color.blue": "כחול",
+  "editor.color.purple": "סגול",
+  "editor.textBox": "טקסט על רקע צבעוני",
+  "editor.textField": "טקסט",
+  "editor.textPlaceholder": "הקלד משהו",
+  "editor.textItem": "טקסט: {text}",
+  "editor.textHint": "גרור כדי להזיז, צבוט כדי לשנות את הגודל או לסובב, הקש כדי לשנות. במקלדת, מקשי החצים מזיזים, פלוס ומינוס משנים את הגודל, Enter משנה ו-Delete מסיר.",
+  "editor.releaseToDelete": "שחרר כדי למחוק את הטקסט",
 };

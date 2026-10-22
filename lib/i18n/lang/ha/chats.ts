@@ -199,14 +199,14 @@ export const ha: Translation<typeof en> = {
   "recordingVideo": "ana yin rikodin bidiyo",
   "recordingVideoNames_one": "{names} yana yin rikodin bidiyo",
   "recordingVideoNames_other": "{names} suna yin rikodin bidiyo",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Duba lambar QR",
+  "new.scanQrHint": "Aika wa wani saƙo ta hanyar duba lambarsa",
+  "contactLink.message": "Saƙo",
+  "contactLink.opening": "Ana buɗewa…",
+  "contactLink.notNow": "Ba yanzu ba",
+  "contactLink.self": "Wannan lambar QR ɗinku ce. Mutane suna duba ta don aika muku saƙo.",
+  "contactLink.signedOut": "Ku shiga Parley don aika saƙo ga {name}.",
+  "contactLink.invalidTitle": "Wannan lambar QR ba ta aiki kuma",
+  "contactLink.invalidText": "Wataƙila an sake saita ta. Ku tambayi mutumin lambarsa ko hanyar haɗinsa ta yanzu.",
+  "contactLink.openParley": "Buɗe Parley",
 };

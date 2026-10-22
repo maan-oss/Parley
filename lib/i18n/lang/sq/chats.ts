@@ -199,14 +199,14 @@ export const sq: Translation<typeof en> = {
   "recordingVideo": "po regjistron video",
   "recordingVideoNames_one": "{names} po regjistron video",
   "recordingVideoNames_other": "{names} po regjistrojnë video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Skano kodin QR",
+  "new.scanQrHint": "Shkruajini dikujt duke skanuar kodin e tij",
+  "contactLink.message": "Mesazh",
+  "contactLink.opening": "Duke hapur…",
+  "contactLink.notNow": "Jo tani",
+  "contactLink.self": "Ky është kodi juaj QR. Të tjerët e skanojnë për t’ju shkruar.",
+  "contactLink.signedOut": "Hyni në Parley për t’i shkruar {name}.",
+  "contactLink.invalidTitle": "Ky kod QR nuk është më i vlefshëm",
+  "contactLink.invalidText": "Mund të jetë rivendosur. Kërkojini personit kodin ose linkun e tij aktual.",
+  "contactLink.openParley": "Hap Parley",
 };

@@ -325,10 +325,10 @@ export const sk: Translation<typeof en> = {
   "media.cameraMissing": "Nenašla sa žiadna kamera. Pripojte ju a skúste to znova.",
   "media.cameraBusy": "Vašu kameru používa iná aplikácia. Zatvorte ju a skúste to znova.",
   "media.cameraUnsupported": "Tento prehliadač tu nemôže nahrávať video. Videosprávy vyžadujú zabezpečené pripojenie (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Tento QR kód už nie je platný. Požiadajte o nový.",
+  "qr.ownCode": "Toto je váš vlastný QR kód.",
+  "qr.notParley": "Tento QR kód nie je kódom Parley.",
+  "qr.noCode": "Na tejto fotke sa nenašiel žiadny QR kód. Skúste fotku, na ktorej je kód ostrý a zaberá väčšiu časť obrázka.",
+  "qr.photoUnreadable": "Túto fotku nemožno otvoriť.",
+  "qr.cameraUnavailable": "Kamera nie je k dispozícii. Naskenujte namiesto toho kód z fotky.",
 };

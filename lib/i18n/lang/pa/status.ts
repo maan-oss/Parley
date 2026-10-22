@@ -140,17 +140,17 @@ export const pa: Translation<typeof en> = {
   "font.mono": "ਟਾਈਪਰਾਈਟਰ",
   "story.more": "ਹੋਰ ਵਿਕਲਪ",
   "story.message": "{name} ਨੂੰ ਸੁਨੇਹਾ",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "ਫਿਰੋਜ਼ੀ",
+  "bg.green": "ਹਰਾ",
+  "bg.blue": "ਨੀਲਾ",
+  "bg.indigo": "ਇੰਡੀਗੋ",
+  "bg.violet": "ਬੈਂਗਣੀ",
+  "bg.magenta": "ਮੈਜੈਂਟਾ",
+  "bg.rose": "ਗੁਲਾਬੀ",
+  "bg.coral": "ਕੋਰਲ",
+  "bg.orange": "ਸੰਤਰੀ",
+  "bg.amber": "ਅੰਬਰ",
+  "bg.slate": "ਸਲੇਟੀ",
+  "bg.midnight": "ਅੱਧੀ ਰਾਤ",
+  "bg.cream": "ਕਰੀਮ",
 };

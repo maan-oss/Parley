@@ -134,31 +134,31 @@ export const fil: Translation<typeof en> = {
   "files.uploading": "Ina-upload…",
   "sendOriginal": "Ipadala ang orihinal",
   "sendOriginalOn": "Ipinapadala ang orihinal na file, gaya ng pagkakakuha nito",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Gallery",
+  "attach.event": "Event",
+  "videoSend.label": "Ipadala ang video",
+  "videoSend.preview": "Ang video na ipinapadala mo",
+  "videoSend.close": "Huwag ipadala ang video na ito",
+  "editor.undoStep": "I-undo",
+  "editor.reset": "I-reset",
+  "editor.originalNoEdits": "Ipinapadala ng “Ipadala ang orihinal” ang larawan gaya ng pagkakakuha nito, nang wala ang iyong mga edit.",
+  "editor.addText": "Magdagdag ng teksto",
+  "editor.draw": "Gumuhit",
+  "editor.penSize": "Laki ng pen",
+  "editor.textSize": "Laki ng teksto",
+  "editor.colour": "Kulay",
+  "editor.color.white": "Puti",
+  "editor.color.black": "Itim",
+  "editor.color.red": "Pula",
+  "editor.color.orange": "Kahel",
+  "editor.color.yellow": "Dilaw",
+  "editor.color.green": "Berde",
+  "editor.color.blue": "Asul",
+  "editor.color.purple": "Lila",
+  "editor.textBox": "Teksto sa may kulay na kahon",
+  "editor.textField": "Teksto",
+  "editor.textPlaceholder": "Mag-type ng kahit ano",
+  "editor.textItem": "Teksto: {text}",
+  "editor.textHint": "I-drag para ilipat, i-pinch para palakihin, paliitin o i-rotate, at i-tap para baguhin. Sa keyboard, inililipat ito ng mga arrow key, binabago ng plus at minus ang laki, binabago ito ng Enter at inaalis ito ng Delete.",
+  "editor.releaseToDelete": "Bitawan para burahin ang teksto",
 };

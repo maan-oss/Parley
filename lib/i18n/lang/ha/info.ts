@@ -303,12 +303,12 @@ export const ha: Translation<typeof en> = {
   "delete.reportText": "Ku gaya wa Parley abin da ba daidai ba, sannan ku goge hirar.",
   "delete.groupReport": "Kai rahoto, bar kuma goge",
   "delete.groupReportText": "Ku gaya wa Parley abin da ba daidai ba kafin ku tafi.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe",
+  "encryption.groupExplain": "Mutanen da ke cikin wannan rukuni ne kawai za su iya karanta su, sauraron su ko raba su. Ko sabar Parley ma ba za ta iya ba.",
+  "encryption.groupSealed": "An ɓoye daga ƙarshe zuwa ƙarshe",
+  "encryption.groupMessages": "Saƙonni, hotuna, bidiyo, saƙonnin murya da takardu",
+  "encryption.groupPolls": "Zaɓe da wuraren da aka raba",
+  "encryption.groupCalls": "Kiran murya da na bidiyo",
+  "encryption.groupName": "Sunan rukuni da bayaninsa",
+  "encryption.groupNotYet": "Ba a ɓoye su ba tukuna: hoton rukuni, waɗanda ke cikin rukuni da su waye admins ɗinsa, taruka, martani da saƙonnin da aka manna.",
 };

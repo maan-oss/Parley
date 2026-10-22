@@ -483,28 +483,28 @@ export const ky: Translation<typeof en> = {
   "privacy.filterNeverSub": "Сизге чала алган ар кимдин чалуусу шыңгырайт.",
   "privacy.filterAsk": "Эмне үчүн чалып жатканын суроо",
   "privacy.filterAskSub": "Алардан ким экенин жана эмне үчүн чалып жатканын айтуу суралат. Чалуу шыңгыраганда алардын сөздөрүн көрүп, жооп берүү-бербөөнү чечесиз.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Атыңыз жана сүрөтүңүз, импорттоло турган чаттар жана билдирмелер",
+  "help.a4": "Чалууларды ачып, «Пландоо» баскычын басыңыз же бирөөнүн маалыматында «Пландоо» баскычын басыңыз. Ким менен, кайсы күнү жана кайсы убакта экенин тандаңыз. Parley беш мүнөт мурун эскертет, ал эми чалуу «Алдыдагы» бөлүмүндөгү картасынан башталат.",
+  "help.a5": "Топтогу чалуу баскычын басыңыз. Үн же видео чалуу топтогу бош адамдардын баарына шыңгырайт; үн чаты эч кимге шыңгырабайт, башкалар каалаган убакта кошулат. Топтогу каалаган адам чаттын үстүндөгү баннерден жүрүп жаткан чалууга кошула алат. 16 адамга чейин.",
+  "locked.note": "Чат кулпусу чаттарды экрандарыңызда көздөн далда кармайт, ал эми алардын билдирмелеринде аты же текст көрсөтүлбөйт. Кулпуланган чаттар башка бардык чаттар сыяктуу эле башынан аягына чейин шифрленген; PIN код аларды ушул түзмөктө гана жашырат.",
+  "qr.open": "QR код",
+  "qr.title": "QR код",
+  "qr.mine": "Менин кодум",
+  "qr.scan": "Кодду сканерлөө",
+  "qr.contact": "Parley байланышы",
+  "qr.codeLabel": "Parley'де {name} адамга жазуу үчүн QR код",
+  "qr.private": "QR кодуңуз жеке. Аны ким менен бөлүшсөңүз да, ал аны сканерлеп, сизге жаза алат, сизге байланыштарыңыз гана жаза алса да.",
+  "qr.copyLink": "Шилтемени көчүрүү",
+  "qr.copied": "Шилтеме көчүрүлдү",
+  "qr.shareText": "Parley'де {name} адамга жазыңыз",
+  "qr.reset": "QR кодду кайра орнотуу",
+  "qr.resetTitle": "QR кодуңузду кайра орнотосузбу?",
+  "qr.resetBody": "Учурдагы QR кодуңуз жана шилтемеңиз иштебей калат. Алар бар адамдарга жаңы кодуңуз керек болот.",
+  "qr.resetAction": "Кайра орнотуу",
+  "qr.resetDone": "QR код кайра орнотулду",
+  "qr.pointCamera": "Камераны Parley QR кодуна багыттаңыз",
+  "qr.scanHint": "Бирөөнүн Parley QR кодун сканерлеп, ал ким экенин көрүп, ага жазыңыз.",
+  "qr.fromPhoto": "Сүрөттөн сканерлөө",
+  "qr.scanAgain": "Кайра сканерлөө",
+  "qr.reading": "Сүрөт окулууда…",
 };

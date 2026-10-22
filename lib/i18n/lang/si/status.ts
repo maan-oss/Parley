@@ -140,17 +140,17 @@ export const si: Translation<typeof en> = {
   "font.mono": "ටයිප්රයිටර්",
   "story.more": "තවත් විකල්ප",
   "story.message": "{name} ට පණිවිඩයක්",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "නිල් කොළ",
+  "bg.green": "කොළ",
+  "bg.blue": "නිල්",
+  "bg.indigo": "ඉන්ඩිගෝ",
+  "bg.violet": "වයලට්",
+  "bg.magenta": "මැජෙන්ටා",
+  "bg.rose": "රෝස",
+  "bg.coral": "කොරල්",
+  "bg.orange": "තැඹිලි",
+  "bg.amber": "ඇම්බර්",
+  "bg.slate": "අළු නිල්",
+  "bg.midnight": "මධ්‍යම රාත්‍රිය",
+  "bg.cream": "ක්‍රීම්",
 };

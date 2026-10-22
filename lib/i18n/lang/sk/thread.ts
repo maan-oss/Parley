@@ -357,17 +357,17 @@ export const sk: Translation<typeof en> = {
   "videoNote.muted": "Prehráva sa bez zvuku",
   "videoNote.yours": "Vaša videospráva",
   "videoNote.theirs": "Videospráva",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Správy a hovory sú end-to-end šifrované. Čítať, počúvať alebo zdieľať ich môžu iba ľudia v tejto konverzácii.",
+  "intro.learnMore": "Ďalšie informácie",
+  "intro.encryptedGroup": "Správy a hovory sú end-to-end šifrované. Čítať, počúvať alebo zdieľať ich môžu iba ľudia v tejto skupine.",
+  "event.past": "Vyberte čas, ktorý ešte neuplynul.",
+  "wallpaper.doodles": "Čmáranice",
+  "wallpaper.sage": "Šalviová",
+  "wallpaper.mint": "Mätová",
+  "wallpaper.sky": "Nebeská",
+  "wallpaper.iris": "Kosatcová",
+  "wallpaper.lavender": "Levanduľová",
+  "wallpaper.blush": "Púdrová",
+  "wallpaper.peach": "Broskyňová",
+  "wallpaper.butter": "Maslová",
 };

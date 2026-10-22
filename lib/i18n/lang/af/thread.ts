@@ -342,17 +342,17 @@ export const af: Translation<typeof en> = {
   "videoNote.muted": "Speel sonder klank",
   "videoNote.yours": "U videoboodskap",
   "videoNote.theirs": "’n Videoboodskap",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Boodskappe en oproepe is end-tot-end geënkripteer. Net mense in hierdie klets kan dit lees, daarna luister of dit deel.",
+  "intro.learnMore": "Kom meer te wete",
+  "intro.encryptedGroup": "Boodskappe en oproepe is end-tot-end geënkripteer. Net mense in hierdie groep kan dit lees, daarna luister of dit deel.",
+  "event.past": "Kies ’n tyd wat nog nie verby is nie.",
+  "wallpaper.doodles": "Krabbels",
+  "wallpaper.sage": "Salie",
+  "wallpaper.mint": "Mintgroen",
+  "wallpaper.sky": "Hemelblou",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Laventel",
+  "wallpaper.blush": "Bloos",
+  "wallpaper.peach": "Perske",
+  "wallpaper.butter": "Botter",
 };

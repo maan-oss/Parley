@@ -199,14 +199,14 @@ export const tr: Translation<typeof en> = {
   "recordingVideo": "video kaydediyor",
   "recordingVideoNames_one": "{names} video kaydediyor",
   "recordingVideoNames_other": "{names} video kaydediyor",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR kodu tara",
+  "new.scanQrHint": "Birinin kodunu tarayarak ona mesaj gönderin",
+  "contactLink.message": "Mesaj",
+  "contactLink.opening": "Açılıyor…",
+  "contactLink.notNow": "Şimdi değil",
+  "contactLink.self": "Bu sizin QR kodunuz. Başkaları size mesaj göndermek için bunu tarar.",
+  "contactLink.signedOut": "{name} kişisine mesaj göndermek için Parley’e giriş yapın.",
+  "contactLink.invalidTitle": "Bu QR kodu artık geçerli değil",
+  "contactLink.invalidText": "Sıfırlanmış olabilir. Kişiden güncel kodunu veya bağlantısını isteyin.",
+  "contactLink.openParley": "Parley’i aç",
 };

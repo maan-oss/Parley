@@ -134,31 +134,31 @@ export const ja: Translation<typeof en> = {
   "files.uploading": "アップロード中…",
   "sendOriginal": "オリジナルを送信",
   "sendOriginalOn": "撮影したままの元のファイルを送信します",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "ギャラリー",
+  "attach.event": "イベント",
+  "videoSend.label": "動画を送信",
+  "videoSend.preview": "送信する動画",
+  "videoSend.close": "この動画を送信しない",
+  "editor.undoStep": "元に戻す",
+  "editor.reset": "リセット",
+  "editor.originalNoEdits": "「オリジナルを送信」では、編集を反映せずに撮影したままの写真を送信します。",
+  "editor.addText": "テキストを追加",
+  "editor.draw": "描画",
+  "editor.penSize": "ペンの太さ",
+  "editor.textSize": "文字サイズ",
+  "editor.colour": "色",
+  "editor.color.white": "白",
+  "editor.color.black": "黒",
+  "editor.color.red": "赤",
+  "editor.color.orange": "オレンジ",
+  "editor.color.yellow": "黄",
+  "editor.color.green": "緑",
+  "editor.color.blue": "青",
+  "editor.color.purple": "紫",
+  "editor.textBox": "色付きの背景にテキスト",
+  "editor.textField": "テキスト",
+  "editor.textPlaceholder": "テキストを入力",
+  "editor.textItem": "テキスト：{text}",
+  "editor.textHint": "ドラッグで移動、ピンチでサイズ変更や回転、タップで編集できます。キーボードでは、矢印キーで移動、プラスとマイナスでサイズ変更、Enter で編集、Delete で削除します。",
+  "editor.releaseToDelete": "指を離すとテキストを削除します",
 };

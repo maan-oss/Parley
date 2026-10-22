@@ -316,10 +316,10 @@ export const sw: Translation<typeof en> = {
   "media.cameraMissing": "Kamera haikupatikana. Unganisha kamera kisha ujaribu tena.",
   "media.cameraBusy": "Kamera yako inatumiwa na programu nyingine. Ifunge kisha ujaribu tena.",
   "media.cameraUnsupported": "Kivinjari hiki hakiwezi kurekodi video hapa. Ujumbe wa video unahitaji muunganisho salama (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Msimbo huu wa QR si halali tena. Omba mpya.",
+  "qr.ownCode": "Huu ni msimbo wako wa QR.",
+  "qr.notParley": "Msimbo huo wa QR si msimbo wa Parley.",
+  "qr.noCode": "Hakuna msimbo wa QR uliopatikana kwenye picha hiyo. Jaribu picha ambayo msimbo uko wazi na unajaza sehemu kubwa zaidi ya picha.",
+  "qr.photoUnreadable": "Picha hiyo haiwezi kufunguliwa.",
+  "qr.cameraUnavailable": "Kamera haipatikani. Changanua kutoka kwenye picha badala yake.",
 };

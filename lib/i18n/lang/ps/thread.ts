@@ -342,17 +342,17 @@ export const ps: Translation<typeof en> = {
   "videoNote.muted": "بې غږه چلېږي",
   "videoNote.yours": "ستاسو ویډیويي پیغام",
   "videoNote.theirs": "یو ویډیويي پیغام",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي. یوازې په دې چټ کې خلک کولی شي دا ولولي، واوري یا یې شریک کړي.",
+  "intro.learnMore": "نور زده کړئ",
+  "intro.encryptedGroup": "پیغامونه او زنګونه له سره تر پایه انکرپت شوي دي. یوازې په دې ډله کې خلک کولی شي دا ولولي، واوري یا یې شریک کړي.",
+  "event.past": "داسې وخت وټاکئ چې لا نه وي تېر شوی.",
+  "wallpaper.doodles": "کرښې",
+  "wallpaper.sage": "خړ زرغون",
+  "wallpaper.mint": "پودینه",
+  "wallpaper.sky": "آسمان",
+  "wallpaper.iris": "سوسن",
+  "wallpaper.lavender": "اسطوخودوس",
+  "wallpaper.blush": "روښانه ګلابي",
+  "wallpaper.peach": "شفتالو",
+  "wallpaper.butter": "کوچ",
 };

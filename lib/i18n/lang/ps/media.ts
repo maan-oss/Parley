@@ -134,31 +134,31 @@ export const ps: Translation<typeof en> = {
   "files.uploading": "پورته کېږي…",
   "sendOriginal": "اصلي واستوئ",
   "sendOriginalOn": "اصلي فایل لکه څنګه چې اخیستل شوی، لیږل کیږي",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "ګالري",
+  "attach.event": "پېښه",
+  "videoSend.label": "ویډیو ولېږئ",
+  "videoSend.preview": "هغه ویډیو چې تاسو یې لېږئ",
+  "videoSend.close": "دا ویډیو مه لېږئ",
+  "editor.undoStep": "بېرته کړئ",
+  "editor.reset": "بیا تنظیم کړئ",
+  "editor.originalNoEdits": "«اصلي واستوئ» عکس لکه څنګه چې اخیستل شوی، ستاسو له سمونونو پرته لېږي.",
+  "editor.addText": "متن اضافه کړئ",
+  "editor.draw": "رسم کړئ",
+  "editor.penSize": "د قلم اندازه",
+  "editor.textSize": "د متن اندازه",
+  "editor.colour": "رنګ",
+  "editor.color.white": "سپین",
+  "editor.color.black": "تور",
+  "editor.color.red": "سور",
+  "editor.color.orange": "نارنجي",
+  "editor.color.yellow": "ژیړ",
+  "editor.color.green": "زرغون",
+  "editor.color.blue": "آبي",
+  "editor.color.purple": "بنفش",
+  "editor.textBox": "متن په رنګین بکس کې",
+  "editor.textField": "متن",
+  "editor.textPlaceholder": "یو څه ولیکئ",
+  "editor.textItem": "متن: {text}",
+  "editor.textHint": "د خوځولو لپاره یې کش کړئ، د اندازې بدلولو یا ګرځولو لپاره ګوتې سره نږدې یا لرې کړئ، د بدلولو لپاره ټک وکړئ. د کیبورډ سره، تیر کیلي یې خوځوي، جمع او منفي یې اندازه بدلوي، Enter یې بدلوي او Delete یې لرې کوي.",
+  "editor.releaseToDelete": "د متن د حذف لپاره یې پرېږدئ",
 };

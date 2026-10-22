@@ -303,12 +303,12 @@ export const mk: Translation<typeof en> = {
   "delete.reportText": "Кажете му на Parley што не е во ред, па избришете го разговорот.",
   "delete.groupReport": "Пријави, напушти и избриши",
   "delete.groupReportText": "Кажете му на Parley што не е во ред пред да заминете.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Пораките и повиците се шифрирани од крај до крај",
+  "encryption.groupExplain": "Само луѓето во оваа група можат да ги читаат, слушаат или споделуваат. Дури ни серверот на Parley не може.",
+  "encryption.groupSealed": "Шифрирано од крај до крај",
+  "encryption.groupMessages": "Пораки, фотографии, видеа, гласовни пораки и документи",
+  "encryption.groupPolls": "Анкети и споделени локации",
+  "encryption.groupCalls": "Гласовни и видео повици",
+  "encryption.groupName": "Името и описот на групата",
+  "encryption.groupNotYet": "Сè уште не е шифрирано: фотографијата на групата, кој е во групата и кои се нејзините администратори, настаните, реакциите и закачените пораки.",
 };

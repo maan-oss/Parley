@@ -328,12 +328,12 @@ export const ar: Translation<typeof en> = {
   "delete.reportText": "أخبر Parley بالمشكلة ثم احذف الدردشة.",
   "delete.groupReport": "الإبلاغ والمغادرة والحذف",
   "delete.groupReportText": "أخبر Parley بالمشكلة قبل أن تغادر.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "الرسائل والمكالمات مشفّرة من الطرف إلى الطرف",
+  "encryption.groupExplain": "لا يمكن إلا للأشخاص في هذه المجموعة قراءتها أو الاستماع إليها أو مشاركتها، ولا حتى خادم Parley.",
+  "encryption.groupSealed": "مشفّرة من الطرف إلى الطرف",
+  "encryption.groupMessages": "الرسائل والصور والفيديوهات والرسائل الصوتية والمستندات",
+  "encryption.groupPolls": "الاستطلاعات والمواقع المُشارَكة",
+  "encryption.groupCalls": "المكالمات الصوتية ومكالمات الفيديو",
+  "encryption.groupName": "اسم المجموعة ووصفها",
+  "encryption.groupNotYet": "غير مشفّر بعد: صورة المجموعة، ومن في المجموعة ومن مشرفوها، والأحداث، والتفاعلات، والرسائل المثبّتة.",
 };

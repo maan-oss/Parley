@@ -483,28 +483,28 @@ export const el: Translation<typeof en> = {
   "privacy.filterNeverSub": "Οι κλήσεις από όποιον μπορεί να σας καλέσει χτυπούν κανονικά.",
   "privacy.filterAsk": "Ερώτηση για τον λόγο της κλήσης",
   "privacy.filterAskSub": "Τους ζητείται να πουν ποιοι είναι και γιατί καλούν. Βλέπετε τα λόγια τους όταν χτυπάει το τηλέφωνο και αποφασίζετε αν θα απαντήσετε.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Το όνομα και η φωτογραφία σας, συνομιλίες για εισαγωγή και ειδοποιήσεις",
+  "help.a4": "Ανοίξτε τις Κλήσεις και πατήστε Προγραμματισμός ή πατήστε Προγραμματισμός στις πληροφορίες κάποιου. Επιλέξτε ποιον, μια μέρα και μια ώρα. Το Parley σας υπενθυμίζει πέντε λεπτά πριν και η κλήση ξεκινά από την κάρτα της στις Επερχόμενες.",
+  "help.a5": "Πατήστε το κουμπί κλήσης σε μια ομάδα. Μια φωνητική κλήση ή βιντεοκλήση καλεί όλους στην ομάδα που είναι διαθέσιμοι· μια φωνητική συνομιλία δεν καλεί κανέναν και οι άλλοι συμμετέχουν όποτε θέλουν. Οποιοσδήποτε στην ομάδα μπορεί να συμμετάσχει σε κλήση σε εξέλιξη από τη λωρίδα στο πάνω μέρος της συνομιλίας. Έως 16 άτομα.",
+  "locked.note": "Το Κλείδωμα συνομιλίας κρατά τις συνομιλίες μακριά από τα βλέμματα στις οθόνες σας, και οι ειδοποιήσεις τους δεν δείχνουν ονόματα ή κείμενο. Οι κλειδωμένες συνομιλίες είναι κρυπτογραφημένες από άκρο σε άκρο όπως κάθε άλλη συνομιλία· το PIN απλώς τις κρύβει σε αυτή τη συσκευή.",
+  "qr.open": "Κωδικός QR",
+  "qr.title": "Κωδικός QR",
+  "qr.mine": "Ο κωδικός μου",
+  "qr.scan": "Σάρωση κωδικού",
+  "qr.contact": "Επαφή Parley",
+  "qr.codeLabel": "Κωδικός QR για μήνυμα στον/στην {name} στο Parley",
+  "qr.private": "Ο κωδικός QR σας είναι ιδιωτικός. Όποιος τον λάβει από εσάς μπορεί να τον σαρώσει για να σας στείλει μήνυμα, ακόμη κι αν μόνο οι επαφές σας μπορούν να σας στέλνουν μηνύματα.",
+  "qr.copyLink": "Αντιγραφή συνδέσμου",
+  "qr.copied": "Ο σύνδεσμος αντιγράφηκε",
+  "qr.shareText": "Στείλτε μήνυμα στον/στην {name} στο Parley",
+  "qr.reset": "Επαναφορά κωδικού QR",
+  "qr.resetTitle": "Επαναφορά του κωδικού QR σας;",
+  "qr.resetBody": "Ο τρέχων κωδικός QR και ο σύνδεσμός σας θα σταματήσουν να λειτουργούν. Όποιος τα έχει θα χρειαστεί τον νέο σας κωδικό.",
+  "qr.resetAction": "Επαναφορά",
+  "qr.resetDone": "Έγινε επαναφορά του κωδικού QR",
+  "qr.pointCamera": "Στρέψτε την κάμερα σε έναν κωδικό QR του Parley",
+  "qr.scanHint": "Σαρώστε τον κωδικό QR του Parley κάποιου για να δείτε ποιος είναι και να του στείλετε μήνυμα.",
+  "qr.fromPhoto": "Σάρωση από φωτογραφία",
+  "qr.scanAgain": "Νέα σάρωση",
+  "qr.reading": "Ανάγνωση φωτογραφίας…",
 };

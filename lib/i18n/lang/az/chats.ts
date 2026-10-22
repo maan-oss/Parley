@@ -199,14 +199,14 @@ export const az: Translation<typeof en> = {
   "recordingVideo": "video yazır",
   "recordingVideoNames_one": "{names} video yazır",
   "recordingVideoNames_other": "{names} video yazır",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR kodu skan et",
+  "new.scanQrHint": "Kiminsə kodunu skan edərək ona mesaj yazın",
+  "contactLink.message": "Mesaj yaz",
+  "contactLink.opening": "Açılır…",
+  "contactLink.notNow": "Hal-hazırda yox",
+  "contactLink.self": "Bu, sizin öz QR kodunuzdur. İnsanlar sizə mesaj yazmaq üçün onu skan edir.",
+  "contactLink.signedOut": "{name} ilə yazışmaq üçün Parley-ə daxil olun.",
+  "contactLink.invalidTitle": "Bu QR kod artıq etibarlı deyil",
+  "contactLink.invalidText": "O, sıfırlanmış ola bilər. Həmin şəxsdən cari kodunu və ya keçidini istəyin.",
+  "contactLink.openParley": "Parley-i aç",
 };

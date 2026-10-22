@@ -378,17 +378,17 @@ export const ga: Translation<typeof en> = {
   "videoNote.muted": "Á sheinm gan fuaim",
   "videoNote.yours": "Do nóta físe",
   "videoNote.theirs": "Nóta físe",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann. Ní féidir ach leis na daoine sa chomhrá seo iad a léamh, éisteacht leo nó iad a roinnt.",
+  "intro.learnMore": "Tuilleadh eolais",
+  "intro.encryptedGroup": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann. Ní féidir ach leis na daoine sa ghrúpa seo iad a léamh, éisteacht leo nó iad a roinnt.",
+  "event.past": "Roghnaigh am nach bhfuil caite fós.",
+  "wallpaper.doodles": "Scriblíní",
+  "wallpaper.sage": "Sáiste",
+  "wallpaper.mint": "Miontas",
+  "wallpaper.sky": "Spéir",
+  "wallpaper.iris": "Goirmín",
+  "wallpaper.lavender": "Labhandar",
+  "wallpaper.blush": "Luisne",
+  "wallpaper.peach": "Péitseog",
+  "wallpaper.butter": "Im",
 };

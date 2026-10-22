@@ -303,12 +303,12 @@ export const si: Translation<typeof en> = {
   "delete.reportText": "Parley වෙත කුමක් වැරදිද කියන්න, ඉන්පසු චැට් එක මකන්න.",
   "delete.groupReport": "වාර්තා කර, ඉවත් වී මකන්න",
   "delete.groupReportText": "ඔබ යාමට පෙර Parley වෙත කුමක් වැරදිද කියන්න.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "පණිවිඩ සහ ඇමතුම් අන්ත-සිට-අන්ත සංකේතනය කර ඇත",
+  "encryption.groupExplain": "මෙම ග්‍රූප් එකේ සිටින අයට පමණක් ඒවා කියවීමට, ඇසීමට හෝ බෙදා ගැනීමට හැකිය. Parley සේවාදායකයට පවා නොහැක.",
+  "encryption.groupSealed": "අන්ත-සිට-අන්ත සංකේතනය කර ඇත",
+  "encryption.groupMessages": "පණිවිඩ, ඡායාරූප, වීඩියෝ, හඬ පණිවිඩ සහ ලේඛන",
+  "encryption.groupPolls": "ඡන්ද විමසීම් සහ බෙදාගත් ස්ථාන",
+  "encryption.groupCalls": "හඬ සහ වීඩියෝ ඇමතුම්",
+  "encryption.groupName": "ග්‍රූප් එකේ නම සහ විස්තරය",
+  "encryption.groupNotYet": "තවම සංකේතනය කර නැත: ග්‍රූප් ඡායාරූපය, ග්‍රූප් එකේ සිටින්නේ කවුද සහ එහි පරිපාලකයින් කවුද, සිදුවීම්, ප්‍රතික්‍රියා සහ ඉහළින් තබා ඇති පණිවිඩ.",
 };

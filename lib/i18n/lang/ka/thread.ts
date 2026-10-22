@@ -346,17 +346,17 @@ export const ka: Translation<typeof en> = {
   "videoNote.muted": "იკვრება ხმის გარეშე",
   "videoNote.yours": "თქვენი ვიდეოშეტყობინება",
   "videoNote.theirs": "ვიდეოშეტყობინება",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია. მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჩატის მონაწილეებს შეუძლიათ.",
+  "intro.learnMore": "გაიგეთ მეტი",
+  "intro.encryptedGroup": "შეტყობინებები და ზარები ბოლომდე დაშიფრულია. მათი წაკითხვა, მოსმენა ან გაზიარება მხოლოდ ამ ჯგუფის წევრებს შეუძლიათ.",
+  "event.past": "აირჩიეთ დრო, რომელიც ჯერ არ გასულა.",
+  "wallpaper.doodles": "ჯღაბნა",
+  "wallpaper.sage": "სალბი",
+  "wallpaper.mint": "პიტნა",
+  "wallpaper.sky": "ცა",
+  "wallpaper.iris": "ზამბახი",
+  "wallpaper.lavender": "ლავანდა",
+  "wallpaper.blush": "ღია ვარდისფერი",
+  "wallpaper.peach": "ატამი",
+  "wallpaper.butter": "კარაქი",
 };

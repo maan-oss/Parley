@@ -342,17 +342,17 @@ export const th: Translation<typeof en> = {
   "videoNote.muted": "กำลังเล่นแบบไม่มีเสียง",
   "videoNote.yours": "ข้อความวิดีโอของคุณ",
   "videoNote.theirs": "ข้อความวิดีโอ",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "ข้อความและการโทรถูกเข้ารหัสแบบ end-to-end มีเพียงคนในแชทนี้เท่านั้นที่อ่าน ฟัง หรือแชร์ได้",
+  "intro.learnMore": "ดูข้อมูลเพิ่มเติม",
+  "intro.encryptedGroup": "ข้อความและการโทรถูกเข้ารหัสแบบ end-to-end มีเพียงคนในกลุ่มนี้เท่านั้นที่อ่าน ฟัง หรือแชร์ได้",
+  "event.past": "เลือกเวลาที่ยังมาไม่ถึง",
+  "wallpaper.doodles": "ลายวาดเล่น",
+  "wallpaper.sage": "เขียวเสจ",
+  "wallpaper.mint": "มิ้นต์",
+  "wallpaper.sky": "ฟ้า",
+  "wallpaper.iris": "ม่วงไอริส",
+  "wallpaper.lavender": "ลาเวนเดอร์",
+  "wallpaper.blush": "ชมพูระเรื่อ",
+  "wallpaper.peach": "พีช",
+  "wallpaper.butter": "เหลืองเนย",
 };

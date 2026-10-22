@@ -491,28 +491,28 @@ export const lt: Translation<typeof en> = {
   "privacy.filterNeverSub": "Visi, kurie gali jums skambinti, prisiskambina.",
   "privacy.filterAsk": "Klausti, kodėl skambina",
   "privacy.filterAskSub": "Jų paprašoma pasakyti, kas jie ir kodėl skambina. Kai skamba, matote jų žodžius ir nusprendžiate, ar atsiliepti.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Jūsų vardas ir nuotrauka, pokalbiai, kuriuos norite perkelti, ir pranešimai",
+  "help.a4": "Atidarykite Skambučius ir palieskite „Suplanuoti“ arba palieskite „Suplanuoti“ kieno nors informacijoje. Pasirinkite, su kuo, dieną ir laiką. Parley jums primins likus penkioms minutėms, o skambutis pradedamas iš jo kortelės skiltyje „Artėjantys“.",
+  "help.a5": "Grupėje palieskite skambučio mygtuką. Balso ar vaizdo skambutis skambina visiems laisviems grupės nariams; balso pokalbis neskambina niekam, o kiti prisijungia, kada nori. Bet kuris grupės narys gali prisijungti prie vykstančio skambučio iš juostos pokalbio viršuje. Iki 16 žmonių.",
+  "locked.note": "Pokalbio užraktas slepia pokalbius nuo pašalinių akių jūsų ekranuose, o jų pranešimuose nerodomi vardai ar tekstas. Užrakinti pokalbiai šifruojami nuo galo iki galo kaip ir visi kiti pokalbiai; PIN kodas juos tik paslepia šiame įrenginyje.",
+  "qr.open": "QR kodas",
+  "qr.title": "QR kodas",
+  "qr.mine": "Mano kodas",
+  "qr.scan": "Nuskaityti kodą",
+  "qr.contact": "Parley kontaktas",
+  "qr.codeLabel": "QR kodas, skirtas rašyti {name} Parley",
+  "qr.private": "Jūsų QR kodas yra privatus. Bet kas, su kuo juo pasidalysite, gali jį nuskaityti ir jums parašyti, net jei rašyti jums gali tik jūsų kontaktai.",
+  "qr.copyLink": "Kopijuoti nuorodą",
+  "qr.copied": "Nuoroda nukopijuota",
+  "qr.shareText": "Parašykite {name} Parley",
+  "qr.reset": "Nustatyti QR kodą iš naujo",
+  "qr.resetTitle": "Nustatyti QR kodą iš naujo?",
+  "qr.resetBody": "Dabartinis jūsų QR kodas ir nuoroda nustos veikti. Visiems, kas juos turi, reikės jūsų naujo kodo.",
+  "qr.resetAction": "Nustatyti iš naujo",
+  "qr.resetDone": "QR kodas nustatytas iš naujo",
+  "qr.pointCamera": "Nukreipkite kamerą į Parley QR kodą",
+  "qr.scanHint": "Nuskaitykite kieno nors Parley QR kodą, kad pamatytumėte, kas tai, ir parašytumėte jam.",
+  "qr.fromPhoto": "Nuskaityti iš nuotraukos",
+  "qr.scanAgain": "Nuskaityti dar kartą",
+  "qr.reading": "Skaitoma nuotrauka…",
 };

@@ -138,31 +138,31 @@ export const lv: Translation<typeof en> = {
   "files.uploading": "Augšupielādē…",
   "sendOriginal": "Sūtīt oriģinālu",
   "sendOriginalOn": "Tiek sūtīts oriģinālais fails, tāds, kāds tas tika uzņemts",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galerija",
+  "attach.event": "Pasākums",
+  "videoSend.label": "Sūtīt video",
+  "videoSend.preview": "Video, ko sūtāt",
+  "videoSend.close": "Nesūtīt šo video",
+  "editor.undoStep": "Atsaukt",
+  "editor.reset": "Atiestatīt",
+  "editor.originalNoEdits": "„Sūtīt oriģinālu“ nosūta fotoattēlu tādu, kāds tas tika uzņemts, bez jūsu labojumiem.",
+  "editor.addText": "Pievienot tekstu",
+  "editor.draw": "Zīmēt",
+  "editor.penSize": "Pildspalvas izmērs",
+  "editor.textSize": "Teksta izmērs",
+  "editor.colour": "Krāsa",
+  "editor.color.white": "Balts",
+  "editor.color.black": "Melns",
+  "editor.color.red": "Sarkans",
+  "editor.color.orange": "Oranžs",
+  "editor.color.yellow": "Dzeltens",
+  "editor.color.green": "Zaļš",
+  "editor.color.blue": "Zils",
+  "editor.color.purple": "Violets",
+  "editor.textBox": "Teksts uz krāsaina fona",
+  "editor.textField": "Teksts",
+  "editor.textPlaceholder": "Rakstiet kaut ko",
+  "editor.textItem": "Teksts: {text}",
+  "editor.textHint": "Velciet, lai pārvietotu, saspiediet, lai mainītu izmēru vai pagrieztu, pieskarieties, lai rediģētu. Ar tastatūru: bultiņas to pārvieto, plus un mīnuss maina izmēru, Enter ļauj to rediģēt un Delete to noņem.",
+  "editor.releaseToDelete": "Atlaidiet, lai dzēstu tekstu",
 };

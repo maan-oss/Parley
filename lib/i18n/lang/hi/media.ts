@@ -134,31 +134,31 @@ export const hi: Translation<typeof en> = {
   "files.uploading": "अपलोड हो रही है…",
   "sendOriginal": "ओरिजिनल भेजें",
   "sendOriginalOn": "ओरिजिनल फ़ाइल वैसे ही भेजी जा रही है जैसे ली गई थी",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "गैलरी",
+  "attach.event": "इवेंट",
+  "videoSend.label": "वीडियो भेजें",
+  "videoSend.preview": "आप जो वीडियो भेज रहे हैं",
+  "videoSend.close": "यह वीडियो न भेजें",
+  "editor.undoStep": "अनडू करें",
+  "editor.reset": "रीसेट करें",
+  "editor.originalNoEdits": "“ओरिजिनल भेजें” से फ़ोटो वैसी ही जाती है जैसी खींची गई थी, आपके बदलावों के बिना।",
+  "editor.addText": "टेक्स्ट जोड़ें",
+  "editor.draw": "ड्रॉ करें",
+  "editor.penSize": "पेन का साइज़",
+  "editor.textSize": "टेक्स्ट का साइज़",
+  "editor.colour": "रंग",
+  "editor.color.white": "सफ़ेद",
+  "editor.color.black": "काला",
+  "editor.color.red": "लाल",
+  "editor.color.orange": "नारंगी",
+  "editor.color.yellow": "पीला",
+  "editor.color.green": "हरा",
+  "editor.color.blue": "नीला",
+  "editor.color.purple": "बैंगनी",
+  "editor.textBox": "रंगीन बॉक्स पर टेक्स्ट",
+  "editor.textField": "टेक्स्ट",
+  "editor.textPlaceholder": "कुछ लिखें",
+  "editor.textItem": "टेक्स्ट: {text}",
+  "editor.textHint": "खिसकाने के लिए खींचें, साइज़ बदलने या घुमाने के लिए पिंच करें, बदलने के लिए टैप करें। कीबोर्ड पर ऐरो कीज़ से इसे खिसकाएँ, प्लस और माइनस से साइज़ बदलें, Enter से इसे बदलें और Delete से हटाएँ।",
+  "editor.releaseToDelete": "टेक्स्ट डिलीट करने के लिए छोड़ दें",
 };

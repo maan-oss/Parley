@@ -134,31 +134,31 @@ export const sq: Translation<typeof en> = {
   "files.uploading": "Po ngarkohet…",
   "sendOriginal": "Dërgo origjinalin",
   "sendOriginalOn": "Dërgohet skedari origjinal, siç u fotografua",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galeria",
+  "attach.event": "Ngjarje",
+  "videoSend.label": "Dërgo videon",
+  "videoSend.preview": "Videoja që po dërgoni",
+  "videoSend.close": "Mos e dërgo këtë video",
+  "editor.undoStep": "Zhbëj",
+  "editor.reset": "Rivendos",
+  "editor.originalNoEdits": "“Dërgo origjinalin” e dërgon foton siç u bë, pa ndryshimet tuaja.",
+  "editor.addText": "Shto tekst",
+  "editor.draw": "Vizato",
+  "editor.penSize": "Madhësia e lapsit",
+  "editor.textSize": "Madhësia e tekstit",
+  "editor.colour": "Ngjyra",
+  "editor.color.white": "E bardhë",
+  "editor.color.black": "E zezë",
+  "editor.color.red": "E kuqe",
+  "editor.color.orange": "Portokalli",
+  "editor.color.yellow": "E verdhë",
+  "editor.color.green": "E gjelbër",
+  "editor.color.blue": "Blu",
+  "editor.color.purple": "Vjollcë",
+  "editor.textBox": "Tekst në kuti me ngjyrë",
+  "editor.textField": "Teksti",
+  "editor.textPlaceholder": "Shkruani diçka",
+  "editor.textItem": "Tekst: {text}",
+  "editor.textHint": "Tërhiqeni për ta lëvizur, bashkoni ose hapni gishtat për t’ia ndryshuar madhësinë ose për ta rrotulluar, prekeni për ta ndryshuar. Me tastierë, shigjetat e lëvizin, plus dhe minus ia ndryshojnë madhësinë, Enter e ndryshon dhe Delete e heq.",
+  "editor.releaseToDelete": "Lëshojeni për ta fshirë tekstin",
 };

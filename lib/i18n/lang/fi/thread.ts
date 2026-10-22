@@ -342,17 +342,17 @@ export const fi: Translation<typeof en> = {
   "videoNote.muted": "Toistetaan ilman ääntä",
   "videoNote.yours": "Oma videoviestinne",
   "videoNote.theirs": "Videoviesti",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Viestit ja puhelut on salattu päästä päähän. Vain tämän keskustelun osallistujat voivat lukea, kuunnella tai jakaa niitä.",
+  "intro.learnMore": "Lue lisää",
+  "intro.encryptedGroup": "Viestit ja puhelut on salattu päästä päähän. Vain tämän ryhmän jäsenet voivat lukea, kuunnella tai jakaa niitä.",
+  "event.past": "Valitse aika, joka ei ole vielä mennyt.",
+  "wallpaper.doodles": "Piirrokset",
+  "wallpaper.sage": "Salvia",
+  "wallpaper.mint": "Minttu",
+  "wallpaper.sky": "Taivas",
+  "wallpaper.iris": "Iiris",
+  "wallpaper.lavender": "Laventeli",
+  "wallpaper.blush": "Puuteri",
+  "wallpaper.peach": "Persikka",
+  "wallpaper.butter": "Voinkeltainen",
 };

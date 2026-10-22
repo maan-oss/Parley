@@ -303,12 +303,12 @@ export const zu: Translation<typeof en> = {
   "delete.reportText": "Tshela i-Parley ukuthi kukhona okungalungile, bese usula ingxoxo.",
   "delete.groupReport": "Bika, shiya bese usula",
   "delete.groupReportText": "Tshela i-Parley ukuthi kukhona okungalungile ngaphambi kokuphuma.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni",
+  "encryption.groupExplain": "Abantu abakuleli qembu kuphela abangakufunda, bakulalele noma babelane ngakho. Ngisho neseva ye-Parley ayikwazi.",
+  "encryption.groupSealed": "Kubethelwe ukusukela esandleni kuya esandleni",
+  "encryption.groupMessages": "Imilayezo, izithombe, amavidiyo, imilayezo yezwi namadokhumenti",
+  "encryption.groupPolls": "Izinhlolovo nezindawo okwabelwane ngazo",
+  "encryption.groupCalls": "Amakholi ezwi nawevidiyo",
+  "encryption.groupName": "Igama nencazelo yeqembu",
+  "encryption.groupNotYet": "Okungakabethelwa: isithombe seqembu, ukuthi ubani oseqenjini nokuthi obani abaphathi balo, izigameko, izimpendulo nemilayezo ephinwe.",
 };

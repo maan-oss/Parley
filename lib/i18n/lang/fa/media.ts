@@ -134,31 +134,31 @@ export const fa: Translation<typeof en> = {
   "files.uploading": "در حال بارگذاری…",
   "sendOriginal": "ارسال اصل",
   "sendOriginalOn": "فایل اصلی، همان‌طور که گرفته شده، ارسال می‌شود",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "گالری",
+  "attach.event": "رویداد",
+  "videoSend.label": "ارسال ویدیو",
+  "videoSend.preview": "ویدیویی که ارسال می‌کنید",
+  "videoSend.close": "این ویدیو ارسال نشود",
+  "editor.undoStep": "واگرد",
+  "editor.reset": "بازنشانی",
+  "editor.originalNoEdits": "«ارسال اصل» عکس را همان‌طور که گرفته شده، بدون ویرایش‌های شما ارسال می‌کند.",
+  "editor.addText": "افزودن متن",
+  "editor.draw": "نقاشی",
+  "editor.penSize": "اندازه قلم",
+  "editor.textSize": "اندازه متن",
+  "editor.colour": "رنگ",
+  "editor.color.white": "سفید",
+  "editor.color.black": "مشکی",
+  "editor.color.red": "قرمز",
+  "editor.color.orange": "نارنجی",
+  "editor.color.yellow": "زرد",
+  "editor.color.green": "سبز",
+  "editor.color.blue": "آبی",
+  "editor.color.purple": "بنفش",
+  "editor.textBox": "متن روی کادر رنگی",
+  "editor.textField": "متن",
+  "editor.textPlaceholder": "چیزی بنویسید",
+  "editor.textItem": "متن: {text}",
+  "editor.textHint": "برای جابه‌جایی بکشید، برای تغییر اندازه یا چرخاندن انگشتانتان را جمع یا باز کنید، برای تغییر ضربه بزنید. با صفحه‌کلید، کلیدهای جهت‌نما آن را جابه‌جا می‌کنند، مثبت و منفی اندازه‌اش را تغییر می‌دهند، Enter آن را تغییر می‌دهد و Delete آن را حذف می‌کند.",
+  "editor.releaseToDelete": "برای حذف متن رها کنید",
 };

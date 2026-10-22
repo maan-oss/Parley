@@ -199,14 +199,14 @@ export const zu: Translation<typeof en> = {
   "recordingVideo": "uqopha ividiyo",
   "recordingVideoNames_one": "{names} uqopha ividiyo",
   "recordingVideoNames_other": "{names} baqopha ividiyo",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Skena ikhodi ye-QR",
+  "new.scanQrHint": "Thumelela umuntu umlayezo ngokuskena ikhodi yakhe",
+  "contactLink.message": "Umlayezo",
+  "contactLink.opening": "Iyavula…",
+  "contactLink.notNow": "Hhayi manje",
+  "contactLink.self": "Le yikhodi yakho ye-QR. Abantu bayayiskena ukuze bakuthumelele umlayezo.",
+  "contactLink.signedOut": "Ngena ku-Parley ukuze uthumelele u-{name} umlayezo.",
+  "contactLink.invalidTitle": "Le khodi ye-QR ayisasebenzi",
+  "contactLink.invalidText": "Kungenzeka ukuthi isethwe kabusha. Cela lo muntu ikhodi noma ixhumanisi lakhe lamanje.",
+  "contactLink.openParley": "Vula i-Parley",
 };

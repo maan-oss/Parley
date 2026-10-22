@@ -199,14 +199,14 @@ export const si: Translation<typeof en> = {
   "recordingVideo": "වීඩියෝ පටිගත කරමින්",
   "recordingVideoNames_one": "{names} වීඩියෝ පටිගත කරමින්",
   "recordingVideoNames_other": "{names} වීඩියෝ පටිගත කරමින්",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR කේතය ස්කෑන් කරන්න",
+  "new.scanQrHint": "යමෙකුගේ කේතය ස්කෑන් කර ඔවුන්ට පණිවිඩයක් යවන්න",
+  "contactLink.message": "පණිවිඩය",
+  "contactLink.opening": "විවෘත කරමින්…",
+  "contactLink.notNow": "දැන් නොවේ",
+  "contactLink.self": "මෙය ඔබේම QR කේතයයි. ඔබට පණිවිඩ යැවීමට අය එය ස්කෑන් කරයි.",
+  "contactLink.signedOut": "{name} ට පණිවිඩයක් යැවීමට Parley වෙත පිවිසෙන්න.",
+  "contactLink.invalidTitle": "මෙම QR කේතය තවදුරටත් වලංගු නොවේ",
+  "contactLink.invalidText": "එය යළි සකසා තිබිය හැක. එම පුද්ගලයාගෙන් ඔවුන්ගේ වත්මන් කේතය හෝ සබැඳිය ඉල්ලන්න.",
+  "contactLink.openParley": "Parley විවෘත කරන්න",
 };

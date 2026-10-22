@@ -134,31 +134,31 @@ export const ky: Translation<typeof en> = {
   "files.uploading": "Жүктөлүүдө…",
   "sendOriginal": "Оригиналды жөнөтүү",
   "sendOriginalOn": "Оригиналдуу файл түшүрүлгөндөй жөнөтүлүп жатат",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Галерея",
+  "attach.event": "Иш-чара",
+  "videoSend.label": "Видео жөнөтүү",
+  "videoSend.preview": "Сиз жөнөтүп жаткан видео",
+  "videoSend.close": "Бул видеону жөнөтпөө",
+  "editor.undoStep": "Артка кайтаруу",
+  "editor.reset": "Баштапкы абалга келтирүү",
+  "editor.originalNoEdits": "«Оригиналды жөнөтүү» сүрөттү түзөтүүлөрүңүзсүз, түшүрүлгөн бойдон жөнөтөт.",
+  "editor.addText": "Текст кошуу",
+  "editor.draw": "Сүрөт тартуу",
+  "editor.penSize": "Калемдин өлчөмү",
+  "editor.textSize": "Текст өлчөмү",
+  "editor.colour": "Түс",
+  "editor.color.white": "Ак",
+  "editor.color.black": "Кара",
+  "editor.color.red": "Кызыл",
+  "editor.color.orange": "Кызгылт сары",
+  "editor.color.yellow": "Сары",
+  "editor.color.green": "Жашыл",
+  "editor.color.blue": "Көк",
+  "editor.color.purple": "Кызгылт көк",
+  "editor.textBox": "Түстүү фондогу текст",
+  "editor.textField": "Текст",
+  "editor.textPlaceholder": "Бир нерсе жазыңыз",
+  "editor.textItem": "Текст: {text}",
+  "editor.textHint": "Жылдыруу үчүн сүйрөңүз, өлчөмүн өзгөртүү же буруу үчүн эки манжа менен кысыңыз, өзгөртүү үчүн басыңыз. Баскычтопто жебе баскычтары аны жылдырат, плюс жана минус өлчөмүн өзгөртөт, Enter өзгөртөт, Delete өчүрөт.",
+  "editor.releaseToDelete": "Текстти өчүрүү үчүн коё бериңиз",
 };

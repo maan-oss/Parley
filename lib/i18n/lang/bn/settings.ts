@@ -483,28 +483,28 @@ export const bn: Translation<typeof en> = {
   "privacy.filterNeverSub": "যে কেউ আপনাকে কল করতে পারেন, তাঁদের কল স্বাভাবিকভাবে বাজবে।",
   "privacy.filterAsk": "কেন কল করছেন তা জিজ্ঞেস করুন",
   "privacy.filterAskSub": "তাঁদের বলতে বলা হয় তাঁরা কে এবং কেন কল করছেন। রিং হওয়ার সময় আপনি তাঁদের কথাগুলো দেখবেন, এবং উত্তর দেবেন কি না ঠিক করবেন।",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "আপনার নাম ও ছবি, আমদানি করার চ্যাট, এবং বিজ্ঞপ্তি",
+  "help.a4": "কল খুলে নির্ধারণ করুন-এ ট্যাপ করুন, অথবা কারও তথ্যে নির্ধারণ করুন-এ ট্যাপ করুন। কার সঙ্গে, কোন দিন ও কোন সময় তা বেছে নিন। Parley পাঁচ মিনিট আগে আপনাকে মনে করিয়ে দেয়, এবং কলটি আসন্ন-এর নিচে থাকা এর কার্ড থেকে শুরু হয়।",
+  "help.a5": "গ্রুপে কল বোতামে ট্যাপ করুন। ভয়েস বা ভিডিও কলে গ্রুপের যাঁরা ফাঁকা আছেন তাঁদের সবার কাছে রিং যায়; ভয়েস চ্যাটে কারও কাছে রিং যায় না, অন্যরা যখন খুশি যোগ দেন। গ্রুপের যে কেউ চ্যাটের উপরের ব্যানার থেকে চলমান কলে যোগ দিতে পারেন। সর্বোচ্চ 16 জন।",
+  "locked.note": "চ্যাট লক আপনার স্ক্রিনে চ্যাটগুলো চোখের আড়ালে রাখে, আর এগুলোর বিজ্ঞপ্তিতে কোনো নাম বা লেখা দেখায় না। লক করা চ্যাটগুলো অন্য সব চ্যাটের মতোই এন্ড-টু-এন্ড এনক্রিপ্টেড; PIN শুধু এই ডিভাইসে এগুলো লুকিয়ে রাখে।",
+  "qr.open": "QR কোড",
+  "qr.title": "QR কোড",
+  "qr.mine": "আমার কোড",
+  "qr.scan": "কোড স্ক্যান করুন",
+  "qr.contact": "Parley কন্টাক্ট",
+  "qr.codeLabel": "Parley-তে {name}-কে মেসেজ করার QR কোড",
+  "qr.private": "আপনার QR কোড ব্যক্তিগত। আপনি যাঁর সঙ্গে এটি শেয়ার করবেন, তিনি এটি স্ক্যান করে আপনাকে মেসেজ করতে পারবেন, এমনকি শুধু আপনার কন্টাক্টরা আপনাকে মেসেজ করতে পারলেও।",
+  "qr.copyLink": "লিংক কপি করুন",
+  "qr.copied": "লিংক কপি করা হয়েছে",
+  "qr.shareText": "Parley-তে {name}-কে মেসেজ করুন",
+  "qr.reset": "QR কোড রিসেট করুন",
+  "qr.resetTitle": "আপনার QR কোড রিসেট করবেন?",
+  "qr.resetBody": "আপনার বর্তমান QR কোড ও লিংক আর কাজ করবে না। যাঁদের কাছে এগুলো আছে, তাঁদের আপনার নতুন কোড লাগবে।",
+  "qr.resetAction": "রিসেট করুন",
+  "qr.resetDone": "QR কোড রিসেট করা হয়েছে",
+  "qr.pointCamera": "একটি Parley QR কোডের দিকে ক্যামেরা ধরুন",
+  "qr.scanHint": "কারও Parley QR কোড স্ক্যান করে দেখুন তিনি কে, এবং তাঁকে মেসেজ করুন।",
+  "qr.fromPhoto": "ছবি থেকে স্ক্যান করুন",
+  "qr.scanAgain": "আবার স্ক্যান করুন",
+  "qr.reading": "ছবিটি পড়া হচ্ছে…",
 };

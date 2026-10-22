@@ -134,31 +134,31 @@ export const ur: Translation<typeof en> = {
   "files.uploading": "اپ لوڈ ہو رہی ہے…",
   "sendOriginal": "اصل بھیجیں",
   "sendOriginalOn": "اصل فائل اسی طرح بھیجی جا رہی ہے جیسے لی گئی تھی",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "گیلری",
+  "attach.event": "ایونٹ",
+  "videoSend.label": "ویڈیو بھیجیں",
+  "videoSend.preview": "وہ ویڈیو جو آپ بھیج رہے ہیں",
+  "videoSend.close": "یہ ویڈیو نہ بھیجیں",
+  "editor.undoStep": "کالعدم کریں",
+  "editor.reset": "ری سیٹ کریں",
+  "editor.originalNoEdits": "“اصل بھیجیں” تصویر کو آپ کی ترامیم کے بغیر، ویسے ہی بھیجتا ہے جیسے وہ لی گئی تھی۔",
+  "editor.addText": "متن شامل کریں",
+  "editor.draw": "ڈرا کریں",
+  "editor.penSize": "قلم کا سائز",
+  "editor.textSize": "متن کا سائز",
+  "editor.colour": "رنگ",
+  "editor.color.white": "سفید",
+  "editor.color.black": "سیاہ",
+  "editor.color.red": "سرخ",
+  "editor.color.orange": "نارنجی",
+  "editor.color.yellow": "پیلا",
+  "editor.color.green": "سبز",
+  "editor.color.blue": "نیلا",
+  "editor.color.purple": "جامنی",
+  "editor.textBox": "رنگین باکس پر متن",
+  "editor.textField": "متن",
+  "editor.textPlaceholder": "کچھ لکھیں",
+  "editor.textItem": "متن: {text}",
+  "editor.textHint": "منتقل کرنے کے لیے گھسیٹیں، سائز بدلنے یا گھمانے کے لیے چٹکی بھریں، بدلنے کے لیے ٹیپ کریں۔ کی بورڈ سے، تیر والی کلیدیں اسے منتقل کرتی ہیں، پلس اور مائنس اس کا سائز بدلتے ہیں، Enter اسے بدلتا ہے اور Delete اسے ہٹاتا ہے۔",
+  "editor.releaseToDelete": "متن حذف کرنے کے لیے چھوڑ دیں",
 };

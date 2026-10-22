@@ -342,17 +342,17 @@ export const vi: Translation<typeof en> = {
   "videoNote.muted": "Đang phát không có âm thanh",
   "videoNote.yours": "Tin nhắn video của bạn",
   "videoNote.theirs": "Một tin nhắn video",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong trò chuyện này mới có thể đọc, nghe hoặc chia sẻ.",
+  "intro.learnMore": "Tìm hiểu thêm",
+  "intro.encryptedGroup": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong nhóm này mới có thể đọc, nghe hoặc chia sẻ.",
+  "event.past": "Hãy chọn thời điểm chưa trôi qua.",
+  "wallpaper.doodles": "Nét vẽ",
+  "wallpaper.sage": "Xô thơm",
+  "wallpaper.mint": "Bạc hà",
+  "wallpaper.sky": "Bầu trời",
+  "wallpaper.iris": "Diên vĩ",
+  "wallpaper.lavender": "Oải hương",
+  "wallpaper.blush": "Hồng phấn",
+  "wallpaper.peach": "Đào",
+  "wallpaper.butter": "Vàng bơ",
 };

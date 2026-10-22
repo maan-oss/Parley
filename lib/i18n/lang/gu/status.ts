@@ -140,17 +140,17 @@ export const gu: Translation<typeof en> = {
   "font.mono": "ટાઇપરાઇટર",
   "story.more": "વધુ વિકલ્પો",
   "story.message": "{name}ને મેસેજ કરો",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "ટીલ",
+  "bg.green": "લીલો",
+  "bg.blue": "વાદળી",
+  "bg.indigo": "ગળી",
+  "bg.violet": "જાંબલી",
+  "bg.magenta": "મજેન્ટા",
+  "bg.rose": "ગુલાબી",
+  "bg.coral": "પરવાળું",
+  "bg.orange": "નારંગી",
+  "bg.amber": "એમ્બર",
+  "bg.slate": "સ્લેટી",
+  "bg.midnight": "ઘેરો વાદળી",
+  "bg.cream": "ક્રીમ",
 };

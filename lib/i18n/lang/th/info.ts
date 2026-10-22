@@ -303,12 +303,12 @@ export const th: Translation<typeof en> = {
   "delete.reportText": "แจ้ง Parley ว่ามีปัญหาอะไร แล้วจึงลบแชท",
   "delete.groupReport": "รายงาน ออก และลบ",
   "delete.groupReportText": "แจ้ง Parley ว่ามีปัญหาอะไร ก่อนที่คุณจะออก",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "ข้อความและการโทรถูกเข้ารหัสแบบ end-to-end",
+  "encryption.groupExplain": "มีเพียงคนในกลุ่มนี้เท่านั้นที่อ่าน ฟัง หรือแชร์ได้ แม้แต่เซิร์ฟเวอร์ของ Parley ก็ทำไม่ได้",
+  "encryption.groupSealed": "เข้ารหัสแบบ end-to-end",
+  "encryption.groupMessages": "ข้อความ รูปภาพ วิดีโอ ข้อความเสียง และเอกสาร",
+  "encryption.groupPolls": "โพลและตำแหน่งที่แชร์",
+  "encryption.groupCalls": "การโทรด้วยเสียงและวิดีโอ",
+  "encryption.groupName": "ชื่อและคำอธิบายของกลุ่ม",
+  "encryption.groupNotYet": "ยังไม่ได้เข้ารหัส: รูปกลุ่ม ผู้ที่อยู่ในกลุ่มและผู้ดูแลกลุ่ม กิจกรรม ปฏิกิริยา และข้อความที่ปักหมุด",
 };

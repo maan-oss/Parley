@@ -160,17 +160,17 @@ export const ru: Translation<typeof en> = {
   "font.mono": "Машинопись",
   "story.more": "Другие действия",
   "story.message": "Написать: {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Бирюзовый",
+  "bg.green": "Зелёный",
+  "bg.blue": "Синий",
+  "bg.indigo": "Индиго",
+  "bg.violet": "Фиолетовый",
+  "bg.magenta": "Пурпурный",
+  "bg.rose": "Розовый",
+  "bg.coral": "Коралловый",
+  "bg.orange": "Оранжевый",
+  "bg.amber": "Янтарный",
+  "bg.slate": "Серо-синий",
+  "bg.midnight": "Полночный",
+  "bg.cream": "Кремовый",
 };

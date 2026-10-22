@@ -215,14 +215,14 @@ export const be: Translation<typeof en> = {
   "recordingVideo": "запісвае відэа",
   "recordingVideoNames_one": "{names} запісвае відэа",
   "recordingVideoNames_other": "{names} запісваюць відэа",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Адсканіраваць QR-код",
+  "new.scanQrHint": "Напішыце чалавеку, адсканіраваўшы яго код",
+  "contactLink.message": "Напісаць",
+  "contactLink.opening": "Адкрываем…",
+  "contactLink.notNow": "Не зараз",
+  "contactLink.self": "Гэта ваш уласны QR-код. Людзі скануюць яго, каб напісаць вам.",
+  "contactLink.signedOut": "Увайдзіце ў Parley, каб напісаць {name}.",
+  "contactLink.invalidTitle": "Гэты QR-код больш не дзейнічае",
+  "contactLink.invalidText": "Магчыма, яго скінулі. Папрасіце ў чалавека яго цяперашні код або спасылку.",
+  "contactLink.openParley": "Адкрыць Parley",
 };

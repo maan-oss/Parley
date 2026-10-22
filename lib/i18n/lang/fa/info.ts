@@ -303,12 +303,12 @@ export const fa: Translation<typeof en> = {
   "delete.reportText": "به Parley بگویید مشکل چیست، سپس گفتگو را حذف کنید.",
   "delete.groupReport": "گزارش، ترک و حذف",
   "delete.groupReportText": "قبل از رفتن، به Parley بگویید مشکل چیست.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "پیام‌ها و تماس‌ها رمزگذاری سرتاسری شده‌اند",
+  "encryption.groupExplain": "فقط افراد این گروه می‌توانند آن‌ها را بخوانند، گوش کنند یا به اشتراک بگذارند. حتی سرور Parley هم نمی‌تواند.",
+  "encryption.groupSealed": "رمزگذاری سرتاسری",
+  "encryption.groupMessages": "پیام‌ها، عکس‌ها، ویدیوها، پیام‌های صوتی و اسناد",
+  "encryption.groupPolls": "نظرسنجی‌ها و مکان‌های اشتراک‌گذاشته‌شده",
+  "encryption.groupCalls": "تماس‌های صوتی و تصویری",
+  "encryption.groupName": "نام و توضیحات گروه",
+  "encryption.groupNotYet": "هنوز رمزگذاری نشده: عکس گروه، اینکه چه کسانی در گروه هستند و مدیرانش چه کسانی‌اند، رویدادها، واکنش‌ها و پیام‌های سنجاق‌شده.",
 };

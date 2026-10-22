@@ -134,31 +134,31 @@ export const te: Translation<typeof en> = {
   "files.uploading": "అప్‌లోడ్ అవుతోంది…",
   "sendOriginal": "ఒరిజినల్ పంపండి",
   "sendOriginalOn": "తీసినట్లుగానే అసలు ఫైల్ పంపబడుతోంది",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "గ్యాలరీ",
+  "attach.event": "ఈవెంట్",
+  "videoSend.label": "వీడియో పంపండి",
+  "videoSend.preview": "మీరు పంపుతున్న వీడియో",
+  "videoSend.close": "ఈ వీడియో పంపవద్దు",
+  "editor.undoStep": "అన్‌డూ",
+  "editor.reset": "రీసెట్",
+  "editor.originalNoEdits": "“ఒరిజినల్ పంపండి” మీ ఎడిట్‌లు లేకుండా, ఫోటోను తీసినట్లుగానే పంపుతుంది.",
+  "editor.addText": "టెక్స్ట్ జోడించండి",
+  "editor.draw": "గీయండి",
+  "editor.penSize": "పెన్ సైజ్",
+  "editor.textSize": "టెక్స్ట్ సైజ్",
+  "editor.colour": "రంగు",
+  "editor.color.white": "తెలుపు",
+  "editor.color.black": "నలుపు",
+  "editor.color.red": "ఎరుపు",
+  "editor.color.orange": "నారింజ",
+  "editor.color.yellow": "పసుపు",
+  "editor.color.green": "ఆకుపచ్చ",
+  "editor.color.blue": "నీలం",
+  "editor.color.purple": "ఊదా",
+  "editor.textBox": "రంగు బాక్స్‌పై టెక్స్ట్",
+  "editor.textField": "టెక్స్ట్",
+  "editor.textPlaceholder": "ఏదైనా టైప్ చేయండి",
+  "editor.textItem": "టెక్స్ట్: {text}",
+  "editor.textHint": "కదిలించడానికి లాగండి, సైజ్ మార్చడానికి లేదా తిప్పడానికి పించ్ చేయండి, మార్చడానికి నొక్కండి. కీబోర్డ్‌తో, బాణం కీలు దాన్ని కదిలిస్తాయి, ప్లస్ మరియు మైనస్ సైజ్ మారుస్తాయి, Enter దాన్ని మారుస్తుంది, Delete దాన్ని తీసేస్తుంది.",
+  "editor.releaseToDelete": "టెక్స్ట్ తొలగించడానికి వదిలేయండి",
 };

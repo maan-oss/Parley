@@ -310,12 +310,12 @@ export const lv: Translation<typeof en> = {
   "delete.reportText": "Pastāstiet Parley, kas nav kārtībā, un pēc tam dzēsiet tērzēšanu.",
   "delete.groupReport": "Ziņot, pamest un dzēst",
   "delete.groupReportText": "Pirms aiziešanas pastāstiet Parley, kas nav kārtībā.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Ziņas un zvani ir pilnībā šifrēti",
+  "encryption.groupExplain": "Tos var lasīt, klausīties vai kopīgot tikai šīs grupas dalībnieki. To nevar pat Parley serveris.",
+  "encryption.groupSealed": "Pilnībā šifrēts",
+  "encryption.groupMessages": "Ziņas, fotoattēli, video, balss ziņas un dokumenti",
+  "encryption.groupPolls": "Aptaujas un kopīgotās atrašanās vietas",
+  "encryption.groupCalls": "Balss un video zvani",
+  "encryption.groupName": "Grupas nosaukums un apraksts",
+  "encryption.groupNotYet": "Vēl nav šifrēts: grupas fotoattēls, kas ir grupā un kas ir tās administratori, pasākumi, reakcijas un piespraustās ziņas.",
 };

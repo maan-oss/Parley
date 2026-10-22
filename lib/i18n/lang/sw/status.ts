@@ -140,17 +140,17 @@ export const sw: Translation<typeof en> = {
   "font.mono": "Taipureta",
   "story.more": "Chaguo zaidi",
   "story.message": "Tuma ujumbe kwa {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Kijani-bluu",
+  "bg.green": "Kijani",
+  "bg.blue": "Bluu",
+  "bg.indigo": "Nili",
+  "bg.violet": "Zambarau",
+  "bg.magenta": "Majenta",
+  "bg.rose": "Waridi",
+  "bg.coral": "Matumbawe",
+  "bg.orange": "Machungwa",
+  "bg.amber": "Kaharabu",
+  "bg.slate": "Kijivu-bluu",
+  "bg.midnight": "Bluu iliyokolea",
+  "bg.cream": "Krimu",
 };

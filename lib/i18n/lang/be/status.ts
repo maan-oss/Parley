@@ -164,17 +164,17 @@ export const be: Translation<typeof en> = {
   "font.mono": "Машынапіс",
   "story.more": "Яшчэ параметры",
   "story.message": "Напісаць: {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Бірузовы",
+  "bg.green": "Зялёны",
+  "bg.blue": "Сіні",
+  "bg.indigo": "Індыга",
+  "bg.violet": "Фіялкавы",
+  "bg.magenta": "Пурпурны",
+  "bg.rose": "Ружовы",
+  "bg.coral": "Каралавы",
+  "bg.orange": "Аранжавы",
+  "bg.amber": "Бурштынавы",
+  "bg.slate": "Шыферны",
+  "bg.midnight": "Цёмна-сіні",
+  "bg.cream": "Крэмавы",
 };

@@ -140,17 +140,17 @@ export const lo: Translation<typeof en> = {
   "font.mono": "ພິມດີດ",
   "story.more": "ຕົວເລືອກເພີ່ມເຕີມ",
   "story.message": "ສົ່ງຂໍ້ຄວາມຫາ {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "ສີຂຽວອົມຟ້າ",
+  "bg.green": "ສີຂຽວ",
+  "bg.blue": "ສີຟ້າ",
+  "bg.indigo": "ສີຄາມ",
+  "bg.violet": "ສີມ່ວງ",
+  "bg.magenta": "ສີມ່ວງແດງ",
+  "bg.rose": "ສີກຸຫຼາບ",
+  "bg.coral": "ສີປະກາລັງ",
+  "bg.orange": "ສີສົ້ມ",
+  "bg.amber": "ສີອຳພັນ",
+  "bg.slate": "ສີເທົາອົມຟ້າ",
+  "bg.midnight": "ສີຟ້າເຂັ້ມ",
+  "bg.cream": "ສີຄີມ",
 };

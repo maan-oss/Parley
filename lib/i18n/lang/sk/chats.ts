@@ -208,14 +208,14 @@ export const sk: Translation<typeof en> = {
   "recordingVideoNames_one": "{names} nahráva video",
   "recordingVideoNames_other": "{names} nahrávajú video",
   "recordingVideoNames_few": "{names} nahrávajú video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Skenovať QR kód",
+  "new.scanQrHint": "Napíšte niekomu naskenovaním jeho kódu",
+  "contactLink.message": "Napísať správu",
+  "contactLink.opening": "Otvára sa…",
+  "contactLink.notNow": "Teraz nie",
+  "contactLink.self": "Toto je váš vlastný QR kód. Ľudia ho naskenujú, aby vám mohli napísať.",
+  "contactLink.signedOut": "Ak chcete písať s {name}, prihláste sa do Parley.",
+  "contactLink.invalidTitle": "Tento QR kód už nie je platný",
+  "contactLink.invalidText": "Možno bol resetovaný. Požiadajte danú osobu o jej aktuálny kód alebo odkaz.",
+  "contactLink.openParley": "Otvoriť Parley",
 };

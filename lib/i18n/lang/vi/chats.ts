@@ -199,14 +199,14 @@ export const vi: Translation<typeof en> = {
   "recordingVideo": "đang quay video",
   "recordingVideoNames_one": "{names} đang quay video",
   "recordingVideoNames_other": "{names} đang quay video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Quét mã QR",
+  "new.scanQrHint": "Nhắn tin cho ai đó bằng cách quét mã của họ",
+  "contactLink.message": "Nhắn tin",
+  "contactLink.opening": "Đang mở…",
+  "contactLink.notNow": "Để sau",
+  "contactLink.self": "Đây là mã QR của chính bạn. Mọi người quét mã này để nhắn tin cho bạn.",
+  "contactLink.signedOut": "Đăng nhập Parley để nhắn tin cho {name}.",
+  "contactLink.invalidTitle": "Mã QR này không còn hợp lệ",
+  "contactLink.invalidText": "Có thể mã đã được đặt lại. Hãy hỏi người đó mã hoặc liên kết hiện tại của họ.",
+  "contactLink.openParley": "Mở Parley",
 };

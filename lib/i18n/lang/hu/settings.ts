@@ -483,28 +483,28 @@ export const hu: Translation<typeof en> = {
   "privacy.filterNeverSub": "Mindenki hívása kicseng, aki felhívhatja Önt.",
   "privacy.filterAsk": "A hívás okának megkérdezése",
   "privacy.filterAskSub": "Meg kell mondaniuk, kik ők, és miért hívnak. Csörgéskor látja a szavaikat, és eldönti, hogy fogadja-e a hívást.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "A neve és fényképe, az importálandó csevegések és az értesítések",
+  "help.a4": "Nyissa meg a Hívások lapot, és koppintson az Ütemezés gombra, vagy koppintson az Ütemezés gombra valakinek az adatainál. Válassza ki, kivel, melyik napon és hánykor. A Parley öt perccel előtte emlékezteti, és a hívás a Közelgő alatt lévő kártyájáról indul.",
+  "help.a5": "Koppintson a hívás gombra egy csoportban. A hang- vagy videóhívás a csoport minden ráérő tagját kicsengeti; a hangcsevegés senkit sem csenget ki, a többiek akkor csatlakoznak, amikor szeretnének. A csoport bármely tagja csatlakozhat egy folyamatban lévő híváshoz a csevegés tetején lévő sávról. Legfeljebb 16 fő.",
+  "locked.note": "A Csevegés zárolása elrejti a csevegéseket a képernyőiről, és az értesítéseik nem mutatnak nevet vagy szöveget. A zárolt csevegések ugyanúgy végpontok közötti titkosításúak, mint bármely más csevegés; a PIN-kód csak ezen az eszközön rejti el őket.",
+  "qr.open": "QR-kód",
+  "qr.title": "QR-kód",
+  "qr.mine": "Saját kód",
+  "qr.scan": "Kód beolvasása",
+  "qr.contact": "Parley-névjegy",
+  "qr.codeLabel": "QR-kód üzenetküldéshez a Parleyon: {name}",
+  "qr.private": "A QR-kódja privát. Bárki, akivel megosztja, beolvashatja, és üzenetet küldhet Önnek, még akkor is, ha egyébként csak a névjegyei küldhetnek Önnek üzenetet.",
+  "qr.copyLink": "Hivatkozás másolása",
+  "qr.copied": "Hivatkozás másolva",
+  "qr.shareText": "Üzenet küldése {name} részére a Parleyon",
+  "qr.reset": "QR-kód visszaállítása",
+  "qr.resetTitle": "Visszaállítja a QR-kódját?",
+  "qr.resetBody": "A jelenlegi QR-kódja és hivatkozása nem fog tovább működni. Akinél megvannak, annak az új kódjára lesz szüksége.",
+  "qr.resetAction": "Visszaállítás",
+  "qr.resetDone": "QR-kód visszaállítva",
+  "qr.pointCamera": "Irányítsa a kamerát egy Parley QR-kódra",
+  "qr.scanHint": "Olvassa be valakinek a Parley QR-kódját, hogy lássa, ki az, és üzenetet küldhessen neki.",
+  "qr.fromPhoto": "Beolvasás fényképről",
+  "qr.scanAgain": "Újbóli beolvasás",
+  "qr.reading": "A fénykép beolvasása…",
 };

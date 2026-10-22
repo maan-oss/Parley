@@ -382,17 +382,17 @@ export const sl: Translation<typeof en> = {
   "videoNote.muted": "Predvajanje brez zvoka",
   "videoNote.yours": "Vaše videosporočilo",
   "videoNote.theirs": "Videosporočilo",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Sporočila in klici so šifrirani od konca do konca. Brati, poslušati ali deliti jih lahko samo osebe v tem klepetu.",
+  "intro.learnMore": "Več o tem",
+  "intro.encryptedGroup": "Sporočila in klici so šifrirani od konca do konca. Brati, poslušati ali deliti jih lahko samo osebe v tej skupini.",
+  "event.past": "Izberite čas, ki še ni minil.",
+  "wallpaper.doodles": "Čečkarije",
+  "wallpaper.sage": "Žajbelj",
+  "wallpaper.mint": "Meta",
+  "wallpaper.sky": "Nebo",
+  "wallpaper.iris": "Perunika",
+  "wallpaper.lavender": "Sivka",
+  "wallpaper.blush": "Rdečica",
+  "wallpaper.peach": "Breskev",
+  "wallpaper.butter": "Maslo",
 };

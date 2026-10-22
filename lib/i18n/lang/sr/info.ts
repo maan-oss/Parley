@@ -310,12 +310,12 @@ export const sr: Translation<typeof en> = {
   "delete.reportText": "Recite Parleyju šta nije u redu, pa obrišite razgovor.",
   "delete.groupReport": "Prijavi, napusti i obriši",
   "delete.groupReportText": "Recite Parleyju šta nije u redu pre nego što odete.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Poruke i pozivi su šifrovani od kraja do kraja",
+  "encryption.groupExplain": "Samo osobe u ovoj grupi mogu da ih čitaju, slušaju ili dele. Čak ni Parley server to ne može.",
+  "encryption.groupSealed": "Šifrovano od kraja do kraja",
+  "encryption.groupMessages": "Poruke, fotografije, video snimci, glasovne poruke i dokumenti",
+  "encryption.groupPolls": "Ankete i deljene lokacije",
+  "encryption.groupCalls": "Glasovni i video pozivi",
+  "encryption.groupName": "Naziv i opis grupe",
+  "encryption.groupNotYet": "Još nije šifrovano: fotografija grupe, ko je u grupi i ko su njeni administratori, događaji, reakcije i zakačene poruke.",
 };

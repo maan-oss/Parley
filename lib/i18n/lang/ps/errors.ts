@@ -317,10 +317,10 @@ export const ps: Translation<typeof en> = {
   "media.cameraMissing": "هیڅ کامره ونه موندل شوه. یوه وصل کړئ او بیا هڅه وکړئ.",
   "media.cameraBusy": "ستاسو کامره د بل اپ لخوا کارول کېږي. هغه وتړئ او بیا هڅه وکړئ.",
   "media.cameraUnsupported": "دا براوزر دلته ویډیو نشي ثبتولی. ویډیويي پیغامونو ته خوندي (HTTPS) اړیکه اړینه ده.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "دا QR کوډ نور معتبر نه دی. نوی کوډ وغواړئ.",
+  "qr.ownCode": "دا ستاسو خپل QR کوډ دی.",
+  "qr.notParley": "هغه QR کوډ د Parley کوډ نه دی.",
+  "qr.noCode": "په هغه عکس کې هیڅ QR کوډ ونه موندل شو. داسې عکس وازمویئ چې کوډ پکې روښانه وي او د انځور ډېره برخه ونیسي.",
+  "qr.photoUnreadable": "هغه عکس نه پرانیستل کېږي.",
+  "qr.cameraUnavailable": "کامره شتون نه لري. پر ځای یې له یو عکس څخه سکین کړئ.",
 };

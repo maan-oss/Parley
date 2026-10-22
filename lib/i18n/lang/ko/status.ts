@@ -140,17 +140,17 @@ export const ko: Translation<typeof en> = {
   "font.mono": "타자기",
   "story.more": "더 많은 옵션",
   "story.message": "{name}님에게 메시지",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "청록색",
+  "bg.green": "초록색",
+  "bg.blue": "파란색",
+  "bg.indigo": "남색",
+  "bg.violet": "보라색",
+  "bg.magenta": "자홍색",
+  "bg.rose": "장미색",
+  "bg.coral": "코랄",
+  "bg.orange": "주황색",
+  "bg.amber": "호박색",
+  "bg.slate": "슬레이트",
+  "bg.midnight": "미드나이트",
+  "bg.cream": "크림색",
 };

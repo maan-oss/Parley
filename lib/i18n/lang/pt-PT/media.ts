@@ -134,31 +134,31 @@ export const ptPT: Translation<typeof en> = {
   "files.uploading": "A carregar…",
   "sendOriginal": "Enviar original",
   "sendOriginalOn": "A enviar o ficheiro original, tal como foi captado",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galeria",
+  "attach.event": "Evento",
+  "videoSend.label": "Enviar vídeo",
+  "videoSend.preview": "O vídeo que está a enviar",
+  "videoSend.close": "Não enviar este vídeo",
+  "editor.undoStep": "Anular",
+  "editor.reset": "Repor",
+  "editor.originalNoEdits": "“Enviar original” envia a foto tal como foi tirada, sem as suas edições.",
+  "editor.addText": "Adicionar texto",
+  "editor.draw": "Desenhar",
+  "editor.penSize": "Tamanho da caneta",
+  "editor.textSize": "Tamanho do texto",
+  "editor.colour": "Cor",
+  "editor.color.white": "Branco",
+  "editor.color.black": "Preto",
+  "editor.color.red": "Vermelho",
+  "editor.color.orange": "Laranja",
+  "editor.color.yellow": "Amarelo",
+  "editor.color.green": "Verde",
+  "editor.color.blue": "Azul",
+  "editor.color.purple": "Roxo",
+  "editor.textBox": "Texto numa caixa de cor",
+  "editor.textField": "Texto",
+  "editor.textPlaceholder": "Escreva algo",
+  "editor.textItem": "Texto: {text}",
+  "editor.textHint": "Arraste para mover, aproxime ou afaste os dedos para redimensionar ou rodar, toque para alterar. Com o teclado, as setas movem o texto, mais e menos redimensionam-no, Enter altera-o e Delete remove-o.",
+  "editor.releaseToDelete": "Largue para eliminar o texto",
 };

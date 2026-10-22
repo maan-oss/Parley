@@ -342,17 +342,17 @@ export const hu: Translation<typeof en> = {
   "videoNote.muted": "Lejátszás hang nélkül",
   "videoNote.yours": "Az Ön videóüzenete",
   "videoNote.theirs": "Egy videóüzenet",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Az üzenetek és hívások végpontok közötti titkosításúak. Csak a csevegés résztvevői olvashatják, hallgathatják meg vagy oszthatják meg őket.",
+  "intro.learnMore": "További információ",
+  "intro.encryptedGroup": "Az üzenetek és hívások végpontok közötti titkosításúak. Csak a csoport tagjai olvashatják, hallgathatják meg vagy oszthatják meg őket.",
+  "event.past": "Olyan időpontot válasszon, amely még nem múlt el.",
+  "wallpaper.doodles": "Firkák",
+  "wallpaper.sage": "Zsálya",
+  "wallpaper.mint": "Menta",
+  "wallpaper.sky": "Égbolt",
+  "wallpaper.iris": "Írisz",
+  "wallpaper.lavender": "Levendula",
+  "wallpaper.blush": "Pír",
+  "wallpaper.peach": "Barack",
+  "wallpaper.butter": "Vaj",
 };

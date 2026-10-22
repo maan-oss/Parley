@@ -499,28 +499,28 @@ export const hr: Translation<typeof en> = {
   "privacy.filterNeverSub": "Pozivi od svakoga tko vas može nazvati zvone.",
   "privacy.filterAsk": "Pitaj zašto zovu",
   "privacy.filterAskSub": "Od njih se traži da kažu tko su i zašto zovu. Vi vidite njihove riječi kad zazvoni i odlučujete hoćete li se javiti.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Vaše ime i fotografija, razgovori za uvoz i obavijesti",
+  "help.a4": "Otvorite Pozive i dodirnite Zakaži ili dodirnite Zakaži u nečijim podacima. Odaberite s kim, dan i vrijeme. Parley vas podsjeća pet minuta prije, a poziv počinje s njegove kartice pod Predstojeći.",
+  "help.a5": "Dodirnite gumb za poziv u grupi. Glasovni ili video poziv zvoni svima u grupi koji su slobodni; glasovni chat ne zvoni nikome, a drugi se pridružuju kad žele. Svatko u grupi može se pridružiti pozivu u tijeku putem natpisa na vrhu razgovora. Do 16 osoba.",
+  "locked.note": "Zaključavanje razgovora skriva razgovore s vaših zaslona, a njihove obavijesti ne prikazuju imena ni tekst. Zaključani razgovori šifrirani su s kraja na kraj kao i svi drugi razgovori; PIN ih samo skriva na ovom uređaju.",
+  "qr.open": "QR kod",
+  "qr.title": "QR kod",
+  "qr.mine": "Moj kod",
+  "qr.scan": "Skeniraj kod",
+  "qr.contact": "Parley kontakt",
+  "qr.codeLabel": "QR kod za slanje poruke osobi {name} na Parleyju",
+  "qr.private": "Vaš QR kod je privatan. Svatko s kim ga podijelite može ga skenirati i poslati vam poruku, čak i ako vam poruke mogu slati samo vaši kontakti.",
+  "qr.copyLink": "Kopiraj poveznicu",
+  "qr.copied": "Poveznica je kopirana",
+  "qr.shareText": "Pošaljite poruku osobi {name} na Parleyju",
+  "qr.reset": "Resetiraj QR kod",
+  "qr.resetTitle": "Resetirati QR kod?",
+  "qr.resetBody": "Vaš trenutačni QR kod i poveznica prestat će raditi. Svatko tko ih ima trebat će vaš novi kod.",
+  "qr.resetAction": "Resetiraj",
+  "qr.resetDone": "QR kod je resetiran",
+  "qr.pointCamera": "Usmjerite kameru na Parley QR kod",
+  "qr.scanHint": "Skenirajte nečiji Parley QR kod da biste vidjeli tko je to i poslali mu poruku.",
+  "qr.fromPhoto": "Skeniraj s fotografije",
+  "qr.scanAgain": "Skeniraj ponovo",
+  "qr.reading": "Čitanje fotografije…",
 };

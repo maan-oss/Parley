@@ -397,17 +397,17 @@ export const ar: Translation<typeof en> = {
   "videoNote.muted": "يتم التشغيل دون صوت",
   "videoNote.yours": "رسالة الفيديو الخاصة بك",
   "videoNote.theirs": "رسالة فيديو",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "الرسائل والمكالمات مشفّرة من الطرف إلى الطرف. لا يمكن إلا للأشخاص في هذه الدردشة قراءتها أو الاستماع إليها أو مشاركتها.",
+  "intro.learnMore": "معرفة المزيد",
+  "intro.encryptedGroup": "الرسائل والمكالمات مشفّرة من الطرف إلى الطرف. لا يمكن إلا للأشخاص في هذه المجموعة قراءتها أو الاستماع إليها أو مشاركتها.",
+  "event.past": "اختر وقتًا لم يمضِ بعد.",
+  "wallpaper.doodles": "خربشات",
+  "wallpaper.sage": "مريمي",
+  "wallpaper.mint": "نعناعي",
+  "wallpaper.sky": "سماوي",
+  "wallpaper.iris": "سوسني",
+  "wallpaper.lavender": "خزامى",
+  "wallpaper.blush": "وردي فاتح",
+  "wallpaper.peach": "خوخي",
+  "wallpaper.butter": "زبدي",
 };

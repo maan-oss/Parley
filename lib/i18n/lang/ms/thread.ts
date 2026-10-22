@@ -342,17 +342,17 @@ export const ms: Translation<typeof en> = {
   "videoNote.muted": "Dimainkan tanpa bunyi",
   "videoNote.yours": "Mesej video anda",
   "videoNote.theirs": "Mesej video",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Mesej dan panggilan disulitkan dari hujung ke hujung. Hanya orang dalam sembang ini boleh membaca, mendengar atau berkongsinya.",
+  "intro.learnMore": "Ketahui lebih lanjut",
+  "intro.encryptedGroup": "Mesej dan panggilan disulitkan dari hujung ke hujung. Hanya orang dalam kumpulan ini boleh membaca, mendengar atau berkongsinya.",
+  "event.past": "Pilih masa yang belum berlalu.",
+  "wallpaper.doodles": "Contengan",
+  "wallpaper.sage": "Hijau kelabu",
+  "wallpaper.mint": "Pudina",
+  "wallpaper.sky": "Langit",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Lavender",
+  "wallpaper.blush": "Merah jambu",
+  "wallpaper.peach": "Pic",
+  "wallpaper.butter": "Mentega",
 };

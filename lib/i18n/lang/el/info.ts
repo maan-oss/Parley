@@ -303,12 +303,12 @@ export const el: Translation<typeof en> = {
   "delete.reportText": "Πείτε στο Parley τι δεν πάει καλά, και μετά διαγράψτε τη συνομιλία.",
   "delete.groupReport": "Αναφορά, αποχώρηση και διαγραφή",
   "delete.groupReportText": "Πείτε στο Parley τι δεν πάει καλά πριν φύγετε.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο",
+  "encryption.groupExplain": "Μόνο τα άτομα σε αυτή την ομάδα μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν. Ούτε καν ο διακομιστής του Parley.",
+  "encryption.groupSealed": "Κρυπτογραφημένο από άκρο σε άκρο",
+  "encryption.groupMessages": "Μηνύματα, φωτογραφίες, βίντεο, φωνητικά μηνύματα και έγγραφα",
+  "encryption.groupPolls": "Δημοσκοπήσεις και κοινοποιημένες τοποθεσίες",
+  "encryption.groupCalls": "Φωνητικές κλήσεις και βιντεοκλήσεις",
+  "encryption.groupName": "Το όνομα και η περιγραφή της ομάδας",
+  "encryption.groupNotYet": "Δεν κρυπτογραφούνται ακόμη: η φωτογραφία της ομάδας, ποιοι είναι στην ομάδα και ποιοι είναι οι διαχειριστές της, οι εκδηλώσεις, οι αντιδράσεις και τα καρφιτσωμένα μηνύματα.",
 };

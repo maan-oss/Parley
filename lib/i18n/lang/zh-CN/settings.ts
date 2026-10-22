@@ -483,28 +483,28 @@ export const zhCN: Translation<typeof en> = {
   "privacy.filterNeverSub": "任何可以呼叫你的人来电都会照常响铃。",
   "privacy.filterAsk": "询问来电原因",
   "privacy.filterAskSub": "对方会被要求说明自己是谁以及来电原因。响铃时你会看到对方的话，并决定是否接听。",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "你的名字和照片、要导入的聊天以及提醒",
+  "help.a4": "打开“通话”并点按“安排”，或在某人的信息页面中点按“安排”。选择对象、日期和时间。Parley 会提前五分钟提醒你，通话可从“即将进行”下的卡片开始。",
+  "help.a5": "在群组中点按通话按钮。语音或视频通话会呼叫群组中所有有空的人；语音聊天不会呼叫任何人，其他人可随时加入。群组中的任何人都可以通过聊天顶部的横幅加入正在进行的通话。最多 16 人。",
+  "locked.note": "聊天锁会让聊天不显示在你的屏幕上，其提醒也不显示名称或内容。已锁定的聊天与其他所有聊天一样经过端到端加密；PIN 码只是在此设备上隐藏它们。",
+  "qr.open": "二维码",
+  "qr.title": "二维码",
+  "qr.mine": "我的二维码",
+  "qr.scan": "扫描二维码",
+  "qr.contact": "Parley 联系人",
+  "qr.codeLabel": "在 Parley 上给 {name} 发消息的二维码",
+  "qr.private": "你的二维码是私密的。你分享给的任何人都可以扫描它给你发消息，即使你设置了只有联系人可以给你发消息。",
+  "qr.copyLink": "复制链接",
+  "qr.copied": "链接已复制",
+  "qr.shareText": "在 Parley 上给 {name} 发消息",
+  "qr.reset": "重置二维码",
+  "qr.resetTitle": "要重置你的二维码吗？",
+  "qr.resetBody": "你当前的二维码和链接将失效。持有它们的人都需要你的新二维码。",
+  "qr.resetAction": "重置",
+  "qr.resetDone": "二维码已重置",
+  "qr.pointCamera": "将摄像头对准 Parley 二维码",
+  "qr.scanHint": "扫描对方的 Parley 二维码，查看对方是谁并给对方发消息。",
+  "qr.fromPhoto": "从照片扫描",
+  "qr.scanAgain": "重新扫描",
+  "qr.reading": "正在读取照片…",
 };

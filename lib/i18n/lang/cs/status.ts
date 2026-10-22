@@ -151,17 +151,17 @@ export const cs: Translation<typeof en> = {
   "font.mono": "Psací stroj",
   "story.more": "Další možnosti",
   "story.message": "Napsat: {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Modrozelená",
+  "bg.green": "Zelená",
+  "bg.blue": "Modrá",
+  "bg.indigo": "Indigová",
+  "bg.violet": "Fialková",
+  "bg.magenta": "Purpurová",
+  "bg.rose": "Růžová",
+  "bg.coral": "Korálová",
+  "bg.orange": "Oranžová",
+  "bg.amber": "Jantarová",
+  "bg.slate": "Břidlicová",
+  "bg.midnight": "Půlnoční modrá",
+  "bg.cream": "Krémová",
 };

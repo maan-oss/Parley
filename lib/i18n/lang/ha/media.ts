@@ -134,31 +134,31 @@ export const ha: Translation<typeof en> = {
   "files.uploading": "Ana loda…",
   "sendOriginal": "Aika ainihin fayil",
   "sendOriginalOn": "Ana aika ainihin fayil kamar yadda aka ɗauka",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Gallery",
+  "attach.event": "Taro",
+  "videoSend.label": "Aika bidiyo",
+  "videoSend.preview": "Bidiyon da kuke aikawa",
+  "videoSend.close": "Kada a aika wannan bidiyon",
+  "editor.undoStep": "Mayar baya",
+  "editor.reset": "Mayar da asali",
+  "editor.originalNoEdits": "“Aika ainihin fayil” yana aika hoton kamar yadda aka ɗauka, ba tare da gyare-gyarenku ba.",
+  "editor.addText": "Saka rubutu",
+  "editor.draw": "Zana",
+  "editor.penSize": "Girman alƙalami",
+  "editor.textSize": "Girman rubutu",
+  "editor.colour": "Launi",
+  "editor.color.white": "Fari",
+  "editor.color.black": "Baƙi",
+  "editor.color.red": "Ja",
+  "editor.color.orange": "Lemu",
+  "editor.color.yellow": "Rawaya",
+  "editor.color.green": "Kore",
+  "editor.color.blue": "Shuɗi",
+  "editor.color.purple": "Shunayya",
+  "editor.textBox": "Rubutu a kan akwati mai launi",
+  "editor.textField": "Rubutu",
+  "editor.textPlaceholder": "Rubuta wani abu",
+  "editor.textItem": "Rubutu: {text}",
+  "editor.textHint": "Ja don motsa shi, matse da yatsu don canja girmansa ko juya shi, taɓa don canza shi. Da madannai, maɓallan kibiya suna motsa shi, ƙari da ragi suna canja girmansa, Enter yana canza shi, Delete kuma yana cire shi.",
+  "editor.releaseToDelete": "Saki don goge rubutun",
 };

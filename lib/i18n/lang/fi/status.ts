@@ -140,17 +140,17 @@ export const fi: Translation<typeof en> = {
   "font.mono": "Kirjoituskone",
   "story.more": "Lisää vaihtoehtoja",
   "story.message": "Viesti henkilölle {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Sinivihreä",
+  "bg.green": "Vihreä",
+  "bg.blue": "Sininen",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violetti",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Ruusu",
+  "bg.coral": "Koralli",
+  "bg.orange": "Oranssi",
+  "bg.amber": "Meripihka",
+  "bg.slate": "Siniharmaa",
+  "bg.midnight": "Yönsininen",
+  "bg.cream": "Kerma",
 };

@@ -303,12 +303,12 @@ export const fi: Translation<typeof en> = {
   "delete.reportText": "Kerro Parleylle, mikä on vialla, ja poista sitten keskustelu.",
   "delete.groupReport": "Ilmianna, poistu ja poista",
   "delete.groupReportText": "Kerro Parleylle, mikä on vialla, ennen kuin poistutte.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Viestit ja puhelut on salattu päästä päähän",
+  "encryption.groupExplain": "Vain tämän ryhmän jäsenet voivat lukea, kuunnella tai jakaa niitä. Ei edes Parleyn palvelin.",
+  "encryption.groupSealed": "Salattu päästä päähän",
+  "encryption.groupMessages": "Viestit, kuvat, videot, ääniviestit ja asiakirjat",
+  "encryption.groupPolls": "Kyselyt ja jaetut sijainnit",
+  "encryption.groupCalls": "Ääni- ja videopuhelut",
+  "encryption.groupName": "Ryhmän nimi ja kuvaus",
+  "encryption.groupNotYet": "Ei vielä salattu: ryhmäkuva, ketkä ovat ryhmässä ja ketkä ovat sen ylläpitäjiä, tapahtumat, reaktiot ja kiinnitetyt viestit.",
 };

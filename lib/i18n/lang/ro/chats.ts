@@ -204,14 +204,14 @@ export const ro: Translation<typeof en> = {
   "recordingVideo": "înregistrează video",
   "recordingVideoNames_one": "{names} înregistrează video",
   "recordingVideoNames_other": "{names} înregistrează video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Scanați codul QR",
+  "new.scanQrHint": "Trimiteți un mesaj cuiva scanându-i codul",
+  "contactLink.message": "Mesaj",
+  "contactLink.opening": "Se deschide…",
+  "contactLink.notNow": "Nu acum",
+  "contactLink.self": "Acesta este propriul dumneavoastră cod QR. Ceilalți îl scanează ca să vă trimită mesaje.",
+  "contactLink.signedOut": "Conectați-vă la Parley ca să-i trimiteți un mesaj lui {name}.",
+  "contactLink.invalidTitle": "Acest cod QR nu mai este valid",
+  "contactLink.invalidText": "Este posibil să fi fost resetat. Cereți persoanei codul sau linkul actual.",
+  "contactLink.openParley": "Deschideți Parley",
 };

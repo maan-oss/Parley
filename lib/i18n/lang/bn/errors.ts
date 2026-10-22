@@ -316,10 +316,10 @@ export const bn: Translation<typeof en> = {
   "media.cameraMissing": "কোনো ক্যামেরা পাওয়া যায়নি। একটি যুক্ত করে আবার চেষ্টা করুন।",
   "media.cameraBusy": "আপনার ক্যামেরা অন্য একটি অ্যাপ ব্যবহার করছে। সেটি বন্ধ করে আবার চেষ্টা করুন।",
   "media.cameraUnsupported": "এই ব্রাউজারে এখানে ভিডিও রেকর্ড করা যায় না। ভিডিও মেসেজের জন্য নিরাপদ (HTTPS) সংযোগ দরকার।",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "এই QR কোডটি আর বৈধ নয়। নতুন একটি চেয়ে নিন।",
+  "qr.ownCode": "এটি আপনার নিজের QR কোড।",
+  "qr.notParley": "ওই QR কোডটি Parley-র কোড নয়।",
+  "qr.noCode": "ওই ছবিতে কোনো QR কোড পাওয়া যায়নি। এমন একটি ছবি দিয়ে চেষ্টা করুন যেখানে কোডটি স্পষ্ট এবং ছবির বেশিরভাগ জুড়ে আছে।",
+  "qr.photoUnreadable": "ওই ছবিটি খোলা যাচ্ছে না।",
+  "qr.cameraUnavailable": "ক্যামেরা পাওয়া যাচ্ছে না। বরং একটি ছবি থেকে স্ক্যান করুন।",
 };

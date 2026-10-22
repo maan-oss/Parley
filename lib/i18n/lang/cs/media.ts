@@ -138,31 +138,31 @@ export const cs: Translation<typeof en> = {
   "files.uploading": "Nahrávání…",
   "sendOriginal": "Odeslat originál",
   "sendOriginalOn": "Odesílá se původní soubor, tak jak byl pořízen",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galerie",
+  "attach.event": "Událost",
+  "videoSend.label": "Odeslat video",
+  "videoSend.preview": "Video, které posíláte",
+  "videoSend.close": "Neodesílat toto video",
+  "editor.undoStep": "Zpět",
+  "editor.reset": "Obnovit",
+  "editor.originalNoEdits": "Odeslat originál pošle fotografii tak, jak byla pořízena, bez vašich úprav.",
+  "editor.addText": "Přidat text",
+  "editor.draw": "Kreslit",
+  "editor.penSize": "Velikost pera",
+  "editor.textSize": "Velikost textu",
+  "editor.colour": "Barva",
+  "editor.color.white": "Bílá",
+  "editor.color.black": "Černá",
+  "editor.color.red": "Červená",
+  "editor.color.orange": "Oranžová",
+  "editor.color.yellow": "Žlutá",
+  "editor.color.green": "Zelená",
+  "editor.color.blue": "Modrá",
+  "editor.color.purple": "Fialová",
+  "editor.textBox": "Text v barevném rámečku",
+  "editor.textField": "Text",
+  "editor.textPlaceholder": "Napište něco",
+  "editor.textItem": "Text: {text}",
+  "editor.textHint": "Přetažením ho posunete, roztažením nebo stažením prstů změníte velikost nebo ho otočíte, klepnutím ho upravíte. Na klávesnici ho šipky posouvají, plus a minus mění velikost, Enter ho upraví a Delete ho odstraní.",
+  "editor.releaseToDelete": "Pusťte pro smazání textu",
 };

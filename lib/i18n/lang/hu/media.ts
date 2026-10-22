@@ -134,31 +134,31 @@ export const hu: Translation<typeof en> = {
   "files.uploading": "Feltöltés…",
   "sendOriginal": "Eredeti küldése",
   "sendOriginalOn": "Az eredeti fájl küldése, ahogy készült",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galéria",
+  "attach.event": "Esemény",
+  "videoSend.label": "Videó küldése",
+  "videoSend.preview": "Az elküldendő videó",
+  "videoSend.close": "Ne küldje el ezt a videót",
+  "editor.undoStep": "Visszavonás",
+  "editor.reset": "Visszaállítás",
+  "editor.originalNoEdits": "Az Eredeti küldése a fényképet úgy küldi el, ahogy készült, a szerkesztései nélkül.",
+  "editor.addText": "Szöveg hozzáadása",
+  "editor.draw": "Rajzolás",
+  "editor.penSize": "Tollméret",
+  "editor.textSize": "Szövegméret",
+  "editor.colour": "Szín",
+  "editor.color.white": "Fehér",
+  "editor.color.black": "Fekete",
+  "editor.color.red": "Piros",
+  "editor.color.orange": "Narancs",
+  "editor.color.yellow": "Sárga",
+  "editor.color.green": "Zöld",
+  "editor.color.blue": "Kék",
+  "editor.color.purple": "Lila",
+  "editor.textBox": "Szöveg színes dobozban",
+  "editor.textField": "Szöveg",
+  "editor.textPlaceholder": "Írjon valamit",
+  "editor.textItem": "Szöveg: {text}",
+  "editor.textHint": "Húzással mozgathatja, csippentéssel átméretezheti vagy elforgathatja, koppintással módosíthatja. Billentyűzettel a nyilak mozgatják, a plusz és a mínusz átméretezi, az Enter módosítja, a Delete pedig eltávolítja.",
+  "editor.releaseToDelete": "Engedje el a szöveg törléséhez",
 };

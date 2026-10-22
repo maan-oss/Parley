@@ -140,17 +140,17 @@ export const ml: Translation<typeof en> = {
   "font.mono": "ടൈപ്പ്റൈറ്റർ",
   "story.more": "കൂടുതൽ ഓപ്ഷനുകൾ",
   "story.message": "{name} ന് സന്ദേശം അയയ്ക്കുക",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "ടീൽ",
+  "bg.green": "പച്ച",
+  "bg.blue": "നീല",
+  "bg.indigo": "ഇൻഡിഗോ",
+  "bg.violet": "വയലറ്റ്",
+  "bg.magenta": "മജന്ത",
+  "bg.rose": "റോസ്",
+  "bg.coral": "കോറൽ",
+  "bg.orange": "ഓറഞ്ച്",
+  "bg.amber": "ആംബർ",
+  "bg.slate": "സ്ലേറ്റ്",
+  "bg.midnight": "അർദ്ധരാത്രി",
+  "bg.cream": "ക്രീം",
 };

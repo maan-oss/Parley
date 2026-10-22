@@ -303,12 +303,12 @@ export const rw: Translation<typeof en> = {
   "delete.reportText": "Bwira Parley ikibazo, hanyuma usibe ikiganiro.",
   "delete.groupReport": "Tanga raporo, sohoka hanyuma usibe",
   "delete.groupReportText": "Bwira Parley ikibazo mbere yo kugenda.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye",
+  "encryption.groupExplain": "Abantu bari muri iri tsinda gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza. Na seriveri ya Parley ntibishobora.",
+  "encryption.groupSealed": "Biri mu ibanga kuva ku wohereje kugeza ku wakiriye",
+  "encryption.groupMessages": "Ubutumwa, amafoto, amavideo, ubutumwa bw’ijwi n’inyandiko",
+  "encryption.groupPolls": "Ubushakashatsi n’aho abantu basangije ko baherereye",
+  "encryption.groupCalls": "Amahamagarwa y’amajwi na video",
+  "encryption.groupName": "Izina ry’itsinda n’ibisobanuro byaryo",
+  "encryption.groupNotYet": "Ibitarashyirwa mu ibanga: ifoto y’itsinda, abari mu itsinda n’abayobozi baryo, ibikorwa, ibisubizo n’ubutumwa bwashyizwe hejuru.",
 };

@@ -495,28 +495,28 @@ export const ga: Translation<typeof en> = {
   "privacy.filterNeverSub": "Buaileann glaonna ó dhuine ar bith ar féidir leo glaoch ort.",
   "privacy.filterAsk": "Fiafraigh cén fáth a bhfuil siad ag glaoch",
   "privacy.filterAskSub": "Iarrtar orthu a rá cé hiad féin agus cén fáth a bhfuil siad ag glaoch. Feiceann tú a gcuid focal nuair a bhuaileann an fón, agus cinneann tú an bhfreagróidh tú.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "D’ainm agus do ghrianghraf, comhráite le tabhairt isteach, agus fógraí",
+  "help.a4": "Oscail Glaonna agus tapáil Sceidealaigh, nó tapáil Sceidealaigh in eolas duine. Roghnaigh cé, lá agus am. Cuireann Parley i gcuimhne duit cúig nóiméad roimh ré, agus tosaíonn an glao óna chárta faoi Le teacht.",
+  "help.a5": "Tapáil an cnaipe glao i ngrúpa. Glaonn glao gutha nó físe ar gach duine sa ghrúpa atá saor; ní ghlaonn comhrá gutha ar aon duine agus téann daoine eile isteach nuair is mian leo. Is féidir le duine ar bith sa ghrúpa dul isteach i nglao atá ar siúl ón mbratach ag barr an chomhrá. Suas le 16 duine.",
+  "locked.note": "Coinníonn glas an chomhrá comhráite as radharc ar do scáileáin, agus ní thaispeánann a gcuid fógraí ainmneacha ná téacs. Tá comhráite faoi ghlas criptithe ó cheann go ceann díreach cosúil le gach comhrá eile; ní fholaíonn an PIN iad ach ar an ngléas seo.",
+  "qr.open": "Cód QR",
+  "qr.title": "Cód QR",
+  "qr.mine": "Mo chód",
+  "qr.scan": "Scan cód",
+  "qr.contact": "Teagmháil Parley",
+  "qr.codeLabel": "Cód QR chun teachtaireacht a sheoladh chuig {name} ar Parley",
+  "qr.private": "Tá do chód QR príobháideach. Is féidir le duine ar bith a roinneann tú é leis é a scanadh chun teachtaireacht a sheoladh chugat, fiú mura féidir ach le do theagmhálacha é sin a dhéanamh.",
+  "qr.copyLink": "Cóipeáil an nasc",
+  "qr.copied": "Cóipeáladh an nasc",
+  "qr.shareText": "Seol teachtaireacht chuig {name} ar Parley",
+  "qr.reset": "Athshocraigh an cód QR",
+  "qr.resetTitle": "Athshocraigh do chód QR?",
+  "qr.resetBody": "Stopfaidh do chód QR agus do nasc reatha ag obair. Beidh do chód nua ag teastáil ó dhuine ar bith a bhfuil siad aige.",
+  "qr.resetAction": "Athshocraigh",
+  "qr.resetDone": "Athshocraíodh an cód QR",
+  "qr.pointCamera": "Dírigh an ceamara ar chód QR Parley",
+  "qr.scanHint": "Scan cód QR Parley duine chun a fheiceáil cé atá ann agus teachtaireacht a sheoladh chuige.",
+  "qr.fromPhoto": "Scan ó ghrianghraf",
+  "qr.scanAgain": "Scan arís",
+  "qr.reading": "Ag léamh an ghrianghraif…",
 };

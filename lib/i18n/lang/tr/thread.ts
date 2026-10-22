@@ -342,17 +342,17 @@ export const tr: Translation<typeof en> = {
   "videoNote.muted": "Sessiz oynatılıyor",
   "videoNote.yours": "Sizin görüntülü mesajınız",
   "videoNote.theirs": "Bir görüntülü mesaj",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Mesajlar ve aramalar uçtan uca şifrelidir. Bunları yalnızca bu sohbetteki kişiler okuyabilir, dinleyebilir veya paylaşabilir.",
+  "intro.learnMore": "Daha fazla bilgi",
+  "intro.encryptedGroup": "Mesajlar ve aramalar uçtan uca şifrelidir. Bunları yalnızca bu gruptaki kişiler okuyabilir, dinleyebilir veya paylaşabilir.",
+  "event.past": "Henüz geçmemiş bir saat seçin.",
+  "wallpaper.doodles": "Karalamalar",
+  "wallpaper.sage": "Adaçayı",
+  "wallpaper.mint": "Nane",
+  "wallpaper.sky": "Gökyüzü",
+  "wallpaper.iris": "Süsen",
+  "wallpaper.lavender": "Lavanta",
+  "wallpaper.blush": "Allık",
+  "wallpaper.peach": "Şeftali",
+  "wallpaper.butter": "Tereyağı",
 };

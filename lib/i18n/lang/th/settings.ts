@@ -483,28 +483,28 @@ export const th: Translation<typeof en> = {
   "privacy.filterNeverSub": "สายจากทุกคนที่โทรหาคุณได้จะดังตามปกติ",
   "privacy.filterAsk": "ถามว่าโทรมาเรื่องอะไร",
   "privacy.filterAskSub": "ผู้โทรจะถูกขอให้บอกว่าเป็นใครและโทรมาเรื่องอะไร คุณจะเห็นข้อความของเขาเมื่อสายดังขึ้น แล้วจึงตัดสินใจว่าจะรับสายหรือไม่",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "ชื่อและรูปของคุณ แชทที่จะนำเข้า และการแจ้งเตือน",
+  "help.a4": "เปิดการโทรแล้วแตะนัดเวลา หรือแตะนัดเวลาในข้อมูลของใครสักคน เลือกคน วัน และเวลา Parley จะเตือนคุณก่อนห้านาที และการโทรจะเริ่มจากการ์ดของการโทรนั้นในส่วนกำลังจะมาถึง",
+  "help.a5": "แตะปุ่มโทรในกลุ่ม การโทรด้วยเสียงหรือวิดีโอจะดังถึงทุกคนในกลุ่มที่ว่างอยู่ ส่วนแชทเสียงจะไม่ดังถึงใคร และคนอื่นๆ เข้าร่วมได้เมื่อต้องการ ทุกคนในกลุ่มเข้าร่วมการโทรที่กำลังดำเนินอยู่ได้จากแบนเนอร์ที่ด้านบนของแชท สูงสุด 16 คน",
+  "locked.note": "การล็อกแชทจะซ่อนแชทจากหน้าจอของคุณ และการแจ้งเตือนจากแชทเหล่านั้นจะไม่แสดงชื่อหรือข้อความ แชทที่ล็อกถูกเข้ารหัสแบบ end-to-end เหมือนแชทอื่นๆ ทั้งหมด รหัส PIN เพียงซ่อนแชทไว้บนอุปกรณ์นี้เท่านั้น",
+  "qr.open": "รหัส QR",
+  "qr.title": "รหัส QR",
+  "qr.mine": "รหัสของฉัน",
+  "qr.scan": "สแกนรหัส",
+  "qr.contact": "ผู้ติดต่อ Parley",
+  "qr.codeLabel": "รหัส QR สำหรับส่งข้อความหา {name} บน Parley",
+  "qr.private": "รหัส QR ของคุณเป็นส่วนตัว ทุกคนที่คุณแชร์ให้สามารถสแกนเพื่อส่งข้อความหาคุณได้ แม้ว่าคุณจะตั้งให้เฉพาะรายชื่อติดต่อส่งข้อความได้ก็ตาม",
+  "qr.copyLink": "คัดลอกลิงก์",
+  "qr.copied": "คัดลอกลิงก์แล้ว",
+  "qr.shareText": "ส่งข้อความหา {name} บน Parley",
+  "qr.reset": "รีเซ็ตรหัส QR",
+  "qr.resetTitle": "รีเซ็ตรหัส QR ของคุณไหม?",
+  "qr.resetBody": "รหัส QR และลิงก์ปัจจุบันของคุณจะใช้ไม่ได้อีก ทุกคนที่มีรหัสหรือลิงก์นั้นจะต้องใช้รหัสใหม่ของคุณ",
+  "qr.resetAction": "รีเซ็ต",
+  "qr.resetDone": "รีเซ็ตรหัส QR แล้ว",
+  "qr.pointCamera": "หันกล้องไปที่รหัส QR ของ Parley",
+  "qr.scanHint": "สแกนรหัส QR ของ Parley ของใครสักคนเพื่อดูว่าเป็นใครและส่งข้อความหาเขา",
+  "qr.fromPhoto": "สแกนจากรูปภาพ",
+  "qr.scanAgain": "สแกนอีกครั้ง",
+  "qr.reading": "กำลังอ่านรูปภาพ…",
 };

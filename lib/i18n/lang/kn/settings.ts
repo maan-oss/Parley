@@ -483,28 +483,28 @@ export const kn: Translation<typeof en> = {
   "privacy.filterNeverSub": "ನಿಮಗೆ ಕರೆ ಮಾಡಬಲ್ಲ ಯಾರ ಕರೆಯೂ ರಿಂಗ್ ಆಗುತ್ತದೆ.",
   "privacy.filterAsk": "ಅವರು ಏಕೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದಾರೆ ಎಂದು ಕೇಳಿ",
   "privacy.filterAskSub": "ಅವರು ಯಾರು ಮತ್ತು ಏಕೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದಾರೆ ಎಂದು ಹೇಳಲು ಅವರನ್ನು ಕೇಳಲಾಗುತ್ತದೆ. ರಿಂಗ್ ಆದಾಗ ನೀವು ಅವರ ಮಾತುಗಳನ್ನು ನೋಡಿ, ಉತ್ತರಿಸಬೇಕೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತೀರಿ.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋಟೋ, ತರಬೇಕಾದ ಚಾಟ್‌ಗಳು ಮತ್ತು ಅಧಿಸೂಚನೆಗಳು",
+  "help.a4": "ಕರೆಗಳು ತೆರೆದು “ನಿಗದಿಪಡಿಸಿ” ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ಯಾರದ್ದಾದರೂ ಮಾಹಿತಿಯಲ್ಲಿ “ನಿಗದಿಪಡಿಸಿ” ಟ್ಯಾಪ್ ಮಾಡಿ. ಯಾರೊಂದಿಗೆ, ದಿನ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ. Parley ಐದು ನಿಮಿಷ ಮೊದಲು ನಿಮಗೆ ನೆನಪಿಸುತ್ತದೆ, ಮತ್ತು ಕರೆ “ಮುಂಬರುವ” ಅಡಿಯಲ್ಲಿರುವ ಅದರ ಕಾರ್ಡ್‌ನಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
+  "help.a5": "ಗುಂಪಿನಲ್ಲಿ ಕರೆ ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ. ಧ್ವನಿ ಅಥವಾ ವೀಡಿಯೊ ಕರೆ ಗುಂಪಿನಲ್ಲಿ ಬಿಡುವಾಗಿರುವ ಎಲ್ಲರಿಗೂ ರಿಂಗ್ ಆಗುತ್ತದೆ; ಧ್ವನಿ ಚಾಟ್ ಯಾರಿಗೂ ರಿಂಗ್ ಆಗುವುದಿಲ್ಲ ಮತ್ತು ಇತರರು ಬೇಕಾದಾಗ ಸೇರುತ್ತಾರೆ. ಗುಂಪಿನ ಯಾರಾದರೂ ಚಾಟ್‌ನ ಮೇಲ್ಭಾಗದ ಬ್ಯಾನರ್‌ನಿಂದ ನಡೆಯುತ್ತಿರುವ ಕರೆಗೆ ಸೇರಬಹುದು. ಗರಿಷ್ಠ 16 ಜನರು.",
+  "locked.note": "ಚಾಟ್ ಲಾಕ್ ನಿಮ್ಮ ಪರದೆಗಳಲ್ಲಿ ಚಾಟ್‌ಗಳನ್ನು ಕಾಣದಂತೆ ಇರಿಸುತ್ತದೆ, ಮತ್ತು ಅವುಗಳ ಅಧಿಸೂಚನೆಗಳಲ್ಲಿ ಹೆಸರುಗಳು ಅಥವಾ ಪಠ್ಯ ತೋರಿಸುವುದಿಲ್ಲ. ಲಾಕ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳು ಇತರ ಎಲ್ಲಾ ಚಾಟ್‌ಗಳಂತೆಯೇ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ; PIN ಅವುಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಮರೆಮಾಡುತ್ತದೆ.",
+  "qr.open": "QR ಕೋಡ್",
+  "qr.title": "QR ಕೋಡ್",
+  "qr.mine": "ನನ್ನ ಕೋಡ್",
+  "qr.scan": "ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "qr.contact": "Parley ಸಂಪರ್ಕ",
+  "qr.codeLabel": "Parley ನಲ್ಲಿ {name} ಅವರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಲು QR ಕೋಡ್",
+  "qr.private": "ನಿಮ್ಮ QR ಕೋಡ್ ಖಾಸಗಿಯಾಗಿದೆ. ನೀವು ಇದನ್ನು ಹಂಚಿಕೊಳ್ಳುವ ಯಾರಾದರೂ ಇದನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ನಿಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು, ನಿಮ್ಮ ಸಂಪರ್ಕಗಳು ಮಾತ್ರ ನಿಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದಾದರೂ ಸಹ.",
+  "qr.copyLink": "ಲಿಂಕ್ ನಕಲಿಸಿ",
+  "qr.copied": "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ",
+  "qr.shareText": "Parley ನಲ್ಲಿ {name} ಅವರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ",
+  "qr.reset": "QR ಕೋಡ್ ಮರುಹೊಂದಿಸಿ",
+  "qr.resetTitle": "ನಿಮ್ಮ QR ಕೋಡ್ ಮರುಹೊಂದಿಸಬೇಕೇ?",
+  "qr.resetBody": "ನಿಮ್ಮ ಪ್ರಸ್ತುತ QR ಕೋಡ್ ಮತ್ತು ಲಿಂಕ್ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತವೆ. ಅವುಗಳನ್ನು ಹೊಂದಿರುವ ಯಾರಿಗಾದರೂ ನಿಮ್ಮ ಹೊಸ ಕೋಡ್ ಬೇಕಾಗುತ್ತದೆ.",
+  "qr.resetAction": "ಮರುಹೊಂದಿಸಿ",
+  "qr.resetDone": "QR ಕೋಡ್ ಮರುಹೊಂದಿಸಲಾಗಿದೆ",
+  "qr.pointCamera": "Parley QR ಕೋಡ್ ಕಡೆಗೆ ಕ್ಯಾಮೆರಾ ತೋರಿಸಿ",
+  "qr.scanHint": "ಯಾರದ್ದಾದರೂ Parley QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಅವರು ಯಾರು ಎಂದು ನೋಡಿ ಮತ್ತು ಅವರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.",
+  "qr.fromPhoto": "ಫೋಟೋದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "qr.scanAgain": "ಮತ್ತೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "qr.reading": "ಫೋಟೋ ಓದಲಾಗುತ್ತಿದೆ…",
 };

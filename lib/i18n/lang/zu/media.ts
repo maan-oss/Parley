@@ -134,31 +134,31 @@ export const zu: Translation<typeof en> = {
   "files.uploading": "Kulayishwa…",
   "sendOriginal": "Thumela okwasekuqaleni",
   "sendOriginalOn": "Kuthunyelwa ifayela lokuqala, njengoba lathathwa",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Igalari",
+  "attach.event": "Isigameko",
+  "videoSend.label": "Thumela ividiyo",
+  "videoSend.preview": "Ividiyo oyithumelayo",
+  "videoSend.close": "Ungayithumeli le vidiyo",
+  "editor.undoStep": "Hlehlisa",
+  "editor.reset": "Setha kabusha",
+  "editor.originalNoEdits": "“Thumela okwasekuqaleni” ithumela isithombe njengoba sathathwa, ngaphandle kokuhlela kwakho.",
+  "editor.addText": "Engeza umbhalo",
+  "editor.draw": "Dweba",
+  "editor.penSize": "Usayizi wepeni",
+  "editor.textSize": "Usayizi wombhalo",
+  "editor.colour": "Umbala",
+  "editor.color.white": "Mhlophe",
+  "editor.color.black": "Mnyama",
+  "editor.color.red": "Bomvu",
+  "editor.color.orange": "Owolintshi",
+  "editor.color.yellow": "Phuzi",
+  "editor.color.green": "Okuluhlaza",
+  "editor.color.blue": "Okwesibhakabhaka",
+  "editor.color.purple": "Phephuli",
+  "editor.textBox": "Umbhalo ebhokisini elinombala",
+  "editor.textField": "Umbhalo",
+  "editor.textPlaceholder": "Thayipha okuthile",
+  "editor.textItem": "Umbhalo: {text}",
+  "editor.textHint": "Hudula ukuze uwuhambise, ncinza ukuze ushintshe usayizi noma uwujikelezise, thepha ukuze uwushintshe. Ngekhibhodi, okhiye bemicibisholo bayawuhambisa, u-plus no-minus bashintsha usayizi, u-Enter uyawushintsha bese u-Delete uyawususa.",
+  "editor.releaseToDelete": "Yeka ukuze ususe umbhalo",
 };

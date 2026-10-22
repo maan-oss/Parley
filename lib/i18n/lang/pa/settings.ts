@@ -483,28 +483,28 @@ export const pa: Translation<typeof en> = {
   "privacy.filterNeverSub": "ਜੋ ਵੀ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ, ਉਸਦੀ ਕਾਲ ਦੀ ਘੰਟੀ ਵੱਜਦੀ ਹੈ।",
   "privacy.filterAsk": "ਪੁੱਛੋ ਕਿ ਉਹ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹਨ",
   "privacy.filterAskSub": "ਉਹਨਾਂ ਨੂੰ ਦੱਸਣ ਲਈ ਕਿਹਾ ਜਾਂਦਾ ਹੈ ਕਿ ਉਹ ਕੌਣ ਹਨ ਅਤੇ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹਨ। ਘੰਟੀ ਵੱਜਣ 'ਤੇ ਤੁਸੀਂ ਉਹਨਾਂ ਦੇ ਸ਼ਬਦ ਦੇਖਦੇ ਹੋ, ਅਤੇ ਫ਼ੈਸਲਾ ਕਰਦੇ ਹੋ ਕਿ ਜਵਾਬ ਦੇਣਾ ਹੈ ਜਾਂ ਨਹੀਂ।",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "ਤੁਹਾਡਾ ਨਾਮ ਅਤੇ ਫ਼ੋਟੋ, ਲਿਆਉਣ ਵਾਲੀਆਂ ਚੈਟਾਂ, ਅਤੇ ਸੂਚਨਾਵਾਂ",
+  "help.a4": "ਕਾਲਾਂ ਖੋਲ੍ਹੋ ਅਤੇ ਤਹਿ ਕਰੋ ਦਬਾਓ, ਜਾਂ ਕਿਸੇ ਦੀ ਜਾਣਕਾਰੀ ਵਿੱਚ ਤਹਿ ਕਰੋ ਦਬਾਓ। ਕਿਸ ਨਾਲ, ਦਿਨ ਅਤੇ ਸਮਾਂ ਚੁਣੋ। Parley ਤੁਹਾਨੂੰ ਪੰਜ ਮਿੰਟ ਪਹਿਲਾਂ ਯਾਦ ਕਰਵਾਉਂਦਾ ਹੈ, ਅਤੇ ਕਾਲ ਆਉਣ ਵਾਲੀਆਂ ਹੇਠਾਂ ਉਸਦੇ ਕਾਰਡ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।",
+  "help.a5": "ਗਰੁੱਪ ਵਿੱਚ ਕਾਲ ਬਟਨ ਦਬਾਓ। ਵੌਇਸ ਜਾਂ ਵੀਡੀਓ ਕਾਲ ਗਰੁੱਪ ਦੇ ਹਰ ਉਸ ਵਿਅਕਤੀ ਨੂੰ ਘੰਟੀ ਕਰਦੀ ਹੈ ਜੋ ਵਿਹਲਾ ਹੈ; ਵੌਇਸ ਚੈਟ ਕਿਸੇ ਨੂੰ ਘੰਟੀ ਨਹੀਂ ਕਰਦੀ ਅਤੇ ਬਾਕੀ ਜਦੋਂ ਚਾਹੁਣ ਸ਼ਾਮਲ ਹੋ ਜਾਂਦੇ ਹਨ। ਗਰੁੱਪ ਵਿੱਚ ਕੋਈ ਵੀ ਚੈਟ ਦੇ ਸਿਖਰ 'ਤੇ ਬੈਨਰ ਤੋਂ ਚੱਲ ਰਹੀ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦਾ ਹੈ। 16 ਲੋਕਾਂ ਤੱਕ।",
+  "locked.note": "ਚੈਟ ਲੌਕ ਚੈਟਾਂ ਨੂੰ ਤੁਹਾਡੀਆਂ ਸਕਰੀਨਾਂ 'ਤੇ ਨਜ਼ਰਾਂ ਤੋਂ ਦੂਰ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਉਹਨਾਂ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਵਿੱਚ ਕੋਈ ਨਾਮ ਜਾਂ ਟੈਕਸਟ ਨਹੀਂ ਦਿਖਦਾ। ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ ਹਰ ਹੋਰ ਚੈਟ ਵਾਂਗ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਹਨ; PIN ਉਹਨਾਂ ਨੂੰ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਲੁਕਾਉਂਦਾ ਹੈ।",
+  "qr.open": "QR ਕੋਡ",
+  "qr.title": "QR ਕੋਡ",
+  "qr.mine": "ਮੇਰਾ ਕੋਡ",
+  "qr.scan": "ਕੋਡ ਸਕੈਨ ਕਰੋ",
+  "qr.contact": "Parley ਸੰਪਰਕ",
+  "qr.codeLabel": "Parley 'ਤੇ {name} ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਲਈ QR ਕੋਡ",
+  "qr.private": "ਤੁਹਾਡਾ QR ਕੋਡ ਨਿੱਜੀ ਹੈ। ਜਿਸ ਨਾਲ ਵੀ ਤੁਸੀਂ ਇਸਨੂੰ ਸਾਂਝਾ ਕਰਦੇ ਹੋ, ਉਹ ਇਸਨੂੰ ਸਕੈਨ ਕਰਕੇ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜ ਸਕਦਾ ਹੈ, ਭਾਵੇਂ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਸੰਪਰਕ ਹੀ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜ ਸਕਦੇ ਹੋਣ।",
+  "qr.copyLink": "ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
+  "qr.copied": "ਲਿੰਕ ਕਾਪੀ ਹੋ ਗਿਆ",
+  "qr.shareText": "Parley 'ਤੇ {name} ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
+  "qr.reset": "QR ਕੋਡ ਰੀਸੈੱਟ ਕਰੋ",
+  "qr.resetTitle": "ਕੀ ਆਪਣਾ QR ਕੋਡ ਰੀਸੈੱਟ ਕਰਨਾ ਹੈ?",
+  "qr.resetBody": "ਤੁਹਾਡਾ ਮੌਜੂਦਾ QR ਕੋਡ ਅਤੇ ਲਿੰਕ ਕੰਮ ਕਰਨਾ ਬੰਦ ਕਰ ਦੇਣਗੇ। ਜਿਸ ਕੋਲ ਵੀ ਇਹ ਹਨ, ਉਸਨੂੰ ਤੁਹਾਡੇ ਨਵੇਂ ਕੋਡ ਦੀ ਲੋੜ ਪਵੇਗੀ।",
+  "qr.resetAction": "ਰੀਸੈੱਟ ਕਰੋ",
+  "qr.resetDone": "QR ਕੋਡ ਰੀਸੈੱਟ ਹੋ ਗਿਆ",
+  "qr.pointCamera": "ਕੈਮਰੇ ਨੂੰ Parley QR ਕੋਡ ਵੱਲ ਕਰੋ",
+  "qr.scanHint": "ਕਿਸੇ ਦਾ Parley QR ਕੋਡ ਸਕੈਨ ਕਰੋ ਤਾਂ ਜੋ ਦੇਖ ਸਕੋ ਕਿ ਉਹ ਕੌਣ ਹੈ ਅਤੇ ਉਸਨੂੰ ਸੁਨੇਹਾ ਭੇਜ ਸਕੋ।",
+  "qr.fromPhoto": "ਫ਼ੋਟੋ ਤੋਂ ਸਕੈਨ ਕਰੋ",
+  "qr.scanAgain": "ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ",
+  "qr.reading": "ਫ਼ੋਟੋ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ…",
 };

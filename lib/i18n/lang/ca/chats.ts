@@ -199,14 +199,14 @@ export const ca: Translation<typeof en> = {
   "recordingVideo": "gravant un vídeo",
   "recordingVideoNames_one": "{names} està gravant un vídeo",
   "recordingVideoNames_other": "{names} estan gravant un vídeo",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Escaneja un codi QR",
+  "new.scanQrHint": "Enviï un missatge a algú escanejant el seu codi",
+  "contactLink.message": "Missatge",
+  "contactLink.opening": "Obrint…",
+  "contactLink.notNow": "Ara no",
+  "contactLink.self": "Aquest és el seu codi QR. La gent l’escaneja per enviar-li missatges.",
+  "contactLink.signedOut": "Iniciï sessió a Parley per enviar un missatge a {name}.",
+  "contactLink.invalidTitle": "Aquest codi QR ja no és vàlid",
+  "contactLink.invalidText": "Pot ser que s’hagi restablert. Demani a la persona el seu codi o enllaç actual.",
+  "contactLink.openParley": "Obre Parley",
 };

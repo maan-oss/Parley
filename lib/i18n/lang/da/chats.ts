@@ -199,14 +199,14 @@ export const da: Translation<typeof en> = {
   "recordingVideo": "optager video",
   "recordingVideoNames_one": "{names} optager video",
   "recordingVideoNames_other": "{names} optager video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Scan QR-kode",
+  "new.scanQrHint": "Skriv til nogen ved at scanne deres kode",
+  "contactLink.message": "Skriv",
+  "contactLink.opening": "Åbner…",
+  "contactLink.notNow": "Ikke nu",
+  "contactLink.self": "Det er din egen QR-kode. Folk scanner den for at skrive til dig.",
+  "contactLink.signedOut": "Log ind på Parley for at skrive til {name}.",
+  "contactLink.invalidTitle": "Denne QR-kode er ikke længere gyldig",
+  "contactLink.invalidText": "Den er måske blevet nulstillet. Bed personen om deres nuværende kode eller link.",
+  "contactLink.openParley": "Åbn Parley",
 };

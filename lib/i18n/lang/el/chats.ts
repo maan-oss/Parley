@@ -199,14 +199,14 @@ export const el: Translation<typeof en> = {
   "recordingVideo": "εγγράφει βίντεο",
   "recordingVideoNames_one": "{names} εγγράφει βίντεο",
   "recordingVideoNames_other": "{names} εγγράφουν βίντεο",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Σάρωση κωδικού QR",
+  "new.scanQrHint": "Στείλτε μήνυμα σε κάποιον σαρώνοντας τον κωδικό του",
+  "contactLink.message": "Μήνυμα",
+  "contactLink.opening": "Άνοιγμα…",
+  "contactLink.notNow": "Όχι τώρα",
+  "contactLink.self": "Αυτός είναι ο δικός σας κωδικός QR. Οι άλλοι τον σαρώνουν για να σας στείλουν μήνυμα.",
+  "contactLink.signedOut": "Συνδεθείτε στο Parley για να στείλετε μήνυμα στον/στην {name}.",
+  "contactLink.invalidTitle": "Αυτός ο κωδικός QR δεν ισχύει πια",
+  "contactLink.invalidText": "Μπορεί να έχει γίνει επαναφορά του. Ζητήστε από το άτομο τον τρέχοντα κωδικό ή σύνδεσμό του.",
+  "contactLink.openParley": "Άνοιγμα του Parley",
 };

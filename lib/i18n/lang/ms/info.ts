@@ -303,12 +303,12 @@ export const ms: Translation<typeof en> = {
   "delete.reportText": "Beritahu Parley apa yang tidak kena, kemudian padamkan sembang.",
   "delete.groupReport": "Laporkan, keluar dan padam",
   "delete.groupReportText": "Beritahu Parley apa yang tidak kena sebelum anda pergi.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Mesej dan panggilan disulitkan dari hujung ke hujung",
+  "encryption.groupExplain": "Hanya orang dalam kumpulan ini boleh membaca, mendengar atau berkongsinya. Malah pelayan Parley pun tidak boleh.",
+  "encryption.groupSealed": "Disulitkan dari hujung ke hujung",
+  "encryption.groupMessages": "Mesej, foto, video, mesej suara dan dokumen",
+  "encryption.groupPolls": "Undian dan lokasi yang dikongsi",
+  "encryption.groupCalls": "Panggilan suara dan video",
+  "encryption.groupName": "Nama dan keterangan kumpulan",
+  "encryption.groupNotYet": "Belum disulitkan: foto kumpulan, siapa dalam kumpulan dan siapa adminnya, acara, reaksi dan mesej yang disematkan.",
 };

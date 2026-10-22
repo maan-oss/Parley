@@ -140,17 +140,17 @@ export const ta: Translation<typeof en> = {
   "font.mono": "தட்டச்சு",
   "story.more": "மேலும் விருப்பங்கள்",
   "story.message": "{name} க்குச் செய்தி அனுப்பு",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "நீலப்பச்சை",
+  "bg.green": "பச்சை",
+  "bg.blue": "நீலம்",
+  "bg.indigo": "கருநீலம்",
+  "bg.violet": "ஊதா",
+  "bg.magenta": "மெஜந்தா",
+  "bg.rose": "ரோஜா",
+  "bg.coral": "பவளம்",
+  "bg.orange": "ஆரஞ்சு",
+  "bg.amber": "அம்பர்",
+  "bg.slate": "சாம்பல் நீலம்",
+  "bg.midnight": "நள்ளிரவு நீலம்",
+  "bg.cream": "கிரீம்",
 };

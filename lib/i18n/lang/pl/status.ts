@@ -162,17 +162,17 @@ export const pl: Translation<typeof en> = {
   "font.mono": "Maszynowa",
   "story.more": "Więcej opcji",
   "story.message": "Napisz do: {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Morski",
+  "bg.green": "Zielony",
+  "bg.blue": "Niebieski",
+  "bg.indigo": "Indygo",
+  "bg.violet": "Fioletowy",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Różowy",
+  "bg.coral": "Koralowy",
+  "bg.orange": "Pomarańczowy",
+  "bg.amber": "Bursztynowy",
+  "bg.slate": "Łupkowy",
+  "bg.midnight": "Granatowy",
+  "bg.cream": "Kremowy",
 };

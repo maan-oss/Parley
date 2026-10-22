@@ -134,31 +134,31 @@ export const mr: Translation<typeof en> = {
   "files.uploading": "अपलोड होत आहे…",
   "sendOriginal": "ओरिजिनल पाठवा",
   "sendOriginalOn": "ओरिजिनल फाइल जशी घेतली तशीच पाठवली जात आहे",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "गॅलरी",
+  "attach.event": "कार्यक्रम",
+  "videoSend.label": "व्हिडिओ पाठवा",
+  "videoSend.preview": "तुम्ही पाठवत असलेला व्हिडिओ",
+  "videoSend.close": "हा व्हिडिओ पाठवू नका",
+  "editor.undoStep": "पूर्ववत करा",
+  "editor.reset": "रीसेट करा",
+  "editor.originalNoEdits": "“ओरिजिनल पाठवा” फोटो तुमच्या बदलांशिवाय, जसा घेतला तसाच पाठवते.",
+  "editor.addText": "मजकूर जोडा",
+  "editor.draw": "रेखाटा",
+  "editor.penSize": "पेनचा आकार",
+  "editor.textSize": "मजकुराचा आकार",
+  "editor.colour": "रंग",
+  "editor.color.white": "पांढरा",
+  "editor.color.black": "काळा",
+  "editor.color.red": "लाल",
+  "editor.color.orange": "नारिंगी",
+  "editor.color.yellow": "पिवळा",
+  "editor.color.green": "हिरवा",
+  "editor.color.blue": "निळा",
+  "editor.color.purple": "जांभळा",
+  "editor.textBox": "रंगीत चौकटीवर मजकूर",
+  "editor.textField": "मजकूर",
+  "editor.textPlaceholder": "काहीतरी टाइप करा",
+  "editor.textItem": "मजकूर: {text}",
+  "editor.textHint": "हलवण्यासाठी ड्रॅग करा, आकार बदलण्यासाठी किंवा फिरवण्यासाठी पिंच करा, बदलण्यासाठी टॅप करा. कीबोर्डवर, बाण की ते हलवतात, प्लस आणि मायनस आकार बदलतात, Enter ते बदलते आणि Delete ते काढून टाकते.",
+  "editor.releaseToDelete": "मजकूर हटवण्यासाठी सोडा",
 };

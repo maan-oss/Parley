@@ -315,12 +315,12 @@ export const be: Translation<typeof en> = {
   "delete.reportText": "Раскажыце Parley, што не так, а затым выдаліце чат.",
   "delete.groupReport": "Паскардзіцца, выйсці і выдаліць",
   "delete.groupReportText": "Раскажыце Parley, што не так, перш чым выйсці.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Паведамленні і выклікі абаронены скразным шыфраваннем",
+  "encryption.groupExplain": "Чытаць і слухаць іх або дзяліцца імі могуць толькі ўдзельнікі гэтай групы. Нават сервер Parley не можа.",
+  "encryption.groupSealed": "Скразное шыфраванне",
+  "encryption.groupMessages": "Паведамленні, фота, відэа, галасавыя паведамленні і дакументы",
+  "encryption.groupPolls": "Апытанні і месцазнаходжанні, якімі падзяліліся",
+  "encryption.groupCalls": "Галасавыя і відэавыклікі",
+  "encryption.groupName": "Назва і апісанне групы",
+  "encryption.groupNotYet": "Пакуль не шыфруюцца: фота групы, хто ў групе і хто яе адміністратары, падзеі, рэакцыі і замацаваныя паведамленні.",
 };

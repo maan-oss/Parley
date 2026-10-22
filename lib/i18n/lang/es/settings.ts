@@ -483,28 +483,28 @@ export const es: Translation<typeof en> = {
   "privacy.filterNeverSub": "Suenan las llamadas de cualquiera que pueda llamarte.",
   "privacy.filterAsk": "Preguntar por qué llaman",
   "privacy.filterAskSub": "Se les pide que digan quiénes son y por qué llaman. Verás sus palabras cuando suene y decidirás si respondes.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Tu nombre y foto, los chats que quieres traer y los avisos",
+  "help.a4": "Abre Llamadas y toca Programar, o toca Programar en la info de alguien. Elige con quién, un día y una hora. Parley te avisa cinco minutos antes, y la llamada empieza desde su tarjeta en Próximas.",
+  "help.a5": "Toca el botón de llamada en un grupo. Una llamada de voz o videollamada suena para todos los del grupo que estén disponibles; un chat de voz no le suena a nadie y los demás se unen cuando quieren. Cualquiera del grupo puede unirse a una llamada en curso desde el banner de la parte superior del chat. Hasta 16 personas.",
+  "locked.note": "El bloqueo de chat mantiene los chats fuera de la vista en tus pantallas, y sus notificaciones no muestran nombres ni texto. Los chats bloqueados están cifrados de extremo a extremo como cualquier otro chat; el PIN solo los oculta en este dispositivo.",
+  "qr.open": "Código QR",
+  "qr.title": "Código QR",
+  "qr.mine": "Mi código",
+  "qr.scan": "Escanear código",
+  "qr.contact": "Contacto de Parley",
+  "qr.codeLabel": "Código QR para enviarle un mensaje a {name} en Parley",
+  "qr.private": "Tu código QR es privado. Cualquier persona con quien lo compartas puede escanearlo para enviarte mensajes, aunque solo tus contactos puedan escribirte.",
+  "qr.copyLink": "Copiar enlace",
+  "qr.copied": "Enlace copiado",
+  "qr.shareText": "Envíale un mensaje a {name} en Parley",
+  "qr.reset": "Restablecer código QR",
+  "qr.resetTitle": "¿Restablecer tu código QR?",
+  "qr.resetBody": "Tu código QR y tu enlace actuales dejarán de funcionar. Quien los tenga necesitará tu nuevo código.",
+  "qr.resetAction": "Restablecer",
+  "qr.resetDone": "Código QR restablecido",
+  "qr.pointCamera": "Apunta la cámara a un código QR de Parley",
+  "qr.scanHint": "Escanea el código QR de Parley de alguien para ver quién es y enviarle un mensaje.",
+  "qr.fromPhoto": "Escanear desde una foto",
+  "qr.scanAgain": "Volver a escanear",
+  "qr.reading": "Leyendo la foto…",
 };

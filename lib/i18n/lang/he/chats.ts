@@ -199,14 +199,14 @@ export const he: Translation<typeof en> = {
   "recordingVideo": "מקליט/ה וידאו",
   "recordingVideoNames_one": "{names} מקליט/ה וידאו",
   "recordingVideoNames_other": "{names} מקליטים וידאו",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "סרוק קוד QR",
+  "new.scanQrHint": "שלח הודעה למישהו על ידי סריקת הקוד שלו",
+  "contactLink.message": "הודעה",
+  "contactLink.opening": "פותח…",
+  "contactLink.notNow": "לא עכשיו",
+  "contactLink.self": "זה קוד ה-QR שלך. אנשים סורקים אותו כדי לשלוח לך הודעה.",
+  "contactLink.signedOut": "היכנס ל-Parley כדי לשלוח הודעה ל-{name}.",
+  "contactLink.invalidTitle": "קוד ה-QR הזה כבר לא תקף",
+  "contactLink.invalidText": "ייתכן שהוא אופס. בקש מהאדם את הקוד או הקישור הנוכחיים שלו.",
+  "contactLink.openParley": "פתח את Parley",
 };

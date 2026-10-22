@@ -483,28 +483,28 @@ export const ms: Translation<typeof en> = {
   "privacy.filterNeverSub": "Panggilan daripada sesiapa yang boleh memanggil anda akan berdering.",
   "privacy.filterAsk": "Tanya sebab mereka memanggil",
   "privacy.filterAskSub": "Mereka diminta menyatakan siapa mereka dan sebab mereka memanggil. Anda melihat kata-kata mereka semasa telefon berdering, dan memutuskan sama ada mahu menjawab.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Nama dan foto anda, sembang untuk dibawa masuk dan pemberitahuan",
+  "help.a4": "Buka Panggilan dan ketik Jadualkan, atau ketik Jadualkan dalam maklumat seseorang. Pilih siapa, hari dan masa. Parley mengingatkan anda lima minit sebelumnya, dan panggilan bermula daripada kadnya di bawah Akan datang.",
+  "help.a5": "Ketik butang panggilan dalam kumpulan. Panggilan suara atau video berdering kepada semua orang di dalamnya yang lapang; sembang suara tidak berdering kepada sesiapa dan orang lain menyertai bila-bila masa mereka mahu. Sesiapa dalam kumpulan boleh menyertai panggilan yang sedang berlangsung daripada sepanduk di bahagian atas sembang. Sehingga 16 orang.",
+  "locked.note": "Kunci sembang menyembunyikan sembang daripada skrin anda, dan pemberitahuannya tidak menunjukkan nama atau teks. Sembang berkunci disulitkan dari hujung ke hujung seperti setiap sembang lain; PIN hanya menyembunyikannya pada peranti ini.",
+  "qr.open": "Kod QR",
+  "qr.title": "Kod QR",
+  "qr.mine": "Kod saya",
+  "qr.scan": "Imbas kod",
+  "qr.contact": "Kenalan Parley",
+  "qr.codeLabel": "Kod QR untuk menghantar mesej kepada {name} di Parley",
+  "qr.private": "Kod QR anda adalah peribadi. Sesiapa yang anda kongsikan dengannya boleh mengimbasnya untuk menghantar mesej kepada anda, walaupun hanya kenalan anda yang boleh berbuat demikian.",
+  "qr.copyLink": "Salin pautan",
+  "qr.copied": "Pautan disalin",
+  "qr.shareText": "Hantar mesej kepada {name} di Parley",
+  "qr.reset": "Tetapkan semula kod QR",
+  "qr.resetTitle": "Tetapkan semula kod QR anda?",
+  "qr.resetBody": "Kod QR dan pautan semasa anda akan berhenti berfungsi. Sesiapa yang memilikinya akan memerlukan kod baharu anda.",
+  "qr.resetAction": "Tetapkan semula",
+  "qr.resetDone": "Kod QR ditetapkan semula",
+  "qr.pointCamera": "Halakan kamera pada kod QR Parley",
+  "qr.scanHint": "Imbas kod QR Parley seseorang untuk melihat siapa dia dan menghantar mesej kepadanya.",
+  "qr.fromPhoto": "Imbas daripada foto",
+  "qr.scanAgain": "Imbas lagi",
+  "qr.reading": "Sedang membaca foto…",
 };

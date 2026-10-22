@@ -134,31 +134,31 @@ export const el: Translation<typeof en> = {
   "files.uploading": "Μεταφόρτωση…",
   "sendOriginal": "Αποστολή πρωτοτύπου",
   "sendOriginalOn": "Αποστέλλεται το πρωτότυπο αρχείο, όπως τραβήχτηκε",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Συλλογή",
+  "attach.event": "Εκδήλωση",
+  "videoSend.label": "Αποστολή βίντεο",
+  "videoSend.preview": "Το βίντεο που στέλνετε",
+  "videoSend.close": "Να μην σταλεί αυτό το βίντεο",
+  "editor.undoStep": "Αναίρεση",
+  "editor.reset": "Επαναφορά",
+  "editor.originalNoEdits": "Η Αποστολή πρωτοτύπου στέλνει τη φωτογραφία όπως τραβήχτηκε, χωρίς τις επεξεργασίες σας.",
+  "editor.addText": "Προσθήκη κειμένου",
+  "editor.draw": "Σχεδίαση",
+  "editor.penSize": "Μέγεθος πένας",
+  "editor.textSize": "Μέγεθος κειμένου",
+  "editor.colour": "Χρώμα",
+  "editor.color.white": "Λευκό",
+  "editor.color.black": "Μαύρο",
+  "editor.color.red": "Κόκκινο",
+  "editor.color.orange": "Πορτοκαλί",
+  "editor.color.yellow": "Κίτρινο",
+  "editor.color.green": "Πράσινο",
+  "editor.color.blue": "Μπλε",
+  "editor.color.purple": "Μωβ",
+  "editor.textBox": "Κείμενο σε χρωματιστό πλαίσιο",
+  "editor.textField": "Κείμενο",
+  "editor.textPlaceholder": "Γράψτε κάτι",
+  "editor.textItem": "Κείμενο: {text}",
+  "editor.textHint": "Σύρετε για μετακίνηση, τσιμπήστε για αλλαγή μεγέθους ή περιστροφή, πατήστε για αλλαγή. Με το πληκτρολόγιο, τα βέλη το μετακινούν, το συν και το πλην αλλάζουν το μέγεθός του, το Enter το αλλάζει και το Delete το αφαιρεί.",
+  "editor.releaseToDelete": "Αφήστε το για να διαγράψετε το κείμενο",
 };

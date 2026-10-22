@@ -199,14 +199,14 @@ export const zhCN: Translation<typeof en> = {
   "recordingVideo": "正在录制视频",
   "recordingVideoNames_one": "{names} 正在录制视频",
   "recordingVideoNames_other": "{names} 正在录制视频",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "扫描二维码",
+  "new.scanQrHint": "扫描对方的二维码即可给对方发消息",
+  "contactLink.message": "发消息",
+  "contactLink.opening": "正在打开…",
+  "contactLink.notNow": "以后再说",
+  "contactLink.self": "这是你自己的二维码。别人扫描它即可给你发消息。",
+  "contactLink.signedOut": "登录 Parley 即可给 {name} 发消息。",
+  "contactLink.invalidTitle": "此二维码已失效",
+  "contactLink.invalidText": "它可能已被重置。请向对方索取当前的二维码或链接。",
+  "contactLink.openParley": "打开 Parley",
 };

@@ -138,31 +138,31 @@ export const ro: Translation<typeof en> = {
   "files.uploading": "Se încarcă…",
   "sendOriginal": "Trimite originalul",
   "sendOriginalOn": "Se trimite fișierul original, așa cum a fost făcut",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galerie",
+  "attach.event": "Eveniment",
+  "videoSend.label": "Trimiteți videoclipul",
+  "videoSend.preview": "Videoclipul pe care îl trimiteți",
+  "videoSend.close": "Nu trimiteți acest videoclip",
+  "editor.undoStep": "Anulați",
+  "editor.reset": "Resetați",
+  "editor.originalNoEdits": "„Trimite originalul” trimite fotografia așa cum a fost făcută, fără modificările dumneavoastră.",
+  "editor.addText": "Adăugați text",
+  "editor.draw": "Desenați",
+  "editor.penSize": "Grosimea creionului",
+  "editor.textSize": "Mărimea textului",
+  "editor.colour": "Culoare",
+  "editor.color.white": "Alb",
+  "editor.color.black": "Negru",
+  "editor.color.red": "Roșu",
+  "editor.color.orange": "Portocaliu",
+  "editor.color.yellow": "Galben",
+  "editor.color.green": "Verde",
+  "editor.color.blue": "Albastru",
+  "editor.color.purple": "Mov",
+  "editor.textBox": "Text pe fundal colorat",
+  "editor.textField": "Text",
+  "editor.textPlaceholder": "Scrieți ceva",
+  "editor.textItem": "Text: {text}",
+  "editor.textHint": "Trageți ca să-l mutați, apropiați sau depărtați degetele ca să-l redimensionați sau să-l rotiți, atingeți ca să-l modificați. De la tastatură, tastele cu săgeți îl mută, plus și minus îl redimensionează, Enter îl modifică și Delete îl elimină.",
+  "editor.releaseToDelete": "Eliberați ca să ștergeți textul",
 };

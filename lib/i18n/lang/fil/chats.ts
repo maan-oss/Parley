@@ -199,14 +199,14 @@ export const fil: Translation<typeof en> = {
   "recordingVideo": "nagre-record ng video",
   "recordingVideoNames_one": "{names} ay nagre-record ng video",
   "recordingVideoNames_other": "{names} ay nagre-record ng video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "I-scan ang QR code",
+  "new.scanQrHint": "I-message ang isang tao sa pag-scan ng kanilang code",
+  "contactLink.message": "Mag-message",
+  "contactLink.opening": "Binubuksan…",
+  "contactLink.notNow": "Hindi muna",
+  "contactLink.self": "Ito ang sarili mong QR code. Ini-scan ito ng mga tao para i-message ka.",
+  "contactLink.signedOut": "Mag-sign in sa Parley para i-message si {name}.",
+  "contactLink.invalidTitle": "Hindi na valid ang QR code na ito",
+  "contactLink.invalidText": "Maaaring na-reset na ito. Hingin sa tao ang kanilang kasalukuyang code o link.",
+  "contactLink.openParley": "Buksan ang Parley",
 };

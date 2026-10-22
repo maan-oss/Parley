@@ -303,12 +303,12 @@ export const sv: Translation<typeof en> = {
   "delete.reportText": "Berätta för Parley vad som är fel, och ta sedan bort chatten.",
   "delete.groupReport": "Rapportera, lämna och ta bort",
   "delete.groupReportText": "Berätta för Parley vad som är fel innan ni går.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Meddelanden och samtal är krypterade från början till slut",
+  "encryption.groupExplain": "Bara personerna i den här gruppen kan läsa, lyssna på eller dela dem. Inte ens Parleys server kan det.",
+  "encryption.groupSealed": "Krypterat från början till slut",
+  "encryption.groupMessages": "Meddelanden, foton, videor, röstmeddelanden och dokument",
+  "encryption.groupPolls": "Omröstningar och delade platser",
+  "encryption.groupCalls": "Röst- och videosamtal",
+  "encryption.groupName": "Gruppens namn och beskrivning",
+  "encryption.groupNotYet": "Inte krypterat än: gruppfotot, vilka som är med i gruppen och vilka som är admins, evenemang, reaktioner och fästa meddelanden.",
 };

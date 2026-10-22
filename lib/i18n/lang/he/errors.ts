@@ -318,10 +318,10 @@ export const he: Translation<typeof en> = {
   "media.cameraMissing": "לא נמצאה מצלמה. חבר אחת ונסה שוב.",
   "media.cameraBusy": "המצלמה שלך נמצאת בשימוש על ידי אפליקציה אחרת. סגור אותה ונסה שוב.",
   "media.cameraUnsupported": "הדפדפן הזה לא יכול להקליט וידאו כאן. הודעות וידאו דורשות חיבור מאובטח (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "קוד ה-QR הזה כבר לא תקף. בקש קוד חדש.",
+  "qr.ownCode": "זה קוד ה-QR שלך.",
+  "qr.notParley": "קוד ה-QR הזה אינו קוד של Parley.",
+  "qr.noCode": "לא נמצא קוד QR בתמונה הזו. נסה תמונה שבה הקוד חד וממלא חלק גדול יותר מהתמונה.",
+  "qr.photoUnreadable": "אי אפשר לפתוח את התמונה הזו.",
+  "qr.cameraUnavailable": "המצלמה אינה זמינה. סרוק מתמונה במקום זאת.",
 };

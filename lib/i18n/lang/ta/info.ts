@@ -303,12 +303,12 @@ export const ta: Translation<typeof en> = {
   "delete.reportText": "என்ன தவறு என்று Parley-இடம் சொல்லுங்கள், பிறகு உரையாடலை நீக்குங்கள்.",
   "delete.groupReport": "புகார் செய், வெளியேறி நீக்கு",
   "delete.groupReportText": "நீங்கள் போவதற்கு முன் என்ன தவறு என்று Parley-இடம் சொல்லுங்கள்.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "செய்திகளும் அழைப்புகளும் முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டுள்ளன",
+  "encryption.groupExplain": "இந்தக் குழுவில் உள்ளவர்கள் மட்டுமே அவற்றைப் படிக்கவோ கேட்கவோ பகிரவோ முடியும். Parley சர்வராலும் முடியாது.",
+  "encryption.groupSealed": "முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டது",
+  "encryption.groupMessages": "செய்திகள், படங்கள், வீடியோக்கள், குரல் செய்திகள் மற்றும் ஆவணங்கள்",
+  "encryption.groupPolls": "வாக்கெடுப்புகள் மற்றும் பகிரப்பட்ட இருப்பிடங்கள்",
+  "encryption.groupCalls": "குரல் மற்றும் வீடியோ அழைப்புகள்",
+  "encryption.groupName": "குழுவின் பெயரும் விளக்கமும்",
+  "encryption.groupNotYet": "இன்னும் குறியாக்கம் செய்யப்படாதவை: குழுப் படம், குழுவில் யார் உள்ளனர், அதன் நிர்வாகிகள் யார், நிகழ்வுகள், எதிர்வினைகள் மற்றும் பின் செய்யப்பட்ட செய்திகள்.",
 };

@@ -485,28 +485,28 @@ export const fi: Translation<typeof en> = {
   "privacy.filterNeverSub": "Kaikkien, jotka voivat soittaa teille, puhelut soivat.",
   "privacy.filterAsk": "Kysy, miksi he soittavat",
   "privacy.filterAskSub": "Heitä pyydetään kertomaan, keitä he ovat ja miksi he soittavat. Näette heidän sanansa, kun puhelin soi, ja päätätte, vastaatteko.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Nimenne ja kuvanne, tuotavat keskustelut ja ilmoitukset",
+  "help.a4": "Avaa Puhelut ja napauta Ajasta tai napauta Ajasta jonkun tiedoissa. Valitse kenen kanssa, päivä ja aika. Parley muistuttaa teitä viisi minuuttia ennen, ja puhelu alkaa sen kortista kohdassa Tulevat.",
+  "help.a5": "Napauta ryhmässä soittopainiketta. Ääni- tai videopuhelu soi kaikille ryhmän jäsenille, joilla on aikaa; äänikeskustelu ei soi kenellekään, ja muut liittyvät, kun haluavat. Kuka tahansa ryhmän jäsen voi liittyä käynnissä olevaan puheluun keskustelun yläreunan palkista. Enintään 16 henkilöä.",
+  "locked.note": "Keskustelun lukitus pitää keskustelut piilossa näytöiltänne, eikä niiden ilmoituksissa näy nimiä eikä tekstiä. Lukitut keskustelut on salattu päästä päähän kuten kaikki muutkin keskustelut; PIN-koodi vain piilottaa ne tällä laitteella.",
+  "qr.open": "QR-koodi",
+  "qr.title": "QR-koodi",
+  "qr.mine": "Oma koodi",
+  "qr.scan": "Skannaa koodi",
+  "qr.contact": "Parley-yhteystieto",
+  "qr.codeLabel": "QR-koodi, jolla voi lähettää viestin henkilölle {name} Parleyssa",
+  "qr.private": "QR-koodinne on yksityinen. Kuka tahansa, jolle jaatte sen, voi skannata sen ja lähettää teille viestin, vaikka muuten vain yhteystietonne voisivat lähettää teille viestejä.",
+  "qr.copyLink": "Kopioi linkki",
+  "qr.copied": "Linkki kopioitu",
+  "qr.shareText": "Lähetä viesti henkilölle {name} Parleyssa",
+  "qr.reset": "Nollaa QR-koodi",
+  "qr.resetTitle": "Nollataanko QR-koodinne?",
+  "qr.resetBody": "Nykyinen QR-koodinne ja linkkinne lakkaavat toimimasta. Kaikki, joilla ne ovat, tarvitsevat uuden koodinne.",
+  "qr.resetAction": "Nollaa",
+  "qr.resetDone": "QR-koodi nollattu",
+  "qr.pointCamera": "Osoita kamera Parleyn QR-koodiin",
+  "qr.scanHint": "Skannatkaa jonkun Parley-QR-koodi nähdäksenne, kuka hän on, ja lähettääksenne hänelle viestin.",
+  "qr.fromPhoto": "Skannaa kuvasta",
+  "qr.scanAgain": "Skannaa uudelleen",
+  "qr.reading": "Luetaan kuvaa…",
 };

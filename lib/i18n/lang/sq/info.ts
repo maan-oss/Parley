@@ -303,12 +303,12 @@ export const sq: Translation<typeof en> = {
   "delete.reportText": "Thuaji Parley çfarë nuk shkon, pastaj fshi bisedën.",
   "delete.groupReport": "Raporto, largohu dhe fshi",
   "delete.groupReportText": "Thuaji Parley çfarë nuk shkon përpara se të largoheni.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj",
+  "encryption.groupExplain": "Vetëm personat në këtë grup mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë. As serveri i Parley nuk mundet.",
+  "encryption.groupSealed": "Të enkriptuara nga skaji në skaj",
+  "encryption.groupMessages": "Mesazhet, fotot, videot, mesazhet zanore dhe dokumentet",
+  "encryption.groupPolls": "Sondazhet dhe vendndodhjet e ndara",
+  "encryption.groupCalls": "Telefonatat zanore dhe me video",
+  "encryption.groupName": "Emri dhe përshkrimi i grupit",
+  "encryption.groupNotYet": "Ende të paenkriptuara: fotoja e grupit, kush është në grup dhe kush janë administratorët e tij, ngjarjet, reagimet dhe mesazhet e fiksuara.",
 };

@@ -303,12 +303,12 @@ export const zhTW: Translation<typeof en> = {
   "delete.reportText": "請告訴 Parley 哪裡有問題，然後刪除聊天。",
   "delete.groupReport": "檢舉、離開並刪除",
   "delete.groupReportText": "離開前，請先告訴 Parley 哪裡有問題。",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "訊息和通話採用端對端加密",
+  "encryption.groupExplain": "只有此群組中的成員可以閱讀、收聽或分享這些內容。即使是 Parley 伺服器也做不到。",
+  "encryption.groupSealed": "端對端加密",
+  "encryption.groupMessages": "訊息、照片、影片、語音訊息和文件",
+  "encryption.groupPolls": "投票和分享的位置",
+  "encryption.groupCalls": "語音和視訊通話",
+  "encryption.groupName": "群組名稱和描述",
+  "encryption.groupNotYet": "尚未加密：群組照片、群組成員及管理員名單、活動、回應和釘選訊息。",
 };

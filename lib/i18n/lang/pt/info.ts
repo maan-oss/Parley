@@ -303,12 +303,12 @@ export const pt: Translation<typeof en> = {
   "delete.reportText": "Conte ao Parley o que está errado e depois apague a conversa.",
   "delete.groupReport": "Denunciar, sair e apagar",
   "delete.groupReportText": "Conte ao Parley o que está errado antes de sair.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "As mensagens e ligações são criptografadas de ponta a ponta",
+  "encryption.groupExplain": "Só as pessoas deste grupo podem ler, ouvir ou compartilhar esse conteúdo. Nem mesmo o servidor do Parley pode.",
+  "encryption.groupSealed": "Criptografia de ponta a ponta",
+  "encryption.groupMessages": "Mensagens, fotos, vídeos, mensagens de voz e documentos",
+  "encryption.groupPolls": "Enquetes e localizações compartilhadas",
+  "encryption.groupCalls": "Ligações de voz e vídeo",
+  "encryption.groupName": "O nome e a descrição do grupo",
+  "encryption.groupNotYet": "Ainda não criptografados: a foto do grupo, quem está no grupo e quem são os admins, eventos, reações e mensagens fixadas.",
 };

@@ -303,12 +303,12 @@ export const az: Translation<typeof en> = {
   "delete.reportText": "Parley-ə nə səhv olduğunu deyin, sonra söhbəti silin.",
   "delete.groupReport": "Şikayət et, çıx və sil",
   "delete.groupReportText": "Getməzdən əvvəl Parley-ə nə səhv olduğunu deyin.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Mesajlar və zənglər başdan-sona şifrələnib",
+  "encryption.groupExplain": "Onları yalnız bu qrupdakı şəxslər oxuya, dinləyə və ya paylaşa bilər. Hətta Parley serveri belə bunu edə bilməz.",
+  "encryption.groupSealed": "Başdan-sona şifrələnib",
+  "encryption.groupMessages": "Mesajlar, şəkillər, videolar, səsli mesajlar və sənədlər",
+  "encryption.groupPolls": "Sorğular və paylaşılan məkanlar",
+  "encryption.groupCalls": "Səsli və video zənglər",
+  "encryption.groupName": "Qrupun adı və təsviri",
+  "encryption.groupNotYet": "Hələ şifrələnmir: qrupun şəkli, qrupda kimlərin olduğu və adminlərinin kim olduğu, tədbirlər, reaksiyalar və sancaqlanmış mesajlar.",
 };

@@ -134,31 +134,31 @@ export const af: Translation<typeof en> = {
   "files.uploading": "Laai op…",
   "sendOriginal": "Stuur oorspronklike",
   "sendOriginalOn": "Stuur die oorspronklike lêer, soos dit geneem is",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galery",
+  "attach.event": "Geleentheid",
+  "videoSend.label": "Stuur video",
+  "videoSend.preview": "Die video wat u stuur",
+  "videoSend.close": "Moenie hierdie video stuur nie",
+  "editor.undoStep": "Ontdoen",
+  "editor.reset": "Stel terug",
+  "editor.originalNoEdits": "Stuur oorspronklike stuur die foto soos dit geneem is, sonder u wysigings.",
+  "editor.addText": "Voeg teks by",
+  "editor.draw": "Teken",
+  "editor.penSize": "Pengrootte",
+  "editor.textSize": "Teksgrootte",
+  "editor.colour": "Kleur",
+  "editor.color.white": "Wit",
+  "editor.color.black": "Swart",
+  "editor.color.red": "Rooi",
+  "editor.color.orange": "Oranje",
+  "editor.color.yellow": "Geel",
+  "editor.color.green": "Groen",
+  "editor.color.blue": "Blou",
+  "editor.color.purple": "Pers",
+  "editor.textBox": "Teks op ’n kleurblokkie",
+  "editor.textField": "Teks",
+  "editor.textPlaceholder": "Tik iets",
+  "editor.textItem": "Teks: {text}",
+  "editor.textHint": "Sleep om dit te skuif, knyp om die grootte te verander of dit te draai, tik om dit te wysig. Met die sleutelbord skuif die pyltjiesleutels dit, plus en minus verander die grootte, Enter wysig dit en Delete verwyder dit.",
+  "editor.releaseToDelete": "Laat los om die teks uit te vee",
 };

@@ -303,12 +303,12 @@ export const id: Translation<typeof en> = {
   "delete.reportText": "Beri tahu Parley apa yang salah, lalu hapus chat.",
   "delete.groupReport": "Laporkan, keluar, dan hapus",
   "delete.groupReportText": "Beri tahu Parley apa yang salah sebelum Anda pergi.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Pesan dan panggilan dienkripsi secara end-to-end",
+  "encryption.groupExplain": "Hanya orang di grup ini yang bisa membaca, mendengarkan, atau membagikannya. Bahkan server Parley pun tidak bisa.",
+  "encryption.groupSealed": "Dienkripsi secara end-to-end",
+  "encryption.groupMessages": "Pesan, foto, video, pesan suara, dan dokumen",
+  "encryption.groupPolls": "Jajak pendapat dan lokasi yang dibagikan",
+  "encryption.groupCalls": "Panggilan suara dan video",
+  "encryption.groupName": "Nama dan deskripsi grup",
+  "encryption.groupNotYet": "Belum dienkripsi: foto grup, siapa saja anggota grup dan siapa admin-nya, acara, reaksi, dan pesan yang disematkan.",
 };

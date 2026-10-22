@@ -483,28 +483,28 @@ export const ta: Translation<typeof en> = {
   "privacy.filterNeverSub": "உங்களை அழைக்கக்கூடிய எவரின் அழைப்பும் ஒலிக்கும்.",
   "privacy.filterAsk": "ஏன் அழைக்கிறார்கள் எனக் கேள்",
   "privacy.filterAskSub": "அவர்கள் யார், ஏன் அழைக்கிறார்கள் என்று சொல்லும்படி கேட்கப்படுவார்கள். அழைப்பு ஒலிக்கும்போது அவர்களின் வார்த்தைகளைப் பார்த்து, பதிலளிப்பதா என நீங்கள் முடிவு செய்யலாம்.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "உங்கள் பெயர், படம், கொண்டுவர வேண்டிய உரையாடல்கள் மற்றும் அறிவிப்புகள்",
+  "help.a4": "அழைப்புகளைத் திறந்து திட்டமிடு என்பதைத் தட்டுங்கள், அல்லது ஒருவரின் தகவலில் உள்ள திட்டமிடு என்பதைத் தட்டுங்கள். யார், எந்த நாள், எந்த நேரம் என்பதைத் தேர்ந்தெடுங்கள். Parley ஐந்து நிமிடங்களுக்கு முன் உங்களுக்கு நினைவூட்டும், வரவிருப்பவை என்பதன் கீழ் உள்ள அதன் கார்டிலிருந்து அழைப்பு தொடங்கும்.",
+  "help.a5": "குழுவில் உள்ள அழைப்புப் பொத்தானைத் தட்டுங்கள். குரல் அல்லது வீடியோ அழைப்பு குழுவில் ஓய்வாக உள்ள அனைவருக்கும் ஒலிக்கும்; குரல் அரட்டை யாருக்கும் ஒலிக்காது, மற்றவர்கள் விரும்பும்போது சேர்வார்கள். நடந்துகொண்டிருக்கும் அழைப்பில் குழுவில் உள்ள எவரும் உரையாடலின் மேலே உள்ள பேனரிலிருந்து சேரலாம். அதிகபட்சம் 16 பேர்.",
+  "locked.note": "உரையாடல் பூட்டு உரையாடல்களை உங்கள் திரைகளில் கண்ணுக்குத் தெரியாமல் வைக்கும், அவற்றின் அறிவிப்புகளில் பெயரோ உரையோ காட்டப்படாது. பூட்டிய உரையாடல்களும் மற்ற எல்லா உரையாடல்களையும் போலவே முனையிலிருந்து முனைவரை குறியாக்கம் செய்யப்பட்டவை; PIN இந்தச் சாதனத்தில் அவற்றை மறைக்க மட்டுமே செய்கிறது.",
+  "qr.open": "QR குறியீடு",
+  "qr.title": "QR குறியீடு",
+  "qr.mine": "எனது குறியீடு",
+  "qr.scan": "குறியீட்டை ஸ்கேன் செய்",
+  "qr.contact": "Parley தொடர்பு",
+  "qr.codeLabel": "Parley இல் {name} க்குச் செய்தி அனுப்புவதற்கான QR குறியீடு",
+  "qr.private": "உங்கள் QR குறியீடு தனிப்பட்டது. நீங்கள் இதைப் பகிரும் எவரும் இதை ஸ்கேன் செய்து உங்களுக்குச் செய்தி அனுப்பலாம், உங்கள் தொடர்புகள் மட்டுமே செய்தி அனுப்பலாம் என அமைத்திருந்தாலும் கூட.",
+  "qr.copyLink": "இணைப்பை நகலெடு",
+  "qr.copied": "இணைப்பு நகலெடுக்கப்பட்டது",
+  "qr.shareText": "Parley இல் {name} க்குச் செய்தி அனுப்புங்கள்",
+  "qr.reset": "QR குறியீட்டை மீட்டமை",
+  "qr.resetTitle": "உங்கள் QR குறியீட்டை மீட்டமைக்கவா?",
+  "qr.resetBody": "உங்கள் தற்போதைய QR குறியீடும் இணைப்பும் வேலை செய்வது நின்றுவிடும். அவற்றை வைத்திருக்கும் எவருக்கும் உங்கள் புதிய குறியீடு தேவைப்படும்.",
+  "qr.resetAction": "மீட்டமை",
+  "qr.resetDone": "QR குறியீடு மீட்டமைக்கப்பட்டது",
+  "qr.pointCamera": "கேமராவை ஒரு Parley QR குறியீட்டை நோக்கிக் காட்டுங்கள்",
+  "qr.scanHint": "ஒருவரின் Parley QR குறியீட்டை ஸ்கேன் செய்து, அவர் யார் என்று பார்த்து அவருக்குச் செய்தி அனுப்புங்கள்.",
+  "qr.fromPhoto": "படத்திலிருந்து ஸ்கேன் செய்",
+  "qr.scanAgain": "மீண்டும் ஸ்கேன் செய்",
+  "qr.reading": "படத்தைப் படிக்கிறது…",
 };

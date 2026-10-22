@@ -342,17 +342,17 @@ export const el: Translation<typeof en> = {
   "videoNote.muted": "Αναπαραγωγή χωρίς ήχο",
   "videoNote.yours": "Το δικό σας μήνυμα βίντεο",
   "videoNote.theirs": "Ένα μήνυμα βίντεο",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο. Μόνο τα άτομα σε αυτή τη συνομιλία μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν.",
+  "intro.learnMore": "Μάθετε περισσότερα",
+  "intro.encryptedGroup": "Τα μηνύματα και οι κλήσεις είναι κρυπτογραφημένα από άκρο σε άκρο. Μόνο τα άτομα σε αυτή την ομάδα μπορούν να τα διαβάσουν, να τα ακούσουν ή να τα κοινοποιήσουν.",
+  "event.past": "Επιλέξτε μια ώρα που δεν έχει περάσει ακόμη.",
+  "wallpaper.doodles": "Σχεδιάκια",
+  "wallpaper.sage": "Φασκόμηλο",
+  "wallpaper.mint": "Μέντα",
+  "wallpaper.sky": "Ουρανός",
+  "wallpaper.iris": "Ίριδα",
+  "wallpaper.lavender": "Λεβάντα",
+  "wallpaper.blush": "Ροζ πούδρα",
+  "wallpaper.peach": "Ροδακινί",
+  "wallpaper.butter": "Βούτυρο",
 };

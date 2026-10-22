@@ -318,10 +318,10 @@ export const nb: Translation<typeof en> = {
   "media.cameraMissing": "Fant ikke noe kamera. Koble til et, og prøv igjen.",
   "media.cameraBusy": "Kameraet ditt er i bruk av en annen app. Lukk den, og prøv igjen.",
   "media.cameraUnsupported": "Denne nettleseren kan ikke ta opp video her. Videomeldinger krever en sikker (HTTPS) tilkobling.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Denne QR-koden er ikke gyldig lenger. Be om en ny.",
+  "qr.ownCode": "Dette er din egen QR-kode.",
+  "qr.notParley": "Den QR-koden er ikke en Parley-kode.",
+  "qr.noCode": "Fant ingen QR-kode i det bildet. Prøv et der koden er skarp og fyller mer av bildet.",
+  "qr.photoUnreadable": "Det bildet kan ikke åpnes.",
+  "qr.cameraUnavailable": "Kameraet er ikke tilgjengelig. Skann fra et bilde i stedet.",
 };

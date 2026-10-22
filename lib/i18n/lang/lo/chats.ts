@@ -199,14 +199,14 @@ export const lo: Translation<typeof en> = {
   "recordingVideo": "ກຳລັງບັນທຶກວິດີໂອ",
   "recordingVideoNames_one": "{names} ກຳລັງບັນທຶກວິດີໂອ",
   "recordingVideoNames_other": "{names} ກຳລັງບັນທຶກວິດີໂອ",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "ສະແກນລະຫັດ QR",
+  "new.scanQrHint": "ສົ່ງຂໍ້ຄວາມຫາໃຜຜູ້ໜຶ່ງໂດຍການສະແກນລະຫັດຂອງເຂົາເຈົ້າ",
+  "contactLink.message": "ຂໍ້ຄວາມ",
+  "contactLink.opening": "ກຳລັງເປີດ…",
+  "contactLink.notNow": "ບໍ່ແມ່ນດຽວນີ້",
+  "contactLink.self": "ນີ້ແມ່ນລະຫັດ QR ຂອງທ່ານເອງ. ຄົນອື່ນສະແກນມັນເພື່ອສົ່ງຂໍ້ຄວາມຫາທ່ານ.",
+  "contactLink.signedOut": "ເຂົ້າສູ່ລະບົບ Parley ເພື່ອສົ່ງຂໍ້ຄວາມຫາ {name}.",
+  "contactLink.invalidTitle": "ລະຫັດ QR ນີ້ໃຊ້ບໍ່ໄດ້ອີກແລ້ວ",
+  "contactLink.invalidText": "ມັນອາດຖືກຣີເຊັດແລ້ວ. ຂໍລະຫັດ ຫຼື ລິ້ງປັດຈຸບັນຈາກບຸກຄົນນັ້ນ.",
+  "contactLink.openParley": "ເປີດ Parley",
 };

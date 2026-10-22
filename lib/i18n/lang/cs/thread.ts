@@ -360,17 +360,17 @@ export const cs: Translation<typeof en> = {
   "videoNote.muted": "Přehrává se bez zvuku",
   "videoNote.yours": "Vaše videozpráva",
   "videoNote.theirs": "Videozpráva",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Zprávy a hovory jsou šifrované end-to-end. Číst, poslouchat nebo sdílet je mohou jen lidé v tomto chatu.",
+  "intro.learnMore": "Další informace",
+  "intro.encryptedGroup": "Zprávy a hovory jsou šifrované end-to-end. Číst, poslouchat nebo sdílet je mohou jen lidé v této skupině.",
+  "event.past": "Vyberte čas, který ještě neuplynul.",
+  "wallpaper.doodles": "Čmáranice",
+  "wallpaper.sage": "Šalvěj",
+  "wallpaper.mint": "Máta",
+  "wallpaper.sky": "Nebe",
+  "wallpaper.iris": "Kosatec",
+  "wallpaper.lavender": "Levandule",
+  "wallpaper.blush": "Ruměnec",
+  "wallpaper.peach": "Broskev",
+  "wallpaper.butter": "Máslo",
 };

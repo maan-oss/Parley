@@ -140,17 +140,17 @@ export const af: Translation<typeof en> = {
   "font.mono": "Tikmasjien",
   "story.more": "Meer opsies",
   "story.message": "Stuur boodskap aan {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Blougroen",
+  "bg.green": "Groen",
+  "bg.blue": "Blou",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violet",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Roos",
+  "bg.coral": "Koraal",
+  "bg.orange": "Oranje",
+  "bg.amber": "Amber",
+  "bg.slate": "Leigrys",
+  "bg.midnight": "Middernag",
+  "bg.cream": "Room",
 };

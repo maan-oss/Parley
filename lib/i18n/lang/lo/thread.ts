@@ -342,17 +342,17 @@ export const lo: Translation<typeof en> = {
   "videoNote.muted": "ກຳລັງຫຼິ້ນໂດຍບໍ່ມີສຽງ",
   "videoNote.yours": "ຂໍ້ຄວາມວິດີໂອຂອງທ່ານ",
   "videoNote.theirs": "ຂໍ້ຄວາມວິດີໂອ",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ. ມີແຕ່ຄົນໃນແຊັດນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້.",
+  "intro.learnMore": "ສຶກສາເພີ່ມເຕີມ",
+  "intro.encryptedGroup": "ຂໍ້ຄວາມ ແລະ ການໂທຖືກເຂົ້າລະຫັດແບບຕົ້ນທາງເຖິງປາຍທາງ. ມີແຕ່ຄົນໃນກຸ່ມນີ້ເທົ່ານັ້ນທີ່ສາມາດອ່ານ, ຟັງ ຫຼື ແບ່ງປັນໄດ້.",
+  "event.past": "ເລືອກເວລາທີ່ຍັງບໍ່ທັນຜ່ານໄປ.",
+  "wallpaper.doodles": "ລາຍແຕ້ມ",
+  "wallpaper.sage": "ສີຂຽວອ່ອນ",
+  "wallpaper.mint": "ສະລະແໜ່",
+  "wallpaper.sky": "ທ້ອງຟ້າ",
+  "wallpaper.iris": "ໄອຣິສ",
+  "wallpaper.lavender": "ລາເວນເດີ",
+  "wallpaper.blush": "ສີຊົມພູອ່ອນ",
+  "wallpaper.peach": "ສີສົ້ມອ່ອນ",
+  "wallpaper.butter": "ສີເນີຍ",
 };

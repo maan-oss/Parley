@@ -303,12 +303,12 @@ export const kk: Translation<typeof en> = {
   "delete.reportText": "Parley-ге не дұрыс емес екенін айтып, содан кейін чатты жойыңыз.",
   "delete.groupReport": "Шағымдану, шығу және жою",
   "delete.groupReportText": "Шыққанға дейін Parley-ге не дұрыс емес екенін айтыңыз.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Хабарлар мен қоңыраулар соңынан соңына дейін шифрланған",
+  "encryption.groupExplain": "Оларды тек осы топтағы адамдар ғана оқи, тыңдай немесе бөлісе алады. Тіпті Parley сервері де мұны істей алмайды.",
+  "encryption.groupSealed": "Соңынан соңына дейін шифрланған",
+  "encryption.groupMessages": "Хабарлар, суреттер, бейнелер, дауыстық хабарлар және құжаттар",
+  "encryption.groupPolls": "Сауалнамалар мен бөлісілген орындар",
+  "encryption.groupCalls": "Дауыстық және бейнеқоңыраулар",
+  "encryption.groupName": "Топ атауы мен сипаттамасы",
+  "encryption.groupNotYet": "Әзірге шифрланбаған: топ суреті, топта кім бар және оның әкімшілері кім екені, іс-шаралар, реакциялар және бекітілген хабарлар.",
 };

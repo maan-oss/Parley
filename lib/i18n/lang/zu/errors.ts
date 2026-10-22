@@ -316,10 +316,10 @@ export const zu: Translation<typeof en> = {
   "media.cameraMissing": "Akutholakalanga ikhamera. Xhuma enye bese uzama futhi.",
   "media.cameraBusy": "Ikhamera yakho isetshenziswa enye i-app. Yivale bese uzama futhi.",
   "media.cameraUnsupported": "Lesi siphequluli asikwazi ukuqopha ividiyo lapha. Imilayezo yevidiyo idinga uxhumo oluphephile (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Le khodi ye-QR ayisasebenzi. Cela entsha.",
+  "qr.ownCode": "Le yikhodi yakho ye-QR.",
+  "qr.notParley": "Leyo khodi ye-QR akuyona ikhodi ye-Parley.",
+  "qr.noCode": "Ayikho ikhodi ye-QR etholakele kuleso sithombe. Zama esinye lapho ikhodi icacile futhi igcwalisa ingxenye enkulu yesithombe.",
+  "qr.photoUnreadable": "Leso sithombe asikwazi ukuvulwa.",
+  "qr.cameraUnavailable": "Ikhamera ayitholakali. Skena esithombeni esikhundleni salokho.",
 };

@@ -199,14 +199,14 @@ export const th: Translation<typeof en> = {
   "recordingVideo": "กำลังบันทึกวิดีโอ",
   "recordingVideoNames_one": "{names} กำลังบันทึกวิดีโอ",
   "recordingVideoNames_other": "{names} กำลังบันทึกวิดีโอ",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "สแกนรหัส QR",
+  "new.scanQrHint": "ส่งข้อความหาใครสักคนโดยสแกนรหัสของเขา",
+  "contactLink.message": "ส่งข้อความ",
+  "contactLink.opening": "กำลังเปิด…",
+  "contactLink.notNow": "ไว้ทีหลัง",
+  "contactLink.self": "นี่คือรหัส QR ของคุณเอง คนอื่นสแกนรหัสนี้เพื่อส่งข้อความหาคุณ",
+  "contactLink.signedOut": "เข้าสู่ระบบ Parley เพื่อส่งข้อความหา {name}",
+  "contactLink.invalidTitle": "รหัส QR นี้ใช้ไม่ได้แล้ว",
+  "contactLink.invalidText": "รหัสอาจถูกรีเซ็ตแล้ว ขอรหัสหรือลิงก์ปัจจุบันจากเจ้าของรหัส",
+  "contactLink.openParley": "เปิด Parley",
 };

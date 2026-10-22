@@ -199,14 +199,14 @@ export const et: Translation<typeof en> = {
   "recordingVideo": "salvestab videot",
   "recordingVideoNames_one": "{names} salvestab videot",
   "recordingVideoNames_other": "{names} salvestavad videot",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Skanni QR-kood",
+  "new.scanQrHint": "Saatke kellelegi sõnum, skannides tema koodi",
+  "contactLink.message": "Saada sõnum",
+  "contactLink.opening": "Avamine…",
+  "contactLink.notNow": "Mitte praegu",
+  "contactLink.self": "See on teie enda QR-kood. Inimesed skannivad seda, et teile sõnum saata.",
+  "contactLink.signedOut": "Kontaktile {name} sõnumi saatmiseks logige Parleysse sisse.",
+  "contactLink.invalidTitle": "See QR-kood ei kehti enam",
+  "contactLink.invalidText": "See võib olla lähtestatud. Küsige inimeselt tema praegust koodi või linki.",
+  "contactLink.openParley": "Ava Parley",
 };

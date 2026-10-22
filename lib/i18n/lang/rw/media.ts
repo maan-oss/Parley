@@ -134,31 +134,31 @@ export const rw: Translation<typeof en> = {
   "files.uploading": "Irimo gushyirwaho…",
   "sendOriginal": "Ohereza umwimerere",
   "sendOriginalOn": "Dohereza dosiye y’umwimerere, uko yafashwe",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Galeri",
+  "attach.event": "Igikorwa",
+  "videoSend.label": "Ohereza video",
+  "videoSend.preview": "Video urimo kohereza",
+  "videoSend.close": "Ntukohereze iyi video",
+  "editor.undoStep": "Subiza inyuma",
+  "editor.reset": "Garura",
+  "editor.originalNoEdits": "“Ohereza umwimerere” yohereza ifoto uko yafashwe, nta mpinduka wakoze.",
+  "editor.addText": "Ongeraho inyandiko",
+  "editor.draw": "Shushanya",
+  "editor.penSize": "Ingano y’ikaramu",
+  "editor.textSize": "Ingano y’inyandiko",
+  "editor.colour": "Ibara",
+  "editor.color.white": "Umweru",
+  "editor.color.black": "Umukara",
+  "editor.color.red": "Umutuku",
+  "editor.color.orange": "Icunga",
+  "editor.color.yellow": "Umuhondo",
+  "editor.color.green": "Icyatsi",
+  "editor.color.blue": "Ubururu",
+  "editor.color.purple": "Move",
+  "editor.textBox": "Inyandiko ku gasanduku k’ibara",
+  "editor.textField": "Inyandiko",
+  "editor.textPlaceholder": "Andika ikintu",
+  "editor.textItem": "Inyandiko: {text}",
+  "editor.textHint": "Kurura kugira ngo uyimure, kanda n’intoki ebyiri kugira ngo uhindure ingano cyangwa uyizunguze, kanda kugira ngo uyihindure. Ukoresheje mwandikisho, imyambi irayimura, plus na minus bihindura ingano, Enter irayihindura naho Delete irayisiba.",
+  "editor.releaseToDelete": "Rekura kugira ngo usibe inyandiko",
 };

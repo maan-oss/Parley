@@ -342,17 +342,17 @@ export const ca: Translation<typeof en> = {
   "videoNote.muted": "Es reprodueix sense so",
   "videoNote.yours": "El seu missatge de vídeo",
   "videoNote.theirs": "Un missatge de vídeo",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Els missatges i les trucades estan xifrats d’extrem a extrem. Només les persones d’aquest xat els poden llegir, escoltar o compartir.",
+  "intro.learnMore": "Més informació",
+  "intro.encryptedGroup": "Els missatges i les trucades estan xifrats d’extrem a extrem. Només les persones d’aquest grup els poden llegir, escoltar o compartir.",
+  "event.past": "Triï una hora que encara no hagi passat.",
+  "wallpaper.doodles": "Gargots",
+  "wallpaper.sage": "Sàlvia",
+  "wallpaper.mint": "Menta",
+  "wallpaper.sky": "Cel",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Lavanda",
+  "wallpaper.blush": "Rosa pàl·lid",
+  "wallpaper.peach": "Préssec",
+  "wallpaper.butter": "Mantega",
 };

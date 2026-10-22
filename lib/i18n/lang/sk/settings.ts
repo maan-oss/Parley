@@ -491,28 +491,28 @@ export const sk: Translation<typeof en> = {
   "privacy.filterNeverSub": "Hovory od všetkých, ktorí vám môžu volať, zvonia normálne.",
   "privacy.filterAsk": "Opýtať sa, prečo volajú",
   "privacy.filterAskSub": "Volajúci je vyzvaný, aby povedal, kto je a prečo volá. Keď zazvoní, uvidíte jeho slová a rozhodnete sa, či hovor prijmete.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Vaše meno a fotka, konverzácie, ktoré chcete preniesť, a upozornenia",
+  "help.a4": "Otvorte Hovory a ťuknite na Naplánovať alebo ťuknite na Naplánovať v informáciách o niekom. Vyberte, komu, deň a čas. Parley vám to pripomenie päť minút vopred a hovor začne z jeho karty v časti Nadchádzajúce.",
+  "help.a5": "Ťuknite na tlačidlo hovoru v skupine. Hlasový alebo videohovor zazvoní všetkým v skupine, ktorí majú čas; hlasový chat nezvoní nikomu a ostatní sa pripoja, kedy chcú. Ktokoľvek zo skupiny sa môže k prebiehajúcemu hovoru pripojiť z bannera v hornej časti konverzácie. Až 16 ľudí.",
+  "locked.note": "Zámok konverzácií skryje konverzácie z vašich obrazoviek a ich upozornenia nezobrazujú mená ani text. Uzamknuté konverzácie sú end-to-end šifrované ako všetky ostatné; PIN ich iba skrýva na tomto zariadení.",
+  "qr.open": "QR kód",
+  "qr.title": "QR kód",
+  "qr.mine": "Môj kód",
+  "qr.scan": "Skenovať kód",
+  "qr.contact": "Kontakt na Parley",
+  "qr.codeLabel": "QR kód na písanie s {name} na Parley",
+  "qr.private": "Váš QR kód je súkromný. Ktokoľvek, s kým ho zdieľate, ho môže naskenovať a napísať vám, aj keď vám môžu písať iba vaše kontakty.",
+  "qr.copyLink": "Kopírovať odkaz",
+  "qr.copied": "Odkaz bol skopírovaný",
+  "qr.shareText": "Píšte si s {name} na Parley",
+  "qr.reset": "Resetovať QR kód",
+  "qr.resetTitle": "Resetovať váš QR kód?",
+  "qr.resetBody": "Váš aktuálny QR kód a odkaz prestanú fungovať. Každý, kto ich má, bude potrebovať váš nový kód.",
+  "qr.resetAction": "Resetovať",
+  "qr.resetDone": "QR kód bol resetovaný",
+  "qr.pointCamera": "Namierte kameru na QR kód Parley",
+  "qr.scanHint": "Naskenujte niečí QR kód Parley a uvidíte, kto to je, a môžete mu napísať.",
+  "qr.fromPhoto": "Skenovať z fotky",
+  "qr.scanAgain": "Skenovať znova",
+  "qr.reading": "Načítava sa fotka…",
 };

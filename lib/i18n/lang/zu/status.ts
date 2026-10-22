@@ -140,17 +140,17 @@ export const zu: Translation<typeof en> = {
   "font.mono": "Umshini wokubhala",
   "story.more": "Okunye okungakhethwa",
   "story.message": "Thumela umlayezo ku-{name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Okuluhlaza-okwesibhakabhaka",
+  "bg.green": "Okuluhlaza",
+  "bg.blue": "Okwesibhakabhaka",
+  "bg.indigo": "I-indigo",
+  "bg.violet": "Okunsomi",
+  "bg.magenta": "I-magenta",
+  "bg.rose": "Opinki",
+  "bg.coral": "Ikhorali",
+  "bg.orange": "Owolintshi",
+  "bg.amber": "I-amber",
+  "bg.slate": "Okumpunga",
+  "bg.midnight": "Okwesibhakabhaka okumnyama",
+  "bg.cream": "Ukhilimu",
 };

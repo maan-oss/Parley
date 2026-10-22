@@ -342,17 +342,17 @@ export const zu: Translation<typeof en> = {
   "videoNote.muted": "Idlala ngaphandle komsindo",
   "videoNote.yours": "Umlayezo wakho wevidiyo",
   "videoNote.theirs": "Umlayezo wevidiyo",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni. Abantu abakule ngxoxo kuphela abangakufunda, bakulalele noma babelane ngakho.",
+  "intro.learnMore": "Funda kabanzi",
+  "intro.encryptedGroup": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni. Abantu abakuleli qembu kuphela abangakufunda, bakulalele noma babelane ngakho.",
+  "event.past": "Khetha isikhathi esingakadluli.",
+  "wallpaper.doodles": "Imidwebo",
+  "wallpaper.sage": "Okuluhlaza okumpunga",
+  "wallpaper.mint": "Iminti",
+  "wallpaper.sky": "Isibhakabhaka",
+  "wallpaper.iris": "I-iris",
+  "wallpaper.lavender": "I-lavender",
+  "wallpaper.blush": "Opinki okhanyayo",
+  "wallpaper.peach": "Ipentshisi",
+  "wallpaper.butter": "Ibhotela",
 };

@@ -310,12 +310,12 @@ export const sk: Translation<typeof en> = {
   "delete.reportText": "Povedzte Parley, čo nie je v poriadku, a potom vymažte konverzáciu.",
   "delete.groupReport": "Nahlásiť, opustiť a vymazať",
   "delete.groupReportText": "Povedzte Parley, čo nie je v poriadku, skôr než odídete.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Správy a hovory sú end-to-end šifrované",
+  "encryption.groupExplain": "Čítať, počúvať alebo zdieľať ich môžu iba ľudia v tejto skupine. Nedokáže to ani server Parley.",
+  "encryption.groupSealed": "End-to-end šifrované",
+  "encryption.groupMessages": "Správy, fotky, videá, hlasové správy a dokumenty",
+  "encryption.groupPolls": "Ankety a zdieľané polohy",
+  "encryption.groupCalls": "Hlasové a videohovory",
+  "encryption.groupName": "Názov a popis skupiny",
+  "encryption.groupNotYet": "Zatiaľ nešifrované: fotka skupiny, kto je v skupine a kto sú jej správcovia, udalosti, reakcie a pripnuté správy.",
 };

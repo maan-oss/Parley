@@ -303,12 +303,12 @@ export const he: Translation<typeof en> = {
   "delete.reportText": "ספר ל-Parley מה לא תקין, ואז מחק את הצ'אט.",
   "delete.groupReport": "דווח, עזוב ומחק",
   "delete.groupReportText": "ספר ל-Parley מה לא תקין לפני שתעזוב.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "ההודעות והשיחות מוצפנות מקצה לקצה",
+  "encryption.groupExplain": "רק האנשים בקבוצה הזו יכולים לקרוא אותן, להאזין להן או לשתף אותן. אפילו השרת של Parley לא יכול.",
+  "encryption.groupSealed": "מוצפן מקצה לקצה",
+  "encryption.groupMessages": "הודעות, תמונות, סרטונים, הודעות קוליות ומסמכים",
+  "encryption.groupPolls": "סקרים ומיקומים ששותפו",
+  "encryption.groupCalls": "שיחות קוליות ושיחות וידאו",
+  "encryption.groupName": "שם הקבוצה והתיאור שלה",
+  "encryption.groupNotYet": "עדיין לא מוצפנים: תמונת הקבוצה, מי חבר בקבוצה ומי המנהלים שלה, אירועים, תגובות והודעות מוצמדות.",
 };

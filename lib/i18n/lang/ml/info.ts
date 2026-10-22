@@ -303,12 +303,12 @@ export const ml: Translation<typeof en> = {
   "delete.reportText": "എന്താണ് തകരാർ എന്ന് Parley-യോട് പറയുക, തുടർന്ന് ചാറ്റ് ഡിലീറ്റ് ചെയ്യുക.",
   "delete.groupReport": "റിപ്പോർട്ട് ചെയ്ത്, വിട്ട് ഡിലീറ്റ് ചെയ്യുക",
   "delete.groupReportText": "നിങ്ങൾ പോകുന്നതിന് മുമ്പ് എന്താണ് തകരാർ എന്ന് Parley-യോട് പറയുക.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "സന്ദേശങ്ങളും കോളുകളും എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തവയാണ്",
+  "encryption.groupExplain": "ഈ ഗ്രൂപ്പിലുള്ളവർക്ക് മാത്രമേ അവ വായിക്കാനോ കേൾക്കാനോ പങ്കിടാനോ കഴിയൂ. Parley സെർവറിന് പോലും കഴിയില്ല.",
+  "encryption.groupSealed": "എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്",
+  "encryption.groupMessages": "സന്ദേശങ്ങൾ, ഫോട്ടോകൾ, വീഡിയോകൾ, വോയ്സ് സന്ദേശങ്ങൾ, ഡോക്യുമെന്റുകൾ",
+  "encryption.groupPolls": "പോളുകളും പങ്കിട്ട ലൊക്കേഷനുകളും",
+  "encryption.groupCalls": "വോയ്സ്, വീഡിയോ കോളുകൾ",
+  "encryption.groupName": "ഗ്രൂപ്പിന്റെ പേരും വിവരണവും",
+  "encryption.groupNotYet": "ഇതുവരെ എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ലാത്തവ: ഗ്രൂപ്പ് ഫോട്ടോ, ഗ്രൂപ്പിൽ ആരൊക്കെയുണ്ട്, അതിന്റെ അഡ്മിൻമാർ ആരൊക്കെ, ഇവന്റുകൾ, പ്രതികരണങ്ങൾ, പിൻ ചെയ്ത സന്ദേശങ്ങൾ.",
 };

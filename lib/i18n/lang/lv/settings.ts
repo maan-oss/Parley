@@ -487,28 +487,28 @@ export const lv: Translation<typeof en> = {
   "privacy.filterNeverSub": "Zvana visi, kas var jums zvanīt.",
   "privacy.filterAsk": "Jautāt, kāpēc zvana",
   "privacy.filterAskSub": "Viņiem lūdz pateikt, kas viņi ir un kāpēc zvana. Kad zvana, jūs redzat viņu vārdus un izlemjat, vai atbildēt.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Jūsu vārds un fotoattēls, tērzēšanas, ko pārnest, un brīdinājumi",
+  "help.a4": "Atveriet sadaļu Zvani un pieskarieties „Ieplānot“ vai pieskarieties „Ieplānot“ kādas personas informācijā. Izvēlieties, kam zvanīt, dienu un laiku. Parley jums atgādinās piecas minūtes iepriekš, un zvans sākas no tā kartītes sadaļā „Gaidāmie“.",
+  "help.a5": "Grupā pieskarieties zvana pogai. Balss vai video zvans zvana visiem grupas dalībniekiem, kuri ir brīvi; balss tērzēšana nezvana nevienam, un citi pievienojas, kad vēlas. Ikviens grupas dalībnieks var pievienoties notiekošam zvanam no banera tērzēšanas augšdaļā. Līdz 16 cilvēkiem.",
+  "locked.note": "Tērzēšanas slēgšana paslēpj tērzēšanas no jūsu ekrāniem, un to brīdinājumos nav redzami ne vārdi, ne teksts. Slēgtās tērzēšanas ir pilnībā šifrētas tāpat kā visas citas tērzēšanas; PIN kods tās tikai paslēpj šajā ierīcē.",
+  "qr.open": "QR kods",
+  "qr.title": "QR kods",
+  "qr.mine": "Mans kods",
+  "qr.scan": "Skenēt kodu",
+  "qr.contact": "Parley kontakts",
+  "qr.codeLabel": "QR kods, lai sarakstītos ar {name} Parley",
+  "qr.private": "Jūsu QR kods ir privāts. Ikviens, ar ko to kopīgojat, var to noskenēt, lai jums rakstītu, pat ja rakstīt jums var tikai jūsu kontakti.",
+  "qr.copyLink": "Kopēt saiti",
+  "qr.copied": "Saite nokopēta",
+  "qr.shareText": "Sazinieties ar {name} Parley",
+  "qr.reset": "Atiestatīt QR kodu",
+  "qr.resetTitle": "Atiestatīt QR kodu?",
+  "qr.resetBody": "Jūsu pašreizējais QR kods un saite vairs nedarbosies. Ikvienam, kam tie ir, būs vajadzīgs jūsu jaunais kods.",
+  "qr.resetAction": "Atiestatīt",
+  "qr.resetDone": "QR kods atiestatīts",
+  "qr.pointCamera": "Pavērsiet kameru pret Parley QR kodu",
+  "qr.scanHint": "Noskenējiet kāda Parley QR kodu, lai redzētu, kas tas ir, un rakstītu viņam.",
+  "qr.fromPhoto": "Skenēt no fotoattēla",
+  "qr.scanAgain": "Skenēt vēlreiz",
+  "qr.reading": "Nolasa fotoattēlu…",
 };

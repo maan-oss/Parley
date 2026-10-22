@@ -199,14 +199,14 @@ export const kk: Translation<typeof en> = {
   "recordingVideo": "бейне жазып жатыр",
   "recordingVideoNames_one": "{names} бейне жазып жатыр",
   "recordingVideoNames_other": "{names} бейне жазып жатыр",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR кодын сканерлеу",
+  "new.scanQrHint": "Біреудің кодын сканерлеп, оған хабар жазыңыз",
+  "contactLink.message": "Хабар жазу",
+  "contactLink.opening": "Ашылуда…",
+  "contactLink.notNow": "Қазір емес",
+  "contactLink.self": "Бұл — өзіңіздің QR кодыңыз. Адамдар сізге хабар жазу үшін оны сканерлейді.",
+  "contactLink.signedOut": "{name} адамына хабар жазу үшін Parley-ге кіріңіз.",
+  "contactLink.invalidTitle": "Бұл QR коды енді жарамсыз",
+  "contactLink.invalidText": "Ол қайта орнатылған болуы мүмкін. Адамнан оның қазіргі кодын не сілтемесін сұраңыз.",
+  "contactLink.openParley": "Parley ашу",
 };

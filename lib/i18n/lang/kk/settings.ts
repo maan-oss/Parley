@@ -483,28 +483,28 @@ export const kk: Translation<typeof en> = {
   "privacy.filterNeverSub": "Сізге қоңырау шала алатын кез келген адамның қоңырауы шалынады.",
   "privacy.filterAsk": "Неге қоңырау шалып жатқанын сұрау",
   "privacy.filterAskSub": "Олардан кім екенін және неге қоңырау шалып жатқанын айту сұралады. Қоңырау соғылғанда олардың сөздерін көріп, жауап беру-бермеуді шешесіз.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Атыңыз бен суретіңіз, импортталатын чаттар және хабарландырулар",
+  "help.a4": "Қоңырауларды ашып, “Жоспарлау” түймесін түртіңіз немесе біреудің ақпаратында “Жоспарлау” түймесін түртіңіз. Кіммен, қай күні және қай уақытта екенін таңдаңыз. Parley бес минут бұрын еске салады, ал қоңырау “Алдағы” бөліміндегі картасынан басталады.",
+  "help.a5": "Топтағы қоңырау түймесін түртіңіз. Дауыстық немесе бейнеқоңырау топтағы бос адамдардың бәріне шалынады; дауыстық чат ешкімге шалынбайды, басқалар қалаған кезде қосылады. Топтағы кез келген адам чаттың жоғарғы жағындағы баннерден жүріп жатқан қоңырауға қосыла алады. 16 адамға дейін.",
+  "locked.note": "Чат құлпы чаттарды экрандарыңызда көзден таса ұстайды, ал олардың хабарландыруларында аты немесе мәтіні көрсетілмейді. Құлыпталған чаттар басқа чаттар сияқты соңынан соңына дейін шифрланған; PIN-код оларды тек осы құрылғыда жасырады.",
+  "qr.open": "QR коды",
+  "qr.title": "QR коды",
+  "qr.mine": "Менің кодым",
+  "qr.scan": "Кодты сканерлеу",
+  "qr.contact": "Parley контактісі",
+  "qr.codeLabel": "Parley-де {name} адамына хабар жазуға арналған QR коды",
+  "qr.private": "QR кодыңыз жеке. Оны кіммен бөліссеңіз де, ол адам кодты сканерлеп, сізге хабар жаза алады, тіпті сізге тек контактілеріңіз жаза алатын болса да.",
+  "qr.copyLink": "Сілтемені көшіру",
+  "qr.copied": "Сілтеме көшірілді",
+  "qr.shareText": "Parley-де {name} адамына хабар жазыңыз",
+  "qr.reset": "QR кодын қайта орнату",
+  "qr.resetTitle": "QR кодыңызды қайта орнату керек пе?",
+  "qr.resetBody": "Қазіргі QR кодыңыз бен сілтемеңіз жұмыс істемей қалады. Олар бар адамдарға жаңа кодыңыз керек болады.",
+  "qr.resetAction": "Қайта орнату",
+  "qr.resetDone": "QR коды қайта орнатылды",
+  "qr.pointCamera": "Камераны Parley QR кодына бағыттаңыз",
+  "qr.scanHint": "Біреудің Parley QR кодын сканерлеп, оның кім екенін көріңіз және оған хабар жазыңыз.",
+  "qr.fromPhoto": "Суреттен сканерлеу",
+  "qr.scanAgain": "Қайта сканерлеу",
+  "qr.reading": "Сурет оқылуда…",
 };

@@ -134,31 +134,31 @@ export const zhTW: Translation<typeof en> = {
   "files.uploading": "上傳中…",
   "sendOriginal": "傳送原始檔案",
   "sendOriginalOn": "正在傳送拍攝時的原始檔案",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "相簿",
+  "attach.event": "活動",
+  "videoSend.label": "傳送影片",
+  "videoSend.preview": "你要傳送的影片",
+  "videoSend.close": "不傳送這部影片",
+  "editor.undoStep": "復原",
+  "editor.reset": "重設",
+  "editor.originalNoEdits": "「傳送原始檔案」會依拍攝時的樣子傳送照片，不包含你的編輯。",
+  "editor.addText": "新增文字",
+  "editor.draw": "畫筆",
+  "editor.penSize": "畫筆粗細",
+  "editor.textSize": "文字大小",
+  "editor.colour": "顏色",
+  "editor.color.white": "白色",
+  "editor.color.black": "黑色",
+  "editor.color.red": "紅色",
+  "editor.color.orange": "橘色",
+  "editor.color.yellow": "黃色",
+  "editor.color.green": "綠色",
+  "editor.color.blue": "藍色",
+  "editor.color.purple": "紫色",
+  "editor.textBox": "彩色底框文字",
+  "editor.textField": "文字",
+  "editor.textPlaceholder": "輸入內容",
+  "editor.textItem": "文字：{text}",
+  "editor.textHint": "拖曳可移動，雙指縮放可調整大小或旋轉，點選可修改。使用鍵盤時，方向鍵可移動，加號和減號可調整大小，Enter 可修改，Delete 可刪除。",
+  "editor.releaseToDelete": "放開即可刪除文字",
 };

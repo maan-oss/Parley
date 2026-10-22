@@ -303,12 +303,12 @@ export const nl: Translation<typeof en> = {
   "delete.reportText": "Vertel Parley wat er aan de hand is, en verwijder daarna de chat.",
   "delete.groupReport": "Melden, verlaten en verwijderen",
   "delete.groupReportText": "Vertel Parley wat er aan de hand is voordat u weggaat.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Berichten en oproepen zijn eind-tot-eind versleuteld",
+  "encryption.groupExplain": "Alleen de mensen in deze groep kunnen ze lezen, beluisteren of delen. Zelfs de Parley-server niet.",
+  "encryption.groupSealed": "Eind-tot-eind versleuteld",
+  "encryption.groupMessages": "Berichten, foto’s, video’s, spraakberichten en documenten",
+  "encryption.groupPolls": "Peilingen en gedeelde locaties",
+  "encryption.groupCalls": "Spraak- en video-oproepen",
+  "encryption.groupName": "De naam en beschrijving van de groep",
+  "encryption.groupNotYet": "Nog niet versleuteld: de groepsfoto, wie er in de groep zit en wie de beheerders zijn, evenementen, reacties en vastgezette berichten.",
 };

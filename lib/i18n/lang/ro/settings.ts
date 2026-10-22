@@ -491,28 +491,28 @@ export const ro: Translation<typeof en> = {
   "privacy.filterNeverSub": "Apelurile de la oricine vă poate suna sună normal.",
   "privacy.filterAsk": "Întrebați de ce sună",
   "privacy.filterAskSub": "Li se cere să spună cine sunt și de ce sună. Le vedeți cuvintele când sună telefonul și decideți dacă răspundeți.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Numele și fotografia dumneavoastră, conversațiile de adus și notificările",
+  "help.a4": "Deschideți Apeluri și atingeți Programați sau atingeți Programați în informațiile unei persoane. Alegeți cu cine, ziua și ora. Parley vă amintește cu cinci minute înainte, iar apelul începe de pe cardul lui din secțiunea Programate.",
+  "help.a5": "Atingeți butonul de apel într-un grup. Un apel vocal sau video îi sună pe toți cei din grup care sunt disponibili; un chat vocal nu sună pe nimeni, iar ceilalți intră când doresc. Oricine din grup poate intra într-un apel în desfășurare din bannerul din partea de sus a conversației. Până la 16 persoane.",
+  "locked.note": "Blocarea conversațiilor ascunde conversațiile de pe ecranele dumneavoastră, iar notificările lor nu afișează nume sau text. Conversațiile blocate sunt criptate cap-coadă ca orice altă conversație; PIN-ul doar le ascunde pe acest dispozitiv.",
+  "qr.open": "Cod QR",
+  "qr.title": "Cod QR",
+  "qr.mine": "Codul meu",
+  "qr.scan": "Scanați codul",
+  "qr.contact": "Contact Parley",
+  "qr.codeLabel": "Cod QR pentru a-i trimite un mesaj lui {name} pe Parley",
+  "qr.private": "Codul dumneavoastră QR este privat. Oricine cu care îl distribuiți îl poate scana ca să vă trimită mesaje, chiar dacă doar contactele dumneavoastră vă pot scrie.",
+  "qr.copyLink": "Copiați linkul",
+  "qr.copied": "Linkul a fost copiat",
+  "qr.shareText": "Trimiteți-i un mesaj lui {name} pe Parley",
+  "qr.reset": "Resetați codul QR",
+  "qr.resetTitle": "Resetați codul QR?",
+  "qr.resetBody": "Codul QR și linkul actuale nu vor mai funcționa. Oricine le are va avea nevoie de noul dumneavoastră cod.",
+  "qr.resetAction": "Resetați",
+  "qr.resetDone": "Codul QR a fost resetat",
+  "qr.pointCamera": "Îndreptați camera spre un cod QR Parley",
+  "qr.scanHint": "Scanați codul QR Parley al cuiva ca să vedeți cine este și să-i trimiteți un mesaj.",
+  "qr.fromPhoto": "Scanați dintr-o fotografie",
+  "qr.scanAgain": "Scanați din nou",
+  "qr.reading": "Se citește fotografia…",
 };

@@ -342,17 +342,17 @@ export const pa: Translation<typeof en> = {
   "videoNote.muted": "ਬਿਨਾਂ ਆਵਾਜ਼ ਦੇ ਚੱਲ ਰਿਹਾ ਹੈ",
   "videoNote.yours": "ਤੁਹਾਡਾ ਵੀਡੀਓ ਸੁਨੇਹਾ",
   "videoNote.theirs": "ਇੱਕ ਵੀਡੀਓ ਸੁਨੇਹਾ",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਹਨ। ਸਿਰਫ਼ ਇਸ ਚੈਟ ਦੇ ਲੋਕ ਹੀ ਇਹਨਾਂ ਨੂੰ ਪੜ੍ਹ, ਸੁਣ ਜਾਂ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹਨ।",
+  "intro.learnMore": "ਹੋਰ ਜਾਣੋ",
+  "intro.encryptedGroup": "ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਐਨਕ੍ਰਿਪਟ ਹਨ। ਸਿਰਫ਼ ਇਸ ਗਰੁੱਪ ਦੇ ਲੋਕ ਹੀ ਇਹਨਾਂ ਨੂੰ ਪੜ੍ਹ, ਸੁਣ ਜਾਂ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹਨ।",
+  "event.past": "ਕੋਈ ਅਜਿਹਾ ਸਮਾਂ ਚੁਣੋ ਜੋ ਅਜੇ ਲੰਘਿਆ ਨਾ ਹੋਵੇ।",
+  "wallpaper.doodles": "ਡੂਡਲ",
+  "wallpaper.sage": "ਸਲੇਟੀ ਹਰਾ",
+  "wallpaper.mint": "ਪੁਦੀਨਾ",
+  "wallpaper.sky": "ਅਸਮਾਨ",
+  "wallpaper.iris": "ਆਇਰਿਸ",
+  "wallpaper.lavender": "ਲੈਵੈਂਡਰ",
+  "wallpaper.blush": "ਹਲਕਾ ਗੁਲਾਬੀ",
+  "wallpaper.peach": "ਆੜੂ",
+  "wallpaper.butter": "ਮੱਖਣ",
 };

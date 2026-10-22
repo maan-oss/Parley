@@ -146,31 +146,31 @@ export const ar: Translation<typeof en> = {
   "files.uploading": "جارٍ الرفع…",
   "sendOriginal": "إرسال الأصل",
   "sendOriginalOn": "يُرسل الملف الأصلي كما التُقط",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "المعرض",
+  "attach.event": "حدث",
+  "videoSend.label": "إرسال فيديو",
+  "videoSend.preview": "الفيديو الذي ترسله",
+  "videoSend.close": "عدم إرسال هذا الفيديو",
+  "editor.undoStep": "تراجع",
+  "editor.reset": "إعادة تعيين",
+  "editor.originalNoEdits": "يُرسل «إرسال الأصل» الصورة كما التُقطت، بدون تعديلاتك.",
+  "editor.addText": "إضافة نص",
+  "editor.draw": "رسم",
+  "editor.penSize": "حجم القلم",
+  "editor.textSize": "حجم النص",
+  "editor.colour": "اللون",
+  "editor.color.white": "أبيض",
+  "editor.color.black": "أسود",
+  "editor.color.red": "أحمر",
+  "editor.color.orange": "برتقالي",
+  "editor.color.yellow": "أصفر",
+  "editor.color.green": "أخضر",
+  "editor.color.blue": "أزرق",
+  "editor.color.purple": "بنفسجي",
+  "editor.textBox": "نص على خلفية ملوّنة",
+  "editor.textField": "النص",
+  "editor.textPlaceholder": "اكتب شيئًا",
+  "editor.textItem": "نص: {text}",
+  "editor.textHint": "اسحبه لتحريكه، وقرّب إصبعيك أو باعد بينهما لتغيير حجمه أو تدويره، وانقر لتعديله. باستخدام لوحة المفاتيح، تحرّكه مفاتيح الأسهم، ويغيّر مفتاحا الجمع والطرح حجمه، ويعدّله Enter، ويزيله Delete.",
+  "editor.releaseToDelete": "أفلِت لحذف النص",
 };

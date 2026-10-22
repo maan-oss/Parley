@@ -199,14 +199,14 @@ export const ta: Translation<typeof en> = {
   "recordingVideo": "வீடியோ பதிவு செய்கிறார்",
   "recordingVideoNames_one": "{names} வீடியோ பதிவு செய்கிறார்",
   "recordingVideoNames_other": "{names} வீடியோ பதிவு செய்கிறார்கள்",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR குறியீட்டை ஸ்கேன் செய்",
+  "new.scanQrHint": "ஒருவரின் குறியீட்டை ஸ்கேன் செய்து அவருக்குச் செய்தி அனுப்புங்கள்",
+  "contactLink.message": "செய்தி",
+  "contactLink.opening": "திறக்கிறது…",
+  "contactLink.notNow": "இப்போது வேண்டாம்",
+  "contactLink.self": "இது உங்கள் சொந்த QR குறியீடு. உங்களுக்குச் செய்தி அனுப்ப மற்றவர்கள் இதை ஸ்கேன் செய்வார்கள்.",
+  "contactLink.signedOut": "{name} க்குச் செய்தி அனுப்ப Parley இல் உள்நுழையுங்கள்.",
+  "contactLink.invalidTitle": "இந்த QR குறியீடு இனி செல்லாது",
+  "contactLink.invalidText": "அது மீட்டமைக்கப்பட்டிருக்கலாம். அவர்களின் தற்போதைய குறியீட்டையோ இணைப்பையோ அவர்களிடம் கேளுங்கள்.",
+  "contactLink.openParley": "Parley ஐத் திற",
 };

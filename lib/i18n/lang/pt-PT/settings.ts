@@ -485,28 +485,28 @@ export const ptPT: Translation<typeof en> = {
   "privacy.filterNeverSub": "As chamadas de qualquer pessoa que lhe possa ligar tocam normalmente.",
   "privacy.filterAsk": "Perguntar porque estão a ligar",
   "privacy.filterAskSub": "É-lhes pedido que digam quem são e porque estão a ligar. Vê as palavras deles quando o telefone tocar e decide se atende.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "O seu nome e foto, conversas a trazer e notificações",
+  "help.a4": "Abra as Chamadas e toque em Agendar, ou toque em Agendar nas informações de alguém. Escolha quem, o dia e a hora. O Parley lembra-o cinco minutos antes, e a chamada começa a partir do respetivo cartão em Próximas.",
+  "help.a5": "Toque no botão de chamada num grupo. Uma chamada de voz ou de vídeo toca para todas as pessoas do grupo que estiverem livres; uma conversa de voz não toca para ninguém e os outros entram quando quiserem. Qualquer pessoa do grupo pode entrar numa chamada em curso a partir da faixa no topo da conversa. Até 16 pessoas.",
+  "locked.note": "O bloqueio de conversas mantém as conversas fora de vista nos seus ecrãs, e as respetivas notificações não mostram nomes nem texto. As conversas bloqueadas são encriptadas de ponta a ponta como todas as outras; o PIN apenas as oculta neste dispositivo.",
+  "qr.open": "Código QR",
+  "qr.title": "Código QR",
+  "qr.mine": "O meu código",
+  "qr.scan": "Ler código",
+  "qr.contact": "Contacto do Parley",
+  "qr.codeLabel": "Código QR para enviar uma mensagem a {name} no Parley",
+  "qr.private": "O seu código QR é privado. Qualquer pessoa com quem o partilhar pode lê-lo para lhe enviar mensagens, mesmo que só os seus contactos o possam fazer.",
+  "qr.copyLink": "Copiar ligação",
+  "qr.copied": "Ligação copiada",
+  "qr.shareText": "Envie uma mensagem a {name} no Parley",
+  "qr.reset": "Repor código QR",
+  "qr.resetTitle": "Repor o seu código QR?",
+  "qr.resetBody": "O seu código QR e a sua ligação atuais deixarão de funcionar. Quem os tiver vai precisar do seu novo código.",
+  "qr.resetAction": "Repor",
+  "qr.resetDone": "Código QR reposto",
+  "qr.pointCamera": "Aponte a câmara para um código QR do Parley",
+  "qr.scanHint": "Leia o código QR do Parley de alguém para ver quem é e enviar-lhe uma mensagem.",
+  "qr.fromPhoto": "Ler a partir de uma foto",
+  "qr.scanAgain": "Ler novamente",
+  "qr.reading": "A ler a foto…",
 };

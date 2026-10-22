@@ -483,28 +483,28 @@ export const ha: Translation<typeof en> = {
   "privacy.filterNeverSub": "Duk wanda zai iya kiran ku, kiransa zai yi ringi.",
   "privacy.filterAsk": "Tambayi dalilin kiransu",
   "privacy.filterAskSub": "Ana tambayar su su faɗi ko su wanene da kuma dalilin kiransu. Kuna ganin kalmominsu idan wayar ta yi ringi, kuma ku yanke shawarar ko za ku amsa.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Sunanku da hotonku, hirarrakin da za a shigo da su, da sanarwa",
+  "help.a4": "Ku buɗe Kira ku taɓa Tsara, ko ku taɓa Tsara a bayanin wani. Ku zaɓi wa, rana da lokaci. Parley zai tunatar da ku minti biyar kafin lokaci, kuma kiran yana farawa daga katinsa a ƙarƙashin Masu zuwa.",
+  "help.a5": "Ku taɓa maɓallin kira a cikin rukuni. Kiran murya ko na bidiyo yana kiran duk wanda ke cikinsa kuma ba shi da aiki; hirar murya ba ta kiran kowa, wasu kuma suna shiga lokacin da suka so. Kowa a rukunin zai iya shiga kiran da ke gudana daga tutar da ke saman hirar. Har zuwa mutum 16.",
+  "locked.note": "Kulle hira yana ɓoye hirarraki daga allonku, kuma sanarwarsu ba sa nuna sunaye ko rubutu. Hirarrakin da aka kulle an ɓoye su daga ƙarshe zuwa ƙarshe kamar kowace hira; PIN ɗin yana ɓoye su ne kawai a wannan na'urar.",
+  "qr.open": "Lambar QR",
+  "qr.title": "Lambar QR",
+  "qr.mine": "Lambata",
+  "qr.scan": "Duba lamba",
+  "qr.contact": "Abokin hulɗa na Parley",
+  "qr.codeLabel": "Lambar QR don aika saƙo ga {name} a Parley",
+  "qr.private": "Lambar QR ɗinku ta sirri ce. Duk wanda kuka raba ta da shi zai iya duba ta don aika muku saƙo, ko da abokan hulɗarku ne kawai ke iya aika muku saƙo.",
+  "qr.copyLink": "Kwafi hanyar haɗi",
+  "qr.copied": "An kwafi hanyar haɗi",
+  "qr.shareText": "Aika saƙo ga {name} a Parley",
+  "qr.reset": "Sake saita lambar QR",
+  "qr.resetTitle": "Sake saita lambar QR ɗinku?",
+  "qr.resetBody": "Lambar QR ɗinku da hanyar haɗinku na yanzu za su daina aiki. Duk wanda ke da su zai buƙaci sabuwar lambarku.",
+  "qr.resetAction": "Sake saita",
+  "qr.resetDone": "An sake saita lambar QR",
+  "qr.pointCamera": "Nuna kyamara ga lambar QR ta Parley",
+  "qr.scanHint": "Ku duba lambar QR ta Parley ta wani don ganin ko wanene shi kuma ku aika masa saƙo.",
+  "qr.fromPhoto": "Duba daga hoto",
+  "qr.scanAgain": "Sake dubawa",
+  "qr.reading": "Ana karanta hoton…",
 };

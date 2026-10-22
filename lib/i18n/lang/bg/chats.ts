@@ -199,14 +199,14 @@ export const bg: Translation<typeof en> = {
   "recordingVideo": "записва видео",
   "recordingVideoNames_one": "{names} записва видео",
   "recordingVideoNames_other": "{names} записват видео",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Сканирай QR код",
+  "new.scanQrHint": "Пишете на някого, като сканирате кода му",
+  "contactLink.message": "Съобщение",
+  "contactLink.opening": "Отваряне…",
+  "contactLink.notNow": "Не сега",
+  "contactLink.self": "Това е вашият QR код. Хората го сканират, за да ви пишат.",
+  "contactLink.signedOut": "Влезте в Parley, за да пишете на {name}.",
+  "contactLink.invalidTitle": "Този QR код вече не е валиден",
+  "contactLink.invalidText": "Възможно е да е бил нулиран. Помолете човека за текущия му код или връзка.",
+  "contactLink.openParley": "Отвори Parley",
 };

@@ -134,31 +134,31 @@ export const az: Translation<typeof en> = {
   "files.uploading": "Yüklənir…",
   "sendOriginal": "Orijinalı göndər",
   "sendOriginalOn": "Orijinal fayl çəkildiyi kimi göndərilir",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Qalereya",
+  "attach.event": "Tədbir",
+  "videoSend.label": "Videonu göndərin",
+  "videoSend.preview": "Göndərdiyiniz video",
+  "videoSend.close": "Bu videonu göndərməyin",
+  "editor.undoStep": "Geri qaytarın",
+  "editor.reset": "Sıfırlayın",
+  "editor.originalNoEdits": "“Orijinalı göndər” şəkli düzəlişləriniz olmadan, çəkildiyi kimi göndərir.",
+  "editor.addText": "Mətn əlavə edin",
+  "editor.draw": "Çəkin",
+  "editor.penSize": "Qələm ölçüsü",
+  "editor.textSize": "Mətn ölçüsü",
+  "editor.colour": "Rəng",
+  "editor.color.white": "Ağ",
+  "editor.color.black": "Qara",
+  "editor.color.red": "Qırmızı",
+  "editor.color.orange": "Narıncı",
+  "editor.color.yellow": "Sarı",
+  "editor.color.green": "Yaşıl",
+  "editor.color.blue": "Mavi",
+  "editor.color.purple": "Bənövşəyi",
+  "editor.textBox": "Rəngli fonda mətn",
+  "editor.textField": "Mətn",
+  "editor.textPlaceholder": "Nəsə yazın",
+  "editor.textItem": "Mətn: {text}",
+  "editor.textHint": "Yerini dəyişmək üçün sürükləyin, ölçüsünü dəyişmək və ya fırlatmaq üçün iki barmaqla sıxın, dəyişmək üçün toxunun. Klaviatura ilə ox düymələri onu hərəkət etdirir, artı və mənfi ölçüsünü dəyişir, Enter onu dəyişir, Delete isə silir.",
+  "editor.releaseToDelete": "Mətni silmək üçün buraxın",
 };

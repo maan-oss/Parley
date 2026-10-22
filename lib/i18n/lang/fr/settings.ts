@@ -483,28 +483,28 @@ export const fr: Translation<typeof en> = {
   "privacy.filterNeverSub": "Les appels de toute personne pouvant vous appeler sonnent.",
   "privacy.filterAsk": "Demander la raison de l’appel",
   "privacy.filterAskSub": "On leur demande de dire qui elles sont et pourquoi elles appellent. Vous voyez leurs mots quand votre téléphone sonne et décidez de répondre ou non.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Votre nom et votre photo, les discussions à importer et les alertes",
+  "help.a4": "Ouvrez Appels et touchez Programmer, ou touchez Programmer dans les infos d’une personne. Choisissez qui, un jour et une heure. Parley vous le rappelle cinq minutes avant, et l’appel démarre depuis sa carte dans À venir.",
+  "help.a5": "Touchez le bouton d’appel dans un groupe. Un appel vocal ou vidéo fait sonner tous les membres disponibles ; une discussion vocale ne fait sonner personne, et les autres la rejoignent quand ils veulent. Tout membre du groupe peut rejoindre un appel en cours depuis la bannière en haut de la discussion. Jusqu’à 16 personnes.",
+  "locked.note": "Le verrouillage cache les discussions sur vos écrans, et leurs alertes n’affichent ni nom ni texte. Les discussions verrouillées sont chiffrées de bout en bout comme toutes les autres ; le code PIN les masque seulement sur cet appareil.",
+  "qr.open": "Code QR",
+  "qr.title": "Code QR",
+  "qr.mine": "Mon code",
+  "qr.scan": "Scanner un code",
+  "qr.contact": "Contact Parley",
+  "qr.codeLabel": "Code QR pour écrire à {name} sur Parley",
+  "qr.private": "Votre code QR est privé. Toute personne avec qui vous le partagez peut le scanner pour vous écrire, même si seuls vos contacts peuvent vous écrire.",
+  "qr.copyLink": "Copier le lien",
+  "qr.copied": "Lien copié",
+  "qr.shareText": "Écrivez à {name} sur Parley",
+  "qr.reset": "Réinitialiser le code QR",
+  "qr.resetTitle": "Réinitialiser votre code QR ?",
+  "qr.resetBody": "Votre code QR et votre lien actuels cesseront de fonctionner. Les personnes qui les ont auront besoin de votre nouveau code.",
+  "qr.resetAction": "Réinitialiser",
+  "qr.resetDone": "Code QR réinitialisé",
+  "qr.pointCamera": "Dirigez la caméra vers un code QR Parley",
+  "qr.scanHint": "Scannez le code QR Parley de quelqu’un pour voir de qui il s’agit et lui écrire.",
+  "qr.fromPhoto": "Scanner depuis une photo",
+  "qr.scanAgain": "Scanner à nouveau",
+  "qr.reading": "Lecture de la photo…",
 };

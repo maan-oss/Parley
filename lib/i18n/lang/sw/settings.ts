@@ -483,28 +483,28 @@ export const sw: Translation<typeof en> = {
   "privacy.filterNeverSub": "Simu za yeyote anayeweza kukupigia zinalia kama kawaida.",
   "privacy.filterAsk": "Uliza kwa nini wanapiga simu",
   "privacy.filterAskSub": "Wanaombwa waseme wao ni nani na kwa nini wanapiga simu. Unaona maneno yao simu ikilia, kisha unaamua kama ujibu.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Jina na picha yako, mazungumzo ya kuleta, na arifa",
+  "help.a4": "Fungua Simu kisha uguse Panga, au uguse Panga kwenye taarifa za mtu. Chagua nani, siku na saa. Parley inakukumbusha dakika tano kabla, na simu inaanza kutoka kwenye kadi yake chini ya Zijazo.",
+  "help.a5": "Gusa kitufe cha simu kwenye kikundi. Simu ya sauti au video inampigia kila mtu kwenye kikundi aliye huru; gumzo la sauti halimpigii mtu yeyote na wengine hujiunga wanapotaka. Mtu yeyote kwenye kikundi anaweza kujiunga na simu inayoendelea kupitia bango lililo juu ya mazungumzo. Hadi watu 16.",
+  "locked.note": "Kufunga mazungumzo kunaficha mazungumzo kwenye skrini zako, na arifa zake hazionyeshi majina wala maandishi. Mazungumzo yaliyofungwa yamesimbwa fiche kutoka mwisho hadi mwisho kama mazungumzo mengine yote; PIN inayaficha tu kwenye kifaa hiki.",
+  "qr.open": "Msimbo wa QR",
+  "qr.title": "Msimbo wa QR",
+  "qr.mine": "Msimbo wangu",
+  "qr.scan": "Changanua msimbo",
+  "qr.contact": "Anwani ya Parley",
+  "qr.codeLabel": "Msimbo wa QR wa kumtumia {name} ujumbe kwenye Parley",
+  "qr.private": "Msimbo wako wa QR ni wa faragha. Mtu yeyote utakayemshirikisha anaweza kuuchanganua ili kukutumia ujumbe, hata kama anwani zako pekee ndizo zinazoweza kufanya hivyo.",
+  "qr.copyLink": "Nakili kiungo",
+  "qr.copied": "Kiungo kimenakiliwa",
+  "qr.shareText": "Mtumie {name} ujumbe kwenye Parley",
+  "qr.reset": "Weka upya msimbo wa QR",
+  "qr.resetTitle": "Ungependa kuweka upya msimbo wako wa QR?",
+  "qr.resetBody": "Msimbo wako wa sasa wa QR na kiungo vitaacha kufanya kazi. Yeyote aliye navyo atahitaji msimbo wako mpya.",
+  "qr.resetAction": "Weka upya",
+  "qr.resetDone": "Msimbo wa QR umewekwa upya",
+  "qr.pointCamera": "Elekeza kamera kwenye msimbo wa QR wa Parley",
+  "qr.scanHint": "Changanua msimbo wa QR wa Parley wa mtu ili uone ni nani na umtumie ujumbe.",
+  "qr.fromPhoto": "Changanua kutoka kwenye picha",
+  "qr.scanAgain": "Changanua tena",
+  "qr.reading": "Inasoma picha…",
 };

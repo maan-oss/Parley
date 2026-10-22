@@ -360,17 +360,17 @@ export const ro: Translation<typeof en> = {
   "videoNote.muted": "Se redă fără sunet",
   "videoNote.yours": "Mesajul dumneavoastră video",
   "videoNote.theirs": "Un mesaj video",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "Mesajele și apelurile sunt criptate cap-coadă. Doar persoanele din această conversație le pot citi, asculta sau distribui.",
+  "intro.learnMore": "Aflați mai multe",
+  "intro.encryptedGroup": "Mesajele și apelurile sunt criptate cap-coadă. Doar persoanele din acest grup le pot citi, asculta sau distribui.",
+  "event.past": "Alegeți o oră care nu a trecut încă.",
+  "wallpaper.doodles": "Mâzgălituri",
+  "wallpaper.sage": "Salvie",
+  "wallpaper.mint": "Mentă",
+  "wallpaper.sky": "Cer",
+  "wallpaper.iris": "Iris",
+  "wallpaper.lavender": "Lavandă",
+  "wallpaper.blush": "Roz pal",
+  "wallpaper.peach": "Piersică",
+  "wallpaper.butter": "Unt",
 };

@@ -151,17 +151,17 @@ export const hr: Translation<typeof en> = {
   "font.mono": "Pisaći stroj",
   "story.more": "Više opcija",
   "story.message": "Pošalji poruku osobi {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Tirkizna",
+  "bg.green": "Zelena",
+  "bg.blue": "Plava",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Ljubičasta",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Ružičasta",
+  "bg.coral": "Koraljna",
+  "bg.orange": "Narančasta",
+  "bg.amber": "Jantarna",
+  "bg.slate": "Sivoplava",
+  "bg.midnight": "Ponoćno plava",
+  "bg.cream": "Krem",
 };

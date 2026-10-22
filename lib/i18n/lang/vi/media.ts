@@ -134,31 +134,31 @@ export const vi: Translation<typeof en> = {
   "files.uploading": "Đang tải lên…",
   "sendOriginal": "Gửi bản gốc",
   "sendOriginalOn": "Đang gửi tệp gốc như khi được chụp",
-  "attach.gallery": "Gallery", // en
-  "attach.event": "Event", // en
-  "videoSend.label": "Send video", // en
-  "videoSend.preview": "The video you’re sending", // en
-  "videoSend.close": "Don’t send this video", // en
-  "editor.undoStep": "Undo", // en
-  "editor.reset": "Reset", // en
-  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
-  "editor.addText": "Add text", // en
-  "editor.draw": "Draw", // en
-  "editor.penSize": "Pen size", // en
-  "editor.textSize": "Text size", // en
-  "editor.colour": "Colour", // en
-  "editor.color.white": "White", // en
-  "editor.color.black": "Black", // en
-  "editor.color.red": "Red", // en
-  "editor.color.orange": "Orange", // en
-  "editor.color.yellow": "Yellow", // en
-  "editor.color.green": "Green", // en
-  "editor.color.blue": "Blue", // en
-  "editor.color.purple": "Purple", // en
-  "editor.textBox": "Text on a colour box", // en
-  "editor.textField": "Text", // en
-  "editor.textPlaceholder": "Type something", // en
-  "editor.textItem": "Text: {text}", // en
-  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
-  "editor.releaseToDelete": "Let go to delete the text", // en
+  "attach.gallery": "Thư viện",
+  "attach.event": "Sự kiện",
+  "videoSend.label": "Gửi video",
+  "videoSend.preview": "Video bạn đang gửi",
+  "videoSend.close": "Không gửi video này",
+  "editor.undoStep": "Hoàn tác",
+  "editor.reset": "Đặt lại",
+  "editor.originalNoEdits": "“Gửi bản gốc” sẽ gửi ảnh như khi được chụp, không kèm các chỉnh sửa của bạn.",
+  "editor.addText": "Thêm chữ",
+  "editor.draw": "Vẽ",
+  "editor.penSize": "Cỡ bút",
+  "editor.textSize": "Cỡ chữ",
+  "editor.colour": "Màu",
+  "editor.color.white": "Trắng",
+  "editor.color.black": "Đen",
+  "editor.color.red": "Đỏ",
+  "editor.color.orange": "Cam",
+  "editor.color.yellow": "Vàng",
+  "editor.color.green": "Xanh lá",
+  "editor.color.blue": "Xanh dương",
+  "editor.color.purple": "Tím",
+  "editor.textBox": "Chữ trên nền màu",
+  "editor.textField": "Chữ",
+  "editor.textPlaceholder": "Nhập nội dung",
+  "editor.textItem": "Chữ: {text}",
+  "editor.textHint": "Kéo để di chuyển, chụm hai ngón tay để đổi kích thước hoặc xoay, chạm để sửa. Với bàn phím, phím mũi tên để di chuyển, phím cộng và trừ để đổi kích thước, Enter để sửa và Delete để xóa.",
+  "editor.releaseToDelete": "Thả ra để xóa chữ",
 };

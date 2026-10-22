@@ -317,10 +317,10 @@ export const fa: Translation<typeof en> = {
   "media.cameraMissing": "دوربینی پیدا نشد. یکی وصل کنید و دوباره امتحان کنید.",
   "media.cameraBusy": "دوربین شما در حال استفاده برنامه دیگری است. آن را ببندید و دوباره امتحان کنید.",
   "media.cameraUnsupported": "این مرورگر اینجا نمی‌تواند ویدیو ضبط کند. پیام‌های ویدیویی به اتصال امن (HTTPS) نیاز دارند.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "این کد QR دیگر معتبر نیست. کد جدیدی بخواهید.",
+  "qr.ownCode": "این کد QR خود شماست.",
+  "qr.notParley": "آن کد QR یک کد Parley نیست.",
+  "qr.noCode": "هیچ کد QR در آن عکس پیدا نشد. عکسی را امتحان کنید که کد در آن واضح باشد و بخش بیشتری از تصویر را پر کند.",
+  "qr.photoUnreadable": "آن عکس باز نمی‌شود.",
+  "qr.cameraUnavailable": "دوربین در دسترس نیست. به جای آن از یک عکس اسکن کنید.",
 };

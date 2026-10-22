@@ -140,17 +140,17 @@ export const ur: Translation<typeof en> = {
   "font.mono": "ٹائپ رائٹر",
   "story.more": "مزید اختیارات",
   "story.message": "{name} کو پیغام بھیجیں",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "نیلگوں سبز",
+  "bg.green": "سبز",
+  "bg.blue": "نیلا",
+  "bg.indigo": "نیل",
+  "bg.violet": "بنفشی",
+  "bg.magenta": "میجنٹا",
+  "bg.rose": "گلابی",
+  "bg.coral": "مرجانی",
+  "bg.orange": "نارنجی",
+  "bg.amber": "کہربائی",
+  "bg.slate": "سلیٹی",
+  "bg.midnight": "گہرا نیلا",
+  "bg.cream": "کریم",
 };

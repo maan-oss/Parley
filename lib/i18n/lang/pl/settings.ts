@@ -499,28 +499,28 @@ export const pl: Translation<typeof en> = {
   "privacy.filterNeverSub": "Każdy, kto może do Ciebie dzwonić, dodzwoni się normalnie.",
   "privacy.filterAsk": "Pytaj, dlaczego dzwonią",
   "privacy.filterAskSub": "Dzwoniący są proszeni o powiedzenie, kim są i dlaczego dzwonią. Gdy telefon dzwoni, widzisz ich słowa i decydujesz, czy odebrać.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Twoje imię i zdjęcie, czaty do przeniesienia i powiadomienia",
+  "help.a4": "Otwórz Połączenia i stuknij Zaplanuj albo stuknij Zaplanuj w informacjach o kimś. Wybierz osobę, dzień i godzinę. Parley przypomni Ci o tym pięć minut wcześniej, a połączenie rozpoczniesz z jego karty w sekcji Nadchodzące.",
+  "help.a5": "Stuknij przycisk połączenia w grupie. Połączenie głosowe lub wideo dzwoni do wszystkich w grupie, którzy są dostępni; czat głosowy do nikogo nie dzwoni, a inni dołączają, kiedy chcą. Każdy w grupie może dołączyć do trwającego połączenia z banera u góry czatu. Do 16 osób.",
+  "locked.note": "Blokada czatu ukrywa czaty na Twoich ekranach, a ich powiadomienia nie pokazują imion ani treści. Zablokowane czaty są szyfrowane od końca do końca jak każdy inny czat; PIN tylko ukrywa je na tym urządzeniu.",
+  "qr.open": "Kod QR",
+  "qr.title": "Kod QR",
+  "qr.mine": "Mój kod",
+  "qr.scan": "Skanuj kod",
+  "qr.contact": "Kontakt w Parley",
+  "qr.codeLabel": "Kod QR, aby napisać do {name} w Parley",
+  "qr.private": "Twój kod QR jest prywatny. Każdy, komu go udostępnisz, może go zeskanować, aby do Ciebie napisać, nawet jeśli pisać do Ciebie mogą tylko Twoje kontakty.",
+  "qr.copyLink": "Kopiuj link",
+  "qr.copied": "Skopiowano link",
+  "qr.shareText": "Napisz do {name} w Parley",
+  "qr.reset": "Zresetuj kod QR",
+  "qr.resetTitle": "Zresetować kod QR?",
+  "qr.resetBody": "Twój obecny kod QR i link przestaną działać. Każdy, kto je ma, będzie potrzebować Twojego nowego kodu.",
+  "qr.resetAction": "Zresetuj",
+  "qr.resetDone": "Zresetowano kod QR",
+  "qr.pointCamera": "Skieruj aparat na kod QR Parley",
+  "qr.scanHint": "Zeskanuj czyjś kod QR Parley, aby zobaczyć, kto to jest, i do niego napisać.",
+  "qr.fromPhoto": "Zeskanuj ze zdjęcia",
+  "qr.scanAgain": "Skanuj ponownie",
+  "qr.reading": "Odczytywanie zdjęcia…",
 };

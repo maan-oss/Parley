@@ -140,17 +140,17 @@ export const tr: Translation<typeof en> = {
   "font.mono": "Daktilo",
   "story.more": "Diğer seçenekler",
   "story.message": "{name} kişisine mesaj gönder",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Petrol mavisi",
+  "bg.green": "Yeşil",
+  "bg.blue": "Mavi",
+  "bg.indigo": "Çivit",
+  "bg.violet": "Menekşe",
+  "bg.magenta": "Macenta",
+  "bg.rose": "Gül pembesi",
+  "bg.coral": "Mercan",
+  "bg.orange": "Turuncu",
+  "bg.amber": "Kehribar",
+  "bg.slate": "Arduvaz grisi",
+  "bg.midnight": "Gece mavisi",
+  "bg.cream": "Krem",
 };

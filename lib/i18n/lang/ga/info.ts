@@ -321,12 +321,12 @@ export const ga: Translation<typeof en> = {
   "delete.reportText": "Inis do Parley cad atá mícheart, ansin scrios an comhrá.",
   "delete.groupReport": "Tuairisc, fág agus scrios",
   "delete.groupReportText": "Inis do Parley cad atá mícheart sula n-imíonn tú.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann",
+  "encryption.groupExplain": "Ní féidir ach leis na daoine sa ghrúpa seo iad a léamh, éisteacht leo nó iad a roinnt. Ní féidir fiú le freastalaí Parley é.",
+  "encryption.groupSealed": "Criptithe ó cheann go ceann",
+  "encryption.groupMessages": "Teachtaireachtaí, grianghraif, físeáin, nótaí gutha agus doiciméid",
+  "encryption.groupPolls": "Suirbhéanna agus suíomhanna roinnte",
+  "encryption.groupCalls": "Glaonna gutha agus físe",
+  "encryption.groupName": "Ainm agus cur síos an ghrúpa",
+  "encryption.groupNotYet": "Níl siad seo criptithe fós: grianghraf an ghrúpa, cé atá sa ghrúpa agus cé hiad a riarthóirí, imeachtaí, freagraí agus teachtaireachtaí greamaithe.",
 };

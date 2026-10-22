@@ -483,28 +483,28 @@ export const nl: Translation<typeof en> = {
   "privacy.filterNeverSub": "Iedereen die u kan bellen, komt gewoon door.",
   "privacy.filterAsk": "Vragen waarom ze bellen",
   "privacy.filterAskSub": "Ze worden gevraagd te zeggen wie ze zijn en waarom ze bellen. U ziet hun woorden als de telefoon overgaat en beslist of u opneemt.",
-  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
-  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
-  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
-  "qr.open": "QR code", // en
-  "qr.title": "QR code", // en
-  "qr.mine": "My code", // en
-  "qr.scan": "Scan code", // en
-  "qr.contact": "Parley contact", // en
-  "qr.codeLabel": "QR code to message {name} on Parley", // en
-  "qr.private": "Your QR code is private. Anyone you share it with can scan it to message you, even if only your contacts can.", // en
-  "qr.copyLink": "Copy link", // en
-  "qr.copied": "Link copied", // en
-  "qr.shareText": "Message {name} on Parley", // en
-  "qr.reset": "Reset QR code", // en
-  "qr.resetTitle": "Reset your QR code?", // en
-  "qr.resetBody": "Your current QR code and link will stop working. Anyone who has them will need your new code.", // en
-  "qr.resetAction": "Reset", // en
-  "qr.resetDone": "QR code reset", // en
-  "qr.pointCamera": "Point the camera at a Parley QR code", // en
-  "qr.scanHint": "Scan someone’s Parley QR code to see who it is and message them.", // en
-  "qr.fromPhoto": "Scan from a photo", // en
-  "qr.scanAgain": "Scan again", // en
-  "qr.reading": "Reading the photo…", // en
+  "help.setupSub": "Uw naam en foto, chats om mee te nemen en meldingen",
+  "help.a4": "Open Oproepen en tik op Inplannen, of tik op Inplannen in iemands info. Kies wie, een dag en een tijd. Parley herinnert u er vijf minuten van tevoren aan, en de oproep start vanaf de kaart onder Aankomend.",
+  "help.a5": "Tik in een groep op de belknop. Een spraak- of video-oproep belt iedereen in de groep die beschikbaar is; een spraakchat belt niemand en anderen doen mee wanneer ze willen. Iedereen in de groep kan via de banner boven in de chat deelnemen aan een lopende oproep. Maximaal 16 mensen.",
+  "locked.note": "Chatvergrendeling houdt chats uit het zicht op uw schermen, en hun meldingen tonen geen namen of tekst. Vergrendelde chats zijn eind-tot-eind versleuteld zoals elke andere chat; de pincode verbergt ze alleen op dit apparaat.",
+  "qr.open": "QR-code",
+  "qr.title": "QR-code",
+  "qr.mine": "Mijn code",
+  "qr.scan": "Code scannen",
+  "qr.contact": "Parley-contact",
+  "qr.codeLabel": "QR-code om {name} een bericht te sturen op Parley",
+  "qr.private": "Uw QR-code is privé. Iedereen met wie u hem deelt, kan hem scannen om u een bericht te sturen, ook als alleen uw contacten u berichten mogen sturen.",
+  "qr.copyLink": "Link kopiëren",
+  "qr.copied": "Link gekopieerd",
+  "qr.shareText": "Stuur {name} een bericht op Parley",
+  "qr.reset": "QR-code opnieuw instellen",
+  "qr.resetTitle": "QR-code opnieuw instellen?",
+  "qr.resetBody": "Uw huidige QR-code en link werken dan niet meer. Iedereen die ze heeft, heeft uw nieuwe code nodig.",
+  "qr.resetAction": "Opnieuw instellen",
+  "qr.resetDone": "QR-code opnieuw ingesteld",
+  "qr.pointCamera": "Richt de camera op een Parley-QR-code",
+  "qr.scanHint": "Scan iemands Parley-QR-code om te zien wie het is en een bericht te sturen.",
+  "qr.fromPhoto": "Scannen vanaf een foto",
+  "qr.scanAgain": "Opnieuw scannen",
+  "qr.reading": "Foto lezen…",
 };

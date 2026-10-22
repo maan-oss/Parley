@@ -199,14 +199,14 @@ export const de: Translation<typeof en> = {
   "recordingVideo": "nimmt Video auf",
   "recordingVideoNames_one": "{names} nimmt Video auf",
   "recordingVideoNames_other": "{names} nehmen Video auf",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR-Code scannen",
+  "new.scanQrHint": "Schreiben Sie jemandem, indem Sie den Code der Person scannen",
+  "contactLink.message": "Nachricht",
+  "contactLink.opening": "Wird geöffnet…",
+  "contactLink.notNow": "Nicht jetzt",
+  "contactLink.self": "Das ist Ihr eigener QR-Code. Andere scannen ihn, um Ihnen zu schreiben.",
+  "contactLink.signedOut": "Melden Sie sich bei Parley an, um {name} zu schreiben.",
+  "contactLink.invalidTitle": "Dieser QR-Code ist nicht mehr gültig",
+  "contactLink.invalidText": "Er wurde möglicherweise zurückgesetzt. Bitten Sie die Person um ihren aktuellen Code oder Link.",
+  "contactLink.openParley": "Parley öffnen",
 };

@@ -140,17 +140,17 @@ export const sq: Translation<typeof en> = {
   "font.mono": "Makinë shkrimi",
   "story.more": "Opsione të tjera",
   "story.message": "Shkruaj {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Blu-jeshile",
+  "bg.green": "E gjelbër",
+  "bg.blue": "Blu",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Manushaqe",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Rozë",
+  "bg.coral": "Koral",
+  "bg.orange": "Portokalli",
+  "bg.amber": "Qelibar",
+  "bg.slate": "Gri e kaltër",
+  "bg.midnight": "Blu e errët",
+  "bg.cream": "Krem",
 };

@@ -342,17 +342,17 @@ export const si: Translation<typeof en> = {
   "videoNote.muted": "ශබ්දය නොමැතිව වාදනය වෙමින්",
   "videoNote.yours": "ඔබේ වීඩියෝ පණිවිඩය",
   "videoNote.theirs": "වීඩියෝ පණිවිඩයක්",
-  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
-  "intro.learnMore": "Learn more", // en
-  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
-  "event.past": "Pick a time that hasn’t passed yet.", // en
-  "wallpaper.doodles": "Doodles", // en
-  "wallpaper.sage": "Sage", // en
-  "wallpaper.mint": "Mint", // en
-  "wallpaper.sky": "Sky", // en
-  "wallpaper.iris": "Iris", // en
-  "wallpaper.lavender": "Lavender", // en
-  "wallpaper.blush": "Blush", // en
-  "wallpaper.peach": "Peach", // en
-  "wallpaper.butter": "Butter", // en
+  "intro.encrypted": "පණිවිඩ සහ ඇමතුම් අන්ත-සිට-අන්ත සංකේතනය කර ඇත. මෙම චැට් එකේ සිටින අයට පමණක් ඒවා කියවීමට, ඇසීමට හෝ බෙදා ගැනීමට හැකිය.",
+  "intro.learnMore": "තව දැනගන්න",
+  "intro.encryptedGroup": "පණිවිඩ සහ ඇමතුම් අන්ත-සිට-අන්ත සංකේතනය කර ඇත. මෙම ග්‍රූප් එකේ සිටින අයට පමණක් ඒවා කියවීමට, ඇසීමට හෝ බෙදා ගැනීමට හැකිය.",
+  "event.past": "තවම ගත නොවූ වේලාවක් තෝරන්න.",
+  "wallpaper.doodles": "ඩූඩල්",
+  "wallpaper.sage": "අළු කොළ",
+  "wallpaper.mint": "මින්ට්",
+  "wallpaper.sky": "අහස",
+  "wallpaper.iris": "අයිරිස්",
+  "wallpaper.lavender": "ලැවෙන්ඩර්",
+  "wallpaper.blush": "ළා රෝස",
+  "wallpaper.peach": "පීච්",
+  "wallpaper.butter": "බටර්",
 };

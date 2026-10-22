@@ -318,10 +318,10 @@ export const nl: Translation<typeof en> = {
   "media.cameraMissing": "Er is geen camera gevonden. Sluit er een aan en probeer het opnieuw.",
   "media.cameraBusy": "Uw camera wordt gebruikt door een andere app. Sluit die app en probeer het opnieuw.",
   "media.cameraUnsupported": "Deze browser kan hier geen video opnemen. Videoberichten hebben een beveiligde (HTTPS-)verbinding nodig.",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Deze QR-code is niet meer geldig. Vraag om een nieuwe.",
+  "qr.ownCode": "Dit is uw eigen QR-code.",
+  "qr.notParley": "Die QR-code is geen Parley-code.",
+  "qr.noCode": "Er is geen QR-code gevonden op die foto. Probeer een foto waarop de code scherp is en een groter deel van de afbeelding vult.",
+  "qr.photoUnreadable": "Die foto kan niet worden geopend.",
+  "qr.cameraUnavailable": "De camera is niet beschikbaar. Scan in plaats daarvan vanaf een foto.",
 };

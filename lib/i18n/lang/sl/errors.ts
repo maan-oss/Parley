@@ -332,10 +332,10 @@ export const sl: Translation<typeof en> = {
   "media.cameraMissing": "Kamere ni bilo mogoče najti. Priključite jo in poskusite znova.",
   "media.cameraBusy": "Vašo kamero uporablja druga aplikacija. Zaprite jo in poskusite znova.",
   "media.cameraUnsupported": "Ta brskalnik tukaj ne more snemati videa. Videosporočila potrebujejo varno povezavo (HTTPS).",
-  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
-  "qr.ownCode": "This is your own QR code.", // en
-  "qr.notParley": "That QR code isn’t a Parley code.", // en
-  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
-  "qr.photoUnreadable": "That photo can’t be opened.", // en
-  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
+  "qr.invalid": "Ta QR koda ni več veljavna. Prosite za novo.",
+  "qr.ownCode": "To je vaša QR koda.",
+  "qr.notParley": "Ta QR koda ni koda Parleyja.",
+  "qr.noCode": "Na tej fotografiji ni bilo mogoče najti QR kode. Poskusite s fotografijo, na kateri je koda ostra in zavzema večji del slike.",
+  "qr.photoUnreadable": "Te fotografije ni mogoče odpreti.",
+  "qr.cameraUnavailable": "Kamera ni na voljo. Namesto tega skenirajte kodo s fotografije.",
 };

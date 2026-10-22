@@ -140,17 +140,17 @@ export const nl: Translation<typeof en> = {
   "font.mono": "Schrijfmachine",
   "story.more": "Meer opties",
   "story.message": "Bericht {name}",
-  "bg.teal": "Teal", // en
-  "bg.green": "Green", // en
-  "bg.blue": "Blue", // en
-  "bg.indigo": "Indigo", // en
-  "bg.violet": "Violet", // en
-  "bg.magenta": "Magenta", // en
-  "bg.rose": "Rose", // en
-  "bg.coral": "Coral", // en
-  "bg.orange": "Orange", // en
-  "bg.amber": "Amber", // en
-  "bg.slate": "Slate", // en
-  "bg.midnight": "Midnight", // en
-  "bg.cream": "Cream", // en
+  "bg.teal": "Blauwgroen",
+  "bg.green": "Groen",
+  "bg.blue": "Blauw",
+  "bg.indigo": "Indigo",
+  "bg.violet": "Violet",
+  "bg.magenta": "Magenta",
+  "bg.rose": "Roze",
+  "bg.coral": "Koraal",
+  "bg.orange": "Oranje",
+  "bg.amber": "Amber",
+  "bg.slate": "Leisteen",
+  "bg.midnight": "Middernacht",
+  "bg.cream": "Crème",
 };

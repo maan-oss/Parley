@@ -303,12 +303,12 @@ export const kn: Translation<typeof en> = {
   "delete.reportText": "ಏನು ತಪ್ಪಾಗಿದೆ ಎಂದು Parley ಗೆ ತಿಳಿಸಿ, ನಂತರ ಚಾಟ್ ಅಳಿಸಿ.",
   "delete.groupReport": "ವರದಿ ಮಾಡಿ, ಹೊರಬನ್ನಿ ಮತ್ತು ಅಳಿಸಿ",
   "delete.groupReportText": "ನೀವು ಹೊರಡುವ ಮೊದಲು ಏನು ತಪ್ಪಾಗಿದೆ ಎಂದು Parley ಗೆ ತಿಳಿಸಿ.",
-  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
-  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
-  "encryption.groupSealed": "End-to-end encrypted", // en
-  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
-  "encryption.groupPolls": "Polls and shared locations", // en
-  "encryption.groupCalls": "Voice and video calls", // en
-  "encryption.groupName": "The group’s name and description", // en
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
+  "encryption.groupTitle": "ಸಂದೇಶಗಳು ಮತ್ತು ಕರೆಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿವೆ",
+  "encryption.groupExplain": "ಈ ಗುಂಪಿನಲ್ಲಿರುವವರು ಮಾತ್ರ ಅವುಗಳನ್ನು ಓದಬಹುದು, ಕೇಳಬಹುದು ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಹುದು. Parley ಸರ್ವರ್ ಕೂಡ ಅದನ್ನು ಮಾಡಲಾರದು.",
+  "encryption.groupSealed": "ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ",
+  "encryption.groupMessages": "ಸಂದೇಶಗಳು, ಫೋಟೋಗಳು, ವೀಡಿಯೊಗಳು, ಧ್ವನಿ ಸಂದೇಶಗಳು ಮತ್ತು ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳು",
+  "encryption.groupPolls": "ಪೋಲ್‌ಗಳು ಮತ್ತು ಹಂಚಿಕೊಂಡ ಸ್ಥಳಗಳು",
+  "encryption.groupCalls": "ಧ್ವನಿ ಮತ್ತು ವೀಡಿಯೊ ಕರೆಗಳು",
+  "encryption.groupName": "ಗುಂಪಿನ ಹೆಸರು ಮತ್ತು ವಿವರಣೆ",
+  "encryption.groupNotYet": "ಇನ್ನೂ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ: ಗುಂಪಿನ ಫೋಟೋ, ಗುಂಪಿನಲ್ಲಿ ಯಾರಿದ್ದಾರೆ ಮತ್ತು ಅದರ ನಿರ್ವಾಹಕರು ಯಾರು, ಕಾರ್ಯಕ್ರಮಗಳು, ಪ್ರತಿಕ್ರಿಯೆಗಳು ಮತ್ತು ಪಿನ್ ಮಾಡಿದ ಸಂದೇಶಗಳು.",
 };

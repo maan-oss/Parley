@@ -199,14 +199,14 @@ export const id: Translation<typeof en> = {
   "recordingVideo": "merekam video",
   "recordingVideoNames_one": "{names} sedang merekam video",
   "recordingVideoNames_other": "{names} sedang merekam video",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "Pindai kode QR",
+  "new.scanQrHint": "Kirim pesan ke seseorang dengan memindai kodenya",
+  "contactLink.message": "Kirim pesan",
+  "contactLink.opening": "Membuka…",
+  "contactLink.notNow": "Nanti saja",
+  "contactLink.self": "Ini kode QR Anda sendiri. Orang lain memindainya untuk mengirim pesan kepada Anda.",
+  "contactLink.signedOut": "Masuk ke Parley untuk mengirim pesan ke {name}.",
+  "contactLink.invalidTitle": "Kode QR ini sudah tidak berlaku",
+  "contactLink.invalidText": "Kode ini mungkin sudah diatur ulang. Minta kode atau tautan terbaru kepada orang tersebut.",
+  "contactLink.openParley": "Buka Parley",
 };

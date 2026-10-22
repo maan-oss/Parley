@@ -199,14 +199,14 @@ export const ka: Translation<typeof en> = {
   "recordingVideo": "ვიდეოს იწერს",
   "recordingVideoNames_one": "{names} ვიდეოს იწერს",
   "recordingVideoNames_other": "{names} ვიდეოს იწერენ",
-  "new.scanQr": "Scan QR code", // en
-  "new.scanQrHint": "Message someone by scanning their code", // en
-  "contactLink.message": "Message", // en
-  "contactLink.opening": "Opening…", // en
-  "contactLink.notNow": "Not now", // en
-  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
-  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
-  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
-  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
-  "contactLink.openParley": "Open Parley", // en
+  "new.scanQr": "QR კოდის სკანირება",
+  "new.scanQrHint": "მიწერეთ ვინმეს მისი კოდის დასკანერებით",
+  "contactLink.message": "მიწერა",
+  "contactLink.opening": "იხსნება…",
+  "contactLink.notNow": "ახლა არა",
+  "contactLink.self": "ეს თქვენი საკუთარი QR კოდია. ადამიანები მას ასკანერებენ, რომ მოგწერონ.",
+  "contactLink.signedOut": "შედით Parley-ში, რომ მისწეროთ {name}-ს.",
+  "contactLink.invalidTitle": "ეს QR კოდი აღარ მოქმედებს",
+  "contactLink.invalidText": "შესაძლოა, ის გადაყენებულია. სთხოვეთ ადამიანს მისი მიმდინარე კოდი ან ბმული.",
+  "contactLink.openParley": "Parley-ის გახსნა",
 };
