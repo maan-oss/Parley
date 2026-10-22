@@ -481,32 +481,15 @@ export const ar: Translation<typeof en> = {
   "effects.open": "التأثيرات",
   "effects.title": "التأثيرات",
   "effects.filters": "الفلاتر",
-  "effects.backgrounds": "الخلفيات",
   "effects.none": "بلا",
   "effects.reset": "إزالة كل التأثيرات",
   "effects.lowLight": "الإضاءة المنخفضة",
   "effects.touchUp": "تحسين المظهر",
   "effects.filter.warm": "دافئ",
   "effects.filter.cool": "بارد",
-  "effects.filter.bw": "أبيض وأسود",
-  "effects.filter.lightLeak": "تسرّب الضوء",
-  "effects.filter.dreamy": "حالم",
-  "effects.filter.prism": "ضوء المنشور",
-  "effects.filter.fisheye": "عين السمكة",
-  "effects.filter.vintageTv": "تلفاز قديم",
-  "effects.filter.frostedGlass": "زجاج مصنفر",
-  "effects.filter.duoTone": "ثنائي اللون",
   "effects.bg.blur": "تمويه",
-  "effects.bg.livingRoom": "غرفة المعيشة",
   "effects.bg.office": "مكتب",
   "effects.bg.cafe": "مقهى",
-  "effects.bg.pebbles": "حصى",
-  "effects.bg.foodie": "محبّ الطعام",
-  "effects.bg.beach": "شاطئ",
-  "effects.bg.sunset": "غروب الشمس",
-  "effects.bg.celebration": "احتفال",
-  "effects.bg.forest": "غابة",
-  "effects.bg.mountains": "جبال",
   "info.title": "تفاصيل المكالمة",
   "guest.label": "{name} (ضيف)",
   "guest.nameLabel": "اسمك",
@@ -559,16 +542,31 @@ export const ar: Translation<typeof en> = {
   "callback.dismiss": "إغلاق التذكير",
   "callback.alertVoice": "لقد ضبطت تذكيرًا للمكالمة الصوتية الفائتة من {name}.",
   "callback.alertVideo": "لقد ضبطت تذكيرًا لمكالمة الفيديو الفائتة من {name}.",
-  "effects.tab.effects": "التأثيرات",
-  "effects.fx.puppy": "أذنا جرو",
-  "effects.fx.cat": "أذنا قطة",
-  "effects.fx.sunglasses": "نظارة شمسية",
-  "effects.fx.crown": "تاج",
-  "effects.fx.hearts": "قلوب",
-  "effects.fx.tears": "دموع",
-  "effects.fx.underwater": "تحت الماء",
-  "effects.fx.karaoke": "كاريوكي",
-  "effects.fx.sunnyDay": "يوم مشمس",
-  "effects.fx.confetti": "قصاصات ورق",
   "end.recordVideo": "تسجيل رسالة فيديو",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

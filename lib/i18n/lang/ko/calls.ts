@@ -439,32 +439,15 @@ export const ko: Translation<typeof en> = {
   "effects.open": "효과",
   "effects.title": "효과",
   "effects.filters": "필터",
-  "effects.backgrounds": "배경",
   "effects.none": "없음",
   "effects.reset": "모든 효과 제거",
   "effects.lowLight": "저조도 보정",
   "effects.touchUp": "피부 보정",
   "effects.filter.warm": "따뜻하게",
   "effects.filter.cool": "차갑게",
-  "effects.filter.bw": "흑백",
-  "effects.filter.lightLeak": "빛 번짐",
-  "effects.filter.dreamy": "몽환적",
-  "effects.filter.prism": "프리즘",
-  "effects.filter.fisheye": "어안",
-  "effects.filter.vintageTv": "레트로 TV",
-  "effects.filter.frostedGlass": "젖빛 유리",
-  "effects.filter.duoTone": "듀오톤",
   "effects.bg.blur": "흐림",
-  "effects.bg.livingRoom": "거실",
   "effects.bg.office": "사무실",
   "effects.bg.cafe": "카페",
-  "effects.bg.pebbles": "조약돌",
-  "effects.bg.foodie": "맛집",
-  "effects.bg.beach": "해변",
-  "effects.bg.sunset": "노을",
-  "effects.bg.celebration": "축하",
-  "effects.bg.forest": "숲",
-  "effects.bg.mountains": "산",
   "info.title": "통화 정보",
   "guest.label": "{name} (게스트)",
   "guest.nameLabel": "이름",
@@ -517,16 +500,31 @@ export const ko: Translation<typeof en> = {
   "callback.dismiss": "알림 닫기",
   "callback.alertVoice": "{name}님의 부재중 음성 통화에 대해 알림을 설정했어요.",
   "callback.alertVideo": "{name}님의 부재중 영상 통화에 대해 알림을 설정했어요.",
-  "effects.tab.effects": "효과",
-  "effects.fx.puppy": "강아지 귀",
-  "effects.fx.cat": "고양이 귀",
-  "effects.fx.sunglasses": "선글라스",
-  "effects.fx.crown": "왕관",
-  "effects.fx.hearts": "하트",
-  "effects.fx.tears": "눈물",
-  "effects.fx.underwater": "물속",
-  "effects.fx.karaoke": "노래방",
-  "effects.fx.sunnyDay": "맑은 날",
-  "effects.fx.confetti": "꽃가루",
   "end.recordVideo": "동영상 메시지 녹화",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

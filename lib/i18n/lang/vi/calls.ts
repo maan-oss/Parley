@@ -439,32 +439,15 @@ export const vi: Translation<typeof en> = {
   "effects.open": "Hiệu ứng",
   "effects.title": "Hiệu ứng",
   "effects.filters": "Bộ lọc",
-  "effects.backgrounds": "Nền",
   "effects.none": "Không có",
   "effects.reset": "Xóa tất cả hiệu ứng",
   "effects.lowLight": "Ánh sáng yếu",
   "effects.touchUp": "Làm đẹp",
   "effects.filter.warm": "Ấm",
   "effects.filter.cool": "Lạnh",
-  "effects.filter.bw": "Đen trắng",
-  "effects.filter.lightLeak": "Lóa sáng",
-  "effects.filter.dreamy": "Mơ màng",
-  "effects.filter.prism": "Ánh lăng kính",
-  "effects.filter.fisheye": "Mắt cá",
-  "effects.filter.vintageTv": "TV cổ điển",
-  "effects.filter.frostedGlass": "Kính mờ",
-  "effects.filter.duoTone": "Hai tông màu",
   "effects.bg.blur": "Làm mờ",
-  "effects.bg.livingRoom": "Phòng khách",
   "effects.bg.office": "Văn phòng",
   "effects.bg.cafe": "Quán cà phê",
-  "effects.bg.pebbles": "Sỏi",
-  "effects.bg.foodie": "Ẩm thực",
-  "effects.bg.beach": "Bãi biển",
-  "effects.bg.sunset": "Hoàng hôn",
-  "effects.bg.celebration": "Tiệc mừng",
-  "effects.bg.forest": "Rừng",
-  "effects.bg.mountains": "Núi",
   "info.title": "Thông tin cuộc gọi",
   "guest.label": "{name} (Khách)",
   "guest.nameLabel": "Tên của bạn",
@@ -517,16 +500,31 @@ export const vi: Translation<typeof en> = {
   "callback.dismiss": "Đóng lời nhắc",
   "callback.alertVoice": "Bạn đã đặt lời nhắc cho cuộc gọi thoại nhỡ từ {name}.",
   "callback.alertVideo": "Bạn đã đặt lời nhắc cho cuộc gọi video nhỡ từ {name}.",
-  "effects.tab.effects": "Hiệu ứng",
-  "effects.fx.puppy": "Tai cún",
-  "effects.fx.cat": "Tai mèo",
-  "effects.fx.sunglasses": "Kính râm",
-  "effects.fx.crown": "Vương miện",
-  "effects.fx.hearts": "Trái tim",
-  "effects.fx.tears": "Nước mắt",
-  "effects.fx.underwater": "Dưới nước",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Ngày nắng",
-  "effects.fx.confetti": "Pháo giấy",
   "end.recordVideo": "Ghi tin nhắn video",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

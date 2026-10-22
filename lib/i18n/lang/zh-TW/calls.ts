@@ -439,32 +439,15 @@ export const zhTW: Translation<typeof en> = {
   "effects.open": "特效",
   "effects.title": "特效",
   "effects.filters": "濾鏡",
-  "effects.backgrounds": "背景",
   "effects.none": "無",
   "effects.reset": "移除所有特效",
   "effects.lowLight": "低光源",
   "effects.touchUp": "美肌",
   "effects.filter.warm": "暖色",
   "effects.filter.cool": "冷色",
-  "effects.filter.bw": "黑白",
-  "effects.filter.lightLeak": "漏光",
-  "effects.filter.dreamy": "夢幻",
-  "effects.filter.prism": "稜鏡光",
-  "effects.filter.fisheye": "魚眼",
-  "effects.filter.vintageTv": "復古電視",
-  "effects.filter.frostedGlass": "毛玻璃",
-  "effects.filter.duoTone": "雙色調",
   "effects.bg.blur": "模糊",
-  "effects.bg.livingRoom": "客廳",
   "effects.bg.office": "辦公室",
   "effects.bg.cafe": "咖啡廳",
-  "effects.bg.pebbles": "鵝卵石",
-  "effects.bg.foodie": "美食",
-  "effects.bg.beach": "海灘",
-  "effects.bg.sunset": "夕陽",
-  "effects.bg.celebration": "慶祝",
-  "effects.bg.forest": "森林",
-  "effects.bg.mountains": "山景",
   "info.title": "通話資訊",
   "guest.label": "{name}（訪客）",
   "guest.nameLabel": "你的名字",
@@ -517,16 +500,31 @@ export const zhTW: Translation<typeof en> = {
   "callback.dismiss": "關閉提醒",
   "callback.alertVoice": "你為來自 {name} 的未接語音通話設定了提醒。",
   "callback.alertVideo": "你為來自 {name} 的未接視訊通話設定了提醒。",
-  "effects.tab.effects": "特效",
-  "effects.fx.puppy": "小狗耳朵",
-  "effects.fx.cat": "貓耳朵",
-  "effects.fx.sunglasses": "太陽眼鏡",
-  "effects.fx.crown": "皇冠",
-  "effects.fx.hearts": "愛心",
-  "effects.fx.tears": "眼淚",
-  "effects.fx.underwater": "水底",
-  "effects.fx.karaoke": "卡拉 OK",
-  "effects.fx.sunnyDay": "晴天",
-  "effects.fx.confetti": "彩紙",
   "end.recordVideo": "錄製影片訊息",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

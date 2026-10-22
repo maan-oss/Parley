@@ -439,32 +439,15 @@ export const lo: Translation<typeof en> = {
   "effects.open": "ເອັບເຟັກ",
   "effects.title": "ເອັບເຟັກ",
   "effects.filters": "ຟິວເຕີ",
-  "effects.backgrounds": "ພື້ນຫຼັງ",
   "effects.none": "ບໍ່ມີ",
   "effects.reset": "ລຶບເອັບເຟັກທັງໝົດ",
   "effects.lowLight": "ແສງໜ້ອຍ",
   "effects.touchUp": "ປັບແຕ່ງໜ້າ",
   "effects.filter.warm": "ອົບອຸ່ນ",
   "effects.filter.cool": "ເຢັນ",
-  "effects.filter.bw": "ຂາວດຳ",
-  "effects.filter.lightLeak": "ແສງຮົ່ວ",
-  "effects.filter.dreamy": "ຝັນ",
-  "effects.filter.prism": "ແສງປຣິຊຶມ",
-  "effects.filter.fisheye": "ຕາປາ",
-  "effects.filter.vintageTv": "ໂທລະທັດເກົ່າ",
-  "effects.filter.frostedGlass": "ແກ້ວຝ້າ",
-  "effects.filter.duoTone": "ສອງສີ",
   "effects.bg.blur": "ມົວ",
-  "effects.bg.livingRoom": "ຫ້ອງຮັບແຂກ",
   "effects.bg.office": "ຫ້ອງການ",
   "effects.bg.cafe": "ຄາເຟ",
-  "effects.bg.pebbles": "ກ້ອນຫີນ",
-  "effects.bg.foodie": "ອາຫານ",
-  "effects.bg.beach": "ຫາດຊາຍ",
-  "effects.bg.sunset": "ຕາເວັນຕົກ",
-  "effects.bg.celebration": "ສະເຫຼີມສະຫຼອງ",
-  "effects.bg.forest": "ປ່າໄມ້",
-  "effects.bg.mountains": "ພູເຂົາ",
   "info.title": "ຂໍ້ມູນການໂທ",
   "guest.label": "{name} (ແຂກ)",
   "guest.nameLabel": "ຊື່ຂອງທ່ານ",
@@ -517,16 +500,31 @@ export const lo: Translation<typeof en> = {
   "callback.dismiss": "ປິດການເຕືອນ",
   "callback.alertVoice": "ທ່ານໄດ້ຕັ້ງການເຕືອນສຳລັບສາຍໂທສຽງທີ່ບໍ່ໄດ້ຮັບຈາກ {name}.",
   "callback.alertVideo": "ທ່ານໄດ້ຕັ້ງການເຕືອນສຳລັບສາຍໂທວິດີໂອທີ່ບໍ່ໄດ້ຮັບຈາກ {name}.",
-  "effects.tab.effects": "ເອັບເຟັກ",
-  "effects.fx.puppy": "ຫູໝາ",
-  "effects.fx.cat": "ຫູແມວ",
-  "effects.fx.sunglasses": "ແວ່ນກັນແດດ",
-  "effects.fx.crown": "ມົງກຸດ",
-  "effects.fx.hearts": "ຫົວໃຈ",
-  "effects.fx.tears": "ນ້ຳຕາ",
-  "effects.fx.underwater": "ໃຕ້ນ້ຳ",
-  "effects.fx.karaoke": "ຄາລາໂອເກະ",
-  "effects.fx.sunnyDay": "ມື້ແດດອອກ",
-  "effects.fx.confetti": "ກະດາດສີ",
   "end.recordVideo": "ບັນທຶກຂໍ້ຄວາມວິດີໂອ",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

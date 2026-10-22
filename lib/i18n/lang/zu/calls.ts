@@ -439,32 +439,15 @@ export const zu: Translation<typeof en> = {
   "effects.open": "Imiphumela",
   "effects.title": "Imiphumela",
   "effects.filters": "Izihlungi",
-  "effects.backgrounds": "Izingemuva",
   "effects.none": "Lutho",
   "effects.reset": "Susa yonke imiphumela",
   "effects.lowLight": "Ukukhanya okuphansi",
   "effects.touchUp": "Lungisa ubuso",
   "effects.filter.warm": "Kufudumele",
   "effects.filter.cool": "Kupholile",
-  "effects.filter.bw": "Mnyama nomhlophe",
-  "effects.filter.lightLeak": "Ukuvuza kokukhanya",
-  "effects.filter.dreamy": "Okwephupho",
-  "effects.filter.prism": "Ukukhanya kweprizimu",
-  "effects.filter.fisheye": "Iso lenhlanzi",
-  "effects.filter.vintageTv": "I-TV endala",
-  "effects.filter.frostedGlass": "Ingilazi efiphele",
-  "effects.filter.duoTone": "Imibala emibili",
   "effects.bg.blur": "Fiphalisa",
-  "effects.bg.livingRoom": "Ikamelo lokuphumula",
   "effects.bg.office": "Ihhovisi",
   "effects.bg.cafe": "Ikhefi",
-  "effects.bg.pebbles": "Amatshana",
-  "effects.bg.foodie": "Ukudla",
-  "effects.bg.beach": "Ibhishi",
-  "effects.bg.sunset": "Ukushona kwelanga",
-  "effects.bg.celebration": "Umgubho",
-  "effects.bg.forest": "Ihlathi",
-  "effects.bg.mountains": "Izintaba",
   "info.title": "Ulwazi lwekholi",
   "guest.label": "{name} (Isivakashi)",
   "guest.nameLabel": "Igama lakho",
@@ -517,16 +500,31 @@ export const zu: Translation<typeof en> = {
   "callback.dismiss": "Vala isikhumbuzo",
   "callback.alertVoice": "Usethe isikhumbuzo sekholi yezwi engaphendulwanga evela ku-{name}.",
   "callback.alertVideo": "Usethe isikhumbuzo sekholi yevidiyo engaphendulwanga evela ku-{name}.",
-  "effects.tab.effects": "Imiphumela",
-  "effects.fx.puppy": "Izindlebe zomdlwane",
-  "effects.fx.cat": "Izindlebe zekati",
-  "effects.fx.sunglasses": "Izibuko zelanga",
-  "effects.fx.crown": "Umqhele",
-  "effects.fx.hearts": "Izinhliziyo",
-  "effects.fx.tears": "Izinyembezi",
-  "effects.fx.underwater": "Ngaphansi kwamanzi",
-  "effects.fx.karaoke": "I-karaoke",
-  "effects.fx.sunnyDay": "Usuku olunelanga",
-  "effects.fx.confetti": "Amaphepha emibala",
   "end.recordVideo": "Rekhoda umlayezo wevidiyo",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

@@ -439,32 +439,15 @@ export const ca: Translation<typeof en> = {
   "effects.open": "Efectes",
   "effects.title": "Efectes",
   "effects.filters": "Filtres",
-  "effects.backgrounds": "Fons",
   "effects.none": "Cap",
   "effects.reset": "Treu tots els efectes",
   "effects.lowLight": "Poca llum",
   "effects.touchUp": "Retoc",
   "effects.filter.warm": "Càlid",
   "effects.filter.cool": "Fred",
-  "effects.filter.bw": "Blanc i negre",
-  "effects.filter.lightLeak": "Fuga de llum",
-  "effects.filter.dreamy": "Oníric",
-  "effects.filter.prism": "Llum de prisma",
-  "effects.filter.fisheye": "Ull de peix",
-  "effects.filter.vintageTv": "TV antiga",
-  "effects.filter.frostedGlass": "Vidre glaçat",
-  "effects.filter.duoTone": "Bitò",
   "effects.bg.blur": "Desenfocament",
-  "effects.bg.livingRoom": "Sala d’estar",
   "effects.bg.office": "Oficina",
   "effects.bg.cafe": "Cafeteria",
-  "effects.bg.pebbles": "Còdols",
-  "effects.bg.foodie": "Gastronomia",
-  "effects.bg.beach": "Platja",
-  "effects.bg.sunset": "Posta de sol",
-  "effects.bg.celebration": "Celebració",
-  "effects.bg.forest": "Bosc",
-  "effects.bg.mountains": "Muntanyes",
   "info.title": "Informació de la trucada",
   "guest.label": "{name} (convidat)",
   "guest.nameLabel": "El seu nom",
@@ -517,16 +500,31 @@ export const ca: Translation<typeof en> = {
   "callback.dismiss": "Descarta el recordatori",
   "callback.alertVoice": "Ha definit un recordatori per a la trucada de veu perduda de {name}.",
   "callback.alertVideo": "Ha definit un recordatori per a la videotrucada perduda de {name}.",
-  "effects.tab.effects": "Efectes",
-  "effects.fx.puppy": "Orelles de gosset",
-  "effects.fx.cat": "Orelles de gat",
-  "effects.fx.sunglasses": "Ulleres de sol",
-  "effects.fx.crown": "Corona",
-  "effects.fx.hearts": "Cors",
-  "effects.fx.tears": "Llàgrimes",
-  "effects.fx.underwater": "Sota l’aigua",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Dia assolellat",
-  "effects.fx.confetti": "Confeti",
   "end.recordVideo": "Grava un missatge de vídeo",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

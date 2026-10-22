@@ -439,32 +439,15 @@ export const ky: Translation<typeof en> = {
   "effects.open": "Эффекттер",
   "effects.title": "Эффекттер",
   "effects.filters": "Чыпкалар",
-  "effects.backgrounds": "Фондор",
   "effects.none": "Жок",
   "effects.reset": "Бардык эффекттерди алып салуу",
   "effects.lowLight": "Күңүрт жарык",
   "effects.touchUp": "Сулуулоо",
   "effects.filter.warm": "Жылуу",
   "effects.filter.cool": "Салкын",
-  "effects.filter.bw": "Ак-кара",
-  "effects.filter.lightLeak": "Жарык агымы",
-  "effects.filter.dreamy": "Кыялдуу",
-  "effects.filter.prism": "Призма",
-  "effects.filter.fisheye": "Балык көз",
-  "effects.filter.vintageTv": "Эски сыналгы",
-  "effects.filter.frostedGlass": "Күңүрт айнек",
-  "effects.filter.duoTone": "Эки түстүү",
   "effects.bg.blur": "Бүдөмүк",
-  "effects.bg.livingRoom": "Конок бөлмө",
   "effects.bg.office": "Кеңсе",
   "effects.bg.cafe": "Кафе",
-  "effects.bg.pebbles": "Шагыл таштар",
-  "effects.bg.foodie": "Тамак-аш",
-  "effects.bg.beach": "Пляж",
-  "effects.bg.sunset": "Күн батыш",
-  "effects.bg.celebration": "Майрам",
-  "effects.bg.forest": "Токой",
-  "effects.bg.mountains": "Тоолор",
   "info.title": "Чалуу тууралуу маалымат",
   "guest.label": "{name} (конок)",
   "guest.nameLabel": "Атыңыз",
@@ -517,16 +500,31 @@ export const ky: Translation<typeof en> = {
   "callback.dismiss": "Эскертмени жабуу",
   "callback.alertVoice": "{name} адамынан өткөрүлүп жиберилген үн чалуусу үчүн эскертме койдуңуз.",
   "callback.alertVideo": "{name} адамынан өткөрүлүп жиберилген видео чалуу үчүн эскертме койдуңуз.",
-  "effects.tab.effects": "Эффекттер",
-  "effects.fx.puppy": "Күчүк кулактары",
-  "effects.fx.cat": "Мышык кулактары",
-  "effects.fx.sunglasses": "Кара көз айнек",
-  "effects.fx.crown": "Таажы",
-  "effects.fx.hearts": "Жүрөктөр",
-  "effects.fx.tears": "Көз жаш",
-  "effects.fx.underwater": "Суу астында",
-  "effects.fx.karaoke": "Караоке",
-  "effects.fx.sunnyDay": "Күнөстүү күн",
-  "effects.fx.confetti": "Конфетти",
   "end.recordVideo": "Видео билдирүүсүн жаздыруу",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

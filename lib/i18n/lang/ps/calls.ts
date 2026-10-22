@@ -439,32 +439,15 @@ export const ps: Translation<typeof en> = {
   "effects.open": "اغېزې",
   "effects.title": "اغېزې",
   "effects.filters": "فلټرونه",
-  "effects.backgrounds": "شالیدونه",
   "effects.none": "هیڅ",
   "effects.reset": "ټولې اغېزې لرې کړئ",
   "effects.lowLight": "کمه رڼا",
   "effects.touchUp": "سینګار",
   "effects.filter.warm": "تود",
   "effects.filter.cool": "سوړ",
-  "effects.filter.bw": "تور او سپین",
-  "effects.filter.lightLeak": "د رڼا ځلا",
-  "effects.filter.dreamy": "خیالي",
-  "effects.filter.prism": "منشوري رڼا",
-  "effects.filter.fisheye": "د کب سترګه",
-  "effects.filter.vintageTv": "زوړ تلویزیون",
-  "effects.filter.frostedGlass": "خړ ښیښه",
-  "effects.filter.duoTone": "دوه رنګه",
   "effects.bg.blur": "تتول",
-  "effects.bg.livingRoom": "د ناستې کوټه",
   "effects.bg.office": "دفتر",
   "effects.bg.cafe": "کافې",
-  "effects.bg.pebbles": "وړې ډبرې",
-  "effects.bg.foodie": "خواړه",
-  "effects.bg.beach": "ساحل",
-  "effects.bg.sunset": "لمر لوېدنه",
-  "effects.bg.celebration": "جشن",
-  "effects.bg.forest": "ځنګل",
-  "effects.bg.mountains": "غرونه",
   "info.title": "د زنګ معلومات",
   "guest.label": "{name} (مېلمه)",
   "guest.nameLabel": "ستاسو نوم",
@@ -517,16 +500,31 @@ export const ps: Translation<typeof en> = {
   "callback.dismiss": "یادونه بنده کړئ",
   "callback.alertVoice": "تاسو د {name} د ځواب نشوي غږیز زنګ لپاره یادونه وټاکله.",
   "callback.alertVideo": "تاسو د {name} د ځواب نشوي ویډیو زنګ لپاره یادونه وټاکله.",
-  "effects.tab.effects": "اغېزې",
-  "effects.fx.puppy": "د سپي غوږونه",
-  "effects.fx.cat": "د پیشو غوږونه",
-  "effects.fx.sunglasses": "د لمر عینکې",
-  "effects.fx.crown": "تاج",
-  "effects.fx.hearts": "زړونه",
-  "effects.fx.tears": "اوښکې",
-  "effects.fx.underwater": "د اوبو لاندې",
-  "effects.fx.karaoke": "کاراوکي",
-  "effects.fx.sunnyDay": "لمریزه ورځ",
-  "effects.fx.confetti": "کانفیټي",
   "end.recordVideo": "ویډیويي پیغام ثبت کړئ",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

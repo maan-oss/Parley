@@ -439,32 +439,15 @@ export const az: Translation<typeof en> = {
   "effects.open": "Effektlər",
   "effects.title": "Effektlər",
   "effects.filters": "Filtrlər",
-  "effects.backgrounds": "Fonlar",
   "effects.none": "Heç biri",
   "effects.reset": "Bütün effektləri sil",
   "effects.lowLight": "Zəif işıq",
   "effects.touchUp": "Rötuş",
   "effects.filter.warm": "İsti",
   "effects.filter.cool": "Soyuq",
-  "effects.filter.bw": "Ağ-qara",
-  "effects.filter.lightLeak": "İşıq sızması",
-  "effects.filter.dreamy": "Xəyalvari",
-  "effects.filter.prism": "Prizma işığı",
-  "effects.filter.fisheye": "Balıq gözü",
-  "effects.filter.vintageTv": "Köhnə TV",
-  "effects.filter.frostedGlass": "Buzlu şüşə",
-  "effects.filter.duoTone": "İki ton",
   "effects.bg.blur": "Bulanıq",
-  "effects.bg.livingRoom": "Qonaq otağı",
   "effects.bg.office": "Ofis",
   "effects.bg.cafe": "Kafe",
-  "effects.bg.pebbles": "Çınqıllar",
-  "effects.bg.foodie": "Yemək",
-  "effects.bg.beach": "Çimərlik",
-  "effects.bg.sunset": "Gün batımı",
-  "effects.bg.celebration": "Bayram",
-  "effects.bg.forest": "Meşə",
-  "effects.bg.mountains": "Dağlar",
   "info.title": "Zəng məlumatı",
   "guest.label": "{name} (Qonaq)",
   "guest.nameLabel": "Adınız",
@@ -517,16 +500,31 @@ export const az: Translation<typeof en> = {
   "callback.dismiss": "Xatırlatmanı bağla",
   "callback.alertVoice": "{name} şəxsindən buraxılmış səsli zəng üçün xatırlatma qurmusunuz.",
   "callback.alertVideo": "{name} şəxsindən buraxılmış video zəng üçün xatırlatma qurmusunuz.",
-  "effects.tab.effects": "Effektlər",
-  "effects.fx.puppy": "Küçük qulaqları",
-  "effects.fx.cat": "Pişik qulaqları",
-  "effects.fx.sunglasses": "Gün eynəyi",
-  "effects.fx.crown": "Tac",
-  "effects.fx.hearts": "Ürəklər",
-  "effects.fx.tears": "Göz yaşları",
-  "effects.fx.underwater": "Su altında",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Günəşli gün",
-  "effects.fx.confetti": "Konfetti",
   "end.recordVideo": "Video mesaj yaz",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

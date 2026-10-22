@@ -439,32 +439,15 @@ export const ml: Translation<typeof en> = {
   "effects.open": "ഇഫക്റ്റുകൾ",
   "effects.title": "ഇഫക്റ്റുകൾ",
   "effects.filters": "ഫിൽട്ടറുകൾ",
-  "effects.backgrounds": "പശ്ചാത്തലങ്ങൾ",
   "effects.none": "ഒന്നുമില്ല",
   "effects.reset": "എല്ലാ ഇഫക്റ്റുകളും നീക്കം ചെയ്യുക",
   "effects.lowLight": "കുറഞ്ഞ വെളിച്ചം",
   "effects.touchUp": "ടച്ച് അപ്പ്",
   "effects.filter.warm": "ഊഷ്മളം",
   "effects.filter.cool": "തണുപ്പ്",
-  "effects.filter.bw": "ബ്ലാക്ക് & വൈറ്റ്",
-  "effects.filter.lightLeak": "ലൈറ്റ് ലീക്ക്",
-  "effects.filter.dreamy": "സ്വപ്നതുല്യം",
-  "effects.filter.prism": "പ്രിസം ലൈറ്റ്",
-  "effects.filter.fisheye": "ഫിഷ്ഐ",
-  "effects.filter.vintageTv": "പഴയ ടിവി",
-  "effects.filter.frostedGlass": "ഫ്രോസ്റ്റഡ് ഗ്ലാസ്",
-  "effects.filter.duoTone": "ഡ്യുവോ ടോൺ",
   "effects.bg.blur": "ബ്ലർ",
-  "effects.bg.livingRoom": "സ്വീകരണമുറി",
   "effects.bg.office": "ഓഫീസ്",
   "effects.bg.cafe": "കഫേ",
-  "effects.bg.pebbles": "ഉരുളൻകല്ലുകൾ",
-  "effects.bg.foodie": "ഭക്ഷണപ്രിയർ",
-  "effects.bg.beach": "ബീച്ച്",
-  "effects.bg.sunset": "സൂര്യാസ്തമയം",
-  "effects.bg.celebration": "ആഘോഷം",
-  "effects.bg.forest": "വനം",
-  "effects.bg.mountains": "മലകൾ",
   "info.title": "കോൾ വിവരം",
   "guest.label": "{name} (അതിഥി)",
   "guest.nameLabel": "നിങ്ങളുടെ പേര്",
@@ -517,16 +500,31 @@ export const ml: Translation<typeof en> = {
   "callback.dismiss": "ഓർമ്മപ്പെടുത്തൽ ഒഴിവാക്കുക",
   "callback.alertVoice": "{name}-ൽ നിന്നുള്ള മിസ്സായ വോയ്സ് കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
   "callback.alertVideo": "{name}-ൽ നിന്നുള്ള മിസ്സായ വീഡിയോ കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
-  "effects.tab.effects": "ഇഫക്റ്റുകൾ",
-  "effects.fx.puppy": "നായ്ക്കുട്ടി ചെവികൾ",
-  "effects.fx.cat": "പൂച്ച ചെവികൾ",
-  "effects.fx.sunglasses": "സൺഗ്ലാസ്",
-  "effects.fx.crown": "കിരീടം",
-  "effects.fx.hearts": "ഹൃദയങ്ങൾ",
-  "effects.fx.tears": "കണ്ണുനീർ",
-  "effects.fx.underwater": "വെള്ളത്തിനടിയിൽ",
-  "effects.fx.karaoke": "കരോക്കെ",
-  "effects.fx.sunnyDay": "വെയിലുള്ള ദിവസം",
-  "effects.fx.confetti": "കൺഫെറ്റി",
   "end.recordVideo": "വീഡിയോ സന്ദേശം റെക്കോർഡ് ചെയ്യുക",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

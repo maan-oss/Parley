@@ -439,32 +439,15 @@ export const te: Translation<typeof en> = {
   "effects.open": "ఎఫెక్ట్‌లు",
   "effects.title": "ఎఫెక్ట్‌లు",
   "effects.filters": "ఫిల్టర్‌లు",
-  "effects.backgrounds": "బ్యాక్‌గ్రౌండ్‌లు",
   "effects.none": "ఏదీ వద్దు",
   "effects.reset": "అన్ని ఎఫెక్ట్‌లను తీసేయండి",
   "effects.lowLight": "తక్కువ వెలుతురు",
   "effects.touchUp": "టచ్ అప్",
   "effects.filter.warm": "వెచ్చని",
   "effects.filter.cool": "చల్లని",
-  "effects.filter.bw": "బ్లాక్ & వైట్",
-  "effects.filter.lightLeak": "లైట్ లీక్",
-  "effects.filter.dreamy": "కలలాంటి",
-  "effects.filter.prism": "ప్రిజం లైట్",
-  "effects.filter.fisheye": "ఫిష్‌ఐ",
-  "effects.filter.vintageTv": "పాత టీవీ",
-  "effects.filter.frostedGlass": "మంచు గాజు",
-  "effects.filter.duoTone": "డ్యుయో టోన్",
   "effects.bg.blur": "బ్లర్",
-  "effects.bg.livingRoom": "లివింగ్ రూమ్",
   "effects.bg.office": "ఆఫీస్",
   "effects.bg.cafe": "కేఫ్",
-  "effects.bg.pebbles": "గులకరాళ్లు",
-  "effects.bg.foodie": "ఫుడీ",
-  "effects.bg.beach": "బీచ్",
-  "effects.bg.sunset": "సూర్యాస్తమయం",
-  "effects.bg.celebration": "వేడుక",
-  "effects.bg.forest": "అడవి",
-  "effects.bg.mountains": "పర్వతాలు",
   "info.title": "కాల్ సమాచారం",
   "guest.label": "{name} (అతిథి)",
   "guest.nameLabel": "మీ పేరు",
@@ -517,16 +500,31 @@ export const te: Translation<typeof en> = {
   "callback.dismiss": "రిమైండర్‌ను మూసివేయండి",
   "callback.alertVoice": "{name} నుండి మిస్ అయిన వాయిస్ కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
   "callback.alertVideo": "{name} నుండి మిస్ అయిన వీడియో కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
-  "effects.tab.effects": "ఎఫెక్ట్‌లు",
-  "effects.fx.puppy": "కుక్కపిల్ల చెవులు",
-  "effects.fx.cat": "పిల్లి చెవులు",
-  "effects.fx.sunglasses": "సన్‌గ్లాసెస్",
-  "effects.fx.crown": "కిరీటం",
-  "effects.fx.hearts": "హృదయాలు",
-  "effects.fx.tears": "కన్నీళ్లు",
-  "effects.fx.underwater": "నీటి అడుగున",
-  "effects.fx.karaoke": "కరోకే",
-  "effects.fx.sunnyDay": "ఎండ రోజు",
-  "effects.fx.confetti": "కాన్ఫెట్టి",
   "end.recordVideo": "వీడియో మెసేజ్ రికార్డ్ చేయండి",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

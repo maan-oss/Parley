@@ -1,100 +1,91 @@
-// The looks a person can pick for their camera in a video call, named after WhatsApp's: ten filters, a blur and ten
-// pictures to put behind them, ten AR effects (things drawn on the face, or over the whole picture), a skin touch-up
-// and a low-light lift. Plain data, safe to import anywhere (also on the server).
+// The looks a person can pick for their camera in a video call, chosen for calls people actually make (as Google Meet,
+// FaceTime and Teams offer them): a background (a slight or full blur, a room, or a photo of their own), appearance
+// (touch-up, studio light, low light and auto-framing) and a few gentle colour grades that flatter skin. Plain data,
+// safe to import anywhere (also on the server).
+//
+// The rooms follow research on what a background says about the person in front of it (Cook et al., 2023): books,
+// plants and a plain wall read as trustworthy and competent; novelty pictures don't. So they are real rooms seen at eye
+// level from about a metre away, softly out of focus as a camera would see them, and nothing else.
 
-export type FilterId =
-  | "none"
-  | "warm"
-  | "cool"
-  | "bw"
-  | "lightLeak"
-  | "dreamy"
-  | "prism"
-  | "fisheye"
-  | "vintageTv"
-  | "frostedGlass"
-  | "duoTone";
+export type FilterId = "none" | "warm" | "cool" | "bright" | "soft" | "vivid" | "matte" | "mono";
 
 export type BackgroundId =
   | "none"
+  | "slightBlur"
   | "blur"
-  | "livingRoom"
+  | "bookshelf"
+  | "plants"
+  | "plainWall"
+  | "studio"
+  | "homeOffice"
   | "office"
+  | "library"
   | "cafe"
-  | "pebbles"
-  | "foodie"
-  | "beach"
-  | "sunset"
-  | "celebration"
-  | "forest"
-  | "mountains";
+  | "garden"
+  | "loft"
+  // The person's own photo, given as EffectsSettings.picture.
+  | "custom";
 
-// The AR effects (WhatsApp's "Effects" tab). The first five and Hearts, Tears and Karaoke follow the face; Underwater,
-// Sunny day and Confetti fill the whole picture and need no face.
-export type EffectId =
-  | "none"
-  | "puppy"
-  | "cat"
-  | "sunglasses"
-  | "crown"
-  | "hearts"
-  | "tears"
-  | "underwater"
-  | "karaoke"
-  | "sunnyDay"
-  | "confetti";
+// Skin touch-up: off, a light evening of skin, or a stronger smoothing that still keeps skin texture.
+export type TouchUp = "off" | "subtle" | "smooth";
 
-// What the camera picture should look like. One filter, one background and one effect at a time; touch-up and low
-// light are on or off.
+// What the camera picture should look like.
 export interface EffectsSettings {
   filter: FilterId;
   background: BackgroundId;
-  touchUp: boolean;
+  // The photo to put behind the person when background is "custom" (at most 1280 by 720; see preparePicture()).
+  picture: ImageBitmap | null;
+  touchUp: TouchUp;
+  // Brightens a dark picture.
   lowLight: boolean;
-  effect: EffectId;
+  // Lights the person evenly, as a soft key light would, and dims the room behind them a little.
+  studioLight: boolean;
+  // Keeps the person centred and well sized in the picture, moving slowly (as FaceTime's Center Stage).
+  framing: boolean;
 }
 
-export const NO_EFFECTS: EffectsSettings = Object.freeze({ filter: "none", background: "none", touchUp: false, lowLight: false, effect: "none" });
+export const NO_EFFECTS: EffectsSettings = Object.freeze({
+  filter: "none",
+  background: "none",
+  picture: null,
+  touchUp: "off",
+  lowLight: false,
+  studioLight: false,
+  framing: false,
+});
 
 // True when anything would change the picture. Without effects the call sends the camera as it is.
 export function hasEffects(s: EffectsSettings): boolean {
-  return s.filter !== "none" || s.background !== "none" || s.touchUp || s.lowLight || (s.effect ?? "none") !== "none";
+  return s.filter !== "none" || s.background !== "none" || s.touchUp !== "off" || s.lowLight || s.studioLight || s.framing;
 }
 
 // Where the effect files are served from (public/video-effects).
 export const ASSET_BASE = "/video-effects";
 
-const FILTER_IDS = ["warm", "cool", "bw", "lightLeak", "dreamy", "prism", "fisheye", "vintageTv", "frostedGlass", "duoTone"] as const;
-const SCENE_IDS = ["livingRoom", "office", "cafe", "pebbles", "foodie", "beach", "sunset", "celebration", "forest", "mountains"] as const;
-const EFFECT_IDS = ["puppy", "cat", "sunglasses", "crown", "hearts", "tears", "underwater", "karaoke", "sunnyDay", "confetti"] as const;
-const FACE_FREE_EFFECTS: readonly EffectId[] = ["none", "underwater", "sunnyDay", "confetti"];
+const FILTER_IDS = ["warm", "cool", "bright", "soft", "vivid", "matte", "mono"] as const;
+const SCENE_IDS = ["bookshelf", "plants", "plainWall", "studio", "homeOffice", "office", "library", "cafe", "garden", "loft"] as const;
 
 export type SceneId = (typeof SCENE_IDS)[number];
 
-// Whether an effect needs the face tracker (a face model download and some work every frame).
-export function effectNeedsFace(id: EffectId): boolean {
-  return !FACE_FREE_EFFECTS.includes(id);
-}
-
-// File names are the ids in kebab case: "livingRoom" is living-room.jpg.
+// File names are the ids in kebab case: "plainWall" is plain-wall.jpg.
 function fileName(id: string): string {
   return id.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 }
 
-// The pictures in the picker: each filter shown on the same still life, each background as a small crop of itself.
+// The pictures in the picker: each filter and blur shown on the same portrait, so the choice shows what it does to a
+// face; each room as a small crop of itself.
 export const FILTERS: readonly { id: Exclude<FilterId, "none">; thumb: string }[] = Object.freeze(
   FILTER_IDS.map((id) => Object.freeze({ id, thumb: `${ASSET_BASE}/thumbs/filter-${fileName(id)}.jpg` })),
 );
 
-// Blur first, as in WhatsApp, then the pictures.
-export const BACKGROUNDS: readonly { id: Exclude<BackgroundId, "none">; thumb: string }[] = Object.freeze([
+// The blurs first, then the rooms (the person's own photos go between the two in the picker).
+export const BLURS: readonly { id: "slightBlur" | "blur"; thumb: string }[] = Object.freeze([
+  Object.freeze({ id: "slightBlur" as const, thumb: `${ASSET_BASE}/thumbs/bg-slight-blur.jpg` }),
   Object.freeze({ id: "blur" as const, thumb: `${ASSET_BASE}/thumbs/bg-blur.jpg` }),
-  ...SCENE_IDS.map((id) => Object.freeze({ id, thumb: `${ASSET_BASE}/thumbs/bg-${fileName(id)}.jpg` })),
 ]);
 
-// Each effect drawn by the engine on the same face (see public/video-effects/backgrounds/CREDITS.md).
-export const EFFECTS: readonly { id: Exclude<EffectId, "none">; thumb: string }[] = Object.freeze(
-  EFFECT_IDS.map((id) => Object.freeze({ id, thumb: `${ASSET_BASE}/thumbs/effect-${fileName(id)}.jpg` })),
+export const SCENES: readonly { id: SceneId; thumb: string }[] = Object.freeze(
+  SCENE_IDS.map((id) => Object.freeze({ id, thumb: `${ASSET_BASE}/thumbs/bg-${fileName(id)}.jpg` })),
 );
 
 export function isScene(id: BackgroundId): id is SceneId {
@@ -104,4 +95,9 @@ export function isScene(id: BackgroundId): id is SceneId {
 // The full-size picture put behind the person (1280 by 720 JPEG).
 export function sceneUrl(id: SceneId): string {
   return `${ASSET_BASE}/backgrounds/${fileName(id)}.jpg`;
+}
+
+// Whether the settings need the person found in the picture (the segmenter): any background, Studio light and Center me.
+export function needsPerson(s: EffectsSettings): boolean {
+  return s.background !== "none" || s.studioLight || s.framing;
 }

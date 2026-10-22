@@ -439,32 +439,15 @@ export const sw: Translation<typeof en> = {
   "effects.open": "Madoido",
   "effects.title": "Madoido",
   "effects.filters": "Vichujio",
-  "effects.backgrounds": "Mandhari ya nyuma",
   "effects.none": "Hakuna",
   "effects.reset": "Ondoa madoido yote",
   "effects.lowLight": "Mwanga hafifu",
   "effects.touchUp": "Remba",
   "effects.filter.warm": "Joto",
   "effects.filter.cool": "Baridi",
-  "effects.filter.bw": "Nyeusi na nyeupe",
-  "effects.filter.lightLeak": "Mwanga unaovuja",
-  "effects.filter.dreamy": "Ndotoni",
-  "effects.filter.prism": "Mwanga wa prizimu",
-  "effects.filter.fisheye": "Jicho la samaki",
-  "effects.filter.vintageTv": "TV ya zamani",
-  "effects.filter.frostedGlass": "Kioo chenye ukungu",
-  "effects.filter.duoTone": "Rangi mbili",
   "effects.bg.blur": "Ukungu",
-  "effects.bg.livingRoom": "Sebule",
   "effects.bg.office": "Ofisi",
   "effects.bg.cafe": "Mkahawa",
-  "effects.bg.pebbles": "Kokoto",
-  "effects.bg.foodie": "Vyakula",
-  "effects.bg.beach": "Ufukweni",
-  "effects.bg.sunset": "Machweo",
-  "effects.bg.celebration": "Sherehe",
-  "effects.bg.forest": "Msitu",
-  "effects.bg.mountains": "Milima",
   "info.title": "Maelezo ya simu",
   "guest.label": "{name} (Mgeni)",
   "guest.nameLabel": "Jina lako",
@@ -517,16 +500,31 @@ export const sw: Translation<typeof en> = {
   "callback.dismiss": "Funga kikumbusho",
   "callback.alertVoice": "Uliweka kikumbusho kwa simu ya sauti iliyokosekana kutoka kwa {name}.",
   "callback.alertVideo": "Uliweka kikumbusho kwa simu ya video iliyokosekana kutoka kwa {name}.",
-  "effects.tab.effects": "Madoido",
-  "effects.fx.puppy": "Masikio ya mbwa",
-  "effects.fx.cat": "Masikio ya paka",
-  "effects.fx.sunglasses": "Miwani ya jua",
-  "effects.fx.crown": "Taji",
-  "effects.fx.hearts": "Mioyo",
-  "effects.fx.tears": "Machozi",
-  "effects.fx.underwater": "Chini ya maji",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Siku ya jua",
-  "effects.fx.confetti": "Konfeti",
   "end.recordVideo": "Rekodi ujumbe wa video",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

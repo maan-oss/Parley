@@ -439,32 +439,15 @@ export const fil: Translation<typeof en> = {
   "effects.open": "Mga effect",
   "effects.title": "Mga effect",
   "effects.filters": "Mga filter",
-  "effects.backgrounds": "Mga background",
   "effects.none": "Wala",
   "effects.reset": "Alisin lahat ng effect",
   "effects.lowLight": "Mahinang ilaw",
   "effects.touchUp": "Touch up",
   "effects.filter.warm": "Mainit",
   "effects.filter.cool": "Malamig",
-  "effects.filter.bw": "Itim at puti",
-  "effects.filter.lightLeak": "Light leak",
-  "effects.filter.dreamy": "Parang panaginip",
-  "effects.filter.prism": "Prism light",
-  "effects.filter.fisheye": "Fisheye",
-  "effects.filter.vintageTv": "Lumang TV",
-  "effects.filter.frostedGlass": "Malabong salamin",
-  "effects.filter.duoTone": "Duo tone",
   "effects.bg.blur": "Blur",
-  "effects.bg.livingRoom": "Sala",
   "effects.bg.office": "Opisina",
   "effects.bg.cafe": "Kapihan",
-  "effects.bg.pebbles": "Mga bato",
-  "effects.bg.foodie": "Pagkain",
-  "effects.bg.beach": "Dalampasigan",
-  "effects.bg.sunset": "Paglubog ng araw",
-  "effects.bg.celebration": "Pagdiriwang",
-  "effects.bg.forest": "Kagubatan",
-  "effects.bg.mountains": "Mga bundok",
   "info.title": "Impormasyon ng tawag",
   "guest.label": "{name} (Bisita)",
   "guest.nameLabel": "Iyong pangalan",
@@ -517,16 +500,31 @@ export const fil: Translation<typeof en> = {
   "callback.dismiss": "Isara ang paalala",
   "callback.alertVoice": "Nagtakda ka ng paalala para sa hindi nasagot na voice call ni {name}.",
   "callback.alertVideo": "Nagtakda ka ng paalala para sa hindi nasagot na video call ni {name}.",
-  "effects.tab.effects": "Mga effect",
-  "effects.fx.puppy": "Tainga ng tuta",
-  "effects.fx.cat": "Tainga ng pusa",
-  "effects.fx.sunglasses": "Sunglasses",
-  "effects.fx.crown": "Korona",
-  "effects.fx.hearts": "Mga puso",
-  "effects.fx.tears": "Mga luha",
-  "effects.fx.underwater": "Sa ilalim ng tubig",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Maaraw na araw",
-  "effects.fx.confetti": "Confetti",
   "end.recordVideo": "Mag-record ng video message",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

@@ -439,32 +439,15 @@ export const kk: Translation<typeof en> = {
   "effects.open": "Әсерлер",
   "effects.title": "Әсерлер",
   "effects.filters": "Сүзгілер",
-  "effects.backgrounds": "Фондар",
   "effects.none": "Жоқ",
   "effects.reset": "Барлық әсерді алып тастау",
   "effects.lowLight": "Күңгірт жарық",
   "effects.touchUp": "Әрлеу",
   "effects.filter.warm": "Жылы",
   "effects.filter.cool": "Салқын",
-  "effects.filter.bw": "Ақ-қара",
-  "effects.filter.lightLeak": "Жарық шашырауы",
-  "effects.filter.dreamy": "Арманды",
-  "effects.filter.prism": "Призма",
-  "effects.filter.fisheye": "Балық көзі",
-  "effects.filter.vintageTv": "Ескі теледидар",
-  "effects.filter.frostedGlass": "Күңгірт шыны",
-  "effects.filter.duoTone": "Екі түсті",
   "effects.bg.blur": "Бұлыңғыр",
-  "effects.bg.livingRoom": "Қонақ бөлме",
   "effects.bg.office": "Кеңсе",
   "effects.bg.cafe": "Кафе",
-  "effects.bg.pebbles": "Малтатас",
-  "effects.bg.foodie": "Тағам",
-  "effects.bg.beach": "Жағажай",
-  "effects.bg.sunset": "Күн батуы",
-  "effects.bg.celebration": "Мереке",
-  "effects.bg.forest": "Орман",
-  "effects.bg.mountains": "Таулар",
   "info.title": "Қоңырау туралы ақпарат",
   "guest.label": "{name} (қонақ)",
   "guest.nameLabel": "Атыңыз",
@@ -517,16 +500,31 @@ export const kk: Translation<typeof en> = {
   "callback.dismiss": "Еске салғышты жабу",
   "callback.alertVoice": "{name} адамынан өткізіп алынған дауыстық қоңырау үшін еске салғыш орнаттыңыз.",
   "callback.alertVideo": "{name} адамынан өткізіп алынған бейнеқоңырау үшін еске салғыш орнаттыңыз.",
-  "effects.tab.effects": "Әсерлер",
-  "effects.fx.puppy": "Күшік құлақтары",
-  "effects.fx.cat": "Мысық құлақтары",
-  "effects.fx.sunglasses": "Қара көзілдірік",
-  "effects.fx.crown": "Тәж",
-  "effects.fx.hearts": "Жүректер",
-  "effects.fx.tears": "Көз жасы",
-  "effects.fx.underwater": "Су астында",
-  "effects.fx.karaoke": "Караоке",
-  "effects.fx.sunnyDay": "Шуақты күн",
-  "effects.fx.confetti": "Конфетти",
   "end.recordVideo": "Бейнехабар жазу",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

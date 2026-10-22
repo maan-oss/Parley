@@ -439,32 +439,15 @@ export const ha: Translation<typeof en> = {
   "effects.open": "Tasirai",
   "effects.title": "Tasirai",
   "effects.filters": "Matatu",
-  "effects.backgrounds": "Bayanan baya",
   "effects.none": "Babu",
   "effects.reset": "Cire duk tasirai",
   "effects.lowLight": "Ƙaramin haske",
   "effects.touchUp": "Gyaran fuska",
   "effects.filter.warm": "Ɗumi",
   "effects.filter.cool": "Sanyi",
-  "effects.filter.bw": "Baƙi da fari",
-  "effects.filter.lightLeak": "Zubar haske",
-  "effects.filter.dreamy": "Mafarki",
-  "effects.filter.prism": "Hasken prism",
-  "effects.filter.fisheye": "Idon kifi",
-  "effects.filter.vintageTv": "Tsohon TV",
-  "effects.filter.frostedGlass": "Gilashi mai hazo",
-  "effects.filter.duoTone": "Launi biyu",
   "effects.bg.blur": "Dushewa",
-  "effects.bg.livingRoom": "Falo",
   "effects.bg.office": "Ofis",
   "effects.bg.cafe": "Gidan shayi",
-  "effects.bg.pebbles": "Tsakuwa",
-  "effects.bg.foodie": "Abinci",
-  "effects.bg.beach": "Bakin teku",
-  "effects.bg.sunset": "Faɗuwar rana",
-  "effects.bg.celebration": "Biki",
-  "effects.bg.forest": "Daji",
-  "effects.bg.mountains": "Duwatsu",
   "info.title": "Bayanan kira",
   "guest.label": "{name} (Baƙo)",
   "guest.nameLabel": "Sunanku",
@@ -517,16 +500,31 @@ export const ha: Translation<typeof en> = {
   "callback.dismiss": "Rufe tunatarwa",
   "callback.alertVoice": "Kun saita tunatarwa don kiran murya na {name} da aka rasa.",
   "callback.alertVideo": "Kun saita tunatarwa don kiran bidiyo na {name} da aka rasa.",
-  "effects.tab.effects": "Tasirai",
-  "effects.fx.puppy": "Kunnuwan kwikwiyo",
-  "effects.fx.cat": "Kunnuwan kyanwa",
-  "effects.fx.sunglasses": "Tabarau na rana",
-  "effects.fx.crown": "Kambi",
-  "effects.fx.hearts": "Zukata",
-  "effects.fx.tears": "Hawaye",
-  "effects.fx.underwater": "Ƙarƙashin ruwa",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Rana mai haske",
-  "effects.fx.confetti": "Kwanfeti",
   "end.recordVideo": "Yi rikodin saƙon bidiyo",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

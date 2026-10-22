@@ -439,32 +439,15 @@ export const rw: Translation<typeof en> = {
   "effects.open": "Imitako",
   "effects.title": "Imitako",
   "effects.filters": "Uduyunguruzo",
-  "effects.backgrounds": "Amashusho y’inyuma",
   "effects.none": "Nta na kimwe",
   "effects.reset": "Kuraho imitako yose",
   "effects.lowLight": "Urumuri ruke",
   "effects.touchUp": "Kunoza isura",
   "effects.filter.warm": "Gishyushye",
   "effects.filter.cool": "Gikonje",
-  "effects.filter.bw": "Umukara n’umweru",
-  "effects.filter.lightLeak": "Urumuri rwinjiye",
-  "effects.filter.dreamy": "Nk’inzozi",
-  "effects.filter.prism": "Umukororombya",
-  "effects.filter.fisheye": "Ijisho ry’ifi",
-  "effects.filter.vintageTv": "TV ya kera",
-  "effects.filter.frostedGlass": "Ikirahure kijimye",
-  "effects.filter.duoTone": "Amabara abiri",
   "effects.bg.blur": "Kujijisha",
-  "effects.bg.livingRoom": "Uruganiriro",
   "effects.bg.office": "Ibiro",
   "effects.bg.cafe": "Kafe",
-  "effects.bg.pebbles": "Utubuye",
-  "effects.bg.foodie": "Ibiryo",
-  "effects.bg.beach": "Ku nyanja",
-  "effects.bg.sunset": "Izuba rirenga",
-  "effects.bg.celebration": "Ibirori",
-  "effects.bg.forest": "Ishyamba",
-  "effects.bg.mountains": "Imisozi",
   "info.title": "Amakuru y’ihamagarwa",
   "guest.label": "{name} (Umushyitsi)",
   "guest.nameLabel": "Izina ryawe",
@@ -517,16 +500,31 @@ export const rw: Translation<typeof en> = {
   "callback.dismiss": "Funga ibyibutsa",
   "callback.alertVoice": "Washyizeho ibyibutsa by’ihamagarwa ry’amajwi ryabuze riva kuri {name}.",
   "callback.alertVideo": "Washyizeho ibyibutsa by’ihamagarwa rya video ryabuze riva kuri {name}.",
-  "effects.tab.effects": "Imitako",
-  "effects.fx.puppy": "Amatwi y’ikibwana",
-  "effects.fx.cat": "Amatwi y’injangwe",
-  "effects.fx.sunglasses": "Amadarubindi y’izuba",
-  "effects.fx.crown": "Ikamba",
-  "effects.fx.hearts": "Imitima",
-  "effects.fx.tears": "Amarira",
-  "effects.fx.underwater": "Munsi y’amazi",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Umunsi w’izuba",
-  "effects.fx.confetti": "Konfeti",
   "end.recordVideo": "Fata ubutumwa bwa video",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

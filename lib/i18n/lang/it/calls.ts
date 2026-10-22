@@ -439,32 +439,15 @@ export const it: Translation<typeof en> = {
   "effects.open": "Effetti",
   "effects.title": "Effetti",
   "effects.filters": "Filtri",
-  "effects.backgrounds": "Sfondi",
   "effects.none": "Nessuno",
   "effects.reset": "Rimuovi tutti gli effetti",
   "effects.lowLight": "Luce scarsa",
   "effects.touchUp": "Ritocco",
   "effects.filter.warm": "Caldo",
   "effects.filter.cool": "Freddo",
-  "effects.filter.bw": "Bianco e nero",
-  "effects.filter.lightLeak": "Fuga di luce",
-  "effects.filter.dreamy": "Sognante",
-  "effects.filter.prism": "Luce prismatica",
-  "effects.filter.fisheye": "Occhio di pesce",
-  "effects.filter.vintageTv": "TV vintage",
-  "effects.filter.frostedGlass": "Vetro smerigliato",
-  "effects.filter.duoTone": "Bicromia",
   "effects.bg.blur": "Sfocatura",
-  "effects.bg.livingRoom": "Soggiorno",
   "effects.bg.office": "Ufficio",
   "effects.bg.cafe": "Caffè",
-  "effects.bg.pebbles": "Ciottoli",
-  "effects.bg.foodie": "Buongustaio",
-  "effects.bg.beach": "Spiaggia",
-  "effects.bg.sunset": "Tramonto",
-  "effects.bg.celebration": "Festa",
-  "effects.bg.forest": "Foresta",
-  "effects.bg.mountains": "Montagne",
   "info.title": "Info chiamata",
   "guest.label": "{name} (ospite)",
   "guest.nameLabel": "Il Suo nome",
@@ -517,16 +500,31 @@ export const it: Translation<typeof en> = {
   "callback.dismiss": "Chiudi promemoria",
   "callback.alertVoice": "Ha impostato un promemoria per la chiamata vocale persa di {name}.",
   "callback.alertVideo": "Ha impostato un promemoria per la videochiamata persa di {name}.",
-  "effects.tab.effects": "Effetti",
-  "effects.fx.puppy": "Orecchie da cagnolino",
-  "effects.fx.cat": "Orecchie da gatto",
-  "effects.fx.sunglasses": "Occhiali da sole",
-  "effects.fx.crown": "Corona",
-  "effects.fx.hearts": "Cuori",
-  "effects.fx.tears": "Lacrime",
-  "effects.fx.underwater": "Sott’acqua",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Giornata di sole",
-  "effects.fx.confetti": "Coriandoli",
   "end.recordVideo": "Registra videomessaggio",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

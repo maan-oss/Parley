@@ -8,6 +8,7 @@ import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type
 import { clearAll, deleteItem, getItem, sealStore, setItem } from "./store";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
 import { clearImports } from "@/lib/import/store";
+import { clearOwnPhotos } from "@/lib/video-effects/own-photos";
 import * as OlmLib from "@matrix-org/olm";
 
 // Topped up when the server holds fewer than this many one-time keys for this device.
@@ -156,6 +157,8 @@ export function ownDevice(userId: string): Promise<Identity> {
         deviceCache.clear();
         await clearAll();
         await clearImports();
+        // The call backgrounds the other account added are its own photos too.
+        await clearOwnPhotos().catch(() => {});
       }
       await setItem("kv", "owner", userId);
     }
@@ -182,6 +185,7 @@ export function forgetDevice(): Promise<void> {
     navigator.serviceWorker?.controller?.postMessage({ type: "forget" });
     await clearAll();
     await clearImports();
+    await clearOwnPhotos().catch(() => {});
   });
 }
 

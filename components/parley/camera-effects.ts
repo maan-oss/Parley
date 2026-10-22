@@ -1,55 +1,94 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { BackgroundId, EffectId, EffectsPipeline, EffectsSettings, FilterId } from "@/lib/video-effects";
+import type { EffectsPipeline, EffectsSettings } from "@/lib/video-effects";
+import { BLURS, FILTERS, SCENES, type BackgroundId, type FilterId, type TouchUp } from "@/lib/video-effects/catalogue";
+import { getOwnPhoto } from "@/lib/video-effects/own-photos";
 
-// Video call effects, as WhatsApp has them: filters, backgrounds (blur or a picture), AR effects, touch-up and low light. The person's
-// choice is kept in this browser, so it holds for the next call, and "Allow camera effects" (Settings → Privacy) turns the
-// whole thing off. The work on the picture is lib/video-effects; the engine loads only once effects are first used. The
-// tray that picks them is call-effects.tsx.
+// Video call effects of the kind people use in work and family calls: background blur, a room or their own photo behind
+// them, touch-up, studio light, low light, Center me and a few gentle filters. The person's choice is kept in this
+// browser, so it holds for the next call, and "Allow camera effects" (Settings → Privacy) turns the whole thing off. The
+// work on the picture is lib/video-effects; the engine loads only once effects are first used. The tray that picks them
+// is call-effects.tsx; their own photos are kept on this device by lib/video-effects/own-photos.ts.
 
 const KEY = "parley:call-effects";
-export const NONE: EffectsSettings = { filter: "none", background: "none", touchUp: false, lowLight: false, effect: "none" };
-export const FILTER_IDS: Exclude<FilterId, "none">[] = ["warm", "cool", "bw", "lightLeak", "dreamy", "prism", "fisheye", "vintageTv", "frostedGlass", "duoTone"];
-export const BACKGROUND_IDS: Exclude<BackgroundId, "none">[] = ["blur", "livingRoom", "office", "cafe", "pebbles", "foodie", "beach", "sunset", "celebration", "forest", "mountains"];
-export const EFFECT_IDS: Exclude<EffectId, "none">[] = ["puppy", "cat", "sunglasses", "crown", "hearts", "tears", "underwater", "karaoke", "sunnyDay", "confetti"];
+
+// The choice as kept: the engine's settings, with the person's own photo named by its id on this device (customId)
+// rather than the picture itself, which is read from the device when the camera needs it.
+export interface EffectsChoice {
+  filter: FilterId;
+  background: BackgroundId;
+  customId: string | null;
+  touchUp: TouchUp;
+  lowLight: boolean;
+  studioLight: boolean;
+  framing: boolean;
+}
+
+export const NONE: EffectsChoice = Object.freeze({
+  filter: "none",
+  background: "none",
+  customId: null,
+  touchUp: "off",
+  lowLight: false,
+  studioLight: false,
+  framing: false,
+});
+
+export const FILTER_IDS = FILTERS.map((f) => f.id);
+export const BLUR_IDS = BLURS.map((b) => b.id);
+export const SCENE_IDS = SCENES.map((s) => s.id);
+const BACKGROUND_IDS: readonly BackgroundId[] = [...BLUR_IDS, ...SCENE_IDS, "custom"];
+const TOUCH_UPS: readonly TouchUp[] = ["off", "subtle", "smooth"];
+
 const listeners = new Set<() => void>();
-let choice: EffectsSettings = NONE;
+let choice: EffectsChoice = NONE;
 let loaded = false;
 let allowed = true;
 
-const kebab = (id: string) => id.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-export const filterThumb = (id: Exclude<FilterId, "none">) => `/video-effects/thumbs/filter-${kebab(id)}.jpg`;
-export const backgroundThumb = (id: Exclude<BackgroundId, "none">) => `/video-effects/thumbs/bg-${kebab(id)}.jpg`;
-export const effectThumb = (id: Exclude<EffectId, "none">) => `/video-effects/thumbs/effect-${kebab(id)}.jpg`;
+export const filterThumb = (id: Exclude<FilterId, "none">) => FILTERS.find((f) => f.id === id)?.thumb ?? "";
+export const backgroundThumb = (id: string) => [...BLURS, ...SCENES].find((b) => b.id === id)?.thumb ?? "";
+
+// What was kept, made into a choice of today's effects. Choices kept before the effects were reworked carry over where
+// they still mean something: touch-up on becomes Subtle, the Office and Cafe rooms and the blur stay, and anything gone
+// (an AR effect, a beach or a sunset) is dropped, which leaves that part off.
+export function readChoice(raw: unknown): EffectsChoice {
+  if (!raw || typeof raw !== "object") return NONE;
+  const p = raw as Record<string, unknown>;
+  const background = BACKGROUND_IDS.includes(p.background as BackgroundId) ? (p.background as BackgroundId) : "none";
+  const customId = background === "custom" && typeof p.customId === "string" ? p.customId : null;
+  return {
+    filter: FILTER_IDS.includes(p.filter as Exclude<FilterId, "none">) ? (p.filter as FilterId) : "none",
+    background: background === "custom" && !customId ? "none" : background,
+    customId,
+    touchUp: p.touchUp === true ? "subtle" : TOUCH_UPS.includes(p.touchUp as TouchUp) ? (p.touchUp as TouchUp) : "off",
+    lowLight: p.lowLight === true,
+    studioLight: p.studioLight === true,
+    framing: p.framing === true,
+  };
+}
 
 function load() {
   if (loaded || typeof window === "undefined") return;
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (!raw) return;
-    const p = JSON.parse(raw) as Partial<EffectsSettings>;
-    choice = {
-      filter: FILTER_IDS.includes(p.filter as never) ? (p.filter as FilterId) : "none",
-      background: BACKGROUND_IDS.includes(p.background as never) ? (p.background as BackgroundId) : "none",
-      touchUp: p.touchUp === true,
-      lowLight: p.lowLight === true,
-      effect: EFFECT_IDS.includes(p.effect as never) ? (p.effect as EffectId) : "none",
-    };
+    if (raw) choice = readChoice(JSON.parse(raw));
   } catch {
     // Storage blocked, or something else in it: no effects.
   }
 }
 
-export function effectsChoice(): EffectsSettings {
+export function effectsChoice(): EffectsChoice {
   load();
   return choice;
 }
 
-export function setEffectsChoice(patch: Partial<EffectsSettings>) {
+export function setEffectsChoice(patch: Partial<EffectsChoice>) {
   load();
   choice = { ...choice, ...patch };
+  // A photo of their own is named only while it is the background.
+  if (choice.background !== "custom") choice.customId = null;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(choice));
   } catch {
@@ -63,7 +102,7 @@ function subscribe(fn: () => void) {
   return () => listeners.delete(fn);
 }
 
-export function useEffectsChoice(): EffectsSettings {
+export function useEffectsChoice(): EffectsChoice {
   return useSyncExternalStore(subscribe, effectsChoice, () => NONE);
 }
 
@@ -77,13 +116,43 @@ export function effectsAllowed(): boolean {
   return allowed;
 }
 
-export function hasAny(s: EffectsSettings): boolean {
-  return s.filter !== "none" || s.background !== "none" || s.touchUp || s.lowLight || s.effect !== "none";
+export function hasAny(s: EffectsChoice): boolean {
+  return s.filter !== "none" || s.background !== "none" || s.touchUp !== "off" || s.lowLight || s.studioLight || s.framing;
+}
+
+// Whether anything on the Appearance tab is on.
+export function appearanceOn(s: EffectsChoice): boolean {
+  return s.touchUp !== "off" || s.lowLight || s.studioLight || s.framing;
 }
 
 // The effects in force: the person's choice, or none while effects aren't allowed.
-function active(): EffectsSettings {
+function active(): EffectsChoice {
   return allowed ? effectsChoice() : NONE;
+}
+
+// The person's own photo, decoded, for the engine. The last one is kept, so changing a filter doesn't decode it again.
+let decoded: { id: string; picture: ImageBitmap } | null = null;
+
+async function ownPicture(id: string): Promise<ImageBitmap | null> {
+  if (decoded?.id === id) return decoded.picture;
+  try {
+    const photo = await getOwnPhoto(id);
+    if (!photo) return null;
+    const picture = await createImageBitmap(photo.picture);
+    decoded = { id, picture };
+    return picture;
+  } catch {
+    return null;
+  }
+}
+
+// The engine's settings for a choice. If their own photo can't be had (removed, or this browser forgot it), the room
+// behind them is blurred instead: still hidden, as they asked.
+async function settingsFor(c: EffectsChoice): Promise<EffectsSettings> {
+  const { customId, ...rest } = c;
+  if (c.background !== "custom") return { ...rest, picture: null };
+  const picture = customId ? await ownPicture(customId) : null;
+  return { ...rest, background: picture ? "custom" : "blur", picture };
 }
 
 let support: boolean | null = null;
@@ -110,24 +179,28 @@ export function useEffectsSupported(): boolean {
 export class CallCamera {
   private raw: MediaStreamTrack | null = null;
   private pipe: EffectsPipeline | null = null;
+  // Counts changes, so settings read (from the device, for a photo) for an older change never overwrite a newer one.
+  private changes = 0;
 
   // A camera track the call just opened. Resolves to the track to show and send in its place.
   async wrap(raw: MediaStreamTrack): Promise<MediaStreamTrack> {
     this.raw = raw;
-    const s = active();
+    const c = active();
+    const turn = ++this.changes;
     if (this.pipe) {
       this.pipe.setInput(raw);
-      if (hasAny(s)) {
-        this.pipe.update(s);
-        return this.pipe.track;
+      if (hasAny(c)) {
+        const s = await settingsFor(c);
+        if (turn === this.changes) this.pipe?.update(s);
+        return this.pipe?.track ?? raw;
       }
       this.pipe.stop();
       this.pipe = null;
       return raw;
     }
-    if (!hasAny(s)) return raw;
+    if (!hasAny(c)) return raw;
     try {
-      const { createEffects, effectsSupported } = await import("@/lib/video-effects");
+      const [{ createEffects, effectsSupported }, s] = await Promise.all([import("@/lib/video-effects"), settingsFor(c)]);
       if (!effectsSupported() || this.raw !== raw) return raw;
       this.pipe = await createEffects(raw, s);
       return this.pipe.track;
@@ -150,10 +223,12 @@ export class CallCamera {
   // The effects changed. Resolves to the track to send instead, when it changes (effects turned on, or all of them off),
   // with `done` to call once it has replaced the old one; or null when the same track carries on with the new look.
   async apply(current: MediaStreamTrack): Promise<{ track: MediaStreamTrack; done: () => void } | null> {
-    const s = active();
+    const c = active();
+    const turn = ++this.changes;
     if (this.pipe) {
-      if (hasAny(s)) {
-        this.pipe.update(s);
+      if (hasAny(c)) {
+        const s = await settingsFor(c);
+        if (turn === this.changes) this.pipe?.update(s);
         return null;
       }
       const pipe = this.pipe;
@@ -165,13 +240,19 @@ export class CallCamera {
       }
       return { track: raw, done: () => pipe.stop() };
     }
-    if (!hasAny(s)) return null;
+    if (!hasAny(c)) return null;
     this.raw = current;
     try {
-      const { createEffects, effectsSupported } = await import("@/lib/video-effects");
-      if (!effectsSupported() || this.raw !== current || current.readyState === "ended") return null;
-      this.pipe = await createEffects(current, s);
-      return { track: this.pipe.track, done: () => {} };
+      const [{ createEffects, effectsSupported }, s] = await Promise.all([import("@/lib/video-effects"), settingsFor(c)]);
+      if (!effectsSupported() || this.raw !== current || current.readyState === "ended" || turn !== this.changes) return null;
+      const pipe = await createEffects(current, s);
+      // Changed again while starting (all off, or a newer start under way): this one isn't wanted.
+      if (turn !== this.changes || this.pipe) {
+        pipe.stop();
+        return null;
+      }
+      this.pipe = pipe;
+      return { track: pipe.track, done: () => {} };
     } catch {
       return null;
     }
@@ -179,6 +260,7 @@ export class CallCamera {
 
   // The call is over: the effects and the camera stop.
   stop() {
+    this.changes++;
     this.pipe?.stop();
     this.pipe = null;
     this.raw?.stop();

@@ -5,8 +5,7 @@ import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import type { CallProblem, CallReaction } from "./call-controller";
 import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic } from "./call-media";
-import { CallCamera, setEffectsChoice } from "./camera-effects";
-import type { EffectsSettings } from "@/lib/video-effects";
+import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { MeshCall } from "./group-call-mesh";
 import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64, type CallKeyMessage } from "@/lib/call-keys";
@@ -654,8 +653,8 @@ export class GroupCallController {
     this.set({ localStream: new MediaStream([...audio, track]), facing: now });
   }
 
-  // Changes the video effects (filters, backgrounds, touch-up, low light), kept for the next call too.
-  async setEffects(patch: Partial<EffectsSettings>): Promise<void> {
+  // Changes the video effects (background, appearance, filter), kept for the next call too.
+  async setEffects(patch: Partial<EffectsChoice>): Promise<void> {
     setEffectsChoice(patch);
     await this.applyEffects();
   }

@@ -453,32 +453,15 @@ export const ro: Translation<typeof en> = {
   "effects.open": "Efecte",
   "effects.title": "Efecte",
   "effects.filters": "Filtre",
-  "effects.backgrounds": "Fundaluri",
   "effects.none": "Niciunul",
   "effects.reset": "Eliminați toate efectele",
   "effects.lowLight": "Lumină slabă",
   "effects.touchUp": "Retușare",
   "effects.filter.warm": "Cald",
   "effects.filter.cool": "Rece",
-  "effects.filter.bw": "Alb-negru",
-  "effects.filter.lightLeak": "Scurgere de lumină",
-  "effects.filter.dreamy": "Visător",
-  "effects.filter.prism": "Lumină de prismă",
-  "effects.filter.fisheye": "Ochi de pește",
-  "effects.filter.vintageTv": "TV retro",
-  "effects.filter.frostedGlass": "Sticlă mată",
-  "effects.filter.duoTone": "Bicolor",
   "effects.bg.blur": "Estompare",
-  "effects.bg.livingRoom": "Sufragerie",
   "effects.bg.office": "Birou",
   "effects.bg.cafe": "Cafenea",
-  "effects.bg.pebbles": "Pietricele",
-  "effects.bg.foodie": "Gurmand",
-  "effects.bg.beach": "Plajă",
-  "effects.bg.sunset": "Apus",
-  "effects.bg.celebration": "Sărbătoare",
-  "effects.bg.forest": "Pădure",
-  "effects.bg.mountains": "Munți",
   "info.title": "Informații despre apel",
   "guest.label": "{name} (invitat)",
   "guest.nameLabel": "Numele dumneavoastră",
@@ -531,16 +514,31 @@ export const ro: Translation<typeof en> = {
   "callback.dismiss": "Închideți mementoul",
   "callback.alertVoice": "Ați setat un memento pentru apelul vocal pierdut de la {name}.",
   "callback.alertVideo": "Ați setat un memento pentru apelul video pierdut de la {name}.",
-  "effects.tab.effects": "Efecte",
-  "effects.fx.puppy": "Urechi de cățel",
-  "effects.fx.cat": "Urechi de pisică",
-  "effects.fx.sunglasses": "Ochelari de soare",
-  "effects.fx.crown": "Coroană",
-  "effects.fx.hearts": "Inimioare",
-  "effects.fx.tears": "Lacrimi",
-  "effects.fx.underwater": "Sub apă",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Zi însorită",
-  "effects.fx.confetti": "Confetti",
   "end.recordVideo": "Înregistrați un mesaj video",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

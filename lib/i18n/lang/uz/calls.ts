@@ -439,32 +439,15 @@ export const uz: Translation<typeof en> = {
   "effects.open": "Effektlar",
   "effects.title": "Effektlar",
   "effects.filters": "Filtrlar",
-  "effects.backgrounds": "Fonlar",
   "effects.none": "Yo‘q",
   "effects.reset": "Barcha effektlarni olib tashlash",
   "effects.lowLight": "Kam yorug‘lik",
   "effects.touchUp": "Retush",
   "effects.filter.warm": "Iliq",
   "effects.filter.cool": "Salqin",
-  "effects.filter.bw": "Oq-qora",
-  "effects.filter.lightLeak": "Yorug‘lik dog‘i",
-  "effects.filter.dreamy": "Xayoliy",
-  "effects.filter.prism": "Prizma nuri",
-  "effects.filter.fisheye": "Baliq ko‘zi",
-  "effects.filter.vintageTv": "Eski televizor",
-  "effects.filter.frostedGlass": "Xira oyna",
-  "effects.filter.duoTone": "Ikki rang",
   "effects.bg.blur": "Xiralash",
-  "effects.bg.livingRoom": "Mehmonxona",
   "effects.bg.office": "Ofis",
   "effects.bg.cafe": "Kafe",
-  "effects.bg.pebbles": "Toshchalar",
-  "effects.bg.foodie": "Taomlar",
-  "effects.bg.beach": "Plyaj",
-  "effects.bg.sunset": "Quyosh botishi",
-  "effects.bg.celebration": "Bayram",
-  "effects.bg.forest": "O‘rmon",
-  "effects.bg.mountains": "Tog‘lar",
   "info.title": "Qo‘ng‘iroq ma’lumotlari",
   "guest.label": "{name} (Mehmon)",
   "guest.nameLabel": "Ismingiz",
@@ -517,16 +500,31 @@ export const uz: Translation<typeof en> = {
   "callback.dismiss": "Eslatmani yopish",
   "callback.alertVoice": "{name} dan o‘tkazib yuborilgan ovozli qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
   "callback.alertVideo": "{name} dan o‘tkazib yuborilgan video qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
-  "effects.tab.effects": "Effektlar",
-  "effects.fx.puppy": "Kuchukcha quloqlari",
-  "effects.fx.cat": "Mushuk quloqlari",
-  "effects.fx.sunglasses": "Quyosh ko‘zoynagi",
-  "effects.fx.crown": "Toj",
-  "effects.fx.hearts": "Yuraklar",
-  "effects.fx.tears": "Ko‘z yoshlari",
-  "effects.fx.underwater": "Suv ostida",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Quyoshli kun",
-  "effects.fx.confetti": "Konfetti",
   "end.recordVideo": "Video xabar yozib olish",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

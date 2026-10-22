@@ -439,32 +439,15 @@ export const es: Translation<typeof en> = {
   "effects.open": "Efectos",
   "effects.title": "Efectos",
   "effects.filters": "Filtros",
-  "effects.backgrounds": "Fondos",
   "effects.none": "Ninguno",
   "effects.reset": "Quitar todos los efectos",
   "effects.lowLight": "Poca luz",
   "effects.touchUp": "Retoque",
   "effects.filter.warm": "Cálido",
   "effects.filter.cool": "Frío",
-  "effects.filter.bw": "Blanco y negro",
-  "effects.filter.lightLeak": "Fuga de luz",
-  "effects.filter.dreamy": "Onírico",
-  "effects.filter.prism": "Luz prismática",
-  "effects.filter.fisheye": "Ojo de pez",
-  "effects.filter.vintageTv": "TV antigua",
-  "effects.filter.frostedGlass": "Vidrio esmerilado",
-  "effects.filter.duoTone": "Dos tonos",
   "effects.bg.blur": "Desenfoque",
-  "effects.bg.livingRoom": "Sala de estar",
   "effects.bg.office": "Oficina",
   "effects.bg.cafe": "Cafetería",
-  "effects.bg.pebbles": "Guijarros",
-  "effects.bg.foodie": "Comida",
-  "effects.bg.beach": "Playa",
-  "effects.bg.sunset": "Atardecer",
-  "effects.bg.celebration": "Celebración",
-  "effects.bg.forest": "Bosque",
-  "effects.bg.mountains": "Montañas",
   "info.title": "Info. de la llamada",
   "guest.label": "{name} (invitado)",
   "guest.nameLabel": "Tu nombre",
@@ -517,16 +500,31 @@ export const es: Translation<typeof en> = {
   "callback.dismiss": "Descartar recordatorio",
   "callback.alertVoice": "Creaste un recordatorio para la llamada de voz perdida de {name}.",
   "callback.alertVideo": "Creaste un recordatorio para la videollamada perdida de {name}.",
-  "effects.tab.effects": "Efectos",
-  "effects.fx.puppy": "Orejas de perrito",
-  "effects.fx.cat": "Orejas de gato",
-  "effects.fx.sunglasses": "Gafas de sol",
-  "effects.fx.crown": "Corona",
-  "effects.fx.hearts": "Corazones",
-  "effects.fx.tears": "Lágrimas",
-  "effects.fx.underwater": "Bajo el agua",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Día soleado",
-  "effects.fx.confetti": "Confeti",
   "end.recordVideo": "Grabar mensaje de video",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

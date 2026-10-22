@@ -1,59 +1,82 @@
-import type { ArFrame } from "./ar";
-import type { FilterId } from "./catalogue";
+import type { FilterId, TouchUp } from "./catalogue";
 import { FILTER_SHADERS } from "./filters";
 import { createCoverTriangle, createImageTexture, createTarget, deleteTarget, Program, sizeTarget, uploadImage, type GL, type Target } from "./gl";
-import { ADJUST, BLUR, COMPOSITE, COPY, GUIDE, MASK_UPDATE, MEASURE, SHRINK, VERTEX } from "./shaders";
-import { SpriteLayer } from "./sprites";
+import { ADJUST, BLUR, COMPOSITE, COPY, EDGE_FIT, EDGE_SMOOTH, GUIDE, MASK_UPDATE, MEASURE, SHRINK, STUDIO, VERTEX } from "./shaders";
 
-// Draws one camera frame with the chosen looks into a canvas, on the GPU. The order is fixed: low light, then
-// touch-up, then the background, then the AR effect, then the filter. Passes that aren't needed are skipped, so with
-// nothing on it is a single copy.
+// Draws one camera frame with the chosen looks into a canvas, on the GPU. The order is fixed: low light and touch-up,
+// then studio light, then the background, then the filter, and the framing (Center me) as the picture goes into the
+// canvas. Passes that aren't needed are skipped, so with nothing on it is a single copy.
 //
-// The AR effect comes after the background, so a background blur never softens it, and before the filter: filters
-// such as Fisheye and Vintage TV bend the picture, and the face points the effect is placed by only line up with the
-// picture before that; colour filters then grade the effect along with everything else, so it looks part of the scene.
-//
-// The person segmenter (segmenter.ts) and the face tracker (faces.ts) run in this same WebGL context, so the camera
-// frame and the mask never leave the GPU. They take turns: before handing over, releaseState() unbinds everything
-// this renderer bound, and every pass sets all the state it relies on.
+// The person segmenter (segmenter.ts) runs in this same WebGL context, so its mask never leaves the GPU. The two take
+// turns: before handing over, releaseState() unbinds everything this renderer bound, and every pass sets all the
+// state it relies on.
 
 export type BackgroundMode = "none" | "blur" | "scene";
 
 export interface RenderPlan {
   filter: FilterId;
   background: BackgroundMode;
-  touchUp: boolean;
+  // How strong the background blur is (blur mode), as a share of the picture height (the Gaussian's spread).
+  blur: number;
+  touchUp: TouchUp;
   // How much the low-light lift brightens, 0 (off, or a bright room) to 1 (a very dark room).
   lift: number;
-  // Seconds since the effects started, for the filters that move.
+  // Studio light, or null for off. gain: how much to lift the person (0 to 1); level: the person's average brightness,
+  // which their light is evened toward; dim: how much darker the room gets (0 to 1).
+  studio: { gain: number; level: number; dim: number } | null;
+  // Seconds since the effects started, for the grain and anything that moves.
   time: number;
   // Brightness factor for the background picture, to sit it in the room's light.
   sceneGain: number;
-  // The AR effect's frame shader and sprites for this frame, or null.
-  ar: ArFrame | null;
+  // The part of the picture shown (Center me): left, top, width, height as shares of the picture; null for all of it.
+  view: readonly [number, number, number, number] | null;
+  // Whether the person mask is being kept up to date this frame (the segmenter is running). A mask left over from
+  // earlier isn't used for touch-up or measuring.
+  personMask: boolean;
 }
 
-// The camera picture's brightness, averaged over a coarse grid: overall (0 to 1) and the share of cells with a
-// light source or a window in them.
-export interface Brightness {
+// What the coarse measuring grid saw the last time it was read: the picture's brightness (overall, 0 to 1, and the
+// share of cells with a light or a window in them), and once the person mask is there, how much of the picture is the
+// person, their brightness and the room's, and the person's share of each cell (cols by rows, row by row from the top).
+export interface Measurement {
   mean: number;
   brightShare: number;
+  personShare: number;
+  personMean: number;
+  backgroundMean: number;
+  person: Float32Array;
+  cols: number;
+  rows: number;
 }
 
 const MEASURE_COLS = 32;
 const MEASURE_ROWS = 18;
-// How strong the background blur is, as a share of the picture height (the Gaussian's spread).
-const BACKGROUND_BLUR = 0.036;
+// How wide the light on a person is taken (studio light's evening), as a share of the picture height.
+const STUDIO_LIGHT_BLUR = 0.1;
 
-type BaseProgram = "copy" | "measure" | "adjust" | "shrink" | "blur" | "maskUpdate" | "guide" | "composite";
+// How strongly the edge filter leans on colour (its regularisation): smaller follows the picture's edges more closely
+// but also carries more of the wall's texture into the edge.
+const EDGE_EPS = 0.002;
+
+// Touch-up levels: how wide the smoothing reaches (share of the picture height), how different a neighbour's colour may
+// be and still count, how much of the smoothed skin is used, and how much fine texture is put back.
+const TOUCH_UP: Record<Exclude<TouchUp, "off">, { radius: number; range: number; amount: number; keep: number }> = {
+  subtle: { radius: 0.0075, range: 0.075, amount: 0.62, keep: 0.6 },
+  smooth: { radius: 0.0125, range: 0.1, amount: 0.92, keep: 0.5 },
+};
+
+type BaseProgram = "copy" | "measure" | "adjust" | "studio" | "shrink" | "blur" | "maskUpdate" | "guide" | "edgeFit" | "edgeSmooth" | "composite";
 const BASE_SOURCES: Record<BaseProgram, string> = {
   copy: COPY,
   measure: MEASURE,
   adjust: ADJUST,
+  studio: STUDIO,
   shrink: SHRINK,
   blur: BLUR,
   maskUpdate: MASK_UPDATE,
   guide: GUIDE,
+  edgeFit: EDGE_FIT,
+  edgeSmooth: EDGE_SMOOTH,
   composite: COMPOSITE,
 };
 
@@ -62,26 +85,29 @@ interface Resources {
   source: WebGLTexture;
   scene: WebGLTexture;
   adjusted: Target;
+  lit: Target;
   composed: Target;
   half: Target;
   quarter: Target;
   quarterSpare: Target;
   masks: [Target, Target];
   guide: Target;
+  // The edge filter's coefficients (half float): fitted, then smoothed. Null where half-float targets can't be drawn
+  // into, and the composite then refines the edge with personAt instead.
+  edges: [Target, Target] | null;
   measure: Target;
   measureBuffer: WebGLBuffer;
-  // The picture with the AR effect drawn on, when a filter still follows (sized only once that happens).
-  ar: Target;
-  sprites: SpriteLayer;
 }
+
+const FULL_VIEW = [0, 0, 1, 1] as const;
 
 export class Renderer {
   readonly canvas: HTMLCanvasElement;
   readonly gl: GL;
   width = 0;
   height = 0;
-  // Latest brightness reading of the camera picture (null until the first one comes back).
-  brightness: Brightness | null = null;
+  // Latest reading of the measuring grid (null until the first one comes back).
+  measurement: Measurement | null = null;
   // Called when the GPU context is lost (the GPU reset, or the browser reclaimed it), and again once it has come back
   // and everything has been rebuilt.
   onLost: (() => void) | null = null;
@@ -97,6 +123,8 @@ export class Renderer {
   private readonly measureData = new Uint8Array(MEASURE_COLS * MEASURE_ROWS * 4);
   private frame = 0;
   private lost = false;
+  // The framing of the pass drawing into the canvas.
+  private view: readonly [number, number, number, number] = FULL_VIEW;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -158,20 +186,33 @@ export class Renderer {
       source: createImageTexture(gl, false),
       scene,
       adjusted: createTarget(gl, 1, 1),
+      lit: createTarget(gl, 1, 1),
       composed: createTarget(gl, 1, 1),
       half: createTarget(gl, 1, 1),
       quarter: createTarget(gl, 1, 1),
       quarterSpare: createTarget(gl, 1, 1),
       masks,
       guide: createTarget(gl, 256, 144),
+      edges: this.createEdges(),
       measure: createTarget(gl, MEASURE_COLS, MEASURE_ROWS),
       measureBuffer,
-      ar: createTarget(gl, 1, 1),
-      sprites: new SpriteLayer(gl),
     };
     this.res = res;
     this.resetMask();
     return res;
+  }
+
+  // The edge filter's targets, if this GPU can draw into half-float textures (nearly all can with WebGL2).
+  private createEdges(): [Target, Target] | null {
+    const gl = this.gl;
+    if (!gl.getExtension("EXT_color_buffer_float")) return null;
+    const edges: [Target, Target] = [createTarget(gl, 256, 144, false, true), createTarget(gl, 256, 144, false, true)];
+    gl.bindFramebuffer(gl.FRAMEBUFFER, edges[0].framebuffer);
+    const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    if (complete) return edges;
+    for (const t of edges) deleteTarget(gl, t);
+    return null;
   }
 
   private program(name: string, source: string): Program {
@@ -197,6 +238,7 @@ export class Renderer {
     this.canvas.height = height;
     const r = this.res;
     sizeTarget(gl, r.adjusted, width, height);
+    sizeTarget(gl, r.lit, width, height);
     sizeTarget(gl, r.composed, width, height);
     sizeTarget(gl, r.half, width / 2, height / 2);
     sizeTarget(gl, r.quarter, width / 4, height / 4);
@@ -246,6 +288,7 @@ export class Renderer {
       sizeTarget(gl, r.masks[0], width, height);
       sizeTarget(gl, r.masks[1], width, height);
       sizeTarget(gl, r.guide, width, height);
+      for (const t of r.edges ?? []) sizeTarget(gl, t, width, height);
       this.resetMask();
     }
     const prev = r.masks[this.maskIndex];
@@ -282,47 +325,85 @@ export class Renderer {
     return this.maskReady;
   }
 
-  // Draws the uploaded frame with the plan's looks into the canvas.
+  // Draws the uploaded frame with the plan's looks into the canvas. measure: also take a reading of the measuring grid
+  // now and then (for low light, studio light, background pictures and framing).
   render(plan: RenderPlan, measure: boolean): void {
     if (this.contextLost || !this.width) return;
     const r = this.res;
     this.frame++;
+    this.view = plan.view ?? FULL_VIEW;
     this.claimState();
     this.collectMeasure();
 
     let current: WebGLTexture = r.source;
-    if (measure && this.frame % 6 === 0) this.startMeasure(current);
+    const live = plan.personMask && this.maskReady;
+    if (measure && this.frame % 6 === 0) this.startMeasure(current, live);
 
     const lowLight = plan.lift > 0.01;
     const filter = plan.filter === "none" ? null : FILTER_SHADERS[plan.filter];
-    const lastIsBackground = plan.background !== "none" && !filter && !plan.ar;
+    const studio = plan.studio && live ? plan.studio : null;
+    const lastIsBackground = plan.background !== "none" && !filter;
+    const mask = r.masks[this.maskIndex];
 
-    if (plan.touchUp || lowLight) {
+    if (plan.touchUp !== "off" || lowLight) {
       const p = this.base("adjust");
+      const t = plan.touchUp === "off" ? null : TOUCH_UP[plan.touchUp];
       this.pass(p, r.adjusted, () => {
         p.texture("u_src", 0, current);
+        p.texture("u_mask", 1, mask.texture);
+        p.float("u_useMask", live ? 1 : 0);
         p.vec2("u_texel", 1 / this.width, 1 / this.height);
         // Touch-up smooths over a wider area than the low-light grain needs.
-        p.float("u_radius", this.height * (plan.touchUp ? 0.0085 : 0.0045));
-        p.float("u_rangeSigma", plan.touchUp ? 0.085 : 0.06);
+        p.float("u_radius", this.height * (t ? t.radius : 0.0045));
+        p.float("u_rangeSigma", t ? t.range : 0.06);
         p.float("u_denoise", lowLight ? 0.55 * plan.lift : 0);
-        p.float("u_smooth", plan.touchUp ? 0.7 : 0);
+        p.float("u_smooth", t ? t.amount : 0);
+        p.float("u_keep", t ? t.keep : 0);
         p.float("u_lift", lowLight ? plan.lift : 0);
         p.float("u_blackPoint", lowLight ? 0.025 * plan.lift : 0);
       });
       current = r.adjusted.texture;
     }
 
+    if (studio) {
+      const light = this.blurChain(current, STUDIO_LIGHT_BLUR, mask.texture, -1);
+      const p = this.base("studio");
+      const out = plan.background === "none" && !filter ? null : r.lit;
+      this.pass(p, out, () => {
+        p.texture("u_src", 0, current);
+        p.texture("u_mask", 1, mask.texture);
+        p.texture("u_light", 2, light.texture);
+        p.float("u_level", Math.max(0.05, studio.level));
+        p.float("u_gain", studio.gain);
+        // The room is dimmed here only when it stays; a blur or a picture behind is dimmed as it is drawn.
+        p.float("u_dim", plan.background === "none" ? studio.dim : 0);
+      });
+      if (!out) return this.releaseState();
+      current = r.lit.texture;
+    }
+
     if (plan.background !== "none") {
-      const mask = r.masks[this.maskIndex];
+      // The picture at the mask's size, then the edge filter fitted to it (both from the picture as it is now, after
+      // touch-up and studio light, so the fit matches the colours it is applied to).
       const guide = this.base("guide");
       this.pass(guide, r.guide, () => {
         guide.texture("u_src", 0, current);
         guide.vec2("u_cell", 1 / r.guide.width, 1 / r.guide.height);
       });
+      const edges = r.edges;
+      if (edges) {
+        const fit = this.base("edgeFit");
+        this.pass(fit, edges[0], () => {
+          fit.texture("u_guide", 0, r.guide.texture);
+          fit.texture("u_mask", 1, mask.texture);
+          fit.float("u_eps", EDGE_EPS);
+        });
+        const smooth = this.base("edgeSmooth");
+        this.pass(smooth, edges[1], () => smooth.texture("u_src", 0, edges[0].texture));
+      }
       const useScene = plan.background === "scene" && this.sceneLoaded !== null;
       // Until the picture has loaded, the background is blurred instead.
-      const blurred = useScene ? r.quarter : this.blurChain(current, BACKGROUND_BLUR, mask.texture);
+      const blurred = useScene ? r.quarter : this.blurChain(current, plan.blur, mask.texture, 1);
       const p = this.base("composite");
       this.pass(p, lastIsBackground ? null : r.composed, () => {
         p.texture("u_fg", 0, current);
@@ -337,43 +418,17 @@ export class Renderer {
         if (outAspect < this.sceneAspect) p.vec2("u_sceneScale", outAspect / this.sceneAspect, 1);
         else p.vec2("u_sceneScale", 1, this.sceneAspect / outAspect);
         p.float("u_sceneGain", plan.sceneGain);
+        p.float("u_dim", studio ? studio.dim : 0);
         p.float("u_time", plan.time);
+        p.texture("u_edges", 5, edges ? edges[1].texture : r.guide.texture);
+        p.float("u_guided", edges ? 1 : 0);
       });
       if (lastIsBackground) return this.releaseState();
       current = r.composed.texture;
     }
 
-    if (plan.ar) {
-      // Straight into the canvas when nothing follows; otherwise into a picture of its own for the filter to read.
-      const ar = plan.ar;
-      const out = filter ? r.ar : null;
-      if (out) sizeTarget(this.gl, out, this.width, this.height);
-      // The light layer goes in the spare quarter-size picture: the background's blur is done with it by now, and
-      // the filter's blur only starts after this.
-      if (ar.layer) {
-        const layer = this.program(`ar-layer:${ar.key}`, ar.layer);
-        this.pass(layer, r.quarterSpare, () => {
-          layer.vec2("u_size", this.width, this.height);
-          layer.float("u_time", plan.time);
-        });
-      }
-      const p = ar.frame ? this.program(`ar:${ar.key}`, ar.frame) : this.base("copy");
-      this.pass(p, out, () => {
-        p.texture("u_src", 0, current);
-        if (!ar.frame) return;
-        if (ar.layer) p.texture("u_layer", 1, r.quarterSpare.texture);
-        p.vec2("u_size", this.width, this.height);
-        p.float("u_time", plan.time);
-        p.vec4("u_focus", ar.focus[0], ar.focus[1], ar.focus[2], ar.focus[3]);
-      });
-      r.sprites.draw(ar.batch, ar.sheet, out, this.width, this.height, ar.light);
-      this.gl.bindVertexArray(r.cover.vao);
-      if (!out) return this.releaseState();
-      current = out.texture;
-    }
-
     if (filter && plan.filter !== "none") {
-      const blurred = filter.blur ? this.blurChain(current, filter.blur, null) : r.quarter;
+      const blurred = filter.blur ? this.blurChain(current, filter.blur, null, 0) : r.quarter;
       const p = this.program(`filter:${plan.filter}`, filter.source);
       this.pass(p, null, () => {
         p.texture("u_src", 0, current);
@@ -392,6 +447,7 @@ export class Renderer {
   // The frame as it came in, with nothing applied: what is sent if an effect fails to draw.
   renderPlain(): void {
     if (this.contextLost || !this.width) return;
+    this.view = FULL_VIEW;
     this.claimState();
     const copy = this.base("copy");
     this.pass(copy, null, () => copy.texture("u_src", 0, this.res.source));
@@ -399,21 +455,21 @@ export class Renderer {
   }
 
   // Shrinks a full-size picture to a quarter and blurs it. sigma is the blur's spread as a share of the picture
-  // height. With a mask, the person is left out of the blur (see SHRINK).
-  private blurChain(src: WebGLTexture, sigma: number, mask: WebGLTexture | null): Target {
+  // height. weigh 1 leaves the person out of the blur, -1 leaves everything but the person out (see SHRINK), 0 neither.
+  private blurChain(src: WebGLTexture, sigma: number, mask: WebGLTexture | null, weigh: 1 | -1 | 0): Target {
     const r = this.res;
     const shrink = this.base("shrink");
     this.pass(shrink, r.half, () => {
       shrink.texture("u_src", 0, src);
       shrink.vec2("u_srcTexel", 1 / this.width, 1 / this.height);
       shrink.texture("u_mask", 1, mask ?? r.masks[this.maskIndex].texture);
-      shrink.float("u_weighByMask", mask ? 1 : 0);
+      shrink.float("u_weigh", mask ? weigh : 0);
     });
     this.pass(shrink, r.quarter, () => {
       shrink.texture("u_src", 0, r.half.texture);
       shrink.vec2("u_srcTexel", 1 / r.half.width, 1 / r.half.height);
       shrink.texture("u_mask", 1, r.masks[this.maskIndex].texture);
-      shrink.float("u_weighByMask", 0);
+      shrink.float("u_weigh", 0);
     });
     const blur = this.base("blur");
     const spread = Math.max(0.5, sigma * r.quarter.height);
@@ -430,26 +486,30 @@ export class Renderer {
     return r.quarter;
   }
 
-  // Draws the cover triangle with a program into a target (null: the canvas, flipped right way up).
+  // Draws the cover triangle with a program into a target (null: the canvas, flipped right way up and framed).
   private pass(program: Program, target: Target | null, setup: () => void): void {
     const gl = this.gl;
     gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.framebuffer : null);
     gl.viewport(0, 0, target ? target.width : this.width, target ? target.height : this.height);
     program.use();
     program.float("u_flipY", target ? 0 : 1);
+    const v = target ? FULL_VIEW : this.view;
+    program.vec4("u_view", v[0], v[1], v[2], v[3]);
     setup();
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  // Reads the brightness grid back without stalling: the copy into a GPU buffer is queued now and collected on a
+  // Reads the measuring grid back without stalling: the copy into a GPU buffer is queued now and collected on a
   // later frame once the GPU says it's done.
-  private startMeasure(src: WebGLTexture): void {
+  private startMeasure(src: WebGLTexture, withMask: boolean): void {
     if (this.measureFence) return;
     const gl = this.gl;
     const r = this.res;
     const p = this.base("measure");
     this.pass(p, r.measure, () => {
       p.texture("u_src", 0, src);
+      p.texture("u_mask", 1, r.masks[this.maskIndex].texture);
+      p.float("u_hasMask", withMask ? 1 : 0);
       p.vec2("u_cell", 1 / MEASURE_COLS, 1 / MEASURE_ROWS);
     });
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER, r.measureBuffer);
@@ -471,14 +531,34 @@ export class Renderer {
     gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, this.measureData);
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
     const d = this.measureData;
+    const cells = MEASURE_COLS * MEASURE_ROWS;
+    // Row 0 of the grid is the top of the picture: it was drawn into the target's row 0, which readPixels gives first.
+    const person = new Float32Array(cells);
     let sum = 0;
     let bright = 0;
-    const cells = MEASURE_COLS * MEASURE_ROWS;
+    let personSum = 0;
+    let personLight = 0;
     for (let i = 0; i < cells; i++) {
       sum += d[i * 4];
       if (d[i * 4 + 1] > 235) bright++;
+      person[i] = d[i * 4 + 2] / 255;
+      personSum += d[i * 4 + 2];
+      personLight += d[i * 4 + 3];
     }
-    this.brightness = { mean: sum / cells / 255, brightShare: bright / cells };
+    const total = sum / 255;
+    const personShare = personSum / 255 / cells;
+    const personMean = personSum > 0 ? personLight / personSum : 0;
+    const rest = cells - personSum / 255;
+    this.measurement = {
+      mean: total / cells,
+      brightShare: bright / cells,
+      personShare,
+      personMean,
+      backgroundMean: rest > 0.5 ? (total - personLight / 255) / rest : total / cells,
+      person,
+      cols: MEASURE_COLS,
+      rows: MEASURE_ROWS,
+    };
   }
 
   // Puts the GL state this renderer depends on in place (the segmenter may have changed it).
@@ -499,7 +579,7 @@ export class Renderer {
     gl.bindVertexArray(null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.useProgram(null);
-    for (let unit = 4; unit >= 0; unit--) {
+    for (let unit = 5; unit >= 0; unit--) {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, null);
     }
@@ -517,8 +597,7 @@ export class Renderer {
     if (!gl.isContextLost()) {
       for (const p of this.programs.values()) p.dispose();
       const r = this.res;
-      for (const t of [r.adjusted, r.composed, r.half, r.quarter, r.quarterSpare, r.masks[0], r.masks[1], r.guide, r.measure, r.ar]) deleteTarget(gl, t);
-      r.sprites.dispose();
+      for (const t of [r.adjusted, r.lit, r.composed, r.half, r.quarter, r.quarterSpare, r.masks[0], r.masks[1], r.guide, r.measure, ...(r.edges ?? [])]) deleteTarget(gl, t);
       gl.deleteTexture(r.source);
       gl.deleteTexture(r.scene);
       gl.deleteBuffer(r.cover.buffer);

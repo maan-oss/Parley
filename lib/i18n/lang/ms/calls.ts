@@ -439,32 +439,15 @@ export const ms: Translation<typeof en> = {
   "effects.open": "Kesan",
   "effects.title": "Kesan",
   "effects.filters": "Penapis",
-  "effects.backgrounds": "Latar belakang",
   "effects.none": "Tiada",
   "effects.reset": "Alih keluar semua kesan",
   "effects.lowLight": "Cahaya malap",
   "effects.touchUp": "Cantikkan",
   "effects.filter.warm": "Hangat",
   "effects.filter.cool": "Sejuk",
-  "effects.filter.bw": "Hitam putih",
-  "effects.filter.lightLeak": "Bocor cahaya",
-  "effects.filter.dreamy": "Khayalan",
-  "effects.filter.prism": "Cahaya prisma",
-  "effects.filter.fisheye": "Mata ikan",
-  "effects.filter.vintageTv": "TV klasik",
-  "effects.filter.frostedGlass": "Kaca kabur",
-  "effects.filter.duoTone": "Dwiton",
   "effects.bg.blur": "Kabur",
-  "effects.bg.livingRoom": "Ruang tamu",
   "effects.bg.office": "Pejabat",
   "effects.bg.cafe": "Kafe",
-  "effects.bg.pebbles": "Batu kerikil",
-  "effects.bg.foodie": "Hidangan",
-  "effects.bg.beach": "Pantai",
-  "effects.bg.sunset": "Matahari terbenam",
-  "effects.bg.celebration": "Sambutan",
-  "effects.bg.forest": "Hutan",
-  "effects.bg.mountains": "Pergunungan",
   "info.title": "Maklumat panggilan",
   "guest.label": "{name} (Tetamu)",
   "guest.nameLabel": "Nama anda",
@@ -517,16 +500,31 @@ export const ms: Translation<typeof en> = {
   "callback.dismiss": "Ketepikan peringatan",
   "callback.alertVoice": "Anda menetapkan peringatan untuk panggilan suara tidak dijawab daripada {name}.",
   "callback.alertVideo": "Anda menetapkan peringatan untuk panggilan video tidak dijawab daripada {name}.",
-  "effects.tab.effects": "Kesan",
-  "effects.fx.puppy": "Telinga anak anjing",
-  "effects.fx.cat": "Telinga kucing",
-  "effects.fx.sunglasses": "Cermin mata hitam",
-  "effects.fx.crown": "Mahkota",
-  "effects.fx.hearts": "Hati",
-  "effects.fx.tears": "Air mata",
-  "effects.fx.underwater": "Bawah air",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Hari cerah",
-  "effects.fx.confetti": "Konfeti",
   "end.recordVideo": "Rakam mesej video",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

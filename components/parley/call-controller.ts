@@ -4,8 +4,7 @@ import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic } from "./call-media";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
-import { CallCamera, setEffectsChoice } from "./camera-effects";
-import type { EffectsSettings } from "@/lib/video-effects";
+import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 
 // Browser side of a call: capture the microphone and camera, set up a WebRTC connection
 // with the other person, and use the server only to pass setup messages between the two.
@@ -403,9 +402,9 @@ export class CallController {
     this.set({ localStream: new MediaStream([...audio, track]), facing: "user" });
   }
 
-  // Changes the video effects (filters, backgrounds, touch-up, low light), kept for the next call too. The camera's picture
+  // Changes the video effects (background, appearance, filter), kept for the next call too. The camera's picture
   // changes at once; turning effects on or all off swaps the track sent, without renegotiating.
-  async setEffects(patch: Partial<EffectsSettings>): Promise<void> {
+  async setEffects(patch: Partial<EffectsChoice>): Promise<void> {
     setEffectsChoice(patch);
     await this.applyEffects();
   }

@@ -460,32 +460,15 @@ export const ga: Translation<typeof en> = {
   "effects.open": "Éifeachtaí",
   "effects.title": "Éifeachtaí",
   "effects.filters": "Scagairí",
-  "effects.backgrounds": "Cúlrianta",
   "effects.none": "Dada",
   "effects.reset": "Bain gach éifeacht",
   "effects.lowLight": "Solas íseal",
   "effects.touchUp": "Snasú",
   "effects.filter.warm": "Te",
   "effects.filter.cool": "Fionnuar",
-  "effects.filter.bw": "Dubh agus bán",
-  "effects.filter.lightLeak": "Sceitheadh solais",
-  "effects.filter.dreamy": "Brionglóideach",
-  "effects.filter.prism": "Solas priosma",
-  "effects.filter.fisheye": "Súil éisc",
-  "effects.filter.vintageTv": "Seanteilifís",
-  "effects.filter.frostedGlass": "Gloine shioctha",
-  "effects.filter.duoTone": "Déthonach",
   "effects.bg.blur": "Doiléiriú",
-  "effects.bg.livingRoom": "Seomra suí",
   "effects.bg.office": "Oifig",
   "effects.bg.cafe": "Caife",
-  "effects.bg.pebbles": "Méaróga",
-  "effects.bg.foodie": "Bia",
-  "effects.bg.beach": "Trá",
-  "effects.bg.sunset": "Luí na gréine",
-  "effects.bg.celebration": "Ceiliúradh",
-  "effects.bg.forest": "Foraois",
-  "effects.bg.mountains": "Sléibhte",
   "info.title": "Faisnéis an ghlao",
   "guest.label": "{name} (Aoi)",
   "guest.nameLabel": "D’ainm",
@@ -538,16 +521,31 @@ export const ga: Translation<typeof en> = {
   "callback.dismiss": "Dún an meabhrúchán",
   "callback.alertVoice": "Shocraigh tú meabhrúchán do ghlao gutha caillte ó {name}.",
   "callback.alertVideo": "Shocraigh tú meabhrúchán do ghlao físe caillte ó {name}.",
-  "effects.tab.effects": "Éifeachtaí",
-  "effects.fx.puppy": "Cluasa coileáin",
-  "effects.fx.cat": "Cluasa cait",
-  "effects.fx.sunglasses": "Spéaclaí gréine",
-  "effects.fx.crown": "Coróin",
-  "effects.fx.hearts": "Croíthe",
-  "effects.fx.tears": "Deora",
-  "effects.fx.underwater": "Faoin uisce",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Lá grianmhar",
-  "effects.fx.confetti": "Coinfetí",
   "end.recordVideo": "Taifead nóta físe",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

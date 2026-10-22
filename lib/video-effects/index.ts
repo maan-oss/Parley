@@ -1,7 +1,7 @@
-// Video call effects like WhatsApp's: filters, background blur and pictures, AR effects (puppy ears, sunglasses,
-// underwater...), touch-up and low light, applied to the camera on the GPU. Give createEffects() the camera track and
-// send the track it returns instead (replaceTrack); the call encrypts frames after this point as it does any other
-// video.
+// Video call effects of the kind people use in work and family calls (as Google Meet, FaceTime and Teams offer them):
+// background blur, rooms and your own photo behind you, touch-up, studio light, low light, Center me framing and a few
+// gentle filters, applied to the camera on the GPU. Give createEffects() the camera track and send the track it returns
+// instead (replaceTrack); the call encrypts frames after this point as it does any other video.
 //
 // For the browser only, but safe to import from code that is also rendered on the server: nothing here touches
 // window or document until it is called.
@@ -11,13 +11,14 @@ import { canReadFrames } from "./frames";
 import { canOutputFrames } from "./output";
 import { startPipeline, type EffectsPipeline } from "./pipeline";
 
-export { BACKGROUNDS, EFFECTS, effectNeedsFace, FILTERS, hasEffects, NO_EFFECTS } from "./catalogue";
-export type { BackgroundId, EffectId, EffectsSettings, FilterId } from "./catalogue";
+export { BLURS, FILTERS, hasEffects, needsPerson, NO_EFFECTS, SCENES } from "./catalogue";
+export type { BackgroundId, EffectsSettings, FilterId, SceneId, TouchUp } from "./catalogue";
 export type { EffectsPipeline } from "./pipeline";
-// Optional: fetch the segmenter or the face tracker ahead of time (e.g. when the effects tray opens, or its Effects tab
-// is shown), so the first background or face effect starts quickly.
+// Optional: fetches the segmenter ahead of time (e.g. when the effects tray opens), so the first background, studio
+// light or framing starts quickly.
 export { loadSegmenter } from "./segmenter";
-export { loadFaceTracker } from "./faces";
+// Turns an image file into a background of the person's own (at most 1280 by 720 JPEG) and a small square for the picker.
+export { preparePicture } from "./scenes";
 
 let supported: boolean | null = null;
 

@@ -439,32 +439,15 @@ export const fi: Translation<typeof en> = {
   "effects.open": "Tehosteet",
   "effects.title": "Tehosteet",
   "effects.filters": "Suodattimet",
-  "effects.backgrounds": "Taustat",
   "effects.none": "Ei mitään",
   "effects.reset": "Poista kaikki tehosteet",
   "effects.lowLight": "Heikko valaistus",
   "effects.touchUp": "Kaunistus",
   "effects.filter.warm": "Lämmin",
   "effects.filter.cool": "Viileä",
-  "effects.filter.bw": "Mustavalkoinen",
-  "effects.filter.lightLeak": "Valovuoto",
-  "effects.filter.dreamy": "Unenomainen",
-  "effects.filter.prism": "Prismavalo",
-  "effects.filter.fisheye": "Kalansilmä",
-  "effects.filter.vintageTv": "Vanha TV",
-  "effects.filter.frostedGlass": "Huurrelasi",
-  "effects.filter.duoTone": "Kaksisävy",
   "effects.bg.blur": "Sumennus",
-  "effects.bg.livingRoom": "Olohuone",
   "effects.bg.office": "Toimisto",
   "effects.bg.cafe": "Kahvila",
-  "effects.bg.pebbles": "Pikkukivet",
-  "effects.bg.foodie": "Ruoka",
-  "effects.bg.beach": "Ranta",
-  "effects.bg.sunset": "Auringonlasku",
-  "effects.bg.celebration": "Juhla",
-  "effects.bg.forest": "Metsä",
-  "effects.bg.mountains": "Vuoret",
   "info.title": "Puhelun tiedot",
   "guest.label": "{name} (vieras)",
   "guest.nameLabel": "Nimenne",
@@ -517,16 +500,31 @@ export const fi: Translation<typeof en> = {
   "callback.dismiss": "Sulje muistutus",
   "callback.alertVoice": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä äänipuhelusta.",
   "callback.alertVideo": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä videopuhelusta.",
-  "effects.tab.effects": "Tehosteet",
-  "effects.fx.puppy": "Koiranpennun korvat",
-  "effects.fx.cat": "Kissankorvat",
-  "effects.fx.sunglasses": "Aurinkolasit",
-  "effects.fx.crown": "Kruunu",
-  "effects.fx.hearts": "Sydämet",
-  "effects.fx.tears": "Kyyneleet",
-  "effects.fx.underwater": "Veden alla",
-  "effects.fx.karaoke": "Karaoke",
-  "effects.fx.sunnyDay": "Aurinkoinen päivä",
-  "effects.fx.confetti": "Konfetti",
   "end.recordVideo": "Nauhoita videoviesti",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

@@ -91,19 +91,21 @@ function compileShader(gl: GL, type: number, source: string, name: string): WebG
   return shader;
 }
 
-// An 8-bit RGBA texture that passes draw into. Sampled with linear filtering and clamped edges.
+// An RGBA texture that passes draw into: 8-bit, or half float (for values outside 0 to 1, such as the edge filter's
+// coefficients; needs EXT_color_buffer_float). Sampled with linear filtering and clamped edges.
 export interface Target {
   texture: WebGLTexture;
   framebuffer: WebGLFramebuffer;
   width: number;
   height: number;
   mipmaps: boolean;
+  float: boolean;
 }
 
-export function createTarget(gl: GL, width: number, height: number, mipmaps = false): Target {
+export function createTarget(gl: GL, width: number, height: number, mipmaps = false, float = false): Target {
   const texture = gl.createTexture();
   const framebuffer = gl.createFramebuffer();
-  const target: Target = { texture, framebuffer, width: 0, height: 0, mipmaps };
+  const target: Target = { texture, framebuffer, width: 0, height: 0, mipmaps, float };
   sizeTarget(gl, target, width, height);
   return target;
 }
@@ -116,7 +118,8 @@ export function sizeTarget(gl: GL, target: Target, width: number, height: number
   target.width = w;
   target.height = h;
   gl.bindTexture(gl.TEXTURE_2D, target.texture);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  if (target.float) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, target.mipmaps ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);

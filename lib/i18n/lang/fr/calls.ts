@@ -439,32 +439,15 @@ export const fr: Translation<typeof en> = {
   "effects.open": "Effets",
   "effects.title": "Effets",
   "effects.filters": "Filtres",
-  "effects.backgrounds": "Arrière-plans",
   "effects.none": "Aucun",
   "effects.reset": "Retirer tous les effets",
   "effects.lowLight": "Faible luminosité",
   "effects.touchUp": "Retouche",
   "effects.filter.warm": "Chaud",
   "effects.filter.cool": "Froid",
-  "effects.filter.bw": "Noir et blanc",
-  "effects.filter.lightLeak": "Fuite de lumière",
-  "effects.filter.dreamy": "Rêveur",
-  "effects.filter.prism": "Lumière prismatique",
-  "effects.filter.fisheye": "Fish-eye",
-  "effects.filter.vintageTv": "TV vintage",
-  "effects.filter.frostedGlass": "Verre dépoli",
-  "effects.filter.duoTone": "Bichromie",
   "effects.bg.blur": "Flou",
-  "effects.bg.livingRoom": "Salon",
   "effects.bg.office": "Bureau",
   "effects.bg.cafe": "Café",
-  "effects.bg.pebbles": "Galets",
-  "effects.bg.foodie": "Gourmand",
-  "effects.bg.beach": "Plage",
-  "effects.bg.sunset": "Coucher de soleil",
-  "effects.bg.celebration": "Fête",
-  "effects.bg.forest": "Forêt",
-  "effects.bg.mountains": "Montagnes",
   "info.title": "Infos sur l’appel",
   "guest.label": "{name} (invité)",
   "guest.nameLabel": "Votre nom",
@@ -517,16 +500,31 @@ export const fr: Translation<typeof en> = {
   "callback.dismiss": "Ignorer le rappel",
   "callback.alertVoice": "Vous avez programmé un rappel pour l’appel vocal manqué de {name}.",
   "callback.alertVideo": "Vous avez programmé un rappel pour l’appel vidéo manqué de {name}.",
-  "effects.tab.effects": "Effets",
-  "effects.fx.puppy": "Oreilles de chiot",
-  "effects.fx.cat": "Oreilles de chat",
-  "effects.fx.sunglasses": "Lunettes de soleil",
-  "effects.fx.crown": "Couronne",
-  "effects.fx.hearts": "Cœurs",
-  "effects.fx.tears": "Larmes",
-  "effects.fx.underwater": "Sous l’eau",
-  "effects.fx.karaoke": "Karaoké",
-  "effects.fx.sunnyDay": "Journée ensoleillée",
-  "effects.fx.confetti": "Confettis",
   "end.recordVideo": "Enregistrer un message vidéo",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

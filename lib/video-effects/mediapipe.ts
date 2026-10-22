@@ -1,8 +1,7 @@
 import { ASSET_BASE } from "./catalogue";
 
-// The MediaPipe runtime (@mediapipe/tasks-vision, Apache-2.0) that both the person segmenter (segmenter.ts) and the
-// face tracker (faces.ts) run on. Nothing of it loads until one of them is first needed, and everything is served by
-// Parley itself:
+// The MediaPipe runtime (@mediapipe/tasks-vision, Apache-2.0) the person segmenter (segmenter.ts) runs on. Nothing of it
+// loads until the segmenter is first needed, and everything is served by Parley itself:
 //
 //   public/video-effects/wasm/vision_wasm_internal.js
 //   public/video-effects/wasm/vision_wasm_internal.wasm
@@ -11,7 +10,7 @@ import { ASSET_BASE } from "./catalogue";
 //     updating the package, copy both files again. Only the SIMD build is shipped; every browser Parley supports has
 //     SIMD.
 //
-// The models are listed where they're used.
+// The models are listed in segmenter.ts.
 
 export const WASM = {
   wasmLoaderPath: `${ASSET_BASE}/wasm/vision_wasm_internal.js`,

@@ -439,32 +439,15 @@ export const kn: Translation<typeof en> = {
   "effects.open": "ಎಫೆಕ್ಟ್‌ಗಳು",
   "effects.title": "ಎಫೆಕ್ಟ್‌ಗಳು",
   "effects.filters": "ಫಿಲ್ಟರ್‌ಗಳು",
-  "effects.backgrounds": "ಹಿನ್ನೆಲೆಗಳು",
   "effects.none": "ಯಾವುದೂ ಇಲ್ಲ",
   "effects.reset": "ಎಲ್ಲಾ ಎಫೆಕ್ಟ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ",
   "effects.lowLight": "ಕಡಿಮೆ ಬೆಳಕು",
   "effects.touchUp": "ಟಚ್ ಅಪ್",
   "effects.filter.warm": "ಬೆಚ್ಚಗೆ",
   "effects.filter.cool": "ತಂಪು",
-  "effects.filter.bw": "ಕಪ್ಪು ಬಿಳುಪು",
-  "effects.filter.lightLeak": "ಬೆಳಕಿನ ಸೋರಿಕೆ",
-  "effects.filter.dreamy": "ಕನಸಿನಂತೆ",
-  "effects.filter.prism": "ಪ್ರಿಸಂ ಬೆಳಕು",
-  "effects.filter.fisheye": "ಫಿಶ್‌ಐ",
-  "effects.filter.vintageTv": "ಹಳೆಯ ಟಿವಿ",
-  "effects.filter.frostedGlass": "ಮಂಜು ಗಾಜು",
-  "effects.filter.duoTone": "ಎರಡು ಬಣ್ಣ",
   "effects.bg.blur": "ಮಸುಕು",
-  "effects.bg.livingRoom": "ಲಿವಿಂಗ್ ರೂಮ್",
   "effects.bg.office": "ಕಚೇರಿ",
   "effects.bg.cafe": "ಕೆಫೆ",
-  "effects.bg.pebbles": "ಬೆಣಚುಕಲ್ಲುಗಳು",
-  "effects.bg.foodie": "ಆಹಾರಪ್ರಿಯ",
-  "effects.bg.beach": "ಕಡಲತೀರ",
-  "effects.bg.sunset": "ಸೂರ್ಯಾಸ್ತ",
-  "effects.bg.celebration": "ಸಂಭ್ರಮ",
-  "effects.bg.forest": "ಕಾಡು",
-  "effects.bg.mountains": "ಪರ್ವತಗಳು",
   "info.title": "ಕರೆ ಮಾಹಿತಿ",
   "guest.label": "{name} (ಅತಿಥಿ)",
   "guest.nameLabel": "ನಿಮ್ಮ ಹೆಸರು",
@@ -517,16 +500,31 @@ export const kn: Translation<typeof en> = {
   "callback.dismiss": "ನೆನಪಿಸುವಿಕೆ ಮುಚ್ಚಿ",
   "callback.alertVoice": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
   "callback.alertVideo": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
-  "effects.tab.effects": "ಎಫೆಕ್ಟ್‌ಗಳು",
-  "effects.fx.puppy": "ನಾಯಿಮರಿ ಕಿವಿಗಳು",
-  "effects.fx.cat": "ಬೆಕ್ಕಿನ ಕಿವಿಗಳು",
-  "effects.fx.sunglasses": "ಸನ್‌ಗ್ಲಾಸ್",
-  "effects.fx.crown": "ಕಿರೀಟ",
-  "effects.fx.hearts": "ಹೃದಯಗಳು",
-  "effects.fx.tears": "ಕಣ್ಣೀರು",
-  "effects.fx.underwater": "ನೀರಿನಡಿ",
-  "effects.fx.karaoke": "ಕರೋಕೆ",
-  "effects.fx.sunnyDay": "ಬಿಸಿಲಿನ ದಿನ",
-  "effects.fx.confetti": "ಕಾನ್ಫೆಟ್ಟಿ",
   "end.recordVideo": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };

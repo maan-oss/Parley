@@ -439,32 +439,15 @@ export const ta: Translation<typeof en> = {
   "effects.open": "எஃபெக்ட்கள்",
   "effects.title": "எஃபெக்ட்கள்",
   "effects.filters": "ஃபில்டர்கள்",
-  "effects.backgrounds": "பின்னணிகள்",
   "effects.none": "எதுவுமில்லை",
   "effects.reset": "எல்லா எஃபெக்ட்களையும் நீக்கு",
   "effects.lowLight": "குறைந்த ஒளி",
   "effects.touchUp": "டச் அப்",
   "effects.filter.warm": "வெதுவெதுப்பு",
   "effects.filter.cool": "குளிர்ச்சி",
-  "effects.filter.bw": "கருப்பு வெள்ளை",
-  "effects.filter.lightLeak": "ஒளிக் கசிவு",
-  "effects.filter.dreamy": "கனவு",
-  "effects.filter.prism": "பட்டக ஒளி",
-  "effects.filter.fisheye": "ஃபிஷ்ஐ",
-  "effects.filter.vintageTv": "பழைய டிவி",
-  "effects.filter.frostedGlass": "பனிக் கண்ணாடி",
-  "effects.filter.duoTone": "இரு நிறம்",
   "effects.bg.blur": "மங்கல்",
-  "effects.bg.livingRoom": "வரவேற்பறை",
   "effects.bg.office": "அலுவலகம்",
   "effects.bg.cafe": "கஃபே",
-  "effects.bg.pebbles": "கூழாங்கற்கள்",
-  "effects.bg.foodie": "உணவுப் பிரியர்",
-  "effects.bg.beach": "கடற்கரை",
-  "effects.bg.sunset": "சூரிய அஸ்தமனம்",
-  "effects.bg.celebration": "கொண்டாட்டம்",
-  "effects.bg.forest": "காடு",
-  "effects.bg.mountains": "மலைகள்",
   "info.title": "அழைப்புத் தகவல்",
   "guest.label": "{name} (விருந்தினர்)",
   "guest.nameLabel": "உங்கள் பெயர்",
@@ -517,16 +500,31 @@ export const ta: Translation<typeof en> = {
   "callback.dismiss": "நினைவூட்டலை மூடு",
   "callback.alertVoice": "{name} இடமிருந்து வந்த தவறிய குரல் அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
   "callback.alertVideo": "{name} இடமிருந்து வந்த தவறிய வீடியோ அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
-  "effects.tab.effects": "எஃபெக்ட்கள்",
-  "effects.fx.puppy": "நாய்க்குட்டிக் காதுகள்",
-  "effects.fx.cat": "பூனைக் காதுகள்",
-  "effects.fx.sunglasses": "சன்கிளாஸ்",
-  "effects.fx.crown": "கிரீடம்",
-  "effects.fx.hearts": "இதயங்கள்",
-  "effects.fx.tears": "கண்ணீர்",
-  "effects.fx.underwater": "நீருக்கடியில்",
-  "effects.fx.karaoke": "கரோக்கி",
-  "effects.fx.sunnyDay": "வெயில் நாள்",
-  "effects.fx.confetti": "கான்ஃபெட்டி",
   "end.recordVideo": "வீடியோ செய்தியைப் பதிவுசெய்",
+  "effects.tab.background": "Background", // en
+  "effects.tab.appearance": "Appearance", // en
+  "effects.on": "On", // en
+  "effects.off": "Off", // en
+  "effects.touchUp.subtle": "Subtle", // en
+  "effects.touchUp.smooth": "Smooth", // en
+  "effects.studioLight": "Studio light", // en
+  "effects.framing": "Center me", // en
+  "effects.filter.bright": "Bright", // en
+  "effects.filter.soft": "Soft", // en
+  "effects.filter.vivid": "Vivid", // en
+  "effects.filter.matte": "Matte", // en
+  "effects.filter.mono": "Mono", // en
+  "effects.bg.slightBlur": "Slight blur", // en
+  "effects.bg.addPhoto": "Your photo", // en
+  "effects.bg.ownPhoto": "Photo", // en
+  "effects.bg.removePhoto": "Remove this photo", // en
+  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
+  "effects.bg.bookshelf": "Bookshelf", // en
+  "effects.bg.plants": "Plants", // en
+  "effects.bg.plainWall": "Plain wall", // en
+  "effects.bg.studio": "Studio", // en
+  "effects.bg.homeOffice": "Home office", // en
+  "effects.bg.library": "Library", // en
+  "effects.bg.garden": "Garden", // en
+  "effects.bg.loft": "Loft", // en
 };
