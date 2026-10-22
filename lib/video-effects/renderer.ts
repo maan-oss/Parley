@@ -1,15 +1,21 @@
+import type { ArFrame } from "./ar";
 import type { FilterId } from "./catalogue";
 import { FILTER_SHADERS } from "./filters";
 import { createCoverTriangle, createImageTexture, createTarget, deleteTarget, Program, sizeTarget, uploadImage, type GL, type Target } from "./gl";
 import { ADJUST, BLUR, COMPOSITE, COPY, GUIDE, MASK_UPDATE, MEASURE, SHRINK, VERTEX } from "./shaders";
+import { SpriteLayer } from "./sprites";
 
 // Draws one camera frame with the chosen looks into a canvas, on the GPU. The order is fixed: low light, then
-// touch-up, then the background, then the filter. Passes that aren't needed are skipped, so with nothing on it is a
-// single copy.
+// touch-up, then the background, then the AR effect, then the filter. Passes that aren't needed are skipped, so with
+// nothing on it is a single copy.
 //
-// The person segmenter (segmenter.ts) runs in this same WebGL context, so its mask never leaves the GPU. The two take
-// turns: before handing over, releaseState() unbinds everything this renderer bound, and every pass sets all the
-// state it relies on.
+// The AR effect comes after the background, so a background blur never softens it, and before the filter: filters
+// such as Fisheye and Vintage TV bend the picture, and the face points the effect is placed by only line up with the
+// picture before that; colour filters then grade the effect along with everything else, so it looks part of the scene.
+//
+// The person segmenter (segmenter.ts) and the face tracker (faces.ts) run in this same WebGL context, so the camera
+// frame and the mask never leave the GPU. They take turns: before handing over, releaseState() unbinds everything
+// this renderer bound, and every pass sets all the state it relies on.
 
 export type BackgroundMode = "none" | "blur" | "scene";
 
@@ -23,6 +29,8 @@ export interface RenderPlan {
   time: number;
   // Brightness factor for the background picture, to sit it in the room's light.
   sceneGain: number;
+  // The AR effect's frame shader and sprites for this frame, or null.
+  ar: ArFrame | null;
 }
 
 // The camera picture's brightness, averaged over a coarse grid: overall (0 to 1) and the share of cells with a
@@ -62,6 +70,9 @@ interface Resources {
   guide: Target;
   measure: Target;
   measureBuffer: WebGLBuffer;
+  // The picture with the AR effect drawn on, when a filter still follows (sized only once that happens).
+  ar: Target;
+  sprites: SpriteLayer;
 }
 
 export class Renderer {
@@ -155,6 +166,8 @@ export class Renderer {
       guide: createTarget(gl, 256, 144),
       measure: createTarget(gl, MEASURE_COLS, MEASURE_ROWS),
       measureBuffer,
+      ar: createTarget(gl, 1, 1),
+      sprites: new SpriteLayer(gl),
     };
     this.res = res;
     this.resetMask();
@@ -282,7 +295,7 @@ export class Renderer {
 
     const lowLight = plan.lift > 0.01;
     const filter = plan.filter === "none" ? null : FILTER_SHADERS[plan.filter];
-    const lastIsBackground = plan.background !== "none" && !filter;
+    const lastIsBackground = plan.background !== "none" && !filter && !plan.ar;
 
     if (plan.touchUp || lowLight) {
       const p = this.base("adjust");
@@ -328,6 +341,35 @@ export class Renderer {
       });
       if (lastIsBackground) return this.releaseState();
       current = r.composed.texture;
+    }
+
+    if (plan.ar) {
+      // Straight into the canvas when nothing follows; otherwise into a picture of its own for the filter to read.
+      const ar = plan.ar;
+      const out = filter ? r.ar : null;
+      if (out) sizeTarget(this.gl, out, this.width, this.height);
+      // The light layer goes in the spare quarter-size picture: the background's blur is done with it by now, and
+      // the filter's blur only starts after this.
+      if (ar.layer) {
+        const layer = this.program(`ar-layer:${ar.key}`, ar.layer);
+        this.pass(layer, r.quarterSpare, () => {
+          layer.vec2("u_size", this.width, this.height);
+          layer.float("u_time", plan.time);
+        });
+      }
+      const p = ar.frame ? this.program(`ar:${ar.key}`, ar.frame) : this.base("copy");
+      this.pass(p, out, () => {
+        p.texture("u_src", 0, current);
+        if (!ar.frame) return;
+        if (ar.layer) p.texture("u_layer", 1, r.quarterSpare.texture);
+        p.vec2("u_size", this.width, this.height);
+        p.float("u_time", plan.time);
+        p.vec4("u_focus", ar.focus[0], ar.focus[1], ar.focus[2], ar.focus[3]);
+      });
+      r.sprites.draw(ar.batch, ar.sheet, out, this.width, this.height, ar.light);
+      this.gl.bindVertexArray(r.cover.vao);
+      if (!out) return this.releaseState();
+      current = out.texture;
     }
 
     if (filter && plan.filter !== "none") {
@@ -475,7 +517,8 @@ export class Renderer {
     if (!gl.isContextLost()) {
       for (const p of this.programs.values()) p.dispose();
       const r = this.res;
-      for (const t of [r.adjusted, r.composed, r.half, r.quarter, r.quarterSpare, r.masks[0], r.masks[1], r.guide, r.measure]) deleteTarget(gl, t);
+      for (const t of [r.adjusted, r.composed, r.half, r.quarter, r.quarterSpare, r.masks[0], r.masks[1], r.guide, r.measure, r.ar]) deleteTarget(gl, t);
+      r.sprites.dispose();
       gl.deleteTexture(r.source);
       gl.deleteTexture(r.scene);
       gl.deleteBuffer(r.cover.buffer);

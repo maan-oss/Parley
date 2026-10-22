@@ -1,6 +1,7 @@
-// Video call effects like WhatsApp's: filters, background blur and pictures, touch-up and low light, applied to the
-// camera on the GPU. Give createEffects() the camera track and send the track it returns instead (replaceTrack);
-// the call encrypts frames after this point as it does any other video.
+// Video call effects like WhatsApp's: filters, background blur and pictures, AR effects (puppy ears, sunglasses,
+// underwater...), touch-up and low light, applied to the camera on the GPU. Give createEffects() the camera track and
+// send the track it returns instead (replaceTrack); the call encrypts frames after this point as it does any other
+// video.
 //
 // For the browser only, but safe to import from code that is also rendered on the server: nothing here touches
 // window or document until it is called.
@@ -10,11 +11,13 @@ import { canReadFrames } from "./frames";
 import { canOutputFrames } from "./output";
 import { startPipeline, type EffectsPipeline } from "./pipeline";
 
-export { BACKGROUNDS, FILTERS, hasEffects, NO_EFFECTS } from "./catalogue";
-export type { BackgroundId, EffectsSettings, FilterId } from "./catalogue";
+export { BACKGROUNDS, EFFECTS, effectNeedsFace, FILTERS, hasEffects, NO_EFFECTS } from "./catalogue";
+export type { BackgroundId, EffectId, EffectsSettings, FilterId } from "./catalogue";
 export type { EffectsPipeline } from "./pipeline";
-// Optional: fetches the segmenter ahead of time (e.g. when the effects tray opens), so the first background is quick.
+// Optional: fetch the segmenter or the face tracker ahead of time (e.g. when the effects tray opens, or its Effects tab
+// is shown), so the first background or face effect starts quickly.
 export { loadSegmenter } from "./segmenter";
+export { loadFaceTracker } from "./faces";
 
 let supported: boolean | null = null;
 

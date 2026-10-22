@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { BackgroundId, EffectsPipeline, EffectsSettings, FilterId } from "@/lib/video-effects";
+import type { BackgroundId, EffectId, EffectsPipeline, EffectsSettings, FilterId } from "@/lib/video-effects";
 
-// Video call effects, as WhatsApp has them: filters, backgrounds (blur or a picture), touch-up and low light. The person's
+// Video call effects, as WhatsApp has them: filters, backgrounds (blur or a picture), AR effects, touch-up and low light. The person's
 // choice is kept in this browser, so it holds for the next call, and "Allow camera effects" (Settings → Privacy) turns the
 // whole thing off. The work on the picture is lib/video-effects; the engine loads only once effects are first used. The
 // tray that picks them is call-effects.tsx.
 
 const KEY = "parley:call-effects";
-export const NONE: EffectsSettings = { filter: "none", background: "none", touchUp: false, lowLight: false };
+export const NONE: EffectsSettings = { filter: "none", background: "none", touchUp: false, lowLight: false, effect: "none" };
 export const FILTER_IDS: Exclude<FilterId, "none">[] = ["warm", "cool", "bw", "lightLeak", "dreamy", "prism", "fisheye", "vintageTv", "frostedGlass", "duoTone"];
 export const BACKGROUND_IDS: Exclude<BackgroundId, "none">[] = ["blur", "livingRoom", "office", "cafe", "pebbles", "foodie", "beach", "sunset", "celebration", "forest", "mountains"];
+export const EFFECT_IDS: Exclude<EffectId, "none">[] = ["puppy", "cat", "sunglasses", "crown", "hearts", "tears", "underwater", "karaoke", "sunnyDay", "confetti"];
 const listeners = new Set<() => void>();
 let choice: EffectsSettings = NONE;
 let loaded = false;
@@ -20,6 +21,7 @@ let allowed = true;
 const kebab = (id: string) => id.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 export const filterThumb = (id: Exclude<FilterId, "none">) => `/video-effects/thumbs/filter-${kebab(id)}.jpg`;
 export const backgroundThumb = (id: Exclude<BackgroundId, "none">) => `/video-effects/thumbs/bg-${kebab(id)}.jpg`;
+export const effectThumb = (id: Exclude<EffectId, "none">) => `/video-effects/thumbs/effect-${kebab(id)}.jpg`;
 
 function load() {
   if (loaded || typeof window === "undefined") return;
@@ -33,6 +35,7 @@ function load() {
       background: BACKGROUND_IDS.includes(p.background as never) ? (p.background as BackgroundId) : "none",
       touchUp: p.touchUp === true,
       lowLight: p.lowLight === true,
+      effect: EFFECT_IDS.includes(p.effect as never) ? (p.effect as EffectId) : "none",
     };
   } catch {
     // Storage blocked, or something else in it: no effects.
@@ -75,7 +78,7 @@ export function effectsAllowed(): boolean {
 }
 
 export function hasAny(s: EffectsSettings): boolean {
-  return s.filter !== "none" || s.background !== "none" || s.touchUp || s.lowLight;
+  return s.filter !== "none" || s.background !== "none" || s.touchUp || s.lowLight || s.effect !== "none";
 }
 
 // The effects in force: the person's choice, or none while effects aren't allowed.

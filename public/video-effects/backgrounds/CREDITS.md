@@ -18,3 +18,12 @@ in an app, no attribution required. Credited here anyway. Each was cropped and r
 
 The filter thumbnails in ../thumbs (filter-*.jpg, bg-blur.jpg) show each effect drawn by the effects engine on a
 still life by Aaron Chavez: https://unsplash.com/photos/green-ceramic-pitcher-on-brown-wooden-table-iGSeB9ytj-I
+
+The AR effect thumbnails in ../thumbs (effect-*.jpg) show each effect drawn by the effects engine on a portrait by
+Jake Nackos (Unsplash License): https://unsplash.com/photos/woman-in-white-crew-neck-shirt-smiling-IF9TK5Uy-KI
+The effects' own pictures (ears, glasses, crown, hearts and the rest) are drawn by the engine's code
+(lib/video-effects/stickers.ts); none is a copy of another app's artwork.
+
+The face model ../face_landmarker.task is MediaPipe's face landmarker (Apache-2.0), unchanged from
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task
+(SHA-256 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff).

@@ -1,4 +1,7 @@
-import { isScene, NO_EFFECTS, type EffectsSettings, type SceneId } from "./catalogue";
+import { ArEffect, type ArFrame } from "./ar";
+import { isScene, NO_EFFECTS, type EffectId, type EffectsSettings, type SceneId } from "./catalogue";
+import { FaceTracks } from "./face-tracks";
+import { FaceTracker } from "./faces";
 import { readFrames, type FrameReader } from "./frames";
 import { createOutput, type FrameOutput } from "./output";
 import { Renderer, type BackgroundMode, type Brightness, type RenderPlan } from "./renderer";
@@ -6,8 +9,9 @@ import { loadScene } from "./scenes";
 import { PersonSegmenter, shapeFor, type ModelShape } from "./segmenter";
 
 // One camera track in, one processed track out. Each camera frame is drawn with the current settings and sent on
-// straight away; the segmenter and background pictures load in the background the first time they're needed, and
-// until they're ready the frame goes out without that part.
+// straight away; the segmenter, the face tracker and background pictures load in the background the first time
+// they're needed, and until they're ready the frame goes out without that part (an effect's face pictures simply
+// don't show until there is a face to put them on).
 
 export interface EffectsPipeline {
   // The processed track: the camera's size (following it when it changes, as when a phone turns) and frame rate.
@@ -37,7 +41,19 @@ export interface PipelineStats {
   // Measured average brightness of the camera (-1 before the first reading) and the low-light lift in use.
   brightness: number;
   lift: number;
+  // The face tracker, as the segmenter above: its state, where it runs, time per run, how often it runs and the faces
+  // followed now.
+  faceTracker: "off" | "loading" | "ready" | "failed";
+  faceDelegate: "GPU" | "CPU" | null;
+  faceMs: number;
+  faceEvery: number;
+  faces: number;
 }
+
+// A face tracker on the GPU slower than this (milliseconds per run, averaged over its first runs) is on a GPU drawn in
+// software or a very weak one; the CPU does better there.
+const SLOW_GPU_FACE_MS = 30;
+const FACE_RUNS_BEFORE_JUDGING = 5;
 
 export interface PipelineOptions {
   // Which way the output track is made; "auto" picks the best the browser has. For tests.
@@ -68,10 +84,23 @@ class Pipeline implements EffectsPipeline {
   private sceneShown: SceneId | null = null;
   private sceneMean = 0.5;
 
+  private effect: ArEffect | null = null;
+  private tracker: FaceTracker | null = null;
+  private trackerState: PipelineStats["faceTracker"] = "off";
+  private trackEvery = 1;
+  private trackerGeneration = 0;
+  private faceRuns = 0;
+  private triedCpu = false;
+  private lastFaceTimestampMs = 0;
+  private readonly tracks = new FaceTracks();
+  private lastFrameAt = 0;
+
   // Smoothed brightness and the lift and background gain worked out from it.
   private mean = -1;
   private lift = 0;
   private sceneGain = 1;
+  // How much to dim what an AR effect lays over the picture, to sit it in the room's light.
+  private arLight = 1;
   private lastAdapt = 0;
   private lastReading: Brightness | null = null;
 
@@ -85,6 +114,11 @@ class Pipeline implements EffectsPipeline {
     input: "video",
     brightness: -1,
     lift: 0,
+    faceTracker: "off",
+    faceDelegate: null,
+    faceMs: 0,
+    faceEvery: 1,
+    faces: 0,
   };
 
   constructor(
@@ -111,7 +145,9 @@ class Pipeline implements EffectsPipeline {
   update(settings: EffectsSettings): void {
     if (this.stopped) return;
     const before = this.settings;
-    this.settings = { ...settings };
+    // Settings made before effects existed have no effect field: none.
+    this.settings = { ...settings, effect: settings.effect ?? "none" };
+    this.setEffect(this.settings.effect);
     if (settings.background === "none") return;
     if (before.background === "none") this.renderer.resetMask();
     this.ensureSegmenter();
@@ -134,6 +170,9 @@ class Pipeline implements EffectsPipeline {
     this.reader = null;
     this.segmenter?.close();
     this.segmenter = null;
+    this.tracker?.close();
+    this.tracker = null;
+    this.effect = null;
     this.output.stop();
     this.renderer.dispose();
     this.firstFrame?.();
@@ -171,19 +210,22 @@ class Pipeline implements EffectsPipeline {
     const background = this.backgroundMode();
     if (background !== "none") this.segment(frame, width, height, timestampUs);
     this.adapt(settings, t0);
+    const time = (t0 - this.started) / 1000;
+    const ar = this.prepareEffect(frame, width, height, timestampUs, t0, time);
 
     const plan: RenderPlan = {
       filter: settings.filter,
       background,
       touchUp: settings.touchUp,
       lift: settings.lowLight ? this.lift : 0,
-      time: (t0 - this.started) / 1000,
+      time,
       sceneGain: this.sceneGain,
+      ar,
     };
     try {
-      renderer.render(plan, settings.lowLight || background === "scene");
+      renderer.render(plan, settings.lowLight || background === "scene" || ar !== null);
     } catch (err) {
-      this.report(`render:${settings.filter}:${background}`, err);
+      this.report(`render:${settings.filter}:${background}:${settings.effect}`, err);
       try {
         renderer.renderPlain();
       } catch {
@@ -265,6 +307,106 @@ class Pipeline implements EffectsPipeline {
     );
   }
 
+  // Switches the AR effect. Its pictures are drawn now (a few milliseconds, once per effect); the face tracker is
+  // loaded in the background the first time an effect needs it.
+  private setEffect(id: EffectId): void {
+    if (id === "none") {
+      this.effect = null;
+      this.tracks.clear();
+      return;
+    }
+    if (this.effect?.id !== id) {
+      try {
+        this.effect = new ArEffect(id);
+      } catch (err) {
+        this.effect = null;
+        this.report(`effect:${id}`, err);
+        return;
+      }
+    }
+    // Faces aren't followed under an effect that doesn't use them; old ones would be stale by the next face effect.
+    if (this.effect.needsFace) this.ensureFaceTracker();
+    else this.tracks.clear();
+  }
+
+  // Finds the faces (when the effect needs them) and lets the effect lay out this frame.
+  private prepareEffect(frame: TexImageSource, width: number, height: number, timestampUs: number, now: number, time: number): ArFrame | null {
+    const effect = this.effect;
+    const dt = this.lastFrameAt ? Math.min(0.1, Math.max(0, (now - this.lastFrameAt) / 1000)) : 0;
+    this.lastFrameAt = now;
+    if (!effect) return null;
+    if (effect.needsFace) this.trackFaces(frame, width, height, timestampUs, now);
+    const faces = effect.needsFace ? this.tracks.poses(now) : [];
+    this.stats.faces = faces.length;
+    try {
+      return effect.prepare({ width, height, time, dt, faces }, this.arLight);
+    } catch (err) {
+      this.report(`effect:${effect.id}`, err);
+      return null;
+    }
+  }
+
+  private trackFaces(frame: TexImageSource, width: number, height: number, timestampUs: number, now: number): void {
+    const tracker = this.tracker;
+    if (!tracker) return;
+    // On a slow device the tracker runs on every second or third frame (never the same frames as the segmenter, so
+    // the two don't land on one frame together); in between, the faces are carried forward (face-tracks.ts).
+    if ((this.stats.framesIn + 1) % this.trackEvery !== 0) return;
+    const ts = Math.max(timestampUs / 1000, this.lastFaceTimestampMs + 1);
+    this.lastFaceTimestampMs = ts;
+    const t0 = performance.now();
+    try {
+      this.renderer.releaseState();
+      this.tracks.update(tracker.detect(frame, ts), width, height, now);
+    } catch (err) {
+      this.report("faces", err);
+    }
+    const spent = performance.now() - t0;
+    this.faceRuns++;
+    // The first runs set the average outright (the very first is slow while the model warms up, so it's left out).
+    const k = this.faceRuns <= 2 ? 1 : this.faceRuns <= 10 ? 1 / this.faceRuns : 0.1;
+    const avg = (this.stats.faceMs += (spent - this.stats.faceMs) * k);
+    if (avg > 24) this.trackEvery = 3;
+    else if (avg > 12) this.trackEvery = 2;
+    else if (avg < 8) this.trackEvery = 1;
+    this.stats.faceEvery = this.trackEvery;
+    if (tracker.delegate === "GPU" && !this.triedCpu && this.faceRuns >= FACE_RUNS_BEFORE_JUDGING && avg > SLOW_GPU_FACE_MS) {
+      this.triedCpu = true;
+      this.loadFaceTracker("CPU");
+    }
+  }
+
+  private ensureFaceTracker(): void {
+    if (this.tracker || this.trackerState === "loading" || this.trackerState === "failed") return;
+    if (this.renderer.contextLost) return;
+    this.trackerState = this.stats.faceTracker = "loading";
+    this.loadFaceTracker(this.triedCpu ? "CPU" : "GPU");
+  }
+
+  // Sets up a face tracker. A second one (the switch to the CPU) takes over from the first once it's ready; the faces
+  // keep being followed by the first meanwhile.
+  private loadFaceTracker(prefer: "GPU" | "CPU"): void {
+    const generation = this.trackerGeneration;
+    FaceTracker.create(this.renderer.canvas, prefer).then(
+      (tracker) => {
+        if (this.stopped || generation !== this.trackerGeneration) return tracker.close();
+        this.tracker?.close();
+        this.tracker = tracker;
+        this.trackerState = this.stats.faceTracker = "ready";
+        this.stats.faceDelegate = tracker.delegate;
+        this.faceRuns = 0;
+        this.stats.faceMs = 0;
+      },
+      (err: unknown) => {
+        if (generation !== this.trackerGeneration) return;
+        // A failed switch leaves the tracker that is already running.
+        if (this.tracker) return this.report("face-tracker-cpu", err);
+        this.trackerState = this.stats.faceTracker = "failed";
+        this.report("face-tracker", err);
+      },
+    );
+  }
+
   private showScene(id: SceneId): void {
     this.sceneId = id;
     if (this.sceneShown === id) return;
@@ -301,15 +443,23 @@ class Pipeline implements EffectsPipeline {
     const personMean = settings.lowLight ? liftedMean(this.mean, this.lift) : this.mean;
     const gain = Math.min(1.1, Math.max(0.72, (personMean + 0.2) / (this.sceneMean + 0.2)));
     this.sceneGain += (1 + (gain - 1) * 0.6 - this.sceneGain) * ease;
+    // Full brightness for effect pictures in an ordinary room (average 0.42 and up), down to 75% in a dim one.
+    const light = Math.min(1, Math.max(0.75, 0.6 + personMean));
+    this.arLight += (light - this.arLight) * ease;
   }
 
-  // The segmenter's GPU state goes with the lost context. It is let go now, while its GPU calls are still harmless
-  // no-ops, and set up again once the context is back.
+  // The segmenter's and face tracker's GPU state goes with the lost context. They are let go now, while their GPU
+  // calls are still harmless no-ops, and set up again once the context is back.
   private lost(): void {
     this.segmenterGeneration++;
     this.segmenter?.close();
     this.segmenter = null;
     this.segmenterState = this.stats.segmenter = "off";
+    this.trackerGeneration++;
+    this.tracker?.close();
+    this.tracker = null;
+    this.trackerState = this.stats.faceTracker = "off";
+    this.stats.faceDelegate = null;
   }
 
   private restored(): void {

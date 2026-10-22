@@ -57,6 +57,10 @@ export class Program {
     this.gl.uniform3f(this.at(name), x, y, z);
   }
 
+  vec4(name: string, x: number, y: number, z: number, w: number): void {
+    this.gl.uniform4f(this.at(name), x, y, z, w);
+  }
+
   ivec2(name: string, x: number, y: number): void {
     this.gl.uniform2i(this.at(name), x, y);
   }
