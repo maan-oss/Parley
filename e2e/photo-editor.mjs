@@ -141,7 +141,7 @@ try {
 
   // ===== 1. Draw, on a computer =====
   await A.goto(adaChat);
-  await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey.png"));
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey.png"));
   const editor = A.getByRole("dialog", { name: "Edit photo" });
   await editor.waitFor({ timeout: T });
   await A.locator("[data-editor-canvas]").waitFor({ timeout: T });
@@ -271,7 +271,7 @@ try {
   // ===== 4. Draw and Text on a phone, by touch =====
   const cdp = await ctxB.newCDPSession(B);
   const touch = (type, points) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points.map((p, i) => ({ x: p.x, y: p.y, id: i + 1 })) });
-  await B.locator('input[type=file][accept="image/*"]').first().setInputFiles(await greyPng(B, 600, 900, "grey-tall.png"));
+  await B.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(B, 600, 900, "grey-tall.png"));
   const phoneEditor = B.getByRole("dialog", { name: "Edit photo" });
   await phoneEditor.waitFor({ timeout: T });
   await B.locator("[data-editor-canvas]").waitFor({ timeout: T });
@@ -341,7 +341,7 @@ try {
     await setLanguage("ar");
     await A.goto(adaChat);
     log((await A.evaluate(() => document.documentElement.dir)) === "rtl", "the page is right to left in Arabic");
-    await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey-rtl.png"));
+    await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey-rtl.png"));
     const rtlEditor = A.locator("[role=dialog]:has([data-editor-stage])");
     await rtlEditor.waitFor({ timeout: T });
     const closeBox = await rtlEditor.locator("[data-editor-tool=close]").boundingBox();
