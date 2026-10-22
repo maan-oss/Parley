@@ -501,30 +501,30 @@ export const bg: Translation<typeof en> = {
   "callback.alertVoice": "Зададохте напомняне за пропуснатото гласово обаждане от {name}.",
   "callback.alertVideo": "Зададохте напомняне за пропуснатото видео обаждане от {name}.",
   "end.recordVideo": "Запиши видеосъобщение",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Фон",
+  "effects.tab.appearance": "Външен вид",
+  "effects.on": "Включено",
+  "effects.off": "Изключено",
+  "effects.touchUp.subtle": "Леко",
+  "effects.touchUp.smooth": "Гладко",
+  "effects.studioLight": "Студийна светлина",
+  "effects.framing": "Центрирай ме",
+  "effects.filter.bright": "Ярък",
+  "effects.filter.soft": "Мек",
+  "effects.filter.vivid": "Наситен",
+  "effects.filter.matte": "Матов",
+  "effects.filter.mono": "Черно-бял",
+  "effects.bg.slightBlur": "Леко размазване",
+  "effects.bg.addPhoto": "Ваша снимка",
+  "effects.bg.ownPhoto": "Снимка",
+  "effects.bg.removePhoto": "Премахни тази снимка",
+  "effects.bg.photoFailed": "Тази снимка не може да се използва. Опитайте с JPEG или PNG.",
+  "effects.bg.bookshelf": "Рафт с книги",
+  "effects.bg.plants": "Растения",
+  "effects.bg.plainWall": "Обикновена стена",
+  "effects.bg.studio": "Студио",
+  "effects.bg.homeOffice": "Домашен офис",
+  "effects.bg.library": "Библиотека",
+  "effects.bg.garden": "Градина",
+  "effects.bg.loft": "Лофт",
 };

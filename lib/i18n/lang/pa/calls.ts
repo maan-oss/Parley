@@ -501,30 +501,30 @@ export const pa: Translation<typeof en> = {
   "callback.alertVoice": "ਤੁਸੀਂ {name} ਵੱਲੋਂ ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ ਲਈ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕੀਤੀ ਹੈ।",
   "callback.alertVideo": "ਤੁਸੀਂ {name} ਵੱਲੋਂ ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ ਲਈ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕੀਤੀ ਹੈ।",
   "end.recordVideo": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਕਰੋ",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "ਬੈਕਗ੍ਰਾਊਂਡ",
+  "effects.tab.appearance": "ਦਿੱਖ",
+  "effects.on": "ਚਾਲੂ",
+  "effects.off": "ਬੰਦ",
+  "effects.touchUp.subtle": "ਹਲਕਾ",
+  "effects.touchUp.smooth": "ਮੁਲਾਇਮ",
+  "effects.studioLight": "ਸਟੂਡੀਓ ਲਾਈਟ",
+  "effects.framing": "ਵਿਚਕਾਰ ਰੱਖੋ",
+  "effects.filter.bright": "ਚਮਕੀਲਾ",
+  "effects.filter.soft": "ਨਰਮ",
+  "effects.filter.vivid": "ਗੂੜ੍ਹਾ",
+  "effects.filter.matte": "ਮੈਟ",
+  "effects.filter.mono": "ਕਾਲਾ-ਚਿੱਟਾ",
+  "effects.bg.slightBlur": "ਥੋੜ੍ਹਾ ਧੁੰਦਲਾ",
+  "effects.bg.addPhoto": "ਤੁਹਾਡੀ ਫ਼ੋਟੋ",
+  "effects.bg.ownPhoto": "ਫ਼ੋਟੋ",
+  "effects.bg.removePhoto": "ਇਹ ਫ਼ੋਟੋ ਹਟਾਓ",
+  "effects.bg.photoFailed": "ਇਹ ਤਸਵੀਰ ਵਰਤੀ ਨਹੀਂ ਜਾ ਸਕੀ। JPEG ਜਾਂ PNG ਅਜ਼ਮਾਓ।",
+  "effects.bg.bookshelf": "ਕਿਤਾਬਾਂ ਦੀ ਅਲਮਾਰੀ",
+  "effects.bg.plants": "ਪੌਦੇ",
+  "effects.bg.plainWall": "ਸਾਦੀ ਕੰਧ",
+  "effects.bg.studio": "ਸਟੂਡੀਓ",
+  "effects.bg.homeOffice": "ਘਰੇਲੂ ਦਫ਼ਤਰ",
+  "effects.bg.library": "ਲਾਇਬ੍ਰੇਰੀ",
+  "effects.bg.garden": "ਬਗ਼ੀਚਾ",
+  "effects.bg.loft": "ਲੌਫ਼ਟ",
 };

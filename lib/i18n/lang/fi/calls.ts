@@ -501,30 +501,30 @@ export const fi: Translation<typeof en> = {
   "callback.alertVoice": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä äänipuhelusta.",
   "callback.alertVideo": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä videopuhelusta.",
   "end.recordVideo": "Nauhoita videoviesti",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Tausta",
+  "effects.tab.appearance": "Ulkonäkö",
+  "effects.on": "Päällä",
+  "effects.off": "Pois",
+  "effects.touchUp.subtle": "Kevyt",
+  "effects.touchUp.smooth": "Sileä",
+  "effects.studioLight": "Studiovalo",
+  "effects.framing": "Keskitä minut",
+  "effects.filter.bright": "Kirkas",
+  "effects.filter.soft": "Pehmeä",
+  "effects.filter.vivid": "Eloisa",
+  "effects.filter.matte": "Matta",
+  "effects.filter.mono": "Mono",
+  "effects.bg.slightBlur": "Kevyt sumennus",
+  "effects.bg.addPhoto": "Oma kuva",
+  "effects.bg.ownPhoto": "Kuva",
+  "effects.bg.removePhoto": "Poista tämä kuva",
+  "effects.bg.photoFailed": "Kuvaa ei voitu käyttää. Kokeile JPEG- tai PNG-kuvaa.",
+  "effects.bg.bookshelf": "Kirjahylly",
+  "effects.bg.plants": "Kasvit",
+  "effects.bg.plainWall": "Tyhjä seinä",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Kotitoimisto",
+  "effects.bg.library": "Kirjasto",
+  "effects.bg.garden": "Puutarha",
+  "effects.bg.loft": "Loft",
 };

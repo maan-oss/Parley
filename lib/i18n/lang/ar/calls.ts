@@ -543,30 +543,30 @@ export const ar: Translation<typeof en> = {
   "callback.alertVoice": "لقد ضبطت تذكيرًا للمكالمة الصوتية الفائتة من {name}.",
   "callback.alertVideo": "لقد ضبطت تذكيرًا لمكالمة الفيديو الفائتة من {name}.",
   "end.recordVideo": "تسجيل رسالة فيديو",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "الخلفية",
+  "effects.tab.appearance": "المظهر",
+  "effects.on": "تشغيل",
+  "effects.off": "إيقاف",
+  "effects.touchUp.subtle": "خفيف",
+  "effects.touchUp.smooth": "ناعم",
+  "effects.studioLight": "إضاءة الاستوديو",
+  "effects.framing": "توسيط تلقائي",
+  "effects.filter.bright": "ساطع",
+  "effects.filter.soft": "هادئ",
+  "effects.filter.vivid": "زاهٍ",
+  "effects.filter.matte": "باهت",
+  "effects.filter.mono": "أبيض وأسود",
+  "effects.bg.slightBlur": "تمويه خفيف",
+  "effects.bg.addPhoto": "صورتك",
+  "effects.bg.ownPhoto": "صورة",
+  "effects.bg.removePhoto": "إزالة هذه الصورة",
+  "effects.bg.photoFailed": "تعذّر استخدام هذه الصورة. جرّب صورة JPEG أو PNG.",
+  "effects.bg.bookshelf": "رف كتب",
+  "effects.bg.plants": "نباتات",
+  "effects.bg.plainWall": "جدار سادة",
+  "effects.bg.studio": "استوديو",
+  "effects.bg.homeOffice": "مكتب منزلي",
+  "effects.bg.library": "مكتبة",
+  "effects.bg.garden": "حديقة",
+  "effects.bg.loft": "لوفت",
 };

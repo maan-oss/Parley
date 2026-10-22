@@ -515,30 +515,30 @@ export const ro: Translation<typeof en> = {
   "callback.alertVoice": "Ați setat un memento pentru apelul vocal pierdut de la {name}.",
   "callback.alertVideo": "Ați setat un memento pentru apelul video pierdut de la {name}.",
   "end.recordVideo": "Înregistrați un mesaj video",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Fundal",
+  "effects.tab.appearance": "Aspect",
+  "effects.on": "Activat",
+  "effects.off": "Dezactivat",
+  "effects.touchUp.subtle": "Subtilă",
+  "effects.touchUp.smooth": "Netezire",
+  "effects.studioLight": "Lumină de studio",
+  "effects.framing": "Centrare automată",
+  "effects.filter.bright": "Luminos",
+  "effects.filter.soft": "Delicat",
+  "effects.filter.vivid": "Viu",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Alb-negru",
+  "effects.bg.slightBlur": "Estompare ușoară",
+  "effects.bg.addPhoto": "Fotografia dvs.",
+  "effects.bg.ownPhoto": "Fotografie",
+  "effects.bg.removePhoto": "Eliminați această fotografie",
+  "effects.bg.photoFailed": "Imaginea nu a putut fi folosită. Încercați un JPEG sau PNG.",
+  "effects.bg.bookshelf": "Raft de cărți",
+  "effects.bg.plants": "Plante",
+  "effects.bg.plainWall": "Perete simplu",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Birou acasă",
+  "effects.bg.library": "Bibliotecă",
+  "effects.bg.garden": "Grădină",
+  "effects.bg.loft": "Loft",
 };

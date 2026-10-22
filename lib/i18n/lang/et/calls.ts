@@ -501,30 +501,30 @@ export const et: Translation<typeof en> = {
   "callback.alertVoice": "Seadsite meeldetuletuse {name} vastamata häälkõne kohta.",
   "callback.alertVideo": "Seadsite meeldetuletuse {name} vastamata videokõne kohta.",
   "end.recordVideo": "Salvesta videosõnum",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Taust",
+  "effects.tab.appearance": "Välimus",
+  "effects.on": "Sees",
+  "effects.off": "Väljas",
+  "effects.touchUp.subtle": "Õrn",
+  "effects.touchUp.smooth": "Sile",
+  "effects.studioLight": "Stuudiovalgus",
+  "effects.framing": "Hoia keskel",
+  "effects.filter.bright": "Hele",
+  "effects.filter.soft": "Pehme",
+  "effects.filter.vivid": "Erk",
+  "effects.filter.matte": "Matt",
+  "effects.filter.mono": "Mustvalge",
+  "effects.bg.slightBlur": "Kerge hägustus",
+  "effects.bg.addPhoto": "Oma foto",
+  "effects.bg.ownPhoto": "Foto",
+  "effects.bg.removePhoto": "Eemalda see foto",
+  "effects.bg.photoFailed": "Seda pilti ei õnnestunud kasutada. Proovi JPEG- või PNG-faili.",
+  "effects.bg.bookshelf": "Raamaturiiul",
+  "effects.bg.plants": "Taimed",
+  "effects.bg.plainWall": "Lihtne sein",
+  "effects.bg.studio": "Stuudio",
+  "effects.bg.homeOffice": "Kodukontor",
+  "effects.bg.library": "Raamatukogu",
+  "effects.bg.garden": "Aed",
+  "effects.bg.loft": "Loft",
 };

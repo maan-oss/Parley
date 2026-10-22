@@ -501,30 +501,30 @@ export const rw: Translation<typeof en> = {
   "callback.alertVoice": "Washyizeho ibyibutsa by’ihamagarwa ry’amajwi ryabuze riva kuri {name}.",
   "callback.alertVideo": "Washyizeho ibyibutsa by’ihamagarwa rya video ryabuze riva kuri {name}.",
   "end.recordVideo": "Fata ubutumwa bwa video",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Inyuma",
+  "effects.tab.appearance": "Isura",
+  "effects.on": "Biri gukora",
+  "effects.off": "Byazimye",
+  "effects.touchUp.subtle": "Gake",
+  "effects.touchUp.smooth": "Cyane",
+  "effects.studioLight": "Urumuri rwa sitidiyo",
+  "effects.framing": "Nshyira hagati",
+  "effects.filter.bright": "Kimurika",
+  "effects.filter.soft": "Cyoroheje",
+  "effects.filter.vivid": "Kirabagirana",
+  "effects.filter.matte": "Kidabengerana",
+  "effects.filter.mono": "Umukara n’umweru",
+  "effects.bg.slightBlur": "Kujijisha gake",
+  "effects.bg.addPhoto": "Ifoto yawe",
+  "effects.bg.ownPhoto": "Ifoto",
+  "effects.bg.removePhoto": "Kuraho iyi foto",
+  "effects.bg.photoFailed": "Iyo foto ntiyashoboye gukoreshwa. Gerageza JPEG cyangwa PNG.",
+  "effects.bg.bookshelf": "Akabati k’ibitabo",
+  "effects.bg.plants": "Ibimera",
+  "effects.bg.plainWall": "Urukuta rudatatse",
+  "effects.bg.studio": "Sitidiyo",
+  "effects.bg.homeOffice": "Ibiro byo mu rugo",
+  "effects.bg.library": "Isomero",
+  "effects.bg.garden": "Ubusitani",
+  "effects.bg.loft": "Inzu y’amatafari",
 };

@@ -501,30 +501,30 @@ export const mr: Translation<typeof en> = {
   "callback.alertVoice": "तुम्ही {name} कडून आलेल्या चुकलेल्या व्हॉइस कॉलसाठी आठवण सेट केली आहे.",
   "callback.alertVideo": "तुम्ही {name} कडून आलेल्या चुकलेल्या व्हिडिओ कॉलसाठी आठवण सेट केली आहे.",
   "end.recordVideo": "व्हिडिओ संदेश रेकॉर्ड करा",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "पार्श्वभूमी",
+  "effects.tab.appearance": "रूप",
+  "effects.on": "चालू",
+  "effects.off": "बंद",
+  "effects.touchUp.subtle": "सौम्य",
+  "effects.touchUp.smooth": "मुलायम",
+  "effects.studioLight": "स्टुडिओ लाइट",
+  "effects.framing": "मध्यभागी ठेवा",
+  "effects.filter.bright": "उजळ",
+  "effects.filter.soft": "मऊ",
+  "effects.filter.vivid": "चमकदार",
+  "effects.filter.matte": "मॅट",
+  "effects.filter.mono": "कृष्णधवल",
+  "effects.bg.slightBlur": "हलका ब्लर",
+  "effects.bg.addPhoto": "तुमचा फोटो",
+  "effects.bg.ownPhoto": "फोटो",
+  "effects.bg.removePhoto": "हा फोटो काढा",
+  "effects.bg.photoFailed": "तो फोटो वापरता आला नाही. JPEG किंवा PNG वापरून पाहा.",
+  "effects.bg.bookshelf": "पुस्तकांचे कपाट",
+  "effects.bg.plants": "रोपे",
+  "effects.bg.plainWall": "साधी भिंत",
+  "effects.bg.studio": "स्टुडिओ",
+  "effects.bg.homeOffice": "होम ऑफिस",
+  "effects.bg.library": "ग्रंथालय",
+  "effects.bg.garden": "बाग",
+  "effects.bg.loft": "लॉफ्ट",
 };

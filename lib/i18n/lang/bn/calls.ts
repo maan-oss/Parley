@@ -501,30 +501,30 @@ export const bn: Translation<typeof en> = {
   "callback.alertVoice": "আপনি {name}-এর মিসড ভয়েস কলের জন্য একটি রিমাইন্ডার সেট করেছিলেন।",
   "callback.alertVideo": "আপনি {name}-এর মিসড ভিডিও কলের জন্য একটি রিমাইন্ডার সেট করেছিলেন।",
   "end.recordVideo": "ভিডিও মেসেজ রেকর্ড করুন",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "ব্যাকগ্রাউন্ড",
+  "effects.tab.appearance": "চেহারা",
+  "effects.on": "চালু",
+  "effects.off": "বন্ধ",
+  "effects.touchUp.subtle": "হালকা",
+  "effects.touchUp.smooth": "মসৃণ",
+  "effects.studioLight": "স্টুডিও লাইট",
+  "effects.framing": "আমাকে মাঝে রাখুন",
+  "effects.filter.bright": "উজ্জ্বল",
+  "effects.filter.soft": "কোমল",
+  "effects.filter.vivid": "প্রাণবন্ত",
+  "effects.filter.matte": "ম্যাট",
+  "effects.filter.mono": "সাদাকালো",
+  "effects.bg.slightBlur": "হালকা ঝাপসা",
+  "effects.bg.addPhoto": "আপনার ছবি",
+  "effects.bg.ownPhoto": "ছবি",
+  "effects.bg.removePhoto": "এই ছবিটি সরান",
+  "effects.bg.photoFailed": "ছবিটি ব্যবহার করা যায়নি। JPEG বা PNG দিয়ে চেষ্টা করুন।",
+  "effects.bg.bookshelf": "বইয়ের তাক",
+  "effects.bg.plants": "গাছপালা",
+  "effects.bg.plainWall": "সাদামাটা দেয়াল",
+  "effects.bg.studio": "স্টুডিও",
+  "effects.bg.homeOffice": "হোম অফিস",
+  "effects.bg.library": "লাইব্রেরি",
+  "effects.bg.garden": "বাগান",
+  "effects.bg.loft": "লফট",
 };

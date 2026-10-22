@@ -501,30 +501,30 @@ export const sw: Translation<typeof en> = {
   "callback.alertVoice": "Uliweka kikumbusho kwa simu ya sauti iliyokosekana kutoka kwa {name}.",
   "callback.alertVideo": "Uliweka kikumbusho kwa simu ya video iliyokosekana kutoka kwa {name}.",
   "end.recordVideo": "Rekodi ujumbe wa video",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Mandharinyuma",
+  "effects.tab.appearance": "Mwonekano",
+  "effects.on": "Imewashwa",
+  "effects.off": "Imezimwa",
+  "effects.touchUp.subtle": "Kidogo",
+  "effects.touchUp.smooth": "Laini",
+  "effects.studioLight": "Mwanga wa studio",
+  "effects.framing": "Niweke katikati",
+  "effects.filter.bright": "Mwangaza",
+  "effects.filter.soft": "Ulaini",
+  "effects.filter.vivid": "Rangi kali",
+  "effects.filter.matte": "Kufifia",
+  "effects.filter.mono": "Nyeusi na nyeupe",
+  "effects.bg.slightBlur": "Ukungu kidogo",
+  "effects.bg.addPhoto": "Picha yako",
+  "effects.bg.ownPhoto": "Picha",
+  "effects.bg.removePhoto": "Ondoa picha hii",
+  "effects.bg.photoFailed": "Picha hiyo haikuweza kutumika. Jaribu JPEG au PNG.",
+  "effects.bg.bookshelf": "Kabati la vitabu",
+  "effects.bg.plants": "Mimea",
+  "effects.bg.plainWall": "Ukuta mtupu",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Ofisi ya nyumbani",
+  "effects.bg.library": "Maktaba",
+  "effects.bg.garden": "Bustani",
+  "effects.bg.loft": "Matofali",
 };

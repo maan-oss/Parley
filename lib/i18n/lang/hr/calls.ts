@@ -511,30 +511,30 @@ export const hr: Translation<typeof en> = {
   "callback.alertVoice": "Postavili ste podsjetnik za propušteni glasovni poziv od {name}.",
   "callback.alertVideo": "Postavili ste podsjetnik za propušteni video poziv od {name}.",
   "end.recordVideo": "Snimi video poruku",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Pozadina",
+  "effects.tab.appearance": "Izgled",
+  "effects.on": "Uključeno",
+  "effects.off": "Isključeno",
+  "effects.touchUp.subtle": "Blago",
+  "effects.touchUp.smooth": "Glatko",
+  "effects.studioLight": "Studijsko svjetlo",
+  "effects.framing": "Centriraj me",
+  "effects.filter.bright": "Svijetlo",
+  "effects.filter.soft": "Meko",
+  "effects.filter.vivid": "Živo",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Crno-bijelo",
+  "effects.bg.slightBlur": "Blago zamućenje",
+  "effects.bg.addPhoto": "Vaša fotografija",
+  "effects.bg.ownPhoto": "Fotografija",
+  "effects.bg.removePhoto": "Ukloni ovu fotografiju",
+  "effects.bg.photoFailed": "Nije moguće upotrijebiti tu sliku. Pokušajte s JPEG ili PNG datotekom.",
+  "effects.bg.bookshelf": "Polica s knjigama",
+  "effects.bg.plants": "Biljke",
+  "effects.bg.plainWall": "Običan zid",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Kućni ured",
+  "effects.bg.library": "Knjižnica",
+  "effects.bg.garden": "Vrt",
+  "effects.bg.loft": "Loft",
 };

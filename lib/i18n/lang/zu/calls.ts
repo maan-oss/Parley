@@ -501,30 +501,30 @@ export const zu: Translation<typeof en> = {
   "callback.alertVoice": "Usethe isikhumbuzo sekholi yezwi engaphendulwanga evela ku-{name}.",
   "callback.alertVideo": "Usethe isikhumbuzo sekholi yevidiyo engaphendulwanga evela ku-{name}.",
   "end.recordVideo": "Rekhoda umlayezo wevidiyo",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Ingemuva",
+  "effects.tab.appearance": "Ukubukeka",
+  "effects.on": "Kuvuliwe",
+  "effects.off": "Kuvaliwe",
+  "effects.touchUp.subtle": "Kancane",
+  "effects.touchUp.smooth": "Bushelelezi",
+  "effects.studioLight": "Ukukhanya kwesitudiyo",
+  "effects.framing": "Ngigcine phakathi",
+  "effects.filter.bright": "Kukhanyile",
+  "effects.filter.soft": "Kuthambile",
+  "effects.filter.vivid": "Kugqamile",
+  "effects.filter.matte": "Kufiphele",
+  "effects.filter.mono": "Mnyama namhlophe",
+  "effects.bg.slightBlur": "Fiphalisa kancane",
+  "effects.bg.addPhoto": "Isithombe sakho",
+  "effects.bg.ownPhoto": "Isithombe",
+  "effects.bg.removePhoto": "Susa lesi sithombe",
+  "effects.bg.photoFailed": "Leso sithombe asikwazanga ukusetshenziswa. Zama i-JPEG noma i-PNG.",
+  "effects.bg.bookshelf": "Ishalofu lezincwadi",
+  "effects.bg.plants": "Izitshalo",
+  "effects.bg.plainWall": "Udonga olungenalutho",
+  "effects.bg.studio": "Isitudiyo",
+  "effects.bg.homeOffice": "Ihhovisi lasekhaya",
+  "effects.bg.library": "Umtapo wezincwadi",
+  "effects.bg.garden": "Ingadi",
+  "effects.bg.loft": "Izitini",
 };

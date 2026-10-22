@@ -501,30 +501,30 @@ export const az: Translation<typeof en> = {
   "callback.alertVoice": "{name} şəxsindən buraxılmış səsli zəng üçün xatırlatma qurmusunuz.",
   "callback.alertVideo": "{name} şəxsindən buraxılmış video zəng üçün xatırlatma qurmusunuz.",
   "end.recordVideo": "Video mesaj yaz",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Fon",
+  "effects.tab.appearance": "Görünüş",
+  "effects.on": "Aktiv",
+  "effects.off": "Söndürülüb",
+  "effects.touchUp.subtle": "Yüngül",
+  "effects.touchUp.smooth": "Hamar",
+  "effects.studioLight": "Studiya işığı",
+  "effects.framing": "Məni mərkəzlə",
+  "effects.filter.bright": "Parlaq",
+  "effects.filter.soft": "Yumşaq",
+  "effects.filter.vivid": "Canlı",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Ağ-qara",
+  "effects.bg.slightBlur": "Yüngül bulanıq",
+  "effects.bg.addPhoto": "Şəkliniz",
+  "effects.bg.ownPhoto": "Şəkil",
+  "effects.bg.removePhoto": "Bu şəkli sil",
+  "effects.bg.photoFailed": "Bu şəkildən istifadə etmək olmadı. JPEG və ya PNG faylı sınayın.",
+  "effects.bg.bookshelf": "Kitab rəfi",
+  "effects.bg.plants": "Bitkilər",
+  "effects.bg.plainWall": "Sadə divar",
+  "effects.bg.studio": "Studiya",
+  "effects.bg.homeOffice": "Ev ofisi",
+  "effects.bg.library": "Kitabxana",
+  "effects.bg.garden": "Bağ",
+  "effects.bg.loft": "Loft",
 };

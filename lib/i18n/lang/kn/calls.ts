@@ -501,30 +501,30 @@ export const kn: Translation<typeof en> = {
   "callback.alertVoice": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
   "callback.alertVideo": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
   "end.recordVideo": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "ಹಿನ್ನೆಲೆ",
+  "effects.tab.appearance": "ನೋಟ",
+  "effects.on": "ಆನ್",
+  "effects.off": "ಆಫ್",
+  "effects.touchUp.subtle": "ಸೌಮ್ಯ",
+  "effects.touchUp.smooth": "ನಯ",
+  "effects.studioLight": "ಸ್ಟುಡಿಯೋ ಲೈಟ್",
+  "effects.framing": "ನನ್ನನ್ನು ಮಧ್ಯದಲ್ಲಿಡಿ",
+  "effects.filter.bright": "ಪ್ರಕಾಶಮಾನ",
+  "effects.filter.soft": "ಮೃದು",
+  "effects.filter.vivid": "ಗಾಢ",
+  "effects.filter.matte": "ಮ್ಯಾಟ್",
+  "effects.filter.mono": "ಕಪ್ಪು-ಬಿಳುಪು",
+  "effects.bg.slightBlur": "ಸ್ವಲ್ಪ ಮಸುಕು",
+  "effects.bg.addPhoto": "ನಿಮ್ಮ ಫೋಟೋ",
+  "effects.bg.ownPhoto": "ಫೋಟೋ",
+  "effects.bg.removePhoto": "ಈ ಫೋಟೋ ತೆಗೆದುಹಾಕಿ",
+  "effects.bg.photoFailed": "ಆ ಚಿತ್ರವನ್ನು ಬಳಸಲಾಗಲಿಲ್ಲ. JPEG ಅಥವಾ PNG ಪ್ರಯತ್ನಿಸಿ.",
+  "effects.bg.bookshelf": "ಪುಸ್ತಕದ ಕಪಾಟು",
+  "effects.bg.plants": "ಗಿಡಗಳು",
+  "effects.bg.plainWall": "ಸರಳ ಗೋಡೆ",
+  "effects.bg.studio": "ಸ್ಟುಡಿಯೋ",
+  "effects.bg.homeOffice": "ಮನೆ ಕಚೇರಿ",
+  "effects.bg.library": "ಗ್ರಂಥಾಲಯ",
+  "effects.bg.garden": "ಉದ್ಯಾನ",
+  "effects.bg.loft": "ಲಾಫ್ಟ್",
 };

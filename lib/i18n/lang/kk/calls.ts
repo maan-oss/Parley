@@ -501,30 +501,30 @@ export const kk: Translation<typeof en> = {
   "callback.alertVoice": "{name} адамынан өткізіп алынған дауыстық қоңырау үшін еске салғыш орнаттыңыз.",
   "callback.alertVideo": "{name} адамынан өткізіп алынған бейнеқоңырау үшін еске салғыш орнаттыңыз.",
   "end.recordVideo": "Бейнехабар жазу",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Фон",
+  "effects.tab.appearance": "Сыртқы түр",
+  "effects.on": "Қосулы",
+  "effects.off": "Өшірулі",
+  "effects.touchUp.subtle": "Жеңіл",
+  "effects.touchUp.smooth": "Тегіс",
+  "effects.studioLight": "Студия жарығы",
+  "effects.framing": "Ортада ұстау",
+  "effects.filter.bright": "Ашық",
+  "effects.filter.soft": "Жұмсақ",
+  "effects.filter.vivid": "Қанық",
+  "effects.filter.matte": "Солғын",
+  "effects.filter.mono": "Ақ-қара",
+  "effects.bg.slightBlur": "Аздап бұлыңғыр",
+  "effects.bg.addPhoto": "Өз суретіңіз",
+  "effects.bg.ownPhoto": "Сурет",
+  "effects.bg.removePhoto": "Бұл суретті алып тастау",
+  "effects.bg.photoFailed": "Бұл суретті пайдалану мүмкін болмады. JPEG не PNG файлын көріңіз.",
+  "effects.bg.bookshelf": "Кітап сөресі",
+  "effects.bg.plants": "Өсімдіктер",
+  "effects.bg.plainWall": "Жай қабырға",
+  "effects.bg.studio": "Студия",
+  "effects.bg.homeOffice": "Үй кеңсесі",
+  "effects.bg.library": "Кітапхана",
+  "effects.bg.garden": "Бақ",
+  "effects.bg.loft": "Лофт",
 };

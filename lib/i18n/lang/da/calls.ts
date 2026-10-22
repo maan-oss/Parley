@@ -501,30 +501,30 @@ export const da: Translation<typeof en> = {
   "callback.alertVoice": "Du har sat en påmindelse for det ubesvarede taleopkald fra {name}.",
   "callback.alertVideo": "Du har sat en påmindelse for det ubesvarede videoopkald fra {name}.",
   "end.recordVideo": "Optag videobesked",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Baggrund",
+  "effects.tab.appearance": "Udseende",
+  "effects.on": "Til",
+  "effects.off": "Fra",
+  "effects.touchUp.subtle": "Diskret",
+  "effects.touchUp.smooth": "Glat",
+  "effects.studioLight": "Studiolys",
+  "effects.framing": "Centrér mig",
+  "effects.filter.bright": "Lys",
+  "effects.filter.soft": "Blød",
+  "effects.filter.vivid": "Levende",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Mono",
+  "effects.bg.slightBlur": "Let slør",
+  "effects.bg.addPhoto": "Dit billede",
+  "effects.bg.ownPhoto": "Billede",
+  "effects.bg.removePhoto": "Fjern dette billede",
+  "effects.bg.photoFailed": "Billedet kunne ikke bruges. Prøv en JPEG eller PNG.",
+  "effects.bg.bookshelf": "Bogreol",
+  "effects.bg.plants": "Planter",
+  "effects.bg.plainWall": "Ensfarvet væg",
+  "effects.bg.studio": "Studie",
+  "effects.bg.homeOffice": "Hjemmekontor",
+  "effects.bg.library": "Bibliotek",
+  "effects.bg.garden": "Have",
+  "effects.bg.loft": "Industriloft",
 };

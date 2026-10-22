@@ -501,30 +501,30 @@ export const sv: Translation<typeof en> = {
   "callback.alertVoice": "Ni ställde in en påminnelse för det missade röstsamtalet från {name}.",
   "callback.alertVideo": "Ni ställde in en påminnelse för det missade videosamtalet från {name}.",
   "end.recordVideo": "Spela in videomeddelande",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Bakgrund",
+  "effects.tab.appearance": "Utseende",
+  "effects.on": "På",
+  "effects.off": "Av",
+  "effects.touchUp.subtle": "Diskret",
+  "effects.touchUp.smooth": "Slät",
+  "effects.studioLight": "Studioljus",
+  "effects.framing": "Centrera mig",
+  "effects.filter.bright": "Ljus",
+  "effects.filter.soft": "Mjuk",
+  "effects.filter.vivid": "Livfull",
+  "effects.filter.matte": "Matt",
+  "effects.filter.mono": "Svartvit",
+  "effects.bg.slightBlur": "Lätt oskärpa",
+  "effects.bg.addPhoto": "Ditt foto",
+  "effects.bg.ownPhoto": "Foto",
+  "effects.bg.removePhoto": "Ta bort det här fotot",
+  "effects.bg.photoFailed": "Den bilden kunde inte användas. Prova en JPEG- eller PNG-fil.",
+  "effects.bg.bookshelf": "Bokhylla",
+  "effects.bg.plants": "Växter",
+  "effects.bg.plainWall": "Enkel vägg",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Hemmakontor",
+  "effects.bg.library": "Bibliotek",
+  "effects.bg.garden": "Trädgård",
+  "effects.bg.loft": "Loft",
 };

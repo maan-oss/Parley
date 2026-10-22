@@ -502,30 +502,30 @@ export const he: Translation<typeof en> = {
   "callback.alertVoice": "הגדרת תזכורת לשיחה הקולית מ-{name} שלא נענתה.",
   "callback.alertVideo": "הגדרת תזכורת לשיחת הווידאו מ-{name} שלא נענתה.",
   "end.recordVideo": "הקלט הודעת וידאו",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "רקע",
+  "effects.tab.appearance": "מראה",
+  "effects.on": "פועל",
+  "effects.off": "כבוי",
+  "effects.touchUp.subtle": "עדין",
+  "effects.touchUp.smooth": "חלק",
+  "effects.studioLight": "תאורת סטודיו",
+  "effects.framing": "מרכוז אוטומטי",
+  "effects.filter.bright": "בהיר",
+  "effects.filter.soft": "רך",
+  "effects.filter.vivid": "חי",
+  "effects.filter.matte": "מט",
+  "effects.filter.mono": "מונו",
+  "effects.bg.slightBlur": "טשטוש קל",
+  "effects.bg.addPhoto": "התמונה שלך",
+  "effects.bg.ownPhoto": "תמונה",
+  "effects.bg.removePhoto": "הסר את התמונה הזו",
+  "effects.bg.photoFailed": "לא הצלחנו להשתמש בתמונה הזו. נסה קובץ JPEG או PNG.",
+  "effects.bg.bookshelf": "מדף ספרים",
+  "effects.bg.plants": "צמחים",
+  "effects.bg.plainWall": "קיר חלק",
+  "effects.bg.studio": "סטודיו",
+  "effects.bg.homeOffice": "משרד ביתי",
+  "effects.bg.library": "ספרייה",
+  "effects.bg.garden": "גינה",
+  "effects.bg.loft": "לופט",
 };

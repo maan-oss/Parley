@@ -501,30 +501,30 @@ export const ka: Translation<typeof en> = {
   "callback.alertVoice": "{name}-ის გამოტოვებული ხმოვანი ზარისთვის შეხსენება დააყენეთ.",
   "callback.alertVideo": "{name}-ის გამოტოვებული ვიდეოზარისთვის შეხსენება დააყენეთ.",
   "end.recordVideo": "ვიდეოშეტყობინების ჩაწერა",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "ფონი",
+  "effects.tab.appearance": "გარეგნობა",
+  "effects.on": "ჩართული",
+  "effects.off": "გამორთული",
+  "effects.touchUp.subtle": "მსუბუქი",
+  "effects.touchUp.smooth": "გლუვი",
+  "effects.studioLight": "სტუდიური შუქი",
+  "effects.framing": "ცენტრირება",
+  "effects.filter.bright": "ნათელი",
+  "effects.filter.soft": "რბილი",
+  "effects.filter.vivid": "ცოცხალი",
+  "effects.filter.matte": "მქრქალი",
+  "effects.filter.mono": "შავ-თეთრი",
+  "effects.bg.slightBlur": "სუსტი გაბუნდოვნება",
+  "effects.bg.addPhoto": "თქვენი ფოტო",
+  "effects.bg.ownPhoto": "ფოტო",
+  "effects.bg.removePhoto": "ამ ფოტოს წაშლა",
+  "effects.bg.photoFailed": "ამ სურათის გამოყენება ვერ მოხერხდა. სცადეთ JPEG ან PNG.",
+  "effects.bg.bookshelf": "წიგნების თარო",
+  "effects.bg.plants": "მცენარეები",
+  "effects.bg.plainWall": "უბრალო კედელი",
+  "effects.bg.studio": "სტუდია",
+  "effects.bg.homeOffice": "სახლის ოფისი",
+  "effects.bg.library": "ბიბლიოთეკა",
+  "effects.bg.garden": "ბაღი",
+  "effects.bg.loft": "ლოფტი",
 };

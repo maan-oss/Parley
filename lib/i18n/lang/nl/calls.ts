@@ -501,30 +501,30 @@ export const nl: Translation<typeof en> = {
   "callback.alertVoice": "U heeft een herinnering ingesteld voor de gemiste spraakoproep van {name}.",
   "callback.alertVideo": "U heeft een herinnering ingesteld voor de gemiste videooproep van {name}.",
   "end.recordVideo": "Videobericht opnemen",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Achtergrond",
+  "effects.tab.appearance": "Uiterlijk",
+  "effects.on": "Aan",
+  "effects.off": "Uit",
+  "effects.touchUp.subtle": "Subtiel",
+  "effects.touchUp.smooth": "Glad",
+  "effects.studioLight": "Studiolicht",
+  "effects.framing": "Centreren",
+  "effects.filter.bright": "Helder",
+  "effects.filter.soft": "Zacht",
+  "effects.filter.vivid": "Levendig",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Zwart-wit",
+  "effects.bg.slightBlur": "Licht vervagen",
+  "effects.bg.addPhoto": "Eigen foto",
+  "effects.bg.ownPhoto": "Foto",
+  "effects.bg.removePhoto": "Deze foto verwijderen",
+  "effects.bg.photoFailed": "Die afbeelding kon niet worden gebruikt. Probeer een JPEG of PNG.",
+  "effects.bg.bookshelf": "Boekenkast",
+  "effects.bg.plants": "Planten",
+  "effects.bg.plainWall": "Effen muur",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Thuiskantoor",
+  "effects.bg.library": "Bibliotheek",
+  "effects.bg.garden": "Tuin",
+  "effects.bg.loft": "Loft",
 };

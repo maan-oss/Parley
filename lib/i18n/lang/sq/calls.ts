@@ -501,30 +501,30 @@ export const sq: Translation<typeof en> = {
   "callback.alertVoice": "Keni vendosur një kujtesë për telefonatën zanore të humbur nga {name}.",
   "callback.alertVideo": "Keni vendosur një kujtesë për telefonatën video të humbur nga {name}.",
   "end.recordVideo": "Regjistro mesazh video",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Sfondi",
+  "effects.tab.appearance": "Pamja",
+  "effects.on": "Aktiv",
+  "effects.off": "Joaktiv",
+  "effects.touchUp.subtle": "I lehtë",
+  "effects.touchUp.smooth": "I lëmuar",
+  "effects.studioLight": "Dritë studioje",
+  "effects.framing": "Në qendër",
+  "effects.filter.bright": "I ndritshëm",
+  "effects.filter.soft": "I butë",
+  "effects.filter.vivid": "I gjallë",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Bardh e zi",
+  "effects.bg.slightBlur": "Turbullim i lehtë",
+  "effects.bg.addPhoto": "Fotoja juaj",
+  "effects.bg.ownPhoto": "Fotoja",
+  "effects.bg.removePhoto": "Hiq këtë foto",
+  "effects.bg.photoFailed": "Kjo foto nuk mund të përdorej. Provoni një JPEG ose PNG.",
+  "effects.bg.bookshelf": "Rafti i librave",
+  "effects.bg.plants": "Bimët",
+  "effects.bg.plainWall": "Muri i thjeshtë",
+  "effects.bg.studio": "Studioja",
+  "effects.bg.homeOffice": "Zyra në shtëpi",
+  "effects.bg.library": "Biblioteka",
+  "effects.bg.garden": "Kopshti",
+  "effects.bg.loft": "Lofti",
 };

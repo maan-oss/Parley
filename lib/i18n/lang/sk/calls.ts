@@ -511,30 +511,30 @@ export const sk: Translation<typeof en> = {
   "callback.alertVoice": "Nastavili ste si pripomienku na zmeškaný hlasový hovor od {name}.",
   "callback.alertVideo": "Nastavili ste si pripomienku na zmeškaný video hovor od {name}.",
   "end.recordVideo": "Nahrať videosprávu",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Pozadie",
+  "effects.tab.appearance": "Vzhľad",
+  "effects.on": "Zapnuté",
+  "effects.off": "Vypnuté",
+  "effects.touchUp.subtle": "Mierna",
+  "effects.touchUp.smooth": "Výrazná",
+  "effects.studioLight": "Štúdiové svetlo",
+  "effects.framing": "Centrovanie",
+  "effects.filter.bright": "Jasný",
+  "effects.filter.soft": "Jemný",
+  "effects.filter.vivid": "Živý",
+  "effects.filter.matte": "Matný",
+  "effects.filter.mono": "Čiernobiely",
+  "effects.bg.slightBlur": "Mierne rozmazanie",
+  "effects.bg.addPhoto": "Vaša fotka",
+  "effects.bg.ownPhoto": "Fotka",
+  "effects.bg.removePhoto": "Odstrániť túto fotku",
+  "effects.bg.photoFailed": "Tento obrázok sa nepodarilo použiť. Skúste JPEG alebo PNG.",
+  "effects.bg.bookshelf": "Polica s knihami",
+  "effects.bg.plants": "Rastliny",
+  "effects.bg.plainWall": "Holá stena",
+  "effects.bg.studio": "Štúdio",
+  "effects.bg.homeOffice": "Domáca kancelária",
+  "effects.bg.library": "Knižnica",
+  "effects.bg.garden": "Záhrada",
+  "effects.bg.loft": "Loft",
 };

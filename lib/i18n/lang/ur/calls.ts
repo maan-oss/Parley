@@ -501,30 +501,30 @@ export const ur: Translation<typeof en> = {
   "callback.alertVoice": "آپ نے {name} کی چھوٹی ہوئی صوتی کال کے لیے یاد دہانی سیٹ کی تھی۔",
   "callback.alertVideo": "آپ نے {name} کی چھوٹی ہوئی ویڈیو کال کے لیے یاد دہانی سیٹ کی تھی۔",
   "end.recordVideo": "ویڈیو پیغام ریکارڈ کریں",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "پس منظر",
+  "effects.tab.appearance": "ظاہری شکل",
+  "effects.on": "آن",
+  "effects.off": "بند",
+  "effects.touchUp.subtle": "ہلکا",
+  "effects.touchUp.smooth": "ہموار",
+  "effects.studioLight": "اسٹوڈیو لائٹ",
+  "effects.framing": "مجھے بیچ میں رکھیں",
+  "effects.filter.bright": "روشن",
+  "effects.filter.soft": "نرم",
+  "effects.filter.vivid": "شوخ",
+  "effects.filter.matte": "میٹ",
+  "effects.filter.mono": "سیاہ و سفید",
+  "effects.bg.slightBlur": "ہلکا بلر",
+  "effects.bg.addPhoto": "آپ کی تصویر",
+  "effects.bg.ownPhoto": "تصویر",
+  "effects.bg.removePhoto": "یہ تصویر ہٹائیں",
+  "effects.bg.photoFailed": "یہ تصویر استعمال نہیں ہو سکی۔ JPEG یا PNG آزمائیں۔",
+  "effects.bg.bookshelf": "کتابوں کی الماری",
+  "effects.bg.plants": "پودے",
+  "effects.bg.plainWall": "سادہ دیوار",
+  "effects.bg.studio": "اسٹوڈیو",
+  "effects.bg.homeOffice": "ہوم آفس",
+  "effects.bg.library": "لائبریری",
+  "effects.bg.garden": "باغ",
+  "effects.bg.loft": "لوفٹ",
 };

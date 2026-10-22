@@ -501,30 +501,30 @@ export const th: Translation<typeof en> = {
   "callback.alertVoice": "คุณตั้งการเตือนสำหรับสายโทรเสียงที่ไม่ได้รับจาก {name}",
   "callback.alertVideo": "คุณตั้งการเตือนสำหรับสายโทรวิดีโอที่ไม่ได้รับจาก {name}",
   "end.recordVideo": "อัดข้อความวิดีโอ",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "พื้นหลัง",
+  "effects.tab.appearance": "รูปลักษณ์",
+  "effects.on": "เปิด",
+  "effects.off": "ปิด",
+  "effects.touchUp.subtle": "เล็กน้อย",
+  "effects.touchUp.smooth": "เนียน",
+  "effects.studioLight": "ไฟสตูดิโอ",
+  "effects.framing": "จัดให้อยู่กลาง",
+  "effects.filter.bright": "สว่าง",
+  "effects.filter.soft": "นุ่มนวล",
+  "effects.filter.vivid": "สดใส",
+  "effects.filter.matte": "แมตต์",
+  "effects.filter.mono": "ขาวดำ",
+  "effects.bg.slightBlur": "เบลอเล็กน้อย",
+  "effects.bg.addPhoto": "รูปของคุณ",
+  "effects.bg.ownPhoto": "รูปภาพ",
+  "effects.bg.removePhoto": "นำรูปภาพนี้ออก",
+  "effects.bg.photoFailed": "ใช้รูปภาพนั้นไม่ได้ ลองใช้ JPEG หรือ PNG",
+  "effects.bg.bookshelf": "ชั้นหนังสือ",
+  "effects.bg.plants": "ต้นไม้",
+  "effects.bg.plainWall": "ผนังเรียบ",
+  "effects.bg.studio": "สตูดิโอ",
+  "effects.bg.homeOffice": "ห้องทำงานที่บ้าน",
+  "effects.bg.library": "ห้องสมุด",
+  "effects.bg.garden": "สวน",
+  "effects.bg.loft": "ลอฟต์",
 };

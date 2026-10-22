@@ -501,30 +501,30 @@ export const zhTW: Translation<typeof en> = {
   "callback.alertVoice": "你為來自 {name} 的未接語音通話設定了提醒。",
   "callback.alertVideo": "你為來自 {name} 的未接視訊通話設定了提醒。",
   "end.recordVideo": "錄製影片訊息",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "背景",
+  "effects.tab.appearance": "外觀",
+  "effects.on": "開啟",
+  "effects.off": "關閉",
+  "effects.touchUp.subtle": "輕度",
+  "effects.touchUp.smooth": "磨皮",
+  "effects.studioLight": "攝影棚燈光",
+  "effects.framing": "人物置中",
+  "effects.filter.bright": "明亮",
+  "effects.filter.soft": "柔和",
+  "effects.filter.vivid": "鮮豔",
+  "effects.filter.matte": "霧面",
+  "effects.filter.mono": "黑白",
+  "effects.bg.slightBlur": "輕微模糊",
+  "effects.bg.addPhoto": "你的照片",
+  "effects.bg.ownPhoto": "照片",
+  "effects.bg.removePhoto": "移除此照片",
+  "effects.bg.photoFailed": "無法使用此照片。請試試 JPEG 或 PNG 格式。",
+  "effects.bg.bookshelf": "書架",
+  "effects.bg.plants": "植物",
+  "effects.bg.plainWall": "素色牆面",
+  "effects.bg.studio": "攝影棚",
+  "effects.bg.homeOffice": "書房",
+  "effects.bg.library": "圖書館",
+  "effects.bg.garden": "花園",
+  "effects.bg.loft": "工業風",
 };

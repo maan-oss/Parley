@@ -501,30 +501,30 @@ export const vi: Translation<typeof en> = {
   "callback.alertVoice": "Bạn đã đặt lời nhắc cho cuộc gọi thoại nhỡ từ {name}.",
   "callback.alertVideo": "Bạn đã đặt lời nhắc cho cuộc gọi video nhỡ từ {name}.",
   "end.recordVideo": "Ghi tin nhắn video",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Phông nền",
+  "effects.tab.appearance": "Diện mạo",
+  "effects.on": "Bật",
+  "effects.off": "Tắt",
+  "effects.touchUp.subtle": "Nhẹ",
+  "effects.touchUp.smooth": "Mịn",
+  "effects.studioLight": "Đèn studio",
+  "effects.framing": "Căn giữa",
+  "effects.filter.bright": "Sáng",
+  "effects.filter.soft": "Dịu",
+  "effects.filter.vivid": "Rực rỡ",
+  "effects.filter.matte": "Matte",
+  "effects.filter.mono": "Đen trắng",
+  "effects.bg.slightBlur": "Làm mờ nhẹ",
+  "effects.bg.addPhoto": "Ảnh của bạn",
+  "effects.bg.ownPhoto": "Ảnh",
+  "effects.bg.removePhoto": "Xóa ảnh này",
+  "effects.bg.photoFailed": "Không thể dùng ảnh đó. Hãy thử JPEG hoặc PNG.",
+  "effects.bg.bookshelf": "Giá sách",
+  "effects.bg.plants": "Cây xanh",
+  "effects.bg.plainWall": "Tường trơn",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Phòng làm việc",
+  "effects.bg.library": "Thư viện",
+  "effects.bg.garden": "Khu vườn",
+  "effects.bg.loft": "Loft",
 };

@@ -501,30 +501,30 @@ export const ms: Translation<typeof en> = {
   "callback.alertVoice": "Anda menetapkan peringatan untuk panggilan suara tidak dijawab daripada {name}.",
   "callback.alertVideo": "Anda menetapkan peringatan untuk panggilan video tidak dijawab daripada {name}.",
   "end.recordVideo": "Rakam mesej video",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Latar belakang",
+  "effects.tab.appearance": "Penampilan",
+  "effects.on": "Hidup",
+  "effects.off": "Mati",
+  "effects.touchUp.subtle": "Halus",
+  "effects.touchUp.smooth": "Licin",
+  "effects.studioLight": "Cahaya studio",
+  "effects.framing": "Tengahkan saya",
+  "effects.filter.bright": "Terang",
+  "effects.filter.soft": "Lembut",
+  "effects.filter.vivid": "Semarak",
+  "effects.filter.matte": "Pudar",
+  "effects.filter.mono": "Hitam putih",
+  "effects.bg.slightBlur": "Sedikit kabur",
+  "effects.bg.addPhoto": "Foto anda",
+  "effects.bg.ownPhoto": "Foto",
+  "effects.bg.removePhoto": "Alih keluar foto ini",
+  "effects.bg.photoFailed": "Gambar itu tidak dapat digunakan. Cuba JPEG atau PNG.",
+  "effects.bg.bookshelf": "Rak buku",
+  "effects.bg.plants": "Tumbuhan",
+  "effects.bg.plainWall": "Dinding kosong",
+  "effects.bg.studio": "Studio",
+  "effects.bg.homeOffice": "Pejabat rumah",
+  "effects.bg.library": "Perpustakaan",
+  "effects.bg.garden": "Taman",
+  "effects.bg.loft": "Loft",
 };

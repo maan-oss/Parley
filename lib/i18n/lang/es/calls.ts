@@ -501,30 +501,30 @@ export const es: Translation<typeof en> = {
   "callback.alertVoice": "Creaste un recordatorio para la llamada de voz perdida de {name}.",
   "callback.alertVideo": "Creaste un recordatorio para la videollamada perdida de {name}.",
   "end.recordVideo": "Grabar mensaje de video",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Fondo",
+  "effects.tab.appearance": "Apariencia",
+  "effects.on": "Activado",
+  "effects.off": "Desactivado",
+  "effects.touchUp.subtle": "Sutil",
+  "effects.touchUp.smooth": "Suavizado",
+  "effects.studioLight": "Luz de estudio",
+  "effects.framing": "Centrarme",
+  "effects.filter.bright": "Brillante",
+  "effects.filter.soft": "Suave",
+  "effects.filter.vivid": "Vívido",
+  "effects.filter.matte": "Mate",
+  "effects.filter.mono": "Mono",
+  "effects.bg.slightBlur": "Desenfoque leve",
+  "effects.bg.addPhoto": "Tu foto",
+  "effects.bg.ownPhoto": "Foto",
+  "effects.bg.removePhoto": "Quitar esta foto",
+  "effects.bg.photoFailed": "No se pudo usar esa imagen. Prueba con un JPEG o PNG.",
+  "effects.bg.bookshelf": "Estantería",
+  "effects.bg.plants": "Plantas",
+  "effects.bg.plainWall": "Pared lisa",
+  "effects.bg.studio": "Estudio",
+  "effects.bg.homeOffice": "Oficina en casa",
+  "effects.bg.library": "Biblioteca",
+  "effects.bg.garden": "Jardín",
+  "effects.bg.loft": "Loft",
 };

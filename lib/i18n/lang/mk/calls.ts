@@ -501,30 +501,30 @@ export const mk: Translation<typeof en> = {
   "callback.alertVoice": "Поставивте потсетник за пропуштениот гласовен повик од {name}.",
   "callback.alertVideo": "Поставивте потсетник за пропуштениот видео повик од {name}.",
   "end.recordVideo": "Сними видео порака",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Позадина",
+  "effects.tab.appearance": "Изглед",
+  "effects.on": "Вклучено",
+  "effects.off": "Исклучено",
+  "effects.touchUp.subtle": "Благо",
+  "effects.touchUp.smooth": "Мазно",
+  "effects.studioLight": "Студиско светло",
+  "effects.framing": "Центрирање",
+  "effects.filter.bright": "Светло",
+  "effects.filter.soft": "Меко",
+  "effects.filter.vivid": "Живо",
+  "effects.filter.matte": "Матно",
+  "effects.filter.mono": "Црно-бело",
+  "effects.bg.slightBlur": "Благо замаглување",
+  "effects.bg.addPhoto": "Ваша фотографија",
+  "effects.bg.ownPhoto": "Фотографија",
+  "effects.bg.removePhoto": "Отстрани ја оваа фотографија",
+  "effects.bg.photoFailed": "Таа слика не можеше да се употреби. Пробајте JPEG или PNG.",
+  "effects.bg.bookshelf": "Полица со книги",
+  "effects.bg.plants": "Растенија",
+  "effects.bg.plainWall": "Обичен ѕид",
+  "effects.bg.studio": "Студио",
+  "effects.bg.homeOffice": "Домашна канцеларија",
+  "effects.bg.library": "Библиотека",
+  "effects.bg.garden": "Градина",
+  "effects.bg.loft": "Лофт",
 };

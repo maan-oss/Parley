@@ -501,30 +501,30 @@ export const tr: Translation<typeof en> = {
   "callback.alertVoice": "{name} adlı kişiden gelen cevapsız sesli arama için hatırlatıcı kurdunuz.",
   "callback.alertVideo": "{name} adlı kişiden gelen cevapsız görüntülü arama için hatırlatıcı kurdunuz.",
   "end.recordVideo": "Görüntülü mesaj kaydet",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Arka plan",
+  "effects.tab.appearance": "Görünüm",
+  "effects.on": "Açık",
+  "effects.off": "Kapalı",
+  "effects.touchUp.subtle": "Hafif",
+  "effects.touchUp.smooth": "Pürüzsüz",
+  "effects.studioLight": "Stüdyo ışığı",
+  "effects.framing": "Beni ortala",
+  "effects.filter.bright": "Parlak",
+  "effects.filter.soft": "Yumuşak",
+  "effects.filter.vivid": "Canlı",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Siyah beyaz",
+  "effects.bg.slightBlur": "Hafif bulanık",
+  "effects.bg.addPhoto": "Fotoğrafınız",
+  "effects.bg.ownPhoto": "Fotoğraf",
+  "effects.bg.removePhoto": "Bu fotoğrafı kaldır",
+  "effects.bg.photoFailed": "Bu fotoğraf kullanılamadı. JPEG ya da PNG deneyin.",
+  "effects.bg.bookshelf": "Kitaplık",
+  "effects.bg.plants": "Bitkiler",
+  "effects.bg.plainWall": "Düz duvar",
+  "effects.bg.studio": "Stüdyo",
+  "effects.bg.homeOffice": "Ev ofisi",
+  "effects.bg.library": "Kütüphane",
+  "effects.bg.garden": "Bahçe",
+  "effects.bg.loft": "Loft",
 };

@@ -501,30 +501,30 @@ export const ps: Translation<typeof en> = {
   "callback.alertVoice": "تاسو د {name} د ځواب نشوي غږیز زنګ لپاره یادونه وټاکله.",
   "callback.alertVideo": "تاسو د {name} د ځواب نشوي ویډیو زنګ لپاره یادونه وټاکله.",
   "end.recordVideo": "ویډیويي پیغام ثبت کړئ",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "شالید",
+  "effects.tab.appearance": "بڼه",
+  "effects.on": "پرانیستی",
+  "effects.off": "بند",
+  "effects.touchUp.subtle": "سپک",
+  "effects.touchUp.smooth": "ښوی",
+  "effects.studioLight": "د سټوډیو رڼا",
+  "effects.framing": "په منځ کې ساتل",
+  "effects.filter.bright": "روښانه",
+  "effects.filter.soft": "نرم",
+  "effects.filter.vivid": "ځلانده",
+  "effects.filter.matte": "مات",
+  "effects.filter.mono": "تور او سپین",
+  "effects.bg.slightBlur": "لږ تتول",
+  "effects.bg.addPhoto": "ستاسو عکس",
+  "effects.bg.ownPhoto": "عکس",
+  "effects.bg.removePhoto": "دا عکس لرې کړئ",
+  "effects.bg.photoFailed": "دا عکس ونشو کارول کېدای. د JPEG یا PNG هڅه وکړئ.",
+  "effects.bg.bookshelf": "د کتابونو المارۍ",
+  "effects.bg.plants": "بوټي",
+  "effects.bg.plainWall": "ساده دېوال",
+  "effects.bg.studio": "سټوډیو",
+  "effects.bg.homeOffice": "د کور دفتر",
+  "effects.bg.library": "کتابتون",
+  "effects.bg.garden": "باغ",
+  "effects.bg.loft": "لافټ",
 };

@@ -501,30 +501,30 @@ export const ko: Translation<typeof en> = {
   "callback.alertVoice": "{name}님의 부재중 음성 통화에 대해 알림을 설정했어요.",
   "callback.alertVideo": "{name}님의 부재중 영상 통화에 대해 알림을 설정했어요.",
   "end.recordVideo": "동영상 메시지 녹화",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "배경",
+  "effects.tab.appearance": "외모",
+  "effects.on": "켜짐",
+  "effects.off": "꺼짐",
+  "effects.touchUp.subtle": "자연스럽게",
+  "effects.touchUp.smooth": "매끈하게",
+  "effects.studioLight": "스튜디오 조명",
+  "effects.framing": "자동 프레이밍",
+  "effects.filter.bright": "밝게",
+  "effects.filter.soft": "부드럽게",
+  "effects.filter.vivid": "선명하게",
+  "effects.filter.matte": "매트",
+  "effects.filter.mono": "흑백",
+  "effects.bg.slightBlur": "약간 흐림",
+  "effects.bg.addPhoto": "내 사진",
+  "effects.bg.ownPhoto": "사진",
+  "effects.bg.removePhoto": "이 사진 삭제",
+  "effects.bg.photoFailed": "이 사진은 사용할 수 없어요. JPEG 또는 PNG를 사용해 보세요.",
+  "effects.bg.bookshelf": "책장",
+  "effects.bg.plants": "식물",
+  "effects.bg.plainWall": "단색 벽",
+  "effects.bg.studio": "스튜디오",
+  "effects.bg.homeOffice": "홈 오피스",
+  "effects.bg.library": "도서관",
+  "effects.bg.garden": "정원",
+  "effects.bg.loft": "로프트",
 };

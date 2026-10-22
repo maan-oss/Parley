@@ -934,7 +934,8 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const vp = useViewport(rootRef);
   const full = useFullscreen(rootRef);
-  const box = fitBox(natural?.w ?? 3, natural?.h ?? 4, vp);
+  // A video message is square (shown round) from the first frame, before its size is known.
+  const box = round ? fitBox(1, 1, vp) : fitBox(natural?.w ?? 3, natural?.h ?? 4, vp);
   const zoom = useZoom(box, vp, stageRef);
   const toggleVideo = () => {
     const v = videoRef.current;

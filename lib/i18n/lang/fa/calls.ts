@@ -501,30 +501,30 @@ export const fa: Translation<typeof en> = {
   "callback.alertVoice": "برای تماس صوتی بی‌پاسخ {name} یادآوری تنظیم کردید.",
   "callback.alertVideo": "برای تماس تصویری بی‌پاسخ {name} یادآوری تنظیم کردید.",
   "end.recordVideo": "ضبط پیام ویدیویی",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "پس‌زمینه",
+  "effects.tab.appearance": "ظاهر",
+  "effects.on": "روشن",
+  "effects.off": "خاموش",
+  "effects.touchUp.subtle": "ملایم",
+  "effects.touchUp.smooth": "صاف",
+  "effects.studioLight": "نور استودیو",
+  "effects.framing": "قاب‌بندی خودکار",
+  "effects.filter.bright": "درخشان",
+  "effects.filter.soft": "نرم",
+  "effects.filter.vivid": "زنده",
+  "effects.filter.matte": "مات",
+  "effects.filter.mono": "سیاه‌وسفید",
+  "effects.bg.slightBlur": "کمی محو",
+  "effects.bg.addPhoto": "عکس شما",
+  "effects.bg.ownPhoto": "عکس",
+  "effects.bg.removePhoto": "حذف این عکس",
+  "effects.bg.photoFailed": "استفاده از این تصویر ممکن نشد. یک فایل JPEG یا PNG امتحان کنید.",
+  "effects.bg.bookshelf": "قفسه کتاب",
+  "effects.bg.plants": "گیاهان",
+  "effects.bg.plainWall": "دیوار ساده",
+  "effects.bg.studio": "استودیو",
+  "effects.bg.homeOffice": "دفتر خانگی",
+  "effects.bg.library": "کتابخانه",
+  "effects.bg.garden": "باغ",
+  "effects.bg.loft": "لافت",
 };

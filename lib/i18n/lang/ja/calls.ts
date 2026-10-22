@@ -501,30 +501,30 @@ export const ja: Translation<typeof en> = {
   "callback.alertVoice": "{name}さんからの不在の音声通話にリマインダーを設定しました。",
   "callback.alertVideo": "{name}さんからの不在のビデオ通話にリマインダーを設定しました。",
   "end.recordVideo": "ビデオメッセージを録画",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "背景",
+  "effects.tab.appearance": "外見",
+  "effects.on": "オン",
+  "effects.off": "オフ",
+  "effects.touchUp.subtle": "控えめ",
+  "effects.touchUp.smooth": "なめらか",
+  "effects.studioLight": "スタジオ照明",
+  "effects.framing": "自動フレーミング",
+  "effects.filter.bright": "明るめ",
+  "effects.filter.soft": "ソフト",
+  "effects.filter.vivid": "鮮やか",
+  "effects.filter.matte": "マット",
+  "effects.filter.mono": "モノクロ",
+  "effects.bg.slightBlur": "軽いぼかし",
+  "effects.bg.addPhoto": "自分の写真",
+  "effects.bg.ownPhoto": "写真",
+  "effects.bg.removePhoto": "この写真を削除",
+  "effects.bg.photoFailed": "その画像は使用できませんでした。JPEG または PNG をお試しください。",
+  "effects.bg.bookshelf": "本棚",
+  "effects.bg.plants": "観葉植物",
+  "effects.bg.plainWall": "無地の壁",
+  "effects.bg.studio": "スタジオ",
+  "effects.bg.homeOffice": "ホームオフィス",
+  "effects.bg.library": "図書館",
+  "effects.bg.garden": "庭",
+  "effects.bg.loft": "ロフト",
 };

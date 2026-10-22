@@ -515,30 +515,30 @@ export const be: Translation<typeof en> = {
   "callback.alertVoice": "Вы ўсталявалі нагадванне пра прапушчаны галасавы выклік ад {name}.",
   "callback.alertVideo": "Вы ўсталявалі нагадванне пра прапушчаны відэавыклік ад {name}.",
   "end.recordVideo": "Запісаць відэапаведамленне",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Фон",
+  "effects.tab.appearance": "Выгляд",
+  "effects.on": "Уключана",
+  "effects.off": "Выключана",
+  "effects.touchUp.subtle": "Лёгкая",
+  "effects.touchUp.smooth": "Гладкая",
+  "effects.studioLight": "Студыйнае святло",
+  "effects.framing": "Цэнтраванне",
+  "effects.filter.bright": "Яркі",
+  "effects.filter.soft": "Мяккі",
+  "effects.filter.vivid": "Насычаны",
+  "effects.filter.matte": "Матавы",
+  "effects.filter.mono": "Чорна-белы",
+  "effects.bg.slightBlur": "Лёгкае размыццё",
+  "effects.bg.addPhoto": "Ваша фота",
+  "effects.bg.ownPhoto": "Фота",
+  "effects.bg.removePhoto": "Выдаліць гэта фота",
+  "effects.bg.photoFailed": "Не ўдалося выкарыстаць гэты здымак. Паспрабуйце JPEG або PNG.",
+  "effects.bg.bookshelf": "Кніжная паліца",
+  "effects.bg.plants": "Расліны",
+  "effects.bg.plainWall": "Простая сцяна",
+  "effects.bg.studio": "Студыя",
+  "effects.bg.homeOffice": "Хатні офіс",
+  "effects.bg.library": "Бібліятэка",
+  "effects.bg.garden": "Сад",
+  "effects.bg.loft": "Лофт",
 };

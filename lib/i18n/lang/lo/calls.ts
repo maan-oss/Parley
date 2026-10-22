@@ -501,30 +501,30 @@ export const lo: Translation<typeof en> = {
   "callback.alertVoice": "ທ່ານໄດ້ຕັ້ງການເຕືອນສຳລັບສາຍໂທສຽງທີ່ບໍ່ໄດ້ຮັບຈາກ {name}.",
   "callback.alertVideo": "ທ່ານໄດ້ຕັ້ງການເຕືອນສຳລັບສາຍໂທວິດີໂອທີ່ບໍ່ໄດ້ຮັບຈາກ {name}.",
   "end.recordVideo": "ບັນທຶກຂໍ້ຄວາມວິດີໂອ",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "ພື້ນຫຼັງ",
+  "effects.tab.appearance": "ຮູບລັກສະນະ",
+  "effects.on": "ເປີດ",
+  "effects.off": "ປິດ",
+  "effects.touchUp.subtle": "ອ່ອນໆ",
+  "effects.touchUp.smooth": "ລຽບນຽນ",
+  "effects.studioLight": "ແສງສະຕູດິໂອ",
+  "effects.framing": "ຈັດໃຫ້ຢູ່ກາງ",
+  "effects.filter.bright": "ສະຫວ່າງ",
+  "effects.filter.soft": "ນຸ່ມນວນ",
+  "effects.filter.vivid": "ສົດໃສ",
+  "effects.filter.matte": "ແມັດ",
+  "effects.filter.mono": "ຂາວດຳ",
+  "effects.bg.slightBlur": "ມົວເລັກນ້ອຍ",
+  "effects.bg.addPhoto": "ຮູບຂອງທ່ານ",
+  "effects.bg.ownPhoto": "ຮູບ",
+  "effects.bg.removePhoto": "ລຶບຮູບນີ້",
+  "effects.bg.photoFailed": "ບໍ່ສາມາດໃຊ້ຮູບນັ້ນໄດ້. ລອງໃຊ້ JPEG ຫຼື PNG.",
+  "effects.bg.bookshelf": "ຊັ້ນວາງປຶ້ມ",
+  "effects.bg.plants": "ຕົ້ນໄມ້",
+  "effects.bg.plainWall": "ຝາສີພື້ນ",
+  "effects.bg.studio": "ສະຕູດິໂອ",
+  "effects.bg.homeOffice": "ຫ້ອງການໃນບ້ານ",
+  "effects.bg.library": "ຫໍສະໝຸດ",
+  "effects.bg.garden": "ສວນ",
+  "effects.bg.loft": "ລອຟທ໌",
 };

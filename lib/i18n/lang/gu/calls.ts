@@ -501,30 +501,30 @@ export const gu: Translation<typeof en> = {
   "callback.alertVoice": "તમે {name} ના ચૂકી ગયેલા વૉઇસ કૉલ માટે રિમાઇન્ડર સેટ કર્યું છે.",
   "callback.alertVideo": "તમે {name} ના ચૂકી ગયેલા વિડિયો કૉલ માટે રિમાઇન્ડર સેટ કર્યું છે.",
   "end.recordVideo": "વીડિયો મેસેજ રેકોર્ડ કરો",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "બૅકગ્રાઉન્ડ",
+  "effects.tab.appearance": "દેખાવ",
+  "effects.on": "ચાલુ",
+  "effects.off": "બંધ",
+  "effects.touchUp.subtle": "હળવું",
+  "effects.touchUp.smooth": "મુલાયમ",
+  "effects.studioLight": "સ્ટુડિયો લાઇટ",
+  "effects.framing": "મને વચ્ચે રાખો",
+  "effects.filter.bright": "તેજસ્વી",
+  "effects.filter.soft": "નરમ",
+  "effects.filter.vivid": "જીવંત",
+  "effects.filter.matte": "મૅટ",
+  "effects.filter.mono": "શ્વેત-શ્યામ",
+  "effects.bg.slightBlur": "હળવું બ્લર",
+  "effects.bg.addPhoto": "તમારો ફોટો",
+  "effects.bg.ownPhoto": "ફોટો",
+  "effects.bg.removePhoto": "આ ફોટો દૂર કરો",
+  "effects.bg.photoFailed": "તે ફોટાનો ઉપયોગ ન થઈ શક્યો. JPEG અથવા PNG અજમાવો.",
+  "effects.bg.bookshelf": "પુસ્તકોની છાજલી",
+  "effects.bg.plants": "છોડ",
+  "effects.bg.plainWall": "સાદી દીવાલ",
+  "effects.bg.studio": "સ્ટુડિયો",
+  "effects.bg.homeOffice": "હોમ ઑફિસ",
+  "effects.bg.library": "લાઇબ્રેરી",
+  "effects.bg.garden": "બગીચો",
+  "effects.bg.loft": "લૉફ્ટ",
 };

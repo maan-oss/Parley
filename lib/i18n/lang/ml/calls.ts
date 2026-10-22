@@ -501,30 +501,30 @@ export const ml: Translation<typeof en> = {
   "callback.alertVoice": "{name}-ൽ നിന്നുള്ള മിസ്സായ വോയ്സ് കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
   "callback.alertVideo": "{name}-ൽ നിന്നുള്ള മിസ്സായ വീഡിയോ കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
   "end.recordVideo": "വീഡിയോ സന്ദേശം റെക്കോർഡ് ചെയ്യുക",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "പശ്ചാത്തലം",
+  "effects.tab.appearance": "രൂപഭാവം",
+  "effects.on": "ഓൺ",
+  "effects.off": "ഓഫ്",
+  "effects.touchUp.subtle": "നേരിയ",
+  "effects.touchUp.smooth": "മിനുസം",
+  "effects.studioLight": "സ്റ്റുഡിയോ ലൈറ്റ്",
+  "effects.framing": "എന്നെ നടുവിലാക്കുക",
+  "effects.filter.bright": "തെളിച്ചം",
+  "effects.filter.soft": "മൃദു",
+  "effects.filter.vivid": "കടുംനിറം",
+  "effects.filter.matte": "മാറ്റ്",
+  "effects.filter.mono": "കറുപ്പ്-വെളുപ്പ്",
+  "effects.bg.slightBlur": "നേരിയ ബ്ലർ",
+  "effects.bg.addPhoto": "നിങ്ങളുടെ ഫോട്ടോ",
+  "effects.bg.ownPhoto": "ഫോട്ടോ",
+  "effects.bg.removePhoto": "ഈ ഫോട്ടോ നീക്കം ചെയ്യുക",
+  "effects.bg.photoFailed": "ആ ചിത്രം ഉപയോഗിക്കാനായില്ല. JPEG അല്ലെങ്കിൽ PNG ശ്രമിക്കുക.",
+  "effects.bg.bookshelf": "പുസ്തക ഷെൽഫ്",
+  "effects.bg.plants": "ചെടികൾ",
+  "effects.bg.plainWall": "സാധാരണ ഭിത്തി",
+  "effects.bg.studio": "സ്റ്റുഡിയോ",
+  "effects.bg.homeOffice": "ഹോം ഓഫീസ്",
+  "effects.bg.library": "ലൈബ്രറി",
+  "effects.bg.garden": "പൂന്തോട്ടം",
+  "effects.bg.loft": "ലോഫ്റ്റ്",
 };

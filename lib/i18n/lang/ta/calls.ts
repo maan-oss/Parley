@@ -501,30 +501,30 @@ export const ta: Translation<typeof en> = {
   "callback.alertVoice": "{name} இடமிருந்து வந்த தவறிய குரல் அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
   "callback.alertVideo": "{name} இடமிருந்து வந்த தவறிய வீடியோ அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
   "end.recordVideo": "வீடியோ செய்தியைப் பதிவுசெய்",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "பின்னணி",
+  "effects.tab.appearance": "தோற்றம்",
+  "effects.on": "இயக்கு",
+  "effects.off": "நிறுத்து",
+  "effects.touchUp.subtle": "லேசானது",
+  "effects.touchUp.smooth": "மிருதுவானது",
+  "effects.studioLight": "ஸ்டுடியோ ஒளி",
+  "effects.framing": "என்னை மையப்படுத்து",
+  "effects.filter.bright": "பிரகாசம்",
+  "effects.filter.soft": "மென்மை",
+  "effects.filter.vivid": "துடிப்பு",
+  "effects.filter.matte": "மேட்",
+  "effects.filter.mono": "கருப்பு வெள்ளை",
+  "effects.bg.slightBlur": "லேசான மங்கல்",
+  "effects.bg.addPhoto": "உங்கள் படம்",
+  "effects.bg.ownPhoto": "படம்",
+  "effects.bg.removePhoto": "இந்தப் படத்தை நீக்கு",
+  "effects.bg.photoFailed": "அந்தப் படத்தைப் பயன்படுத்த முடியவில்லை. JPEG அல்லது PNG முயற்சி செய்யுங்கள்.",
+  "effects.bg.bookshelf": "புத்தக அலமாரி",
+  "effects.bg.plants": "செடிகள்",
+  "effects.bg.plainWall": "வெற்றுச் சுவர்",
+  "effects.bg.studio": "ஸ்டுடியோ",
+  "effects.bg.homeOffice": "வீட்டு அலுவலகம்",
+  "effects.bg.library": "நூலகம்",
+  "effects.bg.garden": "தோட்டம்",
+  "effects.bg.loft": "லாஃப்ட்",
 };

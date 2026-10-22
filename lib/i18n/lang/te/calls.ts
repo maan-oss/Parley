@@ -501,30 +501,30 @@ export const te: Translation<typeof en> = {
   "callback.alertVoice": "{name} నుండి మిస్ అయిన వాయిస్ కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
   "callback.alertVideo": "{name} నుండి మిస్ అయిన వీడియో కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
   "end.recordVideo": "వీడియో మెసేజ్ రికార్డ్ చేయండి",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "నేపథ్యం",
+  "effects.tab.appearance": "రూపం",
+  "effects.on": "ఆన్",
+  "effects.off": "ఆఫ్",
+  "effects.touchUp.subtle": "తేలికగా",
+  "effects.touchUp.smooth": "నునుపుగా",
+  "effects.studioLight": "స్టూడియో లైట్",
+  "effects.framing": "నన్ను మధ్యలో ఉంచండి",
+  "effects.filter.bright": "ప్రకాశవంతమైన",
+  "effects.filter.soft": "మృదువైన",
+  "effects.filter.vivid": "గాఢమైన",
+  "effects.filter.matte": "మ్యాట్",
+  "effects.filter.mono": "నలుపు-తెలుపు",
+  "effects.bg.slightBlur": "కొంచెం బ్లర్",
+  "effects.bg.addPhoto": "మీ ఫోటో",
+  "effects.bg.ownPhoto": "ఫోటో",
+  "effects.bg.removePhoto": "ఈ ఫోటోను తీసేయండి",
+  "effects.bg.photoFailed": "ఆ ఫోటోను ఉపయోగించలేకపోయాం. JPEG లేదా PNG ప్రయత్నించండి.",
+  "effects.bg.bookshelf": "పుస్తకాల అర",
+  "effects.bg.plants": "మొక్కలు",
+  "effects.bg.plainWall": "సాదా గోడ",
+  "effects.bg.studio": "స్టూడియో",
+  "effects.bg.homeOffice": "హోమ్ ఆఫీస్",
+  "effects.bg.library": "లైబ్రరీ",
+  "effects.bg.garden": "తోట",
+  "effects.bg.loft": "లాఫ్ట్",
 };

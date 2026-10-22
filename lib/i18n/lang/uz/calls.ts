@@ -501,30 +501,30 @@ export const uz: Translation<typeof en> = {
   "callback.alertVoice": "{name} dan o‘tkazib yuborilgan ovozli qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
   "callback.alertVideo": "{name} dan o‘tkazib yuborilgan video qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
   "end.recordVideo": "Video xabar yozib olish",
-  "effects.tab.background": "Background", // en
-  "effects.tab.appearance": "Appearance", // en
-  "effects.on": "On", // en
-  "effects.off": "Off", // en
-  "effects.touchUp.subtle": "Subtle", // en
-  "effects.touchUp.smooth": "Smooth", // en
-  "effects.studioLight": "Studio light", // en
-  "effects.framing": "Center me", // en
-  "effects.filter.bright": "Bright", // en
-  "effects.filter.soft": "Soft", // en
-  "effects.filter.vivid": "Vivid", // en
-  "effects.filter.matte": "Matte", // en
-  "effects.filter.mono": "Mono", // en
-  "effects.bg.slightBlur": "Slight blur", // en
-  "effects.bg.addPhoto": "Your photo", // en
-  "effects.bg.ownPhoto": "Photo", // en
-  "effects.bg.removePhoto": "Remove this photo", // en
-  "effects.bg.photoFailed": "That picture couldn’t be used. Try a JPEG or PNG.", // en
-  "effects.bg.bookshelf": "Bookshelf", // en
-  "effects.bg.plants": "Plants", // en
-  "effects.bg.plainWall": "Plain wall", // en
-  "effects.bg.studio": "Studio", // en
-  "effects.bg.homeOffice": "Home office", // en
-  "effects.bg.library": "Library", // en
-  "effects.bg.garden": "Garden", // en
-  "effects.bg.loft": "Loft", // en
+  "effects.tab.background": "Fon",
+  "effects.tab.appearance": "Tashqi ko‘rinish",
+  "effects.on": "Yoqilgan",
+  "effects.off": "O‘chiq",
+  "effects.touchUp.subtle": "Yengil",
+  "effects.touchUp.smooth": "Silliq",
+  "effects.studioLight": "Studiya yorug‘i",
+  "effects.framing": "Markazda ushlash",
+  "effects.filter.bright": "Yorqin",
+  "effects.filter.soft": "Mayin",
+  "effects.filter.vivid": "Jonli",
+  "effects.filter.matte": "Mat",
+  "effects.filter.mono": "Oq-qora",
+  "effects.bg.slightBlur": "Yengil xiralash",
+  "effects.bg.addPhoto": "O‘z rasmingiz",
+  "effects.bg.ownPhoto": "Rasm",
+  "effects.bg.removePhoto": "Bu rasmni olib tashlash",
+  "effects.bg.photoFailed": "Bu rasmdan foydalanib bo‘lmadi. JPEG yoki PNG sinab ko‘ring.",
+  "effects.bg.bookshelf": "Kitob javoni",
+  "effects.bg.plants": "O‘simliklar",
+  "effects.bg.plainWall": "Oddiy devor",
+  "effects.bg.studio": "Studiya",
+  "effects.bg.homeOffice": "Uy ofisi",
+  "effects.bg.library": "Kutubxona",
+  "effects.bg.garden": "Bog‘",
+  "effects.bg.loft": "Loft",
 };
