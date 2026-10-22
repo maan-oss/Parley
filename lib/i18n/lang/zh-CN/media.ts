@@ -135,4 +135,9 @@ export const zhCN: Translation<typeof en> = {
   "files.uploading": "正在上传…",
   "sendOriginal": "发送原文件",
   "sendOriginalOn": "正在发送拍摄时的原始文件",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

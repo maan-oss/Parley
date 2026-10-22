@@ -79,9 +79,7 @@ export const sl: Translation<typeof en> = {
   "scheduled.on": "Klic v {day} ob {time}",
   "scheduled.video": "Videoklic",
   "scheduled.voice": "Glasovni klic",
-  "intro.direct": "Sporočila so shranjena na strežniku Parleyja. Klici potekajo neposredno med vami in {name}.",
   "intro.channel": "V tem kanalu objavljajo le skrbniki.",
-  "intro.group": "Sporočila so shranjena na strežniku Parleyja, vsi v tej skupini pa jih lahko berejo.",
   "intro.self": "Samo vi lahko berete, kar tukaj napišete.",
   "intro.disappearing": "Izginejo po {length}",
   "export.deleted": "(izbrisano)",
@@ -139,8 +137,6 @@ export const sl: Translation<typeof en> = {
   "event.new": "Nov dogodek",
   "event.send": "Poslati dogodek",
   "event.title": "Ime dogodka",
-  "event.date": "Datum",
-  "event.time": "Čas",
   "event.place": "Kraj (neobvezno)",
   "event.going": "Pridem",
   "event.maybe": "Morda",
@@ -168,7 +164,6 @@ export const sl: Translation<typeof en> = {
   "schedule.quickMorning": "Jutri zjutraj",
   "schedule.date": "Datum",
   "schedule.time": "Čas",
-  "schedule.action": "Načrtovati",
   "schedule.note": "Parley ga pošlje ob izbranem času, tudi če ste aplikacijo zaprli.",
   "schedule.typeFirst": "Najprej vpišite sporočilo, nato ga načrtujte.",
   "schedule.booked": "Poslano bo {when}.",
@@ -293,9 +288,6 @@ export const sl: Translation<typeof en> = {
   "wallpaper.ember": "Žerjavica",
   "wallpaper.moss": "Mah",
   "background.label": "Ozadje {name}",
-  "background.plum": "Sliva",
-  "background.graphite": "Grafit",
-  "background.sand": "Pesek",
   "disappearing.title": "Izginjajoča sporočila",
   "disappearing.off": "Izklopljeno",
   "disappearing.offHint": "Sporočila ostanejo, dokler jih ne izbrišete",
@@ -390,4 +382,17 @@ export const sl: Translation<typeof en> = {
   "videoNote.muted": "Predvajanje brez zvoka",
   "videoNote.yours": "Vaše videosporočilo",
   "videoNote.theirs": "Videosporočilo",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

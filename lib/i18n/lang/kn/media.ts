@@ -134,4 +134,9 @@ export const kn: Translation<typeof en> = {
   "files.uploading": "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
   "sendOriginal": "ಮೂಲ ಕಳುಹಿಸಿ",
   "sendOriginalOn": "ಮೂಲ ಫೈಲ್ ತೆಗೆದಂತೆಯೇ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

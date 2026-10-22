@@ -140,4 +140,17 @@ export const ta: Translation<typeof en> = {
   "font.mono": "தட்டச்சு",
   "story.more": "மேலும் விருப்பங்கள்",
   "story.message": "{name} க்குச் செய்தி அனுப்பு",
+  "bg.teal": "Teal", // en
+  "bg.green": "Green", // en
+  "bg.blue": "Blue", // en
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rose", // en
+  "bg.coral": "Coral", // en
+  "bg.orange": "Orange", // en
+  "bg.amber": "Amber", // en
+  "bg.slate": "Slate", // en
+  "bg.midnight": "Midnight", // en
+  "bg.cream": "Cream", // en
 };

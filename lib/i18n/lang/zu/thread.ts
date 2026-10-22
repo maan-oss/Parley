@@ -61,9 +61,7 @@ export const zu: Translation<typeof en> = {
   "scheduled.on": "Ikholi ngo-{day} ngo-{time}",
   "scheduled.video": "yevidiyo",
   "scheduled.voice": "yezwi",
-  "intro.direct": "Imilayezo igcinwa eseva ye-Parley. Amakholi adlula ngqo phakathi kwakho no-{name}.",
   "intro.channel": "Abaphathi kuphela abangathumela kule chaneli.",
-  "intro.group": "Imilayezo igcinwa eseva ye-Parley, futhi wonke umuntu eqenjini le angayifunda.",
   "intro.self": "Wena wedwa ongafunda lokho obhala khona lapha.",
   "intro.disappearing": "Inyamalala ngemva kwe-{length}",
   "export.deleted": "(isusiwe)",
@@ -115,8 +113,6 @@ export const zu: Translation<typeof en> = {
   "event.new": "Isigameko esisha",
   "event.send": "Thumela isigameko",
   "event.title": "Igama lesigameko",
-  "event.date": "Usuku",
-  "event.time": "Isikhathi",
   "event.place": "Indawo (ayidingekile)",
   "event.going": "Ngiyeza",
   "event.maybe": "Mhlawumbe",
@@ -140,7 +136,6 @@ export const zu: Translation<typeof en> = {
   "schedule.quickMorning": "Kusasa ekuseni",
   "schedule.date": "Usuku",
   "schedule.time": "Isikhathi",
-  "schedule.action": "Hlela",
   "schedule.note": "I-Parley iyawuthumela ngesikhathi osikhethile, noma ngabe usuvale i-app.",
   "schedule.typeFirst": "Bhala umlayezo wakho kuqala, bese uwuhlela.",
   "schedule.booked": "Uzothunyelwa {when}.",
@@ -265,9 +260,6 @@ export const zu: Translation<typeof en> = {
   "wallpaper.ember": "Ilahle",
   "wallpaper.moss": "Uhlaza",
   "background.label": "Ingemuva {name}",
-  "background.plum": "Iplamu",
-  "background.graphite": "Igrafayiti",
-  "background.sand": "Isihlabathi",
   "disappearing.title": "Imilayezo enyamalalayo",
   "disappearing.off": "Kuvaliwe",
   "disappearing.offHint": "Imilayezo ihlala uze uyisuse",
@@ -350,4 +342,17 @@ export const zu: Translation<typeof en> = {
   "videoNote.muted": "Idlala ngaphandle komsindo",
   "videoNote.yours": "Umlayezo wakho wevidiyo",
   "videoNote.theirs": "Umlayezo wevidiyo",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

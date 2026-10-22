@@ -135,4 +135,9 @@ export const ca: Translation<typeof en> = {
   "files.uploading": "Pujant…",
   "sendOriginal": "Envia l’original",
   "sendOriginalOn": "S’envia el fitxer original, tal com es va fer",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

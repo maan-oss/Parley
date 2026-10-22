@@ -141,6 +141,31 @@
   --read-on-out: #a9c2ff;
 }
 
+/* Chat themes (lib/look.ts): the solid colours, a pale shade under the light theme's bubbles and a deep one under
+   the dark theme's, and the dimming a photo theme takes in the dark. */
+:root {
+  --wp-sage: #dfe6d5;
+  --wp-mint: #d4e8e1;
+  --wp-sky: #d8e5f1;
+  --wp-iris: #dde0f3;
+  --wp-lavender: #e7def0;
+  --wp-blush: #f3dfe1;
+  --wp-peach: #f6e2d1;
+  --wp-butter: #f1e7c6;
+  --wp-photo-dim: transparent;
+}
+:root.dark {
+  --wp-sage: #1c241c;
+  --wp-mint: #132420;
+  --wp-sky: #142030;
+  --wp-iris: #1a1d33;
+  --wp-lavender: #221a2e;
+  --wp-blush: #2c1b20;
+  --wp-peach: #2d2017;
+  --wp-butter: #29240f;
+  --wp-photo-dim: rgb(0 0 0 / 0.38);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/40;

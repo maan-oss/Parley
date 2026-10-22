@@ -201,13 +201,38 @@ try {
   PNG = fs.readFileSync(await makePng(A, 600, 315, "og.png"));
 
   // ===== 1. View once =====
+  // As in WhatsApp, view once is the "1" on the photo before it goes: the attach menu's Gallery opens the editor, and the
+  // "1" beside the caption turns it on. The menu has no View once item of its own.
   const voFile = await makePng(A, 480, 360, "view-once.png");
+  await check("the attach menu is WhatsApp's set, in its order, with no View once or Monospace", (async () => {
+    const menu = A.getByRole("group", { name: "Attach" });
+    for (let i = 0; i < 6; i++) {
+      await A.getByRole("button", { name: "Attach", exact: true }).click();
+      if (await menu.waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
+    }
+    const names = (await menu.getByRole("button").allInnerTexts()).map((s) => s.trim());
+    const want = ["Gallery", "Camera", "Location", "Contact", "Document", "Audio", "Poll", "Schedule message"];
+    if (names.join("|") !== want.join("|")) throw new Error(names.join(", "));
+    await A.keyboard.press("Escape");
+    await menu.waitFor({ state: "detached", timeout: T });
+  })());
   const chooser = A.waitForEvent("filechooser", { timeout: T });
-  await attach(A, "View once");
-  await (await chooser).setFiles(voFile);
+  await attach(A, "Gallery");
+  const picker = await chooser;
+  await check("Gallery picks photos and videos together", (async () => {
+    const accept = await picker.element().getAttribute("accept");
+    if (accept !== "image/*,video/*" || !picker.isMultiple()) throw new Error(`accept ${accept}, multiple ${picker.isMultiple()}`);
+  })());
+  await picker.setFiles(voFile);
   const editor = A.getByRole("dialog", { name: "Edit photo" });
   await editor.waitFor({ timeout: T });
-  await check("choosing View once opens the editor with view once already on", editor.locator('button[aria-label="View once"][aria-pressed="true"]').waitFor({ timeout: T }));
+  const once = editor.getByRole("button", { name: "View once", exact: true });
+  await check("the editor opens with view once off", editor.locator('button[aria-label="View once"][aria-pressed="false"]').waitFor({ timeout: T }));
+  await once.click();
+  await check("the “1” turns view once on, and the caption goes", (async () => {
+    await editor.locator('button[aria-label="View once"][aria-pressed="true"]').waitFor({ timeout: T });
+    if (!(await editor.getByLabel("Caption", { exact: true }).isDisabled())) throw new Error("caption still open");
+  })());
   await A.waitForTimeout(400);
   await shot(A, "1-a-view-once-editor.png");
   await editor.getByRole("button", { name: "Send photo", exact: true }).click();
@@ -260,7 +285,7 @@ try {
 
   // ===== 2. The photo editor: rotate and crop =====
   const land = await makePng(A, 400, 200, "landscape.png");
-  await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(land);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(land);
   await editor.waitFor({ timeout: T });
   await editor.getByRole("button", { name: "Rotate 90°", exact: true }).click();
   await editor.getByRole("button", { name: "Crop", exact: true }).click();
@@ -294,7 +319,7 @@ try {
   log(got.top[0] > 150 && got.top[2] < 140 && got.bottom[2] > 150 && got.bottom[0] < 140, "it was turned clockwise: the left (red) half is now on top", JSON.stringify([got.top.slice(0, 3), got.bottom.slice(0, 3)]));
 
   // The editor on a phone, then closed without sending.
-  await B2.locator('input[type=file][accept="image/*"]').first().setInputFiles(await makePng(A, 900, 1200, "portrait.png"));
+  await B2.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await makePng(A, 900, 1200, "portrait.png"));
   const phoneEditor = B2.getByRole("dialog", { name: "Edit photo" });
   await phoneEditor.waitFor({ timeout: T });
   await B2.waitForTimeout(500);
@@ -520,6 +545,36 @@ try {
   await B2.locator("[data-live-location]").last().waitFor({ timeout: T });
   await B2.waitForTimeout(500);
   await shot(B2, "18-b2-phone-thread.png");
+
+  // ===== 6. Chat themes: Doodles =====
+  // The theme sheet offers what people pick in WhatsApp: Default, Doodles, eight solid colours and a photo of your own.
+  // Doodles draws its line-art tile behind the messages, is kept after a reload, and is named in Chat info.
+  await A.goto(adaChat);
+  await ready(A);
+  await A.getByRole("button", { name: "More options", exact: true }).first().click();
+  await A.getByRole("menuitem", { name: "Chat theme", exact: true }).click();
+  const themes = A.getByRole("dialog", { name: "Chat theme" });
+  await check("the theme sheet offers Default, Doodles, eight colours and your own photo, with no washes left", (async () => {
+    const ids = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
+    if (ids.join() !== "default,doodles,sage,mint,sky,iris,lavender,blush,peach,butter,photo") throw new Error(ids.join());
+  })());
+  await themes.locator('[data-theme-tile="doodles"]').click();
+  await check("picking Doodles marks it and says so", (async () => {
+    await themes.locator('[data-theme-tile="doodles"][aria-pressed="true"]').waitFor({ timeout: T });
+    await A.getByText("Doodles applied", { exact: true }).waitFor({ timeout: T });
+  })());
+  await A.keyboard.press("Escape");
+  await themes.waitFor({ state: "detached", timeout: T });
+  const drawsDoodles = () =>
+    A.waitForFunction(() => [...document.querySelectorAll("div")].some((el) => el.style.background.includes("data:image/svg+xml") && el.style.background.includes("384px 384px") && el.getBoundingClientRect().height > 300), null, { timeout: T });
+  await check("the chat draws the doodle tile behind its messages", drawsDoodles());
+  await A.waitForTimeout(400);
+  await shot(A, "19-a-doodles.png");
+  await A.reload();
+  await ready(A);
+  await check("after a reload the chat still has Doodles", drawsDoodles());
+  await A.goto(`${adaChat}/info`);
+  await check("Chat info names the theme Doodles", A.getByRole("button", { name: /^Chat theme\s*Doodles/ }).first().waitFor({ timeout: T }));
 } catch (err) {
   log(false, "stopped", String(err?.message ?? err).split("\n")[0]);
   await shot(A, "fail-a.png");

@@ -68,9 +68,7 @@ export const ro: Translation<typeof en> = {
   "scheduled.on": "Apel {day} la {time}",
   "scheduled.video": "video",
   "scheduled.voice": "vocal",
-  "intro.direct": "Mesajele sunt salvate pe serverul Parley. Apelurile merg direct între dumneavoastră și {name}.",
   "intro.channel": "Doar administratorii postează în acest canal.",
-  "intro.group": "Mesajele sunt salvate pe serverul Parley, iar toți membrii acestui grup le pot citi.",
   "intro.self": "Doar dumneavoastră puteți citi ce scrieți aici.",
   "intro.disappearing": "Dispar după {length}",
   "export.deleted": "(șters)",
@@ -125,8 +123,6 @@ export const ro: Translation<typeof en> = {
   "event.new": "Eveniment nou",
   "event.send": "Trimiteți evenimentul",
   "event.title": "Numele evenimentului",
-  "event.date": "Data",
-  "event.time": "Ora",
   "event.place": "Locul (opțional)",
   "event.going": "Particip",
   "event.maybe": "Poate",
@@ -152,7 +148,6 @@ export const ro: Translation<typeof en> = {
   "schedule.quickMorning": "Mâine dimineață",
   "schedule.date": "Data",
   "schedule.time": "Ora",
-  "schedule.action": "Programați",
   "schedule.note": "Parley îl trimite la ora aleasă, chiar dacă ați închis aplicația.",
   "schedule.typeFirst": "Scrieți mai întâi mesajul, apoi programați-l.",
   "schedule.booked": "Va fi trimis {when}.",
@@ -277,9 +272,6 @@ export const ro: Translation<typeof en> = {
   "wallpaper.ember": "Jar",
   "wallpaper.moss": "Mușchi",
   "background.label": "Fundal {name}",
-  "background.plum": "Prună",
-  "background.graphite": "Grafit",
-  "background.sand": "Nisip",
   "disappearing.title": "Mesaje cu dispariție automată",
   "disappearing.off": "Dezactivat",
   "disappearing.offHint": "Mesajele rămân până le ștergeți",
@@ -368,4 +360,17 @@ export const ro: Translation<typeof en> = {
   "videoNote.muted": "Se redă fără sunet",
   "videoNote.yours": "Mesajul dumneavoastră video",
   "videoNote.theirs": "Un mesaj video",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

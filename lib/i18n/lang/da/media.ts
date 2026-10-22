@@ -135,4 +135,9 @@ export const da: Translation<typeof en> = {
   "files.uploading": "Uploader…",
   "sendOriginal": "Send originalen",
   "sendOriginalOn": "Den originale fil sendes, som den blev taget",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

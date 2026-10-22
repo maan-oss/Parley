@@ -135,4 +135,9 @@ export const zu: Translation<typeof en> = {
   "files.uploading": "Kulayishwa…",
   "sendOriginal": "Thumela okwasekuqaleni",
   "sendOriginalOn": "Kuthunyelwa ifayela lokuqala, njengoba lathathwa",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

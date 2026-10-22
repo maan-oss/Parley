@@ -135,4 +135,9 @@ export const kk: Translation<typeof en> = {
   "files.uploading": "Жүктелуде…",
   "sendOriginal": "Түпнұсқаны жіберу",
   "sendOriginalOn": "Түпнұсқа файл түсірілгендей жіберілуде",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

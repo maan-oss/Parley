@@ -150,4 +150,17 @@ export const lt: Translation<typeof en> = {
   "font.mono": "Rašomoji mašinėlė",
   "story.more": "Daugiau parinkčių",
   "story.message": "Rašyti {name}",
+  "bg.teal": "Teal", // en
+  "bg.green": "Green", // en
+  "bg.blue": "Blue", // en
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rose", // en
+  "bg.coral": "Coral", // en
+  "bg.orange": "Orange", // en
+  "bg.amber": "Amber", // en
+  "bg.slate": "Slate", // en
+  "bg.midnight": "Midnight", // en
+  "bg.cream": "Cream", // en
 };

@@ -6,7 +6,7 @@ import { AnimatePresence, animate, motion, useDragControls, useMotionValue, useT
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, MessageCircle, MoreVertical, Pause, Play, Plus, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { STATUS_BACKGROUNDS, isLightStatus, statusTextStyle } from "@/lib/look";
+import { isLightStatus, statusBackground, statusTextStyle } from "@/lib/look";
 import { STATUS_REACTIONS, isLive } from "@/lib/status";
 import type { Id, Status, StatusQuote } from "@/lib/types";
 import { openDirect } from "@/app/actions";
@@ -195,7 +195,7 @@ export function StatusViewer({ ids, start, origin, onClose }: { ids: Id[]; start
     >
       {/* The backdrop: black, and on a computer the update itself, blurred, behind the card. */}
       <motion.div aria-hidden className="absolute inset-0 overflow-hidden bg-black" style={{ opacity: backdrop }} onClick={requestClose}>
-        <div className="absolute inset-0 hidden opacity-45 md:block" style={{ background: current.kind === "text" ? (STATUS_BACKGROUNDS[current.bg] ?? STATUS_BACKGROUNDS.dusk) : undefined }}>
+        <div className="absolute inset-0 hidden opacity-45 md:block" style={{ background: current.kind === "text" ? statusBackground(current.bg) : undefined }}>
           {backPhoto && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={backPhoto} alt="" className="size-full scale-125 object-cover blur-2xl" />
@@ -232,7 +232,7 @@ export function StatusViewer({ ids, start, origin, onClose }: { ids: Id[]; start
       >
         <motion.div
           className="absolute inset-0 overflow-hidden will-change-transform md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.85)]"
-          style={{ x: zx, y: zy, scale: zscale, opacity: zopacity, clipPath: clip, WebkitClipPath: clip, background: current.kind === "text" ? (STATUS_BACKGROUNDS[current.bg] ?? STATUS_BACKGROUNDS.dusk) : "#000" }}
+          style={{ x: zx, y: zy, scale: zscale, opacity: zopacity, clipPath: clip, WebkitClipPath: clip, background: current.kind === "text" ? statusBackground(current.bg) : "#000" }}
         >
           <Story
             ids={ids}

@@ -61,9 +61,7 @@ export const bn: Translation<typeof en> = {
   "scheduled.on": "{day}, {time}-এ কল",
   "scheduled.video": "ভিডিও",
   "scheduled.voice": "ভয়েস",
-  "intro.direct": "মেসেজ Parley সার্ভারে সংরক্ষিত হয়। কল সরাসরি আপনার এবং {name}-এর মধ্যে যায়।",
   "intro.channel": "শুধু অ্যাডমিনরা এই চ্যানেলে পোস্ট করেন।",
-  "intro.group": "মেসেজ Parley সার্ভারে সংরক্ষিত হয়, আর এই গ্রুপের সবাই সেগুলো পড়তে পারেন।",
   "intro.self": "এখানে আপনি যা লেখেন তা শুধু আপনিই পড়তে পারবেন।",
   "intro.disappearing": "{length} পরে মুছে যাবে",
   "export.deleted": "(মুছে ফেলা হয়েছে)",
@@ -115,8 +113,6 @@ export const bn: Translation<typeof en> = {
   "event.new": "নতুন ইভেন্ট",
   "event.send": "ইভেন্ট পাঠান",
   "event.title": "ইভেন্টের নাম",
-  "event.date": "তারিখ",
-  "event.time": "সময়",
   "event.place": "স্থান (ঐচ্ছিক)",
   "event.going": "যাচ্ছি",
   "event.maybe": "হয়তো",
@@ -140,7 +136,6 @@ export const bn: Translation<typeof en> = {
   "schedule.quickMorning": "আগামীকাল সকালে",
   "schedule.date": "তারিখ",
   "schedule.time": "সময়",
-  "schedule.action": "নির্ধারণ করুন",
   "schedule.note": "আপনি অ্যাপ বন্ধ করে দিলেও Parley আপনার বেছে নেওয়া সময়ে মেসেজটি পাঠাবে।",
   "schedule.typeFirst": "আগে মেসেজ লিখুন, তারপর এটি নির্ধারণ করুন।",
   "schedule.booked": "{when} পাঠানো হবে।",
@@ -265,9 +260,6 @@ export const bn: Translation<typeof en> = {
   "wallpaper.ember": "আগুনের আভা",
   "wallpaper.moss": "শ্যাওলা",
   "background.label": "পটভূমি {name}",
-  "background.plum": "বেগুনি",
-  "background.graphite": "গ্রাফাইট",
-  "background.sand": "বালি",
   "disappearing.title": "মুছে যাওয়া মেসেজ",
   "disappearing.off": "বন্ধ",
   "disappearing.offHint": "আপনি মুছে না দেওয়া পর্যন্ত মেসেজ থাকবে",
@@ -350,4 +342,17 @@ export const bn: Translation<typeof en> = {
   "videoNote.muted": "শব্দ ছাড়া চলছে",
   "videoNote.yours": "আপনার ভিডিও মেসেজ",
   "videoNote.theirs": "একটি ভিডিও মেসেজ",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

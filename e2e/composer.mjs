@@ -177,7 +177,8 @@ try {
     const cdpA = await ctxA.newCDPSession(A);
     await cdpA.send("Network.enable");
     await cdpA.send("Network.emulateNetworkConditions", { offline: false, latency: 40, downloadThroughput: -1, uploadThroughput: 300 * 1024 });
-    await A.locator('input[type=file][accept="video/*"]').first().setInputFiles(clip);
+    await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(clip);
+    await A.getByRole("dialog", { name: "Send video" }).getByRole("button", { name: "Send video", exact: true }).click();
     const ring = A.locator("[data-upload-ring]").first();
     await check("the clip shows at once with a progress ring", ring.waitFor({ timeout: 8000 }));
     await A.waitForTimeout(1200);
@@ -213,6 +214,41 @@ try {
   await A.getByRole("group", { name: "Attach" }).waitFor({ timeout: 3000 });
   await A.keyboard.press("Escape");
   await check("Escape closes the attach menu", A.getByRole("group", { name: "Attach" }).waitFor({ state: "detached", timeout: 3000 }));
+
+  // ----- 5b. Monospace and code blocks from the keyboard -----
+  // The attach menu has no Monospace item: Ctrl+Shift+M (⌘ on a Mac) marks the words picked, and on more than one line
+  // it makes a code block, a line of ``` above and below them.
+  const box = A.getByLabel("Message", { exact: true });
+  const mod = process.platform === "darwin" ? "Meta" : "Control";
+  await box.fill("x = 1");
+  await box.press(`${mod}+a`);
+  await box.press(`${mod}+Shift+M`);
+  log((await box.inputValue()) === "```x = 1```", "Ctrl+Shift+M marks one line as monospace", JSON.stringify(await box.inputValue()));
+  await box.fill("let a = 1\nlet b = 2");
+  await box.press(`${mod}+a`);
+  await box.press(`${mod}+Shift+M`);
+  log((await box.inputValue()) === "```\nlet a = 1\nlet b = 2\n```", "on two lines it makes a code block", JSON.stringify(await box.inputValue()));
+  await box.fill("");
+
+  // ----- 5c. The attach menu on a phone: soft round tiles, four across for a one-to-one chat's eight items -----
+  await B.getByRole("button", { name: "Attach", exact: true }).click();
+  const grid = B.getByRole("group", { name: "Attach" });
+  await check(
+    "Ben's attach menu: Gallery, Camera, Location, Contact, Document, Audio, Poll and Schedule message, two rows of four",
+    (async () => {
+      await grid.waitFor({ timeout: 3000 });
+      await B.waitForTimeout(500);
+      const items = await grid.locator("[data-attach]").evaluateAll((els) => els.map((e) => ({ key: e.getAttribute("data-attach"), y: Math.round(e.getBoundingClientRect().top), round: getComputedStyle(e.querySelector("span")).borderRadius })));
+      const keys = items.map((i) => i.key).join();
+      if (keys !== "gallery,camera,location,contact,document,audio,poll,schedule") throw new Error(keys);
+      const rows = new Set(items.map((i) => i.y));
+      if (rows.size !== 2) throw new Error(`${rows.size} rows`);
+      if (!items.every((i) => i.round === "9999px" || i.round === "50%" || parseFloat(i.round) >= 27)) throw new Error(items.map((i) => i.round).join());
+    })(),
+  );
+  await shot(B, "5c-b-attach-grid.png");
+  await B.keyboard.press("Escape");
+  await grid.waitFor({ state: "detached", timeout: 3000 }).catch(() => B.mouse.click(200, 120));
 
   // ----- 6. A refused microphone -----
   const strict = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox", "--use-fake-device-for-media-stream", "--deny-permission-prompts"] });

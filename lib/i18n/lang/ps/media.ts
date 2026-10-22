@@ -135,4 +135,9 @@ export const ps: Translation<typeof en> = {
   "files.uploading": "پورته کېږي…",
   "sendOriginal": "اصلي واستوئ",
   "sendOriginalOn": "اصلي فایل لکه څنګه چې اخیستل شوی، لیږل کیږي",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

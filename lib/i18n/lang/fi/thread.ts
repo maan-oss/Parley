@@ -61,9 +61,7 @@ export const fi: Translation<typeof en> = {
   "scheduled.on": "Puhelu {day} klo {time}",
   "scheduled.video": "video",
   "scheduled.voice": "ääni",
-  "intro.direct": "Viestit tallennetaan Parleyn palvelimelle. Puhelut kulkevat suoraan teidän ja henkilön {name} välillä.",
   "intro.channel": "Vain ylläpitäjät julkaisevat tähän kanavaan.",
-  "intro.group": "Viestit tallennetaan Parleyn palvelimelle, ja kaikki tämän ryhmän jäsenet voivat lukea ne.",
   "intro.self": "Vain te voitte lukea tänne kirjoittamanne.",
   "intro.disappearing": "Katoaa {length} jälkeen",
   "export.deleted": "(poistettu)",
@@ -115,8 +113,6 @@ export const fi: Translation<typeof en> = {
   "event.new": "Uusi tapahtuma",
   "event.send": "Lähetä tapahtuma",
   "event.title": "Tapahtuman nimi",
-  "event.date": "Päivämäärä",
-  "event.time": "Aika",
   "event.place": "Paikka (valinnainen)",
   "event.going": "Osallistun",
   "event.maybe": "Ehkä",
@@ -140,7 +136,6 @@ export const fi: Translation<typeof en> = {
   "schedule.quickMorning": "Huomenna aamulla",
   "schedule.date": "Päivämäärä",
   "schedule.time": "Aika",
-  "schedule.action": "Ajasta",
   "schedule.note": "Parley lähettää viestin valitsemaanne aikaan, vaikka sovellus olisi suljettu.",
   "schedule.typeFirst": "Kirjoita ensin viestinne ja ajasta se sitten.",
   "schedule.booked": "Lähetetään {when}.",
@@ -265,9 +260,6 @@ export const fi: Translation<typeof en> = {
   "wallpaper.ember": "Hehku",
   "wallpaper.moss": "Sammal",
   "background.label": "Tausta: {name}",
-  "background.plum": "Luumu",
-  "background.graphite": "Grafiitti",
-  "background.sand": "Hiekka",
   "disappearing.title": "Katoavat viestit",
   "disappearing.off": "Pois",
   "disappearing.offHint": "Viestit säilyvät, kunnes poistatte ne",
@@ -350,4 +342,17 @@ export const fi: Translation<typeof en> = {
   "videoNote.muted": "Toistetaan ilman ääntä",
   "videoNote.yours": "Oma videoviestinne",
   "videoNote.theirs": "Videoviesti",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

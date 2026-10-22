@@ -65,9 +65,7 @@ export const lt: Translation<typeof en> = {
   "scheduled.on": "Skambutis {day}, {time}",
   "scheduled.video": "vaizdo",
   "scheduled.voice": "balso",
-  "intro.direct": "Žinutės išsaugomos Parley serveryje. Skambučiai vyksta tiesiogiai tarp jūsų ir {name}.",
   "intro.channel": "Šiame kanale skelbti gali tik administratoriai.",
-  "intro.group": "Žinutės išsaugomos Parley serveryje, o visi šios grupės nariai jas gali skaityti.",
   "intro.self": "Tik jūs galite skaityti tai, ką čia rašote.",
   "intro.disappearing": "Išnyks po {length}",
   "export.deleted": "(ištrinta)",
@@ -122,8 +120,6 @@ export const lt: Translation<typeof en> = {
   "event.new": "Naujas įvykis",
   "event.send": "Siųsti įvykį",
   "event.title": "Įvykio pavadinimas",
-  "event.date": "Data",
-  "event.time": "Laikas",
   "event.place": "Vieta (neprivaloma)",
   "event.going": "Dalyvausiu",
   "event.maybe": "Galbūt",
@@ -149,7 +145,6 @@ export const lt: Translation<typeof en> = {
   "schedule.quickMorning": "Rytoj ryte",
   "schedule.date": "Data",
   "schedule.time": "Laikas",
-  "schedule.action": "Suplanuoti",
   "schedule.note": "Parley išsiųs ją pasirinktu laiku, net jei uždarėte programėlę.",
   "schedule.typeFirst": "Pirma parašykite žinutę, tada ją suplanuokite.",
   "schedule.booked": "Bus išsiųsta {when}.",
@@ -274,9 +269,6 @@ export const lt: Translation<typeof en> = {
   "wallpaper.ember": "Žarijos",
   "wallpaper.moss": "Samanos",
   "background.label": "Fonas: {name}",
-  "background.plum": "Slyvinė",
-  "background.graphite": "Grafitas",
-  "background.sand": "Smėlis",
   "disappearing.title": "Išnykstančios žinutės",
   "disappearing.off": "Išjungta",
   "disappearing.offHint": "Žinutės lieka, kol jų neištrinsite",
@@ -364,4 +356,17 @@ export const lt: Translation<typeof en> = {
   "videoNote.muted": "Atkuriama be garso",
   "videoNote.yours": "Jūsų vaizdo žinutė",
   "videoNote.theirs": "Vaizdo žinutė",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

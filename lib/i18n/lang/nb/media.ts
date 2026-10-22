@@ -135,4 +135,9 @@ export const nb: Translation<typeof en> = {
   "files.uploading": "Laster opp…",
   "sendOriginal": "Send originalen",
   "sendOriginalOn": "Sender originalfilen, slik den ble tatt",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

@@ -135,4 +135,9 @@ export const he: Translation<typeof en> = {
   "files.uploading": "מעלה…",
   "sendOriginal": "שלח את המקור",
   "sendOriginalOn": "הקובץ המקורי נשלח, כפי שצולם",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

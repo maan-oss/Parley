@@ -1,7 +1,39 @@
 import type { TargetAndTransition } from "motion/react";
 import type { MotionName } from "./types";
 // Shared looks: status backgrounds and chat wallpapers. Each is a single CSS background value.
-export const STATUS_BACKGROUNDS: Record<string, string> = {
+
+// ----- Status backgrounds -----
+// A text update sits on one bold colour, as in WhatsApp: flat, with the gentlest light-to-deep wash so it doesn't look
+// printed. Every colour but the last carries white words at 4.5:1 or better (the lightest point of its wash
+// included); the last is light, for dark words. The order is the row of swatches in the composer.
+const STATUS_COLORS = {
+  teal: "#0b7a70",
+  green: "#147d46",
+  blue: "#1d68d6",
+  indigo: "#4450d4",
+  violet: "#7445d9",
+  magenta: "#b5288a",
+  rose: "#c2265f",
+  coral: "#c33d2c",
+  orange: "#b3520b",
+  amber: "#a06000",
+  slate: "#4a5a6e",
+  midnight: "#1e2b47",
+  cream: "#f4eee2",
+} as const;
+export type StatusBackground = keyof typeof STATUS_COLORS;
+
+// The light colour deepens less, so it stays cream rather than turning grey at the foot.
+const statusWash = (c: string, deepen = 14) => `linear-gradient(165deg, color-mix(in oklab, ${c} 96%, #fff) 0%, ${c} 45%, color-mix(in oklab, ${c} ${100 - deepen}%, #000) 100%)`;
+
+export const STATUS_BACKGROUNDS = Object.fromEntries(Object.entries(STATUS_COLORS).map(([id, c]) => [id, statusWash(c, id === "cream" ? 6 : 14)])) as Record<StatusBackground, string>;
+export const STATUS_BACKGROUND_IDS = Object.keys(STATUS_COLORS) as StatusBackground[];
+// A new text update starts on this one.
+export const DEFAULT_STATUS_BACKGROUND: StatusBackground = "teal";
+
+// The backgrounds updates were shared on before (Dusk, Ember and the rest): no longer offered, still drawn, so an
+// update shared on one looks as it did. "dusk" is also what a photo or video update carries.
+const LEGACY_STATUS_BACKGROUNDS: Record<string, string> = {
   dusk: "radial-gradient(120% 90% at 20% 0%, #5b5650 0%, #1f1d1a 60%, #12110f 100%)",
   ember: "radial-gradient(120% 90% at 80% 0%, #e1a36b 0%, #9b4f2a 45%, #2a1710 100%)",
   moss: "radial-gradient(120% 90% at 10% 10%, #a9c49a 0%, #4b6b45 50%, #1a2a18 100%)",
@@ -12,9 +44,19 @@ export const STATUS_BACKGROUNDS: Record<string, string> = {
   sand: "radial-gradient(120% 90% at 50% 0%, #f2e3c6 0%, #d8b98b 60%, #8a6a40 100%)",
 };
 
+export function isStatusBackground(value: unknown): value is StatusBackground {
+  return typeof value === "string" && Object.hasOwn(STATUS_COLORS, value);
+}
+
+// The CSS background for an update's colour, current or legacy. One this version doesn't know draws as the default.
+export function statusBackground(id: string | undefined): string {
+  if (isStatusBackground(id)) return STATUS_BACKGROUNDS[id];
+  return (id && Object.hasOwn(LEGACY_STATUS_BACKGROUNDS, id) ? LEGACY_STATUS_BACKGROUNDS[id] : undefined) ?? STATUS_BACKGROUNDS[DEFAULT_STATUS_BACKGROUND];
+}
+
 // Light status backgrounds need dark text; everything else takes white.
 export function isLightStatus(bg: string | undefined) {
-  return bg === "paper" || bg === "sand";
+  return bg === "cream" || bg === "paper" || bg === "sand";
 }
 
 // The faces a text update can be set in. Each is a CSS variable from app/layout.tsx (loaded only when a page
@@ -52,16 +94,141 @@ export function statusTextStyle(text: string, font: string | undefined, base = 1
 }
 
 // ----- Chat themes -----
-// Each theme is layers of colour and texture laid over the page's own background (so it works in the light and the
-// dark theme alike): a fine grain so it reads as a surface rather than a flat fill, a light source, a deeper tone
-// opposite it, and a wash that ties the two together. The chat draws `css` over its own background; a preview draws
-// it over var(--background).
+// What people pick for a chat in WhatsApp: the plain background, the doodle pattern, a solid colour, or a photo of
+// their own. Each theme is a CSS background laid over the page's own background. The chat draws `css` over its own
+// background; a preview draws it over var(--background). Colours come from theme tokens (app/globals.css), so each
+// has its light and its dark shade.
 
 export interface Wallpaper {
   id: string;
   label: string;
   css: string;
+  // How a small tile in the theme sheet draws it, when that differs from `css` (a pattern, drawn smaller there).
+  preview?: string;
 }
+
+// ----- Doodles -----
+// The classic messenger pattern, drawn for Parley: everyday things in a thin line (a chat bubble, a paper plane, coffee,
+// pizza, a camera, a palm tree and the rest) on a staggered grid, each turned a little, with small sparks between.
+// Drawn in a warm grey at a low opacity, so the lines sit just darker than a light background and just lighter than a
+// dark one. Each shape is drawn once on a 24-unit grid (round caps and joins) and placed by reference; a shape that
+// crosses the tile's edge is drawn again on the far side, so the tile repeats without a seam.
+
+const circle = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+
+const DOODLE_SHAPES = [
+  // A chat bubble with three dots.
+  "M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.5 3.5v-3.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z M8.5 11.5h.01 M12 11.5h.01 M15.5 11.5h.01",
+  // A paper plane.
+  "M21.5 3 2.5 10.5l7 3 3 7.5z M9.5 13.5 21.5 3",
+  // Coffee, steaming.
+  "M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z M16.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.8 M8.5 3.5c-1 1.2 1 2.2 0 3.6 M12.5 3.5c-1 1.2 1 2.2 0 3.6",
+  // A slice of pizza.
+  `M3.5 6.5C9 3.8 15 3.8 20.5 6.5L12 21.5z M5.4 9.8c4.3-1.9 8.9-1.9 13.2 0 ${circle(10, 12.8, 1.1)} ${circle(13.8, 14.4, 1)} ${circle(12.1, 17.4, 0.8)}`,
+  // A heart.
+  "M12 20.5S3.5 15.6 3.5 9.6A4.6 4.6 0 0 1 12 7.1a4.6 4.6 0 0 1 8.5 2.5c0 6-8.5 10.9-8.5 10.9z",
+  // A camera.
+  `M3.5 8.5a2 2 0 0 1 2-2H8l1.6-2.2h4.8L16 6.5h2.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z ${circle(12, 12.8, 3.6)}`,
+  // Two notes.
+  `M9 17.5V5.5l11-2v12 ${circle(6.7, 17.5, 2.3)} ${circle(17.7, 15.5, 2.3)}`,
+  // The sun.
+  `${circle(12, 12, 4)} M12 2.5V5 M12 19v2.5 M2.5 12H5 M19 12h2.5 M5.3 5.3l1.8 1.8 M16.9 16.9l1.8 1.8 M5.3 18.7l1.8-1.8 M16.9 7.1l1.8-1.8`,
+  // A palm tree on the beach.
+  "M11.5 21.5c.3-4.5 1.2-8.5 2.6-11.5 M14.1 10C12.3 7 8.4 6.4 5.6 8.3 M14.1 10c.8-3.3 4.2-5 7-3.6 M14.1 10c-.3-3.2 1.3-5.7 3.6-6.6 M14.1 10c2.7.4 5 2.4 5.5 5 M7 21.5h10",
+  // An ice cream cone.
+  "M8 10.5l4 11 4-11 M7 10.5a5 5 0 0 1 10 0z",
+  // A letter.
+  "M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7",
+  // A map pin.
+  `M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.5-6.5 11.5-6.5 11.5z ${circle(12, 10, 2.4)}`,
+  // A star.
+  "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z",
+  // A leaf.
+  "M5 19C5 10.5 10.5 5 19.5 4.5 19 13.5 13.5 19 5 19z M5 19l8-8",
+  // A doughnut with sprinkles.
+  `${circle(12, 12, 8)} ${circle(12, 12, 2.6)} M8.5 7.8l1.2.6 M15 7.5l.8 1 M16.6 13.4l1-.7 M7.4 14.6l.6 1.1 M12.5 17.3h1.2`,
+  // A balloon on its string.
+  "M12 15.2c-3.4 0-5.8-3-5.8-6.2a5.8 5.8 0 0 1 11.6 0c0 3.2-2.4 6.2-5.8 6.2z M11 16.8h2l-1-1.6z M12 16.8c-.4 1.7 1.4 2.6.6 4.7",
+  // The moon.
+  "M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z",
+  // Headphones.
+  "M4 16v-4a8 8 0 0 1 16 0v4 M4 15.5h3v5H5.5A1.5 1.5 0 0 1 4 19z M20 15.5h-3v5h1.5A1.5 1.5 0 0 0 20 19z",
+  // A bicycle.
+  `${circle(6, 16, 3.6)} ${circle(18, 16, 3.6)} M6 16l3.2-7h6.3L18 16 M9.2 9l3.3 7H18 M8 6.5h3`,
+  // A cloud.
+  "M7 18.5h10.5a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 7.3 11.6 3.5 3.5 0 0 0 7 18.5z",
+  // A smile.
+  `${circle(12, 12, 8.5)} M8.8 14.2a4 4 0 0 0 6.4 0 M9.3 9.8h.01 M14.7 9.8h.01`,
+  // An open book.
+  "M3.5 5.5c3-1.2 5.8-1 8.5 1 2.7-2 5.5-2.2 8.5-1v13c-3-1.2-5.8-1-8.5 1-2.7-2-5.5-2.2-8.5-1z M12 6.5v13",
+  // A present.
+  "M4 10h16v3H4z M5 13h14v7.5H5z M12 10v10.5 M12 10c-1.5-3.5-5.5-4.5-5.5-2S10 10 12 10z M12 10c1.5-3.5 5.5-4.5 5.5-2S14 10 12 10z",
+  // A phone.
+  "M7.5 3h9A1.5 1.5 0 0 1 18 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5v-15A1.5 1.5 0 0 1 7.5 3z M10.5 18h3",
+  // A suitcase.
+  "M4 8h16v11H4z M9 8V5.5h6V8 M9 8v11 M15 8v11",
+];
+// The little marks between them: a plus, a dot and a four-point spark.
+const DOODLE_SPARKS = ["M12 8.5v7 M8.5 12h7", circle(12, 12, 1.6), "M12 7.5l1.2 3.3 3.3 1.2-3.3 1.2L12 16.5l-1.2-3.3L7.5 12l3.3-1.2z"];
+
+// The tile's side in CSS pixels, its grid (an even number of rows, so the staggered rows meet across the seam), and the
+// size a shape is drawn at.
+const DOODLE_TILE = 384;
+const DOODLE_GRID = 8;
+const DOODLE_SIZE = 25;
+
+// The tile as a CSS background, drawn `shown` pixels wide. Smaller than the tile, the lines are drawn thicker in
+// proportion, so a preview has the same weight of line as the chat.
+function doodleTile(shown = DOODLE_TILE): string {
+  // A fixed seed, so the pattern is the same on every device and in every build.
+  let seed = 7;
+  const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const cell = DOODLE_TILE / DOODLE_GRID;
+  const marks: string[] = [];
+  const place = (shape: number, x: number, y: number, size: number, turn: number) => {
+    const reach = size * 0.8;
+    for (const dx of [-DOODLE_TILE, 0, DOODLE_TILE]) {
+      for (const dy of [-DOODLE_TILE, 0, DOODLE_TILE]) {
+        const px = x + dx;
+        const py = y + dy;
+        if (px + reach < 0 || px - reach > DOODLE_TILE || py + reach < 0 || py - reach > DOODLE_TILE) continue;
+        marks.push(`<use href='#d${shape}' transform='translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${(size / 24).toFixed(3)})'/>`);
+      }
+    }
+  };
+  const order = DOODLE_SHAPES.map((_, i) => i);
+  for (let row = 0; row < DOODLE_GRID; row++) {
+    // Each row draws from a fresh shuffle, so neighbours differ.
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (let col = 0; col < DOODLE_GRID; col++) {
+      const x = (col + 0.5 + (row % 2 ? 0.5 : 0)) * cell + (random() - 0.5) * cell * 0.22;
+      const y = (row + 0.5) * cell + (random() - 0.5) * cell * 0.22;
+      place(order[col], x, y, DOODLE_SIZE * (0.92 + random() * 0.16), (random() - 0.5) * 50);
+      const sx = x + cell * 0.5 + (random() - 0.5) * 6;
+      const sy = y + cell * 0.5 + (random() - 0.5) * 6;
+      if (random() < 0.7) place(DOODLE_SHAPES.length + Math.floor(random() * DOODLE_SPARKS.length), sx, sy, 10 + random() * 3, random() * 90);
+    }
+  }
+  const defs = [...DOODLE_SHAPES, ...DOODLE_SPARKS].map((d, i) => `<path id='d${i}' transform='translate(-12 -12)' d='${d}'/>`).join("");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${DOODLE_TILE}' height='${DOODLE_TILE}' viewBox='0 0 ${DOODLE_TILE} ${DOODLE_TILE}'><g fill='none' stroke='rgb(122,112,98)' stroke-opacity='0.3' stroke-width='${((1.35 * DOODLE_TILE) / shown).toFixed(2)}' stroke-linecap='round' stroke-linejoin='round'><defs>${defs}</defs>${marks.join("")}</g></svg>`;
+  return `url("data:image/svg+xml,${svg.replace(/#/g, "%23").replace(/</g, "%3C").replace(/>/g, "%3E")}") 0 0 / ${shown}px ${shown}px`;
+}
+
+// ----- Solid colours -----
+// Eight quiet colours, each a token with a light shade and a dark one (app/globals.css: --wp-<id>), so a chat in either
+// theme keeps its bubbles easy to read.
+const WALLPAPER_COLORS = ["sage", "mint", "sky", "iris", "lavender", "blush", "peach", "butter"] as const;
+const solid = (id: string) => `linear-gradient(var(--wp-${id}), var(--wp-${id}))`;
+
+export const WALLPAPERS: Wallpaper[] = [
+  { id: "default", label: "Default", css: "none" },
+  // In the sheet's small tiles the pattern is drawn at about half size, so a tile shows the pattern rather than two shapes.
+  { id: "doodles", label: "Doodles", css: doodleTile(), preview: doodleTile(176) },
+  ...WALLPAPER_COLORS.map((id) => ({ id, label: id, css: solid(id) })),
+];
 
 // A fine, even grain: grey noise at a low alpha, so it shows on cream and on charcoal. One small tile, repeated.
 function grain(alpha: number, size = 180) {
@@ -71,8 +238,9 @@ function grain(alpha: number, size = 180) {
 
 const layers = (...parts: string[]) => parts.join(", ");
 
-export const WALLPAPERS: Wallpaper[] = [
-  { id: "default", label: "Default", css: "none" },
+// The washes chats could be given before (Paper, Dusk, Ocean, Ember, Moss): no longer offered, still drawn, so a chat
+// set to one looks as it did.
+const LEGACY_WALLPAPERS: Wallpaper[] = [
   {
     // Warm laid paper: a fine dot screen, daylight from the top and a slightly deeper tone at the foot.
     id: "paper",
@@ -148,15 +316,16 @@ export function wallpaperPhoto(id: string | undefined): string | null {
   return m ? `/media/${m[1]}` : null;
 }
 
-// The theme a chat should draw, built-in or the person's own photo. A photo is softened toward the page's background a
-// little, so messages stay easy to read on any picture.
+// The theme a chat should draw: built-in, one from before, or the person's own photo. A photo is softened toward the
+// page's background a little, so messages stay easy to read on any picture, and dimmed in the dark theme
+// (--wp-photo-dim, app/globals.css), as WhatsApp dims a wallpaper at night.
 export function findWallpaper(id: string | undefined): Wallpaper | undefined {
   const src = wallpaperPhoto(id);
   if (src && id) {
     const veil = "color-mix(in oklab, var(--background) 24%, transparent)";
-    return { id, label: "Photo", css: `linear-gradient(${veil}, ${veil}), url("${src}") center / cover no-repeat` };
+    return { id, label: "Photo", css: `linear-gradient(var(--wp-photo-dim), var(--wp-photo-dim)), linear-gradient(${veil}, ${veil}), url("${src}") center / cover no-repeat` };
   }
-  return WALLPAPERS.find((w) => w.id === id);
+  return WALLPAPERS.find((w) => w.id === id) ?? LEGACY_WALLPAPERS.find((w) => w.id === id);
 }
 
 export const EMOJI_QUICK = ["👍", "❤️", "😂", "😮", "😢", "🙏"];

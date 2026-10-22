@@ -135,4 +135,9 @@ export const pa: Translation<typeof en> = {
   "files.uploading": "ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
   "sendOriginal": "ਅਸਲੀ ਭੇਜੋ",
   "sendOriginalOn": "ਅਸਲੀ ਫ਼ਾਈਲ ਜਿਵੇਂ ਲਈ ਗਈ ਸੀ, ਉਸੇ ਤਰ੍ਹਾਂ ਭੇਜੀ ਜਾ ਰਹੀ ਹੈ",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

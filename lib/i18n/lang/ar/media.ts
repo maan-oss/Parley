@@ -147,4 +147,9 @@ export const ar: Translation<typeof en> = {
   "files.uploading": "جارٍ الرفع…",
   "sendOriginal": "إرسال الأصل",
   "sendOriginalOn": "يُرسل الملف الأصلي كما التُقط",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

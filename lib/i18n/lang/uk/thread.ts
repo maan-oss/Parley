@@ -75,9 +75,7 @@ export const uk: Translation<typeof en> = {
   "scheduled.on": "Дзвінок: {day} о {time}",
   "scheduled.video": "відео",
   "scheduled.voice": "голосовий",
-  "intro.direct": "Повідомлення зберігаються на сервері Parley. Дзвінки йдуть напряму між вами та співрозмовником ({name}).",
   "intro.channel": "Писати в цьому каналі можуть лише адміни.",
-  "intro.group": "Повідомлення зберігаються на сервері Parley, і їх можуть читати всі учасники цієї групи.",
   "intro.self": "Лише ви можете читати те, що пишете тут.",
   "intro.disappearing": "Зникають через {length}",
   "export.deleted": "(видалено)",
@@ -135,8 +133,6 @@ export const uk: Translation<typeof en> = {
   "event.new": "Нова подія",
   "event.send": "Надіслати подію",
   "event.title": "Назва події",
-  "event.date": "Дата",
-  "event.time": "Час",
   "event.place": "Місце (необов’язково)",
   "event.going": "Прийду",
   "event.maybe": "Можливо",
@@ -164,7 +160,6 @@ export const uk: Translation<typeof en> = {
   "schedule.quickMorning": "Завтра вранці",
   "schedule.date": "Дата",
   "schedule.time": "Час",
-  "schedule.action": "Запланувати",
   "schedule.note": "Parley надішле його у вибраний час, навіть якщо ви закрили застосунок.",
   "schedule.typeFirst": "Спочатку напишіть повідомлення, а потім заплануйте його.",
   "schedule.booked": "Буде надіслано {when}.",
@@ -289,9 +284,6 @@ export const uk: Translation<typeof en> = {
   "wallpaper.ember": "Жар",
   "wallpaper.moss": "Мох",
   "background.label": "Фон: {name}",
-  "background.plum": "Слива",
-  "background.graphite": "Графіт",
-  "background.sand": "Пісок",
   "disappearing.title": "Повідомлення, що зникають",
   "disappearing.off": "Вимкнено",
   "disappearing.offHint": "Повідомлення зберігаються, доки ви їх не видалите",
@@ -386,4 +378,17 @@ export const uk: Translation<typeof en> = {
   "videoNote.muted": "Відтворення без звуку",
   "videoNote.yours": "Ваше відеоповідомлення",
   "videoNote.theirs": "Відеоповідомлення",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

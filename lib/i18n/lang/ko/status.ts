@@ -140,4 +140,17 @@ export const ko: Translation<typeof en> = {
   "font.mono": "타자기",
   "story.more": "더 많은 옵션",
   "story.message": "{name}님에게 메시지",
+  "bg.teal": "Teal", // en
+  "bg.green": "Green", // en
+  "bg.blue": "Blue", // en
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rose", // en
+  "bg.coral": "Coral", // en
+  "bg.orange": "Orange", // en
+  "bg.amber": "Amber", // en
+  "bg.slate": "Slate", // en
+  "bg.midnight": "Midnight", // en
+  "bg.cream": "Cream", // en
 };

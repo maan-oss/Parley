@@ -140,4 +140,17 @@ export const lo: Translation<typeof en> = {
   "font.mono": "ພິມດີດ",
   "story.more": "ຕົວເລືອກເພີ່ມເຕີມ",
   "story.message": "ສົ່ງຂໍ້ຄວາມຫາ {name}",
+  "bg.teal": "Teal", // en
+  "bg.green": "Green", // en
+  "bg.blue": "Blue", // en
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rose", // en
+  "bg.coral": "Coral", // en
+  "bg.orange": "Orange", // en
+  "bg.amber": "Amber", // en
+  "bg.slate": "Slate", // en
+  "bg.midnight": "Midnight", // en
+  "bg.cream": "Cream", // en
 };

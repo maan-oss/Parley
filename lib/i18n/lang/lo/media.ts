@@ -135,4 +135,9 @@ export const lo: Translation<typeof en> = {
   "files.uploading": "ກຳລັງອັບໂຫຼດ…",
   "sendOriginal": "ສົ່ງຕົ້ນສະບັບ",
   "sendOriginalOn": "ກຳລັງສົ່ງໄຟລ໌ຕົ້ນສະບັບ ຕາມທີ່ຖ່າຍມາ",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

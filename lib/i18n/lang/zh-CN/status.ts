@@ -140,4 +140,17 @@ export const zhCN: Translation<typeof en> = {
   "font.mono": "打字机",
   "story.more": "更多选项",
   "story.message": "给 {name} 发消息",
+  "bg.teal": "Teal", // en
+  "bg.green": "Green", // en
+  "bg.blue": "Blue", // en
+  "bg.indigo": "Indigo", // en
+  "bg.violet": "Violet", // en
+  "bg.magenta": "Magenta", // en
+  "bg.rose": "Rose", // en
+  "bg.coral": "Coral", // en
+  "bg.orange": "Orange", // en
+  "bg.amber": "Amber", // en
+  "bg.slate": "Slate", // en
+  "bg.midnight": "Midnight", // en
+  "bg.cream": "Cream", // en
 };

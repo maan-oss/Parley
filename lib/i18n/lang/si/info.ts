@@ -303,4 +303,12 @@ export const si: Translation<typeof en> = {
   "delete.reportText": "Parley වෙත කුමක් වැරදිද කියන්න, ඉන්පසු චැට් එක මකන්න.",
   "delete.groupReport": "වාර්තා කර, ඉවත් වී මකන්න",
   "delete.groupReportText": "ඔබ යාමට පෙර Parley වෙත කුමක් වැරදිද කියන්න.",
+  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
+  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
+  "encryption.groupSealed": "End-to-end encrypted", // en
+  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
+  "encryption.groupPolls": "Polls and shared locations", // en
+  "encryption.groupCalls": "Voice and video calls", // en
+  "encryption.groupName": "The group’s name and description", // en
+  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
 };

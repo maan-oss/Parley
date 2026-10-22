@@ -61,9 +61,7 @@ export const rw: Translation<typeof en> = {
   "scheduled.on": "Ihamagarwa ku {day} saa {time}",
   "scheduled.video": "video",
   "scheduled.voice": "ijwi",
-  "intro.direct": "Ubutumwa bubikwa ku seriveri ya Parley. Amahamagarwa ajya hagati yawe na {name} gusa.",
   "intro.channel": "Abayobozi gusa ni bo boherereza muri uyu muyoboro.",
-  "intro.group": "Ubutumwa bubikwa ku seriveri ya Parley, kandi buri wese mu itsinda ashobora kubusoma.",
   "intro.self": "Ni wowe wenyine ushobora gusoma ibyo wandikamo hano.",
   "intro.disappearing": "Bishira nyuma ya {length}",
   "export.deleted": "(yasibwe)",
@@ -115,8 +113,6 @@ export const rw: Translation<typeof en> = {
   "event.new": "Igikorwa gishya",
   "event.send": "Ohereza igikorwa",
   "event.title": "Izina ry’igikorwa",
-  "event.date": "Itariki",
-  "event.time": "Igihe",
   "event.place": "Aho (si ngombwa)",
   "event.going": "Ndaza",
   "event.maybe": "Birashoboka",
@@ -140,7 +136,6 @@ export const rw: Translation<typeof en> = {
   "schedule.quickMorning": "Ejo mu gitondo",
   "schedule.date": "Itariki",
   "schedule.time": "Igihe",
-  "schedule.action": "Tegura",
   "schedule.note": "Parley iyohereza igihe wahisemo, no niyo waba wafunze porogaramu.",
   "schedule.typeFirst": "Banza wandike ubutumwa bwawe, hanyuma ubutegure.",
   "schedule.booked": "Buzoherezwa {when}.",
@@ -265,9 +260,6 @@ export const rw: Translation<typeof en> = {
   "wallpaper.ember": "Amakara",
   "wallpaper.moss": "Ubwatsi",
   "background.label": "Inyuma {name}",
-  "background.plum": "Plum",
-  "background.graphite": "Graphite",
-  "background.sand": "Umucanga",
   "disappearing.title": "Ubutumwa bushira",
   "disappearing.off": "Zimya",
   "disappearing.offHint": "Ubutumwa buguma kugeza ubusibye",
@@ -350,4 +342,17 @@ export const rw: Translation<typeof en> = {
   "videoNote.muted": "Irimo gukina nta jwi",
   "videoNote.yours": "Ubutumwa bwawe bwa video",
   "videoNote.theirs": "Ubutumwa bwa video",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

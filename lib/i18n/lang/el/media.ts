@@ -135,4 +135,9 @@ export const el: Translation<typeof en> = {
   "files.uploading": "Μεταφόρτωση…",
   "sendOriginal": "Αποστολή πρωτοτύπου",
   "sendOriginalOn": "Αποστέλλεται το πρωτότυπο αρχείο, όπως τραβήχτηκε",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

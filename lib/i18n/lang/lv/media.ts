@@ -139,4 +139,9 @@ export const lv: Translation<typeof en> = {
   "files.uploading": "Augšupielādē…",
   "sendOriginal": "Sūtīt oriģinālu",
   "sendOriginalOn": "Tiek sūtīts oriģinālais fails, tāds, kāds tas tika uzņemts",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

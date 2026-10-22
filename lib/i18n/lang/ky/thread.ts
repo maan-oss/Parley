@@ -61,9 +61,7 @@ export const ky: Translation<typeof en> = {
   "scheduled.on": "{day} күнү саат {time} чалуу",
   "scheduled.video": "видео",
   "scheduled.voice": "үн",
-  "intro.direct": "Билдирүүлөр Parley серверинде сакталат. Чалуулар сиз менен {name} ортосунда түз өтөт.",
   "intro.channel": "Бул каналга болгону админдер жарыялайт.",
-  "intro.group": "Билдирүүлөр Parley серверинде сакталат, ал эми бул топтогу ар ким аларды окуй алат.",
   "intro.self": "Бул жерге жазганыңызды болгону сиз окуй аласыз.",
   "intro.disappearing": "{length} кийин жоголот",
   "export.deleted": "(өчүрүлгөн)",
@@ -115,8 +113,6 @@ export const ky: Translation<typeof en> = {
   "event.new": "Жаңы иш-чара",
   "event.send": "Иш-чараны жөнөтүү",
   "event.title": "Иш-чаранын аты",
-  "event.date": "Күнү",
-  "event.time": "Убакыт",
   "event.place": "Жери (милдеттүү эмес)",
   "event.going": "Барам",
   "event.maybe": "Балким",
@@ -140,7 +136,6 @@ export const ky: Translation<typeof en> = {
   "schedule.quickMorning": "Эртең эртең менен",
   "schedule.date": "Күнү",
   "schedule.time": "Убакыт",
-  "schedule.action": "Пландоо",
   "schedule.note": "Parley аны сиз тандаган убакытта жөнөтөт, колдонмону жапканыңызда да.",
   "schedule.typeFirst": "Адегенде билдирүүңүздү жазыңыз, андан кийин аны пландаңыз.",
   "schedule.booked": "{when} жөнөтүлөт.",
@@ -265,9 +260,6 @@ export const ky: Translation<typeof en> = {
   "wallpaper.ember": "Көмүр",
   "wallpaper.moss": "Мох",
   "background.label": "Фон {name}",
-  "background.plum": "Алча",
-  "background.graphite": "Графит",
-  "background.sand": "Кум",
   "disappearing.title": "Жоголуучу билдирүүлөр",
   "disappearing.off": "Өчүк",
   "disappearing.offHint": "Билдирүүлөр сиз жок кылмайынча сакталат",
@@ -350,4 +342,17 @@ export const ky: Translation<typeof en> = {
   "videoNote.muted": "Үнсүз ойнотулууда",
   "videoNote.yours": "Сиздин видео билдирүүңүз",
   "videoNote.theirs": "Видео билдирүүсү",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

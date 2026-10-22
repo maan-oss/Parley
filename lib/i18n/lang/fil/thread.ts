@@ -61,9 +61,7 @@ export const fil: Translation<typeof en> = {
   "scheduled.on": "Tawag sa {day}, {time}",
   "scheduled.video": "video",
   "scheduled.voice": "voice",
-  "intro.direct": "Naka-save sa server ng Parley ang mga mensahe. Direkta ang mga tawag sa pagitan ninyo ni {name}.",
   "intro.channel": "Mga admin lang ang nagpo-post sa channel na ito.",
-  "intro.group": "Naka-save sa server ng Parley ang mga mensahe, at mababasa ito ng lahat sa grupong ito.",
   "intro.self": "Kayo lang ang makakabasa ng isinusulat ninyo rito.",
   "intro.disappearing": "Mawawala pagkatapos ng {length}",
   "export.deleted": "(binura)",
@@ -115,8 +113,6 @@ export const fil: Translation<typeof en> = {
   "event.new": "Bagong event",
   "event.send": "Ipadala ang event",
   "event.title": "Pangalan ng event",
-  "event.date": "Petsa",
-  "event.time": "Oras",
   "event.place": "Lugar (opsyonal)",
   "event.going": "Pupunta",
   "event.maybe": "Baka",
@@ -140,7 +136,6 @@ export const fil: Translation<typeof en> = {
   "schedule.quickMorning": "Bukas ng umaga",
   "schedule.date": "Petsa",
   "schedule.time": "Oras",
-  "schedule.action": "I-schedule",
   "schedule.note": "Ipapadala ito ng Parley sa oras na pipiliin ninyo, kahit nakasara na ang app.",
   "schedule.typeFirst": "Isulat muna ang mensahe, saka i-schedule ito.",
   "schedule.booked": "Ipapadala sa {when}.",
@@ -265,9 +260,6 @@ export const fil: Translation<typeof en> = {
   "wallpaper.ember": "Baga",
   "wallpaper.moss": "Lumot",
   "background.label": "Background {name}",
-  "background.plum": "Lila",
-  "background.graphite": "Grapayt",
-  "background.sand": "Buhangin",
   "disappearing.title": "Mga mensaheng nawawala",
   "disappearing.off": "Naka-off",
   "disappearing.offHint": "Mananatili ang mga mensahe hanggang burahin ninyo ang mga ito",
@@ -350,4 +342,17 @@ export const fil: Translation<typeof en> = {
   "videoNote.muted": "Nagpe-play nang walang tunog",
   "videoNote.yours": "Ang iyong video message",
   "videoNote.theirs": "Isang video message",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

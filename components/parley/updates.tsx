@@ -6,7 +6,7 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useEffect, useId, useMemo, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { Bell, BellOff, Camera, ChevronDown, CircleDashed, Lock, MessageCircle, MoreHorizontal, Pencil, Plus, RotateCw, X, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { STATUS_BACKGROUNDS } from "@/lib/look";
+import { statusBackground } from "@/lib/look";
 import { STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive } from "@/lib/status";
 import type { Id, Status, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
@@ -342,7 +342,7 @@ function StatusThumb({ status, size, dim = false, owner }: { status: Status; siz
     <span
       data-status-thumb={owner}
       className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full transition-[opacity,filter] duration-300", dim && "opacity-55 saturate-50")}
-      style={{ width: size, height: size, background: status.kind === "text" ? (STATUS_BACKGROUNDS[status.bg] ?? STATUS_BACKGROUNDS.dusk) : "#12110f" }}
+      style={{ width: size, height: size, background: status.kind === "text" ? statusBackground(status.bg) : "#12110f" }}
     >
       {status.kind === "text" ? (
         <span className="line-clamp-4 px-[14%]">

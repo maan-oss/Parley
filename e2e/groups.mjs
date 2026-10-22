@@ -269,7 +269,7 @@ try {
   });
   await A.getByRole("button", { name: "Attach" }).click();
   const chooser = A.waitForEvent("filechooser", { timeout: T });
-  await A.getByRole("button", { name: "Photos", exact: true }).click();
+  await A.getByRole("button", { name: "Gallery", exact: true }).click();
   await (await chooser).setFiles({ name: "broadcast.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
   await A.getByRole("button", { name: "Send photo" }).waitFor({ timeout: T });
   log((await A.getByRole("dialog", { name: "Edit photo" }).getByRole("button", { name: "View once" }).count()) === 0, "the photo editor offers no view once for a broadcast list");

@@ -137,4 +137,9 @@ export const ru: Translation<typeof en> = {
   "files.uploading": "Загрузка…",
   "sendOriginal": "Отправлять оригинал",
   "sendOriginalOn": "Отправляется исходный файл, как он был снят",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

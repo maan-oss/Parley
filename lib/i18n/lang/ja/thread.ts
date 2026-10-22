@@ -61,9 +61,7 @@ export const ja: Translation<typeof en> = {
   "scheduled.on": "{day} {time} に通話",
   "scheduled.video": "ビデオ",
   "scheduled.voice": "音声",
-  "intro.direct": "メッセージは Parley サーバーに保存されます。通話は、あなたと {name} の間で直接行われます。",
   "intro.channel": "このチャンネルに投稿できるのは管理者だけです。",
-  "intro.group": "メッセージは Parley サーバーに保存され、このグループの全員が読めます。",
   "intro.self": "ここに書いたものは、あなただけが読めます。",
   "intro.disappearing": "{length} 後に消えます",
   "export.deleted": "（削除済み）",
@@ -115,8 +113,6 @@ export const ja: Translation<typeof en> = {
   "event.new": "新しいイベント",
   "event.send": "イベントを送信",
   "event.title": "イベント名",
-  "event.date": "日付",
-  "event.time": "時刻",
   "event.place": "場所（任意）",
   "event.going": "参加",
   "event.maybe": "未定",
@@ -140,7 +136,6 @@ export const ja: Translation<typeof en> = {
   "schedule.quickMorning": "明日の朝",
   "schedule.date": "日付",
   "schedule.time": "時刻",
-  "schedule.action": "予約",
   "schedule.note": "アプリを閉じていても、選んだ時刻に Parley が送信します。",
   "schedule.typeFirst": "先にメッセージを入力してから、予約してください。",
   "schedule.booked": "{when} に送信されます。",
@@ -265,9 +260,6 @@ export const ja: Translation<typeof en> = {
   "wallpaper.ember": "残り火",
   "wallpaper.moss": "苔",
   "background.label": "背景 {name}",
-  "background.plum": "プラム",
-  "background.graphite": "グラファイト",
-  "background.sand": "砂",
   "disappearing.title": "消えるメッセージ",
   "disappearing.off": "オフ",
   "disappearing.offHint": "削除するまでメッセージは残ります",
@@ -350,4 +342,17 @@ export const ja: Translation<typeof en> = {
   "videoNote.muted": "音声なしで再生中",
   "videoNote.yours": "あなたのビデオメッセージ",
   "videoNote.theirs": "ビデオメッセージ",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

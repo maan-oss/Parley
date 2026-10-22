@@ -61,9 +61,7 @@ export const ta: Translation<typeof en> = {
   "scheduled.on": "{day} அன்று {time} மணிக்கு அழை",
   "scheduled.video": "வீடியோ",
   "scheduled.voice": "குரல்",
-  "intro.direct": "செய்திகள் Parley சேவையகத்தில் சேமிக்கப்படுகின்றன. அழைப்புகள் உங்களுக்கும் {name} க்கும் இடையே நேரடியாகச் செல்லும்.",
   "intro.channel": "இந்தச் சேனலில் நிர்வாகிகள் மட்டுமே இடுகையிடுவார்கள்.",
-  "intro.group": "செய்திகள் Parley சேவையகத்தில் சேமிக்கப்படுகின்றன, இந்தக் குழுவில் உள்ள அனைவரும் அவற்றைப் படிக்கலாம்.",
   "intro.self": "நீங்கள் இங்கு எழுதுவதை நீங்கள் மட்டுமே படிக்க முடியும்.",
   "intro.disappearing": "{length} க்குப் பிறகு மறையும்",
   "export.deleted": "(நீக்கப்பட்டது)",
@@ -115,8 +113,6 @@ export const ta: Translation<typeof en> = {
   "event.new": "புதிய நிகழ்வு",
   "event.send": "நிகழ்வை அனுப்பு",
   "event.title": "நிகழ்வின் பெயர்",
-  "event.date": "தேதி",
-  "event.time": "நேரம்",
   "event.place": "இடம் (விருப்பம்)",
   "event.going": "வருகிறேன்",
   "event.maybe": "வரலாம்",
@@ -140,7 +136,6 @@ export const ta: Translation<typeof en> = {
   "schedule.quickMorning": "நாளை காலை",
   "schedule.date": "தேதி",
   "schedule.time": "நேரம்",
-  "schedule.action": "திட்டமிடு",
   "schedule.note": "நீங்கள் ஆப்பை மூடியிருந்தாலும், நீங்கள் தேர்ந்தெடுத்த நேரத்தில் Parley அதை அனுப்பும்.",
   "schedule.typeFirst": "முதலில் உங்கள் செய்தியைத் தட்டச்சு செய்யுங்கள், பிறகு திட்டமிடுங்கள்.",
   "schedule.booked": "{when} அனுப்பப்படும்.",
@@ -265,9 +260,6 @@ export const ta: Translation<typeof en> = {
   "wallpaper.ember": "தணல்",
   "wallpaper.moss": "பாசி",
   "background.label": "பின்னணி {name}",
-  "background.plum": "பிளம்",
-  "background.graphite": "கிராஃபைட்",
-  "background.sand": "மணல்",
   "disappearing.title": "மறையும் செய்திகள்",
   "disappearing.off": "நிறுத்து",
   "disappearing.offHint": "நீங்கள் நீக்கும் வரை செய்திகள் இருக்கும்",
@@ -350,4 +342,17 @@ export const ta: Translation<typeof en> = {
   "videoNote.muted": "ஒலி இல்லாமல் இயங்குகிறது",
   "videoNote.yours": "உங்கள் வீடியோ செய்தி",
   "videoNote.theirs": "ஒரு வீடியோ செய்தி",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

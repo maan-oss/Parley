@@ -200,7 +200,7 @@ try {
     await A.goto(`${BASE}/updates`);
     await A.getByRole("button", { name: "Add to my status" }).click();
     await A.getByLabel("Status text", { exact: true }).fill(TEXT);
-    await A.getByRole("button", { name: "Background ocean" }).click();
+    await A.getByRole("button", { name: "Background Blue", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
     await showsAda(B, `${ADA.name}: ${TEXT}`);

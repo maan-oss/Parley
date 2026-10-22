@@ -234,7 +234,7 @@ try {
   let photoId = null;
   await check("Ann sends Ben a photo and a document", (async () => {
     await send(A, CHAT_WORDS);
-    await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(photo);
+    await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(photo);
     const editor = A.getByRole("dialog", { name: "Edit photo" });
     await editor.waitFor({ timeout: T });
     await editor.getByRole("button", { name: "Send photo", exact: true }).click();

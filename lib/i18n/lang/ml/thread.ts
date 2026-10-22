@@ -61,9 +61,7 @@ export const ml: Translation<typeof en> = {
   "scheduled.on": "{day} ന് {time} ന് കോൾ",
   "scheduled.video": "വീഡിയോ",
   "scheduled.voice": "വോയ്സ്",
-  "intro.direct": "സന്ദേശങ്ങൾ Parley സെർവറിൽ സൂക്ഷിക്കും. കോളുകൾ നിങ്ങൾക്കും {name} നും ഇടയിൽ നേരിട്ടാണ്.",
   "intro.channel": "ഈ ചാനലിൽ അഡ്മിൻമാർ മാത്രമേ പോസ്റ്റ് ചെയ്യൂ.",
-  "intro.group": "സന്ദേശങ്ങൾ Parley സെർവറിൽ സൂക്ഷിക്കും, ഈ ഗ്രൂപ്പിലുള്ള എല്ലാവർക്കും അവ വായിക്കാം.",
   "intro.self": "നിങ്ങൾ ഇവിടെ എഴുതുന്നത് നിങ്ങൾക്ക് മാത്രമേ വായിക്കാനാകൂ.",
   "intro.disappearing": "{length} ന് ശേഷം മായും",
   "export.deleted": "(ഡിലീറ്റ് ചെയ്തത്)",
@@ -115,8 +113,6 @@ export const ml: Translation<typeof en> = {
   "event.new": "പുതിയ ഇവന്റ്",
   "event.send": "ഇവന്റ് അയയ്ക്കുക",
   "event.title": "ഇവന്റിന്റെ പേര്",
-  "event.date": "തീയതി",
-  "event.time": "സമയം",
   "event.place": "സ്ഥലം (ഓപ്ഷണൽ)",
   "event.going": "പോകുന്നു",
   "event.maybe": "ഒരുപക്ഷേ",
@@ -140,7 +136,6 @@ export const ml: Translation<typeof en> = {
   "schedule.quickMorning": "നാളെ രാവിലെ",
   "schedule.date": "തീയതി",
   "schedule.time": "സമയം",
-  "schedule.action": "ഷെഡ്യൂൾ ചെയ്യുക",
   "schedule.note": "നിങ്ങൾ ആപ്പ് അടച്ചാലും, നിങ്ങൾ തിരഞ്ഞെടുത്ത സമയത്ത് Parley അത് അയയ്ക്കും.",
   "schedule.typeFirst": "ആദ്യം നിങ്ങളുടെ സന്ദേശം ടൈപ്പ് ചെയ്യുക, തുടർന്ന് ഷെഡ്യൂൾ ചെയ്യുക.",
   "schedule.booked": "{when} ന് അയയ്ക്കും.",
@@ -265,9 +260,6 @@ export const ml: Translation<typeof en> = {
   "wallpaper.ember": "കനൽ",
   "wallpaper.moss": "പായൽ",
   "background.label": "പശ്ചാത്തലം {name}",
-  "background.plum": "പ്ലം",
-  "background.graphite": "ഗ്രാഫൈറ്റ്",
-  "background.sand": "മണൽ",
   "disappearing.title": "മായുന്ന സന്ദേശങ്ങൾ",
   "disappearing.off": "ഓഫ്",
   "disappearing.offHint": "നിങ്ങൾ ഡിലീറ്റ് ചെയ്യുന്നതുവരെ സന്ദേശങ്ങൾ നിലനിൽക്കും",
@@ -350,4 +342,17 @@ export const ml: Translation<typeof en> = {
   "videoNote.muted": "ശബ്ദമില്ലാതെ പ്ലേ ചെയ്യുന്നു",
   "videoNote.yours": "നിങ്ങളുടെ വീഡിയോ സന്ദേശം",
   "videoNote.theirs": "ഒരു വീഡിയോ സന്ദേശം",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

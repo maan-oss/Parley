@@ -139,4 +139,9 @@ export const ro: Translation<typeof en> = {
   "files.uploading": "Se încarcă…",
   "sendOriginal": "Trimite originalul",
   "sendOriginalOn": "Se trimite fișierul original, așa cum a fost făcut",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

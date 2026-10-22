@@ -216,6 +216,24 @@ try {
     await B.goto(`${BASE}/chats/${chatId}`);
     await thread(B).getByText("Ada created the group", { exact: true }).first().waitFor({ timeout: T });
   })());
+  // The notice at the top of the group: WhatsApp's words for a group, and a tap shows what the group's encryption covers,
+  // and what isn't encrypted yet (the README's list: the group photo, members and admins, events, reactions, pins).
+  await check("the group opens with the notice that its messages and calls are end-to-end encrypted", (async () => {
+    const notice = B.locator("[data-chat-intro]");
+    await notice.waitFor({ timeout: T });
+    const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
+    if (words !== "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them. Learn more") throw new Error(words);
+  })());
+  await check("tapping it explains what is encrypted in a group and what isn't yet", (async () => {
+    await B.locator("[data-chat-intro]").click();
+    const sheet = B.getByRole("dialog", { name: "Encryption" });
+    await sheet.getByText("Messages, photos, videos, voice messages and documents", { exact: true }).waitFor({ timeout: T });
+    await sheet.getByText(/^Not encrypted yet: the group photo/).waitFor({ timeout: T });
+    await B.waitForTimeout(400);
+    await B.screenshot({ path: path.join(OUT, "group-encryption-sheet.png") }).catch(() => {});
+    await B.keyboard.press("Escape");
+    await sheet.waitFor({ state: "detached", timeout: T });
+  })());
 
   // ===== Ada renames the group and changes its description; Ben sees both =====
   await check("Ada renames the group", renameGroup(A, chatId, RENAMED));

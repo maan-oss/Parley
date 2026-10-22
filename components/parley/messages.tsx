@@ -6,7 +6,7 @@ import { Fragment, createContext, useContext, useEffect, useRef, useState, type 
 import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
-import { STATUS_BACKGROUNDS, hueGradient, isLightStatus } from "@/lib/look";
+import { hueGradient, isLightStatus, statusBackground } from "@/lib/look";
 import { StickerArt } from "./sticker-art";
 import { clock } from "@/lib/format";
 import { plainMarks } from "@/lib/format-text";
@@ -1071,7 +1071,7 @@ function StatusQuoteCard({ quote, mine, state }: { quote: StatusQuote; mine: boo
       <span
         aria-hidden
         className={cn("relative grid w-[46px] shrink-0 place-items-center overflow-hidden px-1 text-center text-[7.5px] leading-[1.15] font-bold", light ? "text-[#1d1b18]" : "text-white")}
-        style={{ background: quote.kind === "text" ? (STATUS_BACKGROUNDS[quote.bg] ?? STATUS_BACKGROUNDS.dusk) : "#12110f" }}
+        style={{ background: quote.kind === "text" ? statusBackground(quote.bg) : "#12110f" }}
       >
         {quote.kind === "text" ? (
           <span className="line-clamp-4 [overflow-wrap:anywhere]">{quote.text}</span>

@@ -317,4 +317,12 @@ export const pl: Translation<typeof en> = {
   "delete.reportText": "Powiedz Parley, co jest nie tak, a potem usuń czat.",
   "delete.groupReport": "Zgłoś, opuść i usuń",
   "delete.groupReportText": "Powiedz Parley, co jest nie tak, zanim wyjdziesz.",
+  "encryption.groupTitle": "Messages and calls are end-to-end encrypted", // en
+  "encryption.groupExplain": "Only the people in this group can read, listen to or share them. Not even the Parley server can.", // en
+  "encryption.groupSealed": "End-to-end encrypted", // en
+  "encryption.groupMessages": "Messages, photos, videos, voice messages and documents", // en
+  "encryption.groupPolls": "Polls and shared locations", // en
+  "encryption.groupCalls": "Voice and video calls", // en
+  "encryption.groupName": "The group’s name and description", // en
+  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.", // en
 };

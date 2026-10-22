@@ -89,7 +89,7 @@ try {
   const files = await makeImages(A, N);
   await A.getByLabel("Message", { exact: true }).waitFor();
   const t0 = Date.now();
-  await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(files);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(files);
 
   // Several photos open the tray first, where they can be arranged and captioned. Send goes with it, as one album.
   await A.getByLabel("Add a caption", { exact: true }).waitFor({ timeout: 30000 });

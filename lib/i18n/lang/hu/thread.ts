@@ -61,9 +61,7 @@ export const hu: Translation<typeof en> = {
   "scheduled.on": "Hívás ekkor: {day}, {time}",
   "scheduled.video": "videó",
   "scheduled.voice": "hang",
-  "intro.direct": "Az üzenetek a Parley szerveren mentődnek. A hívások közvetlenül Ön és {name} között zajlanak.",
   "intro.channel": "Ebbe a csatornába csak adminisztrátorok írhatnak.",
-  "intro.group": "Az üzenetek a Parley szerveren mentődnek, és ebben a csoportban mindenki olvashatja őket.",
   "intro.self": "Csak Ön olvashatja, amit itt ír.",
   "intro.disappearing": "{length} után eltűnik",
   "export.deleted": "(törölve)",
@@ -115,8 +113,6 @@ export const hu: Translation<typeof en> = {
   "event.new": "Új esemény",
   "event.send": "Esemény küldése",
   "event.title": "Esemény neve",
-  "event.date": "Dátum",
-  "event.time": "Időpont",
   "event.place": "Helyszín (nem kötelező)",
   "event.going": "Részt veszek",
   "event.maybe": "Talán",
@@ -140,7 +136,6 @@ export const hu: Translation<typeof en> = {
   "schedule.quickMorning": "Holnap reggel",
   "schedule.date": "Dátum",
   "schedule.time": "Időpont",
-  "schedule.action": "Ütemezés",
   "schedule.note": "A Parley a kiválasztott időpontban elküldi, akkor is, ha bezárta az alkalmazást.",
   "schedule.typeFirst": "Előbb írja meg az üzenetet, majd ütemezze.",
   "schedule.booked": "Elküldésre kerül: {when}.",
@@ -265,9 +260,6 @@ export const hu: Translation<typeof en> = {
   "wallpaper.ember": "Parázs",
   "wallpaper.moss": "Moha",
   "background.label": "{name} háttér",
-  "background.plum": "Szilva",
-  "background.graphite": "Grafit",
-  "background.sand": "Homok",
   "disappearing.title": "Eltűnő üzenetek",
   "disappearing.off": "Ki",
   "disappearing.offHint": "Az üzenetek addig maradnak, amíg Ön nem törli őket",
@@ -350,4 +342,17 @@ export const hu: Translation<typeof en> = {
   "videoNote.muted": "Lejátszás hang nélkül",
   "videoNote.yours": "Az Ön videóüzenete",
   "videoNote.theirs": "Egy videóüzenet",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

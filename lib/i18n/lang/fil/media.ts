@@ -135,4 +135,9 @@ export const fil: Translation<typeof en> = {
   "files.uploading": "Ina-upload…",
   "sendOriginal": "Ipadala ang orihinal",
   "sendOriginalOn": "Ipinapadala ang orihinal na file, gaya ng pagkakakuha nito",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

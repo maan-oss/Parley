@@ -99,12 +99,14 @@ try {
   await A.locator(`button:has-text("${BEN.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const annChat = A.url().match(/\/chats\/([^/?]+)/)[1];
-  await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(photo);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(photo);
   const editor = A.getByRole("dialog", { name: "Edit photo" });
   await editor.waitFor({ timeout: T });
   await editor.getByRole("button", { name: "Send photo", exact: true }).click();
   await editor.waitFor({ state: "detached", timeout: T });
-  await A.locator('input[type=file][accept="video/*"]').first().setInputFiles(clip);
+  // A video from the gallery opens its send screen (caption, view once) first.
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(clip);
+  await A.getByRole("dialog", { name: "Send video" }).getByRole("button", { name: "Send video", exact: true }).click();
   await recordNote(A);
 
   // Ben opens the chat. The photo and the voice message wait, the video loads by itself.

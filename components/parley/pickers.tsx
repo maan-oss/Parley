@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Clock3, Hand, Heart, ImageOff, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { MOTION_STICKERS, STICKER_PACKS, type StickerPackId, STATUS_BACKGROUNDS, WALLPAPERS } from "@/lib/look";
+import { MOTION_STICKERS, STICKER_PACKS, type StickerPackId, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, type StatusBackground } from "@/lib/look";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
 import type { Chat, Id, Meta, MotionName, User } from "@/lib/types";
 import { findPeople, placeAtSpot, saveGif, searchGifs, type GifResult } from "@/app/actions";
@@ -22,6 +22,7 @@ import { ImagePlus, Trash2 } from "lucide-react";
 import { findWallpaper, photoWallpaperId, wallpaperPhoto } from "@/lib/look";
 import { uid } from "./provider";
 import { canvasToJpeg, uploadBlob } from "./upload";
+import { DateTimeCard } from "./schedule";
 
 // How long disappearing messages last, in the language's own words: "24 hours", "7 days" (or "24h", "7d").
 export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, locale: string, display: "long" | "narrow" = "long"): string {
@@ -29,7 +30,18 @@ export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, 
   return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: display }).format(n);
 }
 
+// The themes' names. The last five are the washes offered before (lib/look.ts keeps drawing them), named for a chat
+// still set to one.
 const WALLPAPER_NAMES: Record<string, Key> = {
+  doodles: "thread.wallpaper.doodles",
+  sage: "thread.wallpaper.sage",
+  mint: "thread.wallpaper.mint",
+  sky: "thread.wallpaper.sky",
+  iris: "thread.wallpaper.iris",
+  lavender: "thread.wallpaper.lavender",
+  blush: "thread.wallpaper.blush",
+  peach: "thread.wallpaper.peach",
+  butter: "thread.wallpaper.butter",
   paper: "thread.wallpaper.paper",
   dusk: "thread.wallpaper.dusk",
   ocean: "thread.wallpaper.ocean",
@@ -38,12 +50,11 @@ const WALLPAPER_NAMES: Record<string, Key> = {
 };
 
 // A chat theme's name, as a row's value (Settings → Chats, a chat's info). The built-in "default" theme is called Plain
-// there, so the row doesn't read "Chat theme: Default"; a photo is "Your photo". One not listed keeps its lib/look.ts name.
+// there, so the row doesn't read "Chat theme: Default"; a photo is "Your photo". One not listed reads as Plain.
 export function wallpaperName(id: string, t: Translate): string {
   if (wallpaperPhoto(id)) return t("settings.wallpaper.photo");
-  if (id === "default") return t("settings.wallpaper.plain");
   const key = WALLPAPER_NAMES[id];
-  return key ? t(key) : (WALLPAPERS.find((w) => w.id === id)?.label ?? t("settings.wallpaper.plain"));
+  return key ? t(key) : t("settings.wallpaper.plain");
 }
 
 const STICKER_PACK_NAMES: Record<StickerPackId, Key> = {
@@ -68,15 +79,20 @@ const MOTION_STICKER_NAMES: Record<string, Key> = {
   waddle: "media.sticker.waddle",
 };
 
-const STATUS_BACKGROUND_NAMES: Record<string, Key> = {
-  dusk: "thread.wallpaper.dusk",
-  ember: "thread.wallpaper.ember",
-  moss: "thread.wallpaper.moss",
-  ocean: "thread.wallpaper.ocean",
-  plum: "thread.background.plum",
-  paper: "thread.wallpaper.paper",
-  graphite: "thread.background.graphite",
-  sand: "thread.background.sand",
+const STATUS_BACKGROUND_NAMES: Record<StatusBackground, Key> = {
+  teal: "status.bg.teal",
+  green: "status.bg.green",
+  blue: "status.bg.blue",
+  indigo: "status.bg.indigo",
+  violet: "status.bg.violet",
+  magenta: "status.bg.magenta",
+  rose: "status.bg.rose",
+  coral: "status.bg.coral",
+  orange: "status.bg.orange",
+  amber: "status.bg.amber",
+  slate: "status.bg.slate",
+  midnight: "status.bg.midnight",
+  cream: "status.bg.cream",
 };
 
 // A bottom sheet on phones, a dialog on desktop. Every picker in the thread uses it.
@@ -648,138 +664,74 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
   );
 }
 
-// A group event: what it is, the day and time it starts, and where (optional). The date and time are the reader's own.
-function dayKey(d: Date): string {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
+// A group event: what it is, the day and time it starts (the same date and time card as Schedule message, in the
+// device's own formats), and where (optional). The time is this device's, which is the time the people in the group see.
+const HOUR = 3_600_000;
+// The server takes an event up to two years ahead (checkEvent in lib/server/engine.ts); the calendar stops a day short.
+const EVENT_AHEAD = 2 * 365 * 24 * HOUR - 24 * HOUR;
 
 export function EventSheet({ open, onClose, onCreate }: { open: boolean; onClose: () => void; onCreate: (meta: Meta) => void }) {
   const { t } = useI18n();
-  const [title, setTitle] = useState("");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
-  const [place, setPlace] = useState("");
-  // A date and a time typed in are read as this device's local time, which is the time the people in the group see.
-  const startsAt = date && time ? new Date(`${date}T${time}`).getTime() : NaN;
-  const valid = title.trim().length > 0 && Number.isFinite(startsAt);
-  const reset = () => {
-    setTitle("");
-    setDate("");
-    setTime("");
-    setPlace("");
-  };
   return (
-    <PickerSheet
-      open={open}
-      onClose={() => {
-        onClose();
-        reset();
-      }}
-      title={t("thread.event.new")}
-      footer={
-        <Button className="w-full" disabled={!valid} onClick={() => {
-          onCreate({ title: title.trim(), startsAt, ...(place.trim() ? { place: place.trim() } : {}) });
+    <Sheet open={open} onClose={onClose} title={t("thread.event.new")}>
+      <EventForm
+        onSend={(meta) => {
+          onCreate(meta);
           onClose();
-          reset();
-        }}>
-          <Send size={16} className="rtl:-scale-x-100" /> {t("thread.event.send")}
-        </Button>
-      }
-    >
-      <div className="flex flex-col gap-3">
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("thread.event.title")} aria-label={t("thread.event.title")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
-        <div className="grid grid-cols-2 gap-3">
-          <input type="date" value={date} min={dayKey(new Date())} onChange={(e) => setDate(e.target.value)} aria-label={t("thread.event.date")} className="glass h-12 min-w-0 rounded-2xl px-3 text-[15px] outline-none" />
-          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} aria-label={t("thread.event.time")} className="glass h-12 min-w-0 rounded-2xl px-3 text-[15px] outline-none" />
-        </div>
-        <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t("thread.event.place")} aria-label={t("thread.event.place")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
-      </div>
-    </PickerSheet>
+        }}
+      />
+    </Sheet>
   );
 }
 
-// Books the composer's words to go at a day and time: one of three quick picks, or a date and a time typed in. The time
-// must be at least a minute ahead and within a year. onSchedule resolves to true once the server has the message.
-export function ScheduleSheet({ open, onClose, onSchedule }: { open: boolean; onClose: () => void; onSchedule: (sendAt: number) => Promise<boolean> }) {
+// Mounted as the sheet opens, so each new event starts from now: the next whole hour at least half an hour away.
+function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
   const { t } = useI18n();
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
-  const [problem, setProblem] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const reset = () => {
-    setDate("");
-    setTime("");
-    setProblem(null);
+  const [opened] = useState(() => Date.now());
+  const [title, setTitle] = useState("");
+  const [place, setPlace] = useState("");
+  const [at, setAt] = useState(() => Math.ceil((opened + HOUR / 2) / HOUR) * HOUR);
+  const past = at < opened;
+  const valid = title.trim().length > 0 && !past;
+  const send = () => {
+    if (!valid) return;
+    onSend({ title: title.trim(), startsAt: at, ...(place.trim() ? { place: place.trim() } : {}) });
   };
-  const showAt = (at: Date) => {
-    const pad = (n: number) => String(n).padStart(2, "0");
-    setDate(`${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`);
-    setTime(`${pad(at.getHours())}:${pad(at.getMinutes())}`);
-    setProblem(null);
-  };
-  const inAnHour = () => showAt(new Date(Date.now() + 60 * 60_000));
-  const thisEvening = () => {
-    const at = new Date();
-    at.setHours(20, 0, 0, 0);
-    if (at.getTime() < Date.now() + 60_000) at.setDate(at.getDate() + 1);
-    showAt(at);
-  };
-  const tomorrowMorning = () => {
-    const at = new Date();
-    at.setDate(at.getDate() + 1);
-    at.setHours(9, 0, 0, 0);
-    showAt(at);
-  };
-  const submit = async () => {
-    const sendAt = new Date(`${date}T${time}`).getTime();
-    const now = Date.now();
-    if (!Number.isFinite(sendAt) || sendAt < now + 60_000 || sendAt > now + 365 * 24 * 3_600_000) {
-      setProblem(t("errors.schedule.badTime"));
-      return;
-    }
-    setBusy(true);
-    // A request that can't reach the server counts as not booked, so the sheet is usable again.
-    const booked = await onSchedule(sendAt).catch(() => false);
-    setBusy(false);
-    if (booked) {
-      reset();
-      onClose();
-    }
-  };
-  const quick = "glass h-10 rounded-full px-4 text-[14px] transition-colors hover:bg-foreground/[0.05]";
   return (
-    <PickerSheet
-      open={open}
-      onClose={() => {
-        onClose();
-        reset();
-      }}
-      title={t("thread.schedule.title")}
-      footer={
-        <Button className="w-full" disabled={!date || !time || busy} onClick={submit}>
-          <Clock3 size={16} /> {t("thread.schedule.action")}
-        </Button>
-      }
-    >
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap gap-2">
-          <button onClick={inAnHour} className={quick}>{t("thread.schedule.quickHour")}</button>
-          <button onClick={thisEvening} className={quick}>{t("thread.schedule.quickEvening")}</button>
-          <button onClick={tomorrowMorning} className={quick}>{t("thread.schedule.quickMorning")}</button>
-        </div>
-        <label className="glass flex h-12 items-center justify-between gap-3 rounded-2xl px-4">
-          <span className="text-[15px]">{t("thread.schedule.date")}</span>
-          <input type="date" value={date} onChange={(e) => { setDate(e.target.value); setProblem(null); }} className="min-w-0 bg-transparent text-[15px] outline-none" />
+    <div className="flex min-h-full flex-col">
+      <div className="flex flex-col gap-3 px-5 pb-4 md:px-6">
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder={t("thread.event.title")}
+          aria-label={t("thread.event.title")}
+          maxLength={120}
+          className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground"
+        />
+        <DateTimeCard value={at} min={opened} max={opened + EVENT_AHEAD} onChange={setAt} />
+        <label className="glass flex h-12 items-center gap-3 rounded-2xl ps-4 pe-4">
+          <MapPin size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+          <input
+            value={place}
+            onChange={(e) => setPlace(e.target.value)}
+            placeholder={t("thread.event.place")}
+            aria-label={t("thread.event.place")}
+            maxLength={120}
+            className="min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-muted-foreground"
+          />
         </label>
-        <label className="glass flex h-12 items-center justify-between gap-3 rounded-2xl px-4">
-          <span className="text-[15px]">{t("thread.schedule.time")}</span>
-          <input type="time" step={60} value={time} onChange={(e) => { setTime(e.target.value); setProblem(null); }} className="min-w-0 bg-transparent text-[15px] outline-none" />
-        </label>
-        {problem && <p role="alert" className="text-[13px] leading-snug text-destructive">{problem}</p>}
-        <p className="text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.note")}</p>
       </div>
-    </PickerSheet>
+      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
+        {past && (
+          <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
+            {t("thread.event.past")}
+          </p>
+        )}
+        <Button className="w-full" disabled={!valid} onClick={send}>
+          <Send size={16} className="rtl:-scale-x-100" /> {t("thread.event.send")}
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -850,21 +802,35 @@ export function WallpaperSheet({
   // In a chat, the first theme means "the one in Settings", and its picture shows that one. In Settings it is plain.
   const look = (id: string) => {
     const w = findWallpaper(id === "default" && chat ? state.settings.wallpaperDefault : id);
-    return w && w.css !== "none" ? `${w.css}, var(--background)` : "var(--background)";
+    return w && w.css !== "none" ? `${w.preview ?? w.css}, var(--background)` : "var(--background)";
   };
   const label = (id: string) => (id === "default" && chat ? t("thread.wallpaper.default") : wallpaperName(id, t));
 
+  // WhatsApp's choices, in its order: the plain background, the doodles, a solid colour, then a photo of your own.
   return (
     <PickerSheet open={open} onClose={onClose} title={t("thread.wallpaper.title")}>
       {picker.input}
       {/* A little room above the first row, so a picked tile's ring and the focus ring are never cut by the sheet's edge. */}
       <div role="group" aria-label={t("thread.wallpaper.title")} className="grid grid-cols-3 gap-x-2.5 gap-y-3.5 pt-1.5 min-[360px]:grid-cols-4 md:gap-x-3">
+        {WALLPAPERS.map((w) => (
+          <ThemeTile
+            key={w.id}
+            label={label(w.id)}
+            on={active === w.id}
+            background={look(w.id)}
+            data={w.id}
+            onClick={() => apply(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
+          >
+            <MiniChat />
+          </ThemeTile>
+        ))}
         <ThemeTile
           label={photo ? t("settings.wallpaper.photo") : t("settings.wallpaper.upload")}
           ariaLabel={photo ? t("settings.wallpaper.change") : t("settings.wallpaper.upload")}
           on={!!photo}
           dashed={!photo}
           background={photo ? `url("${photo}") center / cover no-repeat, var(--background)` : undefined}
+          data="photo"
           onClick={() => !busy && picker.open()}
         >
           {busy ? (
@@ -872,7 +838,9 @@ export function WallpaperSheet({
               <Spinner size={20} />
               <span className="sr-only">{t("settings.wallpaper.uploading")}</span>
             </span>
-          ) : photo ? null : (
+          ) : photo ? (
+            <MiniChat />
+          ) : (
             <span className="absolute inset-0 grid place-items-center text-foreground/80">
               <span className="grid size-9 place-items-center rounded-full bg-foreground/[0.08] transition-colors duration-base group-hover:bg-foreground/[0.12]">
                 <ImagePlus size={18} strokeWidth={1.8} />
@@ -880,17 +848,6 @@ export function WallpaperSheet({
             </span>
           )}
         </ThemeTile>
-        {WALLPAPERS.map((w) => (
-          <ThemeTile
-            key={w.id}
-            label={label(w.id)}
-            on={active === w.id}
-            background={look(w.id)}
-            onClick={() => apply(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
-          >
-            <MiniChat />
-          </ThemeTile>
-        ))}
       </div>
       {photo && (
         <div className="mt-4 flex justify-center">
@@ -938,6 +895,7 @@ function ThemeTile({
   on,
   dashed = false,
   background,
+  data,
   onClick,
   children,
 }: {
@@ -946,11 +904,13 @@ function ThemeTile({
   on: boolean;
   dashed?: boolean;
   background?: string;
+  // The theme's id, on the button (data-theme-tile), for tests.
+  data?: string;
   onClick: () => void;
   children?: ReactNode;
 }) {
   return (
-    <button type="button" aria-pressed={dashed ? undefined : on} aria-label={ariaLabel} onClick={onClick} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px]">
+    <button type="button" aria-pressed={dashed ? undefined : on} aria-label={ariaLabel} data-theme-tile={data} onClick={onClick} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px]">
       <span
         className={cn(
           "relative block aspect-[3/4] w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.96]",
@@ -1028,23 +988,53 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
   );
 }
 
-// The backgrounds for a text update, as swatches on the update itself. The chosen one is ringed in the update's
-// own ink: white, or near-black on the light backgrounds.
+// The colours for a text update, as a row of swatches on the update itself. The chosen one is ringed in the update's
+// own ink: white, or near-black on the light colour. On a phone the row is wider than the screen: it scrolls, its edges
+// fade where there is more to see, and the chosen swatch is brought to the middle.
 export function StatusPicker({ value, onChange, light = false }: { value: string; onChange: (v: string) => void; light?: boolean }) {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
+  const ref = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({ before: false, after: false });
+  const measure = (el: HTMLElement) => {
+    // scrollLeft runs negative in a right-to-left row, so its size is what counts.
+    const gone = Math.abs(el.scrollLeft);
+    const next = { before: gone > 2, after: gone < el.scrollWidth - el.clientWidth - 2 };
+    setMore((m) => (m.before === next.before && m.after === next.after ? m : next));
+  };
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => measure(el));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    ref.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }, [value]);
+  const side = dir === "rtl" ? "left" : "right";
+  const mask = `linear-gradient(to ${side}, ${more.before ? "transparent" : "#000"}, #000 28px, #000 calc(100% - 28px), ${more.after ? "transparent" : "#000"})`;
   return (
-    <div role="group" aria-label={t("status.compose.backgrounds")} className="no-scrollbar flex gap-3 overflow-x-auto px-1.5 py-1.5">
-      {Object.entries(STATUS_BACKGROUNDS).map(([key, css]) => {
+    <div
+      ref={ref}
+      role="group"
+      aria-label={t("status.compose.backgrounds")}
+      data-status-swatches
+      onScroll={(e) => measure(e.currentTarget)}
+      className="no-scrollbar flex gap-3 overflow-x-auto px-1.5 py-1.5"
+      style={{ maskImage: mask, WebkitMaskImage: mask }}
+    >
+      {STATUS_BACKGROUND_IDS.map((key) => {
         const on = value === key;
         return (
           <button
             key={key}
             type="button"
             aria-pressed={on}
-            aria-label={t("thread.background.label", { name: STATUS_BACKGROUND_NAMES[key] ? t(STATUS_BACKGROUND_NAMES[key]) : key })}
+            aria-label={t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[key]) })}
+            data-status-bg={key}
             onClick={() => onChange(key)}
-            className="hit-area relative size-8 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.28),0_4px_10px_-4px_rgb(0_0_0/0.5)] transition-transform duration-200 hover:scale-105 active:scale-90 [--focus-offset:4px] focus-light"
-            style={{ background: css }}
+            className="hit-area relative size-8 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.32),0_4px_10px_-4px_rgb(0_0_0/0.45)] transition-transform duration-200 hover:scale-105 active:scale-90 [--focus-offset:4px] focus-light"
+            style={{ background: STATUS_BACKGROUNDS[key] }}
           >
             {on && <motion.span layoutId="status-bg-ring" aria-hidden className={cn("absolute -inset-[5px] rounded-full border-2", light ? "border-[#1d1b18]" : "border-white")} transition={spring} />}
           </button>

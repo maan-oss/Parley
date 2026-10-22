@@ -83,9 +83,7 @@ export const ar: Translation<typeof en> = {
   "scheduled.on": "مكالمة يوم {day} عند {time}",
   "scheduled.video": "فيديو",
   "scheduled.voice": "صوتية",
-  "intro.direct": "تُحفظ الرسائل على خادم Parley، أما المكالمات فتجري مباشرة بينك وبين {name}.",
   "intro.channel": "لا ينشر في هذه القناة إلا المشرفون.",
-  "intro.group": "تُحفظ الرسائل على خادم Parley، ويمكن لكل من في هذه المجموعة قراءتها.",
   "intro.self": "ما تكتبه هنا لا يقرؤه أحد غيرك.",
   "intro.disappearing": "تختفي بعد {length}",
   "export.deleted": "(محذوفة)",
@@ -143,8 +141,6 @@ export const ar: Translation<typeof en> = {
   "event.new": "حدث جديد",
   "event.send": "إرسال الحدث",
   "event.title": "اسم الحدث",
-  "event.date": "التاريخ",
-  "event.time": "الوقت",
   "event.place": "المكان (اختياري)",
   "event.going": "سأحضر",
   "event.maybe": "ربما",
@@ -175,7 +171,6 @@ export const ar: Translation<typeof en> = {
   "schedule.quickMorning": "صباح الغد",
   "schedule.date": "التاريخ",
   "schedule.time": "الوقت",
-  "schedule.action": "جدولة",
   "schedule.note": "يرسلها Parley في الوقت الذي تختاره، حتى إن أغلقت التطبيق.",
   "schedule.typeFirst": "اكتب رسالتك أولًا، ثم جدولها.",
   "schedule.booked": "ستُرسل في {when}.",
@@ -300,9 +295,6 @@ export const ar: Translation<typeof en> = {
   "wallpaper.ember": "جمر",
   "wallpaper.moss": "طحلب",
   "background.label": "الخلفية: {name}",
-  "background.plum": "برقوقي",
-  "background.graphite": "غرافيت",
-  "background.sand": "رملي",
   "disappearing.title": "الرسائل المؤقتة",
   "disappearing.off": "متوقفة",
   "disappearing.offHint": "تبقى الرسائل حتى تحذفها",
@@ -405,4 +397,17 @@ export const ar: Translation<typeof en> = {
   "videoNote.muted": "يتم التشغيل دون صوت",
   "videoNote.yours": "رسالة الفيديو الخاصة بك",
   "videoNote.theirs": "رسالة فيديو",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

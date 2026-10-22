@@ -135,4 +135,9 @@ export const ha: Translation<typeof en> = {
   "files.uploading": "Ana loda…",
   "sendOriginal": "Aika ainihin fayil",
   "sendOriginalOn": "Ana aika ainihin fayil kamar yadda aka ɗauka",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

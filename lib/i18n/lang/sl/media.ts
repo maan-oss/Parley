@@ -143,4 +143,9 @@ export const sl: Translation<typeof en> = {
   "files.uploading": "Nalaganje…",
   "sendOriginal": "Pošlji original",
   "sendOriginalOn": "Pošilja se izvirna datoteka, kakršna je bila posneta",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

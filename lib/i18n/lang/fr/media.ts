@@ -135,4 +135,9 @@ export const fr: Translation<typeof en> = {
   "files.uploading": "Envoi en cours…",
   "sendOriginal": "Envoyer l’original",
   "sendOriginalOn": "Envoi du fichier original, tel qu’il a été pris",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

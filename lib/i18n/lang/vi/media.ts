@@ -135,4 +135,9 @@ export const vi: Translation<typeof en> = {
   "files.uploading": "Đang tải lên…",
   "sendOriginal": "Gửi bản gốc",
   "sendOriginalOn": "Đang gửi tệp gốc như khi được chụp",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

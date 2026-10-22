@@ -135,4 +135,9 @@ export const ka: Translation<typeof en> = {
   "files.uploading": "იტვირთება…",
   "sendOriginal": "ორიგინალის გაგზავნა",
   "sendOriginalOn": "იგზავნება ორიგინალი ფაილი, ისე როგორც გადაღებულია",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

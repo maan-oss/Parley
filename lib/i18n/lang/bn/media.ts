@@ -135,4 +135,9 @@ export const bn: Translation<typeof en> = {
   "files.uploading": "আপলোড হচ্ছে…",
   "sendOriginal": "আসল ফাইল পাঠান",
   "sendOriginalOn": "আসল ফাইল যেভাবে তোলা হয়েছিল সেভাবে পাঠানো হচ্ছে",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

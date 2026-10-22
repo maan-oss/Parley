@@ -73,9 +73,7 @@ export const ga: Translation<typeof en> = {
   "scheduled.on": "Glao ar {day} ag {time}",
   "scheduled.video": "físe",
   "scheduled.voice": "gutha",
-  "intro.direct": "Sábhálfear teachtaireachtaí ar fhreastalaí Parley. Téann glaonna go díreach idir tú féin agus {name}.",
   "intro.channel": "Ní féidir ach le riarthóirí postáil sa chainéal seo.",
-  "intro.group": "Sábhálfear teachtaireachtaí ar fhreastalaí Parley, agus is féidir le gach duine sa ghrúpa seo iad a léamh.",
   "intro.self": "Ní féidir ach leatsa an méid a scríobhann tú anseo a léamh.",
   "intro.disappearing": "Imíonn sé i ndiaidh {length}",
   "export.deleted": "(scriosta)",
@@ -133,8 +131,6 @@ export const ga: Translation<typeof en> = {
   "event.new": "Imeacht nua",
   "event.send": "Seol an t-imeacht",
   "event.title": "Ainm an imeachta",
-  "event.date": "Dáta",
-  "event.time": "Am",
   "event.place": "Áit (roghnach)",
   "event.going": "Ag dul",
   "event.maybe": "B’fhéidir",
@@ -161,7 +157,6 @@ export const ga: Translation<typeof en> = {
   "schedule.quickMorning": "Maidin amárach",
   "schedule.date": "Dáta",
   "schedule.time": "Am",
-  "schedule.action": "Sceidealaigh",
   "schedule.note": "Seolann Parley í ag an am a roghnaíonn tú, fiú mura ndúnann tú an aip.",
   "schedule.typeFirst": "Scríobh do theachtaireacht ar dtús, ansin sceidealaigh é.",
   "schedule.booked": "Seolfar {when}.",
@@ -286,9 +281,6 @@ export const ga: Translation<typeof en> = {
   "wallpaper.ember": "Gríosach",
   "wallpaper.moss": "Caonach",
   "background.label": "Cúlra {name}",
-  "background.plum": "Pluma",
-  "background.graphite": "Graifít",
-  "background.sand": "Gaineamh",
   "disappearing.title": "Teachtaireachtaí a imíonn",
   "disappearing.off": "As",
   "disappearing.offHint": "Fanann teachtaireachtaí go scriosann tú iad",
@@ -386,4 +378,17 @@ export const ga: Translation<typeof en> = {
   "videoNote.muted": "Á sheinm gan fuaim",
   "videoNote.yours": "Do nóta físe",
   "videoNote.theirs": "Nóta físe",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

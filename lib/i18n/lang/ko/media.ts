@@ -135,4 +135,9 @@ export const ko: Translation<typeof en> = {
   "files.uploading": "업로드 중…",
   "sendOriginal": "원본 보내기",
   "sendOriginalOn": "찍은 그대로 원본 파일을 보내요",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

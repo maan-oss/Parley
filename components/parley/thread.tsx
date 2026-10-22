@@ -8,7 +8,7 @@ import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
-  Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Users, Video, Wallpaper,
+  Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Video, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
 } from "lucide-react";
 import { mayInGroup } from "@/lib/groups";
@@ -41,6 +41,7 @@ import { strangerWarning } from "@/lib/scam";
 import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
+import { GroupEncryptionSheet, SafetyNumberSheet } from "./safety-number";
 
 const FIVE_MIN = 5 * 60_000;
 // The messages fade out as they pass under the floating composer: solid down to its top edge, gone by the time they
@@ -107,6 +108,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [search, setSearch] = useState<string | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [wallOpen, setWallOpen] = useState(false);
+  // The chat's encryption, opened from the notice at its top: the safety number (one-to-one) or what a group seals.
+  const [cryptoOpen, setCryptoOpen] = useState(false);
   const [disOpen, setDisOpen] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const decisions = useChatDecisions({ onGone: () => router.push("/chats") });
@@ -805,38 +808,48 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           {/* The conversation is a log: a message that arrives while it's open is read out by screen readers
               (who sent it, the words, the time), and what was already there when it opened is not. */}
           <div role="log" aria-live="polite" aria-relevant="additions" aria-label={t("thread.messages")} className="mx-auto flex max-w-[860px] flex-col">
-            {/* What this chat is, in a small card floating in the chat: clear of the header, centred, with its icon. */}
+            {/* What this chat is, in a small card floating in the chat: clear of the header, centred, with its icon. In a
+                one-to-one chat or a group it is WhatsApp's notice that the chat is end-to-end encrypted (README: End-to-end
+                encryption), and a tap opens the chat's encryption: the safety number, or what a group's encryption covers. */}
             <div className="mt-4 mb-3 flex justify-center px-2">
-              <p data-chat-intro className="glass flex max-w-[340px] items-start gap-2.5 rounded-[18px] py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground">
-                <span aria-hidden className="grid size-[18px] shrink-0 place-items-center text-foreground/70">
-                  {(() => {
-                    const Icon = selfChat ? Lock : chat.kind === "announcement" ? Megaphone : chat.kind === "group" ? Users : ShieldCheck;
-                    return <Icon size={14} strokeWidth={2} />;
-                  })()}
-                </span>
-                <span className="min-w-0">
-                  {selfChat ? (
-                    t("thread.intro.self")
-                  ) : chat.kind === "direct" ? (
-                    (() => {
-                      // The name is set off in the sentence wherever the language puts it.
-                      const [before, after = ""] = t("thread.intro.direct").split("{name}");
-                      return (
-                        <>
-                          {before}
-                          <span className="font-medium text-foreground">{chat.name.split(" ")[0]}</span>
-                          {after}
-                        </>
-                      );
-                    })()
-                  ) : chat.kind === "announcement" ? (
-                    t("thread.intro.channel")
-                  ) : (
-                    t("thread.intro.group")
-                  )}
-                  {chat.disappearing !== "off" && <> · {t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</>}
-                </span>
-              </p>
+              {(() => {
+                const sealed = !selfChat && ((chat.kind === "direct" && !!partner) || chat.kind === "group");
+                const Icon = chat.kind === "announcement" ? Megaphone : Lock;
+                const words = selfChat
+                  ? t("thread.intro.self")
+                  : chat.kind === "announcement"
+                    ? t("thread.intro.channel")
+                    : chat.kind === "group"
+                      ? t("thread.intro.encryptedGroup")
+                      : t("thread.intro.encrypted");
+                const inner = (
+                  <>
+                    <span aria-hidden className="grid h-[18px] w-[14px] shrink-0 place-items-center text-foreground/70">
+                      <Icon size={13} strokeWidth={2.1} />
+                    </span>
+                    <span className="min-w-0">
+                      {words}
+                      {chat.disappearing !== "off" && <> · {t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</>}
+                      {sealed && <span className="font-medium text-foreground"> {t("thread.intro.learnMore")}</span>}
+                    </span>
+                  </>
+                );
+                const look = "glass flex max-w-[340px] items-start gap-2 rounded-[18px] py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground";
+                return sealed ? (
+                  <button
+                    type="button"
+                    data-chat-intro
+                    onClick={() => setCryptoOpen(true)}
+                    className={cn(look, "transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_oklab,var(--glass)_70%,var(--foreground)_4%)] active:scale-[0.98]")}
+                  >
+                    {inner}
+                  </button>
+                ) : (
+                  <p data-chat-intro className={look}>
+                    {inner}
+                  </p>
+                );
+              })()}
             </div>
 
             {days.map((day) => (
@@ -1055,6 +1068,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         onUnpin={(id) => act({ type: "pin", messageId: id, value: false, at: Date.now() })}
       />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
+      {chat.kind === "direct" && partner && !selfChat && (
+        <SafetyNumberSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} name={partner.name.split(" ")[0]} userIds={[state.me.id, partner.id]} />
+      )}
+      {chat.kind === "group" && <GroupEncryptionSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} />}
       {selfChat && (
         <SavedFilesSheet open={filesOpen} onClose={() => setFilesOpen(false)} chatId={chat.id} onDelete={(m) => setDeleting({ messages: [m], everyone: false, fromPick: false })} />
       )}

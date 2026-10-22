@@ -135,4 +135,9 @@ export const id: Translation<typeof en> = {
   "files.uploading": "Mengunggah…",
   "sendOriginal": "Kirim asli",
   "sendOriginalOn": "Mengirim file asli, seperti saat diambil",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

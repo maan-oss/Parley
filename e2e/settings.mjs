@@ -314,7 +314,7 @@ try {
     photosNever.click(),
   ]);
   const cyThread = await openChatWith(C, { ...ADA, handle: NEW_HANDLE });
-  await C.locator('input[type=file][accept="image/*"]').first().setInputFiles(await makePhoto(C));
+  await C.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await makePhoto(C));
   // One photo opens the photo editor first; send it from there.
   await C.getByRole("dialog", { name: "Edit photo" }).getByRole("button", { name: "Send photo", exact: true }).click();
   await C.locator('button[aria-label="Open photo"]').first().waitFor({ timeout: T });

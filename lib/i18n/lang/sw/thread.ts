@@ -61,9 +61,7 @@ export const sw: Translation<typeof en> = {
   "scheduled.on": "Simu {day} saa {time}",
   "scheduled.video": "video",
   "scheduled.voice": "sauti",
-  "intro.direct": "Ujumbe unahifadhiwa kwenye seva ya Parley. Simu zinaenda moja kwa moja kati yako na {name}.",
   "intro.channel": "Wasimamizi pekee wanachapisha kwenye chaneli hii.",
-  "intro.group": "Ujumbe unahifadhiwa kwenye seva ya Parley, na kila mtu kwenye kikundi hiki anaweza kuusoma.",
   "intro.self": "Wewe peke yako ndiye unayeweza kusoma unachoandika hapa.",
   "intro.disappearing": "Unatoweka baada ya {length}",
   "export.deleted": "(imefutwa)",
@@ -115,8 +113,6 @@ export const sw: Translation<typeof en> = {
   "event.new": "Tukio jipya",
   "event.send": "Tuma tukio",
   "event.title": "Jina la tukio",
-  "event.date": "Tarehe",
-  "event.time": "Saa",
   "event.place": "Mahali (hiari)",
   "event.going": "Nitahudhuria",
   "event.maybe": "Labda",
@@ -140,7 +136,6 @@ export const sw: Translation<typeof en> = {
   "schedule.quickMorning": "Kesho asubuhi",
   "schedule.date": "Tarehe",
   "schedule.time": "Saa",
-  "schedule.action": "Panga",
   "schedule.note": "Parley inautuma wakati uliouchagua, hata kama umefunga programu.",
   "schedule.typeFirst": "Andika ujumbe wako kwanza, kisha uupange.",
   "schedule.booked": "Utatumwa {when}.",
@@ -265,9 +260,6 @@ export const sw: Translation<typeof en> = {
   "wallpaper.ember": "Makaa",
   "wallpaper.moss": "Kijani",
   "background.label": "Mandharinyuma {name}",
-  "background.plum": "Zambarau",
-  "background.graphite": "Kijivu",
-  "background.sand": "Mchanga",
   "disappearing.title": "Ujumbe unaotoweka",
   "disappearing.off": "Imezimwa",
   "disappearing.offHint": "Ujumbe unabaki hadi uufute",
@@ -350,4 +342,17 @@ export const sw: Translation<typeof en> = {
   "videoNote.muted": "Inacheza bila sauti",
   "videoNote.yours": "Ujumbe wako wa video",
   "videoNote.theirs": "Ujumbe wa video",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

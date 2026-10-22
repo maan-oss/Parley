@@ -61,9 +61,7 @@ export const zhCN: Translation<typeof en> = {
   "scheduled.on": "{day} {time} 通话",
   "scheduled.video": "视频",
   "scheduled.voice": "语音",
-  "intro.direct": "消息保存在 Parley 服务器上。通话直接在你与 {name} 之间进行。",
   "intro.channel": "只有管理员可以在此频道发布内容。",
-  "intro.group": "消息保存在 Parley 服务器上，此群组中的所有人都可以阅读。",
   "intro.self": "只有你能看到你在这里写的内容。",
   "intro.disappearing": "{length} 后消失",
   "export.deleted": "（已删除）",
@@ -115,8 +113,6 @@ export const zhCN: Translation<typeof en> = {
   "event.new": "新建活动",
   "event.send": "发送活动",
   "event.title": "活动名称",
-  "event.date": "日期",
-  "event.time": "时间",
   "event.place": "地点（可选）",
   "event.going": "参加",
   "event.maybe": "也许",
@@ -140,7 +136,6 @@ export const zhCN: Translation<typeof en> = {
   "schedule.quickMorning": "明天早上",
   "schedule.date": "日期",
   "schedule.time": "时间",
-  "schedule.action": "定时发送",
   "schedule.note": "即使你已关闭应用，Parley 也会在你选择的时间发送。",
   "schedule.typeFirst": "请先输入消息，然后再定时发送。",
   "schedule.booked": "将于 {when} 发送。",
@@ -265,9 +260,6 @@ export const zhCN: Translation<typeof en> = {
   "wallpaper.ember": "余烬",
   "wallpaper.moss": "苔藓",
   "background.label": "背景{name}",
-  "background.plum": "李紫",
-  "background.graphite": "石墨",
-  "background.sand": "沙色",
   "disappearing.title": "限时消息",
   "disappearing.off": "关闭",
   "disappearing.offHint": "消息会一直保留，直到你删除",
@@ -350,4 +342,17 @@ export const zhCN: Translation<typeof en> = {
   "videoNote.muted": "正在静音播放",
   "videoNote.yours": "你的视频消息",
   "videoNote.theirs": "一条视频消息",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

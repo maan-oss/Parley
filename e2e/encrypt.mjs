@@ -293,6 +293,27 @@ await check("Ben's safety number is the same as Ada's", (async () => {
   if (safetyB !== safetyA) throw new Error(`Ada ${safetyA.slice(0, 10)}… Ben ${safetyB.slice(0, 10)}…`);
 })());
 
+// ===== 2c. The notice at the top of the chat says so, and opens the safety number =====
+await check("the chat opens with WhatsApp's notice: messages and calls are end-to-end encrypted", (async () => {
+  await A.goto(directUrl);
+  const notice = A.locator("[data-chat-intro]");
+  await notice.waitFor({ timeout: T });
+  const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
+  const want = "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them. Learn more";
+  if (words !== want) throw new Error(words);
+  if (/server/i.test(words)) throw new Error("still talks about the server");
+})());
+await check("tapping the notice opens the chat's safety number, the same digits as Chat info → Encryption", (async () => {
+  await A.locator("[data-chat-intro]").click();
+  const dialog = A.getByRole("dialog", { name: "Safety number" });
+  await dialog.locator("div[dir=ltr] > span").nth(11).waitFor({ timeout: T });
+  const digits = (await dialog.locator("div[dir=ltr] > span").allInnerTexts()).join("");
+  await shot(A, "2c-notice-safety-number.png");
+  await A.keyboard.press("Escape");
+  await dialog.waitFor({ state: "detached", timeout: T });
+  if (digits !== safetyA) throw new Error(`${digits.slice(0, 10)}… vs ${safetyA.slice(0, 10)}…`);
+})());
+
 // ===== 3. Edit =====
 await check("Ada edits her text, and Ben sees the edit", (async () => {
   await A.locator("div[id^='m-']").filter({ hasText: WORDS.direct }).first().getByText(WORDS.direct, { exact: false }).click({ button: "right" });
@@ -318,7 +339,7 @@ await shot(C, "2-group-cy.png");
 // ===== 5. Photo, encrypted, shown through the service worker =====
 const photo = await makePng(A, "photo.png");
 await check("Ada sends a photo", (async () => {
-  await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(photo);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(photo);
   const editor = A.getByRole("dialog", { name: "Edit photo" });
   await editor.waitFor({ timeout: T });
   await editor.getByRole("button", { name: "Send photo", exact: true }).click();

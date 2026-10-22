@@ -135,4 +135,9 @@ export const ms: Translation<typeof en> = {
   "files.uploading": "Sedang memuat naik…",
   "sendOriginal": "Hantar yang asal",
   "sendOriginalOn": "Menghantar fail asal, seperti yang diambil",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

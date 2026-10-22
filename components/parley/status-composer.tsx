@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Camera, ChevronDown, Clock3, Lock, Send, Smile, Video, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { STATUS_BACKGROUNDS, STATUS_FONT_IDS, isLightStatus, statusTextStyle, type StatusFont } from "@/lib/look";
+import { DEFAULT_STATUS_BACKGROUND, STATUS_FONT_IDS, isLightStatus, statusBackground, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import type { Translate } from "@/lib/i18n";
@@ -296,7 +296,7 @@ export function TextComposer({ onClose, onMedia }: { onClose: () => void; onMedi
   const { state, act, uid } = useApp();
   const { t } = useI18n();
   const [body, setBody] = useState("");
-  const [bg, setBg] = useState("dusk");
+  const [bg, setBg] = useState<string>(DEFAULT_STATUS_BACKGROUND);
   const [font, setFont] = useState<StatusFont>("sans");
   const [flash, setFlash] = useState(0);
   const [emoji, setEmoji] = useState(false);
@@ -358,7 +358,7 @@ export function TextComposer({ onClose, onMedia }: { onClose: () => void; onMedi
 
   const ink = light ? "text-[#1d1b18]" : "text-white";
   return (
-    <Stage label={t("status.newUpdate")} background={STATUS_BACKGROUNDS[bg] ?? STATUS_BACKGROUNDS.dusk} onClose={onClose}>
+    <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose}>
       <div className={cn("relative z-10 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink)}>
         <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
           <X size={20} />

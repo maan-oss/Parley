@@ -135,4 +135,9 @@ export const af: Translation<typeof en> = {
   "files.uploading": "Laai op…",
   "sendOriginal": "Stuur oorspronklike",
   "sendOriginalOn": "Stuur die oorspronklike lêer, soos dit geneem is",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

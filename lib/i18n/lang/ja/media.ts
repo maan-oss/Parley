@@ -135,4 +135,9 @@ export const ja: Translation<typeof en> = {
   "files.uploading": "アップロード中…",
   "sendOriginal": "オリジナルを送信",
   "sendOriginalOn": "撮影したままの元のファイルを送信します",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

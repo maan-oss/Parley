@@ -61,9 +61,7 @@ export const he: Translation<typeof en> = {
   "scheduled.on": "שיחה ביום {day} בשעה {time}",
   "scheduled.video": "וידאו",
   "scheduled.voice": "קולית",
-  "intro.direct": "ההודעות נשמרות בשרת Parley. שיחות עוברות ישירות בינך לבין {name}.",
   "intro.channel": "רק מנהלים מפרסמים בערוץ הזה.",
-  "intro.group": "ההודעות נשמרות בשרת Parley, וכל מי שבקבוצה הזו יכול לקרוא אותן.",
   "intro.self": "רק אתה יכול לקרוא את מה שאתה כותב כאן.",
   "intro.disappearing": "נעלמות אחרי {length}",
   "export.deleted": "(נמחקה)",
@@ -115,8 +113,6 @@ export const he: Translation<typeof en> = {
   "event.new": "אירוע חדש",
   "event.send": "שלח אירוע",
   "event.title": "שם האירוע",
-  "event.date": "תאריך",
-  "event.time": "שעה",
   "event.place": "מקום (לא חובה)",
   "event.going": "מגיע",
   "event.maybe": "אולי",
@@ -140,7 +136,6 @@ export const he: Translation<typeof en> = {
   "schedule.quickMorning": "מחר בבוקר",
   "schedule.date": "תאריך",
   "schedule.time": "שעה",
-  "schedule.action": "תזמן",
   "schedule.note": "Parley שולח אותה בזמן שתבחר, גם אם סגרת את האפליקציה.",
   "schedule.typeFirst": "כתוב קודם את ההודעה, ואז תזמן אותה.",
   "schedule.booked": "תישלח {when}.",
@@ -265,9 +260,6 @@ export const he: Translation<typeof en> = {
   "wallpaper.ember": "גחלת",
   "wallpaper.moss": "טחב",
   "background.label": "רקע {name}",
-  "background.plum": "שזיף",
-  "background.graphite": "גרפיט",
-  "background.sand": "חול",
   "disappearing.title": "הודעות שנעלמות",
   "disappearing.off": "כבוי",
   "disappearing.offHint": "ההודעות נשארות עד שתמחק אותן",
@@ -350,4 +342,17 @@ export const he: Translation<typeof en> = {
   "videoNote.muted": "מתנגן ללא קול",
   "videoNote.yours": "הודעת הווידאו שלך",
   "videoNote.theirs": "הודעת וידאו",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

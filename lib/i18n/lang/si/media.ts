@@ -135,4 +135,9 @@ export const si: Translation<typeof en> = {
   "files.uploading": "උඩුගත කරමින්…",
   "sendOriginal": "මුල් ගොනුව යවන්න",
   "sendOriginalOn": "ගන්නා ලද ආකාරයටම මුල් ගොනුව යවමින්",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

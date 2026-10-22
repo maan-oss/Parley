@@ -61,9 +61,7 @@ export const el: Translation<typeof en> = {
   "scheduled.on": "Κλήση {day} στις {time}",
   "scheduled.video": "βίντεο",
   "scheduled.voice": "φωνητική",
-  "intro.direct": "Τα μηνύματα αποθηκεύονται στον διακομιστή του Parley. Οι κλήσεις πηγαίνουν απευθείας μεταξύ σας και του/της {name}.",
   "intro.channel": "Μόνο διαχειριστές δημοσιεύουν σε αυτό το κανάλι.",
-  "intro.group": "Τα μηνύματα αποθηκεύονται στον διακομιστή του Parley, και όλα τα μέλη αυτής της ομάδας μπορούν να τα διαβάσουν.",
   "intro.self": "Μόνο εσείς μπορείτε να διαβάσετε όσα γράφετε εδώ.",
   "intro.disappearing": "Εξαφανίζεται μετά από {length}",
   "export.deleted": "(διαγράφηκε)",
@@ -115,8 +113,6 @@ export const el: Translation<typeof en> = {
   "event.new": "Νέα εκδήλωση",
   "event.send": "Αποστολή εκδήλωσης",
   "event.title": "Όνομα εκδήλωσης",
-  "event.date": "Ημερομηνία",
-  "event.time": "Ώρα",
   "event.place": "Τοποθεσία (προαιρετικό)",
   "event.going": "Θα έρθω",
   "event.maybe": "Ίσως",
@@ -140,7 +136,6 @@ export const el: Translation<typeof en> = {
   "schedule.quickMorning": "Αύριο το πρωί",
   "schedule.date": "Ημερομηνία",
   "schedule.time": "Ώρα",
-  "schedule.action": "Προγραμματισμός",
   "schedule.note": "Το Parley το στέλνει την ώρα που επιλέγετε, ακόμη και αν έχετε κλείσει την εφαρμογή.",
   "schedule.typeFirst": "Γράψτε πρώτα το μήνυμά σας, και μετά προγραμματίστε το.",
   "schedule.booked": "Θα σταλεί {when}.",
@@ -265,9 +260,6 @@ export const el: Translation<typeof en> = {
   "wallpaper.ember": "Κάρβουνο",
   "wallpaper.moss": "Βρύο",
   "background.label": "Φόντο {name}",
-  "background.plum": "Δαμάσκηνο",
-  "background.graphite": "Γραφίτης",
-  "background.sand": "Άμμος",
   "disappearing.title": "Εξαφανιζόμενα μηνύματα",
   "disappearing.off": "Ανενεργό",
   "disappearing.offHint": "Τα μηνύματα μένουν έως ότου τα διαγράψετε",
@@ -350,4 +342,17 @@ export const el: Translation<typeof en> = {
   "videoNote.muted": "Αναπαραγωγή χωρίς ήχο",
   "videoNote.yours": "Το δικό σας μήνυμα βίντεο",
   "videoNote.theirs": "Ένα μήνυμα βίντεο",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

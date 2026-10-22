@@ -118,7 +118,7 @@ try {
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my status" }).click();
   await A.getByLabel("Status text", { exact: true }).fill(TEXT);
-  await A.getByRole("button", { name: "Background ocean" }).click();
+  await A.getByRole("button", { name: "Background Blue", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Add to my status" }).click();
@@ -142,6 +142,11 @@ try {
   // 3. Ben opens Ada's card: the text first, then the video, which plays with a tap and mutes.
   await adaTile(B).click();
   await check(viewer(B).getByText(TEXT, { exact: true }).waitFor({ timeout: T }), "the viewer opens on Ada's first unseen update, the text");
+  // Ada picked Blue (#1d68d6): the update is drawn on it, a flat bold colour with the gentlest wash.
+  await check(
+    B.waitForFunction(() => [...document.querySelectorAll("[role=dialog] *")].some((el) => getComputedStyle(el).backgroundImage.includes("rgb(29, 104, 214)")), null, { timeout: T }),
+    "the text update shows on the Blue Ada picked",
+  );
   await B.getByRole("button", { name: "Next update" }).click();
   await B.getByRole("button", { name: "Play video" }).waitFor({ timeout: T });
   await B.waitForTimeout(400);
@@ -303,6 +308,40 @@ try {
   await B.screenshot({ path: path.join(OUT, "12-ben-photo.png") });
   await B.getByRole("button", { name: "Close updates" }).click();
   log((await fetchStatus(B, photoSrc)) === 200, "the media route serves Ben the photo while it lasts");
+
+  // 12b. The colours for a text update, on Ben's phone: WhatsApp's bold row, Teal first, Cream the one light colour.
+  await B.goto(`${BASE}/updates`);
+  await B.getByRole("button", { name: "Add to my status" }).first().click();
+  const swatches = B.locator("[data-status-swatches]");
+  await check(
+    (async () => {
+      await swatches.waitFor({ timeout: T });
+      const ids = await swatches.locator("[data-status-bg]").evaluateAll((els) => els.map((e) => e.getAttribute("data-status-bg")));
+      const want = ["teal", "green", "blue", "indigo", "violet", "magenta", "rose", "coral", "orange", "amber", "slate", "midnight", "cream"];
+      if (ids.join() !== want.join()) throw new Error(ids.join());
+      const first = await swatches.locator('[aria-pressed="true"]').getAttribute("data-status-bg");
+      if (first !== "teal") throw new Error(`starts on ${first}`);
+    })(),
+    "a text update offers twelve bold colours and a light one, starting on Teal",
+  );
+  await check(
+    (async () => {
+      const m = await swatches.evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, right: el.getBoundingClientRect().right, vw: innerWidth, page: document.documentElement.scrollWidth, mask: getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage }));
+      if (!(m.sw > m.cw) || m.right > m.vw || m.page > m.vw) throw new Error(JSON.stringify(m));
+      if (!m.mask.includes("transparent") && !m.mask.includes("rgba(0, 0, 0, 0)")) throw new Error(`no fade: ${m.mask}`);
+    })(),
+    "on a 390-pixel phone the row scrolls inside the screen, its far edge faded",
+  );
+  await B.getByLabel("Status text", { exact: true }).fill("Chai at four?");
+  await B.getByRole("button", { name: "Background Cream", exact: true }).click();
+  await check(
+    B.waitForFunction(() => getComputedStyle(document.querySelector('textarea[aria-label="Status text"]')).color === "rgb(29, 27, 24)", null, { timeout: 5000 }),
+    "Cream, the light colour, takes dark words",
+  );
+  await B.waitForTimeout(500);
+  await B.screenshot({ path: path.join(OUT, "12b-ben-cream-composer.png") });
+  await B.getByRole("button", { name: "Close without sharing", exact: true }).click();
+  await swatches.waitFor({ state: "detached", timeout: T });
 
   // 12. A day later the update is gone everywhere.
   if (DB_URL) {

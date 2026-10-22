@@ -139,4 +139,9 @@ export const sr: Translation<typeof en> = {
   "files.uploading": "Otpremanje…",
   "sendOriginal": "Pošalji original",
   "sendOriginalOn": "Šalje se originalni fajl, onakav kakav je snimljen",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

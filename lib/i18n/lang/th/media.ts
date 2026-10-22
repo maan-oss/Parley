@@ -135,4 +135,9 @@ export const th: Translation<typeof en> = {
   "files.uploading": "กำลังอัปโหลด…",
   "sendOriginal": "ส่งต้นฉบับ",
   "sendOriginalOn": "กำลังส่งไฟล์ต้นฉบับตามที่ถ่ายไว้",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

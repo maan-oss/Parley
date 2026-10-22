@@ -85,7 +85,8 @@ try {
   await B.getByLabel("Message", { exact: true }).waitFor();
 
   await A.getByLabel("Message", { exact: true }).waitFor();
-  await A.locator('input[type=file][accept="video/*"]').first().setInputFiles(CLIP);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(CLIP);
+  await A.getByRole("dialog", { name: "Send video" }).getByRole("button", { name: "Send video", exact: true }).click();
   await A.getByRole("button", { name: "Play video" }).first().waitFor({ timeout: T });
   log(true, "Ada's clip appears in her thread with a still frame");
   await A.waitForTimeout(600);
@@ -125,7 +126,8 @@ try {
   const cdp = await ctxA.newCDPSession(A);
   await cdp.send("Network.enable");
   await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 20, downloadThroughput: -1, uploadThroughput: 2 * 1024 * 1024 });
-  await A.locator('input[type=file][accept="video/*"]').first().setInputFiles(BIG);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(BIG);
+  await A.getByRole("dialog", { name: "Send video" }).getByRole("button", { name: "Send video", exact: true }).click();
   const ring = A.locator("[data-upload-ring]").first();
   const sawRing = await ring.waitFor({ timeout: 10000 }).then(() => true, () => false);
   log(sawRing, `the ${(bigSize / 1024 / 1024).toFixed(1)} MB clip shows at once, with its upload's progress on the bubble`);
@@ -162,11 +164,12 @@ try {
     if (r.method() !== "GET" && new URL(r.url()).pathname.startsWith("/media/")) mediaRequests++;
   };
   A.on("request", countMedia);
-  await A.locator('input[type=file][accept="video/*"]').first().setInputFiles(HUGE);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(HUGE);
   const tooBig = await A.getByText(/Videos up to 100 MB/).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
   A.off("request", countMedia);
   log(tooBig, "a clip over 100 MB is refused with a clear message", `${(fs.statSync(HUGE).size / MB).toFixed(1)} MB`);
   log(mediaRequests === 0, "nothing is uploaded for that clip", `${mediaRequests} requests`);
+  log((await A.locator("[data-video-send]").count()) === 0, "no send screen opens for it");
   // The server refuses a single request over 12 MB as well, even if a page sends one anyway (files over 12 MB go in parts).
   const direct = await A.evaluate(async () => {
     const r = await fetch(`/media/e2e${Math.random().toString(36).slice(2, 12)}`, { method: "PUT", headers: { "Content-Type": "video/webm" }, body: new Uint8Array(13 * 1024 * 1024) });

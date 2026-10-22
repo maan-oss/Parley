@@ -5,7 +5,7 @@ import { buzz } from "@/lib/buzz";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, CodeXml, Contact, FileText, Images, Keyboard, MapPin, MicOff, Music, Pencil, Plus, Reply, Send, Smile, Trash2, Video as VideoIcon, VideoOff, X } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -19,8 +19,9 @@ import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirec
 import { ScheduleMessageSheet } from "./schedule";
 import { ScheduledBar } from "./scheduled-bar";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { EASE, fade, fadeFast, Avatar, Button, Sheet, ViewOnceIcon, spring, useIsDesktop, useLayer, useMounted } from "./ui";
+import { EASE, fade, fadeFast, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useMounted } from "./ui";
 import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
+import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
 import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, uploadBlob as uploadBlobRaw } from "./upload";
 
@@ -54,6 +55,41 @@ async function drawImage(file: File, maxSide: number) {
   canvas.getContext("2d")?.drawImage(bmp, 0, 0, w, h);
   bmp.close();
   return { canvas, w, h };
+}
+
+// One thing in the attach menu: its name, its icon and what a tap does.
+interface AttachItem {
+  key: string;
+  label: string;
+  icon: LucideIcon;
+  run: () => void;
+}
+
+// Each attach item's colour. Its tile is a soft round tint of it with the icon drawn in it, as in WhatsApp's attach sheet:
+// one calm shape for all of them, told apart by colour and icon.
+const ATTACH_TONES: Record<string, string> = {
+  gallery: "#2f6feb",
+  camera: "#e0366f",
+  location: "#1d9a57",
+  contact: "#0a8fc2",
+  document: "#6e52e0",
+  audio: "#e5602a",
+  poll: "#b98300",
+  event: "#e0434a",
+  schedule: "#0f8577",
+};
+
+function AttachIcon({ item, large }: { item: AttachItem; large: boolean }) {
+  const tone = ATTACH_TONES[item.key] ?? "var(--foreground)";
+  return (
+    <span
+      aria-hidden
+      className={cn("grid shrink-0 place-items-center rounded-full transition-transform duration-150 group-active:scale-90", large ? "size-[54px]" : "size-8")}
+      style={{ background: `color-mix(in oklab, ${tone} 13%, transparent)`, color: `color-mix(in oklab, ${tone} 92%, var(--foreground))` }}
+    >
+      <item.icon size={large ? 23 : 16} strokeWidth={large ? 1.85 : 2} />
+    </span>
+  );
 }
 
 // A still frame of a video, taken a moment in, so the chat has something to show before playback.
@@ -174,6 +210,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const [bookings, setBookings] = useState(0);
   // The photo editor, for one chosen photo. `seed` is the composer's words, carried in as the caption.
   const [editor, setEditor] = useState<{ file: File; viewOnce: boolean; seed: string } | null>(null);
+  // Videos chosen in the gallery, each shown before it goes (VideoSend), one after another. `src` is the clip's preview.
+  const [clips, setClips] = useState<{ id: string; file: File; src: string }[]>([]);
   // The photo tray: several photos chosen at once, before they go (PhotoTray).
   const [tray, setTray] = useState<TrayPhoto[] | null>(null);
   // The @ list in a group: where the "@" is, what has been typed after it, and which row is picked.
@@ -678,17 +716,31 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     setPanel("emoji");
   };
 
-  const caption = text.trim();
-  const consumeCaption = () => {
-    setText("");
-    if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
-    return caption || undefined;
+  // The gallery, as in WhatsApp: photos and videos together. The photos go on as below; each video opens VideoSend (a
+  // caption, view once), one after another. A video over the size limit is refused at once, before anything is read.
+  const onGallery = (files: FileList) => {
+    const all = Array.from(files);
+    const images = all.filter((f) => f.type.startsWith("image/"));
+    const videos = all.filter((f) => f.type.startsWith("video/"));
+    if (images.length) onImages(images);
+    const fit = videos.filter((f) => f.size <= MAX_UPLOAD_BYTES);
+    if (fit.length < videos.length) toast(t("errors.media.videoTooBig", { size: megabytes(100) }));
+    if (!fit.length) return;
+    setPanel(null);
+    setClips((list) => [...list, ...fit.map((file, i) => ({ id: `${file.name}-${file.size}-${file.lastModified}-${list.length + i}`, file, src: URL.createObjectURL(file) }))]);
+  };
+  // The video on show goes (or is let go), and the next one, if any, comes up. Its preview is let go once it has faded.
+  const nextClip = () => {
+    const gone = clips[0];
+    if (gone) window.setTimeout(() => URL.revokeObjectURL(gone.src), 600);
+    setClips((list) => list.slice(1));
+    if (clips.length <= 1) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   };
 
   // Photos chosen in the gallery or taken with the camera. One opens the editor (crop, turn, view once). Several open the
   // tray, where more can be added, any can be taken out, and they go together as one album with a caption. While the tray
   // is open, photos chosen again join it. The words in the box stay where they are: a photo's caption is written with it.
-  const onImages = (files: FileList) => {
+  const onImages = (files: FileList | File[]) => {
     const all = Array.from(files).filter((f) => f.type.startsWith("image/"));
     if (!all.length) return;
     setPanel(null);
@@ -764,13 +816,12 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   };
 
-  // A clip up to 100 MB, with its still frame made here (a view once clip: 12 MB, and no still frame). A clip this browser
-  // can't read still goes, without one.
-  const sendVideo = async (f: File, viewOnce: boolean) => {
-    if (!f.type.startsWith("video/")) return toast(t("errors.media.notVideo"));
+  // A clip up to 100 MB with its caption, from VideoSend, with its still frame made here (a view once clip: 12 MB, and no
+  // still frame or caption). A clip this browser can't read still goes, without one.
+  const sendVideo = async (f: File, viewOnce: boolean, caption: string) => {
     if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: megabytes(100) }));
     if (viewOnce && f.size > VIEW_ONCE_MAX_BYTES) return toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }));
-    const cap = viewOnce ? undefined : consumeCaption();
+    const cap = viewOnce ? undefined : caption.trim() || undefined;
     let frame: { blob: Blob; w: number; h: number; duration: number } | null = null;
     try {
       const g = await grabFrame(f);
@@ -818,10 +869,6 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     );
   };
 
-  const onVideo = (files: FileList) => {
-    if (files[0]) void sendVideo(files[0], false);
-  };
-
   const closeEditor = useCallback(() => {
     setEditor(null);
     requestAnimationFrame(() => taRef.current?.focus());
@@ -855,15 +902,6 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     );
   };
 
-  // View once from the attach menu: a photo goes through the editor with view once on; a video goes straight out.
-  const onViewOnce = (files: FileList) => {
-    const f = files[0];
-    if (!f) return;
-    if (f.type.startsWith("image/")) return setEditor({ file: f, viewOnce: true, seed: "" });
-    if (!f.type.startsWith("video/")) return toast(t("errors.media.viewOnceKind"));
-    void sendVideo(f, true);
-  };
-
   const onDocs = (files: FileList) => {
     const f = files[0];
     if (!f) return;
@@ -893,12 +931,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     );
   };
 
-  const photos = useFileInput("image/*", true, onImages);
+  const gallery = useFileInput("image/*,video/*", true, onGallery);
   const camera = useFileInput("image/*;capture=camera", false, onImages);
   const docs = useFileInput(".pdf,.doc,.docx,.txt,.xlsx,.pptx,.zip", false, onDocs);
   const audio = useFileInput("audio/*", false, onAudioFile);
-  const video = useFileInput("video/*", false, onVideo);
-  const viewOnce = useFileInput("image/*,video/mp4,video/webm,video/quicktime", false, onViewOnce);
 
   // Only the real position is shared (see LocationSheet). A live share is remembered by this browser,
   // which keeps sending its position until the share ends (live-location.tsx). The place names below are
@@ -911,8 +947,6 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   };
   const shareLive = (pos: { lat: number; lng: number }, ms: number) => {
     setSheet(null);
-    // Run from the location sheet's button, not while rendering; the purity check can't tell the two apart here.
-    // eslint-disable-next-line react-hooks/purity
     const now = Date.now();
     // The share's own key: the message carries it to the people it is sent to, and each position is sealed with it.
     const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: { until: now + ms, at: now }, key: newKey() }, replyToId: reply });
@@ -920,32 +954,30 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     onCancelReply();
   };
 
-  // WhatsApp's order: the gallery and the camera first, then files, then everything else.
-  const allItems = [
-    { key: "photos", label: t("media.attach.photos"), icon: Images, hue: 205, run: () => photos.open() },
-    { key: "camera", label: t("media.attach.camera"), icon: Camera, hue: 330, run: () => camera.open() },
-    { key: "video", label: t("thread.preview.video"), icon: VideoIcon, hue: 350, run: () => video.open() },
-    { key: "document", label: t("thread.preview.document"), icon: FileText, hue: 232, run: () => docs.open() },
-    { key: "audio", label: t("media.attach.audio"), icon: Music, hue: 24, run: () => audio.open() },
-    { key: "location", label: t("thread.preview.location"), icon: MapPin, hue: 150, run: () => setSheet("location") },
-    { key: "contact", label: t("thread.preview.contact"), icon: Contact, hue: 190, run: () => setSheet("contact") },
-    { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, hue: 45, run: () => setSheet("poll") },
-    { key: "event", label: t("thread.event.new"), icon: CalendarDays, hue: 12, run: () => setSheet("event") },
-    { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, hue: 262, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
-    // The code block (a line of ``` either side of the code). Its label is the app's word for the mark in the shortcuts sheet.
-    { key: "code", label: t("info.keys.mono"), icon: CodeXml, hue: 96, run: null },
-    { key: "viewOnce", label: t("media.viewOnce.title"), icon: ViewOnceIcon, hue: 268, run: () => viewOnce.open() },
+  // WhatsApp's set and order: the gallery (photos and videos) and the camera, then location, contact, document and audio,
+  // then a poll and (in a group) an event; scheduling the words in the box comes last. View once is the "1" on a photo or
+  // video before it goes, and a code block is Ctrl+Shift+M (⌘ on a Mac) on the lines picked, so neither is listed here.
+  // Each item's colour tints its round tile and colours its icon (ATTACH_TONES).
+  const allItems: AttachItem[] = [
+    { key: "gallery", label: t("media.attach.gallery"), icon: Images, run: () => gallery.open() },
+    { key: "camera", label: t("media.attach.camera"), icon: Camera, run: () => camera.open() },
+    { key: "location", label: t("thread.preview.location"), icon: MapPin, run: () => setSheet("location") },
+    { key: "contact", label: t("thread.preview.contact"), icon: Contact, run: () => setSheet("contact") },
+    { key: "document", label: t("thread.preview.document"), icon: FileText, run: () => docs.open() },
+    { key: "audio", label: t("media.attach.audio"), icon: Headphones, run: () => audio.open() },
+    { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, run: () => setSheet("poll") },
+    { key: "event", label: t("media.attach.event"), icon: CalendarDays, run: () => setSheet("event") },
+    { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
   ];
-  // Events are for groups only: a one-to-one chat or a broadcast doesn't offer them.
+  // Events are for groups only: a one-to-one chat or a broadcast doesn't offer them. A broadcast list sends photos and videos.
   const attachItems = broadcast
-    ? allItems.filter((i) => i.key === "photos" || i.key === "camera")
+    ? allItems.filter((i) => i.key === "gallery" || i.key === "camera")
     : allItems.filter((i) => i.key !== "event" || isGroup);
-  // Closes the menu, then does the item's work. The code block reads the words in the box, so it is run here, from the
-  // tap, rather than from the list above (which is built while rendering).
-  const runAttach = (item: { key: string; run: (() => void) | null }) => {
+  // On a phone the grid has four across when that fills its rows (eight items), else three (nine, in a group).
+  const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 4 === 0 ? 4 : 3;
+  const runAttach = (item: AttachItem) => {
     setPanel(null);
-    if (item.key === "code") insertCodeBlock();
-    else item.run?.();
+    item.run();
   };
 
   const disabled = chat.exited;
@@ -970,12 +1002,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     // The composer floats over the foot of the chat (thread.tsx): only its own pieces take touches, so the messages
     // under the gaps around it still scroll.
     <div ref={rootRef} className="pointer-events-none relative px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] *:pointer-events-auto md:px-6 md:pb-5">
-      {photos.input}
+      {gallery.input}
       {camera.input}
       {docs.input}
       {audio.input}
-      {video.input}
-      {viewOnce.input}
 
       {/* While a video message records: the camera, large and round over the chat (under this dock). */}
       <AnimatePresence>
@@ -1179,20 +1209,19 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                         const list = [...(panelRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
                         list[(list.indexOf(e.currentTarget) + step + list.length) % list.length]?.focus();
                       }}
+                      data-attach={item.key}
                       className="focus-inset group flex items-center gap-3 rounded-[14px] px-2 py-1.5 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]"
                     >
-                      <span
-                        className="grid size-8 shrink-0 place-items-center rounded-[10px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_6px_12px_-8px_rgb(0_0_0/0.6)] transition-transform duration-150 group-active:scale-90"
-                        style={{ background: hueGradient(item.hue) }}
-                      >
-                        <item.icon size={16} strokeWidth={1.9} />
-                      </span>
+                      <AttachIcon item={item} large={false} />
                       {item.label}
                     </motion.button>
                   ))}
                 </div>
               ) : (
-                <div className="glass-strong grid grid-cols-3 gap-y-4 rounded-[26px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! px-3 pt-5 pb-4 shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]">
+                <div
+                  className="glass-strong grid gap-x-1 gap-y-4 rounded-[26px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! px-2 pt-5 pb-4 shadow-[0_22px_48px_-22px_rgb(0_0_0/0.55)]"
+                  style={{ gridTemplateColumns: `repeat(${attachCols}, minmax(0, 1fr))` }}
+                >
                   {attachItems.map((item, i) => (
                     <motion.button
                       key={item.key}
@@ -1201,15 +1230,11 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       transition={{ ...spring, delay: 0.025 * i }}
                       onClick={() => runAttach(item)}
-                      className="group flex flex-col items-center gap-2 rounded-2xl py-0.5"
+                      data-attach={item.key}
+                      className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5"
                     >
-                      <span
-                        className="grid size-[54px] place-items-center rounded-[20px] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_10px_20px_-12px_rgb(0_0_0/0.6)] transition-transform duration-200 group-active:scale-90"
-                        style={{ background: hueGradient(item.hue) }}
-                      >
-                        <item.icon size={22} strokeWidth={1.8} />
-                      </span>
-                      <span className="text-[12.5px] font-medium text-muted-foreground">{item.label}</span>
+                      <AttachIcon item={item} large />
+                      <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
                     </motion.button>
                   ))}
                 </div>
@@ -1324,12 +1349,15 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                       }
                     }
                     // WhatsApp's marks: Ctrl+B bold, Ctrl+I italic, Ctrl+Shift+X strikethrough, Ctrl+Shift+M monospace (⌘ on a Mac).
+                    // Monospace on more than one line makes a code block: a line of ``` above and below the lines picked.
                     if ((e.ctrlKey || e.metaKey) && !e.altKey) {
                       const key = e.key.toLowerCase();
                       const mark = e.shiftKey ? (key === "x" ? "~" : key === "m" ? "```" : "") : key === "b" ? "*" : key === "i" ? "_" : "";
                       if (mark) {
                         e.preventDefault();
-                        wrapWith(mark);
+                        const ta = e.currentTarget;
+                        if (mark === "```" && text.slice(ta.selectionStart, ta.selectionEnd).includes("\n")) insertCodeBlock();
+                        else wrapWith(mark);
                         return;
                       }
                     }
@@ -1447,7 +1475,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             key="tray"
             items={tray}
             max={MAX_PHOTOS}
-            onAdd={() => photos.open()}
+            onAdd={() => gallery.open()}
             onMeasure={(id, w, h) => setTray((items) => items?.map((p) => (p.id === id && (p.w !== w || p.h !== h) ? { ...p, w, h } : p)) ?? null)}
             onRemove={(id) => {
               const gone = tray.find((p) => p.id === id);
@@ -1475,6 +1503,23 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             onCancel={closeEditor}
             onError={editorError}
             onSend={(photo) => onEdited(photo, editor.seed)}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {clips[0] && (
+          <VideoSend
+            key={clips[0].id}
+            file={clips[0].file}
+            src={clips[0].src}
+            allowViewOnce={!broadcast}
+            viewOnceMax={VIEW_ONCE_MAX_BYTES}
+            onTooBigForViewOnce={() => toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }))}
+            onCancel={nextClip}
+            onSend={({ caption: words, viewOnce }) => {
+              void sendVideo(clips[0].file, viewOnce, words);
+              nextClip();
+            }}
           />
         )}
       </AnimatePresence>

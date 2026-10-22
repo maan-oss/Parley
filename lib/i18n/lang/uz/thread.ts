@@ -61,9 +61,7 @@ export const uz: Translation<typeof en> = {
   "scheduled.on": "{day} kuni soat {time} da qo‘ng‘iroq",
   "scheduled.video": "video",
   "scheduled.voice": "ovozli",
-  "intro.direct": "Xabarlar Parley serverida saqlanadi. Qo‘ng‘iroqlar to‘g‘ridan-to‘g‘ri siz va {name} o‘rtasida amalga oshadi.",
   "intro.channel": "Bu kanalga faqat administratorlar yozadi.",
-  "intro.group": "Xabarlar Parley serverida saqlanadi va bu guruhdagi hamma ularni o‘qiy oladi.",
   "intro.self": "Bu yerda yozganingizni faqat siz o‘qiy olasiz.",
   "intro.disappearing": "{length} dan keyin yo‘qoladi",
   "export.deleted": "(o‘chirilgan)",
@@ -115,8 +113,6 @@ export const uz: Translation<typeof en> = {
   "event.new": "Yangi tadbir",
   "event.send": "Tadbirni yuborish",
   "event.title": "Tadbir nomi",
-  "event.date": "Sana",
-  "event.time": "Vaqt",
   "event.place": "Joy (ixtiyoriy)",
   "event.going": "Boraman",
   "event.maybe": "Balki",
@@ -140,7 +136,6 @@ export const uz: Translation<typeof en> = {
   "schedule.quickMorning": "Ertaga ertalab",
   "schedule.date": "Sana",
   "schedule.time": "Vaqt",
-  "schedule.action": "Rejalashtirish",
   "schedule.note": "Ilovani yopgan bo‘lsangiz ham, Parley uni tanlagan vaqtda yuboradi.",
   "schedule.typeFirst": "Avval xabaringizni yozing, so‘ng uni rejalashtiring.",
   "schedule.booked": "{when} da yuboriladi.",
@@ -265,9 +260,6 @@ export const uz: Translation<typeof en> = {
   "wallpaper.ember": "Cho‘g‘",
   "wallpaper.moss": "Yashil mox",
   "background.label": "{name} foni",
-  "background.plum": "Olxo‘ri",
-  "background.graphite": "Grafit",
-  "background.sand": "Qum",
   "disappearing.title": "Yo‘qoladigan xabarlar",
   "disappearing.off": "O‘chiq",
   "disappearing.offHint": "Siz o‘chirmaguningizcha xabarlar saqlanadi",
@@ -350,4 +342,17 @@ export const uz: Translation<typeof en> = {
   "videoNote.muted": "Ovozsiz ijro etilmoqda",
   "videoNote.yours": "Sizning video xabaringiz",
   "videoNote.theirs": "Video xabar",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

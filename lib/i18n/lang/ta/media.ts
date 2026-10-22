@@ -135,4 +135,9 @@ export const ta: Translation<typeof en> = {
   "files.uploading": "பதிவேற்றப்படுகிறது…",
   "sendOriginal": "அசல் கோப்பை அனுப்பு",
   "sendOriginalOn": "எடுக்கப்பட்ட அசல் கோப்பு அப்படியே அனுப்பப்படுகிறது",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

@@ -135,4 +135,9 @@ export const ml: Translation<typeof en> = {
   "files.uploading": "അപ്‌ലോഡ് ചെയ്യുന്നു…",
   "sendOriginal": "ഒറിജിനൽ അയയ്ക്കുക",
   "sendOriginalOn": "എടുത്തപ്പോഴുള്ള അതേ ഒറിജിനൽ ഫയൽ അയയ്ക്കുന്നു",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

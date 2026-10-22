@@ -61,9 +61,7 @@ export const ptPT: Translation<typeof en> = {
   "scheduled.on": "Chamada a {day} às {time}",
   "scheduled.video": "vídeo",
   "scheduled.voice": "voz",
-  "intro.direct": "As mensagens são guardadas no servidor do Parley. As chamadas são feitas diretamente entre si e {name}.",
   "intro.channel": "Só os administradores publicam neste canal.",
-  "intro.group": "As mensagens são guardadas no servidor do Parley, e todos os membros deste grupo as podem ler.",
   "intro.self": "Só você pode ler o que escreve aqui.",
   "intro.disappearing": "Desaparecem após {length}",
   "export.deleted": "(eliminada)",
@@ -115,8 +113,6 @@ export const ptPT: Translation<typeof en> = {
   "event.new": "Novo evento",
   "event.send": "Enviar evento",
   "event.title": "Nome do evento",
-  "event.date": "Data",
-  "event.time": "Hora",
   "event.place": "Local (opcional)",
   "event.going": "Vou",
   "event.maybe": "Talvez",
@@ -140,7 +136,6 @@ export const ptPT: Translation<typeof en> = {
   "schedule.quickMorning": "Amanhã de manhã",
   "schedule.date": "Data",
   "schedule.time": "Hora",
-  "schedule.action": "Agendar",
   "schedule.note": "O Parley envia-a à hora que escolher, mesmo que tenha fechado a aplicação.",
   "schedule.typeFirst": "Escreva primeiro a sua mensagem e depois agende-a.",
   "schedule.booked": "Será enviada {when}.",
@@ -265,9 +260,6 @@ export const ptPT: Translation<typeof en> = {
   "wallpaper.ember": "Brasa",
   "wallpaper.moss": "Musgo",
   "background.label": "Fundo {name}",
-  "background.plum": "Ameixa",
-  "background.graphite": "Grafite",
-  "background.sand": "Areia",
   "disappearing.title": "Mensagens com desaparecimento",
   "disappearing.off": "Desativado",
   "disappearing.offHint": "As mensagens ficam até as eliminar",
@@ -350,4 +342,17 @@ export const ptPT: Translation<typeof en> = {
   "videoNote.muted": "A reproduzir sem som",
   "videoNote.yours": "A sua mensagem de vídeo",
   "videoNote.theirs": "Uma mensagem de vídeo",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

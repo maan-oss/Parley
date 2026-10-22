@@ -178,7 +178,7 @@ try {
   ok("voice note arrives and plays on the other side");
 
   step = "photo";
-  await B.locator('input[type=file][accept="image/*"]').first().setInputFiles(IMG);
+  await B.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(IMG);
   // One photo opens the photo editor first; send it from there.
   await B.getByRole("dialog", { name: "Edit photo" }).getByRole("button", { name: "Send photo", exact: true }).click();
   await A.waitForFunction(() => [...document.images].some((i) => i.src.includes("/media/") && i.naturalWidth > 0), null, { timeout: T });

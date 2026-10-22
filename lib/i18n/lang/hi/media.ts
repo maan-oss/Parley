@@ -135,4 +135,9 @@ export const hi: Translation<typeof en> = {
   "files.uploading": "अपलोड हो रही है…",
   "sendOriginal": "ओरिजिनल भेजें",
   "sendOriginalOn": "ओरिजिनल फ़ाइल वैसे ही भेजी जा रही है जैसे ली गई थी",
+  "attach.gallery": "Gallery", // en
+  "attach.event": "Event", // en
+  "videoSend.label": "Send video", // en
+  "videoSend.preview": "The video you’re sending", // en
+  "videoSend.close": "Don’t send this video", // en
 };

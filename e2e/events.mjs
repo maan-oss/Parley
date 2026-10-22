@@ -77,13 +77,6 @@ async function attach(page, label) {
   await item.click();
 }
 
-// Tomorrow, in this browser's own calendar, so the event is always in the future.
-const tomorrow = () => {
-  const d = new Date(Date.now() + 24 * 3_600_000);
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-};
-
 try {
   await signUp(A, ANN);
   await signUp(B, BEN);
@@ -101,18 +94,57 @@ try {
   await B.goto(`${BASE}/chats/${chatId}`);
   await composer(B).waitFor({ timeout: T });
 
-  // Ann makes the event.
-  await attach(A, "New event");
+  // Ann makes the event: Attach → Event, a name, tomorrow at 6:30 in the evening from the same date and time card as
+  // Schedule message (a month calendar and wheels, in the device's formats, no browser date fields), and a place.
+  await attach(A, "Event");
+  const sheet = A.getByRole("dialog", { name: "New event" });
+  await sheet.waitFor({ timeout: T });
+  log((await sheet.locator('input[type="date"], input[type="time"]').count()) === 0, "the event sheet has no browser date or time fields");
   await A.getByPlaceholder("Event name").fill(TITLE);
-  await A.getByLabel("Date", { exact: true }).fill(tomorrow());
-  await A.getByLabel("Time", { exact: true }).fill("18:30");
+  await sheet.getByRole("button", { name: /^Date/ }).click();
+  const dayName = await A.evaluate(() => new Intl.DateTimeFormat(document.documentElement.lang || "en", { weekday: "long", day: "numeric", month: "long" }).format(new Date(Date.now() + 86_400_000)));
+  const day = sheet.getByRole("button", { name: dayName, exact: true });
+  if (!(await day.isVisible().catch(() => false))) await sheet.getByRole("button", { name: "Next month", exact: true }).click();
+  await day.click();
+  await sheet.getByRole("button", { name: /^Time/ }).click();
+  // Each wheel steps with the arrow keys (down goes on through its values), to 6, 30 and PM.
+  const turn = async (name, index, want) => {
+    const wheel = sheet.getByRole("spinbutton", { name, exact: true });
+    for (let i = 0; i < 70; i++) {
+      const now = Number(await wheel.getAttribute("aria-valuenow"));
+      if (now === want) {
+        // Let the wheel finish settling, then make sure it stayed.
+        await A.waitForTimeout(450);
+        if (Number(await wheel.getAttribute("aria-valuenow")) === want) return;
+        continue;
+      }
+      await wheel.press(index(now) < index(want) ? "ArrowDown" : "ArrowUp");
+      await A.waitForTimeout(40);
+    }
+    throw new Error(`${name} stuck`);
+  };
+  await turn("Hour", (h) => h % 12, 6);
+  await turn("Minute", (m) => m, 30);
+  await turn("AM or PM", (p) => p, 1);
+  const timeRow = await sheet.getByRole("button", { name: /^Time/ }).innerText();
+  log(/6:30\s*PM/i.test(timeRow), "the Time row reads 6:30 PM, in the device's own clock", timeRow.replace(/\s+/g, " "));
   await A.getByPlaceholder("Place (optional)").fill(PLACE);
+  await A.waitForTimeout(300);
+  await A.screenshot({ path: path.join(OUT, "1-a-event-sheet.png") });
   await A.getByRole("button", { name: "Send event", exact: true }).click();
   const cardA = thread(A).getByRole("group", { name: TITLE });
   const cardB = thread(B).getByRole("group", { name: TITLE });
   await cardB.waitFor({ timeout: T });
   log(true, "Ben sees the event card in the group");
   log((await thread(B).getByText(PLACE, { exact: true }).count()) === 1, "the card shows the place");
+  // The day and the time are on the card's message, above its answers.
+  const when = await cardB.evaluate((el) => (el.closest("[id^='m-']") ?? el.parentElement)?.textContent ?? "");
+  const startsAt = await A.evaluate(() => {
+    const d = new Date(Date.now() + 86_400_000);
+    d.setHours(18, 30, 0, 0);
+    return new Intl.DateTimeFormat(document.documentElement.lang || "en", { day: "numeric" }).format(d);
+  });
+  log(/6:30\s*pm/i.test(when) && when.includes(startsAt), "the card starts tomorrow at 6:30 pm", when.replace(/\s+/g, " ").slice(0, 80));
 
   // Ben says Going: Ann sees him listed.
   await cardB.getByRole("button", { name: /^Going/ }).click();

@@ -68,9 +68,7 @@ export const lv: Translation<typeof en> = {
   "scheduled.on": "Zvans: {day}, plkst. {time}",
   "scheduled.video": "video",
   "scheduled.voice": "balss",
-  "intro.direct": "Ziņas tiek saglabātas Parley serverī. Zvani notiek tieši starp jums un {name}.",
   "intro.channel": "Šajā kanālā publicē tikai administratori.",
-  "intro.group": "Ziņas tiek saglabātas Parley serverī, un šajā grupā ikviens tās var lasīt.",
   "intro.self": "Tikai jūs varat lasīt to, ko šeit rakstāt.",
   "intro.disappearing": "Pazūd pēc {length}",
   "export.deleted": "(dzēsts)",
@@ -123,8 +121,6 @@ export const lv: Translation<typeof en> = {
   "event.new": "Jauns pasākums",
   "event.send": "Nosūtīt pasākumu",
   "event.title": "Pasākuma nosaukums",
-  "event.date": "Datums",
-  "event.time": "Laiks",
   "event.place": "Vieta (neobligāti)",
   "event.going": "Apmeklēšu",
   "event.maybe": "Varbūt",
@@ -150,7 +146,6 @@ export const lv: Translation<typeof en> = {
   "schedule.quickMorning": "Rīt no rīta",
   "schedule.date": "Datums",
   "schedule.time": "Laiks",
-  "schedule.action": "Ieplānot",
   "schedule.note": "Parley to nosūta izvēlētajā laikā pat tad, ja lietotni esat aizvēris.",
   "schedule.typeFirst": "Vispirms ierakstiet ziņu, pēc tam ieplānojiet to.",
   "schedule.booked": "Tiks nosūtīta {when}.",
@@ -275,9 +270,6 @@ export const lv: Translation<typeof en> = {
   "wallpaper.ember": "Dzirkstis",
   "wallpaper.moss": "Sūna",
   "background.label": "Fons: {name}",
-  "background.plum": "Plūmju",
-  "background.graphite": "Grafīts",
-  "background.sand": "Smiltis",
   "disappearing.title": "Pazūdošas ziņas",
   "disappearing.off": "Izslēgts",
   "disappearing.offHint": "Ziņas paliek, līdz tās dzēšat",
@@ -365,4 +357,17 @@ export const lv: Translation<typeof en> = {
   "videoNote.muted": "Atskaņo bez skaņas",
   "videoNote.yours": "Jūsu video ziņa",
   "videoNote.theirs": "Video ziņa",
+  "intro.encrypted": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them.", // en
+  "intro.learnMore": "Learn more", // en
+  "intro.encryptedGroup": "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them.", // en
+  "event.past": "Pick a time that hasn’t passed yet.", // en
+  "wallpaper.doodles": "Doodles", // en
+  "wallpaper.sage": "Sage", // en
+  "wallpaper.mint": "Mint", // en
+  "wallpaper.sky": "Sky", // en
+  "wallpaper.iris": "Iris", // en
+  "wallpaper.lavender": "Lavender", // en
+  "wallpaper.blush": "Blush", // en
+  "wallpaper.peach": "Peach", // en
+  "wallpaper.butter": "Butter", // en
 };

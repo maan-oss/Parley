@@ -243,7 +243,7 @@ try {
     await saveSetting(A, "Send photos in full quality", "true", "fullQualityPhotos");
     await openChatWith(A, BEN);
     const photo = await makePng(A, "full-1600.png", 1600, 1000);
-    await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(photo);
+    await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(photo);
     const editor = A.getByRole("dialog", { name: "Edit photo" });
     await editor.waitFor({ timeout: T });
     await editor.getByRole("button", { name: "Send photo", exact: true }).click();
@@ -260,7 +260,7 @@ try {
     await saveSetting(A, "Send photos in full quality", "false", "fullQualityPhotos");
     await openChatWith(A, BEN);
     const photo = await makePng(A, "reduced-1600.png", 1600, 1000);
-    await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(photo);
+    await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(photo);
     const editor = A.getByRole("dialog", { name: "Edit photo" });
     await editor.waitFor({ timeout: T });
     await editor.getByRole("button", { name: "Send photo", exact: true }).click();
@@ -280,7 +280,7 @@ try {
     // Full quality is off from the step above. The editor's Send original switch sends this one photo as it was taken.
     await openChatWith(A, BEN);
     const photo = await makePng(A, "original-1600.png", 1600, 1000);
-    await A.locator('input[type=file][accept="image/*"]').first().setInputFiles(photo);
+    await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(photo);
     const editor = A.getByRole("dialog", { name: "Edit photo" });
     await editor.waitFor({ timeout: T });
     const original = editor.getByRole("button", { name: "Send original", exact: true });

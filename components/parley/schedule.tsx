@@ -502,7 +502,6 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
   const now = liveNow ?? opened;
   // Opens on an hour from now, on the next five minutes.
   const [at, setAt] = useState(() => Math.ceil((opened + 60 * MIN) / (5 * MIN)) * 5 * MIN);
-  const [panel, setPanel] = useState<"date" | "time" | null>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState(false);
   const tooSoon = at < now + MIN;
@@ -564,25 +563,7 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
           })}
         </div>
 
-        <div className="glass overflow-hidden rounded-[22px]">
-          <PickerRow label={t("thread.schedule.date")} value={day} open={panel === "date"} onToggle={() => setPanel((p) => (p === "date" ? null : "date"))} />
-          <AnimatePresence initial={false}>
-            {panel === "date" && (
-              <Reveal key="date">
-                <MonthCalendar key={monthOf(at)} value={at} min={now} max={now + YEAR} onPick={(d) => choose(withDay(at, d))} />
-              </Reveal>
-            )}
-          </AnimatePresence>
-          <span aria-hidden className="mx-4 block h-px bg-foreground/[0.07]" />
-          <PickerRow label={t("thread.schedule.time")} value={time} open={panel === "time"} onToggle={() => setPanel((p) => (p === "time" ? null : "time"))} />
-          <AnimatePresence initial={false}>
-            {panel === "time" && (
-              <Reveal key="time">
-                <TimeWheels value={at} onChange={choose} />
-              </Reveal>
-            )}
-          </AnimatePresence>
-        </div>
+        <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />
 
         <p className="text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.note")}</p>
       </div>
@@ -623,6 +604,37 @@ function withDay(at: number, day: number) {
   const d = new Date(day);
   d.setHours(from.getHours(), from.getMinutes(), 0, 0);
   return d.getTime();
+}
+
+// A day and a time, as a card of two rows (Date, Time) in the device's own formats. A row opens its picker under it: a
+// month calendar between `min` and `max`, or wheels for the hour and minute. A day in another year shows its year.
+// Schedule message and a group's New event both use it.
+export function DateTimeCard({ value, min, max, onChange }: { value: number; min: number; max: number; onChange: (at: number) => void }) {
+  const { t, locale, format } = useI18n();
+  const [panel, setPanel] = useState<"date" | "time" | null>(null);
+  const otherYear = new Date(value).getFullYear() !== new Date(min).getFullYear();
+  const day = otherYear ? new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(value) : datesFor(locale).dayTime.format(value);
+  return (
+    <div className="glass overflow-hidden rounded-[22px]">
+      <PickerRow label={t("thread.schedule.date")} value={day} open={panel === "date"} onToggle={() => setPanel((p) => (p === "date" ? null : "date"))} />
+      <AnimatePresence initial={false}>
+        {panel === "date" && (
+          <Reveal key="date">
+            <MonthCalendar key={monthOf(value)} value={value} min={min} max={max} onPick={(d) => onChange(withDay(value, d))} />
+          </Reveal>
+        )}
+      </AnimatePresence>
+      <span aria-hidden className="mx-4 block h-px bg-foreground/[0.07]" />
+      <PickerRow label={t("thread.schedule.time")} value={format.clock(value)} open={panel === "time"} onToggle={() => setPanel((p) => (p === "time" ? null : "time"))} />
+      <AnimatePresence initial={false}>
+        {panel === "time" && (
+          <Reveal key="time">
+            <TimeWheels value={value} onChange={onChange} />
+          </Reveal>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
 
 // A row in the date and time card: its name, the value chosen, and a chevron that turns as its picker opens.
@@ -748,13 +760,17 @@ function Wheel({ label, values, value, show, onChange, wide = false }: { label: 
   const settle = useRef<number | undefined>(undefined);
   const index = Math.max(0, values.indexOf(value));
   const first = useRef(true);
+  // Where the wheel is gliding to after a value was chosen elsewhere (a quick pick, an arrow key). Until it gets there, its
+  // scrolling isn't read as a choice, so a slow glide (a busy phone) can't settle on a row it passes on the way.
+  const gliding = useRef<number | null>(null);
 
-  // The wheel follows a value chosen elsewhere (a quick pick), and starts on its value without moving.
+  // The wheel follows a value chosen elsewhere, and starts on its value without moving.
   useEffect(() => {
     const el = ref.current;
     const smooth = !first.current;
     first.current = false;
     if (!el || Math.round(el.scrollTop / WHEEL_ROW) === index) return;
+    gliding.current = smooth ? index * WHEEL_ROW : null;
     el.scrollTo({ top: index * WHEEL_ROW, behavior: smooth ? "smooth" : "auto" });
   }, [index]);
   useEffect(() => () => window.clearTimeout(settle.current), []);
@@ -780,9 +796,16 @@ function Wheel({ label, values, value, show, onChange, wide = false }: { label: 
           step(e.key === "ArrowDown" ? 1 : -1);
         }
       }}
+      // A finger, a mouse wheel or a tap on a row takes over from a glide.
+      onPointerDown={() => (gliding.current = null)}
+      onWheel={() => (gliding.current = null)}
       onScroll={(e) => {
         const el = e.currentTarget;
         window.clearTimeout(settle.current);
+        if (gliding.current !== null) {
+          if (Math.abs(el.scrollTop - gliding.current) < 2) gliding.current = null;
+          return;
+        }
         // Once the wheel stops, the row in the middle is the value.
         settle.current = window.setTimeout(() => {
           const at = Math.min(values.length - 1, Math.max(0, Math.round(el.scrollTop / WHEEL_ROW)));
