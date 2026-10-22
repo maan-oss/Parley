@@ -196,4 +196,7 @@ export const sw: Translation<typeof en> = {
   "nav.theme": "Mandhari",
   "nav.themeLightShort": "Angavu",
   "nav.themeDarkShort": "Giza",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

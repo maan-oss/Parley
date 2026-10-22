@@ -200,4 +200,7 @@ export const sr: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Svetla",
   "nav.themeDarkShort": "Tamna",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

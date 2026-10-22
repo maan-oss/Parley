@@ -438,15 +438,18 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
 }
 
 // The send button for a recording, where the microphone was. It takes a ref, so AnimatePresence can lift it out
-// of the row while it leaves.
-export function SendVoiceButton({ onClick, ref }: { onClick: () => void; ref?: Ref<HTMLButtonElement> }) {
+// of the row while it leaves. A video message names itself with `label`. With `autoFocus` it takes the focus as it
+// appears, so Enter or Space sends a recording started from the keyboard.
+export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: () => void; ref?: Ref<HTMLButtonElement>; label?: string; autoFocus?: boolean }) {
   const { t } = useI18n();
+  const name = label ?? t("thread.voice.send");
   return (
     <motion.button
       ref={ref}
       type="button"
-      aria-label={t("thread.voice.send")}
-      title={t("thread.voice.send")}
+      aria-label={name}
+      title={name}
+      autoFocus={autoFocus}
       onClick={onClick}
       initial={{ scale: 0.6, opacity: 0, rotate: -30 }}
       animate={{ scale: 1, opacity: 1, rotate: 0 }}

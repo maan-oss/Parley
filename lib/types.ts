@@ -101,6 +101,9 @@ export interface Meta {
   items?: AlbumItem[];
   // videos: a still frame shown before playback
   poster?: string;
+  // A video message ("video note"): a short square clip from the camera, recorded in the chat and shown round
+  // (components/parley/video-note.tsx). Its length is in `duration`.
+  videoNote?: boolean;
   // documents
   name?: string;
   size?: number;

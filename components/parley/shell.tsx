@@ -12,6 +12,7 @@ import { BumpSheet } from "./bump";
 import { Avatar, Button, DUR, EASE_CSS, Empty, fade, fadeFast, Kbd, Loading, Spinner, Ticks, Toasts, spring, useIsDesktop, useIsSplit, useLayer, useModKey, usePrefersReducedMotion } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { isMuted } from "@/lib/mute";
+import { isVideoNote } from "@/lib/message-meta";
 import { popSpring } from "./motion";
 import { setListHidden } from "./list-layout";
 import type { Chat, State } from "@/lib/types";
@@ -563,7 +564,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
       text: last.body,
       image: t("thread.preview.photo"),
       album: t("thread.preview.photo"),
-      video: t("thread.preview.video"),
+      video: isVideoNote(last) ? t("thread.preview.videoNote") : t("thread.preview.video"),
       document: t("thread.preview.document"),
       voice: t("thread.preview.voice"),
       contact: t("thread.preview.contact"),

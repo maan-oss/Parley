@@ -316,4 +316,8 @@ export const ta: Translation<typeof en> = {
   "calls.reasonEmpty": "முதலில் நீங்கள் ஏன் அழைக்கிறீர்கள் என்று சொல்லுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.",
   "calls.reminderUnavailable": "இந்த நினைவூட்டலை அமைக்க முடியாது.",
   "calls.reminderTime": "இப்போதிலிருந்து ஒரு நிமிடம் முதல் 30 நாட்களுக்குள் ஒரு நேரத்தைத் தேர்ந்தெடுங்கள்.",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

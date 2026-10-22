@@ -314,4 +314,8 @@ export const ml: Translation<typeof en> = {
   "calls.reasonEmpty": "ആദ്യം നിങ്ങൾ എന്തിനാണ് വിളിക്കുന്നതെന്ന് പറയുകയോ ടൈപ്പ് ചെയ്യുകയോ ചെയ്യുക.",
   "calls.reminderUnavailable": "ഈ ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്യാനാകില്ല.",
   "calls.reminderTime": "ഇപ്പോൾ മുതൽ ഒരു മിനിറ്റിനും 30 ദിവസത്തിനും ഇടയിലുള്ള ഒരു സമയം തിരഞ്ഞെടുക്കുക.",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

@@ -315,4 +315,8 @@ export const zhTW: Translation<typeof en> = {
   "calls.reasonEmpty": "請先說出或輸入你的來電原因。",
   "calls.reminderUnavailable": "無法設定這則提醒。",
   "calls.reminderTime": "請選擇從現在起 1 分鐘到 30 天內的時間。",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

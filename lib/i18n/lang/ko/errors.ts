@@ -315,4 +315,8 @@ export const ko: Translation<typeof en> = {
   "calls.reasonEmpty": "먼저 전화한 이유를 말하거나 입력하세요.",
   "calls.reminderUnavailable": "이 알림은 설정할 수 없어요.",
   "calls.reminderTime": "지금부터 1분 후에서 30일 이내의 시간을 선택하세요.",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

@@ -5,6 +5,12 @@ import type { Id, Message, Meta, User } from "./types";
 
 const MIN_MS = 60_000;
 
+// A video message (a round "video note") rather than a clip from the gallery. Both are kind "video" and go through the
+// same upload and sealing; only how they show differs.
+export function isVideoNote(m: Pick<Message, "kind" | "meta">): boolean {
+  return m.kind === "video" && m.meta.videoNote === true;
+}
+
 // How long a live location can be shared for.
 export const LIVE_DURATIONS = [
   { ms: 15 * MIN_MS, label: "15 minutes" },

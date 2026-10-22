@@ -2,17 +2,18 @@
 
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { buzz } from "@/lib/buzz";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, CodeXml, Contact, FileText, Images, Keyboard, MapPin, Mic, MicOff, Music, Pencil, Plus, Reply, Send, Smile, Trash2, Video as VideoIcon, X } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, CodeXml, Contact, FileText, Images, Keyboard, MapPin, MicOff, Music, Pencil, Plus, Reply, Send, Smile, Trash2, Video as VideoIcon, VideoOff, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
-import type { AlbumItem, Chat, Id, Message, User } from "@/lib/types";
+import type { AlbumItem, Chat, Id, Message, Meta, User } from "@/lib/types";
+import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
-import { EVERYONE, findMentions } from "@/lib/message-meta";
+import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
 import { ScheduleMessageSheet } from "./schedule";
@@ -26,6 +27,7 @@ import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, upload
 // Every file in a message is encrypted before it goes up (lib/e2e/media.ts).
 const uploadMessageBlob = (id: string, blob: Blob, opts: Parameters<typeof uploadBlobRaw>[2] = {}) => uploadBlobRaw(id, blob, { ...opts, encrypt: true });
 import { HoldBar, LockPill, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecorder, type VoiceNote } from "./voice-recorder";
+import { RecordFace, VideoLockedBar, VideoNoteStage, setRecordMode, useRecordMode, useVideoNoteRecorder, type VideoNoteTake } from "./video-note-recorder";
 import { useI18n } from "./i18n";
 import { SPEECH_LANG } from "./transcript";
 
@@ -129,6 +131,8 @@ interface Props {
 // How far a held microphone slides before it cancels (towards the start of the line) or locks (upwards).
 const CANCEL_AT = 110;
 const LOCK_AT = 80;
+// How long a finger rests on the camera button before the camera turns on: longer than a tap, too short to notice.
+const NOTE_HOLD_DELAY = 180;
 
 export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
@@ -144,7 +148,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     return null;
   };
   const typingNow = useCallback(
-    (kind: "typing" | "recording" | null) => {
+    (kind: TypingKind | null) => {
       if (!broadcast) notifyTyping(chat.id, kind);
     },
     [broadcast, notifyTyping, chat.id],
@@ -292,7 +296,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     onCancelReply();
   };
 
-  // ----- Voice messages -----
+  // ----- Voice and video messages -----
 
   const sendVoice = (note: VoiceNote) => {
     const preview = URL.createObjectURL(note.blob);
@@ -314,58 +318,133 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     transcribe: state.settings.voiceTranscripts ? SPEECH_LANG[state.settings.language] : null,
   });
   const recState = voice.state;
-  // Opened from a call nobody answered ("Record voice message"): the microphone starts recording a voice message at once,
-  // locked, as WhatsApp does. The address loses its ?record=voice so a reload doesn't start another.
+
+  // A video message is a clip marked as one (meta.videoNote). It goes the way a video from the gallery goes (sendClip), so
+  // it is sealed the same way. View once is chosen on the locked recorder; a view once note carries no still, as a view
+  // once video doesn't.
+  const [noteOnce, setNoteOnce] = useState(false);
+  const sendVideoNote = (take: VideoNoteTake) => {
+    const once = noteOnce && !broadcast;
+    if (once && take.blob.size > VIEW_ONCE_MAX_BYTES) return toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }));
+    sendClip(take.blob, once ? null : take.poster, { w: take.side, h: take.side, duration: take.duration, videoNote: true, ...(once ? { viewOnce: true } : {}) }, once);
+  };
+  const note = useVideoNoteRecorder({
+    onSend: sendVideoNote,
+    onProblem: showNotice,
+    onLimit: () => toast(t("thread.videoNote.limitSent")),
+  });
+  const noteState = note.state;
+  const beginNote = (mode: "hold" | "locked") => {
+    setNoteOnce(false);
+    void note.start(mode);
+  };
+
+  // Which message the button records. A tap on it switches between voice and video, as WhatsApp's does, and the choice
+  // is kept for next time (video-note-recorder.tsx). A broadcast list takes voice messages only.
+  const storedMode = useRecordMode();
+  const recordMode = broadcast ? "voice" : storedMode;
+  const switchMode = (withHint: boolean) => {
+    const next = recordMode === "voice" ? "video" : "voice";
+    setRecordMode(next);
+    buzz(8);
+    if (withHint) showHint(next === "video" ? t("thread.videoNote.holdHint") : t("thread.voice.holdHint"));
+  };
+
+  // Opened from a call nobody answered ("Record voice message" or "Record video note"): the microphone or the camera starts
+  // recording at once, locked, as WhatsApp does. The address loses its ?record= so a reload doesn't start another.
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
-  const autoRecord = searchParams.get("record") === "voice" && !broadcast;
+  const asked = broadcast ? null : searchParams.get("record");
+  const autoRecord = asked === "voice" || asked === "video" ? asked : null;
   const autoRecorded = useRef(false);
   useEffect(() => {
     if (!autoRecord || autoRecorded.current) return;
     autoRecorded.current = true;
     router.replace(pathname);
-    void voice.start("locked");
+    if (autoRecord === "video") void note.start("locked");
+    else void voice.start("locked");
     // Only on the visit that asked for it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoRecord]);
   const recording = recState.phase === "starting" || recState.phase === "recording";
-  const holding = recording && recState.mode === "hold";
+  const noteOn = noteState.phase !== "idle";
+  const holding = (recording && recState.mode === "hold") || (noteOn && noteState.mode === "hold");
   const lockedRec = recording && recState.mode === "locked";
+  const noteLocked = noteOn && noteState.mode === "locked";
 
-  // The other people in the chat see "recording audio…" for as long as the microphone is on.
+  // The other people in the chat see "recording audio…" or "recording video…" for as long as the microphone or camera is on.
+  const recordingKind: TypingKind | null = noteOn ? "recordingVideo" : recording ? "recording" : null;
   useEffect(() => {
-    if (!recording) return;
-    typingNow("recording");
-    const id = window.setInterval(() => typingNow("recording"), 2600);
+    if (!recordingKind) return;
+    typingNow(recordingKind);
+    const id = window.setInterval(() => typingNow(recordingKind), 2600);
     return () => {
       window.clearInterval(id);
       typingNow(null);
     };
-  }, [recording, typingNow]);
+  }, [recordingKind, typingNow]);
 
-  // The held microphone follows the finger: towards the start of the line to cancel, up to lock.
+  // The held button follows the finger: towards the start of the line to cancel, up to lock.
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
   const sign = dir === "rtl" ? -1 : 1;
   const micX = useTransform(dragX, (v) => v * sign);
-  const gesture = useRef<{ id: number; x0: number; y0: number; t0: number; done: boolean } | null>(null);
-  // When a finger last came off the microphone: the click the browser sends after it is the same tap.
+  // `started`: a video message's camera was asked for (it waits NOTE_HOLD_DELAY after the finger lands).
+  const gesture = useRef<{ id: number; x0: number; y0: number; t0: number; done: boolean; mode: "voice" | "video"; timer: number; started: boolean } | null>(null);
+  // When a finger last came off the button: the click the browser sends after it is the same tap.
   // (Never, to begin with: a click in the page's first moments is a real click, not a tap's echo.)
   const touchEnded = useRef(Number.NEGATIVE_INFINITY);
   const settleMic = () => {
     void animate(dragX, 0, spring);
     void animate(dragY, 0, spring);
   };
+  const stopFor = (mode: "voice" | "video", then: "send" | "cancel") => (mode === "video" ? note.stop(then) : voice.stop(then));
+
+  // Escape lets go of a recording in progress, whichever it is.
+  const anyRecording = recording || noteOn;
+  const stopVoice = voice.stop;
+  const stopNote = note.stop;
+  useEffect(() => {
+    if (!anyRecording) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (gesture.current) window.clearTimeout(gesture.current.timer);
+      gesture.current = null;
+      stopVoice("cancel");
+      stopNote("cancel");
+      void animate(dragX, 0, spring);
+      void animate(dragY, 0, spring);
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [anyRecording, stopVoice, stopNote, dragX, dragY]);
+
+  // A recording started with a click or a key hands the focus to its Send, so Enter or Space sends it. One started with a
+  // finger doesn't (a focus ring there would only be in the way).
+  const [focusSend, setFocusSend] = useState(false);
 
   const micDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (e.pointerType === "mouse" || e.button !== 0) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    gesture.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), done: false };
+    const g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), done: false, mode: recordMode, timer: 0, started: false };
+    gesture.current = g;
     setHint(null);
+    setFocusSend(false);
     buzz(12);
-    void voice.start("hold");
+    if (g.mode === "voice") {
+      void voice.start("hold");
+      return;
+    }
+    // The camera waits a moment: a tap that only switches the button never turns it on.
+    g.timer = window.setTimeout(() => {
+      if (gesture.current !== g || g.done) return;
+      g.started = true;
+      beginNote("hold");
+    }, NOTE_HOLD_DELAY);
   };
   const micMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
     const g = gesture.current;
@@ -382,14 +461,19 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     }
     if (dx < -CANCEL_AT) {
       g.done = true;
+      window.clearTimeout(g.timer);
       buzz([10, 40, 10]);
-      voice.stop("cancel");
+      stopFor(g.mode, "cancel");
       settleMic();
       showHint(t("thread.voice.cancelled"));
     } else if (dy < -LOCK_AT) {
       g.done = true;
+      window.clearTimeout(g.timer);
       buzz(12);
-      voice.lock();
+      // A slide up before the camera was asked for starts it locked.
+      if (g.mode === "video" && !g.started) beginNote("locked");
+      else if (g.mode === "video") note.lock();
+      else voice.lock();
       settleMic();
     }
   };
@@ -397,31 +481,38 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     const g = gesture.current;
     if (!g || g.id !== e.pointerId) return;
     gesture.current = null;
+    window.clearTimeout(g.timer);
     touchEnded.current = performance.now();
     settleMic();
     if (g.done) return;
     const held = performance.now() - g.t0;
     if (held < 450) {
-      // A tap: recording needs a hold. Say so, as WhatsApp does.
-      voice.stop("cancel");
-      showHint(t("thread.voice.holdHint"));
+      // A tap: recording needs a hold. The tap switches the button between voice and video messages, as WhatsApp's
+      // does, and says how to record with it. (A broadcast list, voice only, just says how.)
+      stopFor(g.mode, "cancel");
+      if (broadcast) showHint(t("thread.voice.holdHint"));
+      else switchMode(true);
       return;
     }
-    voice.stop("send");
+    stopFor(g.mode, "send");
   };
   const micCancel = (e: ReactPointerEvent<HTMLButtonElement>) => {
     const g = gesture.current;
     if (!g || g.id !== e.pointerId) return;
     gesture.current = null;
+    window.clearTimeout(g.timer);
     touchEnded.current = performance.now();
     settleMic();
-    if (!g.done) voice.stop("cancel");
+    if (!g.done) stopFor(g.mode, "cancel");
   };
   // A mouse click, Enter or Space, or a screen reader's activation: one click starts a recording that stays on
-  // until it's sent or deleted. The click a browser adds after a finger's hold or tap is ignored.
-  const micClick = (e: ReactMouseEvent<HTMLButtonElement>) => {
-    if (e.detail > 0 && performance.now() - touchEnded.current < 800) return;
-    void voice.start("locked");
+  // until it's sent or deleted. The click a browser adds after a finger's hold or tap is ignored. (Chrome can send that
+  // click with a detail of 0, like a key's, so only the time tells them apart.)
+  const micClick = () => {
+    if (performance.now() - touchEnded.current < 800) return;
+    setFocusSend(true);
+    if (recordMode === "video") beginNote("locked");
+    else void voice.start("locked");
   };
 
   // ----- Words -----
@@ -687,10 +778,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     } catch {
       frame = null;
     }
-    const src = URL.createObjectURL(f);
     // A view once clip carries no still frame and no caption, so nothing of it shows before it's opened.
     const still = frame && !viewOnce ? frame.blob : null;
-    const poster = still ? URL.createObjectURL(still) : undefined;
     const base = {
       w: frame?.w ?? 16,
       h: frame?.h ?? 9,
@@ -698,10 +787,18 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       ...(cap ? { caption: cap } : {}),
       ...(viewOnce ? { viewOnce: true } : {}),
     };
+    sendClip(f, still, base, viewOnce);
+  };
+
+  // A clip with its still frame (if any). It shows at once from this device and goes through the sealed upload
+  // (lib/e2e/media.ts): the still first, then the clip. A video from the gallery and a recorded video message both go this way.
+  const sendClip = (clip: Blob, still: Blob | null, base: Meta, viewOnce: boolean) => {
+    const src = URL.createObjectURL(clip);
+    const poster = still ? URL.createObjectURL(still) : undefined;
     sendFiles(
       { kind: "video", body: "", meta: { src, ...(poster ? { poster } : {}), ...base }, replyToId: reply },
       async (report, signal) => {
-        const total = f.size + (still?.size ?? 0);
+        const total = clip.size + (still?.size ?? 0);
         let posterSrc: string | undefined;
         if (still) {
           const pid = mediaIdFor(still);
@@ -709,8 +806,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           if (!pr.ok) return pr;
           posterSrc = `/media/${pid}`;
         }
-        const id = mediaIdFor(f);
-        const res = await uploadMessageBlob(id, f, { signal, once: viewOnce, onProgress: (p) => report(((still?.size ?? 0) + p * f.size) / total) });
+        const id = mediaIdFor(clip);
+        const res = await uploadMessageBlob(id, clip, { signal, once: viewOnce, onProgress: (p) => report(((still?.size ?? 0) + p * clip.size) / total) });
         if (!res.ok) return res;
         return { ok: true, meta: { src: `/media/${id}`, ...(posterSrc ? { poster: posterSrc } : {}), ...base } };
       },
@@ -814,6 +911,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   };
   const shareLive = (pos: { lat: number; lng: number }, ms: number) => {
     setSheet(null);
+    // Run from the location sheet's button, not while rendering; the purity check can't tell the two apart here.
+    // eslint-disable-next-line react-hooks/purity
     const now = Date.now();
     // The share's own key: the message carries it to the people it is sent to, and each position is sealed with it.
     const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: { until: now + ms, at: now }, key: newKey() }, replyToId: reply });
@@ -863,7 +962,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
   const hasWords = !!text.trim() || !!editing;
   const reviewing = recState.phase === "review";
-  const voiceBusy = recording || reviewing;
+  const voiceBusy = recording || reviewing || noteOn;
   const emojiOpen = panel === "emoji";
   const keyboardIcon = emojiOpen && !desktop;
 
@@ -877,6 +976,21 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       {audio.input}
       {video.input}
       {viewOnce.input}
+
+      {/* While a video message records: the camera, large and round over the chat (under this dock). */}
+      <AnimatePresence>
+        {noteOn && (
+          <VideoNoteStage
+            key="note-stage"
+            preview={note.preview}
+            startedAt={noteState.phase === "recording" ? noteState.startedAt : null}
+            elapsed={note.elapsed}
+            locked={noteLocked}
+            canFlip={note.canFlip}
+            onFlip={() => void note.flip()}
+          />
+        )}
+      </AnimatePresence>
 
       {!broadcast && <ScheduledBar chatId={chat.id} refreshKey={bookings} />}
 
@@ -892,7 +1006,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           >
             <div role="alert" className="glass-strong mb-2 flex items-start gap-3 rounded-2xl py-2.5 ps-3.5 pe-2" data-composer-notice>
               <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full danger-tile">
-                <MicOff size={16} strokeWidth={2} />
+                {notice.code?.startsWith("media.camera") ? <VideoOff size={16} strokeWidth={2} /> : <MicOff size={16} strokeWidth={2} />}
               </span>
               <p className="min-w-0 flex-1 py-1 text-[13.5px] leading-snug">{errorText(notice)}</p>
               <button type="button" aria-label={t("common.close")} onClick={() => setNotice(null)} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground">
@@ -940,7 +1054,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   </div>
                   {thumb && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={thumb} alt="" className="size-10 shrink-0 rounded-[9px] object-cover" />
+                    <img src={thumb} alt="" className={cn("size-10 shrink-0 object-cover", isVideoNote(target) ? "rounded-full" : "rounded-[9px]")} />
                   )}
                   <button
                     type="button"
@@ -1143,9 +1257,17 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             className={cn("glass-strong relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] p-1 shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]", voiceBusy ? "items-center" : "items-end")}
           >
             {holding ? (
-              <HoldBar elapsed={voice.elapsed} dragX={dragX} starting={recState.phase === "starting"} />
+              <HoldBar elapsed={noteOn ? note.elapsed : voice.elapsed} dragX={dragX} starting={noteOn ? noteState.phase === "starting" : recState.phase === "starting"} />
             ) : lockedRec ? (
               <LockedBar elapsed={recState.phase === "recording" ? voice.elapsed : 0} levels={voice.levels} onDelete={() => voice.stop("cancel")} onStop={() => voice.stop("review")} />
+            ) : noteLocked ? (
+              <VideoLockedBar
+                elapsed={noteState.phase === "recording" ? note.elapsed : 0}
+                onDelete={() => note.stop("cancel")}
+                viewOnce={noteOnce}
+                onViewOnce={() => setNoteOnce((v) => !v)}
+                allowViewOnce={!broadcast}
+              />
             ) : reviewing ? (
               <ReviewBar url={recState.url} duration={recState.duration} wave={recState.wave} onDelete={voice.discardReview} />
             ) : (
@@ -1231,12 +1353,36 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   dir="auto"
                   className="max-h-[168px] min-h-10 flex-1 resize-none bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-muted-foreground"
                 />
+                {/* On a computer a click on the record button records, so switching between voice and video messages is
+                    this quiet button beside it, showing the other kind. (On a phone a tap on the record button switches.) */}
+                <AnimatePresence initial={false}>
+                  {desktop && !broadcast && !hasWords && (
+                    <motion.button
+                      key="record-switch"
+                      type="button"
+                      aria-label={recordMode === "voice" ? t("thread.videoNote.switchToVideo") : t("thread.videoNote.switchToVoice")}
+                      title={recordMode === "voice" ? t("thread.videoNote.switchToVideo") : t("thread.videoNote.switchToVoice")}
+                      data-record-switch={recordMode === "voice" ? "video" : "voice"}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => switchMode(false)}
+                      initial={{ opacity: 0, scale: 0.6 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.6 }}
+                      transition={spring}
+                      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-90"
+                    >
+                      <RecordFace mode={recordMode === "voice" ? "video" : "voice"} />
+                    </motion.button>
+                  )}
+                </AnimatePresence>
               </>
             )}
-            <AnimatePresence>{holding && recState.phase === "recording" && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
+            <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
             <AnimatePresence initial={false} mode="popLayout">
               {lockedRec ? (
-                <SendVoiceButton key="send-voice" onClick={() => voice.stop("send")} />
+                <SendVoiceButton key="send-voice" autoFocus={focusSend} onClick={() => voice.stop("send")} />
+              ) : noteLocked ? (
+                <SendVoiceButton key="send-note" autoFocus={focusSend} label={t("thread.videoNote.send")} onClick={() => note.stop("send")} />
               ) : reviewing ? (
                 <SendVoiceButton key="send-review" onClick={voice.sendReview} />
               ) : hasWords ? (
@@ -1258,8 +1404,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 <motion.button
                   key="mic"
                   type="button"
-                  aria-label={t("thread.voice.record")}
-                  title={desktop ? t("thread.voice.record") : t("thread.voice.holdHint")}
+                  data-record={recordMode}
+                  aria-label={recordMode === "video" ? t("thread.videoNote.record") : t("thread.voice.record")}
+                  title={desktop ? (recordMode === "video" ? t("thread.videoNote.record") : t("thread.voice.record")) : recordMode === "video" ? t("thread.videoNote.holdHint") : t("thread.voice.holdHint")}
                   onPointerDown={micDown}
                   onPointerMove={micMove}
                   onPointerUp={micUp}
@@ -1273,7 +1420,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   transition={spring}
                   className={cn("metal hit-area relative z-10 grid size-10 shrink-0 place-items-center rounded-full select-none [-webkit-touch-callout:none]", holding && "shadow-[0_0_0_8px_rgb(229_72_77/0.14),0_10px_22px_-12px_rgb(0_0_0/0.6)]")}
                 >
-                  <Mic size={19} strokeWidth={1.9} />
+                  <RecordFace mode={recordMode} />
                 </motion.button>
               )}
             </AnimatePresence>

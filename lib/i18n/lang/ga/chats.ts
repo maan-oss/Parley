@@ -208,4 +208,7 @@ export const ga: Translation<typeof en> = {
   "nav.theme": "Téama",
   "nav.themeLightShort": "Soiléir",
   "nav.themeDarkShort": "Dorcha",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

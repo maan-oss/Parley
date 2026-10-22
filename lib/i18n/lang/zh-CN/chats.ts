@@ -196,4 +196,7 @@ export const zhCN: Translation<typeof en> = {
   "nav.theme": "主题",
   "nav.themeLightShort": "浅色",
   "nav.themeDarkShort": "深色",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

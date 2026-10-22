@@ -196,4 +196,7 @@ export const kk: Translation<typeof en> = {
   "nav.theme": "Тақырып",
   "nav.themeLightShort": "Ашық",
   "nav.themeDarkShort": "Қараңғы",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

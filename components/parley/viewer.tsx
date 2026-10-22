@@ -921,7 +921,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true }: { ite
 // A view once photo or video, full screen. It plays from a copy held only in this page (a blob: address), since
 // the server serves the file once. There is no save button, and closing it is final. It zooms like any other.
 // `senderId` and `at` put the sender and the time at the top; without them `sub` is shown.
-export function ViewOnceViewer({ src, kind, sub, senderId, at, onClose }: { src: string; kind: "image" | "video"; sub?: string; senderId?: Id; at?: number; onClose: () => void }) {
+// `round`: a video message, shown round as it is in the chat.
+export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, onClose }: { src: string; kind: "image" | "video"; sub?: string; senderId?: Id; at?: number; round?: boolean; onClose: () => void }) {
   const t = useI18n().t;
   const closeRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -1013,7 +1014,7 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, onClose }: { src:
                 disablePictureInPicture
                 controlsList="nodownload noplaybackrate"
                 aria-label={label}
-                className="block size-full bg-black object-contain"
+                className={cn("block size-full bg-black", round ? "rounded-full object-cover" : "object-contain")}
                 onLoadedMetadata={(e) => {
                   const v = e.currentTarget;
                   if (v.videoWidth && v.videoHeight) setNatural({ w: v.videoWidth, h: v.videoHeight });

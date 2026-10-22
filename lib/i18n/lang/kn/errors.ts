@@ -315,4 +315,8 @@ export const kn: Translation<typeof en> = {
   "calls.reasonEmpty": "ಮೊದಲು ನೀವು ಏಕೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದೀರಿ ಎಂದು ಹೇಳಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.",
   "calls.reminderUnavailable": "ಈ ನೆನಪಿಸುವಿಕೆಯನ್ನು ಹೊಂದಿಸಲಾಗುವುದಿಲ್ಲ.",
   "calls.reminderTime": "ಈಗಿನಿಂದ ಒಂದು ನಿಮಿಷದಿಂದ 30 ದಿನಗಳೊಳಗಿನ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

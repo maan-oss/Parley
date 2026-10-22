@@ -201,4 +201,7 @@ export const ro: Translation<typeof en> = {
   "nav.theme": "Temă",
   "nav.themeLightShort": "Luminoasă",
   "nav.themeDarkShort": "Întunecată",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

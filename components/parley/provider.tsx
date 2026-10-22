@@ -700,7 +700,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           const key = `${event.chatId}:${event.userId}`;
           clearTimeout(typingTimers.current.get(key));
           // Older servers sent no kind: that was always typing.
-          const kind: TypingKind = event.kind === "recording" ? "recording" : "typing";
+          const kind: TypingKind = event.kind === "recording" || event.kind === "recordingVideo" ? event.kind : "typing";
           setTypingState((t) => {
             const current = (t[event.chatId] ?? []).filter((x) => x.id !== event.userId);
             return { ...t, [event.chatId]: event.on ? [...current, { id: event.userId, kind }] : current };

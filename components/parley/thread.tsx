@@ -287,7 +287,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
   // Someone reading the newest messages stays with them: a new message, a link card arriving, the typing bubble.
   // Your own new message always brings you down. Anyone scrolled up stays where they are.
-  // Who is typing or recording audio here, with what each is doing.
+  // Who is typing or recording a voice or video message here, with what each is doing.
   const active = useMemo(
     () => (chat ? (typing[chat.id] ?? []).flatMap((x) => (state.users[x.id] ? [{ user: state.users[x.id], kind: x.kind }] : [])) : []),
     [chat, typing, state.users],
@@ -713,7 +713,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           data-activity={activity?.kind}
                           className={cn("flex min-w-0 items-center gap-1.5", activity ? "font-medium text-(--fresh-ink)" : "text-muted-foreground")}
                         >
-                          {activity?.kind === "recording" && <ActivityMark kind="recording" className="shrink-0" />}
+                          {activity && activity.kind !== "typing" && <ActivityMark kind={activity.kind} className="shrink-0" />}
                           <span suppressHydrationWarning className="truncate">{activity ? activity.text : subtitle}</span>
                           {activity && <ActivityMark kind="typing" className="shrink-0" />}
                         </motion.span>

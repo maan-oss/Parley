@@ -46,8 +46,9 @@ export interface PayloadMedia {
 }
 
 // The parts of a message's meta the server still reads, so they are sent in the clear. Everything else in a
-// message's meta travels inside the ciphertext, a reply's status quote included.
-const CLEAR_META_KEYS = ["src", "poster", "items", "viewOnce", "contactId"] as const;
+// message's meta travels inside the ciphertext, a reply's status quote included. `videoNote` is in the clear so an alert
+// sent while the app is closed can say "Video message" rather than "Video"; the server already knows the message is a clip.
+const CLEAR_META_KEYS = ["src", "poster", "items", "viewOnce", "contactId", "videoNote"] as const;
 
 export function clearMeta<T extends object>(meta: T): Partial<T> {
   const source = meta as Record<string, unknown>;

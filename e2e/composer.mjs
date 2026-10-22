@@ -139,8 +139,13 @@ try {
   await B.waitForTimeout(1400);
   await f.up();
   await check("hold and let go sends", A.locator("[data-bubble]").getByLabel("Play voice message").nth(before + 1).waitFor({ timeout: T }));
+  // A quick tap switches the microphone to video messages and says how to record, as WhatsApp's does; a second switches back.
   await B.getByLabel("Record a voice message", { exact: true }).tap();
-  await check("a quick tap says to hold the microphone", B.getByText("Hold to record, release to send").waitFor({ timeout: 4000 }));
+  await check("a quick tap switches to video messages and says to hold", B.getByText("Hold to record video, release to send").waitFor({ timeout: 4000 }));
+  await B.getByLabel("Record a video message", { exact: true }).tap();
+  await check("another tap switches back and says to hold the microphone", B.getByText("Hold to record, release to send").waitFor({ timeout: 4000 }));
+  await B.waitForTimeout(1200);
+  log((await B.locator("[data-note-stage]").count()) + (await B.getByRole("button", { name: "Stop and listen", exact: true }).count()) === 0, "a tap records nothing");
 
   // ----- 3. A message sent offline waits with its clock, and goes by itself once the connection is back -----
   // (WhatsApp's behaviour. A message the server refuses still shows Not sent with a Retry.)

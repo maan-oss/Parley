@@ -316,4 +316,8 @@ export const ptPT: Translation<typeof en> = {
   "calls.reasonEmpty": "Primeiro, diga ou escreva porque está a ligar.",
   "calls.reminderUnavailable": "Não é possível definir este lembrete.",
   "calls.reminderTime": "Escolha uma hora entre daqui a um minuto e daqui a 30 dias.",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

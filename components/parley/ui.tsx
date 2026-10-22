@@ -309,6 +309,18 @@ export function ViewOnceIcon({ size = 20, opened = false, className, strokeWidth
   );
 }
 
+// The video message mark: a small solid camera inside a ring, as the round clip it stands for. It takes the same props as
+// a lucide icon, so it can sit wherever one does (the chat list, quotes, the composer).
+export function VideoNoteIcon({ size = 20, className, strokeWidth = 1.8 }: { size?: number; className?: string; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <circle cx="12" cy="12" r="9.25" />
+      <rect x="7" y="9.1" width="6.9" height="5.8" rx="1.5" fill="currentColor" stroke="none" />
+      <path d="M14.6 11.15 17 9.75v4.5l-2.4-1.4Z" fill="currentColor" strokeWidth={1} />
+    </svg>
+  );
+}
+
 export function Ticks({ ticks, className }: { ticks: Ticks; className?: string }) {
   const { t } = useI18n();
   if (ticks === "sending") return <Clock className={cn("size-3.5", className)} aria-label={t("thread.info.sending")} />;

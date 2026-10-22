@@ -196,4 +196,7 @@ export const ha: Translation<typeof en> = {
   "nav.theme": "Jigo",
   "nav.themeLightShort": "Haske",
   "nav.themeDarkShort": "Duhu",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

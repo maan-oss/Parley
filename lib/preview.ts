@@ -1,6 +1,7 @@
 import { DEFAULT_LANG, t, type Lang } from "./i18n";
 import { plainMarks } from "./format-text";
 import { systemText } from "./notices";
+import { isVideoNote } from "./message-meta";
 import type { Message } from "./types";
 
 // The words an alert shows for a message, in the language the person reads Parley in. Used by the
@@ -15,7 +16,8 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
     case "album":
       return t(lang, "thread.preview.photos", { count: m.meta.items?.length ?? 0 });
     case "video":
-      return m.meta.viewOnce ? t(lang, "media.viewOnce.videoTitle") : t(lang, "thread.preview.video");
+      if (m.meta.viewOnce) return t(lang, "media.viewOnce.videoTitle");
+      return isVideoNote(m) ? t(lang, "thread.preview.videoNote") : t(lang, "thread.preview.video");
     case "voice":
       return t(lang, "thread.preview.voice");
     case "sticker":

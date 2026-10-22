@@ -98,7 +98,8 @@ export type ResendEvent =
   | { kind: "request"; id: Id; messageId: string; requester: Id; device: string; at: number }
   | { kind: "answer"; id: Id; messageId: string; sender: Id };
 
-export type TypingKind = "typing" | "recording";
+// "recording" is a voice message, "recordingVideo" a video message.
+export type TypingKind = "typing" | "recording" | "recordingVideo";
 
 // Bump to share (lib/server/bump.ts). "matched": the other phone was bumped against this one. Its card is the
 // other person's, as their privacy allows, and `id` is what accepting the card sends back.

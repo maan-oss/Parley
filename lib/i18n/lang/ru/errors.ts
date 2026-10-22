@@ -333,4 +333,8 @@ export const ru: Translation<typeof en> = {
   "calls.reasonEmpty": "Сначала скажите или напишите, зачем вы звоните.",
   "calls.reminderUnavailable": "Это напоминание нельзя установить.",
   "calls.reminderTime": "Выберите время не раньше чем через минуту и не позже чем через 30 дней.",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

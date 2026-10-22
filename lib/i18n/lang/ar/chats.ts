@@ -217,4 +217,7 @@ export const ar: Translation<typeof en> = {
   "nav.theme": "المظهر",
   "nav.themeLightShort": "فاتح",
   "nav.themeDarkShort": "داكن",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

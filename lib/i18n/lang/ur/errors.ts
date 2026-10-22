@@ -315,4 +315,8 @@ export const ur: Translation<typeof en> = {
   "calls.reasonEmpty": "پہلے بولیں یا لکھیں کہ آپ کال کیوں کر رہے ہیں۔",
   "calls.reminderUnavailable": "یہ یاد دہانی سیٹ نہیں کی جا سکتی۔",
   "calls.reminderTime": "ابھی سے ایک منٹ سے 30 دن کے اندر کا وقت منتخب کریں۔",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

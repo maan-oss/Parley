@@ -11,6 +11,8 @@ import { openDirect } from "@/app/actions";
 import { mediaKey } from "@/lib/e2e/media";
 import { answered } from "@/lib/i18n/errors";
 import type { Chat, Id, Message } from "@/lib/types";
+import { cn } from "@/lib/cn";
+import { isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput } from "./provider";
 import { useFileInput } from "./pickers";
 import { useI18n } from "./i18n";
@@ -78,7 +80,7 @@ function Thumb({ m }: { m: Message }) {
   const src = m.kind === "video" ? m.meta.poster : m.kind === "image" || m.kind === "album" ? hrefOf(m) : undefined;
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" className="size-11 shrink-0 rounded-[11px] object-cover" loading="lazy" draggable={false} />;
+    return <img src={src} alt="" className={cn("size-11 shrink-0 object-cover", isVideoNote(m) ? "rounded-full" : "rounded-[11px]")} loading="lazy" draggable={false} />;
   }
   const Icon = m.kind === "voice" ? Mic : m.kind === "video" ? Video : FileText;
   return (
@@ -216,7 +218,7 @@ function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) =>
     if (m.kind === "document") return m.meta.name ?? t("thread.preview.document");
     if (m.meta.caption) return m.meta.caption;
     if (m.kind === "album") return t("info.media.photos", { count: m.meta.items?.length ?? 0 });
-    if (m.kind === "video") return t("thread.preview.video");
+    if (m.kind === "video") return isVideoNote(m) ? t("thread.preview.videoNote") : t("thread.preview.video");
     if (m.kind === "voice") return t("thread.preview.voice");
     return t("thread.preview.photo");
   };

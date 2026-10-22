@@ -196,4 +196,7 @@ export const el: Translation<typeof en> = {
   "nav.theme": "Θέμα",
   "nav.themeLightShort": "Φωτεινό",
   "nav.themeDarkShort": "Σκοτεινό",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

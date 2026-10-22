@@ -315,4 +315,8 @@ export const mr: Translation<typeof en> = {
   "calls.reasonEmpty": "आधी तुम्ही का कॉल करत आहात ते सांगा किंवा टाइप करा.",
   "calls.reminderUnavailable": "ही आठवण सेट करता येत नाही.",
   "calls.reminderTime": "आतापासून एक मिनिट ते 30 दिवसांमधील वेळ निवडा.",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };

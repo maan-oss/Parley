@@ -359,6 +359,8 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   // And a system line's notice: only the server writes those.
   delete out.notice;
   if (out.viewOnce !== true) delete out.viewOnce;
+  // A video message's mark is a plain true (and only a clip keeps it: see commitInsert).
+  if (out.videoNote !== true) delete out.videoNote;
   if (out.mentionAll !== true) delete out.mentionAll;
   if (out.mentions !== undefined && (!Array.isArray(out.mentions) || out.mentions.some((id) => typeof id !== "string"))) delete out.mentions;
   if (out.src !== undefined && !out.src.startsWith("/media/")) delete out.src;
@@ -531,6 +533,7 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
     pinnedAt: undefined,
     ticksAt: undefined,
   };
+  if (message.kind !== "video") delete message.meta.videoNote;
   if (JSON.stringify(message.meta).length > MAX_META_CHARS) return failure("message.tooLong");
   // An encrypted message: the text and its details are in the envelope, and only the media pointers are in the clear.
   if (m.cipher !== undefined) {

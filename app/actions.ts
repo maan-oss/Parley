@@ -875,12 +875,12 @@ export async function groupsInCommunity(communityId: string) {
   return await communityGroups(userId, communityId);
 }
 
-// Typing, recording a voice message, or neither (null). The browser refreshes it every few seconds while it
+// Typing, recording a voice or video message, or neither (null). The browser refreshes it every few seconds while it
 // lasts; the server ends it by itself when the refreshes stop.
 export async function sendTyping(chatId: string, kind: TypingKind | null): Promise<void> {
   const userId = await requireUser();
   if (!userId || typeof chatId !== "string") return;
-  await setTypingEngine(userId, chatId, kind === "typing" || kind === "recording" ? kind : null);
+  await setTypingEngine(userId, chatId, kind === "typing" || kind === "recording" || kind === "recordingVideo" ? kind : null);
 }
 
 // The card of someone the Calls screen can call, as this account sees it. Calling them makes them a contact (startCall).

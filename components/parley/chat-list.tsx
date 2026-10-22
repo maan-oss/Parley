@@ -13,10 +13,11 @@ import { folderFilter, folderOf } from "@/lib/folders";
 import { plainMarks } from "@/lib/format-text";
 import { isMuted, muteLeftShort } from "@/lib/mute";
 import type { Chat, ChatFolder, Message, State } from "@/lib/types";
-import { liveState, mentionsUser } from "@/lib/message-meta";
+import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
+import type { TypingKind } from "@/lib/protocol";
 import { useApp } from "./provider";
 import { hasFreshUpdates } from "@/lib/status";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow } from "./ui";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow } from "./ui";
 import { ActivityMark, activityLine, placeLabel } from "./messages";
 import { ConfirmSheet } from "./thread";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
@@ -38,7 +39,7 @@ export function previewOf(m: Message | undefined, state: State, now: number | nu
   if (m.deleted) return { text: t("thread.preview.deleted") };
   if (m.meta.viewOnce) {
     const opened = m.senderId === state.me.id ? (m.meta.openedBy?.length ?? 0) > 0 : !!m.meta.openedBy?.includes(state.me.id);
-    return { icon: ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
+    return { icon: ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : isVideoNote(m) ? t("thread.preview.videoNote") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
   }
   switch (m.kind) {
     case "text": {
@@ -50,6 +51,8 @@ export function previewOf(m: Message | undefined, state: State, now: number | nu
     case "album":
       return { icon: ImageIcon, text: m.meta.caption || t("thread.preview.photos", { count: m.meta.items?.length ?? 0 }) };
     case "video":
+      // A video message, round in the chat, has the round mark and no caption.
+      if (isVideoNote(m)) return { icon: VideoNoteIcon, text: t("thread.preview.videoNote") };
       return { icon: Video, text: m.meta.caption || t("thread.preview.video") };
     case "document":
       return { icon: FileText, text: m.meta.name || t("thread.preview.document") };
@@ -733,7 +736,7 @@ function ChatRow({
   onSwipe: (open: boolean) => void;
   onMenu: (x: number, y: number) => void;
   actions: RowActions;
-  typers: { name: string; kind: "typing" | "recording" }[];
+  typers: { name: string; kind: TypingKind }[];
   locale: string;
 }) {
   const { state, markRead, outbox } = useApp();

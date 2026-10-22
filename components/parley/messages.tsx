@@ -14,11 +14,13 @@ import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { openWith } from "@/lib/e2e/secret";
 import { castVote, openVotes, sealVote } from "@/lib/e2e/poll";
 import type { AlbumItem, Id, LinkPreview, Message, Meta, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
-import { EVERYONE, liveState, mentionLabels } from "@/lib/message-meta";
+import { EVERYONE, isVideoNote, liveState, mentionLabels } from "@/lib/message-meta";
+import type { TypingKind } from "@/lib/protocol";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Avatar, Sheet, Ticks, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
+import { Avatar, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
+import { VideoNoteBubble } from "./video-note";
 import { useApp } from "./provider";
 import { useMediaGate } from "./media-gate";
 import { forgetLiveShare } from "./live-location";
@@ -47,7 +49,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
     case "album":
       return t("thread.preview.photos", { count: m.meta.items?.length ?? 0 });
     case "video":
-      return t("thread.preview.video");
+      return isVideoNote(m) ? t("thread.preview.videoNote") : t("thread.preview.video");
     case "document":
       return t("thread.preview.document");
     case "voice":
@@ -610,18 +612,22 @@ export function Tail({ mine }: { mine: boolean }) {
 // Time and ticks. Inline ones float to the end of the last line of text, the end in the text's own direction, so
 // the words keep a straight edge. Inside, the time and ticks keep the interface's order. Reactions hang off the
 // other corner (see reactionsAtEnd).
-function Stamp({ m, mine, inline, onMedia, onPage }: { m: Message; mine: boolean; inline?: boolean; onMedia?: boolean; onPage?: boolean }) {
+// `onMedia` puts it in a dark pill in the corner of a photo; `pill` is the same pill where its parent places it (a video
+// message lays it out beside its length).
+function Stamp({ m, mine, inline, onMedia, onPage, pill }: { m: Message; mine: boolean; inline?: boolean; onMedia?: boolean; onPage?: boolean; pill?: boolean }) {
   const { t, format, dir } = useI18n();
   const failed = !!useOutgoing()?.error;
   const pinned = useContext(PinnedCtx);
+  const dark = onMedia || pill;
   return (
     <span
       className={cn(
         "leading-none whitespace-nowrap not-italic select-none text-[11px]",
         inline ? "relative top-[3px] float-end ms-2.5 mt-[6px] flex h-[14px] items-center" : "flex h-[14px] items-center",
-        !inline && !onMedia && "justify-end",
-        onMedia && "pointer-events-none absolute end-1.5 bottom-1.5 h-6 rounded-full bg-black/45 px-2 text-white backdrop-blur-sm",
-        !onMedia && (mine && !onPage ? "text-current opacity-70" : "text-muted-foreground"),
+        !inline && !dark && "justify-end",
+        dark && "pointer-events-none h-6 rounded-full bg-black/45 px-2 text-white backdrop-blur-sm",
+        onMedia && "absolute end-1.5 bottom-1.5",
+        !dark && (mine && !onPage ? "text-current opacity-70" : "text-muted-foreground"),
       )}
     >
       <span dir={dir} className="flex items-center gap-1">
@@ -632,7 +638,7 @@ function Stamp({ m, mine, inline, onMedia, onPage }: { m: Message; mine: boolean
         <time dir="ltr" dateTime={new Date(m.createdAt).toISOString()} suppressHydrationWarning className="tabular-nums">
           {format.clock(m.createdAt)}
         </time>
-        {mine && !m.deleted && (failed ? <AlertCircle aria-label={t("thread.send.notSent")} className="size-[14px] text-[#ff8a6b]" /> : <TickMark ticks={m.ticks} tone={onMedia ? "media" : onPage ? "page" : "bubble"} />)}
+        {mine && !m.deleted && (failed ? <AlertCircle aria-label={t("thread.send.notSent")} className="size-[14px] text-[#ff8a6b]" /> : <TickMark ticks={m.ticks} tone={dark ? "media" : onPage ? "page" : "bubble"} />)}
       </span>
     </span>
   );
@@ -828,6 +834,8 @@ function Content({
 
     case "video": {
       if (m.meta.viewOnce) return <ViewOnceBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} senderName={senderName} />;
+      // A video message is round and stands on its own, with no bubble (video-note.tsx).
+      if (isVideoNote(m)) return <VideoNoteBubble m={m} mine={mine} header={hasHeader ? header : null} stamp={<Stamp m={m} mine={mine} pill />} veil={<UploadVeil />} />;
       return <MediaFrame m={m} mine={mine} tail={tail} header={hasHeader ? header : null} media={<VideoClip m={m} mine={mine} onOpen={() => onOpenMedia(mediaItems(m, senderName, lang), 0)} />} veil={<UploadVeil />} />;
     }
 
@@ -1101,7 +1109,8 @@ function ReplyQuote({ quoted, mine, state, onJump }: { quoted: Message; mine: bo
   const thumb = quoteThumb(quoted);
   const name = own ? t("common.you") : (state.users[quoted.senderId]?.name ?? t("common.unknown"));
   const line = quoted.kind === "text" || quoted.deleted ? previewBody(quoted, t) : captionOf(quoted) || previewBody(quoted, t);
-  const Icon = quoted.deleted ? null : quoted.kind === "video" ? Video : quoted.kind === "image" || quoted.kind === "album" ? Camera : quoted.kind === "voice" ? Mic : null;
+  const note = isVideoNote(quoted);
+  const Icon = quoted.deleted ? null : note ? VideoNoteIcon : quoted.kind === "video" ? Video : quoted.kind === "image" || quoted.kind === "album" ? Camera : quoted.kind === "voice" ? Mic : null;
   return (
     <div data-reply className={cn("relative flex w-full min-w-0 pb-[5px]", mine ? "justify-end pe-[22px]" : "justify-start ps-[22px]")}>
       <button
@@ -1128,7 +1137,7 @@ function ReplyQuote({ quoted, mine, state, onJump }: { quoted: Message; mine: bo
         </span>
         {thumb && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb} alt="" className="size-9 shrink-0 rounded-[10px] object-cover" />
+          <img src={thumb} alt="" className={cn("size-9 shrink-0 object-cover", note ? "rounded-full" : "rounded-[10px]")} />
         )}
       </button>
       {/* The thread line: out of the quote's outer side at its middle, a curve, then down into the reply. Drawn as the
@@ -1815,28 +1824,34 @@ function TypingDots({ className, tone = "muted" }: { className?: string; tone?: 
 }
 
 // What the people in a chat are doing, as one line for a header or the chat list: "typing", "recording audio",
-// or with names in a group ("Ada is recording audio"). Someone recording is named before anyone typing, as it's
-// the rarer and more telling of the two. `place` picks the chat list's shorter wording.
+// "recording video", or with names in a group ("Ada is recording audio"). Someone recording is named before anyone
+// typing, as it's the rarer and more telling of the two, and a video before a voice message. `place` picks the chat
+// list's shorter wording.
+const ACTIVITY_ORDER: TypingKind[] = ["recordingVideo", "recording", "typing"];
 export function activityLine(
-  typers: { name: string; kind: "typing" | "recording" }[],
+  typers: { name: string; kind: TypingKind }[],
   direct: boolean,
   place: "list" | "header",
   t: Translate,
   locale: string,
-): { kind: "typing" | "recording"; text: string } | null {
+): { kind: TypingKind; text: string } | null {
   if (!typers.length) return null;
-  const recording = typers.filter((x) => x.kind === "recording");
-  const kind = recording.length ? "recording" : "typing";
-  const who = (recording.length ? recording : typers).map((x) => x.name);
-  if (direct && who.length === 1) return { kind, text: t(kind === "recording" ? "chats.recording" : "chats.typing") };
+  const kind = ACTIVITY_ORDER.find((k) => typers.some((x) => x.kind === k)) ?? "typing";
+  const who = typers.filter((x) => x.kind === kind).map((x) => x.name);
+  if (direct && who.length === 1) return { kind, text: t(kind === "recordingVideo" ? "chats.recordingVideo" : kind === "recording" ? "chats.recording" : "chats.typing") };
   const names = nameList(who, locale);
   const count = who.length;
-  if (place === "list") return { kind, text: kind === "recording" ? t("chats.recordingNames", { names, count }) : t("chats.typingNames", { names, count }) };
-  return { kind, text: kind === "recording" ? t("thread.recordingNames", { names, count }) : t("thread.typingNames", { names, count }) };
+  if (place === "list") {
+    const key = kind === "recordingVideo" ? "chats.recordingVideoNames" : kind === "recording" ? "chats.recordingNames" : "chats.typingNames";
+    return { kind, text: t(key, { names, count }) };
+  }
+  const key = kind === "recordingVideo" ? "thread.recordingVideoNames" : kind === "recording" ? "thread.recordingNames" : "thread.typingNames";
+  return { kind, text: t(key, { names, count }) };
 }
 
-// The mark beside that line: the rising dots for typing, a small microphone that breathes for recording.
-export function ActivityMark({ kind, className }: { kind: "typing" | "recording"; className?: string }) {
+// The mark beside that line: the rising dots for typing, a small microphone (or camera, for a video message) that
+// breathes for recording.
+export function ActivityMark({ kind, className }: { kind: TypingKind; className?: string }) {
   const still = useReduceMotion();
   if (kind === "typing") return <TypingDots tone="green" className={className} />;
   return (
@@ -1847,7 +1862,7 @@ export function ActivityMark({ kind, className }: { kind: "typing" | "recording"
       animate={still ? undefined : { opacity: [0.45, 1, 0.45], scale: [0.92, 1.05, 0.92] }}
       transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
     >
-      <Mic size={13} strokeWidth={2.4} />
+      {kind === "recordingVideo" ? <Video size={14} strokeWidth={2.3} /> : <Mic size={13} strokeWidth={2.4} />}
     </motion.span>
   );
 }
@@ -2196,7 +2211,7 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   const [busy, setBusy] = useState(false);
   const [shown, setShown] = useState<{ url: string; kind: "image" | "video" } | null>(null);
   const video = m.kind === "video";
-  const noun = video ? t("thread.preview.video") : t("thread.preview.photo");
+  const noun = isVideoNote(m) ? t("thread.preview.videoNote") : video ? t("thread.preview.video") : t("thread.preview.photo");
   const openedBy = m.meta.openedBy ?? [];
   const opened = mine ? openedBy.length > 0 : openedBy.includes(state.me.id);
   const chat = state.chats.find((c) => c.id === m.chatId);
@@ -2273,11 +2288,11 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
             {face}
           </div>
         )}
-        <span className="flex items-center justify-between gap-2 ps-[52px] pt-0.5">{detail && <span className="min-w-0 truncate text-[12.5px] leading-snug opacity-70">{detail}</span>}<Stamp m={m} mine={mine} /></span>
+        <span className="flex items-center justify-between gap-2 ps-[52px] pt-0.5">{detail && <span className="line-clamp-2 min-w-0 text-[12.5px] leading-snug opacity-70">{detail}</span>}<Stamp m={m} mine={mine} /></span>
       </div>
       {mounted &&
         createPortal(
-          <AnimatePresence>{shown && <ViewOnceViewer key="once" src={shown.url} kind={shown.kind} senderId={m.senderId} at={m.createdAt} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={close} />}</AnimatePresence>,
+          <AnimatePresence>{shown && <ViewOnceViewer key="once" src={shown.url} kind={shown.kind} round={isVideoNote(m)} senderId={m.senderId} at={m.createdAt} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={close} />}</AnimatePresence>,
           document.body,
         )}
     </Bubble>

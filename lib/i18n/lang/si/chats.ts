@@ -196,4 +196,7 @@ export const si: Translation<typeof en> = {
   "nav.theme": "තේමාව",
   "nav.themeLightShort": "දීප්තිමත්",
   "nav.themeDarkShort": "අඳුරු",
+  "recordingVideo": "recording video", // en
+  "recordingVideoNames_one": "{names} recording video", // en
+  "recordingVideoNames_other": "{names} recording video", // en
 };

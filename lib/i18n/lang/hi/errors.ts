@@ -316,4 +316,8 @@ export const hi: Translation<typeof en> = {
   "calls.reasonEmpty": "पहले बोलकर या लिखकर बताएँ कि आप क्यों कॉल कर रहे हैं।",
   "calls.reminderUnavailable": "यह रिमाइंडर सेट नहीं किया जा सकता।",
   "calls.reminderTime": "अभी से एक मिनट से 30 दिन के बीच का समय चुनें।",
+  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
+  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
+  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
+  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
 };
