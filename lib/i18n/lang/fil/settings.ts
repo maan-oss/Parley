@@ -313,7 +313,6 @@ export const fil: Translation<typeof en> = {
   "locked.changePinSub": "Ang PIN na nagbubukas ng bawat naka-lock na chat",
   "locked.turnOff": "I-off ang chat lock",
   "locked.turnOffSub": "Ia-unlock ang bawat chat at kakalimutan ang PIN",
-  "locked.note": "Itinatago ng chat lock ang mga chat sa inyong screen, at walang pangalan o teksto ang mga alerto nito. Hindi ito encryption: hindi lihim sa server ng Parley ang anuman, na nag-iimbak ng mga mensaheng ito tulad ng iba.",
   "locked.currentPin": "Ilagay ang kasalukuyan mong PIN",
   "locked.currentPinHint": "Ang ginagamit mo para buksan ang mga naka-lock na chat.",
   "locked.newPin": "Pumili ng bagong PIN",
@@ -487,4 +486,5 @@ export const fil: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

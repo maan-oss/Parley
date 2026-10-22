@@ -321,7 +321,6 @@ export const cs: Translation<typeof en> = {
   "locked.changePinSub": "PIN, kterým se otevírá každý zamčený chat",
   "locked.turnOff": "Vypnout zámek chatů",
   "locked.turnOffSub": "Odemkne každý chat a zapomene PIN",
-  "locked.note": "Zámek chatů skrývá chaty před očima na vašich obrazovkách a jejich upozornění neukazují jména ani text. Nejde o šifrování: před serverem Parley nic utajeno není, protože ten ukládá tyto zprávy stejně jako ostatní.",
   "locked.currentPin": "Zadejte svůj současný PIN",
   "locked.currentPinHint": "Ten, kterým otevíráte zamčené chaty.",
   "locked.newPin": "Zvolte nový PIN",
@@ -497,4 +496,5 @@ export const cs: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

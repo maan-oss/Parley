@@ -313,7 +313,6 @@ export const ha: Translation<typeof en> = {
   "locked.changePinSub": "PIN ɗin da yake buɗe kowace hira da aka kulle",
   "locked.turnOff": "Kashe kullen hira",
   "locked.turnOffSub": "Yana buɗe kowace hira kuma yana manta PIN",
-  "locked.note": "Kullen hira yana ɓoye hirarraki daga idanu a allonku, kuma faɗakarwarsu ba ta nuna sunaye ko rubutu. Ba ɓoyewa ba ce: babu abin da ke ɓoye daga sabar Parley, wadda ke adana waɗannan saƙonni kamar kowane.",
   "locked.currentPin": "Shigar da PIN ɗinku na yanzu",
   "locked.currentPinHint": "Wanda kuke amfani da shi don buɗe hirarrakin da aka kulle.",
   "locked.newPin": "Zaɓi sabon PIN",
@@ -487,4 +486,5 @@ export const ha: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

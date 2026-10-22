@@ -313,7 +313,6 @@ export const zu: Translation<typeof en> = {
   "locked.changePinSub": "I-PIN evula zonke izingxoxo ezikhiyiwe",
   "locked.turnOff": "Vala ukukhiya kwengxoxo",
   "locked.turnOffSub": "Ivula zonke izingxoxo futhi ikhohlwe i-PIN",
-  "locked.note": "Ukukhiya kwengxoxo kugcina izingxoxo zingabonakali ezikrinini zakho, nezaziso zazo azikhombisi amagama noma umbhalo. Akuwona ukubethelwa: akukho okufihlekile eseva ye-Parley, egcina lemilayezo njengoba igcina nezinye.",
   "locked.currentPin": "Faka i-PIN yakho yamanje",
   "locked.currentPinHint": "Leyo oyisebenzisayo ukuvula izingxoxo ezikhiyiwe.",
   "locked.newPin": "Khetha i-PIN entsha",
@@ -487,4 +486,5 @@ export const zu: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

@@ -321,7 +321,6 @@ export const lt: Translation<typeof en> = {
   "locked.changePinSub": "PIN kodas, kuris atveria visus užrakintus pokalbius",
   "locked.turnOff": "Išjungti pokalbio užraktą",
   "locked.turnOffSub": "Atrakina visus pokalbius ir pamiršta PIN kodą",
-  "locked.note": "Pokalbio užraktas paslepia pokalbius nuo jūsų ekranų, o jų įspėjimuose nerodomi vardai ar tekstas. Tai nėra šifravimas: Parley serveris gali matyti šias žinutes, nes jos saugomos kaip ir visos kitos.",
   "locked.currentPin": "Įveskite dabartinį PIN kodą",
   "locked.currentPinHint": "Tas, kurį naudojate užrakintiems pokalbiams atidaryti.",
   "locked.newPin": "Pasirinkite naują PIN kodą",
@@ -495,4 +494,5 @@ export const lt: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

@@ -314,7 +314,7 @@ export const en = {
   "locked.changePinSub": "The PIN that opens every locked chat",
   "locked.turnOff": "Turn off chat lock",
   "locked.turnOffSub": "Unlocks every chat and forgets the PIN",
-  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. It isn’t encryption: nothing is secret from the Parley server, which stores these messages like any others.",
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.",
   "locked.currentPin": "Enter your current PIN",
   "locked.currentPinHint": "The one you use to open locked chats.",
   "locked.newPin": "Choose a new PIN",

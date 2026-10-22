@@ -313,7 +313,6 @@ export const ky: Translation<typeof en> = {
   "locked.changePinSub": "Бардык кулпуланган чаттарды ачкан PIN код",
   "locked.turnOff": "Чат кулпусун өчүрүү",
   "locked.turnOffSub": "Бардык чаттарды ачат жана PIN кодун унутат",
-  "locked.note": "Чат кулпусу чаттарды экраныңыздан жашырат, ал эми алардын билдирмелеринде аттар же текст көрүнбөйт. Бул шифрлөө эмес: Parley сервери бул билдирүүлөрдү башкалар сыяктуу сактагандыктан, сервердин алдында эч нерсе жашыруун эмес.",
   "locked.currentPin": "Учурдагы PIN кодуңузду киргизиңиз",
   "locked.currentPinHint": "Кулпуланган чаттарды ачуу үчүн колдонгон коду.",
   "locked.newPin": "Жаңы PIN код тандаңыз",
@@ -487,4 +486,5 @@ export const ky: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

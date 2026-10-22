@@ -313,7 +313,6 @@ export const pt: Translation<typeof en> = {
   "locked.changePinSub": "O PIN que abre todas as conversas trancadas",
   "locked.turnOff": "Desativar o trancamento",
   "locked.turnOffSub": "Destranca todas as conversas e esquece o PIN",
-  "locked.note": "Trancar conversas as tira de vista nas suas telas, e os alertas delas não mostram nomes nem texto. Não é criptografia: nada é segredo para o servidor do Parley, que guarda essas mensagens como qualquer outra.",
   "locked.currentPin": "Digite seu PIN atual",
   "locked.currentPinHint": "O que você usa para abrir as conversas trancadas.",
   "locked.newPin": "Escolha um novo PIN",
@@ -487,4 +486,5 @@ export const pt: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

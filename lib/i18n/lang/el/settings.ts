@@ -313,7 +313,6 @@ export const el: Translation<typeof en> = {
   "locked.changePinSub": "Το PIN που ανοίγει κάθε κλειδωμένη συνομιλία",
   "locked.turnOff": "Απενεργοποίηση κλειδώματος συνομιλιών",
   "locked.turnOffSub": "Ξεκλειδώνει κάθε συνομιλία και ξεχνά το PIN",
-  "locked.note": "Το κλείδωμα συνομιλιών κρατά τις συνομιλίες εκτός οπτικού πεδίου στις οθόνες σας, και οι ειδοποιήσεις τους δεν δείχνουν ονόματα ή κείμενο. Δεν είναι κρυπτογράφηση: τίποτα δεν είναι κρυφό από τον διακομιστή του Parley, που αποθηκεύει αυτά τα μηνύματα όπως και τα υπόλοιπα.",
   "locked.currentPin": "Εισαγάγετε το τρέχον PIN σας",
   "locked.currentPinHint": "Αυτό που χρησιμοποιείτε για να ανοίγετε τις κλειδωμένες συνομιλίες.",
   "locked.newPin": "Επιλέξτε νέο PIN",
@@ -487,4 +486,5 @@ export const el: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

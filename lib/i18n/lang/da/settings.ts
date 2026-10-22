@@ -313,7 +313,6 @@ export const da: Translation<typeof en> = {
   "locked.changePinSub": "Pinkoden, der åbner alle låste chats",
   "locked.turnOff": "Slå chatlås fra",
   "locked.turnOffSub": "Låser alle chats op og glemmer pinkoden",
-  "locked.note": "Chatlås skjuler chats på dine skærme, og deres advarsler viser ingen navne eller tekst. Det er ikke kryptering: intet er hemmeligt for Parley-serveren, som gemmer disse beskeder ligesom alle andre.",
   "locked.currentPin": "Indtast din nuværende pinkode",
   "locked.currentPinHint": "Den du bruger til at åbne låste chats.",
   "locked.newPin": "Vælg en ny pinkode",
@@ -487,4 +486,5 @@ export const da: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

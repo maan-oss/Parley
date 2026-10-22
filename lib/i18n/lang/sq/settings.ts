@@ -313,7 +313,6 @@ export const sq: Translation<typeof en> = {
   "locked.changePinSub": "PIN-i që hap çdo bisedë të kyçur",
   "locked.turnOff": "Çaktivizo kyçjen e bisedave",
   "locked.turnOffSub": "Zhkyç çdo bisedë dhe harron PIN-in",
-  "locked.note": "Kyçja e bisedave i mban bisedat jashtë shikimit në ekranet tuaja, dhe njoftimet e tyre nuk shfaqin emra ose tekst. Nuk është enkriptim: asgjë nuk fshihet nga serveri i Parley, që i ruan këto mesazhe si çdo tjetër.",
   "locked.currentPin": "Shkruani PIN-in tuaj aktual",
   "locked.currentPinHint": "Ai që përdorni për të hapur bisedat e kyçura.",
   "locked.newPin": "Zgjidhni një PIN të ri",
@@ -489,4 +488,5 @@ export const sq: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

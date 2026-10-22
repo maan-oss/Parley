@@ -313,7 +313,6 @@ export const zhCN: Translation<typeof en> = {
   "locked.changePinSub": "用于打开所有已锁定聊天的 PIN 码",
   "locked.turnOff": "关闭聊天锁",
   "locked.turnOffSub": "解锁所有聊天并忘记 PIN 码",
-  "locked.note": "聊天锁会将聊天从你的屏幕上隐藏，其提醒也不会显示名称或内容。它不是加密：Parley 服务器可以看到所有内容，这些消息与其他消息一样被存储。",
   "locked.currentPin": "输入当前 PIN 码",
   "locked.currentPinHint": "用于打开已锁定聊天的那个 PIN 码。",
   "locked.newPin": "设置新的 PIN 码",
@@ -487,4 +486,5 @@ export const zhCN: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

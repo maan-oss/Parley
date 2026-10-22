@@ -336,7 +336,6 @@ export const sl: Translation<typeof en> = {
   "locked.changePinSub": "PIN, ki odpre vse zaklenjene klepete",
   "locked.turnOff": "Izklopiti zaklep klepeta",
   "locked.turnOffSub": "Odklene vse klepete in pozabi PIN",
-  "locked.note": "Zaklep klepeta skrije klepete pred pogledi na vaših zaslonih, njihova opozorila pa ne prikazujejo imen ali besedila. To ni šifriranje: strežnik Parleyja lahko bere vse, ker shranjuje ta sporočila kot vsa druga.",
   "locked.currentPin": "Vnesite trenutni PIN",
   "locked.currentPinHint": "Tistega, ki ga uporabljate za odpiranje zaklenjenih klepetov.",
   "locked.newPin": "Izberite nov PIN",
@@ -512,4 +511,5 @@ export const sl: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

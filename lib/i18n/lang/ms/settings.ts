@@ -313,7 +313,6 @@ export const ms: Translation<typeof en> = {
   "locked.changePinSub": "PIN yang membuka setiap sembang berkunci",
   "locked.turnOff": "Matikan kunci sembang",
   "locked.turnOffSub": "Membuka kunci setiap sembang dan melupakan PIN",
-  "locked.note": "Kunci sembang menyembunyikan sembang daripada pandangan pada skrin anda, dan makluman daripadanya tidak menunjukkan nama atau teks. Ia bukan penyulitan: tiada apa yang rahsia daripada pelayan Parley, yang menyimpan mesej ini seperti mesej lain.",
   "locked.currentPin": "Masukkan PIN semasa anda",
   "locked.currentPinHint": "PIN yang anda gunakan untuk membuka sembang berkunci.",
   "locked.newPin": "Pilih PIN baharu",
@@ -487,4 +486,5 @@ export const ms: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

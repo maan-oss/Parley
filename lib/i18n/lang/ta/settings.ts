@@ -313,7 +313,6 @@ export const ta: Translation<typeof en> = {
   "locked.changePinSub": "பூட்டிய ஒவ்வொரு உரையாடலையும் திறக்கும் PIN",
   "locked.turnOff": "உரையாடல் பூட்டை நிறுத்து",
   "locked.turnOffSub": "ஒவ்வொரு உரையாடலையும் திறந்து PIN ஐ மறந்துவிடும்",
-  "locked.note": "உரையாடல் பூட்டு உங்கள் திரைகளில் உரையாடல்களை மறைத்து வைக்கும், அவற்றின் எச்சரிக்கைகளில் பெயரோ உரையோ காட்டப்படாது. இது குறியாக்கம் இல்லை: Parley சேவையகத்திலிருந்து எதுவும் மறைக்கப்படவில்லை, அது இந்தச் செய்திகளை மற்றவற்றைப் போலவே சேமிக்கிறது.",
   "locked.currentPin": "உங்கள் தற்போதைய PIN ஐ உள்ளிடுங்கள்",
   "locked.currentPinHint": "பூட்டிய உரையாடல்களைத் திறக்கப் பயன்படுத்துவது.",
   "locked.newPin": "புதிய PIN ஐத் தேர்ந்தெடுங்கள்",
@@ -487,4 +486,5 @@ export const ta: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

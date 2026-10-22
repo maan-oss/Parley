@@ -313,7 +313,6 @@ export const hi: Translation<typeof en> = {
   "locked.changePinSub": "वह PIN जिससे हर लॉक की गई चैट खुलती है",
   "locked.turnOff": "चैट लॉक बंद करें",
   "locked.turnOffSub": "हर चैट अनलॉक करता है और PIN भूल जाता है",
-  "locked.note": "चैट लॉक चैट को आपकी स्क्रीन पर नज़रों से दूर रखता है, और उनके नोटिफ़िकेशन में न नाम दिखते हैं, न मैसेज। यह एन्क्रिप्शन नहीं है: Parley सर्वर से कुछ भी छिपा नहीं है, वह इन मैसेज को बाकी मैसेज की तरह ही सेव करता है।",
   "locked.currentPin": "अपना मौजूदा PIN डालें",
   "locked.currentPinHint": "वही जिससे आप लॉक की गई चैट खोलते हैं।",
   "locked.newPin": "नया PIN चुनें",
@@ -487,4 +486,5 @@ export const hi: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

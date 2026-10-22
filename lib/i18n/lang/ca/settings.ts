@@ -313,7 +313,6 @@ export const ca: Translation<typeof en> = {
   "locked.changePinSub": "El PIN que obre tots els xats bloquejats",
   "locked.turnOff": "Desactiva el bloqueig de xats",
   "locked.turnOffSub": "Desbloqueja tots els xats i oblida el PIN",
-  "locked.note": "El bloqueig de xats amaga els xats a les seves pantalles, i les seves alertes no mostren noms ni text. No és xifratge: el servidor de Parley pot veure tot això, com qualsevol altre missatge que emmagatzema.",
   "locked.currentPin": "Introdueixi el seu PIN actual",
   "locked.currentPinHint": "El que utilitza per obrir els xats bloquejats.",
   "locked.newPin": "Triï un PIN nou",
@@ -489,4 +488,5 @@ export const ca: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

@@ -313,7 +313,6 @@ export const lo: Translation<typeof en> = {
   "locked.changePinSub": "PIN ທີ່ເປີດແຊັດທີ່ລັອກທັງໝົດ",
   "locked.turnOff": "ປິດການລັອກແຊັດ",
   "locked.turnOffSub": "ປົດລັອກທຸກແຊັດ ແລະ ລືມ PIN",
-  "locked.note": "ການລັອກແຊັດເຊື່ອງແຊັດຈາກສາຍຕາໃນໜ້າຈໍຂອງທ່ານ, ແລະ ການແຈ້ງເຕືອນຂອງມັນຈະບໍ່ມີຊື່ ຫຼື ຂໍ້ຄວາມ. ມັນບໍ່ແມ່ນການເຂົ້າລະຫັດ: ບໍ່ມີຫຍັງເປັນຄວາມລັບຈາກເຊີບເວີ Parley, ເຊິ່ງເກັບຂໍ້ຄວາມເຫຼົ່ານີ້ຄືກັບຂໍ້ຄວາມອື່ນໆ.",
   "locked.currentPin": "ໃສ່ PIN ປັດຈຸບັນຂອງທ່ານ",
   "locked.currentPinHint": "PIN ທີ່ທ່ານໃຊ້ເປີດແຊັດທີ່ລັອກໄວ້.",
   "locked.newPin": "ເລືອກ PIN ໃໝ່",
@@ -489,4 +488,5 @@ export const lo: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

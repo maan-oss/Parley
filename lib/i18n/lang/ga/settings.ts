@@ -325,7 +325,6 @@ export const ga: Translation<typeof en> = {
   "locked.changePinSub": "An PIN a oscalann gach comhrá faoi ghlas",
   "locked.turnOff": "Múch glas an chomhrá",
   "locked.turnOffSub": "Díghlasálann gach comhrá agus déanann dearmad ar an PIN",
-  "locked.note": "Coinníonn glas an chomhrá comhráite as radharc ar do scáileáin, agus ní thaispeánann a bhfógraí ainmneacha ná téacs. Ní criptiúchán é: níl aon rud rúnda ó fhreastalaí Parley, a stórálann na teachtaireachtaí seo cosúil le haon cheann eile.",
   "locked.currentPin": "Cuir isteach do PIN reatha",
   "locked.currentPinHint": "An ceann a úsáideann tú chun comhráite faoi ghlas a oscailt.",
   "locked.newPin": "Roghnaigh PIN nua",
@@ -499,4 +498,5 @@ export const ga: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };

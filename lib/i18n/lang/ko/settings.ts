@@ -313,7 +313,6 @@ export const ko: Translation<typeof en> = {
   "locked.changePinSub": "잠긴 모든 채팅을 여는 PIN",
   "locked.turnOff": "채팅 잠금 끄기",
   "locked.turnOffSub": "모든 채팅의 잠금을 풀고 PIN을 잊어요",
-  "locked.note": "채팅 잠금은 화면에서 채팅을 보이지 않게 하고, 채팅 알림에는 이름이나 내용이 표시되지 않아요. 암호화는 아니에요. Parley 서버는 다른 메시지와 마찬가지로 이 메시지를 저장하므로, 서버에 대해서는 비밀이 없어요.",
   "locked.currentPin": "현재 PIN 입력",
   "locked.currentPinHint": "잠긴 채팅을 열 때 쓰는 PIN이에요.",
   "locked.newPin": "새 PIN 선택",
@@ -487,4 +486,5 @@ export const ko: Translation<typeof en> = {
   "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
   "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
   "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
+  "locked.note": "Chat lock keeps chats out of sight on your screens, and their alerts show no names or text. Locked chats are end-to-end encrypted like every other chat; the PIN only hides them on this device.", // en
 };
