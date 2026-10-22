@@ -146,126 +146,126 @@ export const lo: Translation<typeof en> = {
   "editor.textItem": "ຂໍ້ຄວາມ: {text}",
   "editor.textHint": "ລາກເພື່ອຍ້າຍ, ບີບນິ້ວເພື່ອປ່ຽນຂະໜາດ ຫຼື ໝຸນ, ແຕະເພື່ອແກ້ໄຂ. ດ້ວຍແປ້ນພິມ, ປຸ່ມລູກສອນຈະຍ້າຍມັນ, ບວກ ແລະ ລົບຈະປ່ຽນຂະໜາດ, Enter ຈະແກ້ໄຂ ແລະ Delete ຈະລຶບອອກ.",
   "editor.releaseToDelete": "ປ່ອຍເພື່ອລຶບຂໍ້ຄວາມ",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "ປະຕິກິລິຍາ",
+  "sticker.pack.love": "ຄວາມຮັກ",
+  "sticker.pack.celebrate": "ສະເຫຼີມສະຫຼອງ",
+  "sticker.pack.feelings": "ຄວາມຮູ້ສຶກ",
+  "sticker.pack.daily": "ທັກທາຍ ແລະ ປະຈຳວັນ",
+  "sticker.pack.animals": "ສັດ ແລະ ອາຫານ",
+  "sticker.name.laughing": "ຫົວເລາະ",
+  "sticker.name.rofl": "ຫົວເລາະກິ້ງ",
+  "sticker.name.heartEyes": "ຕາເປັນຮູບຫົວໃຈ",
+  "sticker.name.thumbsUp": "ນິ້ວໂປ້ຂຶ້ນ",
+  "sticker.name.clapping": "ຕົບມື",
+  "sticker.name.thankYou": "ຂອບໃຈ",
+  "sticker.name.mindBlown": "ຕົກຕະລຶງ",
+  "sticker.name.shocked": "ຕົກໃຈ",
+  "sticker.name.eyeRoll": "ກອກຕາ",
+  "sticker.name.awkward": "ອຶດອັດ",
+  "sticker.name.peeking": "ແອບເບິ່ງ",
+  "sticker.name.cool": "ເທ່",
+  "sticker.name.fire": "ໄຟ",
+  "sticker.name.hundred": "ຮ້ອຍ",
+  "sticker.name.eyes": "ຕາ",
+  "sticker.name.hooray": "ເຢ້",
+  "sticker.name.ok": "ໂອເຄ",
+  "sticker.name.salute": "ເຄົາລົບ",
+  "sticker.name.redHeart": "ຫົວໃຈສີແດງ",
+  "sticker.name.inLove": "ຕົກຫຼຸມຮັກ",
+  "sticker.name.blowingKiss": "ສົ່ງຈູບ",
+  "sticker.name.heartHands": "ມືຮູບຫົວໃຈ",
+  "sticker.name.twoHearts": "ສອງຫົວໃຈ",
+  "sticker.name.sparklingHeart": "ຫົວໃຈເປັນປະກາຍ",
+  "sticker.name.beatingHeart": "ຫົວໃຈເຕັ້ນ",
+  "sticker.name.revolvingHearts": "ຫົວໃຈໝູນ",
+  "sticker.name.cupid": "ກາມເທບ",
+  "sticker.name.loveLetter": "ຈົດໝາຍຮັກ",
+  "sticker.name.heartOnFire": "ຫົວໃຈລຸກເປັນໄຟ",
+  "sticker.name.hug": "ກອດ",
+  "sticker.name.bigHug": "ກອດແໜ້ນ",
+  "sticker.name.heartEyesCat": "ແມວຕົກຫຼຸມຮັກ",
+  "sticker.name.rose": "ດອກກຸຫຼາບ",
+  "sticker.name.bouquet": "ຊໍ່ດອກໄມ້",
+  "sticker.name.kiss": "ຈູບ",
+  "sticker.name.brokenHeart": "ອົກຫັກ",
+  "sticker.name.partyPopper": "ຍິນດີນຳ",
+  "sticker.name.partyFace": "ປາຕີ້",
+  "sticker.name.birthdayCake": "ເຄັກວັນເກີດ",
+  "sticker.name.balloon": "ປູມເປົ້າ",
+  "sticker.name.gift": "ຂອງຂວັນ",
+  "sticker.name.confetti": "ເຈ້ຍສີ",
+  "sticker.name.pinata": "ປີຍາຕາ",
+  "sticker.name.discoBall": "ບານດິສໂກ້",
+  "sticker.name.champagne": "ແຊມເປນ",
+  "sticker.name.cheers": "ຊົນແກ້ວ",
+  "sticker.name.trophy": "ຖ້ວຍລາງວັນ",
+  "sticker.name.goldMedal": "ຫຼຽນຄຳ",
+  "sticker.name.sparkles": "ປະກາຍ",
+  "sticker.name.diya": "ປະທີບ",
+  "sticker.name.dancing": "ເຕັ້ນ",
+  "sticker.name.starStruck": "ຕາເປັນດາວ",
+  "sticker.name.graduation": "ຮຽນຈົບ",
+  "sticker.name.blushing": "ແກ້ມແດງ",
+  "sticker.name.wink": "ຂະຫຍິບຕາ",
+  "sticker.name.innocent": "ໄຮ້ດຽງສາ",
+  "sticker.name.silly": "ບ້າໆບໍໆ",
+  "sticker.name.sad": "ເສົ້າ",
+  "sticker.name.crying": "ຮ້ອງໄຫ້",
+  "sticker.name.pleading": "ອ້ອນວອນ",
+  "sticker.name.touched": "ຊາບຊຶ້ງ",
+  "sticker.name.pensive": "ເສົ້າຊຶມ",
+  "sticker.name.angry": "ໃຈຮ້າຍ",
+  "sticker.name.cursing": "ດ່າ",
+  "sticker.name.huffing": "ຫງຸດຫງິດ",
+  "sticker.name.sleeping": "ນອນ",
+  "sticker.name.yawning": "ຫາວ",
+  "sticker.name.thinking": "ກຳລັງຄິດ",
+  "sticker.name.nervous": "ກັງວົນ",
+  "sticker.name.phew": "ໂລ່ງໃຈ",
+  "sticker.name.embarrassed": "ອັບອາຍ",
+  "sticker.name.melting": "ລະລາຍ",
+  "sticker.name.sick": "ບໍ່ສະບາຍ",
+  "sticker.name.hi": "ສະບາຍດີ",
+  "sticker.name.goodMorning": "ອາລຸນສະຫວັດ",
+  "sticker.name.goodNight": "ລາຕີສະຫວັດ",
+  "sticker.name.coffee": "ກາເຟ",
+  "sticker.name.chai": "ຊາ",
+  "sticker.name.callMe": "ໂທຫາຂ້ອຍ",
+  "sticker.name.peace": "ສັນຕິພາບ",
+  "sticker.name.fingersCrossed": "ຂໍໃຫ້ໂຊກດີ",
+  "sticker.name.wakeUp": "ຕື່ນ",
+  "sticker.name.wait": "ລໍຖ້າ",
+  "sticker.name.onMyWay": "ກຳລັງໄປ",
+  "sticker.name.flying": "ບິນ",
+  "sticker.name.home": "ເຮືອນ",
+  "sticker.name.working": "ເຮັດວຽກ",
+  "sticker.name.studying": "ຮຽນໜັງສື",
+  "sticker.name.foodTime": "ເວລາກິນເຂົ້າ",
+  "sticker.name.letsTalk": "ລົມກັນເທາະ",
+  "sticker.name.rainy": "ມື້ຝົນຕົກ",
+  "sticker.name.rainbow": "ຮຸ້ງ",
+  "sticker.name.onIt": "ກຳລັງຈັດການ",
+  "sticker.name.seeNoEvil": "ລີງປິດຕາ",
+  "sticker.name.dog": "ໝາ",
+  "sticker.name.laughingCat": "ແມວຫົວເລາະ",
+  "sticker.name.panda": "ໝີແພນດ້າ",
+  "sticker.name.fox": "ໝາຈິ້ງຈອກ",
+  "sticker.name.bear": "ໝີ",
+  "sticker.name.lion": "ສິງໂຕ",
+  "sticker.name.frog": "ກົບ",
+  "sticker.name.penguin": "ນົກເພັນກວິນ",
+  "sticker.name.unicorn": "ມ້າຢູນິຄອນ",
+  "sticker.name.butterfly": "ແມງກະເບື້ອ",
+  "sticker.name.sloth": "ສະລອດ",
+  "sticker.name.pizza": "ພິດຊ່າ",
+  "sticker.name.burger": "ເບີເກີ",
+  "sticker.name.doughnut": "ໂດນັດ",
+  "sticker.name.iceCream": "ກາແລ້ມ",
+  "sticker.name.bubbleTea": "ຊາໄຂ່ມຸກ",
+  "sticker.name.mango": "ໝາກມ່ວງ",
+  "sticker.name.watermelon": "ໝາກໂມ",
+  "sticker.name.popcorn": "ເຂົ້າໂພດຂົ້ວ",
+  "sticker.name.deal": "ຕົກລົງ",
+  "sticker.name.thumbsDown": "ນິ້ວໂປ້ລົງ",
+  "sticker.name.crown": "ມົງກຸດ",
 };

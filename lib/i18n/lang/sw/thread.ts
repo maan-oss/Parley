@@ -341,37 +341,37 @@ export const sw: Translation<typeof en> = {
   "wallpaper.blush": "Waridi hafifu",
   "wallpaper.peach": "Pichi",
   "wallpaper.butter": "Siagi",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Tafuta stika",
+  "sticker.searchNote": "Inatafuta kwa majina ya stika",
+  "sticker.noResults": "Hakuna stika zinazolingana na “{query}”",
+  "sticker.sections": "Vifurushi vya stika",
+  "sticker.recent": "Za hivi karibuni",
+  "sticker.favourites": "Vipendwa",
+  "sticker.yours": "Stika zako",
+  "sticker.create": "Unda",
+  "sticker.createLabel": "Tengeneza stika kutoka kwa picha",
+  "sticker.sendNamed": "Tuma stika: {name}",
+  "sticker.addFavourite": "Ongeza kwenye vipendwa",
+  "sticker.removeFavourite": "Ondoa kwenye vipendwa",
+  "sticker.favourited": "Imeongezwa kwenye stika unazopenda",
+  "sticker.unfavourited": "Imeondolewa kwenye stika unazopenda",
+  "sticker.favouriteFailed": "Stika hiyo haikuweza kuhifadhiwa kwenye kifaa hiki.",
+  "sticker.delete": "Futa stika",
+  "sticker.deleted": "Stika imefutwa",
+  "sticker.credit": "Stika zinazosonga kutoka Noto Emoji ya Google, chini ya leseni CC BY 4.0",
+  "stickerMaker.title": "Stika mpya",
+  "stickerMaker.preview": "Jinsi stika yako itakavyoonekana",
+  "stickerMaker.hint": "Buruta picha ili kuiweka. Bana au tumia kitelezi ili kuza.",
+  "stickerMaker.zoom": "Kuza",
+  "stickerMaker.zoomIn": "Kuza",
+  "stickerMaker.zoomOut": "Punguza",
+  "stickerMaker.shape": "Umbo la stika",
+  "stickerMaker.rounded": "Pembe za mviringo",
+  "stickerMaker.cutOut": "Kata mtu",
+  "stickerMaker.cutting": "Inamtafuta mtu…",
+  "stickerMaker.noPerson": "Hakuna mtu wa kukata kwenye picha hii, kwa hivyo inabaki na pembe za mviringo.",
+  "stickerMaker.cutFailed": "Kukata hakupatikani kwenye kifaa hiki, kwa hivyo inabaki na pembe za mviringo.",
+  "stickerMaker.outline": "Mpaka mweupe",
+  "stickerMaker.send": "Tuma stika",
+  "sticker.sendPicture": "Tuma stika hii",
 };

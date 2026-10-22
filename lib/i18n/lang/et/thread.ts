@@ -341,37 +341,37 @@ export const et: Translation<typeof en> = {
   "wallpaper.blush": "Õrnroosa",
   "wallpaper.peach": "Virsik",
   "wallpaper.butter": "Võikollane",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Otsi kleepse",
+  "sticker.searchNote": "Otsib kleepsude nimede järgi",
+  "sticker.noResults": "Ükski kleeps ei vasta päringule „{query}“",
+  "sticker.sections": "Kleepsupakid",
+  "sticker.recent": "Hiljutised",
+  "sticker.favourites": "Lemmikud",
+  "sticker.yours": "Teie kleepsud",
+  "sticker.create": "Loo",
+  "sticker.createLabel": "Loo fotost kleeps",
+  "sticker.sendNamed": "Saada kleeps: {name}",
+  "sticker.addFavourite": "Lisa lemmikutesse",
+  "sticker.removeFavourite": "Eemalda lemmikutest",
+  "sticker.favourited": "Lisatud lemmikkleepsude hulka",
+  "sticker.unfavourited": "Eemaldatud lemmikkleepsude hulgast",
+  "sticker.favouriteFailed": "Seda kleepsu ei saanud selles seadmes salvestada.",
+  "sticker.delete": "Kustuta kleeps",
+  "sticker.deleted": "Kleeps kustutati",
+  "sticker.credit": "Animeeritud kleepsud: Google’i Noto Emoji, litsents CC BY 4.0",
+  "stickerMaker.title": "Uus kleeps",
+  "stickerMaker.preview": "Nii näeb teie kleeps välja",
+  "stickerMaker.hint": "Lohistage fotot, et see paika panna. Suumimiseks sõrmitsege või kasutage liugurit.",
+  "stickerMaker.zoom": "Suum",
+  "stickerMaker.zoomIn": "Suumi sisse",
+  "stickerMaker.zoomOut": "Suumi välja",
+  "stickerMaker.shape": "Kleepsu kuju",
+  "stickerMaker.rounded": "Ümardatud",
+  "stickerMaker.cutOut": "Lõika inimene välja",
+  "stickerMaker.cutting": "Inimese otsimine…",
+  "stickerMaker.noPerson": "Sellel fotol pole kedagi välja lõigata, seega jääb kleeps ümardatuks.",
+  "stickerMaker.cutFailed": "Väljalõikamine pole selles seadmes saadaval, seega jääb kleeps ümardatuks.",
+  "stickerMaker.outline": "Valge kontuur",
+  "stickerMaker.send": "Saada kleeps",
+  "sticker.sendPicture": "Saada see kleeps",
 };

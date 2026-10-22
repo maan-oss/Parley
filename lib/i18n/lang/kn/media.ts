@@ -145,126 +145,126 @@ export const kn: Translation<typeof en> = {
   "editor.textItem": "ಪಠ್ಯ: {text}",
   "editor.textHint": "ಸರಿಸಲು ಎಳೆಯಿರಿ, ಗಾತ್ರ ಬದಲಿಸಲು ಅಥವಾ ತಿರುಗಿಸಲು ಪಿಂಚ್ ಮಾಡಿ, ಬದಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ, ಬಾಣದ ಕೀಗಳು ಅದನ್ನು ಸರಿಸುತ್ತವೆ, ಪ್ಲಸ್ ಮತ್ತು ಮೈನಸ್ ಗಾತ್ರ ಬದಲಿಸುತ್ತವೆ, Enter ಅದನ್ನು ಬದಲಿಸುತ್ತದೆ ಮತ್ತು Delete ಅದನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.",
   "editor.releaseToDelete": "ಪಠ್ಯ ಅಳಿಸಲು ಬಿಡಿ",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "ಪ್ರತಿಕ್ರಿಯೆಗಳು",
+  "sticker.pack.love": "ಪ್ರೀತಿ",
+  "sticker.pack.celebrate": "ಸಂಭ್ರಮ",
+  "sticker.pack.feelings": "ಭಾವನೆಗಳು",
+  "sticker.pack.daily": "ಶುಭಾಶಯ ಮತ್ತು ದಿನನಿತ್ಯ",
+  "sticker.pack.animals": "ಪ್ರಾಣಿಗಳು ಮತ್ತು ಆಹಾರ",
+  "sticker.name.laughing": "ನಗು",
+  "sticker.name.rofl": "ಬಿದ್ದು ಬಿದ್ದು ನಗು",
+  "sticker.name.heartEyes": "ಹೃದಯ ಕಣ್ಣುಗಳು",
+  "sticker.name.thumbsUp": "ಥಂಬ್ಸ್ ಅಪ್",
+  "sticker.name.clapping": "ಚಪ್ಪಾಳೆ",
+  "sticker.name.thankYou": "ಧನ್ಯವಾದ",
+  "sticker.name.mindBlown": "ಬೆರಗು",
+  "sticker.name.shocked": "ಆಘಾತ",
+  "sticker.name.eyeRoll": "ಕಣ್ಣು ತಿರುಗಿಸು",
+  "sticker.name.awkward": "ಇರುಸುಮುರುಸು",
+  "sticker.name.peeking": "ಇಣುಕು",
+  "sticker.name.cool": "ಕೂಲ್",
+  "sticker.name.fire": "ಬೆಂಕಿ",
+  "sticker.name.hundred": "ನೂರು",
+  "sticker.name.eyes": "ಕಣ್ಣುಗಳು",
+  "sticker.name.hooray": "ಹುರ್ರೇ",
+  "sticker.name.ok": "ಸರಿ",
+  "sticker.name.salute": "ಸೆಲ್ಯೂಟ್",
+  "sticker.name.redHeart": "ಕೆಂಪು ಹೃದಯ",
+  "sticker.name.inLove": "ಪ್ರೀತಿಯಲ್ಲಿ",
+  "sticker.name.blowingKiss": "ಫ್ಲೈಯಿಂಗ್ ಕಿಸ್",
+  "sticker.name.heartHands": "ಕೈಗಳ ಹೃದಯ",
+  "sticker.name.twoHearts": "ಎರಡು ಹೃದಯಗಳು",
+  "sticker.name.sparklingHeart": "ಮಿನುಗುವ ಹೃದಯ",
+  "sticker.name.beatingHeart": "ಬಡಿಯುವ ಹೃದಯ",
+  "sticker.name.revolvingHearts": "ಸುತ್ತುವ ಹೃದಯಗಳು",
+  "sticker.name.cupid": "ಮನ್ಮಥ",
+  "sticker.name.loveLetter": "ಪ್ರೇಮ ಪತ್ರ",
+  "sticker.name.heartOnFire": "ಉರಿಯುವ ಹೃದಯ",
+  "sticker.name.hug": "ಅಪ್ಪುಗೆ",
+  "sticker.name.bigHug": "ದೊಡ್ಡ ಅಪ್ಪುಗೆ",
+  "sticker.name.heartEyesCat": "ಪ್ರೀತಿಯಲ್ಲಿರುವ ಬೆಕ್ಕು",
+  "sticker.name.rose": "ಗುಲಾಬಿ",
+  "sticker.name.bouquet": "ಹೂಗುಚ್ಛ",
+  "sticker.name.kiss": "ಮುತ್ತು",
+  "sticker.name.brokenHeart": "ಒಡೆದ ಹೃದಯ",
+  "sticker.name.partyPopper": "ಪಾರ್ಟಿ ಪಾಪರ್",
+  "sticker.name.partyFace": "ಪಾರ್ಟಿ ಮೂಡ್",
+  "sticker.name.birthdayCake": "ಹುಟ್ಟುಹಬ್ಬದ ಕೇಕ್",
+  "sticker.name.balloon": "ಬಲೂನ್",
+  "sticker.name.gift": "ಉಡುಗೊರೆ",
+  "sticker.name.confetti": "ಕಾನ್ಫೆಟ್ಟಿ",
+  "sticker.name.pinata": "ಪಿನ್ಯಾಟಾ",
+  "sticker.name.discoBall": "ಡಿಸ್ಕೋ ಬಾಲ್",
+  "sticker.name.champagne": "ಷಾಂಪೇನ್",
+  "sticker.name.cheers": "ಚೀರ್ಸ್",
+  "sticker.name.trophy": "ಟ್ರೋಫಿ",
+  "sticker.name.goldMedal": "ಚಿನ್ನದ ಪದಕ",
+  "sticker.name.sparkles": "ಮಿಂಚು",
+  "sticker.name.diya": "ದೀಪ",
+  "sticker.name.dancing": "ಡ್ಯಾನ್ಸ್",
+  "sticker.name.starStruck": "ಮಂತ್ರಮುಗ್ಧ",
+  "sticker.name.graduation": "ಪದವಿ",
+  "sticker.name.blushing": "ನಾಚಿಕೆ",
+  "sticker.name.wink": "ಕಣ್ಣು ಮಿಟುಕಿಸು",
+  "sticker.name.innocent": "ಮುಗ್ಧ",
+  "sticker.name.silly": "ತುಂಟತನ",
+  "sticker.name.sad": "ದುಃಖ",
+  "sticker.name.crying": "ಅಳು",
+  "sticker.name.pleading": "ದಯವಿಟ್ಟು",
+  "sticker.name.touched": "ಭಾವುಕ",
+  "sticker.name.pensive": "ಬೇಸರ",
+  "sticker.name.angry": "ಕೋಪ",
+  "sticker.name.cursing": "ಬೈಗುಳ",
+  "sticker.name.huffing": "ಕಿರಿಕಿರಿ",
+  "sticker.name.sleeping": "ನಿದ್ದೆ",
+  "sticker.name.yawning": "ಆಕಳಿಕೆ",
+  "sticker.name.thinking": "ಯೋಚನೆ",
+  "sticker.name.nervous": "ಆತಂಕ",
+  "sticker.name.phew": "ಅಬ್ಬಾ",
+  "sticker.name.embarrassed": "ಮುಜುಗರ",
+  "sticker.name.melting": "ಕರಗುವುದು",
+  "sticker.name.sick": "ಅನಾರೋಗ್ಯ",
+  "sticker.name.hi": "ಹಾಯ್",
+  "sticker.name.goodMorning": "ಶುಭೋದಯ",
+  "sticker.name.goodNight": "ಶುಭ ರಾತ್ರಿ",
+  "sticker.name.coffee": "ಕಾಫಿ",
+  "sticker.name.chai": "ಚಹಾ",
+  "sticker.name.callMe": "ಕರೆ ಮಾಡಿ",
+  "sticker.name.peace": "ಶಾಂತಿ",
+  "sticker.name.fingersCrossed": "ಶುಭವಾಗಲಿ",
+  "sticker.name.wakeUp": "ಏಳಿ",
+  "sticker.name.wait": "ಕಾಯಿರಿ",
+  "sticker.name.onMyWay": "ದಾರಿಯಲ್ಲಿದ್ದೇನೆ",
+  "sticker.name.flying": "ವಿಮಾನ ಪ್ರಯಾಣ",
+  "sticker.name.home": "ಮನೆ",
+  "sticker.name.working": "ಕೆಲಸ",
+  "sticker.name.studying": "ಓದು",
+  "sticker.name.foodTime": "ಊಟದ ಸಮಯ",
+  "sticker.name.letsTalk": "ಮಾತಾಡೋಣ",
+  "sticker.name.rainy": "ಮಳೆಯ ದಿನ",
+  "sticker.name.rainbow": "ಕಾಮನಬಿಲ್ಲು",
+  "sticker.name.onIt": "ಈಗಲೇ",
+  "sticker.name.seeNoEvil": "ಕೆಟ್ಟದ್ದನ್ನು ನೋಡಬೇಡ",
+  "sticker.name.dog": "ನಾಯಿ",
+  "sticker.name.laughingCat": "ನಗುವ ಬೆಕ್ಕು",
+  "sticker.name.panda": "ಪಾಂಡಾ",
+  "sticker.name.fox": "ನರಿ",
+  "sticker.name.bear": "ಕರಡಿ",
+  "sticker.name.lion": "ಸಿಂಹ",
+  "sticker.name.frog": "ಕಪ್ಪೆ",
+  "sticker.name.penguin": "ಪೆಂಗ್ವಿನ್",
+  "sticker.name.unicorn": "ಯೂನಿಕಾರ್ನ್",
+  "sticker.name.butterfly": "ಚಿಟ್ಟೆ",
+  "sticker.name.sloth": "ಸ್ಲಾತ್",
+  "sticker.name.pizza": "ಪಿಜ್ಜಾ",
+  "sticker.name.burger": "ಬರ್ಗರ್",
+  "sticker.name.doughnut": "ಡೋನಟ್",
+  "sticker.name.iceCream": "ಐಸ್ ಕ್ರೀಮ್",
+  "sticker.name.bubbleTea": "ಬಬಲ್ ಟೀ",
+  "sticker.name.mango": "ಮಾವು",
+  "sticker.name.watermelon": "ಕಲ್ಲಂಗಡಿ",
+  "sticker.name.popcorn": "ಪಾಪ್‌ಕಾರ್ನ್",
+  "sticker.name.deal": "ಡೀಲ್",
+  "sticker.name.thumbsDown": "ಥಂಬ್ಸ್ ಡೌನ್",
+  "sticker.name.crown": "ಕಿರೀಟ",
 };

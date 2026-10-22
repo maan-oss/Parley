@@ -341,37 +341,37 @@ export const ps: Translation<typeof en> = {
   "wallpaper.blush": "روښانه ګلابي",
   "wallpaper.peach": "شفتالو",
   "wallpaper.butter": "کوچ",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "سټیکرونه ولټوئ",
+  "sticker.searchNote": "د سټیکرونو نومونه لټوي",
+  "sticker.noResults": "هیڅ سټیکر د “{query}” سره سمون نه خوري",
+  "sticker.sections": "د سټیکرونو بستې",
+  "sticker.recent": "وروستي",
+  "sticker.favourites": "خوښې",
+  "sticker.yours": "ستاسو سټیکرونه",
+  "sticker.create": "جوړ کړئ",
+  "sticker.createLabel": "له عکس څخه سټیکر جوړ کړئ",
+  "sticker.sendNamed": "سټیکر ولېږئ: {name}",
+  "sticker.addFavourite": "خوښو ته اضافه کړئ",
+  "sticker.removeFavourite": "له خوښو لرې کړئ",
+  "sticker.favourited": "د خوښې سټیکرونو ته اضافه شو",
+  "sticker.unfavourited": "د خوښې سټیکرونو څخه لرې شو",
+  "sticker.favouriteFailed": "هغه سټیکر پدې وسیله کې خوندي نشو.",
+  "sticker.delete": "سټیکر حذف کړئ",
+  "sticker.deleted": "سټیکر حذف شو",
+  "sticker.credit": "د Google له Noto Emoji څخه متحرک سټیکرونه، د CC BY 4.0 جواز لاندې",
+  "stickerMaker.title": "نوی سټیکر",
+  "stickerMaker.preview": "ستاسو سټیکر به داسې ښکاري",
+  "stickerMaker.hint": "د ځای پر ځای کولو لپاره عکس کش کړئ. د لوی کولو لپاره دوې ګوتې بیلې کړئ یا سلایډر وکاروئ.",
+  "stickerMaker.zoom": "اندازه",
+  "stickerMaker.zoomIn": "لوی کړئ",
+  "stickerMaker.zoomOut": "کوچنی کړئ",
+  "stickerMaker.shape": "د سټیکر بڼه",
+  "stickerMaker.rounded": "ګردي",
+  "stickerMaker.cutOut": "شخص جلا کړئ",
+  "stickerMaker.cutting": "شخص لټول کېږي…",
+  "stickerMaker.noPerson": "پدې عکس کې د جلا کولو لپاره هیڅوک نشته، نو سټیکر ګرد پاتې کېږي.",
+  "stickerMaker.cutFailed": "پدې وسیله کې د شخص جلا کول شتون نه لري، نو سټیکر ګرد پاتې کېږي.",
+  "stickerMaker.outline": "سپینه څنډه",
+  "stickerMaker.send": "سټیکر ولېږئ",
+  "sticker.sendPicture": "دا سټیکر ولېږئ",
 };

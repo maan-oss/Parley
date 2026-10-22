@@ -153,126 +153,126 @@ export const it: Translation<typeof en> = {
   "editor.textItem": "Testo: {text}",
   "editor.textHint": "Trascini per spostarlo, pizzichi per ridimensionarlo o ruotarlo, tocchi per modificarlo. Con la tastiera, i tasti freccia lo spostano, + e − lo ridimensionano, Invio lo modifica e Canc lo rimuove.",
   "editor.releaseToDelete": "Rilasci per eliminare il testo",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Reazioni",
+  "sticker.pack.love": "Amore",
+  "sticker.pack.celebrate": "Festa",
+  "sticker.pack.feelings": "Emozioni",
+  "sticker.pack.daily": "Saluti e vita quotidiana",
+  "sticker.pack.animals": "Animali e cibo",
+  "sticker.name.laughing": "Risata",
+  "sticker.name.rofl": "Morto dal ridere",
+  "sticker.name.heartEyes": "Occhi a cuore",
+  "sticker.name.thumbsUp": "Pollice in su",
+  "sticker.name.clapping": "Applausi",
+  "sticker.name.thankYou": "Grazie",
+  "sticker.name.mindBlown": "Testa che esplode",
+  "sticker.name.shocked": "Scioccato",
+  "sticker.name.eyeRoll": "Occhi al cielo",
+  "sticker.name.awkward": "Che disagio",
+  "sticker.name.peeking": "Sbirciata",
+  "sticker.name.cool": "Figo",
+  "sticker.name.fire": "Fuoco",
+  "sticker.name.hundred": "Cento",
+  "sticker.name.eyes": "Occhi",
+  "sticker.name.hooray": "Evviva",
+  "sticker.name.ok": "OK",
+  "sticker.name.salute": "Saluto militare",
+  "sticker.name.redHeart": "Cuore rosso",
+  "sticker.name.inLove": "Innamorato",
+  "sticker.name.blowingKiss": "Bacio volante",
+  "sticker.name.heartHands": "Mani a cuore",
+  "sticker.name.twoHearts": "Due cuori",
+  "sticker.name.sparklingHeart": "Cuore scintillante",
+  "sticker.name.beatingHeart": "Cuore che batte",
+  "sticker.name.revolvingHearts": "Cuori che girano",
+  "sticker.name.cupid": "Cupido",
+  "sticker.name.loveLetter": "Lettera d’amore",
+  "sticker.name.heartOnFire": "Cuore in fiamme",
+  "sticker.name.hug": "Abbraccio",
+  "sticker.name.bigHug": "Abbraccio forte",
+  "sticker.name.heartEyesCat": "Gatto innamorato",
+  "sticker.name.rose": "Rosa",
+  "sticker.name.bouquet": "Mazzo di fiori",
+  "sticker.name.kiss": "Bacio",
+  "sticker.name.brokenHeart": "Cuore spezzato",
+  "sticker.name.partyPopper": "Sparacoriandoli",
+  "sticker.name.partyFace": "Faccia da festa",
+  "sticker.name.birthdayCake": "Torta di compleanno",
+  "sticker.name.balloon": "Palloncino",
+  "sticker.name.gift": "Regalo",
+  "sticker.name.confetti": "Coriandoli",
+  "sticker.name.pinata": "Pignatta",
+  "sticker.name.discoBall": "Palla da discoteca",
+  "sticker.name.champagne": "Champagne",
+  "sticker.name.cheers": "Cin cin",
+  "sticker.name.trophy": "Coppa",
+  "sticker.name.goldMedal": "Medaglia d’oro",
+  "sticker.name.sparkles": "Scintille",
+  "sticker.name.diya": "Lampada a olio",
+  "sticker.name.dancing": "Ballo",
+  "sticker.name.starStruck": "Abbagliato",
+  "sticker.name.graduation": "Laurea",
+  "sticker.name.blushing": "Arrossito",
+  "sticker.name.wink": "Occhiolino",
+  "sticker.name.innocent": "Innocente",
+  "sticker.name.silly": "Pazzerello",
+  "sticker.name.sad": "Triste",
+  "sticker.name.crying": "Pianto",
+  "sticker.name.pleading": "Supplica",
+  "sticker.name.touched": "Commosso",
+  "sticker.name.pensive": "Giù di morale",
+  "sticker.name.angry": "Arrabbiato",
+  "sticker.name.cursing": "Parolacce",
+  "sticker.name.huffing": "Sbuffo",
+  "sticker.name.sleeping": "Dormire",
+  "sticker.name.yawning": "Sbadiglio",
+  "sticker.name.thinking": "Pensieroso",
+  "sticker.name.nervous": "Nervoso",
+  "sticker.name.phew": "Che sollievo",
+  "sticker.name.embarrassed": "Imbarazzato",
+  "sticker.name.melting": "Mi sciolgo",
+  "sticker.name.sick": "Malato",
+  "sticker.name.hi": "Ciao",
+  "sticker.name.goodMorning": "Buongiorno",
+  "sticker.name.goodNight": "Buonanotte",
+  "sticker.name.coffee": "Caffè",
+  "sticker.name.chai": "Tè chai",
+  "sticker.name.callMe": "Chiamami",
+  "sticker.name.peace": "Pace",
+  "sticker.name.fingersCrossed": "Dita incrociate",
+  "sticker.name.wakeUp": "Sveglia",
+  "sticker.name.wait": "Aspetta",
+  "sticker.name.onMyWay": "Sto arrivando",
+  "sticker.name.flying": "In volo",
+  "sticker.name.home": "Casa",
+  "sticker.name.working": "Al lavoro",
+  "sticker.name.studying": "Studio",
+  "sticker.name.foodTime": "Ora di mangiare",
+  "sticker.name.letsTalk": "Parliamone",
+  "sticker.name.rainy": "Giornata di pioggia",
+  "sticker.name.rainbow": "Arcobaleno",
+  "sticker.name.onIt": "Ci penso io",
+  "sticker.name.seeNoEvil": "Non vedo",
+  "sticker.name.dog": "Cane",
+  "sticker.name.laughingCat": "Gatto che ride",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Volpe",
+  "sticker.name.bear": "Orso",
+  "sticker.name.lion": "Leone",
+  "sticker.name.frog": "Rana",
+  "sticker.name.penguin": "Pinguino",
+  "sticker.name.unicorn": "Unicorno",
+  "sticker.name.butterfly": "Farfalla",
+  "sticker.name.sloth": "Bradipo",
+  "sticker.name.pizza": "Pizza",
+  "sticker.name.burger": "Hamburger",
+  "sticker.name.doughnut": "Ciambella",
+  "sticker.name.iceCream": "Gelato",
+  "sticker.name.bubbleTea": "Bubble tea",
+  "sticker.name.mango": "Mango",
+  "sticker.name.watermelon": "Anguria",
+  "sticker.name.popcorn": "Popcorn",
+  "sticker.name.deal": "Affare fatto",
+  "sticker.name.thumbsDown": "Pollice in giù",
+  "sticker.name.crown": "Corona",
 };

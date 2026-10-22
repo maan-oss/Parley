@@ -146,126 +146,126 @@ export const vi: Translation<typeof en> = {
   "editor.textItem": "Chữ: {text}",
   "editor.textHint": "Kéo để di chuyển, chụm hai ngón tay để đổi kích thước hoặc xoay, chạm để sửa. Với bàn phím, phím mũi tên để di chuyển, phím cộng và trừ để đổi kích thước, Enter để sửa và Delete để xóa.",
   "editor.releaseToDelete": "Thả ra để xóa chữ",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Biểu cảm",
+  "sticker.pack.love": "Tình yêu",
+  "sticker.pack.celebrate": "Ăn mừng",
+  "sticker.pack.feelings": "Cảm xúc",
+  "sticker.pack.daily": "Chào hỏi & thường ngày",
+  "sticker.pack.animals": "Động vật & đồ ăn",
+  "sticker.name.laughing": "Cười chảy nước mắt",
+  "sticker.name.rofl": "Cười lăn lộn",
+  "sticker.name.heartEyes": "Mắt trái tim",
+  "sticker.name.thumbsUp": "Ngón cái lên",
+  "sticker.name.clapping": "Vỗ tay",
+  "sticker.name.thankYou": "Cảm ơn",
+  "sticker.name.mindBlown": "Nổ não",
+  "sticker.name.shocked": "Sốc",
+  "sticker.name.eyeRoll": "Đảo mắt",
+  "sticker.name.awkward": "Khó xử",
+  "sticker.name.peeking": "Nhìn trộm",
+  "sticker.name.cool": "Ngầu",
+  "sticker.name.fire": "Lửa",
+  "sticker.name.hundred": "100 điểm",
+  "sticker.name.eyes": "Đôi mắt",
+  "sticker.name.hooray": "Hoan hô",
+  "sticker.name.ok": "OK",
+  "sticker.name.salute": "Chào nghiêm",
+  "sticker.name.redHeart": "Tim đỏ",
+  "sticker.name.inLove": "Đang yêu",
+  "sticker.name.blowingKiss": "Hôn gió",
+  "sticker.name.heartHands": "Tay trái tim",
+  "sticker.name.twoHearts": "Hai trái tim",
+  "sticker.name.sparklingHeart": "Tim lấp lánh",
+  "sticker.name.beatingHeart": "Tim đập",
+  "sticker.name.revolvingHearts": "Tim xoay",
+  "sticker.name.cupid": "Thần tình yêu",
+  "sticker.name.loveLetter": "Thư tình",
+  "sticker.name.heartOnFire": "Tim bốc cháy",
+  "sticker.name.hug": "Ôm",
+  "sticker.name.bigHug": "Ôm thật chặt",
+  "sticker.name.heartEyesCat": "Mèo mê mẩn",
+  "sticker.name.rose": "Hoa hồng",
+  "sticker.name.bouquet": "Bó hoa",
+  "sticker.name.kiss": "Nụ hôn",
+  "sticker.name.brokenHeart": "Tim vỡ",
+  "sticker.name.partyPopper": "Chúc mừng",
+  "sticker.name.partyFace": "Tiệc tùng",
+  "sticker.name.birthdayCake": "Bánh sinh nhật",
+  "sticker.name.balloon": "Bóng bay",
+  "sticker.name.gift": "Quà",
+  "sticker.name.confetti": "Pháo giấy",
+  "sticker.name.pinata": "Piñata",
+  "sticker.name.discoBall": "Quả cầu disco",
+  "sticker.name.champagne": "Sâm panh",
+  "sticker.name.cheers": "Cụng ly",
+  "sticker.name.trophy": "Cúp",
+  "sticker.name.goldMedal": "Huy chương vàng",
+  "sticker.name.sparkles": "Lấp lánh",
+  "sticker.name.diya": "Đèn dầu",
+  "sticker.name.dancing": "Nhảy múa",
+  "sticker.name.starStruck": "Mắt sao",
+  "sticker.name.graduation": "Tốt nghiệp",
+  "sticker.name.blushing": "E thẹn",
+  "sticker.name.wink": "Nháy mắt",
+  "sticker.name.innocent": "Ngây thơ",
+  "sticker.name.silly": "Tinh nghịch",
+  "sticker.name.sad": "Buồn",
+  "sticker.name.crying": "Khóc",
+  "sticker.name.pleading": "Năn nỉ",
+  "sticker.name.touched": "Xúc động",
+  "sticker.name.pensive": "Trầm tư",
+  "sticker.name.angry": "Tức giận",
+  "sticker.name.cursing": "Chửi thề",
+  "sticker.name.huffing": "Bực bội",
+  "sticker.name.sleeping": "Ngủ",
+  "sticker.name.yawning": "Ngáp",
+  "sticker.name.thinking": "Suy nghĩ",
+  "sticker.name.nervous": "Lo lắng",
+  "sticker.name.phew": "Phù",
+  "sticker.name.embarrassed": "Xấu hổ",
+  "sticker.name.melting": "Tan chảy",
+  "sticker.name.sick": "Bị ốm",
+  "sticker.name.hi": "Xin chào",
+  "sticker.name.goodMorning": "Chào buổi sáng",
+  "sticker.name.goodNight": "Chúc ngủ ngon",
+  "sticker.name.coffee": "Cà phê",
+  "sticker.name.chai": "Trà",
+  "sticker.name.callMe": "Gọi mình nhé",
+  "sticker.name.peace": "Hòa bình",
+  "sticker.name.fingersCrossed": "Cầu may",
+  "sticker.name.wakeUp": "Dậy đi",
+  "sticker.name.wait": "Chờ chút",
+  "sticker.name.onMyWay": "Đang tới",
+  "sticker.name.flying": "Bay",
+  "sticker.name.home": "Nhà",
+  "sticker.name.working": "Làm việc",
+  "sticker.name.studying": "Học bài",
+  "sticker.name.foodTime": "Giờ ăn",
+  "sticker.name.letsTalk": "Nói chuyện nhé",
+  "sticker.name.rainy": "Ngày mưa",
+  "sticker.name.rainbow": "Cầu vồng",
+  "sticker.name.onIt": "Làm ngay",
+  "sticker.name.seeNoEvil": "Không thấy gì",
+  "sticker.name.dog": "Chó",
+  "sticker.name.laughingCat": "Mèo cười",
+  "sticker.name.panda": "Gấu trúc",
+  "sticker.name.fox": "Cáo",
+  "sticker.name.bear": "Gấu",
+  "sticker.name.lion": "Sư tử",
+  "sticker.name.frog": "Ếch",
+  "sticker.name.penguin": "Chim cánh cụt",
+  "sticker.name.unicorn": "Kỳ lân",
+  "sticker.name.butterfly": "Bươm bướm",
+  "sticker.name.sloth": "Con lười",
+  "sticker.name.pizza": "Pizza",
+  "sticker.name.burger": "Hamburger",
+  "sticker.name.doughnut": "Bánh donut",
+  "sticker.name.iceCream": "Kem",
+  "sticker.name.bubbleTea": "Trà sữa",
+  "sticker.name.mango": "Xoài",
+  "sticker.name.watermelon": "Dưa hấu",
+  "sticker.name.popcorn": "Bỏng ngô",
+  "sticker.name.deal": "Chốt",
+  "sticker.name.thumbsDown": "Ngón cái xuống",
+  "sticker.name.crown": "Vương miện",
 };

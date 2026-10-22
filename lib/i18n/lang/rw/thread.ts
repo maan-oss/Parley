@@ -341,37 +341,37 @@ export const rw: Translation<typeof en> = {
   "wallpaper.blush": "Iroza ryoroshye",
   "wallpaper.peach": "Icunga ryoroshye",
   "wallpaper.butter": "Amavuta",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Shakisha ibisitikeri",
+  "sticker.searchNote": "Ishakisha mu mazina y’ibisitikeri",
+  "sticker.noResults": "Nta sitikeri ihuye na “{query}”",
+  "sticker.sections": "Amapaki y’ibisitikeri",
+  "sticker.recent": "Ibya vuba",
+  "sticker.favourites": "Ibyo ukunda",
+  "sticker.yours": "Ibisitikeri byawe",
+  "sticker.create": "Kora",
+  "sticker.createLabel": "Kora isitikeri uhereye ku ifoto",
+  "sticker.sendNamed": "Ohereza isitikeri: {name}",
+  "sticker.addFavourite": "Ongeraho mu byo ukunda",
+  "sticker.removeFavourite": "Kuramo mu byo ukunda",
+  "sticker.favourited": "Yongewe mu bisitikeri ukunda",
+  "sticker.unfavourited": "Yakuwe mu bisitikeri ukunda",
+  "sticker.favouriteFailed": "Iyo sitikeri ntiyashoboye kubikwa kuri iki gikoresho.",
+  "sticker.delete": "Siba isitikeri",
+  "sticker.deleted": "Isitikeri yasibwe",
+  "sticker.credit": "Ibisitikeri byimuka biva muri Noto Emoji ya Google, bifite uruhushya rwa CC BY 4.0",
+  "stickerMaker.title": "Isitikeri nshya",
+  "stickerMaker.preview": "Uko isitikeri yawe izagaragara",
+  "stickerMaker.hint": "Kurura ifoto kugira ngo uyishyire aho ushaka. Funga intoki cyangwa ukoreshe akanyerereza kugira ngo wegereze.",
+  "stickerMaker.zoom": "Kwegereza",
+  "stickerMaker.zoomIn": "Egereza",
+  "stickerMaker.zoomOut": "Gabanya kwegereza",
+  "stickerMaker.shape": "Imiterere y’isitikeri",
+  "stickerMaker.rounded": "Impande zizengurutse",
+  "stickerMaker.cutOut": "Kata umuntu",
+  "stickerMaker.cutting": "Turashaka umuntu…",
+  "stickerMaker.noPerson": "Nta muntu uri muri iyi foto wo gukatwa, bityo isitikeri igumana impande zizengurutse.",
+  "stickerMaker.cutFailed": "Gukata ntibiboneka kuri iki gikoresho, bityo isitikeri igumana impande zizengurutse.",
+  "stickerMaker.outline": "Urubibi rwera",
+  "stickerMaker.send": "Ohereza isitikeri",
+  "sticker.sendPicture": "Ohereza iyi sitikeri",
 };

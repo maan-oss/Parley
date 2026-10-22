@@ -146,126 +146,126 @@ export const ka: Translation<typeof en> = {
   "editor.textItem": "ტექსტი: {text}",
   "editor.textHint": "გადაათრიეთ გადასაადგილებლად, ორი თითით შეცვალეთ ზომა ან შეატრიალეთ, შეეხეთ შესაცვლელად. კლავიატურით: ისრები გადაადგილებს, პლუსი და მინუსი ზომას ცვლის, Enter ცვლის, Delete კი შლის.",
   "editor.releaseToDelete": "გაუშვით ტექსტის წასაშლელად",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "რეაქციები",
+  "sticker.pack.love": "სიყვარული",
+  "sticker.pack.celebrate": "ზეიმი",
+  "sticker.pack.feelings": "გრძნობები",
+  "sticker.pack.daily": "მისალმებები და ყოველდღიური",
+  "sticker.pack.animals": "ცხოველები და საჭმელი",
+  "sticker.name.laughing": "სიცილი",
+  "sticker.name.rofl": "სიცილით ვკვდები",
+  "sticker.name.heartEyes": "გულიანი თვალები",
+  "sticker.name.thumbsUp": "ცერი ზემოთ",
+  "sticker.name.clapping": "ტაში",
+  "sticker.name.thankYou": "მადლობა",
+  "sticker.name.mindBlown": "გაოგნებული",
+  "sticker.name.shocked": "შოკში",
+  "sticker.name.eyeRoll": "თვალების ტრიალი",
+  "sticker.name.awkward": "უხერხული",
+  "sticker.name.peeking": "მალულად ყურება",
+  "sticker.name.cool": "მაგარი",
+  "sticker.name.fire": "ცეცხლი",
+  "sticker.name.hundred": "ასი",
+  "sticker.name.eyes": "თვალები",
+  "sticker.name.hooray": "ვაშა",
+  "sticker.name.ok": "კარგი",
+  "sticker.name.salute": "სალუტი",
+  "sticker.name.redHeart": "წითელი გული",
+  "sticker.name.inLove": "შეყვარებული",
+  "sticker.name.blowingKiss": "ჰაეროვანი კოცნა",
+  "sticker.name.heartHands": "გული ხელებით",
+  "sticker.name.twoHearts": "ორი გული",
+  "sticker.name.sparklingHeart": "მბრწყინავი გული",
+  "sticker.name.beatingHeart": "მფეთქავი გული",
+  "sticker.name.revolvingHearts": "მბრუნავი გულები",
+  "sticker.name.cupid": "ამური",
+  "sticker.name.loveLetter": "სასიყვარულო წერილი",
+  "sticker.name.heartOnFire": "ანთებული გული",
+  "sticker.name.hug": "ჩახუტება",
+  "sticker.name.bigHug": "დიდი ჩახუტება",
+  "sticker.name.heartEyesCat": "შეყვარებული კატა",
+  "sticker.name.rose": "ვარდი",
+  "sticker.name.bouquet": "თაიგული",
+  "sticker.name.kiss": "კოცნა",
+  "sticker.name.brokenHeart": "გატეხილი გული",
+  "sticker.name.partyPopper": "მილოცვა",
+  "sticker.name.partyFace": "წვეულება",
+  "sticker.name.birthdayCake": "დაბადების დღის ტორტი",
+  "sticker.name.balloon": "ბუშტი",
+  "sticker.name.gift": "საჩუქარი",
+  "sticker.name.confetti": "კონფეტი",
+  "sticker.name.pinata": "პინიატა",
+  "sticker.name.discoBall": "დისკო ბურთი",
+  "sticker.name.champagne": "შამპანური",
+  "sticker.name.cheers": "გაგვიმარჯოს",
+  "sticker.name.trophy": "თასი",
+  "sticker.name.goldMedal": "ოქროს მედალი",
+  "sticker.name.sparkles": "ნაპერწკლები",
+  "sticker.name.diya": "ზეთის ლამპარი",
+  "sticker.name.dancing": "ცეკვა",
+  "sticker.name.starStruck": "აღფრთოვანებული",
+  "sticker.name.graduation": "კურსდამთავრებული",
+  "sticker.name.blushing": "გაწითლებული",
+  "sticker.name.wink": "თვალის ჩაკვრა",
+  "sticker.name.innocent": "ანგელოზი",
+  "sticker.name.silly": "სულელური",
+  "sticker.name.sad": "მოწყენილი",
+  "sticker.name.crying": "ტირილი",
+  "sticker.name.pleading": "თხოვნა",
+  "sticker.name.touched": "გულაჩუყებული",
+  "sticker.name.pensive": "ჩაფიქრებული",
+  "sticker.name.angry": "გაბრაზებული",
+  "sticker.name.cursing": "გინება",
+  "sticker.name.huffing": "გაღიზიანებული",
+  "sticker.name.sleeping": "ძილი",
+  "sticker.name.yawning": "მთქნარება",
+  "sticker.name.thinking": "ფიქრი",
+  "sticker.name.nervous": "ნერვიული",
+  "sticker.name.phew": "უჰ",
+  "sticker.name.embarrassed": "შერცხვენილი",
+  "sticker.name.melting": "დნობა",
+  "sticker.name.sick": "ავადმყოფი",
+  "sticker.name.hi": "გამარჯობა",
+  "sticker.name.goodMorning": "დილა მშვიდობისა",
+  "sticker.name.goodNight": "ღამე მშვიდობისა",
+  "sticker.name.coffee": "ყავა",
+  "sticker.name.chai": "ჩაი",
+  "sticker.name.callMe": "დამირეკე",
+  "sticker.name.peace": "მშვიდობა",
+  "sticker.name.fingersCrossed": "გადაჯვარედინებული თითები",
+  "sticker.name.wakeUp": "გაიღვიძე",
+  "sticker.name.wait": "მოიცადე",
+  "sticker.name.onMyWay": "გზაში ვარ",
+  "sticker.name.flying": "ფრენა",
+  "sticker.name.home": "სახლი",
+  "sticker.name.working": "მუშაობა",
+  "sticker.name.studying": "სწავლა",
+  "sticker.name.foodTime": "ჭამის დროა",
+  "sticker.name.letsTalk": "ვილაპარაკოთ",
+  "sticker.name.rainy": "წვიმიანი დღე",
+  "sticker.name.rainbow": "ცისარტყელა",
+  "sticker.name.onIt": "ახლავე",
+  "sticker.name.seeNoEvil": "ვერაფერს ვხედავ",
+  "sticker.name.dog": "ძაღლი",
+  "sticker.name.laughingCat": "მოცინარი კატა",
+  "sticker.name.panda": "პანდა",
+  "sticker.name.fox": "მელა",
+  "sticker.name.bear": "დათვი",
+  "sticker.name.lion": "ლომი",
+  "sticker.name.frog": "ბაყაყი",
+  "sticker.name.penguin": "პინგვინი",
+  "sticker.name.unicorn": "ერთრქა",
+  "sticker.name.butterfly": "პეპელა",
+  "sticker.name.sloth": "ზარმაცა",
+  "sticker.name.pizza": "პიცა",
+  "sticker.name.burger": "ბურგერი",
+  "sticker.name.doughnut": "დონატი",
+  "sticker.name.iceCream": "ნაყინი",
+  "sticker.name.bubbleTea": "ბაბლ თი",
+  "sticker.name.mango": "მანგო",
+  "sticker.name.watermelon": "საზამთრო",
+  "sticker.name.popcorn": "პოპკორნი",
+  "sticker.name.deal": "შევთანხმდით",
+  "sticker.name.thumbsDown": "ცერი ქვემოთ",
+  "sticker.name.crown": "გვირგვინი",
 };

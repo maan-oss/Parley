@@ -146,126 +146,126 @@ export const ja: Translation<typeof en> = {
   "editor.textItem": "テキスト：{text}",
   "editor.textHint": "ドラッグで移動、ピンチでサイズ変更や回転、タップで編集できます。キーボードでは、矢印キーで移動、プラスとマイナスでサイズ変更、Enter で編集、Delete で削除します。",
   "editor.releaseToDelete": "指を離すとテキストを削除します",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "リアクション",
+  "sticker.pack.love": "ラブ",
+  "sticker.pack.celebrate": "お祝い",
+  "sticker.pack.feelings": "気持ち",
+  "sticker.pack.daily": "あいさつと日常",
+  "sticker.pack.animals": "動物と食べ物",
+  "sticker.name.laughing": "爆笑",
+  "sticker.name.rofl": "笑い転げる",
+  "sticker.name.heartEyes": "目がハート",
+  "sticker.name.thumbsUp": "いいね",
+  "sticker.name.clapping": "拍手",
+  "sticker.name.thankYou": "ありがとう",
+  "sticker.name.mindBlown": "衝撃",
+  "sticker.name.shocked": "びっくり",
+  "sticker.name.eyeRoll": "あきれ顔",
+  "sticker.name.awkward": "気まずい",
+  "sticker.name.peeking": "チラ見",
+  "sticker.name.cool": "クール",
+  "sticker.name.fire": "炎",
+  "sticker.name.hundred": "100点",
+  "sticker.name.eyes": "目",
+  "sticker.name.hooray": "バンザイ",
+  "sticker.name.ok": "OK",
+  "sticker.name.salute": "敬礼",
+  "sticker.name.redHeart": "赤いハート",
+  "sticker.name.inLove": "ラブラブ",
+  "sticker.name.blowingKiss": "投げキス",
+  "sticker.name.heartHands": "ハートの手",
+  "sticker.name.twoHearts": "ふたつのハート",
+  "sticker.name.sparklingHeart": "キラキラハート",
+  "sticker.name.beatingHeart": "ドキドキ",
+  "sticker.name.revolvingHearts": "くるくるハート",
+  "sticker.name.cupid": "キューピッド",
+  "sticker.name.loveLetter": "ラブレター",
+  "sticker.name.heartOnFire": "燃えるハート",
+  "sticker.name.hug": "ハグ",
+  "sticker.name.bigHug": "ぎゅっとハグ",
+  "sticker.name.heartEyesCat": "恋するネコ",
+  "sticker.name.rose": "バラ",
+  "sticker.name.bouquet": "花束",
+  "sticker.name.kiss": "キス",
+  "sticker.name.brokenHeart": "失恋",
+  "sticker.name.partyPopper": "クラッカー",
+  "sticker.name.partyFace": "パーティー",
+  "sticker.name.birthdayCake": "バースデーケーキ",
+  "sticker.name.balloon": "風船",
+  "sticker.name.gift": "プレゼント",
+  "sticker.name.confetti": "紙吹雪",
+  "sticker.name.pinata": "ピニャータ",
+  "sticker.name.discoBall": "ミラーボール",
+  "sticker.name.champagne": "シャンパン",
+  "sticker.name.cheers": "乾杯",
+  "sticker.name.trophy": "トロフィー",
+  "sticker.name.goldMedal": "金メダル",
+  "sticker.name.sparkles": "キラキラ",
+  "sticker.name.diya": "ディヤ",
+  "sticker.name.dancing": "ダンス",
+  "sticker.name.starStruck": "目がキラキラ",
+  "sticker.name.graduation": "卒業",
+  "sticker.name.blushing": "照れ笑い",
+  "sticker.name.wink": "ウインク",
+  "sticker.name.innocent": "天使",
+  "sticker.name.silly": "おふざけ",
+  "sticker.name.sad": "悲しい",
+  "sticker.name.crying": "号泣",
+  "sticker.name.pleading": "お願い",
+  "sticker.name.touched": "感動",
+  "sticker.name.pensive": "しょんぼり",
+  "sticker.name.angry": "怒り",
+  "sticker.name.cursing": "激怒",
+  "sticker.name.huffing": "ぷんぷん",
+  "sticker.name.sleeping": "寝てる",
+  "sticker.name.yawning": "あくび",
+  "sticker.name.thinking": "考え中",
+  "sticker.name.nervous": "冷や汗",
+  "sticker.name.phew": "ふう",
+  "sticker.name.embarrassed": "赤面",
+  "sticker.name.melting": "とける",
+  "sticker.name.sick": "体調不良",
+  "sticker.name.hi": "やあ",
+  "sticker.name.goodMorning": "おはよう",
+  "sticker.name.goodNight": "おやすみ",
+  "sticker.name.coffee": "コーヒー",
+  "sticker.name.chai": "チャイ",
+  "sticker.name.callMe": "電話して",
+  "sticker.name.peace": "ピース",
+  "sticker.name.fingersCrossed": "幸運を祈って",
+  "sticker.name.wakeUp": "起きて",
+  "sticker.name.wait": "待って",
+  "sticker.name.onMyWay": "今向かってる",
+  "sticker.name.flying": "飛行機",
+  "sticker.name.home": "家",
+  "sticker.name.working": "仕事中",
+  "sticker.name.studying": "勉強中",
+  "sticker.name.foodTime": "ごはんの時間",
+  "sticker.name.letsTalk": "話そう",
+  "sticker.name.rainy": "雨の日",
+  "sticker.name.rainbow": "虹",
+  "sticker.name.onIt": "すぐやる",
+  "sticker.name.seeNoEvil": "見ざる",
+  "sticker.name.dog": "イヌ",
+  "sticker.name.laughingCat": "笑うネコ",
+  "sticker.name.panda": "パンダ",
+  "sticker.name.fox": "キツネ",
+  "sticker.name.bear": "クマ",
+  "sticker.name.lion": "ライオン",
+  "sticker.name.frog": "カエル",
+  "sticker.name.penguin": "ペンギン",
+  "sticker.name.unicorn": "ユニコーン",
+  "sticker.name.butterfly": "チョウ",
+  "sticker.name.sloth": "ナマケモノ",
+  "sticker.name.pizza": "ピザ",
+  "sticker.name.burger": "ハンバーガー",
+  "sticker.name.doughnut": "ドーナツ",
+  "sticker.name.iceCream": "アイス",
+  "sticker.name.bubbleTea": "タピオカ",
+  "sticker.name.mango": "マンゴー",
+  "sticker.name.watermelon": "スイカ",
+  "sticker.name.popcorn": "ポップコーン",
+  "sticker.name.deal": "交渉成立",
+  "sticker.name.thumbsDown": "よくないね",
+  "sticker.name.crown": "王冠",
 };

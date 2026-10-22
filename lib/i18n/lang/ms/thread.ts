@@ -341,37 +341,37 @@ export const ms: Translation<typeof en> = {
   "wallpaper.blush": "Merah jambu",
   "wallpaper.peach": "Pic",
   "wallpaper.butter": "Mentega",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Cari pelekat",
+  "sticker.searchNote": "Mencari mengikut nama pelekat",
+  "sticker.noResults": "Tiada pelekat sepadan dengan “{query}”",
+  "sticker.sections": "Pek pelekat",
+  "sticker.recent": "Terkini",
+  "sticker.favourites": "Kegemaran",
+  "sticker.yours": "Pelekat anda",
+  "sticker.create": "Cipta",
+  "sticker.createLabel": "Buat pelekat daripada foto",
+  "sticker.sendNamed": "Hantar pelekat: {name}",
+  "sticker.addFavourite": "Tambah ke kegemaran",
+  "sticker.removeFavourite": "Alih keluar daripada kegemaran",
+  "sticker.favourited": "Ditambah ke pelekat kegemaran",
+  "sticker.unfavourited": "Dialih keluar daripada pelekat kegemaran",
+  "sticker.favouriteFailed": "Pelekat itu tidak dapat disimpan pada peranti ini.",
+  "sticker.delete": "Padam pelekat",
+  "sticker.deleted": "Pelekat dipadamkan",
+  "sticker.credit": "Pelekat animasi daripada Noto Emoji oleh Google, dilesenkan di bawah CC BY 4.0",
+  "stickerMaker.title": "Pelekat baharu",
+  "stickerMaker.preview": "Rupa pelekat anda nanti",
+  "stickerMaker.hint": "Seret foto untuk meletakkannya. Cubit atau gunakan peluncur untuk zum.",
+  "stickerMaker.zoom": "Zum",
+  "stickerMaker.zoomIn": "Zum masuk",
+  "stickerMaker.zoomOut": "Zum keluar",
+  "stickerMaker.shape": "Bentuk pelekat",
+  "stickerMaker.rounded": "Bulat",
+  "stickerMaker.cutOut": "Potong keluar orang",
+  "stickerMaker.cutting": "Mencari orang…",
+  "stickerMaker.noPerson": "Tiada orang untuk dipotong keluar dalam foto ini, jadi pelekat kekal bulat.",
+  "stickerMaker.cutFailed": "Potong keluar tidak tersedia pada peranti ini, jadi pelekat kekal bulat.",
+  "stickerMaker.outline": "Garis luar putih",
+  "stickerMaker.send": "Hantar pelekat",
+  "sticker.sendPicture": "Hantar pelekat ini",
 };

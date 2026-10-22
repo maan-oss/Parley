@@ -355,37 +355,37 @@ export const lt: Translation<typeof en> = {
   "wallpaper.blush": "Skaistalai",
   "wallpaper.peach": "Persikas",
   "wallpaper.butter": "Sviestas",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Ieškoti lipdukų",
+  "sticker.searchNote": "Ieško pagal lipdukų pavadinimus",
+  "sticker.noResults": "Jokio lipduko neatitinka „{query}“",
+  "sticker.sections": "Lipdukų rinkiniai",
+  "sticker.recent": "Neseniai naudoti",
+  "sticker.favourites": "Mėgstamiausi",
+  "sticker.yours": "Jūsų lipdukai",
+  "sticker.create": "Sukurti",
+  "sticker.createLabel": "Sukurti lipduką iš nuotraukos",
+  "sticker.sendNamed": "Siųsti lipduką: {name}",
+  "sticker.addFavourite": "Pridėti prie mėgstamiausių",
+  "sticker.removeFavourite": "Pašalinti iš mėgstamiausių",
+  "sticker.favourited": "Pridėta prie mėgstamiausių lipdukų",
+  "sticker.unfavourited": "Pašalinta iš mėgstamiausių lipdukų",
+  "sticker.favouriteFailed": "Šio lipduko nepavyko išsaugoti šiame įrenginyje.",
+  "sticker.delete": "Ištrinti lipduką",
+  "sticker.deleted": "Lipdukas ištrintas",
+  "sticker.credit": "Animuoti lipdukai iš Google Noto Emoji rinkinio, licencija CC BY 4.0",
+  "stickerMaker.title": "Naujas lipdukas",
+  "stickerMaker.preview": "Taip atrodys jūsų lipdukas",
+  "stickerMaker.hint": "Vilkite nuotrauką, kad ją pritaikytumėte. Suspauskite arba naudokite slankiklį, kad keistumėte mastelį.",
+  "stickerMaker.zoom": "Mastelis",
+  "stickerMaker.zoomIn": "Padidinti",
+  "stickerMaker.zoomOut": "Sumažinti",
+  "stickerMaker.shape": "Lipduko forma",
+  "stickerMaker.rounded": "Suapvalintas",
+  "stickerMaker.cutOut": "Iškirpti žmogų",
+  "stickerMaker.cutting": "Ieškoma žmogaus…",
+  "stickerMaker.noPerson": "Šioje nuotraukoje nėra ko iškirpti, todėl lipdukas lieka suapvalintas.",
+  "stickerMaker.cutFailed": "Iškirpimas šiame įrenginyje nepasiekiamas, todėl lipdukas lieka suapvalintas.",
+  "stickerMaker.outline": "Baltas kontūras",
+  "stickerMaker.send": "Siųsti lipduką",
+  "sticker.sendPicture": "Siųsti šį lipduką",
 };

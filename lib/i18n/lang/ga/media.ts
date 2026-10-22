@@ -158,126 +158,126 @@ export const ga: Translation<typeof en> = {
   "editor.textItem": "Téacs: {text}",
   "editor.textHint": "Tarraing chun é a bhogadh, brúigh le dhá mhéar chun a mhéid a athrú nó é a chasadh, tapáil chun é a athrú. Leis an méarchlár, bogann saigheadeochracha é, athraíonn plus agus mínus a mhéid, athraíonn Enter é agus baineann Delete é.",
   "editor.releaseToDelete": "Scaoil chun an téacs a scriosadh",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Freagraí",
+  "sticker.pack.love": "Grá",
+  "sticker.pack.celebrate": "Ceiliúradh",
+  "sticker.pack.feelings": "Mothúcháin",
+  "sticker.pack.daily": "Beannachtaí agus an saol laethúil",
+  "sticker.pack.animals": "Ainmhithe agus bia",
+  "sticker.name.laughing": "Ag gáire",
+  "sticker.name.rofl": "Sna trithí gáire",
+  "sticker.name.heartEyes": "Súile croí",
+  "sticker.name.thumbsUp": "Ordóg suas",
+  "sticker.name.clapping": "Bualadh bos",
+  "sticker.name.thankYou": "Go raibh maith agat",
+  "sticker.name.mindBlown": "Ceann ag pléascadh",
+  "sticker.name.shocked": "Geit",
+  "sticker.name.eyeRoll": "Casadh súl",
+  "sticker.name.awkward": "Míchompordach",
+  "sticker.name.peeking": "Ag gliúcaíocht",
+  "sticker.name.cool": "Fionnuar",
+  "sticker.name.fire": "Tine",
+  "sticker.name.hundred": "Céad",
+  "sticker.name.eyes": "Súile",
+  "sticker.name.hooray": "Hurá",
+  "sticker.name.ok": "OK",
+  "sticker.name.salute": "Cúirtéis",
+  "sticker.name.redHeart": "Croí dearg",
+  "sticker.name.inLove": "I ngrá",
+  "sticker.name.blowingKiss": "Póg san aer",
+  "sticker.name.heartHands": "Lámha croí",
+  "sticker.name.twoHearts": "Dhá chroí",
+  "sticker.name.sparklingHeart": "Croí drithleach",
+  "sticker.name.beatingHeart": "Croí ag preabadh",
+  "sticker.name.revolvingHearts": "Croíthe ag casadh",
+  "sticker.name.cupid": "Cupid",
+  "sticker.name.loveLetter": "Litir ghrá",
+  "sticker.name.heartOnFire": "Croí trí thine",
+  "sticker.name.hug": "Barróg",
+  "sticker.name.bigHug": "Barróg mhór",
+  "sticker.name.heartEyesCat": "Cat i ngrá",
+  "sticker.name.rose": "Rós",
+  "sticker.name.bouquet": "Dornán bláthanna",
+  "sticker.name.kiss": "Póg",
+  "sticker.name.brokenHeart": "Croí briste",
+  "sticker.name.partyPopper": "Pléascóg cóisire",
+  "sticker.name.partyFace": "Aghaidh cóisire",
+  "sticker.name.birthdayCake": "Cáca breithlae",
+  "sticker.name.balloon": "Balún",
+  "sticker.name.gift": "Bronntanas",
+  "sticker.name.confetti": "Coinfití",
+  "sticker.name.pinata": "Piñata",
+  "sticker.name.discoBall": "Liathróid dhiosca",
+  "sticker.name.champagne": "Seaimpéin",
+  "sticker.name.cheers": "Sláinte",
+  "sticker.name.trophy": "Corn",
+  "sticker.name.goldMedal": "Bonn óir",
+  "sticker.name.sparkles": "Drithlí",
+  "sticker.name.diya": "Lampa diya",
+  "sticker.name.dancing": "Ag damhsa",
+  "sticker.name.starStruck": "Faoi dhraíocht",
+  "sticker.name.graduation": "Bronnadh céime",
+  "sticker.name.blushing": "Ag deargadh",
+  "sticker.name.wink": "Caochadh súile",
+  "sticker.name.innocent": "Neamhchiontach",
+  "sticker.name.silly": "Seafóideach",
+  "sticker.name.sad": "Brónach",
+  "sticker.name.crying": "Ag caoineadh",
+  "sticker.name.pleading": "Ag impí",
+  "sticker.name.touched": "Corraithe",
+  "sticker.name.pensive": "Gruama",
+  "sticker.name.angry": "Feargach",
+  "sticker.name.cursing": "Ag eascainí",
+  "sticker.name.huffing": "Ag séideadh",
+  "sticker.name.sleeping": "Ina chodladh",
+  "sticker.name.yawning": "Ag méanfach",
+  "sticker.name.thinking": "Ag smaoineamh",
+  "sticker.name.nervous": "Neirbhíseach",
+  "sticker.name.phew": "Faoiseamh",
+  "sticker.name.embarrassed": "Náirithe",
+  "sticker.name.melting": "Ag leá",
+  "sticker.name.sick": "Tinn",
+  "sticker.name.hi": "Dia duit",
+  "sticker.name.goodMorning": "Maidin mhaith",
+  "sticker.name.goodNight": "Oíche mhaith",
+  "sticker.name.coffee": "Caife",
+  "sticker.name.chai": "Tae chai",
+  "sticker.name.callMe": "Glaoigh orm",
+  "sticker.name.peace": "Síocháin",
+  "sticker.name.fingersCrossed": "Méara crosáilte",
+  "sticker.name.wakeUp": "Dúisigh",
+  "sticker.name.wait": "Fan",
+  "sticker.name.onMyWay": "Ar mo bhealach",
+  "sticker.name.flying": "Ag eitilt",
+  "sticker.name.home": "Baile",
+  "sticker.name.working": "Ag obair",
+  "sticker.name.studying": "Ag staidéar",
+  "sticker.name.foodTime": "Am bia",
+  "sticker.name.letsTalk": "Bímis ag caint",
+  "sticker.name.rainy": "Lá báistí",
+  "sticker.name.rainbow": "Bogha báistí",
+  "sticker.name.onIt": "Láithreach",
+  "sticker.name.seeNoEvil": "Ná feic aon olc",
+  "sticker.name.dog": "Madra",
+  "sticker.name.laughingCat": "Cat ag gáire",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Sionnach",
+  "sticker.name.bear": "Béar",
+  "sticker.name.lion": "Leon",
+  "sticker.name.frog": "Frog",
+  "sticker.name.penguin": "Piongain",
+  "sticker.name.unicorn": "Aonbheannach",
+  "sticker.name.butterfly": "Féileacán",
+  "sticker.name.sloth": "Spadán",
+  "sticker.name.pizza": "Píotsa",
+  "sticker.name.burger": "Burgar",
+  "sticker.name.doughnut": "Taoschnó",
+  "sticker.name.iceCream": "Uachtar reoite",
+  "sticker.name.bubbleTea": "Tae boilgíní",
+  "sticker.name.mango": "Mangó",
+  "sticker.name.watermelon": "Mealbhacán uisce",
+  "sticker.name.popcorn": "Grán rósta",
+  "sticker.name.deal": "Margadh",
+  "sticker.name.thumbsDown": "Ordóg síos",
+  "sticker.name.crown": "Coróin",
 };

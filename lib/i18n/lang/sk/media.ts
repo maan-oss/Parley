@@ -151,126 +151,126 @@ export const sk: Translation<typeof en> = {
   "editor.textItem": "Text: {text}",
   "editor.textHint": "Potiahnutím ho presuniete, roztiahnutím alebo stiahnutím prstov zmeníte jeho veľkosť alebo ho otočíte, ťuknutím ho upravíte. Na klávesnici ho šípky posúvajú, plus a mínus menia jeho veľkosť, Enter ho upraví a Delete ho odstráni.",
   "editor.releaseToDelete": "Pustite a text sa vymaže",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Reakcie",
+  "sticker.pack.love": "Láska",
+  "sticker.pack.celebrate": "Oslava",
+  "sticker.pack.feelings": "Pocity",
+  "sticker.pack.daily": "Pozdravy a každý deň",
+  "sticker.pack.animals": "Zvieratá a jedlo",
+  "sticker.name.laughing": "Smiech",
+  "sticker.name.rofl": "Váľam sa od smiechu",
+  "sticker.name.heartEyes": "Srdiečka v očiach",
+  "sticker.name.thumbsUp": "Palec hore",
+  "sticker.name.clapping": "Potlesk",
+  "sticker.name.thankYou": "Ďakujem",
+  "sticker.name.mindBlown": "Explodujúca hlava",
+  "sticker.name.shocked": "Šok",
+  "sticker.name.eyeRoll": "Prevracanie očí",
+  "sticker.name.awkward": "Trápne",
+  "sticker.name.peeking": "Nakúkanie",
+  "sticker.name.cool": "Super",
+  "sticker.name.fire": "Oheň",
+  "sticker.name.hundred": "Sto",
+  "sticker.name.eyes": "Oči",
+  "sticker.name.hooray": "Hurá",
+  "sticker.name.ok": "OK",
+  "sticker.name.salute": "Salutovanie",
+  "sticker.name.redHeart": "Červené srdce",
+  "sticker.name.inLove": "Zamilovanosť",
+  "sticker.name.blowingKiss": "Vzdušný bozk",
+  "sticker.name.heartHands": "Srdce z rúk",
+  "sticker.name.twoHearts": "Dve srdcia",
+  "sticker.name.sparklingHeart": "Trblietavé srdce",
+  "sticker.name.beatingHeart": "Búšiace srdce",
+  "sticker.name.revolvingHearts": "Krúžiace srdcia",
+  "sticker.name.cupid": "Amor",
+  "sticker.name.loveLetter": "Ľúbostný list",
+  "sticker.name.heartOnFire": "Horiace srdce",
+  "sticker.name.hug": "Objatie",
+  "sticker.name.bigHug": "Veľké objatie",
+  "sticker.name.heartEyesCat": "Zamilovaná mačka",
+  "sticker.name.rose": "Ruža",
+  "sticker.name.bouquet": "Kytica",
+  "sticker.name.kiss": "Pusa",
+  "sticker.name.brokenHeart": "Zlomené srdce",
+  "sticker.name.partyPopper": "Gratulujem",
+  "sticker.name.partyFace": "Párty",
+  "sticker.name.birthdayCake": "Narodeninová torta",
+  "sticker.name.balloon": "Balón",
+  "sticker.name.gift": "Darček",
+  "sticker.name.confetti": "Konfety",
+  "sticker.name.pinata": "Piňata",
+  "sticker.name.discoBall": "Disko guľa",
+  "sticker.name.champagne": "Šampanské",
+  "sticker.name.cheers": "Na zdravie",
+  "sticker.name.trophy": "Trofej",
+  "sticker.name.goldMedal": "Zlatá medaila",
+  "sticker.name.sparkles": "Trblietky",
+  "sticker.name.diya": "Olejová lampička",
+  "sticker.name.dancing": "Tanec",
+  "sticker.name.starStruck": "Nadšenie",
+  "sticker.name.graduation": "Promócia",
+  "sticker.name.blushing": "Červenám sa",
+  "sticker.name.wink": "Žmurknutie",
+  "sticker.name.innocent": "Anjelik",
+  "sticker.name.silly": "Blbnutie",
+  "sticker.name.sad": "Smútok",
+  "sticker.name.crying": "Plač",
+  "sticker.name.pleading": "Prosím",
+  "sticker.name.touched": "Dojatie",
+  "sticker.name.pensive": "Zamyslenie",
+  "sticker.name.angry": "Hnev",
+  "sticker.name.cursing": "Nadávanie",
+  "sticker.name.huffing": "Frustrácia",
+  "sticker.name.sleeping": "Spánok",
+  "sticker.name.yawning": "Zívanie",
+  "sticker.name.thinking": "Premýšľanie",
+  "sticker.name.nervous": "Nervozita",
+  "sticker.name.phew": "Uff",
+  "sticker.name.embarrassed": "Hanba",
+  "sticker.name.melting": "Topím sa",
+  "sticker.name.sick": "Choroba",
+  "sticker.name.hi": "Ahoj",
+  "sticker.name.goodMorning": "Dobré ráno",
+  "sticker.name.goodNight": "Dobrú noc",
+  "sticker.name.coffee": "Káva",
+  "sticker.name.chai": "Čaj",
+  "sticker.name.callMe": "Zavolaj mi",
+  "sticker.name.peace": "Mier",
+  "sticker.name.fingersCrossed": "Držím palce",
+  "sticker.name.wakeUp": "Budíček",
+  "sticker.name.wait": "Počkaj",
+  "sticker.name.onMyWay": "Som na ceste",
+  "sticker.name.flying": "Let",
+  "sticker.name.home": "Domov",
+  "sticker.name.working": "Práca",
+  "sticker.name.studying": "Učenie",
+  "sticker.name.foodTime": "Čas na jedlo",
+  "sticker.name.letsTalk": "Porozprávajme sa",
+  "sticker.name.rainy": "Daždivý deň",
+  "sticker.name.rainbow": "Dúha",
+  "sticker.name.onIt": "Idem na to",
+  "sticker.name.seeNoEvil": "Nič nevidím",
+  "sticker.name.dog": "Pes",
+  "sticker.name.laughingCat": "Smejúca sa mačka",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Líška",
+  "sticker.name.bear": "Macko",
+  "sticker.name.lion": "Lev",
+  "sticker.name.frog": "Žaba",
+  "sticker.name.penguin": "Tučniak",
+  "sticker.name.unicorn": "Jednorožec",
+  "sticker.name.butterfly": "Motýľ",
+  "sticker.name.sloth": "Leňochod",
+  "sticker.name.pizza": "Pizza",
+  "sticker.name.burger": "Burger",
+  "sticker.name.doughnut": "Šiška",
+  "sticker.name.iceCream": "Zmrzlina",
+  "sticker.name.bubbleTea": "Bubble tea",
+  "sticker.name.mango": "Mango",
+  "sticker.name.watermelon": "Melón",
+  "sticker.name.popcorn": "Pukance",
+  "sticker.name.deal": "Dohodnuté",
+  "sticker.name.thumbsDown": "Palec dole",
+  "sticker.name.crown": "Koruna",
 };

@@ -359,37 +359,37 @@ export const ro: Translation<typeof en> = {
   "wallpaper.blush": "Roz pal",
   "wallpaper.peach": "Piersică",
   "wallpaper.butter": "Unt",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Căutați autocolante",
+  "sticker.searchNote": "Caută după numele autocolantelor",
+  "sticker.noResults": "Niciun autocolant nu se potrivește cu „{query}”",
+  "sticker.sections": "Pachete de autocolante",
+  "sticker.recent": "Recente",
+  "sticker.favourites": "Favorite",
+  "sticker.yours": "Autocolantele dumneavoastră",
+  "sticker.create": "Creați",
+  "sticker.createLabel": "Creați un autocolant dintr-o fotografie",
+  "sticker.sendNamed": "Trimiteți autocolantul: {name}",
+  "sticker.addFavourite": "Adăugați la favorite",
+  "sticker.removeFavourite": "Eliminați din favorite",
+  "sticker.favourited": "Adăugat la autocolantele favorite",
+  "sticker.unfavourited": "Eliminat din autocolantele favorite",
+  "sticker.favouriteFailed": "Autocolantul nu a putut fi salvat pe acest dispozitiv.",
+  "sticker.delete": "Ștergeți autocolantul",
+  "sticker.deleted": "Autocolantul a fost șters",
+  "sticker.credit": "Autocolante animate din Noto Emoji de la Google, sub licența CC BY 4.0",
+  "stickerMaker.title": "Autocolant nou",
+  "stickerMaker.preview": "Așa va arăta autocolantul dumneavoastră",
+  "stickerMaker.hint": "Trageți fotografia ca s-o poziționați. Ciupiți sau folosiți glisorul ca să măriți.",
+  "stickerMaker.zoom": "Zoom",
+  "stickerMaker.zoomIn": "Măriți",
+  "stickerMaker.zoomOut": "Micșorați",
+  "stickerMaker.shape": "Forma autocolantului",
+  "stickerMaker.rounded": "Rotunjit",
+  "stickerMaker.cutOut": "Decupați persoana",
+  "stickerMaker.cutting": "Se caută persoana…",
+  "stickerMaker.noPerson": "Nu este nimeni de decupat în această fotografie, așa că autocolantul rămâne rotunjit.",
+  "stickerMaker.cutFailed": "Decuparea nu este disponibilă pe acest dispozitiv, așa că autocolantul rămâne rotunjit.",
+  "stickerMaker.outline": "Contur alb",
+  "stickerMaker.send": "Trimiteți autocolantul",
+  "sticker.sendPicture": "Trimiteți acest autocolant",
 };

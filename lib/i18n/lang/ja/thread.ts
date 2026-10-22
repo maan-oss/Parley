@@ -341,37 +341,37 @@ export const ja: Translation<typeof en> = {
   "wallpaper.blush": "ほんのりピンク",
   "wallpaper.peach": "ピーチ",
   "wallpaper.butter": "バター",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "スタンプを検索",
+  "sticker.searchNote": "スタンプの名前で検索します",
+  "sticker.noResults": "「{query}」に一致するスタンプはありません",
+  "sticker.sections": "スタンプパック",
+  "sticker.recent": "最近使ったもの",
+  "sticker.favourites": "お気に入り",
+  "sticker.yours": "マイスタンプ",
+  "sticker.create": "作成",
+  "sticker.createLabel": "写真からスタンプを作成",
+  "sticker.sendNamed": "スタンプを送信：{name}",
+  "sticker.addFavourite": "お気に入りに追加",
+  "sticker.removeFavourite": "お気に入りから削除",
+  "sticker.favourited": "お気に入りのスタンプに追加しました",
+  "sticker.unfavourited": "お気に入りのスタンプから削除しました",
+  "sticker.favouriteFailed": "このスタンプをこの端末に保存できませんでした。",
+  "sticker.delete": "スタンプを削除",
+  "sticker.deleted": "スタンプを削除しました",
+  "sticker.credit": "アニメーションスタンプ：Google の Noto Emoji（CC BY 4.0 ライセンス）",
+  "stickerMaker.title": "新しいスタンプ",
+  "stickerMaker.preview": "スタンプの仕上がりイメージ",
+  "stickerMaker.hint": "写真をドラッグして位置を調整します。ピンチまたはスライダーで拡大縮小します。",
+  "stickerMaker.zoom": "拡大縮小",
+  "stickerMaker.zoomIn": "拡大",
+  "stickerMaker.zoomOut": "縮小",
+  "stickerMaker.shape": "スタンプの形",
+  "stickerMaker.rounded": "角丸",
+  "stickerMaker.cutOut": "人物を切り抜く",
+  "stickerMaker.cutting": "人物を探しています…",
+  "stickerMaker.noPerson": "この写真には切り抜ける人物がいないため、角丸のままになります。",
+  "stickerMaker.cutFailed": "この端末では切り抜きを利用できないため、角丸のままになります。",
+  "stickerMaker.outline": "白い縁取り",
+  "stickerMaker.send": "スタンプを送信",
+  "sticker.sendPicture": "このスタンプを送信",
 };

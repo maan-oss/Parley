@@ -341,37 +341,37 @@ export const vi: Translation<typeof en> = {
   "wallpaper.blush": "Hồng phấn",
   "wallpaper.peach": "Đào",
   "wallpaper.butter": "Vàng bơ",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Tìm nhãn dán",
+  "sticker.searchNote": "Tìm theo tên nhãn dán",
+  "sticker.noResults": "Không có nhãn dán nào khớp với “{query}”",
+  "sticker.sections": "Gói nhãn dán",
+  "sticker.recent": "Gần đây",
+  "sticker.favourites": "Yêu thích",
+  "sticker.yours": "Nhãn dán của bạn",
+  "sticker.create": "Tạo",
+  "sticker.createLabel": "Tạo nhãn dán từ ảnh",
+  "sticker.sendNamed": "Gửi nhãn dán: {name}",
+  "sticker.addFavourite": "Thêm vào yêu thích",
+  "sticker.removeFavourite": "Bỏ khỏi yêu thích",
+  "sticker.favourited": "Đã thêm vào nhãn dán yêu thích",
+  "sticker.unfavourited": "Đã bỏ khỏi nhãn dán yêu thích",
+  "sticker.favouriteFailed": "Không thể lưu nhãn dán đó trên thiết bị này.",
+  "sticker.delete": "Xóa nhãn dán",
+  "sticker.deleted": "Đã xóa nhãn dán",
+  "sticker.credit": "Nhãn dán động từ Noto Emoji của Google, theo giấy phép CC BY 4.0",
+  "stickerMaker.title": "Nhãn dán mới",
+  "stickerMaker.preview": "Nhãn dán của bạn sẽ trông như thế này",
+  "stickerMaker.hint": "Kéo ảnh để đặt vị trí. Chụm hoặc dùng thanh trượt để thu phóng.",
+  "stickerMaker.zoom": "Thu phóng",
+  "stickerMaker.zoomIn": "Phóng to",
+  "stickerMaker.zoomOut": "Thu nhỏ",
+  "stickerMaker.shape": "Hình dạng nhãn dán",
+  "stickerMaker.rounded": "Bo tròn góc",
+  "stickerMaker.cutOut": "Tách người",
+  "stickerMaker.cutting": "Đang tìm người…",
+  "stickerMaker.noPerson": "Không có ai để tách trong ảnh này, nên nhãn dán vẫn bo tròn góc.",
+  "stickerMaker.cutFailed": "Thiết bị này không hỗ trợ tách người, nên nhãn dán vẫn bo tròn góc.",
+  "stickerMaker.outline": "Viền trắng",
+  "stickerMaker.send": "Gửi nhãn dán",
+  "sticker.sendPicture": "Gửi nhãn dán này",
 };

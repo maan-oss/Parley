@@ -341,37 +341,37 @@ export const zhCN: Translation<typeof en> = {
   "wallpaper.blush": "腮红",
   "wallpaper.peach": "蜜桃",
   "wallpaper.butter": "奶油黄",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "搜索贴纸",
+  "sticker.searchNote": "按贴纸名称搜索",
+  "sticker.noResults": "没有与“{query}”匹配的贴纸",
+  "sticker.sections": "贴纸包",
+  "sticker.recent": "最近使用",
+  "sticker.favourites": "收藏",
+  "sticker.yours": "你的贴纸",
+  "sticker.create": "创建",
+  "sticker.createLabel": "用照片制作贴纸",
+  "sticker.sendNamed": "发送贴纸：{name}",
+  "sticker.addFavourite": "添加到收藏",
+  "sticker.removeFavourite": "从收藏中移除",
+  "sticker.favourited": "已添加到收藏的贴纸",
+  "sticker.unfavourited": "已从收藏的贴纸中移除",
+  "sticker.favouriteFailed": "无法在此设备上保存该贴纸。",
+  "sticker.delete": "删除贴纸",
+  "sticker.deleted": "贴纸已删除",
+  "sticker.credit": "动画贴纸来自 Google 的 Noto Emoji，采用 CC BY 4.0 许可",
+  "stickerMaker.title": "新建贴纸",
+  "stickerMaker.preview": "贴纸效果预览",
+  "stickerMaker.hint": "拖动照片以调整位置。双指捏合或使用滑块进行缩放。",
+  "stickerMaker.zoom": "缩放",
+  "stickerMaker.zoomIn": "放大",
+  "stickerMaker.zoomOut": "缩小",
+  "stickerMaker.shape": "贴纸形状",
+  "stickerMaker.rounded": "圆角",
+  "stickerMaker.cutOut": "抠出人物",
+  "stickerMaker.cutting": "正在识别人物…",
+  "stickerMaker.noPerson": "这张照片中没有可抠出的人物，因此保持圆角。",
+  "stickerMaker.cutFailed": "此设备不支持抠图，因此保持圆角。",
+  "stickerMaker.outline": "白色描边",
+  "stickerMaker.send": "发送贴纸",
+  "sticker.sendPicture": "发送此贴纸",
 };

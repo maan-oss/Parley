@@ -146,126 +146,126 @@ export const el: Translation<typeof en> = {
   "editor.textItem": "Κείμενο: {text}",
   "editor.textHint": "Σύρετε για μετακίνηση, τσιμπήστε για αλλαγή μεγέθους ή περιστροφή, πατήστε για αλλαγή. Με το πληκτρολόγιο, τα βέλη το μετακινούν, το συν και το πλην αλλάζουν το μέγεθός του, το Enter το αλλάζει και το Delete το αφαιρεί.",
   "editor.releaseToDelete": "Αφήστε το για να διαγράψετε το κείμενο",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Αντιδράσεις",
+  "sticker.pack.love": "Αγάπη",
+  "sticker.pack.celebrate": "Γιορτή",
+  "sticker.pack.feelings": "Συναισθήματα",
+  "sticker.pack.daily": "Χαιρετισμοί και καθημερινά",
+  "sticker.pack.animals": "Ζώα και φαγητό",
+  "sticker.name.laughing": "Γέλιο",
+  "sticker.name.rofl": "Κυλιέμαι από τα γέλια",
+  "sticker.name.heartEyes": "Μάτια καρδούλες",
+  "sticker.name.thumbsUp": "Αντίχειρας πάνω",
+  "sticker.name.clapping": "Χειροκρότημα",
+  "sticker.name.thankYou": "Ευχαριστώ",
+  "sticker.name.mindBlown": "Έπαθα πλάκα",
+  "sticker.name.shocked": "Σοκαρισμένος",
+  "sticker.name.eyeRoll": "Γύρισμα ματιών",
+  "sticker.name.awkward": "Αμηχανία",
+  "sticker.name.peeking": "Κρυφοκοιτάζει",
+  "sticker.name.cool": "Κουλ",
+  "sticker.name.fire": "Φωτιά",
+  "sticker.name.hundred": "Εκατό",
+  "sticker.name.eyes": "Μάτια",
+  "sticker.name.hooray": "Ζήτω",
+  "sticker.name.ok": "Εντάξει",
+  "sticker.name.salute": "Χαιρετισμός",
+  "sticker.name.redHeart": "Κόκκινη καρδιά",
+  "sticker.name.inLove": "Ερωτευμένος",
+  "sticker.name.blowingKiss": "Φιλάκι στον αέρα",
+  "sticker.name.heartHands": "Καρδιά με τα χέρια",
+  "sticker.name.twoHearts": "Δύο καρδιές",
+  "sticker.name.sparklingHeart": "Λαμπερή καρδιά",
+  "sticker.name.beatingHeart": "Καρδιά που χτυπά",
+  "sticker.name.revolvingHearts": "Καρδιές που γυρίζουν",
+  "sticker.name.cupid": "Έρωτας",
+  "sticker.name.loveLetter": "Ερωτικό γράμμα",
+  "sticker.name.heartOnFire": "Φλεγόμενη καρδιά",
+  "sticker.name.hug": "Αγκαλιά",
+  "sticker.name.bigHug": "Μεγάλη αγκαλιά",
+  "sticker.name.heartEyesCat": "Ερωτευμένη γάτα",
+  "sticker.name.rose": "Τριαντάφυλλο",
+  "sticker.name.bouquet": "Ανθοδέσμη",
+  "sticker.name.kiss": "Φιλί",
+  "sticker.name.brokenHeart": "Ραγισμένη καρδιά",
+  "sticker.name.partyPopper": "Κροτίδα πάρτι",
+  "sticker.name.partyFace": "Πάρτι",
+  "sticker.name.birthdayCake": "Τούρτα γενεθλίων",
+  "sticker.name.balloon": "Μπαλόνι",
+  "sticker.name.gift": "Δώρο",
+  "sticker.name.confetti": "Κομφετί",
+  "sticker.name.pinata": "Πινιάτα",
+  "sticker.name.discoBall": "Ντισκομπάλα",
+  "sticker.name.champagne": "Σαμπάνια",
+  "sticker.name.cheers": "Εβίβα",
+  "sticker.name.trophy": "Κύπελλο",
+  "sticker.name.goldMedal": "Χρυσό μετάλλιο",
+  "sticker.name.sparkles": "Λάμψη",
+  "sticker.name.diya": "Λυχνάρι ντίγια",
+  "sticker.name.dancing": "Χορός",
+  "sticker.name.starStruck": "Μάτια αστέρια",
+  "sticker.name.graduation": "Αποφοίτηση",
+  "sticker.name.blushing": "Κοκκινίζει",
+  "sticker.name.wink": "Κλείσιμο ματιού",
+  "sticker.name.innocent": "Αθώος",
+  "sticker.name.silly": "Χαζούλης",
+  "sticker.name.sad": "Λυπημένος",
+  "sticker.name.crying": "Κλάμα",
+  "sticker.name.pleading": "Σε παρακαλώ",
+  "sticker.name.touched": "Συγκινημένος",
+  "sticker.name.pensive": "Σκεπτικός",
+  "sticker.name.angry": "Θυμωμένος",
+  "sticker.name.cursing": "Βρισιές",
+  "sticker.name.huffing": "Ξεφυσάει",
+  "sticker.name.sleeping": "Ύπνος",
+  "sticker.name.yawning": "Χασμουρητό",
+  "sticker.name.thinking": "Σκέφτομαι",
+  "sticker.name.nervous": "Αγχωμένος",
+  "sticker.name.phew": "Φιου",
+  "sticker.name.embarrassed": "Ντροπιασμένος",
+  "sticker.name.melting": "Λιώνω",
+  "sticker.name.sick": "Άρρωστος",
+  "sticker.name.hi": "Γεια",
+  "sticker.name.goodMorning": "Καλημέρα",
+  "sticker.name.goodNight": "Καληνύχτα",
+  "sticker.name.coffee": "Καφές",
+  "sticker.name.chai": "Τσάι",
+  "sticker.name.callMe": "Πάρε με τηλέφωνο",
+  "sticker.name.peace": "Ειρήνη",
+  "sticker.name.fingersCrossed": "Σταυρωμένα δάχτυλα",
+  "sticker.name.wakeUp": "Ξύπνα",
+  "sticker.name.wait": "Περίμενε",
+  "sticker.name.onMyWay": "Έρχομαι",
+  "sticker.name.flying": "Πτήση",
+  "sticker.name.home": "Σπίτι",
+  "sticker.name.working": "Δουλεύω",
+  "sticker.name.studying": "Διάβασμα",
+  "sticker.name.foodTime": "Ώρα για φαγητό",
+  "sticker.name.letsTalk": "Ας μιλήσουμε",
+  "sticker.name.rainy": "Βροχερή μέρα",
+  "sticker.name.rainbow": "Ουράνιο τόξο",
+  "sticker.name.onIt": "Το αναλαμβάνω",
+  "sticker.name.seeNoEvil": "Δεν βλέπω",
+  "sticker.name.dog": "Σκύλος",
+  "sticker.name.laughingCat": "Γάτα που γελάει",
+  "sticker.name.panda": "Πάντα",
+  "sticker.name.fox": "Αλεπού",
+  "sticker.name.bear": "Αρκούδα",
+  "sticker.name.lion": "Λιοντάρι",
+  "sticker.name.frog": "Βάτραχος",
+  "sticker.name.penguin": "Πιγκουίνος",
+  "sticker.name.unicorn": "Μονόκερος",
+  "sticker.name.butterfly": "Πεταλούδα",
+  "sticker.name.sloth": "Βραδύπους",
+  "sticker.name.pizza": "Πίτσα",
+  "sticker.name.burger": "Μπέργκερ",
+  "sticker.name.doughnut": "Ντόνατ",
+  "sticker.name.iceCream": "Παγωτό",
+  "sticker.name.bubbleTea": "Bubble tea",
+  "sticker.name.mango": "Μάνγκο",
+  "sticker.name.watermelon": "Καρπούζι",
+  "sticker.name.popcorn": "Ποπ κορν",
+  "sticker.name.deal": "Σύμφωνοι",
+  "sticker.name.thumbsDown": "Αντίχειρας κάτω",
+  "sticker.name.crown": "Κορόνα",
 };

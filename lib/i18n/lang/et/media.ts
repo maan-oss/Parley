@@ -146,126 +146,126 @@ export const et: Translation<typeof en> = {
   "editor.textItem": "Tekst: {text}",
   "editor.textHint": "Lohistage selle liigutamiseks, näpistage suuruse muutmiseks või pööramiseks, puudutage muutmiseks. Klaviatuuriga liigutavad nooleklahvid seda, pluss ja miinus muudavad suurust, Enter muudab ja Delete eemaldab selle.",
   "editor.releaseToDelete": "Teksti kustutamiseks laske lahti",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Reaktsioonid",
+  "sticker.pack.love": "Armastus",
+  "sticker.pack.celebrate": "Pidu",
+  "sticker.pack.feelings": "Tunded",
+  "sticker.pack.daily": "Tervitused ja igapäev",
+  "sticker.pack.animals": "Loomad ja toit",
+  "sticker.name.laughing": "Naer",
+  "sticker.name.rofl": "Naeran põrandal",
+  "sticker.name.heartEyes": "Südamesilmad",
+  "sticker.name.thumbsUp": "Pöial püsti",
+  "sticker.name.clapping": "Aplaus",
+  "sticker.name.thankYou": "Aitäh",
+  "sticker.name.mindBlown": "Pea plahvatab",
+  "sticker.name.shocked": "Šokis",
+  "sticker.name.eyeRoll": "Silmade pööritamine",
+  "sticker.name.awkward": "Piinlik",
+  "sticker.name.peeking": "Piilumine",
+  "sticker.name.cool": "Lahe",
+  "sticker.name.fire": "Tuli",
+  "sticker.name.hundred": "Sada",
+  "sticker.name.eyes": "Silmad",
+  "sticker.name.hooray": "Hurraa",
+  "sticker.name.ok": "OK",
+  "sticker.name.salute": "Au andmine",
+  "sticker.name.redHeart": "Punane süda",
+  "sticker.name.inLove": "Armunud",
+  "sticker.name.blowingKiss": "Õhusuudlus",
+  "sticker.name.heartHands": "Südamekäed",
+  "sticker.name.twoHearts": "Kaks südant",
+  "sticker.name.sparklingHeart": "Sädelev süda",
+  "sticker.name.beatingHeart": "Tuksuv süda",
+  "sticker.name.revolvingHearts": "Keerlevad südamed",
+  "sticker.name.cupid": "Amor",
+  "sticker.name.loveLetter": "Armastuskiri",
+  "sticker.name.heartOnFire": "Põlev süda",
+  "sticker.name.hug": "Kallistus",
+  "sticker.name.bigHug": "Suur kallistus",
+  "sticker.name.heartEyesCat": "Armunud kass",
+  "sticker.name.rose": "Roos",
+  "sticker.name.bouquet": "Lillekimp",
+  "sticker.name.kiss": "Musi",
+  "sticker.name.brokenHeart": "Murtud süda",
+  "sticker.name.partyPopper": "Konfetipauk",
+  "sticker.name.partyFace": "Peonägu",
+  "sticker.name.birthdayCake": "Sünnipäevatort",
+  "sticker.name.balloon": "Õhupall",
+  "sticker.name.gift": "Kingitus",
+  "sticker.name.confetti": "Konfetid",
+  "sticker.name.pinata": "Piñata",
+  "sticker.name.discoBall": "Diskopall",
+  "sticker.name.champagne": "Šampanja",
+  "sticker.name.cheers": "Terviseks",
+  "sticker.name.trophy": "Karikas",
+  "sticker.name.goldMedal": "Kuldmedal",
+  "sticker.name.sparkles": "Sädelus",
+  "sticker.name.diya": "Diya",
+  "sticker.name.dancing": "Tantsimine",
+  "sticker.name.starStruck": "Vaimustuses",
+  "sticker.name.graduation": "Lõpetamine",
+  "sticker.name.blushing": "Punastav",
+  "sticker.name.wink": "Silmapilgutus",
+  "sticker.name.innocent": "Süütu",
+  "sticker.name.silly": "Pöörane",
+  "sticker.name.sad": "Kurb",
+  "sticker.name.crying": "Nutt",
+  "sticker.name.pleading": "Anumine",
+  "sticker.name.touched": "Liigutatud",
+  "sticker.name.pensive": "Mõtlik",
+  "sticker.name.angry": "Vihane",
+  "sticker.name.cursing": "Vandumine",
+  "sticker.name.huffing": "Turtsumine",
+  "sticker.name.sleeping": "Magamine",
+  "sticker.name.yawning": "Haigutamine",
+  "sticker.name.thinking": "Mõtlemine",
+  "sticker.name.nervous": "Närviline",
+  "sticker.name.phew": "Uhh",
+  "sticker.name.embarrassed": "Häbi",
+  "sticker.name.melting": "Sulamine",
+  "sticker.name.sick": "Haige",
+  "sticker.name.hi": "Tere",
+  "sticker.name.goodMorning": "Tere hommikust",
+  "sticker.name.goodNight": "Head ööd",
+  "sticker.name.coffee": "Kohv",
+  "sticker.name.chai": "Chai",
+  "sticker.name.callMe": "Helista mulle",
+  "sticker.name.peace": "Rahu",
+  "sticker.name.fingersCrossed": "Hoian pöialt",
+  "sticker.name.wakeUp": "Ärka üles",
+  "sticker.name.wait": "Oota",
+  "sticker.name.onMyWay": "Olen teel",
+  "sticker.name.flying": "Lendamine",
+  "sticker.name.home": "Kodu",
+  "sticker.name.working": "Töötan",
+  "sticker.name.studying": "Õppimine",
+  "sticker.name.foodTime": "Söögiaeg",
+  "sticker.name.letsTalk": "Räägime",
+  "sticker.name.rainy": "Vihmane päev",
+  "sticker.name.rainbow": "Vikerkaar",
+  "sticker.name.onIt": "Tegelen sellega",
+  "sticker.name.seeNoEvil": "Ei näe midagi",
+  "sticker.name.dog": "Koer",
+  "sticker.name.laughingCat": "Naerev kass",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Rebane",
+  "sticker.name.bear": "Karu",
+  "sticker.name.lion": "Lõvi",
+  "sticker.name.frog": "Konn",
+  "sticker.name.penguin": "Pingviin",
+  "sticker.name.unicorn": "Ükssarvik",
+  "sticker.name.butterfly": "Liblikas",
+  "sticker.name.sloth": "Laiskloom",
+  "sticker.name.pizza": "Pitsa",
+  "sticker.name.burger": "Burger",
+  "sticker.name.doughnut": "Sõõrik",
+  "sticker.name.iceCream": "Jäätis",
+  "sticker.name.bubbleTea": "Mullitee",
+  "sticker.name.mango": "Mango",
+  "sticker.name.watermelon": "Arbuus",
+  "sticker.name.popcorn": "Popkorn",
+  "sticker.name.deal": "Kokku lepitud",
+  "sticker.name.thumbsDown": "Pöial alla",
+  "sticker.name.crown": "Kroon",
 };

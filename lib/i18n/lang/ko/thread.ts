@@ -341,37 +341,37 @@ export const ko: Translation<typeof en> = {
   "wallpaper.blush": "블러시",
   "wallpaper.peach": "피치",
   "wallpaper.butter": "버터",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "스티커 검색",
+  "sticker.searchNote": "스티커 이름으로 검색해요",
+  "sticker.noResults": "“{query}”에 맞는 스티커가 없어요",
+  "sticker.sections": "스티커 팩",
+  "sticker.recent": "최근 사용",
+  "sticker.favourites": "즐겨찾기",
+  "sticker.yours": "내 스티커",
+  "sticker.create": "만들기",
+  "sticker.createLabel": "사진으로 스티커 만들기",
+  "sticker.sendNamed": "스티커 보내기: {name}",
+  "sticker.addFavourite": "즐겨찾기에 추가",
+  "sticker.removeFavourite": "즐겨찾기에서 삭제",
+  "sticker.favourited": "즐겨찾는 스티커에 추가했어요",
+  "sticker.unfavourited": "즐겨찾는 스티커에서 삭제했어요",
+  "sticker.favouriteFailed": "이 기기에 스티커를 저장하지 못했어요.",
+  "sticker.delete": "스티커 삭제",
+  "sticker.deleted": "스티커를 삭제했어요",
+  "sticker.credit": "애니메이션 스티커 제공: Google Noto Emoji, CC BY 4.0 라이선스",
+  "stickerMaker.title": "새 스티커",
+  "stickerMaker.preview": "스티커가 이렇게 보여요",
+  "stickerMaker.hint": "사진을 드래그해서 위치를 정하세요. 손가락을 벌리거나 슬라이더로 확대/축소하세요.",
+  "stickerMaker.zoom": "확대/축소",
+  "stickerMaker.zoomIn": "확대",
+  "stickerMaker.zoomOut": "축소",
+  "stickerMaker.shape": "스티커 모양",
+  "stickerMaker.rounded": "둥근 모양",
+  "stickerMaker.cutOut": "인물 오려내기",
+  "stickerMaker.cutting": "인물을 찾는 중…",
+  "stickerMaker.noPerson": "이 사진에는 오려낼 사람이 없어 둥근 모양으로 유지돼요.",
+  "stickerMaker.cutFailed": "이 기기에서는 인물 오려내기를 사용할 수 없어 둥근 모양으로 유지돼요.",
+  "stickerMaker.outline": "흰색 테두리",
+  "stickerMaker.send": "스티커 보내기",
+  "sticker.sendPicture": "이 스티커 보내기",
 };

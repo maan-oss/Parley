@@ -146,126 +146,126 @@ export const zu: Translation<typeof en> = {
   "editor.textItem": "Umbhalo: {text}",
   "editor.textHint": "Hudula ukuze uwuhambise, ncinza ukuze ushintshe usayizi noma uwujikelezise, thepha ukuze uwushintshe. Ngekhibhodi, okhiye bemicibisholo bayawuhambisa, u-plus no-minus bashintsha usayizi, u-Enter uyawushintsha bese u-Delete uyawususa.",
   "editor.releaseToDelete": "Yeka ukuze ususe umbhalo",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Izimpendulo",
+  "sticker.pack.love": "Uthando",
+  "sticker.pack.celebrate": "Ukugubha",
+  "sticker.pack.feelings": "Imizwa",
+  "sticker.pack.daily": "Ukubingelela nansuku zonke",
+  "sticker.pack.animals": "Izilwane nokudla",
+  "sticker.name.laughing": "Ukuhleka",
+  "sticker.name.rofl": "Ukuhleka ngize ngiwe",
+  "sticker.name.heartEyes": "Amehlo enhliziyo",
+  "sticker.name.thumbsUp": "Isithupha phezulu",
+  "sticker.name.clapping": "Ukushaya izandla",
+  "sticker.name.thankYou": "Ngiyabonga",
+  "sticker.name.mindBlown": "Ikhanda liqhuma",
+  "sticker.name.shocked": "Ukwethuka",
+  "sticker.name.eyeRoll": "Ukugingqa amehlo",
+  "sticker.name.awkward": "Kuyaxaka",
+  "sticker.name.peeking": "Ukulunguza",
+  "sticker.name.cool": "Kupholile",
+  "sticker.name.fire": "Umlilo",
+  "sticker.name.hundred": "Ikhulu",
+  "sticker.name.eyes": "Amehlo",
+  "sticker.name.hooray": "Halala",
+  "sticker.name.ok": "Kulungile",
+  "sticker.name.salute": "Ukukhonza",
+  "sticker.name.redHeart": "Inhliziyo ebomvu",
+  "sticker.name.inLove": "Ukuthandana",
+  "sticker.name.blowingKiss": "Ukuqabula emoyeni",
+  "sticker.name.heartHands": "Inhliziyo ngezandla",
+  "sticker.name.twoHearts": "Izinhliziyo ezimbili",
+  "sticker.name.sparklingHeart": "Inhliziyo ecwebezelayo",
+  "sticker.name.beatingHeart": "Inhliziyo eshayayo",
+  "sticker.name.revolvingHearts": "Izinhliziyo ezizungezayo",
+  "sticker.name.cupid": "UKhupidi",
+  "sticker.name.loveLetter": "Incwadi yothando",
+  "sticker.name.heartOnFire": "Inhliziyo evuthayo",
+  "sticker.name.hug": "Ukwanga",
+  "sticker.name.bigHug": "Ukwanga okukhulu",
+  "sticker.name.heartEyesCat": "Ikati elithandayo",
+  "sticker.name.rose": "Irozi",
+  "sticker.name.bouquet": "Isixha sezimbali",
+  "sticker.name.kiss": "Ukuqabula",
+  "sticker.name.brokenHeart": "Inhliziyo ephukile",
+  "sticker.name.partyPopper": "Siyakuhalalisela",
+  "sticker.name.partyFace": "Iphathi",
+  "sticker.name.birthdayCake": "Ikhekhe losuku lokuzalwa",
+  "sticker.name.balloon": "Ibhaluni",
+  "sticker.name.gift": "Isipho",
+  "sticker.name.confetti": "Ikhonfethi",
+  "sticker.name.pinata": "Iphinyatha",
+  "sticker.name.discoBall": "Ibhola ledisco",
+  "sticker.name.champagne": "Ishampeni",
+  "sticker.name.cheers": "Impilo",
+  "sticker.name.trophy": "Indebe",
+  "sticker.name.goldMedal": "Indondo yegolide",
+  "sticker.name.sparkles": "Ukucwebezela",
+  "sticker.name.diya": "Isibani samafutha",
+  "sticker.name.dancing": "Ukudansa",
+  "sticker.name.starStruck": "Ukumangala",
+  "sticker.name.graduation": "Ukuthweswa iziqu",
+  "sticker.name.blushing": "Amahloni",
+  "sticker.name.wink": "Ukucwayiza",
+  "sticker.name.innocent": "Ongenacala",
+  "sticker.name.silly": "Ubuwula",
+  "sticker.name.sad": "Ukudabuka",
+  "sticker.name.crying": "Ukukhala",
+  "sticker.name.pleading": "Ngicela",
+  "sticker.name.touched": "Ngithintekile",
+  "sticker.name.pensive": "Ukudangala",
+  "sticker.name.angry": "Uthukuthele",
+  "sticker.name.cursing": "Ukuthuka",
+  "sticker.name.huffing": "Ukucasuka",
+  "sticker.name.sleeping": "Ukulala",
+  "sticker.name.yawning": "Ukuzamula",
+  "sticker.name.thinking": "Ukucabanga",
+  "sticker.name.nervous": "Ukukhathazeka",
+  "sticker.name.phew": "Ngikhululekile",
+  "sticker.name.embarrassed": "Ukuphoxeka",
+  "sticker.name.melting": "Ukuncibilika",
+  "sticker.name.sick": "Ukugula",
+  "sticker.name.hi": "Sawubona",
+  "sticker.name.goodMorning": "Ekuseni okuhle",
+  "sticker.name.goodNight": "Ulale kahle",
+  "sticker.name.coffee": "Ikhofi",
+  "sticker.name.chai": "Itiye",
+  "sticker.name.callMe": "Ngishayele",
+  "sticker.name.peace": "Ukuthula",
+  "sticker.name.fingersCrossed": "Inhlanhla",
+  "sticker.name.wakeUp": "Vuka",
+  "sticker.name.wait": "Linda",
+  "sticker.name.onMyWay": "Ngisendleleni",
+  "sticker.name.flying": "Ukundiza",
+  "sticker.name.home": "Ekhaya",
+  "sticker.name.working": "Ngiyasebenza",
+  "sticker.name.studying": "Ukufunda",
+  "sticker.name.foodTime": "Isikhathi sokudla",
+  "sticker.name.letsTalk": "Asikhulume",
+  "sticker.name.rainy": "Usuku lwemvula",
+  "sticker.name.rainbow": "Uthingo lwenkosazana",
+  "sticker.name.onIt": "Ngiyakwenza",
+  "sticker.name.seeNoEvil": "Angiboni lutho",
+  "sticker.name.dog": "Inja",
+  "sticker.name.laughingCat": "Ikati elihlekayo",
+  "sticker.name.panda": "Iphanda",
+  "sticker.name.fox": "Impungushe",
+  "sticker.name.bear": "Ibhere",
+  "sticker.name.lion": "Ibhubesi",
+  "sticker.name.frog": "Ixoxo",
+  "sticker.name.penguin": "Iphengwini",
+  "sticker.name.unicorn": "Iyunikhoni",
+  "sticker.name.butterfly": "Uvemvane",
+  "sticker.name.sloth": "Isivila",
+  "sticker.name.pizza": "Iphitsa",
+  "sticker.name.burger": "Ibhega",
+  "sticker.name.doughnut": "Idonathi",
+  "sticker.name.iceCream": "U-ayisikhilimu",
+  "sticker.name.bubbleTea": "Itiye lamabhamuza",
+  "sticker.name.mango": "Umango",
+  "sticker.name.watermelon": "Ikhabe",
+  "sticker.name.popcorn": "Amakipukipu",
+  "sticker.name.deal": "Kuvunyelwene",
+  "sticker.name.thumbsDown": "Isithupha phansi",
+  "sticker.name.crown": "Umqhele",
 };

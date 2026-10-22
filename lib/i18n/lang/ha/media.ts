@@ -146,126 +146,126 @@ export const ha: Translation<typeof en> = {
   "editor.textItem": "Rubutu: {text}",
   "editor.textHint": "Ja don motsa shi, matse da yatsu don canja girmansa ko juya shi, taɓa don canza shi. Da madannai, maɓallan kibiya suna motsa shi, ƙari da ragi suna canja girmansa, Enter yana canza shi, Delete kuma yana cire shi.",
   "editor.releaseToDelete": "Saki don goge rubutun",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Martani",
+  "sticker.pack.love": "Soyayya",
+  "sticker.pack.celebrate": "Biki",
+  "sticker.pack.feelings": "Motsin rai",
+  "sticker.pack.daily": "Gaisuwa da yau da kullum",
+  "sticker.pack.animals": "Dabbobi da abinci",
+  "sticker.name.laughing": "Dariya",
+  "sticker.name.rofl": "Birgima da dariya",
+  "sticker.name.heartEyes": "Idanun zuciya",
+  "sticker.name.thumbsUp": "Babban yatsa sama",
+  "sticker.name.clapping": "Tafi",
+  "sticker.name.thankYou": "Na gode",
+  "sticker.name.mindBlown": "Mamaki",
+  "sticker.name.shocked": "Firgici",
+  "sticker.name.eyeRoll": "Juya ido",
+  "sticker.name.awkward": "Rashin jin daɗi",
+  "sticker.name.peeking": "Leƙe",
+  "sticker.name.cool": "Ɗan gayu",
+  "sticker.name.fire": "Wuta",
+  "sticker.name.hundred": "Ɗari",
+  "sticker.name.eyes": "Idanu",
+  "sticker.name.hooray": "Murna",
+  "sticker.name.ok": "To",
+  "sticker.name.salute": "Sara",
+  "sticker.name.redHeart": "Jar zuciya",
+  "sticker.name.inLove": "Cikin soyayya",
+  "sticker.name.blowingKiss": "Aika sumba",
+  "sticker.name.heartHands": "Hannun zuciya",
+  "sticker.name.twoHearts": "Zukata biyu",
+  "sticker.name.sparklingHeart": "Zuciya mai kyalkyali",
+  "sticker.name.beatingHeart": "Zuciya mai bugawa",
+  "sticker.name.revolvingHearts": "Zukata masu juyawa",
+  "sticker.name.cupid": "Kibiyar soyayya",
+  "sticker.name.loveLetter": "Wasiƙar soyayya",
+  "sticker.name.heartOnFire": "Zuciya mai wuta",
+  "sticker.name.hug": "Runguma",
+  "sticker.name.bigHug": "Babban runguma",
+  "sticker.name.heartEyesCat": "Mage cikin soyayya",
+  "sticker.name.rose": "Wardi",
+  "sticker.name.bouquet": "Damin furanni",
+  "sticker.name.kiss": "Sumba",
+  "sticker.name.brokenHeart": "Karyayyiyar zuciya",
+  "sticker.name.partyPopper": "Fashewar biki",
+  "sticker.name.partyFace": "Fuskar biki",
+  "sticker.name.birthdayCake": "Kek ɗin ranar haihuwa",
+  "sticker.name.balloon": "Balan-balan",
+  "sticker.name.gift": "Kyauta",
+  "sticker.name.confetti": "Takardun biki",
+  "sticker.name.pinata": "Piñata",
+  "sticker.name.discoBall": "Ƙwallon disko",
+  "sticker.name.champagne": "Shampen",
+  "sticker.name.cheers": "Taɓa kofi",
+  "sticker.name.trophy": "Kofin nasara",
+  "sticker.name.goldMedal": "Lambar zinariya",
+  "sticker.name.sparkles": "Kyalkyali",
+  "sticker.name.diya": "Fitilar diya",
+  "sticker.name.dancing": "Rawa",
+  "sticker.name.starStruck": "Idanun taurari",
+  "sticker.name.graduation": "Kammala karatu",
+  "sticker.name.blushing": "Murmushin kunya",
+  "sticker.name.wink": "Kashe ido",
+  "sticker.name.innocent": "Mara laifi",
+  "sticker.name.silly": "Shirme",
+  "sticker.name.sad": "Baƙin ciki",
+  "sticker.name.crying": "Kuka",
+  "sticker.name.pleading": "Roƙo",
+  "sticker.name.touched": "Riƙe hawaye",
+  "sticker.name.pensive": "Sanyin jiki",
+  "sticker.name.angry": "Fushi",
+  "sticker.name.cursing": "Zagi",
+  "sticker.name.huffing": "Ɓacin rai",
+  "sticker.name.sleeping": "Barci",
+  "sticker.name.yawning": "Hamma",
+  "sticker.name.thinking": "Tunani",
+  "sticker.name.nervous": "Fargaba",
+  "sticker.name.phew": "An tsira",
+  "sticker.name.embarrassed": "Kunya",
+  "sticker.name.melting": "Narkewa",
+  "sticker.name.sick": "Rashin lafiya",
+  "sticker.name.hi": "Sannu",
+  "sticker.name.goodMorning": "Barka da safiya",
+  "sticker.name.goodNight": "Sai da safe",
+  "sticker.name.coffee": "Kofi",
+  "sticker.name.chai": "Shayi",
+  "sticker.name.callMe": "Kira ni",
+  "sticker.name.peace": "Zaman lafiya",
+  "sticker.name.fingersCrossed": "Fatan alheri",
+  "sticker.name.wakeUp": "Tashi",
+  "sticker.name.wait": "Jira",
+  "sticker.name.onMyWay": "Ina kan hanya",
+  "sticker.name.flying": "Jirgin sama",
+  "sticker.name.home": "Gida",
+  "sticker.name.working": "Aiki",
+  "sticker.name.studying": "Karatu",
+  "sticker.name.foodTime": "Lokacin abinci",
+  "sticker.name.letsTalk": "Mu yi magana",
+  "sticker.name.rainy": "Ranar ruwan sama",
+  "sticker.name.rainbow": "Bakan gizo",
+  "sticker.name.onIt": "Ina kansa",
+  "sticker.name.seeNoEvil": "Biri mai rufe ido",
+  "sticker.name.dog": "Kare",
+  "sticker.name.laughingCat": "Mage mai dariya",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Yanyawa",
+  "sticker.name.bear": "Beyar",
+  "sticker.name.lion": "Zaki",
+  "sticker.name.frog": "Kwaɗo",
+  "sticker.name.penguin": "Fengwin",
+  "sticker.name.unicorn": "Dokin ƙaho",
+  "sticker.name.butterfly": "Malam buɗe littafi",
+  "sticker.name.sloth": "Sloth",
+  "sticker.name.pizza": "Pizza",
+  "sticker.name.burger": "Baga",
+  "sticker.name.doughnut": "Donat",
+  "sticker.name.iceCream": "Aiskirim",
+  "sticker.name.bubbleTea": "Shayin boba",
+  "sticker.name.mango": "Mangwaro",
+  "sticker.name.watermelon": "Kankana",
+  "sticker.name.popcorn": "Guguru",
+  "sticker.name.deal": "Yarjejeniya",
+  "sticker.name.thumbsDown": "Babban yatsa ƙasa",
+  "sticker.name.crown": "Kambi",
 };

@@ -341,37 +341,37 @@ export const hu: Translation<typeof en> = {
   "wallpaper.blush": "Pír",
   "wallpaper.peach": "Barack",
   "wallpaper.butter": "Vaj",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Matricák keresése",
+  "sticker.searchNote": "A matricák neveiben keres",
+  "sticker.noResults": "Nincs matrica, amely illik ide: „{query}”",
+  "sticker.sections": "Matricacsomagok",
+  "sticker.recent": "Legutóbbiak",
+  "sticker.favourites": "Kedvencek",
+  "sticker.yours": "Saját matricák",
+  "sticker.create": "Létrehozás",
+  "sticker.createLabel": "Matrica készítése fotóból",
+  "sticker.sendNamed": "Matrica küldése: {name}",
+  "sticker.addFavourite": "Hozzáadás a kedvencekhez",
+  "sticker.removeFavourite": "Eltávolítás a kedvencek közül",
+  "sticker.favourited": "Hozzáadva a kedvenc matricákhoz",
+  "sticker.unfavourited": "Eltávolítva a kedvenc matricák közül",
+  "sticker.favouriteFailed": "Ezt a matricát nem sikerült menteni ezen az eszközön.",
+  "sticker.delete": "Matrica törlése",
+  "sticker.deleted": "Matrica törölve",
+  "sticker.credit": "Animált matricák a Google Noto Emoji készletéből, CC BY 4.0 licenc alatt",
+  "stickerMaker.title": "Új matrica",
+  "stickerMaker.preview": "Így fog kinézni a matricája",
+  "stickerMaker.hint": "Húzással helyezze el a fotót. Csippentsen vagy használja a csúszkát a nagyításhoz.",
+  "stickerMaker.zoom": "Nagyítás",
+  "stickerMaker.zoomIn": "Nagyítás",
+  "stickerMaker.zoomOut": "Kicsinyítés",
+  "stickerMaker.shape": "Matrica alakja",
+  "stickerMaker.rounded": "Lekerekített",
+  "stickerMaker.cutOut": "Személy kivágása",
+  "stickerMaker.cutting": "Személy keresése…",
+  "stickerMaker.noPerson": "Ezen a fotón nincs kivágható személy, ezért lekerekített marad.",
+  "stickerMaker.cutFailed": "A kivágás ezen az eszközön nem érhető el, ezért lekerekített marad.",
+  "stickerMaker.outline": "Fehér körvonal",
+  "stickerMaker.send": "Matrica küldése",
+  "sticker.sendPicture": "A matrica elküldése",
 };

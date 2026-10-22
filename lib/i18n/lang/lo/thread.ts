@@ -341,37 +341,37 @@ export const lo: Translation<typeof en> = {
   "wallpaper.blush": "ສີຊົມພູອ່ອນ",
   "wallpaper.peach": "ສີສົ້ມອ່ອນ",
   "wallpaper.butter": "ສີເນີຍ",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "ຄົ້ນຫາສະຕິກເກີ",
+  "sticker.searchNote": "ຄົ້ນຫາຈາກຊື່ສະຕິກເກີ",
+  "sticker.noResults": "ບໍ່ມີສະຕິກເກີທີ່ກົງກັບ “{query}”",
+  "sticker.sections": "ຊຸດສະຕິກເກີ",
+  "sticker.recent": "ລ່າສຸດ",
+  "sticker.favourites": "ລາຍການທີ່ມັກ",
+  "sticker.yours": "ສະຕິກເກີຂອງທ່ານ",
+  "sticker.create": "ສ້າງ",
+  "sticker.createLabel": "ສ້າງສະຕິກເກີຈາກຮູບ",
+  "sticker.sendNamed": "ສົ່ງສະຕິກເກີ: {name}",
+  "sticker.addFavourite": "ເພີ່ມໃສ່ລາຍການທີ່ມັກ",
+  "sticker.removeFavourite": "ລຶບອອກຈາກລາຍການທີ່ມັກ",
+  "sticker.favourited": "ເພີ່ມໃສ່ສະຕິກເກີທີ່ມັກແລ້ວ",
+  "sticker.unfavourited": "ລຶບອອກຈາກສະຕິກເກີທີ່ມັກແລ້ວ",
+  "sticker.favouriteFailed": "ບໍ່ສາມາດບັນທຶກສະຕິກເກີນັ້ນໄວ້ໃນອຸປະກອນນີ້ໄດ້.",
+  "sticker.delete": "ລຶບສະຕິກເກີ",
+  "sticker.deleted": "ລຶບສະຕິກເກີແລ້ວ",
+  "sticker.credit": "ສະຕິກເກີເຄື່ອນໄຫວຈາກ Noto Emoji ຂອງ Google, ອະນຸຍາດພາຍໃຕ້ CC BY 4.0",
+  "stickerMaker.title": "ສະຕິກເກີໃໝ່",
+  "stickerMaker.preview": "ສະຕິກເກີຂອງທ່ານຈະອອກມາແບບນີ້",
+  "stickerMaker.hint": "ລາກຮູບເພື່ອຈັດວາງ. ບີບນິ້ວ ຫຼື ໃຊ້ສະໄລເດີເພື່ອຊູມ.",
+  "stickerMaker.zoom": "ຊູມ",
+  "stickerMaker.zoomIn": "ຊູມເຂົ້າ",
+  "stickerMaker.zoomOut": "ຊູມອອກ",
+  "stickerMaker.shape": "ຮູບຊົງສະຕິກເກີ",
+  "stickerMaker.rounded": "ມຸມມົນ",
+  "stickerMaker.cutOut": "ຕັດເອົາຄົນ",
+  "stickerMaker.cutting": "ກຳລັງຊອກຫາຄົນ…",
+  "stickerMaker.noPerson": "ບໍ່ມີຄົນໃຫ້ຕັດອອກໃນຮູບນີ້, ສະນັ້ນຈຶ່ງຍັງເປັນຮູບມົນ.",
+  "stickerMaker.cutFailed": "ອຸປະກອນນີ້ບໍ່ຮອງຮັບການຕັດອອກ, ສະນັ້ນຈຶ່ງຍັງເປັນຮູບມົນ.",
+  "stickerMaker.outline": "ຂອບສີຂາວ",
+  "stickerMaker.send": "ສົ່ງສະຕິກເກີ",
+  "sticker.sendPicture": "ສົ່ງສະຕິກເກີນີ້",
 };

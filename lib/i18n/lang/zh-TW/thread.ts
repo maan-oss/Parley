@@ -341,37 +341,37 @@ export const zhTW: Translation<typeof en> = {
   "wallpaper.blush": "腮紅",
   "wallpaper.peach": "蜜桃",
   "wallpaper.butter": "奶油黃",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "搜尋貼圖",
+  "sticker.searchNote": "依貼圖名稱搜尋",
+  "sticker.noResults": "沒有符合「{query}」的貼圖",
+  "sticker.sections": "貼圖組",
+  "sticker.recent": "最近使用",
+  "sticker.favourites": "我的最愛",
+  "sticker.yours": "你的貼圖",
+  "sticker.create": "建立",
+  "sticker.createLabel": "用照片製作貼圖",
+  "sticker.sendNamed": "傳送貼圖：{name}",
+  "sticker.addFavourite": "加入我的最愛",
+  "sticker.removeFavourite": "從我的最愛移除",
+  "sticker.favourited": "已將貼圖加入我的最愛",
+  "sticker.unfavourited": "已將貼圖從我的最愛移除",
+  "sticker.favouriteFailed": "無法在此裝置上儲存該貼圖。",
+  "sticker.delete": "刪除貼圖",
+  "sticker.deleted": "已刪除貼圖",
+  "sticker.credit": "動態貼圖來自 Google 的 Noto Emoji，採用 CC BY 4.0 授權",
+  "stickerMaker.title": "新增貼圖",
+  "stickerMaker.preview": "貼圖完成後的樣子",
+  "stickerMaker.hint": "拖曳照片即可調整位置。用兩指撥動或使用滑桿即可縮放。",
+  "stickerMaker.zoom": "縮放",
+  "stickerMaker.zoomIn": "放大",
+  "stickerMaker.zoomOut": "縮小",
+  "stickerMaker.shape": "貼圖形狀",
+  "stickerMaker.rounded": "圓角",
+  "stickerMaker.cutOut": "人物去背",
+  "stickerMaker.cutting": "正在尋找人物…",
+  "stickerMaker.noPerson": "這張照片中沒有可去背的人物，因此維持圓角。",
+  "stickerMaker.cutFailed": "此裝置不支援去背，因此維持圓角。",
+  "stickerMaker.outline": "白色外框",
+  "stickerMaker.send": "傳送貼圖",
+  "sticker.sendPicture": "傳送此貼圖",
 };

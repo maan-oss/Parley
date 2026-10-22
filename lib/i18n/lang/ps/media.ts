@@ -146,126 +146,126 @@ export const ps: Translation<typeof en> = {
   "editor.textItem": "متن: {text}",
   "editor.textHint": "د خوځولو لپاره یې کش کړئ، د اندازې بدلولو یا ګرځولو لپاره ګوتې سره نږدې یا لرې کړئ، د بدلولو لپاره ټک وکړئ. د کیبورډ سره، تیر کیلي یې خوځوي، جمع او منفي یې اندازه بدلوي، Enter یې بدلوي او Delete یې لرې کوي.",
   "editor.releaseToDelete": "د متن د حذف لپاره یې پرېږدئ",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "غبرګونونه",
+  "sticker.pack.love": "مینه",
+  "sticker.pack.celebrate": "لمانځنه",
+  "sticker.pack.feelings": "احساسات",
+  "sticker.pack.daily": "سلامونه او ورځنی",
+  "sticker.pack.animals": "څاروي او خواړه",
+  "sticker.name.laughing": "خندا",
+  "sticker.name.rofl": "له خندا رغړېدل",
+  "sticker.name.heartEyes": "د زړه سترګې",
+  "sticker.name.thumbsUp": "ګوته پورته",
+  "sticker.name.clapping": "چکچکې",
+  "sticker.name.thankYou": "مننه",
+  "sticker.name.mindBlown": "سر مې وچاود",
+  "sticker.name.shocked": "وارخطا",
+  "sticker.name.eyeRoll": "سترګې اړول",
+  "sticker.name.awkward": "عجیبه",
+  "sticker.name.peeking": "پټه کتنه",
+  "sticker.name.cool": "زبردست",
+  "sticker.name.fire": "اور",
+  "sticker.name.hundred": "سل",
+  "sticker.name.eyes": "سترګې",
+  "sticker.name.hooray": "واه واه",
+  "sticker.name.ok": "سمه ده",
+  "sticker.name.salute": "سلامي",
+  "sticker.name.redHeart": "سور زړه",
+  "sticker.name.inLove": "مین",
+  "sticker.name.blowingKiss": "هوايي ښکل",
+  "sticker.name.heartHands": "د لاسونو زړه",
+  "sticker.name.twoHearts": "دوه زړونه",
+  "sticker.name.sparklingHeart": "ځلېدونکی زړه",
+  "sticker.name.beatingHeart": "درزېدونکی زړه",
+  "sticker.name.revolvingHearts": "ګرځېدونکي زړونه",
+  "sticker.name.cupid": "کیوپیډ",
+  "sticker.name.loveLetter": "د مینې لیک",
+  "sticker.name.heartOnFire": "بلېدونکی زړه",
+  "sticker.name.hug": "غېږ",
+  "sticker.name.bigHug": "ټینګه غېږ",
+  "sticker.name.heartEyesCat": "عاشقه پیشو",
+  "sticker.name.rose": "ګلاب",
+  "sticker.name.bouquet": "ګلدسته",
+  "sticker.name.kiss": "ښکل",
+  "sticker.name.brokenHeart": "مات زړه",
+  "sticker.name.partyPopper": "مبارک شه",
+  "sticker.name.partyFace": "محفل",
+  "sticker.name.birthdayCake": "د زوکړې کیک",
+  "sticker.name.balloon": "پوکڼۍ",
+  "sticker.name.gift": "ډالۍ",
+  "sticker.name.confetti": "کانفیټي",
+  "sticker.name.pinata": "پیناټا",
+  "sticker.name.discoBall": "ډیسکو بال",
+  "sticker.name.champagne": "شامپاین",
+  "sticker.name.cheers": "په روغتیا",
+  "sticker.name.trophy": "جام",
+  "sticker.name.goldMedal": "د سرو زرو مډال",
+  "sticker.name.sparkles": "ځلا",
+  "sticker.name.diya": "ډیوه",
+  "sticker.name.dancing": "نڅا",
+  "sticker.name.starStruck": "حیران",
+  "sticker.name.graduation": "فراغت",
+  "sticker.name.blushing": "شرمېدل",
+  "sticker.name.wink": "سترګک",
+  "sticker.name.innocent": "بې ګناه",
+  "sticker.name.silly": "لېونی",
+  "sticker.name.sad": "غمجن",
+  "sticker.name.crying": "ژړا",
+  "sticker.name.pleading": "زارۍ",
+  "sticker.name.touched": "احساساتي",
+  "sticker.name.pensive": "خپه",
+  "sticker.name.angry": "غوسه",
+  "sticker.name.cursing": "کنځل",
+  "sticker.name.huffing": "تنګ شوی",
+  "sticker.name.sleeping": "خوب",
+  "sticker.name.yawning": "اسوېلی",
+  "sticker.name.thinking": "فکر",
+  "sticker.name.nervous": "اندېښمن",
+  "sticker.name.phew": "اوف",
+  "sticker.name.embarrassed": "شرمنده",
+  "sticker.name.melting": "ویلي کېدل",
+  "sticker.name.sick": "ناروغ",
+  "sticker.name.hi": "سلام",
+  "sticker.name.goodMorning": "سهار مو پخیر",
+  "sticker.name.goodNight": "شپه مو پخیر",
+  "sticker.name.coffee": "قهوه",
+  "sticker.name.chai": "چای",
+  "sticker.name.callMe": "ما ته زنګ ووهه",
+  "sticker.name.peace": "سوله",
+  "sticker.name.fingersCrossed": "ګوتې یو پر بل",
+  "sticker.name.wakeUp": "پاڅه",
+  "sticker.name.wait": "انتظار",
+  "sticker.name.onMyWay": "په لاره یم",
+  "sticker.name.flying": "الوتنه",
+  "sticker.name.home": "کور",
+  "sticker.name.working": "کار",
+  "sticker.name.studying": "زده کړه",
+  "sticker.name.foodTime": "د ډوډۍ وخت",
+  "sticker.name.letsTalk": "راځئ خبرې وکړو",
+  "sticker.name.rainy": "باراني ورځ",
+  "sticker.name.rainbow": "شنه زرغونه",
+  "sticker.name.onIt": "همدا اوس",
+  "sticker.name.seeNoEvil": "هیڅ مې ونه لیدل",
+  "sticker.name.dog": "سپی",
+  "sticker.name.laughingCat": "خندونکې پیشو",
+  "sticker.name.panda": "پانډا",
+  "sticker.name.fox": "ګیدړ",
+  "sticker.name.bear": "ایږ",
+  "sticker.name.lion": "زمری",
+  "sticker.name.frog": "چینده",
+  "sticker.name.penguin": "پنګوین",
+  "sticker.name.unicorn": "یو ښکری",
+  "sticker.name.butterfly": "پتنګ",
+  "sticker.name.sloth": "تنبل",
+  "sticker.name.pizza": "پیتزا",
+  "sticker.name.burger": "برګر",
+  "sticker.name.doughnut": "ډونټ",
+  "sticker.name.iceCream": "آیس کریم",
+  "sticker.name.bubbleTea": "ببل چای",
+  "sticker.name.mango": "ام",
+  "sticker.name.watermelon": "هندوانه",
+  "sticker.name.popcorn": "پاپ کارن",
+  "sticker.name.deal": "موافقه",
+  "sticker.name.thumbsDown": "ګوته ښکته",
+  "sticker.name.crown": "تاج",
 };

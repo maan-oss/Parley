@@ -356,37 +356,37 @@ export const sk: Translation<typeof en> = {
   "wallpaper.blush": "Púdrová",
   "wallpaper.peach": "Broskyňová",
   "wallpaper.butter": "Maslová",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Hľadať nálepky",
+  "sticker.searchNote": "Hľadá podľa názvov nálepiek",
+  "sticker.noResults": "Žiadne nálepky nezodpovedajú „{query}“",
+  "sticker.sections": "Balíčky nálepiek",
+  "sticker.recent": "Nedávne",
+  "sticker.favourites": "Obľúbené",
+  "sticker.yours": "Vaše nálepky",
+  "sticker.create": "Vytvoriť",
+  "sticker.createLabel": "Vytvoriť nálepku z fotky",
+  "sticker.sendNamed": "Odoslať nálepku: {name}",
+  "sticker.addFavourite": "Pridať do obľúbených",
+  "sticker.removeFavourite": "Odstrániť z obľúbených",
+  "sticker.favourited": "Pridané do obľúbených nálepiek",
+  "sticker.unfavourited": "Odstránené z obľúbených nálepiek",
+  "sticker.favouriteFailed": "Túto nálepku sa nepodarilo uložiť v tomto zariadení.",
+  "sticker.delete": "Odstrániť nálepku",
+  "sticker.deleted": "Nálepka bola odstránená",
+  "sticker.credit": "Animované nálepky z Noto Emoji od Googlu, licencia CC BY 4.0",
+  "stickerMaker.title": "Nová nálepka",
+  "stickerMaker.preview": "Takto bude vyzerať vaša nálepka",
+  "stickerMaker.hint": "Fotku umiestnite potiahnutím. Na priblíženie roztiahnite prsty alebo použite posúvač.",
+  "stickerMaker.zoom": "Priblíženie",
+  "stickerMaker.zoomIn": "Priblížiť",
+  "stickerMaker.zoomOut": "Oddialiť",
+  "stickerMaker.shape": "Tvar nálepky",
+  "stickerMaker.rounded": "Zaoblená",
+  "stickerMaker.cutOut": "Vystrihnúť osobu",
+  "stickerMaker.cutting": "Hľadá sa osoba…",
+  "stickerMaker.noPerson": "Na tejto fotke nie je nikto na vystrihnutie, takže nálepka zostane zaoblená.",
+  "stickerMaker.cutFailed": "Vystrihnutie nie je v tomto zariadení dostupné, takže nálepka zostane zaoblená.",
+  "stickerMaker.outline": "Biely obrys",
+  "stickerMaker.send": "Odoslať nálepku",
+  "sticker.sendPicture": "Odoslať túto nálepku",
 };

@@ -150,126 +150,126 @@ export const ro: Translation<typeof en> = {
   "editor.textItem": "Text: {text}",
   "editor.textHint": "Trageți ca să-l mutați, apropiați sau depărtați degetele ca să-l redimensionați sau să-l rotiți, atingeți ca să-l modificați. De la tastatură, tastele cu săgeți îl mută, plus și minus îl redimensionează, Enter îl modifică și Delete îl elimină.",
   "editor.releaseToDelete": "Eliberați ca să ștergeți textul",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Reacții",
+  "sticker.pack.love": "Dragoste",
+  "sticker.pack.celebrate": "Sărbătoare",
+  "sticker.pack.feelings": "Sentimente",
+  "sticker.pack.daily": "Salutări și zi de zi",
+  "sticker.pack.animals": "Animale și mâncare",
+  "sticker.name.laughing": "Râs",
+  "sticker.name.rofl": "Mă tăvălesc de râs",
+  "sticker.name.heartEyes": "Ochi cu inimioare",
+  "sticker.name.thumbsUp": "Deget mare în sus",
+  "sticker.name.clapping": "Aplauze",
+  "sticker.name.thankYou": "Mulțumesc",
+  "sticker.name.mindBlown": "Cap explodat",
+  "sticker.name.shocked": "Șocat",
+  "sticker.name.eyeRoll": "Dat ochii peste cap",
+  "sticker.name.awkward": "Jenant",
+  "sticker.name.peeking": "Trage cu ochiul",
+  "sticker.name.cool": "Mișto",
+  "sticker.name.fire": "Foc",
+  "sticker.name.hundred": "O sută",
+  "sticker.name.eyes": "Ochi",
+  "sticker.name.hooray": "Ura",
+  "sticker.name.ok": "OK",
+  "sticker.name.salute": "Salut militar",
+  "sticker.name.redHeart": "Inimă roșie",
+  "sticker.name.inLove": "Îndrăgostit",
+  "sticker.name.blowingKiss": "Trimite un pupic",
+  "sticker.name.heartHands": "Inimă din mâini",
+  "sticker.name.twoHearts": "Două inimi",
+  "sticker.name.sparklingHeart": "Inimă strălucitoare",
+  "sticker.name.beatingHeart": "Inimă care bate",
+  "sticker.name.revolvingHearts": "Inimi care se rotesc",
+  "sticker.name.cupid": "Cupidon",
+  "sticker.name.loveLetter": "Scrisoare de dragoste",
+  "sticker.name.heartOnFire": "Inimă în flăcări",
+  "sticker.name.hug": "Îmbrățișare",
+  "sticker.name.bigHug": "Îmbrățișare strânsă",
+  "sticker.name.heartEyesCat": "Pisică îndrăgostită",
+  "sticker.name.rose": "Trandafir",
+  "sticker.name.bouquet": "Buchet",
+  "sticker.name.kiss": "Sărut",
+  "sticker.name.brokenHeart": "Inimă frântă",
+  "sticker.name.partyPopper": "Felicitări",
+  "sticker.name.partyFace": "Petrecere",
+  "sticker.name.birthdayCake": "Tort aniversar",
+  "sticker.name.balloon": "Balon",
+  "sticker.name.gift": "Cadou",
+  "sticker.name.confetti": "Confetti",
+  "sticker.name.pinata": "Piñata",
+  "sticker.name.discoBall": "Glob disco",
+  "sticker.name.champagne": "Șampanie",
+  "sticker.name.cheers": "Noroc",
+  "sticker.name.trophy": "Trofeu",
+  "sticker.name.goldMedal": "Medalie de aur",
+  "sticker.name.sparkles": "Sclipici",
+  "sticker.name.diya": "Candelă",
+  "sticker.name.dancing": "Dans",
+  "sticker.name.starStruck": "Fascinat",
+  "sticker.name.graduation": "Absolvire",
+  "sticker.name.blushing": "Îmbujorat",
+  "sticker.name.wink": "Face cu ochiul",
+  "sticker.name.innocent": "Nevinovat",
+  "sticker.name.silly": "Nebunatic",
+  "sticker.name.sad": "Trist",
+  "sticker.name.crying": "Plâns",
+  "sticker.name.pleading": "Te rog",
+  "sticker.name.touched": "Emoționat",
+  "sticker.name.pensive": "Îngândurat",
+  "sticker.name.angry": "Furios",
+  "sticker.name.cursing": "Înjurături",
+  "sticker.name.huffing": "Pufnește",
+  "sticker.name.sleeping": "Somn",
+  "sticker.name.yawning": "Căscat",
+  "sticker.name.thinking": "Mă gândesc",
+  "sticker.name.nervous": "Agitat",
+  "sticker.name.phew": "Pfiu",
+  "sticker.name.embarrassed": "Rușinat",
+  "sticker.name.melting": "Mă topesc",
+  "sticker.name.sick": "Bolnav",
+  "sticker.name.hi": "Salut",
+  "sticker.name.goodMorning": "Bună dimineața",
+  "sticker.name.goodNight": "Noapte bună",
+  "sticker.name.coffee": "Cafea",
+  "sticker.name.chai": "Ceai",
+  "sticker.name.callMe": "Sună-mă",
+  "sticker.name.peace": "Pace",
+  "sticker.name.fingersCrossed": "Țin pumnii",
+  "sticker.name.wakeUp": "Trezește-te",
+  "sticker.name.wait": "Așteaptă",
+  "sticker.name.onMyWay": "Sunt pe drum",
+  "sticker.name.flying": "Zbor",
+  "sticker.name.home": "Acasă",
+  "sticker.name.working": "La muncă",
+  "sticker.name.studying": "Studiu",
+  "sticker.name.foodTime": "Ora mesei",
+  "sticker.name.letsTalk": "Hai să vorbim",
+  "sticker.name.rainy": "Zi ploioasă",
+  "sticker.name.rainbow": "Curcubeu",
+  "sticker.name.onIt": "Mă ocup",
+  "sticker.name.seeNoEvil": "Nu văd nimic",
+  "sticker.name.dog": "Câine",
+  "sticker.name.laughingCat": "Pisică ce râde",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Vulpe",
+  "sticker.name.bear": "Urs",
+  "sticker.name.lion": "Leu",
+  "sticker.name.frog": "Broască",
+  "sticker.name.penguin": "Pinguin",
+  "sticker.name.unicorn": "Unicorn",
+  "sticker.name.butterfly": "Fluture",
+  "sticker.name.sloth": "Leneș",
+  "sticker.name.pizza": "Pizza",
+  "sticker.name.burger": "Burger",
+  "sticker.name.doughnut": "Gogoașă",
+  "sticker.name.iceCream": "Înghețată",
+  "sticker.name.bubbleTea": "Bubble tea",
+  "sticker.name.mango": "Mango",
+  "sticker.name.watermelon": "Pepene roșu",
+  "sticker.name.popcorn": "Popcorn",
+  "sticker.name.deal": "Batem palma",
+  "sticker.name.thumbsDown": "Deget mare în jos",
+  "sticker.name.crown": "Coroană",
 };

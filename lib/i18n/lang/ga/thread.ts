@@ -377,37 +377,37 @@ export const ga: Translation<typeof en> = {
   "wallpaper.blush": "Luisne",
   "wallpaper.peach": "Péitseog",
   "wallpaper.butter": "Im",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Cuardaigh greamáin",
+  "sticker.searchNote": "Cuardaíonn sé ainmneacha na ngreamán",
+  "sticker.noResults": "Níl aon ghreamán ag teacht le “{query}”",
+  "sticker.sections": "Pacaí greamán",
+  "sticker.recent": "Le déanaí",
+  "sticker.favourites": "Ceanáin",
+  "sticker.yours": "Do ghreamáin",
+  "sticker.create": "Cruthaigh",
+  "sticker.createLabel": "Déan greamán as grianghraf",
+  "sticker.sendNamed": "Seol greamán: {name}",
+  "sticker.addFavourite": "Cuir le ceanáin",
+  "sticker.removeFavourite": "Bain de na ceanáin",
+  "sticker.favourited": "Cuireadh an greamán le ceanáin",
+  "sticker.unfavourited": "Baineadh an greamán de na ceanáin",
+  "sticker.favouriteFailed": "Níorbh fhéidir an greamán sin a shábháil ar an ngléas seo.",
+  "sticker.delete": "Scrios an greamán",
+  "sticker.deleted": "Scriosadh an greamán",
+  "sticker.credit": "Greamáin bheoite ó Noto Emoji de chuid Google, faoi cheadúnas CC BY 4.0",
+  "stickerMaker.title": "Greamán nua",
+  "stickerMaker.preview": "Do ghreamán mar a bheidh sé",
+  "stickerMaker.hint": "Tarraing an grianghraf chun é a shocrú. Brúigh le dhá mhéar nó úsáid an sleamhnán chun zúmáil.",
+  "stickerMaker.zoom": "Zúm",
+  "stickerMaker.zoomIn": "Zúmáil isteach",
+  "stickerMaker.zoomOut": "Zúmáil amach",
+  "stickerMaker.shape": "Cruth an ghreamáin",
+  "stickerMaker.rounded": "Coirnéil chruinne",
+  "stickerMaker.cutOut": "Gearr amach an duine",
+  "stickerMaker.cutting": "Ag aimsiú an duine…",
+  "stickerMaker.noPerson": "Níl aon duine le gearradh amach sa ghrianghraf seo, mar sin fanfaidh sé cruinn.",
+  "stickerMaker.cutFailed": "Níl gearradh amach ar fáil ar an ngléas seo, mar sin fanfaidh sé cruinn.",
+  "stickerMaker.outline": "Imlíne bhán",
+  "stickerMaker.send": "Seol an greamán",
+  "sticker.sendPicture": "Seol an greamán seo",
 };

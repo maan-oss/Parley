@@ -341,37 +341,37 @@ export const el: Translation<typeof en> = {
   "wallpaper.blush": "Ροζ πούδρα",
   "wallpaper.peach": "Ροδακινί",
   "wallpaper.butter": "Βούτυρο",
-  "sticker.search": "Search stickers", // en
-  "sticker.searchNote": "Searches the stickers’ names", // en
-  "sticker.noResults": "No stickers match “{query}”", // en
-  "sticker.sections": "Sticker packs", // en
-  "sticker.recent": "Recent", // en
-  "sticker.favourites": "Favourites", // en
-  "sticker.yours": "Your stickers", // en
-  "sticker.create": "Create", // en
-  "sticker.createLabel": "Make a sticker from a photo", // en
-  "sticker.sendNamed": "Send sticker: {name}", // en
-  "sticker.addFavourite": "Add to favourites", // en
-  "sticker.removeFavourite": "Remove from favourites", // en
-  "sticker.favourited": "Added to favourite stickers", // en
-  "sticker.unfavourited": "Removed from favourite stickers", // en
-  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
-  "sticker.delete": "Delete sticker", // en
-  "sticker.deleted": "Sticker deleted", // en
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
-  "stickerMaker.title": "New sticker", // en
-  "stickerMaker.preview": "Your sticker as it will look", // en
-  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
-  "stickerMaker.zoom": "Zoom", // en
-  "stickerMaker.zoomIn": "Zoom in", // en
-  "stickerMaker.zoomOut": "Zoom out", // en
-  "stickerMaker.shape": "Sticker shape", // en
-  "stickerMaker.rounded": "Rounded", // en
-  "stickerMaker.cutOut": "Cut out person", // en
-  "stickerMaker.cutting": "Finding the person…", // en
-  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
-  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
-  "stickerMaker.outline": "White outline", // en
-  "stickerMaker.send": "Send sticker", // en
-  "sticker.sendPicture": "Send this sticker", // en
+  "sticker.search": "Αναζήτηση αυτοκόλλητων",
+  "sticker.searchNote": "Αναζητά στα ονόματα των αυτοκόλλητων",
+  "sticker.noResults": "Κανένα αυτοκόλλητο δεν ταιριάζει με το “{query}”",
+  "sticker.sections": "Πακέτα αυτοκόλλητων",
+  "sticker.recent": "Πρόσφατα",
+  "sticker.favourites": "Αγαπημένα",
+  "sticker.yours": "Τα αυτοκόλλητά σας",
+  "sticker.create": "Δημιουργία",
+  "sticker.createLabel": "Δημιουργία αυτοκόλλητου από φωτογραφία",
+  "sticker.sendNamed": "Αποστολή αυτοκόλλητου: {name}",
+  "sticker.addFavourite": "Προσθήκη στα αγαπημένα",
+  "sticker.removeFavourite": "Αφαίρεση από τα αγαπημένα",
+  "sticker.favourited": "Προστέθηκε στα αγαπημένα αυτοκόλλητα",
+  "sticker.unfavourited": "Αφαιρέθηκε από τα αγαπημένα αυτοκόλλητα",
+  "sticker.favouriteFailed": "Δεν ήταν δυνατή η αποθήκευση αυτού του αυτοκόλλητου σε αυτή τη συσκευή.",
+  "sticker.delete": "Διαγραφή αυτοκόλλητου",
+  "sticker.deleted": "Το αυτοκόλλητο διαγράφηκε",
+  "sticker.credit": "Κινούμενα αυτοκόλλητα από το Noto Emoji της Google, με άδεια CC BY 4.0",
+  "stickerMaker.title": "Νέο αυτοκόλλητο",
+  "stickerMaker.preview": "Έτσι θα φαίνεται το αυτοκόλλητό σας",
+  "stickerMaker.hint": "Σύρετε τη φωτογραφία για να την τοποθετήσετε. Τσιμπήστε ή χρησιμοποιήστε το ρυθμιστικό για ζουμ.",
+  "stickerMaker.zoom": "Ζουμ",
+  "stickerMaker.zoomIn": "Μεγέθυνση",
+  "stickerMaker.zoomOut": "Σμίκρυνση",
+  "stickerMaker.shape": "Σχήμα αυτοκόλλητου",
+  "stickerMaker.rounded": "Στρογγυλεμένο",
+  "stickerMaker.cutOut": "Αποκοπή ατόμου",
+  "stickerMaker.cutting": "Εντοπισμός του ατόμου…",
+  "stickerMaker.noPerson": "Δεν υπάρχει κανείς για αποκοπή σε αυτή τη φωτογραφία, οπότε το αυτοκόλλητο μένει στρογγυλεμένο.",
+  "stickerMaker.cutFailed": "Η αποκοπή δεν είναι διαθέσιμη σε αυτή τη συσκευή, οπότε το αυτοκόλλητο μένει στρογγυλεμένο.",
+  "stickerMaker.outline": "Λευκό περίγραμμα",
+  "stickerMaker.send": "Αποστολή αυτοκόλλητου",
+  "sticker.sendPicture": "Αποστολή αυτού του αυτοκόλλητου",
 };

@@ -149,126 +149,126 @@ export const lt: Translation<typeof en> = {
   "editor.textItem": "Tekstas: {text}",
   "editor.textHint": "Vilkite, kad perkeltumėte, suspauskite pirštais, kad pakeistumėte dydį ar pasuktumėte, palieskite, kad pakeistumėte. Klaviatūra: rodyklių klavišai jį perkelia, pliusas ir minusas keičia dydį, Enter pakeičia, o Delete pašalina.",
   "editor.releaseToDelete": "Atleiskite, kad ištrintumėte tekstą",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Reakcijos",
+  "sticker.pack.love": "Meilė",
+  "sticker.pack.celebrate": "Šventė",
+  "sticker.pack.feelings": "Jausmai",
+  "sticker.pack.daily": "Sveikinimai ir kasdienybė",
+  "sticker.pack.animals": "Gyvūnai ir maistas",
+  "sticker.name.laughing": "Juokas",
+  "sticker.name.rofl": "Voliojuosi iš juoko",
+  "sticker.name.heartEyes": "Širdelės akyse",
+  "sticker.name.thumbsUp": "Nykštys aukštyn",
+  "sticker.name.clapping": "Plojimai",
+  "sticker.name.thankYou": "Ačiū",
+  "sticker.name.mindBlown": "Galva sprogsta",
+  "sticker.name.shocked": "Šokas",
+  "sticker.name.eyeRoll": "Akių vartymas",
+  "sticker.name.awkward": "Nepatogu",
+  "sticker.name.peeking": "Žvilgčioju",
+  "sticker.name.cool": "Kietas",
+  "sticker.name.fire": "Ugnis",
+  "sticker.name.hundred": "Šimtas",
+  "sticker.name.eyes": "Akys",
+  "sticker.name.hooray": "Valio",
+  "sticker.name.ok": "Gerai",
+  "sticker.name.salute": "Pagarba",
+  "sticker.name.redHeart": "Raudona širdis",
+  "sticker.name.inLove": "Įsimylėjęs",
+  "sticker.name.blowingKiss": "Oro bučinys",
+  "sticker.name.heartHands": "Širdelė rankomis",
+  "sticker.name.twoHearts": "Dvi širdys",
+  "sticker.name.sparklingHeart": "Blizganti širdis",
+  "sticker.name.beatingHeart": "Plakanti širdis",
+  "sticker.name.revolvingHearts": "Besisukančios širdys",
+  "sticker.name.cupid": "Kupidonas",
+  "sticker.name.loveLetter": "Meilės laiškas",
+  "sticker.name.heartOnFire": "Liepsnojanti širdis",
+  "sticker.name.hug": "Apkabinimas",
+  "sticker.name.bigHug": "Didelis apkabinimas",
+  "sticker.name.heartEyesCat": "Įsimylėjęs katinas",
+  "sticker.name.rose": "Rožė",
+  "sticker.name.bouquet": "Puokštė",
+  "sticker.name.kiss": "Bučinys",
+  "sticker.name.brokenHeart": "Sudaužyta širdis",
+  "sticker.name.partyPopper": "Sveikinu",
+  "sticker.name.partyFace": "Vakarėlis",
+  "sticker.name.birthdayCake": "Gimtadienio tortas",
+  "sticker.name.balloon": "Balionas",
+  "sticker.name.gift": "Dovana",
+  "sticker.name.confetti": "Konfeti",
+  "sticker.name.pinata": "Pinjata",
+  "sticker.name.discoBall": "Disko rutulys",
+  "sticker.name.champagne": "Šampanas",
+  "sticker.name.cheers": "Į sveikatą",
+  "sticker.name.trophy": "Taurė",
+  "sticker.name.goldMedal": "Aukso medalis",
+  "sticker.name.sparkles": "Blizgučiai",
+  "sticker.name.diya": "Aliejinė lempelė",
+  "sticker.name.dancing": "Šokis",
+  "sticker.name.starStruck": "Sužavėtas",
+  "sticker.name.graduation": "Mokslų baigimas",
+  "sticker.name.blushing": "Nuraudęs",
+  "sticker.name.wink": "Mirktelėjimas",
+  "sticker.name.innocent": "Nekaltas",
+  "sticker.name.silly": "Kvailioju",
+  "sticker.name.sad": "Liūdnas",
+  "sticker.name.crying": "Verksmas",
+  "sticker.name.pleading": "Prašau",
+  "sticker.name.touched": "Sujaudintas",
+  "sticker.name.pensive": "Susimąstęs",
+  "sticker.name.angry": "Piktas",
+  "sticker.name.cursing": "Keiksmai",
+  "sticker.name.huffing": "Pyktelėjęs",
+  "sticker.name.sleeping": "Miegas",
+  "sticker.name.yawning": "Žiovulys",
+  "sticker.name.thinking": "Galvoju",
+  "sticker.name.nervous": "Nervingas",
+  "sticker.name.phew": "Uf",
+  "sticker.name.embarrassed": "Susigėdęs",
+  "sticker.name.melting": "Tirpstu",
+  "sticker.name.sick": "Sergu",
+  "sticker.name.hi": "Labas",
+  "sticker.name.goodMorning": "Labas rytas",
+  "sticker.name.goodNight": "Labanakt",
+  "sticker.name.coffee": "Kava",
+  "sticker.name.chai": "Arbata",
+  "sticker.name.callMe": "Paskambink",
+  "sticker.name.peace": "Taika",
+  "sticker.name.fingersCrossed": "Laikau kumščius",
+  "sticker.name.wakeUp": "Kelkis",
+  "sticker.name.wait": "Palauk",
+  "sticker.name.onMyWay": "Pakeliui",
+  "sticker.name.flying": "Skrydis",
+  "sticker.name.home": "Namai",
+  "sticker.name.working": "Dirbu",
+  "sticker.name.studying": "Mokausi",
+  "sticker.name.foodTime": "Laikas valgyti",
+  "sticker.name.letsTalk": "Pasikalbėkime",
+  "sticker.name.rainy": "Lietinga diena",
+  "sticker.name.rainbow": "Vaivorykštė",
+  "sticker.name.onIt": "Jau darau",
+  "sticker.name.seeNoEvil": "Nieko nematau",
+  "sticker.name.dog": "Šuo",
+  "sticker.name.laughingCat": "Besijuokiantis katinas",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Lapė",
+  "sticker.name.bear": "Meška",
+  "sticker.name.lion": "Liūtas",
+  "sticker.name.frog": "Varlė",
+  "sticker.name.penguin": "Pingvinas",
+  "sticker.name.unicorn": "Vienaragis",
+  "sticker.name.butterfly": "Drugelis",
+  "sticker.name.sloth": "Tinginys",
+  "sticker.name.pizza": "Pica",
+  "sticker.name.burger": "Mėsainis",
+  "sticker.name.doughnut": "Spurga",
+  "sticker.name.iceCream": "Ledai",
+  "sticker.name.bubbleTea": "Burbulinė arbata",
+  "sticker.name.mango": "Mangas",
+  "sticker.name.watermelon": "Arbūzas",
+  "sticker.name.popcorn": "Spragėsiai",
+  "sticker.name.deal": "Sutarta",
+  "sticker.name.thumbsDown": "Nykštys žemyn",
+  "sticker.name.crown": "Karūna",
 };

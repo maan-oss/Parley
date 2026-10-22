@@ -146,126 +146,126 @@ export const id: Translation<typeof en> = {
   "editor.textItem": "Teks: {text}",
   "editor.textHint": "Seret untuk memindahkan, cubit untuk mengubah ukuran atau memutarnya, ketuk untuk mengubahnya. Dengan keyboard, tombol panah memindahkannya, plus dan minus mengubah ukurannya, Enter mengubahnya, dan Delete menghapusnya.",
   "editor.releaseToDelete": "Lepaskan untuk menghapus teks",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "Reaksi",
+  "sticker.pack.love": "Cinta",
+  "sticker.pack.celebrate": "Perayaan",
+  "sticker.pack.feelings": "Perasaan",
+  "sticker.pack.daily": "Sapaan dan sehari-hari",
+  "sticker.pack.animals": "Hewan dan makanan",
+  "sticker.name.laughing": "Tertawa",
+  "sticker.name.rofl": "Ngakak",
+  "sticker.name.heartEyes": "Mata berbentuk hati",
+  "sticker.name.thumbsUp": "Jempol ke atas",
+  "sticker.name.clapping": "Tepuk tangan",
+  "sticker.name.thankYou": "Terima kasih",
+  "sticker.name.mindBlown": "Kepala meledak",
+  "sticker.name.shocked": "Kaget",
+  "sticker.name.eyeRoll": "Memutar mata",
+  "sticker.name.awkward": "Canggung",
+  "sticker.name.peeking": "Mengintip",
+  "sticker.name.cool": "Keren",
+  "sticker.name.fire": "Api",
+  "sticker.name.hundred": "Seratus",
+  "sticker.name.eyes": "Mata",
+  "sticker.name.hooray": "Hore",
+  "sticker.name.ok": "Oke",
+  "sticker.name.salute": "Hormat",
+  "sticker.name.redHeart": "Hati merah",
+  "sticker.name.inLove": "Jatuh cinta",
+  "sticker.name.blowingKiss": "Cium jauh",
+  "sticker.name.heartHands": "Hati dengan tangan",
+  "sticker.name.twoHearts": "Dua hati",
+  "sticker.name.sparklingHeart": "Hati berkilau",
+  "sticker.name.beatingHeart": "Hati berdebar",
+  "sticker.name.revolvingHearts": "Hati berputar",
+  "sticker.name.cupid": "Panah asmara",
+  "sticker.name.loveLetter": "Surat cinta",
+  "sticker.name.heartOnFire": "Hati membara",
+  "sticker.name.hug": "Pelukan",
+  "sticker.name.bigHug": "Pelukan erat",
+  "sticker.name.heartEyesCat": "Kucing jatuh cinta",
+  "sticker.name.rose": "Mawar",
+  "sticker.name.bouquet": "Buket bunga",
+  "sticker.name.kiss": "Ciuman",
+  "sticker.name.brokenHeart": "Patah hati",
+  "sticker.name.partyPopper": "Selamat",
+  "sticker.name.partyFace": "Wajah pesta",
+  "sticker.name.birthdayCake": "Kue ulang tahun",
+  "sticker.name.balloon": "Balon",
+  "sticker.name.gift": "Hadiah",
+  "sticker.name.confetti": "Konfeti",
+  "sticker.name.pinata": "Pinata",
+  "sticker.name.discoBall": "Bola disko",
+  "sticker.name.champagne": "Sampanye",
+  "sticker.name.cheers": "Bersulang",
+  "sticker.name.trophy": "Piala",
+  "sticker.name.goldMedal": "Medali emas",
+  "sticker.name.sparkles": "Kilauan",
+  "sticker.name.diya": "Pelita",
+  "sticker.name.dancing": "Menari",
+  "sticker.name.starStruck": "Terpukau",
+  "sticker.name.graduation": "Wisuda",
+  "sticker.name.blushing": "Tersipu",
+  "sticker.name.wink": "Kedip",
+  "sticker.name.innocent": "Polos",
+  "sticker.name.silly": "Konyol",
+  "sticker.name.sad": "Sedih",
+  "sticker.name.crying": "Menangis",
+  "sticker.name.pleading": "Memohon",
+  "sticker.name.touched": "Terharu",
+  "sticker.name.pensive": "Murung",
+  "sticker.name.angry": "Marah",
+  "sticker.name.cursing": "Mengumpat",
+  "sticker.name.huffing": "Kesal",
+  "sticker.name.sleeping": "Tidur",
+  "sticker.name.yawning": "Menguap",
+  "sticker.name.thinking": "Berpikir",
+  "sticker.name.nervous": "Gugup",
+  "sticker.name.phew": "Fiuh",
+  "sticker.name.embarrassed": "Malu",
+  "sticker.name.melting": "Meleleh",
+  "sticker.name.sick": "Sakit",
+  "sticker.name.hi": "Hai",
+  "sticker.name.goodMorning": "Selamat pagi",
+  "sticker.name.goodNight": "Selamat malam",
+  "sticker.name.coffee": "Kopi",
+  "sticker.name.chai": "Teh chai",
+  "sticker.name.callMe": "Telepon aku",
+  "sticker.name.peace": "Damai",
+  "sticker.name.fingersCrossed": "Semoga beruntung",
+  "sticker.name.wakeUp": "Bangun",
+  "sticker.name.wait": "Tunggu",
+  "sticker.name.onMyWay": "Lagi di jalan",
+  "sticker.name.flying": "Terbang",
+  "sticker.name.home": "Rumah",
+  "sticker.name.working": "Kerja",
+  "sticker.name.studying": "Belajar",
+  "sticker.name.foodTime": "Waktunya makan",
+  "sticker.name.letsTalk": "Ayo ngobrol",
+  "sticker.name.rainy": "Hari hujan",
+  "sticker.name.rainbow": "Pelangi",
+  "sticker.name.onIt": "Siap",
+  "sticker.name.seeNoEvil": "Monyet tutup mata",
+  "sticker.name.dog": "Anjing",
+  "sticker.name.laughingCat": "Kucing tertawa",
+  "sticker.name.panda": "Panda",
+  "sticker.name.fox": "Rubah",
+  "sticker.name.bear": "Beruang",
+  "sticker.name.lion": "Singa",
+  "sticker.name.frog": "Katak",
+  "sticker.name.penguin": "Penguin",
+  "sticker.name.unicorn": "Unikorn",
+  "sticker.name.butterfly": "Kupu-kupu",
+  "sticker.name.sloth": "Kungkang",
+  "sticker.name.pizza": "Piza",
+  "sticker.name.burger": "Burger",
+  "sticker.name.doughnut": "Donat",
+  "sticker.name.iceCream": "Es krim",
+  "sticker.name.bubbleTea": "Boba",
+  "sticker.name.mango": "Mangga",
+  "sticker.name.watermelon": "Semangka",
+  "sticker.name.popcorn": "Popcorn",
+  "sticker.name.deal": "Sepakat",
+  "sticker.name.thumbsDown": "Jempol ke bawah",
+  "sticker.name.crown": "Mahkota",
 };

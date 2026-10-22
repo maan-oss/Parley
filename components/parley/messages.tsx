@@ -690,7 +690,8 @@ function TickMark({ ticks, tone }: { ticks: Message["ticks"]; tone: "bubble" | "
 function MediaFrame({ m, mine, tail, header, media, veil }: { m: Message; mine: boolean; tail: boolean; header: ReactNode; media: ReactNode; veil: ReactNode }) {
   const caption = captionOf(m);
   return (
-    <Bubble mine={mine} tail={tail} className="p-[3px]">
+    // As wide as the photo or video, so a long caption wraps under it instead of widening the bubble past it.
+    <Bubble mine={mine} tail={tail} className="w-min p-[3px]">
       {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
       <div className={cn("relative overflow-hidden rounded-[15px]", !header && tailCorner(mine, tail))}>
         {media}
@@ -698,7 +699,7 @@ function MediaFrame({ m, mine, tail, header, media, veil }: { m: Message; mine: 
         {!caption && <Stamp m={m} mine={mine} onMedia />}
       </div>
       {caption ? (
-        <p dir="auto" className="max-w-[300px] px-2 pt-1.5 pb-1 text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+        <p dir="auto" className="min-w-full px-2 pt-1.5 pb-1 text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
           {linkify(caption)}
           <Stamp m={m} mine={mine} inline />
         </p>

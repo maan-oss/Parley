@@ -146,126 +146,126 @@ export const he: Translation<typeof en> = {
   "editor.textItem": "טקסט: {text}",
   "editor.textHint": "גרור כדי להזיז, צבוט כדי לשנות את הגודל או לסובב, הקש כדי לשנות. במקלדת, מקשי החצים מזיזים, פלוס ומינוס משנים את הגודל, Enter משנה ו-Delete מסיר.",
   "editor.releaseToDelete": "שחרר כדי למחוק את הטקסט",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "תגובות",
+  "sticker.pack.love": "אהבה",
+  "sticker.pack.celebrate": "חגיגה",
+  "sticker.pack.feelings": "רגשות",
+  "sticker.pack.daily": "ברכות ויומיום",
+  "sticker.pack.animals": "חיות ואוכל",
+  "sticker.name.laughing": "צוחק",
+  "sticker.name.rofl": "מתגלגל מצחוק",
+  "sticker.name.heartEyes": "עיניים של לבבות",
+  "sticker.name.thumbsUp": "אגודל למעלה",
+  "sticker.name.clapping": "מחיאות כפיים",
+  "sticker.name.thankYou": "תודה",
+  "sticker.name.mindBlown": "ראש מתפוצץ",
+  "sticker.name.shocked": "בהלם",
+  "sticker.name.eyeRoll": "גלגול עיניים",
+  "sticker.name.awkward": "מביך",
+  "sticker.name.peeking": "מציץ",
+  "sticker.name.cool": "מגניב",
+  "sticker.name.fire": "אש",
+  "sticker.name.hundred": "מאה",
+  "sticker.name.eyes": "עיניים",
+  "sticker.name.hooray": "הידד",
+  "sticker.name.ok": "אוקיי",
+  "sticker.name.salute": "הצדעה",
+  "sticker.name.redHeart": "לב אדום",
+  "sticker.name.inLove": "מאוהב",
+  "sticker.name.blowingKiss": "שולח נשיקה",
+  "sticker.name.heartHands": "לב בידיים",
+  "sticker.name.twoHearts": "שני לבבות",
+  "sticker.name.sparklingHeart": "לב נוצץ",
+  "sticker.name.beatingHeart": "לב פועם",
+  "sticker.name.revolvingHearts": "לבבות מסתובבים",
+  "sticker.name.cupid": "קופידון",
+  "sticker.name.loveLetter": "מכתב אהבה",
+  "sticker.name.heartOnFire": "לב בוער",
+  "sticker.name.hug": "חיבוק",
+  "sticker.name.bigHug": "חיבוק גדול",
+  "sticker.name.heartEyesCat": "חתול מאוהב",
+  "sticker.name.rose": "ורד",
+  "sticker.name.bouquet": "זר פרחים",
+  "sticker.name.kiss": "נשיקה",
+  "sticker.name.brokenHeart": "לב שבור",
+  "sticker.name.partyPopper": "מזל טוב",
+  "sticker.name.partyFace": "פרצוף מסיבה",
+  "sticker.name.birthdayCake": "עוגת יום הולדת",
+  "sticker.name.balloon": "בלון",
+  "sticker.name.gift": "מתנה",
+  "sticker.name.confetti": "קונפטי",
+  "sticker.name.pinata": "פיניאטה",
+  "sticker.name.discoBall": "כדור דיסקו",
+  "sticker.name.champagne": "שמפניה",
+  "sticker.name.cheers": "לחיים",
+  "sticker.name.trophy": "גביע",
+  "sticker.name.goldMedal": "מדליית זהב",
+  "sticker.name.sparkles": "נצנצים",
+  "sticker.name.diya": "מנורת דיה",
+  "sticker.name.dancing": "ריקוד",
+  "sticker.name.starStruck": "מוקסם",
+  "sticker.name.graduation": "סיום לימודים",
+  "sticker.name.blushing": "מסמיק",
+  "sticker.name.wink": "קריצה",
+  "sticker.name.innocent": "תמים",
+  "sticker.name.silly": "מטורלל",
+  "sticker.name.sad": "עצוב",
+  "sticker.name.crying": "בוכה",
+  "sticker.name.pleading": "מתחנן",
+  "sticker.name.touched": "נרגש",
+  "sticker.name.pensive": "מדוכדך",
+  "sticker.name.angry": "כועס",
+  "sticker.name.cursing": "מקלל",
+  "sticker.name.huffing": "מתוסכל",
+  "sticker.name.sleeping": "ישן",
+  "sticker.name.yawning": "מפהק",
+  "sticker.name.thinking": "חושב",
+  "sticker.name.nervous": "לחוץ",
+  "sticker.name.phew": "פיו",
+  "sticker.name.embarrassed": "נבוך",
+  "sticker.name.melting": "נמס",
+  "sticker.name.sick": "חולה",
+  "sticker.name.hi": "היי",
+  "sticker.name.goodMorning": "בוקר טוב",
+  "sticker.name.goodNight": "לילה טוב",
+  "sticker.name.coffee": "קפה",
+  "sticker.name.chai": "צ'אי",
+  "sticker.name.callMe": "תתקשר אליי",
+  "sticker.name.peace": "שלום",
+  "sticker.name.fingersCrossed": "מחזיק אצבעות",
+  "sticker.name.wakeUp": "השכמה",
+  "sticker.name.wait": "רגע",
+  "sticker.name.onMyWay": "בדרך",
+  "sticker.name.flying": "טיסה",
+  "sticker.name.home": "בית",
+  "sticker.name.working": "עובד",
+  "sticker.name.studying": "לומד",
+  "sticker.name.foodTime": "זמן אוכל",
+  "sticker.name.letsTalk": "בוא נדבר",
+  "sticker.name.rainy": "יום גשום",
+  "sticker.name.rainbow": "קשת",
+  "sticker.name.onIt": "אני על זה",
+  "sticker.name.seeNoEvil": "קוף מכסה עיניים",
+  "sticker.name.dog": "כלב",
+  "sticker.name.laughingCat": "חתול צוחק",
+  "sticker.name.panda": "פנדה",
+  "sticker.name.fox": "שועל",
+  "sticker.name.bear": "דוב",
+  "sticker.name.lion": "אריה",
+  "sticker.name.frog": "צפרדע",
+  "sticker.name.penguin": "פינגווין",
+  "sticker.name.unicorn": "חד-קרן",
+  "sticker.name.butterfly": "פרפר",
+  "sticker.name.sloth": "עצלן",
+  "sticker.name.pizza": "פיצה",
+  "sticker.name.burger": "המבורגר",
+  "sticker.name.doughnut": "דונאט",
+  "sticker.name.iceCream": "גלידה",
+  "sticker.name.bubbleTea": "באבל טי",
+  "sticker.name.mango": "מנגו",
+  "sticker.name.watermelon": "אבטיח",
+  "sticker.name.popcorn": "פופקורן",
+  "sticker.name.deal": "סגרנו",
+  "sticker.name.thumbsDown": "אגודל למטה",
+  "sticker.name.crown": "כתר",
 };

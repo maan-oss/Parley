@@ -146,126 +146,126 @@ export const zhCN: Translation<typeof en> = {
   "editor.textItem": "文字：{text}",
   "editor.textHint": "拖动可移动，双指捏合可调整大小或旋转，点按可修改。使用键盘时，方向键可移动，加号和减号可调整大小，Enter 可修改，Delete 可删除。",
   "editor.releaseToDelete": "松开即可删除文字",
-  "sticker.pack.reactions": "Reactions", // en
-  "sticker.pack.love": "Love", // en
-  "sticker.pack.celebrate": "Celebrate", // en
-  "sticker.pack.feelings": "Feelings", // en
-  "sticker.pack.daily": "Greetings & daily", // en
-  "sticker.pack.animals": "Animals & food", // en
-  "sticker.name.laughing": "Laughing", // en
-  "sticker.name.rofl": "Rolling on the floor", // en
-  "sticker.name.heartEyes": "Heart eyes", // en
-  "sticker.name.thumbsUp": "Thumbs up", // en
-  "sticker.name.clapping": "Clapping", // en
-  "sticker.name.thankYou": "Thank you", // en
-  "sticker.name.mindBlown": "Mind blown", // en
-  "sticker.name.shocked": "Shocked", // en
-  "sticker.name.eyeRoll": "Eye roll", // en
-  "sticker.name.awkward": "Awkward", // en
-  "sticker.name.peeking": "Peeking", // en
-  "sticker.name.cool": "Cool", // en
-  "sticker.name.fire": "Fire", // en
-  "sticker.name.hundred": "Hundred", // en
-  "sticker.name.eyes": "Eyes", // en
-  "sticker.name.hooray": "Hooray", // en
-  "sticker.name.ok": "OK", // en
-  "sticker.name.salute": "Salute", // en
-  "sticker.name.redHeart": "Red heart", // en
-  "sticker.name.inLove": "In love", // en
-  "sticker.name.blowingKiss": "Blowing a kiss", // en
-  "sticker.name.heartHands": "Heart hands", // en
-  "sticker.name.twoHearts": "Two hearts", // en
-  "sticker.name.sparklingHeart": "Sparkling heart", // en
-  "sticker.name.beatingHeart": "Beating heart", // en
-  "sticker.name.revolvingHearts": "Hearts going round", // en
-  "sticker.name.cupid": "Cupid", // en
-  "sticker.name.loveLetter": "Love letter", // en
-  "sticker.name.heartOnFire": "Heart on fire", // en
-  "sticker.name.hug": "Hug", // en
-  "sticker.name.bigHug": "Big hug", // en
-  "sticker.name.heartEyesCat": "Cat in love", // en
-  "sticker.name.rose": "Rose", // en
-  "sticker.name.bouquet": "Bouquet", // en
-  "sticker.name.kiss": "Kiss", // en
-  "sticker.name.brokenHeart": "Broken heart", // en
-  "sticker.name.partyPopper": "Party popper", // en
-  "sticker.name.partyFace": "Party face", // en
-  "sticker.name.birthdayCake": "Birthday cake", // en
-  "sticker.name.balloon": "Balloon", // en
-  "sticker.name.gift": "Gift", // en
-  "sticker.name.confetti": "Confetti", // en
-  "sticker.name.pinata": "Piñata", // en
-  "sticker.name.discoBall": "Disco ball", // en
-  "sticker.name.champagne": "Champagne", // en
-  "sticker.name.cheers": "Cheers", // en
-  "sticker.name.trophy": "Trophy", // en
-  "sticker.name.goldMedal": "Gold medal", // en
-  "sticker.name.sparkles": "Sparkles", // en
-  "sticker.name.diya": "Diya", // en
-  "sticker.name.dancing": "Dancing", // en
-  "sticker.name.starStruck": "Star-struck", // en
-  "sticker.name.graduation": "Graduation", // en
-  "sticker.name.blushing": "Blushing", // en
-  "sticker.name.wink": "Wink", // en
-  "sticker.name.innocent": "Innocent", // en
-  "sticker.name.silly": "Silly", // en
-  "sticker.name.sad": "Sad", // en
-  "sticker.name.crying": "Crying", // en
-  "sticker.name.pleading": "Pleading", // en
-  "sticker.name.touched": "Touched", // en
-  "sticker.name.pensive": "Pensive", // en
-  "sticker.name.angry": "Angry", // en
-  "sticker.name.cursing": "Cursing", // en
-  "sticker.name.huffing": "Huffing", // en
-  "sticker.name.sleeping": "Sleeping", // en
-  "sticker.name.yawning": "Yawning", // en
-  "sticker.name.thinking": "Thinking", // en
-  "sticker.name.nervous": "Nervous", // en
-  "sticker.name.phew": "Phew", // en
-  "sticker.name.embarrassed": "Embarrassed", // en
-  "sticker.name.melting": "Melting", // en
-  "sticker.name.sick": "Sick", // en
-  "sticker.name.hi": "Hi", // en
-  "sticker.name.goodMorning": "Good morning", // en
-  "sticker.name.goodNight": "Good night", // en
-  "sticker.name.coffee": "Coffee", // en
-  "sticker.name.chai": "Chai", // en
-  "sticker.name.callMe": "Call me", // en
-  "sticker.name.peace": "Peace", // en
-  "sticker.name.fingersCrossed": "Fingers crossed", // en
-  "sticker.name.wakeUp": "Wake up", // en
-  "sticker.name.wait": "Wait", // en
-  "sticker.name.onMyWay": "On my way", // en
-  "sticker.name.flying": "Flying", // en
-  "sticker.name.home": "Home", // en
-  "sticker.name.working": "Working", // en
-  "sticker.name.studying": "Studying", // en
-  "sticker.name.foodTime": "Food time", // en
-  "sticker.name.letsTalk": "Let’s talk", // en
-  "sticker.name.rainy": "Rainy day", // en
-  "sticker.name.rainbow": "Rainbow", // en
-  "sticker.name.onIt": "On it", // en
-  "sticker.name.seeNoEvil": "See no evil", // en
-  "sticker.name.dog": "Dog", // en
-  "sticker.name.laughingCat": "Laughing cat", // en
-  "sticker.name.panda": "Panda", // en
-  "sticker.name.fox": "Fox", // en
-  "sticker.name.bear": "Bear", // en
-  "sticker.name.lion": "Lion", // en
-  "sticker.name.frog": "Frog", // en
-  "sticker.name.penguin": "Penguin", // en
-  "sticker.name.unicorn": "Unicorn", // en
-  "sticker.name.butterfly": "Butterfly", // en
-  "sticker.name.sloth": "Sloth", // en
-  "sticker.name.pizza": "Pizza", // en
-  "sticker.name.burger": "Burger", // en
-  "sticker.name.doughnut": "Doughnut", // en
-  "sticker.name.iceCream": "Ice cream", // en
-  "sticker.name.bubbleTea": "Bubble tea", // en
-  "sticker.name.mango": "Mango", // en
-  "sticker.name.watermelon": "Watermelon", // en
-  "sticker.name.popcorn": "Popcorn", // en
-  "sticker.name.deal": "Deal", // en
-  "sticker.name.thumbsDown": "Thumbs down", // en
-  "sticker.name.crown": "Crown", // en
+  "sticker.pack.reactions": "回应",
+  "sticker.pack.love": "爱",
+  "sticker.pack.celebrate": "庆祝",
+  "sticker.pack.feelings": "心情",
+  "sticker.pack.daily": "问候和日常",
+  "sticker.pack.animals": "动物和食物",
+  "sticker.name.laughing": "笑哭",
+  "sticker.name.rofl": "笑到打滚",
+  "sticker.name.heartEyes": "花痴",
+  "sticker.name.thumbsUp": "点赞",
+  "sticker.name.clapping": "鼓掌",
+  "sticker.name.thankYou": "谢谢",
+  "sticker.name.mindBlown": "大脑爆炸",
+  "sticker.name.shocked": "惊恐",
+  "sticker.name.eyeRoll": "翻白眼",
+  "sticker.name.awkward": "尴尬",
+  "sticker.name.peeking": "偷看",
+  "sticker.name.cool": "酷",
+  "sticker.name.fire": "火",
+  "sticker.name.hundred": "一百分",
+  "sticker.name.eyes": "眼睛",
+  "sticker.name.hooray": "好耶",
+  "sticker.name.ok": "好的",
+  "sticker.name.salute": "敬礼",
+  "sticker.name.redHeart": "红心",
+  "sticker.name.inLove": "爱你",
+  "sticker.name.blowingKiss": "飞吻",
+  "sticker.name.heartHands": "比心",
+  "sticker.name.twoHearts": "两颗心",
+  "sticker.name.sparklingHeart": "闪亮的心",
+  "sticker.name.beatingHeart": "心跳",
+  "sticker.name.revolvingHearts": "旋转的心",
+  "sticker.name.cupid": "丘比特",
+  "sticker.name.loveLetter": "情书",
+  "sticker.name.heartOnFire": "燃烧的心",
+  "sticker.name.hug": "拥抱",
+  "sticker.name.bigHug": "大大的拥抱",
+  "sticker.name.heartEyesCat": "花痴猫",
+  "sticker.name.rose": "玫瑰",
+  "sticker.name.bouquet": "花束",
+  "sticker.name.kiss": "亲吻",
+  "sticker.name.brokenHeart": "心碎",
+  "sticker.name.partyPopper": "恭喜",
+  "sticker.name.partyFace": "派对",
+  "sticker.name.birthdayCake": "生日蛋糕",
+  "sticker.name.balloon": "气球",
+  "sticker.name.gift": "礼物",
+  "sticker.name.confetti": "彩纸",
+  "sticker.name.pinata": "皮纳塔",
+  "sticker.name.discoBall": "迪斯科球",
+  "sticker.name.champagne": "香槟",
+  "sticker.name.cheers": "干杯",
+  "sticker.name.trophy": "奖杯",
+  "sticker.name.goldMedal": "金牌",
+  "sticker.name.sparkles": "闪闪发光",
+  "sticker.name.diya": "油灯",
+  "sticker.name.dancing": "跳舞",
+  "sticker.name.starStruck": "崇拜",
+  "sticker.name.graduation": "毕业",
+  "sticker.name.blushing": "害羞",
+  "sticker.name.wink": "眨眼",
+  "sticker.name.innocent": "天真",
+  "sticker.name.silly": "搞怪",
+  "sticker.name.sad": "难过",
+  "sticker.name.crying": "大哭",
+  "sticker.name.pleading": "求求你",
+  "sticker.name.touched": "感动",
+  "sticker.name.pensive": "失落",
+  "sticker.name.angry": "生气",
+  "sticker.name.cursing": "骂人",
+  "sticker.name.huffing": "气呼呼",
+  "sticker.name.sleeping": "睡觉",
+  "sticker.name.yawning": "打哈欠",
+  "sticker.name.thinking": "思考",
+  "sticker.name.nervous": "紧张",
+  "sticker.name.phew": "松了口气",
+  "sticker.name.embarrassed": "难为情",
+  "sticker.name.melting": "融化",
+  "sticker.name.sick": "生病",
+  "sticker.name.hi": "嗨",
+  "sticker.name.goodMorning": "早上好",
+  "sticker.name.goodNight": "晚安",
+  "sticker.name.coffee": "咖啡",
+  "sticker.name.chai": "茶",
+  "sticker.name.callMe": "给我打电话",
+  "sticker.name.peace": "剪刀手",
+  "sticker.name.fingersCrossed": "祈求好运",
+  "sticker.name.wakeUp": "起床",
+  "sticker.name.wait": "等一下",
+  "sticker.name.onMyWay": "在路上",
+  "sticker.name.flying": "飞行",
+  "sticker.name.home": "家",
+  "sticker.name.working": "工作中",
+  "sticker.name.studying": "学习",
+  "sticker.name.foodTime": "吃饭时间",
+  "sticker.name.letsTalk": "聊聊吧",
+  "sticker.name.rainy": "雨天",
+  "sticker.name.rainbow": "彩虹",
+  "sticker.name.onIt": "马上办",
+  "sticker.name.seeNoEvil": "非礼勿视",
+  "sticker.name.dog": "狗",
+  "sticker.name.laughingCat": "笑哭的猫",
+  "sticker.name.panda": "熊猫",
+  "sticker.name.fox": "狐狸",
+  "sticker.name.bear": "熊",
+  "sticker.name.lion": "狮子",
+  "sticker.name.frog": "青蛙",
+  "sticker.name.penguin": "企鹅",
+  "sticker.name.unicorn": "独角兽",
+  "sticker.name.butterfly": "蝴蝶",
+  "sticker.name.sloth": "树懒",
+  "sticker.name.pizza": "披萨",
+  "sticker.name.burger": "汉堡",
+  "sticker.name.doughnut": "甜甜圈",
+  "sticker.name.iceCream": "冰淇淋",
+  "sticker.name.bubbleTea": "珍珠奶茶",
+  "sticker.name.mango": "芒果",
+  "sticker.name.watermelon": "西瓜",
+  "sticker.name.popcorn": "爆米花",
+  "sticker.name.deal": "成交",
+  "sticker.name.thumbsDown": "踩",
+  "sticker.name.crown": "皇冠",
 };
