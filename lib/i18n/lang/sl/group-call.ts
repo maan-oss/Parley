@@ -21,4 +21,7 @@ export const sl: Translation<typeof en> = {
   "incoming.voice": "Dohodni skupinski glasovni klic",
   "incoming.video": "Dohodni skupinski videoklic",
   "incoming.from": "{name} je začel/a klic",
+  "end.lobbyClosed": "Klic se je končal, preden ste bili spuščeni noter",
+  "end.removed": "{name} vas je odstranil/a iz klica",
+  "end.transferred": "Temu klicu ste se pridružili na drugi napravi",
 };

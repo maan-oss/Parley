@@ -19,4 +19,7 @@ export const zhCN: Translation<typeof en> = {
   "incoming.voice": "群组语音来电",
   "incoming.video": "群组视频来电",
   "incoming.from": "{name} 发起了通话",
+  "end.lobbyClosed": "在你获准进入之前，通话已结束",
+  "end.removed": "{name} 已将你移出通话",
+  "end.transferred": "你已在另一台设备上加入此通话",
 };

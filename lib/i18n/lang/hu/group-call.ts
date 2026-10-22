@@ -19,4 +19,7 @@ export const hu: Translation<typeof en> = {
   "incoming.voice": "Bejövő csoportos hanghívás",
   "incoming.video": "Bejövő csoportos videóhívás",
   "incoming.from": "{name} kezdeményezte a hívást",
+  "end.lobbyClosed": "A hívás véget ért, mielőtt beengedték volna",
+  "end.removed": "{name} eltávolította Önt a hívásból",
+  "end.transferred": "Egy másik eszközön csatlakozott ehhez a híváshoz",
 };

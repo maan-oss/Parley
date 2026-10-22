@@ -306,4 +306,9 @@ export const fr: Translation<typeof en> = {
   "pin.wrongWait_other": "Code PIN erroné. Trop d’essais\u00a0: patientez {count}\u00a0secondes avant le prochain.",
   "export.unreadable": "Impossible de lire vos données.",
   "appLock.storage": "Ce navigateur ne conserve pas le code PIN du verrouillage de l’application, donc le verrouillage ne peut pas être activé ici.",
+  "calls.onlyCreatorApproves": "Seule la personne qui a créé ce lien peut laisser entrer des personnes.",
+  "calls.onlyCreatorRemoves": "Seule la personne qui a créé ce lien peut retirer des personnes de son appel.",
+  "calls.removedFromCall": "Vous ne faites plus partie de cet appel.",
+  "calls.waitApproval": "En attente de l’accord de l’organisateur.",
+  "calls.lobbyFull": "Trop de personnes attendent de rejoindre cet appel. Réessayez plus tard.",
 };

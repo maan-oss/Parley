@@ -484,4 +484,8 @@ export const id: Translation<typeof en> = {
   "storage.usage": "Penggunaan jaringan",
   "storage.usageNote": "Yang dikirim dan diterima browser ini sejak {date}. Panggilan tidak dihitung: suara dan gambarnya langsung berpindah antar perangkat.",
   "storage.resetUsage": "Setel ulang hitungan",
+  "privacy.protectIp": "Lindungi alamat IP dalam panggilan",
+  "privacy.protectIpSub": "Panggilan Anda melewati relay Parley, jadi orang yang Anda panggil tidak bisa melihat alamat IP Anda. Kualitas panggilan mungkin sedikit lebih rendah.",
+  "privacy.cameraEffects": "Izinkan efek kamera",
+  "privacy.cameraEffectsSub": "Filter dan latar belakang untuk kamera Anda dalam panggilan video. Jika dimatikan, tombol efek disembunyikan.",
 };

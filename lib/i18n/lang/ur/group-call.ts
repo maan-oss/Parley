@@ -19,4 +19,7 @@ export const ur: Translation<typeof en> = {
   "incoming.voice": "آنے والی گروپ صوتی کال",
   "incoming.video": "آنے والی گروپ ویڈیو کال",
   "incoming.from": "{name} نے کال شروع کی",
+  "end.lobbyClosed": "آپ کو اندر آنے کی اجازت ملنے سے پہلے ہی کال ختم ہو گئی",
+  "end.removed": "{name} نے آپ کو کال سے نکال دیا",
+  "end.transferred": "آپ کسی اور ڈیوائس پر اس کال میں شامل ہو گئے",
 };

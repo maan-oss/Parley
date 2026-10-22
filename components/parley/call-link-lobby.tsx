@@ -99,7 +99,8 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
           <h1 id="call-link-title" className="mt-1 text-[22px] leading-tight font-bold tracking-[-0.02em]" dir="auto">
             {view.mine ? t("calls.lobby.yours") : t("calls.lobby.theirs", { name: view.creator.name })}
           </h1>
-          <p className="mt-3 flex items-center gap-2.5 text-[14.5px]" role="status" aria-live="polite">
+          {/* A div, not a p: the avatars inside it are divs. */}
+          <div className="mt-3 flex items-center gap-2.5 text-[14.5px]" role="status" aria-live="polite">
             {view.inCall.length > 0 && (
               <span className="flex -space-x-2" aria-hidden>
                 {view.inCall.slice(0, 4).map((p) => (
@@ -108,7 +109,7 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
               </span>
             )}
             <span>{view.full ? t("calls.lobby.full", { count: view.max }) : whoIsIn(t, view.inCall)}</span>
-          </p>
+          </div>
           <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground" suppressHydrationWarning>
             {t(
               now && !sameDay(view.expiresAt, now)
@@ -122,6 +123,8 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
             )}
           </p>
 
+          {view.approval && !view.mine && <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{t("calls.lobby.needsApproval", { name: first(view.creator.name) })}</p>}
+
           {error && (
             <p role="alert" className="mt-4 text-[13.5px] text-(--danger)">
               {errorText(error)}
@@ -129,7 +132,7 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
           )}
 
           <Button className="mt-6 w-full" disabled={busy || view.full} onClick={() => void join()}>
-            {video ? <Video size={17} /> : <Phone size={17} />} {busy ? t("calls.lobby.joining") : t("calls.link.joinCall")}
+            {video ? <Video size={17} /> : <Phone size={17} />} {busy ? t("calls.lobby.joining") : view.approval && !view.mine ? t("calls.lobby.askToJoin") : t("calls.link.joinCall")}
           </Button>
           <Button variant="ghost" className="mt-1.5 w-full" onClick={() => router.push("/calls")}>
             {t("calls.lobby.notNow")}

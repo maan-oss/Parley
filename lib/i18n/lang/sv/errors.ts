@@ -306,4 +306,9 @@ export const sv: Translation<typeof en> = {
   "pin.wrongWait_other": "Fel PIN-kod. För många försök, så vänta {count} sekunder före nästa.",
   "export.unreadable": "Era uppgifter kunde inte läsas.",
   "appLock.storage": "Den här webbläsaren sparar inte PIN-koden för applåset, så applåset kan inte slås på här.",
+  "calls.onlyCreatorApproves": "Bara personen som skapade länken kan släppa in andra.",
+  "calls.onlyCreatorRemoves": "Bara personen som skapade länken kan ta bort personer från samtalet.",
+  "calls.removedFromCall": "Ni togs bort från det här samtalet.",
+  "calls.waitApproval": "Väntar på att värden ska släppa in er.",
+  "calls.lobbyFull": "För många personer väntar på att ansluta till det här samtalet. Försök igen senare.",
 };

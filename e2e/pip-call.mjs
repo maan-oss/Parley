@@ -68,7 +68,7 @@ try {
   // Picture in picture is in the call's ••• menu, and only once Ben's picture is playing on Ada's screen. The controls
   // fade while the pictures fill the screen; moving the mouse brings them back, so the menu can be opened.
   const more = A.getByRole("button", { name: "More options", exact: true });
-  const pip = A.getByRole("menuitem", { name: "Picture in picture", exact: true });
+  const pip = A.getByRole("dialog", { name: "More options", exact: true }).getByRole("button", { name: "Picture in picture", exact: true });
   const openPip = async () => {
     for (let i = 0; i < 20; i++) {
       await A.mouse.move(500, 350 + (i % 2));

@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Before the bridge starts, so the plugin is part of it.
         registerPlugin(ParleyFilesPlugin.class);
+        registerPlugin(ParleyAudioPlugin.class);
         super.onCreate(savedInstanceState);
     }
 

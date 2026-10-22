@@ -20,4 +20,7 @@ export const sr: Translation<typeof en> = {
   "incoming.voice": "Dolazni grupni glasovni poziv",
   "incoming.video": "Dolazni grupni video poziv",
   "incoming.from": "{name} je započeo/la poziv",
+  "end.lobbyClosed": "Poziv je završen pre nego što ste pušteni",
+  "end.removed": "{name} vas je uklonio/la iz poziva",
+  "end.transferred": "Pridružili ste se ovom pozivu na drugom uređaju",
 };

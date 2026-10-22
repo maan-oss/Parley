@@ -486,4 +486,8 @@ export const sq: Translation<typeof en> = {
   "storage.usage": "Përdorimi i rrjetit",
   "storage.usageNote": "Çfarë ka dërguar dhe marrë ky shfletues që nga {date}. Telefonatat nuk numërohen: zëri dhe imazhi i tyre shkojnë direkt midis pajisjeve.",
   "storage.resetUsage": "Rivendos numëruesit",
+  "privacy.protectIp": "Mbro adresën IP në telefonata",
+  "privacy.protectIpSub": "Telefonatat tuaja kalojnë përmes serverit ndërmjetës të Parley, kështu që personat që telefononi nuk mund ta shohin adresën tuaj IP. Cilësia e telefonatës mund të jetë pak më e ulët.",
+  "privacy.cameraEffects": "Lejo efektet e kamerës",
+  "privacy.cameraEffectsSub": "Filtra dhe sfonde për kamerën tuaj në telefonatat video. Kur është i çaktivizuar, butoni i efekteve fshihet.",
 };

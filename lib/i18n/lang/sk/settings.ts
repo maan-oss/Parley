@@ -492,4 +492,8 @@ export const sk: Translation<typeof en> = {
   "storage.usage": "Využitie siete",
   "storage.usageNote": "Čo tento prehliadač odoslal a prijal od {date}. Hovory sa nepočítajú: ich zvuk a obraz idú priamo medzi zariadeniami.",
   "storage.resetUsage": "Vynulovať počítadlá",
+  "privacy.protectIp": "Chrániť IP adresu v hovoroch",
+  "privacy.protectIpSub": "Vaše hovory prechádzajú cez prenosový server Parley, takže ľudia, ktorým voláte, nevidia vašu IP adresu. Kvalita hovoru môže byť o niečo nižšia.",
+  "privacy.cameraEffects": "Povoliť efekty kamery",
+  "privacy.cameraEffectsSub": "Filtre a pozadia pre kameru vo video hovoroch. Ak je vypnuté, tlačidlo efektov sa skryje.",
 };

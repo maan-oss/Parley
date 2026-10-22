@@ -56,9 +56,14 @@ import {
   type Refused,
 } from "@/lib/server/engine";
 import {
+  addToCall as addToCallServer,
   callLinkPreview,
   createCallLink as createLink,
   joinCallLink as joinLinkRoom,
+  answerJoinRequest as answerRequestServer,
+  cancelJoinRequest as cancelRequestServer,
+  setLinkApproval as setApprovalServer,
+  removeFromCall as removeFromCallServer,
   openCallLink as openLink,
   revokeCallLink as revokeLink,
   type CallLinkPreview,
@@ -1011,7 +1016,7 @@ export async function bumpAccept(matchId: string): Promise<Result> {
   return await acceptMatch(userId, matchId);
 }
 
-export async function placeCall(otherId: string, media: CallMedia): Promise<Result<{ callId?: string; status?: "ringing" | "unavailable" | "busy" }>> {
+export async function placeCall(otherId: string, media: CallMedia): Promise<Result<{ callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return await startCall(userId, otherId, media);
@@ -1037,16 +1042,18 @@ export async function signal(callId: string, payload: SealedSignal): Promise<Res
 
 // Group calls: anyone in a group can start one or join the one going on. `plain` is true for a browser that can't
 // encrypt media through the media server, so its call (and everyone in it) connects directly instead.
-export async function startGroupCall(chatId: string, media: CallMedia, plain: boolean): Promise<GroupStart> {
+// `ring`: the people picked to ring (Select people). Without it, everyone in the group rings.
+// `tab`: the browser tab joining, so joining from another one moves the call there (call transfer).
+export async function startGroupCall(chatId: string, media: CallMedia, plain: boolean, ring?: string[], tab?: string): Promise<GroupStart> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await startGroup(userId, chatId, media, plain === true);
+  return await startGroup(userId, chatId, media, plain === true, ring, tab);
 }
 
-export async function joinGroupCall(callId: string, plain: boolean): Promise<GroupJoin> {
+export async function joinGroupCall(callId: string, plain: boolean, tab?: string): Promise<GroupJoin> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await joinGroup(userId, callId, plain === true);
+  return await joinGroup(userId, callId, plain === true, tab);
 }
 
 export async function leaveGroupCall(callId: string): Promise<Result> {
@@ -1125,10 +1132,11 @@ export async function groupSignal(callId: string, to: string, cipher: string): P
 
 // ----- Call links (lib/server/call-links.ts and the room in lib/server/calls.ts) -----
 
-export async function newCallLink(media: CallMedia): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+// `approval`: "Require approval to join", so people who open the link wait until this person lets them in.
+export async function newCallLink(media: CallMedia, approval = false): Promise<Result<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await createLink(userId, media);
+  return await createLink(userId, media, approval === true);
 }
 
 // The page behind a link, before joining.
@@ -1152,10 +1160,43 @@ export async function openCallLink(token: string): Promise<Result<{ linkId: stri
   });
 }
 
-export async function joinCallLink(linkId: string, plain: boolean): Promise<GroupJoin> {
+// Adds people to a one-to-one call: it moves to a room of its own, and they're rung.
+export async function addToCall(callId: string, userIds: string[]): Promise<Result<{ linkId: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await joinLinkRoom(userId, typeof linkId === "string" ? linkId : "", plain === true);
+  return await addToCallServer(userId, typeof callId === "string" ? callId : "", userIds);
+}
+
+export async function joinCallLink(linkId: string, plain: boolean, tab?: string): Promise<GroupJoin> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await joinLinkRoom(userId, typeof linkId === "string" ? linkId : "", plain === true, tab);
+}
+
+// A call link's waiting room: its maker lets someone in or turns them away, or someone waiting gives up.
+export async function answerJoinRequest(linkId: string, userId: string, allow: boolean): Promise<Result> {
+  const actor = await requireUser();
+  if (!actor) return failure("session.signInAgain");
+  return await answerRequestServer(actor, typeof linkId === "string" ? linkId : "", typeof userId === "string" ? userId : "", allow === true);
+}
+
+export async function cancelJoinRequest(linkId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await cancelRequestServer(userId, typeof linkId === "string" ? linkId : "");
+}
+
+export async function setLinkApproval(linkId: string, on: boolean): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await setApprovalServer(userId, typeof linkId === "string" ? linkId : "", on === true);
+}
+
+// The link's maker takes someone out of its call (and with `block`, blocks them too).
+export async function removeFromCall(callId: string, userId: string, block: boolean): Promise<Result> {
+  const actor = await requireUser();
+  if (!actor) return failure("session.signInAgain");
+  return await removeFromCallServer(actor, typeof callId === "string" ? callId : "", typeof userId === "string" ? userId : "", block === true);
 }
 
 export async function revokeCallLink(linkId: string): Promise<Result> {

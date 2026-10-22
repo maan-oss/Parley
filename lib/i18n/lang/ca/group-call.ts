@@ -19,4 +19,7 @@ export const ca: Translation<typeof en> = {
   "incoming.voice": "Trucada de veu de grup entrant",
   "incoming.video": "Videotrucada de grup entrant",
   "incoming.from": "{name} ha iniciat la trucada",
+  "end.lobbyClosed": "La trucada ha acabat abans que l’admetessin",
+  "end.removed": "{name} l’ha tret de la trucada",
+  "end.transferred": "S’ha unit a aquesta trucada des d’un altre dispositiu",
 };

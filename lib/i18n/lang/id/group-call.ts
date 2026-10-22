@@ -19,4 +19,7 @@ export const id: Translation<typeof en> = {
   "incoming.voice": "Panggilan suara grup masuk",
   "incoming.video": "Panggilan video grup masuk",
   "incoming.from": "{name} memulai panggilan",
+  "end.lobbyClosed": "Panggilan berakhir sebelum Anda diizinkan masuk",
+  "end.removed": "Anda telah dikeluarkan dari panggilan oleh {name}",
+  "end.transferred": "Anda bergabung ke panggilan ini di perangkat lain",
 };

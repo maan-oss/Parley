@@ -19,4 +19,7 @@ export const kn: Translation<typeof en> = {
   "incoming.voice": "ಒಳಬರುವ ಗುಂಪು ಧ್ವನಿ ಕರೆ",
   "incoming.video": "ಒಳಬರುವ ಗುಂಪು ವೀಡಿಯೊ ಕರೆ",
   "incoming.from": "{name} ಕರೆ ಪ್ರಾರಂಭಿಸಿದ್ದಾರೆ",
+  "end.lobbyClosed": "ನಿಮ್ಮನ್ನು ಒಳಗೆ ಬಿಡುವ ಮೊದಲೇ ಕರೆ ಮುಗಿಯಿತು",
+  "end.removed": "{name} ನಿಮ್ಮನ್ನು ಕರೆಯಿಂದ ತೆಗೆದುಹಾಕಿದ್ದಾರೆ",
+  "end.transferred": "ನೀವು ಬೇರೊಂದು ಸಾಧನದಲ್ಲಿ ಈ ಕರೆಗೆ ಸೇರಿದ್ದೀರಿ",
 };

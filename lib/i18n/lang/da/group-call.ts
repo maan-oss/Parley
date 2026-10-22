@@ -19,4 +19,7 @@ export const da: Translation<typeof en> = {
   "incoming.voice": "Indgående gruppestemmeopkald",
   "incoming.video": "Indgående gruppevideoopkald",
   "incoming.from": "{name} startede opkaldet",
+  "end.lobbyClosed": "Opkaldet sluttede, før du blev lukket ind",
+  "end.removed": "{name} fjernede dig fra opkaldet",
+  "end.transferred": "Du deltog i opkaldet på en anden enhed",
 };

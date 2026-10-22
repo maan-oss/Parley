@@ -19,4 +19,7 @@ export const ko: Translation<typeof en> = {
   "incoming.voice": "걸려 온 그룹 음성 통화",
   "incoming.video": "걸려 온 그룹 영상 통화",
   "incoming.from": "{name}님이 통화를 시작했어요",
+  "end.lobbyClosed": "입장이 수락되기 전에 통화가 끝났어요",
+  "end.removed": "{name}님이 회원님을 통화에서 내보냈어요",
+  "end.transferred": "다른 기기에서 이 통화에 참여했어요",
 };

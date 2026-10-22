@@ -112,7 +112,8 @@ try {
 
   // Part 1: Ada starts a voice call. The other six accept the ring and join.
   await A.goto(`${BASE}/chats/${chatId}`);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   await A.getByText("Ringing…", { exact: true }).waitFor({ timeout: T });
   await Promise.all(
@@ -120,7 +121,7 @@ try {
       const ring = page.getByRole("dialog", { name: /Incoming group/ });
       await ring.waitFor({ timeout: T });
       const accepted = Date.now();
-      await ring.getByRole("button", { name: "Accept", exact: true }).click();
+      await ring.getByRole("button", { name: "Join", exact: true }).click();
       // Diagnostic: if the call screen hasn't opened after 8 s, show what this page is still waiting on.
       const slow = setTimeout(() => {
         const now = Date.now();
@@ -183,16 +184,17 @@ try {
   await B.goto(`${BASE}/chats/${chatId}`);
   await A.goto(`${BASE}/chats/${chatId}`);
   // The button's click handler is attached when the page hydrates, so wait for that: a click before then does nothing.
-  const videoCall = A.getByRole("button", { name: "Video call", exact: true });
+  const videoCall = A.getByRole("button", { name: "Call", exact: true });
   await videoCall.waitFor({ timeout: T });
   await videoCall.evaluate(async (el) => {
     for (let i = 0; i < 400 && !Object.keys(el).some((k) => k.startsWith("__reactProps")); i++) await new Promise((r) => setTimeout(r, 25));
   });
   await videoCall.click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: /Incoming group/ });
   await ring.waitFor({ timeout: T });
-  await ring.getByRole("button", { name: "Accept", exact: true }).click();
+  await ring.getByRole("button", { name: "Join", exact: true }).click();
   await B.waitForURL(/\/group-call\//, { timeout: T });
   await picture(A, BEN.name.split(" ")[0]);
   await picture(B, ADA.name.split(" ")[0]);

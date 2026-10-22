@@ -28,7 +28,9 @@ import { DisappearingSheet, EmojiPanel, ForwardSheet, WallpaperSheet, disappeari
 import { ActivityMark, MessageRow, TypingBubble, activityLine, captionOf, nameList, previewBody, quoteThumb, retryable } from "./messages";
 import { requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
 import { MessageInfoSheet } from "./message-info";
-import { GroupCallBanner, groupCallHref } from "./group-call-screen";
+import { GroupCallBanner } from "./group-call-screen";
+import { GroupCallMenu } from "./group-call-start";
+import { CallBubble, callRows, GroupCallLine } from "./call-bubble";
 import { Band } from "./banner";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { LockGate, useChatDecisions, useMuteToggle } from "./chat-controls";
@@ -57,7 +59,7 @@ export function partnerOf(chat: Chat, meId: Id): Id {
 }
 
 export function ThreadScreen({ chatId, className }: { chatId: Id; className?: string }) {
-  const { state, act, typing, toast, markRead, send, sync, group, lockedOpen, outbox, retrySend, cancelSend, discardSend } = useApp();
+  const { state, act, typing, toast, markRead, send, sync, lockedOpen, outbox, retrySend, cancelSend, discardSend } = useApp();
   const { t, lang, locale, dir, format, errorText } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
@@ -149,10 +151,14 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     () => Object.values(outbox).filter((o) => o.message.chatId === chatId).sort((a, b) => a.message.createdAt - b.message.createdAt),
     [outbox, chatId],
   );
+  // The chat's messages, with its calls among them where they rang (WhatsApp's "Missed voice call", "Voice call · 16 sec").
   const messages = useMemo(() => {
     const list = chat ? (state.messages[chat.id] ?? []) : [];
-    return pending.length ? [...list, ...pending.map((o) => o.message)] : list;
-  }, [chat, state.messages, pending]);
+    const withPending = pending.length ? [...list, ...pending.map((o) => o.message)] : list;
+    const calls = chat ? callRows(chat, state.calls, state.me.id) : [];
+    if (calls.length === 0) return withPending;
+    return [...withPending, ...calls].sort((a, b) => a.createdAt - b.createdAt);
+  }, [chat, state.messages, pending, state.calls, state.me.id]);
   const visible = useMemo(() => {
     if (search === null) return messages;
     const q = search.trim().toLowerCase();
@@ -370,7 +376,6 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const canReply = !blocked && canPost && !adminsOnly && !chat.exited;
   // Group calls are for groups, not channels, and for people who are still in the group.
   const canGroupCall = chat.kind === "group" && !chat.exited;
-  const liveGroupCall = group.live[chat.id];
 
   // Deleting a group leaves it first, so it doesn't come back with the next message.
 
@@ -461,7 +466,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   };
 
   const exportChat = () => {
-    const lines = messages.map((m) => {
+    // The calls among the messages are this browser's own view of the call log, not part of the chat.
+    const lines = messages.filter((m) => !m.meta.callLog).map((m) => {
       const who = state.users[m.senderId]?.name ?? t("common.unknown");
       const body = m.deleted ? t("thread.export.deleted") : m.kind === "text" ? m.body : m.kind === "system" ? systemText(m, lang) : `<${m.kind}${m.meta.name ? `: ${m.meta.name}` : ""}>`;
       return `[${new Date(m.createdAt).toLocaleString(locale)}] ${who}: ${body}`;
@@ -718,12 +724,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                       <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
-                  {canGroupCall && (
-                    <>
-                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" onClick={() => router.push(groupCallHref(chat.id, "video", liveGroupCall))} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" onClick={() => router.push(groupCallHref(chat.id, "voice", liveGroupCall))} />
-                    </>
-                  )}
+                  {canGroupCall && <GroupCallMenu chat={chat} />}
                   {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" onClick={() => setFilesOpen(true)} />}
                   {desktop && <IconButton label={t("thread.search.inChat")} icon={Search} tone="ghost" onClick={() => setSearch(search === null ? "" : null)} />}
                   <IconButton
@@ -859,7 +860,13 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           <span className="h-px flex-1 bg-foreground/[0.1]" />
                         </div>
                       )}
-                      {m.kind === "system" ? (
+                      {m.meta.callLog ? (
+                        isGroup ? (
+                          <GroupCallLine message={m} chatId={chat.id} />
+                        ) : (
+                          <CallBubble message={m} onRecord={() => router.replace(`/chats/${chat.id}?record=voice`)} />
+                        )
+                      ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">
                           <span data-system-line dir="auto" className="rounded-full bg-foreground/[0.05] px-3 py-1 text-center text-[12.5px] text-muted-foreground">{systemText(m, lang)}</span>
                         </div>

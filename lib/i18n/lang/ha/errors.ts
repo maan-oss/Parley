@@ -305,4 +305,9 @@ export const ha: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN ɗin kuskure ne. An yi yunƙuri da yawa, don haka ku jira daƙiƙa {count} kafin na gaba.",
   "export.unreadable": "Ba a iya karanta bayanan ku ba.",
   "appLock.storage": "Wannan mai binciken ba ya ajiye PIN na kullen manhaja, don haka ba za a iya kunna kullen manhaja a nan ba.",
+  "calls.onlyCreatorApproves": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya bar mutane su shiga.",
+  "calls.onlyCreatorRemoves": "Wanda ya ƙirƙiri wannan hanyar haɗin ne kawai zai iya cire mutane daga kiransa.",
+  "calls.removedFromCall": "An cire ku daga wannan kiran.",
+  "calls.waitApproval": "Ana jiran mai masaukin baki ya bar ku ku shiga.",
+  "calls.lobbyFull": "Mutane da yawa suna jiran shiga wannan kiran. Ku sake gwadawa daga baya.",
 };

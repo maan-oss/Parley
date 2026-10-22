@@ -19,4 +19,7 @@ export const mr: Translation<typeof en> = {
   "incoming.voice": "येणारा ग्रुप व्हॉइस कॉल",
   "incoming.video": "येणारा ग्रुप व्हिडिओ कॉल",
   "incoming.from": "{name} ने कॉल सुरू केला",
+  "end.lobbyClosed": "तुम्हाला आत घेण्यापूर्वीच कॉल संपला",
+  "end.removed": "{name} यांनी तुम्हाला कॉलमधून काढले",
+  "end.transferred": "तुम्ही दुसऱ्या डिव्हाइसवर या कॉलमध्ये सामील झालात",
 };

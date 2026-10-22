@@ -306,4 +306,9 @@ export const hu: Translation<typeof en> = {
   "pin.wrongWait_other": "Hibás PIN-kód. Túl sok próbálkozás, ezért várjon {count} másodpercet a következő előtt.",
   "export.unreadable": "Az adatait nem sikerült beolvasni.",
   "appLock.storage": "Ez a böngésző nem tárolja az alkalmazászár PIN-kódját, ezért az alkalmazászár itt nem kapcsolható be.",
+  "calls.onlyCreatorApproves": "Csak az engedhet be másokat, aki ezt a hivatkozást létrehozta.",
+  "calls.onlyCreatorRemoves": "Csak az távolíthat el másokat a hívásból, aki ezt a hivatkozást létrehozta.",
+  "calls.removedFromCall": "Eltávolították Önt ebből a hívásból.",
+  "calls.waitApproval": "Várakozás, hogy a házigazda beengedje.",
+  "calls.lobbyFull": "Túl sokan várnak arra, hogy csatlakozzanak ehhez a híváshoz. Próbálja újra később.",
 };

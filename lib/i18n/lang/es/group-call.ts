@@ -19,4 +19,7 @@ export const es: Translation<typeof en> = {
   "incoming.voice": "Llamada de voz grupal entrante",
   "incoming.video": "Videollamada grupal entrante",
   "incoming.from": "{name} inició la llamada",
+  "end.lobbyClosed": "La llamada terminó antes de que te dejaran entrar",
+  "end.removed": "{name} te quitó de la llamada",
+  "end.transferred": "Te uniste a esta llamada en otro dispositivo",
 };

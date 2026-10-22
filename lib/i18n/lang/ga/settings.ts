@@ -496,4 +496,8 @@ export const ga: Translation<typeof en> = {
   "storage.usage": "Úsáid líonra",
   "storage.usageNote": "Cad a sheol agus a fuair an brabhsálaí seo ón {date} i leith. Ní chuntar glaonna: téann a bhfuaim agus a bhfíseán go díreach idir na gléasanna.",
   "storage.resetUsage": "Athshocraigh na cuntais",
+  "privacy.protectIp": "Cosain an seoladh IP i nglaonna",
+  "privacy.protectIpSub": "Téann do ghlaonna trí athsheachadán Parley, mar sin ní féidir leis na daoine a nglaonn tú orthu do sheoladh IP a fheiceáil. D’fhéadfadh cáilíocht an ghlao a bheith beagán níos ísle.",
+  "privacy.cameraEffects": "Ceadaigh éifeachtaí ceamara",
+  "privacy.cameraEffectsSub": "Scagairí agus cúlrianta do do cheamara i nglaonna físe. Nuair atá sé múchta, cuirtear cnaipe na n-éifeachtaí i bhfolach.",
 };

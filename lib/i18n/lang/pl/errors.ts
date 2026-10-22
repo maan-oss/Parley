@@ -324,4 +324,9 @@ export const pl: Translation<typeof en> = {
   "pin.wrongWait_other": "Błędny PIN. Zbyt wiele prób, więc poczekaj {count} sekund przed następną.",
   "export.unreadable": "Nie udało się odczytać Twoich danych.",
   "appLock.storage": "Ta przeglądarka nie zapisuje PIN-u blokady aplikacji, więc blokady aplikacji nie da się tutaj włączyć.",
+  "calls.onlyCreatorApproves": "Tylko osoba, która utworzyła ten link, może wpuszczać innych.",
+  "calls.onlyCreatorRemoves": "Tylko osoba, która utworzyła ten link, może usuwać innych z tej rozmowy.",
+  "calls.removedFromCall": "Usunięto Cię z tej rozmowy.",
+  "calls.waitApproval": "Czekam, aż organizator Cię wpuści.",
+  "calls.lobbyFull": "Zbyt wiele osób czeka na dołączenie do tej rozmowy. Spróbuj później.",
 };

@@ -19,4 +19,7 @@ export const ml: Translation<typeof en> = {
   "incoming.voice": "വരുന്ന ഗ്രൂപ്പ് വോയ്സ് കോൾ",
   "incoming.video": "വരുന്ന ഗ്രൂപ്പ് വീഡിയോ കോൾ",
   "incoming.from": "{name} കോൾ തുടങ്ങി",
+  "end.lobbyClosed": "നിങ്ങളെ പ്രവേശിപ്പിക്കുന്നതിന് മുമ്പ് കോൾ അവസാനിച്ചു",
+  "end.removed": "{name} നിങ്ങളെ കോളിൽ നിന്ന് നീക്കം ചെയ്തു",
+  "end.transferred": "നിങ്ങൾ മറ്റൊരു ഉപകരണത്തിൽ ഈ കോളിൽ ചേർന്നു",
 };

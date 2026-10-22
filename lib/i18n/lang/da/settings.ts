@@ -484,4 +484,8 @@ export const da: Translation<typeof en> = {
   "storage.usage": "Netværksforbrug",
   "storage.usageNote": "Hvad denne browser har sendt og modtaget siden {date}. Opkald tælles ikke med: deres lyd og billede går direkte mellem enhederne.",
   "storage.resetUsage": "Nulstil tællerne",
+  "privacy.protectIp": "Beskyt IP-adresse i opkald",
+  "privacy.protectIpSub": "Dine opkald går gennem Parleys relæserver, så de personer, du ringer til, ikke kan se din IP-adresse. Opkaldskvaliteten kan være lidt lavere.",
+  "privacy.cameraEffects": "Tillad kameraeffekter",
+  "privacy.cameraEffectsSub": "Filtre og baggrunde til dit kamera i videoopkald. Når det er slået fra, skjules effektknappen.",
 };

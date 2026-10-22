@@ -19,4 +19,7 @@ export const fa: Translation<typeof en> = {
   "incoming.voice": "تماس صوتی گروهی ورودی",
   "incoming.video": "تماس تصویری گروهی ورودی",
   "incoming.from": "{name} تماس را شروع کرد",
+  "end.lobbyClosed": "تماس پیش از آنکه راه داده شوید پایان یافت",
+  "end.removed": "{name} شما را از تماس حذف کرد",
+  "end.transferred": "در دستگاه دیگری به این تماس پیوستید",
 };

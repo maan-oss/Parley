@@ -484,4 +484,8 @@ export const fil: Translation<typeof en> = {
   "storage.usage": "Paggamit ng network",
   "storage.usageNote": "Ang naipadala at natanggap ng browser na ito mula {date}. Hindi kasama sa bilang ang mga tawag: direktang dumadaan sa pagitan ng mga device ang tunog at larawan nito.",
   "storage.resetUsage": "I-reset ang bilang",
+  "privacy.protectIp": "Protektahan ang IP address sa mga tawag",
+  "privacy.protectIpSub": "Dumadaan ang iyong mga tawag sa relay ng Parley, kaya hindi makikita ng mga tinatawagan mo ang iyong IP address. Maaaring bahagyang bumaba ang kalidad ng tawag.",
+  "privacy.cameraEffects": "Payagan ang mga effect ng camera",
+  "privacy.cameraEffectsSub": "Mga filter at background para sa iyong camera sa mga video call. Kapag naka-off, nakatago ang button ng mga effect.",
 };

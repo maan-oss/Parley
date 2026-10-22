@@ -305,4 +305,9 @@ export const ms: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN salah. Terlalu banyak percubaan, jadi tunggu {count} saat sebelum yang seterusnya.",
   "export.unreadable": "Data anda tidak dapat dibaca.",
   "appLock.storage": "Pelayar ini tidak menyimpan PIN kunci apl, jadi kunci apl tidak boleh dihidupkan di sini.",
+  "calls.onlyCreatorApproves": "Hanya orang yang membuat pautan ini boleh membenarkan orang masuk.",
+  "calls.onlyCreatorRemoves": "Hanya orang yang membuat pautan ini boleh mengalih keluar orang daripada panggilannya.",
+  "calls.removedFromCall": "Anda telah dialih keluar daripada panggilan ini.",
+  "calls.waitApproval": "Menunggu hos membenarkan anda masuk.",
+  "calls.lobbyFull": "Terlalu ramai orang sedang menunggu untuk menyertai panggilan ini. Cuba lagi kemudian.",
 };

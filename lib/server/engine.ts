@@ -854,7 +854,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
     const ok = !!choices && typeof choices === "object" && Object.entries(choices).every(([k, v]) => ["photos", "videos", "audio"].includes(k) && AUTO_DOWNLOAD.includes(v as AutoDownload));
     if (!ok) return "settings.downloadUnavailable";
   }
-  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";

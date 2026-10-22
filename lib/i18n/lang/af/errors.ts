@@ -304,4 +304,9 @@ export const af: Translation<typeof en> = {
   "pin.wrongWait_other": "Verkeerde PIN. Te veel pogings, so wag {count} sekondes voor die volgende een.",
   "export.unreadable": "U data kon nie gelees word nie.",
   "appLock.storage": "Hierdie blaaier hou nie die programslot-PIN nie, so die programslot kan nie hier aangeskakel word nie.",
+  "calls.onlyCreatorApproves": "Net die persoon wat hierdie skakel gemaak het, kan mense inlaat.",
+  "calls.onlyCreatorRemoves": "Net die persoon wat hierdie skakel gemaak het, kan mense uit die oproep verwyder.",
+  "calls.removedFromCall": "U is uit hierdie oproep verwyder.",
+  "calls.waitApproval": "Wag vir die gasheer om u in te laat.",
+  "calls.lobbyFull": "Te veel mense wag om by hierdie oproep aan te sluit. Probeer later weer.",
 };

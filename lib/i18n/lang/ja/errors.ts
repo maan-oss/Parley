@@ -304,4 +304,9 @@ export const ja: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN が違います。試行回数が多すぎるため、次の入力まで {count} 秒お待ちください。",
   "export.unreadable": "データを読み込めませんでした。",
   "appLock.storage": "このブラウザーではアプリロックの PIN を保存できないため、ここではアプリロックをオンにできません。",
+  "calls.onlyCreatorApproves": "参加を許可できるのは、このリンクを作成した人だけです。",
+  "calls.onlyCreatorRemoves": "この通話から参加者を削除できるのは、このリンクを作成した人だけです。",
+  "calls.removedFromCall": "この通話から削除されました。",
+  "calls.waitApproval": "ホストの承認を待っています。",
+  "calls.lobbyFull": "この通話への参加を待っている人が多すぎます。しばらくしてから、もう一度お試しください。",
 };

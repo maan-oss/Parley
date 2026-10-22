@@ -19,4 +19,7 @@ export const zu: Translation<typeof en> = {
   "incoming.voice": "Ikholi yezwi yeqembu engenayo",
   "incoming.video": "Ikholi yevidiyo yeqembu engenayo",
   "incoming.from": "{name} uqalise ikholi",
+  "end.lobbyClosed": "Ikholi iphele ngaphambi kokuthi ungeniswe",
+  "end.removed": "U-{name} ukususile ekholini",
+  "end.transferred": "Ujoyine le kholi kwenye idivayisi",
 };

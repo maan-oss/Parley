@@ -21,4 +21,7 @@ export const uk: Translation<typeof en> = {
   "incoming.voice": "Вхідний груповий голосовий дзвінок",
   "incoming.video": "Вхідний груповий відеодзвінок",
   "incoming.from": "{name} почав дзвінок",
+  "end.lobbyClosed": "Дзвінок завершився, перш ніж вас впустили",
+  "end.removed": "{name} видаляє вас із дзвінка",
+  "end.transferred": "Ви приєдналися до цього дзвінка на іншому пристрої",
 };

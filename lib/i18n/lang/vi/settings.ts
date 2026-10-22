@@ -484,4 +484,8 @@ export const vi: Translation<typeof en> = {
   "storage.usage": "Mức sử dụng mạng",
   "storage.usageNote": "Những gì trình duyệt này đã gửi và nhận từ {date}. Cuộc gọi không được tính: âm thanh và hình ảnh của chúng đi trực tiếp giữa các thiết bị.",
   "storage.resetUsage": "Đặt lại số đếm",
+  "privacy.protectIp": "Bảo vệ địa chỉ IP trong cuộc gọi",
+  "privacy.protectIpSub": "Cuộc gọi của bạn đi qua máy chủ chuyển tiếp của Parley, nên người bạn gọi không thể thấy địa chỉ IP của bạn. Chất lượng cuộc gọi có thể giảm đôi chút.",
+  "privacy.cameraEffects": "Cho phép hiệu ứng camera",
+  "privacy.cameraEffectsSub": "Bộ lọc và nền cho camera của bạn trong cuộc gọi video. Khi tắt, nút hiệu ứng sẽ bị ẩn.",
 };

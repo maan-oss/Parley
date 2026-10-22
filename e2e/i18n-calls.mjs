@@ -165,7 +165,13 @@ try {
   const muteB = B.getByRole("button", { name: "كتم الصوت", exact: true });
   const endB = B.getByRole("button", { name: "إنهاء المكالمة", exact: true });
   const minB = B.getByRole("button", { name: "تصغير المكالمة", exact: true });
-  await check("Layla's controls are in Arabic", Promise.all([muteB, endB, minB, B.getByRole("button", { name: "تشغيل الكاميرا", exact: true }), B.getByRole("button", { name: "مشاركة الشاشة", exact: true })].map((l) => l.waitFor({ timeout: T }))));
+  await check("Layla's controls are in Arabic", Promise.all([muteB, endB, minB, B.getByRole("button", { name: "تشغيل الكاميرا", exact: true }), B.getByRole("button", { name: "خيارات إضافية", exact: true })].map((l) => l.waitFor({ timeout: T }))));
+  // On a phone, sharing the screen is in the call's ••• sheet, as WhatsApp has it.
+  await check("Layla's More sheet offers screen sharing in Arabic", (async () => {
+    await B.getByRole("button", { name: "خيارات إضافية", exact: true }).click();
+    await B.getByRole("dialog", { name: "خيارات إضافية", exact: true }).getByRole("button", { name: "مشاركة الشاشة", exact: true }).waitFor({ timeout: T });
+    await B.keyboard.press("Escape");
+  })());
   const muteBox = await box(muteB);
   const endBox = await box(endB);
   const minBox = await box(minB);

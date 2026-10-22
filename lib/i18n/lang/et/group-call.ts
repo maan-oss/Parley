@@ -19,4 +19,7 @@ export const et: Translation<typeof en> = {
   "incoming.voice": "Sissetulev grupi häälkõne",
   "incoming.video": "Sissetulev grupi videokõne",
   "incoming.from": "{name} alustas kõnet",
+  "end.lobbyClosed": "Kõne lõppes enne, kui teid sisse lasti",
+  "end.removed": "{name} eemaldas teid kõnest",
+  "end.transferred": "Liitusite selle kõnega teises seadmes",
 };

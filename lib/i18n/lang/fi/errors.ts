@@ -306,4 +306,9 @@ export const fi: Translation<typeof en> = {
   "pin.wrongWait_other": "Väärä PIN-koodi. Yrityksiä oli liian monta, joten odota {count} sekuntia ennen seuraavaa yritystä.",
   "export.unreadable": "Tietojanne ei voitu lukea.",
   "appLock.storage": "Tämä selain ei tallenna sovelluslukon PIN-koodia, joten sovelluslukkoa ei voi ottaa käyttöön täällä.",
+  "calls.onlyCreatorApproves": "Vain linkin luoja voi päästää henkilöitä sisään.",
+  "calls.onlyCreatorRemoves": "Vain linkin luoja voi poistaa henkilöitä sen puhelusta.",
+  "calls.removedFromCall": "Teidät poistettiin tästä puhelusta.",
+  "calls.waitApproval": "Odotetaan, että isäntä päästää teidät sisään.",
+  "calls.lobbyFull": "Liian moni odottaa pääsyä tähän puheluun. Yritä myöhemmin uudelleen.",
 };

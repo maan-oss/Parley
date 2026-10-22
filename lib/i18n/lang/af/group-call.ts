@@ -19,4 +19,7 @@ export const af: Translation<typeof en> = {
   "incoming.voice": "Inkomende groepstemoproep",
   "incoming.video": "Inkomende groepvideo-oproep",
   "incoming.from": "{name} het die oproep begin",
+  "end.lobbyClosed": "Die oproep het geëindig voordat u ingelaat is",
+  "end.removed": "{name} het u uit die oproep verwyder",
+  "end.transferred": "U het op ’n ander toestel by hierdie oproep aangesluit",
 };

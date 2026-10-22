@@ -19,4 +19,7 @@ export const kk: Translation<typeof en> = {
   "incoming.voice": "Кіріс топтық дауыстық қоңырау",
   "incoming.video": "Кіріс топтық бейнеқоңырау",
   "incoming.from": "{name} қоңырау бастады",
+  "end.lobbyClosed": "Сізді кіргізбей тұрып қоңырау аяқталды",
+  "end.removed": "{name} сізді қоңыраудан шығарды",
+  "end.transferred": "Сіз бұл қоңырауға басқа құрылғыда қосылдыңыз",
 };

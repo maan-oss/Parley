@@ -4,7 +4,10 @@ import type { CallMedia, Id, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import type { CallProblem, CallReaction } from "./call-controller";
-import { cameraVideo, captureForCall, deviceProblem } from "./call-media";
+import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic } from "./call-media";
+import { CallCamera, setEffectsChoice } from "./camera-effects";
+import type { EffectsSettings } from "@/lib/video-effects";
+import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { MeshCall } from "./group-call-mesh";
 import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64, type CallKeyMessage } from "@/lib/call-keys";
 import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor, layerForTile, type TileSize } from "./video-layers";
@@ -66,6 +69,8 @@ export interface GroupPeer {
   // Their microphone is muted, and their hand is raised.
   muted: boolean;
   hand: boolean;
+  // When they last unmuted themselves: as in WhatsApp, nobody can mute them again for half a minute after.
+  unmutedAt?: number;
 }
 
 // A short line over the call: someone joined or left, raised a hand, or muted this person.
@@ -79,7 +84,13 @@ export interface GroupLive {
   callId: Id;
   count: number;
   media: CallMedia;
+  // Who is in it, when the server said (for "Join here" on another device).
+  members?: Id[];
 }
+
+// This tab's id, sent with each join. Joining the same call from another tab or device moves the call there, and this tab
+// leaves it ("moved"), as WhatsApp's call transfer does.
+const TAB = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `tab-${Math.random().toString(36).slice(2, 12)}`;
 
 export interface GroupView {
   phase: GroupPhase;
@@ -91,8 +102,9 @@ export interface GroupView {
   chatName: string;
   chatHue: number;
   media: CallMedia;
-  // Who rang, while the incoming card is up.
+  // Who rang, and who is in the call already, while the incoming card is up.
   from: User | null;
+  ringIn: Id[];
   startedAt: number | null;
   muted: boolean;
   cameraOn: boolean;
@@ -108,6 +120,18 @@ export interface GroupView {
   hand: boolean;
   reactions: CallReaction[];
   notices: CallNotice[];
+  // The connection to the call dropped and is coming back; how good it is, read every few seconds.
+  reconnecting: boolean;
+  quality: CallQuality | null;
+  // How many times this person has muted each of the others in this call. WhatsApp allows three.
+  muteCounts: Record<Id, number>;
+  // A call link that needs approval. For its maker: the people waiting to be let in, oldest first. For someone else: they
+  // are waiting to be let in, or were turned away. And who took this person out of the call, once someone did.
+  lobby: Id[];
+  admission: "waiting" | "denied" | null;
+  removedBy: Id | null;
+  // Which way the camera faces on a phone (switch camera).
+  facing: "user" | "environment";
 }
 
 type Res = { ok: true } | Failure;
@@ -121,13 +145,16 @@ interface GroupApi {
     chatId: Id,
     media: CallMedia,
     plain: boolean,
+    ring?: Id[],
+    tab?: string,
   ): Promise<
     | { ok: true; callId: string; status: "ringing" }
     | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: Id; video: boolean; screen: boolean; muted: boolean }[] }
     | Failure
   >;
-  joinGroupCall(callId: Id, plain: boolean): Promise<Joined>;
-  joinCallLink(linkId: Id, plain: boolean): Promise<Joined>;
+  // `tab`: this tab's id (TAB), so joining from another tab or device moves the call there.
+  joinGroupCall(callId: Id, plain: boolean, tab?: string): Promise<Joined>;
+  joinCallLink(linkId: Id, plain: boolean, tab?: string): Promise<Joined>;
   leaveGroupCall(callId: Id): Promise<Res>;
   groupState(callId: Id, video: boolean, screen: boolean, muted: boolean): Promise<Res>;
   // Rings someone in the group who isn't in the call yet.
@@ -144,6 +171,11 @@ interface GroupApi {
   // Sends a sealed WebRTC offer or answer to one person in a mesh call (group-call-mesh.ts).
   sendSignal(callId: Id, to: Id, cipher: string): Promise<Res>;
   iceServers(): Promise<RTCIceServer[]>;
+  // A call link's waiting room and its maker's controls (lib/server/calls.ts).
+  answerJoinRequest(linkId: Id, userId: Id, allow: boolean): Promise<Res>;
+  cancelJoinRequest(linkId: Id): Promise<Res>;
+  setLinkApproval(linkId: Id, on: boolean): Promise<Res>;
+  removeFromCall(callId: Id, userId: Id, block: boolean): Promise<Res>;
 }
 
 // How a group call (or a call link's room) ended, as the screen says it. Anything else shows the error that
@@ -154,6 +186,8 @@ export const GROUP_END_KEY: Record<string, Key> = {
   permission: "group-call.end.permission",
   revoked: "group-call.end.revoked",
   expired: "group-call.end.expired",
+  lobbyClosed: "group-call.end.lobbyClosed",
+  transferred: "group-call.end.transferred",
 };
 
 const EMPTY: GroupView = {
@@ -178,11 +212,31 @@ const EMPTY: GroupView = {
   hand: false,
   reactions: [],
   notices: [],
+  reconnecting: false,
+  quality: null,
+  muteCounts: {},
+  ringIn: [],
+  lobby: [],
+  admission: null,
+  removedBy: null,
+  facing: "user",
 };
 
 // How long a reaction floats over a tile, and a notice stays at the top of the call.
 const REACTION_MS = 2600;
 const NOTICE_MS = 3600;
+// WhatsApp's limits on muting someone else: three times in a call, and not within half a minute of them unmuting.
+export const MUTE_LIMIT = 3;
+export const MUTE_AGAIN_MS = 30_000;
+// How often the connection's quality is read.
+const QUALITY_EVERY_MS = 3000;
+
+// Whether this person may mute someone now (see MUTE_LIMIT and MUTE_AGAIN_MS).
+export function canMuteNow(view: GroupView, peer: GroupPeer, now: number): boolean {
+  if (peer.muted) return false;
+  if ((view.muteCounts[peer.id] ?? 0) >= MUTE_LIMIT) return false;
+  return !peer.unmutedAt || now - peer.unmutedAt >= MUTE_AGAIN_MS;
+}
 // The least time between two reactions from this person, so a held-down tap can't flood the call.
 const REACT_EVERY_MS = 350;
 
@@ -233,9 +287,21 @@ export class GroupCallController {
   // (group-call-mesh.ts). A browser that can't encrypt through the media server makes the call mesh for everyone in it.
   private mode: CallMode = "sfu";
   private mesh: MeshCall | null = null;
+  // The camera as the call sends it: with the person's effects on it, when they have any (camera-effects.ts).
+  private camera = new CallCamera();
+  // Reads how good the connection is, while the call is live.
+  private qualityTimer: ReturnType<typeof setInterval> | null = null;
+  private lastSample: QualitySample | null = null;
 
   constructor(api: GroupApi) {
     this.api = api;
+  }
+
+  // "Protect IP address in calls" (Settings → Privacy): a mesh call's direct connections go only through the server's
+  // relay. Calls through the media server never show this person's address to the others anyway.
+  private relayOnly = false;
+  setRelayOnly(on: boolean) {
+    this.relayOnly = on;
   }
 
   // Turned on or off from Settings → Storage and data. The producers in the call take the new limit at once.
@@ -296,7 +362,8 @@ export class GroupCallController {
 
   // ----- Starting, joining, leaving -----
 
-  async start(chatId: Id, chatName: string, chatHue: number, media: CallMedia): Promise<void> {
+  // `ring`: the people picked to ring (Select people); everyone in the group without it.
+  async start(chatId: Id, chatName: string, chatHue: number, media: CallMedia, options: { ring?: Id[] } = {}): Promise<void> {
     if (this.view.phase === "live" || this.view.phase === "incoming") return;
     this.reset();
     // The call shows as live before the server answers. Its id arrives on the event that announces the call.
@@ -308,8 +375,13 @@ export class GroupCallController {
     const { stream: local, problem } = await captureForCall(media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
     if (!local) return this.finish("permission", problem ?? undefined);
-    this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.startGroupCall(chatId, media, plain);
+    const sent = await this.withEffects(local);
+    if (session !== this.session) {
+      sent.getTracks().forEach((t) => t.stop());
+      return this.camera.stop();
+    }
+    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+    const res = await this.api.startGroupCall(chatId, media, plain, options.ring, TAB);
     if (session !== this.session) {
       // Left while the call was being started: the server is told, so the person isn't left seated in it.
       if (res.ok && res.callId) void this.api.leaveGroupCall(res.callId).catch(() => {});
@@ -331,7 +403,8 @@ export class GroupCallController {
     await this.connectCall(this.view.callId, []);
   }
 
-  async join(chatId: Id, chatName: string, chatHue: number): Promise<void> {
+  // `camera: false` joins a video call with the camera off ("Turn off your video" on the ring).
+  async join(chatId: Id, chatName: string, chatHue: number, options: { camera?: boolean } = {}): Promise<void> {
     const live = this.view.live[chatId];
     if (!live || this.view.phase === "live") return;
     this.reset();
@@ -339,11 +412,16 @@ export class GroupCallController {
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
-    const { stream: local, problem } = await captureForCall(live.media);
+    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : live.media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
     if (!local) return this.finish("permission", problem ?? undefined);
-    this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.joinGroupCall(live.callId, plain);
+    const sent = await this.withEffects(local);
+    if (session !== this.session) {
+      sent.getTracks().forEach((t) => t.stop());
+      return this.camera.stop();
+    }
+    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+    const res = await this.api.joinGroupCall(live.callId, plain, TAB);
     if (session !== this.session) {
       // Left while the join was on its way: the server is told, so the person isn't left seated in the call.
       if (res.ok) void this.api.leaveGroupCall(res.callId).catch(() => {});
@@ -360,36 +438,98 @@ export class GroupCallController {
   // Joins a call link's room, opening it if nobody is in it yet. The server checks the person holds the link.
   // The call's id comes back from the join, or first on the "live" event the join sends to everyone the
   // link concerns, which reaches this browser before any other person's producer can.
-  async enterLink(linkId: Id, name: string, hue: number, media: CallMedia): Promise<void> {
+  // `camera: false` joins a video call with the camera off.
+  async enterLink(linkId: Id, name: string, hue: number, media: CallMedia, options: { camera?: boolean } = {}): Promise<void> {
     if (this.view.phase === "live" || this.view.phase === "incoming") return;
     this.reset();
     this.set({ phase: "live", room: "link", callId: null, chatId: linkId, chatName: name, chatHue: hue, media, startedAt: Date.now(), endReason: null, error: null });
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
-    const { stream: local, problem } = await captureForCall(media);
+    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media);
     if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
     if (!local) return this.finish("permission", problem ?? undefined);
-    this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.joinCallLink(linkId, plain);
-    if (!res.ok) return this.finish("failed", res);
-    // Left (or ended) while the join was on its way.
+    const sent = await this.withEffects(local);
+    if (session !== this.session) {
+      sent.getTracks().forEach((t) => t.stop());
+      return this.camera.stop();
+    }
+    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+    await this.joinLinkRoom(linkId, session, plain);
+  }
+
+  // The join itself, also made again once the link's maker lets this person in. A link that needs approval puts the person
+  // in its waiting room first: they wait there, with their microphone and camera ready, until the "admission" event.
+  private async joinLinkRoom(linkId: Id, session: number, plain: boolean): Promise<void> {
+    const res = await this.api.joinCallLink(linkId, plain, TAB);
     const after = this.getView();
-    if (after.phase !== "live" || after.chatId !== linkId) {
-      void this.api.leaveGroupCall(res.callId);
+    const gone = session !== this.session || after.phase !== "live" || after.chatId !== linkId;
+    if (!res.ok && res.code === "calls.waitApproval") {
+      // Left while asking: the request is taken back.
+      if (gone) return void this.api.cancelJoinRequest(linkId).catch(() => {});
+      this.set({ admission: "waiting" });
       return;
     }
+    if (gone) {
+      // Left (or ended) while the join was on its way.
+      if (res.ok) void this.api.leaveGroupCall(res.callId);
+      return;
+    }
+    if (!res.ok) return this.finish("failed", res);
     this.mode = res.mode;
-    this.set({ callId: res.callId });
+    this.set({ callId: res.callId, admission: null, startedAt: Date.now() });
     this.seat(res.participants);
     await this.connectCall(res.callId, res.participants.map((p) => p.userId));
     this.announce();
   }
 
-  async accept(): Promise<void> {
+  // Turned away from a call link's waiting room: asks to be let in again.
+  async askAgain(): Promise<void> {
+    const { chatId, admission, room } = this.view;
+    if (!chatId || room !== "link" || admission !== "denied") return;
+    this.set({ admission: "waiting" });
+    await this.joinLinkRoom(chatId, this.session, this.mode === "mesh");
+  }
+
+  // Gives up waiting to be let in, and leaves the screen's call state.
+  async cancelWaiting(): Promise<void> {
+    const { chatId, admission, room } = this.view;
+    if (!chatId || room !== "link" || !admission) return;
+    this.reset();
+    if (admission === "waiting") await this.api.cancelJoinRequest(chatId).catch(() => {});
+  }
+
+  // ----- A call link's maker -----
+
+  // Lets someone waiting into the call, or turns them away. The list updates at once, and again when the server says.
+  async answerRequest(userId: Id, allow: boolean): Promise<Res> {
+    const { chatId, room } = this.view;
+    if (!chatId || room !== "link") return failure("calls.ended");
+    this.set({ lobby: this.view.lobby.filter((id) => id !== userId) });
+    return await this.api.answerJoinRequest(chatId, userId, allow);
+  }
+
+  async answerAll(allow: boolean): Promise<void> {
+    for (const id of this.view.lobby) await this.answerRequest(id, allow);
+  }
+
+  async setApproval(on: boolean): Promise<Res> {
+    const { chatId, room } = this.view;
+    if (!chatId || room !== "link") return failure("calls.ended");
+    return await this.api.setLinkApproval(chatId, on);
+  }
+
+  // Takes someone out of the call (WhatsApp's Remove, and Remove & block).
+  async removePerson(userId: Id, block: boolean): Promise<Res> {
+    const { callId, phase } = this.view;
+    if (!callId || phase !== "live") return failure("calls.ended");
+    return await this.api.removeFromCall(callId, userId, block);
+  }
+
+  async accept(options: { camera?: boolean } = {}): Promise<void> {
     const { chatId, chatName, chatHue, phase } = this.view;
     if (!chatId || phase !== "incoming") return;
-    await this.join(chatId, chatName, chatHue);
+    await this.join(chatId, chatName, chatHue, options);
   }
 
   async decline(): Promise<void> {
@@ -441,11 +581,131 @@ export class GroupCallController {
     void this.tell((callId) => ({ kind: "hand", callId, up }));
   }
 
-  // Asks someone in the call to mute their microphone, as anyone in a WhatsApp group call can. Their browser mutes it
-  // and tells them who did.
+  // Asks someone in the call to mute their microphone, as anyone in a WhatsApp group call can (three times, and not
+  // within half a minute of them unmuting). Their browser mutes it and tells them who did.
   muteOther(userId: Id) {
-    if (!this.view.peers.some((p) => p.id === userId)) return;
+    const peer = this.view.peers.find((p) => p.id === userId);
+    if (!peer || !canMuteNow(this.view, peer, Date.now())) return;
+    this.set({ muteCounts: { ...this.view.muteCounts, [userId]: (this.view.muteCounts[userId] ?? 0) + 1 } });
     void this.tell((callId) => ({ kind: "mute", callId }), [userId]);
+  }
+
+  // Noise cancellation on or off. The microphone is opened again with the new setting, as browsers apply it on opening.
+  async setNoise(on: boolean): Promise<void> {
+    setDeviceChoice({ noise: on });
+    if (this.view.phase !== "live") return;
+    const track = await reopenMic();
+    if (track) await this.replaceMic(track);
+  }
+
+  // Another microphone, picked on a computer.
+  async switchMic(deviceId: string): Promise<void> {
+    setDeviceChoice({ mic: deviceId });
+    if (this.view.phase !== "live") return;
+    const track = await reopenMic();
+    if (track) await this.replaceMic(track);
+  }
+
+  // Another camera, picked on a computer. While the camera is off or a screen is shared, it's used from the next time.
+  async switchCamera(deviceId: string): Promise<void> {
+    setDeviceChoice({ camera: deviceId });
+    const cam = this.view.localStream?.getVideoTracks()[0];
+    if (!cam || this.view.sharing || this.view.phase !== "live") return;
+    const opened = await openCamera(deviceId);
+    if (!opened) return;
+    const enabled = cam.enabled;
+    this.camera.stopCamera(cam);
+    const track = await this.camera.wrap(opened);
+    track.enabled = enabled;
+    const audio = this.view.localStream?.getAudioTracks() ?? [];
+    await this.putVideo(track);
+    this.set({ localStream: new MediaStream([...audio, track]), facing: "user" });
+  }
+
+  // Swaps the front and back cameras on a phone. The old camera stops first, since many phones can't run both at once; if
+  // the other one won't start, the first comes back.
+  async flipCamera(): Promise<void> {
+    const cam = this.view.localStream?.getVideoTracks()[0];
+    if (!cam || this.view.sharing || this.view.phase !== "live") return;
+    const was = this.view.facing;
+    const facing = was === "user" ? "environment" : "user";
+    const enabled = cam.enabled;
+    this.camera.stopCamera(cam);
+    let now: "user" | "environment" = facing;
+    let opened = await cameraFacing(facing);
+    if (!opened) {
+      now = was;
+      opened = await cameraFacing(was);
+    }
+    if (!opened || this.view.phase !== "live") return opened?.stop();
+    const track = await this.camera.wrap(opened);
+    track.enabled = enabled;
+    await this.putVideo(track);
+    const audio = this.view.localStream?.getAudioTracks() ?? [];
+    this.set({ localStream: new MediaStream([...audio, track]), facing: now });
+  }
+
+  // Changes the video effects (filters, backgrounds, touch-up, low light), kept for the next call too.
+  async setEffects(patch: Partial<EffectsSettings>): Promise<void> {
+    setEffectsChoice(patch);
+    await this.applyEffects();
+  }
+
+  // Puts the effects as they are now on the camera: after a change, or when "Allow camera effects" is turned on or off.
+  async applyEffects(): Promise<void> {
+    const cam = this.view.localStream?.getVideoTracks()[0];
+    if (!cam || this.view.phase !== "live") return;
+    const swap = await this.camera.apply(cam);
+    if (!swap || this.view.localStream?.getVideoTracks()[0] !== cam) return swap?.done();
+    swap.track.enabled = cam.enabled;
+    if (!this.view.sharing) await this.putVideo(swap.track);
+    swap.done();
+    const audio = this.view.localStream?.getAudioTracks() ?? [];
+    this.set({ localStream: new MediaStream([...audio, swap.track]) });
+  }
+
+  // The local stream with the camera as the call sends it (effects on it, when there are any).
+  private async withEffects(local: MediaStream): Promise<MediaStream> {
+    const cam = local.getVideoTracks()[0];
+    if (!cam) return local;
+    const out = await this.camera.wrap(cam);
+    return out === cam ? local : new MediaStream([...local.getAudioTracks(), out]);
+  }
+
+  // Puts a newly opened microphone in place of the old one, keeping the mute as it was.
+  private async replaceMic(track: MediaStreamTrack) {
+    if (this.view.phase !== "live") {
+      track.stop();
+      return;
+    }
+    track.enabled = !this.view.muted;
+    if (this.mode === "mesh") this.mesh?.setAudio(track);
+    else await this.audioP?.replaceTrack({ track }).catch(() => {});
+    const old = this.view.localStream;
+    old?.getAudioTracks().forEach((t) => t.stop());
+    this.set({ localStream: new MediaStream([track, ...(old?.getVideoTracks() ?? [])]) });
+  }
+
+  // Reads how good the connection is every few seconds while the call is live: the media server's two connections, or each
+  // connection of a mesh call.
+  private watchQuality() {
+    if (this.qualityTimer) return;
+    this.lastSample = null;
+    const session = this.session;
+    const read = async () => {
+      if (!this.live(session)) return;
+      try {
+        const reports = this.mode === "mesh" ? ((await this.mesh?.stats()) ?? []) : await Promise.all([this.sendT, this.recvT].filter((t): t is ms.Transport => t !== null).map((t) => t.getStats()));
+        if (reports.length === 0 || !this.live(session)) return;
+        const sample = sampleStats(reports);
+        const quality = judgeQuality(sample, this.lastSample);
+        this.lastSample = sample;
+        if (quality !== this.view.quality) this.set({ quality });
+      } catch {
+        // No reading this time.
+      }
+    };
+    this.qualityTimer = setInterval(() => void read(), QUALITY_EVERY_MS);
   }
 
   // Rings someone in the group who isn't in the call yet.
@@ -476,6 +736,11 @@ export class GroupCallController {
     setTimeout(() => {
       if (this.session === session) this.set({ reactions: this.view.reactions.filter((r) => r.id !== reaction.id) });
     }, REACTION_MS);
+  }
+
+  // Closes a notice before its time is up (its ✕).
+  dismissNotice(id: number) {
+    this.set({ notices: this.view.notices.filter((n) => n.id !== id) });
   }
 
   // A notice shows over the call for a moment, one at a time: a newer one takes the place of the one up.
@@ -511,17 +776,19 @@ export class GroupCallController {
       this.set({ error: deviceProblem("camera", err) });
       return;
     }
-    const track = stream.getVideoTracks()[0];
-    if (!track) return;
+    const opened = stream.getVideoTracks()[0];
+    if (!opened) return;
     this.endScreenTrack();
     const old = this.view.localStream;
     old?.getVideoTracks().forEach((t) => {
       old.removeTrack(t);
       t.stop();
     });
+    this.camera.stop();
+    const track = await this.camera.wrap(opened);
     const local = new MediaStream([...(old?.getAudioTracks() ?? []), track]);
     await this.putVideo(track);
-    this.set({ localStream: local, cameraOn: true, sharing: false, screenStream: null, error: null });
+    this.set({ localStream: local, cameraOn: true, sharing: false, screenStream: null, error: null, facing: "user" });
     this.announce();
   }
 
@@ -575,13 +842,15 @@ export class GroupCallController {
           chatHue: event.chatHue,
           media: event.media,
           from: event.from,
+          room: event.room === "link" ? "link" : "chat",
+          ringIn: Array.isArray(event.inCall) ? event.inCall : [],
           live: { ...this.view.live, [event.chatId]: { callId: event.callId, count: 0, media: event.media } },
         });
         return;
       }
       case "live": {
         const live = { ...this.view.live };
-        if (event.callId) live[event.chatId] = { callId: event.callId, count: event.count, media: event.media };
+        if (event.callId) live[event.chatId] = { callId: event.callId, count: event.count, media: event.media, ...(Array.isArray(event.members) ? { members: event.members } : {}) };
         else delete live[event.chatId];
         this.set({ live });
         // The call we are starting learns its id from this event, which comes before anyone else can join.
@@ -626,10 +895,13 @@ export class GroupCallController {
         if (event.callId !== this.view.callId || this.view.phase !== "live") return;
         void this.onKeys(event.callId, event.from, event.cipher);
         return;
-      case "state":
+      case "state": {
         if (event.callId !== this.view.callId) return;
-        this.updatePeer(event.userId, { video: event.video, screen: event.screen, muted: event.muted });
+        const was = this.view.peers.find((p) => p.id === event.userId);
+        const unmuted = was?.muted === true && !event.muted;
+        this.updatePeer(event.userId, { video: event.video, screen: event.screen, muted: event.muted, ...(unmuted ? { unmutedAt: Date.now() } : {}) });
         return;
+      }
       case "producer": {
         if (event.callId !== this.view.callId || this.view.phase !== "live" || this.mode !== "sfu") return;
         this.wantReceive(this.session, event.callId, [{ producerId: event.producerId, userId: event.userId }]);
@@ -648,6 +920,28 @@ export class GroupCallController {
         if (event.callId !== this.view.callId) return;
         if (this.view.phase === "incoming") return this.reset();
         if (this.view.phase === "live") this.finish(event.reason);
+        return;
+      case "lobby":
+        if (this.view.room !== "link" || this.view.chatId !== event.linkId) return;
+        this.set({ lobby: event.waiting });
+        return;
+      case "admission": {
+        const { room, chatId, admission, phase } = this.view;
+        if (room !== "link" || chatId !== event.linkId || !admission || phase !== "live") return;
+        if (event.state === "admitted") void this.joinLinkRoom(event.linkId, this.session, this.mode === "mesh");
+        else if (event.state === "denied") this.set({ admission: "denied" });
+        else this.finish("lobbyClosed");
+        return;
+      }
+      case "moved":
+        // Joined from another tab or device: the call goes on there.
+        if (event.callId !== this.view.callId || this.view.phase !== "live" || event.tab === TAB) return;
+        this.finish("transferred");
+        return;
+      case "removed":
+        if (event.callId !== this.view.callId || this.view.phase !== "live") return;
+        this.finish("removed");
+        this.set({ removedBy: event.by });
         return;
     }
   }
@@ -714,6 +1008,10 @@ export class GroupCallController {
     });
     transport.on("connectionstatechange", (state) => {
       if (state === "failed") this.markFailed();
+      // A dropped connection shows "Reconnecting…" until it's back.
+      const dropped = state === "disconnected";
+      if (dropped !== this.view.reconnecting && (dropped || state === "connected")) this.set({ reconnecting: dropped });
+      if (state === "connected") this.watchQuality();
     });
     if (direction === "send") {
       transport.on("produce", ({ kind, rtpParameters }, ok, fail) => {
@@ -1041,9 +1339,13 @@ export class GroupCallController {
       this.api,
       {
         stream: (userId, stream) => this.updatePeer(userId, { stream, connected: true, failed: false }),
-        state: (userId, state) => this.updatePeer(userId, { connected: state === "connected", failed: state === "failed" }),
+        state: (userId, state) => {
+          this.updatePeer(userId, { connected: state === "connected", failed: state === "failed" });
+          if (state === "connected") this.watchQuality();
+        },
       },
       () => this.iceFor(),
+      this.relayOnly,
     );
     this.mesh = mesh;
     mesh.setLessData(this.lessData);
@@ -1157,16 +1459,25 @@ export class GroupCallController {
       hand: false,
       reactions: [],
       notices: [],
+      reconnecting: false,
+      quality: null,
+      muteCounts: {},
+      lobby: [],
+      admission: null,
     });
   }
 
   private teardown() {
     this.session++;
+    if (this.qualityTimer) clearInterval(this.qualityTimer);
+    this.qualityTimer = null;
+    this.lastSample = null;
     this.leaveMediaServer();
     this.mesh?.close();
     this.mesh = null;
     this.mode = "sfu";
     this.endScreenTrack();
     this.view.localStream?.getTracks().forEach((t) => t.stop());
+    this.camera.stop();
   }
 }

@@ -305,4 +305,9 @@ export const da: Translation<typeof en> = {
   "pin.wrongWait_other": "Forkert pinkode. For mange forsøg, så vent {count} sekunder, før det næste.",
   "export.unreadable": "Dine data kunne ikke læses.",
   "appLock.storage": "Denne browser gemmer ikke pinkoden til app-lås, så app-lås kan ikke slås til her.",
+  "calls.onlyCreatorApproves": "Kun den person, der lavede dette link, kan lukke folk ind.",
+  "calls.onlyCreatorRemoves": "Kun den person, der lavede dette link, kan fjerne folk fra opkaldet.",
+  "calls.removedFromCall": "Du blev fjernet fra dette opkald.",
+  "calls.waitApproval": "Venter på, at værten lukker dig ind.",
+  "calls.lobbyFull": "For mange venter på at deltage i dette opkald. Prøv igen senere.",
 };

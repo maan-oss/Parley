@@ -19,4 +19,7 @@ export const ptPT: Translation<typeof en> = {
   "incoming.voice": "Chamada de voz de grupo recebida",
   "incoming.video": "Chamada de vídeo de grupo recebida",
   "incoming.from": "{name} iniciou a chamada",
+  "end.lobbyClosed": "A chamada terminou antes de poder entrar",
+  "end.removed": "{name} removeu-o da chamada",
+  "end.transferred": "Entrou nesta chamada noutro dispositivo",
 };

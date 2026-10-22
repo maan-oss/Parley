@@ -19,4 +19,7 @@ export const ka: Translation<typeof en> = {
   "incoming.voice": "შემომავალი ჯგუფური ხმოვანი ზარი",
   "incoming.video": "შემომავალი ჯგუფური ვიდეოზარი",
   "incoming.from": "{name} დაიწყო ზარი",
+  "end.lobbyClosed": "ზარი დასრულდა, სანამ შემოგიშვებდნენ",
+  "end.removed": "{name}-მა ზარიდან წაგშალათ",
+  "end.transferred": "ამ ზარს სხვა მოწყობილობიდან შემოუერთდით",
 };

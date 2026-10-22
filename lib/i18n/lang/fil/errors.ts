@@ -306,4 +306,9 @@ export const fil: Translation<typeof en> = {
   "pin.wrongWait_other": "Maling PIN. Napakaraming pagtatangka, kaya maghintay ng {count} segundo bago ang susunod.",
   "export.unreadable": "Hindi mabasa ang iyong data.",
   "appLock.storage": "Hindi nagse-save ng PIN ng app lock ang browser na ito, kaya hindi ma-on dito ang app lock.",
+  "calls.onlyCreatorApproves": "Ang gumawa lang ng link na ito ang makakapagpapasok ng mga tao.",
+  "calls.onlyCreatorRemoves": "Ang gumawa lang ng link na ito ang makakapag-alis ng mga tao sa tawag nito.",
+  "calls.removedFromCall": "Inalis kayo sa tawag na ito.",
+  "calls.waitApproval": "Hinihintay na papasukin kayo ng host.",
+  "calls.lobbyFull": "Masyadong maraming tao ang naghihintay na sumali sa tawag na ito. Subukan ulit mamaya.",
 };

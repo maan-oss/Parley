@@ -19,4 +19,7 @@ export const ja: Translation<typeof en> = {
   "incoming.voice": "グループ音声通話の着信",
   "incoming.video": "グループビデオ通話の着信",
   "incoming.from": "{name}が通話を開始しました",
+  "end.lobbyClosed": "参加が許可される前に通話が終了しました",
+  "end.removed": "{name}によって通話から削除されました",
+  "end.transferred": "別の端末でこの通話に参加しました",
 };

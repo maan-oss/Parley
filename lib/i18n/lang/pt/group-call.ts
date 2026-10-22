@@ -19,4 +19,7 @@ export const pt: Translation<typeof en> = {
   "incoming.voice": "Ligação de voz em grupo recebida",
   "incoming.video": "Chamada de vídeo em grupo recebida",
   "incoming.from": "{name} iniciou a ligação",
+  "end.lobbyClosed": "A ligação terminou antes de você poder entrar",
+  "end.removed": "{name} removeu você da ligação",
+  "end.transferred": "Você entrou nesta ligação em outro aparelho",
 };

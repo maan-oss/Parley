@@ -484,4 +484,8 @@ export const ja: Translation<typeof en> = {
   "storage.usage": "ネットワーク使用量",
   "storage.usageNote": "{date} 以降にこのブラウザで送受信したデータ量です。通話は含まれません。通話の音声と映像は端末同士で直接送られるためです。",
   "storage.resetUsage": "カウントをリセット",
+  "privacy.protectIp": "通話で IP アドレスを保護",
+  "privacy.protectIpSub": "通話は Parley のリレーを経由するため、通話相手にあなたの IP アドレスは表示されません。通話品質が少し下がる場合があります。",
+  "privacy.cameraEffects": "カメラエフェクトを許可",
+  "privacy.cameraEffectsSub": "ビデオ通話でカメラにフィルターや背景を使えます。オフにするとエフェクトボタンが非表示になります。",
 };

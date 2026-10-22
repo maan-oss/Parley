@@ -21,4 +21,7 @@ export const ru: Translation<typeof en> = {
   "incoming.voice": "Входящий групповой голосовой звонок",
   "incoming.video": "Входящий групповой видеозвонок",
   "incoming.from": "Звонок начат: {name}",
+  "end.lobbyClosed": "Звонок завершился до того, как вас впустили",
+  "end.removed": "{name} удаляет вас из звонка",
+  "end.transferred": "Вы присоединились к этому звонку с другого устройства",
 };

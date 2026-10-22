@@ -484,4 +484,8 @@ export const zhCN: Translation<typeof en> = {
   "storage.usage": "网络用量",
   "storage.usageNote": "自 {date} 起，此浏览器发送和接收的数据量。通话不计入其中，因为通话的声音和画面直接在设备之间传输。",
   "storage.resetUsage": "重置计数",
+  "privacy.protectIp": "在通话中保护 IP 地址",
+  "privacy.protectIpSub": "你的通话会经由 Parley 的中继服务器转发，因此你呼叫的人无法看到你的 IP 地址。通话质量可能会略有下降。",
+  "privacy.cameraEffects": "允许摄像头特效",
+  "privacy.cameraEffectsSub": "视频通话中可为你的摄像头使用滤镜和背景。关闭后将隐藏特效按钮。",
 };

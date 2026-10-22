@@ -19,4 +19,7 @@ export const sv: Translation<typeof en> = {
   "incoming.voice": "Inkommande röstsamtal i grupp",
   "incoming.video": "Inkommande videosamtal i grupp",
   "incoming.from": "{name} startade samtalet",
+  "end.lobbyClosed": "Samtalet avslutades innan ni släpptes in",
+  "end.removed": "{name} tog bort er från samtalet",
+  "end.transferred": "Ni anslöt till samtalet på en annan enhet",
 };

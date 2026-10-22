@@ -304,4 +304,9 @@ export const sw: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN si sahihi. Majaribio mengi mno, kwa hiyo subiri sekunde {count} kabla ya jingine.",
   "export.unreadable": "Data yako haikuweza kusomwa.",
   "appLock.storage": "Kivinjari hiki hakihifadhi PIN ya kufuli ya programu, kwa hivyo kufuli ya programu haiwezi kuwashwa hapa.",
+  "calls.onlyCreatorApproves": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kuwaruhusu watu waingie.",
+  "calls.onlyCreatorRemoves": "Ni mtu aliyetengeneza kiungo hiki pekee anayeweza kuwaondoa watu kwenye simu yake.",
+  "calls.removedFromCall": "Umeondolewa kwenye simu hii.",
+  "calls.waitApproval": "Inasubiri mwenyeji akuruhusu uingie.",
+  "calls.lobbyFull": "Watu wengi mno wanasubiri kujiunga na simu hii. Jaribu tena baadaye.",
 };

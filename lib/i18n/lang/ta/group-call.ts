@@ -19,4 +19,7 @@ export const ta: Translation<typeof en> = {
   "incoming.voice": "வரும் குழு குரல் அழைப்பு",
   "incoming.video": "வரும் குழு வீடியோ அழைப்பு",
   "incoming.from": "{name} அழைப்பைத் தொடங்கினார்",
+  "end.lobbyClosed": "நீங்கள் உள்ளே அனுமதிக்கப்படும் முன்பே அழைப்பு முடிந்துவிட்டது",
+  "end.removed": "{name} உங்களை அழைப்பிலிருந்து நீக்கினார்",
+  "end.transferred": "இந்த அழைப்பில் வேறொரு சாதனத்தில் சேர்ந்துவிட்டீர்கள்",
 };

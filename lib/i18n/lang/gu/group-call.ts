@@ -19,4 +19,7 @@ export const gu: Translation<typeof en> = {
   "incoming.voice": "આવતો ગ્રુપ વૉઇસ કૉલ",
   "incoming.video": "આવતો ગ્રુપ વિડિયો કૉલ",
   "incoming.from": "{name} એ કૉલ શરૂ કર્યો",
+  "end.lobbyClosed": "તમને અંદર આવવા દેવાય તે પહેલાં કૉલ સમાપ્ત થઈ ગયો",
+  "end.removed": "{name} એ તમને કૉલમાંથી દૂર કર્યા છે",
+  "end.transferred": "તમે બીજા ડિવાઇસ પર આ કૉલમાં જોડાયા છો",
 };

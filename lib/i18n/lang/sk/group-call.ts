@@ -20,4 +20,7 @@ export const sk: Translation<typeof en> = {
   "incoming.voice": "Prichádzajúci skupinový hlasový hovor",
   "incoming.video": "Prichádzajúci skupinový videohovor",
   "incoming.from": "{name} začal(a) hovor",
+  "end.lobbyClosed": "Hovor sa skončil skôr, ako vás pustili dnu",
+  "end.removed": "{name} vás odstránil(a) z hovoru",
+  "end.transferred": "K tomuto hovoru ste sa pripojili na inom zariadení",
 };

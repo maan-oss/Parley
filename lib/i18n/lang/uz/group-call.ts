@@ -19,4 +19,7 @@ export const uz: Translation<typeof en> = {
   "incoming.voice": "Kiruvchi guruh ovozli qo‘ng‘irog‘i",
   "incoming.video": "Kiruvchi guruh video qo‘ng‘irog‘i",
   "incoming.from": "{name} qo‘ng‘iroqni boshladi",
+  "end.lobbyClosed": "Sizni kiritishlaridan oldin qo‘ng‘iroq tugadi",
+  "end.removed": "{name} sizni qo‘ng‘iroqdan chiqardi",
+  "end.transferred": "Siz bu qo‘ng‘iroqqa boshqa qurilmada qo‘shildingiz",
 };

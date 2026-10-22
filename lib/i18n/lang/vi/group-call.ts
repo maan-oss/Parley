@@ -19,4 +19,7 @@ export const vi: Translation<typeof en> = {
   "incoming.voice": "Cuộc gọi thoại nhóm đến",
   "incoming.video": "Cuộc gọi video nhóm đến",
   "incoming.from": "{name} đã bắt đầu cuộc gọi",
+  "end.lobbyClosed": "Cuộc gọi đã kết thúc trước khi bạn được cho vào",
+  "end.removed": "{name} đã xóa bạn khỏi cuộc gọi",
+  "end.transferred": "Bạn đã tham gia cuộc gọi này trên một thiết bị khác",
 };

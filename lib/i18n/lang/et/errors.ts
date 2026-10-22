@@ -306,4 +306,9 @@ export const et: Translation<typeof en> = {
   "pin.wrongWait_other": "Vale PIN-kood. Liiga palju katseid, seega oodake enne järgmist {count} sekundit.",
   "export.unreadable": "Teie andmeid ei õnnestunud lugeda.",
   "appLock.storage": "See brauser ei salvesta rakenduse luku PIN-koodi, seega ei saa rakenduse lukku siin sisse lülitada.",
+  "calls.onlyCreatorApproves": "Ainult selle lingi loonud inimene saab teisi sisse lasta.",
+  "calls.onlyCreatorRemoves": "Ainult selle lingi loonud inimene saab inimesi selle kõnest eemaldada.",
+  "calls.removedFromCall": "Teid eemaldati sellest kõnest.",
+  "calls.waitApproval": "Ootan, et korraldaja teid sisse laseks.",
+  "calls.lobbyFull": "Selle kõnega liitumist ootab liiga palju inimesi. Proovige hiljem uuesti.",
 };

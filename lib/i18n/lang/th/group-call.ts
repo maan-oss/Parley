@@ -19,4 +19,7 @@ export const th: Translation<typeof en> = {
   "incoming.voice": "สายเรียกเข้ากลุ่มแบบเสียง",
   "incoming.video": "สายเรียกเข้ากลุ่มแบบวิดีโอ",
   "incoming.from": "{name} เริ่มการโทร",
+  "end.lobbyClosed": "การโทรสิ้นสุดก่อนที่คุณจะได้รับอนุญาตให้เข้า",
+  "end.removed": "{name} นำคุณออกจากการโทร",
+  "end.transferred": "คุณเข้าร่วมการโทรนี้บนอุปกรณ์อื่นแล้ว",
 };

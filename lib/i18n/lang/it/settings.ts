@@ -484,4 +484,8 @@ export const it: Translation<typeof en> = {
   "storage.usage": "Utilizzo di rete",
   "storage.usageNote": "Ciò che questo browser ha inviato e ricevuto dal {date}. Le chiamate non vengono conteggiate: audio e video passano direttamente tra i dispositivi.",
   "storage.resetUsage": "Azzera i conteggi",
+  "privacy.protectIp": "Proteggi l’indirizzo IP nelle chiamate",
+  "privacy.protectIpSub": "Le Sue chiamate passano attraverso il relay di Parley, così le persone che chiama non possono vedere il Suo indirizzo IP. La qualità della chiamata potrebbe essere leggermente inferiore.",
+  "privacy.cameraEffects": "Consenti effetti della fotocamera",
+  "privacy.cameraEffectsSub": "Filtri e sfondi per la Sua fotocamera nelle videochiamate. Se disattivato, il pulsante degli effetti viene nascosto.",
 };

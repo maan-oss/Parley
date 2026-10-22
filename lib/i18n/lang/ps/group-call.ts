@@ -19,4 +19,7 @@ export const ps: Translation<typeof en> = {
   "incoming.voice": "راتلونکی د ډلې غږیز زنګ",
   "incoming.video": "راتلونکی د ډلې ویډیو زنګ",
   "incoming.from": "{name} زنګ پیل کړ",
+  "end.lobbyClosed": "زنګ مخکې له دې چې تاسو دننه پرېښودل شئ پای ته ورسېد",
+  "end.removed": "{name} تاسو له زنګ څخه لرې کړئ",
+  "end.transferred": "تاسو په بله وسیله کې دې زنګ ته ګډون وکړ",
 };

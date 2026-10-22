@@ -484,4 +484,8 @@ export const rw: Translation<typeof en> = {
   "storage.usage": "Ikoreshwa ry’umuyoboro",
   "storage.usageNote": "Ibyoherejwe n’ibyakiriwe n’iyi browser kuva {date}. Guhamagara ntibibarwa: ijwi n’ishusho byabyo bijya hagati y’ibikoresho mu buryo butaziguye.",
   "storage.resetUsage": "Subiza ibarura ku zeru",
+  "privacy.protectIp": "Rinda aderesi ya IP mu mahamagarwa",
+  "privacy.protectIpSub": "Amahamagarwa yawe anyura kuri seriveri ya Parley iyahuza, ku buryo abo uhamagara batabona aderesi yawe ya IP. Ireme ry’ihamagarwa rishobora kugabanuka gato.",
+  "privacy.cameraEffects": "Emerera imitako ya kamera",
+  "privacy.cameraEffectsSub": "Uduyunguruzo n’amashusho y’inyuma bya kamera yawe mu mahamagarwa ya video. Iyo bizimye, buto y’imitako ihishwa.",
 };

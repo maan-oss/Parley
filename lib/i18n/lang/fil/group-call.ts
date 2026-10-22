@@ -19,4 +19,7 @@ export const fil: Translation<typeof en> = {
   "incoming.voice": "Papasok na group voice call",
   "incoming.video": "Papasok na group video call",
   "incoming.from": "Sinimulan ni {name} ang tawag",
+  "end.lobbyClosed": "Natapos ang tawag bago ka pinapasok",
+  "end.removed": "Inalis ka ni {name} sa tawag",
+  "end.transferred": "Sumali ka sa tawag na ito sa ibang device",
 };

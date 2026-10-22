@@ -26,4 +26,7 @@ export const be: Translation<typeof en> = {
   "incoming.voice": "Уваходны групавы галасавы званок",
   "incoming.video": "Уваходны групавы відэазванок",
   "incoming.from": "{name} пачаў(-ла) званок",
+  "end.lobbyClosed": "Званок скончыўся, перш чым вас пусцілі",
+  "end.removed": "{name} выдаліў(-ла) вас са званка",
+  "end.transferred": "Вы ў гэтым званку на іншай прыладзе",
 };

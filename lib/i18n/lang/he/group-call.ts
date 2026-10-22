@@ -19,4 +19,7 @@ export const he: Translation<typeof en> = {
   "incoming.voice": "שיחה קולית קבוצתית נכנסת",
   "incoming.video": "שיחת וידאו קבוצתית נכנסת",
   "incoming.from": "השיחה התחילה על ידי {name}",
+  "end.lobbyClosed": "השיחה הסתיימה לפני שהוכנסת",
+  "end.removed": "{name} הסיר/ה אותך מהשיחה",
+  "end.transferred": "הצטרפת לשיחה הזו במכשיר אחר",
 };

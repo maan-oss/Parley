@@ -19,4 +19,7 @@ export const sw: Translation<typeof en> = {
   "incoming.voice": "Simu ya sauti ya kikundi inayoingia",
   "incoming.video": "Simu ya video ya kikundi inayoingia",
   "incoming.from": "{name} ameanzisha simu",
+  "end.lobbyClosed": "Simu iliisha kabla hujaruhusiwa kuingia",
+  "end.removed": "{name} amekuondoa kwenye simu",
+  "end.transferred": "Umejiunga na simu hii kwenye kifaa kingine",
 };

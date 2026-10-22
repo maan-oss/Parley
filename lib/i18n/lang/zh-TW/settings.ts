@@ -484,4 +484,8 @@ export const zhTW: Translation<typeof en> = {
   "storage.usage": "網路用量",
   "storage.usageNote": "自 {date} 起，此瀏覽器傳送和接收的資料量。通話不計入，因為通話的聲音和畫面是直接在裝置之間傳輸。",
   "storage.resetUsage": "重設計數",
+  "privacy.protectIp": "在通話中保護 IP 位址",
+  "privacy.protectIpSub": "你的通話會透過 Parley 的中繼伺服器轉送，因此你撥打的對象無法看到你的 IP 位址。通話品質可能會稍微降低。",
+  "privacy.cameraEffects": "允許相機特效",
+  "privacy.cameraEffectsSub": "在視訊通話中為你的相機套用濾鏡和背景。關閉後會隱藏特效按鈕。",
 };

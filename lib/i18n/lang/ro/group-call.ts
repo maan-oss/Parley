@@ -20,4 +20,7 @@ export const ro: Translation<typeof en> = {
   "incoming.voice": "Apel vocal de grup primit",
   "incoming.video": "Apel video de grup primit",
   "incoming.from": "{name} a început apelul",
+  "end.lobbyClosed": "Apelul s-a încheiat înainte să fiți primit",
+  "end.removed": "{name} v-a eliminat din apel",
+  "end.transferred": "V-ați alăturat acestui apel pe alt dispozitiv",
 };

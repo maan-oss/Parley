@@ -29,6 +29,8 @@ export function parseSignal(value: unknown): SignalPayload | null {
       return typeof v.muted === "boolean" ? { kind: "mic", muted: v.muted } : null;
     case "react":
       return isCallReaction(v.emoji) ? { kind: "react", emoji: v.emoji } : null;
+    case "hand":
+      return typeof v.up === "boolean" ? { kind: "hand", up: v.up } : null;
     default:
       return null;
   }

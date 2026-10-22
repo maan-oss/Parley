@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
-  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck,
+  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
   Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, type LucideIcon,
 } from "lucide-react";
@@ -948,6 +948,10 @@ function PrivacySection() {
       </Group>
       <Group title={t("settings.privacy.calls")}>
         <Row icon={PhoneOff} title={t("settings.privacy.silenceCalls")} subtitle={t("settings.privacy.silenceCallsSub")} chevron={false} trailing={<Switch checked={s.silenceUnknownCalls} onChange={(v) => set({ silenceUnknownCalls: v })} label={t("settings.privacy.silenceCalls")} />} />
+        {state.callRelay && (
+          <Row icon={ShieldCheck} title={t("settings.privacy.protectIp")} subtitle={t("settings.privacy.protectIpSub")} chevron={false} trailing={<Switch checked={s.protectCallIp === true} onChange={(v) => set({ protectCallIp: v })} label={t("settings.privacy.protectIp")} />} />
+        )}
+        <Row icon={WandSparkles} title={t("settings.privacy.cameraEffects")} subtitle={t("settings.privacy.cameraEffectsSub")} chevron={false} trailing={<Switch checked={s.allowCameraEffects !== false} onChange={(v) => set({ allowCameraEffects: v })} label={t("settings.privacy.cameraEffects")} />} />
       </Group>
       <AppLockSettings />
       {/* The people who can't reach you: one plain line on what blocking does, and each person with an Unblock button. */}

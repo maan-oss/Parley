@@ -84,6 +84,8 @@ export interface Quote {
 export interface Meta {
   // Set on this browser when an encrypted message can't be read here (lib/e2e/flow.ts). Never sent.
   undecryptable?: boolean;
+  // A call shown among a chat's messages (components/parley/call-bubble.tsx). Made in the browser from the call log; never sent.
+  callLog?: CallLog;
   // A reply to a message from another chat: the copy the reply quotes (see Quote).
   quote?: Quote;
   // A voice message's words, written down by the sender's browser (components/parley/transcript.ts).
@@ -365,6 +367,8 @@ export interface CallLinkInfo {
   expiresAt: number;
   // When the person who made it revoked it.
   endedAt?: number;
+  // "Require approval to join" is on: people who open it wait until its maker lets them in.
+  approval?: boolean;
 }
 
 export interface ScheduledCall {
@@ -444,6 +448,11 @@ export interface Settings {
   messagesFrom: Visibility;
   // On: calls from people who aren't your contacts don't ring, and show in Calls as missed.
   silenceUnknownCalls: boolean;
+  // On: this person's one-to-one calls (and mesh group calls) go through the server's relay (TURN), so the other person
+  // never learns their IP address, as WhatsApp's "Protect IP address in calls". Calls through the media server always do.
+  protectCallIp?: boolean;
+  // Settings → Privacy → Allow camera effects: filters and backgrounds in video calls. On unless turned off.
+  allowCameraEffects?: boolean;
 }
 
 // A chat folder: a name and the chats in it. Only the person who made it sees it.
@@ -467,6 +476,8 @@ export interface State {
   calls: CallLog[];
   // The most people in one group call or call-link room (PARLEY_CALL_MAX). Set when the state is sent to a browser.
   callMax?: number;
+  // Whether the server has a relay (TURN) for calls, which "Protect IP address in calls" needs.
+  callRelay?: boolean;
   scheduled: ScheduledCall[];
   shortcuts: Id[];
   folders: ChatFolder[];

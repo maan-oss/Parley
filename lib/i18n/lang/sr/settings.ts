@@ -492,4 +492,8 @@ export const sr: Translation<typeof en> = {
   "storage.usage": "Korišćenje mreže",
   "storage.usageNote": "Šta je ovaj pregledač poslao i primio od {date}. Pozivi se ne računaju: njihov zvuk i slika idu direktno između uređaja.",
   "storage.resetUsage": "Resetuj brojače",
+  "privacy.protectIp": "Zaštiti IP adresu u pozivima",
+  "privacy.protectIpSub": "Vaši pozivi idu preko Parley relej servera, pa osobe koje pozivate ne mogu da vide vašu IP adresu. Kvalitet poziva može biti malo slabiji.",
+  "privacy.cameraEffects": "Dozvoli efekte kamere",
+  "privacy.cameraEffectsSub": "Filteri i pozadine za kameru u video pozivima. Kada je isključeno, dugme za efekte je skriveno.",
 };

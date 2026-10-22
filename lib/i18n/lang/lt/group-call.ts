@@ -20,4 +20,7 @@ export const lt: Translation<typeof en> = {
   "incoming.voice": "Gaunamas grupinis balso skambutis",
   "incoming.video": "Gaunamas grupinis vaizdo skambutis",
   "incoming.from": "{name} pradėjo skambutį",
+  "end.lobbyClosed": "Skambutis baigėsi, kol dar nebuvote įleisti",
+  "end.removed": "{name} pašalino jus iš skambučio",
+  "end.transferred": "Prisijungėte prie šio skambučio kitame įrenginyje",
 };

@@ -55,5 +55,5 @@ export async function projectState(userId: string): Promise<State | null> {
   // Applying the fresh profiles also refreshes each one-to-one chat's name, colour and photo.
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users: Object.values(users) });
   // Meet people is kept in the database, so the copy here is always the saved one.
-  return { ...newestPage(state, HISTORY_PAGE), meet: await meetOf(userId), callMax: callMax() };
+  return { ...newestPage(state, HISTORY_PAGE), meet: await meetOf(userId), callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim() };
 }

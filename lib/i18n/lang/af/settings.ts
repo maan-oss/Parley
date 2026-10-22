@@ -484,4 +484,8 @@ export const af: Translation<typeof en> = {
   "storage.usage": "Netwerkgebruik",
   "storage.usageNote": "Wat hierdie blaaier sedert {date} gestuur en ontvang het. Oproepe word nie getel nie: hul klank en beeld gaan direk tussen toestelle.",
   "storage.resetUsage": "Stel tellings terug",
+  "privacy.protectIp": "Beskerm IP-adres in oproepe",
+  "privacy.protectIpSub": "U oproepe gaan deur Parley se aflosbediener, sodat die mense wat u bel nie u IP-adres kan sien nie. Oproepgehalte kan effens laer wees.",
+  "privacy.cameraEffects": "Laat kamera-effekte toe",
+  "privacy.cameraEffectsSub": "Filters en agtergronde vir u kamera in video-oproepe. As dit af is, word die effekte-knoppie versteek.",
 };

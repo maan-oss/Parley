@@ -492,4 +492,8 @@ export const lt: Translation<typeof en> = {
   "storage.usage": "Tinklo naudojimas",
   "storage.usageNote": "Ką ši naršyklė išsiuntė ir gavo nuo {date}. Skambučiai neskaičiuojami: jų garsas ir vaizdas perduodami tiesiogiai tarp įrenginių.",
   "storage.resetUsage": "Atstatyti skaitiklius",
+  "privacy.protectIp": "Apsaugoti IP adresą skambučiuose",
+  "privacy.protectIpSub": "Jūsų skambučiai perduodami per Parley perdavimo serverį, todėl žmonės, kuriems skambinate, nemato jūsų IP adreso. Skambučio kokybė gali būti šiek tiek prastesnė.",
+  "privacy.cameraEffects": "Leisti kameros efektus",
+  "privacy.cameraEffectsSub": "Filtrai ir fonai jūsų kamerai vaizdo skambučiuose. Išjungus efektų mygtukas paslepiamas.",
 };

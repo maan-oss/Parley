@@ -484,4 +484,8 @@ export const et: Translation<typeof en> = {
   "storage.usage": "Võrgukasutus",
   "storage.usageNote": "Mida see brauser on alates {date} saatnud ja vastu võtnud. Kõnesid ei arvestata: nende heli ja pilt liiguvad otse seadmete vahel.",
   "storage.resetUsage": "Lähtesta loendurid",
+  "privacy.protectIp": "Kaitse kõnedes IP-aadressi",
+  "privacy.protectIpSub": "Teie kõned liiguvad läbi Parley releeserveri, nii et inimesed, kellele helistate, ei näe teie IP-aadressi. Kõne kvaliteet võib olla veidi madalam.",
+  "privacy.cameraEffects": "Luba kaameraefektid",
+  "privacy.cameraEffectsSub": "Filtrid ja taustad teie kaamerale videokõnedes. Kui see on väljas, on efektide nupp peidetud.",
 };

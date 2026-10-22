@@ -205,11 +205,12 @@ try {
 
   // Ada starts a video call, Cy accepts, and Ben joins from the banner.
   await A.goto(`${BASE}/chats/${chatId}`);
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ringCy = C.getByRole("dialog", { name: "Incoming group call" });
   await ringCy.waitFor({ timeout: T });
-  await ringCy.getByRole("button", { name: "Accept", exact: true }).click();
+  await ringCy.getByRole("button", { name: "Join", exact: true }).click();
   await C.waitForURL(/\/group-call\//, { timeout: T });
   await joinFromBanner(B, chatId);
   for (const [p, n, m] of [[A, "Ada", "Ben"], [A, "Ada", "Cy"], [B, "Ben", "Ada"], [B, "Ben", "Cy"], [C, "Cy", "Ada"], [C, "Cy", "Ben"]]) await picture(p, n, m);

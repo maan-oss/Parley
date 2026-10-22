@@ -320,4 +320,9 @@ export const ga: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN mícheart. An iomarca iarrachtaí, mar sin fan {count} soicind roimh an gcéad cheann eile.",
   "export.unreadable": "Níorbh fhéidir do chuid sonraí a léamh.",
   "appLock.storage": "Ní shábhálann an brabhsálaí seo PIN ghlas na haipe, mar sin ní féidir glas na haipe a chasadh air anseo.",
+  "calls.onlyCreatorApproves": "Ní féidir ach leis an duine a rinne an nasc seo daoine a ligean isteach.",
+  "calls.onlyCreatorRemoves": "Ní féidir ach leis an duine a rinne an nasc seo daoine a bhaint as a ghlao.",
+  "calls.removedFromCall": "Baineadh as an nglao seo thú.",
+  "calls.waitApproval": "Ag fanacht go ligfidh an t-óstach isteach thú.",
+  "calls.lobbyFull": "Tá an iomarca daoine ag fanacht le dul isteach sa ghlao seo. Bain triail eile as níos déanaí.",
 };

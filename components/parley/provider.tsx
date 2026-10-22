@@ -1,5 +1,6 @@
 "use client";
 
+import { setEffectsAllowed } from "./camera-effects";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
@@ -11,7 +12,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { answerCall, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, scheduleMessage, sendTyping, signal, startGroupCall } from "@/app/actions";
+import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, sendTyping, setLinkApproval, signal, startGroupCall } from "@/app/actions";
 import { CallController, type CallView } from "./call-controller";
 import { GroupCallController, type GroupView } from "./group-call-controller";
 import { playTone, primeAudio } from "./tones";
@@ -184,8 +185,8 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "joinApproval",
 ]);
 
-const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, seal: sealCallSignal, open: openCallSignal };
-const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume, groupMediaLayer, groupRing, sendKey: groupKey, sendSignal: groupSignal };
+const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, addToCall, seal: sealCallSignal, open: openCallSignal };
+const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume, groupMediaLayer, groupRing, sendKey: groupKey, sendSignal: groupSignal, answerJoinRequest, cancelJoinRequest, setLinkApproval, removeFromCall };
 
 // Linking a new browser: the sheet showing the code listens for these (see LinkDeviceSheet in settings).
 export const LINK_EVENT = "parley:link";
@@ -229,6 +230,18 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const group = useSyncExternalStore(groupController.subscribe, groupController.getView, groupController.getView);
   // "Use less data for calls" applies to the call in progress, and to every call after it.
   const lessDataCalls = state.settings.lessDataCalls;
+  const protectCallIp = state.settings.protectCallIp === true;
+  useEffect(() => {
+    controller.setRelayOnly(protectCallIp);
+    groupController.setRelayOnly(protectCallIp);
+  }, [controller, groupController, protectCallIp]);
+  // "Allow camera effects": off takes any effects off the camera in a call going on, and keeps them off.
+  const cameraEffects = state.settings.allowCameraEffects !== false;
+  useEffect(() => {
+    setEffectsAllowed(cameraEffects);
+    void controller.applyEffects();
+    void groupController.applyEffects();
+  }, [controller, groupController, cameraEffects]);
   useEffect(() => {
     controller.setLessData(lessDataCalls);
     groupController.setLessData(lessDataCalls);

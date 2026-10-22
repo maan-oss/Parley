@@ -20,4 +20,7 @@ export const lv: Translation<typeof en> = {
   "incoming.voice": "Ienākošais grupas balss zvans",
   "incoming.video": "Ienākošais grupas video zvans",
   "incoming.from": "{name} sāka zvanu",
+  "end.lobbyClosed": "Zvans beidzās, pirms jūs ielaida",
+  "end.removed": "{name} noņēma jūs no zvana",
+  "end.transferred": "Jūs pievienojāties šim zvanam citā ierīcē",
 };

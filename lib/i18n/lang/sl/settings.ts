@@ -509,4 +509,8 @@ export const sl: Translation<typeof en> = {
   "storage.usage": "Poraba omrežja",
   "storage.usageNote": "Kaj je ta brskalnik poslal in prejel od {date}. Klici se ne štejejo: njihov zvok in slika gresta neposredno med napravami.",
   "storage.resetUsage": "Ponastavi števce",
+  "privacy.protectIp": "Zaščita naslova IP v klicih",
+  "privacy.protectIpSub": "Vaši klici potekajo prek posredniškega strežnika Parley, zato osebe, ki jih kličete, ne vidijo vašega naslova IP. Kakovost klica je lahko nekoliko slabša.",
+  "privacy.cameraEffects": "Dovoli učinke kamere",
+  "privacy.cameraEffectsSub": "Filtri in ozadja za kamero v videoklicih. Če je izklopljeno, je gumb za učinke skrit.",
 };

@@ -488,4 +488,8 @@ export const lv: Translation<typeof en> = {
   "storage.usage": "Tīkla lietojums",
   "storage.usageNote": "Ko šis pārlūks ir nosūtījis un saņēmis kopš {date}. Zvani netiek skaitīti: to skaņa un attēls tiek pārraidīti tieši starp ierīcēm.",
   "storage.resetUsage": "Atiestatīt skaitītājus",
+  "privacy.protectIp": "Aizsargāt IP adresi zvanos",
+  "privacy.protectIpSub": "Jūsu zvani tiek novirzīti caur Parley retranslācijas serveri, tāpēc cilvēki, kuriem zvanāt, nevar redzēt jūsu IP adresi. Zvana kvalitāte var būt nedaudz zemāka.",
+  "privacy.cameraEffects": "Atļaut kameras efektus",
+  "privacy.cameraEffectsSub": "Filtri un foni jūsu kamerai video zvanos. Ja izslēgts, efektu poga tiek paslēpta.",
 };

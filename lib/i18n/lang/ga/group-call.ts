@@ -22,4 +22,7 @@ export const ga: Translation<typeof en> = {
   "incoming.voice": "Glao gutha grúpa isteach",
   "incoming.video": "Glao físe grúpa isteach",
   "incoming.from": "Thosaigh {name} an glao",
+  "end.lobbyClosed": "Chríochnaigh an glao sular ligeadh isteach thú",
+  "end.removed": "Bhain {name} as an nglao thú",
+  "end.transferred": "Chuaigh tú isteach sa ghlao seo ar ghléas eile",
 };

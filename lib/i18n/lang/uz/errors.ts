@@ -304,4 +304,9 @@ export const uz: Translation<typeof en> = {
   "pin.wrongWait_other": "Noto‘g‘ri PIN. Juda ko‘p urinish bo‘ldi, shuning uchun keyingisidan oldin {count} soniya kuting.",
   "export.unreadable": "Ma’lumotlaringizni o‘qib bo‘lmadi.",
   "appLock.storage": "Bu brauzer ilova qulfi PIN’ini saqlamaydi, shuning uchun ilova qulfini bu yerda yoqib bo‘lmaydi.",
+  "calls.onlyCreatorApproves": "Odamlarni faqat bu havolani yaratgan kishi kirita oladi.",
+  "calls.onlyCreatorRemoves": "Bu havola qo‘ng‘irog‘idan odamlarni faqat havolani yaratgan kishi chiqara oladi.",
+  "calls.removedFromCall": "Siz bu qo‘ng‘iroqdan chiqarildingiz.",
+  "calls.waitApproval": "Tashkilotchi sizni kiritishi kutilmoqda.",
+  "calls.lobbyFull": "Bu qo‘ng‘iroqqa qo‘shilishni juda ko‘p odam kutmoqda. Keyinroq qayta urinib ko‘ring.",
 };

@@ -486,4 +486,8 @@ export const ca: Translation<typeof en> = {
   "storage.usage": "Ús de la xarxa",
   "storage.usageNote": "Què ha enviat i rebut aquest navegador des del {date}. Les trucades no es comptin: el so i la imatge van directament entre dispositius.",
   "storage.resetUsage": "Reinicia els comptadors",
+  "privacy.protectIp": "Protegeix l’adreça IP a les trucades",
+  "privacy.protectIpSub": "Les seves trucades passen pel servidor de retransmissió de Parley, de manera que les persones a qui truca no poden veure la seva adreça IP. La qualitat de la trucada pot ser una mica més baixa.",
+  "privacy.cameraEffects": "Permet els efectes de càmera",
+  "privacy.cameraEffectsSub": "Filtres i fons per a la seva càmera a les videotrucades. Si està desactivat, s’amaga el botó d’efectes.",
 };

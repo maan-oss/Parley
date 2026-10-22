@@ -506,4 +506,8 @@ export const ar: Translation<typeof en> = {
   "storage.usage": "استخدام الشبكة",
   "storage.usageNote": "ما أرسله هذا المتصفح واستقبله منذ {date}. لا تُحتسب المكالمات، لأن صوتها وصورتها ينتقلان مباشرة بين الأجهزة.",
   "storage.resetUsage": "إعادة ضبط العدادات",
+  "privacy.protectIp": "حماية عنوان IP في المكالمات",
+  "privacy.protectIpSub": "تمر مكالماتك عبر خادم الترحيل في Parley، فلا يتمكن من تتصل بهم من رؤية عنوان IP الخاص بك. قد تنخفض جودة المكالمة قليلًا.",
+  "privacy.cameraEffects": "السماح بتأثيرات الكاميرا",
+  "privacy.cameraEffectsSub": "فلاتر وخلفيات لكاميرتك في مكالمات الفيديو. عند إيقافها يُخفى زر التأثيرات.",
 };

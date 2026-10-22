@@ -313,4 +313,9 @@ export const sk: Translation<typeof en> = {
   "pin.wrongWait_other": "Nesprávny PIN. Príliš veľa pokusov, počkajte {count} sekúnd pred ďalším.",
   "export.unreadable": "Vaše údaje sa nepodarilo prečítať.",
   "appLock.storage": "Tento prehliadač neukladá PIN zámku aplikácie, takže zámok aplikácie tu nie je možné zapnúť.",
+  "calls.onlyCreatorApproves": "Ľudí môže pustiť dnu iba osoba, ktorá vytvorila tento odkaz.",
+  "calls.onlyCreatorRemoves": "Ľudí z hovoru môže odstrániť iba osoba, ktorá vytvorila tento odkaz.",
+  "calls.removedFromCall": "Boli ste odstránení z tohto hovoru.",
+  "calls.waitApproval": "Čaká sa, kým vás hostiteľ pustí dnu.",
+  "calls.lobbyFull": "Na pripojenie k tomuto hovoru čaká príliš veľa ľudí. Skúste to neskôr.",
 };

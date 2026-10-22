@@ -305,4 +305,9 @@ export const rw: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN ntiyo. Wagerageje inshuro nyinshi, tegereza amasegonda {count} mbere y’indi.",
   "export.unreadable": "Amakuru yawe ntiyashoboye gusomwa.",
   "appLock.storage": "Iyi mushakisha ntibika PIN yo gufunga porogaramu, ni yo mpamvu gufunga porogaramu bitashoboka hano.",
+  "calls.onlyCreatorApproves": "Uwakoze uyu murongo ni we wenyine ushobora kwemerera abantu kwinjira.",
+  "calls.onlyCreatorRemoves": "Uwakoze uyu murongo ni we wenyine ushobora gukura abantu mu ihamagarwa ryawo.",
+  "calls.removedFromCall": "Wakuwe muri iri hamagarwa.",
+  "calls.waitApproval": "Dutegereje ko uwateguye ihamagarwa akwemerera kwinjira.",
+  "calls.lobbyFull": "Abantu benshi cyane bategereje kwinjira muri iri hamagarwa. Ongera ugerageze nyuma.",
 };

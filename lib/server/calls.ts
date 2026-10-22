@@ -3,11 +3,11 @@ import { liveFn } from "./live";
 import { emit, isOnline } from "./bus";
 import { userFor, userRow } from "./accounts";
 import { isContact } from "./contacts";
-import { chatRow, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
+import { chatRow, commitOp, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
 import { one, tx } from "./pg";
 import { readDoc } from "./docs";
 import { pushToUser } from "./push";
-import { addGuest, audience, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, type CallLinkRow, type LinkState } from "./call-links";
+import { addGuest, audience, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, setApproval, type CallLinkRow, type LinkState } from "./call-links";
 import type { CallLog, CallMedia, CallResult, User } from "../types";
 import { MAX_SIGNAL_CHARS, type CallEvent, type CallMode, type GroupEvent, type SealedSignal } from "../protocol";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
@@ -37,7 +37,7 @@ const RING_MS = 40_000;
 const RECONNECT_GRACE_MS = 8_000;
 
 // Refusals carry an error code (errors.calls.*), so each person sees them in their own language.
-type Outcome = { ok: true; callId?: string; status?: "ringing" | "unavailable" | "busy" } | Failure;
+type Outcome = { ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" } | Failure;
 
 function callEvent(userId: string, event: CallEvent) {
   emit(userId, { type: "call", event });
@@ -47,6 +47,12 @@ function partyOf(call: LiveCall, userId: string): string | null {
   if (userId === call.callerId) return call.calleeId;
   if (userId === call.calleeId) return call.callerId;
   return null;
+}
+
+// Someone has a call ringing for them that they haven't answered yet.
+function ringingFor(userId: string): boolean {
+  for (const c of live.values()) if (c.calleeId === userId && !c.answeredAt) return true;
+  return false;
 }
 
 function busy(userId: string): boolean {
@@ -169,7 +175,10 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
   const id = randomUUID();
   const call: LiveCall = { id, callerId: caller, calleeId: callee, media, ringingAt: Date.now(), answeredAt: null, timer: null, graceTimer: null };
 
-  if (busy(callee)) {
+  // Someone on another call hears it as call waiting, as in WhatsApp: they can end that call and answer, or turn this one
+  // down. Someone with a call already ringing, or with no tab open while on a call, is busy.
+  const waiting = busy(callee);
+  if (waiting && (ringingFor(callee) || !(await isOnline(callee)))) {
     await tx(() => logCall(call, "missed", 0));
     callEvent(caller, { kind: "ended", callId: id, reason: "busy" });
     return { ok: true, callId: id, status: "busy" };
@@ -185,7 +194,7 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
   call.timer = setTimeout(() => {
     if (live.has(id) && !call.answeredAt) finish(call, "missed").catch(logBackground("ending a call"));
   }, RING_MS);
-  return { ok: true, callId: id, status: "ringing" };
+  return { ok: true, callId: id, status: waiting ? "waiting" : "ringing" };
 }
 
 async function respondCall$impl(callee: string, callId: string, accept: boolean): Promise<Outcome> {
@@ -291,7 +300,7 @@ async function reinvite(grp: LiveGroup, userId: string) {
   const chat = await chatRow(grp.chatId);
   const from = await userFor(userId, grp.startedBy);
   if (!chat || !from || groupsByChat.get(grp.chatId) !== grp || !grp.invited.has(userId)) return;
-  groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: await labelFor(userId, chat), chatHue: chat.hue, from, media: grp.media });
+  groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: await labelFor(userId, chat), chatHue: chat.hue, from, media: grp.media, inCall: [...grp.members.keys()] });
 }
 
 // ----- Group calls -----
@@ -304,6 +313,8 @@ interface GroupMember {
   screen: boolean;
   // Whether their microphone is muted, so the others' tiles can show it.
   muted: boolean;
+  // The browser tab the person is in the call from. Joining again from another one moves the call there (call transfer).
+  tab?: string;
 }
 
 // The most people a mesh call holds. Each person in a mesh call connects directly to every other and sends each of them a
@@ -337,10 +348,22 @@ interface LiveGroup {
   // A call link's room closes when the link's 24 hours run out.
   expiry: ReturnType<typeof setTimeout> | null;
   graces: Map<string, ReturnType<typeof setTimeout>>;
+  // A call link's room: the people its maker let in (each let in once, for one join), and the people they took out of
+  // this call, who can't come back into it.
+  admitted: Set<string>;
+  removed: Set<string>;
 }
 
 type GroupGlobals = typeof globalThis & { __parleyGroupCalls?: Map<string, LiveGroup> };
 const groupsByChat: Map<string, LiveGroup> = ((globalThis as GroupGlobals).__parleyGroupCalls ??= new Map());
+
+// A call link's waiting room ("Require approval to join"): the people waiting for the link's maker to let them in, by link,
+// with when each one asked. It outlives the room (someone may wait before anyone is in the call), and empties when a call
+// through the link ends.
+type LobbyGlobals = typeof globalThis & { __parleyLobbies?: Map<string, Map<string, number>> };
+const lobbies: Map<string, Map<string, number>> = ((globalThis as LobbyGlobals).__parleyLobbies ??= new Map());
+// WhatsApp's waiting room holds 128 people.
+const LOBBY_MAX = 128;
 
 export type GroupJoin =
   | { ok: true; callId: string; mode: CallMode; participants: { userId: string; video: boolean; screen: boolean; muted: boolean }[] }
@@ -374,7 +397,7 @@ function clearGrace(grp: LiveGroup, userId: string) {
 }
 
 function liveEvent(grp: LiveGroup): GroupEvent {
-  return { kind: "live", chatId: grp.chatId, callId: grp.id, media: grp.media, count: grp.members.size };
+  return { kind: "live", chatId: grp.chatId, callId: grp.id, media: grp.media, count: grp.members.size, members: [...grp.members.keys()] };
 }
 
 // Who hears that a call is up, how many are in it, or that it has ended: everyone in the group, or for a
@@ -427,14 +450,17 @@ async function alertGroupCall(member: string, who: string, chatId: string, chatN
   });
 }
 
-async function startGroupCall$impl(caller: string, chatId: string, media: CallMedia, plain: boolean): Promise<GroupStart> {
+// The people a group call rings: everyone in the group, or the ones picked (WhatsApp's Select people, at most one fewer than
+// a call holds). The others can still join from the chat.
+async function startGroupCall$impl(caller: string, chatId: string, media: CallMedia, plain: boolean, ring?: unknown, tab?: unknown): Promise<GroupStart> {
+  const picked = Array.isArray(ring) ? new Set(ring.filter((id): id is string => typeof id === "string").slice(0, callMax() - 1)) : null;
   if (media !== "voice" && media !== "video") return failure("calls.pickMedia");
   const chat = await chatRow(chatId);
   if (!chat || chat.kind !== "group" || !(await isMember(chatId, caller))) return failure("calls.notInGroup");
   // Someone already in this chat's call who starts it again (the page reloaded mid-call, say) is put back into that call.
   const current = groupsByChat.get(chatId);
   if (current?.members.has(caller)) {
-    const joined = await enterRoom(current, caller, plain === true);
+    const joined = await enterRoom(current, caller, plain === true, tabOf(tab));
     return joined.ok ? { ok: true, status: "joined", callId: joined.callId, mode: joined.mode, participants: joined.participants } : joined;
   }
   if (busy(caller)) return failure("calls.busy");
@@ -448,7 +474,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     startedBy: caller,
     startedAt: Date.now(),
     answeredAt: null,
-    members: new Map([[caller, { video: media === "video", screen: false, muted: false }]]),
+    members: new Map([[caller, { video: media === "video", screen: false, muted: false, tab: tabOf(tab) }]]),
     mode: plain === true ? "mesh" : "sfu",
     attended: new Set([caller]),
     invited: new Set(),
@@ -457,11 +483,15 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     timer: null,
     expiry: null,
     graces: new Map(),
+    admitted: new Set(),
+    removed: new Set(),
   };
   groupsByChat.set(chatId, grp);
 
   for (const m of await memberIds(chatId)) {
-    if (m === caller || busy(m)) continue;
+    // Someone in another group call can't take this one; someone on a one-to-one call hears it as call waiting.
+    if (m === caller || inGroupCall(m)) continue;
+    if (picked && !picked.has(m)) continue;
     const from = await userFor(m, caller);
     if (!from) continue;
     // An encrypted group's name reads as "Group" here (lib/server/engine.ts labelFor).
@@ -473,7 +503,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
       await alertGroupCall(m, from.name, chatId, label);
       continue;
     }
-    groupEvent(m, { kind: "invite", callId: grp.id, chatId, chatName: label, chatHue: chat.hue, from, media });
+    groupEvent(m, { kind: "invite", callId: grp.id, chatId, chatName: label, chatHue: chat.hue, from, media, inCall: [...grp.members.keys()] });
   }
   // Nobody has joined after the ring time: the call ends.
   grp.timer = setTimeout(() => {
@@ -483,29 +513,42 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
   return { ok: true, callId: grp.id, status: "ringing" };
 }
 
-async function joinGroupCall$impl(userId: string, callId: string, plain: boolean): Promise<GroupJoin> {
+async function joinGroupCall$impl(userId: string, callId: string, plain: boolean, tab?: unknown): Promise<GroupJoin> {
   const grp = groupById(callId);
   if (!grp) return failure("calls.ended");
   const refused = await mayEnter(grp, userId);
   if (refused) return failure(refused);
-  return enterRoom(grp, userId, plain === true);
+  return enterRoom(grp, userId, plain === true, tabOf(tab));
+}
+
+// A tab's id, as the browser sends it with a join: a short random string, or nothing.
+function tabOf(tab: unknown): string | undefined {
+  return typeof tab === "string" && /^[A-Za-z0-9-]{8,64}$/.test(tab) ? tab : undefined;
 }
 
 // Someone who can't frame-encrypt media (plain) joins in mesh mode, and so does anyone once the call is mesh. A mesh call
 // holds fewer people, since each one connects directly to every other.
-async function enterRoom(grp: LiveGroup, userId: string, plain: boolean): Promise<GroupJoin> {
+// `tab`: the browser tab joining. Someone already in the call who joins from another tab (another device, say) moves the
+// call there, as WhatsApp's call transfer does: the tab they were in is told, and leaves the call.
+async function enterRoom(grp: LiveGroup, userId: string, plain: boolean, tab?: string): Promise<GroupJoin> {
   const callId = grp.id;
   const rejoining = grp.members.has(userId);
+  const before = grp.members.get(userId)?.tab;
   const meshing = grp.mode === "mesh" || plain;
   const cap = meshing ? Math.min(MESH_MAX, callMax()) : callMax();
   if (!rejoining) {
     if (busy(userId)) return failure("calls.busy");
     if (grp.members.size >= cap) return failure("calls.full", { count: cap });
-    // Someone in a call-link room who has blocked (or been blocked by) a person already in it can't join it.
+    // Someone in a call-link room who has blocked (or been blocked by) a person already in it, or the link's maker, can't
+    // join it. Someone its maker took out of this call can't come back into it.
     if (grp.link) {
-      for (const m of grp.members.keys()) {
+      if (grp.removed.has(userId)) return failure("calls.removedFromCall");
+      for (const m of new Set([grp.link.creator_id, ...grp.members.keys()])) {
+        if (m === userId) continue;
         if ((await isBlocked(m, userId)) || (await isBlocked(userId, m))) return failure("calls.cantJoin");
       }
+      // "Require approval to join": everyone but the link's maker waits until the maker lets them in.
+      if (grp.link.approval && userId !== grp.link.creator_id && !grp.admitted.has(userId)) return await waitInLobby(grp.link, userId);
     }
   }
   // People in a call link's room may share no chat, so each side gets the other's profile (as their
@@ -537,9 +580,11 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean): Promis
     grp.members.delete(userId);
   }
   clearGrace(grp, userId);
-  grp.members.set(userId, { video: false, screen: false, muted: false });
+  grp.members.set(userId, { video: false, screen: false, muted: false, tab });
+  if (rejoining && tab && before && before !== tab) groupEvent(userId, { kind: "moved", callId, tab });
   grp.attended.add(userId);
   grp.invited.delete(userId);
+  grp.admitted.delete(userId);
   if (!grp.answeredAt && grp.members.size >= 2) {
     grp.answeredAt = Date.now();
     if (grp.timer) clearTimeout(grp.timer);
@@ -547,6 +592,8 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean): Promis
   }
   for (const [id] of others) groupEvent(id, { kind: "joined", callId, userId, video: false, screen: false, muted: false });
   await tellRoom(grp, liveEvent(grp));
+  // The link's maker, coming into the call, sees who is waiting to be let in.
+  if (grp.link && userId === grp.link.creator_id) tellLobby(grp.link);
   return {
     ok: true,
     callId,
@@ -602,6 +649,109 @@ async function finishGroup(grp: LiveGroup, reason: "hangup" | "timeout" | "revok
   await tx(() => (grp.link ? logLinkCall(grp) : logGroupCall(grp)));
   for (const id of new Set([...grp.members.keys(), ...grp.invited])) groupEvent(id, { kind: "ended", callId: grp.id, reason });
   await tellRoom(grp, { kind: "live", chatId: grp.chatId, callId: null, media: grp.media, count: 0 });
+  // The waiting room empties with the call, as WhatsApp's does.
+  if (grp.link) closeLobby(grp.link);
+}
+
+// ----- A call link's waiting room -----
+
+// Puts someone in the link's waiting room and tells its maker. Their browser waits for the "admission" event.
+async function waitInLobby(row: CallLinkRow, userId: string): Promise<Failure> {
+  const lobby = lobbies.get(row.id) ?? new Map<string, number>();
+  if (!lobby.has(userId)) {
+    if (lobby.size >= LOBBY_MAX) return failure("calls.lobbyFull");
+    // The maker gets their profile (as their privacy allows), so the request names them.
+    await introduce(userId, [row.creator_id]);
+    lobby.set(userId, Date.now());
+    lobbies.set(row.id, lobby);
+  }
+  tellLobby(row);
+  return failure("calls.waitApproval");
+}
+
+// Tells the link's maker who is waiting: the ones with a tab open, oldest first.
+function tellLobby(row: CallLinkRow) {
+  const lobby = lobbies.get(row.id);
+  void (async () => {
+    const waiting: string[] = [];
+    for (const [id] of [...(lobby ?? new Map<string, number>()).entries()].sort((a, b) => a[1] - b[1])) if (await isOnline(id)) waiting.push(id);
+    groupEvent(row.creator_id, { kind: "lobby", linkId: row.id, waiting });
+  })();
+}
+
+function closeLobby(row: CallLinkRow) {
+  const lobby = lobbies.get(row.id);
+  lobbies.delete(row.id);
+  if (!lobby?.size) return;
+  for (const id of lobby.keys()) groupEvent(id, { kind: "admission", linkId: row.id, state: "closed" });
+  groupEvent(row.creator_id, { kind: "lobby", linkId: row.id, waiting: [] });
+}
+
+// The link's maker, in its call, lets someone in or turns them away. Someone turned away can ask again.
+async function answerJoinRequest$impl(actor: string, linkId: string, userId: string, allow: boolean): Promise<LinkResult> {
+  const grp = groupsByChat.get(linkId);
+  if (!grp?.link || grp.link.creator_id !== actor) return failure("calls.onlyCreatorApproves");
+  if (!grp.members.has(actor)) return failure("calls.ended");
+  const lobby = lobbies.get(linkId);
+  if (!lobby?.delete(userId)) return { ok: true };
+  if (allow) grp.admitted.add(userId);
+  groupEvent(userId, { kind: "admission", linkId, state: allow ? "admitted" : "denied" });
+  tellLobby(grp.link);
+  return { ok: true };
+}
+
+// Someone waiting gives up (closes the screen, or taps Cancel).
+async function cancelJoinRequest$impl(userId: string, linkId: string): Promise<LinkResult> {
+  const lobby = lobbies.get(linkId);
+  if (lobby?.delete(userId)) {
+    const row = groupsByChat.get(linkId)?.link ?? (await linkById(linkId));
+    if (row) tellLobby(row);
+  }
+  return { ok: true };
+}
+
+// "Require approval to join", turned on or off by the link's maker (when making it, or mid-call from the list of people).
+// Turning it off lets everyone waiting in.
+async function setLinkApproval$impl(actor: string, linkId: string, on: boolean): Promise<LinkResult> {
+  const row = await linkById(linkId);
+  if (!row || row.creator_id !== actor) return failure("calls.onlyCreatorApproves");
+  const refused = linkRefusal(linkState(row));
+  if (refused) return failure(refused);
+  const next: CallLinkRow = { ...row, approval: on === true };
+  await tx(async () => {
+    await setApproval(row.id, next.approval);
+    await upsertLinkLog(next, actor, undefined, true);
+  });
+  const grp = groupsByChat.get(linkId);
+  if (grp?.link) grp.link = { ...grp.link, approval: next.approval };
+  if (!next.approval) {
+    const lobby = lobbies.get(linkId);
+    lobbies.delete(linkId);
+    for (const id of lobby?.keys() ?? []) {
+      grp?.admitted.add(id);
+      groupEvent(id, { kind: "admission", linkId, state: "admitted" });
+    }
+    tellLobby(next);
+  }
+  return { ok: true };
+}
+
+// The link's maker takes someone out of its call, as WhatsApp's Remove does, and with Remove & block blocks them too. They
+// see who removed them, and can't come back into this call.
+async function removeFromCall$impl(actor: string, callId: string, userId: string, block: boolean): Promise<LinkResult> {
+  const grp = groupById(callId);
+  if (!grp?.link || grp.link.creator_id !== actor || !grp.members.has(actor)) return failure("calls.onlyCreatorRemoves");
+  if (userId === actor || !grp.members.has(userId)) return { ok: true };
+  grp.removed.add(userId);
+  grp.admitted.delete(userId);
+  grp.members.delete(userId);
+  clearGrace(grp, userId);
+  dropMedia(grp, userId);
+  groupEvent(userId, { kind: "removed", callId, by: actor });
+  for (const id of grp.members.keys()) groupEvent(id, { kind: "left", callId, userId });
+  await tellRoom(grp, liveEvent(grp));
+  if (block === true) await commitOp(actor, { type: "block", userId, value: true }, "calls");
+  return { ok: true };
 }
 
 // One entry for each person in the group, through the same path as every other change.
@@ -765,7 +915,7 @@ async function ringGroupMember$impl(actor: string, callId: string, userId: strin
   if (grp.link || typeof userId !== "string" || userId === actor) return failure("calls.notYours");
   if (grp.members.has(userId)) return { ok: true, callId };
   if (!(await isMember(grp.chatId, userId))) return failure("calls.notMember");
-  if (busy(userId)) return failure("calls.busy");
+  if (inGroupCall(userId)) return failure("calls.busy");
   const times = rungAt.get(grp) ?? new Map<string, number>();
   rungAt.set(grp, times);
   if (Date.now() - (times.get(userId) ?? 0) < RING_AGAIN_MS) return { ok: true, callId };
@@ -780,7 +930,7 @@ async function ringGroupMember$impl(actor: string, callId: string, userId: strin
     grp.missed.add(userId);
     await alertGroupCall(userId, from.name, grp.chatId, label);
   } else {
-    groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: label, chatHue: chat.hue, from, media: grp.media });
+    groupEvent(userId, { kind: "invite", callId: grp.id, chatId: grp.chatId, chatName: label, chatHue: chat.hue, from, media: grp.media, inCall: [...grp.members.keys()] });
   }
   // Unanswered, the ring stops: they're told the call is over for them (it isn't for the room, which they can still join).
   setTimeout(() => {
@@ -846,13 +996,13 @@ async function logLinkCall(grp: LiveGroup) {
   for (const id of grp.attended) await upsertLinkLog(row, id, { at: grp.startedAt, duration });
 }
 
-function createCallLink$impl(userId: string, media: CallMedia): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
+function createCallLink$impl(userId: string, media: CallMedia, approval?: boolean): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> {
   if (media !== "voice" && media !== "video") return Promise.resolve(failure("calls.pickMedia"));
   // The count of recent links, the insert and the log entry are one write, so the limit holds under concurrency.
   return tx(async (): Promise<LinkResult<{ linkId: string; token: string; expiresAt: number; media: CallMedia }>> => {
     const recent = await one<{ n: number }>("SELECT COUNT(*) AS n FROM call_links WHERE creator_id = ? AND created_at > ?", [userId, Date.now() - 3_600_000]);
     if ((recent?.n ?? 0) >= 30) return failure("calls.tooManyLinks");
-    const { row, token } = await insertLink(userId, media);
+    const { row, token } = await insertLink(userId, media, approval === true);
     await upsertLinkLog(row, userId);
     return { ok: true, linkId: row.id, token, expiresAt: row.expires_at, media };
   });
@@ -866,7 +1016,7 @@ export interface LinkPerson {
 }
 
 export type CallLinkPreview =
-  | { state: "open"; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; inCall: LinkPerson[]; full: boolean; max: number }
+  | { state: "open"; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; inCall: LinkPerson[]; full: boolean; max: number; approval: boolean }
   | { state: "expired" | "ended" | "invalid"; creatorName: string };
 
 const person = (u: User): LinkPerson => ({ id: u.id, name: u.name, hue: u.hue, photo: u.photo });
@@ -896,6 +1046,7 @@ async function callLinkPreview$impl(viewerId: string, token: string): Promise<Ca
     inCall,
     full: inCall.length >= callMax() && !inCall.some((p) => p.id === viewerId),
     max: callMax(),
+    approval: row.approval,
   };
 }
 
@@ -917,7 +1068,7 @@ async function openCallLink$impl(userId: string, token: string): Promise<LinkRes
 }
 
 export type CallLinkRoomInfo =
-  | { ok: true; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number }
+  | { ok: true; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; approval: boolean }
   | Failure;
 
 // What the room screen needs before it joins, or why this person can't be in it.
@@ -928,11 +1079,11 @@ async function callLinkRoomInfo$impl(userId: string, linkId: string): Promise<Ca
   if (refused) return failure(refused);
   const creator = await userFor(userId, row.creator_id);
   if (!creator) return failure("calls.linkGone");
-  return { ok: true, linkId: row.id, media: row.media, creator: person(creator), mine: row.creator_id === userId, expiresAt: row.expires_at };
+  return { ok: true, linkId: row.id, media: row.media, creator: person(creator), mine: row.creator_id === userId, expiresAt: row.expires_at, approval: row.approval };
 }
 
 // Joins the link's room, opening it if nobody is in it yet. Refused without the link, or once it has stopped working.
-async function joinCallLink$impl(userId: string, linkId: string, plain: boolean): Promise<GroupJoin> {
+async function joinCallLink$impl(userId: string, linkId: string, plain: boolean, tab?: unknown): Promise<GroupJoin> {
   const row = await linkById(linkId);
   if (!row || !(await hasAccess(row, userId))) return failure("calls.openLink");
   const refused = linkRefusal(linkState(row));
@@ -940,35 +1091,102 @@ async function joinCallLink$impl(userId: string, linkId: string, plain: boolean)
   let grp = groupsByChat.get(row.id);
   if (!grp) {
     if (busy(userId)) return failure("calls.busy");
-    const room: LiveGroup = {
-      id: randomUUID(),
-      chatId: row.id,
-      link: row,
-      media: row.media,
-      startedBy: userId,
-      startedAt: Date.now(),
-      answeredAt: null,
-      members: new Map(),
-      // A plain browser that joins first makes it mesh (enterRoom); until then it's the media server's.
-      mode: "sfu",
-      attended: new Set(),
-      invited: new Set(),
-      missed: new Set(),
-      declined: new Set(),
-      timer: null,
-      expiry: null,
-      graces: new Map(),
-    };
-    room.expiry = setTimeout(() => void finishGroup(room, "expired"), Math.max(0, row.expires_at - Date.now()));
-    groupsByChat.set(row.id, room);
-    grp = room;
+    grp = openLinkRoom(row, userId);
   }
-  const out = await enterRoom(grp, userId, plain === true);
+  grp.link = row;
+  const out = await enterRoom(grp, userId, plain === true, tabOf(tab));
   if (!out.ok && grp.members.size === 0) {
     groupsByChat.delete(grp.chatId);
     if (grp.expiry) clearTimeout(grp.expiry);
   }
   return out;
+}
+
+// A call link's room, open and waiting for people (or the one already open).
+function openLinkRoom(row: CallLinkRow, startedBy: string): LiveGroup {
+  const open = groupsByChat.get(row.id);
+  if (open) return open;
+  const room: LiveGroup = {
+    id: randomUUID(),
+    chatId: row.id,
+    link: row,
+    media: row.media,
+    startedBy,
+    startedAt: Date.now(),
+    answeredAt: null,
+    members: new Map(),
+    // A plain browser that joins first makes it mesh (enterRoom); until then it's the media server's.
+    mode: "sfu",
+    attended: new Set(),
+    invited: new Set(),
+    missed: new Set(),
+    declined: new Set(),
+    timer: null,
+    expiry: null,
+    graces: new Map(),
+    admitted: new Set(),
+    removed: new Set(),
+  };
+  room.expiry = setTimeout(() => void finishGroup(room, "expired"), Math.max(0, row.expires_at - Date.now()));
+  groupsByChat.set(row.id, room);
+  return room;
+}
+
+// Adds people to a one-to-one call, as WhatsApp's add-people button does. The call moves to a room of its own (a call
+// link that only the people in it hold, so it stays out of every group), both people in it are moved there, and the people
+// added are rung. The one-to-one call is logged as answered, up to the move.
+async function addToCall$impl(actor: string, callId: string, invitees: unknown): Promise<LinkResult<{ linkId: string }>> {
+  const call = live.get(callId);
+  if (!call || !call.answeredAt) return failure("calls.ended");
+  const other = partyOf(call, actor);
+  if (!other) return failure("calls.notYours");
+  const ids = Array.isArray(invitees) ? [...new Set(invitees.filter((x): x is string => typeof x === "string" && x !== actor && x !== other))].slice(0, callMax() - 2) : [];
+  if (ids.length === 0) return failure("calls.notYours");
+  for (const id of ids) {
+    if (!(await userRow(id))) return failure("calls.notOnParley");
+    if ((await isBlocked(id, actor)) || (await isBlocked(actor, id))) return failure("calls.blocked");
+  }
+  // The checks above waited on the database: the call may have ended meanwhile.
+  if (live.get(callId) !== call) return failure("calls.ended");
+  const now = Date.now();
+  const row = await tx(async () => {
+    const { row } = await insertLink(actor, call.media);
+    await upsertLinkLog(row, actor);
+    for (const id of [other, ...ids]) {
+      await addGuest(row, id);
+      await upsertLinkLog(row, id, { at: now });
+    }
+    return row;
+  });
+  // People who share no chat get each other's profile (as their privacy allows), so the tiles show names.
+  await introduce(other, ids);
+  for (const id of ids) await introduce(id, [actor, other]);
+  const grp = openLinkRoom(row, actor);
+  // The one-to-one call ends here, and both people's browsers move to the room.
+  if (call.timer) clearTimeout(call.timer);
+  if (call.graceTimer) clearTimeout(call.graceTimer);
+  live.delete(call.id);
+  await tx(() => logCall(call, "answered", Math.round((now - (call.answeredAt ?? now)) / 1000)));
+  callEvent(other, { kind: "upgrade", callId: call.id, linkId: row.id });
+  for (const id of ids) {
+    if (inGroupCall(id)) continue;
+    const from = await userFor(id, actor);
+    if (!from) continue;
+    grp.invited.add(id);
+    if (!(await isOnline(id))) {
+      grp.missed.add(id);
+      await alertGroupCall(id, from.name, row.id, from.name);
+    } else {
+      groupEvent(id, { kind: "invite", callId: grp.id, chatId: row.id, chatName: from.name, chatHue: from.hue, from, media: grp.media, inCall: [actor, other], room: "link" });
+    }
+    // Unanswered, the ring stops: they're told the call is over for them (it isn't for the room).
+    setTimeout(() => {
+      if (groupsByChat.get(row.id) !== grp || grp.members.has(id) || !grp.invited.delete(id)) return;
+      grp.missed.delete(id);
+      groupEvent(id, { kind: "ended", callId: grp.id, reason: "timeout" });
+    }, RING_MS);
+  }
+  return { ok: true, linkId: row.id };
 }
 
 // The person who made the link revokes it. It stops working at once, and a call going on through it
@@ -1016,4 +1234,9 @@ export const callLinkPreview = liveFn("calls.callLinkPreview", callLinkPreview$i
 export const openCallLink = liveFn("calls.openCallLink", openCallLink$impl);
 export const callLinkRoomInfo = liveFn("calls.callLinkRoomInfo", callLinkRoomInfo$impl);
 export const joinCallLink = liveFn("calls.joinCallLink", joinCallLink$impl);
+export const addToCall = liveFn("calls.addToCall", addToCall$impl);
+export const answerJoinRequest = liveFn("calls.answerJoinRequest", answerJoinRequest$impl);
+export const cancelJoinRequest = liveFn("calls.cancelJoinRequest", cancelJoinRequest$impl);
+export const setLinkApproval = liveFn("calls.setLinkApproval", setLinkApproval$impl);
+export const removeFromCall = liveFn("calls.removeFromCall", removeFromCall$impl);
 export const revokeCallLink = liveFn("calls.revokeCallLink", revokeCallLink$impl);

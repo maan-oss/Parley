@@ -306,4 +306,9 @@ export const nb: Translation<typeof en> = {
   "pin.wrongWait_other": "Feil PIN-kode. For mange forsøk, så vent {count} sekunder før neste.",
   "export.unreadable": "Dataene dine kunne ikke leses.",
   "appLock.storage": "Denne nettleseren lagrer ikke PIN-koden for applås, så applås kan ikke slås på her.",
+  "calls.onlyCreatorApproves": "Bare personen som laget denne lenken kan slippe inn folk.",
+  "calls.onlyCreatorRemoves": "Bare personen som laget denne lenken kan fjerne folk fra samtalen.",
+  "calls.removedFromCall": "Du ble fjernet fra denne samtalen.",
+  "calls.waitApproval": "Venter på at verten skal slippe deg inn.",
+  "calls.lobbyFull": "For mange venter på å bli med i denne samtalen. Prøv igjen senere.",
 };

@@ -133,11 +133,12 @@ try {
 
   // Ada starts a video call, Ben accepts, and Cy joins from the banner.
   await A.goto(`${BASE}/chats/${chatId}`);
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: "Incoming group call" });
   await ring.waitFor({ timeout: T });
-  await ring.getByRole("button", { name: "Accept", exact: true }).click();
+  await ring.getByRole("button", { name: "Join", exact: true }).click();
   await B.waitForURL(/\/group-call\//, { timeout: T });
   await picture(A, "Ben");
   await picture(B, "Ada");
@@ -245,11 +246,12 @@ try {
   await D.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const deeChat = new URL(D.url()).pathname.split("/").pop();
   await D.goto(`${BASE}/chats/${deeChat}`);
-  await D.getByRole("button", { name: "Video call", exact: true }).click();
+  await D.getByRole("button", { name: "Call", exact: true }).click();
+  await D.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await D.waitForURL(/\/group-call\//, { timeout: T });
   const ringBen = B.getByRole("dialog", { name: "Incoming group call" });
   await ringBen.waitFor({ timeout: T });
-  await ringBen.getByRole("button", { name: "Accept", exact: true }).click();
+  await ringBen.getByRole("button", { name: "Join", exact: true }).click();
   await B.waitForURL(/\/group-call\//, { timeout: T });
   await picture(D, "Ben");
   await picture(B, "Dee");

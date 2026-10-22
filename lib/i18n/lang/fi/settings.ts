@@ -486,4 +486,8 @@ export const fi: Translation<typeof en> = {
   "storage.usage": "Verkon käyttö",
   "storage.usageNote": "Mitä tämä selain on lähettänyt ja vastaanottanut {date} alkaen. Puheluja ei lasketa: niiden ääni ja kuva kulkevat suoraan laitteiden välillä.",
   "storage.resetUsage": "Nollaa laskurit",
+  "privacy.protectIp": "Suojaa IP-osoite puheluissa",
+  "privacy.protectIpSub": "Puhelunne kulkevat Parleyn välityspalvelimen kautta, joten henkilöt, joille soitatte, eivät näe IP-osoitettanne. Puhelun laatu voi olla hieman heikompi.",
+  "privacy.cameraEffects": "Salli kameratehosteet",
+  "privacy.cameraEffectsSub": "Suodattimet ja taustat kamerallenne videopuheluissa. Kun asetus on pois päältä, tehostepainike on piilotettu.",
 };

@@ -314,4 +314,9 @@ export const ro: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN greșit. Prea multe încercări, așa că așteptați {count} de secunde înainte de următoarea.",
   "export.unreadable": "Datele dumneavoastră nu au putut fi citite.",
   "appLock.storage": "Acest browser nu păstrează PIN-ul blocării aplicației, așa că blocarea aplicației nu poate fi activată aici.",
+  "calls.onlyCreatorApproves": "Doar persoana care a creat acest link poate permite intrarea altora.",
+  "calls.onlyCreatorRemoves": "Doar persoana care a creat acest link poate elimina persoane din apel.",
+  "calls.removedFromCall": "Ați fost eliminat din acest apel.",
+  "calls.waitApproval": "Se așteaptă ca organizatorul să vă lase să intrați.",
+  "calls.lobbyFull": "Prea multe persoane așteaptă să intre în acest apel. Încercați mai târziu.",
 };

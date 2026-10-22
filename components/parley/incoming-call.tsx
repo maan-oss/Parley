@@ -9,7 +9,7 @@ import { openDirect } from "@/app/actions";
 import type { Key } from "@/lib/i18n";
 import { answered } from "@/lib/i18n/errors";
 import type { Id } from "@/lib/types";
-import { AnswerButtons, CallHalo, CallSheet, EncryptedLine, SheetAction } from "./call-screen";
+import { AnswerButtons, CallHalo, CallSheet, EncryptedLine, SheetAction, VideoOffPill } from "./call-screen";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
 import { fade, Avatar, spring, useIsDesktop } from "./ui";
@@ -65,12 +65,14 @@ interface Ring {
   photo?: string;
   from?: string;
   video: boolean;
-  onAccept: () => void;
+  onAccept: (options: { camera: boolean }) => void;
   onDecline: () => void;
   // Turning the call down with a message instead, as WhatsApp offers: one of the quick replies, or the person's own words
   // in the chat. One-to-one calls only.
   onReply?: (text: string) => void;
   onWriteOwn?: () => void;
+  // A group call: who is in it already, shown on the ring, and its keys read Ignore and Join.
+  group?: { inCall: { id: Id; name: string; hue: number; photo?: string }[] };
 }
 
 // The quick replies offered when turning a call down with a message.
@@ -114,15 +116,39 @@ function CardRow({ icon: Icon, label, onClick }: { icon: typeof MessageSquare; l
   );
 }
 
+// Who is in a group call already, on its ring: their pictures overlapping, and how many.
+function InCallFaces({ people, size }: { people: { id: Id; name: string; hue: number; photo?: string }[]; size: number }) {
+  const t = useT();
+  if (people.length === 0) return null;
+  const shown = people.slice(0, 4);
+  return (
+    <div className="flex items-center justify-center gap-2.5">
+      <span className="flex -space-x-2 rtl:space-x-reverse">
+        {shown.map((p) => (
+          <span key={p.id} className="rounded-full ring-2 ring-(--call-stage)">
+            <Avatar name={p.name} hue={p.hue} photo={p.photo} size={size} />
+          </span>
+        ))}
+      </span>
+      <span className="text-[13.5px] text-(--call-dim)">{t("calls.participants.title", { count: people.length })}</span>
+    </div>
+  );
+}
+
 // The ring, as WhatsApp shows it. On a phone it fills the screen: "End-to-end encrypted" at the top, who is calling and
-// how under it, their picture large in the middle, and decline and accept at the foot where a thumb rests. On a computer
-// it is a card in the corner, so the window behind stays in view, with decline and accept as two pills.
-function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDecline, onReply, onWriteOwn }: Ring) {
+// how under it, their picture large in the middle (with who's in a group call under it, and "Turn off your video" for a
+// video call), and decline, accept and message at the foot where a thumb rests. On a computer it is a card in the corner,
+// so the window behind stays in view, with decline and accept as two pills and the quick replies opening inside it.
+function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDecline, onReply, onWriteOwn, group }: Ring) {
   const desktop = useIsDesktop();
   const t = useT();
   const [replying, setReplying] = useState(false);
+  const [videoOff, setVideoOff] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const canReply = !!onReply && !!onWriteOwn;
+  const accept = () => onAccept({ camera: !videoOff });
+  const declineLabel = group ? t("calls.incoming.ignore") : undefined;
+  const acceptLabel = group ? t("calls.incoming.join") : undefined;
   if (desktop) {
     return (
       <motion.div
@@ -144,8 +170,18 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
             {from && <p className="truncate text-[13px] text-(--call-dim)">{from}</p>}
           </div>
         </div>
-        <div className="mt-4">
-          <AnswerButtons video={video} onDecline={onDecline} onAccept={onAccept} compact />
+        {group && group.inCall.length > 0 && (
+          <div className="mt-3 flex justify-start">
+            <InCallFaces people={group.inCall} size={24} />
+          </div>
+        )}
+        {video && (
+          <div className="mt-3">
+            <VideoOffPill off={videoOff} onToggle={() => setVideoOff((v) => !v)} className="h-9 w-full justify-center" />
+          </div>
+        )}
+        <div className="mt-3">
+          <AnswerButtons video={video && !videoOff} onDecline={onDecline} onAccept={accept} declineLabel={declineLabel} acceptLabel={acceptLabel} compact />
         </div>
         {canReply && !replying && (
           <button type="button" onClick={() => setReplying(true)} className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-[13.5px] text-(--call-dim) transition-colors hover:text-white focus-light">
@@ -193,16 +229,12 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
         <p className="mt-1 text-[15px] text-(--call-dim)">{kind}</p>
         {from && <p className="mt-0.5 truncate text-[14px] text-(--call-dim)">{from}</p>}
       </div>
-      <div className="flex w-full flex-1 items-center justify-center">
+      <div className="flex w-full flex-1 flex-col items-center justify-center gap-6">
         <CallHalo name={name} hue={hue} photo={photo} size={156} ringing />
+        {group && <InCallFaces people={group.inCall} size={30} />}
+        {video && <VideoOffPill off={videoOff} onToggle={() => setVideoOff((v) => !v)} />}
       </div>
-      {canReply && (
-        <button type="button" onClick={() => setReplying(true)} className="mb-8 inline-flex h-10 items-center gap-2 rounded-full bg-(--call-key) px-4 text-[14px] font-medium text-(--call-ink) transition-[transform,background-color] hover:bg-(--call-key-hover) active:scale-[0.97] focus-light">
-          <MessageSquare size={16} aria-hidden />
-          {t("calls.reply.open")}
-        </button>
-      )}
-      <AnswerButtons video={video} onDecline={onDecline} onAccept={onAccept} />
+      <AnswerButtons video={video && !videoOff} onDecline={onDecline} onAccept={accept} onMessage={canReply ? () => setReplying(true) : undefined} declineLabel={declineLabel} acceptLabel={acceptLabel} />
       {canReply && (
         <CallSheet open={replying} onClose={() => setReplying(false)} label={t("calls.reply.open")}>
           <h2 className="px-5 pt-1 pb-2 text-[16px] font-semibold">{t("calls.reply.open")}</h2>
@@ -213,13 +245,83 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
   );
 }
 
+// Call waiting: a call (or a group's call) coming in while this person is on another, as WhatsApp shows it: a card at the
+// top with who it is, a line saying that answering ends the call they're on, and Decline and Answer (Ignore and Join for a
+// group). The call they're on goes on underneath.
+function WaitingCard({ label, name, hue, photo, kind, note, video, group, onDecline, onAccept }: { label: string; name: string; hue: number; photo?: string; kind: string; note: string; video: boolean; group: boolean; onDecline: () => void; onAccept: () => void }) {
+  const t = useT();
+  return (
+    <motion.div
+      role="dialog"
+      aria-label={label}
+      initial={{ opacity: 0, y: -16, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -12, scale: 0.98 }}
+      transition={spring}
+      className="fixed inset-x-3 top-[calc(env(safe-area-inset-top)+10px)] z-[75] mx-auto max-w-[400px] rounded-[22px] bg-(--call-card) p-3.5 text-(--call-ink) shadow-[0_30px_70px_-24px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.08] md:inset-x-auto md:end-6 md:top-6 md:w-[360px]"
+    >
+      <div className="flex items-center gap-3">
+        <Avatar name={name} hue={hue} photo={photo} size={44} />
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-[16px] font-semibold text-white">{name}</h2>
+          <p className="truncate text-[13px] text-(--call-dim)">{kind}</p>
+        </div>
+      </div>
+      <p className="mt-2.5 text-[13px] text-(--call-dim)">{note}</p>
+      <div className="mt-3">
+        <AnswerButtons video={video} onDecline={onDecline} onAccept={onAccept} declineLabel={group ? t("calls.incoming.ignore") : undefined} acceptLabel={group ? t("calls.incoming.join") : t("calls.waiting.answer")} compact />
+      </div>
+    </motion.div>
+  );
+}
+
+// Call waiting's sound: two soft, short beeps every few seconds, quiet enough not to drown the call that's on.
+function useWaitingTone(active: boolean) {
+  useEffect(() => {
+    if (!active || typeof window === "undefined" || !window.AudioContext) return;
+    const ctx = new AudioContext();
+    const beep = () => {
+      const t = ctx.currentTime;
+      for (const offset of [0, 0.35]) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 440;
+        gain.gain.setValueAtTime(0, t + offset);
+        gain.gain.linearRampToValueAtTime(0.06, t + offset + 0.02);
+        gain.gain.linearRampToValueAtTime(0, t + offset + 0.16);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t + offset);
+        osc.stop(t + offset + 0.18);
+      }
+    };
+    beep();
+    const timer = setInterval(beep, 3500);
+    return () => {
+      clearInterval(timer);
+      void ctx.close();
+    };
+  }, [active]);
+}
+
 // Shown wherever the person is in the app.
 export function IncomingCall() {
-  const { call, controller, toast, send, sync, chat, state } = useApp();
+  const { call, controller, toast, send, sync, chat, state, group, groupController } = useApp();
   const { t, errorText } = useI18n();
   const router = useRouter();
   const ringing = call.phase === "incoming";
-  useRingtone(ringing);
+  // A one-to-one call ringing while this person is in a group call is call waiting too.
+  const duringGroup = ringing && group.phase === "live";
+  const waiting = call.waiting;
+  useRingtone(ringing && !duringGroup);
+  useWaitingTone(!!waiting || duringGroup);
+
+  // People were added to the call: it moved to a room of its own, and the screen follows it there.
+  const movedTo = call.movedTo;
+  useEffect(() => {
+    if (!movedTo) return;
+    controller.clearMoved();
+    router.push(`/call-room/${movedTo}`);
+  }, [movedTo, controller, router]);
 
   // A call that stops ringing before it is answered (the caller gave up, or nobody picked up) leaves a note,
   // so it isn't missed without a trace.
@@ -235,12 +337,37 @@ export function IncomingCall() {
       toast(t(was.video ? "calls.toast.missedVideo" : "calls.toast.missedVoice", { name: was.name }));
     }
   }, [call.phase, call.other, call.media, call.endReason, toast, t]);
+
+  if (waiting) {
+    const from = waiting.from;
+    return (
+      <AnimatePresence>
+        <WaitingCard
+          key={waiting.callId}
+          label={t("calls.incoming.label")}
+          name={from.name}
+          hue={from.hue}
+          photo={from.photo}
+          kind={waiting.media === "video" ? t("calls.incoming.video") : t("calls.incoming.voice")}
+          note={t("calls.waiting.note")}
+          video={waiting.media === "video"}
+          group={false}
+          onDecline={() => void controller.declineWaiting()}
+          onAccept={() =>
+            void controller.acceptWaiting().then((who) => {
+              if (who) router.push(`/call/${who.id}?media=${waiting.media}&dir=in`);
+            })
+          }
+        />
+      </AnimatePresence>
+    );
+  }
   if (!ringing || !call.other) return null;
   const other = call.other;
   const video = call.media === "video";
 
-  const accept = async () => {
-    await controller.accept();
+  const accept = async (options: { camera?: boolean } = {}) => {
+    await controller.accept(options);
     router.push(`/call/${other.id}?media=${call.media}&dir=in`);
   };
   // The one-to-one chat with the caller, started first if there isn't one yet.
@@ -274,6 +401,28 @@ export function IncomingCall() {
     if (chatId) router.push(`/chats/${chatId}`);
   };
 
+  if (duringGroup) {
+    return (
+      <WaitingCard
+        label={t("calls.incoming.label")}
+        name={other.name}
+        hue={other.hue}
+        photo={other.photo}
+        kind={video ? t("calls.incoming.video") : t("calls.incoming.voice")}
+        note={t("calls.waiting.note")}
+        video={video}
+        group={false}
+        onDecline={() => void controller.decline()}
+        onAccept={() =>
+          void (async () => {
+            await groupController.leave();
+            await accept();
+          })()
+        }
+      />
+    );
+  }
+
   return (
     <RingScreen
       label={t("calls.incoming.label")}
@@ -282,7 +431,7 @@ export function IncomingCall() {
       hue={other.hue}
       photo={other.photo}
       video={video}
-      onAccept={() => void accept()}
+      onAccept={(options) => void accept(options)}
       onDecline={() => void controller.decline()}
       onReply={(text) => void reply(text)}
       onWriteOwn={() => void writeOwn()}
@@ -290,37 +439,73 @@ export function IncomingCall() {
   );
 }
 
-// The ring for a group call. The people in the group see it the same way; accepting joins the call.
+// The ring for a group call. The people in the group see it the same way; joining joins the call. Someone on a one-to-one
+// call gets it as call waiting: joining ends that call.
 export function IncomingGroupCall() {
-  const { group, groupController: controller, state } = useApp();
+  const { group, groupController: controller, state, call, controller: oneToOne } = useApp();
   const t = useT();
   const router = useRouter();
   const ringing = group.phase === "incoming";
-  useRingtone(ringing);
+  const duringCall = ringing && (call.phase === "active" || call.phase === "connecting" || call.phase === "outgoing");
+  useRingtone(ringing && !duringCall);
+  useWaitingTone(duringCall);
   if (!ringing || !group.chatId || !group.from) return null;
   const chatId = group.chatId;
   const video = group.media === "video";
   // The server names an encrypted group only by its generic label. This device holds the group's key, so it shows
   // the name it has decrypted, and falls back to the server's label when the chat isn't in the list yet.
   const chat = state.chats.find((c) => c.id === chatId);
+  const name = chat?.name || group.chatName;
+  const inCall = group.ringIn
+    .filter((id) => id !== state.me.id)
+    .map((id) => {
+      const u = state.users[id];
+      return { id, name: u?.name ?? t("common.someone"), hue: u?.hue ?? 200, photo: u?.photo };
+    });
 
   // The call screen opens and starts the join once it is on screen (GroupCallScreen). The join isn't started from here:
   // its requests queue ahead of the navigation, so the screen wouldn't open until every one of them had finished.
-  const accept = () => {
-    router.push(`/group-call/${chatId}?media=${group.media}&dir=in`);
+  const accept = ({ camera }: { camera: boolean }) => {
+    // A call with a room of its own (people added to a one-to-one call) opens in its room; a group's, in the group's.
+    if (group.room === "link") router.push(`/call-room/${chatId}${camera ? "" : "?cam=off"}`);
+    else router.push(`/group-call/${chatId}?media=${group.media}&dir=in${camera ? "" : "&cam=off"}`);
   };
+
+  if (duringCall) {
+    return (
+      <WaitingCard
+        label={t("group-call.incoming.label")}
+        name={name}
+        hue={group.chatHue}
+        photo={chat?.photo}
+        kind={t("calls.incoming.ringingYou", { name: group.from.name })}
+        note={t("calls.waiting.noteJoin")}
+        video={video}
+        group
+        onDecline={() => void controller.decline()}
+        onAccept={() =>
+          void (async () => {
+            await oneToOne.hangUp();
+            oneToOne.reset();
+            accept({ camera: true });
+          })()
+        }
+      />
+    );
+  }
 
   return (
     <RingScreen
       label={t("group-call.incoming.label")}
       kind={video ? t("group-call.incoming.video") : t("group-call.incoming.voice")}
-      name={chat?.name || group.chatName}
+      name={name}
       hue={group.chatHue}
       photo={chat?.photo}
-      from={t("group-call.incoming.from", { name: group.from.name })}
+      from={t("calls.incoming.ringingYou", { name: group.from.name })}
       video={video}
       onAccept={accept}
       onDecline={() => void controller.decline()}
+      group={{ inCall }}
     />
   );
 }

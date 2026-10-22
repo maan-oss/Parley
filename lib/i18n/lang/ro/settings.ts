@@ -492,4 +492,8 @@ export const ro: Translation<typeof en> = {
   "storage.usage": "Utilizarea rețelei",
   "storage.usageNote": "Ce a trimis și a primit acest browser de la {date}. Apelurile nu se numără: sunetul și imaginea lor merg direct între dispozitive.",
   "storage.resetUsage": "Resetează contoarele",
+  "privacy.protectIp": "Protejați adresa IP în apeluri",
+  "privacy.protectIpSub": "Apelurile dumneavoastră trec prin serverul releu Parley, astfel încât persoanele pe care le sunați nu vă pot vedea adresa IP. Calitatea apelului poate fi puțin mai scăzută.",
+  "privacy.cameraEffects": "Permiteți efectele camerei",
+  "privacy.cameraEffectsSub": "Filtre și fundaluri pentru cameră în apelurile video. Dacă este dezactivat, butonul de efecte este ascuns.",
 };

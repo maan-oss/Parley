@@ -19,4 +19,7 @@ export const si: Translation<typeof en> = {
   "incoming.voice": "එන ග්‍රූප් හඬ ඇමතුම",
   "incoming.video": "එන ග්‍රූප් වීඩියෝ ඇමතුම",
   "incoming.from": "{name} ඇමතුම ආරම්භ කළා",
+  "end.lobbyClosed": "ඔබට ඇතුළු වීමට ඉඩ දීමට පෙර ඇමතුම අවසන් විය",
+  "end.removed": "{name} ඔබව ඇමතුමෙන් ඉවත් කළා",
+  "end.transferred": "ඔබ වෙනත් උපාංගයකින් මෙම ඇමතුමට එක් විය",
 };

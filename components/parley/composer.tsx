@@ -4,6 +4,7 @@ import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "
 import { buzz } from "@/lib/buzz";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, CodeXml, Contact, FileText, Images, Keyboard, MapPin, Mic, MicOff, Music, Pencil, Plus, Reply, Send, Smile, Trash2, Video as VideoIcon, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
@@ -313,6 +314,21 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     transcribe: state.settings.voiceTranscripts ? SPEECH_LANG[state.settings.language] : null,
   });
   const recState = voice.state;
+  // Opened from a call nobody answered ("Record voice message"): the microphone starts recording a voice message at once,
+  // locked, as WhatsApp does. The address loses its ?record=voice so a reload doesn't start another.
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const autoRecord = searchParams.get("record") === "voice" && !broadcast;
+  const autoRecorded = useRef(false);
+  useEffect(() => {
+    if (!autoRecord || autoRecorded.current) return;
+    autoRecorded.current = true;
+    router.replace(pathname);
+    void voice.start("locked");
+    // Only on the visit that asked for it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoRecord]);
   const recording = recState.phase === "starting" || recState.phase === "recording";
   const holding = recording && recState.mode === "hold";
   const lockedRec = recording && recState.mode === "locked";

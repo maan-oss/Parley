@@ -484,4 +484,8 @@ export const az: Translation<typeof en> = {
   "storage.usage": "Şəbəkə istifadəsi",
   "storage.usageNote": "{date} tarixindən bu brauzerin göndərdiyi və aldığı məlumat. Zənglər sayılmır: onların səsi və görüntüsü cihazlar arasında birbaşa ötürülür.",
   "storage.resetUsage": "Sayğacları sıfırla",
+  "privacy.protectIp": "Zənglərdə IP ünvanını qoru",
+  "privacy.protectIpSub": "Zəngləriniz Parley-in ötürmə serveri vasitəsilə keçir, ona görə zəng etdiyiniz şəxslər IP ünvanınızı görə bilmir. Zəng keyfiyyəti bir qədər aşağı ola bilər.",
+  "privacy.cameraEffects": "Kamera effektlərinə icazə ver",
+  "privacy.cameraEffectsSub": "Video zənglərdə kameranız üçün filtrlər və fonlar. Söndürüldükdə effektlər düyməsi gizlənir.",
 };

@@ -19,4 +19,7 @@ export const te: Translation<typeof en> = {
   "incoming.voice": "వస్తున్న గ్రూప్ వాయిస్ కాల్",
   "incoming.video": "వస్తున్న గ్రూప్ వీడియో కాల్",
   "incoming.from": "{name} కాల్ ప్రారంభించారు",
+  "end.lobbyClosed": "మిమ్మల్ని లోపలికి అనుమతించే ముందే కాల్ ముగిసింది",
+  "end.removed": "{name} మిమ్మల్ని కాల్ నుండి తీసేశారు",
+  "end.transferred": "మీరు ఈ కాల్‌లో వేరే పరికరంలో చేరారు",
 };

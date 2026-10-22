@@ -305,4 +305,9 @@ export const tr: Translation<typeof en> = {
   "pin.wrongWait_other": "Yanlış PIN. Çok fazla deneme yapıldı, bu yüzden bir sonrakinden önce {count} saniye bekleyin.",
   "export.unreadable": "Verileriniz okunamadı.",
   "appLock.storage": "Bu tarayıcı uygulama kilidi PIN’ini saklamaz, bu yüzden uygulama kilidi burada açılamaz.",
+  "calls.onlyCreatorApproves": "Kişileri yalnızca bu bağlantıyı oluşturan kişi içeri alabilir.",
+  "calls.onlyCreatorRemoves": "Bu bağlantının aramasından kişileri yalnızca bağlantıyı oluşturan kişi çıkarabilir.",
+  "calls.removedFromCall": "Bu aramadan çıkarıldınız.",
+  "calls.waitApproval": "Arama sahibinin sizi içeri alması bekleniyor.",
+  "calls.lobbyFull": "Bu aramaya katılmak için bekleyen çok fazla kişi var. Lütfen daha sonra yeniden deneyin.",
 };

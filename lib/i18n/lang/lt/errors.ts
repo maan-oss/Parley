@@ -313,4 +313,9 @@ export const lt: Translation<typeof en> = {
   "pin.wrongWait_other": "Neteisingas PIN kodas. Per daug bandymų, todėl prieš kitą palaukite {count} sekundžių.",
   "export.unreadable": "Jūsų duomenų nepavyko perskaityti.",
   "appLock.storage": "Ši naršyklė neišsaugo programėlės užrakto PIN kodo, todėl programėlės užraktas čia negali būti įjungtas.",
+  "calls.onlyCreatorApproves": "Tik asmuo, sukūręs šią nuorodą, gali įleisti žmones.",
+  "calls.onlyCreatorRemoves": "Tik asmuo, sukūręs šią nuorodą, gali pašalinti žmones iš jos skambučio.",
+  "calls.removedFromCall": "Jūs buvote pašalinti iš šio skambučio.",
+  "calls.waitApproval": "Laukiama, kol organizatorius jus įleis.",
+  "calls.lobbyFull": "Per daug žmonių laukia, kol galės prisijungti prie šio skambučio. Bandykite vėliau.",
 };

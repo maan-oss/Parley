@@ -306,4 +306,9 @@ export const zhCN: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN 码错误。尝试次数过多，请等待 {count} 秒后再试。",
   "export.unreadable": "无法读取你的数据。",
   "appLock.storage": "此浏览器无法保存应用锁 PIN 码，因此无法在此开启应用锁。",
+  "calls.onlyCreatorApproves": "只有创建此链接的人才能让他人进入。",
+  "calls.onlyCreatorRemoves": "只有创建此链接的人才能将他人移出其通话。",
+  "calls.removedFromCall": "你已被移出此通话。",
+  "calls.waitApproval": "正在等待主持人让你进入。",
+  "calls.lobbyFull": "等待加入此通话的人太多。请稍后再试。",
 };

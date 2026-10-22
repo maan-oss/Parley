@@ -500,4 +500,8 @@ export const hr: Translation<typeof en> = {
   "storage.usage": "Korištenje mreže",
   "storage.usageNote": "Što je ovaj preglednik poslao i primio od {date}. Pozivi se ne broje: njihov zvuk i slika idu izravno između uređaja.",
   "storage.resetUsage": "Poništi brojače",
+  "privacy.protectIp": "Zaštiti IP adresu u pozivima",
+  "privacy.protectIpSub": "Vaši pozivi idu preko Parleyjeva poslužitelja za prosljeđivanje pa osobe koje zovete ne mogu vidjeti vašu IP adresu. Kvaliteta poziva mogla bi biti malo slabija.",
+  "privacy.cameraEffects": "Dopusti efekte kamere",
+  "privacy.cameraEffectsSub": "Filtri i pozadine za vašu kameru u video pozivima. Kad je isključeno, gumb za efekte je skriven.",
 };

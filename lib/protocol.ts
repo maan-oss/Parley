@@ -7,7 +7,9 @@ export type CallEvent =
   | { kind: "accepted"; callId: Id }
   | { kind: "declined"; callId: Id }
   | { kind: "ended"; callId: Id; reason: "hangup" | "missed" | "unavailable" | "busy" | "timeout" }
-  | { kind: "signal"; callId: Id; payload: SealedSignal };
+  | { kind: "signal"; callId: Id; payload: SealedSignal }
+  // The call moved to a room of its own, because someone in it added people (see addToCall in lib/server/calls.ts).
+  | { kind: "upgrade"; callId: Id; linkId: Id };
 
 // What two people in a one-to-one call tell each other to set up the connection. "video" tells the other side whether
 // this person is sending video now, and whether it is a screen share. These are only ever read on the two devices: they
@@ -19,7 +21,8 @@ export type SignalPayload =
   | { kind: "video"; on: boolean; screen: boolean }
   // Whether this person's microphone is muted, and a reaction they sent (one of CALL_REACTIONS).
   | { kind: "mic"; muted: boolean }
-  | { kind: "react"; emoji: string };
+  | { kind: "react"; emoji: string }
+  | { kind: "hand"; up: boolean };
 
 // The reactions a call offers, as WhatsApp's do. Anything else that arrives as a reaction is dropped.
 export const CALL_REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏"] as const;
@@ -36,8 +39,11 @@ export const MAX_SIGNAL_CHARS = 200_000;
 // is in the call and which of their tracks are going up: "producer" when someone starts sending one, and
 // "producerClosed" when it stops. "live" goes to everyone in the group; the others go to the people in the call.
 export type GroupEvent =
-  | { kind: "invite"; callId: Id; chatId: Id; chatName: string; chatHue: number; from: User; media: CallMedia }
-  | { kind: "live"; chatId: Id; callId: Id | null; media: CallMedia; count: number }
+  // `inCall`: who is in the call already, so the ring can show them (as WhatsApp's does).
+  // `room: "link"` for a call that has a room of its own (a one-to-one call people were added to), not a group's.
+  | { kind: "invite"; callId: Id; chatId: Id; chatName: string; chatHue: number; from: User; media: CallMedia; inCall: Id[]; room?: "link" }
+  // `members`: who is in the call, so a person in it on another device can be offered "Join here" (call transfer).
+  | { kind: "live"; chatId: Id; callId: Id | null; media: CallMedia; count: number; members?: Id[] }
   | { kind: "joined"; callId: Id; userId: Id; video: boolean; screen: boolean; muted: boolean }
   | { kind: "left"; callId: Id; userId: Id }
   | { kind: "state"; callId: Id; userId: Id; video: boolean; screen: boolean; muted: boolean }
@@ -54,7 +60,15 @@ export type GroupEvent =
   // encrypt media through the server. `offerTo` are the people this person connects to, each by sending the offer.
   | { kind: "mode"; callId: Id; mode: "mesh"; offerTo: Id[] }
   // A sealed WebRTC offer or answer from someone in a mesh call (lib/call-signal.ts), for this person.
-  | { kind: "signal"; callId: Id; from: Id; payload: SealedSignal };
+  | { kind: "signal"; callId: Id; from: Id; payload: SealedSignal }
+  // For whoever made a call link that needs approval: the people waiting to be let in, oldest first.
+  | { kind: "lobby"; linkId: Id; waiting: Id[] }
+  // For someone waiting to be let into a call link's room: let in (they join now), turned away, or the call ended.
+  | { kind: "admission"; linkId: Id; state: "admitted" | "denied" | "closed" }
+  // The person who made the call link took this person out of its call.
+  | { kind: "removed"; callId: Id; by: Id }
+  // This person joined the call again from another tab or device (`tab`): the call moved there, and any other tab leaves it.
+  | { kind: "moved"; callId: Id; tab: string };
 
 // How a group call's media travels. "sfu": through the media server, end to end encrypted per frame (public/call-frames.mjs).
 // "mesh": directly between the people in the call, encrypted by WebRTC itself, for browsers that can't frame-encrypt.

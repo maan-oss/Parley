@@ -305,4 +305,9 @@ export const ko: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN이 틀렸어요. 너무 많이 시도해서 다음 입력까지 {count}초 기다리세요.",
   "export.unreadable": "데이터를 읽을 수 없었어요.",
   "appLock.storage": "이 브라우저는 앱 잠금 PIN을 저장하지 않아서 여기서는 앱 잠금을 켤 수 없어요.",
+  "calls.onlyCreatorApproves": "링크를 만든 사람만 입장을 수락할 수 있어요.",
+  "calls.onlyCreatorRemoves": "링크를 만든 사람만 통화에서 사람을 내보낼 수 있어요.",
+  "calls.removedFromCall": "이 통화에서 내보내졌어요.",
+  "calls.waitApproval": "호스트가 입장을 수락하기를 기다리는 중이에요.",
+  "calls.lobbyFull": "이 통화에 참여하려고 기다리는 사람이 너무 많아요. 나중에 다시 시도하세요.",
 };

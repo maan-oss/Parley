@@ -22,4 +22,7 @@ export const ar: Translation<typeof en> = {
   "incoming.voice": "مكالمة صوتية جماعية واردة",
   "incoming.video": "مكالمة فيديو جماعية واردة",
   "incoming.from": "بدأ {name} المكالمة",
+  "end.lobbyClosed": "انتهت المكالمة قبل السماح لك بالدخول",
+  "end.removed": "أزالك {name} من المكالمة",
+  "end.transferred": "انضممت إلى هذه المكالمة على جهاز آخر",
 };

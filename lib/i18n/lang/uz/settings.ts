@@ -484,4 +484,8 @@ export const uz: Translation<typeof en> = {
   "storage.usage": "Tarmoq sarfi",
   "storage.usageNote": "{date} dan beri bu brauzer yuborgan va qabul qilgan ma’lumotlar. Qo‘ng‘iroqlar hisobga olinmaydi: ularning ovozi va tasviri qurilmalar o‘rtasida to‘g‘ridan-to‘g‘ri uzatiladi.",
   "storage.resetUsage": "Hisoblagichlarni qayta o‘rnatish",
+  "privacy.protectIp": "Qo‘ng‘iroqlarda IP manzilni himoyalash",
+  "privacy.protectIpSub": "Qo‘ng‘iroqlaringiz Parley’ning relay serveri orqali o‘tadi, shuning uchun siz qo‘ng‘iroq qilgan odamlar IP manzilingizni ko‘ra olmaydi. Qo‘ng‘iroq sifati biroz pasayishi mumkin.",
+  "privacy.cameraEffects": "Kamera effektlariga ruxsat berish",
+  "privacy.cameraEffectsSub": "Video qo‘ng‘iroqlarda kamerangiz uchun filtrlar va fonlar. O‘chirilsa, effektlar tugmasi yashiriladi.",
 };

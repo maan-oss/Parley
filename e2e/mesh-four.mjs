@@ -147,11 +147,12 @@ try {
 
   // Ada starts a video call through the media server, and Cy accepts.
   await A.goto(`${BASE}/chats/${chatId}`);
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ringCy = C.getByRole("dialog", { name: "Incoming group call" });
   await ringCy.waitFor({ timeout: T });
-  await ringCy.getByRole("button", { name: "Accept", exact: true }).click();
+  await ringCy.getByRole("button", { name: "Join", exact: true }).click();
   await C.waitForURL(/\/group-call\//, { timeout: T });
   await picture(A, "Ada", "Cy");
   await picture(C, "Cy", "Ada");

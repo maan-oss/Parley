@@ -305,4 +305,9 @@ export const zhTW: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN 碼錯誤。嘗試次數過多，請等待 {count} 秒後再試。",
   "export.unreadable": "無法讀取你的資料。",
   "appLock.storage": "此瀏覽器無法保存應用程式鎖定 PIN 碼，因此無法在此開啟應用程式鎖定。",
+  "calls.onlyCreatorApproves": "只有建立此連結的人可以讓其他人進入。",
+  "calls.onlyCreatorRemoves": "只有建立此連結的人可以將其他人移出這通通話。",
+  "calls.removedFromCall": "你已被移出這通通話。",
+  "calls.waitApproval": "正在等待主持人讓你進入。",
+  "calls.lobbyFull": "等待加入這通通話的人太多了。請稍後再試。",
 };

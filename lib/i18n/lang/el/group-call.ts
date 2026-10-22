@@ -19,4 +19,7 @@ export const el: Translation<typeof en> = {
   "incoming.voice": "Εισερχόμενη ομαδική φωνητική κλήση",
   "incoming.video": "Εισερχόμενη ομαδική βιντεοκλήση",
   "incoming.from": "{name} ξεκίνησε την κλήση",
+  "end.lobbyClosed": "Η κλήση τερματίστηκε πριν σας επιτραπεί η είσοδος",
+  "end.removed": "Ο/Η {name} σας αφαίρεσε από την κλήση",
+  "end.transferred": "Συνδεθήκατε σε αυτή την κλήση από άλλη συσκευή",
 };

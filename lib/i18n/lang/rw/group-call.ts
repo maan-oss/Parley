@@ -19,4 +19,7 @@ export const rw: Translation<typeof en> = {
   "incoming.voice": "Ihamagarwa ry’amajwi ry’itsinda rinjira",
   "incoming.video": "Ihamagarwa rya video ry’itsinda rinjira",
   "incoming.from": "{name} yatangije ihamagarwa",
+  "end.lobbyClosed": "Ihamagarwa ryarangiye mbere y’uko wemererwa kwinjira",
+  "end.removed": "{name} yagukuye mu ihamagarwa",
+  "end.transferred": "Winjiye muri iri hamagarwa ku kindi gikoresho",
 };

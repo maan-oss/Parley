@@ -19,4 +19,7 @@ export const ky: Translation<typeof en> = {
   "incoming.voice": "Кирүүчү топтук үн чалуусу",
   "incoming.video": "Кирүүчү топтук видео чалуу",
   "incoming.from": "{name} чалууну баштады",
+  "end.lobbyClosed": "Сизди киргизгенге чейин чалуу аяктады",
+  "end.removed": "{name} сизди чалуудан чыгарды",
+  "end.transferred": "Сиз бул чалууга башка түзмөктөн кошулдуңуз",
 };

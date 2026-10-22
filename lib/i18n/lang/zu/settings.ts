@@ -484,4 +484,8 @@ export const zu: Translation<typeof en> = {
   "storage.usage": "Ukusetshenziswa kwenethiwekhi",
   "storage.usageNote": "Okuthunyelwe futhi okwamukelwe yile brawzi kusukela ngo-{date}. Amakholi awabalwa: umsindo nesithombe sawo kudlula ngqo phakathi kwamadivayisi.",
   "storage.resetUsage": "Setha kabusha izibalo",
+  "privacy.protectIp": "Vikela ikheli le-IP kumakholi",
+  "privacy.protectIpSub": "Amakholi akho adlula ku-relay ye-Parley, ngakho abantu obashayelayo abakwazi ukubona ikheli lakho le-IP. Ikhwalithi yekholi ingehla kancane.",
+  "privacy.cameraEffects": "Vumela imiphumela yekhamera",
+  "privacy.cameraEffectsSub": "Izihlungi nezingemuva zekhamera yakho kumakholi evidiyo. Uma kuvaliwe, inkinobho yemiphumela iyafihlwa.",
 };

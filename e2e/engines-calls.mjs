@@ -251,16 +251,17 @@ try {
 
   // Ada starts a video call. Ben joins first, in Firefox: the call is mesh from then on.
   await A.goto(`${BASE}/chats/${chatId}`);
-  const videoCall = A.getByRole("button", { name: "Video call", exact: true });
+  const videoCall = A.getByRole("button", { name: "Call", exact: true });
   await videoCall.waitFor({ timeout: T });
   await videoCall.evaluate(async (el) => {
     for (let i = 0; i < 400 && !Object.keys(el).some((k) => k.startsWith("__reactProps")); i++) await new Promise((r) => setTimeout(r, 25));
   });
   await videoCall.click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ringBen = B.getByRole("dialog", { name: /Incoming group/ });
   await ringBen.waitFor({ timeout: T });
-  await ringBen.getByRole("button", { name: "Accept", exact: true }).click();
+  await ringBen.getByRole("button", { name: "Join", exact: true }).click();
   await B.waitForURL(/\/group-call\//, { timeout: T });
   await picture(A, "Ben");
   await picture(B, "Ada");
@@ -272,7 +273,7 @@ try {
   // The media double for the missing camera and microphone, installed again just before the accept: the copy from page start
   // was found reverted by then.
   await C.evaluate(generatedMedia);
-  await ringCy.getByRole("button", { name: "Accept", exact: true }).click();
+  await ringCy.getByRole("button", { name: "Join", exact: true }).click();
   await C.waitForURL(/\/group-call\//, { timeout: T });
   // Cy's own video can't be checked here: this container's WebKit encodes no video frames at all (a bare loopback sends none),
   // so Ada and Ben can't get a picture of Cy. Cy's audio does go out. What can be checked: Cy sees Ada and Ben, and both see Cy's tile.

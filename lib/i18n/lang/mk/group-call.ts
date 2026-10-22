@@ -19,4 +19,7 @@ export const mk: Translation<typeof en> = {
   "incoming.voice": "Дојден групен гласовен повик",
   "incoming.video": "Дојден групен видео повик",
   "incoming.from": "{name} го започна повикот",
+  "end.lobbyClosed": "Повикот заврши пред да ве пуштат внатре",
+  "end.removed": "{name} ве отстрани од повикот",
+  "end.transferred": "Се придруживте на овој повик на друг уред",
 };

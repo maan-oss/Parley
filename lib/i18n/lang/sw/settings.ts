@@ -484,4 +484,8 @@ export const sw: Translation<typeof en> = {
   "storage.usage": "Matumizi ya mtandao",
   "storage.usageNote": "Kilichotumwa na kupokelewa na kivinjari hiki tangu {date}. Simu hazihesabiwi: sauti na picha zake hupita moja kwa moja kati ya vifaa.",
   "storage.resetUsage": "Weka upya hesabu",
+  "privacy.protectIp": "Linda anwani ya IP kwenye simu",
+  "privacy.protectIpSub": "Simu zako zinapitia seva ya kupitisha ya Parley, kwa hiyo watu unaowapigia hawawezi kuona anwani yako ya IP. Ubora wa simu unaweza kupungua kidogo.",
+  "privacy.cameraEffects": "Ruhusu madoido ya kamera",
+  "privacy.cameraEffectsSub": "Vichujio na mandhari ya nyuma kwa kamera yako kwenye simu za video. Ukizima, kitufe cha madoido kinafichwa.",
 };

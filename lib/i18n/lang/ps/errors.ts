@@ -305,4 +305,9 @@ export const ps: Translation<typeof en> = {
   "pin.wrongWait_other": "غلط PIN. ډیرې هڅې شوې، نو بل ته {count} ثانیې انتظار وکړئ.",
   "export.unreadable": "ستاسو معلومات ونشول لوستل کېدای.",
   "appLock.storage": "دا براوزر د اپلیکیشن قفل PIN نه ساتي، نو د اپلیکیشن قفل دلته چالان نشي کېدای.",
+  "calls.onlyCreatorApproves": "یوازې هغه کس کولی شي خلک دننه پرېږدي چې دا لینک یې جوړ کړی دی.",
+  "calls.onlyCreatorRemoves": "یوازې هغه کس کولی شي خلک د دې لینک له زنګ څخه لرې کړي چې دا لینک یې جوړ کړی دی.",
+  "calls.removedFromCall": "تاسو له دې زنګ څخه لرې شوئ.",
+  "calls.waitApproval": "د کوربه انتظار چې تاسو دننه پرېږدي.",
+  "calls.lobbyFull": "ډېر خلک دې زنګ ته د ګډون په تمه دي. وروسته بیا هڅه وکړئ.",
 };

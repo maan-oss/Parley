@@ -484,4 +484,8 @@ export const ms: Translation<typeof en> = {
   "storage.usage": "Penggunaan rangkaian",
   "storage.usageNote": "Apa yang dihantar dan diterima oleh pelayar ini sejak {date}. Panggilan tidak dikira: bunyi dan gambarnya terus antara peranti.",
   "storage.resetUsage": "Tetapkan semula kiraan",
+  "privacy.protectIp": "Lindungi alamat IP dalam panggilan",
+  "privacy.protectIpSub": "Panggilan anda melalui geganti Parley, jadi orang yang anda panggil tidak dapat melihat alamat IP anda. Kualiti panggilan mungkin sedikit rendah.",
+  "privacy.cameraEffects": "Benarkan kesan kamera",
+  "privacy.cameraEffectsSub": "Penapis dan latar belakang untuk kamera anda dalam panggilan video. Jika dimatikan, butang kesan disembunyikan.",
 };

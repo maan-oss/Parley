@@ -19,4 +19,7 @@ export const lo: Translation<typeof en> = {
   "incoming.voice": "ມີການໂທສຽງກຸ່ມເຂົ້າມາ",
   "incoming.video": "ມີການໂທວິດີໂອກຸ່ມເຂົ້າມາ",
   "incoming.from": "{name} ໄດ້ເລີ່ມການໂທ",
+  "end.lobbyClosed": "ການໂທສິ້ນສຸດກ່ອນທີ່ທ່ານຈະໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າ",
+  "end.removed": "{name} ໄດ້ລຶບທ່ານອອກຈາກການໂທ",
+  "end.transferred": "ທ່ານເຂົ້າຮ່ວມການໂທນີ້ໃນອຸປະກອນອື່ນແລ້ວ",
 };

@@ -40,6 +40,8 @@ export function defaultSettings(): Settings {
     groupsAdd: "everyone",
     messagesFrom: "everyone",
     silenceUnknownCalls: false,
+    protectCallIp: false,
+    allowCameraEffects: true,
   };
 }
 

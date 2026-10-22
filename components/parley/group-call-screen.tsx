@@ -1,16 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AnimatePresence } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { Hand, Lock, MessageSquare, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, UserPlus, Users, Video } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { Check, Hand, LayoutGrid, Lock, MessageSquareText, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, SwitchCamera, UserMinus, UserPlus, Users, Video, Volume2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import type { CallReaction } from "./call-controller";
-import { CallButton, CallHalo, CallMenu, CallNotices, CallSheet, ControlBar, EncryptedLine, EndButton, EndedActions, CallStatusLine, FloatingReactions, MinimiseIcon, ProblemNote, SheetAction, StreamView, TopButton, useCanShareScreen } from "./call-screen";
+import { AddPeopleSheet, CallButton, CallHalo, CallHeader, CallMore, CallNotices, CallSheet, CallSwitch, useCameraCount, ControlBar, DeviceKey, EncryptedLine, EndButton, EndedActions, CallStatusLine, FloatingReactions, MinimiseIcon, PoorConnection, ProblemNote, ReactKey, SheetAction, StreamView, TopButton, useCanShareScreen, type MoreItem, type NoticeItem } from "./call-screen";
+import { useCallSpeaker, useDeviceChoice } from "./call-devices";
+import { useEffectsSupported } from "./camera-effects";
+import { EffectsIcon, EffectsTray } from "./call-effects";
 import { problemDevice } from "./call-media";
-import { GROUP_END_KEY, type GroupLive, type GroupView } from "./group-call-controller";
+import { canMuteNow, GROUP_END_KEY, MUTE_LIMIT, type GroupLive, type GroupView } from "./group-call-controller";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Band } from "./banner";
@@ -34,6 +37,8 @@ interface Tile {
   muted?: boolean;
   hand?: boolean;
   status?: string;
+  // Your own camera shows mirrored while it faces you (not the back camera).
+  mirror?: boolean;
 }
 
 // One shared audio context for every tile's level meter.
@@ -126,6 +131,7 @@ function GroupTile({
   compact = false,
   reactions = [],
   onPress,
+  onSpeaking,
 }: {
   tile: Tile;
   fit?: "cover" | "contain";
@@ -136,9 +142,15 @@ function GroupTile({
   compact?: boolean;
   reactions?: CallReaction[];
   onPress?: () => void;
+  onSpeaking?: (key: string) => void;
 }) {
   const { t } = useI18n();
   const speaking = useSpeaking(tile.stream, !!tile.muted);
+  // Whoever starts talking becomes the call's current speaker (the speaker view and the spotlight follow them).
+  const mine = !!tile.mine;
+  useEffect(() => {
+    if (speaking && !mine) onSpeaking?.(tile.key);
+  }, [speaking, mine, onSpeaking, tile.key]);
   const ref = useRef<HTMLDivElement>(null);
   useTileReport(ref, tile.mine ? null : tile.key, fit);
   const ink = nameInk(tile.hue);
@@ -170,7 +182,7 @@ function GroupTile({
         stream={tile.stream}
         muted={tile.mine}
         fit={fit}
-        mirror={tile.mine && !tile.screen}
+        mirror={tile.mine && !tile.screen && tile.mirror !== false}
         className={cn("absolute inset-0 size-full", !tile.video && "opacity-0")}
       />
       {tile.video ? (
@@ -265,13 +277,34 @@ function gridPlan(count: number, wide: boolean): { cols: number; place: (i: numb
   return { cols: Math.ceil(Math.sqrt(count)), place: () => ({}) };
 }
 
-// The people in a group call (or a call link's room): a grid, or, while someone shares a screen, the screen
-// large with everyone else in a strip under it.
-export function CallGrid({ tiles, pinned = null, reactions = [], onPress }: { tiles: Tile[]; pinned?: string | null; reactions?: CallReaction[]; onPress?: (tile: Tile) => void }) {
+// The people in a group call (or a call link's room): a grid, or one person large with everyone else in a strip under it:
+// a shared screen, the person this person pinned, or in the speaker view whoever is talking.
+export type CallLayout = "grid" | "speaker";
+
+export function CallGrid({
+  tiles,
+  pinned = null,
+  layout = "grid",
+  speaker = null,
+  reactions = [],
+  onPress,
+  onSpeaking,
+}: {
+  tiles: Tile[];
+  pinned?: string | null;
+  layout?: CallLayout;
+  speaker?: string | null;
+  reactions?: CallReaction[];
+  onPress?: (tile: Tile) => void;
+  onSpeaking?: (key: string) => void;
+}) {
   const { t } = useI18n();
   const desktop = useIsDesktop();
-  // A shared screen takes the big space; otherwise whoever this person pinned does.
-  const spotlight = tiles.find((x) => x.screen && x.stream) ?? tiles.find((x) => x.key === pinned) ?? null;
+  // A shared screen takes the big space; then whoever this person pinned; then, in the speaker view, whoever is talking
+  // (or the first of the others until someone does).
+  const others = tiles.filter((x) => !x.mine);
+  const talking = layout === "speaker" ? (others.find((x) => x.key === speaker) ?? others[0] ?? null) : null;
+  const spotlight = tiles.find((x) => x.screen && x.stream) ?? tiles.find((x) => x.key === pinned) ?? talking;
   const reactionsOf = (x: Tile) => reactions.filter((r) => r.from === (x.mine ? "me" : x.key));
   const press = (x: Tile) => (onPress ? () => onPress(x) : undefined);
   if (spotlight) {
@@ -286,12 +319,13 @@ export function CallGrid({ tiles, pinned = null, reactions = [], onPress }: { ti
           label={shared ? (spotlight.mine ? t("calls.tile.yourScreen") : t("calls.tile.screen", { name: spotlight.name })) : undefined}
           reactions={reactionsOf(spotlight)}
           onPress={press(spotlight)}
+          onSpeaking={onSpeaking}
         />
         <div className="no-scrollbar -my-1 flex shrink-0 justify-center-safe gap-2 overflow-x-auto px-1 py-1">
           {tiles
             .filter((x) => x !== spotlight)
             .map((x) => (
-              <GroupTile key={x.key} tile={x} avatar={36} compact reactions={reactionsOf(x)} onPress={press(x)} className="h-[96px] w-[76px] shrink-0 rounded-[14px] md:h-[112px] md:w-[168px]" />
+              <GroupTile key={x.key} tile={x} avatar={36} compact reactions={reactionsOf(x)} onPress={press(x)} onSpeaking={onSpeaking} className="h-[96px] w-[76px] shrink-0 rounded-[14px] md:h-[112px] md:w-[168px]" />
             ))}
         </div>
       </div>
@@ -304,6 +338,9 @@ export function CallGrid({ tiles, pinned = null, reactions = [], onPress }: { ti
   // (two across, four down) and scrolls, with the top of the next row showing so it's plain there are more. It scrolls below
   // the call's title, never under it. A tile scrolled out of view receives no video until it's back (useTileReport).
   const scroll = !desktop && tiles.length > 8;
+  // In a call that scrolls, whoever is talking moves to the top (WhatsApp's speaker spotlight), so they're never out of sight.
+  const lead = scroll ? tiles.find((x) => x.key === speaker && !x.mine) : undefined;
+  const ordered = lead ? [lead, ...tiles.filter((x) => x !== lead)] : tiles;
   return (
     <div
       data-scroll={scroll || undefined}
@@ -313,8 +350,8 @@ export function CallGrid({ tiles, pinned = null, reactions = [], onPress }: { ti
       )}
       style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(0, 1fr))`, gridAutoRows: scroll ? "calc((100% - 4 * 0.5rem) / 4.4)" : undefined }}
     >
-      {tiles.map((x, i) => (
-        <GroupTile key={x.key} tile={x} avatar={avatar} style={plan.place(i)} reactions={reactionsOf(x)} onPress={press(x)} className="min-h-[96px]" />
+      {ordered.map((x, i) => (
+        <GroupTile key={x.key} tile={x} avatar={avatar} style={plan.place(i)} reactions={reactionsOf(x)} onPress={press(x)} onSpeaking={onSpeaking} className="min-h-[96px]" />
       ))}
     </div>
   );
@@ -324,25 +361,51 @@ export function CallGrid({ tiles, pinned = null, reactions = [], onPress }: { ti
 const RING_SHOWN_MS = 40_000;
 
 // The middle of a group call or a call link's room: the tiles; what tapping one offers (pin it large, mute them, message
-// them, or for your own tile raise your hand); the list of people in the call, with the group's others to ring; and the
-// line over the call that says who joined, left or raised a hand. `others` are the people in the group who aren't in the call (none for a call link's room).
-export function GroupStage({ tiles, others, people, onPeople }: { tiles: Tile[]; others: Id[]; people: boolean; onPeople: (open: boolean) => void }) {
+// them, or for your own tile raise your hand); the list of people in the call, with Add people and the group's others to
+// ring; and the notice over the call that says who joined, left or raised a hand. `others` are the people in the group who
+// aren't in the call (none for a call link's room). `host` is for the person who made a call link, in its room: they let
+// people in from its waiting room, can turn "Require approval to join" on and off, and can remove people from the call.
+export function GroupStage({
+  tiles,
+  others,
+  people,
+  onPeople,
+  layout,
+  host,
+}: {
+  tiles: Tile[];
+  others: Id[];
+  people: boolean;
+  onPeople: (open: boolean) => void;
+  layout: CallLayout;
+  host?: { approval: boolean; onApproval: (on: boolean) => void };
+}) {
   const { state, group, groupController: controller, toast } = useApp();
   const { t, errorText } = useI18n();
   const router = useRouter();
   const now = useNow(1000);
   const [pinned, setPinned] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Tile | null>(null);
+  const [adding, setAdding] = useState(false);
   const [rung, setRung] = useState<Record<Id, number>>({});
+  // The person the link's maker is about to remove, while "Remove {name}?" is up.
+  const [removing, setRemoving] = useState<Tile | null>(null);
+  // Whoever spoke last, for the speaker view and the spotlight.
+  const [speaker, setSpeaker] = useState<string | null>(null);
+  const onSpeaking = useCallback((key: string) => setSpeaker(key), []);
   const pin = pinned && tiles.some((x) => x.key === pinned) ? pinned : null;
   // The tile the sheet is for, as it is now (it may have muted, or left, since the sheet opened).
   const current = sheet ? (tiles.find((x) => x.key === sheet.key) ?? null) : null;
-  const firstName = (id: Id) => state.users[id]?.name.split(" ")[0] ?? t("common.someone");
-  const notices = group.notices.map((n) => {
+  const currentPeer = current && !current.mine ? group.peers.find((p) => p.id === current.key) : undefined;
+  const person = (id: Id) => state.users[id];
+  const firstName = (id: Id) => person(id)?.name.split(" ")[0] ?? t("common.someone");
+  const notices: NoticeItem[] = group.notices.map((n) => {
+    const u = person(n.userId);
     const name = firstName(n.userId);
     const text =
       n.kind === "joined" ? t("calls.notice.joined", { name }) : n.kind === "left" ? t("calls.notice.left", { name }) : n.kind === "hand" ? t("calls.notice.hand", { name }) : t("calls.notice.mutedYou", { name });
-    return { id: n.id, text };
+    const line = n.kind === "joined" ? t("calls.notice.joinedLine") : n.kind === "left" ? t("calls.notice.leftLine") : n.kind === "hand" ? t("calls.notice.handLine") : t("calls.notice.mutedYouLine");
+    return { id: n.id, name: u?.name ?? t("common.someone"), hue: u?.hue ?? 200, photo: u?.photo, line, text };
   });
   const message = async (userId: Id) => {
     setSheet(null);
@@ -351,17 +414,93 @@ export function GroupStage({ tiles, others, people, onPeople }: { tiles: Tile[];
     // The call goes on in the call bar while the chat is open.
     router.push(`/chats/${r.chatId}`);
   };
-  const ring = async (userId: Id) => {
-    const r = await controller.ring(userId);
-    if (!r.ok) return toast(errorText(r));
-    setRung((prev) => ({ ...prev, [userId]: Date.now() }));
+  const ring = async (ids: Id[]) => {
+    for (const userId of ids) {
+      const r = await controller.ring(userId);
+      if (!r.ok) {
+        toast(errorText(r));
+        continue;
+      }
+      setRung((prev) => ({ ...prev, [userId]: Date.now() }));
+    }
   };
+  // Why "Mute {name}" can't be used right now, when it can't (WhatsApp's limits on muting someone else).
+  const muteBlock = currentPeer && !currentPeer.muted && now && !canMuteNow(group, currentPeer, now) ? ((group.muteCounts[currentPeer.id] ?? 0) >= MUTE_LIMIT ? t("calls.mute.limit", { name: current!.name }) : t("calls.mute.wait", { name: current!.name })) : null;
   // You first, then everyone else in the call, as the list in WhatsApp's call does.
   const listed = [...tiles.filter((x) => x.mine), ...tiles.filter((x) => !x.mine)];
+  const addable = others.map((id) => ({ id, name: person(id)?.name ?? t("common.someone"), hue: person(id)?.hue ?? 200, photo: person(id)?.photo }));
+  const spotlit = !!pin || layout === "speaker" || tiles.some((x) => x.screen && x.stream);
+  // The waiting room, for the link's maker: who asked to join, oldest first.
+  const waiting = host ? group.lobby : [];
+  const answer = async (userId: Id, allow: boolean) => {
+    const r = await controller.answerRequest(userId, allow);
+    if (!r.ok) toast(errorText(r));
+  };
+  const remove = async (x: Tile, block: boolean) => {
+    setRemoving(null);
+    const r = await controller.removePerson(x.key, block);
+    toast(r.ok ? t("calls.remove.done", { name: x.name }) : errorText(r));
+  };
+  const asking = waiting[0];
+  const askingName = asking ? (person(asking)?.name ?? t("common.someone")) : "";
   return (
     <>
-      <CallGrid tiles={tiles} pinned={pin} reactions={group.reactions} onPress={(x) => setSheet(x)} />
-      <CallNotices items={notices} lifted={tiles.some((x) => x.screen && x.stream) || !!pin} />
+      <CallGrid tiles={tiles} pinned={pin} layout={layout} speaker={speaker} reactions={group.reactions} onPress={(x) => setSheet(x)} onSpeaking={onSpeaking} />
+      <CallNotices
+        items={notices}
+        lifted={spotlit}
+        onDismiss={(id) => controller.dismissNotice(id)}
+        before={
+          // Someone asking to join, as WhatsApp's waiting room shows it over the call: who, with Deny and Approve. Anyone
+          // else waiting is counted under it, and the list of people has them all.
+          <AnimatePresence initial={false}>
+            {asking && (
+              <motion.div
+                key={`ask-${asking}`}
+                role="group"
+                aria-label={t("calls.request.text", { name: askingName })}
+                initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="pointer-events-auto mb-2 w-full max-w-[380px] rounded-[20px] bg-(--call-card)/95 p-2.5 text-(--call-ink) shadow-[0_14px_36px_-14px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.07] backdrop-blur-md"
+              >
+                <p role="status" aria-live="polite" className="sr-only">
+                  {t("calls.request.text", { name: askingName })}
+                </p>
+                <div className="flex items-center gap-3 ps-0.5">
+                  <Avatar name={askingName} hue={person(asking)?.hue ?? 200} photo={person(asking)?.photo} size={36} />
+                  <span className="min-w-0 flex-1" aria-hidden>
+                    <span className="block truncate text-[14.5px] leading-tight font-semibold">{askingName}</span>
+                    <span className="block truncate text-[13px] text-(--call-dim)">{t("calls.request.line")}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void answer(asking, false)}
+                    aria-label={t("calls.request.denyName", { name: askingName })}
+                    className="h-9 shrink-0 rounded-full bg-(--call-end) px-3.5 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end-hover) active:scale-[0.96] focus-light"
+                  >
+                    {t("calls.request.deny")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void answer(asking, true)}
+                    aria-label={t("calls.request.approveName", { name: askingName })}
+                    className="h-9 shrink-0 rounded-full bg-white/[0.14] px-3.5 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-white/[0.2] active:scale-[0.96] focus-light"
+                  >
+                    {t("calls.request.approve")}
+                  </button>
+                </div>
+                {waiting.length > 1 && (
+                  <button type="button" onClick={() => onPeople(true)} className="mt-1.5 w-full rounded-full py-1 text-center text-[13px] text-(--call-dim) transition-colors hover:bg-white/[0.06] hover:text-white">
+                    {t("calls.request.more", { count: waiting.length - 1 })}
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        }
+      />
 
       <CallSheet open={!!current} onClose={() => setSheet(null)} label={current?.full ?? ""}>
         {current && (
@@ -393,13 +532,25 @@ export function GroupStage({ tiles, others, people, onPeople }: { tiles: Tile[];
                   <SheetAction
                     icon={MicOff}
                     label={t("calls.tile.mute", { name: current.name })}
+                    note={muteBlock ?? undefined}
+                    disabled={!!muteBlock}
                     onClick={() => {
                       controller.muteOther(current.key);
                       setSheet(null);
                     }}
                   />
                 )}
-                <SheetAction icon={MessageSquare} label={t("calls.tile.message", { name: current.name })} onClick={() => void message(current.key)} />
+                <SheetAction icon={MessageSquareText} label={t("calls.tile.message", { name: current.name })} onClick={() => void message(current.key)} />
+                {host && (
+                  <SheetAction
+                    icon={UserMinus}
+                    label={t("calls.remove.name", { name: current.name })}
+                    onClick={() => {
+                      setRemoving(current);
+                      setSheet(null);
+                    }}
+                  />
+                )}
               </>
             )}
           </>
@@ -408,17 +559,98 @@ export function GroupStage({ tiles, others, people, onPeople }: { tiles: Tile[];
 
       <CallSheet open={people} onClose={() => onPeople(false)} label={t("calls.participants.open")}>
         <h2 className="px-5 pt-1 pb-2 text-[16px] font-semibold">{t("calls.participants.title", { count: tiles.length })}</h2>
+        {host && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={host.approval}
+            onClick={() => host.onApproval(!host.approval)}
+            className="flex w-full items-center gap-3 px-5 py-2.5 text-start transition-colors hover:bg-white/[0.05] focus-visible:bg-white/[0.08] focus-visible:outline-none"
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15.5px]">{t("calls.approval.title")}</span>
+              <span className="block text-[13px] leading-snug text-(--call-dim)">{t("calls.approval.sub")}</span>
+            </span>
+            <CallSwitch on={host.approval} />
+          </button>
+        )}
+        {waiting.length > 0 && (
+          <>
+            <div className="flex items-center justify-between gap-3 px-5 pt-3 pb-1">
+              <h3 className="text-[13px] font-medium text-(--call-dim)">{t("calls.participants.waiting")}</h3>
+              {waiting.length > 1 && (
+                <button type="button" onClick={() => void controller.answerAll(true)} className="rounded-full px-2 py-1 text-[13.5px] font-semibold text-(--call-accept) transition-colors hover:bg-white/[0.06]">
+                  {t("calls.request.approveAll")}
+                </button>
+              )}
+            </div>
+            <ul>
+              {waiting.map((id) => {
+                const u = person(id);
+                const name = u?.name ?? t("common.someone");
+                return (
+                  <li key={id} className="flex items-center gap-3 px-5 py-2">
+                    <Avatar name={name} hue={u?.hue ?? 200} photo={u?.photo} size={40} />
+                    <span className="min-w-0 flex-1 truncate text-[15.5px]">{name}</span>
+                    <button
+                      type="button"
+                      onClick={() => void answer(id, false)}
+                      aria-label={t("calls.request.denyName", { name })}
+                      className="grid size-9 shrink-0 place-items-center rounded-full bg-white/[0.1] text-white transition-[transform,background-color] hover:bg-(--call-end) active:scale-[0.94] focus-light"
+                    >
+                      <X size={17} strokeWidth={2.4} aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void answer(id, true)}
+                      aria-label={t("calls.request.approveName", { name })}
+                      className="grid size-9 shrink-0 place-items-center rounded-full bg-(--call-accept) text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.94] focus-light"
+                    >
+                      <Check size={17} strokeWidth={2.6} aria-hidden />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <h3 className="px-5 pt-3 pb-1 text-[13px] font-medium text-(--call-dim)">{t("calls.participants.inCall")}</h3>
+          </>
+        )}
+        {others.length > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              onPeople(false);
+              setAdding(true);
+            }}
+            className="flex w-full items-center gap-3 px-5 py-2.5 text-start text-[15.5px] transition-colors hover:bg-white/[0.05] focus-visible:bg-white/[0.08] focus-visible:outline-none"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--call-accept) text-white">
+              <UserPlus size={19} strokeWidth={2.2} aria-hidden />
+            </span>
+            {t("calls.participants.add")}
+          </button>
+        )}
+        {/* Tapping someone opens what can be done with them, as tapping their tile does. */}
         <ul>
           {listed.map((x) => (
-            <li key={x.key} className="flex items-center gap-3 px-5 py-2.5">
-              <Avatar name={x.full} hue={x.hue} photo={x.photo} size={40} />
-              <span className="min-w-0 flex-1 truncate text-[15.5px]">{x.mine ? t("common.you") : x.full}</span>
-              {x.hand && (
-                <span role="img" aria-label={t("calls.hand.raised")} className="text-[18px] leading-none">
-                  ✋
-                </span>
-              )}
-              {x.muted && <MicOff size={17} className="shrink-0 text-(--call-dim)" role="img" aria-label={t("calls.tile.muted")} />}
+            <li key={x.key}>
+              <button
+                type="button"
+                onClick={() => {
+                  onPeople(false);
+                  setSheet(x);
+                }}
+                className="flex w-full items-center gap-3 px-5 py-2.5 text-start transition-colors hover:bg-white/[0.05] focus-visible:bg-white/[0.08] focus-visible:outline-none"
+              >
+                <Avatar name={x.full} hue={x.hue} photo={x.photo} size={40} />
+                <span className="min-w-0 flex-1 truncate text-[15.5px]">{x.mine ? t("common.you") : x.full}</span>
+                {x.hand && (
+                  <span role="img" aria-label={t("calls.hand.raised")} className="text-[18px] leading-none">
+                    ✋
+                  </span>
+                )}
+                {x.muted && <MicOff size={17} className="shrink-0 text-(--call-dim)" role="img" aria-label={t("calls.tile.muted")} />}
+              </button>
             </li>
           ))}
         </ul>
@@ -427,7 +659,7 @@ export function GroupStage({ tiles, others, people, onPeople }: { tiles: Tile[];
             <h3 className="px-5 pt-4 pb-1 text-[13px] font-medium text-(--call-dim)">{t("calls.participants.others")}</h3>
             <ul>
               {others.map((id) => {
-                const u = state.users[id];
+                const u = person(id);
                 const name = u?.name ?? t("common.someone");
                 const ringing = !!now && now - (rung[id] ?? 0) < RING_SHOWN_MS;
                 return (
@@ -439,11 +671,10 @@ export function GroupStage({ tiles, others, people, onPeople }: { tiles: Tile[];
                     ) : (
                       <button
                         type="button"
-                        onClick={() => void ring(id)}
-                        aria-label={`${t("calls.participants.ring")} ${name}`}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.97] focus-light"
+                        onClick={() => void ring([id])}
+                        aria-label={t("calls.participants.ringName", { name })}
+                        className="inline-flex h-9 items-center rounded-full bg-white/[0.12] px-4 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-white/[0.18] active:scale-[0.97] focus-light"
                       >
-                        <Phone size={15} fill="currentColor" strokeWidth={1.4} aria-hidden />
                         {t("calls.participants.ring")}
                       </button>
                     )}
@@ -452,6 +683,32 @@ export function GroupStage({ tiles, others, people, onPeople }: { tiles: Tile[];
               })}
             </ul>
           </>
+        )}
+      </CallSheet>
+
+      <AddPeopleSheet open={adding} onClose={() => setAdding(false)} people={addable} onAdd={(ids) => void ring(ids)} />
+
+      {/* "Remove {name}?", as WhatsApp asks it of a call link's maker: Remove, or Remove & block. */}
+      <CallSheet open={!!removing} onClose={() => setRemoving(null)} label={removing ? t("calls.remove.title", { name: removing.name }) : ""}>
+        {removing && (
+          <div className="px-5 pt-1">
+            <div className="flex items-center gap-3">
+              <Avatar name={removing.full} hue={removing.hue} photo={removing.photo} size={44} />
+              <h2 className="min-w-0 text-[17px] leading-snug font-semibold">{t("calls.remove.title", { name: removing.name })}</h2>
+            </div>
+            <p className="mt-2 text-[14px] leading-relaxed text-(--call-dim)">{t("calls.remove.body")}</p>
+            <div className="mt-4 flex flex-col gap-2">
+              <button type="button" onClick={() => void remove(removing, false)} className="h-12 rounded-full bg-(--call-end) text-[15.5px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end-hover) active:scale-[0.98] focus-light">
+                {t("calls.remove.remove")}
+              </button>
+              <button type="button" onClick={() => void remove(removing, true)} className="h-12 rounded-full bg-white/[0.1] text-[15.5px] font-semibold text-white transition-[transform,background-color] hover:bg-white/[0.16] active:scale-[0.98] focus-light">
+                {t("calls.remove.block")}
+              </button>
+              <button type="button" onClick={() => setRemoving(null)} className="h-12 rounded-full text-[15.5px] font-semibold text-(--call-dim) transition-colors hover:bg-white/[0.06] hover:text-white focus-light">
+                {t("common.cancel")}
+              </button>
+            </div>
+          </div>
         )}
       </CallSheet>
     </>
@@ -473,6 +730,7 @@ export function callTiles(group: GroupView, inCall: boolean, me: { name: string;
     mine: true,
     muted: group.muted,
     hand: group.hand,
+    mirror: group.facing === "user",
   };
   return [
     ...group.peers.map((p): Tile => {
@@ -495,24 +753,85 @@ export function callTiles(group: GroupView, inCall: boolean, me: { name: string;
   ];
 }
 
+// The camera's chips at the top of a group call (or a call link's room) while it's on: switch camera on a phone with two,
+// and the effects wand.
+export function CameraChips({ onEffects }: { onEffects: () => void }) {
+  const { group, groupController: controller, state } = useApp();
+  const { t } = useI18n();
+  const on = group.phase === "live" && group.cameraOn && !group.sharing;
+  const cameras = useCameraCount(on);
+  const effectsOk = useEffectsSupported() && state.settings.allowCameraEffects !== false;
+  if (!on) return null;
+  return (
+    <>
+      {cameras > 1 && (
+        <TopButton label={t("calls.control.flip")} onClick={() => void controller.flipCamera()}>
+          <SwitchCamera size={19} strokeWidth={2} />
+        </TopButton>
+      )}
+      {effectsOk && (
+        <TopButton label={t("calls.effects.open")} onClick={onEffects}>
+          <EffectsIcon size={19} strokeWidth={2} />
+        </TopButton>
+      )}
+    </>
+  );
+}
+
+// The effects tray over a group call (or a call link's room).
+export function GroupEffects({ onClose }: { onClose: () => void }) {
+  const { group, groupController: controller } = useApp();
+  return (
+    <div className="absolute inset-0 z-30 flex flex-col bg-(--call-stage)">
+      <EffectsTray stream={group.localStream} mirror={group.facing === "user"} onChange={(patch) => void controller.setEffects(patch)} onClose={onClose} />
+    </div>
+  );
+}
+
 // The controls of a group call or a call link's room, in WhatsApp's order: more (reactions, raise hand, the people in the
-// call), camera, mute, then the red key to leave. A computer adds screen sharing before it.
-export function GroupControls({ onPeople }: { onPeople: () => void }) {
+// call, the speaker view), camera, mute, then the red key to leave. A computer picks devices from the camera and microphone
+// keys, has the reactions and raise hand on the island, and adds screen sharing before the red key.
+export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => void; layout: CallLayout; onLayout: (layout: CallLayout) => void }) {
   const { group, groupController: controller } = useApp();
   const { t } = useI18n();
+  const desktop = useIsDesktop();
   const canShare = useCanShareScreen();
+  const choice = useDeviceChoice();
+  const items: MoreItem[] = [
+    { label: t("calls.participants.open"), icon: Users, onSelect: onPeople },
+    layout === "grid" ? { label: t("calls.layout.speaker"), icon: Rows2, onSelect: () => onLayout("speaker") } : { label: t("calls.layout.grid"), icon: LayoutGrid, onSelect: () => onLayout("grid") },
+    ...(canShare && !desktop ? [{ label: group.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: group.sharing ? MonitorOff : MonitorUp, onSelect: () => void (group.sharing ? controller.stopScreen() : controller.startScreen()) }] : []),
+  ];
+  const cameraKey = <CallButton label={group.cameraOn ? t("calls.control.cameraOff") : t("calls.control.cameraOn")} icon={Video} on={group.cameraOn} onClick={() => controller.toggleCamera()} />;
+  const micKey = <CallButton label={group.muted ? t("calls.control.unmute") : t("calls.control.mute")} icon={MicOff} on={group.muted} pressed={group.muted} onClick={() => controller.toggleMute()} />;
+  const speaker = useCallSpeaker(group.phase === "live", group.cameraOn || group.peers.some((p) => p.video || p.screen));
   return (
     <ControlBar>
-      <CallMenu
+      <CallMore
         onReact={(emoji) => controller.react(emoji)}
-        items={[
-          { label: group.hand ? t("calls.hand.lower") : t("calls.hand.raise"), icon: Hand, onSelect: () => controller.toggleHand() },
-          { label: t("calls.participants.open"), icon: Users, onSelect: onPeople },
-        ]}
+        hand={desktop ? undefined : { up: group.hand, toggle: () => controller.toggleHand() }}
+        items={items}
+        noise={{ on: choice.noise, set: (on) => void controller.setNoise(on) }}
+        quality={group.quality}
       />
-      <CallButton label={group.cameraOn ? t("calls.control.cameraOff") : t("calls.control.cameraOn")} icon={Video} on={group.cameraOn} onClick={() => controller.toggleCamera()} />
-      <CallButton label={group.muted ? t("calls.control.unmute") : t("calls.control.mute")} icon={MicOff} on={group.muted} pressed={group.muted} onClick={() => controller.toggleMute()} />
-      {canShare && (
+      {desktop ? (
+        <DeviceKey kind="camera" onPick={(deviceId) => void controller.switchCamera(deviceId)}>
+          {cameraKey}
+        </DeviceKey>
+      ) : (
+        cameraKey
+      )}
+      {speaker.available && <CallButton label={speaker.on ? t("calls.control.speakerOff") : t("calls.control.speakerOn")} icon={Volume2} on={speaker.on} pressed={speaker.on} onClick={speaker.toggle} />}
+      {desktop ? (
+        <DeviceKey kind="mic" onPick={(deviceId) => void controller.switchMic(deviceId)}>
+          {micKey}
+        </DeviceKey>
+      ) : (
+        micKey
+      )}
+      {desktop && <ReactKey onReact={(emoji) => controller.react(emoji)} />}
+      {desktop && <CallButton label={group.hand ? t("calls.hand.lower") : t("calls.hand.raise")} icon={Hand} on={group.hand} pressed={group.hand} onClick={() => controller.toggleHand()} />}
+      {canShare && desktop && (
         <CallButton
           label={group.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen")}
           icon={group.sharing ? MonitorOff : MonitorUp}
@@ -527,7 +846,7 @@ export function GroupControls({ onPeople }: { onPeople: () => void }) {
 
 // The call screen for one group. "start" rings the group, "join" joins a call already going, and "in" is a
 // person who has just accepted (or came back to the page mid-call, which joins again to re-link).
-export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: CallMedia; dir: "start" | "join" | "in" }) {
+export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }: { chatId: Id; media: CallMedia; dir: "start" | "join" | "in"; cameraOff?: boolean; ring?: Id[] }) {
   const { state, group, groupController: controller } = useApp();
   const { t, format, errorText } = useI18n();
   const router = useRouter();
@@ -542,6 +861,8 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
   const [closed, setClosed] = useState<GroupView["error"]>(null);
   const [attempt, setAttempt] = useState(0);
   const [people, setPeople] = useState(false);
+  const [layout, setLayout] = useState<CallLayout>("grid");
+  const [effects, setEffects] = useState(false);
 
   // Starting or joining happens once per visit, and again after "Try again".
   useEffect(() => {
@@ -555,16 +876,16 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
     // Accepted on the ring: the join starts here, once this page is on screen (see IncomingGroupCall).
     if (dir === "in" && onThis && group.phase === "incoming") {
       started.current = true;
-      void controller.accept();
+      void controller.accept({ camera: !cameraOff });
       return;
     }
     if (group.phase === "live" || group.phase === "incoming") return;
     if (dir === "start") {
       started.current = true;
-      void controller.start(chat.id, chat.name, chat.hue, media);
+      void controller.start(chat.id, chat.name, chat.hue, media, { ring });
     } else if (liveHere) {
       started.current = true;
-      void controller.join(chat.id, chat.name, chat.hue);
+      void controller.join(chat.id, chat.name, chat.hue, { camera: !cameraOff });
     }
     // Only the first visit should start or join.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -591,12 +912,13 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
   const deviceStop = ended && group.endReason === "permission" && !!group.error;
 
   // While the call runs with others in it, the status line is its clock (see CallStatusLine).
-  const timerShown = !elsewhere && !nothingHere && group.phase === "live" && others.length > 0;
+  const timerShown = !elsewhere && !nothingHere && group.phase === "live" && others.length > 0 && !group.reconnecting;
   const statusText = (() => {
     if (elsewhere) return t("calls.status.elsewhere");
     if (nothingHere) return t("group-call.nothingHere");
     switch (group.phase) {
       case "live":
+        if (group.reconnecting) return t("calls.status.reconnecting");
         return others.length === 0 ? t("calls.status.ringing") : format.callDuration(elapsed);
       case "ended":
         return group.error && !problemDevice(group.error) ? errorText(group.error) : t(GROUP_END_KEY[group.endReason ?? ""] ?? "calls.status.ended");
@@ -616,45 +938,46 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
     setAttempt((n) => n + 1);
   };
   const pill = inCall && group.error && group.error !== closed ? group.error : null;
+  const effectsShown = effects && inCall && group.cameraOn && !group.sharing;
   // The group's others, who can be rung from the list of people in the call.
   const inIds = new Set(group.peers.map((p) => p.id));
   const outside = inCall ? chat.memberIds.filter((id) => id !== state.me.id && !inIds.has(id)) : [];
 
   return (
     <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
-      {/* Top bar: fold the call away, and the group's name with its lock and clock (or, before the call is up, "End-to-end
-          encrypted" alone, as WhatsApp shows it). */}
-      <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 px-1.5 pt-[max(8px,env(safe-area-inset-top))] md:px-3">
-        {inCall ? (
-          <TopButton label={t("calls.control.minimise")} onClick={back}>
-            <MinimiseIcon />
-          </TopButton>
-        ) : (
-          <span className="size-11 shrink-0" />
-        )}
-        <div className="min-w-0 flex-1 pt-1 text-center">
-          {inCall ? (
+      {/* The top, as WhatsApp lays it out: the minimise chip, the group's name with its lock and clock (or, before the call
+          is up, "End-to-end encrypted" alone), and the add-people chip that opens the list of people in the call. */}
+      {inCall ? (
+        <CallHeader
+          start={
+            <TopButton label={t("calls.control.minimise")} onClick={back}>
+              <MinimiseIcon />
+            </TopButton>
+          }
+          title={chat.name}
+          status={
             <>
-              <p className="truncate text-[16px] font-semibold">{chat.name}</p>
-              <div className="flex items-center justify-center gap-1.5 text-[12.5px] text-(--call-dim)">
-                <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
-                <CallStatusLine className="tabular-nums" text={statusText} running={timerShown} />
-              </div>
+              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
+              <CallStatusLine className="truncate tabular-nums" text={statusText} running={timerShown} />
             </>
-          ) : (
-            <EncryptedLine className="pt-3.5" />
-          )}
+          }
+          end={
+            <>
+              <TopButton label={t("calls.participants.open")} onClick={() => setPeople(true)}>
+                <UserPlus size={19} strokeWidth={2.1} />
+              </TopButton>
+              <CameraChips onEffects={() => setEffects(true)} />
+            </>
+          }
+        />
+      ) : (
+        <div className="absolute inset-x-0 top-0 z-20 px-3 pt-[max(10px,env(safe-area-inset-top))]">
+          <EncryptedLine className="pt-3.5" />
         </div>
-        {inCall ? (
-          <TopButton label={t("calls.participants.open")} onClick={() => setPeople(true)}>
-            <UserPlus size={22} strokeWidth={2} />
-          </TopButton>
-        ) : (
-          <span className="size-11 shrink-0" />
-        )}
-      </div>
+      )}
+      {inCall && group.quality === "poor" && !group.reconnecting && <PoorConnection className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+60px)] z-20" />}
 
-      {inCall && <GroupStage tiles={tiles} others={outside} people={people} onPeople={setPeople} />}
+      {inCall && <GroupStage tiles={tiles} others={outside} people={people} onPeople={setPeople} layout={layout} />}
 
       {!inCall && (
         <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 pt-[calc(max(8px,env(safe-area-inset-top))+64px)] text-center">
@@ -675,7 +998,8 @@ export function GroupCallScreen({ chatId, media, dir }: { chatId: Id; media: Cal
         </div>
       )}
 
-      {inCall && <GroupControls onPeople={() => setPeople(true)} />}
+      {inCall && <GroupControls onPeople={() => setPeople(true)} layout={layout} onLayout={setLayout} />}
+      {effectsShown && <GroupEffects onClose={() => setEffects(false)} />}
 
       {ended && <EndedActions onDone={done} again={deviceStop ? { label: t("calls.end.tryAgain"), onClick: retry } : undefined} />}
       {(elsewhere || nothingHere) && !ended && (
@@ -718,7 +1042,12 @@ export function GroupCallBanner({ chatId }: { chatId: Id }) {
             </span>
             <span className="block truncate text-[14px] tabular-nums">{t("group-call.banner.count", { count: live.count })}</span>
           </span>
-          <span className="metal grid h-9 shrink-0 place-items-center rounded-full px-4 text-[14px] font-semibold">{t("group-call.banner.join")}</span>
+          {/* In this call on another device: WhatsApp's green Join here moves it to this one. */}
+          {live.members?.includes(state.me.id) ? (
+            <span className="grid h-9 shrink-0 place-items-center rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white">{t("calls.start.joinHere")}</span>
+          ) : (
+            <span className="metal grid h-9 shrink-0 place-items-center rounded-full px-4 text-[14px] font-semibold">{t("group-call.banner.join")}</span>
+          )}
         </Band>
       )}
     </AnimatePresence>

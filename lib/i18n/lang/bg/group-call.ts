@@ -19,4 +19,7 @@ export const bg: Translation<typeof en> = {
   "incoming.voice": "Входящо групово гласово обаждане",
   "incoming.video": "Входящо групово видеообаждане",
   "incoming.from": "{name} започна обаждането",
+  "end.lobbyClosed": "Обаждането приключи, преди да ви пуснат",
+  "end.removed": "{name} ви премахна от обаждането",
+  "end.transferred": "Включихте се в това обаждане от друго устройство",
 };

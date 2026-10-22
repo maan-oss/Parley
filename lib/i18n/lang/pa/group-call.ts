@@ -19,4 +19,7 @@ export const pa: Translation<typeof en> = {
   "incoming.voice": "ਆ ਰਹੀ ਗਰੁੱਪ ਵੌਇਸ ਕਾਲ",
   "incoming.video": "ਆ ਰਹੀ ਗਰੁੱਪ ਵੀਡੀਓ ਕਾਲ",
   "incoming.from": "{name} ਨੇ ਕਾਲ ਸ਼ੁਰੂ ਕੀਤੀ",
+  "end.lobbyClosed": "ਤੁਹਾਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਕਾਲ ਖ਼ਤਮ ਹੋ ਗਈ",
+  "end.removed": "{name} ਨੇ ਤੁਹਾਨੂੰ ਕਾਲ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ",
+  "end.transferred": "ਤੁਸੀਂ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ ਇਸ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਗਏ",
 };

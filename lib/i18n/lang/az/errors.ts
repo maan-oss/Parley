@@ -306,4 +306,9 @@ export const az: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN yanlışdır. Çox cəhd oldu, ona görə növbətisindən əvvəl {count} saniyə gözləyin.",
   "export.unreadable": "Məlumatlarınız oxuna bilmədi.",
   "appLock.storage": "Bu brauzer tətbiq kilidi PIN-ini saxlamır, buna görə tətbiq kilidi burada aktivləşdirilə bilməz.",
+  "calls.onlyCreatorApproves": "İnsanları yalnız bu keçidi yaradan şəxs içəri buraxa bilər.",
+  "calls.onlyCreatorRemoves": "İnsanları bu keçidin zəngindən yalnız onu yaradan şəxs çıxara bilər.",
+  "calls.removedFromCall": "Siz bu zəngdən çıxarıldınız.",
+  "calls.waitApproval": "Aparıcının sizi içəri buraxması gözlənilir.",
+  "calls.lobbyFull": "Bu zəngə qoşulmağı gözləyən çox adam var. Sonra yenidən cəhd edin.",
 };

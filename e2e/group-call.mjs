@@ -72,7 +72,8 @@ try {
 
   // Ada starts a video call from the group. It rings.
   await A.goto(`${BASE}/chats/${chatId}`);
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   await A.getByText("Ringing…", { exact: true }).waitFor({ timeout: T });
   log(true, "Ada starts a group video call, and it rings");
@@ -82,7 +83,7 @@ try {
   await ring.waitFor({ timeout: T });
   const ringText = await ring.innerText();
   log(ringText.includes(GROUP) && ringText.includes(ADA.name), "Ben's ring names the group and who started the call");
-  await ring.getByRole("button", { name: "Accept", exact: true }).click();
+  await ring.getByRole("button", { name: "Join", exact: true }).click();
   await B.waitForURL(/\/group-call\//, { timeout: T });
   await B.locator('[data-peer="Ada"]').waitFor({ timeout: T });
   await A.locator('[data-peer="Ben"]').waitFor({ timeout: T });

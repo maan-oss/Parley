@@ -19,4 +19,7 @@ export const az: Translation<typeof en> = {
   "incoming.voice": "Gələn qrup səsli zəngi",
   "incoming.video": "Gələn qrup video zəngi",
   "incoming.from": "{name} zəngi başlatdı",
+  "end.lobbyClosed": "Siz içəri buraxılmadan zəng bitdi",
+  "end.removed": "{name} sizi zəngdən çıxardı",
+  "end.transferred": "Bu zəngə başqa cihazdan qoşuldunuz",
 };

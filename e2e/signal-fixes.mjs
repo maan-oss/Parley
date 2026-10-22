@@ -340,7 +340,8 @@ try {
       await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
       const groupChat = new URL(A.url()).pathname.split("/").pop();
       await A.goto(`${BASE}/chats/${groupChat}`);
-      await clickReady(A.getByRole("button", { name: "Video call", exact: true }));
+      await clickReady(A.getByRole("button", { name: "Call", exact: true }));
+      await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
       await A.waitForURL(/\/group-call\//, { timeout: T });
       await A.getByText("Ringing…", { exact: true }).waitFor({ timeout: T });
       const D2 = await (await browser.newContext({ viewport: { width: 1280, height: 820 } })).newPage();
@@ -352,7 +353,7 @@ try {
       // until he has opened the group, so a group he has never opened reads as "Group" here (the end-to-end design).
       const text = await ring.innerText();
       if (!text.includes(ADA.name)) throw new Error(`the ring does not say who started the call: ${text.slice(0, 160)}`);
-      await ring.getByRole("button", { name: "Accept", exact: true }).waitFor({ timeout: T });
+      await ring.getByRole("button", { name: "Join", exact: true }).waitFor({ timeout: T });
     
     } catch (err) {
       throw new Error(`${err.message.split("\n")[0]} (Ada is at ${A.url()})`);

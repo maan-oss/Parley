@@ -19,4 +19,7 @@ export const nl: Translation<typeof en> = {
   "incoming.voice": "Inkomende groepsspraakoproep",
   "incoming.video": "Inkomende groepsvideo-oproep",
   "incoming.from": "{name} is de oproep gestart",
+  "end.lobbyClosed": "De oproep is beëindigd voordat u werd binnengelaten",
+  "end.removed": "U bent door {name} uit de oproep verwijderd",
+  "end.transferred": "U neemt nu op een ander apparaat deel aan deze oproep",
 };

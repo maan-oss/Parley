@@ -306,4 +306,9 @@ export const ca: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN incorrecte. Massa intents, així que esperi {count} segons abans del següent.",
   "export.unreadable": "No s’han pogut llegir les seves dades.",
   "appLock.storage": "Aquest navegador no pot guardar el PIN del bloqueig de l’aplicació, de manera que aquí no es pot activar.",
+  "calls.onlyCreatorApproves": "Només la persona que ha creat aquest enllaç pot deixar entrar altres persones.",
+  "calls.onlyCreatorRemoves": "Només la persona que ha creat aquest enllaç pot treure persones de la trucada.",
+  "calls.removedFromCall": "L’han tret d’aquesta trucada.",
+  "calls.waitApproval": "Esperant que l’amfitrió l’admeti.",
+  "calls.lobbyFull": "Hi ha massa persones esperant per unir-se a aquesta trucada. Torni-ho a provar més tard.",
 };

@@ -304,4 +304,9 @@ export const zu: Translation<typeof en> = {
   "pin.wrongWait_other": "I-PIN engalungile. Imizamo eminingi kakhulu, ngakho linda imizuzwana engu-{count} ngaphambi kolandelayo.",
   "export.unreadable": "Idatha yakho ayikwazanga ukufundwa.",
   "appLock.storage": "Lesi sisishi sewebhu asigcini i-PIN yokukhiya uhlelo lokusebenza, ngakho ukukhiya uhlelo lokusebenza akukwazi ukuvulwa lapha.",
+  "calls.onlyCreatorApproves": "Umuntu owenza leli xhumanisi kuphela ongangenisa abantu.",
+  "calls.onlyCreatorRemoves": "Umuntu owenza leli xhumanisi kuphela ongasusa abantu ekholini yalo.",
+  "calls.removedFromCall": "Ususiwe kule kholi.",
+  "calls.waitApproval": "Silinde umsingathi ukuthi akungenise.",
+  "calls.lobbyFull": "Baningi kakhulu abantu abalinde ukujoyina le kholi. Zama futhi ngemva kwesikhathi.",
 };

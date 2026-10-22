@@ -2,6 +2,7 @@ import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
 import type { SealedSignal, SignalPayload } from "@/lib/protocol";
 import type { Id } from "@/lib/types";
 import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor } from "./video-layers";
+import { hasRelay } from "./call-controller";
 
 // A group call in mesh mode: everyone in it connects directly to everyone else, one connection per person, with WebRTC's
 // own encryption (DTLS-SRTP). That is how a browser that can't encrypt media through the media server still joins a call
@@ -63,6 +64,8 @@ export class MeshCall {
     private api: MeshApi,
     private handlers: MeshHandlers,
     iceServers: () => Promise<RTCIceServer[]>,
+    // "Protect IP address in calls": the connections go only through the server's relay.
+    private relayOnly = false,
   ) {
     this.ice = iceServers();
   }
@@ -153,6 +156,12 @@ export class MeshCall {
     this.recap();
   }
 
+  // The connections' counters, for how good the call's connection is (call-devices.ts).
+  async stats(): Promise<RTCStatsReport[]> {
+    const reports = await Promise.all([...this.links.values()].map((link) => link.pc.getStats().catch(() => null)));
+    return reports.filter((r): r is RTCStatsReport => r !== null);
+  }
+
   close() {
     this.closed = true;
     for (const link of this.links.values()) link.pc.close();
@@ -191,7 +200,7 @@ export class MeshCall {
     const iceServers = await this.ice;
     const existing = this.links.get(userId);
     if (existing) return existing;
-    const pc = new RTCPeerConnection({ iceServers });
+    const pc = new RTCPeerConnection({ iceServers, iceTransportPolicy: this.relayOnly && hasRelay(iceServers) ? "relay" : "all" });
     const link: Link = { pc, audio: null, video: null, remoteAudio: null, remoteVideo: null, offerer: false, restarts: 0 };
     // The stream the tile shows: this person's audio and video as they are now.
     const publish = () => {

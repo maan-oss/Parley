@@ -21,4 +21,7 @@ export const pl: Translation<typeof en> = {
   "incoming.voice": "Przychodzące grupowe połączenie głosowe",
   "incoming.video": "Przychodzące grupowe połączenie wideo",
   "incoming.from": "Połączenie rozpoczęte przez {name}",
+  "end.lobbyClosed": "Rozmowa zakończyła się, zanim Cię wpuszczono",
+  "end.removed": "{name} usuwa Cię z rozmowy",
+  "end.transferred": "Dołączono do tej rozmowy na innym urządzeniu",
 };

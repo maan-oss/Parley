@@ -1,10 +1,11 @@
-// The small things in a call that WhatsApp has, across four people and then two. In a group voice call: someone's mute
-// shows on their tile for the others, a raised hand shows on the tile with a line at the top, a reaction floats over the
-// sender's tile, tapping someone's tile mutes them or pins them large, joins and leaves show as lines at the top, and the
-// list of people rings someone in the group who turned the call down. In a one-to-one call: the call is turned down with
-// a quick message that reaches the caller's chat, the other person turning their camera on in a voice call asks whether
-// to switch to video, the other person's mute shows, and a reaction floats up. Screenshots go to OUT; PHONE=1 runs it at
-// a phone's size.
+// WhatsApp's calling, across four people and then two. A group voice call started with Select people (Dee left out isn't
+// rung); someone's mute shows on their tile; a raised hand shows on the tile with a line; the More sheet holds the
+// reactions, noise cancellation and the connection's quality; a reaction floats over the sender's tile; tapping a tile mutes
+// (with WhatsApp's wait after an unmute) or pins; Add people rings someone in; joins and leaves show as lines. One to one:
+// turning a call down with a quick message that reaches the caller's chat; the ask to switch to video; the other person's
+// mute, reaction and raised hand; call waiting ("In another call" for the caller, Decline for the person on a call); adding
+// someone to a one-to-one call, which moves it to a room of its own; and "No answer" with Record voice message.
+// Screenshots go to OUT; PHONE=1 runs it at a phone's size.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -60,17 +61,29 @@ async function signUp(page, who) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 
-// Opens the call's ••• menu and picks one of its items (a reaction is an item too).
+// Picks something from the call's ••• (More): a reaction, Raise hand, Send message. On a computer Raise hand is a key on
+// the island itself; on a phone it's in the More sheet.
 async function fromMenu(page, name) {
   await page.mouse.move(200, 200);
+  if (!PHONE && /hand$/.test(name)) return page.getByRole("button", { name, exact: true }).click();
   await page.getByRole("button", { name: "More options", exact: true }).click();
-  await page.getByRole("menuitem", { name, exact: true }).click();
+  await page.getByRole("dialog", { name: "More options", exact: true }).getByRole("button", { name, exact: true }).click();
+}
+
+// Opens a chat with someone from New chat, and returns its address.
+async function chatWith(page, who) {
+  await page.goto(`${BASE}/new/chat`);
+  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.locator(`button:has-text("${who.name}")`).first().click();
+  await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  return page.url();
 }
 
 const tile = (page, name) => page.locator(`[data-peer="${name}"]`);
 const muteMark = (page, name) => page.locator(`[data-peer="${name}"] [aria-label="Muted"]`);
 
-const VP = process.env.PHONE ? { width: 390, height: 844 } : { width: 1280, height: 820 };
+const PHONE = !!process.env.PHONE;
+const VP = PHONE ? { width: 390, height: 844 } : { width: 1280, height: 820 };
 const ctxs = await Promise.all([1, 2, 3, 4].map(() => browser.newContext({ viewport: VP, deviceScaleFactor: process.env.PHONE ? 2 : 1 })));
 const [A, B, C, D] = await Promise.all(ctxs.map((c) => c.newPage()));
 Object.assign(pages, { a: A, b: B, c: C, d: D });
@@ -91,24 +104,29 @@ try {
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
 
-  // Ada starts a voice call. Ben and Cy answer; Dee turns it down.
-  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  // Ada starts a voice call with Select people: everyone starts picked, she unpicks Dee. Ben and Cy are rung and join;
+  // Dee isn't rung.
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await shot(A, "0-group-call-menu");
+  await A.getByRole("menuitem", { name: "Select people", exact: true }).click();
+  const select = A.getByRole("dialog", { name: "Select people" });
+  await select.waitFor({ timeout: T });
+  await check("Select people starts with everyone picked", select.getByText("3 of 3 selected", { exact: true }).waitFor({ timeout: T }));
+  await select.getByRole("checkbox", { name: DEE.name }).click();
+  await shot(A, "0b-select-people");
+  await select.getByRole("button", { name: "Voice", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   for (const p of [B, C]) {
     const ring = p.getByRole("dialog", { name: "Incoming group call" });
     await ring.waitFor({ timeout: T });
-    await ring.getByRole("button", { name: "Accept", exact: true }).click();
+    await ring.getByRole("button", { name: "Join", exact: true }).click();
     await p.waitForURL(/\/group-call\//, { timeout: T });
   }
   await check("Ada sees a line at the top when Cy joins", A.getByText("Cy joined", { exact: true }).waitFor({ timeout: T }));
-  const deeRing = D.getByRole("dialog", { name: "Incoming group call" });
-  await deeRing.waitFor({ timeout: T });
-  await deeRing.getByRole("button", { name: "Decline", exact: true }).click();
-  await deeRing.waitFor({ state: "detached", timeout: T });
   await tile(A, "Ben").waitFor({ timeout: T });
   await tile(A, "Cy").waitFor({ timeout: T });
   await tile(B, "Cy").waitFor({ timeout: T });
-  log(true, "Ada, Ben and Cy are in a group voice call, and Dee turned it down");
+  log((await D.getByRole("dialog", { name: "Incoming group call" }).count()) === 0, "Ada, Ben and Cy are in a group voice call, and Dee, not picked, wasn't rung");
 
   // Ben mutes himself: the others see it on his tile, and it goes when he unmutes.
   await B.getByRole("button", { name: "Mute", exact: true }).click();
@@ -116,19 +134,23 @@ try {
   await B.getByRole("button", { name: "Unmute", exact: true }).click();
   await check("and goes when he unmutes", muteMark(A, "Ben").waitFor({ state: "detached", timeout: T }));
 
-  // Cy raises a hand from the ••• menu: a hand on his tile for everyone, and a line at the top.
+  // Cy raises a hand: a hand on his tile for everyone, and a line saying so.
   await fromMenu(C, "Raise hand");
   await check("Cy's raised hand shows on his tile for Ada", A.locator('[data-peer="Cy"][data-hand]').waitFor({ timeout: T }));
-  await check("with “Cy raised a hand” at the top", A.getByText("Cy raised a hand", { exact: true }).waitFor({ timeout: T }));
+  await check("with “Cy raised a hand”", A.getByText("Cy raised a hand", { exact: true }).waitFor({ timeout: T }));
   await check("and on Cy's own tile", C.locator("[data-peer][data-hand]").first().waitFor({ timeout: T }));
   await shot(A, "1-group-hand-and-notice");
 
-  // Ada sends a thumbs up: it floats over her tile on Ben's screen, and over her own.
+  // The More sheet, as WhatsApp's: "End-to-end encrypted", the reactions, noise cancellation and the connection's quality.
+  // Ada sends a thumbs up from it: it floats over her tile on Ben's screen, and over her own.
   await A.mouse.move(200, 200);
   await A.getByRole("button", { name: "More options", exact: true }).click();
-  await A.getByRole("group", { name: "Reactions" }).waitFor({ timeout: T });
-  await shot(A, "2-group-menu-reactions");
-  await A.getByRole("menuitem", { name: "Send 👍", exact: true }).click();
+  const more = A.getByRole("dialog", { name: "More options", exact: true });
+  await check("the More sheet holds the reactions", more.getByRole("group", { name: "Reactions" }).waitFor({ timeout: T }));
+  await check("and noise cancellation, on", more.getByRole("switch", { name: "Noise cancellation" }).and(A.locator('[aria-checked="true"]')).waitFor({ timeout: T }));
+  await check("and how good the connection is", more.getByText(/^(Good|Fair|Poor) connection$/).waitFor({ timeout: T }));
+  await shot(A, "2-group-more");
+  await more.getByRole("button", { name: "Send 👍", exact: true }).click();
   await check("Ada's 👍 floats over her tile for Ben", tile(B, "Ada").locator(".call-float", { hasText: "👍" }).waitFor({ timeout: T }));
   await check("and over her own tile", A.locator("[data-peer] .call-float", { hasText: "👍" }).first().waitFor({ timeout: T }));
   await shot(B, "3-group-reaction");
@@ -143,6 +165,12 @@ try {
   await check("Ben is told “Ada muted you”", B.getByText("Ada muted you", { exact: true }).waitFor({ timeout: T }));
   await check("and Ben's tile shows him muted for Cy", muteMark(C, "Ben").waitFor({ timeout: T }));
   await shot(B, "5-group-muted-you");
+  // Within half a minute of Ben unmuting, nobody can mute him again (WhatsApp's rule).
+  await B.getByRole("button", { name: "Unmute", exact: true }).click();
+  await muteMark(A, "Ben").waitFor({ state: "detached", timeout: T });
+  await tile(A, "Ben").click();
+  await check("right after Ben unmutes, Mute Ben waits", A.getByRole("dialog", { name: BEN.name }).getByRole("button", { name: /^Mute Ben/ }).and(A.locator("[disabled]")).waitFor({ timeout: T }));
+  await A.keyboard.press("Escape");
 
   // Ada pins Cy: his tile takes the big space.
   await tile(A, "Cy").click();
@@ -155,20 +183,24 @@ try {
   await tile(A, "Cy").click();
   await A.getByRole("dialog", { name: CY.name }).getByRole("button", { name: "Unpin", exact: true }).click();
 
-  // Ada opens the list of people in the call and rings Dee, who turned the call down.
+  // Ada opens the list of people in the call, then Add people, and rings Dee in.
   await A.getByRole("button", { name: "Participants", exact: true }).click();
   const people = A.getByRole("dialog", { name: "Participants" });
   await people.waitFor({ timeout: T });
   await check("the list of people says how many are in the call", people.getByText("3 in this call", { exact: true }).waitFor({ timeout: T }));
-  await check("and lists Dee among the group's others", people.getByText("Others in the group", { exact: true }).waitFor({ timeout: T }));
+  await check("and lists Dee among the group's others, with Ring", people.getByRole("button", { name: `Ring ${DEE.name}`, exact: true }).waitFor({ timeout: T }));
   await shot(A, "7-group-participants");
-  await people.getByRole("button", { name: `Ring ${DEE.name}`, exact: true }).click();
-  await check("“Ringing…” shows beside Dee", people.getByText("Ringing…", { exact: true }).waitFor({ timeout: T }));
-  const ringAgain = D.getByRole("dialog", { name: "Incoming group call" });
-  await check("Dee's phone rings again", ringAgain.waitFor({ timeout: T }));
-  await A.keyboard.press("Escape");
-  await people.waitFor({ state: "detached", timeout: T });
-  await ringAgain.getByRole("button", { name: "Accept", exact: true }).click();
+  await people.getByRole("button", { name: "Add people", exact: true }).click();
+  const add = A.getByRole("dialog", { name: "Add people" });
+  await add.waitFor({ timeout: T });
+  await add.getByRole("checkbox", { name: DEE.name }).click();
+  await shot(A, "7b-add-people");
+  await add.getByRole("button", { name: "Add to call", exact: true }).click();
+  const deeRing = D.getByRole("dialog", { name: "Incoming group call" });
+  await check("Dee is rung", deeRing.waitFor({ timeout: T }));
+  await check("and her ring shows who's in the call", deeRing.getByText("3 in this call", { exact: true }).waitFor({ timeout: T }));
+  await shot(D, "7c-group-ring");
+  await deeRing.getByRole("button", { name: "Join", exact: true }).click();
   await D.waitForURL(/\/group-call\//, { timeout: T });
   await check("Dee joins, and Ada sees “Dee joined”", A.getByText("Dee joined", { exact: true }).waitFor({ timeout: T }));
   await check("with Dee's tile on Ada's screen", tile(A, "Dee").waitFor({ timeout: T }));
@@ -181,19 +213,17 @@ try {
   await A.waitForTimeout(1500);
 
   // ----- One to one -----
-  await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
-  await A.locator(`button:has-text("${BEN.name}")`).first().click();
-  await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
-  const directUrl = A.url();
+  const directUrl = await chatWith(A, BEN);
   await B.goto(`${BASE}/chats`);
 
-  // Ada rings Ben, who turns it down with a quick message. It reaches Ada's chat with him.
+  // Ada rings Ben, who turns it down with a quick message (a phone's Message key, or the computer card's link). It reaches
+  // Ada's chat with him.
   await A.getByRole("button", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   const incoming = B.getByRole("dialog", { name: "Incoming call" });
   await incoming.waitFor({ timeout: T });
-  await incoming.getByRole("button", { name: "Reply with a message", exact: true }).click();
+  await shot(B, "9a-ring");
+  await incoming.getByRole("button", { name: PHONE ? "Message" : "Reply with a message", exact: true }).click();
   // A phone shows the replies in a sheet; a computer, inside the ring card.
   const replies = B.locator('[role="dialog"][aria-label="Reply with a message"], [role="group"][aria-label="Reply with a message"]');
   await replies.waitFor({ timeout: T });
@@ -212,6 +242,7 @@ try {
   await again.getByRole("button", { name: "Accept", exact: true }).click();
   await B.waitForURL(/\/call\//, { timeout: T });
   await A.getByText(/^\d+:\d\d$/).first().waitFor({ timeout: T });
+  await shot(A, "9b-voice-call");
   await B.getByRole("button", { name: "Turn camera on", exact: true }).click();
   await check("Ben turns his camera on, and Ada is asked “Ben switched to video”", A.getByText("Ben switched to video", { exact: true }).waitFor({ timeout: T }));
   await shot(A, "10-switch-prompt");
@@ -219,7 +250,7 @@ try {
   await check("Ada switches, and her camera comes on", A.getByRole("button", { name: "Turn camera off", exact: true }).waitFor({ timeout: T }));
   await check("and the question goes", A.getByText("Ben switched to video", { exact: true }).waitFor({ state: "detached", timeout: T }));
 
-  // Ada mutes: Ben sees it. Then she sends a heart, which floats up both screens.
+  // Ada mutes: Ben sees it. Then she sends a heart, which floats up both screens, and Ben raises his hand.
   await A.mouse.move(200, 200);
   await A.getByRole("button", { name: "Mute", exact: true }).click();
   await B.mouse.move(200, 200);
@@ -230,11 +261,56 @@ try {
   await check("Ada's ❤️ floats up Ben's screen", B.locator(".call-float", { hasText: "❤️" }).first().waitFor({ timeout: T }));
   await check("and her own", A.locator(".call-float", { hasText: "❤️" }).first().waitFor({ timeout: T }));
   await shot(B, "11-direct-reaction");
+  await fromMenu(B, "Raise hand");
+  await check("Ben raises his hand, and Ada sees it", A.getByRole("img", { name: "Ben raised a hand" }).waitFor({ timeout: T }));
+  await shot(A, "11b-direct-hand");
 
+  // Call waiting: Cy calls Ben while he's on with Ada. Cy sees "In another call"; Ben gets a card and turns it down, and
+  // his call with Ada goes on.
+  await chatWith(C, BEN);
+  await C.getByRole("button", { name: "Voice call", exact: true }).click();
+  await C.waitForURL(/\/call\//, { timeout: T });
+  await check("Cy's call says Ben is “In another call”", C.getByText("In another call", { exact: true }).waitFor({ timeout: T }));
+  const waiting = B.getByRole("dialog", { name: "Incoming call" });
+  await check("Ben gets the call waiting", waiting.getByText("Answering ends the call you’re on.", { exact: true }).waitFor({ timeout: T }));
+  await shot(B, "12-call-waiting");
+  await waiting.getByRole("button", { name: "Decline", exact: true }).click();
+  await check("Ben declines it, and Cy's call ends", C.getByText("Declined", { exact: true }).first().waitFor({ timeout: T }));
+  await check("while Ben's call with Ada goes on", B.getByRole("button", { name: "End call", exact: true }).waitFor({ timeout: T }));
+  await C.getByRole("button", { name: "Done", exact: true }).click().catch(() => {});
+
+  // Ada adds Cy to the call: it becomes a group call in a room of its own, Ben moves there with her, and Cy is rung in.
   await A.mouse.move(200, 200);
-  await A.getByRole("button", { name: "End call", exact: true }).first().click();
-  await B.getByText("Call ended", { exact: false }).first().waitFor({ timeout: T }).catch(() => {});
-  log(true, "the call ends");
+  await A.getByRole("button", { name: "Add people", exact: true }).click();
+  const addCy = A.getByRole("dialog", { name: "Add people" });
+  await addCy.waitFor({ timeout: T });
+  await addCy.getByRole("checkbox", { name: CY.name }).click();
+  await addCy.getByRole("button", { name: "Add to call", exact: true }).click();
+  await check("Ada's call moves to a room of its own", A.waitForURL(/\/call-room\//, { timeout: T }));
+  await check("and Ben's moves with it", B.waitForURL(/\/call-room\//, { timeout: T }));
+  const cyRing = C.getByRole("dialog", { name: "Incoming group call" });
+  await check("Cy is rung", cyRing.waitFor({ timeout: T }));
+  await cyRing.getByRole("button", { name: "Join", exact: true }).click();
+  await check("Cy joins the room", C.waitForURL(/\/call-room\//, { timeout: T }));
+  await check("and Ada sees Ben and Cy in it", Promise.all([tile(A, "Ben").waitFor({ timeout: T }), tile(A, "Cy").waitFor({ timeout: T })]));
+  await shot(A, "13-added-to-call");
+  // Each leaves, and the call is over for them before they go on (leaving is a request a page change would cut off).
+  for (const p of [A, B, C]) {
+    await p.getByRole("button", { name: "Leave call", exact: true }).click().catch(() => {});
+    await p.getByRole("button", { name: "Done", exact: true }).waitFor({ timeout: T }).catch(() => {});
+  }
+
+  // Nobody answers: Ada calls Dee, who doesn't pick up. After the ring runs out, Ada sees WhatsApp's "No answer" with
+  // Record voice message, which opens the chat with the microphone recording.
+  await chatWith(A, DEE);
+  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  await A.waitForURL(/\/call\//, { timeout: T });
+  await check("Dee's call rings out to “No answer”", A.getByText("No answer", { exact: true }).first().waitFor({ timeout: 70_000 }));
+  await shot(A, "14-no-answer");
+  await A.getByRole("button", { name: "Record voice message", exact: true }).click();
+  await check("Record voice message opens the chat, recording", A.getByRole("timer", { name: "Recording…" }).waitFor({ timeout: T }));
+  await shot(A, "15-recording");
+  await A.getByRole("button", { name: "Cancel recording", exact: true }).click().catch(() => {});
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);
   for (const [n, p] of [["a", A], ["b", B], ["c", C], ["d", D]]) await p.screenshot({ path: path.join(OUT, `fail-${n}.png`) }).catch(() => {});

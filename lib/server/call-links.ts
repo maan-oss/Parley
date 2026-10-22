@@ -20,6 +20,8 @@ export interface CallLinkRow {
   created_at: number;
   expires_at: number;
   ended_at: number | null;
+  // "Require approval to join": someone who opens the link waits until its maker lets them in (lib/server/calls.ts).
+  approval: boolean;
 }
 
 export type LinkState = "open" | "expired" | "ended";
@@ -36,21 +38,25 @@ function isLinkId(id: unknown): id is string {
 
 export async function linkById(id: string): Promise<CallLinkRow | undefined> {
   if (!isLinkId(id)) return undefined;
-  return await one<CallLinkRow>("SELECT id, creator_id, media, created_at, expires_at, ended_at FROM call_links WHERE id = ?", [id]);
+  return await one<CallLinkRow>("SELECT id, creator_id, media, created_at, expires_at, ended_at, approval FROM call_links WHERE id = ?", [id]);
 }
 
 export async function linkByToken(token: string): Promise<CallLinkRow | undefined> {
   if (typeof token !== "string" || !TOKEN.test(token)) return undefined;
-  return await one<CallLinkRow>("SELECT id, creator_id, media, created_at, expires_at, ended_at FROM call_links WHERE token_hash = ?", [sha256(token)]);
+  return await one<CallLinkRow>("SELECT id, creator_id, media, created_at, expires_at, ended_at, approval FROM call_links WHERE token_hash = ?", [sha256(token)]);
 }
 
 // Makes a link. The token is returned once, to the person who made it, and never stored.
-export async function insertLink(creatorId: string, media: CallMedia): Promise<{ row: CallLinkRow; token: string }> {
+export async function insertLink(creatorId: string, media: CallMedia, approval = false): Promise<{ row: CallLinkRow; token: string }> {
   const token = randomToken();
   const now = Date.now();
-  const row: CallLinkRow = { id: `cl_${randomUUID()}`, creator_id: creatorId, media, created_at: now, expires_at: now + CALL_LINK_HOURS * 3_600_000, ended_at: null };
-  await run("INSERT INTO call_links (id, token_hash, creator_id, media, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)", [row.id, sha256(token), creatorId, media, row.created_at, row.expires_at]);
+  const row: CallLinkRow = { id: `cl_${randomUUID()}`, creator_id: creatorId, media, created_at: now, expires_at: now + CALL_LINK_HOURS * 3_600_000, ended_at: null, approval };
+  await run("INSERT INTO call_links (id, token_hash, creator_id, media, created_at, expires_at, approval) VALUES (?, ?, ?, ?, ?, ?, ?)", [row.id, sha256(token), creatorId, media, row.created_at, row.expires_at, approval]);
   return { row, token };
+}
+
+export async function setApproval(id: string, on: boolean): Promise<void> {
+  await run("UPDATE call_links SET approval = ? WHERE id = ?", [on, id]);
 }
 
 export async function endLink(id: string, at = Date.now()): Promise<void> {
@@ -77,7 +83,7 @@ export async function audience(row: CallLinkRow): Promise<string[]> {
 }
 
 function linkInfo(row: CallLinkRow): CallLinkInfo {
-  return { id: row.id, creatorId: row.creator_id, expiresAt: row.expires_at, ...(row.ended_at ? { endedAt: row.ended_at } : {}) };
+  return { id: row.id, creatorId: row.creator_id, expiresAt: row.expires_at, ...(row.ended_at ? { endedAt: row.ended_at } : {}), ...(row.approval ? { approval: true } : {}) };
 }
 
 // One call log entry per link per person, with a stable id, so later calls through the link update it.

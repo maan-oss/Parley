@@ -484,4 +484,8 @@ export const fr: Translation<typeof en> = {
   "storage.usage": "Utilisation du réseau",
   "storage.usageNote": "Ce que ce navigateur a envoyé et reçu depuis le {date}. Les appels ne sont pas comptés : leur son et leur image passent directement entre les appareils.",
   "storage.resetUsage": "Réinitialiser les compteurs",
+  "privacy.protectIp": "Protéger l’adresse IP dans les appels",
+  "privacy.protectIpSub": "Vos appels passent par le relais de Parley, pour que les personnes que vous appelez ne puissent pas voir votre adresse IP. La qualité des appels peut être légèrement inférieure.",
+  "privacy.cameraEffects": "Autoriser les effets de caméra",
+  "privacy.cameraEffectsSub": "Filtres et arrière-plans pour votre caméra pendant les appels vidéo. Si l’option est désactivée, le bouton des effets est masqué.",
 };

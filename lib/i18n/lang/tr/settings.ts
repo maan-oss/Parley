@@ -484,4 +484,8 @@ export const tr: Translation<typeof en> = {
   "storage.usage": "Ağ kullanımı",
   "storage.usageNote": "{date} tarihinden beri bu tarayıcının gönderdiği ve aldığı veriler. Aramalar sayılmaz: sesleri ve görüntüleri cihazlar arasında doğrudan gider.",
   "storage.resetUsage": "Sayaçları sıfırla",
+  "privacy.protectIp": "Aramalarda IP adresini koru",
+  "privacy.protectIpSub": "Aramalarınız Parley’nin aktarma sunucusu üzerinden geçer, böylece aradığınız kişiler IP adresinizi göremez. Arama kalitesi biraz düşebilir.",
+  "privacy.cameraEffects": "Kamera efektlerine izin ver",
+  "privacy.cameraEffectsSub": "Görüntülü aramalarda kameranız için filtreler ve arka planlar. Kapalıyken efekt düğmesi gizlenir.",
 };

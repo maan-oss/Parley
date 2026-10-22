@@ -19,4 +19,7 @@ export const ms: Translation<typeof en> = {
   "incoming.voice": "Panggilan suara kumpulan masuk",
   "incoming.video": "Panggilan video kumpulan masuk",
   "incoming.from": "{name} memulakan panggilan",
+  "end.lobbyClosed": "Panggilan tamat sebelum anda dibenarkan masuk",
+  "end.removed": "Anda telah dialih keluar daripada panggilan oleh {name}",
+  "end.transferred": "Anda menyertai panggilan ini pada peranti lain",
 };

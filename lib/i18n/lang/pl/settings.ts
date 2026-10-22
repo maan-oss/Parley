@@ -500,4 +500,8 @@ export const pl: Translation<typeof en> = {
   "storage.usage": "Użycie sieci",
   "storage.usageNote": "Ile ta przeglądarka wysłała i odebrała od {date}. Połączenia nie są liczone: ich dźwięk i obraz idą bezpośrednio między urządzeniami.",
   "storage.resetUsage": "Wyzeruj liczniki",
+  "privacy.protectIp": "Chroń adres IP w połączeniach",
+  "privacy.protectIpSub": "Twoje połączenia przechodzą przez serwer przekaźnikowy Parley, więc osoby, do których dzwonisz, nie widzą Twojego adresu IP. Jakość połączenia może być nieco niższa.",
+  "privacy.cameraEffects": "Zezwalaj na efekty kamery",
+  "privacy.cameraEffectsSub": "Filtry i tła dla Twojej kamery w połączeniach wideo. Po wyłączeniu przycisk efektów jest ukryty.",
 };

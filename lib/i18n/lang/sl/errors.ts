@@ -320,4 +320,9 @@ export const sl: Translation<typeof en> = {
   "pin.wrongWait_other": "Napačen PIN. Preveč poskusov, zato počakajte {count} sekund, preden poskusite znova.",
   "export.unreadable": "Vaših podatkov ni bilo mogoče prebrati.",
   "appLock.storage": "Ta brskalnik ne shranjuje PIN-a zaklepa aplikacije, zato zaklepa aplikacije tukaj ni mogoče vklopiti.",
+  "calls.onlyCreatorApproves": "Osebe lahko spusti noter le oseba, ki je ustvarila to povezavo.",
+  "calls.onlyCreatorRemoves": "Osebe lahko iz klica odstrani le oseba, ki je ustvarila to povezavo.",
+  "calls.removedFromCall": "Odstranjeni ste bili iz tega klica.",
+  "calls.waitApproval": "Čakanje, da vas gostitelj spusti noter.",
+  "calls.lobbyFull": "Na pridružitev temu klicu čaka preveč oseb. Poskusite znova pozneje.",
 };

@@ -19,4 +19,7 @@ export const de: Translation<typeof en> = {
   "incoming.voice": "Eingehender Gruppen-Sprachanruf",
   "incoming.video": "Eingehender Gruppen-Videoanruf",
   "incoming.from": "{name} hat den Anruf gestartet",
+  "end.lobbyClosed": "Der Anruf wurde beendet, bevor Sie hereingelassen wurden",
+  "end.removed": "{name} hat Sie aus dem Anruf entfernt",
+  "end.transferred": "Sie sind diesem Anruf auf einem anderen Gerät beigetreten",
 };

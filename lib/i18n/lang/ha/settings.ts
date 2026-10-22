@@ -484,4 +484,8 @@ export const ha: Translation<typeof en> = {
   "storage.usage": "Amfanin hanyar sadarwa",
   "storage.usageNote": "Abin da wannan burauza ta aika kuma ta karɓa tun {date}. Ba a ƙidaya kira: sautinsu da hotonsu suna tafiya kai tsaye tsakanin na'urori.",
   "storage.resetUsage": "Sake saita ƙidaya",
+  "privacy.protectIp": "Kare adireshin IP a kira",
+  "privacy.protectIpSub": "Kiraye-kirayenku suna wucewa ta sabar isarwa ta Parley, don haka mutanen da kuke kira ba za su iya ganin adireshin IP ɗinku ba. Ingancin kira na iya raguwa kaɗan.",
+  "privacy.cameraEffects": "Ba da izinin tasirin kyamara",
+  "privacy.cameraEffectsSub": "Matatu da bayanan baya don kyamararku a kiran bidiyo. Idan a kashe yake, za a ɓoye maɓallin tasirai.",
 };

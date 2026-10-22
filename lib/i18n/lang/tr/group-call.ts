@@ -19,4 +19,7 @@ export const tr: Translation<typeof en> = {
   "incoming.voice": "Gelen grup sesli araması",
   "incoming.video": "Gelen grup görüntülü araması",
   "incoming.from": "{name} aramayı başlattı",
+  "end.lobbyClosed": "Siz içeri alınmadan arama sona erdi",
+  "end.removed": "{name} sizi aramadan çıkardı",
+  "end.transferred": "Bu aramaya başka bir cihazdan katıldınız",
 };

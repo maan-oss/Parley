@@ -484,4 +484,8 @@ export const de: Translation<typeof en> = {
   "storage.usage": "Netzwerknutzung",
   "storage.usageNote": "Was dieser Browser seit dem {date} gesendet und empfangen hat. Anrufe werden nicht gezählt, denn Ton und Bild gehen direkt zwischen den Geräten.",
   "storage.resetUsage": "Zähler zurücksetzen",
+  "privacy.protectIp": "IP-Adresse in Anrufen schützen",
+  "privacy.protectIpSub": "Ihre Anrufe laufen über den Relay-Server von Parley, sodass die Personen, die Sie anrufen, Ihre IP-Adresse nicht sehen können. Die Anrufqualität kann etwas geringer sein.",
+  "privacy.cameraEffects": "Kameraeffekte erlauben",
+  "privacy.cameraEffectsSub": "Filter und Hintergründe für Ihre Kamera in Videoanrufen. Wenn ausgeschaltet, wird die Effekte-Schaltfläche ausgeblendet.",
 };

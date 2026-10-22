@@ -19,4 +19,7 @@ export const hi: Translation<typeof en> = {
   "incoming.voice": "आने वाली ग्रुप वॉइस कॉल",
   "incoming.video": "आने वाली ग्रुप वीडियो कॉल",
   "incoming.from": "{name} ने कॉल शुरू की",
+  "end.lobbyClosed": "आपको अंदर आने देने से पहले ही कॉल खत्म हो गई",
+  "end.removed": "{name} ने आपको कॉल से हटा दिया है",
+  "end.transferred": "आप किसी दूसरे डिवाइस पर इस कॉल में शामिल हो गए हैं",
 };

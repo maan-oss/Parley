@@ -484,4 +484,8 @@ export const nl: Translation<typeof en> = {
   "storage.usage": "Netwerkgebruik",
   "storage.usageNote": "Wat deze browser sinds {date} heeft verzonden en ontvangen. Gesprekken tellen niet mee: hun geluid en beeld gaan rechtstreeks tussen apparaten.",
   "storage.resetUsage": "Tellers opnieuw instellen",
+  "privacy.protectIp": "IP-adres beschermen in oproepen",
+  "privacy.protectIpSub": "Uw oproepen lopen via de relayserver van Parley, zodat de mensen die u belt uw IP-adres niet kunnen zien. De gesprekskwaliteit kan iets lager zijn.",
+  "privacy.cameraEffects": "Camera-effecten toestaan",
+  "privacy.cameraEffectsSub": "Filters en achtergronden voor uw camera in videooproepen. Als dit uit staat, is de effectenknop verborgen.",
 };

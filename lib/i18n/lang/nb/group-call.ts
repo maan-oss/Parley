@@ -19,4 +19,7 @@ export const nb: Translation<typeof en> = {
   "incoming.voice": "Innkommende gruppe-stemmesamtale",
   "incoming.video": "Innkommende gruppe-videosamtale",
   "incoming.from": "{name} startet samtalen",
+  "end.lobbyClosed": "Samtalen ble avsluttet før du ble sluppet inn",
+  "end.removed": "Du ble fjernet fra samtalen av {name}",
+  "end.transferred": "Du ble med i denne samtalen på en annen enhet",
 };

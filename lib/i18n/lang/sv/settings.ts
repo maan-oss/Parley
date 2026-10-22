@@ -486,4 +486,8 @@ export const sv: Translation<typeof en> = {
   "storage.usage": "Nätverksanvändning",
   "storage.usageNote": "Vad den här webbläsaren har skickat och tagit emot sedan {date}. Samtal räknas inte: deras ljud och bild går direkt mellan enheterna.",
   "storage.resetUsage": "Nollställ räknarna",
+  "privacy.protectIp": "Skydda IP-adress i samtal",
+  "privacy.protectIpSub": "Era samtal går via Parleys relä, så de ni ringer kan inte se er IP-adress. Samtalskvaliteten kan bli något sämre.",
+  "privacy.cameraEffects": "Tillåt kameraeffekter",
+  "privacy.cameraEffectsSub": "Filter och bakgrunder för er kamera i videosamtal. När det är av döljs effektknappen.",
 };

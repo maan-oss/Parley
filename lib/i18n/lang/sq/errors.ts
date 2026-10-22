@@ -306,4 +306,9 @@ export const sq: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN i gabuar. Shumë përpjekje, prandaj prisni {count} sekonda para tjetrës.",
   "export.unreadable": "Të dhënat tuaja nuk u lexuan dot.",
   "appLock.storage": "Ky shfletues nuk e ruan PIN-in e kyçjes së aplikacionit, ndaj kyçja e aplikacionit nuk mund të aktivizohet këtu.",
+  "calls.onlyCreatorApproves": "Vetëm personi që e krijoi këtë link mund t’i lejojë të tjerët të hyjnë.",
+  "calls.onlyCreatorRemoves": "Vetëm personi që e krijoi këtë link mund të heqë persona nga telefonata.",
+  "calls.removedFromCall": "U hoqët nga kjo telefonatë.",
+  "calls.waitApproval": "Po pritet që organizatori t’ju lejojë të hyni.",
+  "calls.lobbyFull": "Shumë persona po presin të bashkohen me këtë telefonatë. Provoni përsëri më vonë.",
 };

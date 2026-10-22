@@ -19,4 +19,7 @@ export const sq: Translation<typeof en> = {
   "incoming.voice": "Telefonatë grupi me zë në hyrje",
   "incoming.video": "Telefonatë grupi me video në hyrje",
   "incoming.from": "{name} filloi telefonatën",
+  "end.lobbyClosed": "Telefonata përfundoi para se t’ju lejonin të hyni",
+  "end.removed": "{name} ju hoqi nga telefonata",
+  "end.transferred": "U bashkuat me këtë telefonatë në një pajisje tjetër",
 };

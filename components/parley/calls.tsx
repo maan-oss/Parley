@@ -2,10 +2,11 @@
 
 import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Delete, EllipsisVertical, Grid3x3, Link2, Link2Off, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Video, Plus } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Delete, EllipsisVertical, Grid3x3, Info, Link2, Link2Off, Lock, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Video, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
-import { callableUser, revokeCallLink } from "@/app/actions";
+import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
+import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { ActionMenu, Avatar, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick } from "./ui";
@@ -42,9 +43,30 @@ export function CallsScreen() {
   const [linkSheet, setLinkSheet] = useState<{ open: boolean; id: string | null }>({ open: false, id: null });
   const now = useNow(30_000);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  // Call info: the calls an entry stands for, as WhatsApp's info page for a call lists them.
+  const [info, setInfo] = useState<string[] | null>(null);
 
   // Missed means calls that came in and weren't answered, as in WhatsApp: not my own calls that went unanswered.
   const calls = useMemo(() => state.calls.filter((c) => (tab === "all" ? true : !c.link && c.direction === "in" && c.result === "missed")), [state.calls, tab]);
+  // Calls in a row with the same person (or group), the same way and with the same outcome, on the same day, show as one
+  // entry with a count, as WhatsApp's log does ("Ben (3)").
+  const rows = useMemo(() => {
+    const out: { call: CallLog; ids: string[] }[] = [];
+    const key = (c: CallLog) => `${c.link ? `link:${c.link.id}` : (c.chatId ?? c.userId)}|${c.direction}|${c.result === "answered" ? "a" : "m"}|${c.media}`;
+    const day = (at: number) => new Date(at).toDateString();
+    for (const c of calls) {
+      const last = out.at(-1);
+      if (last && !c.link && key(last.call) === key(c) && day(last.call.at) === day(c.at)) last.ids.push(c.id);
+      else out.push({ call: c, ids: [c.id] });
+    }
+    return out;
+  }, [calls]);
+  // Group calls going on now in this person's groups, that they aren't in: WhatsApp's "Ongoing" card, with Join.
+  const ongoing = Object.entries(group.live).flatMap(([chatId, live]) => {
+    const chat = state.chats.find((c) => c.id === chatId && c.kind === "group");
+    if (!chat || !live.callId || (group.chatId === chatId && group.phase === "live")) return [];
+    return [{ chat, live }];
+  });
 
   // Dialling checks the person can be called; the call screen takes it from there, and starting the call makes them a contact.
   const dial = async (id: string, media: CallMedia) => {
@@ -84,20 +106,27 @@ export function CallsScreen() {
       return items;
     }
     const grp = c.chatId ? state.chats.find((x) => x.id === c.chatId) : undefined;
+    const infoItem: MenuItem = { key: "info", label: t("calls.info.title"), icon: Info, onSelect: () => setInfo(rows.find((r) => r.call.id === c.id)?.ids ?? [c.id]) };
     if (grp) {
       return [
+        infoItem,
         { key: "voice", label: t("calls.voiceCall"), icon: Phone, onSelect: () => router.push(groupCallHref(grp.id, "voice", group.live[grp.id])) },
         { key: "video", label: t("calls.videoCall"), icon: Video, onSelect: () => router.push(groupCallHref(grp.id, "video", group.live[grp.id])) },
-        { key: "del", label: t("calls.menu.deleteFromLog"), icon: Trash2, danger: true, divider: true, onSelect: () => act({ type: "removeCall", id: c.id }) },
+        { key: "del", label: t("calls.menu.deleteFromLog"), icon: Trash2, danger: true, divider: true, onSelect: () => removeRow(c.id) },
       ];
     }
     const u = state.users[c.userId];
     return [
+      infoItem,
       { key: "back", label: t("calls.callName", { name: u?.name.split(" ")[0] ?? t("common.unknown") }), icon: Phone, onSelect: () => void dial(c.userId, "voice") },
       { key: "video", label: t("calls.videoCall"), icon: Video, onSelect: () => void dial(c.userId, "video") },
       { key: "fav", label: state.favorites.includes(c.userId) ? t("calls.menu.removeFavorite") : t("calls.menu.addFavorite"), icon: Star, onSelect: () => act({ type: "favorite", userId: c.userId, value: !state.favorites.includes(c.userId) }), divider: true },
-      { key: "del", label: t("calls.menu.deleteFromLog"), icon: Trash2, danger: true, onSelect: () => act({ type: "removeCall", id: c.id }) },
+      { key: "del", label: t("calls.menu.deleteFromLog"), icon: Trash2, danger: true, onSelect: () => removeRow(c.id) },
     ];
+  };
+  // Deleting an entry that stands for several calls deletes them all.
+  const removeRow = (id: string) => {
+    for (const x of rows.find((r) => r.call.id === id)?.ids ?? [id]) act({ type: "removeCall", id: x });
   };
 
   const headerItems: MenuItem[] = [
@@ -145,11 +174,12 @@ export function CallsScreen() {
           <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
         </div>
 
-        <NewCallLinkRow onClick={() => setLinkSheet({ open: true, id: null })} />
-
-        {favorites.length > 0 && (
-          <div className="no-scrollbar mt-5 flex gap-4 overflow-x-auto px-5 pb-1 md:px-6">
-            {favorites.map((u, i) => (
+        {/* WhatsApp's row of shortcuts: call someone, schedule a call, the keypad, then the favourites, then a way to pick them. */}
+        <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-5 flex gap-4 overflow-x-auto px-5 pb-1 md:px-6">
+          <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={() => setNewCall(true)} />
+          <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />
+          <Shortcut icon={Grid3x3} label={t("calls.header.keypad")} onClick={() => setKeypad(true)} />
+          {favorites.map((u, i) => (
               <motion.button
                 key={u.id}
                 initial={firstShow ? { opacity: 0, y: 8 } : false}
@@ -164,14 +194,45 @@ export function CallsScreen() {
                 <span className="w-full truncate text-center text-[12.5px] font-medium">{u.name.split(" ")[0]}</span>
               </motion.button>
             ))}
-          </div>
+          <Shortcut icon={Star} label={t("calls.shortcuts.favorites")} onClick={() => setFavPick(true)} />
+        </div>
+
+        <NewCallLinkRow onClick={() => setLinkSheet({ open: true, id: null })} />
+
+        {ongoing.length > 0 && (
+          <>
+            <h3 className="px-5 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.ongoing.title")}</h3>
+            <ul role="list" aria-label={t("calls.ongoing.title")} className="mx-0 md:mx-2">
+              {ongoing.map(({ chat, live }) => (
+                <li key={chat.id} className="flex items-center gap-3.5 px-5 py-2.5 md:rounded-2xl md:px-3">
+                  <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={48} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15.5px] font-semibold">{chat.name}</span>
+                    <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+                      {live.media === "video" ? <Video size={14} aria-hidden /> : <Phone size={14} aria-hidden />}
+                      <span className="truncate">{t(live.media === "video" ? "calls.ongoing.video" : "calls.ongoing.voice")} · {t("calls.participants.title", { count: live.count })}</span>
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => router.push(groupCallHref(chat.id, live.media, live))}
+                    aria-label={live.members?.includes(state.me.id) ? t("calls.start.joinHereLabel") : t("calls.ongoing.joinName", { name: chat.name })}
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.97]"
+                  >
+                    {live.media === "video" ? <Video size={15} aria-hidden /> : <Phone size={15} fill="currentColor" strokeWidth={1.4} aria-hidden />}
+                    {live.members?.includes(state.me.id) ? t("calls.start.joinHere") : t("calls.ongoing.join")}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
 
         <UpcomingCalls onEdit={(call) => setScheduling({ open: true, call })} />
 
         <h3 className="px-5 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.recent")}</h3>
         <ul role="list" aria-label={t("calls.recent")} className="mx-0 md:mx-2">
-          {calls.map((c, i) => {
+          {rows.map(({ call: c, ids }, i) => {
             const link = c.link;
             if (link) {
               return (
@@ -211,7 +272,10 @@ export function CallsScreen() {
                   >
                     <Avatar name={who.name} hue={who.hue} photo={who.photo} size={48} />
                     <span className="min-w-0 flex-1">
-                      <span className={cn("block truncate text-[15.5px] font-semibold", missedIn && "text-(--danger)")}>{who.name}</span>
+                      <span className={cn("block truncate text-[15.5px] font-semibold", missedIn && "text-(--danger)")}>
+                        {who.name}
+                        {ids.length > 1 && <span className="font-normal"> {t("calls.log.repeat", { count: format.number(ids.length) })}</span>}
+                      </span>
                       <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
                         <Arrow size={14} strokeWidth={2} className={cn("shrink-0", !missedIn && "rtl:-scale-x-100", missedIn && "text-(--danger)")} aria-hidden />
                         <span className="flex min-w-0">
@@ -237,6 +301,11 @@ export function CallsScreen() {
           })}
         </ul>
         {calls.length === 0 && <Empty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} />}
+        {/* As WhatsApp's Calls tab ends. */}
+        <p className="flex items-center justify-center gap-1.5 px-6 pt-6 pb-8 text-center text-[12.5px] text-muted-foreground">
+          <Lock size={12} strokeWidth={2.4} aria-hidden />
+          {t("calls.footer.encrypted")}
+        </p>
       </ScrollPage>
 
       <Keypad open={keypad} onClose={() => setKeypad(false)} onDial={(id) => void dial(id, "voice")} />
@@ -254,9 +323,22 @@ export function CallsScreen() {
       <ScheduleSheet open={scheduling.open} onClose={() => setScheduling((s) => ({ ...s, open: false }))} initial={scheduling.call} />
       <CallLinkSheet open={linkSheet.open} onClose={() => setLinkSheet((s) => ({ ...s, open: false }))} linkId={linkSheet.id} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      <CallInfoSheet ids={info} onClose={() => setInfo(null)} onCall={(c, media) => (c.chatId ? router.push(groupCallHref(c.chatId, media, group.live[c.chatId])) : void dial(c.userId, media))} />
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? callItems(menu.call) : []} title={menu ? menuTitle(menu.call) : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
     </>
+  );
+}
+
+// One of the round shortcuts at the top of Calls, with its name under it, the size of a favourite's picture.
+function Shortcut({ icon: Icon, label, onClick }: { icon: typeof Phone; label: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="group flex w-[68px] shrink-0 flex-col items-center gap-1.5">
+      <span className="metal grid size-[60px] place-items-center rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
+        <Icon size={23} strokeWidth={1.9} aria-hidden />
+      </span>
+      <span className="w-full truncate text-center text-[12.5px] font-medium">{label}</span>
+    </button>
   );
 }
 
@@ -390,3 +472,77 @@ function FavoritesPicker({ open, onClose }: { open: boolean; onClose: () => void
   );
 }
 
+
+// Call info, as WhatsApp's: who (or which group), Message, Voice and Video, and each call the entry stands for with its day,
+// time, which way it went and how long it lasted (or that it was missed, declined or not answered).
+function CallInfoSheet({ ids, onClose, onCall }: { ids: string[] | null; onClose: () => void; onCall: (c: CallLog, media: CallMedia) => void }) {
+  const { state, toast } = useApp();
+  const { t, format, errorText } = useI18n();
+  const router = useRouter();
+  const calls = (ids ?? []).map((id) => state.calls.find((c) => c.id === id)).filter((c): c is CallLog => !!c);
+  const first = calls[0];
+  const grp = first?.chatId ? state.chats.find((x) => x.id === first.chatId) : undefined;
+  const user = first && !grp ? state.users[first.userId] : undefined;
+  const name = grp?.name ?? user?.name ?? t("common.unknown");
+  const message = async () => {
+    if (!first) return;
+    onClose();
+    if (grp) return router.push(`/chats/${grp.id}`);
+    const r = await openDirect(first.userId);
+    if (!r.ok) return toast(errorText(r));
+    router.push(`/chats/${r.chatId}`);
+  };
+  const outcome = (c: CallLog) => {
+    if (c.result === "answered") return lengthOf(c.duration, t);
+    if (c.direction === "in") return t("calls.filter.missed");
+    return c.result === "declined" ? t("calls.log.declined") : t("calls.end.noAnswer");
+  };
+  return (
+    <Sheet open={!!ids && !!first} onClose={onClose} title={t("calls.info.title")}>
+      {first && (
+        <div className="px-5 pb-6 md:px-6">
+          <div className="flex flex-col items-center gap-2 pt-1 text-center">
+            <Avatar name={name} hue={grp?.hue ?? user?.hue ?? 200} photo={grp?.photo ?? user?.photo} size={72} />
+            <p className="max-w-full truncate text-[18px] font-semibold">{name}</p>
+          </div>
+          <div className="mt-4 flex justify-center gap-3">
+            {[
+              { key: "msg", label: t("calls.incoming.message"), icon: MessageSquareText, run: () => void message() },
+              { key: "voice", label: t("calls.voice"), icon: Phone, run: () => { onClose(); onCall(first, "voice"); } },
+              { key: "video", label: t("calls.video"), icon: Video, run: () => { onClose(); onCall(first, "video"); } },
+            ].map((b) => (
+              <button key={b.key} type="button" onClick={b.run} className="glass flex w-[92px] flex-col items-center gap-1.5 rounded-[18px] py-3 text-[13px] font-medium transition-transform active:scale-[0.97]">
+                <b.icon size={20} strokeWidth={1.9} className="text-(--fresh-ink)" aria-hidden />
+                {b.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-5 px-1 text-[13px] font-semibold text-muted-foreground" suppressHydrationWarning>
+            {format.dayLabel(first.at)}
+          </p>
+          <ul className="mt-1.5">
+            {calls.map((c) => {
+              const missed = c.result !== "answered";
+              const Arrow = c.direction === "out" ? ArrowUpRight : ArrowDownLeft;
+              return (
+                <li key={c.id} className="flex items-center gap-3 px-1 py-2.5">
+                  <Arrow size={18} strokeWidth={2.2} className={cn("shrink-0", missed ? "text-(--danger)" : "text-(--fresh-ink)")} aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px]">{c.direction === "out" ? t("calls.log.outgoing") : t("calls.log.incoming")}</span>
+                    <span className="block text-[13px] text-muted-foreground" suppressHydrationWarning>
+                      {format.clock(c.at)}
+                    </span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1.5 text-[13.5px] text-muted-foreground">
+                    {c.media === "video" ? <Video size={15} aria-hidden /> : <Phone size={15} aria-hidden />}
+                    {outcome(c)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </Sheet>
+  );
+}

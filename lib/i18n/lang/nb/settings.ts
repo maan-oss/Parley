@@ -484,4 +484,8 @@ export const nb: Translation<typeof en> = {
   "storage.usage": "Nettverksbruk",
   "storage.usageNote": "Det denne nettleseren har sendt og mottatt siden {date}. Samtaler telles ikke med: lyden og bildet deres går direkte mellom enhetene.",
   "storage.resetUsage": "Nullstill tellerne",
+  "privacy.protectIp": "Beskytt IP-adressen i samtaler",
+  "privacy.protectIpSub": "Samtalene dine går via Parleys relé, så de du ringer, kan ikke se IP-adressen din. Samtalekvaliteten kan bli litt lavere.",
+  "privacy.cameraEffects": "Tillat kameraeffekter",
+  "privacy.cameraEffectsSub": "Filtre og bakgrunner for kameraet ditt i videosamtaler. Av skjuler effektknappen.",
 };

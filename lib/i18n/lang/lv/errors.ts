@@ -314,4 +314,9 @@ export const lv: Translation<typeof en> = {
   "pin.wrongWait_other": "Nepareizs PIN kods. Pārāk daudz mēģinājumu, tāpēc pirms nākamā uzgaidiet {count} sekundes.",
   "export.unreadable": "Jūsu datus nevarēja nolasīt.",
   "appLock.storage": "Šis pārlūks neglabā lietotnes bloķēšanas PIN kodu, tāpēc lietotnes bloķēšanu šeit nevar ieslēgt.",
+  "calls.onlyCreatorApproves": "Tikai persona, kas izveidoja šo saiti, var ielaist cilvēkus.",
+  "calls.onlyCreatorRemoves": "Tikai persona, kas izveidoja šo saiti, var noņemt cilvēkus no tās zvana.",
+  "calls.removedFromCall": "Jūs noņēma no šī zvana.",
+  "calls.waitApproval": "Gaida, kad organizators jūs ielaidīs.",
+  "calls.lobbyFull": "Pārāk daudz cilvēku gaida, lai pievienotos šim zvanam. Mēģiniet vēlāk.",
 };

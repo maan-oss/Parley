@@ -19,4 +19,7 @@ export const bn: Translation<typeof en> = {
   "incoming.voice": "আসন্ন গ্রুপ ভয়েস কল",
   "incoming.video": "আসন্ন গ্রুপ ভিডিও কল",
   "incoming.from": "{name} কলটি শুরু করেছেন",
+  "end.lobbyClosed": "আপনাকে ভেতরে আসতে দেওয়ার আগেই কলটি শেষ হয়ে গেছে",
+  "end.removed": "{name} আপনাকে কল থেকে সরিয়ে দিয়েছেন",
+  "end.transferred": "আপনি অন্য একটি ডিভাইসে এই কলে যোগ দিয়েছেন",
 };

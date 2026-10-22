@@ -484,4 +484,8 @@ export const pt: Translation<typeof en> = {
   "storage.usage": "Uso de rede",
   "storage.usageNote": "O que este navegador enviou e recebeu desde {date}. As chamadas não são contadas: o som e a imagem delas vão direto entre os dispositivos.",
   "storage.resetUsage": "Zerar contadores",
+  "privacy.protectIp": "Proteger endereço IP nas ligações",
+  "privacy.protectIpSub": "Suas ligações passam pelo servidor de retransmissão do Parley, então as pessoas para quem você liga não conseguem ver seu endereço IP. A qualidade das ligações pode ficar um pouco menor.",
+  "privacy.cameraEffects": "Permitir efeitos de câmera",
+  "privacy.cameraEffectsSub": "Filtros e planos de fundo para sua câmera em chamadas de vídeo. Se desativado, o botão de efeitos fica oculto.",
 };

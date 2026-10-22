@@ -317,4 +317,9 @@ export const sr: Translation<typeof en> = {
   "pin.wrongWait_other": "Pogrešan PIN. Previše pokušaja, pa sačekajte {count} sekundi pre sledećeg.",
   "export.unreadable": "Vaši podaci nisu mogli da se pročitaju.",
   "appLock.storage": "Ovaj pregledač ne čuva PIN za zaključavanje aplikacije, pa se zaključavanje aplikacije ovde ne može uključiti.",
+  "calls.onlyCreatorApproves": "Samo osoba koja je napravila ovu vezu može da pušta druge u poziv.",
+  "calls.onlyCreatorRemoves": "Samo osoba koja je napravila ovu vezu može da uklanja osobe iz poziva.",
+  "calls.removedFromCall": "Uklonjeni ste iz ovog poziva.",
+  "calls.waitApproval": "Čeka se da vas domaćin pusti.",
+  "calls.lobbyFull": "Previše osoba čeka da se pridruži ovom pozivu. Pokušajte kasnije.",
 };

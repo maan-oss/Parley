@@ -19,4 +19,7 @@ export const fi: Translation<typeof en> = {
   "incoming.voice": "Saapuva ryhmän äänipuhelu",
   "incoming.video": "Saapuva ryhmän videopuhelu",
   "incoming.from": "{name} aloitti puhelun",
+  "end.lobbyClosed": "Puhelu päättyi ennen kuin teidät päästettiin sisään",
+  "end.removed": "{name} poisti teidät puhelusta",
+  "end.transferred": "Liityitte tähän puheluun toisella laitteella",
 };

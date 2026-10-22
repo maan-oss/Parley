@@ -484,4 +484,8 @@ export const hu: Translation<typeof en> = {
   "storage.usage": "Hálózathasználat",
   "storage.usageNote": "Amit ez a böngésző {date} óta küldött és fogadott. A hívások nem számítanak bele: hangjuk és képük közvetlenül az eszközök között megy.",
   "storage.resetUsage": "Számlálók nullázása",
+  "privacy.protectIp": "IP-cím védelme hívásokban",
+  "privacy.protectIpSub": "A hívásai a Parley továbbítószerverén keresztül haladnak, így akiket hív, nem látják az IP-címét. A hívás minősége kissé gyengébb lehet.",
+  "privacy.cameraEffects": "Kameraeffektusok engedélyezése",
+  "privacy.cameraEffectsSub": "Szűrők és háttérképek a kamerájához videóhívásokban. Kikapcsolva az effektusok gombja rejtve marad.",
 };

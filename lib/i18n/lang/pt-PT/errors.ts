@@ -306,4 +306,9 @@ export const ptPT: Translation<typeof en> = {
   "pin.wrongWait_other": "PIN errado. Demasiadas tentativas, por isso aguarde {count} segundos antes da seguinte.",
   "export.unreadable": "Não foi possível ler os seus dados.",
   "appLock.storage": "Este browser não guarda o PIN do bloqueio da aplicação, por isso o bloqueio da aplicação não pode ser ativado aqui.",
+  "calls.onlyCreatorApproves": "Só a pessoa que criou esta ligação pode deixar outras pessoas entrar.",
+  "calls.onlyCreatorRemoves": "Só a pessoa que criou esta ligação pode remover pessoas da chamada.",
+  "calls.removedFromCall": "Foi removido desta chamada.",
+  "calls.waitApproval": "A aguardar que o anfitrião o deixe entrar.",
+  "calls.lobbyFull": "Há demasiadas pessoas a aguardar para entrar nesta chamada. Tente novamente mais tarde.",
 };

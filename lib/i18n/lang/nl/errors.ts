@@ -306,4 +306,9 @@ export const nl: Translation<typeof en> = {
   "pin.wrongWait_other": "Verkeerde pincode. Te veel pogingen, dus wacht {count} seconden voordat u het opnieuw probeert.",
   "export.unreadable": "Uw gegevens konden niet worden gelezen.",
   "appLock.storage": "Deze browser bewaart de pincode van de appvergrendeling niet, dus de appvergrendeling kan hier niet worden aangezet.",
+  "calls.onlyCreatorApproves": "Alleen de persoon die deze link heeft gemaakt, kan mensen binnenlaten.",
+  "calls.onlyCreatorRemoves": "Alleen de persoon die deze link heeft gemaakt, kan mensen uit de oproep verwijderen.",
+  "calls.removedFromCall": "U bent uit deze oproep verwijderd.",
+  "calls.waitApproval": "Wachten tot de organisator u binnenlaat.",
+  "calls.lobbyFull": "Er wachten te veel mensen om deel te nemen aan deze oproep. Probeer het later opnieuw.",
 };

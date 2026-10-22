@@ -2,7 +2,10 @@ import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload }
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { cameraFacing, cameraVideo, captureForCall, deviceProblem } from "./call-media";
+import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic } from "./call-media";
+import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
+import { CallCamera, setEffectsChoice } from "./camera-effects";
+import type { EffectsSettings } from "@/lib/video-effects";
 
 // Browser side of a call: capture the microphone and camera, set up a WebRTC connection
 // with the other person, and use the server only to pass setup messages between the two.
@@ -51,10 +54,23 @@ export interface CallView {
   // The other person's microphone is muted; the reactions floating up the screen now.
   remoteMuted: boolean;
   reactions: CallReaction[];
+  // The connection dropped and is being made again ("Reconnecting…").
+  reconnecting: boolean;
+  // This person's hand is raised, and the other person's.
+  hand: boolean;
+  remoteHand: boolean;
+  // How good the connection is, read every few seconds once the call is up.
+  quality: CallQuality | null;
+  // The person called is on another call: it rings for them as a call waiting, and this screen says "In another call".
+  calleeBusy: boolean;
+  // Another call ringing while this one is on (call waiting). Answering it ends this one.
+  waiting: { callId: string; from: User; media: CallMedia } | null;
+  // People were added to this call, so it moved to a room of its own (a call link's room): the screen goes there.
+  movedTo: string | null;
 }
 
 interface CallApi {
-  placeCall(otherId: string, media: CallMedia): Promise<{ ok: true; callId?: string; status?: "ringing" | "unavailable" | "busy" } | Failure>;
+  placeCall(otherId: string, media: CallMedia): Promise<{ ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" } | Failure>;
   answerCall(callId: string, accept: boolean): Promise<{ ok: true } | Failure>;
   hangUp(callId: string): Promise<{ ok: true } | Failure>;
   // The setup signals go to the server sealed (lib/call-signal.ts): `seal` for the other person's devices, `open` for
@@ -63,6 +79,7 @@ interface CallApi {
   seal(to: string, payload: SignalPayload): Promise<SealedSignal>;
   open(from: string, sealed: SealedSignal): Promise<SignalPayload | null>;
   iceServers(): Promise<RTCIceServer[]>;
+  addToCall(callId: string, userIds: string[]): Promise<{ ok: true; linkId: string } | Failure>;
 }
 
 // "Use less data for calls": the most each side sends. A video picture at this rate is still clear on a phone screen.
@@ -91,7 +108,20 @@ const EMPTY: CallView = {
   error: null,
   remoteMuted: false,
   reactions: [],
+  reconnecting: false,
+  hand: false,
+  remoteHand: false,
+  quality: null,
+  calleeBusy: false,
+  waiting: null,
+  movedTo: null,
 };
+
+// How long a dropped connection is given to come back before the call ends, and how often it is tried again meanwhile.
+const RECONNECT_GIVE_UP_MS = 30_000;
+const RECONNECT_RETRY_MS = 8000;
+// How often the connection's quality is read.
+const QUALITY_EVERY_MS = 3000;
 
 // How long a reaction floats up the screen, and the least time between two from this person.
 const REACTION_MS = 2600;
@@ -109,6 +139,11 @@ export const END_KEY: Record<string, Key> = {
   permission: "calls.end.permission",
 };
 
+// Whether the ICE servers include a relay (TURN), which "Protect IP address in calls" needs.
+export function hasRelay(servers: RTCIceServer[]): boolean {
+  return servers.some((s) => (Array.isArray(s.urls) ? s.urls : [s.urls]).some((u) => /^turns?:/.test(u)));
+}
+
 export class CallController {
   private view: CallView = EMPTY;
   private listeners = new Set<() => void>();
@@ -121,12 +156,25 @@ export class CallController {
   private ice: RTCIceServer[] | null = null;
   private api: CallApi;
   private disconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private qualityTimer: ReturnType<typeof setInterval> | null = null;
+  private lastSample: QualitySample | null = null;
+  private audioSender: RTCRtpSender | null = null;
+  // The camera as the call sends it: with the person's effects on it, when they have any (camera-effects.ts).
+  private camera = new CallCamera();
   // The signals not yet sent, one after another (see send).
   private outbox: Promise<void> = Promise.resolve();
   private lessData = false;
 
   constructor(api: CallApi) {
     this.api = api;
+  }
+
+  // "Protect IP address in calls" (Settings → Privacy): the connection goes only through the server's relay, so the other
+  // person never sees this person's address. Applies from the next call. Without a relay on the server it can't apply.
+  private relayOnly = false;
+  setRelayOnly(on: boolean) {
+    this.relayOnly = on;
   }
 
   // Turned on or off from Settings → Storage and data. Applies to the call in progress as well.
@@ -169,8 +217,14 @@ export class CallController {
       return;
     }
     if (!local) return this.finish("permission", problem ?? undefined);
+    const sent = await this.withEffects(local);
+    if (this.nowPhase() !== "outgoing") {
+      sent.getTracks().forEach((t) => t.stop());
+      this.camera.stop();
+      return;
+    }
     // A camera that can't be used leaves a voice call, with the reason on screen.
-    this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, error: problem });
+    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
     const res = await this.api.placeCall(other.id, media);
     if (this.nowPhase() !== "outgoing") {
       // Ended while the call was being placed: the call that went out is taken back, so the other person isn't left ringing.
@@ -180,13 +234,15 @@ export class CallController {
     if (!res.ok) return this.finish("failed", res);
     if (res.status === "unavailable") return this.finish("unavailable");
     if (res.status === "busy") return this.finish("busy");
-    this.set({ callId: res.callId ?? null });
+    this.set({ callId: res.callId ?? null, calleeBusy: res.status === "waiting" });
   }
 
-  async accept(): Promise<void> {
+  // Answers the call ringing. `camera: false` answers a video call with this person's camera off, as WhatsApp's
+  // "Turn off your video" does: their picture can still be turned on later.
+  async accept(options: { camera?: boolean } = {}): Promise<void> {
     const { callId, media } = this.view;
     if (!callId || this.view.phase !== "incoming") return;
-    const { stream: local, problem } = await captureForCall(media);
+    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media);
     // The caller gave up while the devices were being opened: they are let go.
     if (this.nowPhase() !== "incoming") {
       local?.getTracks().forEach((t) => t.stop());
@@ -196,7 +252,13 @@ export class CallController {
       await this.api.answerCall(callId, false);
       return this.finish("permission", problem ?? undefined);
     }
-    this.set({ localStream: local, cameraOn: local.getVideoTracks().length > 0, phase: "connecting", error: problem });
+    const sent = await this.withEffects(local);
+    if (this.nowPhase() !== "incoming") {
+      sent.getTracks().forEach((t) => t.stop());
+      this.camera.stop();
+      return;
+    }
+    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, phase: "connecting", error: problem });
     try {
       await this.createPeer(callId, false);
     } catch {
@@ -214,6 +276,48 @@ export class CallController {
     this.finish("declined");
   }
 
+  // Call waiting: answering ends the call that's on and takes the one ringing, as WhatsApp's Answer does.
+  async acceptWaiting(options: { camera?: boolean } = {}): Promise<User | null> {
+    const waiting = this.view.waiting;
+    if (!waiting) return null;
+    const { callId, phase } = this.view;
+    if (callId && phase !== "ended" && phase !== "idle") await this.api.hangUp(callId).catch(() => {});
+    this.teardown();
+    this.set({ ...EMPTY, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
+    await this.accept(options);
+    return waiting.from;
+  }
+
+  // Adds people to this call, as WhatsApp's add-people button does: the call moves to a room of its own with both people in
+  // it (the other person's browser is told to move too), and the people added are rung.
+  async addPeople(userIds: string[]): Promise<{ ok: true } | Failure> {
+    const { callId, phase } = this.view;
+    if (!callId || phase !== "active") return failure("calls.ended");
+    const res = await this.api.addToCall(callId, userIds);
+    if (!res.ok) return res;
+    this.moveTo(res.linkId);
+    return { ok: true };
+  }
+
+  // The screen has gone to the room the call moved to.
+  clearMoved() {
+    if (this.view.movedTo) this.set({ movedTo: null });
+  }
+
+  // Leaves this connection quietly (no "Call ended"): the call goes on in the room.
+  private moveTo(linkId: string) {
+    this.teardown();
+    this.set({ ...EMPTY, movedTo: linkId });
+  }
+
+  // Call waiting: turns the call ringing down, and this one goes on.
+  async declineWaiting(): Promise<void> {
+    const waiting = this.view.waiting;
+    if (!waiting) return;
+    this.set({ waiting: null });
+    await this.api.answerCall(waiting.callId, false).catch(() => {});
+  }
+
   async hangUp(): Promise<void> {
     const { callId, phase } = this.view;
     if (callId && phase !== "ended") await this.api.hangUp(callId);
@@ -226,6 +330,88 @@ export class CallController {
     this.set({ muted });
     // The other side shows it, sealed like every other signal.
     if (this.view.callId) this.send(this.view.callId, { kind: "mic", muted });
+  }
+
+  // Raises this person's hand, or lowers it. The other person sees a hand at the foot of their screen.
+  toggleHand() {
+    const { callId, phase } = this.view;
+    if (!callId || phase !== "active") return;
+    const up = !this.view.hand;
+    this.set({ hand: up });
+    this.send(callId, { kind: "hand", up });
+  }
+
+  // Noise cancellation on or off. The microphone is opened again with the new setting, as browsers apply it on opening.
+  async setNoise(on: boolean): Promise<void> {
+    setDeviceChoice({ noise: on });
+    if (this.view.phase === "idle" || this.view.phase === "ended") return;
+    const track = await reopenMic();
+    if (track) await this.replaceMic(track);
+  }
+
+  // Another microphone, picked on a computer.
+  async switchMic(deviceId: string): Promise<void> {
+    setDeviceChoice({ mic: deviceId });
+    if (this.view.phase === "idle" || this.view.phase === "ended") return;
+    const track = await reopenMic();
+    if (track) await this.replaceMic(track);
+  }
+
+  // Another camera, picked on a computer. While the camera is off or a screen is shared, it's used from the next time.
+  async switchCamera(deviceId: string): Promise<void> {
+    setDeviceChoice({ camera: deviceId });
+    const cam = this.view.localStream?.getVideoTracks()[0];
+    if (!cam || this.view.sharing || this.view.phase === "idle" || this.view.phase === "ended") return;
+    const opened = await openCamera(deviceId);
+    if (!opened) return;
+    const enabled = cam.enabled;
+    this.camera.stopCamera(cam);
+    const track = await this.camera.wrap(opened);
+    track.enabled = enabled;
+    await this.videoSender?.replaceTrack(track).catch(() => {});
+    const audio = this.view.localStream?.getAudioTracks() ?? [];
+    this.set({ localStream: new MediaStream([...audio, track]), facing: "user" });
+  }
+
+  // Changes the video effects (filters, backgrounds, touch-up, low light), kept for the next call too. The camera's picture
+  // changes at once; turning effects on or all off swaps the track sent, without renegotiating.
+  async setEffects(patch: Partial<EffectsSettings>): Promise<void> {
+    setEffectsChoice(patch);
+    await this.applyEffects();
+  }
+
+  // Puts the effects as they are now on the camera: after a change, or when "Allow camera effects" is turned on or off.
+  async applyEffects(): Promise<void> {
+    const cam = this.view.localStream?.getVideoTracks()[0];
+    if (!cam || this.view.phase === "idle" || this.view.phase === "ended") return;
+    const swap = await this.camera.apply(cam);
+    if (!swap || this.view.localStream?.getVideoTracks()[0] !== cam) return swap?.done();
+    swap.track.enabled = cam.enabled;
+    if (!this.view.sharing) await this.videoSender?.replaceTrack(swap.track).catch(() => {});
+    swap.done();
+    const audio = this.view.localStream?.getAudioTracks() ?? [];
+    this.set({ localStream: new MediaStream([...audio, swap.track]) });
+  }
+
+  // The local stream with the camera as the call sends it (effects on it, when there are any).
+  private async withEffects(local: MediaStream): Promise<MediaStream> {
+    const cam = local.getVideoTracks()[0];
+    if (!cam) return local;
+    const out = await this.camera.wrap(cam);
+    return out === cam ? local : new MediaStream([...local.getAudioTracks(), out]);
+  }
+
+  // Puts a newly opened microphone in place of the old one, keeping the mute as it was.
+  private async replaceMic(track: MediaStreamTrack) {
+    if (this.view.phase === "idle" || this.view.phase === "ended") {
+      track.stop();
+      return;
+    }
+    track.enabled = !this.view.muted;
+    await this.audioSender?.replaceTrack(track).catch(() => {});
+    const old = this.view.localStream;
+    old?.getAudioTracks().forEach((t) => t.stop());
+    this.set({ localStream: new MediaStream([track, ...(old?.getVideoTracks() ?? [])]) });
   }
 
   // Sends a reaction to the other person, and floats it up this person's own screen.
@@ -271,15 +457,18 @@ export class CallController {
       this.set({ error: deviceProblem("camera", err) });
       return;
     }
-    const track = stream.getVideoTracks()[0];
-    if (!track) return;
+    const opened = stream.getVideoTracks()[0];
+    if (!opened) return;
     this.endScreenTrack();
     const old = this.view.localStream;
     old?.getVideoTracks().forEach((t) => {
       old.removeTrack(t);
       t.stop();
     });
+    this.camera.stop();
+    const track = await this.camera.wrap(opened);
     const local = new MediaStream([...(old?.getAudioTracks() ?? []), track]);
+    if (!this.videoSender) return track.stop();
     await this.videoSender.replaceTrack(track);
     this.set({ localStream: local, cameraOff: false, cameraOn: true, sharing: false, screenStream: null, facing: "user", error: null });
     this.announceVideo();
@@ -293,14 +482,15 @@ export class CallController {
     const was = this.view.facing;
     const facing = was === "user" ? "environment" : "user";
     const enabled = cam.enabled;
-    cam.stop();
+    this.camera.stopCamera(cam);
     let now: "user" | "environment" = facing;
-    let track = await cameraFacing(facing);
-    if (!track) {
+    let opened = await cameraFacing(facing);
+    if (!opened) {
       now = was;
-      track = await cameraFacing(was);
+      opened = await cameraFacing(was);
     }
-    if (!track || !this.videoSender) return;
+    if (!opened || !this.videoSender) return;
+    const track = await this.camera.wrap(opened);
     track.enabled = enabled;
     await this.videoSender.replaceTrack(track);
     const audio = this.view.localStream?.getAudioTracks() ?? [];
@@ -357,7 +547,11 @@ export class CallController {
   handle(event: CallEvent): void {
     switch (event.kind) {
       case "ring": {
-        if (this.view.phase !== "idle" && this.view.phase !== "ended") return;
+        if (this.view.phase !== "idle" && this.view.phase !== "ended") {
+          // A call coming in while this one is on: call waiting, unless one is waiting already.
+          if (event.callId !== this.view.callId && !this.view.waiting && this.view.phase !== "incoming") this.set({ waiting: { callId: event.callId, from: event.from, media: event.media } });
+          return;
+        }
         this.reset();
         this.set({ phase: "incoming", callId: event.callId, other: event.from, media: event.media, direction: "in", endReason: null, remoteMuted: false, reactions: [] });
         return;
@@ -382,12 +576,21 @@ export class CallController {
         if (event.callId === this.view.callId) this.finish("declined");
         return;
       case "ended":
+        // The call waiting stopped ringing (the caller gave up): it goes, and this call carries on.
+        if (this.view.waiting?.callId === event.callId) {
+          this.set({ waiting: null });
+          return;
+        }
         if (this.view.callId && event.callId !== this.view.callId) return;
         if (this.view.phase === "idle") return;
         this.finish(event.reason === "missed" ? "missed" : event.reason);
         return;
       case "signal":
         void this.onSealed(event.callId, event.payload);
+        return;
+      case "upgrade":
+        // The other person added people: this call moves to their room.
+        if (event.callId === this.view.callId) this.moveTo(event.linkId);
         return;
     }
   }
@@ -433,6 +636,10 @@ export class CallController {
       if (this.view.phase === "active") this.showReaction("them", payload.emoji);
       return;
     }
+    if (payload.kind === "hand") {
+      this.set({ remoteHand: payload.up });
+      return;
+    }
     if (!this.pc) return;
     const pc = this.pc;
     if (payload.kind === "ice") {
@@ -469,7 +676,7 @@ export class CallController {
   // sender, so the answer would not send video back.
   private async createPeer(callId: string, offering: boolean) {
     this.ice ??= await this.api.iceServers();
-    const pc = new RTCPeerConnection({ iceServers: this.ice });
+    const pc = new RTCPeerConnection({ iceServers: this.ice, iceTransportPolicy: this.relayOnly && hasRelay(this.ice) ? "relay" : "all" });
     this.pc = pc;
     this.remoteDescriptionSet = false;
     this.pendingIce = [];
@@ -488,18 +695,20 @@ export class CallController {
     pc.onconnectionstatechange = () => {
       const state = pc.connectionState;
       if (state === "connected") {
-        if (this.disconnectTimer) clearTimeout(this.disconnectTimer);
-        this.disconnectTimer = null;
+        this.stopReconnecting();
         if (this.view.phase !== "active") this.set({ phase: "active", startedAt: this.view.startedAt ?? Date.now() });
         this.announceVideo();
-        // A microphone muted while it rang shows on the other side from the start.
+        // A microphone muted, or a hand raised, before the connection came up shows on the other side from the start.
         if (this.view.muted) this.send(callId, { kind: "mic", muted: true });
-      } else if (state === "disconnected") {
-        this.disconnectTimer = setTimeout(() => {
-          if (this.pc === pc && pc.connectionState !== "connected") this.failCall(this.view.callId);
-        }, 6000);
-      } else if (state === "failed") {
-        this.failCall(this.view.callId);
+        if (this.view.hand) this.send(callId, { kind: "hand", up: true });
+        this.watchQuality(pc);
+      } else if (state === "disconnected" || state === "failed") {
+        // Only a call that was up reconnects; one that never connected ends.
+        if (this.view.phase !== "active") {
+          if (state === "failed") this.failCall(this.view.callId);
+          return;
+        }
+        this.startReconnecting(pc, callId, state === "failed");
       }
     };
     return pc;
@@ -513,7 +722,8 @@ export class CallController {
     const mic = local?.getAudioTracks()[0] ?? null;
     for (const t of pc.getTransceivers()) {
       const isAudio = t.receiver.track.kind === "audio";
-      if (!isAudio) this.videoSender = t.sender;
+      if (isAudio) this.audioSender = t.sender;
+      else this.videoSender = t.sender;
       t.direction = "sendrecv";
       await t.sender.replaceTrack(isAudio ? mic : cam);
     }
@@ -542,6 +752,58 @@ export class CallController {
     }
   }
 
+  // The connection dropped mid-call. The screen says "Reconnecting…" while the side that made the call asks for a fresh
+  // route (an ICE restart), now and then again every few seconds; the network may come back on its own too. If nothing
+  // has come back after half a minute, the call ends.
+  private startReconnecting(pc: RTCPeerConnection, callId: string, failed: boolean) {
+    if (!this.view.reconnecting) this.set({ reconnecting: true });
+    this.disconnectTimer ??= setTimeout(() => {
+      if (this.pc === pc && pc.connectionState !== "connected") this.failCall(this.view.callId);
+    }, RECONNECT_GIVE_UP_MS);
+    if (this.view.direction !== "out" || this.retryTimer) return;
+    const restart = async () => {
+      this.retryTimer = null;
+      if (this.pc !== pc || pc.connectionState === "connected" || this.view.callId !== callId) return;
+      try {
+        const offer = await pc.createOffer({ iceRestart: true });
+        await pc.setLocalDescription(offer);
+        this.send(callId, { kind: "offer", sdp: offer.sdp ?? "" });
+      } catch {
+        // The browser couldn't make a new offer just now; the next try may.
+      }
+      this.retryTimer = setTimeout(() => void restart(), RECONNECT_RETRY_MS);
+    };
+    // A short wait first: most drops (a Wi-Fi blip) come back by themselves.
+    this.retryTimer = setTimeout(() => void restart(), failed ? 0 : 1500);
+  }
+
+  private stopReconnecting() {
+    if (this.disconnectTimer) clearTimeout(this.disconnectTimer);
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    this.disconnectTimer = null;
+    this.retryTimer = null;
+    if (this.view.reconnecting) this.set({ reconnecting: false });
+  }
+
+  // Reads how good the connection is every few seconds while the call is up.
+  private watchQuality(pc: RTCPeerConnection) {
+    if (this.qualityTimer) return;
+    this.lastSample = null;
+    const read = async () => {
+      if (this.pc !== pc) return;
+      try {
+        const sample = sampleStats([await pc.getStats()]);
+        const quality = judgeQuality(sample, this.lastSample);
+        this.lastSample = sample;
+        if (quality !== this.view.quality) this.set({ quality });
+      } catch {
+        // No reading this time.
+      }
+    };
+    void read();
+    this.qualityTimer = setInterval(() => void read(), QUALITY_EVERY_MS);
+  }
+
   // Tells the other side what this person is sending, so their screen shows the right picture.
   private announceVideo() {
     const { callId, sharing, localStream, cameraOff } = this.view;
@@ -564,6 +826,8 @@ export class CallController {
   }
 
   private finish(reason: string, detail?: CallProblem) {
+    // A call waiting when this one ends goes on ringing, as a call coming in.
+    const waiting = this.view.waiting;
     this.teardown();
     this.set({
       phase: "ended",
@@ -576,17 +840,29 @@ export class CallController {
       remoteScreen: false,
       remoteMuted: false,
       reactions: [],
+      reconnecting: false,
+      hand: false,
+      remoteHand: false,
+      quality: null,
+      waiting: null,
       endReason: reason,
       error: detail ?? (reason === "permission" ? failure("calls.permission") : null),
       startedAt: this.view.startedAt,
       endedAt: Date.now(),
       callId: this.view.callId,
     });
+    if (waiting) this.set({ ...EMPTY, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
   }
 
   private teardown() {
     if (this.disconnectTimer) clearTimeout(this.disconnectTimer);
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    if (this.qualityTimer) clearInterval(this.qualityTimer);
     this.disconnectTimer = null;
+    this.retryTimer = null;
+    this.qualityTimer = null;
+    this.lastSample = null;
+    this.audioSender = null;
     if (this.pc) {
       this.pc.ontrack = null;
       this.pc.onicecandidate = null;
@@ -597,6 +873,7 @@ export class CallController {
     this.videoSender = null;
     this.endScreenTrack();
     this.view.localStream?.getTracks().forEach((t) => t.stop());
+    this.camera.stop();
     this.remoteTracks.clear();
     this.remoteDescriptionSet = false;
     this.pendingIce = [];

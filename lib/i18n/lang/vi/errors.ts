@@ -306,4 +306,9 @@ export const vi: Translation<typeof en> = {
   "pin.wrongWait_other": "Sai mã PIN. Nhập sai quá nhiều lần, hãy chờ {count} giây trước lần thử tiếp theo.",
   "export.unreadable": "Không thể đọc dữ liệu của bạn.",
   "appLock.storage": "Trình duyệt này không lưu mã PIN khóa ứng dụng, nên không thể bật khóa ứng dụng ở đây.",
+  "calls.onlyCreatorApproves": "Chỉ người đã tạo liên kết này mới có thể cho người khác vào.",
+  "calls.onlyCreatorRemoves": "Chỉ người đã tạo liên kết này mới có thể xóa người khác khỏi cuộc gọi của liên kết.",
+  "calls.removedFromCall": "Bạn đã bị xóa khỏi cuộc gọi này.",
+  "calls.waitApproval": "Đang chờ người tổ chức cho bạn vào.",
+  "calls.lobbyFull": "Có quá nhiều người đang chờ tham gia cuộc gọi này. Hãy thử lại sau.",
 };

@@ -484,4 +484,8 @@ export const ko: Translation<typeof en> = {
   "storage.usage": "네트워크 사용량",
   "storage.usageNote": "{date} 이후 이 브라우저가 보내고 받은 양입니다. 통화는 포함되지 않습니다. 통화의 음성과 화면은 기기끼리 직접 전달되기 때문입니다.",
   "storage.resetUsage": "카운트 초기화",
+  "privacy.protectIp": "통화 시 IP 주소 보호",
+  "privacy.protectIpSub": "통화가 Parley 릴레이를 거쳐 연결되므로 통화 상대가 내 IP 주소를 볼 수 없어요. 통화 품질이 조금 낮아질 수 있어요.",
+  "privacy.cameraEffects": "카메라 효과 허용",
+  "privacy.cameraEffectsSub": "영상 통화에서 카메라에 필터와 배경을 사용할 수 있어요. 끄면 효과 버튼이 숨겨져요.",
 };

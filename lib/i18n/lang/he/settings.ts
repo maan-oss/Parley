@@ -484,4 +484,8 @@ export const he: Translation<typeof en> = {
   "storage.usage": "שימוש ברשת",
   "storage.usageNote": "מה שהדפדפן הזה שלח וקיבל מאז {date}. שיחות אינן נספרות: הקול והתמונה שלהן עוברים ישירות בין המכשירים.",
   "storage.resetUsage": "איפוס הספירות",
+  "privacy.protectIp": "הגנה על כתובת ה-IP בשיחות",
+  "privacy.protectIpSub": "השיחות שלך עוברות דרך שרת הממסר של Parley, כך שהאנשים שאתה מתקשר אליהם לא יכולים לראות את כתובת ה-IP שלך. איכות השיחה עשויה להיות מעט נמוכה יותר.",
+  "privacy.cameraEffects": "אפשר אפקטים למצלמה",
+  "privacy.cameraEffectsSub": "פילטרים ורקעים למצלמה שלך בשיחות וידאו. כשההגדרה כבויה, כפתור האפקטים מוסתר.",
 };

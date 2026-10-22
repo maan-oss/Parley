@@ -19,4 +19,7 @@ export const ha: Translation<typeof en> = {
   "incoming.voice": "Kiran murya na rukuni mai shigowa",
   "incoming.video": "Kiran bidiyo na rukuni mai shigowa",
   "incoming.from": "{name} ne ya fara kiran",
+  "end.lobbyClosed": "Kiran ya ƙare kafin a bar ku ku shiga",
+  "end.removed": "{name} ya cire ku daga kiran",
+  "end.transferred": "Kun shiga wannan kiran a wata na'ura",
 };

@@ -315,4 +315,9 @@ export const cs: Translation<typeof en> = {
   "pin.wrongWait_other": "Špatný PIN. Příliš mnoho pokusů, takže počkejte {count} sekund před dalším.",
   "export.unreadable": "Vaše data nešlo přečíst.",
   "appLock.storage": "Tento prohlížeč PIN zámku aplikace neuchovává, takže zámek aplikace tu nelze zapnout.",
+  "calls.onlyCreatorApproves": "Pouštět lidi dovnitř může jen osoba, která tento odkaz vytvořila.",
+  "calls.onlyCreatorRemoves": "Odebírat lidi z hovoru přes tento odkaz může jen osoba, která ho vytvořila.",
+  "calls.removedFromCall": "Byli jste odebráni z tohoto hovoru.",
+  "calls.waitApproval": "Čeká se, až vás hostitel pustí dovnitř.",
+  "calls.lobbyFull": "Na připojení k tomuto hovoru čeká příliš mnoho lidí. Zkuste to později.",
 };

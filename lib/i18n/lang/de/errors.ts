@@ -305,4 +305,9 @@ export const de: Translation<typeof en> = {
   "pin.wrongWait_other": "Falsche PIN. Zu viele Versuche, daher warten Sie {count} Sekunden, bevor Sie den nächsten versuchen.",
   "export.unreadable": "Ihre Daten konnten nicht gelesen werden.",
   "appLock.storage": "Dieser Browser speichert die PIN für die App-Sperre nicht, daher kann die App-Sperre hier nicht eingeschaltet werden.",
+  "calls.onlyCreatorApproves": "Nur die Person, die diesen Link erstellt hat, kann andere hereinlassen.",
+  "calls.onlyCreatorRemoves": "Nur die Person, die diesen Link erstellt hat, kann andere aus dem Anruf entfernen.",
+  "calls.removedFromCall": "Sie wurden aus diesem Anruf entfernt.",
+  "calls.waitApproval": "Warten, bis die gastgebende Person Sie hereinlässt.",
+  "calls.lobbyFull": "Zu viele Personen warten darauf, diesem Anruf beizutreten. Versuchen Sie es später noch einmal.",
 };
