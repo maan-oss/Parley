@@ -28,6 +28,7 @@ import { MOTION_COOKIE, ROWS_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } fr
 import { EARLY_TAP_SCRIPT } from "@/lib/early-taps";
 import { cookies, headers } from "next/headers";
 import { I18nProvider } from "@/components/parley/i18n";
+import { isTimeZone, TZ_COOKIE } from "@/lib/i18n/format";
 import { RootMotion } from "@/components/parley/root-motion";
 import { ViewportHint } from "@/components/parley/viewport";
 import "./globals.css";
@@ -128,6 +129,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const strings = lang === "en" ? undefined : stringsFor(lang);
   const { locale, dir } = languageInfo(lang);
   const jar = await cookies();
+  // The zone the browser said it's in last time, so times are drawn in it from the first paint.
+  const zoneCookie = jar.get(TZ_COOKIE)?.value;
+  const timeZone = zoneCookie && isTimeZone(decodeURIComponent(zoneCookie)) ? decodeURIComponent(zoneCookie) : undefined;
   const hint = serverHint({ width: jar.get(WIDTH_COOKIE)?.value, reduceMotion: jar.get(MOTION_COOKIE)?.value, rows: jar.get(ROWS_COOKIE)?.value }, (await headers()).get("user-agent"));
   return (
     <html
@@ -143,7 +147,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="flex h-dvh flex-col overflow-hidden">
         <ViewportHint hint={hint}>
-          <I18nProvider initial={lang} strings={strings}>
+          <I18nProvider initial={lang} strings={strings} timeZone={timeZone}>
             <RootMotion>{children}</RootMotion>
           </I18nProvider>
         </ViewportHint>

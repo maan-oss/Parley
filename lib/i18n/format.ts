@@ -27,23 +27,36 @@ export interface Formatters {
   relative(value: number, unit: Intl.RelativeTimeFormatUnit): string;
 }
 
-function startOfDay(ts: number) {
-  const d = new Date(ts);
-  d.setHours(0, 0, 0, 0);
-  return d.getTime();
+// Times are drawn in the person's own time zone (the browser's). The server draws the first paint in the zone the
+// browser told it last time (the parley_tz cookie, see components/parley/i18n.tsx); without one it uses its own,
+// and the browser redraws in its zone once the page is up.
+export const TZ_COOKIE = "parley_tz";
+
+export function isTimeZone(value: unknown): value is string {
+  if (typeof value !== "string" || value.length > 64 || !/^[A-Za-z0-9_+\-/]+$/.test(value)) return false;
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-function daysAgo(ts: number) {
-  return Math.round((startOfDay(Date.now()) - startOfDay(ts)) / 86_400_000);
-}
-
-function build(lang: Lang): Formatters {
+function build(lang: Lang, timeZone?: string): Formatters {
   const locale = languageInfo(lang).locale;
-  const time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" });
-  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long" });
-  const shortWeekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
-  const fullDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" });
-  const dayMonth = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
+  const zone = timeZone ? { timeZone } : {};
+  const time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", ...zone });
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long", ...zone });
+  const shortWeekday = new Intl.DateTimeFormat(locale, { weekday: "short", ...zone });
+  const fullDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", ...zone });
+  const dayMonth = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", ...zone });
+  // Which day a moment falls on, in that zone: days since 1970.
+  const ymd = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", ...zone });
+  const dayIndex = (ts: number) => {
+    const [y, m, d] = ymd.format(ts).split("-").map(Number);
+    return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
+  };
+  const daysAgo = (ts: number) => dayIndex(Date.now()) - dayIndex(ts);
   const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
   const count = new Intl.NumberFormat(locale);
   const whole = new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 0 });
@@ -98,10 +111,11 @@ function build(lang: Lang): Formatters {
   };
 }
 
-const cache = new Map<Lang, Formatters>();
+const cache = new Map<string, Formatters>();
 
-export function formatters(lang: Lang): Formatters {
-  let f = cache.get(lang);
-  if (!f) cache.set(lang, (f = build(lang)));
+export function formatters(lang: Lang, timeZone?: string): Formatters {
+  const key = `${lang}|${timeZone ?? ""}`;
+  let f = cache.get(key);
+  if (!f) cache.set(key, (f = build(lang, timeZone)));
   return f;
 }

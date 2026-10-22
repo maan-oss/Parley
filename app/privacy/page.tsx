@@ -110,12 +110,12 @@ export default function PrivacyRoute() {
             <section id="cookies" className="mt-20 scroll-mt-28">
               <h2 className={heading}>Cookies and storage</h2>
               <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
-                Parley sets three cookies and no others. None of them is for advertising or analytics.
+                Parley sets these cookies and no others. None of them is for advertising or analytics.
               </p>
               <dl className="mt-8 divide-y divide-[var(--glass-line)] border-y border-[var(--glass-line)]">
                 <div className="grid gap-2 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
                   <dt className="font-semibold">
-                    <code className="text-[15px]">session</code>
+                    <code className="text-[15px]">parley_session</code>
                   </dt>
                   <dd className="text-[15.5px] leading-relaxed text-muted-foreground">Keeps you signed in on this browser. It is removed when you sign out.</dd>
                 </div>
@@ -124,6 +124,20 @@ export default function PrivacyRoute() {
                     <code className="text-[15px]">parley_lang</code>
                   </dt>
                   <dd className="text-[15.5px] leading-relaxed text-muted-foreground">Remembers the language you chose.</dd>
+                </div>
+                <div className="grid gap-2 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
+                  <dt className="font-semibold">
+                    <code className="text-[15px]">parley_tz</code>
+                  </dt>
+                  <dd className="text-[15.5px] leading-relaxed text-muted-foreground">Your time zone, so message times are right from the moment a page opens.</dd>
+                </div>
+                <div className="grid gap-2 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
+                  <dt className="font-semibold">
+                    <code className="text-[15px]">parley-vw</code>, <code className="text-[15px]">parley-rm</code>, <code className="text-[15px]">parley-rows</code>
+                  </dt>
+                  <dd className="text-[15.5px] leading-relaxed text-muted-foreground">
+                    The width of your screen, whether you asked for less motion, and how many chats fit in your list, so a page opens laid out for your device instead of jumping into place.
+                  </dd>
                 </div>
                 <div className="grid gap-2 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
                   <dt className="font-semibold">
