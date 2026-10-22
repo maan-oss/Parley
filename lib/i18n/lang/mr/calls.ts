@@ -517,15 +517,16 @@ export const mr: Translation<typeof en> = {
   "callback.dismiss": "आठवण बंद करा",
   "callback.alertVoice": "तुम्ही {name} कडून आलेल्या चुकलेल्या व्हॉइस कॉलसाठी आठवण सेट केली आहे.",
   "callback.alertVideo": "तुम्ही {name} कडून आलेल्या चुकलेल्या व्हिडिओ कॉलसाठी आठवण सेट केली आहे.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "इफेक्ट",
+  "effects.fx.puppy": "पिल्लाचे कान",
+  "effects.fx.cat": "मांजरीचे कान",
+  "effects.fx.sunglasses": "सनग्लासेस",
+  "effects.fx.crown": "मुकुट",
+  "effects.fx.hearts": "हृदये",
+  "effects.fx.tears": "अश्रू",
+  "effects.fx.underwater": "पाण्याखाली",
+  "effects.fx.karaoke": "कराओके",
+  "effects.fx.sunnyDay": "उन्हाचा दिवस",
+  "effects.fx.confetti": "कॉन्फेटी",
+  "end.recordVideo": "व्हिडिओ संदेश रेकॉर्ड करा",
 };

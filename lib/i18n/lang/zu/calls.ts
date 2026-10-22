@@ -517,15 +517,16 @@ export const zu: Translation<typeof en> = {
   "callback.dismiss": "Vala isikhumbuzo",
   "callback.alertVoice": "Usethe isikhumbuzo sekholi yezwi engaphendulwanga evela ku-{name}.",
   "callback.alertVideo": "Usethe isikhumbuzo sekholi yevidiyo engaphendulwanga evela ku-{name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Imiphumela",
+  "effects.fx.puppy": "Izindlebe zomdlwane",
+  "effects.fx.cat": "Izindlebe zekati",
+  "effects.fx.sunglasses": "Izibuko zelanga",
+  "effects.fx.crown": "Umqhele",
+  "effects.fx.hearts": "Izinhliziyo",
+  "effects.fx.tears": "Izinyembezi",
+  "effects.fx.underwater": "Ngaphansi kwamanzi",
+  "effects.fx.karaoke": "I-karaoke",
+  "effects.fx.sunnyDay": "Usuku olunelanga",
+  "effects.fx.confetti": "Amaphepha emibala",
+  "end.recordVideo": "Rekhoda umlayezo wevidiyo",
 };

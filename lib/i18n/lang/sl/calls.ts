@@ -537,15 +537,16 @@ export const sl: Translation<typeof en> = {
   "callback.dismiss": "Opustiti opomnik",
   "callback.alertVoice": "Nastavili ste opomnik za zgrešeni glasovni klic od {name}.",
   "callback.alertVideo": "Nastavili ste opomnik za zgrešeni videoklic od {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Učinki",
+  "effects.fx.puppy": "Pasja ušesa",
+  "effects.fx.cat": "Mačja ušesa",
+  "effects.fx.sunglasses": "Sončna očala",
+  "effects.fx.crown": "Krona",
+  "effects.fx.hearts": "Srčki",
+  "effects.fx.tears": "Solze",
+  "effects.fx.underwater": "Pod vodo",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Sončen dan",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Posneti videosporočilo",
 };

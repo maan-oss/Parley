@@ -329,25 +329,25 @@ export const si: Translation<typeof en> = {
   "schedule.period": "AM හෝ PM",
   "info.noTime": "වේලාව සටහන් වී නැත",
   "msg.privately": "පෞද්ගලිකව පණිවිඩයක් යවන්න",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} වීඩියෝ පටිගත කරමින් සිටී",
+  "recordingVideoNames_other": "{names} වීඩියෝ පටිගත කරමින් සිටිති",
+  "preview.videoNote": "වීඩියෝ පණිවිඩය",
+  "videoNote.record": "වීඩියෝ පණිවිඩයක් පටිගත කරන්න",
+  "videoNote.holdHint": "වීඩියෝ පටිගත කිරීමට අල්ලාගෙන සිටින්න, යැවීමට මුදා හරින්න",
+  "videoNote.switchToVideo": "වීඩියෝ පණිවිඩයට මාරු වන්න",
+  "videoNote.switchToVoice": "හඬ පණිවිඩයට මාරු වන්න",
+  "videoNote.send": "වීඩියෝ පණිවිඩය යවන්න",
+  "videoNote.flip": "කැමරාව මාරු කරන්න",
+  "videoNote.camera": "කැමරා පෙරදසුන",
+  "videoNote.time": "පටිගත කළ කාලය",
+  "videoNote.locked": "වීඩියෝ පණිවිඩයක් පටිගත කරමින්. ඔබ අවසන් කළ විට එය යවන්න.",
+  "videoNote.hold": "වීඩියෝ පණිවිඩයක් පටිගත කරමින්. යැවීමට මුදා හරින්න.",
+  "videoNote.limitSent": "වීඩියෝ පණිවිඩයක් විනාඩි 1ක් දක්වා දිග විය හැකි බැවින්, ඔබේ පණිවිඩය යවන ලදී.",
+  "videoNote.play": "වීඩියෝ පණිවිඩය වාදනය කරන්න",
+  "videoNote.pause": "වීඩියෝ පණිවිඩය විරාම කරන්න",
+  "videoNote.length": "වීඩියෝ පණිවිඩය · {length}",
+  "videoNote.load": "වීඩියෝ පණිවිඩය පූරණය කරන්න",
+  "videoNote.muted": "ශබ්දය නොමැතිව වාදනය වෙමින්",
+  "videoNote.yours": "ඔබේ වීඩියෝ පණිවිඩය",
+  "videoNote.theirs": "වීඩියෝ පණිවිඩයක්",
 };

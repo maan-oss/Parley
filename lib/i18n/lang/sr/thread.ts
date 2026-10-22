@@ -346,25 +346,26 @@ export const sr: Translation<typeof en> = {
   "schedule.period": "AM ili PM",
   "info.noTime": "Vreme nije zabeleženo",
   "msg.privately": "Pošalji privatnu poruku",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} snima video",
+  "recordingVideoNames_other": "{names} snimaju video",
+  "recordingVideoNames_few": "{names} snimaju video",
+  "preview.videoNote": "Video poruka",
+  "videoNote.record": "Snimi video poruku",
+  "videoNote.holdHint": "Držite da snimate video, pustite da pošaljete",
+  "videoNote.switchToVideo": "Prebaci na video poruku",
+  "videoNote.switchToVoice": "Prebaci na glasovnu poruku",
+  "videoNote.send": "Pošalji video poruku",
+  "videoNote.flip": "Promeni kameru",
+  "videoNote.camera": "Pregled kamere",
+  "videoNote.time": "Vreme snimanja",
+  "videoNote.locked": "Snimanje video poruke. Pošaljite je kada završite.",
+  "videoNote.hold": "Snimanje video poruke. Pustite da pošaljete.",
+  "videoNote.limitSent": "Video poruke mogu da traju najviše 1 minut, pa je vaša poslata.",
+  "videoNote.play": "Pusti video poruku",
+  "videoNote.pause": "Pauziraj video poruku",
+  "videoNote.length": "Video poruka · {length}",
+  "videoNote.load": "Učitaj video poruku",
+  "videoNote.muted": "Reprodukuje se bez zvuka",
+  "videoNote.yours": "Vaša video poruka",
+  "videoNote.theirs": "Video poruka",
 };

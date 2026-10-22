@@ -316,8 +316,8 @@ export const vi: Translation<typeof en> = {
   "calls.reasonEmpty": "Hãy nói hoặc nhập lý do bạn gọi trước.",
   "calls.reminderUnavailable": "Không thể đặt lời nhắc này.",
   "calls.reminderTime": "Hãy chọn thời điểm từ 1 phút đến 30 ngày kể từ bây giờ.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley không thể dùng camera hoặc micro của bạn. Hãy cho phép chúng cho trang này trong cài đặt trình duyệt, rồi thử lại.",
+  "media.cameraMissing": "Không tìm thấy camera. Hãy kết nối camera và thử lại.",
+  "media.cameraBusy": "Camera của bạn đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó và thử lại.",
+  "media.cameraUnsupported": "Trình duyệt này không thể quay video ở đây. Tin nhắn video cần kết nối an toàn (HTTPS).",
 };

@@ -329,25 +329,25 @@ export const ky: Translation<typeof en> = {
   "schedule.period": "AM же PM",
   "info.noTime": "Убакыт жазылган эмес",
   "msg.privately": "Жеке билдирүү жазуу",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} видео жаздырып жатат",
+  "recordingVideoNames_other": "{names} видео жаздырып жатышат",
+  "preview.videoNote": "Видео билдирүүсү",
+  "videoNote.record": "Видео билдирүүсүн жаздыруу",
+  "videoNote.holdHint": "Видео жаздыруу үчүн басып туруңуз, жөнөтүү үчүн коё бериңиз",
+  "videoNote.switchToVideo": "Видео билдирүүсүнө которулуу",
+  "videoNote.switchToVoice": "Үн билдирүүсүнө которулуу",
+  "videoNote.send": "Видео билдирүүсүн жөнөтүү",
+  "videoNote.flip": "Камераны которуу",
+  "videoNote.camera": "Камеранын алдын ала көрүнүшү",
+  "videoNote.time": "Жазылган убакыт",
+  "videoNote.locked": "Видео билдирүүсү жазылып жатат. Бүткөндөн кийин жөнөтүңүз.",
+  "videoNote.hold": "Видео билдирүүсү жазылып жатат. Жөнөтүү үчүн коё бериңиз.",
+  "videoNote.limitSent": "Видео билдирүүлөрү 1 мүнөткө чейин гана болот, ошондуктан сиздики жөнөтүлдү.",
+  "videoNote.play": "Видео билдирүүсүн ойнотуу",
+  "videoNote.pause": "Видео билдирүүсүн тындыруу",
+  "videoNote.length": "Видео билдирүүсү · {length}",
+  "videoNote.load": "Видео билдирүүсүн жүктөө",
+  "videoNote.muted": "Үнсүз ойнотулууда",
+  "videoNote.yours": "Сиздин видео билдирүүңүз",
+  "videoNote.theirs": "Видео билдирүүсү",
 };

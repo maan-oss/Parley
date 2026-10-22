@@ -212,7 +212,9 @@ export const pl: Translation<typeof en> = {
   "nav.theme": "Motyw",
   "nav.themeLightShort": "Jasny",
   "nav.themeDarkShort": "Ciemny",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "nagrywa wideo",
+  "recordingVideoNames_one": "{names} nagrywa wideo",
+  "recordingVideoNames_other": "{names} nagrywają wideo",
+  "recordingVideoNames_many": "{names} nagrywają wideo",
+  "recordingVideoNames_few": "{names} nagrywają wideo",
 };

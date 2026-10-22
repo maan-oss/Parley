@@ -196,7 +196,7 @@ export const ja: Translation<typeof en> = {
   "nav.theme": "テーマ",
   "nav.themeLightShort": "ライト",
   "nav.themeDarkShort": "ダーク",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "動画を録画中",
+  "recordingVideoNames_one": "{names}が動画を録画中",
+  "recordingVideoNames_other": "{names}が動画を録画中",
 };

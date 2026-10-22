@@ -329,25 +329,25 @@ export const hi: Translation<typeof en> = {
   "schedule.period": "पूर्वाह्न या अपराह्न",
   "info.noTime": "समय दर्ज नहीं हुआ",
   "msg.privately": "निजी तौर पर संदेश भेजें",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} वीडियो रिकॉर्ड कर रहे हैं",
+  "recordingVideoNames_other": "{names} वीडियो रिकॉर्ड कर रहे हैं",
+  "preview.videoNote": "वीडियो मैसेज",
+  "videoNote.record": "वीडियो मैसेज रिकॉर्ड करें",
+  "videoNote.holdHint": "वीडियो रिकॉर्ड करने के लिए दबाए रखें, भेजने के लिए छोड़ें",
+  "videoNote.switchToVideo": "वीडियो मैसेज पर जाएँ",
+  "videoNote.switchToVoice": "वॉइस मैसेज पर जाएँ",
+  "videoNote.send": "वीडियो मैसेज भेजें",
+  "videoNote.flip": "कैमरा बदलें",
+  "videoNote.camera": "कैमरा प्रीव्यू",
+  "videoNote.time": "रिकॉर्ड हुआ समय",
+  "videoNote.locked": "वीडियो मैसेज रिकॉर्ड हो रहा है। पूरा होने पर भेजें।",
+  "videoNote.hold": "वीडियो मैसेज रिकॉर्ड हो रहा है। भेजने के लिए छोड़ें।",
+  "videoNote.limitSent": "वीडियो मैसेज ज़्यादा से ज़्यादा 1 मिनट का हो सकता है, इसलिए आपका मैसेज भेज दिया गया।",
+  "videoNote.play": "वीडियो मैसेज चलाएँ",
+  "videoNote.pause": "वीडियो मैसेज रोकें",
+  "videoNote.length": "वीडियो मैसेज · {length}",
+  "videoNote.load": "वीडियो मैसेज लोड करें",
+  "videoNote.muted": "बिना आवाज़ के चल रहा है",
+  "videoNote.yours": "आपका वीडियो मैसेज",
+  "videoNote.theirs": "एक वीडियो मैसेज",
 };

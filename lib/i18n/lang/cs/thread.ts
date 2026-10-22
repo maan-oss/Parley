@@ -346,25 +346,26 @@ export const cs: Translation<typeof en> = {
   "schedule.period": "AM nebo PM",
   "info.noTime": "Čas nebyl zaznamenán",
   "msg.privately": "Napsat soukromě",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} nahrává video",
+  "recordingVideoNames_other": "{names} nahrávají video",
+  "recordingVideoNames_few": "{names} nahrávají video",
+  "preview.videoNote": "Videozpráva",
+  "videoNote.record": "Nahrát videozprávu",
+  "videoNote.holdHint": "Podržte pro nahrávání videa, pusťte pro odeslání",
+  "videoNote.switchToVideo": "Přepnout na videozprávu",
+  "videoNote.switchToVoice": "Přepnout na hlasovou zprávu",
+  "videoNote.send": "Odeslat videozprávu",
+  "videoNote.flip": "Přepnout kameru",
+  "videoNote.camera": "Náhled kamery",
+  "videoNote.time": "Nahraný čas",
+  "videoNote.locked": "Nahrává se videozpráva. Až budete hotovi, odešlete ji.",
+  "videoNote.hold": "Nahrává se videozpráva. Pusťte pro odeslání.",
+  "videoNote.limitSent": "Videozprávy mohou mít nejvýše 1 minutu, takže vaše byla odeslána.",
+  "videoNote.play": "Přehrát videozprávu",
+  "videoNote.pause": "Pozastavit videozprávu",
+  "videoNote.length": "Videozpráva · {length}",
+  "videoNote.load": "Načíst videozprávu",
+  "videoNote.muted": "Přehrává se bez zvuku",
+  "videoNote.yours": "Vaše videozpráva",
+  "videoNote.theirs": "Videozpráva",
 };

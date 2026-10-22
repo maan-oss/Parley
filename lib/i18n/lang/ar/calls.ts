@@ -559,15 +559,16 @@ export const ar: Translation<typeof en> = {
   "callback.dismiss": "إغلاق التذكير",
   "callback.alertVoice": "لقد ضبطت تذكيرًا للمكالمة الصوتية الفائتة من {name}.",
   "callback.alertVideo": "لقد ضبطت تذكيرًا لمكالمة الفيديو الفائتة من {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "التأثيرات",
+  "effects.fx.puppy": "أذنا جرو",
+  "effects.fx.cat": "أذنا قطة",
+  "effects.fx.sunglasses": "نظارة شمسية",
+  "effects.fx.crown": "تاج",
+  "effects.fx.hearts": "قلوب",
+  "effects.fx.tears": "دموع",
+  "effects.fx.underwater": "تحت الماء",
+  "effects.fx.karaoke": "كاريوكي",
+  "effects.fx.sunnyDay": "يوم مشمس",
+  "effects.fx.confetti": "قصاصات ورق",
+  "end.recordVideo": "تسجيل رسالة فيديو",
 };

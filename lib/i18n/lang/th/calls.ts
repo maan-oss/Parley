@@ -517,15 +517,16 @@ export const th: Translation<typeof en> = {
   "callback.dismiss": "ปิดการเตือน",
   "callback.alertVoice": "คุณตั้งการเตือนสำหรับสายโทรเสียงที่ไม่ได้รับจาก {name}",
   "callback.alertVideo": "คุณตั้งการเตือนสำหรับสายโทรวิดีโอที่ไม่ได้รับจาก {name}",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "เอฟเฟกต์",
+  "effects.fx.puppy": "หูลูกหมา",
+  "effects.fx.cat": "หูแมว",
+  "effects.fx.sunglasses": "แว่นกันแดด",
+  "effects.fx.crown": "มงกุฎ",
+  "effects.fx.hearts": "หัวใจ",
+  "effects.fx.tears": "น้ำตา",
+  "effects.fx.underwater": "ใต้น้ำ",
+  "effects.fx.karaoke": "คาราโอเกะ",
+  "effects.fx.sunnyDay": "วันแดดจ้า",
+  "effects.fx.confetti": "กระดาษโปรย",
+  "end.recordVideo": "อัดข้อความวิดีโอ",
 };

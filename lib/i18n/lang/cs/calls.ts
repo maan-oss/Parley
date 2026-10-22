@@ -531,15 +531,16 @@ export const cs: Translation<typeof en> = {
   "callback.dismiss": "Zavřít připomenutí",
   "callback.alertVoice": "Nastavili jste si připomenutí zmeškaného hlasového hovoru od {name}.",
   "callback.alertVideo": "Nastavili jste si připomenutí zmeškaného videohovoru od {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efekty",
+  "effects.fx.puppy": "Štěněcí uši",
+  "effects.fx.cat": "Kočičí uši",
+  "effects.fx.sunglasses": "Sluneční brýle",
+  "effects.fx.crown": "Koruna",
+  "effects.fx.hearts": "Srdíčka",
+  "effects.fx.tears": "Slzy",
+  "effects.fx.underwater": "Pod vodou",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Slunečný den",
+  "effects.fx.confetti": "Konfety",
+  "end.recordVideo": "Nahrát videozprávu",
 };

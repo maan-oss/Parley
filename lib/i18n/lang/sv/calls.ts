@@ -517,15 +517,16 @@ export const sv: Translation<typeof en> = {
   "callback.dismiss": "Stäng påminnelsen",
   "callback.alertVoice": "Ni ställde in en påminnelse för det missade röstsamtalet från {name}.",
   "callback.alertVideo": "Ni ställde in en påminnelse för det missade videosamtalet från {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effekter",
+  "effects.fx.puppy": "Valpöron",
+  "effects.fx.cat": "Kattöron",
+  "effects.fx.sunglasses": "Solglasögon",
+  "effects.fx.crown": "Krona",
+  "effects.fx.hearts": "Hjärtan",
+  "effects.fx.tears": "Tårar",
+  "effects.fx.underwater": "Under vatten",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Solig dag",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Spela in videomeddelande",
 };

@@ -517,15 +517,16 @@ export const lo: Translation<typeof en> = {
   "callback.dismiss": "ປິດການເຕືອນ",
   "callback.alertVoice": "ທ່ານໄດ້ຕັ້ງການເຕືອນສຳລັບສາຍໂທສຽງທີ່ບໍ່ໄດ້ຮັບຈາກ {name}.",
   "callback.alertVideo": "ທ່ານໄດ້ຕັ້ງການເຕືອນສຳລັບສາຍໂທວິດີໂອທີ່ບໍ່ໄດ້ຮັບຈາກ {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ເອັບເຟັກ",
+  "effects.fx.puppy": "ຫູໝາ",
+  "effects.fx.cat": "ຫູແມວ",
+  "effects.fx.sunglasses": "ແວ່ນກັນແດດ",
+  "effects.fx.crown": "ມົງກຸດ",
+  "effects.fx.hearts": "ຫົວໃຈ",
+  "effects.fx.tears": "ນ້ຳຕາ",
+  "effects.fx.underwater": "ໃຕ້ນ້ຳ",
+  "effects.fx.karaoke": "ຄາລາໂອເກະ",
+  "effects.fx.sunnyDay": "ມື້ແດດອອກ",
+  "effects.fx.confetti": "ກະດາດສີ",
+  "end.recordVideo": "ບັນທຶກຂໍ້ຄວາມວິດີໂອ",
 };

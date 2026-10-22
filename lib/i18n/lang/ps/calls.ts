@@ -517,15 +517,16 @@ export const ps: Translation<typeof en> = {
   "callback.dismiss": "یادونه بنده کړئ",
   "callback.alertVoice": "تاسو د {name} د ځواب نشوي غږیز زنګ لپاره یادونه وټاکله.",
   "callback.alertVideo": "تاسو د {name} د ځواب نشوي ویډیو زنګ لپاره یادونه وټاکله.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "اغېزې",
+  "effects.fx.puppy": "د سپي غوږونه",
+  "effects.fx.cat": "د پیشو غوږونه",
+  "effects.fx.sunglasses": "د لمر عینکې",
+  "effects.fx.crown": "تاج",
+  "effects.fx.hearts": "زړونه",
+  "effects.fx.tears": "اوښکې",
+  "effects.fx.underwater": "د اوبو لاندې",
+  "effects.fx.karaoke": "کاراوکي",
+  "effects.fx.sunnyDay": "لمریزه ورځ",
+  "effects.fx.confetti": "کانفیټي",
+  "end.recordVideo": "ویډیويي پیغام ثبت کړئ",
 };

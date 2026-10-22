@@ -517,15 +517,16 @@ export const ur: Translation<typeof en> = {
   "callback.dismiss": "یاد دہانی بند کریں",
   "callback.alertVoice": "آپ نے {name} کی چھوٹی ہوئی صوتی کال کے لیے یاد دہانی سیٹ کی تھی۔",
   "callback.alertVideo": "آپ نے {name} کی چھوٹی ہوئی ویڈیو کال کے لیے یاد دہانی سیٹ کی تھی۔",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ایفیکٹس",
+  "effects.fx.puppy": "کتے کے کان",
+  "effects.fx.cat": "بلی کے کان",
+  "effects.fx.sunglasses": "دھوپ کا چشمہ",
+  "effects.fx.crown": "تاج",
+  "effects.fx.hearts": "دل",
+  "effects.fx.tears": "آنسو",
+  "effects.fx.underwater": "زیرِ آب",
+  "effects.fx.karaoke": "کراؤکی",
+  "effects.fx.sunnyDay": "دھوپ والا دن",
+  "effects.fx.confetti": "کنفیٹی",
+  "end.recordVideo": "ویڈیو پیغام ریکارڈ کریں",
 };

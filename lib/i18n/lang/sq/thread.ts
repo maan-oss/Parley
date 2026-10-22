@@ -329,25 +329,25 @@ export const sq: Translation<typeof en> = {
   "schedule.period": "AM ose PM",
   "info.noTime": "Koha nuk u regjistrua",
   "msg.privately": "Shkruaj privatisht",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} po regjistron video",
+  "recordingVideoNames_other": "{names} po regjistrojnë video",
+  "preview.videoNote": "Mesazh video",
+  "videoNote.record": "Regjistro një mesazh video",
+  "videoNote.holdHint": "Mbaje për të regjistruar video, lësho për ta dërguar",
+  "videoNote.switchToVideo": "Kalo te mesazhi video",
+  "videoNote.switchToVoice": "Kalo te mesazhi zanor",
+  "videoNote.send": "Dërgo mesazhin video",
+  "videoNote.flip": "Ndërro kamerën",
+  "videoNote.camera": "Pamja paraprake e kamerës",
+  "videoNote.time": "Koha e regjistrimit",
+  "videoNote.locked": "Po regjistrohet një mesazh video. Dërgojeni kur të keni mbaruar.",
+  "videoNote.hold": "Po regjistrohet një mesazh video. Lëshoje për ta dërguar.",
+  "videoNote.limitSent": "Mesazhet video mund të jenë deri në 1 minutë, ndaj mesazhi juaj u dërgua.",
+  "videoNote.play": "Luaj mesazhin video",
+  "videoNote.pause": "Pauzo mesazhin video",
+  "videoNote.length": "Mesazh video · {length}",
+  "videoNote.load": "Ngarko mesazhin video",
+  "videoNote.muted": "Po luhet pa zë",
+  "videoNote.yours": "Mesazhi juaj video",
+  "videoNote.theirs": "Një mesazh video",
 };

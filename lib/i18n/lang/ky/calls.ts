@@ -517,15 +517,16 @@ export const ky: Translation<typeof en> = {
   "callback.dismiss": "Эскертмени жабуу",
   "callback.alertVoice": "{name} адамынан өткөрүлүп жиберилген үн чалуусу үчүн эскертме койдуңуз.",
   "callback.alertVideo": "{name} адамынан өткөрүлүп жиберилген видео чалуу үчүн эскертме койдуңуз.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Эффекттер",
+  "effects.fx.puppy": "Күчүк кулактары",
+  "effects.fx.cat": "Мышык кулактары",
+  "effects.fx.sunglasses": "Кара көз айнек",
+  "effects.fx.crown": "Таажы",
+  "effects.fx.hearts": "Жүрөктөр",
+  "effects.fx.tears": "Көз жаш",
+  "effects.fx.underwater": "Суу астында",
+  "effects.fx.karaoke": "Караоке",
+  "effects.fx.sunnyDay": "Күнөстүү күн",
+  "effects.fx.confetti": "Конфетти",
+  "end.recordVideo": "Видео билдирүүсүн жаздыруу",
 };

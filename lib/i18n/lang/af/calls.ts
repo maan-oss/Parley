@@ -517,15 +517,16 @@ export const af: Translation<typeof en> = {
   "callback.dismiss": "Maak herinnering toe",
   "callback.alertVoice": "U het ’n herinnering gestel vir {name} se gemiste stemoproep.",
   "callback.alertVideo": "U het ’n herinnering gestel vir {name} se gemiste video-oproep.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effekte",
+  "effects.fx.puppy": "Hondjie-ore",
+  "effects.fx.cat": "Kat-ore",
+  "effects.fx.sunglasses": "Sonbril",
+  "effects.fx.crown": "Kroon",
+  "effects.fx.hearts": "Hartjies",
+  "effects.fx.tears": "Trane",
+  "effects.fx.underwater": "Onderwater",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Sonnige dag",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Neem videoboodskap op",
 };

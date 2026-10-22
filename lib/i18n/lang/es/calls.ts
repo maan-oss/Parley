@@ -517,15 +517,16 @@ export const es: Translation<typeof en> = {
   "callback.dismiss": "Descartar recordatorio",
   "callback.alertVoice": "Creaste un recordatorio para la llamada de voz perdida de {name}.",
   "callback.alertVideo": "Creaste un recordatorio para la videollamada perdida de {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efectos",
+  "effects.fx.puppy": "Orejas de perrito",
+  "effects.fx.cat": "Orejas de gato",
+  "effects.fx.sunglasses": "Gafas de sol",
+  "effects.fx.crown": "Corona",
+  "effects.fx.hearts": "Corazones",
+  "effects.fx.tears": "Lágrimas",
+  "effects.fx.underwater": "Bajo el agua",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Día soleado",
+  "effects.fx.confetti": "Confeti",
+  "end.recordVideo": "Grabar mensaje de video",
 };

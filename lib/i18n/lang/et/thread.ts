@@ -329,25 +329,25 @@ export const et: Translation<typeof en> = {
   "schedule.period": "AM või PM",
   "info.noTime": "Aega pole salvestatud",
   "msg.privately": "Saada eraviisiliselt sõnum",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} salvestab videot",
+  "recordingVideoNames_other": "{names} salvestavad videot",
+  "preview.videoNote": "Videosõnum",
+  "videoNote.record": "Salvesta videosõnum",
+  "videoNote.holdHint": "Hoidke video salvestamiseks all, vabastage saatmiseks",
+  "videoNote.switchToVideo": "Lülitu videosõnumile",
+  "videoNote.switchToVoice": "Lülitu häälsõnumile",
+  "videoNote.send": "Saada videosõnum",
+  "videoNote.flip": "Vaheta kaamerat",
+  "videoNote.camera": "Kaamera eelvaade",
+  "videoNote.time": "Salvestuse kestus",
+  "videoNote.locked": "Salvestan videosõnumit. Saatke see, kui olete lõpetanud.",
+  "videoNote.hold": "Salvestan videosõnumit. Saatmiseks laske lahti.",
+  "videoNote.limitSent": "Videosõnumid võivad olla kuni 1 minuti pikkused, seega teie oma saadeti.",
+  "videoNote.play": "Esita videosõnum",
+  "videoNote.pause": "Peata videosõnum",
+  "videoNote.length": "Videosõnum · {length}",
+  "videoNote.load": "Laadi videosõnum",
+  "videoNote.muted": "Esitatakse ilma helita",
+  "videoNote.yours": "Teie videosõnum",
+  "videoNote.theirs": "Videosõnum",
 };

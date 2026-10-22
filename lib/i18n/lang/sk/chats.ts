@@ -204,7 +204,8 @@ export const sk: Translation<typeof en> = {
   "nav.theme": "Motív",
   "nav.themeLightShort": "Svetlý",
   "nav.themeDarkShort": "Tmavý",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "nahráva video",
+  "recordingVideoNames_one": "{names} nahráva video",
+  "recordingVideoNames_other": "{names} nahrávajú video",
+  "recordingVideoNames_few": "{names} nahrávajú video",
 };

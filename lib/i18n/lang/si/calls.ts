@@ -517,15 +517,16 @@ export const si: Translation<typeof en> = {
   "callback.dismiss": "මතක් කිරීම ඉවත ලන්න",
   "callback.alertVoice": "ඔබ {name} ගේ මග හැරුණු හඬ ඇමතුම සඳහා මතක් කිරීමක් සැකසුවා.",
   "callback.alertVideo": "ඔබ {name} ගේ මග හැරුණු වීඩියෝ ඇමතුම සඳහා මතක් කිරීමක් සැකසුවා.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ප්‍රයෝග",
+  "effects.fx.puppy": "බලු කන්",
+  "effects.fx.cat": "බළල් කන්",
+  "effects.fx.sunglasses": "අව් කණ්ණාඩි",
+  "effects.fx.crown": "ඔටුන්න",
+  "effects.fx.hearts": "හදවත්",
+  "effects.fx.tears": "කඳුළු",
+  "effects.fx.underwater": "දිය යට",
+  "effects.fx.karaoke": "කැරෝකේ",
+  "effects.fx.sunnyDay": "අව්ව සහිත දිනය",
+  "effects.fx.confetti": "කොන්ෆෙටි",
+  "end.recordVideo": "වීඩියෝ පණිවිඩයක් පටිගත කරන්න",
 };

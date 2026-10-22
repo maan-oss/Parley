@@ -346,25 +346,26 @@ export const ro: Translation<typeof en> = {
   "schedule.period": "AM sau PM",
   "info.noTime": "Ora nu a fost înregistrată",
   "msg.privately": "Scrie în privat",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} înregistrează un mesaj video…",
+  "recordingVideoNames_other": "{names} înregistrează mesaje video…",
+  "recordingVideoNames_few": "{names} înregistrează mesaje video…",
+  "preview.videoNote": "Mesaj video",
+  "videoNote.record": "Înregistrați un mesaj video",
+  "videoNote.holdHint": "Țineți apăsat ca să înregistrați video, eliberați ca să trimiteți",
+  "videoNote.switchToVideo": "Treceți la mesaj video",
+  "videoNote.switchToVoice": "Treceți la mesaj vocal",
+  "videoNote.send": "Trimiteți mesajul video",
+  "videoNote.flip": "Schimbați camera",
+  "videoNote.camera": "Previzualizarea camerei",
+  "videoNote.time": "Durata înregistrării",
+  "videoNote.locked": "Se înregistrează un mesaj video. Trimiteți-l când ați terminat.",
+  "videoNote.hold": "Se înregistrează un mesaj video. Eliberați ca să trimiteți.",
+  "videoNote.limitSent": "Mesajele video pot avea cel mult 1 minut, așa că mesajul dumneavoastră a fost trimis.",
+  "videoNote.play": "Redați mesajul video",
+  "videoNote.pause": "Întrerupeți mesajul video",
+  "videoNote.length": "Mesaj video · {length}",
+  "videoNote.load": "Încărcați mesajul video",
+  "videoNote.muted": "Se redă fără sunet",
+  "videoNote.yours": "Mesajul dumneavoastră video",
+  "videoNote.theirs": "Un mesaj video",
 };

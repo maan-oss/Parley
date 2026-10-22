@@ -314,8 +314,8 @@ export const ja: Translation<typeof en> = {
   "calls.reasonEmpty": "先に通話の用件を話すか入力してください。",
   "calls.reminderUnavailable": "このリマインダーは設定できません。",
   "calls.reminderTime": "1 分後から 30 日後までの時刻を選んでください。",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley はカメラまたはマイクを使えません。ブラウザーの設定でこのサイトに許可してから、もう一度お試しください。",
+  "media.cameraMissing": "カメラが見つかりませんでした。接続してから、もう一度お試しください。",
+  "media.cameraBusy": "カメラは別のアプリで使用中です。そのアプリを閉じてから、もう一度お試しください。",
+  "media.cameraUnsupported": "このブラウザーではここで録画できません。ビデオメッセージには、安全な（HTTPS）接続が必要です。",
 };

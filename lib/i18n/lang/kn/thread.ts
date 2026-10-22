@@ -329,25 +329,25 @@ export const kn: Translation<typeof en> = {
   "schedule.period": "AM ಅಥವಾ PM",
   "info.noTime": "ಸಮಯ ದಾಖಲಾಗಿಲ್ಲ",
   "msg.privately": "ಖಾಸಗಿಯಾಗಿ ಸಂದೇಶ ಕಳುಹಿಸಿ",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "recordingVideoNames_other": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "preview.videoNote": "ವೀಡಿಯೊ ಸಂದೇಶ",
+  "videoNote.record": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+  "videoNote.holdHint": "ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ, ಕಳುಹಿಸಲು ಬಿಡಿ",
+  "videoNote.switchToVideo": "ವೀಡಿಯೊ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ",
+  "videoNote.switchToVoice": "ಧ್ವನಿ ಸಂದೇಶಕ್ಕೆ ಬದಲಿಸಿ",
+  "videoNote.send": "ವೀಡಿಯೊ ಸಂದೇಶ ಕಳುಹಿಸಿ",
+  "videoNote.flip": "ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ",
+  "videoNote.camera": "ಕ್ಯಾಮೆರಾ ಪೂರ್ವವೀಕ್ಷಣೆ",
+  "videoNote.time": "ರೆಕಾರ್ಡ್ ಆದ ಸಮಯ",
+  "videoNote.locked": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಮುಗಿದ ನಂತರ ಕಳುಹಿಸಿ.",
+  "videoNote.hold": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ಕಳುಹಿಸಲು ಬಿಡಿ.",
+  "videoNote.limitSent": "ವೀಡಿಯೊ ಸಂದೇಶಗಳು ಗರಿಷ್ಠ 1 ನಿಮಿಷದವರೆಗೆ ಇರಬಹುದು, ಆದ್ದರಿಂದ ನಿಮ್ಮದನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ.",
+  "videoNote.play": "ವೀಡಿಯೊ ಸಂದೇಶ ಪ್ಲೇ ಮಾಡಿ",
+  "videoNote.pause": "ವೀಡಿಯೊ ಸಂದೇಶ ವಿರಾಮಗೊಳಿಸಿ",
+  "videoNote.length": "ವೀಡಿಯೊ ಸಂದೇಶ · {length}",
+  "videoNote.load": "ವೀಡಿಯೊ ಸಂದೇಶ ಲೋಡ್ ಮಾಡಿ",
+  "videoNote.muted": "ಧ್ವನಿಯಿಲ್ಲದೆ ಪ್ಲೇ ಆಗುತ್ತಿದೆ",
+  "videoNote.yours": "ನಿಮ್ಮ ವೀಡಿಯೊ ಸಂದೇಶ",
+  "videoNote.theirs": "ಒಂದು ವೀಡಿಯೊ ಸಂದೇಶ",
 };

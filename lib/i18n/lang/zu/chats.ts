@@ -196,7 +196,7 @@ export const zu: Translation<typeof en> = {
   "nav.theme": "Itimu",
   "nav.themeLightShort": "Ukukhanya",
   "nav.themeDarkShort": "Ubumnyama",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "uqopha ividiyo",
+  "recordingVideoNames_one": "{names} uqopha ividiyo",
+  "recordingVideoNames_other": "{names} baqopha ividiyo",
 };

@@ -329,25 +329,25 @@ export const kk: Translation<typeof en> = {
   "schedule.period": "AM немесе PM",
   "info.noTime": "Уақыты жазылмаған",
   "msg.privately": "Жеке хабарлама жазу",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} бейне жазып жатыр",
+  "recordingVideoNames_other": "{names} бейне жазып жатыр",
+  "preview.videoNote": "Бейнехабар",
+  "videoNote.record": "Бейнехабар жазу",
+  "videoNote.holdHint": "Бейне жазу үшін басып тұрыңыз, жіберу үшін босатыңыз",
+  "videoNote.switchToVideo": "Бейнехабарға ауысу",
+  "videoNote.switchToVoice": "Дауыстық хабарға ауысу",
+  "videoNote.send": "Бейнехабарды жіберу",
+  "videoNote.flip": "Камераны ауыстыру",
+  "videoNote.camera": "Камера көрінісі",
+  "videoNote.time": "Жазу уақыты",
+  "videoNote.locked": "Бейнехабар жазылуда. Аяқтаған соң жіберіңіз.",
+  "videoNote.hold": "Бейнехабар жазылуда. Жіберу үшін босатыңыз.",
+  "videoNote.limitSent": "Бейнехабар 1 минуттан аспауы керек, сондықтан сіздікі жіберілді.",
+  "videoNote.play": "Бейнехабарды ойнату",
+  "videoNote.pause": "Бейнехабарды кідірту",
+  "videoNote.length": "Бейнехабар · {length}",
+  "videoNote.load": "Бейнехабарды жүктеу",
+  "videoNote.muted": "Дыбыссыз ойнатылуда",
+  "videoNote.yours": "Сіздің бейнехабарыңыз",
+  "videoNote.theirs": "Бейнехабар",
 };

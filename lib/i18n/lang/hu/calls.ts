@@ -517,15 +517,16 @@ export const hu: Translation<typeof en> = {
   "callback.dismiss": "Emlékeztető elvetése",
   "callback.alertVoice": "Emlékeztetőt állított be {name} nem fogadott hanghívásához.",
   "callback.alertVideo": "Emlékeztetőt állított be {name} nem fogadott videóhívásához.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effektusok",
+  "effects.fx.puppy": "Kiskutyafül",
+  "effects.fx.cat": "Macskafül",
+  "effects.fx.sunglasses": "Napszemüveg",
+  "effects.fx.crown": "Korona",
+  "effects.fx.hearts": "Szívek",
+  "effects.fx.tears": "Könnyek",
+  "effects.fx.underwater": "Víz alatt",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Napsütéses nap",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Videóüzenet rögzítése",
 };

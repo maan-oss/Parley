@@ -330,8 +330,8 @@ export const ga: Translation<typeof en> = {
   "calls.reasonEmpty": "Abair nó clóscríobh ar dtús cén fáth a bhfuil tú ag glaoch.",
   "calls.reminderUnavailable": "Ní féidir an meabhrúchán seo a shocrú.",
   "calls.reminderTime": "Roghnaigh am idir nóiméad amháin agus 30 lá ó anois.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Ní féidir le Parley do cheamara ná do mhicreafón a úsáid. Ceadaigh iad don suíomh seo i socruithe do bhrabhsálaí, agus bain triail eile as.",
+  "media.cameraMissing": "Níor aimsíodh ceamara. Ceangail ceann agus bain triail eile as.",
+  "media.cameraBusy": "Tá do cheamara in úsáid ag aip eile. Dún í agus bain triail eile as.",
+  "media.cameraUnsupported": "Ní féidir leis an mbrabhsálaí seo físeán a thaifeadadh anseo. Teastaíonn nasc slán (HTTPS) do nótaí físe.",
 };

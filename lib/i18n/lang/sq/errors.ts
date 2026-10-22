@@ -316,8 +316,8 @@ export const sq: Translation<typeof en> = {
   "calls.reasonEmpty": "Fillimisht thoni ose shkruani pse po telefononi.",
   "calls.reminderUnavailable": "Kjo kujtesë nuk mund të vendoset.",
   "calls.reminderTime": "Zgjidhni një kohë nga një minutë deri në 30 ditë nga tani.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley nuk mund të përdorë kamerën ose mikrofonin tuaj. Lejojini për këtë faqe te cilësimet e shfletuesit tuaj, pastaj provoni përsëri.",
+  "media.cameraMissing": "Nuk u gjet asnjë kamerë. Lidheni një dhe provoni përsëri.",
+  "media.cameraBusy": "Kamera juaj është në përdorim nga një aplikacion tjetër. Mbylleni dhe provoni përsëri.",
+  "media.cameraUnsupported": "Ky shfletues nuk mund të regjistrojë video këtu. Mesazhet video kërkojnë një lidhje të sigurt (HTTPS).",
 };

@@ -517,15 +517,16 @@ export const gu: Translation<typeof en> = {
   "callback.dismiss": "રિમાઇન્ડર બંધ કરો",
   "callback.alertVoice": "તમે {name} ના ચૂકી ગયેલા વૉઇસ કૉલ માટે રિમાઇન્ડર સેટ કર્યું છે.",
   "callback.alertVideo": "તમે {name} ના ચૂકી ગયેલા વિડિયો કૉલ માટે રિમાઇન્ડર સેટ કર્યું છે.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ઇફેક્ટ્સ",
+  "effects.fx.puppy": "ગલુડિયાના કાન",
+  "effects.fx.cat": "બિલાડીના કાન",
+  "effects.fx.sunglasses": "સનગ્લાસ",
+  "effects.fx.crown": "મુગટ",
+  "effects.fx.hearts": "દિલ",
+  "effects.fx.tears": "આંસુ",
+  "effects.fx.underwater": "પાણીની અંદર",
+  "effects.fx.karaoke": "કરાઓકે",
+  "effects.fx.sunnyDay": "તડકાવાળો દિવસ",
+  "effects.fx.confetti": "કૉન્ફેટી",
+  "end.recordVideo": "વીડિયો મેસેજ રેકોર્ડ કરો",
 };

@@ -314,8 +314,8 @@ export const sw: Translation<typeof en> = {
   "calls.reasonEmpty": "Kwanza sema au andika kwa nini unapiga simu.",
   "calls.reminderUnavailable": "Kikumbusho hiki hakiwezi kuwekwa.",
   "calls.reminderTime": "Chagua muda kati ya dakika moja na siku 30 kuanzia sasa.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley haiwezi kutumia kamera au maikrofoni yako. Ziruhusu kwa tovuti hii kwenye mipangilio ya kivinjari chako, kisha ujaribu tena.",
+  "media.cameraMissing": "Kamera haikupatikana. Unganisha kamera kisha ujaribu tena.",
+  "media.cameraBusy": "Kamera yako inatumiwa na programu nyingine. Ifunge kisha ujaribu tena.",
+  "media.cameraUnsupported": "Kivinjari hiki hakiwezi kurekodi video hapa. Ujumbe wa video unahitaji muunganisho salama (HTTPS).",
 };

@@ -316,8 +316,8 @@ export const zhCN: Translation<typeof en> = {
   "calls.reasonEmpty": "请先说出或输入你的来电原因。",
   "calls.reminderUnavailable": "无法设置此提醒。",
   "calls.reminderTime": "请选择从现在起 1 分钟到 30 天之间的时间。",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley 无法使用你的摄像头或麦克风。请在浏览器设置中允许此网站使用它们，然后重试。",
+  "media.cameraMissing": "未找到摄像头。请连接摄像头后重试。",
+  "media.cameraBusy": "你的摄像头正被其他应用占用。请关闭该应用后重试。",
+  "media.cameraUnsupported": "此浏览器无法在此处录制视频。视频消息需要安全（HTTPS）连接。",
 };

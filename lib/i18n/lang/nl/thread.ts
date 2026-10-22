@@ -329,25 +329,25 @@ export const nl: Translation<typeof en> = {
   "schedule.period": "AM of PM",
   "info.noTime": "Tijd niet vastgelegd",
   "msg.privately": "Privé een bericht sturen",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} neemt video op",
+  "recordingVideoNames_other": "{names} nemen video op",
+  "preview.videoNote": "Videobericht",
+  "videoNote.record": "Een videobericht opnemen",
+  "videoNote.holdHint": "Houd ingedrukt om video op te nemen, laat los om te versturen",
+  "videoNote.switchToVideo": "Overschakelen naar videobericht",
+  "videoNote.switchToVoice": "Overschakelen naar spraakbericht",
+  "videoNote.send": "Videobericht versturen",
+  "videoNote.flip": "Camera wisselen",
+  "videoNote.camera": "Cameravoorbeeld",
+  "videoNote.time": "Opnameduur",
+  "videoNote.locked": "Videobericht opnemen. Verstuur het als u klaar bent.",
+  "videoNote.hold": "Videobericht opnemen. Laat los om te versturen.",
+  "videoNote.limitSent": "Videoberichten mogen maximaal 1 minuut duren, dus uw bericht is verstuurd.",
+  "videoNote.play": "Videobericht afspelen",
+  "videoNote.pause": "Videobericht pauzeren",
+  "videoNote.length": "Videobericht · {length}",
+  "videoNote.load": "Videobericht laden",
+  "videoNote.muted": "Wordt zonder geluid afgespeeld",
+  "videoNote.yours": "Uw videobericht",
+  "videoNote.theirs": "Een videobericht",
 };

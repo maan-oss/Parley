@@ -363,25 +363,27 @@ export const ru: Translation<typeof en> = {
   "schedule.period": "AM или PM",
   "info.noTime": "Время не записано",
   "msg.privately": "Написать лично",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} записывает видео",
+  "recordingVideoNames_other": "{names} записывают видео",
+  "recordingVideoNames_many": "{names} записывают видео",
+  "recordingVideoNames_few": "{names} записывают видео",
+  "preview.videoNote": "Видеосообщение",
+  "videoNote.record": "Записать видеосообщение",
+  "videoNote.holdHint": "Удерживайте, чтобы записать видео, отпустите, чтобы отправить",
+  "videoNote.switchToVideo": "Переключиться на видеосообщение",
+  "videoNote.switchToVoice": "Переключиться на голосовое сообщение",
+  "videoNote.send": "Отправить видеосообщение",
+  "videoNote.flip": "Переключить камеру",
+  "videoNote.camera": "Предпросмотр камеры",
+  "videoNote.time": "Время записи",
+  "videoNote.locked": "Идёт запись видеосообщения. Отправьте его, когда закончите.",
+  "videoNote.hold": "Идёт запись видеосообщения. Отпустите, чтобы отправить.",
+  "videoNote.limitSent": "Видеосообщение может длиться не больше 1 минуты, поэтому ваше отправлено.",
+  "videoNote.play": "Воспроизвести видеосообщение",
+  "videoNote.pause": "Приостановить видеосообщение",
+  "videoNote.length": "Видеосообщение · {length}",
+  "videoNote.load": "Загрузить видеосообщение",
+  "videoNote.muted": "Воспроизведение без звука",
+  "videoNote.yours": "Ваше видеосообщение",
+  "videoNote.theirs": "Видеосообщение",
 };

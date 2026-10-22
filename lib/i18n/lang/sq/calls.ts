@@ -517,15 +517,16 @@ export const sq: Translation<typeof en> = {
   "callback.dismiss": "Mbyll kujtesën",
   "callback.alertVoice": "Keni vendosur një kujtesë për telefonatën zanore të humbur nga {name}.",
   "callback.alertVideo": "Keni vendosur një kujtesë për telefonatën video të humbur nga {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efektet",
+  "effects.fx.puppy": "Veshë qenushi",
+  "effects.fx.cat": "Veshë mace",
+  "effects.fx.sunglasses": "Syze dielli",
+  "effects.fx.crown": "Kurorë",
+  "effects.fx.hearts": "Zemra",
+  "effects.fx.tears": "Lot",
+  "effects.fx.underwater": "Nën ujë",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Ditë me diell",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Regjistro mesazh video",
 };

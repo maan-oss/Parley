@@ -517,15 +517,16 @@ export const te: Translation<typeof en> = {
   "callback.dismiss": "రిమైండర్‌ను మూసివేయండి",
   "callback.alertVoice": "{name} నుండి మిస్ అయిన వాయిస్ కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
   "callback.alertVideo": "{name} నుండి మిస్ అయిన వీడియో కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ఎఫెక్ట్‌లు",
+  "effects.fx.puppy": "కుక్కపిల్ల చెవులు",
+  "effects.fx.cat": "పిల్లి చెవులు",
+  "effects.fx.sunglasses": "సన్‌గ్లాసెస్",
+  "effects.fx.crown": "కిరీటం",
+  "effects.fx.hearts": "హృదయాలు",
+  "effects.fx.tears": "కన్నీళ్లు",
+  "effects.fx.underwater": "నీటి అడుగున",
+  "effects.fx.karaoke": "కరోకే",
+  "effects.fx.sunnyDay": "ఎండ రోజు",
+  "effects.fx.confetti": "కాన్ఫెట్టి",
+  "end.recordVideo": "వీడియో మెసేజ్ రికార్డ్ చేయండి",
 };

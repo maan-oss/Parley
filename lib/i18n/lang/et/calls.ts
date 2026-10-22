@@ -517,15 +517,16 @@ export const et: Translation<typeof en> = {
   "callback.dismiss": "Sulge meeldetuletus",
   "callback.alertVoice": "Seadsite meeldetuletuse {name} vastamata häälkõne kohta.",
   "callback.alertVideo": "Seadsite meeldetuletuse {name} vastamata videokõne kohta.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efektid",
+  "effects.fx.puppy": "Kutsikakõrvad",
+  "effects.fx.cat": "Kassikõrvad",
+  "effects.fx.sunglasses": "Päikeseprillid",
+  "effects.fx.crown": "Kroon",
+  "effects.fx.hearts": "Südamed",
+  "effects.fx.tears": "Pisarad",
+  "effects.fx.underwater": "Vee all",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Päikeseline päev",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Salvesta videosõnum",
 };

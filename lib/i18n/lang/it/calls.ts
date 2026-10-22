@@ -517,15 +517,16 @@ export const it: Translation<typeof en> = {
   "callback.dismiss": "Chiudi promemoria",
   "callback.alertVoice": "Ha impostato un promemoria per la chiamata vocale persa di {name}.",
   "callback.alertVideo": "Ha impostato un promemoria per la videochiamata persa di {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effetti",
+  "effects.fx.puppy": "Orecchie da cagnolino",
+  "effects.fx.cat": "Orecchie da gatto",
+  "effects.fx.sunglasses": "Occhiali da sole",
+  "effects.fx.crown": "Corona",
+  "effects.fx.hearts": "Cuori",
+  "effects.fx.tears": "Lacrime",
+  "effects.fx.underwater": "Sott’acqua",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Giornata di sole",
+  "effects.fx.confetti": "Coriandoli",
+  "end.recordVideo": "Registra videomessaggio",
 };

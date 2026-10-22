@@ -329,25 +329,25 @@ export const ur: Translation<typeof en> = {
   "schedule.period": "AM یا PM",
   "info.noTime": "وقت درج نہیں ہے",
   "msg.privately": "نجی طور پر پیغام بھیجیں",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} ویڈیو ریکارڈ کر رہا ہے",
+  "recordingVideoNames_other": "{names} ویڈیو ریکارڈ کر رہے ہیں",
+  "preview.videoNote": "ویڈیو پیغام",
+  "videoNote.record": "ویڈیو پیغام ریکارڈ کریں",
+  "videoNote.holdHint": "ویڈیو ریکارڈ کرنے کے لیے دبائے رکھیں، بھیجنے کے لیے چھوڑ دیں",
+  "videoNote.switchToVideo": "ویڈیو پیغام پر سوئچ کریں",
+  "videoNote.switchToVoice": "صوتی پیغام پر سوئچ کریں",
+  "videoNote.send": "ویڈیو پیغام بھیجیں",
+  "videoNote.flip": "کیمرا بدلیں",
+  "videoNote.camera": "کیمرے کا پیش منظر",
+  "videoNote.time": "ریکارڈ شدہ وقت",
+  "videoNote.locked": "ویڈیو پیغام ریکارڈ ہو رہا ہے۔ مکمل ہونے پر اسے بھیجیں۔",
+  "videoNote.hold": "ویڈیو پیغام ریکارڈ ہو رہا ہے۔ بھیجنے کے لیے چھوڑ دیں۔",
+  "videoNote.limitSent": "ویڈیو پیغامات زیادہ سے زیادہ 1 منٹ کے ہو سکتے ہیں، اس لیے آپ کا پیغام بھیج دیا گیا۔",
+  "videoNote.play": "ویڈیو پیغام چلائیں",
+  "videoNote.pause": "ویڈیو پیغام روکیں",
+  "videoNote.length": "ویڈیو پیغام · {length}",
+  "videoNote.load": "ویڈیو پیغام لوڈ کریں",
+  "videoNote.muted": "آواز کے بغیر چل رہا ہے",
+  "videoNote.yours": "آپ کا ویڈیو پیغام",
+  "videoNote.theirs": "ایک ویڈیو پیغام",
 };

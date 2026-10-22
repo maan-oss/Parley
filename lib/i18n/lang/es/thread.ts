@@ -329,25 +329,25 @@ export const es: Translation<typeof en> = {
   "schedule.period": "a. m. o p. m.",
   "info.noTime": "Hora no registrada",
   "msg.privately": "Enviar mensaje en privado",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} está grabando video",
+  "recordingVideoNames_other": "{names} están grabando video",
+  "preview.videoNote": "Mensaje de video",
+  "videoNote.record": "Grabar un mensaje de video",
+  "videoNote.holdHint": "Mantén pulsado para grabar video y suelta para enviar",
+  "videoNote.switchToVideo": "Cambiar a mensaje de video",
+  "videoNote.switchToVoice": "Cambiar a mensaje de voz",
+  "videoNote.send": "Enviar mensaje de video",
+  "videoNote.flip": "Cambiar cámara",
+  "videoNote.camera": "Vista previa de la cámara",
+  "videoNote.time": "Tiempo de grabación",
+  "videoNote.locked": "Grabando un mensaje de video. Envíalo cuando termines.",
+  "videoNote.hold": "Grabando un mensaje de video. Suelta para enviar.",
+  "videoNote.limitSent": "Los mensajes de video pueden durar hasta 1 minuto, así que se envió el tuyo.",
+  "videoNote.play": "Reproducir mensaje de video",
+  "videoNote.pause": "Pausar mensaje de video",
+  "videoNote.length": "Mensaje de video · {length}",
+  "videoNote.load": "Cargar mensaje de video",
+  "videoNote.muted": "Reproduciendo sin sonido",
+  "videoNote.yours": "Tu mensaje de video",
+  "videoNote.theirs": "Un mensaje de video",
 };

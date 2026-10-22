@@ -517,15 +517,16 @@ export const rw: Translation<typeof en> = {
   "callback.dismiss": "Funga ibyibutsa",
   "callback.alertVoice": "Washyizeho ibyibutsa by’ihamagarwa ry’amajwi ryabuze riva kuri {name}.",
   "callback.alertVideo": "Washyizeho ibyibutsa by’ihamagarwa rya video ryabuze riva kuri {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Imitako",
+  "effects.fx.puppy": "Amatwi y’ikibwana",
+  "effects.fx.cat": "Amatwi y’injangwe",
+  "effects.fx.sunglasses": "Amadarubindi y’izuba",
+  "effects.fx.crown": "Ikamba",
+  "effects.fx.hearts": "Imitima",
+  "effects.fx.tears": "Amarira",
+  "effects.fx.underwater": "Munsi y’amazi",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Umunsi w’izuba",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Fata ubutumwa bwa video",
 };

@@ -517,15 +517,16 @@ export const sw: Translation<typeof en> = {
   "callback.dismiss": "Funga kikumbusho",
   "callback.alertVoice": "Uliweka kikumbusho kwa simu ya sauti iliyokosekana kutoka kwa {name}.",
   "callback.alertVideo": "Uliweka kikumbusho kwa simu ya video iliyokosekana kutoka kwa {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Madoido",
+  "effects.fx.puppy": "Masikio ya mbwa",
+  "effects.fx.cat": "Masikio ya paka",
+  "effects.fx.sunglasses": "Miwani ya jua",
+  "effects.fx.crown": "Taji",
+  "effects.fx.hearts": "Mioyo",
+  "effects.fx.tears": "Machozi",
+  "effects.fx.underwater": "Chini ya maji",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Siku ya jua",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Rekodi ujumbe wa video",
 };

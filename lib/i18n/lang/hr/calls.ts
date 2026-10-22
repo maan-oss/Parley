@@ -527,15 +527,16 @@ export const hr: Translation<typeof en> = {
   "callback.dismiss": "Odbaci podsjetnik",
   "callback.alertVoice": "Postavili ste podsjetnik za propušteni glasovni poziv od {name}.",
   "callback.alertVideo": "Postavili ste podsjetnik za propušteni video poziv od {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efekti",
+  "effects.fx.puppy": "Pseće uši",
+  "effects.fx.cat": "Mačje uši",
+  "effects.fx.sunglasses": "Sunčane naočale",
+  "effects.fx.crown": "Kruna",
+  "effects.fx.hearts": "Srca",
+  "effects.fx.tears": "Suze",
+  "effects.fx.underwater": "Pod vodom",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Sunčan dan",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Snimi video poruku",
 };

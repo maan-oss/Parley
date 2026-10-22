@@ -518,15 +518,16 @@ export const he: Translation<typeof en> = {
   "callback.dismiss": "סגור תזכורת",
   "callback.alertVoice": "הגדרת תזכורת לשיחה הקולית מ-{name} שלא נענתה.",
   "callback.alertVideo": "הגדרת תזכורת לשיחת הווידאו מ-{name} שלא נענתה.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "אפקטים",
+  "effects.fx.puppy": "אוזני כלבלב",
+  "effects.fx.cat": "אוזני חתול",
+  "effects.fx.sunglasses": "משקפי שמש",
+  "effects.fx.crown": "כתר",
+  "effects.fx.hearts": "לבבות",
+  "effects.fx.tears": "דמעות",
+  "effects.fx.underwater": "מתחת למים",
+  "effects.fx.karaoke": "קריוקי",
+  "effects.fx.sunnyDay": "יום שמשי",
+  "effects.fx.confetti": "קונפטי",
+  "end.recordVideo": "הקלט הודעת וידאו",
 };

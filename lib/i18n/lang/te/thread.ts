@@ -329,25 +329,25 @@ export const te: Translation<typeof en> = {
   "schedule.period": "AM లేదా PM",
   "info.noTime": "సమయం నమోదు కాలేదు",
   "msg.privately": "ప్రైవేట్‌గా సందేశం పంపండి",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
+  "recordingVideoNames_other": "{names} వీడియో రికార్డ్ చేస్తున్నారు",
+  "preview.videoNote": "వీడియో మెసేజ్",
+  "videoNote.record": "వీడియో మెసేజ్ రికార్డ్ చేయండి",
+  "videoNote.holdHint": "వీడియో రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి, పంపడానికి వదలండి",
+  "videoNote.switchToVideo": "వీడియో మెసేజ్‌కు మారండి",
+  "videoNote.switchToVoice": "వాయిస్ మెసేజ్‌కు మారండి",
+  "videoNote.send": "వీడియో మెసేజ్ పంపండి",
+  "videoNote.flip": "కెమెరా మార్చండి",
+  "videoNote.camera": "కెమెరా ప్రివ్యూ",
+  "videoNote.time": "రికార్డ్ చేసిన సమయం",
+  "videoNote.locked": "వీడియో మెసేజ్ రికార్డ్ అవుతోంది. మీరు పూర్తయ్యాక పంపండి.",
+  "videoNote.hold": "వీడియో మెసేజ్ రికార్డ్ అవుతోంది. పంపడానికి వదలండి.",
+  "videoNote.limitSent": "వీడియో మెసేజ్‌లు గరిష్ఠంగా 1 నిమిషం ఉండవచ్చు, కాబట్టి మీది పంపబడింది.",
+  "videoNote.play": "వీడియో మెసేజ్ ప్లే చేయండి",
+  "videoNote.pause": "వీడియో మెసేజ్ పాజ్ చేయండి",
+  "videoNote.length": "వీడియో మెసేజ్ · {length}",
+  "videoNote.load": "వీడియో మెసేజ్ లోడ్ చేయండి",
+  "videoNote.muted": "శబ్దం లేకుండా ప్లే అవుతోంది",
+  "videoNote.yours": "మీ వీడియో మెసేజ్",
+  "videoNote.theirs": "ఒక వీడియో మెసేజ్",
 };

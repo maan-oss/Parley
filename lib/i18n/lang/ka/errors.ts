@@ -319,8 +319,8 @@ export const ka: Translation<typeof en> = {
   "calls.reasonEmpty": "ჯერ თქვით ან დაწერეთ, რატომ რეკავთ.",
   "calls.reminderUnavailable": "ამ შეხსენების დაყენება შეუძლებელია.",
   "calls.reminderTime": "აირჩიეთ დრო ახლიდან ერთი წუთიდან 30 დღემდე.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley ვერ იყენებს თქვენს კამერას ან მიკროფონს. ამ საიტისთვის ჩართეთ ისინი ბრაუზერის პარამეტრებში, შემდეგ სცადეთ ხელახლა.",
+  "media.cameraMissing": "კამერა ვერ მოიძებნა. მიაერთეთ ერთი და სცადეთ ხელახლა.",
+  "media.cameraBusy": "თქვენს კამერას სხვა აპი იყენებს. დახურეთ იგი და სცადეთ ხელახლა.",
+  "media.cameraUnsupported": "ეს ბრაუზერი აქ ვიდეოს ვერ ჩაწერს. ვიდეოშეტყობინებებს უსაფრთხო (HTTPS) კავშირი სჭირდება.",
 };

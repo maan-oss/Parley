@@ -217,7 +217,10 @@ export const ar: Translation<typeof en> = {
   "nav.theme": "المظهر",
   "nav.themeLightShort": "فاتح",
   "nav.themeDarkShort": "داكن",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "يسجّل فيديو الآن",
+  "recordingVideoNames_one": "{names} يسجّل فيديو الآن",
+  "recordingVideoNames_other": "{names} يسجّلون فيديو الآن",
+  "recordingVideoNames_many": "{names} يسجّلون فيديو الآن",
+  "recordingVideoNames_few": "{names} يسجّلون فيديو الآن",
+  "recordingVideoNames_two": "{names} يسجّلان فيديو الآن",
 };

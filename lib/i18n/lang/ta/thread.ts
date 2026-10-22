@@ -329,25 +329,25 @@ export const ta: Translation<typeof en> = {
   "schedule.period": "AM அல்லது PM",
   "info.noTime": "நேரம் பதிவு செய்யப்படவில்லை",
   "msg.privately": "தனிப்பட்ட முறையில் செய்தி அனுப்பவும்",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} வீடியோ பதிவு செய்கிறார்",
+  "recordingVideoNames_other": "{names} வீடியோ பதிவு செய்கிறார்கள்",
+  "preview.videoNote": "வீடியோ செய்தி",
+  "videoNote.record": "வீடியோ செய்தியைப் பதிவு செய்",
+  "videoNote.holdHint": "வீடியோ பதிவு செய்ய அழுத்திப் பிடியுங்கள், அனுப்ப விடுங்கள்",
+  "videoNote.switchToVideo": "வீடியோ செய்திக்கு மாறு",
+  "videoNote.switchToVoice": "குரல் செய்திக்கு மாறு",
+  "videoNote.send": "வீடியோ செய்தியை அனுப்பு",
+  "videoNote.flip": "கேமராவை மாற்று",
+  "videoNote.camera": "கேமரா முன்னோட்டம்",
+  "videoNote.time": "பதிவான நேரம்",
+  "videoNote.locked": "வீடியோ செய்தியைப் பதிவு செய்கிறது. முடிந்ததும் அனுப்புங்கள்.",
+  "videoNote.hold": "வீடியோ செய்தியைப் பதிவு செய்கிறது. அனுப்ப விடுங்கள்.",
+  "videoNote.limitSent": "வீடியோ செய்திகள் அதிகபட்சம் 1 நிமிடம் வரை இருக்கலாம், எனவே உங்களுடையது அனுப்பப்பட்டது.",
+  "videoNote.play": "வீடியோ செய்தியை இயக்கு",
+  "videoNote.pause": "வீடியோ செய்தியை இடைநிறுத்து",
+  "videoNote.length": "வீடியோ செய்தி · {length}",
+  "videoNote.load": "வீடியோ செய்தியை ஏற்று",
+  "videoNote.muted": "ஒலி இல்லாமல் இயங்குகிறது",
+  "videoNote.yours": "உங்கள் வீடியோ செய்தி",
+  "videoNote.theirs": "ஒரு வீடியோ செய்தி",
 };

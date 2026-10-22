@@ -344,25 +344,25 @@ export const lv: Translation<typeof en> = {
   "schedule.period": "Priekšpusdiena vai pēcpusdiena",
   "info.noTime": "Laiks nav reģistrēts",
   "msg.privately": "Rakstīt privāti",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} ieraksta video",
+  "recordingVideoNames_other": "{names} ieraksta video",
+  "preview.videoNote": "Video ziņa",
+  "videoNote.record": "Ierakstīt video ziņu",
+  "videoNote.holdHint": "Turiet, lai ierakstītu video, atlaidiet, lai nosūtītu",
+  "videoNote.switchToVideo": "Pārslēgt uz video ziņu",
+  "videoNote.switchToVoice": "Pārslēgt uz balss ziņu",
+  "videoNote.send": "Nosūtīt video ziņu",
+  "videoNote.flip": "Pārslēgt kameru",
+  "videoNote.camera": "Kameras priekšskatījums",
+  "videoNote.time": "Ieraksta ilgums",
+  "videoNote.locked": "Ieraksta video ziņu. Nosūtiet to, kad esat pabeidzis.",
+  "videoNote.hold": "Ieraksta video ziņu. Atlaidiet, lai nosūtītu.",
+  "videoNote.limitSent": "Video ziņa var būt līdz 1 minūtei gara, tāpēc jūsu ziņa tika nosūtīta.",
+  "videoNote.play": "Atskaņot video ziņu",
+  "videoNote.pause": "Pauzēt video ziņu",
+  "videoNote.length": "Video ziņa · {length}",
+  "videoNote.load": "Ielādēt video ziņu",
+  "videoNote.muted": "Atskaņo bez skaņas",
+  "videoNote.yours": "Jūsu video ziņa",
+  "videoNote.theirs": "Video ziņa",
 };

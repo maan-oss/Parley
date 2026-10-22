@@ -196,7 +196,7 @@ export const pa: Translation<typeof en> = {
   "nav.theme": "ਥੀਮ",
   "nav.themeLightShort": "ਹਲਕਾ",
   "nav.themeDarkShort": "ਗੂੜ੍ਹਾ",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
+  "recordingVideoNames_one": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
+  "recordingVideoNames_other": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹਨ",
 };

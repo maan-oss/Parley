@@ -315,8 +315,8 @@ export const ur: Translation<typeof en> = {
   "calls.reasonEmpty": "پہلے بولیں یا لکھیں کہ آپ کال کیوں کر رہے ہیں۔",
   "calls.reminderUnavailable": "یہ یاد دہانی سیٹ نہیں کی جا سکتی۔",
   "calls.reminderTime": "ابھی سے ایک منٹ سے 30 دن کے اندر کا وقت منتخب کریں۔",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley آپ کا کیمرا یا مائیکروفون استعمال نہیں کر سکتا۔ اپنے براؤزر کی ترتیبات میں اس سائٹ کے لیے ان کی اجازت دیں، پھر دوبارہ کوشش کریں۔",
+  "media.cameraMissing": "کوئی کیمرا نہیں ملا۔ ایک لگائیں اور دوبارہ کوشش کریں۔",
+  "media.cameraBusy": "آپ کا کیمرا کوئی اور ایپ استعمال کر رہی ہے۔ اسے بند کریں اور دوبارہ کوشش کریں۔",
+  "media.cameraUnsupported": "یہ براؤزر یہاں ویڈیو ریکارڈ نہیں کر سکتا۔ ویڈیو پیغامات کے لیے محفوظ (HTTPS) کنکشن ضروری ہے۔",
 };

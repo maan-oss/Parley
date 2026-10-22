@@ -204,7 +204,7 @@ export const zu: Translation<typeof en> = {
   "media.uploadCancelled": "Ukulayisha kukhanseliwe.",
   "media.micDenied": "I-Parley ayikwazi ukusebenzisa imakrofoni yakho. Vumela le sayithi kumasethingi esiphequluli sakho, bese uzama futhi.",
   "media.micMissing": "Akutholakalanga imakrofoni. Xhuma enye bese uzama futhi.",
-  "media.micUnsupported": "Lesi siphequluli asikwazi ukuqopha umsindo lapha. Imilayezo yezwi idinga uxhumo olusebenzayo (HTTPS).",
+  "media.micUnsupported": "Lesi siphequluli asikwazi ukuqopha umsindo lapha. Imilayezo yezwi idinga uxhumo oluphephile (HTTPS).",
   "media.voiceLimit": "Ukuqopha kufinyelele umkhawulo we-{mb} MB, ngakho kumisiwe lapho.",
   "media.gifInvalid": "Leyo GIF ayikwazi ukusetshenziswa.",
   "media.gifNotLoaded": "Leyo GIF ayikwazanga ukulayishwa.",
@@ -314,8 +314,8 @@ export const zu: Translation<typeof en> = {
   "calls.reasonEmpty": "Qala ngokusho noma ubhale ukuthi kungani ushayela.",
   "calls.reminderUnavailable": "Lesi sikhumbuzo asikwazi ukusethwa.",
   "calls.reminderTime": "Khetha isikhathi esiphakathi komzuzu owodwa nezinsuku ezingu-30 kusukela manje.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "I-Parley ayikwazi ukusebenzisa ikhamera noma imakrofoni yakho. Zivumele kule sayithi kumasethingi esiphequluli sakho, bese uzama futhi.",
+  "media.cameraMissing": "Akutholakalanga ikhamera. Xhuma enye bese uzama futhi.",
+  "media.cameraBusy": "Ikhamera yakho isetshenziswa enye i-app. Yivale bese uzama futhi.",
+  "media.cameraUnsupported": "Lesi siphequluli asikwazi ukuqopha ividiyo lapha. Imilayezo yevidiyo idinga uxhumo oluphephile (HTTPS).",
 };

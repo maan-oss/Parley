@@ -329,25 +329,25 @@ export const pa: Translation<typeof en> = {
   "schedule.period": "AM ਜਾਂ PM",
   "info.noTime": "ਸਮਾਂ ਦਰਜ ਨਹੀਂ",
   "msg.privately": "ਨਿੱਜੀ ਤੌਰ ’ਤੇ ਸੁਨੇਹਾ ਭੇਜੋ",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਿਹਾ ਹੈ",
+  "recordingVideoNames_other": "{names} ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹਨ",
+  "preview.videoNote": "ਵੀਡੀਓ ਸੁਨੇਹਾ",
+  "videoNote.record": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਕਰੋ",
+  "videoNote.holdHint": "ਵੀਡੀਓ ਰਿਕਾਰਡ ਕਰਨ ਲਈ ਦਬਾਈ ਰੱਖੋ, ਭੇਜਣ ਲਈ ਛੱਡੋ",
+  "videoNote.switchToVideo": "ਵੀਡੀਓ ਸੁਨੇਹੇ 'ਤੇ ਜਾਓ",
+  "videoNote.switchToVoice": "ਵੌਇਸ ਸੁਨੇਹੇ 'ਤੇ ਜਾਓ",
+  "videoNote.send": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਭੇਜੋ",
+  "videoNote.flip": "ਕੈਮਰਾ ਬਦਲੋ",
+  "videoNote.camera": "ਕੈਮਰੇ ਦੀ ਝਲਕ",
+  "videoNote.time": "ਰਿਕਾਰਡ ਕੀਤਾ ਸਮਾਂ",
+  "videoNote.locked": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਹੋ ਰਿਹਾ ਹੈ। ਮੁਕੰਮਲ ਹੋਣ 'ਤੇ ਇਸਨੂੰ ਭੇਜੋ।",
+  "videoNote.hold": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਹੋ ਰਿਹਾ ਹੈ। ਭੇਜਣ ਲਈ ਛੱਡੋ।",
+  "videoNote.limitSent": "ਵੀਡੀਓ ਸੁਨੇਹੇ ਵੱਧ ਤੋਂ ਵੱਧ 1 ਮਿੰਟ ਦੇ ਹੋ ਸਕਦੇ ਹਨ, ਇਸ ਲਈ ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਭੇਜ ਦਿੱਤਾ ਗਿਆ।",
+  "videoNote.play": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਚਲਾਓ",
+  "videoNote.pause": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਰੋਕੋ",
+  "videoNote.length": "ਵੀਡੀਓ ਸੁਨੇਹਾ · {length}",
+  "videoNote.load": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਲੋਡ ਕਰੋ",
+  "videoNote.muted": "ਬਿਨਾਂ ਆਵਾਜ਼ ਦੇ ਚੱਲ ਰਿਹਾ ਹੈ",
+  "videoNote.yours": "ਤੁਹਾਡਾ ਵੀਡੀਓ ਸੁਨੇਹਾ",
+  "videoNote.theirs": "ਇੱਕ ਵੀਡੀਓ ਸੁਨੇਹਾ",
 };

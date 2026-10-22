@@ -329,25 +329,25 @@ export const sw: Translation<typeof en> = {
   "schedule.period": "AM au PM",
   "info.noTime": "Muda haujarekodiwa",
   "msg.privately": "Tuma ujumbe kwa faragha",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} anarekodi video",
+  "recordingVideoNames_other": "{names} wanarekodi video",
+  "preview.videoNote": "Ujumbe wa video",
+  "videoNote.record": "Rekodi ujumbe wa video",
+  "videoNote.holdHint": "Shikilia kurekodi video, achia kutuma",
+  "videoNote.switchToVideo": "Badilisha hadi ujumbe wa video",
+  "videoNote.switchToVoice": "Badilisha hadi ujumbe wa sauti",
+  "videoNote.send": "Tuma ujumbe wa video",
+  "videoNote.flip": "Badilisha kamera",
+  "videoNote.camera": "Onyesho la kamera",
+  "videoNote.time": "Muda uliorekodiwa",
+  "videoNote.locked": "Inarekodi ujumbe wa video. Utume ukimaliza.",
+  "videoNote.hold": "Inarekodi ujumbe wa video. Achia ili kutuma.",
+  "videoNote.limitSent": "Ujumbe wa video unaweza kuwa hadi dakika 1, kwa hiyo wako umetumwa.",
+  "videoNote.play": "Cheza ujumbe wa video",
+  "videoNote.pause": "Simamisha ujumbe wa video",
+  "videoNote.length": "Ujumbe wa video · {length}",
+  "videoNote.load": "Pakia ujumbe wa video",
+  "videoNote.muted": "Inacheza bila sauti",
+  "videoNote.yours": "Ujumbe wako wa video",
+  "videoNote.theirs": "Ujumbe wa video",
 };

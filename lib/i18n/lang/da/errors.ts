@@ -315,8 +315,8 @@ export const da: Translation<typeof en> = {
   "calls.reasonEmpty": "Sig eller skriv først, hvorfor du ringer.",
   "calls.reminderUnavailable": "Denne påmindelse kan ikke sættes.",
   "calls.reminderTime": "Vælg et tidspunkt fra om et minut til om 30 dage.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley kan ikke bruge dit kamera eller din mikrofon. Tillad dem for denne side i browserens indstillinger, og prøv igen.",
+  "media.cameraMissing": "Intet kamera fundet. Tilslut et, og prøv igen.",
+  "media.cameraBusy": "Dit kamera bruges af en anden app. Luk den, og prøv igen.",
+  "media.cameraUnsupported": "Denne browser kan ikke optage video her. Videobeskeder kræver en sikker (HTTPS) forbindelse.",
 };

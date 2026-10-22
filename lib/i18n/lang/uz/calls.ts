@@ -517,15 +517,16 @@ export const uz: Translation<typeof en> = {
   "callback.dismiss": "Eslatmani yopish",
   "callback.alertVoice": "{name} dan o‘tkazib yuborilgan ovozli qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
   "callback.alertVideo": "{name} dan o‘tkazib yuborilgan video qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effektlar",
+  "effects.fx.puppy": "Kuchukcha quloqlari",
+  "effects.fx.cat": "Mushuk quloqlari",
+  "effects.fx.sunglasses": "Quyosh ko‘zoynagi",
+  "effects.fx.crown": "Toj",
+  "effects.fx.hearts": "Yuraklar",
+  "effects.fx.tears": "Ko‘z yoshlari",
+  "effects.fx.underwater": "Suv ostida",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Quyoshli kun",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Video xabar yozib olish",
 };

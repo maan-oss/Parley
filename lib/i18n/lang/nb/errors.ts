@@ -316,8 +316,8 @@ export const nb: Translation<typeof en> = {
   "calls.reasonEmpty": "Si eller skriv hvorfor du ringer først.",
   "calls.reminderUnavailable": "Denne påminnelsen kan ikke settes.",
   "calls.reminderTime": "Velg et tidspunkt mellom ett minutt og 30 dager fra nå.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley kan ikke bruke kameraet eller mikrofonen din. Tillat dem for denne siden i nettleserinnstillingene, og prøv igjen.",
+  "media.cameraMissing": "Fant ikke noe kamera. Koble til et, og prøv igjen.",
+  "media.cameraBusy": "Kameraet ditt er i bruk av en annen app. Lukk den, og prøv igjen.",
+  "media.cameraUnsupported": "Denne nettleseren kan ikke ta opp video her. Videomeldinger krever en sikker (HTTPS) tilkobling.",
 };

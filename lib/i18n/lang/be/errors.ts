@@ -328,8 +328,8 @@ export const be: Translation<typeof en> = {
   "calls.reasonEmpty": "Спачатку скажыце або напішыце, чаму вы тэлефануеце.",
   "calls.reminderUnavailable": "Гэта нагадванне немагчыма ўсталяваць.",
   "calls.reminderTime": "Абярыце час не раней чым праз хвіліну і не пазней чым праз 30 дзён.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley не можа выкарыстоўваць вашу камеру або мікрафон. Дазвольце доступ для гэтага сайта ў наладах браўзера, затым паспрабуйце яшчэ раз.",
+  "media.cameraMissing": "Камера не знойдзена. Падключыце яе і паспрабуйце яшчэ раз.",
+  "media.cameraBusy": "Вашую камеру выкарыстоўвае іншая праграма. Закрыйце яе і паспрабуйце яшчэ раз.",
+  "media.cameraUnsupported": "Гэты браўзер тут не можа запісваць відэа. Відэапаведамленням патрэбна бяспечнае злучэнне (HTTPS).",
 };

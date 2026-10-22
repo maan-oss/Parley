@@ -517,15 +517,16 @@ export const bn: Translation<typeof en> = {
   "callback.dismiss": "রিমাইন্ডার বন্ধ করুন",
   "callback.alertVoice": "আপনি {name}-এর মিসড ভয়েস কলের জন্য একটি রিমাইন্ডার সেট করেছিলেন।",
   "callback.alertVideo": "আপনি {name}-এর মিসড ভিডিও কলের জন্য একটি রিমাইন্ডার সেট করেছিলেন।",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ইফেক্ট",
+  "effects.fx.puppy": "কুকুরছানার কান",
+  "effects.fx.cat": "বিড়ালের কান",
+  "effects.fx.sunglasses": "সানগ্লাস",
+  "effects.fx.crown": "মুকুট",
+  "effects.fx.hearts": "হার্ট",
+  "effects.fx.tears": "চোখের জল",
+  "effects.fx.underwater": "জলের নিচে",
+  "effects.fx.karaoke": "কারাওকে",
+  "effects.fx.sunnyDay": "রোদেলা দিন",
+  "effects.fx.confetti": "কনফেটি",
+  "end.recordVideo": "ভিডিও মেসেজ রেকর্ড করুন",
 };

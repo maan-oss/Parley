@@ -4,7 +4,8 @@
 // (with WhatsApp's wait after an unmute) or pins; Add people rings someone in; joins and leaves show as lines. One to one:
 // turning a call down with a quick message that reaches the caller's chat; the ask to switch to video; the other person's
 // mute, reaction and raised hand; call waiting ("In another call" for the caller, Decline for the person on a call); adding
-// someone to a one-to-one call, which moves it to a room of its own; and "No answer" with Record voice message.
+// someone to a one-to-one call, which moves it to a room of its own; and "No answer" with Record voice message (and Record
+// video message after a video call).
 // Screenshots go to OUT; PHONE=1 runs it at a phone's size.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -310,6 +311,15 @@ try {
   await A.getByRole("button", { name: "Record voice message", exact: true }).click();
   await check("Record voice message opens the chat, recording", A.getByRole("timer", { name: "Recording…" }).waitFor({ timeout: T }));
   await shot(A, "15-recording");
+  await A.getByRole("button", { name: "Cancel recording", exact: true }).click().catch(() => {});
+
+  // After a video call nobody answers, it's Record video message: the chat opens recording a round video message.
+  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.waitForURL(/\/call\//, { timeout: T });
+  await A.getByText("No answer", { exact: true }).first().waitFor({ timeout: 70_000 });
+  await A.getByRole("button", { name: "Record video message", exact: true }).click();
+  await check("after a video call, Record video message opens the chat recording a video message", A.locator("[data-note-stage=locked]").waitFor({ timeout: T }));
+  await shot(A, "16-recording-video");
   await A.getByRole("button", { name: "Cancel recording", exact: true }).click().catch(() => {});
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);

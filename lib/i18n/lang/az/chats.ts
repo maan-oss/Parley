@@ -196,7 +196,7 @@ export const az: Translation<typeof en> = {
   "nav.theme": "Mövzu",
   "nav.themeLightShort": "Açıq",
   "nav.themeDarkShort": "Tünd",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "video yazır",
+  "recordingVideoNames_one": "{names} video yazır",
+  "recordingVideoNames_other": "{names} video yazır",
 };

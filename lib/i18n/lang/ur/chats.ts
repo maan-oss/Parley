@@ -196,7 +196,7 @@ export const ur: Translation<typeof en> = {
   "nav.theme": "تھیم",
   "nav.themeLightShort": "لائٹ",
   "nav.themeDarkShort": "ڈارک",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "ویڈیو ریکارڈ کر رہے ہیں",
+  "recordingVideoNames_one": "{names} ویڈیو ریکارڈ کر رہا ہے",
+  "recordingVideoNames_other": "{names} ویڈیو ریکارڈ کر رہے ہیں",
 };

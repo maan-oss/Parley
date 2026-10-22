@@ -329,25 +329,25 @@ export const el: Translation<typeof en> = {
   "schedule.period": "π.μ. ή μ.μ.",
   "info.noTime": "Η ώρα δεν έχει καταγραφεί",
   "msg.privately": "Ιδιωτικό μήνυμα",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "Ο/Η {names} εγγράφει βίντεο",
+  "recordingVideoNames_other": "Οι {names} εγγράφουν βίντεο",
+  "preview.videoNote": "Μήνυμα βίντεο",
+  "videoNote.record": "Εγγραφή μηνύματος βίντεο",
+  "videoNote.holdHint": "Κρατήστε για εγγραφή βίντεο, αφήστε για αποστολή",
+  "videoNote.switchToVideo": "Εναλλαγή σε μήνυμα βίντεο",
+  "videoNote.switchToVoice": "Εναλλαγή σε φωνητικό μήνυμα",
+  "videoNote.send": "Αποστολή μηνύματος βίντεο",
+  "videoNote.flip": "Εναλλαγή κάμερας",
+  "videoNote.camera": "Προεπισκόπηση κάμερας",
+  "videoNote.time": "Χρόνος εγγραφής",
+  "videoNote.locked": "Εγγραφή μηνύματος βίντεο. Στείλτε το όταν τελειώσετε.",
+  "videoNote.hold": "Εγγραφή μηνύματος βίντεο. Αφήστε για αποστολή.",
+  "videoNote.limitSent": "Τα μηνύματα βίντεο μπορούν να διαρκούν έως 1 λεπτό, οπότε το δικό σας στάλθηκε.",
+  "videoNote.play": "Αναπαραγωγή μηνύματος βίντεο",
+  "videoNote.pause": "Παύση μηνύματος βίντεο",
+  "videoNote.length": "Μήνυμα βίντεο · {length}",
+  "videoNote.load": "Φόρτωση μηνύματος βίντεο",
+  "videoNote.muted": "Αναπαραγωγή χωρίς ήχο",
+  "videoNote.yours": "Το δικό σας μήνυμα βίντεο",
+  "videoNote.theirs": "Ένα μήνυμα βίντεο",
 };

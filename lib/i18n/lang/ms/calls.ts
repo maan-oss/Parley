@@ -517,15 +517,16 @@ export const ms: Translation<typeof en> = {
   "callback.dismiss": "Ketepikan peringatan",
   "callback.alertVoice": "Anda menetapkan peringatan untuk panggilan suara tidak dijawab daripada {name}.",
   "callback.alertVideo": "Anda menetapkan peringatan untuk panggilan video tidak dijawab daripada {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Kesan",
+  "effects.fx.puppy": "Telinga anak anjing",
+  "effects.fx.cat": "Telinga kucing",
+  "effects.fx.sunglasses": "Cermin mata hitam",
+  "effects.fx.crown": "Mahkota",
+  "effects.fx.hearts": "Hati",
+  "effects.fx.tears": "Air mata",
+  "effects.fx.underwater": "Bawah air",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Hari cerah",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Rakam mesej video",
 };

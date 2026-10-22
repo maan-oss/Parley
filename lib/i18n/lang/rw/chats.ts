@@ -196,7 +196,7 @@ export const rw: Translation<typeof en> = {
   "nav.theme": "Insanganyamatsiko",
   "nav.themeLightShort": "Umucyo",
   "nav.themeDarkShort": "Umwijima",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "arimo gufata video",
+  "recordingVideoNames_one": "{names} arimo gufata video",
+  "recordingVideoNames_other": "{names} barimo gufata video",
 };

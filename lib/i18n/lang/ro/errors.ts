@@ -324,8 +324,8 @@ export const ro: Translation<typeof en> = {
   "calls.reasonEmpty": "Mai întâi spuneți sau scrieți de ce sunați.",
   "calls.reminderUnavailable": "Acest memento nu poate fi setat.",
   "calls.reminderTime": "Alegeți o oră între un minut și 30 de zile de acum.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley nu poate folosi camera sau microfonul dumneavoastră. Permiteți-le pentru acest site în setările browserului, apoi încercați din nou.",
+  "media.cameraMissing": "Nu s-a găsit nicio cameră. Conectați una și încercați din nou.",
+  "media.cameraBusy": "Camera dumneavoastră este folosită de o altă aplicație. Închideți-o și încercați din nou.",
+  "media.cameraUnsupported": "Acest browser nu poate înregistra video aici. Mesajele video au nevoie de o conexiune sigură (HTTPS).",
 };

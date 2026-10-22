@@ -517,15 +517,16 @@ export const da: Translation<typeof en> = {
   "callback.dismiss": "Luk påmindelse",
   "callback.alertVoice": "Du har sat en påmindelse for det ubesvarede taleopkald fra {name}.",
   "callback.alertVideo": "Du har sat en påmindelse for det ubesvarede videoopkald fra {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effekter",
+  "effects.fx.puppy": "Hvalpeører",
+  "effects.fx.cat": "Katteører",
+  "effects.fx.sunglasses": "Solbriller",
+  "effects.fx.crown": "Krone",
+  "effects.fx.hearts": "Hjerter",
+  "effects.fx.tears": "Tårer",
+  "effects.fx.underwater": "Under vandet",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Solskinsdag",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Optag videobesked",
 };

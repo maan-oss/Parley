@@ -196,7 +196,7 @@ export const ta: Translation<typeof en> = {
   "nav.theme": "தீம்",
   "nav.themeLightShort": "ஒளி",
   "nav.themeDarkShort": "இருள்",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "வீடியோ பதிவு செய்கிறார்",
+  "recordingVideoNames_one": "{names} வீடியோ பதிவு செய்கிறார்",
+  "recordingVideoNames_other": "{names} வீடியோ பதிவு செய்கிறார்கள்",
 };

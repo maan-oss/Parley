@@ -316,8 +316,8 @@ export const ca: Translation<typeof en> = {
   "calls.reasonEmpty": "Primer digui o escrigui per què truca.",
   "calls.reminderUnavailable": "No es pot definir aquest recordatori.",
   "calls.reminderTime": "Triï una hora entre d’aquí a un minut i d’aquí a 30 dies.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley no pot utilitzar la seva càmera ni el seu micròfon. Permeti’ls per a aquest lloc a la configuració del navegador, i després torni-ho a provar.",
+  "media.cameraMissing": "No s’ha trobat cap càmera. Connecti’n una i torni-ho a provar.",
+  "media.cameraBusy": "Un altre aplicatiu està fent servir la seva càmera. Tanqui’l i torni-ho a provar.",
+  "media.cameraUnsupported": "Aquest navegador no pot gravar vídeo aquí. Els missatges de vídeo necessiten una connexió segura (HTTPS).",
 };

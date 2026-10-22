@@ -316,8 +316,8 @@ export const lo: Translation<typeof en> = {
   "calls.reasonEmpty": "ກະລຸນາເວົ້າ ຫຼື ພິມເຫດຜົນທີ່ທ່ານໂທກ່ອນ.",
   "calls.reminderUnavailable": "ບໍ່ສາມາດຕັ້ງການເຕືອນນີ້ໄດ້.",
   "calls.reminderTime": "ເລືອກເວລາຕັ້ງແຕ່ໜຶ່ງນາທີ ຫາ 30 ວັນນັບຈາກນີ້.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley ບໍ່ສາມາດໃຊ້ກ້ອງ ຫຼື ໄມໂຄຣໂຟນຂອງທ່ານໄດ້. ອະນຸຍາດສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າຂອງໂປຣແກຣມທ່ອງເວັບ, ແລ້ວລອງອີກຄັ້ງ.",
+  "media.cameraMissing": "ບໍ່ພົບກ້ອງ. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລ້ວລອງອີກຄັ້ງ.",
+  "media.cameraBusy": "ກ້ອງຂອງທ່ານກຳລັງຖືກໃຊ້ໂດຍແອັບອື່ນ. ປິດແອັບນັ້ນ ແລ້ວລອງອີກຄັ້ງ.",
+  "media.cameraUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດບັນທຶກວິດີໂອຢູ່ບ່ອນນີ້ໄດ້. ຂໍ້ຄວາມວິດີໂອຕ້ອງໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ (HTTPS).",
 };

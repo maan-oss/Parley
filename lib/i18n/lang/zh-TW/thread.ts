@@ -329,25 +329,25 @@ export const zhTW: Translation<typeof en> = {
   "schedule.period": "上午或下午",
   "info.noTime": "未記錄時間",
   "msg.privately": "私下傳訊息",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} 正在錄製影片",
+  "recordingVideoNames_other": "{names} 正在錄製影片",
+  "preview.videoNote": "影片訊息",
+  "videoNote.record": "錄製影片訊息",
+  "videoNote.holdHint": "按住錄製影片，放開即傳送",
+  "videoNote.switchToVideo": "切換為影片訊息",
+  "videoNote.switchToVoice": "切換為語音訊息",
+  "videoNote.send": "傳送影片訊息",
+  "videoNote.flip": "切換相機",
+  "videoNote.camera": "相機預覽",
+  "videoNote.time": "錄製時間",
+  "videoNote.locked": "正在錄製影片訊息。完成後請傳送。",
+  "videoNote.hold": "正在錄製影片訊息。放開即傳送。",
+  "videoNote.limitSent": "影片訊息最長 1 分鐘，因此已傳送你的影片訊息。",
+  "videoNote.play": "播放影片訊息",
+  "videoNote.pause": "暫停影片訊息",
+  "videoNote.length": "影片訊息 · {length}",
+  "videoNote.load": "載入影片訊息",
+  "videoNote.muted": "正以靜音播放",
+  "videoNote.yours": "你的影片訊息",
+  "videoNote.theirs": "一則影片訊息",
 };

@@ -517,15 +517,16 @@ export const fr: Translation<typeof en> = {
   "callback.dismiss": "Ignorer le rappel",
   "callback.alertVoice": "Vous avez programmé un rappel pour l’appel vocal manqué de {name}.",
   "callback.alertVideo": "Vous avez programmé un rappel pour l’appel vidéo manqué de {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effets",
+  "effects.fx.puppy": "Oreilles de chiot",
+  "effects.fx.cat": "Oreilles de chat",
+  "effects.fx.sunglasses": "Lunettes de soleil",
+  "effects.fx.crown": "Couronne",
+  "effects.fx.hearts": "Cœurs",
+  "effects.fx.tears": "Larmes",
+  "effects.fx.underwater": "Sous l’eau",
+  "effects.fx.karaoke": "Karaoké",
+  "effects.fx.sunnyDay": "Journée ensoleillée",
+  "effects.fx.confetti": "Confettis",
+  "end.recordVideo": "Enregistrer un message vidéo",
 };

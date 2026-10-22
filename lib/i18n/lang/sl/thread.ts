@@ -367,25 +367,27 @@ export const sl: Translation<typeof en> = {
   "schedule.period": "AM ali PM",
   "info.noTime": "Čas ni zabeležen",
   "msg.privately": "Pošlji zasebno sporočilo",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} snema video",
+  "recordingVideoNames_other": "{names} snemajo video",
+  "recordingVideoNames_few": "{names} snemajo video",
+  "recordingVideoNames_two": "{names} snemata video",
+  "preview.videoNote": "Videosporočilo",
+  "videoNote.record": "Posneti videosporočilo",
+  "videoNote.holdHint": "Pridržite za snemanje videa, spustite za pošiljanje",
+  "videoNote.switchToVideo": "Preklopiti na videosporočilo",
+  "videoNote.switchToVoice": "Preklopiti na glasovno sporočilo",
+  "videoNote.send": "Poslati videosporočilo",
+  "videoNote.flip": "Preklopiti kamero",
+  "videoNote.camera": "Predogled kamere",
+  "videoNote.time": "Čas snemanja",
+  "videoNote.locked": "Snemanje videosporočila. Pošljite ga, ko končate.",
+  "videoNote.hold": "Snemanje videosporočila. Spustite za pošiljanje.",
+  "videoNote.limitSent": "Videosporočila so lahko dolga največ 1 minuto, zato je bilo vaše poslano.",
+  "videoNote.play": "Predvajati videosporočilo",
+  "videoNote.pause": "Ustaviti videosporočilo",
+  "videoNote.length": "Videosporočilo · {length}",
+  "videoNote.load": "Naložiti videosporočilo",
+  "videoNote.muted": "Predvajanje brez zvoka",
+  "videoNote.yours": "Vaše videosporočilo",
+  "videoNote.theirs": "Videosporočilo",
 };

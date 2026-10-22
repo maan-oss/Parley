@@ -196,7 +196,7 @@ export const sq: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "E çelët",
   "nav.themeDarkShort": "E errët",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "po regjistron video",
+  "recordingVideoNames_one": "{names} po regjistron video",
+  "recordingVideoNames_other": "{names} po regjistrojnë video",
 };

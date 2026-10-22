@@ -531,15 +531,16 @@ export const ro: Translation<typeof en> = {
   "callback.dismiss": "Închideți mementoul",
   "callback.alertVoice": "Ați setat un memento pentru apelul vocal pierdut de la {name}.",
   "callback.alertVideo": "Ați setat un memento pentru apelul video pierdut de la {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efecte",
+  "effects.fx.puppy": "Urechi de cățel",
+  "effects.fx.cat": "Urechi de pisică",
+  "effects.fx.sunglasses": "Ochelari de soare",
+  "effects.fx.crown": "Coroană",
+  "effects.fx.hearts": "Inimioare",
+  "effects.fx.tears": "Lacrimi",
+  "effects.fx.underwater": "Sub apă",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Zi însorită",
+  "effects.fx.confetti": "Confetti",
+  "end.recordVideo": "Înregistrați un mesaj video",
 };

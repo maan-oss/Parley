@@ -517,15 +517,16 @@ export const ptPT: Translation<typeof en> = {
   "callback.dismiss": "Dispensar lembrete",
   "callback.alertVoice": "Definiu um lembrete para a chamada de voz perdida de {name}.",
   "callback.alertVideo": "Definiu um lembrete para a videochamada perdida de {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efeitos",
+  "effects.fx.puppy": "Orelhas de cão",
+  "effects.fx.cat": "Orelhas de gato",
+  "effects.fx.sunglasses": "Óculos de sol",
+  "effects.fx.crown": "Coroa",
+  "effects.fx.hearts": "Corações",
+  "effects.fx.tears": "Lágrimas",
+  "effects.fx.underwater": "Debaixo de água",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Dia de sol",
+  "effects.fx.confetti": "Confetes",
+  "end.recordVideo": "Gravar mensagem de vídeo",
 };

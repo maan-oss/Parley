@@ -517,15 +517,16 @@ export const kn: Translation<typeof en> = {
   "callback.dismiss": "ನೆನಪಿಸುವಿಕೆ ಮುಚ್ಚಿ",
   "callback.alertVoice": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
   "callback.alertVideo": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ಎಫೆಕ್ಟ್‌ಗಳು",
+  "effects.fx.puppy": "ನಾಯಿಮರಿ ಕಿವಿಗಳು",
+  "effects.fx.cat": "ಬೆಕ್ಕಿನ ಕಿವಿಗಳು",
+  "effects.fx.sunglasses": "ಸನ್‌ಗ್ಲಾಸ್",
+  "effects.fx.crown": "ಕಿರೀಟ",
+  "effects.fx.hearts": "ಹೃದಯಗಳು",
+  "effects.fx.tears": "ಕಣ್ಣೀರು",
+  "effects.fx.underwater": "ನೀರಿನಡಿ",
+  "effects.fx.karaoke": "ಕರೋಕೆ",
+  "effects.fx.sunnyDay": "ಬಿಸಿಲಿನ ದಿನ",
+  "effects.fx.confetti": "ಕಾನ್ಫೆಟ್ಟಿ",
+  "end.recordVideo": "ವೀಡಿಯೊ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
 };

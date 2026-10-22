@@ -50,7 +50,7 @@ export function lengthOf(seconds: number, t: ReturnType<typeof useI18n>["t"]): s
 // the kind of call, what became of it ("Missed voice call", "No answer", "16 sec") and the time. Tapping it calls back.
 // A call nobody answered offers Record voice message under it, as WhatsApp's does; a call this person missed offers
 // Remind me (to call back), and shows the reminder once it's set.
-export function CallBubble({ message, onRecord }: { message: Message; onRecord: () => void }) {
+export function CallBubble({ message, onRecord }: { message: Message; onRecord: (kind: "voice" | "video") => void }) {
   const { t, format } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
@@ -99,8 +99,8 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
           </span>
         </button>
         {unanswered && call.result !== "declined" && (
-          <button type="button" onClick={onRecord} className={cn("block w-full border-t px-3 py-2.5 text-center text-[14.5px] font-semibold", mine ? "border-white/15 text-(--bubble-out-text)" : "border-foreground/[0.08] text-(--fresh-ink)")}>
-            {t("calls.end.recordVoice")}
+          <button type="button" onClick={() => onRecord(video ? "video" : "voice")} className={cn("block w-full border-t px-3 py-2.5 text-center text-[14.5px] font-semibold", mine ? "border-white/15 text-(--bubble-out-text)" : "border-foreground/[0.08] text-(--fresh-ink)")}>
+            {video ? t("calls.end.recordVideo") : t("calls.end.recordVoice")}
           </button>
         )}
         {missed && (

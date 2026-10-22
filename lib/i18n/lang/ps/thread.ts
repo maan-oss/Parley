@@ -329,25 +329,25 @@ export const ps: Translation<typeof en> = {
   "schedule.period": "AM یا PM",
   "info.noTime": "وخت ثبت نه دی",
   "msg.privately": "خپلواکه توګه پیغام ولیږئ",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} ویډیو ثبتوي",
+  "recordingVideoNames_other": "{names} ویډیو ثبتوي",
+  "preview.videoNote": "ویډیويي پیغام",
+  "videoNote.record": "ویډیويي پیغام ثبت کړئ",
+  "videoNote.holdHint": "د ویډیو ثبت لپاره ټینګ ونیسئ، د لیږلو لپاره یې پرېږدئ",
+  "videoNote.switchToVideo": "ویډیويي پیغام ته واوړئ",
+  "videoNote.switchToVoice": "غږیز پیغام ته واوړئ",
+  "videoNote.send": "ویډیويي پیغام ولېږئ",
+  "videoNote.flip": "کامره بدله کړئ",
+  "videoNote.camera": "د کامرې مخکتنه",
+  "videoNote.time": "ثبت شوی وخت",
+  "videoNote.locked": "ویډیويي پیغام ثبتېږي. کله چې بشپړ شئ، یې ولېږئ.",
+  "videoNote.hold": "ویډیويي پیغام ثبتېږي. د لیږلو لپاره یې پرېږدئ.",
+  "videoNote.limitSent": "ویډیويي پیغامونه تر ۱ دقیقې پورې اوږدېدای شي، نو ستاسو پیغام ولېږل شو.",
+  "videoNote.play": "ویډیويي پیغام پیل کړئ",
+  "videoNote.pause": "ویډیويي پیغام ودروئ",
+  "videoNote.length": "ویډیويي پیغام · {length}",
+  "videoNote.load": "ویډیويي پیغام بار کړئ",
+  "videoNote.muted": "بې غږه چلېږي",
+  "videoNote.yours": "ستاسو ویډیويي پیغام",
+  "videoNote.theirs": "یو ویډیويي پیغام",
 };

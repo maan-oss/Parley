@@ -545,15 +545,16 @@ export const pl: Translation<typeof en> = {
   "callback.dismiss": "Zamknij przypomnienie",
   "callback.alertVoice": "Ustawiono przypomnienie o nieodebranym połączeniu głosowym od {name}.",
   "callback.alertVideo": "Ustawiono przypomnienie o nieodebranym połączeniu wideo od {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efekty",
+  "effects.fx.puppy": "Psie uszy",
+  "effects.fx.cat": "Kocie uszy",
+  "effects.fx.sunglasses": "Okulary przeciwsłoneczne",
+  "effects.fx.crown": "Korona",
+  "effects.fx.hearts": "Serduszka",
+  "effects.fx.tears": "Łzy",
+  "effects.fx.underwater": "Pod wodą",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Słoneczny dzień",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Nagraj wiadomość wideo",
 };

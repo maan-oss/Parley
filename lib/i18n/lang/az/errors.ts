@@ -316,8 +316,8 @@ export const az: Translation<typeof en> = {
   "calls.reasonEmpty": "Əvvəlcə niyə zəng etdiyinizi deyin və ya yazın.",
   "calls.reminderUnavailable": "Bu xatırlatmanı qurmaq mümkün deyil.",
   "calls.reminderTime": "İndidən bir dəqiqə ilə 30 gün arasında vaxt seçin.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley kameranızdan və ya mikrofonunuzdan istifadə edə bilmir. Brauzerinizin parametrlərində bu sayt üçün icazə verin, sonra yenidən cəhd edin.",
+  "media.cameraMissing": "Kamera tapılmadı. Bir kamera qoşun və yenidən cəhd edin.",
+  "media.cameraBusy": "Kameranız başqa tətbiq tərəfindən istifadə olunur. Onu bağlayın və yenidən cəhd edin.",
+  "media.cameraUnsupported": "Bu brauzer burada video yaza bilmir. Video mesajlar təhlükəsiz (HTTPS) bağlantı tələb edir.",
 };

@@ -196,7 +196,7 @@ export const lo: Translation<typeof en> = {
   "nav.theme": "ຫົວຂໍ້",
   "nav.themeLightShort": "ສະຫວ່າງ",
   "nav.themeDarkShort": "ມືດ",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "ກຳລັງບັນທຶກວິດີໂອ",
+  "recordingVideoNames_one": "{names} ກຳລັງບັນທຶກວິດີໂອ",
+  "recordingVideoNames_other": "{names} ກຳລັງບັນທຶກວິດີໂອ",
 };

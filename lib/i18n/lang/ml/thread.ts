@@ -329,25 +329,25 @@ export const ml: Translation<typeof en> = {
   "schedule.period": "AM അല്ലെങ്കിൽ PM",
   "info.noTime": "സമയം രേഖപ്പെടുത്തിയിട്ടില്ല",
   "msg.privately": "സ്വകാര്യമായി സന്ദേശമയയ്ക്കുക",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} വീഡിയോ റെക്കോർഡ് ചെയ്യുകയാണ്",
+  "recordingVideoNames_other": "{names} വീഡിയോ റെക്കോർഡ് ചെയ്യുകയാണ്",
+  "preview.videoNote": "വീഡിയോ സന്ദേശം",
+  "videoNote.record": "വീഡിയോ സന്ദേശം റെക്കോർഡ് ചെയ്യുക",
+  "videoNote.holdHint": "വീഡിയോ റെക്കോർഡ് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക, അയയ്ക്കാൻ വിടുക",
+  "videoNote.switchToVideo": "വീഡിയോ സന്ദേശത്തിലേക്ക് മാറുക",
+  "videoNote.switchToVoice": "വോയ്സ് സന്ദേശത്തിലേക്ക് മാറുക",
+  "videoNote.send": "വീഡിയോ സന്ദേശം അയയ്ക്കുക",
+  "videoNote.flip": "ക്യാമറ മാറ്റുക",
+  "videoNote.camera": "ക്യാമറ പ്രിവ്യൂ",
+  "videoNote.time": "റെക്കോർഡ് ചെയ്ത സമയം",
+  "videoNote.locked": "വീഡിയോ സന്ദേശം റെക്കോർഡ് ചെയ്യുന്നു. കഴിഞ്ഞാൽ അയയ്ക്കുക.",
+  "videoNote.hold": "വീഡിയോ സന്ദേശം റെക്കോർഡ് ചെയ്യുന്നു. അയയ്ക്കാൻ വിടുക.",
+  "videoNote.limitSent": "വീഡിയോ സന്ദേശങ്ങൾക്ക് പരമാവധി 1 മിനിറ്റ് ദൈർഘ്യമേ ഉണ്ടാകാവൂ, അതിനാൽ നിങ്ങളുടേത് അയച്ചു.",
+  "videoNote.play": "വീഡിയോ സന്ദേശം പ്ലേ ചെയ്യുക",
+  "videoNote.pause": "വീഡിയോ സന്ദേശം താൽക്കാലികമായി നിർത്തുക",
+  "videoNote.length": "വീഡിയോ സന്ദേശം · {length}",
+  "videoNote.load": "വീഡിയോ സന്ദേശം ലോഡ് ചെയ്യുക",
+  "videoNote.muted": "ശബ്ദമില്ലാതെ പ്ലേ ചെയ്യുന്നു",
+  "videoNote.yours": "നിങ്ങളുടെ വീഡിയോ സന്ദേശം",
+  "videoNote.theirs": "ഒരു വീഡിയോ സന്ദേശം",
 };

@@ -196,7 +196,7 @@ export const fil: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Maliwanag",
   "nav.themeDarkShort": "Madilim",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "nagre-record ng video",
+  "recordingVideoNames_one": "{names} ay nagre-record ng video",
+  "recordingVideoNames_other": "{names} ay nagre-record ng video",
 };

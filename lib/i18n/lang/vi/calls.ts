@@ -517,15 +517,16 @@ export const vi: Translation<typeof en> = {
   "callback.dismiss": "Đóng lời nhắc",
   "callback.alertVoice": "Bạn đã đặt lời nhắc cho cuộc gọi thoại nhỡ từ {name}.",
   "callback.alertVideo": "Bạn đã đặt lời nhắc cho cuộc gọi video nhỡ từ {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Hiệu ứng",
+  "effects.fx.puppy": "Tai cún",
+  "effects.fx.cat": "Tai mèo",
+  "effects.fx.sunglasses": "Kính râm",
+  "effects.fx.crown": "Vương miện",
+  "effects.fx.hearts": "Trái tim",
+  "effects.fx.tears": "Nước mắt",
+  "effects.fx.underwater": "Dưới nước",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Ngày nắng",
+  "effects.fx.confetti": "Pháo giấy",
+  "end.recordVideo": "Ghi tin nhắn video",
 };

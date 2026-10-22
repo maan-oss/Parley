@@ -343,25 +343,25 @@ export const lt: Translation<typeof en> = {
   "schedule.period": "AM arba PM",
   "info.noTime": "Laikas neįrašytas",
   "msg.privately": "Rašyti privačiai",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} įrašo vaizdą",
+  "recordingVideoNames_other": "{names} įrašo vaizdą",
+  "preview.videoNote": "Vaizdo žinutė",
+  "videoNote.record": "Įrašyti vaizdo žinutę",
+  "videoNote.holdHint": "Laikykite, kad įrašytumėte vaizdą, atleiskite, kad išsiųstumėte",
+  "videoNote.switchToVideo": "Perjungti į vaizdo žinutę",
+  "videoNote.switchToVoice": "Perjungti į balso žinutę",
+  "videoNote.send": "Siųsti vaizdo žinutę",
+  "videoNote.flip": "Perjungti kamerą",
+  "videoNote.camera": "Kameros peržiūra",
+  "videoNote.time": "Įrašymo laikas",
+  "videoNote.locked": "Įrašoma vaizdo žinutė. Išsiųskite ją, kai baigsite.",
+  "videoNote.hold": "Įrašoma vaizdo žinutė. Atleiskite, kad išsiųstumėte.",
+  "videoNote.limitSent": "Vaizdo žinutė gali trukti iki 1 minutės, todėl jūsų žinutė išsiųsta.",
+  "videoNote.play": "Paleisti vaizdo žinutę",
+  "videoNote.pause": "Pristabdyti vaizdo žinutę",
+  "videoNote.length": "Vaizdo žinutė · {length}",
+  "videoNote.load": "Įkelti vaizdo žinutę",
+  "videoNote.muted": "Atkuriama be garso",
+  "videoNote.yours": "Jūsų vaizdo žinutė",
+  "videoNote.theirs": "Vaizdo žinutė",
 };

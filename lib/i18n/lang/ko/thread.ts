@@ -329,25 +329,25 @@ export const ko: Translation<typeof en> = {
   "schedule.period": "오전 또는 오후",
   "info.noTime": "시간이 기록되지 않음",
   "msg.privately": "개인 메시지 보내기",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} 동영상 녹화 중",
+  "recordingVideoNames_other": "{names} 동영상 녹화 중",
+  "preview.videoNote": "동영상 메시지",
+  "videoNote.record": "동영상 메시지 녹화",
+  "videoNote.holdHint": "누르고 있으면 동영상 녹화, 손을 떼면 전송",
+  "videoNote.switchToVideo": "동영상 메시지로 전환",
+  "videoNote.switchToVoice": "음성 메시지로 전환",
+  "videoNote.send": "동영상 메시지 보내기",
+  "videoNote.flip": "카메라 전환",
+  "videoNote.camera": "카메라 미리보기",
+  "videoNote.time": "녹화 시간",
+  "videoNote.locked": "동영상 메시지 녹화 중. 끝나면 보내세요.",
+  "videoNote.hold": "동영상 메시지 녹화 중. 손을 떼면 전송돼요.",
+  "videoNote.limitSent": "동영상 메시지는 최대 1분까지 녹화할 수 있어서 바로 보냈어요.",
+  "videoNote.play": "동영상 메시지 재생",
+  "videoNote.pause": "동영상 메시지 일시 정지",
+  "videoNote.length": "동영상 메시지 · {length}",
+  "videoNote.load": "동영상 메시지 불러오기",
+  "videoNote.muted": "소리 없이 재생 중",
+  "videoNote.yours": "내 동영상 메시지",
+  "videoNote.theirs": "동영상 메시지",
 };

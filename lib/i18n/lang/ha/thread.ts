@@ -329,25 +329,25 @@ export const ha: Translation<typeof en> = {
   "schedule.period": "AM ko PM",
   "info.noTime": "Ba a rubuta lokaci ba",
   "msg.privately": "Aika saƙon sirri",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} yana yin rikodin bidiyo",
+  "recordingVideoNames_other": "{names} suna yin rikodin bidiyo",
+  "preview.videoNote": "Saƙon bidiyo",
+  "videoNote.record": "Yi rikodin saƙon bidiyo",
+  "videoNote.holdHint": "Riƙe don yin rikodin bidiyo, saki don aikawa",
+  "videoNote.switchToVideo": "Canza zuwa saƙon bidiyo",
+  "videoNote.switchToVoice": "Canza zuwa saƙon murya",
+  "videoNote.send": "Aika saƙon bidiyo",
+  "videoNote.flip": "Canza kyamara",
+  "videoNote.camera": "Samfurin kyamara",
+  "videoNote.time": "Lokacin rikodi",
+  "videoNote.locked": "Ana rikodin saƙon bidiyo. Ku aika shi idan kun gama.",
+  "videoNote.hold": "Ana rikodin saƙon bidiyo. Saki don aikawa.",
+  "videoNote.limitSent": "Saƙon bidiyo zai iya kai har minti 1, don haka an aika naku.",
+  "videoNote.play": "Kunna saƙon bidiyo",
+  "videoNote.pause": "Dakatar da saƙon bidiyo",
+  "videoNote.length": "Saƙon bidiyo · {length}",
+  "videoNote.load": "Ɗora saƙon bidiyo",
+  "videoNote.muted": "Ana kunnawa ba tare da sauti ba",
+  "videoNote.yours": "Saƙon bidiyonku",
+  "videoNote.theirs": "Saƙon bidiyo",
 };

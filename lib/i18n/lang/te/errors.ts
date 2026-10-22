@@ -316,8 +316,8 @@ export const te: Translation<typeof en> = {
   "calls.reasonEmpty": "ముందుగా మీరు ఎందుకు కాల్ చేస్తున్నారో చెప్పండి లేదా టైప్ చేయండి.",
   "calls.reminderUnavailable": "ఈ రిమైండర్‌ను సెట్ చేయలేము.",
   "calls.reminderTime": "ఇప్పటి నుండి ఒక నిమిషం నుండి 30 రోజుల లోపు సమయం ఎంచుకోండి.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley మీ కెమెరాను లేదా మైక్రోఫోన్‌ను ఉపయోగించలేదు. మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం వాటికి అనుమతి ఇవ్వండి, ఆ తర్వాత మళ్ళీ ప్రయత్నించండి.",
+  "media.cameraMissing": "కెమెరా కనబడలేదు. ఒకదాన్ని కనెక్ట్ చేసి మళ్ళీ ప్రయత్నించండి.",
+  "media.cameraBusy": "మీ కెమెరా వేరే యాప్ వాడుతోంది. దాన్ని మూసివేసి మళ్ళీ ప్రయత్నించండి.",
+  "media.cameraUnsupported": "ఈ బ్రౌజర్ ఇక్కడ వీడియో రికార్డ్ చేయలేదు. వీడియో మెసేజ్‌లకు సురక్షిత (HTTPS) కనెక్షన్ కావాలి.",
 };

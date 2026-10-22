@@ -315,8 +315,8 @@ export const ko: Translation<typeof en> = {
   "calls.reasonEmpty": "먼저 전화한 이유를 말하거나 입력하세요.",
   "calls.reminderUnavailable": "이 알림은 설정할 수 없어요.",
   "calls.reminderTime": "지금부터 1분 후에서 30일 이내의 시간을 선택하세요.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley가 카메라나 마이크를 사용할 수 없어요. 브라우저 설정에서 이 사이트의 카메라와 마이크를 허용한 뒤 다시 시도하세요.",
+  "media.cameraMissing": "카메라를 찾을 수 없어요. 카메라를 연결한 뒤 다시 시도하세요.",
+  "media.cameraBusy": "다른 앱이 카메라를 사용 중이에요. 그 앱을 닫고 다시 시도하세요.",
+  "media.cameraUnsupported": "이 브라우저에서는 여기서 동영상을 녹화할 수 없어요. 동영상 메시지는 보안(HTTPS) 연결이 필요해요.",
 };

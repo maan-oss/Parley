@@ -517,15 +517,16 @@ export const kk: Translation<typeof en> = {
   "callback.dismiss": "Еске салғышты жабу",
   "callback.alertVoice": "{name} адамынан өткізіп алынған дауыстық қоңырау үшін еске салғыш орнаттыңыз.",
   "callback.alertVideo": "{name} адамынан өткізіп алынған бейнеқоңырау үшін еске салғыш орнаттыңыз.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Әсерлер",
+  "effects.fx.puppy": "Күшік құлақтары",
+  "effects.fx.cat": "Мысық құлақтары",
+  "effects.fx.sunglasses": "Қара көзілдірік",
+  "effects.fx.crown": "Тәж",
+  "effects.fx.hearts": "Жүректер",
+  "effects.fx.tears": "Көз жасы",
+  "effects.fx.underwater": "Су астында",
+  "effects.fx.karaoke": "Караоке",
+  "effects.fx.sunnyDay": "Шуақты күн",
+  "effects.fx.confetti": "Конфетти",
+  "end.recordVideo": "Бейнехабар жазу",
 };

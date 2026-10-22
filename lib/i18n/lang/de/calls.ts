@@ -517,15 +517,16 @@ export const de: Translation<typeof en> = {
   "callback.dismiss": "Erinnerung schließen",
   "callback.alertVoice": "Sie haben eine Erinnerung für den verpassten Sprachanruf von {name} eingestellt.",
   "callback.alertVideo": "Sie haben eine Erinnerung für den verpassten Videoanruf von {name} eingestellt.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effekte",
+  "effects.fx.puppy": "Welpenohren",
+  "effects.fx.cat": "Katzenohren",
+  "effects.fx.sunglasses": "Sonnenbrille",
+  "effects.fx.crown": "Krone",
+  "effects.fx.hearts": "Herzen",
+  "effects.fx.tears": "Tränen",
+  "effects.fx.underwater": "Unterwasser",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Sonniger Tag",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Videonachricht aufnehmen",
 };

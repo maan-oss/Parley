@@ -545,15 +545,16 @@ export const ru: Translation<typeof en> = {
   "callback.dismiss": "Закрыть напоминание",
   "callback.alertVoice": "Вы установили напоминание о пропущенном голосовом звонке от {name}.",
   "callback.alertVideo": "Вы установили напоминание о пропущенном видеозвонке от {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Эффекты",
+  "effects.fx.puppy": "Щенячьи ушки",
+  "effects.fx.cat": "Кошачьи ушки",
+  "effects.fx.sunglasses": "Тёмные очки",
+  "effects.fx.crown": "Корона",
+  "effects.fx.hearts": "Сердечки",
+  "effects.fx.tears": "Слёзы",
+  "effects.fx.underwater": "Под водой",
+  "effects.fx.karaoke": "Караоке",
+  "effects.fx.sunnyDay": "Солнечный день",
+  "effects.fx.confetti": "Конфетти",
+  "end.recordVideo": "Записать видеосообщение",
 };

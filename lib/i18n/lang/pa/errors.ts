@@ -315,8 +315,8 @@ export const pa: Translation<typeof en> = {
   "calls.reasonEmpty": "ਪਹਿਲਾਂ ਦੱਸੋ ਜਾਂ ਟਾਈਪ ਕਰੋ ਕਿ ਤੁਸੀਂ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹੋ।",
   "calls.reminderUnavailable": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।",
   "calls.reminderTime": "ਹੁਣ ਤੋਂ ਇੱਕ ਮਿੰਟ ਅਤੇ 30 ਦਿਨਾਂ ਦੇ ਵਿਚਕਾਰ ਦਾ ਸਮਾਂ ਚੁਣੋ।",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley ਤੁਹਾਡਾ ਕੈਮਰਾ ਜਾਂ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਵਰਤ ਸਕਦਾ। ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਇਨ੍ਹਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.cameraMissing": "ਕੋਈ ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ। ਇੱਕ ਜੋੜੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.cameraBusy": "ਤੁਹਾਡਾ ਕੈਮਰਾ ਕਿਸੇ ਹੋਰ ਐਪ ਵੱਲੋਂ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਉਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "media.cameraUnsupported": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਇੱਥੇ ਵੀਡੀਓ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਵੀਡੀਓ ਸੁਨੇਹਿਆਂ ਲਈ ਸੁਰੱਖਿਅਤ (HTTPS) ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ।",
 };

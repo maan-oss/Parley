@@ -517,15 +517,16 @@ export const fi: Translation<typeof en> = {
   "callback.dismiss": "Sulje muistutus",
   "callback.alertVoice": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä äänipuhelusta.",
   "callback.alertVideo": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä videopuhelusta.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Tehosteet",
+  "effects.fx.puppy": "Koiranpennun korvat",
+  "effects.fx.cat": "Kissankorvat",
+  "effects.fx.sunglasses": "Aurinkolasit",
+  "effects.fx.crown": "Kruunu",
+  "effects.fx.hearts": "Sydämet",
+  "effects.fx.tears": "Kyyneleet",
+  "effects.fx.underwater": "Veden alla",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Aurinkoinen päivä",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Nauhoita videoviesti",
 };

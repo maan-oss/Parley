@@ -212,7 +212,7 @@ export const be: Translation<typeof en> = {
   "nav.theme": "Тэма",
   "nav.themeLightShort": "Светлая",
   "nav.themeDarkShort": "Цёмная",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "запісвае відэа",
+  "recordingVideoNames_one": "{names} запісвае відэа",
+  "recordingVideoNames_other": "{names} запісваюць відэа",
 };

@@ -329,25 +329,25 @@ export const az: Translation<typeof en> = {
   "schedule.period": "AM və ya PM",
   "info.noTime": "Vaxt qeyd edilməyib",
   "msg.privately": "Şəxsi mesaj göndər",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} video yazır",
+  "recordingVideoNames_other": "{names} video yazır",
+  "preview.videoNote": "Video mesaj",
+  "videoNote.record": "Video mesaj yaz",
+  "videoNote.holdHint": "Video yazmaq üçün basıb saxlayın, göndərmək üçün buraxın",
+  "videoNote.switchToVideo": "Video mesaja keç",
+  "videoNote.switchToVoice": "Səsli mesaja keç",
+  "videoNote.send": "Video mesajı göndər",
+  "videoNote.flip": "Kameranı dəyiş",
+  "videoNote.camera": "Kamera önizləməsi",
+  "videoNote.time": "Yazılma müddəti",
+  "videoNote.locked": "Video mesaj yazılır. Bitirdikdə göndərin.",
+  "videoNote.hold": "Video mesaj yazılır. Göndərmək üçün buraxın.",
+  "videoNote.limitSent": "Video mesajlar 1 dəqiqəyə qədər ola bilər, ona görə də mesajınız göndərildi.",
+  "videoNote.play": "Video mesajı oynat",
+  "videoNote.pause": "Video mesajı dayandır",
+  "videoNote.length": "Video mesaj · {length}",
+  "videoNote.load": "Video mesajı yüklə",
+  "videoNote.muted": "Səssiz oynadılır",
+  "videoNote.yours": "Sizin video mesajınız",
+  "videoNote.theirs": "Video mesaj",
 };

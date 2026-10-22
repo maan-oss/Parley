@@ -325,8 +325,8 @@ export const cs: Translation<typeof en> = {
   "calls.reasonEmpty": "Nejdřív řekněte nebo napište, proč voláte.",
   "calls.reminderUnavailable": "Toto připomenutí nelze nastavit.",
   "calls.reminderTime": "Vyberte čas nejdříve za minutu a nejpozději za 30 dní.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley nemůže používat vaši kameru ani mikrofon. Povolte je pro tento web v nastavení prohlížeče a zkuste to znovu.",
+  "media.cameraMissing": "Nebyla nalezena žádná kamera. Připojte ji a zkuste to znovu.",
+  "media.cameraBusy": "Vaši kameru používá jiná aplikace. Zavřete ji a zkuste to znovu.",
+  "media.cameraUnsupported": "Tento prohlížeč zde nemůže nahrávat video. Videozprávy vyžadují zabezpečené připojení (HTTPS).",
 };

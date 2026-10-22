@@ -517,15 +517,16 @@ export const id: Translation<typeof en> = {
   "callback.dismiss": "Tutup pengingat",
   "callback.alertVoice": "Anda menyetel pengingat untuk panggilan suara tak terjawab dari {name}.",
   "callback.alertVideo": "Anda menyetel pengingat untuk panggilan video tak terjawab dari {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efek",
+  "effects.fx.puppy": "Telinga anjing",
+  "effects.fx.cat": "Telinga kucing",
+  "effects.fx.sunglasses": "Kacamata hitam",
+  "effects.fx.crown": "Mahkota",
+  "effects.fx.hearts": "Hati",
+  "effects.fx.tears": "Air mata",
+  "effects.fx.underwater": "Bawah air",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Hari cerah",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Rekam pesan video",
 };

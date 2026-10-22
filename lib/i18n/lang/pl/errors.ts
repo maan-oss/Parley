@@ -334,8 +334,8 @@ export const pl: Translation<typeof en> = {
   "calls.reasonEmpty": "Najpierw powiedz lub wpisz, dlaczego dzwonisz.",
   "calls.reminderUnavailable": "Nie można ustawić tego przypomnienia.",
   "calls.reminderTime": "Wybierz termin od 1 minuty do 30 dni od teraz.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley nie może używać Twojej kamery ani mikrofonu. Zezwól na nie dla tej strony w ustawieniach przeglądarki, a potem spróbuj ponownie.",
+  "media.cameraMissing": "Nie znaleziono kamery. Podłącz ją i spróbuj ponownie.",
+  "media.cameraBusy": "Twoja kamera jest używana przez inną aplikację. Zamknij ją i spróbuj ponownie.",
+  "media.cameraUnsupported": "Ta przeglądarka nie może tutaj nagrywać wideo. Wiadomości wideo wymagają bezpiecznego połączenia (HTTPS).",
 };

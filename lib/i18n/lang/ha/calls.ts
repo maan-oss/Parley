@@ -517,15 +517,16 @@ export const ha: Translation<typeof en> = {
   "callback.dismiss": "Rufe tunatarwa",
   "callback.alertVoice": "Kun saita tunatarwa don kiran murya na {name} da aka rasa.",
   "callback.alertVideo": "Kun saita tunatarwa don kiran bidiyo na {name} da aka rasa.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Tasirai",
+  "effects.fx.puppy": "Kunnuwan kwikwiyo",
+  "effects.fx.cat": "Kunnuwan kyanwa",
+  "effects.fx.sunglasses": "Tabarau na rana",
+  "effects.fx.crown": "Kambi",
+  "effects.fx.hearts": "Zukata",
+  "effects.fx.tears": "Hawaye",
+  "effects.fx.underwater": "Ƙarƙashin ruwa",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Rana mai haske",
+  "effects.fx.confetti": "Kwanfeti",
+  "end.recordVideo": "Yi rikodin saƙon bidiyo",
 };

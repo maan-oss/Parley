@@ -316,8 +316,8 @@ export const fil: Translation<typeof en> = {
   "calls.reasonEmpty": "Sabihin o i-type muna kung bakit ka tumatawag.",
   "calls.reminderUnavailable": "Hindi maitakda ang paalalang ito.",
   "calls.reminderTime": "Pumili ng oras mula isang minuto hanggang 30 araw mula ngayon.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Hindi magamit ng Parley ang iyong camera o mikropono. Payagan ang mga ito para sa site na ito sa mga setting ng browser, saka subukang muli.",
+  "media.cameraMissing": "Walang nakitang camera. Magkabit ng isa at subukang muli.",
+  "media.cameraBusy": "Ginagamit ng ibang app ang iyong camera. Isara ito at subukang muli.",
+  "media.cameraUnsupported": "Hindi kayang mag-record ng video dito ng browser na ito. Kailangan ng video message ang secure (HTTPS) na koneksyon.",
 };

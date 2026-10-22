@@ -517,15 +517,16 @@ export const fa: Translation<typeof en> = {
   "callback.dismiss": "بستن یادآوری",
   "callback.alertVoice": "برای تماس صوتی بی‌پاسخ {name} یادآوری تنظیم کردید.",
   "callback.alertVideo": "برای تماس تصویری بی‌پاسخ {name} یادآوری تنظیم کردید.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "جلوه‌ها",
+  "effects.fx.puppy": "گوش توله‌سگ",
+  "effects.fx.cat": "گوش گربه",
+  "effects.fx.sunglasses": "عینک آفتابی",
+  "effects.fx.crown": "تاج",
+  "effects.fx.hearts": "قلب‌ها",
+  "effects.fx.tears": "اشک",
+  "effects.fx.underwater": "زیر آب",
+  "effects.fx.karaoke": "کارائوکه",
+  "effects.fx.sunnyDay": "روز آفتابی",
+  "effects.fx.confetti": "کاغذ رنگی",
+  "end.recordVideo": "ضبط پیام ویدیویی",
 };

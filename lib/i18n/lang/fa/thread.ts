@@ -329,25 +329,25 @@ export const fa: Translation<typeof en> = {
   "schedule.period": "قبل از ظهر یا بعد از ظهر",
   "info.noTime": "زمان ثبت نشده",
   "msg.privately": "ارسال پیام خصوصی",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} در حال ضبط ویدیو است",
+  "recordingVideoNames_other": "{names} در حال ضبط ویدیو هستند",
+  "preview.videoNote": "پیام ویدیویی",
+  "videoNote.record": "ضبط پیام ویدیویی",
+  "videoNote.holdHint": "برای ضبط ویدیو نگه دارید، برای ارسال رها کنید",
+  "videoNote.switchToVideo": "تغییر به پیام ویدیویی",
+  "videoNote.switchToVoice": "تغییر به پیام صوتی",
+  "videoNote.send": "ارسال پیام ویدیویی",
+  "videoNote.flip": "تغییر دوربین",
+  "videoNote.camera": "پیش‌نمایش دوربین",
+  "videoNote.time": "مدت ضبط",
+  "videoNote.locked": "در حال ضبط پیام ویدیویی. وقتی تمام شد ارسالش کنید.",
+  "videoNote.hold": "در حال ضبط پیام ویدیویی. برای ارسال رها کنید.",
+  "videoNote.limitSent": "پیام ویدیویی حداکثر می‌تواند ۱ دقیقه باشد، بنابراین پیام شما ارسال شد.",
+  "videoNote.play": "پخش پیام ویدیویی",
+  "videoNote.pause": "مکث پیام ویدیویی",
+  "videoNote.length": "پیام ویدیویی · {length}",
+  "videoNote.load": "بارگذاری پیام ویدیویی",
+  "videoNote.muted": "در حال پخش بدون صدا",
+  "videoNote.yours": "پیام ویدیویی شما",
+  "videoNote.theirs": "یک پیام ویدیویی",
 };

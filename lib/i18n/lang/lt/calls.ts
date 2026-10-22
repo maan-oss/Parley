@@ -525,15 +525,16 @@ export const lt: Translation<typeof en> = {
   "callback.dismiss": "Uždaryti priminimą",
   "callback.alertVoice": "Nustatėte priminimą dėl praleisto balso skambučio iš {name}.",
   "callback.alertVideo": "Nustatėte priminimą dėl praleisto vaizdo skambučio iš {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efektai",
+  "effects.fx.puppy": "Šuniuko ausys",
+  "effects.fx.cat": "Katės ausys",
+  "effects.fx.sunglasses": "Akiniai nuo saulės",
+  "effects.fx.crown": "Karūna",
+  "effects.fx.hearts": "Širdelės",
+  "effects.fx.tears": "Ašaros",
+  "effects.fx.underwater": "Po vandeniu",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Saulėta diena",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Įrašyti vaizdo žinutę",
 };

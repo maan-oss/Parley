@@ -517,15 +517,16 @@ export const bg: Translation<typeof en> = {
   "callback.dismiss": "Затвори напомнянето",
   "callback.alertVoice": "Зададохте напомняне за пропуснатото гласово обаждане от {name}.",
   "callback.alertVideo": "Зададохте напомняне за пропуснатото видео обаждане от {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Ефекти",
+  "effects.fx.puppy": "Уши на кученце",
+  "effects.fx.cat": "Котешки уши",
+  "effects.fx.sunglasses": "Слънчеви очила",
+  "effects.fx.crown": "Корона",
+  "effects.fx.hearts": "Сърца",
+  "effects.fx.tears": "Сълзи",
+  "effects.fx.underwater": "Под водата",
+  "effects.fx.karaoke": "Караоке",
+  "effects.fx.sunnyDay": "Слънчев ден",
+  "effects.fx.confetti": "Конфети",
+  "end.recordVideo": "Запиши видеосъобщение",
 };

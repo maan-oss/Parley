@@ -517,15 +517,16 @@ export const ca: Translation<typeof en> = {
   "callback.dismiss": "Descarta el recordatori",
   "callback.alertVoice": "Ha definit un recordatori per a la trucada de veu perduda de {name}.",
   "callback.alertVideo": "Ha definit un recordatori per a la videotrucada perduda de {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efectes",
+  "effects.fx.puppy": "Orelles de gosset",
+  "effects.fx.cat": "Orelles de gat",
+  "effects.fx.sunglasses": "Ulleres de sol",
+  "effects.fx.crown": "Corona",
+  "effects.fx.hearts": "Cors",
+  "effects.fx.tears": "Llàgrimes",
+  "effects.fx.underwater": "Sota l’aigua",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Dia assolellat",
+  "effects.fx.confetti": "Confeti",
+  "end.recordVideo": "Grava un missatge de vídeo",
 };

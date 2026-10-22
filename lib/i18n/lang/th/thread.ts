@@ -329,25 +329,25 @@ export const th: Translation<typeof en> = {
   "schedule.period": "AM หรือ PM",
   "info.noTime": "ไม่ได้บันทึกเวลา",
   "msg.privately": "ส่งข้อความส่วนตัว",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} กำลังบันทึกวิดีโอ",
+  "recordingVideoNames_other": "{names} กำลังบันทึกวิดีโอ",
+  "preview.videoNote": "ข้อความวิดีโอ",
+  "videoNote.record": "บันทึกข้อความวิดีโอ",
+  "videoNote.holdHint": "กดค้างเพื่อบันทึกวิดีโอ ปล่อยเพื่อส่ง",
+  "videoNote.switchToVideo": "สลับเป็นข้อความวิดีโอ",
+  "videoNote.switchToVoice": "สลับเป็นข้อความเสียง",
+  "videoNote.send": "ส่งข้อความวิดีโอ",
+  "videoNote.flip": "สลับกล้อง",
+  "videoNote.camera": "ตัวอย่างภาพจากกล้อง",
+  "videoNote.time": "เวลาที่บันทึก",
+  "videoNote.locked": "กำลังบันทึกข้อความวิดีโอ ส่งเมื่อเสร็จ",
+  "videoNote.hold": "กำลังบันทึกข้อความวิดีโอ ปล่อยเพื่อส่ง",
+  "videoNote.limitSent": "ข้อความวิดีโอยาวได้สูงสุด 1 นาที ข้อความของคุณจึงถูกส่งแล้ว",
+  "videoNote.play": "เล่นข้อความวิดีโอ",
+  "videoNote.pause": "หยุดข้อความวิดีโอชั่วคราว",
+  "videoNote.length": "ข้อความวิดีโอ · {length}",
+  "videoNote.load": "โหลดข้อความวิดีโอ",
+  "videoNote.muted": "กำลังเล่นแบบไม่มีเสียง",
+  "videoNote.yours": "ข้อความวิดีโอของคุณ",
+  "videoNote.theirs": "ข้อความวิดีโอ",
 };

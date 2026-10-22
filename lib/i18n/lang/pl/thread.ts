@@ -363,25 +363,27 @@ export const pl: Translation<typeof en> = {
   "schedule.period": "AM lub PM",
   "info.noTime": "Nie zapisano godziny",
   "msg.privately": "Napisz prywatnie",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} nagrywa wideo",
+  "recordingVideoNames_other": "{names} nagrywają wideo",
+  "recordingVideoNames_many": "{names} nagrywają wideo",
+  "recordingVideoNames_few": "{names} nagrywają wideo",
+  "preview.videoNote": "Wiadomość wideo",
+  "videoNote.record": "Nagraj wiadomość wideo",
+  "videoNote.holdHint": "Przytrzymaj, aby nagrać wideo, puść, aby wysłać",
+  "videoNote.switchToVideo": "Przełącz na wiadomość wideo",
+  "videoNote.switchToVoice": "Przełącz na wiadomość głosową",
+  "videoNote.send": "Wyślij wiadomość wideo",
+  "videoNote.flip": "Przełącz kamerę",
+  "videoNote.camera": "Podgląd kamery",
+  "videoNote.time": "Czas nagrania",
+  "videoNote.locked": "Nagrywanie wiadomości wideo. Wyślij ją, gdy skończysz.",
+  "videoNote.hold": "Nagrywanie wiadomości wideo. Puść, aby wysłać.",
+  "videoNote.limitSent": "Wiadomości wideo mogą trwać maksymalnie 1 minutę, więc Twoja została wysłana.",
+  "videoNote.play": "Odtwórz wiadomość wideo",
+  "videoNote.pause": "Wstrzymaj wiadomość wideo",
+  "videoNote.length": "Wiadomość wideo · {length}",
+  "videoNote.load": "Wczytaj wiadomość wideo",
+  "videoNote.muted": "Odtwarzanie bez dźwięku",
+  "videoNote.yours": "Twoja wiadomość wideo",
+  "videoNote.theirs": "Wiadomość wideo",
 };

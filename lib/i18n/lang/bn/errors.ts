@@ -314,8 +314,8 @@ export const bn: Translation<typeof en> = {
   "calls.reasonEmpty": "আগে বলুন বা লিখুন আপনি কেন কল করছেন।",
   "calls.reminderUnavailable": "এই রিমাইন্ডার সেট করা যাবে না।",
   "calls.reminderTime": "এখন থেকে এক মিনিট থেকে 30 দিনের মধ্যে একটি সময় বেছে নিন।",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley আপনার ক্যামেরা বা মাইক্রোফোন ব্যবহার করতে পারবে না। ব্রাউজারের সেটিংসে এই সাইটের জন্য অনুমতি দিন, তারপর আবার চেষ্টা করুন।",
+  "media.cameraMissing": "কোনো ক্যামেরা পাওয়া যায়নি। একটি যুক্ত করে আবার চেষ্টা করুন।",
+  "media.cameraBusy": "আপনার ক্যামেরা অন্য একটি অ্যাপ ব্যবহার করছে। সেটি বন্ধ করে আবার চেষ্টা করুন।",
+  "media.cameraUnsupported": "এই ব্রাউজারে এখানে ভিডিও রেকর্ড করা যায় না। ভিডিও মেসেজের জন্য নিরাপদ (HTTPS) সংযোগ দরকার।",
 };

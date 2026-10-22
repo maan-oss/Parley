@@ -517,15 +517,16 @@ export const ka: Translation<typeof en> = {
   "callback.dismiss": "შეხსენების დახურვა",
   "callback.alertVoice": "{name}-ის გამოტოვებული ხმოვანი ზარისთვის შეხსენება დააყენეთ.",
   "callback.alertVideo": "{name}-ის გამოტოვებული ვიდეოზარისთვის შეხსენება დააყენეთ.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ეფექტები",
+  "effects.fx.puppy": "ლეკვის ყურები",
+  "effects.fx.cat": "კატის ყურები",
+  "effects.fx.sunglasses": "მზის სათვალე",
+  "effects.fx.crown": "გვირგვინი",
+  "effects.fx.hearts": "გულები",
+  "effects.fx.tears": "ცრემლები",
+  "effects.fx.underwater": "წყალქვეშ",
+  "effects.fx.karaoke": "კარაოკე",
+  "effects.fx.sunnyDay": "მზიანი დღე",
+  "effects.fx.confetti": "კონფეტი",
+  "end.recordVideo": "ვიდეოშეტყობინების ჩაწერა",
 };

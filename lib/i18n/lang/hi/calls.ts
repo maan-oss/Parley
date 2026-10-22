@@ -517,15 +517,16 @@ export const hi: Translation<typeof en> = {
   "callback.dismiss": "रिमाइंडर बंद करें",
   "callback.alertVoice": "आपने {name} की मिस्ड वॉइस कॉल के लिए रिमाइंडर सेट किया है।",
   "callback.alertVideo": "आपने {name} की मिस्ड वीडियो कॉल के लिए रिमाइंडर सेट किया है।",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "इफ़ेक्ट",
+  "effects.fx.puppy": "पिल्ले के कान",
+  "effects.fx.cat": "बिल्ली के कान",
+  "effects.fx.sunglasses": "धूप का चश्मा",
+  "effects.fx.crown": "ताज",
+  "effects.fx.hearts": "दिल",
+  "effects.fx.tears": "आँसू",
+  "effects.fx.underwater": "पानी के अंदर",
+  "effects.fx.karaoke": "कराओके",
+  "effects.fx.sunnyDay": "धूप वाला दिन",
+  "effects.fx.confetti": "कंफ़ेटी",
+  "end.recordVideo": "वीडियो मैसेज रिकॉर्ड करें",
 };

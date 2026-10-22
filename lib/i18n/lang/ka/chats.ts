@@ -30,9 +30,9 @@ export const ka: Translation<typeof en> = {
   typing: "წერს",
   typingNames_one: "{names} წერს",
   typingNames_other: "{names} წერენ",
-  recording: "აუდიოს ჩაწერს",
-  recordingNames_one: "{names} აუდიოს ჩაწერს",
-  recordingNames_other: "{names} აუდიოს ჩაწერენ",
+  recording: "აუდიოს იწერს",
+  recordingNames_one: "{names} აუდიოს იწერს",
+  recordingNames_other: "{names} აუდიოს იწერენ",
   mentionYou: "@თქვენ",
   mentioned: "მოგიხსენიეს",
   unread_one: "{count} წაუკითხავი",
@@ -196,7 +196,7 @@ export const ka: Translation<typeof en> = {
   "nav.theme": "თემა",
   "nav.themeLightShort": "ნათელი",
   "nav.themeDarkShort": "მუქი",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "ვიდეოს იწერს",
+  "recordingVideoNames_one": "{names} ვიდეოს იწერს",
+  "recordingVideoNames_other": "{names} ვიდეოს იწერენ",
 };

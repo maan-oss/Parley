@@ -196,7 +196,7 @@ export const ko: Translation<typeof en> = {
   "nav.theme": "테마",
   "nav.themeLightShort": "밝게",
   "nav.themeDarkShort": "어둡게",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "동영상 녹화 중",
+  "recordingVideoNames_one": "{names} 동영상 녹화 중",
+  "recordingVideoNames_other": "{names} 동영상 녹화 중",
 };

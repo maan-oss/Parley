@@ -196,7 +196,7 @@ export const gu: Translation<typeof en> = {
   "nav.theme": "થીમ",
   "nav.themeLightShort": "લાઇટ",
   "nav.themeDarkShort": "ડાર્ક",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "વીડિયો રેકોર્ડ કરી રહ્યા છે",
+  "recordingVideoNames_one": "{names} વીડિયો રેકોર્ડ કરી રહ્યા છે",
+  "recordingVideoNames_other": "{names} વીડિયો રેકોર્ડ કરી રહ્યા છે",
 };

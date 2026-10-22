@@ -517,15 +517,16 @@ export const mk: Translation<typeof en> = {
   "callback.dismiss": "Отфрли го потсетникот",
   "callback.alertVoice": "Поставивте потсетник за пропуштениот гласовен повик од {name}.",
   "callback.alertVideo": "Поставивте потсетник за пропуштениот видео повик од {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Ефекти",
+  "effects.fx.puppy": "Кучешки уши",
+  "effects.fx.cat": "Мачешки уши",
+  "effects.fx.sunglasses": "Очила за сонце",
+  "effects.fx.crown": "Круна",
+  "effects.fx.hearts": "Срца",
+  "effects.fx.tears": "Солзи",
+  "effects.fx.underwater": "Под вода",
+  "effects.fx.karaoke": "Караоке",
+  "effects.fx.sunnyDay": "Сончев ден",
+  "effects.fx.confetti": "Конфети",
+  "end.recordVideo": "Сними видео порака",
 };

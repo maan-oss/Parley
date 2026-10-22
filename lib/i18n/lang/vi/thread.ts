@@ -329,25 +329,25 @@ export const vi: Translation<typeof en> = {
   "schedule.period": "SA hoặc CH",
   "info.noTime": "Chưa ghi nhận thời gian",
   "msg.privately": "Nhắn tin riêng",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} đang quay video",
+  "recordingVideoNames_other": "{names} đang quay video",
+  "preview.videoNote": "Tin nhắn video",
+  "videoNote.record": "Ghi tin nhắn video",
+  "videoNote.holdHint": "Giữ để quay video, thả để gửi",
+  "videoNote.switchToVideo": "Chuyển sang tin nhắn video",
+  "videoNote.switchToVoice": "Chuyển sang tin nhắn thoại",
+  "videoNote.send": "Gửi tin nhắn video",
+  "videoNote.flip": "Đổi camera",
+  "videoNote.camera": "Xem trước camera",
+  "videoNote.time": "Thời gian đã ghi",
+  "videoNote.locked": "Đang ghi tin nhắn video. Hãy gửi khi bạn đã xong.",
+  "videoNote.hold": "Đang ghi tin nhắn video. Thả ra để gửi.",
+  "videoNote.limitSent": "Tin nhắn video dài tối đa 1 phút, nên tin nhắn của bạn đã được gửi.",
+  "videoNote.play": "Phát tin nhắn video",
+  "videoNote.pause": "Tạm dừng tin nhắn video",
+  "videoNote.length": "Tin nhắn video · {length}",
+  "videoNote.load": "Tải tin nhắn video",
+  "videoNote.muted": "Đang phát không có âm thanh",
+  "videoNote.yours": "Tin nhắn video của bạn",
+  "videoNote.theirs": "Một tin nhắn video",
 };

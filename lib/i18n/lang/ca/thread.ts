@@ -329,25 +329,25 @@ export const ca: Translation<typeof en> = {
   "schedule.period": "AM o PM",
   "info.noTime": "Hora no registrada",
   "msg.privately": "Envia un missatge en privat",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} està gravant vídeo",
+  "recordingVideoNames_other": "{names} estan gravant vídeo",
+  "preview.videoNote": "Missatge de vídeo",
+  "videoNote.record": "Grava un missatge de vídeo",
+  "videoNote.holdHint": "Mantingui premut per gravar vídeo, i deixi anar per enviar",
+  "videoNote.switchToVideo": "Canvia a missatge de vídeo",
+  "videoNote.switchToVoice": "Canvia a missatge de veu",
+  "videoNote.send": "Envia el missatge de vídeo",
+  "videoNote.flip": "Canvia de càmera",
+  "videoNote.camera": "Previsualització de la càmera",
+  "videoNote.time": "Temps gravat",
+  "videoNote.locked": "Gravant un missatge de vídeo. Enviï’l quan hagi acabat.",
+  "videoNote.hold": "Gravant un missatge de vídeo. Deixi anar per enviar-lo.",
+  "videoNote.limitSent": "Els missatges de vídeo poden durar fins a 1 minut, així que s’ha enviat el seu.",
+  "videoNote.play": "Reprodueix el missatge de vídeo",
+  "videoNote.pause": "Atura el missatge de vídeo",
+  "videoNote.length": "Missatge de vídeo · {length}",
+  "videoNote.load": "Carrega el missatge de vídeo",
+  "videoNote.muted": "Es reprodueix sense so",
+  "videoNote.yours": "El seu missatge de vídeo",
+  "videoNote.theirs": "Un missatge de vídeo",
 };

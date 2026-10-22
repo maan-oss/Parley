@@ -517,15 +517,16 @@ export const zhCN: Translation<typeof en> = {
   "callback.dismiss": "关闭提醒",
   "callback.alertVoice": "你为来自 {name} 的未接语音通话设置了提醒。",
   "callback.alertVideo": "你为来自 {name} 的未接视频通话设置了提醒。",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "特效",
+  "effects.fx.puppy": "小狗耳朵",
+  "effects.fx.cat": "猫耳朵",
+  "effects.fx.sunglasses": "墨镜",
+  "effects.fx.crown": "皇冠",
+  "effects.fx.hearts": "爱心",
+  "effects.fx.tears": "眼泪",
+  "effects.fx.underwater": "水下",
+  "effects.fx.karaoke": "卡拉 OK",
+  "effects.fx.sunnyDay": "晴天",
+  "effects.fx.confetti": "彩纸",
+  "end.recordVideo": "录制视频消息",
 };

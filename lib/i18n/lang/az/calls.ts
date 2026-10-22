@@ -517,15 +517,16 @@ export const az: Translation<typeof en> = {
   "callback.dismiss": "Xatırlatmanı bağla",
   "callback.alertVoice": "{name} şəxsindən buraxılmış səsli zəng üçün xatırlatma qurmusunuz.",
   "callback.alertVideo": "{name} şəxsindən buraxılmış video zəng üçün xatırlatma qurmusunuz.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Effektlər",
+  "effects.fx.puppy": "Küçük qulaqları",
+  "effects.fx.cat": "Pişik qulaqları",
+  "effects.fx.sunglasses": "Gün eynəyi",
+  "effects.fx.crown": "Tac",
+  "effects.fx.hearts": "Ürəklər",
+  "effects.fx.tears": "Göz yaşları",
+  "effects.fx.underwater": "Su altında",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Günəşli gün",
+  "effects.fx.confetti": "Konfetti",
+  "end.recordVideo": "Video mesaj yaz",
 };

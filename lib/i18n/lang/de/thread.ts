@@ -329,25 +329,25 @@ export const de: Translation<typeof en> = {
   "schedule.period": "AM oder PM",
   "info.noTime": "Zeit nicht erfasst",
   "msg.privately": "Privat schreiben",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} nimmt Video auf",
+  "recordingVideoNames_other": "{names} nehmen Video auf",
+  "preview.videoNote": "Videonachricht",
+  "videoNote.record": "Videonachricht aufnehmen",
+  "videoNote.holdHint": "Halten für Videoaufnahme, loslassen zum Senden",
+  "videoNote.switchToVideo": "Zu Videonachricht wechseln",
+  "videoNote.switchToVoice": "Zu Sprachnachricht wechseln",
+  "videoNote.send": "Videonachricht senden",
+  "videoNote.flip": "Kamera wechseln",
+  "videoNote.camera": "Kameravorschau",
+  "videoNote.time": "Aufnahmezeit",
+  "videoNote.locked": "Videonachricht wird aufgenommen. Senden Sie sie, wenn Sie fertig sind.",
+  "videoNote.hold": "Videonachricht wird aufgenommen. Zum Senden loslassen.",
+  "videoNote.limitSent": "Videonachrichten können bis zu 1 Minute lang sein, daher wurde Ihre gesendet.",
+  "videoNote.play": "Videonachricht abspielen",
+  "videoNote.pause": "Videonachricht pausieren",
+  "videoNote.length": "Videonachricht · {length}",
+  "videoNote.load": "Videonachricht laden",
+  "videoNote.muted": "Wiedergabe ohne Ton",
+  "videoNote.yours": "Ihre Videonachricht",
+  "videoNote.theirs": "Eine Videonachricht",
 };

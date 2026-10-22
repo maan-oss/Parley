@@ -519,15 +519,16 @@ export const lv: Translation<typeof en> = {
   "callback.dismiss": "Aizvērt atgādinājumu",
   "callback.alertVoice": "Jūs iestatījāt atgādinājumu par neatbildētu balss zvanu no {name}.",
   "callback.alertVideo": "Jūs iestatījāt atgādinājumu par neatbildētu video zvanu no {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efekti",
+  "effects.fx.puppy": "Kucēna ausis",
+  "effects.fx.cat": "Kaķa ausis",
+  "effects.fx.sunglasses": "Saulesbrilles",
+  "effects.fx.crown": "Kronis",
+  "effects.fx.hearts": "Sirsniņas",
+  "effects.fx.tears": "Asaras",
+  "effects.fx.underwater": "Zem ūdens",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Saulaina diena",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Ierakstīt video ziņu",
 };

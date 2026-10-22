@@ -329,25 +329,25 @@ export const mk: Translation<typeof en> = {
   "schedule.period": "AM или PM",
   "info.noTime": "Времето не е забележано",
   "msg.privately": "Пишувај приватно",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} снима видео",
+  "recordingVideoNames_other": "{names} снимаат видео",
+  "preview.videoNote": "Видео порака",
+  "videoNote.record": "Снимете видео порака",
+  "videoNote.holdHint": "Држете за да снимате видео, пуштете за да испратите",
+  "videoNote.switchToVideo": "Префрли на видео порака",
+  "videoNote.switchToVoice": "Префрли на гласовна порака",
+  "videoNote.send": "Испрати видео порака",
+  "videoNote.flip": "Смени камера",
+  "videoNote.camera": "Преглед од камерата",
+  "videoNote.time": "Време на снимање",
+  "videoNote.locked": "Се снима видео порака. Испратете ја кога ќе завршите.",
+  "videoNote.hold": "Се снима видео порака. Пуштете за да испратите.",
+  "videoNote.limitSent": "Видео пораките можат да траат до 1 минута, па вашата е испратена.",
+  "videoNote.play": "Пушти видео порака",
+  "videoNote.pause": "Паузирај видео порака",
+  "videoNote.length": "Видео порака · {length}",
+  "videoNote.load": "Вчитај видео порака",
+  "videoNote.muted": "Се пушта без звук",
+  "videoNote.yours": "Вашата видео порака",
+  "videoNote.theirs": "Видео порака",
 };

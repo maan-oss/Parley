@@ -531,15 +531,16 @@ export const be: Translation<typeof en> = {
   "callback.dismiss": "Закрыць нагадванне",
   "callback.alertVoice": "Вы ўсталявалі нагадванне пра прапушчаны галасавы выклік ад {name}.",
   "callback.alertVideo": "Вы ўсталявалі нагадванне пра прапушчаны відэавыклік ад {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Эфекты",
+  "effects.fx.puppy": "Вушкі шчаняці",
+  "effects.fx.cat": "Каціныя вушкі",
+  "effects.fx.sunglasses": "Сонечныя акуляры",
+  "effects.fx.crown": "Карона",
+  "effects.fx.hearts": "Сардэчкі",
+  "effects.fx.tears": "Слёзы",
+  "effects.fx.underwater": "Пад вадой",
+  "effects.fx.karaoke": "Караоке",
+  "effects.fx.sunnyDay": "Сонечны дзень",
+  "effects.fx.confetti": "Канфеці",
+  "end.recordVideo": "Запісаць відэапаведамленне",
 };

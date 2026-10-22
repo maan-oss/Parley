@@ -196,7 +196,7 @@ export const da: Translation<typeof en> = {
   "nav.theme": "Tema",
   "nav.themeLightShort": "Lys",
   "nav.themeDarkShort": "Mørk",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "optager video",
+  "recordingVideoNames_one": "{names} optager video",
+  "recordingVideoNames_other": "{names} optager video",
 };

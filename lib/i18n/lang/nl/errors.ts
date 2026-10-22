@@ -316,8 +316,8 @@ export const nl: Translation<typeof en> = {
   "calls.reasonEmpty": "Zeg of typ eerst waarom u belt.",
   "calls.reminderUnavailable": "Deze herinnering kan niet worden ingesteld.",
   "calls.reminderTime": "Kies een tijdstip tussen één minuut en 30 dagen vanaf nu.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley kan uw camera of microfoon niet gebruiken. Sta ze voor deze site toe in de instellingen van uw browser en probeer het dan opnieuw.",
+  "media.cameraMissing": "Er is geen camera gevonden. Sluit er een aan en probeer het opnieuw.",
+  "media.cameraBusy": "Uw camera wordt gebruikt door een andere app. Sluit die app en probeer het opnieuw.",
+  "media.cameraUnsupported": "Deze browser kan hier geen video opnemen. Videoberichten hebben een beveiligde (HTTPS-)verbinding nodig.",
 };

@@ -517,15 +517,16 @@ export const ko: Translation<typeof en> = {
   "callback.dismiss": "알림 닫기",
   "callback.alertVoice": "{name}님의 부재중 음성 통화에 대해 알림을 설정했어요.",
   "callback.alertVideo": "{name}님의 부재중 영상 통화에 대해 알림을 설정했어요.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "효과",
+  "effects.fx.puppy": "강아지 귀",
+  "effects.fx.cat": "고양이 귀",
+  "effects.fx.sunglasses": "선글라스",
+  "effects.fx.crown": "왕관",
+  "effects.fx.hearts": "하트",
+  "effects.fx.tears": "눈물",
+  "effects.fx.underwater": "물속",
+  "effects.fx.karaoke": "노래방",
+  "effects.fx.sunnyDay": "맑은 날",
+  "effects.fx.confetti": "꽃가루",
+  "end.recordVideo": "동영상 메시지 녹화",
 };

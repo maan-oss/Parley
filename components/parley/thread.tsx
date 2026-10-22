@@ -868,7 +868,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                         isGroup ? (
                           <GroupCallLine message={m} chatId={chat.id} />
                         ) : (
-                          <CallBubble message={m} onRecord={() => router.replace(`/chats/${chat.id}?record=voice`)} />
+                          <CallBubble message={m} onRecord={(kind) => router.replace(`/chats/${chat.id}?record=${kind}`)} />
                         )
                       ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">

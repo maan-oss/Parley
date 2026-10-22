@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, motion, useMotionValue } from "motion/react";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, Video, VideoOff, Volume2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id, User } from "@/lib/types";
@@ -18,7 +18,7 @@ import { EffectsIcon, EffectsTray } from "./call-effects";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow } from "./ui";
+import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
@@ -783,9 +783,10 @@ export function LabelledKey({ label, tone, onClick, className, children }: { lab
 
 // The keys under an ended call, as WhatsApp sets them after a call nobody answered: close it (Cancel, or Done), record a
 // voice message for them instead, and call again. The middle and last keys show only when they apply.
-export function EndedActions({ onDone, doneLabel, again, record }: { onDone: () => void; doneLabel?: string; again?: { label: string; icon?: typeof Phone; onClick: () => void }; record?: { label: string; onClick: () => void } }) {
+export function EndedActions({ onDone, doneLabel, again, record }: { onDone: () => void; doneLabel?: string; again?: { label: string; icon?: typeof Phone; onClick: () => void }; record?: { label: string; icon?: ComponentType<{ size?: number; strokeWidth?: number; className?: string }>; onClick: () => void } }) {
   const { t } = useI18n();
   const Again = again?.icon ?? RotateCw;
+  const Record = record?.icon ?? Mic;
   return (
     <div className="relative z-20 flex items-start justify-center gap-6 px-4 pt-2 pb-[max(32px,env(safe-area-inset-bottom))] md:gap-10">
       <LabelledKey label={doneLabel ?? t("common.done")} tone="light" onClick={onDone}>
@@ -793,7 +794,7 @@ export function EndedActions({ onDone, doneLabel, again, record }: { onDone: () 
       </LabelledKey>
       {record && (
         <LabelledKey label={record.label} tone="key" onClick={record.onClick}>
-          <Mic size={27} strokeWidth={2} aria-hidden />
+          <Record size={27} strokeWidth={2} aria-hidden />
         </LabelledKey>
       )}
       {again && (
@@ -1080,13 +1081,15 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     if (!r.ok) return toast(errorText(r));
     router.push(`/chats/${r.chatId}`);
   };
-  // After nobody answered: opens the chat with the microphone already recording a voice message for them.
-  const recordVoice = async () => {
+  // After nobody answered: opens the chat already recording a message for them, as WhatsApp offers: a voice message after
+  // a voice call, a video message (the round kind) after a video call.
+  const recordMessage = async (kind: "voice" | "video") => {
     const r = await openDirect(id);
     if (!r.ok) return toast(errorText(r));
     controller.reset();
-    router.replace(`/chats/${r.chatId}?record=voice`);
+    router.replace(`/chats/${r.chatId}?record=${kind}`);
   };
+  const recordKind = (onThisCall ? call.media : media) === "video" ? "video" : "voice";
 
   if (!person) {
     return (
@@ -1359,7 +1362,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           <EndedActions
             onDone={done}
             doneLabel={noAnswer ? t("common.cancel") : undefined}
-            record={noAnswer ? { label: t("calls.end.recordVoice"), onClick: () => void recordVoice() } : undefined}
+            record={noAnswer ? { label: recordKind === "video" ? t("calls.end.recordVideo") : t("calls.end.recordVoice"), icon: recordKind === "video" ? VideoNoteIcon : Mic, onClick: () => void recordMessage(recordKind) } : undefined}
             again={
               deviceStop
                 ? { label: t("calls.end.tryAgain"), onClick: again }

@@ -329,25 +329,25 @@ export const ja: Translation<typeof en> = {
   "schedule.period": "午前または午後",
   "info.noTime": "時刻は記録されていません",
   "msg.privately": "個別にメッセージを送る",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} が録画中です",
+  "recordingVideoNames_other": "{names} が録画中です",
+  "preview.videoNote": "ビデオメッセージ",
+  "videoNote.record": "ビデオメッセージを録画",
+  "videoNote.holdHint": "長押しで録画、離すと送信",
+  "videoNote.switchToVideo": "ビデオメッセージに切り替え",
+  "videoNote.switchToVoice": "ボイスメッセージに切り替え",
+  "videoNote.send": "ビデオメッセージを送信",
+  "videoNote.flip": "カメラを切り替え",
+  "videoNote.camera": "カメラのプレビュー",
+  "videoNote.time": "録画時間",
+  "videoNote.locked": "ビデオメッセージを録画中です。終わったら送信してください。",
+  "videoNote.hold": "ビデオメッセージを録画中です。離すと送信します。",
+  "videoNote.limitSent": "ビデオメッセージは最長1分のため、送信しました。",
+  "videoNote.play": "ビデオメッセージを再生",
+  "videoNote.pause": "ビデオメッセージを一時停止",
+  "videoNote.length": "ビデオメッセージ · {length}",
+  "videoNote.load": "ビデオメッセージを読み込む",
+  "videoNote.muted": "音声なしで再生中",
+  "videoNote.yours": "あなたのビデオメッセージ",
+  "videoNote.theirs": "ビデオメッセージ",
 };

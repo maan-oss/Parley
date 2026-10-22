@@ -315,8 +315,8 @@ export const rw: Translation<typeof en> = {
   "calls.reasonEmpty": "Banza uvuge cyangwa wandike impamvu uhamagaye.",
   "calls.reminderUnavailable": "Ibi byibutsa ntibishobora gushyirwaho.",
   "calls.reminderTime": "Hitamo igihe kiri hagati y’umunota umwe n’iminsi 30 uhereye ubu.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley ntishobora gukoresha kamera yawe cyangwa mikoro yawe. Zemerere kuri uru rubuga mu igenamiterere rya browser yawe, hanyuma ongere ugerageze.",
+  "media.cameraMissing": "Nta kamera yabonetse. Shyiramo imwe hanyuma ongere ugerageze.",
+  "media.cameraBusy": "Kamera yawe irimo gukoreshwa n’indi porogaramu. Yifunge hanyuma ongere ugerageze.",
+  "media.cameraUnsupported": "Iyi browser ntishobora gufata video hano. Ubutumwa bwa video bukeneye umurongo w’umutekano (HTTPS).",
 };

@@ -517,15 +517,16 @@ export const pa: Translation<typeof en> = {
   "callback.dismiss": "ਯਾਦ-ਦਹਾਨੀ ਬੰਦ ਕਰੋ",
   "callback.alertVoice": "ਤੁਸੀਂ {name} ਵੱਲੋਂ ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ ਲਈ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕੀਤੀ ਹੈ।",
   "callback.alertVideo": "ਤੁਸੀਂ {name} ਵੱਲੋਂ ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ ਲਈ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕੀਤੀ ਹੈ।",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ਇਫ਼ੈਕਟ",
+  "effects.fx.puppy": "ਕਤੂਰੇ ਦੇ ਕੰਨ",
+  "effects.fx.cat": "ਬਿੱਲੀ ਦੇ ਕੰਨ",
+  "effects.fx.sunglasses": "ਸਨਗਲਾਸ",
+  "effects.fx.crown": "ਤਾਜ",
+  "effects.fx.hearts": "ਦਿਲ",
+  "effects.fx.tears": "ਹੰਝੂ",
+  "effects.fx.underwater": "ਪਾਣੀ ਹੇਠਾਂ",
+  "effects.fx.karaoke": "ਕਰਾਓਕੇ",
+  "effects.fx.sunnyDay": "ਧੁੱਪ ਵਾਲਾ ਦਿਨ",
+  "effects.fx.confetti": "ਕਨਫ਼ੈਟੀ",
+  "end.recordVideo": "ਵੀਡੀਓ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਕਰੋ",
 };

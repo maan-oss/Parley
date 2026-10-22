@@ -196,7 +196,7 @@ export const fa: Translation<typeof en> = {
   "nav.theme": "تم",
   "nav.themeLightShort": "روشن",
   "nav.themeDarkShort": "تیره",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "در حال ضبط ویدیو",
+  "recordingVideoNames_one": "{names} در حال ضبط ویدیو",
+  "recordingVideoNames_other": "{names} در حال ضبط ویدیو",
 };

@@ -127,6 +127,7 @@ export const en = {
   "control.theirVideo": "{name}’s video",
   "switch.decline": "Decline",
   "end.recordVoice": "Record voice message",
+  "end.recordVideo": "Record video message",
   "add.title": "Add people",
   "add.count": "{count} of {max} selected",
   "add.none": "Everyone in the group is in the call",

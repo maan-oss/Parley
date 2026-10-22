@@ -517,15 +517,16 @@ export const ta: Translation<typeof en> = {
   "callback.dismiss": "நினைவூட்டலை மூடு",
   "callback.alertVoice": "{name} இடமிருந்து வந்த தவறிய குரல் அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
   "callback.alertVideo": "{name} இடமிருந்து வந்த தவறிய வீடியோ அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "எஃபெக்ட்கள்",
+  "effects.fx.puppy": "நாய்க்குட்டிக் காதுகள்",
+  "effects.fx.cat": "பூனைக் காதுகள்",
+  "effects.fx.sunglasses": "சன்கிளாஸ்",
+  "effects.fx.crown": "கிரீடம்",
+  "effects.fx.hearts": "இதயங்கள்",
+  "effects.fx.tears": "கண்ணீர்",
+  "effects.fx.underwater": "நீருக்கடியில்",
+  "effects.fx.karaoke": "கரோக்கி",
+  "effects.fx.sunnyDay": "வெயில் நாள்",
+  "effects.fx.confetti": "கான்ஃபெட்டி",
+  "end.recordVideo": "வீடியோ செய்தியைப் பதிவுசெய்",
 };

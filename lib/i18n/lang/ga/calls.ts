@@ -538,15 +538,16 @@ export const ga: Translation<typeof en> = {
   "callback.dismiss": "Dún an meabhrúchán",
   "callback.alertVoice": "Shocraigh tú meabhrúchán do ghlao gutha caillte ó {name}.",
   "callback.alertVideo": "Shocraigh tú meabhrúchán do ghlao físe caillte ó {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Éifeachtaí",
+  "effects.fx.puppy": "Cluasa coileáin",
+  "effects.fx.cat": "Cluasa cait",
+  "effects.fx.sunglasses": "Spéaclaí gréine",
+  "effects.fx.crown": "Coróin",
+  "effects.fx.hearts": "Croíthe",
+  "effects.fx.tears": "Deora",
+  "effects.fx.underwater": "Faoin uisce",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Lá grianmhar",
+  "effects.fx.confetti": "Coinfetí",
+  "end.recordVideo": "Taifead nóta físe",
 };

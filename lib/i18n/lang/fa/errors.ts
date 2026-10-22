@@ -315,8 +315,8 @@ export const fa: Translation<typeof en> = {
   "calls.reasonEmpty": "اول بگویید یا بنویسید چرا تماس می‌گیرید.",
   "calls.reminderUnavailable": "این یادآوری را نمی‌توان تنظیم کرد.",
   "calls.reminderTime": "زمانی بین یک دقیقه تا ۳۰ روز دیگر انتخاب کنید.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley نمی‌تواند از دوربین یا میکروفون شما استفاده کند. در تنظیمات مرورگر برای این سایت آن‌ها را مجاز کنید، سپس دوباره امتحان کنید.",
+  "media.cameraMissing": "دوربینی پیدا نشد. یکی وصل کنید و دوباره امتحان کنید.",
+  "media.cameraBusy": "دوربین شما در حال استفاده برنامه دیگری است. آن را ببندید و دوباره امتحان کنید.",
+  "media.cameraUnsupported": "این مرورگر اینجا نمی‌تواند ویدیو ضبط کند. پیام‌های ویدیویی به اتصال امن (HTTPS) نیاز دارند.",
 };

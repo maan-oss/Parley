@@ -316,8 +316,8 @@ export const et: Translation<typeof en> = {
   "calls.reasonEmpty": "Öelge või kirjutage kõigepealt, miks helistate.",
   "calls.reminderUnavailable": "Seda meeldetuletust ei saa määrata.",
   "calls.reminderTime": "Valige aeg, mis on vähemalt minuti ja kõige rohkem 30 päeva pärast.",
-  "media.cameraDenied": "Parley can’t use your camera or microphone. Allow them for this site in your browser’s settings, then try again.", // en
-  "media.cameraMissing": "No camera was found. Connect one and try again.", // en
-  "media.cameraBusy": "Your camera is in use by another app. Close it and try again.", // en
-  "media.cameraUnsupported": "This browser can’t record video here. Video messages need a secure (HTTPS) connection.", // en
+  "media.cameraDenied": "Parley ei saa kaamerat ega mikrofoni kasutada. Lubage need selle saidi jaoks brauseri seadetes ja proovige uuesti.",
+  "media.cameraMissing": "Kaamerat ei leitud. Ühendage see ja proovige uuesti.",
+  "media.cameraBusy": "Kaamera on kasutusel teises rakenduses. Sulgege see ja proovige uuesti.",
+  "media.cameraUnsupported": "See brauser ei saa siin videot salvestada. Videosõnumid vajavad turvalist (HTTPS) ühendust.",
 };

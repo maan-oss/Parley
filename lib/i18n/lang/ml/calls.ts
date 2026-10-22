@@ -517,15 +517,16 @@ export const ml: Translation<typeof en> = {
   "callback.dismiss": "ഓർമ്മപ്പെടുത്തൽ ഒഴിവാക്കുക",
   "callback.alertVoice": "{name}-ൽ നിന്നുള്ള മിസ്സായ വോയ്സ് കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
   "callback.alertVideo": "{name}-ൽ നിന്നുള്ള മിസ്സായ വീഡിയോ കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "ഇഫക്റ്റുകൾ",
+  "effects.fx.puppy": "നായ്ക്കുട്ടി ചെവികൾ",
+  "effects.fx.cat": "പൂച്ച ചെവികൾ",
+  "effects.fx.sunglasses": "സൺഗ്ലാസ്",
+  "effects.fx.crown": "കിരീടം",
+  "effects.fx.hearts": "ഹൃദയങ്ങൾ",
+  "effects.fx.tears": "കണ്ണുനീർ",
+  "effects.fx.underwater": "വെള്ളത്തിനടിയിൽ",
+  "effects.fx.karaoke": "കരോക്കെ",
+  "effects.fx.sunnyDay": "വെയിലുള്ള ദിവസം",
+  "effects.fx.confetti": "കൺഫെറ്റി",
+  "end.recordVideo": "വീഡിയോ സന്ദേശം റെക്കോർഡ് ചെയ്യുക",
 };

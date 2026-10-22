@@ -196,7 +196,7 @@ export const bg: Translation<typeof en> = {
   "nav.theme": "Тема",
   "nav.themeLightShort": "Светла",
   "nav.themeDarkShort": "Тъмна",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "записва видео",
+  "recordingVideoNames_one": "{names} записва видео",
+  "recordingVideoNames_other": "{names} записват видео",
 };

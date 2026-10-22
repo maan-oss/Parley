@@ -329,25 +329,25 @@ export const uz: Translation<typeof en> = {
   "schedule.period": "AM yoki PM",
   "info.noTime": "Vaqt qayd etilmagan",
   "msg.privately": "Shaxsiy xabar yuborish",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} video xabar yozmoqda",
+  "recordingVideoNames_other": "{names} video xabar yozmoqda",
+  "preview.videoNote": "Video xabar",
+  "videoNote.record": "Video xabar yozish",
+  "videoNote.holdHint": "Video yozish uchun bosib turing, yuborish uchun qo‘yib yuboring",
+  "videoNote.switchToVideo": "Video xabarga o‘tish",
+  "videoNote.switchToVoice": "Ovozli xabarga o‘tish",
+  "videoNote.send": "Video xabarni yuborish",
+  "videoNote.flip": "Kamerani almashtirish",
+  "videoNote.camera": "Kamera ko‘rinishi",
+  "videoNote.time": "Yozilgan vaqt",
+  "videoNote.locked": "Video xabar yozilmoqda. Tugatgach, yuboring.",
+  "videoNote.hold": "Video xabar yozilmoqda. Yuborish uchun qo‘yib yuboring.",
+  "videoNote.limitSent": "Video xabarlar 1 daqiqagacha bo‘lishi mumkin, shuning uchun xabaringiz yuborildi.",
+  "videoNote.play": "Video xabarni ijro etish",
+  "videoNote.pause": "Video xabarni to‘xtatish",
+  "videoNote.length": "Video xabar · {length}",
+  "videoNote.load": "Video xabarni yuklash",
+  "videoNote.muted": "Ovozsiz ijro etilmoqda",
+  "videoNote.yours": "Sizning video xabaringiz",
+  "videoNote.theirs": "Video xabar",
 };

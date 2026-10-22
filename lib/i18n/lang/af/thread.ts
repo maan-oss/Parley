@@ -329,25 +329,25 @@ export const af: Translation<typeof en> = {
   "schedule.period": "VM of NM",
   "info.noTime": "Tyd nie aangeteken nie",
   "msg.privately": "Stuur privaat ’n boodskap",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} neem video op",
+  "recordingVideoNames_other": "{names} neem video op",
+  "preview.videoNote": "Videoboodskap",
+  "videoNote.record": "Neem ’n videoboodskap op",
+  "videoNote.holdHint": "Hou vas om video op te neem, laat los om te stuur",
+  "videoNote.switchToVideo": "Skakel oor na videoboodskap",
+  "videoNote.switchToVoice": "Skakel oor na stemboodskap",
+  "videoNote.send": "Stuur videoboodskap",
+  "videoNote.flip": "Wissel kamera",
+  "videoNote.camera": "Kameravoorskou",
+  "videoNote.time": "Opnametyd",
+  "videoNote.locked": "Neem ’n videoboodskap op. Stuur dit wanneer u klaar is.",
+  "videoNote.hold": "Neem ’n videoboodskap op. Laat los om te stuur.",
+  "videoNote.limitSent": "Videoboodskappe kan tot 1 minuut lank wees, dus is u boodskap gestuur.",
+  "videoNote.play": "Speel videoboodskap",
+  "videoNote.pause": "Pouseer videoboodskap",
+  "videoNote.length": "Videoboodskap · {length}",
+  "videoNote.load": "Laai videoboodskap",
+  "videoNote.muted": "Speel sonder klank",
+  "videoNote.yours": "U videoboodskap",
+  "videoNote.theirs": "’n Videoboodskap",
 };

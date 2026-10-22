@@ -517,15 +517,16 @@ export const tr: Translation<typeof en> = {
   "callback.dismiss": "Hatırlatıcıyı kapat",
   "callback.alertVoice": "{name} adlı kişiden gelen cevapsız sesli arama için hatırlatıcı kurdunuz.",
   "callback.alertVideo": "{name} adlı kişiden gelen cevapsız görüntülü arama için hatırlatıcı kurdunuz.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Efektler",
+  "effects.fx.puppy": "Köpek kulakları",
+  "effects.fx.cat": "Kedi kulakları",
+  "effects.fx.sunglasses": "Güneş gözlüğü",
+  "effects.fx.crown": "Taç",
+  "effects.fx.hearts": "Kalpler",
+  "effects.fx.tears": "Gözyaşları",
+  "effects.fx.underwater": "Su altı",
+  "effects.fx.karaoke": "Karaoke",
+  "effects.fx.sunnyDay": "Güneşli gün",
+  "effects.fx.confetti": "Konfeti",
+  "end.recordVideo": "Görüntülü mesaj kaydet",
 };

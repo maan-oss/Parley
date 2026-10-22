@@ -196,7 +196,7 @@ export const kn: Translation<typeof en> = {
   "nav.theme": "ಥೀಮ್",
   "nav.themeLightShort": "ಬೆಳಕು",
   "nav.themeDarkShort": "ಕತ್ತಲೆ",
-  "recordingVideo": "recording video", // en
-  "recordingVideoNames_one": "{names} recording video", // en
-  "recordingVideoNames_other": "{names} recording video", // en
+  "recordingVideo": "ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "recordingVideoNames_one": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+  "recordingVideoNames_other": "{names} ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದಾರೆ",
 };

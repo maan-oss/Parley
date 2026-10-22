@@ -329,25 +329,25 @@ export const he: Translation<typeof en> = {
   "schedule.period": "AM או PM",
   "info.noTime": "הזמן לא נרשם",
   "msg.privately": "שלח הודעה בפרטי",
-  "recordingVideoNames_one": "{names} is recording video", // en
-  "recordingVideoNames_other": "{names} are recording video", // en
-  "preview.videoNote": "Video message", // en
-  "videoNote.record": "Record a video message", // en
-  "videoNote.holdHint": "Hold to record video, release to send", // en
-  "videoNote.switchToVideo": "Switch to video message", // en
-  "videoNote.switchToVoice": "Switch to voice message", // en
-  "videoNote.send": "Send video message", // en
-  "videoNote.flip": "Switch camera", // en
-  "videoNote.camera": "Camera preview", // en
-  "videoNote.time": "Time recorded", // en
-  "videoNote.locked": "Recording a video message. Send it when you’re done.", // en
-  "videoNote.hold": "Recording a video message. Let go to send.", // en
-  "videoNote.limitSent": "Video messages can be up to 1 minute long, so yours was sent.", // en
-  "videoNote.play": "Play video message", // en
-  "videoNote.pause": "Pause video message", // en
-  "videoNote.length": "Video message · {length}", // en
-  "videoNote.load": "Load video message", // en
-  "videoNote.muted": "Playing without sound", // en
-  "videoNote.yours": "Your video message", // en
-  "videoNote.theirs": "A video message", // en
+  "recordingVideoNames_one": "{names} מקליט וידאו",
+  "recordingVideoNames_other": "{names} מקליטים וידאו",
+  "preview.videoNote": "הודעת וידאו",
+  "videoNote.record": "הקלט הודעת וידאו",
+  "videoNote.holdHint": "החזק כדי להקליט וידאו, שחרר כדי לשלוח",
+  "videoNote.switchToVideo": "עבור להודעת וידאו",
+  "videoNote.switchToVoice": "עבור להודעה קולית",
+  "videoNote.send": "שלח הודעת וידאו",
+  "videoNote.flip": "החלף מצלמה",
+  "videoNote.camera": "תצוגה מקדימה של המצלמה",
+  "videoNote.time": "זמן הקלטה",
+  "videoNote.locked": "מקליט הודעת וידאו. שלח אותה כשתסיים.",
+  "videoNote.hold": "מקליט הודעת וידאו. שחרר כדי לשלוח.",
+  "videoNote.limitSent": "הודעות וידאו יכולות להיות באורך של עד דקה אחת, ולכן ההודעה שלך נשלחה.",
+  "videoNote.play": "נגן הודעת וידאו",
+  "videoNote.pause": "השהה הודעת וידאו",
+  "videoNote.length": "הודעת וידאו · {length}",
+  "videoNote.load": "טען הודעת וידאו",
+  "videoNote.muted": "מתנגן ללא קול",
+  "videoNote.yours": "הודעת הווידאו שלך",
+  "videoNote.theirs": "הודעת וידאו",
 };

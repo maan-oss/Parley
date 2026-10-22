@@ -517,15 +517,16 @@ export const ja: Translation<typeof en> = {
   "callback.dismiss": "リマインダーを閉じる",
   "callback.alertVoice": "{name}さんからの不在の音声通話にリマインダーを設定しました。",
   "callback.alertVideo": "{name}さんからの不在のビデオ通話にリマインダーを設定しました。",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "エフェクト",
+  "effects.fx.puppy": "イヌ耳",
+  "effects.fx.cat": "ネコ耳",
+  "effects.fx.sunglasses": "サングラス",
+  "effects.fx.crown": "王冠",
+  "effects.fx.hearts": "ハート",
+  "effects.fx.tears": "涙",
+  "effects.fx.underwater": "水中",
+  "effects.fx.karaoke": "カラオケ",
+  "effects.fx.sunnyDay": "晴れの日",
+  "effects.fx.confetti": "紙吹雪",
+  "end.recordVideo": "ビデオメッセージを録画",
 };

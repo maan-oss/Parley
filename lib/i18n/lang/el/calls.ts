@@ -517,15 +517,16 @@ export const el: Translation<typeof en> = {
   "callback.dismiss": "Παράβλεψη υπενθύμισης",
   "callback.alertVoice": "Ορίσατε υπενθύμιση για την αναπάντητη φωνητική κλήση από τον/την {name}.",
   "callback.alertVideo": "Ορίσατε υπενθύμιση για την αναπάντητη βιντεοκλήση από τον/την {name}.",
-  "effects.tab.effects": "Effects", // en
-  "effects.fx.puppy": "Puppy ears", // en
-  "effects.fx.cat": "Cat ears", // en
-  "effects.fx.sunglasses": "Sunglasses", // en
-  "effects.fx.crown": "Crown", // en
-  "effects.fx.hearts": "Hearts", // en
-  "effects.fx.tears": "Tears", // en
-  "effects.fx.underwater": "Underwater", // en
-  "effects.fx.karaoke": "Karaoke", // en
-  "effects.fx.sunnyDay": "Sunny day", // en
-  "effects.fx.confetti": "Confetti", // en
+  "effects.tab.effects": "Εφέ",
+  "effects.fx.puppy": "Αυτιά κουταβιού",
+  "effects.fx.cat": "Αυτιά γάτας",
+  "effects.fx.sunglasses": "Γυαλιά ηλίου",
+  "effects.fx.crown": "Στέμμα",
+  "effects.fx.hearts": "Καρδιές",
+  "effects.fx.tears": "Δάκρυα",
+  "effects.fx.underwater": "Υποβρύχια",
+  "effects.fx.karaoke": "Καραόκε",
+  "effects.fx.sunnyDay": "Ηλιόλουστη μέρα",
+  "effects.fx.confetti": "Κομφετί",
+  "end.recordVideo": "Εγγραφή μηνύματος βίντεο",
 };
