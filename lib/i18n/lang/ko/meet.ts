@@ -62,8 +62,6 @@ export const ko: Translation<typeof en> = {
   "range.anyText": "거리는 상관없어요",
 
   // Setup: languages and interests.
-  "speak.title": "어떤 언어를 하세요?",
-  "speak.text": "Parley는 이 언어로 대화할 수 있는 사람을 찾고, 가장 잘 읽는 언어로 메시지를 번역하는 데 사용해요.",
   "speak.search": "언어 검색",
   "speak.suggested": "빠른 선택",
   "speak.yours": "내 언어",
@@ -71,14 +69,11 @@ export const ko: Translation<typeof en> = {
   "speak.remove": "{language} 제거",
   "speak.limit": "언어는 최대 {max}개까지 추가할 수 있어요.",
   "speak.noMatch": "“{query}”에 맞는 언어가 없어요. 영어 이름이나 해당 언어의 문자로 검색해 보세요.",
-  "speak.interests.title": "어떤 것에 관심이 있나요?",
   "speak.interests.text": "좋아하는 것을 몇 가지 고르세요. 같은 관심사를 가진 사람과는 대화를 시작하기 더 쉬워요.",
   "speak.interests.count": "{max}개 중 {count}개 선택됨",
   "speak.interests.upTo": "최대 {max}개까지 고를 수 있어요.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "어디에 계신가요?",
-  "nearby.text": "가까이 있는 사람을 볼 수 있어요. Parley는 주소가 아니라 동네 정보만 보관해요.",
   "nearby.useLocation": "내 위치 사용",
   "nearby.locating": "위치를 찾는 중…",
   "nearby.denied": "브라우저에서 위치를 공유하지 않고 있어요. 대신 지역을 검색해 주세요.",

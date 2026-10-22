@@ -63,8 +63,6 @@ export const lt: Translation<typeof en> = {
   "range.anyText": "Atstumas nesvarbus",
 
   // Setup: languages and interests.
-  "speak.title": "Kokiomis kalbomis kalbate?",
-  "speak.text": "Parley jas naudoja, kad rastų žmones, su kuriais galite kalbėtis, ir išverstų žinutes į kalbą, kuria geriausiai skaitote.",
   "speak.search": "Ieškoti kalbų",
   "speak.suggested": "Greiti pasirinkimai",
   "speak.yours": "Jūsų kalbos",
@@ -72,14 +70,11 @@ export const lt: Translation<typeof en> = {
   "speak.remove": "Pašalinti: {language}",
   "speak.limit": "Galite pridėti iki {max} kalbų.",
   "speak.noMatch": "Nė viena kalba neatitinka „{query}“. Pabandykite įvesti jos pavadinimą angliškai arba jos rašmenimis.",
-  "speak.interests.title": "Kuo domitės?",
   "speak.interests.text": "Pasirinkite kelis dalykus, kurie jums patinka. Su žmonėmis, kurie tuo domisi, lengviau pradėti pokalbį.",
   "speak.interests.count": "Pasirinkta: {count} iš {max}",
   "speak.interests.upTo": "Pasirinkite iki {max}.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Kur jūs esate?",
-  "nearby.text": "Matykite žmones netoliese. Parley saugo tik jūsų kaimynystę, niekada ne jūsų adresą.",
   "nearby.useLocation": "Naudoti mano vietą",
   "nearby.locating": "Ieškoma jūsų…",
   "nearby.denied": "Jūsų naršyklė nebendrina jūsų vietos. Vietoj to ieškokite savo rajono.",

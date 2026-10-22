@@ -384,7 +384,6 @@ export const ptPT: Translation<typeof en> = {
   "a11y.sizeLarger": "Maior",
   "a11y.sizeLargest": "O maior",
   "a11y.textNote": "O texto aumenta em toda a aplicação.",
-  "help.setupSub": "Perfil, privacidade, alertas e aspeto, um passo de cada vez",
   "help.shortcutsSub": "Pesquisa, nova conversa, arquivo, envio",
   "help.questions": "Perguntas frequentes",
   "help.q1": "Como encontro alguém?",
@@ -394,18 +393,9 @@ export const ptPT: Translation<typeof en> = {
   "help.q3": "O que são comunidades?",
   "help.a3": "Uma comunidade tem um canal de anúncios, onde só os administradores publicam, e os grupos que os seus membros criarem. Entre numa a partir das Comunidades.",
   "help.q4": "Como funcionam as chamadas agendadas?",
-  "help.a4": "Abra as Chamadas, toque no ícone do relógio e escolha uma pessoa e uma hora. O Parley avisa-o cinco minutos antes, e a chamada começa a partir do cartão Próximas.",
   "help.q5": "Como funcionam as chamadas de grupo?",
-  "help.a5": "Toque no botão de voz ou de vídeo num grupo. Todos os membros disponíveis recebem a chamada, e qualquer membro do grupo pode entrar numa que esteja em curso a partir do banner no topo da conversa. Até seis pessoas.",
   "help.q6": "Como oculto uma conversa?",
   "help.a6": "Abra o respetivo ecrã de informações e ative o Bloqueio da conversa. Ela passa para as Conversas bloqueadas, no topo das Conversas, que se abrem com o seu PIN.",
-  "help.does": "O que o Parley faz",
-  "help.does1": "Mensagens, fotos, documentos, notas de voz, autocolantes, sondagens, localizações e cartões de contacto. Confirmações de leitura, indicadores de escrita e mensagens com desaparecimento.",
-  "help.does2": "Grupos, comunidades com canais de anúncios e estados que duram 24 horas.",
-  "help.does3": "Chamadas de voz e de vídeo, individuais e em grupo, e chamadas agendadas com lembretes. Os alertas de mensagens e chamadas chegam a um navegador com alertas ativos, mesmo quando o Parley está fechado.",
-  "help.does4": "Início de sessão com palavra-passe, códigos opcionais de autenticação, um código de recuperação e uma lista de dispositivos com sessão iniciada.",
-  "help.doesnt": "O que o Parley ainda não faz",
-  "help.doesnt2": "Moderação. As denúncias ficam registadas para o operador, mas ainda ninguém as analisa dentro da aplicação.",
   "help.version": "Parley {version}",
   "home.pick": "Escolha uma secção para ver e alterar as respetivas definições.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -496,4 +486,7 @@ export const ptPT: Translation<typeof en> = {
   "privacy.filterNeverSub": "As chamadas de qualquer pessoa que lhe possa ligar tocam normalmente.",
   "privacy.filterAsk": "Perguntar porque estão a ligar",
   "privacy.filterAskSub": "É-lhes pedido que digam quem são e porque estão a ligar. Vê as palavras deles quando o telefone tocar e decide se atende.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

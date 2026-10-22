@@ -57,8 +57,6 @@ export const sl: Translation<typeof en> = {
   "range.any": "Kjerkoli",
   "range.anyText": "Razdalja ni pomembna",
 
-  "speak.title": "Katere jezike govorite?",
-  "speak.text": "Parley jih uporabi, da najde osebe, s katerimi se lahko pogovarjate, in da sporočila prevede v jezik, ki ga najbolje berete.",
   "speak.search": "Išči jezike",
   "speak.suggested": "Hitra izbira",
   "speak.yours": "Vaši jeziki",
@@ -66,13 +64,10 @@ export const sl: Translation<typeof en> = {
   "speak.remove": "Odstrani {language}",
   "speak.limit": "Dodate lahko največ {max} jezikov.",
   "speak.noMatch": "Noben jezik ne ustreza „{query}“. Poskusite z imenom v angleščini ali v njegovi pisavi.",
-  "speak.interests.title": "Kaj vas zanima?",
   "speak.interests.text": "Izberite nekaj stvari, ki vam ugajajo. Z osebami, ki imajo enake interese, se je lažje začeti pogovarjati.",
   "speak.interests.count": "Izbrano: {count} od {max}",
   "speak.interests.upTo": "Izberite največ {max}.",
 
-  "nearby.title": "Kje ste?",
-  "nearby.text": "Poglejte osebe v bližini. Parley hrani samo vašo sosesko, nikoli vašega naslova.",
   "nearby.useLocation": "Uporabi mojo lokacijo",
   "nearby.locating": "Iščem vas…",
   "nearby.denied": "Vaš brskalnik ne deli vaše lokacije. Raje poiščite svoje območje.",

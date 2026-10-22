@@ -100,7 +100,7 @@ function Settings() {
           {who(lastSeen)} can see when you were last online{lastSeen === "Nobody" ? ". You can't see theirs either." : "."}
         </p>
         <p>{who(photo)} can see your profile photo.</p>
-        <p>{silence ? "Calls from unknown numbers are logged as missed." : "Calls from unknown numbers ring."}</p>
+        <p>{silence ? "Calls from people who aren’t contacts are logged as missed." : "Calls from people who aren’t contacts ring."}</p>
         {locked ? <p>Forwarding, export and saving media are off in this chat.</p> : null}
       </div>
     </div>

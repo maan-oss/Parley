@@ -55,8 +55,6 @@ export const de: Translation<typeof en> = {
   "range.any": "Überall",
   "range.anyText": "Die Entfernung spielt keine Rolle",
 
-  "speak.title": "Welche Sprachen sprechen Sie?",
-  "speak.text": "Parley nutzt sie, um Personen zu finden, mit denen Sie sich unterhalten können, und um Nachrichten in die Sprache zu übersetzen, die Sie am besten lesen.",
   "speak.search": "Sprachen suchen",
   "speak.suggested": "Schnellauswahl",
   "speak.yours": "Ihre Sprachen",
@@ -64,13 +62,10 @@ export const de: Translation<typeof en> = {
   "speak.remove": "{language} entfernen",
   "speak.limit": "Sie können bis zu {max} Sprachen hinzufügen.",
   "speak.noMatch": "Keine Sprache passt zu „{query}“. Versuchen Sie den Namen auf Englisch oder in der Schrift der Sprache selbst.",
-  "speak.interests.title": "Was interessiert Sie?",
   "speak.interests.text": "Wählen Sie ein paar Dinge aus, die Sie mögen. Mit Personen, die dieselben Interessen haben, kommt man leichter ins Gespräch.",
   "speak.interests.count": "{count} von {max} ausgewählt",
   "speak.interests.upTo": "Wählen Sie bis zu {max} aus.",
 
-  "nearby.title": "Wo sind Sie?",
-  "nearby.text": "Sehen Sie Personen in Ihrer Nähe. Parley speichert nur Ihre Nachbarschaft, niemals Ihre Adresse.",
   "nearby.useLocation": "Meinen Standort verwenden",
   "nearby.locating": "Ihr Standort wird ermittelt…",
   "nearby.denied": "Ihr Browser teilt Ihren Standort nicht. Suchen Sie stattdessen Ihre Gegend.",

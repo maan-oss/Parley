@@ -400,7 +400,6 @@ export const uk: Translation<typeof en> = {
   "a11y.sizeLarger": "Більший",
   "a11y.sizeLargest": "Найбільший",
   "a11y.textNote": "Текст збільшується в усьому застосунку.",
-  "help.setupSub": "Профіль, приватність, сповіщення та вигляд — крок за кроком",
   "help.shortcutsSub": "Пошук, новий чат, архів, надсилання",
   "help.questions": "Поширені запитання",
   "help.q1": "Як знайти когось?",
@@ -410,18 +409,9 @@ export const uk: Translation<typeof en> = {
   "help.q3": "Що таке спільноти?",
   "help.a3": "Спільнота має канал оголошень, у який пишуть лише її адміни, і будь-які групи, які створюють її учасники. Приєднатися можна в розділі «Спільноти».",
   "help.q4": "Як працюють заплановані дзвінки?",
-  "help.a4": "Відкрийте «Дзвінки», торкніться значка годинника, виберіть людину й час. Parley нагадає за п’ять хвилин, а дзвінок почнеться з картки «Найближчі».",
   "help.q5": "Як працюють групові дзвінки?",
-  "help.a5": "Торкніться кнопки голосового або відеодзвінка в групі. Усі вільні учасники отримають дзвінок, а будь-хто з групи може приєднатися до триваючого дзвінка через банер угорі чату. До шести людей.",
   "help.q6": "Як приховати чат?",
   "help.a6": "Відкрийте його інформацію й увімкніть «Замок для чату». Чат перейде до «Чатів під замком» угорі списку чатів, які відкриваються вашим PIN-кодом.",
-  "help.does": "Що вміє Parley",
-  "help.does1": "Повідомлення, фото, документи, голосові повідомлення, стікери, опитування, геолокація та картки контактів. Підтвердження прочитання, індикатори набору тексту та повідомлення, що зникають.",
-  "help.does2": "Групи, спільноти з каналами оголошень і статуси, які тривають 24 години.",
-  "help.does3": "Голосові та відеодзвінки один на один і в групах, а також заплановані дзвінки з нагадуваннями. Сповіщення про повідомлення та дзвінки доходять до браузера, де їх увімкнено, навіть коли Parley закрито.",
-  "help.does4": "Вхід за паролем, необов’язкові коди автентифікатора, код відновлення та список пристроїв, на яких ви ввійшли.",
-  "help.doesnt": "Чого Parley ще не вміє",
-  "help.doesnt2": "Модерація. Скарги записуються для оператора, але в застосунку їх ще ніхто не переглядає.",
   "help.version": "Parley {version}",
   "home.pick": "Виберіть розділ, щоб переглянути та змінити його налаштування.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -512,4 +502,7 @@ export const uk: Translation<typeof en> = {
   "privacy.filterNeverSub": "Дзвінки від усіх, хто може вам дзвонити, надходять як звичайно.",
   "privacy.filterAsk": "Питати, чому дзвонять",
   "privacy.filterAskSub": "Їх попросять сказати, хто вони і чому дзвонять. Ви побачите їхні слова під час дзвінка й вирішите, чи відповідати.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

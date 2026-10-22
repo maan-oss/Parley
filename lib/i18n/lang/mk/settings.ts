@@ -384,7 +384,6 @@ export const mk: Translation<typeof en> = {
   "a11y.sizeLarger": "Поголема",
   "a11y.sizeLargest": "Најголема",
   "a11y.textNote": "Текстот расте низ целата апликација.",
-  "help.setupSub": "Профил, приватност, известувања и изглед, еден чекор по еден",
   "help.shortcutsSub": "Пребарување, нов разговор, архивирани, испраќање",
   "help.questions": "Чести прашања",
   "help.q1": "Како да најдам некого?",
@@ -394,18 +393,9 @@ export const mk: Translation<typeof en> = {
   "help.q3": "Што се заедниците?",
   "help.a3": "Заедницата содржи канал за известувања во кој објавуваат само нејзините администратори, и сите групи што ги започнуваат нејзините членови. Придружете се на една од Заедници.",
   "help.q4": "Како функционираат закажаните повици?",
-  "help.a4": "Отворете Повици, допрете ја иконата на часовник, изберете лице и време. Parley ве потсетува пет минути порано, а повикот почнува од картичката Претстоечки.",
   "help.q5": "Како функционираат групните повици?",
-  "help.a5": "Допрете го копчето за глас или видео во група. Секој во неа што е слободен го добива повикот, а секој во групата може да се придружи на повик што тече преку банерот на врвот на разговорот. До шест луѓе.",
   "help.q6": "Како да скријам разговор?",
   "help.a6": "Отворете го неговиот екран со информации и вклучете Заклучување на разговор. Се префрла во Заклучени разговори на врвот на Разговори, кои се отвораат со вашиот PIN.",
-  "help.does": "Што прави Parley",
-  "help.does1": "Пораки, фотографии, документи, гласовни белешки, налепници, анкети, локации и картички за контакти. Потврди за прочитано, индикатори за пишување и исчезнувачки пораки.",
-  "help.does2": "Групи, заедници со канали за известувања и новости што траат 24 часа.",
-  "help.does3": "Гласовни и видео повици, меѓу двајца и во групи, и закажани повици со потсетници. Известувањата за пораки и повици стигнуваат до прелистувач на кој се вклучени известувањата, дури и кога Parley е затворен.",
-  "help.does4": "Најава со лозинка, опционални кодови од апликација за автентикација, код за обнова и список на најавени уреди.",
-  "help.doesnt": "Што Parley сè уште не може да прави",
-  "help.doesnt2": "Модерирање. Извештаите се евидентираат за оператерот, но засега никој не ги разгледува во апликацијата.",
   "help.version": "Parley {version}",
   "home.pick": "Изберете одделение за да ги видите и промените неговите поставки.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -496,4 +486,7 @@ export const mk: Translation<typeof en> = {
   "privacy.filterNeverSub": "Ѕвонат повиците од сите што можат да ве повикаат.",
   "privacy.filterAsk": "Прашај зошто се јавуваат",
   "privacy.filterAskSub": "Од нив се бара да кажат кои се и зошто се јавуваат. Кога ѕвони, ги гледате нивните зборови и одлучувате дали да одговорите.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

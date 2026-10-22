@@ -55,8 +55,6 @@ export const ur: Translation<typeof en> = {
   "range.any": "کہیں بھی",
   "range.anyText": "فاصلہ اہم نہیں",
 
-  "speak.title": "آپ کون سی زبانیں بولتے ہیں؟",
-  "speak.text": "Parley انہیں ایسے لوگ ڈھونڈنے کے لیے استعمال کرتا ہے جن سے آپ بات کر سکیں، اور پیغامات کو اس زبان میں ترجمہ کرنے کے لیے جو آپ سب سے بہتر پڑھتے ہیں۔",
   "speak.search": "زبانیں تلاش کریں",
   "speak.suggested": "فوری انتخاب",
   "speak.yours": "آپ کی زبانیں",
@@ -64,13 +62,10 @@ export const ur: Translation<typeof en> = {
   "speak.remove": "{language} ہٹائیں",
   "speak.limit": "آپ زیادہ سے زیادہ {max} زبانیں شامل کر سکتے ہیں۔",
   "speak.noMatch": "“{query}” سے کوئی زبان میل نہیں کھاتی۔ اس کا نام انگریزی میں یا اس کے اپنے رسم الخط میں آزمائیں۔",
-  "speak.interests.title": "آپ کو کس میں دلچسپی ہے؟",
   "speak.interests.text": "کچھ ایسی چیزیں منتخب کریں جو آپ کو پسند ہیں۔ جو لوگ انہی چیزوں کو پسند کرتے ہیں ان سے بات شروع کرنا آسان ہوتا ہے۔",
   "speak.interests.count": "{max} میں سے {count} منتخب",
   "speak.interests.upTo": "زیادہ سے زیادہ {max} منتخب کریں۔",
 
-  "nearby.title": "آپ کہاں ہیں؟",
-  "nearby.text": "قریب کے لوگ دیکھیں۔ Parley صرف آپ کا محلہ رکھتا ہے، آپ کا پتہ کبھی نہیں۔",
   "nearby.useLocation": "میری لوکیشن استعمال کریں",
   "nearby.locating": "آپ کو تلاش کیا جا رہا ہے…",
   "nearby.denied": "آپ کا براؤزر آپ کی لوکیشن شیئر نہیں کر رہا۔ اس کی بجائے اپنا علاقہ تلاش کریں۔",

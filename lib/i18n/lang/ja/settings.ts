@@ -384,7 +384,6 @@ export const ja: Translation<typeof en> = {
   "a11y.sizeLarger": "大きい",
   "a11y.sizeLargest": "最大",
   "a11y.textNote": "アプリ全体で文字が大きくなります。",
-  "help.setupSub": "プロフィール、プライバシー、通知、見た目を、1 つずつ設定します",
   "help.shortcutsSub": "検索、新しいチャット、アーカイブ、送信",
   "help.questions": "よくある質問",
   "help.q1": "知り合いを探すには？",
@@ -394,18 +393,9 @@ export const ja: Translation<typeof en> = {
   "help.q3": "コミュニティとは？",
   "help.a3": "コミュニティには、管理者だけが投稿できるお知らせチャンネルと、メンバーが作ったグループがあります。コミュニティの画面から参加できます。",
   "help.q4": "予約した通話は、どのように動きますか？",
-  "help.a4": "通話を開き、時計のアイコンをタップして、相手と時刻を選んでください。Parley は 5 分前にリマインダーを送り、通話は「今後の通話」のカードから開始されます。",
   "help.q5": "グループ通話は、どのように動きますか？",
-  "help.a5": "グループで音声またはビデオのボタンをタップしてください。空いているメンバー全員に通話が届き、進行中の通話には、チャット上部のバナーからグループの誰でも参加できます。最大 6 人です。",
   "help.q6": "チャットを隠すには？",
   "help.a6": "チャット情報の画面を開き、「チャットのロック」をオンにしてください。チャット一覧の上部にある「ロックされたチャット」に移動し、PIN で開けるようになります。",
-  "help.does": "Parley ができること",
-  "help.does1": "メッセージ、写真、ドキュメント、ボイスメッセージ、スタンプ、投票、位置情報、連絡先カード。既読通知、入力中の表示、消えるメッセージ。",
-  "help.does2": "グループ、お知らせチャンネルのあるコミュニティ、24 時間で消えるステータス。",
-  "help.does3": "1 対 1 とグループの音声通話とビデオ通話、リマインダー付きの予約通話。通話やメッセージの通知は、通知をオンにしたブラウザーに、Parley を閉じていても届きます。",
-  "help.does4": "パスワードでのサインイン、任意の認証アプリのコード、回復コード、サインイン中の端末の一覧。",
-  "help.doesnt": "Parley がまだできないこと",
-  "help.doesnt2": "モデレーション。報告は運営者向けに記録されますが、まだアプリ内で確認する仕組みはありません。",
   "help.version": "Parley {version}",
   "home.pick": "設定を見たり変更したりするセクションを選んでください。",
   "chats.theme": "チャットのテーマ",
@@ -494,4 +484,7 @@ export const ja: Translation<typeof en> = {
   "privacy.filterNeverSub": "あなたに発信できる人からの通話は、すべて着信音が鳴ります。",
   "privacy.filterAsk": "通話の用件を尋ねる",
   "privacy.filterAskSub": "相手に名前と通話の用件を伝えるよう求めます。着信時にその内容が表示されるので、応答するかどうかを決められます。",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

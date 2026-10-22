@@ -55,8 +55,6 @@ export const tr: Translation<typeof en> = {
   "range.any": "Her yer",
   "range.anyText": "Mesafe önemli değil",
 
-  "speak.title": "Hangi dilleri konuşursunuz?",
-  "speak.text": "Parley bunları konuşabileceğiniz kişileri bulmak ve mesajları en iyi okuduğunuz dile çevirmek için kullanır.",
   "speak.search": "Dil ara",
   "speak.suggested": "Hızlı seçimler",
   "speak.yours": "Dilleriniz",
@@ -64,13 +62,10 @@ export const tr: Translation<typeof en> = {
   "speak.remove": "{language} dilini kaldır",
   "speak.limit": "En fazla {max} dil ekleyebilirsiniz.",
   "speak.noMatch": "“{query}” ile eşleşen dil yok. Dilin adını İngilizce ya da kendi yazısıyla deneyin.",
-  "speak.interests.title": "Hangi ilgi alanlarınız var?",
   "speak.interests.text": "Hoşlandığınız birkaç şey seçin. Aynı ilgi alanlarını paylaşan kişilerle sohbet başlatmak daha kolaydır.",
   "speak.interests.count": "{max} içinden {count} seçildi",
   "speak.interests.upTo": "En fazla {max} tane seçin.",
 
-  "nearby.title": "Neredesiniz?",
-  "nearby.text": "Yakınınızdaki kişileri görün. Parley yalnızca mahallenizi tutar, adresinizi asla tutmaz.",
   "nearby.useLocation": "Konumumu kullan",
   "nearby.locating": "Konumunuz bulunuyor…",
   "nearby.denied": "Tarayıcınız konumunuzu paylaşmıyor. Bunun yerine bölgenizi arayın.",

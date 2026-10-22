@@ -4,17 +4,18 @@ import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/marketing/page-shell";
 
 export const metadata: Metadata = {
-  title: "Contact · Parley",
-  description: "Where to take a question about Parley.",
+  title: "Help · Parley",
+  description: "Answers about Parley, and how to reach the team from the app.",
 };
 
 const routes = [
   { href: "/faq", title: "Questions", body: "Answers about encryption, passwords, your data, finding people and languages." },
   { href: "/privacy", title: "Privacy details", body: "What is encrypted, what the server sees, the controls you have, and every cookie." },
-  { href: "/welcome", title: "Sign in or create an account", body: "The app itself. The setup screens explain each step as you go." },
+  { href: "/get", title: "Get the app", body: "Use Parley in a browser, or add it to your Home Screen on iPhone, Android or a computer." },
 ];
 
-// The same three destinations on both layouts. Wide screens: the headline on the left, the list on the right.
+// Most questions end on one of three pages; a person already using Parley reaches the team from inside it. The
+// same three destinations on both layouts. Wide screens: the headline on the left, the list on the right.
 // Phones: the headline, then the list in one column, each row a full tap target.
 export default function ContactRoute() {
   return (
@@ -23,11 +24,11 @@ export default function ContactRoute() {
         <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-20">
           <div className="lg:sticky lg:top-32">
             <h1 className="max-w-[16ch] text-[clamp(2.8rem,11vw,3.4rem)] leading-[0.98] font-bold tracking-[-0.05em] text-balance sm:text-[4.2rem] lg:text-[clamp(4rem,6vw,5.8rem)]">
-              Questions about Parley.
+              Help with Parley.
             </h1>
             <p className="mt-7 max-w-[32rem] text-[17px] leading-relaxed text-muted-foreground lg:text-[18px]">
-              This site has no contact form or support inbox yet, so there is no address to write to from here. Most questions are answered on the pages on
-              the right.
+              Most answers are on the pages here. Already using Parley? Settings, then Help and about, then Report a bug sends a note straight to the
+              team, with the screen you were on and never your messages.
             </p>
           </div>
 

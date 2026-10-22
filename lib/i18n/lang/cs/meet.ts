@@ -56,8 +56,6 @@ export const cs: Translation<typeof en> = {
   "range.any": "Kdekoli",
   "range.anyText": "Vzdálenost nehraje roli",
 
-  "speak.title": "Jakými jazyky mluvíte?",
-  "speak.text": "Parley je používá k tomu, aby vám našel lidi, se kterými se dorozumíte, a aby zprávy přeložil do jazyka, který nejlépe čtete.",
   "speak.search": "Hledat jazyky",
   "speak.suggested": "Rychlý výběr",
   "speak.yours": "Vaše jazyky",
@@ -65,13 +63,10 @@ export const cs: Translation<typeof en> = {
   "speak.remove": "Odebrat: {language}",
   "speak.limit": "Můžete přidat až {max} jazyků.",
   "speak.noMatch": "Žádný jazyk neodpovídá „{query}“. Zkuste jeho název anglicky nebo v jeho vlastním písmu.",
-  "speak.interests.title": "Čím se zabýváte?",
   "speak.interests.text": "Vyberte pár věcí, které rádi děláte. S lidmi, kteří je sdílejí, se snáz začíná konverzace.",
   "speak.interests.count": "Vybráno {count} z {max}",
   "speak.interests.upTo": "Vyberte až {max}.",
 
-  "nearby.title": "Kde jste?",
-  "nearby.text": "Zobrazte lidi ze svého okolí. Parley uchovává jen vaši čtvrť, nikdy vaši adresu.",
   "nearby.useLocation": "Použít mou polohu",
   "nearby.locating": "Zjišťování vaší polohy…",
   "nearby.denied": "Váš prohlížeč nesdílí vaši polohu. Vyhledejte místo, kde žijete.",

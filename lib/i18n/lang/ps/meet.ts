@@ -55,8 +55,6 @@ export const ps: Translation<typeof en> = {
   "range.any": "هرچېرې",
   "range.anyText": "واټن مهم نه دی",
 
-  "speak.title": "کومې ژبې پوهېږئ؟",
-  "speak.text": "Parley دا د هغو خلکو د موندلو لپاره کاروي چې له تاسو سره خبرې کولی شي، او پیغامونه هغې ژبې ته ژباړي چې تاسو ښه لولئ.",
   "speak.search": "ژبې ولټوئ",
   "speak.suggested": "ګړندي انتخابونه",
   "speak.yours": "ستاسو ژبې",
@@ -64,13 +62,10 @@ export const ps: Translation<typeof en> = {
   "speak.remove": "{language} لرې کړئ",
   "speak.limit": "تاسو تر {max} ژبو پورې اضافه کولی شئ.",
   "speak.noMatch": "هیڅ ژبه د “{query}” سره سمون نه خوري. نوم یې په انګلیسي یا په خپل لیکلو کې هڅه وکړئ.",
-  "speak.interests.title": "له څه خوښېږئ؟",
   "speak.interests.text": "یو څو هغه شیان وټاکئ چې خوښ یې کړئ. هغه خلک چې دا شریکوي، له هغوی سره خبرې پیلول اسانه دي.",
   "speak.interests.count": "{count} له {max} څخه وټاکل شول",
   "speak.interests.upTo": "تر {max} پورې وټاکئ.",
 
-  "nearby.title": "تاسو چېرته یاست؟",
-  "nearby.text": "نږدې خلک وګورئ. Parley یوازې ستاسو ګاونډ ساتي، هېڅکله ستاسو پته نه.",
   "nearby.useLocation": "زما موقعیت وکاروئ",
   "nearby.locating": "تاسو موندل کېږي…",
   "nearby.denied": "ستاسو براوزر خپل موقعیت نه شریکوي. پر ځای یې خپله سیمه ولټوئ.",

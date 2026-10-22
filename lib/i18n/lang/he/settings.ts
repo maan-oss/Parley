@@ -384,7 +384,6 @@ export const he: Translation<typeof en> = {
   "a11y.sizeLarger": "גדול יותר",
   "a11y.sizeLargest": "הגדול ביותר",
   "a11y.textNote": "הטקסט גדל בכל האפליקציה.",
-  "help.setupSub": "פרופיל, פרטיות, התראות ומראה, צעד אחר צעד",
   "help.shortcutsSub": "חיפוש, צ'אט חדש, ארכיון, שליחה",
   "help.questions": "שאלות נפוצות",
   "help.q1": "איך מוצאים מישהו?",
@@ -394,18 +393,9 @@ export const he: Translation<typeof en> = {
   "help.q3": "מה הן קהילות?",
   "help.a3": "קהילה כוללת ערוץ הכרזות שרק המנהלים שלה מפרסמים בו, וכל קבוצה שחברי הקהילה פותחים. הצטרף לקהילה מתוך 'קהילות'.",
   "help.q4": "איך עובדות שיחות מתוזמנות?",
-  "help.a4": "פתח את השיחות, הקש על סמל השעון, ובחר אדם ושעה. Parley מזכיר לך חמש דקות לפני, והשיחה מתחילה מכרטיס ה'עתידיות'.",
   "help.q5": "איך עובדות שיחות קבוצתיות?",
-  "help.a5": "הקש על כפתור השיחה הקולית או הווידאו בקבוצה. כל מי שבקבוצה ופנוי מקבל את השיחה, וכל מי שבקבוצה יכול להצטרף לשיחה שמתקיימת מהבאנר שבראש הצ'אט. עד שישה אנשים.",
   "help.q6": "איך מסתירים צ'אט?",
   "help.a6": "פתח את מסך המידע שלו והפעל נעילת צ'אט. הוא עובר לצ'אטים הנעולים שבראש הצ'אטים, שנפתחים עם ה-PIN שלך.",
-  "help.does": "מה Parley עושה",
-  "help.does1": "הודעות, תמונות, מסמכים, הודעות קוליות, סטיקרים, סקרים, מיקומים וכרטיסי איש קשר. אישורי קריאה, מחווני הקלדה והודעות נעלמות.",
-  "help.does2": "קבוצות, קהילות עם ערוצי הכרזות, וסטטוסים שנשארים 24 שעות.",
-  "help.does3": "שיחות קוליות ווידאו, אחד על אחד ובקבוצות, ושיחות מתוזמנות עם תזכורות. התראות על הודעות ושיחות מגיעות לדפדפן שבו הפעלת התראות, גם כש-Parley סגור.",
-  "help.does4": "כניסה עם סיסמה, קודי אימות אופציונליים, קוד שחזור, ורשימה של המכשירים שבהם אתה מחובר.",
-  "help.doesnt": "מה Parley עדיין לא עושה",
-  "help.doesnt2": "ניהול תוכן. דיווחים נרשמים עבור המפעיל, אבל עדיין אף אחד לא בודק אותם בתוך האפליקציה.",
   "help.version": "Parley {version}",
   "home.pick": "בחר מקטע כדי לראות ולשנות את ההגדרות שלו.",
   "chats.theme": "ערכת נושא לצ'אט",
@@ -494,4 +484,7 @@ export const he: Translation<typeof en> = {
   "privacy.filterNeverSub": "שיחות מכל מי שיכול להתקשר אליך מצלצלות.",
   "privacy.filterAsk": "שאל למה הם מתקשרים",
   "privacy.filterAskSub": "הם יתבקשו לומר מי הם ולמה הם מתקשרים. תראה את המילים שלהם כשהטלפון מצלצל, ותחליט אם לענות.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

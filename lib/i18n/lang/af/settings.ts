@@ -384,7 +384,6 @@ export const af: Translation<typeof en> = {
   "a11y.sizeLarger": "Groter",
   "a11y.sizeLargest": "Grootste",
   "a11y.textNote": "Teks word groter oor die program.",
-  "help.setupSub": "Profiel, privaatheid, waarskuwings en voorkoms, een stap op ’n slag",
   "help.shortcutsSub": "Soek, nuwe klets, argief, stuur",
   "help.questions": "Algemene vrae",
   "help.q1": "Hoe vind ek iemand?",
@@ -394,18 +393,9 @@ export const af: Translation<typeof en> = {
   "help.q3": "Wat is gemeenskappe?",
   "help.a3": "’n Gemeenskap bevat ’n aankondigingskanaal waarin net sy admins plaas, en enige groepe wat sy lede begin. Sluit by een aan vanaf Gemeenskappe.",
   "help.q4": "Hoe werk geskeduleerde oproepe?",
-  "help.a4": "Maak Oproepe oop, tik op die klokikoon, en kies ’n persoon en ’n tyd. Parley herinner u vyf minute vooraf, en die oproep begin vanaf die Komende-kaartjie.",
   "help.q5": "Hoe werk groepoproepe?",
-  "help.a5": "Tik op die stem- of video-knoppie in ’n groep. Almal in die groep wat vry is, kry die oproep, en enigiemand in die groep kan by ’n lopende een aansluit vanaf die banier bo-aan die klets. Tot ses mense.",
   "help.q6": "Hoe verberg ek ’n klets?",
   "help.a6": "Maak sy inligtingskerm oop en skakel Kletsslot aan. Dit skuif na Gesluite kletse bo-aan Kletse, wat met u PIN oopgaan.",
-  "help.does": "Wat Parley doen",
-  "help.does1": "Boodskappe, foto’s, dokumente, stemnotas, plakkers, peilings, liggings en kontakkaartjies. Leesbewyse, tik-aanduidings en verdwynende boodskappe.",
-  "help.does2": "Groepe, gemeenskappe met aankondigingskanale, en statusse wat 24 uur duur.",
-  "help.does3": "Stem- en video-oproepe, een-tot-een en in groepe, en geskeduleerde oproepe met herinneringe. Waarskuwings vir boodskappe en oproepe bereik ’n blaaier wat waarskuwings aan het, selfs wanneer Parley gesluit is.",
-  "help.does4": "Aanmelding met ’n wagwoord, opsionele verifikasiekodes, ’n herstelkode, en ’n lys van aangemelde toestelle.",
-  "help.doesnt": "Wat Parley nog nie doen nie",
-  "help.doesnt2": "Modereer. Verslae word vir die operateur aangeteken, maar niemand hersien hulle binne die program nog nie.",
   "help.version": "Parley {version}",
   "home.pick": "Kies ’n afdeling om sy instellings te sien en te verander.",
   "chats.theme": "Kletstema",
@@ -494,4 +484,7 @@ export const af: Translation<typeof en> = {
   "privacy.filterNeverSub": "Enigiemand wat u kan bel, lui deur.",
   "privacy.filterAsk": "Vra waarom hulle bel",
   "privacy.filterAskSub": "Hulle word gevra om te sê wie hulle is en waarom hulle bel. U sien hul woorde wanneer dit lui, en besluit of u antwoord.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

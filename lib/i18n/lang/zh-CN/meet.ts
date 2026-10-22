@@ -55,8 +55,6 @@ export const zhCN: Translation<typeof en> = {
   "range.any": "任何地方",
   "range.anyText": "不限距离",
 
-  "speak.title": "你会说哪些语言？",
-  "speak.text": "Parley 会用它们为你找到可以交流的用户，并把消息翻译成你最擅长阅读的语言。",
   "speak.search": "搜索语言",
   "speak.suggested": "快速选择",
   "speak.yours": "你的语言",
@@ -64,13 +62,10 @@ export const zhCN: Translation<typeof en> = {
   "speak.remove": "移除 {language}",
   "speak.limit": "最多可以添加 {max} 种语言。",
   "speak.noMatch": "没有与“{query}”匹配的语言。可以尝试用英文名称或该语言的原文搜索。",
-  "speak.interests.title": "你喜欢什么？",
   "speak.interests.text": "选择几项你喜欢的事物。有相同爱好的人更容易开始交流。",
   "speak.interests.count": "已选择 {count}/{max} 项",
   "speak.interests.upTo": "最多选择 {max} 项。",
 
-  "nearby.title": "你在哪里？",
-  "nearby.text": "查看附近的用户。Parley 只保存你所在的社区，绝不保存你的住址。",
   "nearby.useLocation": "使用我的位置",
   "nearby.locating": "正在定位…",
   "nearby.denied": "你的浏览器未共享位置。请改为搜索你所在的区域。",

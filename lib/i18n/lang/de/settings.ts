@@ -384,7 +384,6 @@ export const de: Translation<typeof en> = {
   "a11y.sizeLarger": "Größer",
   "a11y.sizeLargest": "Am größten",
   "a11y.textNote": "Der Text wird in der ganzen App größer.",
-  "help.setupSub": "Profil, Datenschutz, Benachrichtigungen und Aussehen, Schritt für Schritt",
   "help.shortcutsSub": "Suche, neuer Chat, Archiv, Senden",
   "help.questions": "Häufige Fragen",
   "help.q1": "Wie finde ich jemanden?",
@@ -394,18 +393,9 @@ export const de: Translation<typeof en> = {
   "help.q3": "Was sind Communities?",
   "help.a3": "Eine Community enthält einen Ankündigungskanal, in dem nur ihre Administratoren posten, sowie alle Gruppen, die ihre Mitglieder gründen. Treten Sie unter Communities einer bei.",
   "help.q4": "Wie funktionieren geplante Anrufe?",
-  "help.a4": "Öffnen Sie Anrufe, tippen Sie auf das Uhr-Symbol und wählen Sie eine Person und eine Uhrzeit. Parley erinnert Sie fünf Minuten vorher, und der Anruf startet über die Karte „Anstehend“.",
   "help.q5": "Wie funktionieren Gruppenanrufe?",
-  "help.a5": "Tippen Sie in einer Gruppe auf die Sprach- oder Videoschaltfläche. Jeder in der Gruppe, der frei ist, erhält den Anruf, und jeder in der Gruppe kann einem laufenden Anruf über das Banner oben im Chat beitreten. Bis zu sechs Personen.",
   "help.q6": "Wie blende ich einen Chat aus?",
   "help.a6": "Öffnen Sie seinen Info-Bildschirm und schalten Sie Chat-Sperre ein. Er wird oben in Chats zu „Gesperrte Chats“ verschoben, die sich mit Ihrer PIN öffnen.",
-  "help.does": "Was Parley kann",
-  "help.does1": "Nachrichten, Fotos, Dokumente, Sprachnachrichten, Sticker, Umfragen, Standorte und Kontaktkarten. Lesebestätigungen, Tipp-Anzeigen und verschwindende Nachrichten.",
-  "help.does2": "Gruppen, Communities mit Ankündigungskanälen und Status-Updates, die 24 Stunden lang sichtbar sind.",
-  "help.does3": "Sprach- und Videoanrufe, einzeln und in Gruppen, sowie geplante Anrufe mit Erinnerungen. Benachrichtigungen für Nachrichten und Anrufe erreichen einen Browser, bei dem Benachrichtigungen eingeschaltet sind, auch wenn Parley geschlossen ist.",
-  "help.does4": "Anmeldung mit Passwort, optionale Authenticator-Codes, ein Wiederherstellungscode und eine Liste der angemeldeten Geräte.",
-  "help.doesnt": "Was Parley noch nicht kann",
-  "help.doesnt2": "Moderation. Meldungen werden für den Betreiber aufgezeichnet, aber in der App prüft sie bisher niemand.",
   "help.version": "Parley {version}",
   "home.pick": "Wählen Sie einen Bereich, um seine Einstellungen zu sehen und zu ändern.",
   "chats.theme": "Chat-Design",
@@ -494,4 +484,7 @@ export const de: Translation<typeof en> = {
   "privacy.filterNeverSub": "Alle, die Sie anrufen können, kommen durch.",
   "privacy.filterAsk": "Nach dem Grund des Anrufs fragen",
   "privacy.filterAskSub": "Anrufende werden gebeten zu sagen, wer sie sind und warum sie anrufen. Sie sehen ihre Worte, wenn es klingelt, und entscheiden, ob Sie annehmen.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

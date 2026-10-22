@@ -384,7 +384,6 @@ export const da: Translation<typeof en> = {
   "a11y.sizeLarger": "Større",
   "a11y.sizeLargest": "Størst",
   "a11y.textNote": "Teksten vokser i hele appen.",
-  "help.setupSub": "Profil, privatliv, notifikationer og udseende, ét trin ad gangen",
   "help.shortcutsSub": "Søgning, ny chat, arkiv, afsendelse",
   "help.questions": "Almindelige spørgsmål",
   "help.q1": "Hvordan finder jeg nogen?",
@@ -394,18 +393,9 @@ export const da: Translation<typeof en> = {
   "help.q3": "Hvad er fællesskaber?",
   "help.a3": "Et fællesskab har en meddelelseskanal, som kun dets administratorer skriver i, og de grupper, dets medlemmer starter. Deltag i et fra Fællesskaber.",
   "help.q4": "Hvordan virker planlagte opkald?",
-  "help.a4": "Åbn Opkald, tryk på urikonet, og vælg en person og et tidspunkt. Parley minder dig om fem minutter før, og opkaldet starter fra kortet Kommende.",
   "help.q5": "Hvordan virker gruppeopkald?",
-  "help.a5": "Tryk på tale- eller videoknappen i en gruppe. Alle i gruppen, der er ledige, får opkaldet, og alle i gruppen kan deltage i et igangværende opkald fra banneret øverst i chatten. Op til seks personer.",
   "help.q6": "Hvordan skjuler jeg en chat?",
   "help.a6": "Åbn dens infoskærm, og slå Chatlås til. Den flytter til Låste chats øverst i Chats, som åbnes med din pinkode.",
-  "help.does": "Hvad Parley gør",
-  "help.does1": "Beskeder, billeder, dokumenter, talebeskeder, klistermærker, afstemninger, placeringer og kontaktkort. Læsekvitteringer, skriveindikatorer og forsvindende beskeder.",
-  "help.does2": "Grupper, fællesskaber med meddelelseskanaler, og statusser, der varer 24 timer.",
-  "help.does3": "Tale- og videoopkald, mellem to og i grupper, og planlagte opkald med påmindelser. Notifikationer for beskeder og opkald når en browser, hvor notifikationer er slået til, også når Parley er lukket.",
-  "help.does4": "Login med adgangskode, valgfri godkendelseskoder, en gendannelseskode og en liste over enheder, der er logget ind.",
-  "help.doesnt": "Hvad Parley ikke gør endnu",
-  "help.doesnt2": "Moderation. Rapporter registreres for operatøren, men ingen gennemgår dem i appen endnu.",
   "help.version": "Parley {version}",
   "home.pick": "Vælg et afsnit for at se og ændre dets indstillinger.",
   "chats.theme": "Chattema",
@@ -494,4 +484,7 @@ export const da: Translation<typeof en> = {
   "privacy.filterNeverSub": "Alle, der kan ringe til dig, kommer igennem.",
   "privacy.filterAsk": "Spørg, hvorfor de ringer",
   "privacy.filterAskSub": "De bliver bedt om at sige, hvem de er, og hvorfor de ringer. Du ser deres ord, når det ringer, og beslutter, om du vil svare.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

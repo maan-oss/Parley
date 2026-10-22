@@ -1,5 +1,4 @@
 import { Check } from "lucide-react";
-import { CookieNotice } from "./cookie-notice";
 import { Details } from "./details";
 import { Features } from "./features";
 import { FinalCta } from "./final-cta";
@@ -7,7 +6,6 @@ import { Faq } from "./faq";
 import { Footer } from "./footer";
 import { Gallery } from "./gallery";
 import { Hero } from "./hero";
-import { Insights } from "./insights";
 import { Marquee } from "./marquee";
 import { IntroOverlay } from "./intro";
 import { INTRO_SCRIPT } from "./intro-script";
@@ -58,14 +56,12 @@ export function Landing() {
         <Marquee />
         <Features />
         <Details />
-        <Insights />
         <Privacy />
         <Platforms />
         <Faq />
         <FinalCta />
       </main>
       <Footer />
-      <CookieNotice />
     </div>
   );
 }

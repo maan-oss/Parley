@@ -62,8 +62,6 @@ export const kk: Translation<typeof en> = {
   "range.anyText": "Қашықтық маңызды емес",
 
   // Setup: languages and interests.
-  "speak.title": "Қай тілдерде сөйлейсіз?",
-  "speak.text": "Parley оларды сізбен сөйлесе алатын адамдарды табу үшін және хабарларды сіз жақсы оқитын тілге аудару үшін пайдаланады.",
   "speak.search": "Тілдерді іздеу",
   "speak.suggested": "Жылдам таңдаулар",
   "speak.yours": "Сіздің тілдеріңіз",
@@ -71,14 +69,11 @@ export const kk: Translation<typeof en> = {
   "speak.remove": "{language} тілін жою",
   "speak.limit": "Ең көп {max} тілді қоса аласыз.",
   "speak.noMatch": "“{query}” сұранысына сай тіл жоқ. Атын ағылшынша немесе өз жазуымен көріңіз.",
-  "speak.interests.title": "Немен қызығасыз?",
   "speak.interests.text": "Ұнайтын бірнеше нәрсені таңдаңыз. Соларды ұнататын адамдармен сөйлесу оңайырақ болады.",
   "speak.interests.count": "{max} ішінен {count} таңдалды",
   "speak.interests.upTo": "Ең көп {max} таңдаңыз.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Сіз қайдасыз?",
-  "nearby.text": "Жақын жердегі адамдарды көріңіз. Parley тек сіздің ауданыңызды сақтайды, мекенжайыңызды ешқашан сақтамайды.",
   "nearby.useLocation": "Менің орнымды пайдалану",
   "nearby.locating": "Сізді табуда…",
   "nearby.denied": "Браузеріңіз орныңызды бөліспейді. Оның орнына ауданыңызды іздеңіз.",

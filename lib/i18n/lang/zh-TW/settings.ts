@@ -384,7 +384,6 @@ export const zhTW: Translation<typeof en> = {
   "a11y.sizeLarger": "較大",
   "a11y.sizeLargest": "最大",
   "a11y.textNote": "文字會在整個應用程式中放大。",
-  "help.setupSub": "個人檔案、隱私權、通知和外觀，一次一步",
   "help.shortcutsSub": "搜尋、新聊天、已封存、傳送",
   "help.questions": "常見問題",
   "help.q1": "如何找到某人？",
@@ -394,18 +393,9 @@ export const zhTW: Translation<typeof en> = {
   "help.q3": "什麼是社群？",
   "help.a3": "社群包含一個公告頻道（只有管理員可以發文），以及其成員建立的任何群組。你可以從「社群」加入。",
   "help.q4": "排程通話如何運作？",
-  "help.a4": "開啟「通話」，點選時鐘圖示，選擇對象和時間。Parley 會在五分鐘前提醒你，並從「即將到來」卡片開始通話。",
   "help.q5": "群組通話如何運作？",
-  "help.a5": "在群組中點選語音或視訊按鈕。群組中有空的成員都會收到通話，群組中的任何人也可以從聊天頂端的橫幅加入進行中的通話。最多六人。",
   "help.q6": "如何隱藏聊天？",
   "help.a6": "開啟其資訊畫面並開啟聊天鎖定。聊天會移到「聊天」頂端的「已鎖定的聊天」，需以你的 PIN 碼開啟。",
-  "help.does": "Parley 的功能",
-  "help.does1": "訊息、照片、文件、語音訊息、貼圖、投票、位置和聯絡人卡片。已讀回條、正在輸入提示和限時訊息。",
-  "help.does2": "群組、含公告頻道的社群，以及可保留 24 小時的動態。",
-  "help.does3": "一對一和群組的語音與視訊通話，以及附提醒的排程通話。即使 Parley 已關閉，已開啟通知的瀏覽器仍會收到訊息和通話的通知。",
-  "help.does4": "以密碼登入、可選用的驗證器代碼、復原碼，以及已登入裝置的清單。",
-  "help.doesnt": "Parley 尚未提供的功能",
-  "help.doesnt2": "內容審核。檢舉會記錄給營運者，但目前應用程式內尚無人審查。",
   "help.version": "Parley {version}",
   "home.pick": "請選擇一個項目以查看並變更其設定。",
   "chats.theme": "聊天主題",
@@ -494,4 +484,7 @@ export const zhTW: Translation<typeof en> = {
   "privacy.filterNeverSub": "任何可以撥打給你的人來電時都會照常響鈴。",
   "privacy.filterAsk": "詢問來電原因",
   "privacy.filterAskSub": "對方會被要求說明自己是誰以及來電原因。響鈴時你會看到對方的話，並決定是否接聽。",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

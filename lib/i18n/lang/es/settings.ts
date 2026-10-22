@@ -384,7 +384,6 @@ export const es: Translation<typeof en> = {
   "a11y.sizeLarger": "Grande",
   "a11y.sizeLargest": "Muy grande",
   "a11y.textNote": "El texto se agranda en toda la app.",
-  "help.setupSub": "Perfil, privacidad, notificaciones y aspecto, paso a paso",
   "help.shortcutsSub": "Buscar, chat nuevo, archivados, enviar",
   "help.questions": "Preguntas frecuentes",
   "help.q1": "¿Cómo encuentro a alguien?",
@@ -394,18 +393,9 @@ export const es: Translation<typeof en> = {
   "help.q3": "¿Qué son las comunidades?",
   "help.a3": "Una comunidad tiene un canal de anuncios en el que solo publican sus admins, y los grupos que crean sus miembros. Únete a una desde Comunidades.",
   "help.q4": "¿Cómo funcionan las llamadas programadas?",
-  "help.a4": "Abre Llamadas, toca el icono del reloj y elige una persona y una hora. Parley te avisa cinco minutos antes, y la llamada empieza desde la tarjeta Próximas.",
   "help.q5": "¿Cómo funcionan las llamadas grupales?",
-  "help.a5": "Toca el botón de voz o de video en un grupo. Todos los que estén libres reciben la llamada, y cualquiera del grupo puede unirse a una en curso desde el aviso de arriba del chat. Hasta seis personas.",
   "help.q6": "¿Cómo oculto un chat?",
   "help.a6": "Abre su pantalla de info y activa el bloqueo de chat. Pasa a Chats bloqueados, arriba de todo en Chats, que se abre con tu PIN.",
-  "help.does": "Qué hace Parley",
-  "help.does1": "Mensajes, fotos, documentos, notas de voz, stickers, encuestas, ubicaciones y tarjetas de contacto. Confirmaciones de lectura, indicador de escritura y mensajes temporales.",
-  "help.does2": "Grupos, comunidades con canales de anuncios y estados que duran 24 horas.",
-  "help.does3": "Llamadas de voz y video, individuales y en grupo, y llamadas programadas con recordatorios. Las notificaciones de mensajes y llamadas llegan a cualquier navegador que las tenga activadas, incluso con Parley cerrado.",
-  "help.does4": "Inicio de sesión con contraseña, códigos de autenticación opcionales, un código de recuperación y una lista de dispositivos con sesión iniciada.",
-  "help.doesnt": "Lo que Parley aún no hace",
-  "help.doesnt2": "Moderación. Los reportes quedan registrados para el operador, pero todavía nadie los revisa dentro de la app.",
   "help.version": "Parley {version}",
   "home.pick": "Elige una sección para ver y cambiar sus ajustes.",
   "chats.theme": "Tema del chat",
@@ -494,4 +484,7 @@ export const es: Translation<typeof en> = {
   "privacy.filterNeverSub": "Suenan las llamadas de cualquiera que pueda llamarte.",
   "privacy.filterAsk": "Preguntar por qué llaman",
   "privacy.filterAskSub": "Se les pide que digan quiénes son y por qué llaman. Verás sus palabras cuando suene y decidirás si respondes.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

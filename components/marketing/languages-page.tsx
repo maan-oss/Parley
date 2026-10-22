@@ -8,54 +8,18 @@ import { cn } from "@/lib/cn";
 import { SIGN_IN_HREF } from "./content";
 import { Tilt } from "./motion-kit";
 
-// The labels are the app's own translations (lib/i18n), copied here for the preview. Chat messages are never translated,
-// so the sample messages stay in English on purpose: that is what the preview shows.
-const LANGUAGES = [
-  {
-    code: "en",
-    name: "English",
-    native: "English",
-    dir: "ltr",
-    labels: { chats: "Chats", updates: "Updates", calls: "Calls", settings: "Settings", search: "Search", newChat: "New chat", starred: "Starred messages", privacy: "Privacy" },
-  },
-  {
-    code: "hi",
-    name: "Hindi",
-    native: "हिन्दी",
-    dir: "ltr",
-    labels: { chats: "चैट", updates: "अपडेट", calls: "कॉल", settings: "सेटिंग्स", search: "खोजें", newChat: "नई चैट", starred: "स्टार किए गए मैसेज", privacy: "प्राइवेसी" },
-  },
-  {
-    code: "es",
-    name: "Spanish",
-    native: "Español",
-    dir: "ltr",
-    labels: { chats: "Chats", updates: "Novedades", calls: "Llamadas", settings: "Ajustes", search: "Buscar", newChat: "Nuevo chat", starred: "Mensajes destacados", privacy: "Privacidad" },
-  },
-  {
-    code: "fr",
-    name: "French",
-    native: "Français",
-    dir: "ltr",
-    labels: { chats: "Discussions", updates: "Actualités", calls: "Appels", settings: "Paramètres", search: "Rechercher", newChat: "Nouvelle discussion", starred: "Messages favoris", privacy: "Confidentialité" },
-  },
-  {
-    code: "pt",
-    name: "Portuguese (Brazil)",
-    native: "Português (Brasil)",
-    dir: "ltr",
-    labels: { chats: "Conversas", updates: "Atualizações", calls: "Ligações", settings: "Configurações", search: "Pesquisar", newChat: "Nova conversa", starred: "Mensagens favoritas", privacy: "Privacidade" },
-  },
-  {
-    code: "ar",
-    name: "Arabic",
-    native: "العربية",
-    dir: "rtl",
-    labels: { chats: "الدردشات", updates: "التحديثات", calls: "المكالمات", settings: "الإعدادات", search: "بحث", newChat: "دردشة جديدة", starred: "الرسائل المميزة بنجمة", privacy: "الخصوصية" },
-  },
-] as const;
+// One language as the preview draws it. The labels are the app's own translations (read by app/languages/page.tsx).
+// Chat messages are never translated, so the sample messages stay in English on purpose: that is what the preview
+// shows.
+export interface LanguagePreview {
+  code: string;
+  name: string;
+  native: string;
+  dir: "ltr" | "rtl";
+  labels: { chats: string; updates: string; calls: string; settings: string; search: string; newChat: string; starred: string; privacy: string };
+}
 
-type Language = (typeof LANGUAGES)[number];
+const RTL_WORDS: Record<number, string> = { 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six" };
 
 const CHATS = [
   { name: "Family", text: "Dinner at mum’s on Sunday?", time: "18:04" },
@@ -64,7 +28,7 @@ const CHATS = [
 ] as const;
 
 // The app's navigation, search and settings heading, drawn in one language. It mirrors when the language reads right to left.
-function AppMock({ language }: { language: Language }) {
+function AppMock({ language }: { language: LanguagePreview }) {
   const L = language.labels;
   const tabs = [
     { label: L.chats, icon: MessageSquare, on: true },
@@ -115,8 +79,13 @@ function AppMock({ language }: { language: Language }) {
                 {chat.name.slice(0, 2).toUpperCase()}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14.5px] font-semibold">{chat.name}</p>
-                <p className="truncate text-[13px] text-muted-foreground">{chat.text}</p>
+                {/* Messages keep their own direction, as in the app: English stays left to right in an Arabic screen. */}
+                <p className="truncate text-[14.5px] font-semibold">
+                  <bdi>{chat.name}</bdi>
+                </p>
+                <p className="truncate text-[13px] text-muted-foreground">
+                  <bdi>{chat.text}</bdi>
+                </p>
               </div>
               <span className="shrink-0 text-[12px] text-muted-foreground">{chat.time}</span>
             </li>
@@ -136,11 +105,16 @@ function AppMock({ language }: { language: Language }) {
   );
 }
 
-// One preview, one list of languages. On a wide screen the languages are a column of large names and the preview sits
-// beside it. On a phone they are a row of pills above the preview.
-export function LanguagesPage() {
-  const [index, setIndex] = useState(0);
-  const language = LANGUAGES[index];
+// One preview, one list of languages. On a wide screen the list is a two-column directory that scrolls on its own,
+// with the preview held beside it. On a phone the list is a row of pills above the preview. Typing in Find a
+// language narrows either.
+export function LanguagesPage({ languages }: { languages: LanguagePreview[] }) {
+  const [code, setCode] = useState("en");
+  const [query, setQuery] = useState("");
+  const language = languages.find((l) => l.code === code) ?? languages[0];
+  const rtl = languages.filter((l) => l.dir === "rtl").length;
+  const q = query.trim().toLocaleLowerCase();
+  const shown = q ? languages.filter((l) => l.name.toLocaleLowerCase().includes(q) || l.native.toLocaleLowerCase().includes(q)) : languages;
   return (
     <>
       <section aria-labelledby="languages-title" className="px-5 pt-20 md:pt-36">
@@ -149,39 +123,62 @@ export function LanguagesPage() {
             id="languages-title"
             className="max-w-[16ch] text-[clamp(2.7rem,11vw,3.6rem)] leading-[0.98] font-bold tracking-[-0.05em] text-balance sm:text-[4.4rem] lg:text-[clamp(3.6rem,6vw,5.8rem)]"
           >
-            Six languages. One runs right to left.
+            {languages.length} languages. {RTL_WORDS[rtl] ?? rtl} read right to left.
           </h1>
           <p className="mt-6 max-w-[36rem] text-[17px] leading-[1.6] text-muted-foreground lg:mt-8 lg:text-[18px]">
-            The menus and labels come in six languages. Messages are never translated, so each person reads what was written.
+            Menus, labels and alerts come in {languages.length} languages, from Afrikaans to Zulu. Messages stay as they were written, and anyone can translate
+            one when they need to.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto mt-12 max-w-[1180px] px-5 lg:mt-20 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-20">
-        <div role="group" aria-label="Choose a language" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
-          {LANGUAGES.map((item, i) => (
-            <button
-              key={item.code}
-              type="button"
-              lang={item.code}
-              aria-pressed={i === index}
-              onClick={() => setIndex(i)}
-              className={cn(
-                "flex h-11 shrink-0 items-center gap-3 rounded-full border border-[var(--glass-line)] bg-[var(--card)] px-4 text-[16px] font-semibold text-foreground transition-colors duration-300 hover:bg-[var(--muted)]",
-                "lg:h-auto lg:w-full lg:justify-between lg:rounded-none lg:border-x-0 lg:border-t-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-5 lg:text-[clamp(1.8rem,2.7vw,2.6rem)] lg:tracking-[-0.03em] lg:text-muted-foreground lg:hover:bg-transparent lg:hover:text-foreground lg:first:border-t",
-                i === index && "metal border-transparent text-[var(--metal-text)] lg:border-transparent lg:bg-none lg:bg-transparent lg:text-[var(--foreground)] lg:shadow-none lg:hover:text-[var(--foreground)]",
-              )}
-            >
-              <span className="flex items-center gap-4">
-                <span aria-hidden className={cn("hidden size-2.5 shrink-0 rounded-full border border-[var(--foreground)] lg:block", i === index && "bg-[var(--foreground)]")} />
-                <span>{item.native}</span>
-              </span>
-              <span className="hidden text-[14px] font-medium tracking-normal text-muted-foreground lg:inline">{item.name}</span>
-            </button>
-          ))}
+      <div className="mx-auto mt-12 max-w-[1180px] px-5 lg:mt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
+        <div>
+          <label className="glass flex h-11 items-center gap-2.5 rounded-full px-4 text-[15px] lg:max-w-[22rem]">
+            <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <span className="sr-only">Find a language</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Find a language"
+              className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
+            />
+          </label>
+          <div
+            role="group"
+            aria-label="Choose a language"
+            className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:mt-6 lg:grid lg:max-h-[600px] lg:grid-cols-2 lg:gap-x-6 lg:gap-y-0 lg:overflow-x-visible lg:overflow-y-auto lg:px-0 lg:pb-6 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent)] [&::-webkit-scrollbar]:hidden"
+          >
+            {shown.map((item) => {
+              const on = item.code === language.code;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setCode(item.code)}
+                  className={cn(
+                    "flex h-11 shrink-0 items-center rounded-full border border-[var(--glass-line)] bg-[var(--card)] px-4 text-[15.5px] font-semibold text-foreground transition-colors duration-300 hover:bg-[var(--muted)]",
+                    "lg:h-auto lg:flex-col lg:items-start lg:rounded-none lg:border-x-0 lg:border-t-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-3 lg:text-start lg:hover:bg-transparent",
+                    on && "metal border-transparent text-[var(--metal-text)] lg:bg-none lg:bg-transparent lg:text-[var(--foreground)] lg:shadow-none",
+                  )}
+                >
+                  <span lang={item.code} dir={item.dir} className="lg:text-[19px] lg:tracking-[-0.01em]">
+                    {item.native}
+                  </span>
+                  <span className={cn("hidden text-[13px] font-medium text-muted-foreground lg:block", on && "lg:text-[var(--foreground)]")}>
+                    {item.name}
+                    {item.dir === "rtl" ? ", right to left" : ""}
+                  </span>
+                </button>
+              );
+            })}
+            {shown.length === 0 && <p className="py-3 text-[15px] text-muted-foreground lg:col-span-2">No language by that name yet.</p>}
+          </div>
         </div>
 
-        <div className="mt-8 lg:mt-0">
+        <div className="mt-8 lg:sticky lg:top-28 lg:mt-0">
           <Tilt max={3}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={language.code} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>

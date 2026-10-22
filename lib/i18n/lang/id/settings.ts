@@ -384,7 +384,6 @@ export const id: Translation<typeof en> = {
   "a11y.sizeLarger": "Lebih besar",
   "a11y.sizeLargest": "Paling besar",
   "a11y.textNote": "Teks membesar di seluruh aplikasi.",
-  "help.setupSub": "Profil, privasi, notifikasi, dan tampilan, satu langkah demi satu",
   "help.shortcutsSub": "Cari, chat baru, arsip, pengiriman",
   "help.questions": "Pertanyaan umum",
   "help.q1": "Bagaimana cara menemukan seseorang?",
@@ -394,18 +393,9 @@ export const id: Translation<typeof en> = {
   "help.q3": "Apa itu komunitas?",
   "help.a3": "Komunitas berisi saluran pengumuman yang hanya bisa diposting oleh adminnya, serta grup apa pun yang dimulai anggotanya. Gabung dari Komunitas.",
   "help.q4": "Bagaimana cara kerja panggilan terjadwal?",
-  "help.a4": "Buka Panggilan, ketuk ikon jam, pilih orang dan waktu. Parley mengingatkan Anda lima menit sebelumnya, dan panggilan dimulai dari kartu Mendatang.",
   "help.q5": "Bagaimana cara kerja panggilan grup?",
-  "help.a5": "Ketuk tombol suara atau video di grup. Setiap anggota yang sedang tidak sibuk akan menerima panggilan, dan siapa pun di grup bisa bergabung ke panggilan yang sedang berlangsung dari banner di bagian atas chat. Maksimal enam orang.",
   "help.q6": "Bagaimana cara menyembunyikan chat?",
   "help.a6": "Buka layar info-nya dan aktifkan Kunci chat. Chat itu pindah ke Chat terkunci di bagian atas Chat, yang dibuka dengan PIN Anda.",
-  "help.does": "Yang dilakukan Parley",
-  "help.does1": "Pesan, foto, dokumen, pesan suara, stiker, jajak pendapat, lokasi, dan kartu kontak. Tanda baca, indikator mengetik, dan pesan yang hilang.",
-  "help.does2": "Grup, komunitas dengan saluran pengumuman, dan status yang bertahan 24 jam.",
-  "help.does3": "Panggilan suara dan video, satu-satu maupun grup, serta panggilan terjadwal dengan pengingat. Notifikasi untuk pesan dan panggilan sampai ke browser yang notifikasinya aktif, bahkan saat Parley ditutup.",
-  "help.does4": "Masuk dengan kata sandi, kode autentikator opsional, kode pemulihan, dan daftar perangkat yang sedang masuk.",
-  "help.doesnt": "Yang belum dilakukan Parley",
-  "help.doesnt2": "Moderasi. Laporan dicatat untuk operator, tetapi belum ada yang meninjaunya di dalam aplikasi.",
   "help.version": "Parley {version}",
   "home.pick": "Pilih bagian untuk melihat dan mengubah pengaturannya.",
   "chats.theme": "Tema chat",
@@ -494,4 +484,7 @@ export const id: Translation<typeof en> = {
   "privacy.filterNeverSub": "Panggilan dari siapa pun yang bisa menelepon Anda akan berdering.",
   "privacy.filterAsk": "Tanyakan alasan mereka menelepon",
   "privacy.filterAskSub": "Mereka diminta menyebutkan siapa mereka dan alasan mereka menelepon. Anda melihat kata-kata mereka saat berdering, lalu memutuskan apakah akan menjawab.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

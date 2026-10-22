@@ -384,7 +384,6 @@ export const fil: Translation<typeof en> = {
   "a11y.sizeLarger": "Mas malaki",
   "a11y.sizeLargest": "Pinakamalaki",
   "a11y.textNote": "Lumalaki ang teksto sa buong app.",
-  "help.setupSub": "Profile, privacy, alerto at itsura, isang hakbang sa isang pagkakataon",
   "help.shortcutsSub": "Paghahanap, bagong chat, naka-archive, pagpapadala",
   "help.questions": "Mga karaniwang tanong",
   "help.q1": "Paano ko mahahanap ang isang tao?",
@@ -394,18 +393,9 @@ export const fil: Translation<typeof en> = {
   "help.q3": "Ano ang mga community?",
   "help.a3": "May hawak na announcements channel ang isang community na ang mga admin lang ang nagpo-post, at anumang grupong sinimulan ng mga miyembro nito. Sumali sa isa mula sa Communities.",
   "help.q4": "Paano gumagana ang mga naka-schedule na tawag?",
-  "help.a4": "Buksan ang Mga Tawag, i-tap ang clock icon, pumili ng tao at oras. Pinapaalalahanan kayo ng Parley limang minuto bago, at magsisimula ang tawag mula sa Paparating na card.",
   "help.q5": "Paano gumagana ang group call?",
-  "help.a5": "I-tap ang voice o video button sa isang grupo. Lahat ng malayang miyembro ay makakatanggap ng tawag, at sinumang nasa grupo ay maaaring sumali sa tawag na nagaganap mula sa banner sa itaas ng chat. Hanggang anim na tao.",
   "help.q6": "Paano ko itatago ang isang chat?",
   "help.a6": "Buksan ang screen ng impormasyon nito at i-on ang Chat lock. Mapupunta ito sa Mga naka-lock na chat sa itaas ng Chats, na bumubukas gamit ang iyong PIN.",
-  "help.does": "Ang ginagawa ng Parley",
-  "help.does1": "Mga mensahe, larawan, dokumento, voice note, sticker, poll, lokasyon at contact card. Mga read receipt, indicator ng pag-type at mga mensaheng nawawala.",
-  "help.does2": "Mga grupo, community na may announcement channel, at mga status na tumatagal ng 24 na oras.",
-  "help.does3": "Voice at video call, one-to-one at sa mga grupo, at mga naka-schedule na tawag na may paalala. Umaabot sa browser na naka-on ang mga alerto ang mga alerto para sa mga mensahe at tawag, kahit sarado ang Parley.",
-  "help.does4": "Pag-sign in gamit ang password, opsyonal na authenticator code, recovery code, at listahan ng mga naka-sign in na device.",
-  "help.doesnt": "Ang hindi pa kayang gawin ng Parley",
-  "help.doesnt2": "Moderation. Naitatala ang mga report para sa operator, pero wala pang nagsusuri sa mga ito sa loob ng app.",
   "help.version": "Parley {version}",
   "home.pick": "Pumili ng seksyon para makita at mabago ang mga setting nito.",
   "chats.theme": "Tema ng chat",
@@ -494,4 +484,7 @@ export const fil: Translation<typeof en> = {
   "privacy.filterNeverSub": "Tutunog ang tawag ng sinumang maaaring tumawag sa iyo.",
   "privacy.filterAsk": "Itanong kung bakit sila tumatawag",
   "privacy.filterAskSub": "Hihilingin sa kanilang sabihin kung sino sila at bakit sila tumatawag. Makikita mo ang kanilang mga salita habang nagri-ring, at ikaw ang magpapasya kung sasagutin.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

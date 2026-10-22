@@ -392,7 +392,6 @@ export const lt: Translation<typeof en> = {
   "a11y.sizeLarger": "Didesnis",
   "a11y.sizeLargest": "Didžiausias",
   "a11y.textNote": "Tekstas didėja visoje programėlėje.",
-  "help.setupSub": "Profilis, privatumas, įspėjimai ir išvaizda – po vieną žingsnį",
   "help.shortcutsSub": "Paieška, naujas pokalbis, archyvas, siuntimas",
   "help.questions": "Dažni klausimai",
   "help.q1": "Kaip surasti kitą žmogų?",
@@ -402,18 +401,9 @@ export const lt: Translation<typeof en> = {
   "help.q3": "Kas yra bendruomenės?",
   "help.a3": "Bendruomenėje yra skelbimų kanalas, kuriame skelbti gali tik jos administratoriai, ir bet kokios grupės, kurias pradeda jos nariai. Prisijunkite skiltyje Bendruomenės.",
   "help.q4": "Kaip veikia suplanuoti skambučiai?",
-  "help.a4": "Atidarykite Skambučius, bakstelėkite laikrodžio piktogramą, pasirinkite asmenį ir laiką. Parley priminimą pateikia likus penkioms minutėms, o skambutis prasideda iš kortelės „Artėjantys“.",
   "help.q5": "Kaip veikia grupiniai skambučiai?",
-  "help.a5": "Grupėje bakstelėkite balso arba vaizdo mygtuką. Visi laisvi jos nariai gauna skambutį, o bet kas grupėje gali prisijungti prie vykstančio skambučio iš pokalbio viršuje esančio baniero. Iki šešių žmonių.",
   "help.q6": "Kaip paslėpti pokalbį?",
   "help.a6": "Atidarykite jo informacijos ekraną ir įjunkite Pokalbio užraktą. Jis perkeliamas į Užrakintus pokalbius pokalbių viršuje, kurie atidaromi su jūsų PIN kodu.",
-  "help.does": "Ką daro Parley",
-  "help.does1": "Žinutės, nuotraukos, dokumentai, balso žinutės, lipdukai, apklausos, vietos ir kontaktų kortelės. Perskaitymo patvirtinimai, rašymo indikatoriai ir išnykstančios žinutės.",
-  "help.does2": "Grupės, bendruomenės su skelbimų kanalais ir būsenos, kurios galioja 24 valandas.",
-  "help.does3": "Balso ir vaizdo skambučiai, asmeniniai ir grupiniai, bei suplanuoti skambučiai su priminimais. Žinučių ir skambučių įspėjimai pasiekia naršyklę, kurioje įspėjimai įjungti, net kai Parley uždarytas.",
-  "help.does4": "Prisijungimas slaptažodžiu, neprivalomi autentifikavimo kodai, atkūrimo kodas ir prisijungusių įrenginių sąrašas.",
-  "help.doesnt": "Ko Parley dar nedaro",
-  "help.doesnt2": "Moderavimas. Pranešimai įrašomi operatoriui, bet programėlėje jų kol kas niekas neperžiūri.",
   "help.version": "Parley {version}",
   "home.pick": "Pasirinkite skiltį, kad pamatytumėte ir pakeistumėte jos nustatymus.",
   "chats.theme": "Pokalbio tema",
@@ -502,4 +492,7 @@ export const lt: Translation<typeof en> = {
   "privacy.filterNeverSub": "Visi, kurie gali jums skambinti, prisiskambina.",
   "privacy.filterAsk": "Klausti, kodėl skambina",
   "privacy.filterAskSub": "Jų paprašoma pasakyti, kas jie ir kodėl skambina. Kai skamba, matote jų žodžius ir nusprendžiate, ar atsiliepti.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

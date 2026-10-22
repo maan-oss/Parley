@@ -384,7 +384,6 @@ export const fi: Translation<typeof en> = {
   "a11y.sizeLarger": "Suurempi",
   "a11y.sizeLargest": "Suurin",
   "a11y.textNote": "Teksti kasvaa koko sovelluksessa.",
-  "help.setupSub": "Profiili, tietosuoja, hälytykset ja ulkoasu, yksi vaihe kerrallaan",
   "help.shortcutsSub": "Haku, uusi keskustelu, arkisto, lähettäminen",
   "help.questions": "Usein kysyttyjä kysymyksiä",
   "help.q1": "Miten löydän jonkun?",
@@ -394,18 +393,9 @@ export const fi: Translation<typeof en> = {
   "help.q3": "Mitä yhteisöt ovat?",
   "help.a3": "Yhteisöön kuuluu ilmoituskanava, johon vain sen ylläpitäjät kirjoittavat, sekä kaikki ryhmät, jotka jäsenet ovat perustaneet. Liity yhteisöön Yhteisöt-välilehdeltä.",
   "help.q4": "Miten ajastetut puhelut toimivat?",
-  "help.a4": "Avaa Puhelut, napauta kelloa ja valitse henkilö ja aika. Parley muistuttaa teitä viisi minuuttia ennen, ja puhelu alkaa Tulevat-kortista.",
   "help.q5": "Miten ryhmäpuhelut toimivat?",
-  "help.a5": "Napauta ryhmässä ääni- tai videopainiketta. Kaikki vapaana olevat ryhmän jäsenet saavat puhelun, ja ryhmän jäsenet voivat liittyä käynnissä olevaan puheluun keskustelun yläosan bannerista. Enintään kuusi henkilöä.",
   "help.q6": "Miten piilotan keskustelun?",
   "help.a6": "Avaa sen tietonäkymä ja kytke päälle Keskustelun lukitus. Keskustelu siirtyy Keskustelujen yläosassa oleviin lukittuihin keskusteluihin, jotka avautuvat PIN-koodillanne.",
-  "help.does": "Mitä Parley tekee",
-  "help.does1": "Viestit, kuvat, asiakirjat, ääniviestit, tarrat, kyselyt, sijainnit ja yhteystietokortit. Lukukuittaukset, kirjoitusilmaisimet ja katoavat viestit.",
-  "help.does2": "Ryhmät, yhteisöt ilmoituskanavineen sekä 24 tuntia näkyvät tilat.",
-  "help.does3": "Ääni- ja videopuhelut kahden hengen keskusteluissa ja ryhmissä sekä ajastetut puhelut muistutuksineen. Viestien ja puheluiden hälytykset tavoittavat selaimen, jossa hälytykset ovat päällä, vaikka Parley on suljettu.",
-  "help.does4": "Kirjautuminen salasanalla, valinnaiset todennuskoodit, palautuskoodi ja luettelo kirjautuneista laitteista.",
-  "help.doesnt": "Mitä Parley ei vielä tee",
-  "help.doesnt2": "Moderointi. Ilmiannot tallennetaan palvelun ylläpitäjälle, mutta kukaan ei vielä käsittele niitä sovelluksessa.",
   "help.version": "Parley {version}",
   "home.pick": "Valitse osio, jonka asetuksia haluatte nähdä ja muuttaa.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -496,4 +486,7 @@ export const fi: Translation<typeof en> = {
   "privacy.filterNeverSub": "Kaikkien, jotka voivat soittaa teille, puhelut soivat.",
   "privacy.filterAsk": "Kysy, miksi he soittavat",
   "privacy.filterAskSub": "Heitä pyydetään kertomaan, keitä he ovat ja miksi he soittavat. Näette heidän sanansa, kun puhelin soi, ja päätätte, vastaatteko.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

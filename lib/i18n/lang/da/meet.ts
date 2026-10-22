@@ -55,8 +55,6 @@ export const da: Translation<typeof en> = {
   "range.any": "Hvor som helst",
   "range.anyText": "Afstand betyder ikke noget",
 
-  "speak.title": "Hvilke sprog taler du?",
-  "speak.text": "Parley bruger dem til at finde personer, du kan tale med, og til at oversætte beskeder til det sprog, du læser bedst.",
   "speak.search": "Søg efter sprog",
   "speak.suggested": "Hurtige valg",
   "speak.yours": "Dine sprog",
@@ -64,13 +62,10 @@ export const da: Translation<typeof en> = {
   "speak.remove": "Fjern {language}",
   "speak.limit": "Du kan tilføje op til {max} sprog.",
   "speak.noMatch": "Intet sprog matcher „{query}“. Prøv navnet på engelsk eller i sit eget skriftsystem.",
-  "speak.interests.title": "Hvad er du til?",
   "speak.interests.text": "Vælg et par ting, du nyder. Personer, der deler dem, er nemmere at begynde at snakke med.",
   "speak.interests.count": "{count} af {max} valgt",
   "speak.interests.upTo": "Vælg op til {max}.",
 
-  "nearby.title": "Hvor er du?",
-  "nearby.text": "Se personer i nærheden. Parley gemmer kun dit nabolag, aldrig din adresse.",
   "nearby.useLocation": "Brug min placering",
   "nearby.locating": "Finder dig…",
   "nearby.denied": "Din browser deler ikke din placering. Søg i stedet efter dit område.",

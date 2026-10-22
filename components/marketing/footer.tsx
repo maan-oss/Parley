@@ -15,7 +15,7 @@ export function Footer({ base = "" }: { base?: string }) {
             Parley
           </Link>
           <p className="mt-4 max-w-[22rem] text-[15.5px] leading-relaxed text-muted-foreground">
-            Messages in glass and metal. Parley is hosted only on the servers we run.
+            Messages, calls and statuses for the people you talk to every day, end to end encrypted.
           </p>
         </div>
         {FOOTER_COLUMNS.map((column) => (
@@ -43,7 +43,7 @@ export function Footer({ base = "" }: { base?: string }) {
         ))}
       </div>
       <div className="mx-auto mt-14 flex max-w-[1180px] flex-col gap-3 border-t border-[var(--glass-line)] pt-6 text-[13.5px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 Parley. Stock photos from Unsplash.</p>
+        <p>© 2026 Parley. Photos from Unsplash.</p>
         <p>
           <Link href={SIGN_IN_HREF} className="hover:text-foreground">
             Sign in

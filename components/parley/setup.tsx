@@ -2,74 +2,35 @@
 
 import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion, type Variants } from "motion/react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowLeft, Bell, BellOff, CalendarClock, Check, CircleAlert, MessageCircle, Minus, Phone, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type { Settings, Visibility } from "@/lib/types";
-import type { MeetProfile } from "@/lib/meet";
+import type { Settings } from "@/lib/types";
 import { useApp } from "./provider";
 import { enablePush, pushState, pushSupported, type PushProblem } from "./push";
-import { Avatar, Button, CharCount, DUR, EASE, fade, fadeFast, IconButton, nearLimit, popSpring, Segmented, spring, usePrefersReducedMotion, useReduceMotion, useShake, Tick } from "./ui";
+import { Button, CharCount, fade, fadeFast, IconButton, nearLimit, popSpring, spring, usePrefersReducedMotion, useReduceMotion, useShake } from "./ui";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
-import { AreaEditor, Chip, InterestsEditor, LanguagesEditor, PartLabel, VisibilityChoice } from "./meet-editors";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
-import type { Key, Translate } from "@/lib/i18n";
+import type { Key } from "@/lib/i18n";
 
-// The first-run setup: one question a screen, then a finish screen. Next saves what changed on that screen, Skip
-// leaves it as it was, and Back keeps the edits on screen without saving them. The photo and alerts act at once,
-// as their buttons say. Theme and text size aren't asked here; they're in Settings.
+// The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
+// Back keeps the edits on screen without saving them. The photo and alerts act at once, as their buttons say.
 
+// Three screens, as a messenger's first run should be: who you are, the chats you already have, and alerts.
+// Everything else (about line, privacy, Meet people, looks) has sensible defaults and lives in Settings.
 const STEPS = [
   { key: "name", label: "setup.step.name" },
-  { key: "about", label: "setup.step.about" },
   { key: "chats", label: "setup.step.chats" },
-  { key: "speak", label: "setup.step.speak" },
-  { key: "interests", label: "setup.step.interests" },
-  { key: "nearby", label: "setup.step.nearby" },
-  { key: "privacy", label: "setup.step.privacy" },
   { key: "alerts", label: "setup.step.alerts" },
 ] as const satisfies readonly { key: string; label: Key }[];
 type StepKey = (typeof STEPS)[number]["key"];
 
-// The part of the Meet people profile each step saves, so a step saves only what's on its screen.
-const MEET_KEYS: Partial<Record<StepKey, (keyof MeetProfile)[]>> = {
-  speak: ["languages"],
-  interests: ["interests"],
-  nearby: ["area", "visibility"],
-};
-
 const NAME_MAX = 40;
-const ABOUT_MAX = 139;
-
-type PrivacyKey = "lastSeen" | "photoVisibility" | "aboutVisibility" | "readReceipts";
-type PrivacyEdit = Partial<Pick<Settings, PrivacyKey>>;
-type ProfileEdit = { name?: string; about?: string };
-type StepProps = { focus: boolean; value: MeetProfile; onChange: (patch: Partial<MeetProfile>) => void };
-
-function visibilityOptions(t: Translate): { value: Visibility; label: string }[] {
-  return [
-    { value: "everyone", label: t("settings.visibility.everyone") },
-    { value: "contacts", label: t("settings.visibility.contacts") },
-    { value: "nobody", label: t("settings.visibility.nobody") },
-  ];
-}
-
-// Ready-made about lines, written in the person's language.
-const ABOUT_IDEAS: Key[] = ["setup.profile.idea.available", "setup.profile.idea.busy", "setup.profile.idea.atWork", "setup.profile.idea.cantTalk"];
 
 // Only a path inside Parley, never another site.
 function landing(next: string | null) {
   return next && /^\/(?!\/)[A-Za-z0-9_\-/]*$/.test(next) && !next.startsWith("/setup") ? next : "/chats";
-}
-
-// The part of an edit that differs from what is saved, or null when nothing does.
-function changes<T extends object>(edit: Partial<T>, saved: T): Partial<T> | null {
-  const out: Partial<T> = {};
-  for (const key of Object.keys(edit) as (keyof T)[]) {
-    if (edit[key] !== undefined && edit[key] !== saved[key]) out[key] = edit[key];
-  }
-  return Object.keys(out).length ? out : null;
 }
 
 // Enter on a one-line field goes on to the next screen, as it does in a sign-up form.
@@ -101,28 +62,21 @@ export function Setup({ next }: { next: string | null }) {
   const [dir, setDir] = useState(1);
   const [moved, setMoved] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const [finished, setFinished] = useState(false);
   // Counts the presses of Next on the name screen while it's empty, so the field shakes each time.
-  const [nameTries, setNameTries] = useState(0);
-  const [profile, setProfile] = useState<ProfileEdit>({});
-  const [privacy, setPrivacy] = useState<PrivacyEdit>({});
-  const [meetEdit, setMeetEdit] = useState<Partial<MeetProfile>>({});
+  const [nameTries, setNameTries] = useState<number>(0);
+  const [nameEdit, setNameEdit] = useState<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
 
   const key = STEPS[step].key;
   const last = step === STEPS.length - 1;
-  const alerts = useAlerts(key === "alerts" && !finished);
+  const alerts = useAlerts(key === "alerts");
   const imports = useChatImport();
   // While a file is being read or saved on the chats screen, Next and Skip wait for it.
   const importBusy = key === "chats" && (imports.phase === "reading" || imports.phase === "saving");
   // On the alerts screen, until the browser has been asked, the main button asks it.
   const asking = key === "alerts" && (alerts.status.kind === "checking" || alerts.status.kind === "ready" || alerts.status.kind === "busy");
-  const name = profile.name ?? state.me.name;
-  const about = profile.about ?? state.me.about;
+  const name = nameEdit ?? state.me.name;
   const nameMissing = !name.trim();
-  const shownPrivacy = { ...state.settings, ...privacy };
-  const shownMeet: MeetProfile = { ...state.meet, ...meetEdit };
-  const editMeet = (patch: Partial<MeetProfile>) => setMeetEdit((m) => ({ ...m, ...patch }));
   const slide = reduce ? 0 : textDir === "rtl" ? -dir : dir;
 
   const go = (to: number) => {
@@ -132,67 +86,28 @@ export function Setup({ next }: { next: string | null }) {
     scroller.current?.scrollTo({ top: 0 });
   };
 
-  const clearMeet = (keys: (keyof MeetProfile)[]) =>
-    setMeetEdit((m) => {
-      const rest: Partial<MeetProfile> = { ...m };
-      for (const k of keys) delete rest[k];
-      return rest;
-    });
-
-  // Saves the Meet people fields on this screen that were changed, and nothing else.
-  const saveMeet = (keys: (keyof MeetProfile)[]) => {
-    const picked: Partial<MeetProfile> = {};
-    for (const k of keys) Object.assign(picked, { [k]: meetEdit[k] });
-    const patch = changes<MeetProfile>(picked, state.meet);
-    if (patch) act({ type: "meet", patch });
-    clearMeet(keys);
-  };
-
   // Saves what the person changed on this screen, and nothing else.
   const save = () => {
-    if (key === "name" || key === "about") {
-      const n = name.trim();
-      const a = about.trim();
-      if (n !== state.me.name || a !== state.me.about) act({ type: "profile", name: n, about: a });
-      setProfile({});
-    } else if (key === "privacy") {
-      const patch = changes<Pick<Settings, PrivacyKey>>(privacy, state.settings);
-      if (patch) act({ type: "settings", patch });
-      setPrivacy({});
-    } else {
-      saveMeet(MEET_KEYS[key] ?? []);
-    }
+    if (key !== "name") return;
+    const n = name.trim();
+    if (n !== state.me.name) act({ type: "profile", name: n, about: state.me.about });
+    setNameEdit(null);
   };
 
   const discard = () => {
-    if (key === "name" || key === "about") setProfile({});
-    else if (key === "privacy") setPrivacy({});
+    if (key === "name") setNameEdit(null);
     else if (key === "chats") imports.reset();
-    else clearMeet(MEET_KEYS[key] ?? []);
   };
 
-  // Skipping the first screen ("Skip setup") leaves the whole setup. Everything is saved before the next page
-  // loads, so a reload there can't bring the setup back.
+  // Skip setup on the first screen, and the last screen's main button (or Not now), leave the setup. A first run is
+  // marked done and everything is saved before the next page loads, so a reload there can't bring the setup back. A
+  // first run lands on Chats (or the invite link opened before signing up); the replay goes back to Help.
   const leave = async () => {
     if (leaving) return;
     setLeaving(true);
     if (firstRun) act({ type: "onboarded" });
     await flush();
-    router.replace(landing(next));
-  };
-
-  // The last screen's Finish (or Not now) saves, marks a first run as done, and shows the finish screen. Its
-  // button is what leaves.
-  const finish = async () => {
-    if (leaving) return;
-    setLeaving(true);
-    if (firstRun) act({ type: "onboarded" });
-    await flush();
-    setLeaving(false);
-    setMoved(true);
-    setDir(1);
-    setFinished(true);
-    scroller.current?.scrollTo({ top: 0 });
+    router.replace(firstRun || next ? landing(next) : "/settings/help");
   };
 
   const onNext = () => {
@@ -202,35 +117,20 @@ export function Setup({ next }: { next: string | null }) {
       return;
     }
     save();
-    if (last) void finish();
+    if (last) void leave();
     else go(step + 1);
   };
 
   const onSkip = () => {
     if (leaving) return;
     discard();
-    if (step === 0) void leave();
-    else if (last) void finish();
+    if (step === 0 || last) void leave();
     else go(step + 1);
   };
 
   const body: Record<StepKey, ReactNode> = {
-    name: (
-      <NameStep
-        focus={moved}
-        name={name}
-        nameMissing={nameMissing}
-        tries={nameTries}
-        onName={(v) => setProfile((p) => ({ ...p, name: v }))}
-        onEnter={onNext}
-      />
-    ),
-    about: <AboutStep focus={moved} about={about} onAbout={(v) => setProfile((p) => ({ ...p, about: v }))} onEnter={onNext} />,
+    name: <NameStep focus={moved} name={name} nameMissing={nameMissing} tries={nameTries} onName={setNameEdit} onEnter={onNext} />,
     chats: <ChatsStep focus={moved} flow={imports} />,
-    speak: <SpeakStep focus={moved} value={shownMeet} onChange={editMeet} />,
-    interests: <InterestsStep focus={moved} value={shownMeet} onChange={editMeet} />,
-    nearby: <NearbyStep focus={moved} value={shownMeet} onChange={editMeet} />,
-    privacy: <PrivacyStep focus={moved} value={shownPrivacy} onChange={(patch) => setPrivacy((p) => ({ ...p, ...patch }))} />,
     alerts: <AlertsStep focus={moved} alerts={alerts} />,
   };
 
@@ -246,7 +146,7 @@ export function Setup({ next }: { next: string | null }) {
     </Button>
   ) : (
     <Button onClick={onNext} disabled={leaving || importBusy} className="w-full md:order-last md:w-auto md:min-w-[112px]">
-      {last ? t("setup.finish") : t("common.next")}
+      {!last ? t("common.next") : firstRun ? t("setup.done.open") : t("setup.finish")}
     </Button>
   );
 
@@ -259,8 +159,8 @@ export function Setup({ next }: { next: string | null }) {
           className="flex min-h-0 w-full flex-1 flex-col md:glass-strong md:h-[min(800px,calc(100dvh-48px))] md:max-w-[600px] md:flex-none md:rounded-[32px]"
         >
           <header className="flex min-h-[calc(env(safe-area-inset-top)+48px)] items-center gap-3 px-5 pt-[calc(env(safe-area-inset-top)+14px)] md:min-h-0 md:px-9 md:pt-8">
-            {!finished && <Stepper step={step} onGo={go} />}
-            {!firstRun && !finished && <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5 ms-auto" onClick={() => router.push("/settings/help")} />}
+            <Stepper step={step} onGo={go} />
+            {!firstRun && <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5 ms-auto" onClick={() => router.push("/settings/help")} />}
           </header>
 
           {/* The screen scrolls between the steps and the buttons, fading out at both edges. Its side padding leaves
@@ -270,8 +170,8 @@ export function Setup({ next }: { next: string | null }) {
             className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:px-9"
           >
             <AnimatePresence mode="popLayout" initial={false} custom={slide}>
-              <motion.div key={finished ? "done" : key} custom={slide} variants={SCREEN} initial="enter" animate="center" exit="exit">
-                {finished ? <DoneStep focus={moved} /> : body[key]}
+              <motion.div key={key} custom={slide} variants={SCREEN} initial="enter" animate="center" exit="exit">
+                {body[key]}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -279,29 +179,20 @@ export function Setup({ next }: { next: string | null }) {
           {/* On a phone the main button runs the width of the screen with Back and Skip under it; on a computer they
               share one row, the main button at the end. */}
           <footer className="flex flex-col gap-1 px-5 pt-2 pb-[max(12px,env(safe-area-inset-bottom))] md:flex-row md:items-center md:gap-2 md:px-9 md:pb-8">
-            {finished ? (
-              <Button className="w-full" onClick={() => router.replace(landing(next))}>
-                <MessageCircle size={17} strokeWidth={1.9} aria-hidden />
-                {t("setup.done.open")}
-              </Button>
-            ) : (
-              <>
-                {primary}
-                <div className="flex min-h-11 items-center gap-2 md:contents">
-                  {step > 0 && (
-                    <Button variant="ghost" onClick={() => go(step - 1)} disabled={leaving} className="-ms-2 ps-3 md:glass md:ms-0 md:ps-4">
-                      <ArrowLeft size={17} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> {t("common.back")}
-                    </Button>
-                  )}
-                  <span className="flex-1" />
-                  {(!last || asking) && (
-                    <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 md:me-0">
-                      {step === 0 ? t("setup.skipSetup") : asking ? t("setup.alerts.notNow") : t("common.skip")}
-                    </Button>
-                  )}
-                </div>
-              </>
-            )}
+            {primary}
+            <div className="flex min-h-11 items-center gap-2 md:contents">
+              {step > 0 && (
+                <Button variant="ghost" onClick={() => go(step - 1)} disabled={leaving} className="-ms-2 ps-3 md:glass md:ms-0 md:ps-4">
+                  <ArrowLeft size={17} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> {t("common.back")}
+                </Button>
+              )}
+              <span className="flex-1" />
+              {(!last || asking) && (
+                <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 md:me-0">
+                  {step === 0 ? t("setup.skipSetup") : asking ? t("setup.alerts.notNow") : t("common.skip")}
+                </Button>
+              )}
+            </div>
           </footer>
         </section>
       </div>
@@ -390,17 +281,6 @@ function StepHead({ title, focus, children }: { title: string; focus: boolean; c
       </h1>
       {children && <p className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-muted-foreground [@media(max-height:560px)]:mt-1.5">{children}</p>}
     </div>
-  );
-}
-
-// One part of a screen under its own small heading, spaced the same on every screen.
-function Part({ title, children }: { title: string; children: ReactNode }) {
-  const id = useId();
-  return (
-    <section aria-labelledby={id} className="pt-7">
-      <PartLabel id={id}>{title}</PartLabel>
-      {children}
-    </section>
   );
 }
 
@@ -511,75 +391,7 @@ function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus:
   );
 }
 
-// ----- 2. About -----
-
-function AboutStep({ focus, about, onAbout, onEnter }: { focus: boolean; about: string; onAbout: (v: string) => void; onEnter: () => void }) {
-  const t = useT();
-  return (
-    <>
-      <StepHead title={t("setup.about.title")} focus={focus}>
-        {t("setup.about.text")}
-      </StepHead>
-      <TextField id="setup-about" label={t("settings.account.about")} value={about} onChange={onAbout} onEnter={onEnter} max={ABOUT_MAX} placeholder={t("setup.profile.aboutPlaceholder")} />
-      <FieldNote value={about} max={ABOUT_MAX} />
-      <div role="group" aria-label={t("setup.profile.ideas")} className="flex flex-wrap gap-2 pt-5">
-        {ABOUT_IDEAS.map((ideaKey) => {
-          const idea = t(ideaKey);
-          const on = about.trim() === idea;
-          return (
-            <Chip key={ideaKey} selected={on} onClick={() => onAbout(on ? "" : idea)} className="h-10 px-4">
-              <Tick on={on} size={15} strokeWidth={2.4} className="-ms-0.5" />
-              {idea}
-            </Chip>
-          );
-        })}
-      </div>
-    </>
-  );
-}
-
-// ----- 3, 4 and 5. Meet people: languages, interests, and where you are -----
-
-function SpeakStep({ focus, value, onChange }: StepProps) {
-  const t = useT();
-  return (
-    <>
-      <StepHead title={t("meet.speak.title")} focus={focus}>
-        {t("meet.speak.text")}
-      </StepHead>
-      <LanguagesEditor value={value.languages} onChange={(languages) => onChange({ languages })} />
-    </>
-  );
-}
-
-function InterestsStep({ focus, value, onChange }: StepProps) {
-  const t = useT();
-  return (
-    <>
-      <StepHead title={t("meet.speak.interests.title")} focus={focus} />
-      <InterestsEditor value={value.interests} onChange={(interests) => onChange({ interests })} />
-    </>
-  );
-}
-
-// The place and how far to look, then who can find you. What Parley keeps is said once, under the heading; the
-// rest of it is in Settings → Meet people.
-function NearbyStep({ focus, value, onChange }: StepProps) {
-  const t = useT();
-  return (
-    <>
-      <StepHead title={t("meet.nearby.title")} focus={focus}>
-        {t("meet.nearby.text")}
-      </StepHead>
-      <AreaEditor value={value.area} onChange={(area) => onChange({ area })} />
-      <Part title={t("meet.visibility.label")}>
-        <VisibilityChoice id="meet-visibility" value={value.visibility} onChange={(visibility) => onChange({ visibility })} />
-      </Part>
-    </>
-  );
-}
-
-// ----- 3. Chats (optional): bring in a WhatsApp or Telegram export -----
+// ----- 2. Chats (optional): bring in a WhatsApp or Telegram export -----
 
 // The heading follows the import's own step; the picker, the review and the progress are in ImportPanel. Skipping
 // the screen keeps nothing from it.
@@ -598,65 +410,7 @@ function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
   );
 }
 
-// ----- 6. Privacy -----
-
-function PrivacyStep({ focus, value, onChange }: { focus: boolean; value: Settings; onChange: (patch: Partial<Pick<Settings, PrivacyKey>>) => void }) {
-  const t = useT();
-  const pickers: { id: string; key: "lastSeen" | "photoVisibility" | "aboutVisibility"; label: string; question: string }[] = [
-    { id: "setup-ls", key: "lastSeen", label: t("settings.privacy.lastSeen"), question: t("settings.privacy.lastSeenQuestion") },
-    { id: "setup-pp", key: "photoVisibility", label: t("settings.privacy.photo"), question: t("settings.privacy.photoQuestion") },
-    { id: "setup-ab", key: "aboutVisibility", label: t("settings.privacy.about"), question: t("settings.privacy.aboutQuestion") },
-  ];
-  return (
-    <>
-      <StepHead title={t("setup.privacy.title")} focus={focus} />
-      <div className="flex flex-col gap-6">
-        {pickers.map((p) => (
-          <div key={p.id}>
-            <PartLabel>{p.label}</PartLabel>
-            <Segmented id={p.id} label={p.question} options={visibilityOptions(t)} value={value[p.key]} onChange={(v) => onChange({ [p.key]: v })} />
-          </div>
-        ))}
-        <SeenAs value={value} />
-      </div>
-    </>
-  );
-}
-
-// How the person shows up to a contact and to anyone else, with the choices on screen.
-function SeenAs({ value }: { value: Settings }) {
-  const { state } = useApp();
-  const t = useT();
-  // `id` is a fixed hook for tests (data-seen-as); `who` is what the person reads.
-  const views = [
-    { id: "Your contacts see", who: t("setup.seenAs.contacts"), allow: (v: Visibility) => v !== "nobody" },
-    { id: "Everyone else sees", who: t("setup.seenAs.others"), allow: (v: Visibility) => v === "everyone" },
-  ];
-  return (
-    <section aria-label={t("setup.seenAs.title")} className="pt-1">
-      <PartLabel>{t("setup.seenAs.title")}</PartLabel>
-      <div className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-        {views.map((v) => {
-          const photo = v.allow(value.photoVisibility) ? state.me.photo : "";
-          const about = v.allow(value.aboutVisibility) ? state.me.about : "";
-          const seen = v.allow(value.lastSeen);
-          return (
-            <div key={v.id} className="flex items-center gap-3 px-4 py-3" data-seen-as={v.id}>
-              <Avatar name={state.me.name} hue={state.me.hue} photo={photo} size={42} online={seen} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-medium">{state.me.name}</span>
-                <span className="block truncate text-[13px] text-muted-foreground">{[seen ? t("common.presence.online") : "", about].filter(Boolean).join(" · ") || " "}</span>
-              </span>
-              <span className="shrink-0 text-[12px] text-muted-foreground">{v.who}</span>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-// ----- 7. Alerts -----
+// ----- 3. Alerts -----
 
 type AlertStatus =
   | { kind: "checking" }
@@ -821,31 +575,6 @@ function Problem({ icon: Icon, title, children }: { icon: LucideIcon; title: str
         <p className="text-[15px] font-semibold">{title}</p>
         <div className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground">{children}</div>
       </div>
-    </div>
-  );
-}
-
-// ----- Finish -----
-
-// The last screen: a check that draws itself on a metal disc, then what's true now. Its button (Open chats) is in
-// the footer, where every other screen's main button is.
-function DoneStep({ focus }: { focus: boolean }) {
-  const t = useT();
-  const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (focus) ref.current?.focus({ preventScroll: true });
-  }, [focus]);
-  return (
-    <div className="flex flex-col items-center pt-12 pb-4 text-center md:pt-16">
-      <motion.span initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={popSpring} className="metal grid size-20 place-items-center rounded-full shadow-[0_22px_40px_-18px_rgb(0_0_0/0.5)]">
-        <svg viewBox="0 0 24 24" width={36} height={36} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <motion.path d="M5.5 12.8 10 17.2 18.5 8" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.22, duration: DUR.slow * 1.4, ease: EASE }} />
-        </svg>
-      </motion.span>
-      <h1 ref={ref} tabIndex={-1} className="mt-7 text-[28px] leading-[1.12] font-bold tracking-[-0.02em] outline-none md:text-[30px]">
-        {t("setup.allSet")}
-      </h1>
-      <p className="mt-2.5 max-w-[40ch] text-[15px] leading-relaxed text-muted-foreground">{t("setup.done.text")}</p>
     </div>
   );
 }

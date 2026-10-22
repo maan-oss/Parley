@@ -384,7 +384,6 @@ export const fa: Translation<typeof en> = {
   "a11y.sizeLarger": "بزرگ‌تر",
   "a11y.sizeLargest": "بزرگ‌ترین",
   "a11y.textNote": "متن در سراسر برنامه بزرگ می‌شود.",
-  "help.setupSub": "نمایه، حریم خصوصی، هشدارها و ظاهر، یک مرحله در هر بار",
   "help.shortcutsSub": "جستجو، گفتگوی جدید، بایگانی، ارسال",
   "help.questions": "پرسش‌های رایج",
   "help.q1": "چطور کسی را پیدا کنم؟",
@@ -394,18 +393,9 @@ export const fa: Translation<typeof en> = {
   "help.q3": "جامعه‌ها چیستند؟",
   "help.a3": "یک جامعه شامل یک کانال اعلان‌هاست که فقط مدیرانش در آن پست می‌گذارند، و هر گروهی که اعضایش شروع کنند. از بخش جامعه‌ها به یکی بپیوندید.",
   "help.q4": "تماس‌های زمان‌بندی‌شده چطور کار می‌کنند؟",
-  "help.a4": "بخش تماس‌ها را باز کنید، روی آیکون ساعت ضربه بزنید، یک نفر و یک زمان انتخاب کنید. Parley پنج دقیقه قبل یادآوری می‌کند، و تماس از کارت پیش‌رو شروع می‌شود.",
   "help.q5": "تماس‌های گروهی چطور کار می‌کنند؟",
-  "help.a5": "در یک گروه روی دکمه صدا یا تصویری ضربه بزنید. هر کسی در گروه که آزاد باشد تماس را دریافت می‌کند، و هر کسی در گروه می‌تواند از بنر بالای گفتگو به تماسی که در جریان است بپیوندد. تا شش نفر.",
   "help.q6": "چطور یک گفتگو را پنهان کنم؟",
   "help.a6": "صفحه اطلاعات آن را باز کنید و قفل گفتگو را روشن کنید. گفتگو به گفتگوهای قفل‌شده در بالای گفتگوها می‌رود، که با PIN شما باز می‌شود.",
-  "help.does": "کارهایی که Parley انجام می‌دهد",
-  "help.does1": "پیام، عکس، سند، یادداشت صوتی، استیکر، نظرسنجی، مکان و کارت مخاطب. تأیید خوانده‌شدن، نشانگر تایپ و پیام‌های موقت.",
-  "help.does2": "گروه‌ها، جامعه‌ها با کانال‌های اعلان، و وضعیت‌هایی که ۲۴ ساعت می‌مانند.",
-  "help.does3": "تماس‌های صوتی و تصویری، یک‌به‌یک و گروهی، و تماس‌های زمان‌بندی‌شده با یادآور. هشدارهای پیام و تماس به مرورگری که هشدارها در آن روشن است می‌رسد، حتی وقتی Parley بسته است.",
-  "help.does4": "ورود با رمز عبور، کدهای احراز هویت اختیاری، کد بازیابی، و فهرستی از دستگاه‌هایی که وارد شده‌اید.",
-  "help.doesnt": "کارهایی که Parley هنوز انجام نمی‌دهد",
-  "help.doesnt2": "نظارت. گزارش‌ها برای مدیر سرویس ثبت می‌شوند، اما هنوز کسی آن‌ها را داخل برنامه بررسی نمی‌کند.",
   "help.version": "Parley {version}",
   "home.pick": "یک بخش را انتخاب کنید تا تنظیمات آن را ببینید و تغییر دهید.",
   "chats.theme": "تم گفتگو",
@@ -494,4 +484,7 @@ export const fa: Translation<typeof en> = {
   "privacy.filterNeverSub": "تماس هر کسی که بتواند با شما تماس بگیرد زنگ می‌زند.",
   "privacy.filterAsk": "پرسیدن دلیل تماس",
   "privacy.filterAskSub": "از آن‌ها خواسته می‌شود بگویند چه کسی هستند و چرا تماس می‌گیرند. هنگام زنگ خوردن حرف‌هایشان را می‌بینید و تصمیم می‌گیرید پاسخ بدهید یا نه.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

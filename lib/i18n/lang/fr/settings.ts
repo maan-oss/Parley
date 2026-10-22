@@ -384,7 +384,6 @@ export const fr: Translation<typeof en> = {
   "a11y.sizeLarger": "Grande",
   "a11y.sizeLargest": "Très grande",
   "a11y.textNote": "Le texte s’agrandit dans toute l’application.",
-  "help.setupSub": "Profil, confidentialité, alertes et apparence, étape par étape",
   "help.shortcutsSub": "Recherche, nouvelle discussion, archives, envoi",
   "help.questions": "Questions fréquentes",
   "help.q1": "Comment trouver quelqu’un ?",
@@ -394,18 +393,9 @@ export const fr: Translation<typeof en> = {
   "help.q3": "Qu’est-ce qu’une communauté ?",
   "help.a3": "Une communauté réunit un canal d’annonces où seuls ses admins publient, et les groupes créés par ses membres. Rejoignez-en une depuis Communautés.",
   "help.q4": "Comment fonctionnent les appels programmés ?",
-  "help.a4": "Ouvrez Appels, touchez l’icône d’horloge, choisissez une personne et une heure. Parley vous le rappelle cinq minutes avant, et l’appel démarre depuis la carte À venir.",
   "help.q5": "Comment fonctionnent les appels de groupe ?",
-  "help.a5": "Touchez le bouton vocal ou vidéo dans un groupe. Chaque membre disponible reçoit l’appel, et tout membre peut rejoindre un appel en cours depuis la bannière en haut de la discussion. Jusqu’à six personnes.",
   "help.q6": "Comment masquer une discussion ?",
   "help.a6": "Ouvrez son écran d’infos et activez le verrouillage. Elle passe dans Discussions verrouillées, en haut de Discussions, qui s’ouvre avec votre code PIN.",
-  "help.does": "Ce que fait Parley",
-  "help.does1": "Messages, photos, documents, messages vocaux, autocollants, sondages, positions et fiches de contact. Confirmations de lecture, indicateur de saisie et messages éphémères.",
-  "help.does2": "Groupes, communautés avec canaux d’annonces, et statuts qui durent 24 heures.",
-  "help.does3": "Appels vocaux et vidéo, individuels et en groupe, et appels programmés avec rappels. Les alertes de messages et d’appels arrivent dans tout navigateur où elles sont activées, même quand Parley est fermé.",
-  "help.does4": "Connexion par mot de passe, codes d’authentification facultatifs, un code de récupération et la liste des appareils connectés.",
-  "help.doesnt": "Ce que Parley ne fait pas encore",
-  "help.doesnt2": "La modération. Les signalements sont enregistrés pour l’opérateur, mais personne ne les examine encore dans l’application.",
   "help.version": "Parley {version}",
   "home.pick": "Choisissez une section pour voir et modifier ses réglages.",
   "chats.theme": "Thème des discussions",
@@ -494,4 +484,7 @@ export const fr: Translation<typeof en> = {
   "privacy.filterNeverSub": "Les appels de toute personne pouvant vous appeler sonnent.",
   "privacy.filterAsk": "Demander la raison de l’appel",
   "privacy.filterAskSub": "On leur demande de dire qui elles sont et pourquoi elles appellent. Vous voyez leurs mots quand votre téléphone sonne et décidez de répondre ou non.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

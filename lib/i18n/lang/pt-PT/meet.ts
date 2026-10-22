@@ -62,8 +62,6 @@ export const ptPT: Translation<typeof en> = {
   "range.anyText": "A distância não importa",
 
   // Setup: languages and interests.
-  "speak.title": "Que idiomas fala?",
-  "speak.text": "O Parley usa-os para encontrar pessoas com quem pode conversar e para traduzir mensagens para o idioma que lê melhor.",
   "speak.search": "Pesquisar idiomas",
   "speak.suggested": "Sugestões",
   "speak.yours": "Os seus idiomas",
@@ -71,14 +69,11 @@ export const ptPT: Translation<typeof en> = {
   "speak.remove": "Remover {language}",
   "speak.limit": "Pode adicionar até {max} idiomas.",
   "speak.noMatch": "Nenhum idioma corresponde a “{query}”. Experimente o nome em inglês ou na própria escrita.",
-  "speak.interests.title": "Quais são os seus interesses?",
   "speak.interests.text": "Escolha algumas coisas de que goste. É mais fácil começar a conversar com pessoas que partilham os mesmos interesses.",
   "speak.interests.count": "{count} de {max} escolhidos",
   "speak.interests.upTo": "Escolha até {max}.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Onde está?",
-  "nearby.text": "Veja pessoas perto de si. O Parley guarda apenas o seu bairro, nunca a sua morada.",
   "nearby.useLocation": "Usar a minha localização",
   "nearby.locating": "A localizá-lo…",
   "nearby.denied": "O seu navegador não está a partilhar a sua localização. Pesquise a sua zona em vez disso.",

@@ -384,7 +384,6 @@ export const mr: Translation<typeof en> = {
   "a11y.sizeLarger": "मोठा",
   "a11y.sizeLargest": "सर्वात मोठा",
   "a11y.textNote": "संपूर्ण ॲपमध्ये मजकूर मोठा होतो.",
-  "help.setupSub": "प्रोफाइल, गोपनीयता, अलर्ट आणि दिसणे, एका वेळी एक पायरी",
   "help.shortcutsSub": "शोध, नवीन चॅट, आर्काइव्ह, पाठवणे",
   "help.questions": "सामान्य प्रश्न",
   "help.q1": "एखाद्याला कसे शोधायचे?",
@@ -394,18 +393,9 @@ export const mr: Translation<typeof en> = {
   "help.q3": "समुदाय म्हणजे काय?",
   "help.a3": "समुदायात एक घोषणा चॅनेल असतो, ज्यात फक्त त्याचे ॲडमिन पोस्ट करतात, आणि त्याच्या सदस्यांनी सुरू केलेले कोणतेही ग्रुप. समुदायांमधून एकात सामील व्हा.",
   "help.q4": "शेड्यूल केलेले कॉल कसे चालतात?",
-  "help.a4": "कॉल उघडा, घड्याळाच्या चिन्हावर टॅप करा, एक व्यक्ती आणि वेळ निवडा. Parley तुम्हाला पाच मिनिटे आधी आठवण देते, आणि “येणारे” कार्डवरून कॉल सुरू होतो.",
   "help.q5": "ग्रुप कॉल कसे चालतात?",
-  "help.a5": "ग्रुपमध्ये व्हॉइस किंवा व्हिडिओ बटणावर टॅप करा. त्यातील जे मोकळे आहेत त्या सर्वांना कॉल जातो, आणि ग्रुपमधील कोणीही चॅटच्या वरच्या बॅनरवरून सुरू असलेल्या कॉलमध्ये सामील होऊ शकतो. जास्तीत जास्त सहा लोक.",
   "help.q6": "चॅट कशी लपवायची?",
   "help.a6": "तिची माहिती स्क्रीन उघडा आणि चॅट लॉक चालू करा. ती चॅटच्या वर लॉक केलेल्या चॅटमध्ये जाते, जी तुमच्या PIN ने उघडते.",
-  "help.does": "Parley काय करते",
-  "help.does1": "संदेश, फोटो, दस्तऐवज, व्हॉइस नोट्स, स्टिकर, मतदान, लोकेशन आणि संपर्क कार्ड. वाचल्याच्या पावत्या, टाइप करत असल्याचे संकेत आणि गायब होणारे संदेश.",
-  "help.does2": "ग्रुप, घोषणा चॅनेलसह समुदाय, आणि 24 तास टिकणारे स्टेटस.",
-  "help.does3": "व्हॉइस आणि व्हिडिओ कॉल, एकास एक आणि ग्रुपमध्ये, आणि आठवणींसह शेड्यूल केलेले कॉल. अलर्ट चालू असलेल्या ब्राउझरपर्यंत संदेश आणि कॉलचे अलर्ट पोहोचतात, Parley बंद असतानाही.",
-  "help.does4": "पासवर्डने साइन इन, ऐच्छिक ऑथेंटिकेटर कोड, रिकव्हरी कोड, आणि साइन इन केलेल्या डिव्हाइसची यादी.",
-  "help.doesnt": "Parley अजून काय करत नाही",
-  "help.doesnt2": "मॉडरेशन. तक्रारींची नोंद चालवणाऱ्यांसाठी ठेवली जाते, पण ती ॲपमध्ये अजून कोणी तपासत नाही.",
   "help.version": "Parley {version}",
   "home.pick": "त्याची सेटिंग्ज पाहण्यासाठी आणि बदलण्यासाठी एक विभाग निवडा.",
   "chats.theme": "चॅटची थीम",
@@ -494,4 +484,7 @@ export const mr: Translation<typeof en> = {
   "privacy.filterNeverSub": "तुम्हाला कॉल करू शकणाऱ्या प्रत्येकाचा कॉल वाजतो.",
   "privacy.filterAsk": "ते का कॉल करत आहेत ते विचारा",
   "privacy.filterAskSub": "त्यांना ते कोण आहेत आणि का कॉल करत आहेत ते सांगायला सांगितले जाते. कॉल वाजताना तुम्हाला त्यांचे शब्द दिसतात आणि उत्तर द्यायचे की नाही ते तुम्ही ठरवता.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

@@ -55,8 +55,6 @@ export const sq: Translation<typeof en> = {
   "range.any": "Kudo",
   "range.anyText": "Distanca nuk ka rëndësi",
 
-  "speak.title": "Cilat gjuhë flisni?",
-  "speak.text": "Parley i përdor për të gjetur persona me të cilët mund të flisni, dhe për të përkthyer mesazhet në gjuhën që lexoni më mirë.",
   "speak.search": "Kërko gjuhët",
   "speak.suggested": "Zgjedhje të shpejta",
   "speak.yours": "Gjuhët tuaja",
@@ -64,13 +62,10 @@ export const sq: Translation<typeof en> = {
   "speak.remove": "Hiq {language}",
   "speak.limit": "Mund të shtoni deri në {max} gjuhë.",
   "speak.noMatch": "Asnjë gjuhë nuk përputhet me “{query}”. Provoni emrin e saj në anglisht ose në alfabetin e vet.",
-  "speak.interests.title": "Çfarë ju pëlqen?",
   "speak.interests.text": "Zgjidhni disa gjëra që ju pëlqejnë. Me personat që ndajnë të njëjtat pëlqime, është më e lehtë të filloni një bisedë.",
   "speak.interests.count": "{count} nga {max} të zgjedhur",
   "speak.interests.upTo": "Zgjidhni deri në {max}.",
 
-  "nearby.title": "Ku ndodheni?",
-  "nearby.text": "Shihni persona afër. Parley mban vetëm lagjen tuaj, kurrë adresën tuaj.",
   "nearby.useLocation": "Përdor vendndodhjen time",
   "nearby.locating": "Duke ju gjetur…",
   "nearby.denied": "Shfletuesi juaj nuk po ndan vendndodhjen tuaj. Kërkoni zonën tuaj në vend të kësaj.",

@@ -1,33 +1,21 @@
 import type { Messages } from "../types";
 
-// The first-run setup, one question a screen: Name, About, Languages, Interests, Nearby, Privacy and Alerts, then a
-// finish screen (setup.tsx). Words it shares with Settings (Everyone, My contacts, Nobody, the privacy labels, text
-// sizes, theme names) come from the settings namespace.
+// The first-run setup, one question a screen: Name (with a photo), Import and Alerts (setup.tsx). Words it shares
+// with Settings come from the settings namespace.
 
 export const en = {
   "step.chats": "Import",
   "chats.title": "Bring in your chats?",
   "chats.text": "Import chats from WhatsApp or Telegram. They are end-to-end encrypted and show on all your devices.",
-  // Languages and the area people can find them by (setup.tsx, meet.ts).
   "step.name": "Name",
-  "step.about": "About",
-  "step.interests": "Interests",
-  "done.text": "You can change any of this in Settings.",
   "done.open": "Open chats",
   "name.title": "What should people call you?",
   "name.text": "Shown in chats and calls.",
   "name.addPhoto": "Add a photo",
   "name.changePhoto": "Change photo",
-  "about.title": "Say a little about you",
-  "about.text": "Optional. It shows under your name.",
-  "privacy.title": "Who sees what?",
   "alerts.title": "Get alerts?",
   "alerts.text": "So you don’t miss a message or a call.",
-  "step.speak": "Languages",
-  "step.nearby": "Nearby",
-  "step.privacy": "Privacy",
   "step.alerts": "Alerts",
-  allSet: "You’re all set",
   label: "Set up Parley",
   labelAgain: "Set up Parley again",
   close: "Close setup",
@@ -38,15 +26,6 @@ export const en = {
   "stepper.current": "{step}: current step",
   "stepper.next": "{step}: not yet",
   "profile.nameMissing": "Add your name. People see it in chats and calls.",
-  "profile.aboutPlaceholder": "A few words about you",
-  "profile.ideas": "About ideas",
-  "profile.idea.available": "Available",
-  "profile.idea.busy": "Busy",
-  "profile.idea.atWork": "At work",
-  "profile.idea.cantTalk": "Can’t talk, message me",
-  "seenAs.title": "How people see you",
-  "seenAs.contacts": "Your contacts see",
-  "seenAs.others": "Everyone else sees",
   "alerts.list": "You’ll hear about",
   "alerts.messages": "New messages, one-to-one and in groups",
   "alerts.calls": "Incoming and missed calls",

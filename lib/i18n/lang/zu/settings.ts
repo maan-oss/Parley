@@ -384,7 +384,6 @@ export const zu: Translation<typeof en> = {
   "a11y.sizeLarger": "Okukhulu",
   "a11y.sizeLargest": "Okukhulu kakhulu",
   "a11y.textNote": "Umbhalo ukhula kuyo yonke i-app.",
-  "help.setupSub": "Iphrofayili, ubumfihlo, izaziso nokubukeka, isinyathelo ngesinyathelo",
   "help.shortcutsSub": "Ukusesha, ingxoxo entsha, egcinwe, nokuthumela",
   "help.questions": "Imibuzo ejwayelekile",
   "help.q1": "Ngithola kanjani umuntu?",
@@ -394,18 +393,9 @@ export const zu: Translation<typeof en> = {
   "help.q3": "Imiphakathi iyini?",
   "help.a3": "Umphakathi unechaneli yezimemezelo abaphathi bawo kuphela ababhala kuyo, namanoma yiphi amaqembu amalungu awo aqala. Joyina enye kusuka ku-Imiphakathi.",
   "help.q4": "Amakholi ahlelwe asebenza kanjani?",
-  "help.a4": "Vula Amakholi, thepha isithonjana sewashi, khetha umuntu nesikhathi. I-Parley iyakukhumbuza imizuzu emihlanu ngaphambi, bese ikholi iqala kusuka ekhadini Elizayo.",
   "help.q5": "Amakholi eqembu asebenza kanjani?",
-  "help.a5": "Thepha inkinobho yezwi noma yevidiyo eqenjini. Wonke umuntu okhululekile kuwo uthola ikholi, nanoma ubani eqenjini ongajoyina ikholi eqhubekayo kusuka ebhena elisezansi phezulu kwengxoxo. Kufika kubantu abayisithupha.",
   "help.q6": "Ngifihla kanjani ingxoxo?",
   "help.a6": "Vula iskrini solwazi lwayo bese uvula Ukukhiya kwengxoxo. Iya ku-Izingxoxo ezikhiyiwe phezulu kohlu lwezingxoxo, ivulwa nge-PIN yakho.",
-  "help.does": "Okwenza i-Parley",
-  "help.does1": "Imilayezo, izithombe, amadokhumenti, amanothi ezwi, izitika, imibuzo, izindawo namakhadi oxhumana nabo. Izinkomba zokufunda, izinkomba zokubhala nemilayezo enyamalalayo.",
-  "help.does2": "Amaqembu, imiphakathi enamachaneli ezimemezelo, nezimo ezihlala amahora angu-24.",
-  "help.does3": "Amakholi ezwi namavidiyo, ngabantu ababili nasemaqenjini, namakholi ahlelwe anezikhumbuzo. Izaziso zemilayezo namakholi ziyafinyelela isiphequluli esinezaziso ezivuliwe, nangesikhathi i-Parley ivaliwe.",
-  "help.does4": "Ukungena ngephasiwedi, amakhodi e-authenticator akhethwayo, ikhodi yokubuyisa, nohlu lwamadivayisi angeniwe.",
-  "help.doesnt": "Okungakenziwa yi-Parley okwamanje",
-  "help.doesnt2": "Ukulawula. Imibiko igcinwa ngomphathi, kodwa akekho oyibheka ngaphakathi kwe-app okwamanje.",
   "help.version": "I-Parley {version}",
   "home.pick": "Khetha isigaba ukuze ubone futhi ushintshe izilungiselelo zaso.",
   "chats.theme": "Itimu yengxoxo",
@@ -494,4 +484,7 @@ export const zu: Translation<typeof en> = {
   "privacy.filterNeverSub": "Noma ubani ongakushayela, ikholi yakhe iyaklinga.",
   "privacy.filterAsk": "Buza ukuthi kungani beshayela",
   "privacy.filterAskSub": "Bayacelwa ukuthi basho ukuthi bangobani nokuthi kungani beshayela. Ubona amazwi abo lapho ikholi iklinga, bese unquma ukuthi uyaphendula yini.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

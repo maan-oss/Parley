@@ -388,7 +388,6 @@ export const lv: Translation<typeof en> = {
   "a11y.sizeLarger": "Lielāks",
   "a11y.sizeLargest": "Vislielākais",
   "a11y.textNote": "Teksts visā lietotnē palielinās.",
-  "help.setupSub": "Profils, privātums, brīdinājumi un izskats, soli pa solim",
   "help.shortcutsSub": "Meklēšana, jauna tērzēšana, arhīvs, sūtīšana",
   "help.questions": "Biežākie jautājumi",
   "help.q1": "Kā atrast kādu?",
@@ -398,18 +397,9 @@ export const lv: Translation<typeof en> = {
   "help.q3": "Kas ir kopienas?",
   "help.a3": "Kopienā ir sludinājumu kanāls, kurā publicē tikai tās administratori, un visas grupas, ko izveido tās dalībnieki. Pievienojieties kopienai sadaļā Kopienas.",
   "help.q4": "Kā darbojas ieplānotie zvani?",
-  "help.a4": "Atveriet Zvanus, pieskarieties pulksteņa ikonai, izvēlieties personu un laiku. Parley jums atgādina piecas minūtes iepriekš, un zvans sākas no kartītes Gaidāmie.",
   "help.q5": "Kā darbojas grupu zvani?",
-  "help.a5": "Grupā pieskarieties balss vai video pogai. Zvans tiek nosūtīts visiem, kas ir brīvi, un ikviens grupas dalībnieks var pievienoties notiekošam zvanam no baneres tērzēšanas augšdaļā. Līdz sešiem cilvēkiem.",
   "help.q6": "Kā paslēpt tērzēšanu?",
   "help.a6": "Atveriet tās informācijas ekrānu un ieslēdziet Tērzēšanas slēgšanu. Tā pārvietojas uz Slēgtajām tērzēšanām tērzēšanu sarakstā augšdaļā, un to atver ar jūsu PIN kodu.",
-  "help.does": "Ko dara Parley",
-  "help.does1": "Ziņas, fotoattēli, dokumenti, balss ieraksti, uzlīmes, aptaujas, atrašanās vietas un kontaktkartītes. Lasīšanas apliecinājumi, rakstīšanas indikatori un pazūdošas ziņas.",
-  "help.does2": "Grupas, kopienas ar sludinājumu kanāliem un statusi, kas ilgst 24 stundas.",
-  "help.does3": "Balss un video zvani, divpersonu un grupu, un ieplānoti zvani ar atgādinājumiem. Brīdinājumi par ziņām un zvaniem sasniedz pārlūkprogrammu, kurā tie ir ieslēgti, pat ja Parley ir aizvērts.",
-  "help.does4": "Pierakstīšanās ar paroli, pēc izvēles autentifikācijas kodi, atkopšanas kods un pierakstīto ierīču saraksts.",
-  "help.doesnt": "Ko Parley vēl nedara",
-  "help.doesnt2": "Moderācija. Ziņojumi tiek reģistrēti operatoram, bet lietotnē tos vēl neviens neskata.",
   "help.version": "Parley {version}",
   "home.pick": "Izvēlieties sadaļu, lai skatītu un mainītu tās iestatījumus.",
   "chats.theme": "Tērzēšanas motīvs",
@@ -498,4 +488,7 @@ export const lv: Translation<typeof en> = {
   "privacy.filterNeverSub": "Zvana visi, kas var jums zvanīt.",
   "privacy.filterAsk": "Jautāt, kāpēc zvana",
   "privacy.filterAskSub": "Viņiem lūdz pateikt, kas viņi ir un kāpēc zvana. Kad zvana, jūs redzat viņu vārdus un izlemjat, vai atbildēt.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

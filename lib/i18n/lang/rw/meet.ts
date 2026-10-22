@@ -55,8 +55,6 @@ export const rw: Translation<typeof en> = {
   "range.any": "Aho ari ho hose",
   "range.anyText": "Intera ntabwo ari ngombwa",
 
-  "speak.title": "Ni izihe ndimi uvuga?",
-  "speak.text": "Parley ikoresha izo ndimi kugira ngo ibone abantu mwavugana, kandi ihindure ubutumwa mu rurimi usoma neza.",
   "speak.search": "Shakisha indimi",
   "speak.suggested": "Ibyo bahitamo vuba",
   "speak.yours": "Indimi zawe",
@@ -64,13 +62,10 @@ export const rw: Translation<typeof en> = {
   "speak.remove": "Kuraho {language}",
   "speak.limit": "Ushobora kongeramo indimi zigera kuri {max}.",
   "speak.noMatch": "Nta rurimi ruhuye na “{query}”. Gerageza izina ryayo mu Cyongereza cyangwa mu nyuguti zayo bwite.",
-  "speak.interests.title": "Ukunda iki?",
   "speak.interests.text": "Hitamo ibintu bike ukunda. Abantu basangiye ibyo bakunda boroherwa no gutangira kuvugana.",
   "speak.interests.count": "{count} muri {max} byatoranyijwe",
   "speak.interests.upTo": "Hitamo ibigera kuri {max}.",
 
-  "nearby.title": "Uri hehe?",
-  "nearby.text": "Reba abantu bari hafi yawe. Parley ibika agace utuyemo gusa, ntabwo ari aderesi yawe.",
   "nearby.useLocation": "Koresha aho ndi",
   "nearby.locating": "Birimo gushaka aho uri…",
   "nearby.denied": "Browser yawe ntisangiza aho uri. Shakisha agace utuyemo aho.",

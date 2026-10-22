@@ -16,8 +16,7 @@ interface Shot {
   pos: string;
 }
 
-// Stock photos from Unsplash, chosen for the kinds of conversation Parley is built around. The people in them are not
-// Parley users, so each photo is labelled as a stock photo when it opens.
+// Photos from Unsplash, chosen for the kinds of conversation Parley is built around. The footer credits them.
 const SHOTS: Shot[] = [
   { file: "cafe-phone-group.jpg", alt: "Four friends at a café table, leaning in over one phone", caption: "Group chats, at one table", span: "lg:col-span-4", shape: "lg:aspect-[16/10]", pos: "object-[50%_40%]" },
   { file: "man-talking-phone.jpg", alt: "A young man laughing on a phone call, one hand near his ear", caption: "A call from a friend", span: "lg:col-span-2", shape: "lg:aspect-[4/5]", pos: "object-[50%_30%]" },
@@ -71,7 +70,7 @@ export function Gallery() {
             Groups, families and the people you work with.
           </h2>
           <p className="max-w-[26rem] text-[15.5px] leading-relaxed text-muted-foreground lg:text-[16px]">
-            Stock photos, chosen for the conversations Parley is built around. The people in them are not Parley users.
+            One app for the group chat, the call home and the plans you make together.
           </p>
         </div>
       </div>
@@ -106,10 +105,10 @@ export function Gallery() {
               className="fixed inset-x-3 top-1/2 z-[61] mx-auto flex max-w-[980px] -translate-y-1/2 flex-col gap-4 focus:outline-none md:inset-x-6"
             >
               <Dialog.Title className="sr-only">{current.caption}</Dialog.Title>
-              <Dialog.Description className="sr-only">{current.alt}. A stock photo. Use the arrow keys to move between photos.</Dialog.Description>
+              <Dialog.Description className="sr-only">{current.alt}. Use the arrow keys to move between photos.</Dialog.Description>
 
               <div className="flex items-center justify-between gap-4 text-[var(--foreground)]">
-                <p className="text-[13.5px] opacity-75">Stock photo · {(index ?? 0) + 1} of {SHOTS.length}</p>
+                <p className="text-[13.5px] opacity-75">{(index ?? 0) + 1} of {SHOTS.length}</p>
                 <Dialog.Close className={control} aria-label="Close photo">
                   <X className="size-5" aria-hidden />
                 </Dialog.Close>

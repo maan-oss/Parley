@@ -62,8 +62,6 @@ export const gu: Translation<typeof en> = {
   "range.anyText": "અંતર મહત્ત્વનું નથી",
 
   // Setup: languages and interests.
-  "speak.title": "તમે કઈ ભાષાઓ બોલો છો?",
-  "speak.text": "Parley તેનો ઉપયોગ એવા લોકો શોધવા માટે કરે છે જેમની સાથે તમે વાત કરી શકો, અને મેસેજ તમે સૌથી સારી રીતે વાંચો છો તે ભાષામાં અનુવાદ કરવા માટે.",
   "speak.search": "ભાષાઓ શોધો",
   "speak.suggested": "ઝડપી પસંદગી",
   "speak.yours": "તમારી ભાષાઓ",
@@ -71,14 +69,11 @@ export const gu: Translation<typeof en> = {
   "speak.remove": "{language} દૂર કરો",
   "speak.limit": "તમે {max} ભાષાઓ સુધી ઉમેરી શકો છો.",
   "speak.noMatch": "“{query}” સાથે કોઈ ભાષા મેળ ખાતી નથી. તેનું નામ અંગ્રેજીમાં અથવા તેની પોતાની લિપિમાં અજમાવો.",
-  "speak.interests.title": "તમને શેમાં રસ છે?",
   "speak.interests.text": "તમને ગમતી થોડી વસ્તુઓ પસંદ કરો. જેમને એ જ ગમે છે તેમની સાથે વાત શરૂ કરવી સરળ છે.",
   "speak.interests.count": "{max}માંથી {count} પસંદ",
   "speak.interests.upTo": "{max} સુધી પસંદ કરો.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "તમે ક્યાં છો?",
-  "nearby.text": "નજીકના લોકો જુઓ. Parley ફક્ત તમારો પડોશ રાખે છે, ક્યારેય તમારું સરનામું નહીં.",
   "nearby.useLocation": "મારું લોકેશન વાપરો",
   "nearby.locating": "તમને શોધી રહ્યા છીએ…",
   "nearby.denied": "તમારું બ્રાઉઝર તમારું લોકેશન શેર કરતું નથી. તેના બદલે તમારો વિસ્તાર શોધો.",

@@ -384,7 +384,6 @@ export const zhCN: Translation<typeof en> = {
   "a11y.sizeLarger": "较大",
   "a11y.sizeLargest": "最大",
   "a11y.textNote": "文字将在整个应用中放大。",
-  "help.setupSub": "资料、隐私、提醒和外观，一步一步设置",
   "help.shortcutsSub": "搜索、新建聊天、已归档、发送",
   "help.questions": "常见问题",
   "help.q1": "如何找到某人？",
@@ -394,18 +393,9 @@ export const zhCN: Translation<typeof en> = {
   "help.q3": "什么是社区？",
   "help.a3": "社区包含一个仅由管理员发布内容的公告频道，以及其成员创建的所有群组。在“社区”中加入即可。",
   "help.q4": "定时通话如何运作？",
-  "help.a4": "打开“通话”，点按时钟图标，选择一个人和时间。Parley 会在开始前五分钟提醒你，通话将从“即将进行”卡片开始。",
   "help.q5": "群通话如何运作？",
-  "help.a5": "在群组中点按语音或视频按钮。群内所有空闲的成员都会收到通话，群组中的任何人都可以从聊天顶部的横幅加入正在进行的通话。最多 6 人。",
   "help.q6": "如何隐藏聊天？",
   "help.a6": "打开其信息页面并开启“聊天锁”。它会移到“聊天”顶部的“已锁定的聊天”中，需输入 PIN 码才能打开。",
-  "help.does": "Parley 的功能",
-  "help.does1": "消息、照片、文档、语音消息、贴纸、投票、位置和联系人名片。已读回执、正在输入提示和限时消息。",
-  "help.does2": "群组、带公告频道的社区，以及持续 24 小时的动态。",
-  "help.does3": "一对一和群组中的语音及视频通话，以及带提醒的定时通话。当 Parley 关闭时，已开启提醒的浏览器仍会收到消息和通话的提醒。",
-  "help.does4": "密码登录、可选的验证器验证码、恢复码，以及已登录设备列表。",
-  "help.doesnt": "Parley 尚未支持的功能",
-  "help.doesnt2": "内容审核。举报会被记录给运营者，但目前应用内还没有人审核。",
   "help.version": "Parley {version}",
   "home.pick": "选择一个部分以查看和更改其设置。",
   "chats.theme": "聊天主题",
@@ -494,4 +484,7 @@ export const zhCN: Translation<typeof en> = {
   "privacy.filterNeverSub": "任何可以呼叫你的人来电都会照常响铃。",
   "privacy.filterAsk": "询问来电原因",
   "privacy.filterAskSub": "对方会被要求说明自己是谁以及来电原因。响铃时你会看到对方的话，并决定是否接听。",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

@@ -69,8 +69,6 @@ export const be: Translation<typeof en> = {
   "range.anyText": "Адлегласць не мае значэння",
 
   // Setup: languages and interests.
-  "speak.title": "Якімі мовамі вы валодаеце?",
-  "speak.text": "Parley выкарыстоўвае іх, каб знайсці людзей, з якімі можна размаўляць, і перакладаць паведамленні на мову, якую вы лепш чытаеце.",
   "speak.search": "Пошук моў",
   "speak.suggested": "Хуткі выбар",
   "speak.yours": "Вашы мовы",
@@ -78,14 +76,11 @@ export const be: Translation<typeof en> = {
   "speak.remove": "Выдаліць мову: {language}",
   "speak.limit": "Можна дадаць да {max} моў.",
   "speak.noMatch": "Ніводная мова не адпавядае «{query}». Паспрабуйце назву па-англійску або на яе ўласным пісьме.",
-  "speak.interests.title": "Што вам падабаецца?",
   "speak.interests.text": "Выберыце некалькі любімых рэчаў. З людзьмі, якія маюць такія самыя інтарэсы, лягчэй пачаць размову.",
   "speak.interests.count": "Выбрана {count} з {max}",
   "speak.interests.upTo": "Выберыце не больш за {max}.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Дзе вы знаходзіцеся?",
-  "nearby.text": "Бачце людзей паблізу. Parley захоўвае толькі ваш раён, ніколі — ваш адрас.",
   "nearby.useLocation": "Выкарыстаць маё месцазнаходжанне",
   "nearby.locating": "Вызначаем вас…",
   "nearby.denied": "Ваш браўзер не дзеліцца месцазнаходжаннем. Знайдзіце свой раён пошукам.",

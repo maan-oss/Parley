@@ -384,7 +384,6 @@ export const uz: Translation<typeof en> = {
   "a11y.sizeLarger": "Kattaroq",
   "a11y.sizeLargest": "Eng katta",
   "a11y.textNote": "Matn ilova bo‘ylab kattalashadi.",
-  "help.setupSub": "Profil, maxfiylik, bildirishnomalar va ko‘rinish, bir qadamda",
   "help.shortcutsSub": "Qidiruv, yangi suhbat, arxiv, yuborish",
   "help.questions": "Ko‘p beriladigan savollar",
   "help.q1": "Kimnidir qanday topaman?",
@@ -394,18 +393,9 @@ export const uz: Translation<typeof en> = {
   "help.q3": "Hamjamiyatlar nima?",
   "help.a3": "Hamjamiyatda faqat uning administratorlari yoza oladigan e’lonlar kanali va a’zolari boshlagan istalgan guruhlar bo‘ladi. Hamjamiyatlarga Hamjamiyatlar bo‘limidan qo‘shiling.",
   "help.q4": "Rejalashtirilgan qo‘ng‘iroqlar qanday ishlaydi?",
-  "help.a4": "Qo‘ng‘iroqlar bo‘limini oching, soat belgisini bosing, odam va vaqtni tanlang. Parley bundan besh daqiqa oldin eslatadi va qo‘ng‘iroq Kelgusi kartochkasidan boshlanadi.",
   "help.q5": "Guruh qo‘ng‘iroqlari qanday ishlaydi?",
-  "help.a5": "Guruhda ovozli yoki video tugmasini bosing. Bo‘sh turgan hamma qo‘ng‘iroqni oladi, guruhdagi istalgan kishi suhbat yuqorisidagi bannerdan davom etayotgan qo‘ng‘iroqqa qo‘shilishi mumkin. Oltitagacha odam.",
   "help.q6": "Suhbatni qanday yashiraman?",
   "help.a6": "Uning ma’lumot ekranini oching va Suhbat qulfi ni yoqing. U Suhbatlarning yuqorisidagi Qulflangan suhbatlarga o‘tadi, u esa PIN bilan ochiladi.",
-  "help.does": "Parley nima qiladi",
-  "help.does1": "Xabarlar, rasmlar, hujjatlar, ovozli xabarlar, stikerlar, so‘rovnomalar, joylashuvlar va kontakt kartochkalari. O‘qilganlik belgilari, yozish ko‘rsatkichlari va yo‘qoladigan xabarlar.",
-  "help.does2": "Guruhlar, e’lonlar kanallari bilan hamjamiyatlar va 24 soat davom etadigan holatlar.",
-  "help.does3": "Shaxsiy va guruh ovozli va video qo‘ng‘iroqlari hamda eslatmali rejalashtirilgan qo‘ng‘iroqlar. Xabar va qo‘ng‘iroqlar haqidagi bildirishnomalar, Parley yopiq bo‘lganda ham, bildirishnomalari yoqilgan brauzerga yetib boradi.",
-  "help.does4": "Parol bilan kirish, ixtiyoriy autentifikator kodlari, tiklash kodi va kirilgan qurilmalar ro‘yxati.",
-  "help.doesnt": "Parley hali nima qila olmaydi",
-  "help.doesnt2": "Moderatsiya. Shikoyatlar operator uchun qayd etiladi, lekin ilova ichida hech kim ularni hali ko‘rib chiqmaydi.",
   "help.version": "Parley {version}",
   "home.pick": "Sozlamalarini ko‘rish va o‘zgartirish uchun bo‘limni tanlang.",
   "chats.theme": "Suhbat mavzusi",
@@ -494,4 +484,7 @@ export const uz: Translation<typeof en> = {
   "privacy.filterNeverSub": "Sizga qo‘ng‘iroq qila oladigan har kimning qo‘ng‘irog‘i jiringlaydi.",
   "privacy.filterAsk": "Nega qo‘ng‘iroq qilayotganini so‘rash",
   "privacy.filterAskSub": "Ulardan kimligini va nega qo‘ng‘iroq qilayotganini aytish so‘raladi. Qo‘ng‘iroq jiringlaganda ularning so‘zlarini ko‘rasiz va javob berish-bermaslikni hal qilasiz.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

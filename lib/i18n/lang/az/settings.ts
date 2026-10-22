@@ -384,7 +384,6 @@ export const az: Translation<typeof en> = {
   "a11y.sizeLarger": "Böyük",
   "a11y.sizeLargest": "Ən böyük",
   "a11y.textNote": "Mətn bütün tətbiqdə böyüyür.",
-  "help.setupSub": "Profil, məxfilik, xəbərdarlıqlar və görünüş, bir-bir addımlarla",
   "help.shortcutsSub": "Axtarış, yeni söhbət, arxiv, göndərmə",
   "help.questions": "Tez-tez verilən suallar",
   "help.q1": "Kimisə necə tapım?",
@@ -394,18 +393,9 @@ export const az: Translation<typeof en> = {
   "help.q3": "Cəmiyyətlər nədir?",
   "help.a3": "Cəmiyyət yalnız adminlərinin yazdığı elanlar kanalı və üzvlərinin başladığı qrupları birləşdirir. Cəmiyyətlər bölməsindən birinə qoşulun.",
   "help.q4": "Planlaşdırılmış zənglər necə işləyir?",
-  "help.a4": "Zənglər bölməsini açın, saat ikonasına toxunun, şəxsi və vaxtı seçin. Parley bundan beş dəqiqə əvvəl xatırladır və zəng Yaxınlaşan kartından başlayır.",
   "help.q5": "Qrup zəngləri necə işləyir?",
-  "help.a5": "Qrupda səsli və ya video düyməsinə toxunun. Oradakı boş olan hər kəs zəng alır, söhbətin yuxarısındakı bannerdən isə qrupda olan hər kəs davam edən zənglə qoşula bilər. Ən çox altı nəfər.",
   "help.q6": "Söhbəti necə gizlədim?",
   "help.a6": "Məlumat ekranını açın və Söhbət kilidini aktivləşdirin. O, Söhbətlərin yuxarısındakı Kilidli söhbətlərə keçir və PIN-inizlə açılır.",
-  "help.does": "Parley nə edir",
-  "help.does1": "Mesajlar, fotoşəkillər, sənədlər, səsli qeydlər, stikerlər, sorğular, məkanlar və kontakt kartları. Oxunma bildirişləri, yazma göstəriciləri və yox olan mesajlar.",
-  "help.does2": "Qruplar, elan kanalları olan cəmiyyətlər və 24 saat qalan statuslar.",
-  "help.does3": "Birbaşa və qruplarda səsli və video zənglər, xatırlatmaları olan planlaşdırılmış zənglər. Mesaj və zənglər üçün xəbərdarlıqlar, xəbərdarlıqları aktiv olan brauzerə Parley bağlı olsa da çatır.",
-  "help.does4": "Parolla daxil olma, istəyə bağlı autentifikator kodları, bərpa kodu və daxil olunmuş cihazların siyahısı.",
-  "help.doesnt": "Parley hələ nə etmir",
-  "help.doesnt2": "Moderasiya. Şikayətlər əməliyyatçı üçün qeydə alınır, lakin tətbiqin daxilində hələ heç kim onlara baxmır.",
   "help.version": "Parley {version}",
   "home.pick": "Parametrlərini görmək və dəyişmək üçün bölmə seçin.",
   "chats.theme": "Söhbət mövzusu",
@@ -494,4 +484,7 @@ export const az: Translation<typeof en> = {
   "privacy.filterNeverSub": "Sizə zəng edə bilən hər kəsin zəngi çalır.",
   "privacy.filterAsk": "Niyə zəng etdiklərini soruş",
   "privacy.filterAskSub": "Onlardan kim olduqlarını və niyə zəng etdiklərini demələri xahiş olunur. Zəng çalanda onların sözlərini görür və cavab verib-verməyəcəyinizə qərar verirsiniz.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

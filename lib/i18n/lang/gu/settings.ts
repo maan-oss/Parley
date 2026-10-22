@@ -385,7 +385,6 @@ export const gu: Translation<typeof en> = {
   "a11y.sizeLarger": "મોટું",
   "a11y.sizeLargest": "સૌથી મોટું",
   "a11y.textNote": "ટેક્સ્ટ આખી ઍપમાં મોટું થાય છે.",
-  "help.setupSub": "પ્રોફાઇલ, પ્રાઇવસી, નોટિફિકેશન અને દેખાવ, એક સમયે એક પગલું",
   "help.shortcutsSub": "શોધ, નવી ચૅટ, આર્કાઇવ, મોકલવું",
   "help.questions": "સામાન્ય પ્રશ્નો",
   "help.q1": "કોઈને કેવી રીતે શોધું?",
@@ -395,18 +394,9 @@ export const gu: Translation<typeof en> = {
   "help.q3": "કમ્યુનિટી શું છે?",
   "help.a3": "કમ્યુનિટીમાં એક જાહેરાત ચૅનલ હોય છે, જેમાં ફક્ત તેના એડમિન પોસ્ટ કરે છે, અને તેના સભ્યો શરૂ કરે તે કોઈ પણ ગ્રુપ હોય છે. કમ્યુનિટીમાંથી કોઈમાં જોડાઓ.",
   "help.q4": "શેડ્યૂલ કરેલા કૉલ કેવી રીતે કામ કરે છે?",
-  "help.a4": "કૉલ ખોલો, ઘડિયાળના આઇકન પર ટૅપ કરો, વ્યક્તિ અને સમય પસંદ કરો. Parley તમને પાંચ મિનિટ પહેલાં યાદ અપાવે છે, અને કૉલ આગામી કાર્ડ પરથી શરૂ થાય છે.",
   "help.q5": "ગ્રુપ કૉલ કેવી રીતે કામ કરે છે?",
-  "help.a5": "ગ્રુપમાં વૉઇસ કે વીડિયો બટન પર ટૅપ કરો. તેમાંના જે લોકો ખાલી હોય તેમને કૉલ મળે છે, અને ગ્રુપમાં કોઈ પણ ચાલી રહેલા કૉલમાં ચૅટની ટોચ પરના બૅનર પરથી જોડાઈ શકે છે. વધુમાં વધુ છ લોકો.",
   "help.q6": "ચૅટ કેવી રીતે છુપાવું?",
   "help.a6": "તેની માહિતી સ્ક્રીન ખોલો અને ચૅટ લૉક ચાલુ કરો. તે ચૅટની ટોચ પર લૉક કરેલી ચૅટમાં જાય છે, જે તમારા PIN થી ખૂલે છે.",
-  "help.does": "Parley શું કરે છે",
-  "help.does1": "મેસેજ, ફોટો, દસ્તાવેજ, વૉઇસ નોટ, સ્ટિકર, પોલ, લોકેશન અને સંપર્ક કાર્ડ. વાંચ્યાની રસીદ, ટાઇપિંગ સૂચક અને ગાયબ થતા મેસેજ.",
-  "help.does2": "ગ્રુપ, જાહેરાત ચૅનલવાળી કમ્યુનિટી, અને 24 કલાક ચાલતા સ્ટેટસ.",
-  "help.does3": "વૉઇસ અને વીડિયો કૉલ, એક-એક અને ગ્રુપમાં, અને રિમાઇન્ડરવાળા શેડ્યૂલ કરેલા કૉલ. જે બ્રાઉઝરમાં નોટિફિકેશન ચાલુ હોય ત્યાં, Parley બંધ હોય ત્યારે પણ મેસેજ અને કૉલના નોટિફિકેશન પહોંચે છે.",
-  "help.does4": "પાસવર્ડથી સાઇન ઇન, વૈકલ્પિક ઓથેન્ટિકેટર કોડ, રિકવરી કોડ, અને સાઇન ઇન કરેલાં ડિવાઇસની યાદી.",
-  "help.doesnt": "Parley હજી શું નથી કરતું",
-  "help.doesnt2": "મૉડરેશન. રિપોર્ટ ઑપરેટર માટે નોંધાય છે, પણ ઍપની અંદર હજી કોઈ તેની સમીક્ષા કરતું નથી.",
   "help.version": "Parley {version}",
   "home.pick": "તેની સેટિંગ્સ જોવા અને બદલવા માટે એક વિભાગ પસંદ કરો.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -497,4 +487,7 @@ export const gu: Translation<typeof en> = {
   "privacy.filterNeverSub": "જે કોઈ તમને કૉલ કરી શકે છે તેમના કૉલ વાગે છે.",
   "privacy.filterAsk": "તેઓ શા માટે કૉલ કરે છે તે પૂછો",
   "privacy.filterAskSub": "તેમને પોતે કોણ છે અને શા માટે કૉલ કરી રહ્યા છે તે કહેવાનું કહેવામાં આવે છે. રિંગ વાગે ત્યારે તમે તેમના શબ્દો જુઓ છો, અને જવાબ આપવો કે નહીં તે નક્કી કરો છો.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

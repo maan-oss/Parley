@@ -396,7 +396,6 @@ export const ga: Translation<typeof en> = {
   "a11y.sizeLarger": "Níos mó",
   "a11y.sizeLargest": "Is mó",
   "a11y.textNote": "Fásann an téacs ar fud na haipe.",
-  "help.setupSub": "Próifíl, príobháideacht, fógraí agus cuma, céim amháin ag an am",
   "help.shortcutsSub": "Cuardach, comhrá nua, cartlann, seoladh",
   "help.questions": "Ceisteanna coitianta",
   "help.q1": "Conas a aimsím duine?",
@@ -406,18 +405,9 @@ export const ga: Translation<typeof en> = {
   "help.q3": "Cad iad pobail?",
   "help.a3": "Bíonn cainéal fógairtí ag pobal nach bhfuil ach a riarthóirí ag postáil ann, agus aon ghrúpaí a thosaíonn a bhaill. Téigh isteach i gceann ó Phobail.",
   "help.q4": "Conas a oibríonn glaonna sceidealaithe?",
-  "help.a4": "Oscail Glaonna, tapáil deilbhín na cloige, roghnaigh duine agus am. Tugann Parley meabhrúchán duit cúig nóiméad roimhe, agus tosaíonn an glao ón gcárta Le teacht.",
   "help.q5": "Conas a oibríonn glaonna grúpa?",
-  "help.a5": "Tapáil an cnaipe gutha nó físe i ngrúpa. Faigheann gach duine atá saor sa ghrúpa an glao, agus is féidir le duine ar bith sa ghrúpa dul isteach i nglao atá ar siúl ón mbratach ag barr an chomhrá. Suas le sé dhuine.",
   "help.q6": "Conas a fholaím comhrá?",
   "help.a6": "Oscail a scáileán eolais agus cas glas an chomhrá air. Bogann sé go Comhráite faoi ghlas ag barr Chomhráite, a oscalann le do PIN.",
-  "help.does": "Cad a dhéanann Parley",
-  "help.does1": "Teachtaireachtaí, grianghraif, doiciméid, nótaí gutha, greamáin, suirbhéanna, suíomhanna agus cártaí teagmhála. Admhálacha léite, táscairí scríbhneoireachta agus teachtaireachtaí a imíonn.",
-  "help.does2": "Grúpaí, pobail le cainéil fógairtí, agus stádais a mhaireann 24 uair an chloig.",
-  "help.does3": "Glaonna gutha agus físe, duine le duine agus i ngrúpaí, agus glaonna sceidealaithe le meabhrúcháin. Sroicheann fógraí do theachtaireachtaí agus do ghlaonna brabhsálaí a bhfuil fógraí air, fiú nuair a bhíonn Parley dúnta.",
-  "help.does4": "Logáil isteach le pasfhocal, cóid fíoraithe roghnacha, cód athshlánaithe, agus liosta de ghléasanna logáilte isteach.",
-  "help.doesnt": "Cad nach ndéanann Parley fós",
-  "help.doesnt2": "Modhnú. Taifeadtar tuairiscí don oibreoir, ach níl duine ar bith ag athbhreithniú orthu laistigh den aip fós.",
   "help.version": "Parley {version}",
   "home.pick": "Roghnaigh cuid chun a socruithe a fheiceáil agus a athrú.",
   "chats.theme": "Téama an chomhrá",
@@ -506,4 +496,7 @@ export const ga: Translation<typeof en> = {
   "privacy.filterNeverSub": "Buaileann glaonna ó dhuine ar bith ar féidir leo glaoch ort.",
   "privacy.filterAsk": "Fiafraigh cén fáth a bhfuil siad ag glaoch",
   "privacy.filterAskSub": "Iarrtar orthu a rá cé hiad féin agus cén fáth a bhfuil siad ag glaoch. Feiceann tú a gcuid focal nuair a bhuaileann an fón, agus cinneann tú an bhfreagróidh tú.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

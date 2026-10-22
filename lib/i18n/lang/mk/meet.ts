@@ -62,8 +62,6 @@ export const mk: Translation<typeof en> = {
   "range.anyText": "Растојанието не е важно",
 
   // Setup: languages and interests.
-  "speak.title": "Кои јазици зборувате?",
-  "speak.text": "Parley ги користи за да најде луѓе со кои можете да разговарате и за да ги преведува пораките на јазикот што најдобро го читате.",
   "speak.search": "Пребарајте јазици",
   "speak.suggested": "Брз избор",
   "speak.yours": "Вашите јазици",
@@ -71,14 +69,11 @@ export const mk: Translation<typeof en> = {
   "speak.remove": "Отстрани {language}",
   "speak.limit": "Можете да додадете до {max} јазици.",
   "speak.noMatch": "Ниеден јазик не одговара на „{query}“. Пробајте го неговото име на англиски или во неговото писмо.",
-  "speak.interests.title": "Што ве интересира?",
   "speak.interests.text": "Изберете неколку работи што ви се допаѓаат. Луѓето кои ги делат се полесни за започнување разговор.",
   "speak.interests.count": "Избрани {count} од {max}",
   "speak.interests.upTo": "Изберете до {max}.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Каде се наоѓате?",
-  "nearby.text": "Видете луѓе во близина. Parley го чува само вашето соседство, никогаш вашата адреса.",
   "nearby.useLocation": "Користи ја мојата локација",
   "nearby.locating": "Се бара вашата локација…",
   "nearby.denied": "Вашиот прелистувач не ја споделува вашата локација. Пребарајте ја вашата област.",

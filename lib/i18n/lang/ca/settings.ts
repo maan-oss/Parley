@@ -384,7 +384,6 @@ export const ca: Translation<typeof en> = {
   "a11y.sizeLarger": "Més gran",
   "a11y.sizeLargest": "La més gran",
   "a11y.textNote": "El text creix a tota l’aplicació.",
-  "help.setupSub": "Perfil, privadesa, alertes i aspecte, un pas cada vegada",
   "help.shortcutsSub": "Cerca, xat nou, arxivats, enviament",
   "help.questions": "Preguntes freqüents",
   "help.q1": "Com trobo algú?",
@@ -394,18 +393,9 @@ export const ca: Translation<typeof en> = {
   "help.q3": "Què són les comunitats?",
   "help.a3": "Una comunitat té un canal d’anuncis en què només publiquen els seus administradors, i també els grups que començen els seus membres. Uneixi’s a una des de Comunitats.",
   "help.q4": "Com funcionen les trucades programades?",
-  "help.a4": "Obri Trucades, toqui la icona del rellotge i triï una persona i una hora. Parley li recorda cinc minuts abans, i la trucada comença des de la targeta Pròximes.",
   "help.q5": "Com funcionen les trucades de grup?",
-  "help.a5": "Toqui el botó de veu o de vídeo en un grup. Tothom que estigui disponible rep la trucada, i qualsevol del grup pot unir-se a una que estigui en curs des del bàner de la part superior del xat. Fins a sis persones.",
   "help.q6": "Com amago un xat?",
   "help.a6": "Obri la seva pantalla d’informació i activi Bloqueig de xat. Es mou a Xats bloquejats, a la part superior de Xats, que s’obre amb el seu PIN.",
-  "help.does": "Què fa Parley",
-  "help.does1": "Missatges, fotos, documents, notes de veu, adhesius, enquestes, ubicacions i targetes de contacte. Confirmacions de lectura, indicadors d’escriptura i missatges que desapareixen.",
-  "help.does2": "Grups, comunitats amb canals d’anuncis, i estats que duren 24 hores.",
-  "help.does3": "Trucades de veu i vídeo, d’una a una persona i en grups, i trucades programades amb recordatoris. Les alertes de missatges i trucades arriben a un navegador que les tingui activades, fins i tot quan Parley està tancat.",
-  "help.does4": "Inici de sessió amb contrasenya, codis d’autenticació opcionals, un codi de recuperació, i una llista de dispositius amb la sessió iniciada.",
-  "help.doesnt": "Què encara no fa Parley",
-  "help.doesnt2": "Moderació. Els informes es registren per a l’operador, però encara no els revisa ningú des de l’aplicació.",
   "help.version": "Parley {version}",
   "home.pick": "Triï una secció per veure i canviar-ne la configuració.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -496,4 +486,7 @@ export const ca: Translation<typeof en> = {
   "privacy.filterNeverSub": "Les trucades de qualsevol persona que pugui trucar-lo sonen normalment.",
   "privacy.filterAsk": "Pregunta per què truquen",
   "privacy.filterAskSub": "Se’ls demana que diguin qui són i per què truquen. Veurà les seves paraules quan soni el telèfon i decidirà si respon.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

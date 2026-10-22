@@ -384,7 +384,6 @@ export const ps: Translation<typeof en> = {
   "a11y.sizeLarger": "لوی",
   "a11y.sizeLargest": "خورا لوی",
   "a11y.textNote": "متن په ټوله اپلیکیشن کې لوی کېږي.",
-  "help.setupSub": "پروفایل، محرمیت، خبرتیاوې او بڼه، یو ګام په یو وخت",
   "help.shortcutsSub": "لټون، نوې چټ، ارشیف، لیږل",
   "help.questions": "عام پوښتنې",
   "help.q1": "څوک څنګه ومومم؟",
@@ -394,18 +393,9 @@ export const ps: Translation<typeof en> = {
   "help.q3": "ټولنې څه دي؟",
   "help.a3": "یوه ټولنه یو د اعلاناتو چینل لري چې یوازې ادمینان پکې لیکي، او هغه ډلې چې غړي یې پیلوي. له ټولنو څخه یوې ټولنې ته ګډون وکړئ.",
   "help.q4": "پلان شوي زنګونه څنګه کار کوي؟",
-  "help.a4": "زنګونه پرانیزئ، ساعت نښه ټک کړئ، یو کس او وخت وټاکئ. Parley ستاسو لپاره پنځه دقیقې دمخه یادونه کوي، او زنګ د راتلونکو کارت څخه پیلېږي.",
   "help.q5": "د ډلې زنګونه څنګه کار کوي؟",
-  "help.a5": "په ډله کې د غږ یا ویډیو تڼۍ ټک کړئ. هر هغه چا ته چې فارغ وي زنګ ورسېږي، او د ډلې هر غړی کولی شي د چټ پورتنۍ بینر څخه روان زنګ ته ګډون وکړي. تر شپږو کسانو پورې.",
   "help.q6": "چټ څنګه پټ کړم؟",
   "help.a6": "د هغه د معلوماتو پاڼه پرانیزئ او د چټ قفل پرانیزئ. دا د چټونو پورتنۍ قفل شوي چټونو ته لاړ شي، چې ستاسو د PIN سره پرانیستل کېږي.",
-  "help.does": "Parley څه کوي",
-  "help.does1": "پیغامونه، عکسونه، اسناد، غږیز یادښتونه، سټیکرونه، رایه ګیري، ځایونه او د اړیکو کارتونه. د لوستلو نښې، د ټایپ کولو نښې او له منځه تلونکي پیغامونه.",
-  "help.does2": "ډلې، د اعلاناتو چینلونو لرونکي ټولنې، او ۲۴ ساعته پاتې کېدونکي حالتونه.",
-  "help.does3": "غږیز او ویډیو زنګونه، یو په یو او په ډلو کې، او پلان شوي زنګونه د یادونو سره. د پیغامونو او زنګونو خبرتیاوې هغه براوزر ته رسېږي چې خبرتیاوې یې پرانیستې وي، حتی کله چې Parley تړل شوی وي.",
-  "help.does4": "د پټنوم سره ننوتل، اختیاري تایید اپ کوډونه، د بیرته ترلاسه کولو کوډ، او د ننوتلو وسیلو لیست.",
-  "help.doesnt": "Parley لا نه کوي",
-  "help.doesnt2": "میډیریشن. راپورونه د عملیات کونکي لپاره ثبتېږي، خو تر اوسه په اپلیکیشن کې هیچا نه کتل کېږي.",
   "help.version": "Parley {version}",
   "home.pick": "یوه برخه وټاکئ ترڅو خپل تنظیمات وګورئ او بدل یې کړئ.",
   "chats.theme": "د چټ بڼه",
@@ -494,4 +484,7 @@ export const ps: Translation<typeof en> = {
   "privacy.filterNeverSub": "هر هغه څوک چې تاسو ته زنګ وهلی شي، زنګ یې رسېږي.",
   "privacy.filterAsk": "وپوښتئ چې ولې زنګ وهي",
   "privacy.filterAskSub": "له هغوی غوښتل کېږي چې ووایي څوک دي او ولې زنګ وهي. کله چې زنګ وهل کېږي، تاسو د هغوی خبرې وینئ او پرېکړه کوئ چې ځواب ورکړئ که نه.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

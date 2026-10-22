@@ -55,8 +55,6 @@ export const nl: Translation<typeof en> = {
   "range.any": "Overal",
   "range.anyText": "Afstand maakt niet uit",
 
-  "speak.title": "Welke talen spreekt u?",
-  "speak.text": "Parley gebruikt ze om mensen te vinden met wie u kunt praten, en om berichten te vertalen naar de taal die u het best leest.",
   "speak.search": "Talen zoeken",
   "speak.suggested": "Snelle keuzes",
   "speak.yours": "Uw talen",
@@ -64,13 +62,10 @@ export const nl: Translation<typeof en> = {
   "speak.remove": "{language} verwijderen",
   "speak.limit": "U kunt maximaal {max} talen toevoegen.",
   "speak.noMatch": "Geen taal komt overeen met “{query}”. Probeer de naam in het Engels of in de eigen schrijfwijze.",
-  "speak.interests.title": "Waar houdt u van?",
   "speak.interests.text": "Kies een paar dingen die u leuk vindt. Met mensen die dezelfde dingen leuk vinden, raakt u makkelijker in gesprek.",
   "speak.interests.count": "{count} van {max} gekozen",
   "speak.interests.upTo": "Kies er maximaal {max}.",
 
-  "nearby.title": "Waar bent u?",
-  "nearby.text": "Zie mensen in de buurt. Parley bewaart alleen uw buurt, nooit uw adres.",
   "nearby.useLocation": "Mijn locatie gebruiken",
   "nearby.locating": "Uw locatie zoeken…",
   "nearby.denied": "Uw browser deelt uw locatie niet. Zoek in plaats daarvan uw gebied op.",

@@ -56,8 +56,6 @@ export const hi: Translation<typeof en> = {
   "range.any": "कहीं भी",
   "range.anyText": "दूरी से फ़र्क नहीं पड़ता",
 
-  "speak.title": "आप कौन-सी भाषाएँ बोलते हैं?",
-  "speak.text": "इनसे Parley आपको ऐसे लोग ढूँढने में मदद करता है जिनसे आप बात कर सकें, और मैसेज उस भाषा में अनुवाद करता है जिसे आप सबसे अच्छी तरह पढ़ते हैं।",
   "speak.search": "भाषा खोजें",
   "speak.suggested": "सुझाई गई भाषाएँ",
   "speak.yours": "आपकी भाषाएँ",
@@ -65,13 +63,10 @@ export const hi: Translation<typeof en> = {
   "speak.remove": "{language} हटाएँ",
   "speak.limit": "आप ज़्यादा से ज़्यादा {max} भाषाएँ जोड़ सकते हैं।",
   "speak.noMatch": "“{query}” नाम की कोई भाषा नहीं मिली। उसका अंग्रेज़ी नाम या उसकी अपनी लिपि में नाम आज़माएँ।",
-  "speak.interests.title": "आपको किन चीज़ों में दिलचस्पी है?",
   "speak.interests.text": "अपनी पसंद की कुछ चीज़ें चुनें। जिन लोगों की पसंद आपसे मिलती है, उनसे बात शुरू करना आसान होता है।",
   "speak.interests.count": "{count} / {max} चुनी गईं",
   "speak.interests.upTo": "ज़्यादा से ज़्यादा {max} चुनें।",
 
-  "nearby.title": "आप कहाँ रहते हैं?",
-  "nearby.text": "अपने आसपास के लोगों को देखें। Parley सिर्फ़ आपका मोहल्ला रखता है, आपका पता कभी नहीं।",
   "nearby.useLocation": "मेरी लोकेशन इस्तेमाल करें",
   "nearby.locating": "आपकी जगह ढूँढी जा रही है…",
   "nearby.denied": "आपका ब्राउज़र लोकेशन साझा नहीं कर रहा। इसकी जगह अपना इलाका खोजें।",

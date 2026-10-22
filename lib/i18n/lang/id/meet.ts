@@ -55,8 +55,6 @@ export const id: Translation<typeof en> = {
   "range.any": "Di mana saja",
   "range.anyText": "Jarak tidak masalah",
 
-  "speak.title": "Bahasa apa saja yang Anda kuasai?",
-  "speak.text": "Parley menggunakannya untuk menemukan orang yang bisa Anda ajak bicara, dan untuk menerjemahkan pesan ke bahasa yang paling Anda pahami.",
   "speak.search": "Cari bahasa",
   "speak.suggested": "Pilihan cepat",
   "speak.yours": "Bahasa Anda",
@@ -64,13 +62,10 @@ export const id: Translation<typeof en> = {
   "speak.remove": "Hapus {language}",
   "speak.limit": "Anda bisa menambahkan hingga {max} bahasa.",
   "speak.noMatch": "Tidak ada bahasa yang cocok dengan “{query}”. Coba tulis namanya dalam bahasa Inggris atau dalam aksaranya sendiri.",
-  "speak.interests.title": "Apa minat Anda?",
   "speak.interests.text": "Pilih beberapa hal yang Anda sukai. Orang yang punya minat sama lebih mudah diajak mengobrol.",
   "speak.interests.count": "{count} dari {max} dipilih",
   "speak.interests.upTo": "Pilih hingga {max}.",
 
-  "nearby.title": "Di mana Anda?",
-  "nearby.text": "Lihat orang yang dekat dengan Anda. Parley hanya menyimpan lingkungan Anda, tidak pernah alamat Anda.",
   "nearby.useLocation": "Gunakan lokasi saya",
   "nearby.locating": "Mencari lokasi Anda…",
   "nearby.denied": "Browser Anda tidak membagikan lokasi Anda. Cari wilayah Anda sebagai gantinya.",

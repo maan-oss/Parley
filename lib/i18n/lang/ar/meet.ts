@@ -59,8 +59,6 @@ export const ar: Translation<typeof en> = {
   "range.any": "في أي مكان",
   "range.anyText": "المسافة لا تهم",
 
-  "speak.title": "ما اللغات التي تتحدثها؟",
-  "speak.text": "يستخدمها Parley لإيجاد أشخاص يمكنك التحدث معهم، ولترجمة الرسائل إلى اللغة التي تقرأ بها أفضل.",
   "speak.search": "ابحث عن لغة",
   "speak.suggested": "اقتراحات",
   "speak.yours": "لغاتك",
@@ -68,13 +66,10 @@ export const ar: Translation<typeof en> = {
   "speak.remove": "إزالة {language}",
   "speak.limit": "يمكنك إضافة {max} لغات كحد أقصى.",
   "speak.noMatch": "لا توجد لغة تطابق «{query}». جرّب اسمها بالإنجليزية أو بكتابتها الأصلية.",
-  "speak.interests.title": "ما الذي يعجبك؟",
   "speak.interests.text": "اختر بعض الأشياء التي تستمتع بها. من الأسهل أن تبدأ الحديث مع من يشاركونك اهتماماتك.",
   "speak.interests.count": "{count} من {max} مختارة",
   "speak.interests.upTo": "اختر حتى {max}.",
 
-  "nearby.title": "أين تقيم؟",
-  "nearby.text": "تعرّف على أشخاص قريبين منك. يحتفظ Parley بحيّك فقط، ولا يحتفظ بعنوانك أبدًا.",
   "nearby.useLocation": "استخدم موقعي",
   "nearby.locating": "جارٍ تحديد موقعك…",
   "nearby.denied": "متصفحك لا يشارك موقعك. ابحث عن منطقتك بدلًا من ذلك.",

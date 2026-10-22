@@ -384,7 +384,6 @@ export const tr: Translation<typeof en> = {
   "a11y.sizeLarger": "Büyük",
   "a11y.sizeLargest": "En büyük",
   "a11y.textNote": "Yazı, uygulama genelinde büyür.",
-  "help.setupSub": "Profil, gizlilik, uyarılar ve görünüm; adım adım",
   "help.shortcutsSub": "Arama, yeni sohbet, arşiv, gönderme",
   "help.questions": "Sık sorulan sorular",
   "help.q1": "Birini nasıl bulurum?",
@@ -394,18 +393,9 @@ export const tr: Translation<typeof en> = {
   "help.q3": "Topluluklar nedir?",
   "help.a3": "Bir topluluk, yalnızca yöneticilerinin paylaşım yaptığı bir duyuru kanalı ve üyelerinin başlattığı grupları barındırır. Topluluklar bölümünden katılın.",
   "help.q4": "Planlanmış aramalar nasıl çalışır?",
-  "help.a4": "Aramalar’ı açın, saat simgesine dokunun, bir kişi ve bir saat seçin. Parley beş dakika önce hatırlatır ve arama Yaklaşan kartından başlar.",
   "help.q5": "Grup aramaları nasıl çalışır?",
-  "help.a5": "Bir grupta sesli ya da görüntülü düğmesine dokunun. Müsait olan herkese arama gider ve gruptaki herkes, sohbetin üstündeki afişten devam eden aramaya katılabilir. En fazla altı kişi.",
   "help.q6": "Bir sohbeti nasıl gizlerim?",
   "help.a6": "Bilgi ekranını açın ve Sohbet kilidi’ni açın. Sohbet, Sohbetler’in üstündeki Kilitli sohbetler’e taşınır ve PIN’inizle açılır.",
-  "help.does": "Parley ne yapar",
-  "help.does1": "Mesajlar, fotoğraflar, belgeler, sesli notlar, çıkartmalar, anketler, konumlar ve kişi kartları. Okundu bilgisi, yazıyor göstergeleri ve kaybolan mesajlar.",
-  "help.does2": "Gruplar, duyuru kanallı topluluklar ve 24 saat süren durumlar.",
-  "help.does3": "Birebir ve gruplarda sesli ve görüntülü aramalar, hatırlatmalı planlanmış aramalar. Uyarı açık olan bir tarayıcıya, Parley kapalıyken bile mesaj ve arama uyarıları ulaşır.",
-  "help.does4": "Parolayla oturum açma, isteğe bağlı kimlik doğrulayıcı kodları, bir kurtarma kodu ve oturum açık cihazların listesi.",
-  "help.doesnt": "Parley’in henüz yapamadıkları",
-  "help.doesnt2": "Moderasyon. Bildirimler işletmen için kaydedilir, ancak uygulama içinde henüz kimse incelemiyor.",
   "help.version": "Parley {version}",
   "home.pick": "Ayarlarını görmek ve değiştirmek için bir bölüm seçin.",
   "chats.theme": "Sohbet teması",
@@ -494,4 +484,7 @@ export const tr: Translation<typeof en> = {
   "privacy.filterNeverSub": "Sizi arayabilen herkesin araması çalar.",
   "privacy.filterAsk": "Neden aradıklarını sor",
   "privacy.filterAskSub": "Kim olduklarını ve neden aradıklarını söylemeleri istenir. Telefon çaldığında sözlerini görür ve yanıtlayıp yanıtlamayacağınıza karar verirsiniz.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

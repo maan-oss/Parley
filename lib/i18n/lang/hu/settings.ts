@@ -384,7 +384,6 @@ export const hu: Translation<typeof en> = {
   "a11y.sizeLarger": "Nagyobb",
   "a11y.sizeLargest": "Legnagyobb",
   "a11y.textNote": "A szöveg az egész alkalmazásban nagyobb lesz.",
-  "help.setupSub": "Profil, adatvédelem, értesítések és megjelenés, lépésről lépésre",
   "help.shortcutsSub": "Keresés, új csevegés, archívum, küldés",
   "help.questions": "Gyakori kérdések",
   "help.q1": "Hogyan találok meg valakit?",
@@ -394,18 +393,9 @@ export const hu: Translation<typeof en> = {
   "help.q3": "Mik a közösségek?",
   "help.a3": "A közösség egy közlemény-csatornát tartalmaz, amelybe csak az adminisztrátorok írhatnak, valamint a tagjai által indított csoportokat. Közösséghez a Közösségek részből csatlakozhat.",
   "help.q4": "Hogyan működnek az ütemezett hívások?",
-  "help.a4": "Nyissa meg a Hívásokat, koppintson az óra ikonra, válasszon személyt és időpontot. A Parley öt perccel előtte emlékeztet, a hívás pedig a Közelgő kártyáról indítható.",
   "help.q5": "Hogyan működnek a csoporthívások?",
-  "help.a5": "Koppintson a hang- vagy videógombra egy csoportban. A csoport minden szabad tagja megkapja a hívást, a csoport bármelyik tagja pedig a csevegés tetején lévő sávból csatlakozhat egy folyamatban lévő híváshoz. Legfeljebb hat személy.",
   "help.q6": "Hogyan rejthetek el egy csevegést?",
   "help.a6": "Nyissa meg az adatai képernyőjét, és kapcsolja be a Csevegés zárolása lehetőséget. A csevegés a Csevegések tetején lévő Zárolt csevegésekbe kerül, amelyek a PIN-kódjával nyithatók meg.",
-  "help.does": "Amit a Parley tud",
-  "help.does1": "Üzenetek, fotók, dokumentumok, hangüzenetek, matricák, szavazások, helyzetek és névjegykártyák. Olvasási visszajelzések, gépelést jelző üzenetek és eltűnő üzenetek.",
-  "help.does2": "Csoportok, közösségek közlemény-csatornákkal, és 24 óráig élő állapotok.",
-  "help.does3": "Hang- és videóhívások, egy az egyben és csoportokban, valamint ütemezett hívások emlékeztetőkkel. Az üzenetek és hívások értesítései azokhoz a böngészőkhöz is eljutnak, ahol be vannak kapcsolva, akkor is, ha a Parley be van zárva.",
-  "help.does4": "Bejelentkezés jelszóval, opcionális hitelesítő kódokkal, helyreállítási kóddal és a bejelentkezett eszközök listájával.",
-  "help.doesnt": "Amit a Parley még nem tud",
-  "help.doesnt2": "Moderálás. A jelentéseket az üzemeltető számára rögzítjük, de az alkalmazáson belül még senki nem nézi át őket.",
   "help.version": "Parley {version}",
   "home.pick": "Válasszon egy szakaszt a beállításainak megtekintéséhez és módosításához.",
   "chats.theme": "Csevegés témája",
@@ -494,4 +484,7 @@ export const hu: Translation<typeof en> = {
   "privacy.filterNeverSub": "Mindenki hívása kicseng, aki felhívhatja Önt.",
   "privacy.filterAsk": "A hívás okának megkérdezése",
   "privacy.filterAskSub": "Meg kell mondaniuk, kik ők, és miért hívnak. Csörgéskor látja a szavaikat, és eldönti, hogy fogadja-e a hívást.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

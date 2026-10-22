@@ -407,7 +407,6 @@ export const sl: Translation<typeof en> = {
   "a11y.sizeLarger": "Večje",
   "a11y.sizeLargest": "Največje",
   "a11y.textNote": "Besedilo se poveča po vsej aplikaciji.",
-  "help.setupSub": "Profil, zasebnost, obvestila in videz, korak za korakom",
   "help.shortcutsSub": "Iskanje, nov klepet, arhiv, pošiljanje",
   "help.questions": "Pogosta vprašanja",
   "help.q1": "Kako najdem nekoga?",
@@ -417,18 +416,9 @@ export const sl: Translation<typeof en> = {
   "help.q3": "Kaj so skupnosti?",
   "help.a3": "Skupnost ima kanal z objavami, v katerem objavljajo samo njeni skrbniki, in vse skupine, ki jih začnejo njeni člani. Pridružite se jim v razdelku Skupnosti.",
   "help.q4": "Kako delujejo načrtovani klici?",
-  "help.a4": "Odprite Klice, dotaknite se ikone ure, izberite osebo in čas. Parley vas opomni pet minut prej, klic pa se začne s kartice Prihajajoči.",
   "help.q5": "Kako delujejo skupinski klici?",
-  "help.a5": "Dotaknite se gumba za glasovni ali video klic v skupini. Klic dobijo vsi v njej, ki so prosti, vsak v skupini pa se lahko pridruži klicu, ki poteka, prek pasice na vrhu klepeta. Do šest oseb.",
   "help.q6": "Kako skrijem klepet?",
   "help.a6": "Odprite njegov zaslon z informacijami in vklopite Zaklep klepeta. Premakne se med Zaklenjene klepete na vrhu Klepetov, ki se odprejo s PIN-om.",
-  "help.does": "Kaj Parley počne",
-  "help.does1": "Sporočila, fotografije, dokumenti, glasovna sporočila, nalepke, ankete, lokacije in kartice stikov. Potrditve branja, kazalniki tipkanja in izginjajoča sporočila.",
-  "help.does2": "Skupine, skupnosti s kanali z objavami in stanja, ki trajajo 24 ur.",
-  "help.does3": "Glasovni in video klici, med dvema osebama in v skupinah, ter načrtovani klici z opomniki. Obvestila o sporočilih in klicih dosežejo brskalnik z vklopljenimi obvestili, tudi ko je Parley zaprt.",
-  "help.does4": "Prijava z geslom, izbirne kode za overjanje, obnovitvena koda in seznam prijavljenih naprav.",
-  "help.doesnt": "Česa Parley še ne počne",
-  "help.doesnt2": "Moderiranje. Prijave se beležijo za upravitelja, vendar jih v aplikaciji še nihče ne pregleda.",
   "help.version": "Parley {version}",
   "home.pick": "Izberite razdelek, da vidite in spremenite njegove nastavitve.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -519,4 +509,7 @@ export const sl: Translation<typeof en> = {
   "privacy.filterNeverSub": "Klici vseh, ki vas lahko pokličejo, zvonijo kot običajno.",
   "privacy.filterAsk": "Vprašaj, zakaj kličejo",
   "privacy.filterAskSub": "Klicatelja prosimo, naj pove, kdo je in zakaj kliče. Ob zvonjenju vidite njegove besede in se odločite, ali se boste oglasili.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

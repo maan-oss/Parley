@@ -384,7 +384,6 @@ export const rw: Translation<typeof en> = {
   "a11y.sizeLarger": "Nini",
   "a11y.sizeLargest": "Nini cyane",
   "a11y.textNote": "Inyandiko ziriyongera muri porogaramu yose.",
-  "help.setupSub": "Umwirondoro, ibanga, amatangazo n’isura, intambwe imwe imwe",
   "help.shortcutsSub": "Gushakisha, ikiganiro gishya, ububiko, kohereza",
   "help.questions": "Ibibazo bikunze kubazwa",
   "help.q1": "Nabona nte umuntu?",
@@ -394,18 +393,9 @@ export const rw: Translation<typeof en> = {
   "help.q3": "Imiryango ni iki?",
   "help.a3": "Umuryango ugira umuyoboro w’amatangazo abayobozi gusa boherezamo, n’amatsinda abanyamuryango batangiza. Winjire mu umwe uvuye kuri Imiryango.",
   "help.q4": "Amahamagarwa yateganyijwe akora gute?",
-  "help.a4": "Fungura Amahamagarwa, kanda ishusho y’isaha, hitamo umuntu n’igihe. Parley iragutumenyesha iminota itanu mbere, kandi ihamagarwa ritangirira ku ikarita y’Ibiri imbere.",
   "help.q5": "Amahamagarwa y’amatsinda akora gute?",
-  "help.a5": "Kanda buto y’ijwi cyangwa video mu itsinda. Abantu bose bari mu itsinda babona ihamagarwa, kandi umuntu uwo ari we wese mu itsinda ashobora kwinjira mu ihamagarwa rirakomeje uvuye ku itangazo riri hejuru y’ikiganiro. Abantu batandatu gusa.",
   "help.q6": "Nahisha nte ikiganiro?",
   "help.a6": "Fungura urupapuro rw’amakuru yacyo, hanyuma ufungure Gufunga ikiganiro. Kizimukira mu Biganiro bifunze hejuru y’Ibiganiro, kandi gifungurwa na PIN yawe.",
-  "help.does": "Ibyo Parley ikora",
-  "help.does1": "Ubutumwa, amafoto, inyandiko, amajwi, ibisitikeri, ubushakashatsi, aho uherereye n’amakarita y’abantu. Kwemeza gusoma, ibimenyetso by’uko urimo kwandika n’ubutumwa bushira.",
-  "help.does2": "Amatsinda, imiryango ifite imiyoboro y’amatangazo, na status zimara amasaha 24.",
-  "help.does3": "Amahamagarwa y’amajwi na video, ay’umuntu umwe n’ay’amatsinda, n’amahamagarwa yateganyijwe afite ibyibutsa. Amatangazo y’ubutumwa n’amahamagarwa agera ku browser ifite amatangazo yafunguwe, na Parley ifunze.",
-  "help.does4": "Kwinjira ukoresheje ijambobanga, kode zo kwemeza zidasanzwe, kode yo kugarura, n’urutonde rw’ibikoresho winjiriyemo.",
-  "help.doesnt": "Ibyo Parley itarakora",
-  "help.doesnt2": "Kugenzura ibiganiro. Ibirego bibikwa ku bayobozi ba serivisi, ariko nta muntu urabisuzuma muri porogaramu ubu.",
   "help.version": "Parley {version}",
   "home.pick": "Hitamo igice kugira ngo ubone kandi uhindure igenamiterere ryacyo.",
   "chats.theme": "Insanganyamatsiko y’ikiganiro",
@@ -494,4 +484,7 @@ export const rw: Translation<typeof en> = {
   "privacy.filterNeverSub": "Amahamagarwa y’umuntu wese ushobora kuguhamagara avuza nk’ibisanzwe.",
   "privacy.filterAsk": "Babaze impamvu bahamagaye",
   "privacy.filterAskSub": "Basabwa kuvuga abo ari bo n’impamvu bahamagaye. Ubona amagambo yabo iyo telefone irira, ugahitamo kwitaba cyangwa kutitaba.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

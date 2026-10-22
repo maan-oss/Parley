@@ -1713,7 +1713,7 @@ function HelpSection() {
         <Row icon={FileText} title={t("settings.help.privacy")} subtitle={t("settings.help.privacySub")} href="/privacy" />
       </Group>
       <FeedbackSheet open={feedback} onClose={() => setFeedback(false)} />
-      <Group title={t("settings.help.questions")}>
+      <Group title={t("settings.help.questions")} note={t("settings.help.version", { version: "1.0" })} className="mb-0">
         {FAQS.map(([q, a], i) => (
           <div key={q}>
             <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]">
@@ -1725,19 +1725,6 @@ function HelpSection() {
             </motion.div>
           </div>
         ))}
-      </Group>
-      <Group title={t("settings.help.does")}>
-        <div className="flex flex-col gap-3 px-4 py-4 text-[14.5px] leading-relaxed text-muted-foreground">
-          <p>{t("settings.help.does1")}</p>
-          <p>{t("settings.help.does2")}</p>
-          <p>{t("settings.help.does3")}</p>
-          <p>{t("settings.help.does4")}</p>
-        </div>
-      </Group>
-      <Group title={t("settings.help.doesnt")} note={t("settings.help.version", { version: "1.0" })} className="mb-0">
-        <div className="flex flex-col gap-3 px-4 py-4 text-[14.5px] leading-relaxed text-muted-foreground">
-          <p>{t("settings.help.doesnt2")}</p>
-        </div>
       </Group>
     </Pad>
   );

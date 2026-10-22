@@ -188,7 +188,6 @@ try {
   await A.keyboard.press("Enter");
   await A.waitForURL("**/setup", { timeout: T });
   await A.getByRole("button", { name: "Next", exact: true }).click();
-  await A.getByRole("button", { name: "Next", exact: true }).click();
   await picker(A).setInputFiles(fixture);
   await A.getByRole("checkbox", { name: "Ben Test", exact: true }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Import 1 chat", exact: true }).click();
@@ -199,7 +198,6 @@ try {
     await A.waitForTimeout(400);
   }
   await notNow.click();
-  await A.getByRole("button", { name: "Open chats", exact: true }).click();
   await A.waitForURL("**/chats", { timeout: T });
   await check("the chat reaches the vault", until(async () => {
     const chats = await storedChats(A);

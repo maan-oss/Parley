@@ -66,8 +66,6 @@ export const en = {
   "range.anyText": "Distance doesn’t matter",
 
   // Setup: languages and interests.
-  "speak.title": "What languages do you speak?",
-  "speak.text": "Parley uses them to find people you can talk with, and to translate messages into the language you read best.",
   "speak.search": "Search languages",
   "speak.suggested": "Quick picks",
   "speak.yours": "Your languages",
@@ -75,14 +73,11 @@ export const en = {
   "speak.remove": "Remove {language}",
   "speak.limit": "You can add up to {max} languages.",
   "speak.noMatch": "No language matches “{query}”. Try its name in English or in its own script.",
-  "speak.interests.title": "What are you into?",
   "speak.interests.text": "Pick a few things you enjoy. People who share them are easier to start talking with.",
   "speak.interests.count": "{count} of {max} picked",
   "speak.interests.upTo": "Pick up to {max}.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Where are you?",
-  "nearby.text": "See people close by. Parley keeps only your neighbourhood, never your address.",
   "nearby.useLocation": "Use my location",
   "nearby.locating": "Finding you…",
   "nearby.denied": "Your browser isn’t sharing your location. Search for your area instead.",

@@ -384,7 +384,6 @@ export const bn: Translation<typeof en> = {
   "a11y.sizeLarger": "বড়",
   "a11y.sizeLargest": "সবচেয়ে বড়",
   "a11y.textNote": "পুরো অ্যাপ জুড়ে লেখা বড় হবে।",
-  "help.setupSub": "প্রোফাইল, গোপনীয়তা, সতর্কবার্তা ও চেহারা, একটি একটি ধাপে",
   "help.shortcutsSub": "খোঁজা, নতুন চ্যাট, আর্কাইভ, পাঠানো",
   "help.questions": "সাধারণ প্রশ্ন",
   "help.q1": "কাউকে কীভাবে খুঁজব?",
@@ -394,18 +393,9 @@ export const bn: Translation<typeof en> = {
   "help.q3": "কমিউনিটি কী?",
   "help.a3": "একটি কমিউনিটিতে একটি ঘোষণা চ্যানেল থাকে, যেখানে শুধু এর অ্যাডমিনরা পোস্ট করেন, এবং এর সদস্যদের শুরু করা যেকোনো গ্রুপ থাকে। কমিউনিটি থেকে একটিতে যোগ দিন।",
   "help.q4": "নির্ধারিত কল কীভাবে কাজ করে?",
-  "help.a4": "কল খুলুন, ঘড়ির আইকনে ট্যাপ করুন, একজন ব্যক্তি ও একটি সময় বেছে নিন। Parley আগের পাঁচ মিনিট আপনাকে মনে করিয়ে দেয়, আর আসন্ন কার্ড থেকে কলটি শুরু হয়।",
   "help.q5": "গ্রুপ কল কীভাবে কাজ করে?",
-  "help.a5": "একটি গ্রুপে ভয়েস বা ভিডিও বোতামে ট্যাপ করুন। যাঁরা অবসরে আছেন তাঁরা সবাই কলটি পান, এবং গ্রুপের যে কেউ চ্যাটের উপরের ব্যানার থেকে চলমান কলে যোগ দিতে পারেন। সর্বোচ্চ ছয়জন।",
   "help.q6": "কীভাবে একটি চ্যাট লুকাব?",
   "help.a6": "এর তথ্য পর্দা খুলে চ্যাট লক চালু করুন। এটি চ্যাটসের উপরে লক করা চ্যাটে চলে যাবে, যা আপনার PIN দিয়ে খোলে।",
-  "help.does": "Parley যা করে",
-  "help.does1": "মেসেজ, ছবি, নথি, ভয়েস নোট, স্টিকার, পোল, লোকেশন ও কন্টাক্ট কার্ড। রিড রিসিট, টাইপিং সূচক ও মুছে যাওয়া মেসেজ।",
-  "help.does2": "গ্রুপ, ঘোষণা চ্যানেলসহ কমিউনিটি, এবং 24 ঘণ্টা টিকে থাকা স্ট্যাটাস।",
-  "help.does3": "ভয়েস ও ভিডিও কল, একের সঙ্গে এক ও গ্রুপে, এবং রিমাইন্ডারসহ নির্ধারিত কল। যে ব্রাউজারে সতর্কবার্তা চালু আছে, Parley বন্ধ থাকলেও সেখানে মেসেজ ও কলের সতর্কবার্তা পৌঁছায়।",
-  "help.does4": "পাসওয়ার্ড দিয়ে সাইন ইন, ঐচ্ছিক অথেন্টিকেটর কোড, একটি রিকভারি কোড, এবং সাইন ইন করা ডিভাইসের তালিকা।",
-  "help.doesnt": "Parley এখনও যা করে না",
-  "help.doesnt2": "মডারেশন। রিপোর্ট পরিচালককে জানার জন্য রেকর্ড করা হয়, কিন্তু অ্যাপের ভেতরে এখনও কেউ এগুলো দেখে না।",
   "help.version": "Parley {version}",
   "home.pick": "কোনো বিভাগ বেছে নিয়ে তার সেটিংস দেখুন ও বদলান।",
   "chats.theme": "চ্যাটের থিম",
@@ -494,4 +484,7 @@ export const bn: Translation<typeof en> = {
   "privacy.filterNeverSub": "যে কেউ আপনাকে কল করতে পারেন, তাঁদের কল স্বাভাবিকভাবে বাজবে।",
   "privacy.filterAsk": "কেন কল করছেন তা জিজ্ঞেস করুন",
   "privacy.filterAskSub": "তাঁদের বলতে বলা হয় তাঁরা কে এবং কেন কল করছেন। রিং হওয়ার সময় আপনি তাঁদের কথাগুলো দেখবেন, এবং উত্তর দেবেন কি না ঠিক করবেন।",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

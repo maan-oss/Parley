@@ -384,7 +384,6 @@ export const hi: Translation<typeof en> = {
   "a11y.sizeLarger": "बड़ा",
   "a11y.sizeLargest": "सबसे बड़ा",
   "a11y.textNote": "पूरे ऐप में टेक्स्ट बड़ा हो जाता है।",
-  "help.setupSub": "प्रोफ़ाइल, प्राइवेसी, नोटिफ़िकेशन और रूप-रंग, एक-एक करके",
   "help.shortcutsSub": "खोज, नई चैट, आर्काइव, मैसेज भेजना",
   "help.questions": "आम सवाल",
   "help.q1": "मैं किसी को कैसे ढूँढूँ?",
@@ -394,18 +393,9 @@ export const hi: Translation<typeof en> = {
   "help.q3": "कम्युनिटी क्या हैं?",
   "help.a3": "कम्युनिटी में एक घोषणा चैनल होता है जिसमें सिर्फ़ उसके एडमिन पोस्ट करते हैं, और वे ग्रुप होते हैं जो उसके सदस्य बनाते हैं। “कम्युनिटी” से किसी में जुड़ें।",
   "help.q4": "शेड्यूल की गई कॉल कैसे काम करती हैं?",
-  "help.a4": "कॉल टैब खोलें, घड़ी वाला आइकन टैप करें, कोई व्यक्ति और समय चुनें। Parley आपको पाँच मिनट पहले याद दिलाता है, और कॉल “आने वाली” कार्ड से शुरू होती है।",
   "help.q5": "ग्रुप कॉल कैसे काम करती हैं?",
-  "help.a5": "ग्रुप में वॉइस या वीडियो बटन टैप करें। ग्रुप में जो भी खाली होता है उसे कॉल आती है, और ग्रुप का कोई भी व्यक्ति चैट में सबसे ऊपर वाले बैनर से चल रही कॉल में जुड़ सकता है। ज़्यादा से ज़्यादा छह लोग।",
   "help.q6": "मैं किसी चैट को कैसे छिपाऊँ?",
   "help.a6": "उसकी जानकारी वाली स्क्रीन खोलें और “चैट लॉक” चालू करें। वह चैट सूची में सबसे ऊपर “लॉक की गई चैट” में चली जाती है, जो आपके PIN से खुलती है।",
-  "help.does": "Parley क्या करता है",
-  "help.does1": "मैसेज, फ़ोटो, डॉक्यूमेंट, वॉइस नोट, स्टिकर, पोल, लोकेशन और कॉन्टैक्ट कार्ड। पढ़ने की रसीद, टाइपिंग इंडिकेटर और गायब होने वाले मैसेज।",
-  "help.does2": "ग्रुप, घोषणा चैनल वाली कम्युनिटी, और 24 घंटे तक रहने वाले स्टेटस।",
-  "help.does3": "वॉइस और वीडियो कॉल, निजी और ग्रुप में, और याद दिलाने वाली शेड्यूल की गई कॉल। मैसेज और कॉल के नोटिफ़िकेशन उस ब्राउज़र तक पहुँचते हैं जिसमें नोटिफ़िकेशन चालू हैं, Parley बंद होने पर भी।",
-  "help.does4": "पासवर्ड से साइन इन, चाहें तो ऑथेंटिकेटर कोड, एक रिकवरी कोड, और साइन इन किए गए डिवाइस की सूची।",
-  "help.doesnt": "Parley अभी क्या नहीं करता",
-  "help.doesnt2": "मॉडरेशन। रिपोर्ट ऑपरेटर के लिए दर्ज होती हैं, लेकिन ऐप के अंदर अभी कोई उनकी समीक्षा नहीं करता।",
   "help.version": "Parley {version}",
   "home.pick": "किसी सेक्शन को चुनें, उसकी सेटिंग देखने और बदलने के लिए।",
   "chats.theme": "चैट थीम",
@@ -494,4 +484,7 @@ export const hi: Translation<typeof en> = {
   "privacy.filterNeverSub": "जो भी आपको कॉल कर सकता है, उसकी कॉल बजेगी।",
   "privacy.filterAsk": "पूछें कि वे क्यों कॉल कर रहे हैं",
   "privacy.filterAskSub": "उनसे पूछा जाता है कि वे कौन हैं और क्यों कॉल कर रहे हैं। घंटी बजने पर आप उनके शब्द देखते हैं, और तय करते हैं कि जवाब देना है या नहीं।",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

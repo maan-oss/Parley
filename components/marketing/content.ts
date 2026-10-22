@@ -14,7 +14,7 @@ export const STATS = [
   { value: "100", label: "photos in one album" },
   { value: "100 MB", label: "for a video, sent in parts" },
   { value: "60 h", label: "to delete a message for everyone" },
-  { value: "6", label: "languages, one of them written right to left" },
+  { value: "68", label: "languages, five of them written right to left" },
 ];
 
 // The topic of each question in FAQ, in the same order.
@@ -44,8 +44,8 @@ export const FEATURE_MENU: MenuGroup[] = [
   {
     title: "Call",
     links: [
-      { href: "/features#call", label: "Voice and video", note: "One-to-one calls with screen sharing and an unknown-caller filter." },
-      { href: "/features#call", label: "Group calls", note: "Up to 16 people in one call by default, and call links that last 24 hours." },
+      { href: "/features#call", label: "Voice and video", note: "End-to-end encrypted calls with screen sharing, background blur and a filter for unknown callers." },
+      { href: "/features#call", label: "Group calls", note: "Up to 16 people by default, voice chats that don't ring anyone, and call links guests can join." },
       { href: "/features#call", label: "Scheduled calls", note: "Book a time now and get a reminder five minutes before it starts." },
     ],
   },
@@ -53,7 +53,7 @@ export const FEATURE_MENU: MenuGroup[] = [
     title: "Share",
     links: [
       { href: "/features#share", label: "Photos and albums", note: "A photo editor, albums of up to 100 photos, and view-once media." },
-      { href: "/features#share", label: "Video and voice notes", note: "Videos up to 100 MB, sent in parts so large files never sit whole in memory." },
+      { href: "/features#share", label: "Video messages and voice notes", note: "Round video messages, voice notes, and videos up to 100 MB sent in parts." },
       { href: "/features#share", label: "Statuses", note: "24-hour updates in text, photo or video, with a list of who viewed them." },
     ],
   },
@@ -87,11 +87,11 @@ export const NAV_MORE = [
 export const HERO_ROTATE = ["your friends.", "your family.", "your crew.", "your team."] as const;
 
 export const PROOF = [
-  "Messages and files end to end encrypted",
+  "Messages, files and calls end to end encrypted",
   "Passkeys and two-step sign-in",
   "Any modern browser, on a phone or a computer",
   "Installs to your home screen",
-  "English, हिन्दी, Español, Français, Português and العربية",
+  "68 languages, from Afrikaans to Zulu",
 ] as const;
 
 export interface FeatureCard {
@@ -115,12 +115,12 @@ export const FEATURE_CARDS: FeatureCard[] = [
   {
     id: "calls",
     title: "Calls that ring the right people",
-    body: "Voice and video, with screen sharing. Group calls hold 16 people by default, and a call link lets someone join for 24 hours. Silence callers who aren't in your contacts.",
+    body: "Voice and video, end to end encrypted, with screen sharing and background blur. Group calls hold 16 people by default, a call link lets a guest join without an account, and callers who aren't in your contacts can be silenced or asked why they're calling.",
   },
   {
     id: "media",
-    title: "Photos and video, sent in parts",
-    body: "A photo editor with crop, rotate and a caption. Albums of up to 100 photos. Videos up to 100 MB. A view-once photo or video opens once, then reads Opened.",
+    title: "Photos, video and video messages",
+    body: "A photo editor with crop, rotate and a caption. Albums of up to 100 photos, videos up to 100 MB, and round video messages recorded in the chat. A view-once photo or video opens once, then reads Opened.",
   },
   {
     id: "status",
@@ -149,15 +149,16 @@ export const DETAIL_TILES: DetailTile[] = [
 ];
 
 export const PRIVACY_ENCRYPTED = [
-  "The words of every text and caption",
+  "The words of every text and caption, sealed separately for every device in the chat, your own included",
   "The bytes of photos, videos, voice notes and documents, and the key that opens them",
-  "Each message is sealed separately for every device in the chat, your own devices included",
+  "Calls: a one-to-one call goes straight between the two devices, and each frame of a group call is encrypted before it leaves",
+  "Group names and descriptions, polls, live location and status updates",
 ];
 
 export const PRIVACY_NOT_YET = [
-  "Group names, group photos and group descriptions",
-  "Profile fields, polls, live location and status updates",
-  "Calls, which go through our media server",
+  "Group photos, profile fields, and community names",
+  "Events, reactions, pins and stars",
+  "Call history and notes on scheduled calls",
 ];
 
 export const PRIVACY_SERVER_KNOWS = "The server delivers your messages, so it knows who is in each chat, when messages are sent and how large each file is. It never receives the words of a text, or a photo’s bytes.";
@@ -167,7 +168,7 @@ export const PRIVACY_CONTROLS = [
   { label: "Profile photo and about", detail: "Each one follows the same three choices, and the server enforces them." },
   { label: "Who can add you to groups", detail: "Everyone, My contacts or Nobody. Anyone the server refuses is named, and everyone else is added." },
   { label: "Who sees your statuses", detail: "My contacts, My contacts except people you pick, or only the people you pick." },
-  { label: "Silence unknown callers", detail: "A call from someone who isn't a contact rings nothing and is logged as missed." },
+  { label: "Calls from unknown people", detail: "Let them ring, ask them to say who they are and why they're calling first, or silence them." },
   { label: "Advanced chat privacy", detail: "Turns off forwarding, export and saving media in one chat. It's a guard for people who use Parley as it ships." },
 ];
 
@@ -201,7 +202,7 @@ export interface Faq {
 export const FAQ: Faq[] = [
   {
     q: "Are calls end to end encrypted?",
-    a: "Not yet. Message text and files are. Calls pass through our media server, and they aren't covered by end-to-end encryption.",
+    a: "Yes. A one-to-one call goes straight between the two devices, encrypted by WebRTC, with its setup sealed end to end. In a group call each audio and video frame is encrypted in the browser before it leaves, so the media server passes on what it can't read.",
   },
   {
     q: "What can the server see?",
@@ -225,7 +226,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Which languages are there?",
-    a: "English, Hindi, Spanish, French, Portuguese (Brazil) and Arabic, which runs right to left. Translations are machine-assisted, so check anything important.",
+    a: "68, from Afrikaans to Zulu. Arabic, Hebrew, Persian, Pashto and Urdu run right to left, with the layout mirrored. The translations are machine-assisted, so check anything important.",
   },
 ];
 
@@ -268,7 +269,6 @@ export function searchEntries(): SearchEntry[] {
   const entries: SearchEntry[] = [
     { href: "#features", label: "Features", group: "Page" },
     { href: "#details", label: "Details people use every day", group: "Page" },
-    { href: "#insights", label: "Charts and sample activity", group: "Page" },
     { href: "#privacy", label: "Privacy and encryption", group: "Page" },
     { href: "#platforms", label: "Platforms and home screen", group: "Page" },
     { href: "#help", label: "Questions and answers", group: "Page" },
@@ -276,10 +276,10 @@ export function searchEntries(): SearchEntry[] {
     { href: "/features", label: "Every part of Parley", group: "Page", keywords: "features chats calls photos privacy controls" },
     { href: "/how-it-works", label: "How a message travels", group: "Page", keywords: "encryption sealed server devices" },
     { href: "/get", label: "Get Parley on your devices", group: "Page", keywords: "iphone android computer home screen install" },
-    { href: "/languages", label: "Languages", group: "Page", keywords: "english hindi spanish french portuguese arabic translation" },
+    { href: "/languages", label: "68 languages", group: "Page", keywords: "english hindi spanish french portuguese arabic hebrew german chinese japanese translation" },
     { href: "/faq", label: "All questions, by topic", group: "Page" },
     { href: "/privacy", label: "Privacy details and cookies", group: "Page" },
-    { href: "/contact", label: "Contact", group: "Page" },
+    { href: "/contact", label: "Contact and help", group: "Page", keywords: "support report a bug feedback" },
   ];
   for (const menu of FEATURE_MENU) {
     for (const link of menu.links) entries.push({ href: link.href, label: link.label, group: menu.title, keywords: link.note });

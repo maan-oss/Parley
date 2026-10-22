@@ -62,8 +62,6 @@ export const ha: Translation<typeof en> = {
   "range.anyText": "Nisa ba ta da muhimmanci",
 
   // Setup: languages and interests.
-  "speak.title": "Waɗanne harsuna kuke magana?",
-  "speak.text": "Parley yana amfani da su don nemo mutanen da za ku iya magana da su, da kuma fassara saƙonni zuwa harshen da kuke karantawa mafi kyau.",
   "speak.search": "Bincika harsuna",
   "speak.suggested": "Zaɓuka masu sauri",
   "speak.yours": "Harsunanku",
@@ -71,14 +69,11 @@ export const ha: Translation<typeof en> = {
   "speak.remove": "Cire {language}",
   "speak.limit": "Kuna iya ƙara harsuna har {max}.",
   "speak.noMatch": "Babu harshen da ya dace da “{query}”. Gwada sunansa da Turanci ko a rubutunsa na asali.",
-  "speak.interests.title": "Me kuke so?",
   "speak.interests.text": "Zaɓi ƴan abubuwan da kuke jin daɗi. Mutanen da suke so iri ɗaya suna da sauƙin fara magana da su.",
   "speak.interests.count": "An zaɓi {count} daga {max}",
   "speak.interests.upTo": "Zaɓi har {max}.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Ina kuke?",
-  "nearby.text": "Ku ga mutanen da ke kusa. Parley yana riƙe unguwarku kawai, ba adireshinku ba.",
   "nearby.useLocation": "Yi amfani da wurina",
   "nearby.locating": "Ana nemo ku…",
   "nearby.denied": "Burauzarku ba ya raba wurinku. Maimakon haka, nemo yankinku.",

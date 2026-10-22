@@ -62,8 +62,6 @@ export const te: Translation<typeof en> = {
   "range.anyText": "దూరం ముఖ్యం కాదు",
 
   // Setup: languages and interests.
-  "speak.title": "మీరు ఏ భాషలు మాట్లాడతారు?",
-  "speak.text": "మీతో మాట్లాడగల వ్యక్తులను కనుగొనడానికి మరియు మెసేజ్‌లను మీరు బాగా చదివే భాషలోకి అనువదించడానికి Parley వీటిని ఉపయోగిస్తుంది.",
   "speak.search": "భాషలను వెతకండి",
   "speak.suggested": "త్వరిత ఎంపికలు",
   "speak.yours": "మీ భాషలు",
@@ -71,14 +69,11 @@ export const te: Translation<typeof en> = {
   "speak.remove": "{language}ని తీసేయండి",
   "speak.limit": "మీరు గరిష్ఠంగా {max} భాషలు జోడించవచ్చు.",
   "speak.noMatch": "“{query}”కి సరిపోయే భాష లేదు. దాని పేరును ఇంగ్లీష్‌లో లేదా దాని స్వంత లిపిలో ప్రయత్నించండి.",
-  "speak.interests.title": "మీకు ఏమిష్టం?",
   "speak.interests.text": "మీరు ఆనందించే కొన్ని విషయాలు ఎంచుకోండి. అవే ఇష్టపడే వారితో మాట్లాడటం సులభం అవుతుంది.",
   "speak.interests.count": "{max}లో {count} ఎంచుకున్నారు",
   "speak.interests.upTo": "గరిష్ఠంగా {max} ఎంచుకోండి.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "మీరు ఎక్కడ ఉన్నారు?",
-  "nearby.text": "దగ్గరలో ఉన్న వ్యక్తులను చూడండి. Parley మీ పరిసరాలను మాత్రమే ఉంచుకుంటుంది, మీ చిరునామాను ఎప్పటికీ కాదు.",
   "nearby.useLocation": "నా లొకేషన్ ఉపయోగించండి",
   "nearby.locating": "మిమ్మల్ని వెతుకుతోంది…",
   "nearby.denied": "మీ బ్రౌజర్ మీ లొకేషన్ షేర్ చేయడం లేదు. బదులుగా మీ ప్రాంతాన్ని వెతకండి.",

@@ -67,8 +67,6 @@ export const it: Translation<typeof en> = {
   "range.anyText": "La distanza non conta",
 
   // Setup: languages and interests.
-  "speak.title": "Quali lingue parla?",
-  "speak.text": "Parley le usa per trovare persone con cui parlare e per tradurre i messaggi nella lingua che legge meglio.",
   "speak.search": "Cerca lingue",
   "speak.suggested": "Scelte rapide",
   "speak.yours": "Le sue lingue",
@@ -76,14 +74,11 @@ export const it: Translation<typeof en> = {
   "speak.remove": "Rimuovi {language}",
   "speak.limit": "Può aggiungere fino a {max} lingue.",
   "speak.noMatch": "Nessuna lingua corrisponde a “{query}”. Provi con il nome in inglese o nella sua grafia.",
-  "speak.interests.title": "Quali sono i suoi interessi?",
   "speak.interests.text": "Scelga alcune cose che le piacciono. Con chi condivide questi interessi è più facile iniziare una conversazione.",
   "speak.interests.count": "{count} su {max} scelti",
   "speak.interests.upTo": "Scelga fino a {max}.",
 
   // Setup: area, range and who can find you.
-  "nearby.title": "Dove si trova?",
-  "nearby.text": "Vede le persone vicine. Parley conserva solo il quartiere, mai l’indirizzo.",
   "nearby.useLocation": "Usa la mia posizione",
   "nearby.locating": "Ricerca della sua posizione…",
   "nearby.denied": "Il browser non condivide la sua posizione. Cerchi invece la sua zona.",

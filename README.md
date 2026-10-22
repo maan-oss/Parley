@@ -133,12 +133,13 @@ Calls work without TURN between most networks. Behind strict firewalls or some m
 
 ## First-run setup
 
-- After the recovery code, a new account opens on a short setup instead of Chats: Welcome, Profile (photo, name and about), Privacy (last seen, photo, about and read receipts), Alerts, and Look (text size). The bar at the top shows which step you're on.
-- Any step can be skipped. Next saves what you changed on that step, Skip leaves it as it was, and Back keeps your edits on screen without saving them. A photo is saved when you press Save photo in the cropper.
-- Turn on alerts asks the browser for permission and, once it's given, switches on message, group and call alerts. If the browser refuses or can't show alerts, the step says so and the setup carries on.
-- Finish, or Skip setup on the first step, lands on Chats, or back on an invite link opened before signing up. The account is then marked as set up, so the setup doesn't come back on a reload or another device. Closing the tab partway brings it back on the next visit.
+- After the recovery code, a new account opens on a short setup instead of Chats: three screens, as a messenger's first run should be. **Name** (with an optional photo and banner, shown as people will see them), **Import** (bring in chats from a WhatsApp or Telegram export, optional), and **Alerts**. The bar at the top shows which screen you're on.
+- Nothing else is asked. The about line, privacy, Meet people and looks start on their defaults and are in Settings; the People tab offers to set up Meet people when it's empty.
+- Next saves what you changed on that screen, Skip leaves it as it was, and Back goes to the screen before. A photo is saved when you press Save photo in the cropper.
+- Get alerts asks the browser for permission and, once it's given, switches on message, group and call alerts. If the browser refuses or can't show alerts, the screen says so and Open chats carries on.
+- Open chats (or Not now on the alerts screen), or Skip setup on the first screen, lands on Chats, or back on an invite link opened before signing up. The account is then marked as set up, so the setup doesn't come back on a reload or another device. Closing the tab partway brings it back on the next visit.
 - Accounts made before the setup existed don't see it.
-- Settings → Help and about → Set up Parley again runs the same steps, starting from your current choices. Only what you change is saved.
+- Settings → Help and about → Set up Parley again runs the same screens, starting from your current choices, and Finish goes back to Help. Only what you change is saved.
 
 ## Profile and group photos
 
@@ -358,7 +359,7 @@ Book a voice or video call from the Calls screen or a chat's info screen. Pick a
 
 ## Languages
 
-- Menus and labels come in English, हिन्दी (Hindi), ગુજરાતી (Gujarati), Español, Français, Português (Brasil) and العربية (Arabic). Arabic runs right to left, with the layout mirrored.
+- Menus and labels come in 68 languages (`lib/i18n/languages.ts`), from Afrikaans to Zulu. Arabic, Hebrew, Persian, Pashto and Urdu run right to left, with the layout mirrored. The public Languages page lists them all, with a preview drawn from the app's own translations.
 - Before signing in, pick a language from the row of languages under the sign-in form. The choice is kept in a cookie (`parley_lang`), so the next visit opens in it straight away. A new account starts in the language on screen when it signs up.
 - Signed in, change it in Settings → Appearance → Language. It is saved with the account and applies at once, on every device that's signed in. Signing in on another browser uses the account's language; picking one on the sign-in screen first makes that the account's language.
 - Hindi and Arabic are drawn with Noto Sans Devanagari and Noto Sans Arabic (from Google Fonts at build time), loaded only when a page has those letters.
@@ -465,7 +466,7 @@ Set `CHROME_PATH` to a Chromium that grants notifications. Playwright's own buil
 
 ## Limits
 
-- **Translations need a native-speaker review.** Every screen is translated into the six languages, but the translations were written with machine help and have not been checked by native speakers. People's messages are shown as they were written, and a translation is made only when someone asks for one. Some older data keeps the English text it was saved with, such as communities created before the translation work.
+- **Translations need a native-speaker review.** Every screen is translated into all 68 languages, but the translations were written with machine help and have not been checked by native speakers. People's messages are shown as they were written, and a translation is made only when someone asks for one. Some older data keeps the English text it was saved with, such as communities created before the translation work.
 - **One picture at a time in a call.** Screen sharing takes the camera's place; there is no picture-in-picture for both.
 - **Encryption is per device, and the server stays in charge of who has which key.** A new device gets the keys the server hands out for it, and nothing stops the server from handing out a key of its own, except comparing safety numbers in person. A new device sees earlier messages only when a device that already has the account approves sharing them. Messages no device can still read stay unreadable. A status update's key goes only to the people who could see it when it was posted, so someone left out then never gets it, even if they are added to the audience later. Group photos, profile fields, events, reactions and messages sent before end-to-end encryption are still stored in plain text, which has no migration. Group names and descriptions are sealed for groups made or changed since the group-name change, and legacy groups keep their plain names. Polls, live location and status updates are sealed as described above. The Olm library is older than vodozemac, Matrix's newer one; the code that uses it is all in `lib/e2e/`, so swapping it is contained.
 - **Drafts follow you to your other browsers, sealed the same way as messages.** What you have typed but not sent is encrypted to your own signed-in browsers, so the server only holds ciphertext. A browser that signs in after a draft was typed doesn't see it, and one that was away for a long stretch may miss a draft typed in the meantime.

@@ -384,7 +384,6 @@ export const sq: Translation<typeof en> = {
   "a11y.sizeLarger": "Më e madhe",
   "a11y.sizeLargest": "Më e madhja",
   "a11y.textNote": "Teksti rritet në të gjithë aplikacionin.",
-  "help.setupSub": "Profili, privatësia, njoftimet dhe pamja, një hap në të njëjtën kohë",
   "help.shortcutsSub": "Kërkimi, biseda e re, arkivi, dërgimi",
   "help.questions": "Pyetjet e zakonshme",
   "help.q1": "Si gjej dikë?",
@@ -394,18 +393,9 @@ export const sq: Translation<typeof en> = {
   "help.q3": "Çfarë janë komunitetet?",
   "help.a3": "Një komunitet mban një kanal njoftimesh ku postojnë vetëm administratorët e tij, dhe çdo grup që nisin anëtarët e tij. Bashkohuni me një te Komunitetet.",
   "help.q4": "Si funksionojnë telefonatat e planifikuara?",
-  "help.a4": "Hapni Telefonatat, prekni ikonën e orës, zgjidhni një person dhe një kohë. Parley ju kujton pesë minuta më parë, dhe telefonata fillon nga kartela Të ardhshmet.",
   "help.q5": "Si funksionojnë telefonatat e grupit?",
-  "help.a5": "Prekni butonin e zërit ose videos në një grup. Të gjithë në të që janë të lirë e marrin telefonatën, dhe kushdo në grup mund t’i bashkohet një telefonate që po zhvillohet nga banderola në krye të bisedës. Deri në gjashtë persona.",
   "help.q6": "Si fsheh një bisedë?",
   "help.a6": "Hapni ekranin e saj të informacionit dhe aktivizoni Kyçjen e bisedës. Ajo kalon te Bisedat e kyçura në krye të Bisedave, që hapen me PIN-in tuaj.",
-  "help.does": "Çfarë bën Parley",
-  "help.does1": "Mesazhe, foto, dokumente, mesazhe zanore, ngjitëse, anketa, vendndodhje dhe kartela kontakti. Konfirmime leximi, tregues shkrimi dhe mesazhe që zhduken.",
-  "help.does2": "Grupe, komunitete me kanale njoftimesh, dhe status që zgjat 24 orë.",
-  "help.does3": "Telefonata zanore dhe video, një me një dhe në grupe, dhe telefonata të planifikuara me kujtesa. Njoftimet për mesazhe dhe telefonata arrijnë te një shfletues që ka njoftimet të aktivizuara, edhe kur Parley është i mbyllur.",
-  "help.does4": "Hyrje në llogari me fjalëkalim, kode opsionale autentikimi, një kod rikuperimi dhe një listë e pajisjeve ku jeni futur.",
-  "help.doesnt": "Çfarë nuk bën Parley ende",
-  "help.doesnt2": "Moderimi. Raportet regjistrohen për operatorin, por askush nuk i shqyrton ende brenda aplikacionit.",
   "help.version": "Parley {version}",
   "home.pick": "Zgjidhni një seksion për të parë dhe ndryshuar cilësimet e tij.",
   // Settings → Chats and the chat-theme sheet (pickers.tsx): the theme row, and a photo of your own as a theme.
@@ -496,4 +486,7 @@ export const sq: Translation<typeof en> = {
   "privacy.filterNeverSub": "Telefonatat nga kushdo që mund t’ju telefonojë bien zile si zakonisht.",
   "privacy.filterAsk": "Pyet pse po telefonojnë",
   "privacy.filterAskSub": "U kërkohet të thonë kush janë dhe pse po telefonojnë. Ju i shihni fjalët e tyre kur bie zilja dhe vendosni nëse do të përgjigjeni.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

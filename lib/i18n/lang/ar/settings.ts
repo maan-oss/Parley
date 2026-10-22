@@ -406,7 +406,6 @@ export const ar: Translation<typeof en> = {
   "a11y.sizeLarger": "أكبر",
   "a11y.sizeLargest": "الأكبر",
   "a11y.textNote": "يكبر النص في التطبيق كله.",
-  "help.setupSub": "الملف الشخصي والخصوصية والتنبيهات والمظهر، خطوة بخطوة",
   "help.shortcutsSub": "البحث، دردشة جديدة، المؤرشفة، الإرسال",
   "help.questions": "أسئلة شائعة",
   "help.q1": "كيف أجد شخصًا؟",
@@ -416,18 +415,9 @@ export const ar: Translation<typeof en> = {
   "help.q3": "ما المجتمعات؟",
   "help.a3": "يضم المجتمع قناة إعلانات لا ينشر فيها إلا مشرفوه، والمجموعات التي ينشئها أعضاؤه. انضم إلى مجتمع من «المجتمعات».",
   "help.q4": "كيف تعمل المكالمات المجدولة؟",
-  "help.a4": "افتح المكالمات، وانقر على أيقونة الساعة، واختر شخصًا ووقتًا. يذكّرك Parley قبل خمس دقائق، وتبدأ المكالمة من بطاقة «القادمة».",
   "help.q5": "كيف تعمل المكالمات الجماعية؟",
-  "help.a5": "انقر على زر الصوت أو الفيديو في مجموعة. يتلقى المكالمة كل من هو متفرغ فيها، ويمكن لأي عضو الانضمام إلى مكالمة جارية من الشريط أعلى الدردشة. حتى ستة أشخاص.",
   "help.q6": "كيف أخفي دردشة؟",
   "help.a6": "افتح شاشة معلوماتها وفعّل «قفل الدردشة». تنتقل إلى «الدردشات المقفلة» في أعلى الدردشات، وتُفتح برمز PIN.",
-  "help.does": "ما يفعله Parley",
-  "help.does1": "الرسائل والصور والمستندات والملاحظات الصوتية والملصقات والاستطلاعات والمواقع وبطاقات جهات الاتصال. إيصالات القراءة ومؤشر الكتابة والرسائل المؤقتة.",
-  "help.does2": "المجموعات، والمجتمعات بقنوات إعلانات، والحالات التي تدوم 24 ساعة.",
-  "help.does3": "المكالمات الصوتية ومكالمات الفيديو، الفردية والجماعية، والمكالمات المجدولة مع التذكيرات. تصل تنبيهات الرسائل والمكالمات إلى أي متصفح فُعّلت فيه التنبيهات، حتى عندما يكون Parley مغلقًا.",
-  "help.does4": "تسجيل الدخول بكلمة مرور، ورموز مصادقة اختيارية، ورمز استرداد، وقائمة بالأجهزة المسجّل دخولها.",
-  "help.doesnt": "ما لا يفعله Parley بعد",
-  "help.doesnt2": "الإشراف. تُسجَّل البلاغات للمشغّل، لكن لا أحد يراجعها داخل التطبيق بعد.",
   "help.version": "Parley {version}",
   "home.pick": "اختر قسمًا لعرض إعداداته وتغييرها.",
   "chats.theme": "سمة الدردشة",
@@ -516,4 +506,7 @@ export const ar: Translation<typeof en> = {
   "privacy.filterNeverSub": "ترنّ مكالمات أي شخص يمكنه الاتصال بك.",
   "privacy.filterAsk": "السؤال عن سبب الاتصال",
   "privacy.filterAskSub": "يُطلب منهم أن يقولوا من هم ولماذا يتصلون. سترى كلماتهم عندما يرن الهاتف، وتقرر ما إذا كنت سترد.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

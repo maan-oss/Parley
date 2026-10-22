@@ -384,7 +384,6 @@ export const th: Translation<typeof en> = {
   "a11y.sizeLarger": "ใหญ่ขึ้น",
   "a11y.sizeLargest": "ใหญ่ที่สุด",
   "a11y.textNote": "ตัวอักษรจะใหญ่ขึ้นทั้งแอป",
-  "help.setupSub": "โปรไฟล์ ความเป็นส่วนตัว การแจ้งเตือน และลักษณะ ทีละขั้นตอน",
   "help.shortcutsSub": "การค้นหา แชทใหม่ ที่เก็บถาวร และการส่งข้อความ",
   "help.questions": "คำถามที่พบบ่อย",
   "help.q1": "ฉันจะหาคนอื่นได้อย่างไร?",
@@ -394,18 +393,9 @@ export const th: Translation<typeof en> = {
   "help.q3": "ชุมชนคืออะไร?",
   "help.a3": "ชุมชนประกอบด้วยช่องประกาศที่มีเฉพาะผู้ดูแลเท่านั้นที่โพสต์ได้ และกลุ่มใดก็ตามที่สมาชิกเริ่มขึ้น เข้าร่วมชุมชนได้จากส่วนชุมชน",
   "help.q4": "การนัดเวลาโทรทำงานอย่างไร?",
-  "help.a4": "เปิดการโทร แตะไอคอนนาฬิกา เลือกคนและเวลา Parley จะเตือนคุณห้านาทีก่อน และการโทรจะเริ่มจากการ์ดที่กำลังจะมาถึง",
   "help.q5": "การโทรกลุ่มทำงานอย่างไร?",
-  "help.a5": "แตะปุ่มเสียงหรือวิดีโอในกลุ่ม สมาชิกทุกคนที่ว่างจะได้รับสาย และใครก็ตามในกลุ่มสามารถเข้าร่วมการโทรที่กำลังดำเนินอยู่ได้จากแบนเนอร์ด้านบนของแชท สูงสุดหกคน",
   "help.q6": "ฉันจะซ่อนแชทได้อย่างไร?",
   "help.a6": "เปิดหน้าข้อมูลของแชทแล้วเปิดการล็อกแชท แชทจะย้ายไปอยู่ในแชทที่ล็อกที่ด้านบนของแชท ซึ่งเปิดได้ด้วยรหัส PIN ของคุณ",
-  "help.does": "สิ่งที่ Parley ทำได้",
-  "help.does1": "ข้อความ รูปภาพ เอกสาร ข้อความเสียง สติกเกอร์ โพล ตำแหน่ง และนามบัตรผู้ติดต่อ การอ่านแล้ว การแสดงว่ากำลังพิมพ์ และข้อความที่หายไปอัตโนมัติ",
-  "help.does2": "กลุ่ม ชุมชนที่มีช่องประกาศ และสถานะที่อยู่ได้ 24 ชั่วโมง",
-  "help.does3": "การโทรด้วยเสียงและวิดีโอ ทั้งแบบตัวต่อตัวและในกลุ่ม และการนัดเวลาโทรพร้อมการเตือน การแจ้งเตือนข้อความและการโทรจะไปถึงเบราว์เซอร์ที่เปิดการแจ้งเตือนไว้ แม้เมื่อปิด Parley อยู่",
-  "help.does4": "ลงชื่อเข้าใช้ด้วยรหัสผ่าน รหัสยืนยันจากแอปยืนยันตัวตนแบบไม่บังคับ รหัสกู้คืน และรายการอุปกรณ์ที่ลงชื่อเข้าใช้",
-  "help.doesnt": "สิ่งที่ Parley ยังทำไม่ได้",
-  "help.doesnt2": "การกลั่นกรองเนื้อหา รายงานถูกบันทึกไว้ให้ผู้ให้บริการ แต่ยังไม่มีใครตรวจสอบภายในแอป",
   "help.version": "Parley {version}",
   "home.pick": "เลือกหมวดเพื่อดูและเปลี่ยนการตั้งค่า",
   "chats.theme": "ธีมแชท",
@@ -494,4 +484,7 @@ export const th: Translation<typeof en> = {
   "privacy.filterNeverSub": "สายจากทุกคนที่โทรหาคุณได้จะดังตามปกติ",
   "privacy.filterAsk": "ถามว่าโทรมาเรื่องอะไร",
   "privacy.filterAskSub": "ผู้โทรจะถูกขอให้บอกว่าเป็นใครและโทรมาเรื่องอะไร คุณจะเห็นข้อความของเขาเมื่อสายดังขึ้น แล้วจึงตัดสินใจว่าจะรับสายหรือไม่",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

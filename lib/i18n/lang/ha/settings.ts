@@ -384,7 +384,6 @@ export const ha: Translation<typeof en> = {
   "a11y.sizeLarger": "Mafi girma",
   "a11y.sizeLargest": "Mafi girma sosai",
   "a11y.textNote": "Rubutu yana girma a ko'ina cikin manhaja.",
-  "help.setupSub": "Bayanin martaba, sirri, faɗakarwa da kamanni, mataki ɗaya bayan ɗaya",
   "help.shortcutsSub": "Bincike, sabuwar hira, ɓoyayyu, aikawa",
   "help.questions": "Tambayoyin da ake yi akai-akai",
   "help.q1": "Ta yaya zan sami wani?",
@@ -394,18 +393,9 @@ export const ha: Translation<typeof en> = {
   "help.q3": "Menene al'ummomi?",
   "help.a3": "Al'umma tana ɗauke da tashar sanarwa wadda adminsa kaɗai ke aikawa a ciki, da duk rukunonin da membobinta suka fara. Ku shiga ɗaya daga Al'ummomi.",
   "help.q4": "Ta yaya kiran da aka tsara yake aiki?",
-  "help.a4": "Ku buɗe Kiraye-kiraye, ku taɓa alamar agogo, ku zaɓi mutum da lokaci. Parley tana tunatar da ku minti biyar kafin, kuma kiran yana farawa daga katin Masu zuwa.",
   "help.q5": "Ta yaya kiran rukuni yake aiki?",
-  "help.a5": "Ku taɓa maɓallin murya ko bidiyo a rukuni. Duk wanda ke ciki wanda ba shi da aiki zai karɓi kiran, kuma duk wanda ke rukunin zai iya shiga kiran da ke gudana daga bannar da ke saman hira. Har mutane shida.",
   "help.q6": "Ta yaya zan ɓoye hira?",
   "help.a6": "Ku buɗe allon bayaninta, ku kunna Kullen hira. Za ta koma Hirarrakin da aka kulle a saman Hirarraki, wadda ake buɗewa da PIN ɗinku.",
-  "help.does": "Abin da Parley take yi",
-  "help.does1": "Saƙonni, hotuna, takardu, saƙonnin murya, sitika, zaɓe, wurare da katunan lamba. Tabbatar karanta saƙo, alamun rubutu da saƙonnin da ke ɓacewa.",
-  "help.does2": "Rukunoni, al'ummomi masu tashoshin sanarwa, da matsayi wanda ke wucewa awa 24.",
-  "help.does3": "Kiran murya da bidiyo, mutum da mutum da kuma na rukuni, da kiran da aka tsara tare da tunatarwa. Faɗakarwa ga saƙonni da kira tana isa burauzar da aka kunna faɗakarwa a cikinta, koda an rufe Parley.",
-  "help.does4": "Shiga da kalmar sirri, lambobin tabbatarwa na zaɓi, lambar dawo da asusu, da jerin na'urorin da aka shiga.",
-  "help.doesnt": "Abin da Parley ba ta yi ba tukuna",
-  "help.doesnt2": "Sa ido. Ana rubuta rahotanni don mai aiki, amma babu wanda ke duba su a cikin manhaja tukuna.",
   "help.version": "Parley {version}",
   "home.pick": "Zaɓi sashe don ganin da canza saitunansa.",
   "chats.theme": "Salon hira",
@@ -494,4 +484,7 @@ export const ha: Translation<typeof en> = {
   "privacy.filterNeverSub": "Duk wanda zai iya kiran ku, kiransa zai yi ringi.",
   "privacy.filterAsk": "Tambayi dalilin kiransu",
   "privacy.filterAskSub": "Ana tambayar su su faɗi ko su wanene da kuma dalilin kiransu. Kuna ganin kalmominsu idan wayar ta yi ringi, kuma ku yanke shawarar ko za ku amsa.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

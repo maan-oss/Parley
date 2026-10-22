@@ -392,7 +392,6 @@ export const sk: Translation<typeof en> = {
   "a11y.sizeLarger": "Väčšia",
   "a11y.sizeLargest": "Najväčšia",
   "a11y.textNote": "Text sa zväčšuje v celej aplikácii.",
-  "help.setupSub": "Profil, súkromie, upozornenia a vzhľad, krok za krokom",
   "help.shortcutsSub": "Hľadanie, nová konverzácia, archív, odosielanie",
   "help.questions": "Časté otázky",
   "help.q1": "Ako nájdem niekoho?",
@@ -402,18 +401,9 @@ export const sk: Translation<typeof en> = {
   "help.q3": "Čo sú komunity?",
   "help.a3": "Komunita obsahuje kanál oznámení, do ktorého píšu iba jej správcovia, a skupiny, ktoré založia jej členovia. Pripojte sa k nej v časti Komunity.",
   "help.q4": "Ako fungujú naplánované hovory?",
-  "help.a4": "Otvorte Hovory, ťuknite na ikonu hodín a vyberte osobu a čas. Parley vám pripomenie päť minút vopred a hovor sa spustí z karty Nadchádzajúce.",
   "help.q5": "Ako fungujú skupinové hovory?",
-  "help.a5": "V skupine ťuknite na tlačidlo hlasového alebo video hovoru. Hovor dostane každý, kto je v skupine voľný, a ktokoľvek zo skupiny sa môže pripojiť k prebiehajúcemu hovoru z banera v hornej časti konverzácie. Až šesť ľudí.",
   "help.q6": "Ako skryjem konverzáciu?",
   "help.a6": "Otvorte jej informačnú obrazovku a zapnite Zámok konverzácie. Presunie sa do Uzamknutých konverzácií na začiatku Konverzácií, ktoré sa otvárajú vaším PIN-om.",
-  "help.does": "Čo Parley robí",
-  "help.does1": "Správy, fotky, dokumenty, hlasové správy, nálepky, ankety, polohy a kontaktné karty. Potvrdenia o prečítaní, indikátory písania a miznúce správy.",
-  "help.does2": "Skupiny, komunity s kanálmi oznámení a stavy, ktoré trvajú 24 hodín.",
-  "help.does3": "Hlasové a video hovory, súkromné aj skupinové, a naplánované hovory s pripomienkami. Upozornenia na správy a hovory dorazia do prehliadača, ktorý ich má zapnuté, aj keď je Parley zatvorený.",
-  "help.does4": "Prihlásenie heslom, voliteľné overovacie kódy, obnovovací kód a zoznam prihlásených zariadení.",
-  "help.doesnt": "Čo Parley ešte nerobí",
-  "help.doesnt2": "Moderovanie. Hlásenia sa zaznamenávajú pre prevádzkovateľa, ale v aplikácii ich zatiaľ nikto neprehliada.",
   "help.version": "Parley {version}",
   "home.pick": "Vyberte sekciu, aby ste videli a zmenili jej nastavenia.",
   "chats.theme": "Téma konverzácie",
@@ -502,4 +492,7 @@ export const sk: Translation<typeof en> = {
   "privacy.filterNeverSub": "Hovory od všetkých, ktorí vám môžu volať, zvonia normálne.",
   "privacy.filterAsk": "Opýtať sa, prečo volajú",
   "privacy.filterAskSub": "Volajúci je vyzvaný, aby povedal, kto je a prečo volá. Keď zazvoní, uvidíte jeho slová a rozhodnete sa, či hovor prijmete.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

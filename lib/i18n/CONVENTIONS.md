@@ -1,7 +1,6 @@
 # Translating Parley: conventions
 
-Parley's menus and labels come in English, Hindi, Gujarati, Spanish, French, Portuguese (Brazil) and Arabic
-(`languages.ts`). Messages people write are shown as written. A reader can ask for a translation of one, and
+Parley's menus and labels come in 68 languages (`languages.ts`). Messages people write are shown as written. A reader can ask for a translation of one, and
 that text comes from the translation service, not from these strings.
 
 ## Where strings live

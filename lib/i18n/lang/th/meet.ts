@@ -55,8 +55,6 @@ export const th: Translation<typeof en> = {
   "range.any": "ที่ไหนก็ได้",
   "range.anyText": "ไม่สนใจระยะทาง",
 
-  "speak.title": "คุณพูดภาษาอะไรได้บ้าง",
-  "speak.text": "Parley ใช้ข้อมูลนี้เพื่อหาคนที่คุณคุยด้วยได้ และแปลข้อความเป็นภาษาที่คุณอ่านได้ดีที่สุด",
   "speak.search": "ค้นหาภาษา",
   "speak.suggested": "ตัวเลือกด่วน",
   "speak.yours": "ภาษาของคุณ",
@@ -64,13 +62,10 @@ export const th: Translation<typeof en> = {
   "speak.remove": "นำ {language} ออก",
   "speak.limit": "คุณเพิ่มภาษาได้สูงสุด {max} ภาษา",
   "speak.noMatch": "ไม่มีภาษาที่ตรงกับ “{query}” ลองพิมพ์ชื่อภาษาเป็นภาษาอังกฤษหรือด้วยอักษรของภาษานั้น",
-  "speak.interests.title": "คุณสนใจอะไร",
   "speak.interests.text": "เลือกสิ่งที่คุณชอบมาสองสามอย่าง คนที่มีความสนใจเหมือนกันจะคุยกันได้ง่ายขึ้น",
   "speak.interests.count": "เลือกแล้ว {count} จาก {max}",
   "speak.interests.upTo": "เลือกได้สูงสุด {max} อย่าง",
 
-  "nearby.title": "คุณอยู่ที่ไหน",
-  "nearby.text": "ดูคนที่อยู่ใกล้คุณ Parley เก็บเฉพาะละแวกบ้านของคุณ ไม่เคยเก็บที่อยู่ของคุณ",
   "nearby.useLocation": "ใช้ตำแหน่งของฉัน",
   "nearby.locating": "กำลังหาตำแหน่งของคุณ…",
   "nearby.denied": "เบราว์เซอร์ของคุณไม่ได้แชร์ตำแหน่ง กรุณาค้นหาพื้นที่ของคุณแทน",

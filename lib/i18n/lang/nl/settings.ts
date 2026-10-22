@@ -384,7 +384,6 @@ export const nl: Translation<typeof en> = {
   "a11y.sizeLarger": "Groter",
   "a11y.sizeLargest": "Grootst",
   "a11y.textNote": "Tekst wordt groter in de hele app.",
-  "help.setupSub": "Profiel, privacy, meldingen en uiterlijk, stap voor stap",
   "help.shortcutsSub": "Zoeken, nieuwe chat, archief, verzenden",
   "help.questions": "Veelgestelde vragen",
   "help.q1": "Hoe vind ik iemand?",
@@ -394,18 +393,9 @@ export const nl: Translation<typeof en> = {
   "help.q3": "Wat zijn communities?",
   "help.a3": "Een community heeft een aankondigingskanaal waarin alleen de beheerders posten, en alle groepen die de leden starten. Word lid van een community via Communities.",
   "help.q4": "Hoe werken geplande oproepen?",
-  "help.a4": "Open Oproepen, tik op het klokpictogram en kies een persoon en een tijd. Parley herinnert u vijf minuten van tevoren, en de oproep start vanaf de kaart Aankomend.",
   "help.q5": "Hoe werken groepsoproepen?",
-  "help.a5": "Tik in een groep op de spraak- of videoknop. Iedereen in de groep die vrij is, krijgt de oproep, en iedereen in de groep kan meedoen aan een lopende oproep via de banner bovenaan de chat. Maximaal zes personen.",
   "help.q6": "Hoe verberg ik een chat?",
   "help.a6": "Open het infoscherm en zet Chatvergrendeling aan. De chat gaat naar Vergrendelde chats bovenaan in Chats, die u met uw pincode opent.",
-  "help.does": "Wat Parley doet",
-  "help.does1": "Berichten, foto’s, documenten, spraakberichten, stickers, peilingen, locaties en contactkaarten. Leesbevestigingen, typindicatoren en verdwijnende berichten.",
-  "help.does2": "Groepen, communities met aankondigingskanalen, en statussen die 24 uur duren.",
-  "help.does3": "Spraak- en videooproepen, één-op-één en in groepen, en geplande oproepen met herinneringen. Meldingen voor berichten en oproepen bereiken een browser waarop meldingen aan staan, ook als Parley gesloten is.",
-  "help.does4": "Inloggen met een wachtwoord, optionele authenticatorcodes, een herstelcode, en een lijst met ingelogde apparaten.",
-  "help.doesnt": "Wat Parley nog niet doet",
-  "help.doesnt2": "Moderatie. Meldingen worden voor de beheerder vastgelegd, maar niemand bekijkt ze nog in de app.",
   "help.version": "Parley {version}",
   "home.pick": "Kies een onderdeel om de instellingen ervan te zien en te wijzigen.",
   "chats.theme": "Chatthema",
@@ -494,4 +484,7 @@ export const nl: Translation<typeof en> = {
   "privacy.filterNeverSub": "Iedereen die u kan bellen, komt gewoon door.",
   "privacy.filterAsk": "Vragen waarom ze bellen",
   "privacy.filterAskSub": "Ze worden gevraagd te zeggen wie ze zijn en waarom ze bellen. U ziet hun woorden als de telefoon overgaat en beslist of u opneemt.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

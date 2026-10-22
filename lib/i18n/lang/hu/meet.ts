@@ -55,8 +55,6 @@ export const hu: Translation<typeof en> = {
   "range.any": "Bárhol",
   "range.anyText": "A távolság nem számít",
 
-  "speak.title": "Milyen nyelveken beszél?",
-  "speak.text": "A Parley ezek alapján keres Önnek olyanokat, akikkel beszélgethet, és az üzeneteket a legjobban olvasható nyelvére fordíthatja.",
   "speak.search": "Nyelvek keresése",
   "speak.suggested": "Gyors választás",
   "speak.yours": "Az Ön nyelvei",
@@ -64,13 +62,10 @@ export const hu: Translation<typeof en> = {
   "speak.remove": "{language} eltávolítása",
   "speak.limit": "Legfeljebb {max} nyelvet adhat meg.",
   "speak.noMatch": "Nincs olyan nyelv, amely megfelel ennek: „{query}”. Próbálja meg angolul vagy a nyelv saját írásmódjával.",
-  "speak.interests.title": "Mi érdekli?",
   "speak.interests.text": "Válasszon néhány olyan dolgot, amit szeret. Azokkal könnyebb beszélgetést kezdeni, akik ugyanazokat szeretik.",
   "speak.interests.count": "{count} / {max} kiválasztva",
   "speak.interests.upTo": "Legfeljebb {max} választható.",
 
-  "nearby.title": "Hol van?",
-  "nearby.text": "Lássa a közelben lévő embereket. A Parley csak a környéke nevét tárolja, a lakcímét soha.",
   "nearby.useLocation": "Tartózkodási helyem használata",
   "nearby.locating": "Tartózkodási helye meghatározása…",
   "nearby.denied": "A böngészője nem osztja meg a tartózkodási helyét. Keressen rá a környékére.",

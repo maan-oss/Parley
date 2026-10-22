@@ -384,7 +384,6 @@ export const ko: Translation<typeof en> = {
   "a11y.sizeLarger": "크게",
   "a11y.sizeLargest": "가장 크게",
   "a11y.textNote": "글자 크기가 앱 전체에 적용돼요.",
-  "help.setupSub": "프로필, 개인정보, 알림, 화면을 한 단계씩 설정하세요",
   "help.shortcutsSub": "검색, 새 채팅, 보관함, 보내기",
   "help.questions": "자주 묻는 질문",
   "help.q1": "사람을 어떻게 찾나요?",
@@ -394,18 +393,9 @@ export const ko: Translation<typeof en> = {
   "help.q3": "커뮤니티는 무엇인가요?",
   "help.a3": "커뮤니티에는 관리자만 글을 올릴 수 있는 공지 채널과, 멤버들이 시작한 그룹이 함께 있어요. 커뮤니티 탭에서 참여할 수 있어요.",
   "help.q4": "예약 통화는 어떻게 작동하나요?",
-  "help.a4": "통화 탭을 열고 시계 아이콘을 누른 뒤 사람과 시간을 고르세요. Parley가 5분 전에 알려 주고, 예정된 통화 카드에서 통화가 시작돼요.",
   "help.q5": "그룹 통화는 어떻게 작동하나요?",
-  "help.a5": "그룹에서 음성 또는 영상 버튼을 누르세요. 통화가 가능한 멤버 모두에게 통화가 가고, 그룹의 누구나 채팅 상단 배너에서 진행 중인 통화에 참여할 수 있어요. 최대 6명까지 참여할 수 있어요.",
   "help.q6": "채팅을 숨기려면 어떻게 하나요?",
   "help.a6": "채팅 정보 화면을 열고 채팅 잠금을 켜세요. 채팅은 채팅 목록 위의 잠긴 채팅으로 옮겨지고, PIN으로 열 수 있어요.",
-  "help.does": "Parley가 하는 일",
-  "help.does1": "메시지, 사진, 문서, 음성 메모, 스티커, 투표, 위치, 연락처 카드를 주고받을 수 있어요. 읽음 표시, 입력 중 표시, 자동 삭제 메시지도 지원해요.",
-  "help.does2": "그룹, 공지 채널이 있는 커뮤니티, 24시간 동안 유지되는 상태를 지원해요.",
-  "help.does3": "1:1과 그룹의 음성 및 영상 통화, 알림이 있는 예약 통화를 지원해요. 메시지와 통화 알림은 알림을 켜 둔 브라우저에서 Parley가 닫혀 있어도 도착해요.",
-  "help.does4": "비밀번호 로그인, 선택 사항인 인증 앱 코드, 복구 코드, 로그인된 기기 목록을 지원해요.",
-  "help.doesnt": "Parley가 아직 하지 못하는 것",
-  "help.doesnt2": "모더레이션. 신고는 운영자를 위해 기록되지만, 아직 앱 안에서 검토하지 않아요.",
   "help.version": "Parley {version}",
   "home.pick": "바꿀 설정 항목을 고르면 자세히 볼 수 있어요.",
   "chats.theme": "채팅 테마",
@@ -494,4 +484,7 @@ export const ko: Translation<typeof en> = {
   "privacy.filterNeverSub": "나에게 전화할 수 있는 모든 사람의 통화가 울려요.",
   "privacy.filterAsk": "전화한 이유 묻기",
   "privacy.filterAskSub": "상대방에게 누구인지, 왜 전화했는지 말해 달라고 요청해요. 전화가 울릴 때 내용을 보고 받을지 결정할 수 있어요.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

@@ -384,7 +384,6 @@ export const et: Translation<typeof en> = {
   "a11y.sizeLarger": "Suurem",
   "a11y.sizeLargest": "Suurim",
   "a11y.textNote": "Tekst suureneb kogu rakenduses.",
-  "help.setupSub": "Profiil, privaatsus, teavitused ja välimus, üks samm korraga",
   "help.shortcutsSub": "Otsing, uus vestlus, arhiiv, saatmine",
   "help.questions": "Levinud küsimused",
   "help.q1": "Kuidas leida kedagi?",
@@ -394,18 +393,9 @@ export const et: Translation<typeof en> = {
   "help.q3": "Mis on kogukonnad?",
   "help.a3": "Kogukonnas on teadete kanal, kuhu postitavad ainult adminid, ja kõik grupid, mille liikmed alustavad. Liituge kogukonnaga valikust Kogukonnad.",
   "help.q4": "Kuidas plaanitud kõned toimivad?",
-  "help.a4": "Avage Kõned, puudutage kella ikooni ning valige inimene ja aeg. Parley tuletab teile viis minutit ette meelde ja kõne algab kaardilt Tulevased.",
   "help.q5": "Kuidas grupikõned toimivad?",
-  "help.a5": "Puudutage grupis häälkõne või videokõne nuppu. Kõne saavad kõik vabad grupiliikmed ja igaüks grupist saab liituda käimasoleva kõnega vestluse ülaosas oleva bännerist. Kuni kuus inimest.",
   "help.q6": "Kuidas vestlust peita?",
   "help.a6": "Avage selle teabeekraan ja lülitage sisse Vestluse lukk. Vestlus liigub vestluste ülaosas olevasse jaotisse Lukustatud vestlused, mis avaneb teie PIN-koodiga.",
-  "help.does": "Mida Parley teeb",
-  "help.does1": "Sõnumid, fotod, dokumendid, häälsõnumid, kleebised, küsitlused, asukohad ja kontaktikaardid. Lugemiskviitungid, kirjutamise näitajad ja kaduvad sõnumid.",
-  "help.does2": "Grupid, kogukonnad teadete kanalitega ja olekud, mis kestavad 24 tundi.",
-  "help.does3": "Häälkõned ja videokõned, ühe-ühele ja grupis, ning plaanitud kõned meeldetuletustega. Sõnumite ja kõnede teavitused jõuavad brauserisse, kus teavitused on sisse lülitatud, isegi siis, kui Parley on suletud.",
-  "help.does4": "Sisselogimine parooliga, valikulised autentimiskoodid, taastekood ja sisselogitud seadmete loend.",
-  "help.doesnt": "Mida Parley veel ei tee",
-  "help.doesnt2": "Modereerimine. Teated salvestatakse operaatori jaoks, kuid rakenduses neid veel keegi ei vaata.",
   "help.version": "Parley {version}",
   "home.pick": "Valige jaotis, et vaadata ja muuta selle seadeid.",
   "chats.theme": "Vestluse teema",
@@ -494,4 +484,7 @@ export const et: Translation<typeof en> = {
   "privacy.filterNeverSub": "Kõigi kõned, kes saavad teile helistada, helisevad.",
   "privacy.filterAsk": "Küsi, miks nad helistavad",
   "privacy.filterAskSub": "Neil palutakse öelda, kes nad on ja miks nad helistavad. Näete nende sõnu, kui telefon heliseb, ja otsustate, kas vastata.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

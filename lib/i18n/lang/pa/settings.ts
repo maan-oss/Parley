@@ -384,7 +384,6 @@ export const pa: Translation<typeof en> = {
   "a11y.sizeLarger": "ਵੱਡਾ",
   "a11y.sizeLargest": "ਸਭ ਤੋਂ ਵੱਡਾ",
   "a11y.textNote": "ਪੂਰੀ ਐਪ ਵਿੱਚ ਲਿਖਤ ਵੱਡੀ ਹੁੰਦੀ ਹੈ।",
-  "help.setupSub": "ਪ੍ਰੋਫ਼ਾਈਲ, ਗੋਪਨੀਅਤਾ, ਅਲਰਟ ਅਤੇ ਦਿੱਖ, ਇੱਕ-ਇੱਕ ਕਦਮ ਕਰਕੇ",
   "help.shortcutsSub": "ਖੋਜ, ਨਵੀਂ ਚੈਟ, ਆਰਕਾਈਵ, ਭੇਜਣਾ",
   "help.questions": "ਆਮ ਸਵਾਲ",
   "help.q1": "ਕਿਸੇ ਨੂੰ ਕਿਵੇਂ ਲੱਭਾਂ?",
@@ -394,18 +393,9 @@ export const pa: Translation<typeof en> = {
   "help.q3": "ਕਮਿਊਨਿਟੀਆਂ ਕੀ ਹਨ?",
   "help.a3": "ਕਮਿਊਨਿਟੀ ਵਿੱਚ ਇੱਕ ਐਲਾਨ ਚੈਨਲ ਹੁੰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸਿਰਫ਼ ਐਡਮਿਨ ਪੋਸਟ ਕਰਦੇ ਹਨ, ਅਤੇ ਉਸਦੇ ਮੈਂਬਰਾਂ ਵੱਲੋਂ ਸ਼ੁਰੂ ਕੀਤੇ ਕੋਈ ਵੀ ਗਰੁੱਪ। ਕਿਸੇ ਵਿੱਚ ਕਮਿਊਨਿਟੀਆਂ ਤੋਂ ਸ਼ਾਮਲ ਹੋਵੋ।",
   "help.q4": "ਤਹਿ ਕੀਤੀਆਂ ਕਾਲਾਂ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ?",
-  "help.a4": "ਕਾਲਾਂ ਖੋਲ੍ਹੋ, ਘੜੀ ਵਾਲੇ ਆਈਕਾਨ ਨੂੰ ਦਬਾਓ, ਕਿਸੇ ਵਿਅਕਤੀ ਅਤੇ ਸਮਾਂ ਚੁਣੋ। Parley ਤੁਹਾਨੂੰ ਪੰਜ ਮਿੰਟ ਪਹਿਲਾਂ ਯਾਦ ਦਿਵਾਉਂਦਾ ਹੈ, ਅਤੇ ਕਾਲ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਵਾਲੇ ਕਾਰਡ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।",
   "help.q5": "ਗਰੁੱਪ ਕਾਲਾਂ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀਆਂ ਹਨ?",
-  "help.a5": "ਕਿਸੇ ਗਰੁੱਪ ਵਿੱਚ ਵੌਇਸ ਜਾਂ ਵੀਡੀਓ ਬਟਨ ਦਬਾਓ। ਜਿਹੜਾ ਵੀ ਖਾਲੀ ਹੈ, ਉਸਨੂੰ ਕਾਲ ਮਿਲਦੀ ਹੈ, ਅਤੇ ਗਰੁੱਪ ਦਾ ਕੋਈ ਵੀ ਵਿਅਕਤੀ ਚੈਟ ਦੇ ਸਿਖਰ 'ਤੇ ਬੈਨਰ ਤੋਂ ਚੱਲ ਰਹੀ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦਾ ਹੈ। ਵੱਧ ਤੋਂ ਵੱਧ ਛੇ ਲੋਕ।",
   "help.q6": "ਕੋਈ ਚੈਟ ਕਿਵੇਂ ਲੁਕਾਵਾਂ?",
   "help.a6": "ਉਸਦੀ ਜਾਣਕਾਰੀ ਵਾਲੀ ਸਕਰੀਨ ਖੋਲ੍ਹੋ ਅਤੇ ਚੈਟ ਲੌਕ ਚਾਲੂ ਕਰੋ। ਇਹ ਚੈਟਾਂ ਦੇ ਸਿਖਰ 'ਤੇ ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ ਵਿੱਚ ਚਲੀ ਜਾਂਦੀ ਹੈ, ਜੋ ਤੁਹਾਡੇ PIN ਨਾਲ ਖੁੱਲ੍ਹਦੀ ਹੈ।",
-  "help.does": "Parley ਕੀ ਕਰਦਾ ਹੈ",
-  "help.does1": "ਸੁਨੇਹੇ, ਫ਼ੋਟੋਆਂ, ਦਸਤਾਵੇਜ਼, ਵੌਇਸ ਨੋਟ, ਸਟਿੱਕਰ, ਪੋਲ, ਥਾਵਾਂ ਅਤੇ ਸੰਪਰਕ ਕਾਰਡ। ਪੜ੍ਹੀ ਰਸੀਦਾਂ, ਟਾਈਪ ਕਰਨ ਦੇ ਸੂਚਕ ਅਤੇ ਗਾਇਬ ਹੋਣ ਵਾਲੇ ਸੁਨੇਹੇ।",
-  "help.does2": "ਗਰੁੱਪ, ਐਲਾਨ ਚੈਨਲਾਂ ਵਾਲੀਆਂ ਕਮਿਊਨਿਟੀਆਂ, ਅਤੇ 24 ਘੰਟੇ ਰਹਿਣ ਵਾਲੇ ਸਟੇਟਸ।",
-  "help.does3": "ਵੌਇਸ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ, ਇੱਕ-ਨਾਲ-ਇੱਕ ਅਤੇ ਗਰੁੱਪਾਂ ਵਿੱਚ, ਅਤੇ ਯਾਦ-ਦਹਾਨੀਆਂ ਵਾਲੀਆਂ ਤਹਿ ਕੀਤੀਆਂ ਕਾਲਾਂ। ਸੁਨੇਹਿਆਂ ਅਤੇ ਕਾਲਾਂ ਦੇ ਅਲਰਟ ਉਸ ਬ੍ਰਾਊਜ਼ਰ ਤੱਕ ਪਹੁੰਚਦੇ ਹਨ ਜਿੱਥੇ ਅਲਰਟ ਚਾਲੂ ਹਨ, ਭਾਵੇਂ Parley ਬੰਦ ਹੋਵੇ।",
-  "help.does4": "ਪਾਸਵਰਡ ਨਾਲ ਸਾਈਨ ਇਨ, ਵਿਕਲਪਿਕ ਔਥੈਂਟੀਕੇਟਰ ਕੋਡ, ਇੱਕ ਰਿਕਵਰੀ ਕੋਡ, ਅਤੇ ਸਾਈਨ ਇਨ ਡਿਵਾਈਸਾਂ ਦੀ ਸੂਚੀ।",
-  "help.doesnt": "Parley ਅਜੇ ਕੀ ਨਹੀਂ ਕਰਦਾ",
-  "help.doesnt2": "ਮਾਡਰੇਸ਼ਨ। ਰਿਪੋਰਟਾਂ ਚਲਾਉਣ ਵਾਲੇ ਲਈ ਦਰਜ ਹੁੰਦੀਆਂ ਹਨ, ਪਰ ਐਪ ਦੇ ਅੰਦਰ ਅਜੇ ਕੋਈ ਉਹਨਾਂ ਦੀ ਸਮੀਖਿਆ ਨਹੀਂ ਕਰਦਾ।",
   "help.version": "Parley {version}",
   "home.pick": "ਕੋਈ ਭਾਗ ਚੁਣੋ ਤਾਂ ਜੋ ਉਸਦੀਆਂ ਸੈਟਿੰਗਾਂ ਦੇਖ ਅਤੇ ਬਦਲ ਸਕੋ।",
   "chats.theme": "ਚੈਟ ਥੀਮ",
@@ -494,4 +484,7 @@ export const pa: Translation<typeof en> = {
   "privacy.filterNeverSub": "ਜੋ ਵੀ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ, ਉਸਦੀ ਕਾਲ ਦੀ ਘੰਟੀ ਵੱਜਦੀ ਹੈ।",
   "privacy.filterAsk": "ਪੁੱਛੋ ਕਿ ਉਹ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹਨ",
   "privacy.filterAskSub": "ਉਹਨਾਂ ਨੂੰ ਦੱਸਣ ਲਈ ਕਿਹਾ ਜਾਂਦਾ ਹੈ ਕਿ ਉਹ ਕੌਣ ਹਨ ਅਤੇ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹਨ। ਘੰਟੀ ਵੱਜਣ 'ਤੇ ਤੁਸੀਂ ਉਹਨਾਂ ਦੇ ਸ਼ਬਦ ਦੇਖਦੇ ਹੋ, ਅਤੇ ਫ਼ੈਸਲਾ ਕਰਦੇ ਹੋ ਕਿ ਜਵਾਬ ਦੇਣਾ ਹੈ ਜਾਂ ਨਹੀਂ।",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

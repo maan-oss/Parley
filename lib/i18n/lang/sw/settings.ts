@@ -384,7 +384,6 @@ export const sw: Translation<typeof en> = {
   "a11y.sizeLarger": "Kubwa zaidi",
   "a11y.sizeLargest": "Kubwa zaidi kabisa",
   "a11y.textNote": "Maandishi yanakua kote kwenye programu.",
-  "help.setupSub": "Wasifu, faragha, arifa na muonekano, hatua moja baada ya nyingine",
   "help.shortcutsSub": "Tafuta, mazungumzo mapya, kumbukumbu, kutuma",
   "help.questions": "Maswali ya kawaida",
   "help.q1": "Ninamtafutaje mtu?",
@@ -394,18 +393,9 @@ export const sw: Translation<typeof en> = {
   "help.q3": "Jumuiya ni nini?",
   "help.a3": "Jumuiya ina chaneli ya matangazo ambayo wasimamizi wake pekee wanachapisha, pamoja na vikundi vyovyote ambavyo wanachama wake wanaanzisha. Jiunge na moja kutoka kwenye Jumuiya.",
   "help.q4": "Simu zilizopangwa zinafanyaje kazi?",
-  "help.a4": "Fungua Simu, gusa aikoni ya saa, chagua mtu na muda. Parley inakukumbusha dakika tano kabla, na simu inaanza kutoka kwenye kadi ya Zijazo.",
   "help.q5": "Simu za kikundi zinafanyaje kazi?",
-  "help.a5": "Gusa kitufe cha sauti au video kwenye kikundi. Kila aliye huru ndani yake anapokea simu, na yeyote kwenye kikundi anaweza kujiunga na simu inayoendelea kupitia bango lililo juu ya mazungumzo. Hadi watu sita.",
   "help.q6": "Ninafichaje mazungumzo?",
   "help.a6": "Fungua skrini yake ya taarifa, kisha uwashe Kufunga mazungumzo. Yanahamia kwenye Mazungumzo yaliyofungwa juu ya Mazungumzo, ambayo hufunguka kwa PIN yako.",
-  "help.does": "Parley inachofanya",
-  "help.does1": "Ujumbe, picha, hati, ujumbe wa sauti, stika, kura, mahali na kadi za mawasiliano. Risiti za kusoma, viashiria vya kuandika na ujumbe unaotoweka.",
-  "help.does2": "Vikundi, jumuiya zenye chaneli za matangazo, na hali zinazodumu saa 24.",
-  "help.does3": "Simu za sauti na video, za mtu mmoja mmoja na za vikundi, pamoja na simu zilizopangwa zenye vikumbusho. Arifa za ujumbe na simu zinafika kwenye kivinjari kilichowasha arifa, hata Parley ikiwa imefungwa.",
-  "help.does4": "Kuingia kwa nenosiri, misimbo ya hiari ya programu ya uthibitishaji, msimbo wa urejeshaji, na orodha ya vifaa vilivyoingia.",
-  "help.doesnt": "Parley bado haifanyi nini",
-  "help.doesnt2": "Usimamizi wa maudhui. Ripoti zinahifadhiwa kwa ajili ya mwendeshaji, lakini hakuna anayezipitia ndani ya programu bado.",
   "help.version": "Parley {version}",
   "home.pick": "Chagua sehemu ili uone na ubadilishe mipangilio yake.",
   "chats.theme": "Mandhari ya mazungumzo",
@@ -494,4 +484,7 @@ export const sw: Translation<typeof en> = {
   "privacy.filterNeverSub": "Simu za yeyote anayeweza kukupigia zinalia kama kawaida.",
   "privacy.filterAsk": "Uliza kwa nini wanapiga simu",
   "privacy.filterAskSub": "Wanaombwa waseme wao ni nani na kwa nini wanapiga simu. Unaona maneno yao simu ikilia, kisha unaamua kama ujibu.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

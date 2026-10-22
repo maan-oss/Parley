@@ -384,7 +384,6 @@ export const vi: Translation<typeof en> = {
   "a11y.sizeLarger": "Lớn hơn",
   "a11y.sizeLargest": "Lớn nhất",
   "a11y.textNote": "Chữ sẽ lớn lên trên toàn bộ ứng dụng.",
-  "help.setupSub": "Hồ sơ, quyền riêng tư, thông báo và giao diện, từng bước một",
   "help.shortcutsSub": "Tìm kiếm, trò chuyện mới, lưu trữ, gửi tin nhắn",
   "help.questions": "Câu hỏi thường gặp",
   "help.q1": "Làm sao để tìm ai đó?",
@@ -394,18 +393,9 @@ export const vi: Translation<typeof en> = {
   "help.q3": "Cộng đồng là gì?",
   "help.a3": "Cộng đồng có một kênh thông báo mà chỉ quản trị viên mới được đăng, cùng với bất kỳ nhóm nào mà thành viên của cộng đồng tạo ra. Hãy tham gia một cộng đồng từ mục Cộng đồng.",
   "help.q4": "Cuộc gọi đã lên lịch hoạt động thế nào?",
-  "help.a4": "Mở Cuộc gọi, chạm vào biểu tượng đồng hồ, chọn người và thời gian. Parley sẽ nhắc bạn trước năm phút, và cuộc gọi sẽ bắt đầu từ thẻ Sắp tới.",
   "help.q5": "Cuộc gọi nhóm hoạt động thế nào?",
-  "help.a5": "Chạm vào nút gọi thoại hoặc gọi video trong một nhóm. Mọi người rảnh trong nhóm sẽ nhận cuộc gọi, và bất kỳ ai trong nhóm cũng có thể tham gia cuộc gọi đang diễn ra từ thanh ở đầu trò chuyện. Tối đa sáu người.",
   "help.q6": "Làm sao để ẩn một trò chuyện?",
   "help.a6": "Mở màn hình thông tin của trò chuyện và bật Khóa trò chuyện. Trò chuyện sẽ chuyển đến mục Trò chuyện đã khóa ở đầu Trò chuyện, và mở bằng mã PIN của bạn.",
-  "help.does": "Parley làm được gì",
-  "help.does1": "Tin nhắn, ảnh, tài liệu, tin nhắn thoại, nhãn dán, bình chọn, vị trí và danh thiếp. Xác nhận đã đọc, chỉ báo đang nhập và tin nhắn tự biến mất.",
-  "help.does2": "Nhóm, cộng đồng có kênh thông báo, và trạng thái tồn tại 24 giờ.",
-  "help.does3": "Cuộc gọi thoại và video, một-một và trong nhóm, cùng cuộc gọi đã lên lịch có nhắc nhở. Thông báo tin nhắn và cuộc gọi đến trình duyệt đã bật thông báo, ngay cả khi Parley đã đóng.",
-  "help.does4": "Đăng nhập bằng mật khẩu, mã xác thực tùy chọn, mã khôi phục, và danh sách các thiết bị đã đăng nhập.",
-  "help.doesnt": "Những gì Parley chưa làm được",
-  "help.doesnt2": "Kiểm duyệt. Báo cáo được ghi lại cho đơn vị vận hành, nhưng hiện chưa có ai xem xét chúng trong ứng dụng.",
   "help.version": "Parley {version}",
   "home.pick": "Chọn một mục để xem và thay đổi cài đặt của mục đó.",
   "chats.theme": "Chủ đề trò chuyện",
@@ -494,4 +484,7 @@ export const vi: Translation<typeof en> = {
   "privacy.filterNeverSub": "Cuộc gọi từ bất kỳ ai có thể gọi cho bạn đều đổ chuông.",
   "privacy.filterAsk": "Hỏi lý do họ gọi",
   "privacy.filterAskSub": "Họ sẽ được yêu cầu cho biết họ là ai và vì sao họ gọi. Bạn sẽ thấy lời họ nói khi cuộc gọi đổ chuông và quyết định có trả lời hay không.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

@@ -392,7 +392,6 @@ export const sr: Translation<typeof en> = {
   "a11y.sizeLarger": "Veće",
   "a11y.sizeLargest": "Najveće",
   "a11y.textNote": "Tekst raste u celoj aplikaciji.",
-  "help.setupSub": "Profil, privatnost, upozorenja i izgled, korak po korak",
   "help.shortcutsSub": "Pretraga, novi razgovor, arhiva, slanje",
   "help.questions": "Česta pitanja",
   "help.q1": "Kako da nađem nekoga?",
@@ -402,18 +401,9 @@ export const sr: Translation<typeof en> = {
   "help.q3": "Šta su zajednice?",
   "help.a3": "Zajednica sadrži kanal za obaveštenja u kojem objavljuju samo njeni administratori, kao i grupe koje započnu njeni članovi. Pridružite se jednoj u odeljku Zajednice.",
   "help.q4": "Kako rade zakazani pozivi?",
-  "help.a4": "Otvorite Pozive, dodirnite ikonu sata, izaberite osobu i vreme. Parley vas podseti pet minuta ranije, a poziv počinje sa kartice Predstojeći.",
   "help.q5": "Kako rade grupni pozivi?",
-  "help.a5": "Dodirnite dugme za glas ili video u grupi. Svi u njoj koji su slobodni dobijaju poziv, a bilo ko u grupi može da se pridruži pozivu koji je u toku preko trake na vrhu razgovora. Do šest osoba.",
   "help.q6": "Kako da sakrijem razgovor?",
   "help.a6": "Otvorite njegov ekran sa informacijama i uključite Zaključavanje razgovora. Prebacuje se u Zaključane razgovore na vrhu Razgovora, koji se otvaraju vašim PIN-om.",
-  "help.does": "Šta Parley radi",
-  "help.does1": "Poruke, fotografije, dokumente, glasovne poruke, nalepnice, ankete, lokacije i kartice kontakata. Potvrde čitanja, indikatori kucanja i nestajuće poruke.",
-  "help.does2": "Grupe, zajednice sa kanalima za obaveštenja i statusi koji traju 24 sata.",
-  "help.does3": "Glasovni i video pozivi, između dve osobe i u grupama, kao i zakazani pozivi sa podsetnicima. Upozorenja za poruke i pozive stižu do pregledača na kom su uključena, čak i kada je Parley zatvoren.",
-  "help.does4": "Prijava lozinkom, opcionalni kodovi iz aplikacije za autentifikaciju, kod za oporavak i spisak uređaja na kojima ste prijavljeni.",
-  "help.doesnt": "Šta Parley još ne radi",
-  "help.doesnt2": "Moderacija. Prijave se beleže za operatera, ali ih još niko ne pregleda unutar aplikacije.",
   "help.version": "Parley {version}",
   "home.pick": "Izaberite odeljak da biste videli i menjali njegova podešavanja.",
   "chats.theme": "Tema razgovora",
@@ -502,4 +492,7 @@ export const sr: Translation<typeof en> = {
   "privacy.filterNeverSub": "Pozivi od svih koji mogu da vas pozovu zvone kao i obično.",
   "privacy.filterAsk": "Pitaj zašto zovu",
   "privacy.filterAskSub": "Od pozivaoca se traži da kaže ko je i zašto zove. Vi vidite njegove reči dok zvoni i odlučujete da li ćete se javiti.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

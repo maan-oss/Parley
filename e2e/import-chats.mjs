@@ -123,8 +123,7 @@ try {
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await A.keyboard.press("Enter");
   await A.waitForURL("**/setup", { timeout: T });
-  // Name, then About (both kept), then the chats screen.
-  await A.getByRole("button", { name: "Next", exact: true }).click();
+  // Name (kept), then the chats screen.
   await A.getByRole("button", { name: "Next", exact: true }).click();
   await check("the setup has a chats screen", A.getByRole("heading", { name: "Bring in your chats?", exact: true }).waitFor({ timeout: T }));
 
@@ -145,14 +144,13 @@ try {
   await check("the chat is imported", A.getByRole("heading", { name: "Chats imported", exact: true }).waitFor({ timeout: T }));
   await check("a file missing from the export is said so", A.getByText(/wasn.t in the export/).waitFor({ timeout: T }));
 
-  // Finish the setup and go to the chat list: skip the rest of the screens up to the alerts question.
+  // Finish the setup and go to the chat list: Not now on the alerts question leaves it.
   const notNow = A.getByRole("button", { name: "Not now", exact: true });
   for (let i = 0; i < 8 && !(await notNow.isVisible()); i += 1) {
     await A.getByRole("button", { name: "Skip", exact: true }).click();
     await A.waitForTimeout(400);
   }
   await notNow.click();
-  await A.getByRole("button", { name: "Open chats", exact: true }).click();
   await A.waitForURL("**/chats", { timeout: T });
 
   // The Imported chats row shows in the chat list, and opens the list.

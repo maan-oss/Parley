@@ -392,7 +392,6 @@ export const ro: Translation<typeof en> = {
   "a11y.sizeLarger": "Mai mare",
   "a11y.sizeLargest": "Cea mai mare",
   "a11y.textNote": "Textul crește în toată aplicația.",
-  "help.setupSub": "Profil, confidențialitate, alerte și aspect, pas cu pas",
   "help.shortcutsSub": "Căutare, conversație nouă, arhivate, trimitere",
   "help.questions": "Întrebări frecvente",
   "help.q1": "Cum găsesc pe cineva?",
@@ -402,18 +401,9 @@ export const ro: Translation<typeof en> = {
   "help.q3": "Ce sunt comunitățile?",
   "help.a3": "O comunitate are un canal de anunțuri în care postează doar administratorii ei, plus orice grupuri pornite de membrii săi. Alăturați-vă uneia din secțiunea Comunități.",
   "help.q4": "Cum funcționează apelurile programate?",
-  "help.a4": "Deschideți Apeluri, atingeți pictograma cu ceas, alegeți o persoană și o oră. Parley vă reamintește cu cinci minute înainte, iar apelul pornește din cardul Programate.",
   "help.q5": "Cum funcționează apelurile de grup?",
-  "help.a5": "Atingeți butonul vocal sau video dintr-un grup. Toți cei liberi din grup primesc apelul, iar oricine din grup se poate alătura unui apel în desfășurare din bannerul de sus al conversației. Până la șase persoane.",
   "help.q6": "Cum ascund o conversație?",
   "help.a6": "Deschideți ecranul ei de informații și activați Blocarea conversației. Conversația trece în Conversații blocate, din partea de sus a Conversațiilor, care se deschide cu PIN-ul dumneavoastră.",
-  "help.does": "Ce face Parley",
-  "help.does1": "Mesaje, fotografii, documente, mesaje vocale, autocolante, sondaje, locații și cărți de contact. Confirmări de citire, indicatori de scriere și mesaje cu dispariție automată.",
-  "help.does2": "Grupuri, comunități cu canale de anunțuri și stări care durează 24 de ore.",
-  "help.does3": "Apeluri vocale și video, private și de grup, plus apeluri programate cu memento. Alertele pentru mesaje și apeluri ajung la un browser care are alertele active, chiar și când Parley este închis.",
-  "help.does4": "Conectare cu parolă, coduri opționale din aplicația de autentificare, un cod de recuperare și o listă a dispozitivelor conectate.",
-  "help.doesnt": "Ce nu face încă Parley",
-  "help.doesnt2": "Moderare. Rapoartele sunt înregistrate pentru operator, dar nimeni nu le analizează încă în aplicație.",
   "help.version": "Parley {version}",
   "home.pick": "Alegeți o secțiune ca să vedeți și să modificați setările ei.",
   "chats.theme": "Tema conversației",
@@ -502,4 +492,7 @@ export const ro: Translation<typeof en> = {
   "privacy.filterNeverSub": "Apelurile de la oricine vă poate suna sună normal.",
   "privacy.filterAsk": "Întrebați de ce sună",
   "privacy.filterAskSub": "Li se cere să spună cine sunt și de ce sună. Le vedeți cuvintele când sună telefonul și decideți dacă răspundeți.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };

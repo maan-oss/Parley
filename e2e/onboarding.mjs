@@ -1,9 +1,8 @@
-// First-run setup, one question a screen. Ada (desktop) walks every screen: a name and photo, an about line, a
-// language, a place she skips, a privacy choice and alerts, then reaches the finish screen and opens Chats. A reload
-// and a second device never show the setup again. Ben (phone) skips it all. Cy (phone) leaves partway and gets it
-// back on the next visit, then skips each screen, which saves nothing. Ada replays it from Settings → Help, and only
-// what she changes is saved. Dee's account is made to look like one from before the setup existed, and signing in
-// goes straight to Chats.
+// First-run setup: three screens, as a messenger's first run should be. Ada (desktop) walks them: a name and photo,
+// the import screen she skips, and alerts, then lands on Chats. A reload and a second device never show the setup
+// again. Ben (phone) skips it all. Cy (phone) leaves partway and gets it back on the next visit, then skips each
+// screen, which saves nothing. Ada replays it from Settings → Help, only what she changes is saved, and it ends back
+// in Help. Dee's account is made to look like one from before the setup existed, and signing in goes straight to Chats.
 // Reads and edits the test server's database (DATABASE_URL). Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -19,18 +18,11 @@ const ADA = { name: "Ada Onboard", handle: `adao${R}`, pw: "setup-pass-1" };
 const BEN = { name: "Ben Onboard", handle: `beno${R}`, pw: "setup-pass-2" };
 const CY = { name: "Cy Onboard", handle: `cyo${R}`, pw: "setup-pass-3" };
 const DEE = { name: "Dee Before", handle: `deeo${R}`, pw: "setup-pass-4" };
-const ABOUT = "Tuning the difference engine";
-const ABOUT2 = "Back from the workshop";
-const TOTAL = 8; // name, about, chats (optional import), languages, interests, nearby, privacy, alerts (then the finish screen)
+const NAME2 = "Ada Lovelace";
+const TOTAL = 3; // name (and photo), chats (optional import), alerts
 const NAME_Q = "What should people call you?";
-const ABOUT_Q = "Say a little about you";
 const CHATS_Q = "Bring in your chats?";
-const SPEAK_Q = "What languages do you speak?";
-const INTERESTS_Q = "What are you into?";
-const NEARBY_Q = "Where are you?";
-const PRIVACY_Q = "Who sees what?";
 const ALERTS_Q = "Get alerts?";
-const DONE_Q = "You’re all set";
 const T = 20000;
 
 // The Get alerts step needs the browser to be asked, not refused: the bundled headless shell refuses notifications
@@ -52,19 +44,12 @@ const docOf = (handle) =>
   });
 const userOf = (handle) =>
   withDb(async (db) => db.one("SELECT languages, interests, area_label FROM users WHERE handle = ?", handle));
+const meetUntouched = (u) => !u.area_label && (!u.interests || u.interests === "[]");
 // Saves reach the database a moment after the screen changes, so wait for them there.
 async function waitDoc(handle, test, label) {
   for (let i = 0; i < 40; i++) {
     const doc = await docOf(handle);
     if (doc && test(doc)) return doc;
-    await new Promise((r) => setTimeout(r, 250));
-  }
-  throw new Error(`database never showed: ${label}`);
-}
-async function waitUser(handle, test, label) {
-  for (let i = 0; i < 40; i++) {
-    const row = await userOf(handle);
-    if (row && test(row)) return row;
     await new Promise((r) => setTimeout(r, 250));
   }
   throw new Error(`database never showed: ${label}`);
@@ -104,16 +89,6 @@ async function atStep(page, n, title) {
   await page.waitForTimeout(450);
 }
 
-// The languages screen's quick picks: a language leaves them once picked, and its Remove button shows it was kept.
-async function pickLanguage(page, name) {
-  const remove = page.getByRole("button", { name: `Remove ${name}`, exact: true });
-  for (let i = 0; i < 4 && !(await remove.count()); i++) {
-    await page.getByRole("button", { name, exact: true }).click();
-    await remove.waitFor({ timeout: 3000 }).catch(() => {});
-  }
-  await remove.waitFor({ timeout: T });
-}
-
 // Stays on a page for a moment, to be sure nothing sends it elsewhere.
 async function staysOn(page, pathname) {
   await page.waitForTimeout(1500);
@@ -121,7 +96,6 @@ async function staysOn(page, pathname) {
 }
 
 const isDark = (page) => page.evaluate(() => document.documentElement.classList.contains("dark"));
-const tabSelected = async (page, list, tab) => (await page.getByRole("tablist", { name: list }).getByRole("tab", { name: tab, exact: true }).getAttribute("aria-selected")) === "true";
 
 async function makePhoto(page) {
   const dataUrl = await page.evaluate(() => {
@@ -181,7 +155,7 @@ try {
   await B.reload();
   log(await staysOn(B, "/chats"), "after a reload Ben stays on Chats, with no setup");
 
-  // 3. Ada's photo, on the name screen: it's saved at once, through the cropper. Then her about line.
+  // 3. Ada's photo, on the name screen: it's saved at once, through the cropper.
   await button(A, "Change profile photo").click();
   const chooser = A.waitForEvent("filechooser", { timeout: T });
   await A.getByRole("menuitem", { name: /^Upload (new )?photo$/ }).click();
@@ -200,44 +174,17 @@ try {
     }, null, { timeout: T }),
   );
   const photoSrc = (await waitDoc(ADA.handle, (d) => !!d.me.photo, "Ada's photo")).me.photo;
-  await button(A, "Next").click();
-  await atStep(A, 2, ABOUT_Q);
-  await A.getByLabel("About", { exact: true }).fill(ABOUT);
   await A.waitForTimeout(300);
-  await shot(A, "3-desktop-about.png");
+  await shot(A, "3-desktop-name-photo.png");
   await button(A, "Next").click();
-  await atStep(A, 3, CHATS_Q);
+  await atStep(A, 2, CHATS_Q);
+  await shot(A, "4-desktop-chats.png");
   await button(A, "Skip").click();
-  await atStep(A, 4, SPEAK_Q);
-  await check("Next saves the about line", waitDoc(ADA.handle, (d) => d.me.about === ABOUT, "Ada's about"));
+  await atStep(A, 3, ALERTS_Q);
+  const adaMid = await docOf(ADA.handle);
+  log(adaMid.me.about === "" && adaMid.settings.lastSeen === "everyone" && meetUntouched(await userOf(ADA.handle)), "the setup asks nothing about the about line, privacy or Meet people, so they keep their defaults");
 
-  // Languages: English from the quick picks, kept on Next.
-  await pickLanguage(A, "English");
-  await shot(A, "3b-desktop-languages.png");
-  await button(A, "Next").click();
-  await atStep(A, 5, INTERESTS_Q);
-  await check("Next saves the language Ada picked", waitUser(ADA.handle, (u) => u.languages.includes('"en"'), "Ada's language"));
-
-  // Interests: skipped, so none are saved. Nearby: skipped, so no area is saved.
-  await button(A, "Skip").click();
-  await atStep(A, 6, NEARBY_Q);
-  await button(A, "Skip").click();
-  await atStep(A, 7, PRIVACY_Q);
-  const skipped = await userOf(ADA.handle);
-  log(!skipped.area_label && (!skipped.interests || skipped.interests === "[]"), "Skip on interests and nearby saves neither");
-
-  // 4. Privacy: last seen for My contacts. The preview shows who sees "online".
-  await A.getByRole("tablist", { name: "Who can see when you were last online" }).getByRole("tab", { name: "My contacts", exact: true }).click();
-  const contacts = await A.locator('[data-seen-as="Your contacts see"]').innerText();
-  const others = await A.locator('[data-seen-as="Everyone else sees"]').innerText();
-  log(contacts.includes("online") && !others.includes("online") && others.includes(ABOUT), "the privacy preview shows contacts see online and strangers don't", `${contacts.replace(/\s+/g, " ")} | ${others.replace(/\s+/g, " ")}`);
-  await A.waitForTimeout(300);
-  await shot(A, "4-desktop-privacy.png");
-  await button(A, "Next").click();
-  await atStep(A, 8, ALERTS_Q);
-  await check("Next saves the privacy choice, and only that", waitDoc(ADA.handle, (d) => d.settings.lastSeen === "contacts" && d.settings.photoVisibility === "everyone" && d.settings.readReceipts === true, "lastSeen contacts"));
-
-  // 5. Alerts: the browser hasn't been asked yet. Ada allows notifications when it asks, and alerts are on.
+  // 4. Alerts: the browser hasn't been asked yet. Ada allows notifications when it asks, and alerts are on.
   await ctxA.grantPermissions(["notifications"]);
   await button(A, "Get alerts").click();
   await check("Get alerts asks the browser and reports that alerts are on", A.getByText("Alerts are on for messages and calls", { exact: true }).waitFor({ timeout: T }));
@@ -246,19 +193,15 @@ try {
   await A.waitForTimeout(300);
   await shot(A, "5-desktop-alerts.png");
 
-  // 6. Finish shows the finish screen; its button opens Chats. A reload keeps it, and the setup never returns.
-  await button(A, "Finish").click();
-  await check("Finish shows the finish screen", A.getByRole("heading", { name: DONE_Q, exact: true }).waitFor({ timeout: T }));
-  await A.waitForTimeout(900);
-  await shot(A, "6-desktop-finish.png");
+  // 5. The last screen's button opens Chats. A reload keeps it, and the setup never returns.
   await button(A, "Open chats").click();
-  await check("Open chats lands on Chats", A.waitForURL("**/chats", { timeout: T }));
-  const adaDone = await waitDoc(ADA.handle, (d) => d.onboarding === "done" && d.settings.lastSeen === "contacts", "Ada done");
+  await check("Open chats on the last screen lands on Chats", A.waitForURL("**/chats", { timeout: T }));
+  const adaDone = await waitDoc(ADA.handle, (d) => d.onboarding === "done", "Ada done");
   log(adaDone.settings.theme === "light" && adaDone.settings.textScale === 1, "finishing leaves the theme and text size as they were");
   await A.reload();
   log(await staysOn(A, "/chats"), "after a reload: Chats, and no setup");
 
-  // 7. A second device signs in straight to Chats.
+  // 6. A second device signs in straight to Chats.
   const ctxA2 = await browser.newContext(desk);
   const A2 = await ctxA2.newPage();
   watch("A2", A2);
@@ -267,7 +210,7 @@ try {
   log(await staysOn(A2, "/chats"), "a second sign-in on another device goes straight to Chats");
   await ctxA2.close();
 
-  // 8. Cy leaves partway. The next visit opens the setup again, with what was saved kept.
+  // 7. Cy leaves partway. The next visit opens the setup again, with what was saved kept.
   await createAccount(C, CY);
   await C.waitForURL("**/setup", { timeout: T });
   await atStep(C, 1, NAME_Q);
@@ -277,21 +220,11 @@ try {
   const blocked = (await C.getByRole("alert").filter({ hasText: "Add your name" }).count()) === 1 && !(await button(C, "Next").isDisabled());
   log(blocked, "an empty name isn't saved: Next says why, and stays pressable");
   await C.getByLabel("Name", { exact: true }).fill("Cy Partway");
-  await shot(C, "7-phone-name.png");
+  await shot(C, "6-phone-name.png");
   await button(C, "Next").click();
-  await atStep(C, 2, ABOUT_Q);
-  await button(C, "Next").click();
-  await atStep(C, 3, CHATS_Q);
-  await button(C, "Skip").click();
-  await atStep(C, 4, SPEAK_Q);
-  await button(C, "Next").click();
-  await atStep(C, 5, INTERESTS_Q);
-  await button(C, "Next").click();
-  await atStep(C, 6, NEARBY_Q);
-  await button(C, "Next").click();
-  await atStep(C, 7, PRIVACY_Q);
+  await atStep(C, 2, CHATS_Q);
   await waitDoc(CY.handle, (d) => d.me.name === "Cy Partway", "Cy's name");
-  await shot(C, "8-phone-privacy.png");
+  await shot(C, "7-phone-chats.png");
   await C.close();
   C = await ctxC.newPage();
   watch("C", C);
@@ -300,79 +233,52 @@ try {
   await atStep(C, 1, NAME_Q);
   log((await C.getByLabel("Name", { exact: true }).inputValue()) === "Cy Partway", "the setup starts again with the name saved before leaving");
 
-  // 9. Skip on each screen saves nothing: a privacy choice picked, then skipped. Skip on the last screen finishes.
+  // 8. Skip on the import screen keeps nothing from it, and goes on to alerts.
   await button(C, "Next").click();
-  await atStep(C, 2, ABOUT_Q);
+  await atStep(C, 2, CHATS_Q);
   await button(C, "Skip").click();
-  await atStep(C, 3, CHATS_Q);
-  await button(C, "Skip").click();
-  await atStep(C, 4, SPEAK_Q);
-  await button(C, "Skip").click();
-  await atStep(C, 5, INTERESTS_Q);
-  await button(C, "Skip").click();
-  await atStep(C, 6, NEARBY_Q);
-  await button(C, "Skip").click();
-  await atStep(C, 7, PRIVACY_Q);
-  await C.getByRole("tablist", { name: "Who can see when you were last online" }).getByRole("tab", { name: "Nobody", exact: true }).click();
-  await button(C, "Skip").click();
-  await atStep(C, 8, ALERTS_Q);
+  await atStep(C, 3, ALERTS_Q);
   // Cy's browser hasn't allowed notifications. The screen says so plainly, and the setup carries on.
   await button(C, "Get alerts").click();
   await check(
     "with notifications refused, the alerts screen says so plainly",
     C.getByRole("status").getByText(/Your browser has blocked alerts|Alerts are still off|This browser can’t show alerts/).waitFor({ timeout: T }),
   );
-  await shot(C, "9-phone-alerts-refused.png");
-  // Refused alerts leave Finish as the only button here: the screen has said why, and nothing else is left to skip.
-  await button(C, "Finish").click();
-  await check("Finish after refused alerts shows the finish screen", C.getByRole("heading", { name: DONE_Q, exact: true }).waitFor({ timeout: T }));
+  await shot(C, "8-phone-alerts-refused.png");
+  // Refused alerts leave Open chats as the only button here: the screen has said why, and nothing else is left to skip.
   await button(C, "Open chats").click();
-  await check("Open chats after skipping lands on Chats", C.waitForURL("**/chats", { timeout: T }));
+  await check("Open chats after refused alerts lands on Chats", C.waitForURL("**/chats", { timeout: T }));
   const cyDoc = await waitDoc(CY.handle, (d) => d.onboarding === "done", "Cy done");
-  log(cyDoc.me.about === "" && cyDoc.settings.lastSeen === "everyone" && cyDoc.settings.theme === "light" && !(await isDark(C)), "skipped screens leave the about line, privacy and theme as they were");
+  log(cyDoc.me.name === "Cy Partway" && cyDoc.me.about === "" && cyDoc.settings.lastSeen === "everyone" && cyDoc.settings.theme === "light" && !(await isDark(C)), "skipped screens leave the profile, privacy and theme as they were");
   await C.waitForTimeout(500);
-  await shot(C, "10-phone-chats.png");
+  await shot(C, "9-phone-chats.png");
 
-  // 10. Ada replays the setup from Settings → Help. It starts from her values; only the about line changes.
+  // 9. Ada replays the setup from Settings → Help. It starts from her values; only the name changes, and finishing
+  // goes back to Help.
   const before = await docOf(ADA.handle);
   await A.goto(`${BASE}/settings/help`);
   await A.getByText("Set up Parley again", { exact: true }).click();
   await A.waitForURL("**/setup", { timeout: T });
   await atStep(A, 1, NAME_Q);
   log((await button(A, "Close setup").count()) === 1, "the replay opens from Settings → Help with a way to close it");
-  await shot(A, "11-desktop-replay.png");
+  await shot(A, "10-desktop-replay.png");
   const name = await A.getByLabel("Name", { exact: true }).inputValue();
   const hasPhoto = await A.locator('button[aria-label="View profile photo"] img').count();
   log(name === ADA.name && hasPhoto === 1, "the replay shows the current name and photo", name);
+  await A.getByLabel("Name", { exact: true }).fill(NAME2);
   await button(A, "Next").click();
-  await atStep(A, 2, ABOUT_Q);
-  log((await A.getByLabel("About", { exact: true }).inputValue()) === ABOUT, "the replay shows the saved about line");
-  await A.getByLabel("About", { exact: true }).fill(ABOUT2);
-  await button(A, "Next").click();
-  await atStep(A, 3, CHATS_Q);
+  await atStep(A, 2, CHATS_Q);
   await button(A, "Skip").click();
-  await atStep(A, 4, SPEAK_Q);
-  log((await A.getByRole("button", { name: "Remove English", exact: true }).count()) === 1, "the replay shows the language already picked");
-  await button(A, "Skip").click();
-  await atStep(A, 5, INTERESTS_Q);
-  await button(A, "Skip").click();
-  await atStep(A, 6, NEARBY_Q);
-  await button(A, "Skip").click();
-  await atStep(A, 7, PRIVACY_Q);
-  log(await tabSelected(A, "Who can see when you were last online", "My contacts"), "the replay shows the saved privacy choice");
-  await button(A, "Next").click();
-  await atStep(A, 8, ALERTS_Q);
+  await atStep(A, 3, ALERTS_Q);
   log((await A.getByText("Alerts are on for messages and calls", { exact: true }).count()) === 1, "the replay shows alerts already on");
-  await shot(A, "12-desktop-replay-alerts.png");
+  await shot(A, "11-desktop-replay-alerts.png");
   await button(A, "Finish").click();
-  await A.getByRole("heading", { name: DONE_Q, exact: true }).waitFor({ timeout: T });
-  await button(A, "Open chats").click();
-  await A.waitForURL("**/chats", { timeout: T });
-  const after = await waitDoc(ADA.handle, (d) => d.me.about === ABOUT2, "Ada's new about");
+  await check("finishing the replay goes back to Settings → Help", A.waitForURL("**/settings/help", { timeout: T }));
+  const after = await waitDoc(ADA.handle, (d) => d.me.name === NAME2, "Ada's new name");
   log(JSON.stringify(after.settings) === JSON.stringify(before.settings), "finishing the replay leaves every setting as it was");
-  log(after.me.name === before.me.name && after.me.photo === photoSrc, "and the name and photo too");
+  log(after.me.about === before.me.about && after.me.photo === photoSrc, "and the about line and photo too");
 
-  // 11. An account from before the setup existed signs in straight to Chats.
+  // 10. An account from before the setup existed signs in straight to Chats.
   const ctxD = await browser.newContext(desk);
   const D = await ctxD.newPage();
   watch("D", D);

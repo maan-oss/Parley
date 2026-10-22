@@ -384,7 +384,6 @@ export const si: Translation<typeof en> = {
   "a11y.sizeLarger": "විශාල",
   "a11y.sizeLargest": "විශාලතම",
   "a11y.textNote": "පෙළ යෙදුම පුරා විශාල වේ.",
-  "help.setupSub": "පැතිකඩ, රහස්‍යතාව, දැනුම්දීම් සහ පෙනුම, එක් පියවරකින්",
   "help.shortcutsSub": "සෙවීම, නව චැට්, සංරක්ෂිත, යැවීම",
   "help.questions": "සාමාන්‍ය ප්‍රශ්න",
   "help.q1": "යමෙකු සොයා ගන්නේ කෙසේද?",
@@ -394,18 +393,9 @@ export const si: Translation<typeof en> = {
   "help.q3": "ප්‍රජාවන් යනු කුමක්ද?",
   "help.a3": "ප්‍රජාවක් ඇතුළත් වන්නේ නිවේදන නාලිකාවක් පමණි, එහි පරිපාලකයින් පමණක් පළ කරයි, සහ එහි සාමාජිකයින් ආරම්භ කරන ඕනෑම ග්‍රූප්. ප්‍රජාවන්ගෙන් එකකට එක් වන්න.",
   "help.q4": "කාලසටහන් කළ ඇමතුම් ක්‍රියා කරන්නේ කෙසේද?",
-  "help.a4": "ඇමතුම් විවෘත කර, ඔරලෝසු නිරූපකය තට්ටු කර, පුද්ගලයා සහ වේලාව තෝරන්න. Parley ඔබට මිනිත්තු පහකට පෙර මතක් කරන අතර, ඉදිරි කාඩ්පතෙන් ඇමතුම ආරම්භ වේ.",
   "help.q5": "ග්‍රූප් ඇමතුම් ක්‍රියා කරන්නේ කෙසේද?",
-  "help.a5": "ග්‍රූප් එකක හඬ හෝ වීඩියෝ බොත්තම තට්ටු කරන්න. ලිහිල් ඇති එහි සියලු දෙනාට ඇමතුම ලැබේ, සහ ග්‍රූප් එකේ ඕනෑම කෙනෙකුට චැට් එකේ මුදුනේ ඇති බැනරයෙන් ක්‍රියාත්මක ඇමතුමකට එක් විය හැක. පුද්ගලයින් හය දක්වා.",
   "help.q6": "චැට් එකක් සඟවන්නේ කෙසේද?",
   "help.a6": "එහි තොරතුරු තිරය විවෘත කර චැට් අගුල ක්‍රියාත්මක කරන්න. එය චැට් හි මුදුනේ ඇති අගුල් දැමූ චැට් වලට යයි, එය ඔබේ PIN සමඟ විවෘත වේ.",
-  "help.does": "Parley කරන දේ",
-  "help.does1": "පණිවිඩ, ඡායාරූප, ලේඛන, හඬ සටහන්, ස්ටිකර, ඡන්ද විමසීම්, ස්ථාන සහ සම්බන්ධතා කාඩ්පත්. කියවීමේ ලකුණු, ටයිප් කිරීමේ දර්ශක සහ අතුරුදහන් වන පණිවිඩ.",
-  "help.does2": "ග්‍රූප්, නිවේදන නාලිකා සහිත ප්‍රජාවන් සහ පැය 24 ක් පවතින තත්ත්ව.",
-  "help.does3": "හඬ සහ වීඩියෝ ඇමතුම්, එක් එක් පුද්ගලයා සමඟ සහ ග්‍රූප් වල, සහ මතක් කිරීම් සහිත කාලසටහන් කළ ඇමතුම්. Parley වසා ඇති විටද, දැනුම්දීම් ක්‍රියාත්මක කර ඇති බ්‍රව්සරයකට පණිවිඩ සහ ඇමතුම් දැනුම්දීම් ලැබේ.",
-  "help.does4": "මුරපදයෙන් පිවිසීම, විකල්ප සත්‍යාපන කේත, ප්‍රතිසාධන කේතයක් සහ පිවිසී ඇති උපාංග ලැයිස්තුවක්.",
-  "help.doesnt": "Parley තවම නොකරන දේ",
-  "help.doesnt2": "මධ්‍යස්ථ කිරීම. වාර්තා මෙහෙයවන්නාට සටහන් වේ, නමුත් යෙදුම තුළ කිසිවෙක් තවම ඒවා සමාලෝචනය නොකරයි.",
   "help.version": "Parley {version}",
   "home.pick": "එහි සැකසීම් බැලීමට සහ වෙනස් කිරීමට කොටසක් තෝරන්න.",
   "chats.theme": "චැට් තේමාව",
@@ -494,4 +484,7 @@ export const si: Translation<typeof en> = {
   "privacy.filterNeverSub": "ඔබට ඇමතිය හැකි ඕනෑම කෙනෙකුගේ ඇමතුම් නාද වේ.",
   "privacy.filterAsk": "ඇයි අමතන්නේ කියා අහන්න",
   "privacy.filterAskSub": "ඔවුන් කවුද සහ ඇයි අමතන්නේ කියා කියන ලෙස ඔවුන්ගෙන් ඉල්ලයි. නාද වන විට ඔබට ඔවුන්ගේ වචන පෙනෙන අතර, පිළිතුරු දිය යුතුද යන්න ඔබ තීරණය කරයි.",
+  "help.setupSub": "Your name and photo, chats to bring in, and alerts", // en
+  "help.a4": "Open Calls and tap Schedule, or tap Schedule in someone’s info. Pick who, a day and a time. Parley reminds you five minutes before, and the call starts from its card under Upcoming.", // en
+  "help.a5": "Tap the call button in a group. A voice or video call rings everyone in it who is free; a voice chat rings nobody and others join when they like. Anyone in the group can join a call that’s going on from the banner at the top of the chat. Up to 16 people.", // en
 };
