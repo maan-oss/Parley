@@ -178,7 +178,7 @@ export function CallsScreen() {
         <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-5 flex gap-4 overflow-x-auto px-5 pb-1 md:px-6">
           <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={() => setNewCall(true)} />
           <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />
-          <Shortcut icon={Grid3x3} label={t("calls.header.keypad")} onClick={() => setKeypad(true)} />
+          <Shortcut icon={Grid3x3} label={t("calls.keypad.title")} onClick={() => setKeypad(true)} />
           {favorites.map((u, i) => (
               <motion.button
                 key={u.id}
