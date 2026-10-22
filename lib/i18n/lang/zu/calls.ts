@@ -466,4 +466,66 @@ export const zu: Translation<typeof en> = {
   "effects.bg.forest": "Ihlathi",
   "effects.bg.mountains": "Izintaba",
   "info.title": "Ulwazi lwekholi",
+  "guest.label": "{name} (Isivakashi)",
+  "guest.nameLabel": "Igama lakho",
+  "guest.namePlaceholder": "Bhala igama lakho",
+  "guest.note": "Awudingi i-akhawunti ye-Parley. Umsingathi uzokungenisa, futhi ikholi ifihliwe ngokuphela kuya kokuphela.",
+  "guest.signIn": "Ngena ku-Parley esikhundleni salokho",
+  "guest.openParley": "Vula i-Parley",
+  "guest.leftTitle": "Ushiye ikholi",
+  "guest.leftThanks": "Siyabonga ngokujoyina ikholi ka-{name}.",
+  "guest.leftThanksAnon": "Siyabonga ngokujoyina ikholi.",
+  "guest.rejoin": "Joyina futhi",
+  "guest.getParley": "Thola i-Parley",
+  "screening.title": "U-{name} uhlola amakholi avela kubantu angabazi",
+  "screening.text": "Yisho ukuthi ungubani nokuthi kungani ushayela. U-{name} uzobona amazwi akho lapho ikholi iklinga, bese enquma ukuthi uyaphendula yini.",
+  "screening.label": "Isizathu sokushayela",
+  "screening.placeholder": "Sawubona, ngingu…",
+  "screening.speak": "Khuluma",
+  "screening.stopSpeaking": "Misa",
+  "screening.listening": "Iyalalela…",
+  "screening.send": "Thumela",
+  "screening.sending": "Iyathumela…",
+  "screening.left": "Kusele {count}",
+  "screening.sent": "Kuthunyelwe ku-{name}",
+  "screening.status": "Ikholi yakho iyahlolwa",
+  "screening.ring": "Ikholi ehloliwe",
+  "screening.ringNote": "Akekho koxhumana nabo",
+  "callback.remind": "Ngikhumbuze",
+  "callback.remindLong": "Ngikhumbuze ukushayela emuva",
+  "callback.title": "Ngikhumbuze ukushayela u-{name} emuva",
+  "callback.in30": "Ngemva kwemizuzu engu-30",
+  "callback.in2h": "Ngemva kwamahora angu-2",
+  "callback.evening": "Namuhla kusihlwa",
+  "callback.tomorrow": "Kusasa ekuseni",
+  "callback.custom": "Khetha usuku nesikhathi",
+  "callback.date": "Usuku",
+  "callback.time": "Isikhathi",
+  "callback.setAction": "Setha isikhumbuzo",
+  "callback.setFor": "Isikhumbuzo sisethiwe: {when}",
+  "callback.bubble": "Isikhumbuzo · {when}",
+  "callback.tomorrowAt": "Kusasa ngo-{time}",
+  "callback.dayAt": "{day} ngo-{time}",
+  "callback.badTime": "Khetha isikhathi esiphakathi komzuzu owodwa nezinsuku ezingu-30 kusukela manje.",
+  "callback.remove": "Susa isikhumbuzo",
+  "callback.removed": "Isikhumbuzo sisusiwe",
+  "callback.note": "Nguwe kuphela obona lesi sikhumbuzo.",
+  "callback.dueTitle": "Shayela u-{name} emuva",
+  "callback.dueVoice": "Ikholi yezwi engaphendulwanga · {time}",
+  "callback.dueVideo": "Ikholi yevidiyo engaphendulwanga · {time}",
+  "callback.call": "Shayela u-{name}",
+  "callback.dismiss": "Vala isikhumbuzo",
+  "callback.alertVoice": "Usethe isikhumbuzo sekholi yezwi engaphendulwanga evela ku-{name}.",
+  "callback.alertVideo": "Usethe isikhumbuzo sekholi yevidiyo engaphendulwanga evela ku-{name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

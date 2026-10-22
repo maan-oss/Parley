@@ -466,4 +466,66 @@ export const ta: Translation<typeof en> = {
   "effects.bg.forest": "காடு",
   "effects.bg.mountains": "மலைகள்",
   "info.title": "அழைப்புத் தகவல்",
+  "guest.label": "{name} (விருந்தினர்)",
+  "guest.nameLabel": "உங்கள் பெயர்",
+  "guest.namePlaceholder": "உங்கள் பெயரை உள்ளிடுங்கள்",
+  "guest.note": "உங்களுக்கு Parley கணக்கு தேவையில்லை. ஹோஸ்ட் உங்களை உள்ளே அனுமதிப்பார், மேலும் அழைப்பு முனையிலிருந்து முனைக்கு குறியாக்கம் செய்யப்பட்டது.",
+  "guest.signIn": "பதிலாக Parley இல் உள்நுழை",
+  "guest.openParley": "Parley-ஐத் திற",
+  "guest.leftTitle": "நீங்கள் அழைப்பிலிருந்து வெளியேறினீர்கள்",
+  "guest.leftThanks": "{name} இன் அழைப்பில் சேர்ந்ததற்கு நன்றி.",
+  "guest.leftThanksAnon": "அழைப்பில் சேர்ந்ததற்கு நன்றி.",
+  "guest.rejoin": "மீண்டும் சேர்",
+  "guest.getParley": "Parley-ஐப் பெறு",
+  "screening.title": "{name} தெரியாதவர்களின் அழைப்புகளை வடிகட்டுகிறார்",
+  "screening.text": "நீங்கள் யார், ஏன் அழைக்கிறீர்கள் என்று சொல்லுங்கள். அழைப்பு ஒலிக்கும்போது {name} உங்கள் வார்த்தைகளைப் பார்த்து, பதிலளிப்பதா என முடிவு செய்வார்.",
+  "screening.label": "நீங்கள் அழைப்பதற்கான காரணம்",
+  "screening.placeholder": "வணக்கம், நான்…",
+  "screening.speak": "பேசு",
+  "screening.stopSpeaking": "நிறுத்து",
+  "screening.listening": "கேட்கிறது…",
+  "screening.send": "அனுப்பு",
+  "screening.sending": "அனுப்புகிறது…",
+  "screening.left": "{count} மீதம்",
+  "screening.sent": "{name}-க்கு அனுப்பப்பட்டது",
+  "screening.status": "உங்கள் அழைப்பு வடிகட்டப்படுகிறது",
+  "screening.ring": "வடிகட்டப்பட்ட அழைப்பு",
+  "screening.ringNote": "உங்கள் தொடர்புகளில் இல்லை",
+  "callback.remind": "நினைவூட்டு",
+  "callback.remindLong": "திரும்ப அழைக்க நினைவூட்டு",
+  "callback.title": "{name} ஐத் திரும்ப அழைக்க நினைவூட்டு",
+  "callback.in30": "30 நிமிடங்களில்",
+  "callback.in2h": "2 மணி நேரத்தில்",
+  "callback.evening": "இன்று மாலை",
+  "callback.tomorrow": "நாளை காலை",
+  "callback.custom": "தேதியையும் நேரத்தையும் தேர்ந்தெடு",
+  "callback.date": "தேதி",
+  "callback.time": "நேரம்",
+  "callback.setAction": "நினைவூட்டலை அமை",
+  "callback.setFor": "நினைவூட்டல் அமைக்கப்பட்டது: {when}",
+  "callback.bubble": "நினைவூட்டல் · {when}",
+  "callback.tomorrowAt": "நாளை, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "இப்போதிலிருந்து ஒரு நிமிடம் முதல் 30 நாட்களுக்குள் ஒரு நேரத்தைத் தேர்ந்தெடுங்கள்.",
+  "callback.remove": "நினைவூட்டலை நீக்கு",
+  "callback.removed": "நினைவூட்டல் நீக்கப்பட்டது",
+  "callback.note": "இந்த நினைவூட்டலை நீங்கள் மட்டுமே பார்ப்பீர்கள்.",
+  "callback.dueTitle": "{name} ஐத் திரும்ப அழை",
+  "callback.dueVoice": "தவறிய குரல் அழைப்பு · {time}",
+  "callback.dueVideo": "தவறிய வீடியோ அழைப்பு · {time}",
+  "callback.call": "{name} ஐ அழை",
+  "callback.dismiss": "நினைவூட்டலை மூடு",
+  "callback.alertVoice": "{name} இடமிருந்து வந்த தவறிய குரல் அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
+  "callback.alertVideo": "{name} இடமிருந்து வந்த தவறிய வீடியோ அழைப்புக்கு நினைவூட்டல் அமைத்தீர்கள்.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

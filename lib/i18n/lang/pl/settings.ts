@@ -504,4 +504,10 @@ export const pl: Translation<typeof en> = {
   "privacy.protectIpSub": "Twoje połączenia przechodzą przez serwer przekaźnikowy Parley, więc osoby, do których dzwonisz, nie widzą Twojego adresu IP. Jakość połączenia może być nieco niższa.",
   "privacy.cameraEffects": "Zezwalaj na efekty kamery",
   "privacy.cameraEffectsSub": "Filtry i tła dla Twojej kamery w połączeniach wideo. Po wyłączeniu przycisk efektów jest ukryty.",
+  "privacy.callFiltering": "Połączenia od nieznajomych",
+  "privacy.callFilteringNote": "Nieznajomi to osoby, których nie ma w Twoich kontaktach. Połączenia od Twoich kontaktów zawsze dzwonią.",
+  "privacy.filterNever": "Dzwoń jak zwykle",
+  "privacy.filterNeverSub": "Każdy, kto może do Ciebie dzwonić, dodzwoni się normalnie.",
+  "privacy.filterAsk": "Pytaj, dlaczego dzwonią",
+  "privacy.filterAskSub": "Dzwoniący są proszeni o powiedzenie, kim są i dlaczego dzwonią. Gdy telefon dzwoni, widzisz ich słowa i decydujesz, czy odebrać.",
 };

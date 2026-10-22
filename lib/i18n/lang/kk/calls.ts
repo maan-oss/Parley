@@ -466,4 +466,66 @@ export const kk: Translation<typeof en> = {
   "effects.bg.forest": "Орман",
   "effects.bg.mountains": "Таулар",
   "info.title": "Қоңырау туралы ақпарат",
+  "guest.label": "{name} (қонақ)",
+  "guest.nameLabel": "Атыңыз",
+  "guest.namePlaceholder": "Атыңызды енгізіңіз",
+  "guest.note": "Parley аккаунты қажет емес. Ұйымдастырушы сізді кіргізеді, ал қоңырау соңынан соңына дейін шифрланған.",
+  "guest.signIn": "Оның орнына Parley-ге кіру",
+  "guest.openParley": "Parley ашу",
+  "guest.leftTitle": "Сіз қоңыраудан шықтыңыз",
+  "guest.leftThanks": "{name} қоңырауына қосылғаныңызға рахмет.",
+  "guest.leftThanksAnon": "Қоңырауға қосылғаныңызға рахмет.",
+  "guest.rejoin": "Қайта қосылу",
+  "guest.getParley": "Parley жүктеп алу",
+  "screening.title": "{name} бейтаныс адамдардан келетін қоңырауларды тексереді",
+  "screening.text": "Кім екеніңізді және неге қоңырау шалып жатқаныңызды айтыңыз. Қоңырау соғылғанда {name} сөздеріңізді көреді және жауап беру-бермеуді шешеді.",
+  "screening.label": "Неге қоңырау шалып жатырсыз",
+  "screening.placeholder": "Сәлеметсіз бе, бұл…",
+  "screening.speak": "Сөйлеу",
+  "screening.stopSpeaking": "Тоқтату",
+  "screening.listening": "Тыңдауда…",
+  "screening.send": "Жіберу",
+  "screening.sending": "Жіберілуде…",
+  "screening.left": "{count} қалды",
+  "screening.sent": "Жіберілді: {name}",
+  "screening.status": "Қоңырауыңыз тексерілуде",
+  "screening.ring": "Тексерілген қоңырау",
+  "screening.ringNote": "Контактілеріңізде жоқ",
+  "callback.remind": "Еске салу",
+  "callback.remindLong": "Кері қоңырау шалуды еске салу",
+  "callback.title": "{name} адамға кері қоңырау шалуды еске салу",
+  "callback.in30": "30 минуттан кейін",
+  "callback.in2h": "2 сағаттан кейін",
+  "callback.evening": "Бүгін кешке",
+  "callback.tomorrow": "Ертең таңертең",
+  "callback.custom": "Күн мен уақытты таңдау",
+  "callback.date": "Күні",
+  "callback.time": "Уақыт",
+  "callback.setAction": "Еске салғыш орнату",
+  "callback.setFor": "Еске салғыш орнатылды: {when}",
+  "callback.bubble": "Еске салғыш · {when}",
+  "callback.tomorrowAt": "Ертең, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Қазірден бастап бір минуттан 30 күнге дейінгі уақытты таңдаңыз.",
+  "callback.remove": "Еске салғышты жою",
+  "callback.removed": "Еске салғыш жойылды",
+  "callback.note": "Бұл еске салғышты тек сіз көресіз.",
+  "callback.dueTitle": "{name} адамға кері қоңырау шалу",
+  "callback.dueVoice": "Өткізіп алынған дауыстық қоңырау · {time}",
+  "callback.dueVideo": "Өткізіп алынған бейнеқоңырау · {time}",
+  "callback.call": "{name} адамға қоңырау шалу",
+  "callback.dismiss": "Еске салғышты жабу",
+  "callback.alertVoice": "{name} адамынан өткізіп алынған дауыстық қоңырау үшін еске салғыш орнаттыңыз.",
+  "callback.alertVideo": "{name} адамынан өткізіп алынған бейнеқоңырау үшін еске салғыш орнаттыңыз.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

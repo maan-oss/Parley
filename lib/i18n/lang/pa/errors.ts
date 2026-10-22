@@ -310,4 +310,9 @@ export const pa: Translation<typeof en> = {
   "calls.removedFromCall": "ਤੁਹਾਨੂੰ ਇਸ ਕਾਲ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ।",
   "calls.waitApproval": "ਹੋਸਟ ਵੱਲੋਂ ਤੁਹਾਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇਣ ਦੀ ਉਡੀਕ ਹੈ।",
   "calls.lobbyFull": "ਇਸ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਬਹੁਤ ਸਾਰੇ ਲੋਕ ਉਡੀਕ ਕਰ ਰਹੇ ਹਨ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "calls.guestSignedIn": "ਤੁਸੀਂ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੋ। ਇਸਦੀ ਬਜਾਏ ਆਪਣੇ ਖਾਤੇ ਨਾਲ ਸ਼ਾਮਲ ਹੋਵੋ।",
+  "calls.guestName": "ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਆਪਣਾ ਨਾਮ ਟਾਈਪ ਕਰੋ।",
+  "calls.reasonEmpty": "ਪਹਿਲਾਂ ਦੱਸੋ ਜਾਂ ਟਾਈਪ ਕਰੋ ਕਿ ਤੁਸੀਂ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹੋ।",
+  "calls.reminderUnavailable": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।",
+  "calls.reminderTime": "ਹੁਣ ਤੋਂ ਇੱਕ ਮਿੰਟ ਅਤੇ 30 ਦਿਨਾਂ ਦੇ ਵਿਚਕਾਰ ਦਾ ਸਮਾਂ ਚੁਣੋ।",
 };

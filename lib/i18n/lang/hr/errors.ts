@@ -318,4 +318,9 @@ export const hr: Translation<typeof en> = {
   "calls.removedFromCall": "Uklonjeni ste iz ovog poziva.",
   "calls.waitApproval": "Čeka se da vas domaćin pusti unutra.",
   "calls.lobbyFull": "Previše osoba čeka na pridruživanje ovom pozivu. Pokušajte ponovo kasnije.",
+  "calls.guestSignedIn": "Prijavljeni ste u Parley. Umjesto toga pridružite se svojim računom.",
+  "calls.guestName": "Upišite svoje ime da biste se pridružili.",
+  "calls.reasonEmpty": "Najprije recite ili upišite zašto zovete.",
+  "calls.reminderUnavailable": "Ovaj podsjetnik nije moguće postaviti.",
+  "calls.reminderTime": "Odaberite vrijeme od jedne minute do 30 dana od sada.",
 };

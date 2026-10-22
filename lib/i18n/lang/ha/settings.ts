@@ -488,4 +488,10 @@ export const ha: Translation<typeof en> = {
   "privacy.protectIpSub": "Kiraye-kirayenku suna wucewa ta sabar isarwa ta Parley, don haka mutanen da kuke kira ba za su iya ganin adireshin IP ɗinku ba. Ingancin kira na iya raguwa kaɗan.",
   "privacy.cameraEffects": "Ba da izinin tasirin kyamara",
   "privacy.cameraEffectsSub": "Matatu da bayanan baya don kyamararku a kiran bidiyo. Idan a kashe yake, za a ɓoye maɓallin tasirai.",
+  "privacy.callFiltering": "Kira daga mutanen da ba a sani ba",
+  "privacy.callFilteringNote": "Mutanen da ba a sani ba su ne waɗanda ba sa cikin abokan hulɗarku. Kira daga abokan hulɗarku koyaushe suna ringi.",
+  "privacy.filterNever": "Yi ringi kamar yadda aka saba",
+  "privacy.filterNeverSub": "Duk wanda zai iya kiran ku, kiransa zai yi ringi.",
+  "privacy.filterAsk": "Tambayi dalilin kiransu",
+  "privacy.filterAskSub": "Ana tambayar su su faɗi ko su wanene da kuma dalilin kiransu. Kuna ganin kalmominsu idan wayar ta yi ringi, kuma ku yanke shawarar ko za ku amsa.",
 };

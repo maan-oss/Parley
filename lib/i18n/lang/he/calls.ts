@@ -467,4 +467,66 @@ export const he: Translation<typeof en> = {
   "effects.bg.forest": "יער",
   "effects.bg.mountains": "הרים",
   "info.title": "פרטי השיחה",
+  "guest.label": "{name} (אורח)",
+  "guest.nameLabel": "השם שלך",
+  "guest.namePlaceholder": "הזן את השם שלך",
+  "guest.note": "אין צורך בחשבון Parley. המארח יכניס אותך, והשיחה מוצפנת מקצה לקצה.",
+  "guest.signIn": "היכנס ל-Parley במקום זאת",
+  "guest.openParley": "פתח את Parley",
+  "guest.leftTitle": "יצאת מהשיחה",
+  "guest.leftThanks": "תודה שהצטרפת לשיחה של {name}.",
+  "guest.leftThanksAnon": "תודה שהצטרפת לשיחה.",
+  "guest.rejoin": "הצטרף שוב",
+  "guest.getParley": "הורד את Parley",
+  "screening.title": "{name} מסנן/ת שיחות מאנשים לא מוכרים",
+  "screening.text": "אמור מי אתה ולמה אתה מתקשר. {name} יראה/תראה את המילים שלך כשהטלפון יצלצל, ויחליט/תחליט אם לענות.",
+  "screening.label": "למה אתה מתקשר",
+  "screening.placeholder": "היי, כאן…",
+  "screening.speak": "דבר",
+  "screening.stopSpeaking": "עצור",
+  "screening.listening": "מקשיב…",
+  "screening.send": "שלח",
+  "screening.sending": "שולח…",
+  "screening.left": "נותרו {count}",
+  "screening.sent": "נשלח אל {name}",
+  "screening.status": "השיחה שלך בסינון",
+  "screening.ring": "שיחה מסוננת",
+  "screening.ringNote": "לא באנשי הקשר שלך",
+  "callback.remind": "הזכר לי",
+  "callback.remindLong": "הזכר לי להתקשר בחזרה",
+  "callback.title": "הזכר לי להתקשר בחזרה ל-{name}",
+  "callback.in30": "בעוד 30 דקות",
+  "callback.in2h": "בעוד שעתיים",
+  "callback.evening": "הערב",
+  "callback.tomorrow": "מחר בבוקר",
+  "callback.custom": "בחר תאריך ושעה",
+  "callback.date": "תאריך",
+  "callback.time": "שעה",
+  "callback.setAction": "הגדר תזכורת",
+  "callback.setFor": "התזכורת נקבעה: {when}",
+  "callback.bubble": "תזכורת · {when}",
+  "callback.tomorrowAt": "מחר בשעה {time}",
+  "callback.dayAt": "{day} בשעה {time}",
+  "callback.badTime": "בחר שעה בין דקה אחת ל-30 ימים מעכשיו.",
+  "callback.remove": "הסר תזכורת",
+  "callback.removed": "התזכורת הוסרה",
+  "callback.note": "רק אתה רואה את התזכורת הזו.",
+  "callback.dueTitle": "התקשר בחזרה ל-{name}",
+  "callback.dueVoice": "שיחה קולית שלא נענתה · {time}",
+  "callback.dueVideo": "שיחת וידאו שלא נענתה · {time}",
+  "callback.call": "התקשר ל-{name}",
+  "callback.dismiss": "סגור תזכורת",
+  "callback.alertVoice": "הגדרת תזכורת לשיחה הקולית מ-{name} שלא נענתה.",
+  "callback.alertVideo": "הגדרת תזכורת לשיחת הווידאו מ-{name} שלא נענתה.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

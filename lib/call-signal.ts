@@ -31,6 +31,8 @@ export function parseSignal(value: unknown): SignalPayload | null {
       return isCallReaction(v.emoji) ? { kind: "react", emoji: v.emoji } : null;
     case "hand":
       return typeof v.up === "boolean" ? { kind: "hand", up: v.up } : null;
+    case "reason":
+      return typeof v.text === "string" && v.text.length > 0 && v.text.length <= 300 ? { kind: "reason", text: v.text } : null;
     default:
       return null;
   }

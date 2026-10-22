@@ -309,4 +309,9 @@ export const uz: Translation<typeof en> = {
   "calls.removedFromCall": "Siz bu qo‘ng‘iroqdan chiqarildingiz.",
   "calls.waitApproval": "Tashkilotchi sizni kiritishi kutilmoqda.",
   "calls.lobbyFull": "Bu qo‘ng‘iroqqa qo‘shilishni juda ko‘p odam kutmoqda. Keyinroq qayta urinib ko‘ring.",
+  "calls.guestSignedIn": "Siz Parley’ga kirgansiz. Buning o‘rniga hisobingiz bilan qo‘shiling.",
+  "calls.guestName": "Qo‘shilish uchun ismingizni kiriting.",
+  "calls.reasonEmpty": "Avval nega qo‘ng‘iroq qilayotganingizni ayting yoki yozing.",
+  "calls.reminderUnavailable": "Bu eslatmani qo‘yib bo‘lmaydi.",
+  "calls.reminderTime": "Hozirdan boshlab bir daqiqadan 30 kungacha bo‘lgan vaqtni tanlang.",
 };

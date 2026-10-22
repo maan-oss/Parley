@@ -490,4 +490,10 @@ export const sq: Translation<typeof en> = {
   "privacy.protectIpSub": "Telefonatat tuaja kalojnë përmes serverit ndërmjetës të Parley, kështu që personat që telefononi nuk mund ta shohin adresën tuaj IP. Cilësia e telefonatës mund të jetë pak më e ulët.",
   "privacy.cameraEffects": "Lejo efektet e kamerës",
   "privacy.cameraEffectsSub": "Filtra dhe sfonde për kamerën tuaj në telefonatat video. Kur është i çaktivizuar, butoni i efekteve fshihet.",
+  "privacy.callFiltering": "Telefonatat nga persona të panjohur",
+  "privacy.callFilteringNote": "Persona të panjohur janë ata që nuk janë në kontaktet tuaja. Telefonatat nga kontaktet tuaja bien gjithmonë zile.",
+  "privacy.filterNever": "Bie zilja si zakonisht",
+  "privacy.filterNeverSub": "Telefonatat nga kushdo që mund t’ju telefonojë bien zile si zakonisht.",
+  "privacy.filterAsk": "Pyet pse po telefonojnë",
+  "privacy.filterAskSub": "U kërkohet të thonë kush janë dhe pse po telefonojnë. Ju i shihni fjalët e tyre kur bie zilja dhe vendosni nëse do të përgjigjeni.",
 };

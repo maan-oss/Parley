@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { CalendarClock, Check, ChevronDown, CircleCheck, Link2, Phone, Video } from "lucide-react";
+import { AudioLines, CalendarClock, Check, ChevronDown, CircleCheck, Link2, Phone, Video } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Chat, Id } from "@/lib/types";
 import { groupCallHref } from "./group-call-screen";
@@ -15,7 +15,7 @@ import { ActionMenu, Avatar, Sheet, type MenuItem } from "./ui";
 // A group chat's call button, as WhatsApp has it since 2025: one camera key with a small arrow, which opens Voice call,
 // Video call, Select people, Send call link and Schedule call. While a call is going on in the group, it joins that call.
 export function GroupCallMenu({ chat }: { chat: Chat }) {
-  const { group, state } = useApp();
+  const { group, groupController, state } = useApp();
   const { t, dir } = useI18n();
   const router = useRouter();
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
@@ -29,6 +29,8 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
   const items: MenuItem[] = [
     { key: "voice", label: t("thread.call.voice"), icon: Phone, onSelect: () => router.push(groupCallHref(chat.id, "voice", live)) },
     { key: "video", label: t("thread.call.video"), icon: Video, onSelect: () => router.push(groupCallHref(chat.id, "video", live)) },
+    // A voice chat, as WhatsApp's: it rings no one, and shows docked in the chat for the group to join.
+    ...(live ? [] : [{ key: "voiceChat", label: t("group-call.voiceChat.start"), icon: AudioLines, onSelect: () => void groupController.start(chat.id, chat.name, chat.hue, "voice", { voiceChat: true }) }]),
     ...(live ? [] : [{ key: "select", label: t("calls.start.select"), icon: CircleCheck, onSelect: () => setSelecting(true), divider: true }]),
     { key: "link", label: t("calls.start.sendLink"), icon: Link2, onSelect: () => setLinking(true), divider: !!live },
     { key: "schedule", label: t("calls.header.schedule"), icon: CalendarClock, onSelect: () => setScheduling(true) },
@@ -50,17 +52,19 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
     <>
       <button
         type="button"
-        aria-label={live ? t("calls.start.join") : t("calls.start.call")}
-        title={live ? t("calls.start.join") : t("calls.start.call")}
+        aria-label={live?.voiceChat ? t("group-call.voiceChat.joinLabel") : live ? t("calls.start.join") : t("calls.start.call")}
+        title={live?.voiceChat ? t("group-call.voiceChat.joinLabel") : live ? t("calls.start.join") : t("calls.start.call")}
         aria-haspopup={live ? undefined : "menu"}
         onClick={(e) => {
+          // The group's voice chat is joined where it docks, in the chat.
+          if (live?.voiceChat) return here ? undefined : void groupController.join(chat.id, chat.name, chat.hue);
           if (live) return router.push(groupCallHref(chat.id, live.media, live));
           const r = e.currentTarget.getBoundingClientRect();
           setMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
         }}
         className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.94]"
       >
-        <Video size={20} strokeWidth={1.8} aria-hidden />
+        {live?.voiceChat ? <AudioLines size={20} strokeWidth={1.8} aria-hidden /> : <Video size={20} strokeWidth={1.8} aria-hidden />}
         {!live && <ChevronDown size={14} strokeWidth={2.2} aria-hidden />}
       </button>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />

@@ -309,4 +309,9 @@ export const bn: Translation<typeof en> = {
   "calls.removedFromCall": "আপনাকে এই কল থেকে সরানো হয়েছে।",
   "calls.waitApproval": "হোস্টের অনুমতির অপেক্ষা করা হচ্ছে।",
   "calls.lobbyFull": "এই কলে যোগ দেওয়ার জন্য অনেক বেশি মানুষ অপেক্ষা করছেন। পরে আবার চেষ্টা করুন।",
+  "calls.guestSignedIn": "আপনি Parley-তে সাইন ইন করে আছেন। বরং আপনার অ্যাকাউন্ট দিয়ে যোগ দিন।",
+  "calls.guestName": "যোগ দিতে আপনার নাম লিখুন।",
+  "calls.reasonEmpty": "আগে বলুন বা লিখুন আপনি কেন কল করছেন।",
+  "calls.reminderUnavailable": "এই রিমাইন্ডার সেট করা যাবে না।",
+  "calls.reminderTime": "এখন থেকে এক মিনিট থেকে 30 দিনের মধ্যে একটি সময় বেছে নিন।",
 };

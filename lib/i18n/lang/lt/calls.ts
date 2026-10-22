@@ -474,4 +474,66 @@ export const lt: Translation<typeof en> = {
   "effects.bg.forest": "Miškas",
   "effects.bg.mountains": "Kalnai",
   "info.title": "Skambučio informacija",
+  "guest.label": "{name} (svečias)",
+  "guest.nameLabel": "Jūsų vardas",
+  "guest.namePlaceholder": "Įveskite savo vardą",
+  "guest.note": "Parley paskyros nereikia. Organizatorius jus įleis, o skambutis šifruojamas visu keliu.",
+  "guest.signIn": "Prisijungti su Parley paskyra",
+  "guest.openParley": "Atidaryti Parley",
+  "guest.leftTitle": "Išėjote iš skambučio",
+  "guest.leftThanks": "Ačiū, kad prisijungėte prie {name} skambučio.",
+  "guest.leftThanksAnon": "Ačiū, kad prisijungėte prie skambučio.",
+  "guest.rejoin": "Prisijungti dar kartą",
+  "guest.getParley": "Gauti Parley",
+  "screening.title": "{name} tikrina nepažįstamų žmonių skambučius",
+  "screening.text": "Pasakykite, kas esate ir kodėl skambinate. {name} matys jūsų žodžius, kai skambės, ir nuspręs, ar atsiliepti.",
+  "screening.label": "Kodėl skambinate",
+  "screening.placeholder": "Sveiki, čia…",
+  "screening.speak": "Kalbėti",
+  "screening.stopSpeaking": "Sustabdyti",
+  "screening.listening": "Klausomasi…",
+  "screening.send": "Siųsti",
+  "screening.sending": "Siunčiama…",
+  "screening.left": "Liko: {count}",
+  "screening.sent": "Išsiųsta: {name}",
+  "screening.status": "Jūsų skambutis tikrinamas",
+  "screening.ring": "Patikrintas skambutis",
+  "screening.ringNote": "Nėra jūsų kontaktuose",
+  "callback.remind": "Priminti",
+  "callback.remindLong": "Priminti perskambinti",
+  "callback.title": "Priminti perskambinti: {name}",
+  "callback.in30": "Po 30 minučių",
+  "callback.in2h": "Po 2 valandų",
+  "callback.evening": "Šį vakarą",
+  "callback.tomorrow": "Rytoj ryte",
+  "callback.custom": "Pasirinkti datą ir laiką",
+  "callback.date": "Data",
+  "callback.time": "Laikas",
+  "callback.setAction": "Nustatyti priminimą",
+  "callback.setFor": "Priminimas nustatytas: {when}",
+  "callback.bubble": "Priminimas · {when}",
+  "callback.tomorrowAt": "Rytoj, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Pasirinkite laiką nuo 1 minutės iki 30 dienų nuo dabar.",
+  "callback.remove": "Pašalinti priminimą",
+  "callback.removed": "Priminimas pašalintas",
+  "callback.note": "Šį priminimą matote tik jūs.",
+  "callback.dueTitle": "Perskambinti: {name}",
+  "callback.dueVoice": "Praleistas balso skambutis · {time}",
+  "callback.dueVideo": "Praleistas vaizdo skambutis · {time}",
+  "callback.call": "Skambinti: {name}",
+  "callback.dismiss": "Uždaryti priminimą",
+  "callback.alertVoice": "Nustatėte priminimą dėl praleisto balso skambučio iš {name}.",
+  "callback.alertVideo": "Nustatėte priminimą dėl praleisto vaizdo skambučio iš {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

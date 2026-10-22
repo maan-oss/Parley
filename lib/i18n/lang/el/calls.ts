@@ -466,4 +466,66 @@ export const el: Translation<typeof en> = {
   "effects.bg.forest": "Δάσος",
   "effects.bg.mountains": "Βουνά",
   "info.title": "Πληροφορίες κλήσης",
+  "guest.label": "{name} (επισκέπτης)",
+  "guest.nameLabel": "Το όνομά σας",
+  "guest.namePlaceholder": "Πληκτρολογήστε το όνομά σας",
+  "guest.note": "Δεν χρειάζεστε λογαριασμό Parley. Ο οικοδεσπότης σάς επιτρέπει την είσοδο και η κλήση είναι κρυπτογραφημένη από άκρο σε άκρο.",
+  "guest.signIn": "Σύνδεση στο Parley αντί αυτού",
+  "guest.openParley": "Άνοιγμα του Parley",
+  "guest.leftTitle": "Αποχωρήσατε από την κλήση",
+  "guest.leftThanks": "Ευχαριστούμε που συμμετείχατε στην κλήση του/της {name}.",
+  "guest.leftThanksAnon": "Ευχαριστούμε που συμμετείχατε στην κλήση.",
+  "guest.rejoin": "Επιστροφή στην κλήση",
+  "guest.getParley": "Λήψη του Parley",
+  "screening.title": "Ο/Η {name} ελέγχει τις κλήσεις από άτομα που δεν γνωρίζει",
+  "screening.text": "Πείτε ποιος είστε και γιατί καλείτε. Ο/Η {name} βλέπει τα λόγια σας όταν χτυπάει το τηλέφωνο και αποφασίζει αν θα απαντήσει.",
+  "screening.label": "Γιατί καλείτε",
+  "screening.placeholder": "Γεια σας, είμαι…",
+  "screening.speak": "Ομιλία",
+  "screening.stopSpeaking": "Διακοπή",
+  "screening.listening": "Ακρόαση…",
+  "screening.send": "Αποστολή",
+  "screening.sending": "Αποστολή…",
+  "screening.left": "Απομένουν {count}",
+  "screening.sent": "Στάλθηκε στον/στην {name}",
+  "screening.status": "Γίνεται έλεγχος της κλήσης σας",
+  "screening.ring": "Κλήση με έλεγχο",
+  "screening.ringNote": "Δεν είναι στις επαφές σας",
+  "callback.remind": "Υπενθύμιση",
+  "callback.remindLong": "Υπενθύμιση για επανάκληση",
+  "callback.title": "Υπενθύμιση για επανάκληση στον/στην {name}",
+  "callback.in30": "Σε 30 λεπτά",
+  "callback.in2h": "Σε 2 ώρες",
+  "callback.evening": "Απόψε",
+  "callback.tomorrow": "Αύριο το πρωί",
+  "callback.custom": "Επιλογή ημερομηνίας και ώρας",
+  "callback.date": "Ημερομηνία",
+  "callback.time": "Ώρα",
+  "callback.setAction": "Ορισμός υπενθύμισης",
+  "callback.setFor": "Ορίστηκε υπενθύμιση για {when}",
+  "callback.bubble": "Υπενθύμιση · {when}",
+  "callback.tomorrowAt": "Αύριο, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Επιλέξτε ώρα από ένα λεπτό έως 30 ημέρες από τώρα.",
+  "callback.remove": "Κατάργηση υπενθύμισης",
+  "callback.removed": "Η υπενθύμιση καταργήθηκε",
+  "callback.note": "Μόνο εσείς βλέπετε αυτή την υπενθύμιση.",
+  "callback.dueTitle": "Επανάκληση στον/στην {name}",
+  "callback.dueVoice": "Αναπάντητη φωνητική κλήση · {time}",
+  "callback.dueVideo": "Αναπάντητη βιντεοκλήση · {time}",
+  "callback.call": "Κλήση στον/στην {name}",
+  "callback.dismiss": "Παράβλεψη υπενθύμισης",
+  "callback.alertVoice": "Ορίσατε υπενθύμιση για την αναπάντητη φωνητική κλήση από τον/την {name}.",
+  "callback.alertVideo": "Ορίσατε υπενθύμιση για την αναπάντητη βιντεοκλήση από τον/την {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

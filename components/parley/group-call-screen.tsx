@@ -398,14 +398,19 @@ export function GroupStage({
   const current = sheet ? (tiles.find((x) => x.key === sheet.key) ?? null) : null;
   const currentPeer = current && !current.mine ? group.peers.find((p) => p.id === current.key) : undefined;
   const person = (id: Id) => state.users[id];
-  const firstName = (id: Id) => person(id)?.name.split(" ")[0] ?? t("common.someone");
+  // A guest's name as the call shows it: "Name (Guest)".
+  const guestly = (id: Id, name: string) => (person(id)?.guest ? t("calls.guest.label", { name }) : name);
+  const firstName = (id: Id) => guestly(id, person(id)?.name.split(" ")[0] ?? t("common.someone"));
+  const fullName = (id: Id) => guestly(id, person(id)?.name ?? t("common.someone"));
+  // A guest can't message anyone, and nobody can message a guest: they have no account.
+  const iAmGuest = state.me.guest === true;
   const notices: NoticeItem[] = group.notices.map((n) => {
     const u = person(n.userId);
     const name = firstName(n.userId);
     const text =
       n.kind === "joined" ? t("calls.notice.joined", { name }) : n.kind === "left" ? t("calls.notice.left", { name }) : n.kind === "hand" ? t("calls.notice.hand", { name }) : t("calls.notice.mutedYou", { name });
     const line = n.kind === "joined" ? t("calls.notice.joinedLine") : n.kind === "left" ? t("calls.notice.leftLine") : n.kind === "hand" ? t("calls.notice.handLine") : t("calls.notice.mutedYouLine");
-    return { id: n.id, name: u?.name ?? t("common.someone"), hue: u?.hue ?? 200, photo: u?.photo, line, text };
+    return { id: n.id, name: fullName(n.userId), hue: u?.hue ?? 200, photo: u?.photo, line, text };
   });
   const message = async (userId: Id) => {
     setSheet(null);
@@ -442,7 +447,7 @@ export function GroupStage({
     toast(r.ok ? t("calls.remove.done", { name: x.name }) : errorText(r));
   };
   const asking = waiting[0];
-  const askingName = asking ? (person(asking)?.name ?? t("common.someone")) : "";
+  const askingName = asking ? fullName(asking) : "";
   return (
     <>
       <CallGrid tiles={tiles} pinned={pin} layout={layout} speaker={speaker} reactions={group.reactions} onPress={(x) => setSheet(x)} onSpeaking={onSpeaking} />
@@ -540,7 +545,7 @@ export function GroupStage({
                     }}
                   />
                 )}
-                <SheetAction icon={MessageSquareText} label={t("calls.tile.message", { name: current.name })} onClick={() => void message(current.key)} />
+                {!iAmGuest && !person(current.key)?.guest && <SheetAction icon={MessageSquareText} label={t("calls.tile.message", { name: current.name })} onClick={() => void message(current.key)} />}
                 {host && (
                   <SheetAction
                     icon={UserMinus}
@@ -587,7 +592,7 @@ export function GroupStage({
             <ul>
               {waiting.map((id) => {
                 const u = person(id);
-                const name = u?.name ?? t("common.someone");
+                const name = fullName(id);
                 return (
                   <li key={id} className="flex items-center gap-3 px-5 py-2">
                     <Avatar name={name} hue={u?.hue ?? 200} photo={u?.photo} size={40} />
@@ -701,9 +706,12 @@ export function GroupStage({
               <button type="button" onClick={() => void remove(removing, false)} className="h-12 rounded-full bg-(--call-end) text-[15.5px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end-hover) active:scale-[0.98] focus-light">
                 {t("calls.remove.remove")}
               </button>
-              <button type="button" onClick={() => void remove(removing, true)} className="h-12 rounded-full bg-white/[0.1] text-[15.5px] font-semibold text-white transition-[transform,background-color] hover:bg-white/[0.16] active:scale-[0.98] focus-light">
-                {t("calls.remove.block")}
-              </button>
+              {/* A guest has no account to block: Remove only, as WhatsApp offers for guests. */}
+              {!person(removing.key)?.guest && (
+                <button type="button" onClick={() => void remove(removing, true)} className="h-12 rounded-full bg-white/[0.1] text-[15.5px] font-semibold text-white transition-[transform,background-color] hover:bg-white/[0.16] active:scale-[0.98] focus-light">
+                  {t("calls.remove.block")}
+                </button>
+              )}
               <button type="button" onClick={() => setRemoving(null)} className="h-12 rounded-full text-[15.5px] font-semibold text-(--call-dim) transition-colors hover:bg-white/[0.06] hover:text-white focus-light">
                 {t("common.cancel")}
               </button>
@@ -716,7 +724,14 @@ export function GroupStage({
 }
 
 // Everyone in a group call as tiles: the others in the order they came, and you last, as WhatsApp does.
-export function callTiles(group: GroupView, inCall: boolean, me: { name: string; full: string; hue: number; photo?: string }, users: Record<Id, { name: string; hue: number; photo?: string } | undefined>, words: { someone: string; connecting: string; failed: string }): Tile[] {
+// A guest (no account) is named as WhatsApp names them: "Name (Guest)", on the tile and everywhere in the call.
+export function callTiles(
+  group: GroupView,
+  inCall: boolean,
+  me: { name: string; full: string; hue: number; photo?: string },
+  users: Record<Id, { name: string; hue: number; photo?: string; guest?: boolean } | undefined>,
+  words: { someone: string; connecting: string; failed: string; guest?: (name: string) => string },
+): Tile[] {
   if (!inCall) return [];
   const mine: Tile = {
     key: "me",
@@ -735,10 +750,11 @@ export function callTiles(group: GroupView, inCall: boolean, me: { name: string;
   return [
     ...group.peers.map((p): Tile => {
       const u = users[p.id];
+      const asGuest = (name: string) => (u?.guest && words.guest ? words.guest(name) : name);
       return {
         key: p.id,
-        name: u?.name.split(" ")[0] ?? words.someone,
-        full: u?.name ?? words.someone,
+        name: u ? asGuest(u.name.split(" ")[0]) : words.someone,
+        full: u ? asGuest(u.name) : words.someone,
         hue: u?.hue ?? 200,
         photo: u?.photo,
         video: p.video && !!p.stream,
@@ -908,6 +924,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
     someone: t("common.someone"),
     connecting: t("calls.status.connecting"),
     failed: t("calls.tile.failed"),
+    guest: (name) => t("calls.guest.label", { name }),
   });
   const deviceStop = ended && group.endReason === "permission" && !!group.error;
 
@@ -1021,7 +1038,8 @@ export function GroupCallBanner({ chatId }: { chatId: Id }) {
   const router = useRouter();
   const live = group.live[chatId];
   const inThis = group.chatId === chatId && group.phase === "live";
-  const show = !!live && !inThis;
+  // A voice chat shows docked at the foot of the chat instead (voice-chat.tsx).
+  const show = !!live && !inThis && !live.voiceChat;
   return (
     <AnimatePresence initial={false}>
       {show && live && (

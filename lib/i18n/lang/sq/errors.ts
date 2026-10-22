@@ -311,4 +311,9 @@ export const sq: Translation<typeof en> = {
   "calls.removedFromCall": "U hoqët nga kjo telefonatë.",
   "calls.waitApproval": "Po pritet që organizatori t’ju lejojë të hyni.",
   "calls.lobbyFull": "Shumë persona po presin të bashkohen me këtë telefonatë. Provoni përsëri më vonë.",
+  "calls.guestSignedIn": "Keni hyrë në Parley. Bashkohuni më mirë me llogarinë tuaj.",
+  "calls.guestName": "Shkruani emrin tuaj për t’u bashkuar.",
+  "calls.reasonEmpty": "Fillimisht thoni ose shkruani pse po telefononi.",
+  "calls.reminderUnavailable": "Kjo kujtesë nuk mund të vendoset.",
+  "calls.reminderTime": "Zgjidhni një kohë nga një minutë deri në 30 ditë nga tani.",
 };

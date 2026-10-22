@@ -488,4 +488,10 @@ export const de: Translation<typeof en> = {
   "privacy.protectIpSub": "Ihre Anrufe laufen über den Relay-Server von Parley, sodass die Personen, die Sie anrufen, Ihre IP-Adresse nicht sehen können. Die Anrufqualität kann etwas geringer sein.",
   "privacy.cameraEffects": "Kameraeffekte erlauben",
   "privacy.cameraEffectsSub": "Filter und Hintergründe für Ihre Kamera in Videoanrufen. Wenn ausgeschaltet, wird die Effekte-Schaltfläche ausgeblendet.",
+  "privacy.callFiltering": "Anrufe von unbekannten Personen",
+  "privacy.callFilteringNote": "Unbekannte Personen sind Personen, die nicht in Ihren Kontakten sind. Anrufe von Ihren Kontakten klingeln immer.",
+  "privacy.filterNever": "Wie gewohnt klingeln",
+  "privacy.filterNeverSub": "Alle, die Sie anrufen können, kommen durch.",
+  "privacy.filterAsk": "Nach dem Grund des Anrufs fragen",
+  "privacy.filterAskSub": "Anrufende werden gebeten zu sagen, wer sie sind und warum sie anrufen. Sie sehen ihre Worte, wenn es klingelt, und entscheiden, ob Sie annehmen.",
 };

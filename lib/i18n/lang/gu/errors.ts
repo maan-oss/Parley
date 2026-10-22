@@ -311,4 +311,9 @@ export const gu: Translation<typeof en> = {
   "calls.removedFromCall": "તમને આ કૉલમાંથી દૂર કરવામાં આવ્યા છે.",
   "calls.waitApproval": "હોસ્ટ તમને અંદર આવવા દે તેની રાહ જોવાઈ રહી છે.",
   "calls.lobbyFull": "આ કૉલમાં જોડાવા માટે ઘણા બધા લોકો રાહ જોઈ રહ્યા છે. થોડી વાર પછી ફરી પ્રયાસ કરો.",
+  "calls.guestSignedIn": "તમે Parley માં સાઇન ઇન છો. તેના બદલે તમારા એકાઉન્ટથી જોડાઓ.",
+  "calls.guestName": "જોડાવા માટે તમારું નામ લખો.",
+  "calls.reasonEmpty": "પહેલાં બોલો અથવા લખો કે તમે શા માટે કૉલ કરી રહ્યા છો.",
+  "calls.reminderUnavailable": "આ રિમાઇન્ડર સેટ કરી શકાતું નથી.",
+  "calls.reminderTime": "હવેથી એક મિનિટથી 30 દિવસની વચ્ચેનો સમય પસંદ કરો.",
 };

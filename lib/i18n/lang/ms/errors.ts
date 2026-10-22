@@ -310,4 +310,9 @@ export const ms: Translation<typeof en> = {
   "calls.removedFromCall": "Anda telah dialih keluar daripada panggilan ini.",
   "calls.waitApproval": "Menunggu hos membenarkan anda masuk.",
   "calls.lobbyFull": "Terlalu ramai orang sedang menunggu untuk menyertai panggilan ini. Cuba lagi kemudian.",
+  "calls.guestSignedIn": "Anda telah log masuk ke Parley. Sertai dengan akaun anda sebaliknya.",
+  "calls.guestName": "Taip nama anda untuk menyertai.",
+  "calls.reasonEmpty": "Nyatakan atau taip sebab anda memanggil dahulu.",
+  "calls.reminderUnavailable": "Peringatan ini tidak dapat ditetapkan.",
+  "calls.reminderTime": "Pilih masa antara satu minit hingga 30 hari dari sekarang.",
 };

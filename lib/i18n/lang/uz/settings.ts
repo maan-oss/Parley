@@ -488,4 +488,10 @@ export const uz: Translation<typeof en> = {
   "privacy.protectIpSub": "Qo‘ng‘iroqlaringiz Parley’ning relay serveri orqali o‘tadi, shuning uchun siz qo‘ng‘iroq qilgan odamlar IP manzilingizni ko‘ra olmaydi. Qo‘ng‘iroq sifati biroz pasayishi mumkin.",
   "privacy.cameraEffects": "Kamera effektlariga ruxsat berish",
   "privacy.cameraEffectsSub": "Video qo‘ng‘iroqlarda kamerangiz uchun filtrlar va fonlar. O‘chirilsa, effektlar tugmasi yashiriladi.",
+  "privacy.callFiltering": "Notanish odamlardan qo‘ng‘iroqlar",
+  "privacy.callFilteringNote": "Notanish odamlar — kontaktlaringizda bo‘lmagan odamlar. Kontaktlaringizdan kelgan qo‘ng‘iroqlar doim jiringlaydi.",
+  "privacy.filterNever": "Odatdagidek jiringlasin",
+  "privacy.filterNeverSub": "Sizga qo‘ng‘iroq qila oladigan har kimning qo‘ng‘irog‘i jiringlaydi.",
+  "privacy.filterAsk": "Nega qo‘ng‘iroq qilayotganini so‘rash",
+  "privacy.filterAskSub": "Ulardan kimligini va nega qo‘ng‘iroq qilayotganini aytish so‘raladi. Qo‘ng‘iroq jiringlaganda ularning so‘zlarini ko‘rasiz va javob berish-bermaslikni hal qilasiz.",
 };

@@ -67,10 +67,15 @@ export interface CallView {
   waiting: { callId: string; from: User; media: CallMedia } | null;
   // People were added to this call, so it moved to a room of its own (a call link's room): the screen goes there.
   movedTo: string | null;
+  // Call filtering: the person being called has this caller say why they're calling first ("screen"), and it's been sent
+  // ("sent"). For the person called: why the caller says they're calling (the ring of a screened call), once opened.
+  screening: "screen" | "sent" | null;
+  reason: string | null;
 }
 
 interface CallApi {
-  placeCall(otherId: string, media: CallMedia): Promise<{ ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" } | Failure>;
+  placeCall(otherId: string, media: CallMedia): Promise<{ ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" } | Failure>;
+  screenReason(callId: string, cipher: string): Promise<{ ok: true; status?: string } | Failure>;
   answerCall(callId: string, accept: boolean): Promise<{ ok: true } | Failure>;
   hangUp(callId: string): Promise<{ ok: true } | Failure>;
   // The setup signals go to the server sealed (lib/call-signal.ts): `seal` for the other person's devices, `open` for
@@ -115,7 +120,12 @@ const EMPTY: CallView = {
   calleeBusy: false,
   waiting: null,
   movedTo: null,
+  screening: null,
+  reason: null,
 };
+
+// The longest reason a screened caller can give.
+export const MAX_REASON_CHARS = 300;
 
 // How long a dropped connection is given to come back before the call ends, and how often it is tried again meanwhile.
 const RECONNECT_GIVE_UP_MS = 30_000;
@@ -234,7 +244,27 @@ export class CallController {
     if (!res.ok) return this.finish("failed", res);
     if (res.status === "unavailable") return this.finish("unavailable");
     if (res.status === "busy") return this.finish("busy");
-    this.set({ callId: res.callId ?? null, calleeBusy: res.status === "waiting" });
+    this.set({ callId: res.callId ?? null, calleeBusy: res.status === "waiting", screening: res.status === "screen" ? "screen" : null });
+  }
+
+  // A screened call (the person being called filters unknown callers): says why this person is calling. The words are
+  // sealed to the other person's devices; the server can't read them. Then it rings for them.
+  async sendReason(text: string): Promise<{ ok: true } | Failure> {
+    const { callId, other, phase, screening } = this.view;
+    const words = text.replace(/\s+/g, " ").trim().slice(0, MAX_REASON_CHARS);
+    if (!callId || !other || phase !== "outgoing" || screening !== "screen") return failure("calls.ended");
+    if (!words) return failure("calls.reasonEmpty");
+    let sealed: SealedSignal;
+    try {
+      sealed = await this.api.seal(other.id, { kind: "reason", text: words });
+    } catch {
+      return failure("calls.mediaFailed");
+    }
+    const res = await this.api.screenReason(callId, sealed.cipher);
+    if (!res.ok) return res;
+    // `reason` holds the words sent, for the caller's screen.
+    if (this.view.callId === callId) this.set({ screening: "sent", reason: words });
+    return { ok: true };
   }
 
   // Answers the call ringing. `camera: false` answers a video call with this person's camera off, as WhatsApp's
@@ -553,7 +583,17 @@ export class CallController {
           return;
         }
         this.reset();
-        this.set({ phase: "incoming", callId: event.callId, other: event.from, media: event.media, direction: "in", endReason: null, remoteMuted: false, reactions: [] });
+        this.set({ phase: "incoming", callId: event.callId, other: event.from, media: event.media, direction: "in", endReason: null, remoteMuted: false, reactions: [], reason: null });
+        // A screened call: why they're calling, opened on this device.
+        if (typeof event.reason === "string") {
+          const callId = event.callId;
+          void this.api
+            .open(event.from.id, { kind: "sealed", cipher: event.reason })
+            .then((payload) => {
+              if (payload?.kind === "reason" && this.view.callId === callId) this.set({ reason: payload.text });
+            })
+            .catch(() => {});
+        }
         return;
       }
       case "accepted": {

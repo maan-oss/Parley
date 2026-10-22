@@ -7,9 +7,12 @@ import { sweepStatuses } from "./statuses";
 import { deliverDue } from "./scheduled";
 import { sweepStaleUploads } from "./uploads";
 import { sweepAttempts } from "./security";
+import { sweepGuests } from "./guests";
+import { inAnyCall } from "./calls";
 import type { State } from "../types";
 
-// Reminders for scheduled calls: five minutes before, and for ten minutes after the start time.
+// Reminders for scheduled calls: five minutes before, and for ten minutes after the start time. Reminders to call
+// someone back after a missed call, when their time comes.
 // Runs inside the Node server (see instrumentation.ts). People with Parley open get an in-app reminder instead.
 // The alert is written in the language saved in the person's own settings (the one their app shows), so the
 // service worker can show it as it comes.
@@ -60,6 +63,22 @@ async function tick() {
         url: "/calls",
       });
     }
+    // Reminders to call someone back, set on a missed call: when their time comes, for up to ten minutes after.
+    for (const r of doc.callbacks ?? []) {
+      if (r.at > now || r.at < now - 10 * 60_000) continue;
+      const first = await one<{ key: string }>("INSERT INTO call_reminders (key, sent_at) VALUES (?, ?) ON CONFLICT (key) DO NOTHING RETURNING key", [`back:${row.user_id}:${r.id}`, now]);
+      if (!first) continue;
+      const lang = parseLang(doc.settings.language);
+      const person = doc.users[r.userId];
+      const name = person?.name ?? t(lang, "calls.link.someone");
+      const chat = doc.chats.find((c) => c.kind === "direct" && c.memberIds.includes(r.userId) && !c.exited);
+      void pushToUser(row.user_id, {
+        title: t(lang, "calls.callback.dueTitle", { name }),
+        body: t(lang, r.media === "video" ? "calls.callback.alertVideo" : "calls.callback.alertVoice", { name: name.split(" ")[0] }),
+        tag: `back-${r.id}`,
+        url: chat ? `/chats/${chat.id}` : "/calls",
+      });
+    }
   }
   await run("DELETE FROM call_reminders WHERE sent_at < ?", [now - 2 * 24 * 60 * 60_000]);
 }
@@ -71,6 +90,8 @@ export function stopScheduler() {
   g.__parleyScheduler = undefined;
   g.__parleyDue = undefined;
 }
+
+let guestsSweptAt = 0;
 
 export function startScheduler() {
   if (g.__parleyScheduler) return;
@@ -100,6 +121,17 @@ export function startScheduler() {
         await sweepAttempts();
       } catch (err) {
         console.error("upload and attempt sweep", err);
+      }
+      // Guest accounts (call links without an account) older than a day, every ten minutes.
+      if (Date.now() - guestsSweptAt > 10 * 60_000) {
+        guestsSweptAt = Date.now();
+        try {
+          const live = new Set<string>();
+          for (const { id } of await all<{ id: string }>("SELECT id FROM users WHERE id LIKE 'gu\\_%' ESCAPE '\\'")) if (await inAnyCall(id)) live.add(id);
+          await sweepGuests((id) => live.has(id));
+        } catch (err) {
+          console.error("guest sweep", err);
+        }
       }
     }),
     30_000,

@@ -488,4 +488,10 @@ export const fr: Translation<typeof en> = {
   "privacy.protectIpSub": "Vos appels passent par le relais de Parley, pour que les personnes que vous appelez ne puissent pas voir votre adresse IP. La qualité des appels peut être légèrement inférieure.",
   "privacy.cameraEffects": "Autoriser les effets de caméra",
   "privacy.cameraEffectsSub": "Filtres et arrière-plans pour votre caméra pendant les appels vidéo. Si l’option est désactivée, le bouton des effets est masqué.",
+  "privacy.callFiltering": "Appels de personnes inconnues",
+  "privacy.callFilteringNote": "Les personnes inconnues sont celles qui ne sont pas dans vos contacts. Les appels de vos contacts sonnent toujours.",
+  "privacy.filterNever": "Sonner normalement",
+  "privacy.filterNeverSub": "Les appels de toute personne pouvant vous appeler sonnent.",
+  "privacy.filterAsk": "Demander la raison de l’appel",
+  "privacy.filterAskSub": "On leur demande de dire qui elles sont et pourquoi elles appellent. Vous voyez leurs mots quand votre téléphone sonne et décidez de répondre ou non.",
 };

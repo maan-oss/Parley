@@ -466,4 +466,66 @@ export const hi: Translation<typeof en> = {
   "effects.bg.forest": "जंगल",
   "effects.bg.mountains": "पहाड़",
   "info.title": "कॉल की जानकारी",
+  "guest.label": "{name} (मेहमान)",
+  "guest.nameLabel": "आपका नाम",
+  "guest.namePlaceholder": "अपना नाम लिखें",
+  "guest.note": "आपको Parley अकाउंट की ज़रूरत नहीं है। होस्ट आपको अंदर आने देंगे, और कॉल एंड-टू-एंड एन्क्रिप्टेड है।",
+  "guest.signIn": "इसके बजाय Parley में साइन इन करें",
+  "guest.openParley": "Parley खोलें",
+  "guest.leftTitle": "आपने कॉल छोड़ दी",
+  "guest.leftThanks": "{name} की कॉल में शामिल होने के लिए धन्यवाद।",
+  "guest.leftThanksAnon": "कॉल में शामिल होने के लिए धन्यवाद।",
+  "guest.rejoin": "फिर से शामिल हों",
+  "guest.getParley": "Parley पाएँ",
+  "screening.title": "{name} अनजान लोगों की कॉल स्क्रीन करते हैं",
+  "screening.text": "बताएँ कि आप कौन हैं और क्यों कॉल कर रहे हैं। घंटी बजने पर {name} आपके शब्द देखेंगे, और तय करेंगे कि जवाब देना है या नहीं।",
+  "screening.label": "आप क्यों कॉल कर रहे हैं",
+  "screening.placeholder": "नमस्ते, मैं…",
+  "screening.speak": "बोलें",
+  "screening.stopSpeaking": "रोकें",
+  "screening.listening": "सुन रहे हैं…",
+  "screening.send": "भेजें",
+  "screening.sending": "भेजा जा रहा है…",
+  "screening.left": "{count} बाकी",
+  "screening.sent": "{name} को भेजा गया",
+  "screening.status": "आपकी कॉल स्क्रीन की जा रही है",
+  "screening.ring": "स्क्रीन की गई कॉल",
+  "screening.ringNote": "आपके कॉन्टैक्ट में नहीं",
+  "callback.remind": "मुझे याद दिलाएँ",
+  "callback.remindLong": "वापस कॉल करने के लिए याद दिलाएँ",
+  "callback.title": "मुझे {name} को वापस कॉल करने के लिए याद दिलाएँ",
+  "callback.in30": "30 मिनट में",
+  "callback.in2h": "2 घंटे में",
+  "callback.evening": "आज शाम",
+  "callback.tomorrow": "कल सुबह",
+  "callback.custom": "तारीख और समय चुनें",
+  "callback.date": "तारीख",
+  "callback.time": "समय",
+  "callback.setAction": "रिमाइंडर सेट करें",
+  "callback.setFor": "{when} के लिए रिमाइंडर सेट हो गया",
+  "callback.bubble": "रिमाइंडर · {when}",
+  "callback.tomorrowAt": "कल, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "अभी से एक मिनट से 30 दिन के बीच का समय चुनें।",
+  "callback.remove": "रिमाइंडर हटाएँ",
+  "callback.removed": "रिमाइंडर हटा दिया गया",
+  "callback.note": "यह रिमाइंडर सिर्फ़ आपको दिखता है।",
+  "callback.dueTitle": "{name} को वापस कॉल करें",
+  "callback.dueVoice": "मिस्ड वॉइस कॉल · {time}",
+  "callback.dueVideo": "मिस्ड वीडियो कॉल · {time}",
+  "callback.call": "{name} को कॉल करें",
+  "callback.dismiss": "रिमाइंडर बंद करें",
+  "callback.alertVoice": "आपने {name} की मिस्ड वॉइस कॉल के लिए रिमाइंडर सेट किया है।",
+  "callback.alertVideo": "आपने {name} की मिस्ड वीडियो कॉल के लिए रिमाइंडर सेट किया है।",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

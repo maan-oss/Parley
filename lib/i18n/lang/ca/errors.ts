@@ -311,4 +311,9 @@ export const ca: Translation<typeof en> = {
   "calls.removedFromCall": "L’han tret d’aquesta trucada.",
   "calls.waitApproval": "Esperant que l’amfitrió l’admeti.",
   "calls.lobbyFull": "Hi ha massa persones esperant per unir-se a aquesta trucada. Torni-ho a provar més tard.",
+  "calls.guestSignedIn": "Ha iniciat sessió a Parley. Uneixi’s amb el seu compte.",
+  "calls.guestName": "Escrigui el seu nom per unir-se.",
+  "calls.reasonEmpty": "Primer digui o escrigui per què truca.",
+  "calls.reminderUnavailable": "No es pot definir aquest recordatori.",
+  "calls.reminderTime": "Triï una hora entre d’aquí a un minut i d’aquí a 30 dies.",
 };

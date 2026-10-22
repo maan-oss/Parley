@@ -311,4 +311,9 @@ export const nl: Translation<typeof en> = {
   "calls.removedFromCall": "U bent uit deze oproep verwijderd.",
   "calls.waitApproval": "Wachten tot de organisator u binnenlaat.",
   "calls.lobbyFull": "Er wachten te veel mensen om deel te nemen aan deze oproep. Probeer het later opnieuw.",
+  "calls.guestSignedIn": "U bent ingelogd bij Parley. Neem in plaats daarvan deel met uw account.",
+  "calls.guestName": "Typ uw naam om deel te nemen.",
+  "calls.reasonEmpty": "Zeg of typ eerst waarom u belt.",
+  "calls.reminderUnavailable": "Deze herinnering kan niet worden ingesteld.",
+  "calls.reminderTime": "Kies een tijdstip tussen één minuut en 30 dagen vanaf nu.",
 };

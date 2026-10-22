@@ -494,4 +494,66 @@ export const pl: Translation<typeof en> = {
   "effects.bg.forest": "Las",
   "effects.bg.mountains": "Góry",
   "info.title": "Informacje o połączeniu",
+  "guest.label": "{name} (gość)",
+  "guest.nameLabel": "Twoje imię",
+  "guest.namePlaceholder": "Wpisz swoje imię",
+  "guest.note": "Nie potrzebujesz konta Parley. Organizator Cię wpuści, a rozmowa jest szyfrowana end-to-end.",
+  "guest.signIn": "Zamiast tego zaloguj się do Parley",
+  "guest.openParley": "Otwórz Parley",
+  "guest.leftTitle": "Nie jesteś już w rozmowie",
+  "guest.leftThanks": "Dziękujemy za dołączenie do rozmowy z {name}.",
+  "guest.leftThanksAnon": "Dziękujemy za dołączenie do rozmowy.",
+  "guest.rejoin": "Dołącz ponownie",
+  "guest.getParley": "Pobierz Parley",
+  "screening.title": "{name} filtruje połączenia od nieznajomych",
+  "screening.text": "Powiedz, kim jesteś i dlaczego dzwonisz. {name} zobaczy Twoje słowa, gdy zadzwoni telefon, i zdecyduje, czy odebrać.",
+  "screening.label": "Dlaczego dzwonisz",
+  "screening.placeholder": "Cześć, tu…",
+  "screening.speak": "Mów",
+  "screening.stopSpeaking": "Zatrzymaj",
+  "screening.listening": "Słucham…",
+  "screening.send": "Wyślij",
+  "screening.sending": "Wysyłanie…",
+  "screening.left": "Pozostało: {count}",
+  "screening.sent": "Wysłano do: {name}",
+  "screening.status": "Twoje połączenie jest filtrowane",
+  "screening.ring": "Filtrowane połączenie",
+  "screening.ringNote": "Nie ma w Twoich kontaktach",
+  "callback.remind": "Przypomnij mi",
+  "callback.remindLong": "Przypomnij mi o oddzwonieniu",
+  "callback.title": "Przypomnij mi o oddzwonieniu do {name}",
+  "callback.in30": "Za 30 minut",
+  "callback.in2h": "Za 2 godziny",
+  "callback.evening": "Dziś wieczorem",
+  "callback.tomorrow": "Jutro rano",
+  "callback.custom": "Wybierz datę i godzinę",
+  "callback.date": "Data",
+  "callback.time": "Godzina",
+  "callback.setAction": "Ustaw przypomnienie",
+  "callback.setFor": "Ustawiono przypomnienie: {when}",
+  "callback.bubble": "Przypomnienie · {when}",
+  "callback.tomorrowAt": "Jutro o {time}",
+  "callback.dayAt": "{day} o {time}",
+  "callback.badTime": "Wybierz termin od 1 minuty do 30 dni od teraz.",
+  "callback.remove": "Usuń przypomnienie",
+  "callback.removed": "Usunięto przypomnienie",
+  "callback.note": "Tylko Ty widzisz to przypomnienie.",
+  "callback.dueTitle": "Oddzwoń do {name}",
+  "callback.dueVoice": "Nieodebrane połączenie głosowe · {time}",
+  "callback.dueVideo": "Nieodebrane połączenie wideo · {time}",
+  "callback.call": "Zadzwoń do {name}",
+  "callback.dismiss": "Zamknij przypomnienie",
+  "callback.alertVoice": "Ustawiono przypomnienie o nieodebranym połączeniu głosowym od {name}.",
+  "callback.alertVideo": "Ustawiono przypomnienie o nieodebranym połączeniu wideo od {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

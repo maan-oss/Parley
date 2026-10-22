@@ -309,4 +309,9 @@ export const zu: Translation<typeof en> = {
   "calls.removedFromCall": "Ususiwe kule kholi.",
   "calls.waitApproval": "Silinde umsingathi ukuthi akungenise.",
   "calls.lobbyFull": "Baningi kakhulu abantu abalinde ukujoyina le kholi. Zama futhi ngemva kwesikhathi.",
+  "calls.guestSignedIn": "Ungenile ku-Parley. Joyina nge-akhawunti yakho esikhundleni salokho.",
+  "calls.guestName": "Bhala igama lakho ukuze ujoyine.",
+  "calls.reasonEmpty": "Qala ngokusho noma ubhale ukuthi kungani ushayela.",
+  "calls.reminderUnavailable": "Lesi sikhumbuzo asikwazi ukusethwa.",
+  "calls.reminderTime": "Khetha isikhathi esiphakathi komzuzu owodwa nezinsuku ezingu-30 kusukela manje.",
 };

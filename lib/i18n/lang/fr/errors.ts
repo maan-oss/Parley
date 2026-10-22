@@ -311,4 +311,9 @@ export const fr: Translation<typeof en> = {
   "calls.removedFromCall": "Vous ne faites plus partie de cet appel.",
   "calls.waitApproval": "En attente de l’accord de l’organisateur.",
   "calls.lobbyFull": "Trop de personnes attendent de rejoindre cet appel. Réessayez plus tard.",
+  "calls.guestSignedIn": "Vous êtes connecté à Parley. Rejoignez plutôt l’appel avec votre compte.",
+  "calls.guestName": "Saisissez votre nom pour rejoindre l’appel.",
+  "calls.reasonEmpty": "Dites ou écrivez d’abord pourquoi vous appelez.",
+  "calls.reminderUnavailable": "Impossible de programmer ce rappel.",
+  "calls.reminderTime": "Choisissez une heure comprise entre 1 minute et 30 jours à partir de maintenant.",
 };

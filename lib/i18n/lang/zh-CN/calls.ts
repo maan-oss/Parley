@@ -466,4 +466,66 @@ export const zhCN: Translation<typeof en> = {
   "effects.bg.forest": "森林",
   "effects.bg.mountains": "群山",
   "info.title": "通话信息",
+  "guest.label": "{name}（访客）",
+  "guest.nameLabel": "你的名字",
+  "guest.namePlaceholder": "输入你的名字",
+  "guest.note": "你无需 Parley 账号。主持人会让你进入，且通话已进行端到端加密。",
+  "guest.signIn": "改为登录 Parley",
+  "guest.openParley": "打开 Parley",
+  "guest.leftTitle": "你已离开通话",
+  "guest.leftThanks": "感谢你加入 {name} 的通话。",
+  "guest.leftThanksAnon": "感谢你加入通话。",
+  "guest.rejoin": "重新加入",
+  "guest.getParley": "获取 Parley",
+  "screening.title": "{name} 会筛选陌生人的来电",
+  "screening.text": "请说明你是谁以及来电原因。响铃时 {name} 会看到你的话，并决定是否接听。",
+  "screening.label": "来电原因",
+  "screening.placeholder": "你好，我是…",
+  "screening.speak": "说话",
+  "screening.stopSpeaking": "停止",
+  "screening.listening": "正在聆听…",
+  "screening.send": "发送",
+  "screening.sending": "正在发送…",
+  "screening.left": "还剩 {count}",
+  "screening.sent": "已发送给 {name}",
+  "screening.status": "正在筛选你的来电",
+  "screening.ring": "已筛选来电",
+  "screening.ringNote": "不在你的联系人中",
+  "callback.remind": "提醒我",
+  "callback.remindLong": "提醒我回电",
+  "callback.title": "提醒我给 {name} 回电",
+  "callback.in30": "30 分钟后",
+  "callback.in2h": "2 小时后",
+  "callback.evening": "今晚",
+  "callback.tomorrow": "明天上午",
+  "callback.custom": "选择日期和时间",
+  "callback.date": "日期",
+  "callback.time": "时间",
+  "callback.setAction": "设置提醒",
+  "callback.setFor": "已设置提醒：{when}",
+  "callback.bubble": "提醒 · {when}",
+  "callback.tomorrowAt": "明天 {time}",
+  "callback.dayAt": "{day} {time}",
+  "callback.badTime": "请选择从现在起 1 分钟到 30 天之间的时间。",
+  "callback.remove": "移除提醒",
+  "callback.removed": "提醒已移除",
+  "callback.note": "只有你能看到此提醒。",
+  "callback.dueTitle": "给 {name} 回电",
+  "callback.dueVoice": "未接语音通话 · {time}",
+  "callback.dueVideo": "未接视频通话 · {time}",
+  "callback.call": "呼叫 {name}",
+  "callback.dismiss": "关闭提醒",
+  "callback.alertVoice": "你为来自 {name} 的未接语音通话设置了提醒。",
+  "callback.alertVideo": "你为来自 {name} 的未接视频通话设置了提醒。",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

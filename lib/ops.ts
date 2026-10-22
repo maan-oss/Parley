@@ -1,6 +1,6 @@
 import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
-import type { BroadcastList, Chat, ChatFolder, Community, GroupPermissions, Id, LinkPreview, Message, SettingsPatch, State, Status, CallLog, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
+import type { BroadcastList, Chat, ChatFolder, Community, GroupPermissions, Id, LinkPreview, Message, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
 import { mergeSettings } from "./settings-merge";
 
 // Every change to a person's view of Parley is one of these operations.
@@ -92,6 +92,9 @@ export type Op =
   | { type: "schedule"; call: ScheduledCall }
   | { type: "unschedule"; id: Id }
   | { type: "reschedule"; call: ScheduledCall }
+  // A reminder to call someone back after a missed call (one per call: setting it again moves it), and taking it away.
+  | { type: "remindCall"; reminder: CallReminder }
+  | { type: "unremindCall"; id: Id }
   | { type: "favorite"; userId: Id; value: boolean }
   | { type: "upsertUsers"; users: User[] }
   | { type: "presence"; users: { id: Id; online: boolean; lastSeen: number | null }[] }
@@ -114,6 +117,8 @@ export const LOCAL_OPS = new Set<Op["type"]>([
   "shortcut",
   "removeCall",
   "clearCalls",
+  "remindCall",
+  "unremindCall",
   "viewStatus",
   "muteUpdates",
   "report",
@@ -532,6 +537,16 @@ export function reduce(state: State, op: Op): State {
 
     case "reschedule":
       return { ...state, scheduled: sortScheduled(state.scheduled.map((s) => (s.id === op.call.id ? op.call : s))) };
+
+    case "remindCall": {
+      // Reminders more than a day past are dropped as new ones come.
+      const old = Date.now() - 86_400_000;
+      const rest = state.callbacks.filter((r) => r.id !== op.reminder.id && r.callId !== op.reminder.callId && r.at > old);
+      return { ...state, callbacks: [...rest, op.reminder].sort((a, b) => a.at - b.at) };
+    }
+
+    case "unremindCall":
+      return { ...state, callbacks: state.callbacks.filter((r) => r.id !== op.id) };
 
     case "favorite":
       return { ...state, favorites: op.value ? Array.from(new Set([...state.favorites, op.userId])) : state.favorites.filter((u) => u !== op.userId) };

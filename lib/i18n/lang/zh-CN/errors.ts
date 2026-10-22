@@ -311,4 +311,9 @@ export const zhCN: Translation<typeof en> = {
   "calls.removedFromCall": "你已被移出此通话。",
   "calls.waitApproval": "正在等待主持人让你进入。",
   "calls.lobbyFull": "等待加入此通话的人太多。请稍后再试。",
+  "calls.guestSignedIn": "你已登录 Parley。请改用你的账号加入。",
+  "calls.guestName": "请输入你的名字以加入。",
+  "calls.reasonEmpty": "请先说出或输入你的来电原因。",
+  "calls.reminderUnavailable": "无法设置此提醒。",
+  "calls.reminderTime": "请选择从现在起 1 分钟到 30 天之间的时间。",
 };

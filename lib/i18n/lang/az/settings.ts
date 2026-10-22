@@ -488,4 +488,10 @@ export const az: Translation<typeof en> = {
   "privacy.protectIpSub": "Zəngləriniz Parley-in ötürmə serveri vasitəsilə keçir, ona görə zəng etdiyiniz şəxslər IP ünvanınızı görə bilmir. Zəng keyfiyyəti bir qədər aşağı ola bilər.",
   "privacy.cameraEffects": "Kamera effektlərinə icazə ver",
   "privacy.cameraEffectsSub": "Video zənglərdə kameranız üçün filtrlər və fonlar. Söndürüldükdə effektlər düyməsi gizlənir.",
+  "privacy.callFiltering": "Naməlum şəxslərdən gələn zənglər",
+  "privacy.callFilteringNote": "Naməlum şəxslər kontaktlarınızda olmayan şəxslərdir. Kontaktlarınızdan gələn zənglər həmişə çalır.",
+  "privacy.filterNever": "Həmişəki kimi çalsın",
+  "privacy.filterNeverSub": "Sizə zəng edə bilən hər kəsin zəngi çalır.",
+  "privacy.filterAsk": "Niyə zəng etdiklərini soruş",
+  "privacy.filterAskSub": "Onlardan kim olduqlarını və niyə zəng etdiklərini demələri xahiş olunur. Zəng çalanda onların sözlərini görür və cavab verib-verməyəcəyinizə qərar verirsiniz.",
 };

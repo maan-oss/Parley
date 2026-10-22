@@ -25,10 +25,10 @@ type TurnstileApi = {
   reset: (widgetId: string) => void;
   remove: (widgetId: string) => void;
 };
-function turnstileApi(): TurnstileApi | undefined {
+export function turnstileApi(): TurnstileApi | undefined {
   return (window as unknown as { turnstile?: TurnstileApi }).turnstile;
 }
-function loadTurnstile(): Promise<void> {
+export function loadTurnstile(): Promise<void> {
   return new Promise((resolve) => {
     if (turnstileApi()) return resolve();
     const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);

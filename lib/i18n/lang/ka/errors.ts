@@ -314,4 +314,9 @@ export const ka: Translation<typeof en> = {
   "calls.removedFromCall": "ამ ზარიდან წაგშალეს.",
   "calls.waitApproval": "ველოდებით, რომ ორგანიზატორმა შემოგიშვათ.",
   "calls.lobbyFull": "ამ ზარში შემოერთებას ძალიან ბევრი ადამიანი ელოდება. სცადეთ მოგვიანებით.",
+  "calls.guestSignedIn": "Parley-ში შესული ხართ. ამის ნაცვლად შემოუერთდით თქვენი ანგარიშით.",
+  "calls.guestName": "შემოსაერთებლად შეიყვანეთ თქვენი სახელი.",
+  "calls.reasonEmpty": "ჯერ თქვით ან დაწერეთ, რატომ რეკავთ.",
+  "calls.reminderUnavailable": "ამ შეხსენების დაყენება შეუძლებელია.",
+  "calls.reminderTime": "აირჩიეთ დრო ახლიდან ერთი წუთიდან 30 დღემდე.",
 };

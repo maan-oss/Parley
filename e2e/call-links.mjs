@@ -114,10 +114,11 @@ try {
   await A.waitForTimeout(600);
   await A.screenshot({ path: path.join(OUT, "3-ada-waiting.png") });
 
-  // 3. Ben opens the link while signed out: he signs up and lands back on it.
+  // 3. Ben opens the link while signed out: it offers joining as a guest, or signing in; he signs up and lands back on it.
   await B.goto(url);
+  await B.getByRole("button", { name: "Sign in to Parley instead", exact: true }).click();
   await B.waitForURL(/\/welcome\?next=/, { timeout: T });
-  log(true, "someone signed out is sent to sign in first");
+  log(true, "someone signed out can sign in first");
   await createAccount(B, BEN);
   await B.waitForURL(`**/call-link/${token}`, { timeout: T });
   await B.getByRole("heading", { name: `${ADA.name}’s call` }).waitFor({ timeout: T });

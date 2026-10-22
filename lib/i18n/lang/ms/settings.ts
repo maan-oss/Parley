@@ -488,4 +488,10 @@ export const ms: Translation<typeof en> = {
   "privacy.protectIpSub": "Panggilan anda melalui geganti Parley, jadi orang yang anda panggil tidak dapat melihat alamat IP anda. Kualiti panggilan mungkin sedikit rendah.",
   "privacy.cameraEffects": "Benarkan kesan kamera",
   "privacy.cameraEffectsSub": "Penapis dan latar belakang untuk kamera anda dalam panggilan video. Jika dimatikan, butang kesan disembunyikan.",
+  "privacy.callFiltering": "Panggilan daripada orang tidak dikenali",
+  "privacy.callFilteringNote": "Orang tidak dikenali ialah orang yang tiada dalam kenalan anda. Panggilan daripada kenalan anda sentiasa berdering.",
+  "privacy.filterNever": "Berdering seperti biasa",
+  "privacy.filterNeverSub": "Panggilan daripada sesiapa yang boleh memanggil anda akan berdering.",
+  "privacy.filterAsk": "Tanya sebab mereka memanggil",
+  "privacy.filterAskSub": "Mereka diminta menyatakan siapa mereka dan sebab mereka memanggil. Anda melihat kata-kata mereka semasa telefon berdering, dan memutuskan sama ada mahu menjawab.",
 };

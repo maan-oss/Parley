@@ -311,4 +311,9 @@ export const fi: Translation<typeof en> = {
   "calls.removedFromCall": "Teidät poistettiin tästä puhelusta.",
   "calls.waitApproval": "Odotetaan, että isäntä päästää teidät sisään.",
   "calls.lobbyFull": "Liian moni odottaa pääsyä tähän puheluun. Yritä myöhemmin uudelleen.",
+  "calls.guestSignedIn": "Olette kirjautuneet Parleyyn. Liittykää sen sijaan omalla tilillänne.",
+  "calls.guestName": "Kirjoita nimi, jotta voitte liittyä.",
+  "calls.reasonEmpty": "Kertokaa tai kirjoittakaa ensin, miksi soitatte.",
+  "calls.reminderUnavailable": "Tätä muistutusta ei voi asettaa.",
+  "calls.reminderTime": "Valitse aika, joka on vähintään minuutin ja enintään 30 päivän päässä.",
 };

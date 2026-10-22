@@ -466,4 +466,66 @@ export const ps: Translation<typeof en> = {
   "effects.bg.forest": "ځنګل",
   "effects.bg.mountains": "غرونه",
   "info.title": "د زنګ معلومات",
+  "guest.label": "{name} (مېلمه)",
+  "guest.nameLabel": "ستاسو نوم",
+  "guest.namePlaceholder": "خپل نوم ولیکئ",
+  "guest.note": "تاسو د Parley حساب ته اړتیا نه لرئ. کوربه تاسو دننه پرېږدي، او زنګ له پیل تر پایه کوډ شوی دی.",
+  "guest.signIn": "پرځای یې Parley ته ننوځئ",
+  "guest.openParley": "Parley پرانیزئ",
+  "guest.leftTitle": "تاسو زنګ پرېښود",
+  "guest.leftThanks": "د {name} زنګ ته د ګډون لپاره مننه.",
+  "guest.leftThanksAnon": "زنګ ته د ګډون لپاره مننه.",
+  "guest.rejoin": "بیا ګډون وکړئ",
+  "guest.getParley": "Parley ترلاسه کړئ",
+  "screening.title": "{name} د ناپیژندل شویو خلکو زنګونه څېړي",
+  "screening.text": "ووایاست چې څوک یاست او ولې زنګ وهئ. کله چې زنګ وهل کېږي، {name} ستاسو خبرې ویني او پرېکړه کوي چې ځواب ورکړي که نه.",
+  "screening.label": "ولې زنګ وهئ",
+  "screening.placeholder": "سلام، زه…",
+  "screening.speak": "خبرې وکړئ",
+  "screening.stopSpeaking": "ودروئ",
+  "screening.listening": "اورېدل کېږي…",
+  "screening.send": "ولېږئ",
+  "screening.sending": "لېږل کېږي…",
+  "screening.left": "{count} پاتې",
+  "screening.sent": "{name} ته ولېږل شو",
+  "screening.status": "ستاسو زنګ څېړل کېږي",
+  "screening.ring": "څېړل شوی زنګ",
+  "screening.ringNote": "ستاسو په اړیکو کې نشته",
+  "callback.remind": "راته یاد کړئ",
+  "callback.remindLong": "راته یاد کړئ چې بېرته زنګ ووهم",
+  "callback.title": "راته یاد کړئ چې {name} ته بېرته زنګ ووهم",
+  "callback.in30": "له ۳۰ دقیقو وروسته",
+  "callback.in2h": "له ۲ ساعتونو وروسته",
+  "callback.evening": "نن ماښام",
+  "callback.tomorrow": "سبا سهار",
+  "callback.custom": "نېټه او وخت وټاکئ",
+  "callback.date": "نېټه",
+  "callback.time": "وخت",
+  "callback.setAction": "یادونه وټاکئ",
+  "callback.setFor": "یادونه وټاکل شوه: {when}",
+  "callback.bubble": "یادونه · {when}",
+  "callback.tomorrowAt": "سبا، {time} کې",
+  "callback.dayAt": "{day}، {time} کې",
+  "callback.badTime": "له اوس څخه د یوې دقیقې او ۳۰ ورځو ترمنځ یو وخت وټاکئ.",
+  "callback.remove": "یادونه لرې کړئ",
+  "callback.removed": "یادونه لرې شوه",
+  "callback.note": "دا یادونه یوازې تاسو وینئ.",
+  "callback.dueTitle": "{name} ته بېرته زنګ ووهئ",
+  "callback.dueVoice": "ځواب نشوی غږیز زنګ · {time}",
+  "callback.dueVideo": "ځواب نشوی ویډیو زنګ · {time}",
+  "callback.call": "{name} ته زنګ ووهئ",
+  "callback.dismiss": "یادونه بنده کړئ",
+  "callback.alertVoice": "تاسو د {name} د ځواب نشوي غږیز زنګ لپاره یادونه وټاکله.",
+  "callback.alertVideo": "تاسو د {name} د ځواب نشوي ویډیو زنګ لپاره یادونه وټاکله.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

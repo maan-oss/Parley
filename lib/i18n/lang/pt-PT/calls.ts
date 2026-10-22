@@ -466,4 +466,66 @@ export const ptPT: Translation<typeof en> = {
   "effects.bg.forest": "Floresta",
   "effects.bg.mountains": "Montanhas",
   "info.title": "Informações da chamada",
+  "guest.label": "{name} (convidado)",
+  "guest.nameLabel": "O seu nome",
+  "guest.namePlaceholder": "Escreva o seu nome",
+  "guest.note": "Não precisa de uma conta do Parley. O anfitrião deixa-o entrar, e a chamada está encriptada de ponta a ponta.",
+  "guest.signIn": "Iniciar sessão no Parley",
+  "guest.openParley": "Abrir o Parley",
+  "guest.leftTitle": "Saiu da chamada",
+  "guest.leftThanks": "Obrigado por participar na chamada de {name}.",
+  "guest.leftThanksAnon": "Obrigado por participar na chamada.",
+  "guest.rejoin": "Voltar a entrar",
+  "guest.getParley": "Obter o Parley",
+  "screening.title": "{name} filtra chamadas de pessoas que não conhece",
+  "screening.text": "Diga quem é e porque está a ligar. {name} vê as suas palavras quando o telefone tocar e decide se atende.",
+  "screening.label": "Porque está a ligar",
+  "screening.placeholder": "Olá, fala…",
+  "screening.speak": "Falar",
+  "screening.stopSpeaking": "Parar",
+  "screening.listening": "A ouvir…",
+  "screening.send": "Enviar",
+  "screening.sending": "A enviar…",
+  "screening.left": "{count} restantes",
+  "screening.sent": "Enviado a {name}",
+  "screening.status": "A filtrar a sua chamada",
+  "screening.ring": "Chamada filtrada",
+  "screening.ringNote": "Não está nos seus contactos",
+  "callback.remind": "Lembrar-me",
+  "callback.remindLong": "Lembrar-me de voltar a ligar",
+  "callback.title": "Lembrar-me de voltar a ligar a {name}",
+  "callback.in30": "Daqui a 30 minutos",
+  "callback.in2h": "Daqui a 2 horas",
+  "callback.evening": "Esta noite",
+  "callback.tomorrow": "Amanhã de manhã",
+  "callback.custom": "Escolher data e hora",
+  "callback.date": "Data",
+  "callback.time": "Hora",
+  "callback.setAction": "Definir lembrete",
+  "callback.setFor": "Lembrete definido para {when}",
+  "callback.bubble": "Lembrete · {when}",
+  "callback.tomorrowAt": "Amanhã, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Escolha uma hora entre daqui a um minuto e daqui a 30 dias.",
+  "callback.remove": "Remover lembrete",
+  "callback.removed": "Lembrete removido",
+  "callback.note": "Este lembrete só é visível para si.",
+  "callback.dueTitle": "Voltar a ligar a {name}",
+  "callback.dueVoice": "Chamada de voz perdida · {time}",
+  "callback.dueVideo": "Videochamada perdida · {time}",
+  "callback.call": "Ligar a {name}",
+  "callback.dismiss": "Dispensar lembrete",
+  "callback.alertVoice": "Definiu um lembrete para a chamada de voz perdida de {name}.",
+  "callback.alertVideo": "Definiu um lembrete para a videochamada perdida de {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

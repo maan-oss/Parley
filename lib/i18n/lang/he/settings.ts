@@ -488,4 +488,10 @@ export const he: Translation<typeof en> = {
   "privacy.protectIpSub": "השיחות שלך עוברות דרך שרת הממסר של Parley, כך שהאנשים שאתה מתקשר אליהם לא יכולים לראות את כתובת ה-IP שלך. איכות השיחה עשויה להיות מעט נמוכה יותר.",
   "privacy.cameraEffects": "אפשר אפקטים למצלמה",
   "privacy.cameraEffectsSub": "פילטרים ורקעים למצלמה שלך בשיחות וידאו. כשההגדרה כבויה, כפתור האפקטים מוסתר.",
+  "privacy.callFiltering": "שיחות מאנשים לא מוכרים",
+  "privacy.callFilteringNote": "אנשים לא מוכרים הם אנשים שאינם באנשי הקשר שלך. שיחות מאנשי הקשר שלך תמיד מצלצלות.",
+  "privacy.filterNever": "צלצול כרגיל",
+  "privacy.filterNeverSub": "שיחות מכל מי שיכול להתקשר אליך מצלצלות.",
+  "privacy.filterAsk": "שאל למה הם מתקשרים",
+  "privacy.filterAskSub": "הם יתבקשו לומר מי הם ולמה הם מתקשרים. תראה את המילים שלהם כשהטלפון מצלצל, ותחליט אם לענות.",
 };

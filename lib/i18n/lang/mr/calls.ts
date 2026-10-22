@@ -466,4 +466,66 @@ export const mr: Translation<typeof en> = {
   "effects.bg.forest": "जंगल",
   "effects.bg.mountains": "डोंगर",
   "info.title": "कॉलची माहिती",
+  "guest.label": "{name} (पाहुणे)",
+  "guest.nameLabel": "तुमचे नाव",
+  "guest.namePlaceholder": "तुमचे नाव टाइप करा",
+  "guest.note": "तुम्हाला Parley खात्याची गरज नाही. होस्ट तुम्हाला आत घेतील आणि कॉल एंड-टू-एंड एन्क्रिप्टेड आहे.",
+  "guest.signIn": "त्याऐवजी Parley मध्ये साइन इन करा",
+  "guest.openParley": "Parley उघडा",
+  "guest.leftTitle": "तुम्ही कॉल सोडला",
+  "guest.leftThanks": "{name} च्या कॉलमध्ये सामील झाल्याबद्दल धन्यवाद.",
+  "guest.leftThanksAnon": "कॉलमध्ये सामील झाल्याबद्दल धन्यवाद.",
+  "guest.rejoin": "पुन्हा सामील व्हा",
+  "guest.getParley": "Parley मिळवा",
+  "screening.title": "{name} अनोळखी लोकांचे कॉल स्क्रीन करतात",
+  "screening.text": "तुम्ही कोण आहात आणि का कॉल करत आहात ते सांगा. कॉल वाजताना {name} यांना तुमचे शब्द दिसतील आणि उत्तर द्यायचे की नाही ते ते ठरवतील.",
+  "screening.label": "तुम्ही का कॉल करत आहात",
+  "screening.placeholder": "नमस्कार, मी…",
+  "screening.speak": "बोला",
+  "screening.stopSpeaking": "थांबवा",
+  "screening.listening": "ऐकत आहे…",
+  "screening.send": "पाठवा",
+  "screening.sending": "पाठवत आहे…",
+  "screening.left": "{count} बाकी",
+  "screening.sent": "{name} यांना पाठवले",
+  "screening.status": "तुमचा कॉल स्क्रीन होत आहे",
+  "screening.ring": "स्क्रीन केलेला कॉल",
+  "screening.ringNote": "तुमच्या संपर्कांमध्ये नाही",
+  "callback.remind": "आठवण करून द्या",
+  "callback.remindLong": "परत कॉल करण्याची आठवण करून द्या",
+  "callback.title": "{name} ला परत कॉल करण्याची आठवण करून द्या",
+  "callback.in30": "30 मिनिटांत",
+  "callback.in2h": "2 तासांत",
+  "callback.evening": "आज संध्याकाळी",
+  "callback.tomorrow": "उद्या सकाळी",
+  "callback.custom": "तारीख आणि वेळ निवडा",
+  "callback.date": "तारीख",
+  "callback.time": "वेळ",
+  "callback.setAction": "आठवण सेट करा",
+  "callback.setFor": "आठवण सेट केली: {when}",
+  "callback.bubble": "आठवण · {when}",
+  "callback.tomorrowAt": "उद्या {time} वाजता",
+  "callback.dayAt": "{day} रोजी {time} वाजता",
+  "callback.badTime": "आतापासून एक मिनिट ते 30 दिवसांमधील वेळ निवडा.",
+  "callback.remove": "आठवण काढा",
+  "callback.removed": "आठवण काढली",
+  "callback.note": "ही आठवण फक्त तुम्हाला दिसते.",
+  "callback.dueTitle": "{name} ला परत कॉल करा",
+  "callback.dueVoice": "चुकलेला व्हॉइस कॉल · {time}",
+  "callback.dueVideo": "चुकलेला व्हिडिओ कॉल · {time}",
+  "callback.call": "{name} ला कॉल करा",
+  "callback.dismiss": "आठवण बंद करा",
+  "callback.alertVoice": "तुम्ही {name} कडून आलेल्या चुकलेल्या व्हॉइस कॉलसाठी आठवण सेट केली आहे.",
+  "callback.alertVideo": "तुम्ही {name} कडून आलेल्या चुकलेल्या व्हिडिओ कॉलसाठी आठवण सेट केली आहे.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

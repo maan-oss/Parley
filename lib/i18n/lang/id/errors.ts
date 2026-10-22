@@ -311,4 +311,9 @@ export const id: Translation<typeof en> = {
   "calls.removedFromCall": "Anda dikeluarkan dari panggilan ini.",
   "calls.waitApproval": "Menunggu host mengizinkan Anda masuk.",
   "calls.lobbyFull": "Terlalu banyak orang menunggu untuk bergabung ke panggilan ini. Coba lagi nanti.",
+  "calls.guestSignedIn": "Anda sudah masuk ke Parley. Bergabunglah dengan akun Anda saja.",
+  "calls.guestName": "Ketik nama Anda untuk bergabung.",
+  "calls.reasonEmpty": "Sebutkan atau ketik dulu alasan Anda menelepon.",
+  "calls.reminderUnavailable": "Pengingat ini tidak dapat disetel.",
+  "calls.reminderTime": "Pilih waktu antara satu menit hingga 30 hari dari sekarang.",
 };

@@ -480,4 +480,66 @@ export const sr: Translation<typeof en> = {
   "effects.bg.forest": "Šuma",
   "effects.bg.mountains": "Planine",
   "info.title": "Informacije o pozivu",
+  "guest.label": "{name} (gost)",
+  "guest.nameLabel": "Vaše ime",
+  "guest.namePlaceholder": "Unesite svoje ime",
+  "guest.note": "Ne treba vam Parley nalog. Domaćin vas pušta u poziv, a poziv je šifrovan od kraja do kraja.",
+  "guest.signIn": "Prijavi se na Parley",
+  "guest.openParley": "Otvori Parley",
+  "guest.leftTitle": "Napustili ste poziv",
+  "guest.leftThanks": "Hvala što ste se pridružili pozivu od {name}.",
+  "guest.leftThanksAnon": "Hvala što ste se pridružili pozivu.",
+  "guest.rejoin": "Ponovo se pridruži",
+  "guest.getParley": "Preuzmi Parley",
+  "screening.title": "{name} proverava pozive od nepoznatih osoba",
+  "screening.text": "Recite ko ste i zašto zovete. {name} vidi vaše reči dok zvoni i odlučuje da li će se javiti.",
+  "screening.label": "Zašto zovete",
+  "screening.placeholder": "Zdravo, ovde…",
+  "screening.speak": "Govori",
+  "screening.stopSpeaking": "Zaustavi",
+  "screening.listening": "Slušanje…",
+  "screening.send": "Pošalji",
+  "screening.sending": "Slanje…",
+  "screening.left": "Preostalo: {count}",
+  "screening.sent": "Poslato: {name}",
+  "screening.status": "Vaš poziv se proverava",
+  "screening.ring": "Provereni poziv",
+  "screening.ringNote": "Nije među vašim kontaktima",
+  "callback.remind": "Podseti me",
+  "callback.remindLong": "Podseti me da uzvratim poziv",
+  "callback.title": "Podseti me da uzvratim poziv: {name}",
+  "callback.in30": "Za 30 minuta",
+  "callback.in2h": "Za 2 sata",
+  "callback.evening": "Večeras",
+  "callback.tomorrow": "Sutra ujutru",
+  "callback.custom": "Izaberi datum i vreme",
+  "callback.date": "Datum",
+  "callback.time": "Vreme",
+  "callback.setAction": "Podesi podsetnik",
+  "callback.setFor": "Podsetnik je podešen za {when}",
+  "callback.bubble": "Podsetnik · {when}",
+  "callback.tomorrowAt": "Sutra u {time}",
+  "callback.dayAt": "{day} u {time}",
+  "callback.badTime": "Izaberite vreme od jednog minuta do 30 dana od sada.",
+  "callback.remove": "Ukloni podsetnik",
+  "callback.removed": "Podsetnik je uklonjen",
+  "callback.note": "Samo vi vidite ovaj podsetnik.",
+  "callback.dueTitle": "Uzvrati poziv: {name}",
+  "callback.dueVoice": "Propušten glasovni poziv · {time}",
+  "callback.dueVideo": "Propušten video poziv · {time}",
+  "callback.call": "Pozovi {name}",
+  "callback.dismiss": "Odbaci podsetnik",
+  "callback.alertVoice": "Podesili ste podsetnik za propušten glasovni poziv od {name}.",
+  "callback.alertVideo": "Podesili ste podsetnik za propušten video poziv od {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

@@ -498,4 +498,10 @@ export const cs: Translation<typeof en> = {
   "privacy.protectIpSub": "Vaše hovory procházejí přenosovým serverem Parley, takže lidé, kterým voláte, nevidí vaši IP adresu. Kvalita hovoru může být o něco nižší.",
   "privacy.cameraEffects": "Povolit efekty kamery",
   "privacy.cameraEffectsSub": "Filtry a pozadí pro vaši kameru ve videohovorech. Když je vypnuto, tlačítko efektů se skryje.",
+  "privacy.callFiltering": "Hovory od neznámých lidí",
+  "privacy.callFilteringNote": "Neznámí lidé jsou ti, kteří nejsou ve vašich kontaktech. Hovory od vašich kontaktů zvoní vždy.",
+  "privacy.filterNever": "Zvonit jako obvykle",
+  "privacy.filterNeverSub": "Hovory od kohokoli, kdo vám může volat, zvoní normálně.",
+  "privacy.filterAsk": "Zeptat se, proč volají",
+  "privacy.filterAskSub": "Budou požádáni, aby řekli, kdo jsou a proč volají. Když telefon zazvoní, uvidíte jejich slova a rozhodnete se, jestli hovor přijmete.",
 };

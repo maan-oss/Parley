@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Delete, EllipsisVertical, Grid3x3, Info, Link2, Link2Off, Lock, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Video, Plus } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Delete, EllipsisVertical, Grid3x3, Info, Link2, Link2Off, Lock, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Video, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
 import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
@@ -18,6 +18,7 @@ import { groupCallHref } from "./group-call-screen";
 import { CallLinkEntry, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call-link";
 import { ConfirmSheet } from "./thread";
 import { copyText, readKnownLink } from "./call-link-store";
+import { RemindSheet, reminderWhen } from "./call-reminders";
 
 const KEYS = [
   ["1", ""], ["2", "ABC"], ["3", "DEF"],
@@ -45,9 +46,11 @@ export function CallsScreen() {
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   // Call info: the calls an entry stands for, as WhatsApp's info page for a call lists them.
   const [info, setInfo] = useState<string[] | null>(null);
+  const [reminding, setReminding] = useState<CallLog | null>(null);
 
   // Missed means calls that came in and weren't answered, as in WhatsApp: not my own calls that went unanswered.
-  const calls = useMemo(() => state.calls.filter((c) => (tab === "all" ? true : !c.link && c.direction === "in" && c.result === "missed")), [state.calls, tab]);
+  // A voice chat shows in Calls only for the people who joined it, and is never a missed call: it rang no one.
+  const calls = useMemo(() => state.calls.filter((c) => (c.voiceChat ? tab === "all" && c.result === "answered" : tab === "all" ? true : !c.link && c.direction === "in" && c.result === "missed")), [state.calls, tab]);
   // Calls in a row with the same person (or group), the same way and with the same outcome, on the same day, show as one
   // entry with a count, as WhatsApp's log does ("Ben (3)").
   const rows = useMemo(() => {
@@ -116,10 +119,12 @@ export function CallsScreen() {
       ];
     }
     const u = state.users[c.userId];
+    const missed = c.direction === "in" && c.result !== "answered";
     return [
       infoItem,
       { key: "back", label: t("calls.callName", { name: u?.name.split(" ")[0] ?? t("common.unknown") }), icon: Phone, onSelect: () => void dial(c.userId, "voice") },
       { key: "video", label: t("calls.videoCall"), icon: Video, onSelect: () => void dial(c.userId, "video") },
+      ...(missed ? [{ key: "remind", label: t("calls.callback.remindLong"), icon: AlarmClock, onSelect: () => setReminding(c) }] : []),
       { key: "fav", label: state.favorites.includes(c.userId) ? t("calls.menu.removeFavorite") : t("calls.menu.addFavorite"), icon: Star, onSelect: () => act({ type: "favorite", userId: c.userId, value: !state.favorites.includes(c.userId) }), divider: true },
       { key: "del", label: t("calls.menu.deleteFromLog"), icon: Trash2, danger: true, onSelect: () => removeRow(c.id) },
     ];
@@ -248,8 +253,9 @@ export function CallsScreen() {
             const missedIn = c.direction === "in" && c.result !== "answered";
             const Arrow = c.direction === "in" ? (missedIn ? PhoneMissed : ArrowDownLeft) : ArrowUpRight;
             const outcome = c.result === "declined" ? t("calls.log.declined") : c.result === "missed" ? (c.direction === "in" ? t("calls.log.missed") : t("calls.log.noAnswer")) : null;
+            const reminder = !grp && now ? state.callbacks.find((r) => r.callId === c.id && r.at > now) : undefined;
             const facts = [
-              ...(grp ? [t("calls.log.groupCall")] : []),
+              ...(c.voiceChat ? [t("group-call.voiceChat.title")] : grp ? [t("calls.log.groupCall")] : []),
               c.direction === "in" ? t("calls.log.incoming") : t("calls.log.outgoing"),
               ...(outcome ? [outcome] : []),
               ...(c.duration ? [format.callDuration(c.duration)] : []),
@@ -286,6 +292,13 @@ export function CallsScreen() {
                           </span>
                         </span>
                       </span>
+                      {/* A reminder to call back, set on this call. */}
+                      {reminder && now && (
+                        <span className="mt-0.5 flex items-center gap-1.5 text-[12.5px] font-medium text-(--fresh-ink)" suppressHydrationWarning>
+                          <AlarmClock size={13} strokeWidth={2.3} className="shrink-0" aria-hidden />
+                          {t("calls.callback.bubble", { when: reminderWhen(reminder.at, now, t, format) })}
+                        </span>
+                      )}
                     </span>
                   </button>
                   <IconButton
@@ -323,6 +336,7 @@ export function CallsScreen() {
       <ScheduleSheet open={scheduling.open} onClose={() => setScheduling((s) => ({ ...s, open: false }))} initial={scheduling.call} />
       <CallLinkSheet open={linkSheet.open} onClose={() => setLinkSheet((s) => ({ ...s, open: false }))} linkId={linkSheet.id} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      <RemindSheet call={reminding} open={!!reminding} onClose={() => setReminding(null)} />
       <CallInfoSheet ids={info} onClose={() => setInfo(null)} onCall={(c, media) => (c.chatId ? router.push(groupCallHref(c.chatId, media, group.live[c.chatId])) : void dial(c.userId, media))} />
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? callItems(menu.call) : []} title={menu ? menuTitle(menu.call) : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />

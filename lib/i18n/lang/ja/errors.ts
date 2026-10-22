@@ -309,4 +309,9 @@ export const ja: Translation<typeof en> = {
   "calls.removedFromCall": "この通話から削除されました。",
   "calls.waitApproval": "ホストの承認を待っています。",
   "calls.lobbyFull": "この通話への参加を待っている人が多すぎます。しばらくしてから、もう一度お試しください。",
+  "calls.guestSignedIn": "Parley にサインインしています。アカウントで参加してください。",
+  "calls.guestName": "参加するには名前を入力してください。",
+  "calls.reasonEmpty": "先に通話の用件を話すか入力してください。",
+  "calls.reminderUnavailable": "このリマインダーは設定できません。",
+  "calls.reminderTime": "1 分後から 30 日後までの時刻を選んでください。",
 };

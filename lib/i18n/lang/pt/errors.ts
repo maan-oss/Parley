@@ -311,4 +311,9 @@ export const pt: Translation<typeof en> = {
   "calls.removedFromCall": "Você foi removido desta ligação.",
   "calls.waitApproval": "Esperando quem criou o link deixar você entrar.",
   "calls.lobbyFull": "Há muitas pessoas esperando para entrar nesta ligação. Tente de novo mais tarde.",
+  "calls.guestSignedIn": "Você está conectado ao Parley. Entre com sua conta.",
+  "calls.guestName": "Digite seu nome para entrar.",
+  "calls.reasonEmpty": "Primeiro diga ou digite por que você está ligando.",
+  "calls.reminderUnavailable": "Não é possível definir este lembrete.",
+  "calls.reminderTime": "Escolha um horário entre um minuto e 30 dias a partir de agora.",
 };

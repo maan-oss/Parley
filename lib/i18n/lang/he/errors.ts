@@ -311,4 +311,9 @@ export const he: Translation<typeof en> = {
   "calls.removedFromCall": "הוסרת מהשיחה הזו.",
   "calls.waitApproval": "ממתין שהמארח יכניס אותך.",
   "calls.lobbyFull": "יותר מדי אנשים ממתינים להצטרף לשיחה הזו. נסה שוב מאוחר יותר.",
+  "calls.guestSignedIn": "אתה מחובר ל-Parley. הצטרף עם החשבון שלך במקום זאת.",
+  "calls.guestName": "הזן את השם שלך כדי להצטרף.",
+  "calls.reasonEmpty": "קודם אמור או כתוב למה אתה מתקשר.",
+  "calls.reminderUnavailable": "אי אפשר להגדיר את התזכורת הזו.",
+  "calls.reminderTime": "בחר שעה בין דקה אחת ל-30 ימים מעכשיו.",
 };

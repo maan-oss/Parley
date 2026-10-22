@@ -466,4 +466,66 @@ export const az: Translation<typeof en> = {
   "effects.bg.forest": "Meşə",
   "effects.bg.mountains": "Dağlar",
   "info.title": "Zəng məlumatı",
+  "guest.label": "{name} (Qonaq)",
+  "guest.nameLabel": "Adınız",
+  "guest.namePlaceholder": "Adınızı yazın",
+  "guest.note": "Parley hesabı lazım deyil. Aparıcı sizi içəri buraxır və zəng başdan-sona şifrələnib.",
+  "guest.signIn": "Əvəzinə Parley-ə daxil ol",
+  "guest.openParley": "Parley-i aç",
+  "guest.leftTitle": "Zəngdən çıxdınız",
+  "guest.leftThanks": "{name} zənginə qoşulduğunuz üçün təşəkkür edirik.",
+  "guest.leftThanksAnon": "Zəngə qoşulduğunuz üçün təşəkkür edirik.",
+  "guest.rejoin": "Yenidən qoşul",
+  "guest.getParley": "Parley-i əldə et",
+  "screening.title": "{name} tanımadığı şəxslərdən gələn zəngləri yoxlayır",
+  "screening.text": "Kim olduğunuzu və niyə zəng etdiyinizi deyin. Zəng çalanda {name} sözlərinizi görür və cavab verib-verməyəcəyinə qərar verir.",
+  "screening.label": "Zəng etmə səbəbiniz",
+  "screening.placeholder": "Salam, mən…",
+  "screening.speak": "Danış",
+  "screening.stopSpeaking": "Dayandır",
+  "screening.listening": "Dinlənilir…",
+  "screening.send": "Göndər",
+  "screening.sending": "Göndərilir…",
+  "screening.left": "{count} qaldı",
+  "screening.sent": "{name} şəxsinə göndərildi",
+  "screening.status": "Zənginiz yoxlanılır",
+  "screening.ring": "Yoxlanılmış zəng",
+  "screening.ringNote": "Kontaktlarınızda deyil",
+  "callback.remind": "Xatırlat",
+  "callback.remindLong": "Geri zəng etməyi xatırlat",
+  "callback.title": "{name} şəxsinə geri zəng etməyi xatırlat",
+  "callback.in30": "30 dəqiqə sonra",
+  "callback.in2h": "2 saat sonra",
+  "callback.evening": "Bu axşam",
+  "callback.tomorrow": "Sabah səhər",
+  "callback.custom": "Tarix və vaxt seç",
+  "callback.date": "Tarix",
+  "callback.time": "Vaxt",
+  "callback.setAction": "Xatırlatma qur",
+  "callback.setFor": "Xatırlatma quruldu: {when}",
+  "callback.bubble": "Xatırlatma · {when}",
+  "callback.tomorrowAt": "Sabah, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "İndidən bir dəqiqə ilə 30 gün arasında vaxt seçin.",
+  "callback.remove": "Xatırlatmanı sil",
+  "callback.removed": "Xatırlatma silindi",
+  "callback.note": "Bu xatırlatmanı yalnız siz görürsünüz.",
+  "callback.dueTitle": "{name} şəxsinə geri zəng et",
+  "callback.dueVoice": "Buraxılmış səsli zəng · {time}",
+  "callback.dueVideo": "Buraxılmış video zəng · {time}",
+  "callback.call": "{name} ilə zəng et",
+  "callback.dismiss": "Xatırlatmanı bağla",
+  "callback.alertVoice": "{name} şəxsindən buraxılmış səsli zəng üçün xatırlatma qurmusunuz.",
+  "callback.alertVideo": "{name} şəxsindən buraxılmış video zəng üçün xatırlatma qurmusunuz.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

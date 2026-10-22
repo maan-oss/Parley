@@ -58,6 +58,10 @@ import {
 import {
   addToCall as addToCallServer,
   callLinkPreview,
+  callLinkPreviewForGuest,
+  guestLeaving,
+  screenReason as screenReasonServer,
+  linkForGuest,
   createCallLink as createLink,
   joinCallLink as joinLinkRoom,
   answerJoinRequest as answerRequestServer,
@@ -109,6 +113,7 @@ import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/h
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
 import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
 import { dropSessions } from "@/lib/server/bus";
+import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/guests";
 import { purgeVault } from "@/lib/server/vault";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
@@ -126,7 +131,16 @@ async function startSession(userId: string) {
   (await cookies()).set(SESSION_COOKIE, token, cookieOptions(await cookieSecure(), SESSION_DAYS * 86_400));
 }
 
+// The signed-in person, for everything a Parley account does. A guest (someone in a call through a link, without an
+// account: lib/server/guests.ts) is refused here, so guests can only use the actions that call requireCaller instead.
 async function requireUser(): Promise<string | null> {
+  const id = await currentUserId();
+  return id && !isGuestId(id) ? id : null;
+}
+
+// The signed-in person or a guest: for what a call link's call needs (joining it, its media and keys, and the state the
+// call screen reads). Everything else uses requireUser.
+async function requireCaller(): Promise<string | null> {
   return currentUserId();
 }
 
@@ -619,7 +633,7 @@ export async function turnOffChatLock(pin: string): Promise<PinResult> {
 // ----- State -----
 
 export async function fetchState(): Promise<State> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   const state = userId ? await projectState(userId) : null;
   if (!state) throw new Error("signed-out");
   return state;
@@ -696,6 +710,8 @@ export async function findByNumbers(numbers: string[], region?: string): Promise
 export async function openDirect(otherId: string): Promise<Result<{ chatId: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  // A guest in a call has no account to chat with.
+  if (isGuestId(otherId)) return failure("contacts.notOnParley");
   const out = await createDirect(userId, otherId);
   if (!out.ok) return out;
   return { ok: true, chatId: out.chatId! };
@@ -966,7 +982,7 @@ export async function saveGif(url: string): Promise<Result<{ src: string }>> {
 // that expires within the hour, so one that leaks is short-lived. Otherwise the static PARLEY_TURN_USERNAME and
 // PARLEY_TURN_CREDENTIAL are sent, which every signed-in person can read.
 export async function iceServers(): Promise<RTCIceServer[]> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return [];
   const servers: RTCIceServer[] = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
   const urls = process.env.PARLEY_TURN_URLS?.split(",").map((u) => u.trim()).filter(Boolean);
@@ -1016,10 +1032,19 @@ export async function bumpAccept(matchId: string): Promise<Result> {
   return await acceptMatch(userId, matchId);
 }
 
-export async function placeCall(otherId: string, media: CallMedia): Promise<Result<{ callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" }>> {
+export async function placeCall(otherId: string, media: CallMedia): Promise<Result<{ callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (isGuestId(otherId)) return failure("calls.notOnParley");
   return await startCall(userId, otherId, media);
+}
+
+// A screened call: why this person is calling, sealed to the devices of the person they're calling.
+export async function screenReason(callId: string, cipher: string): Promise<Result<{ status?: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await screenReasonServer(userId, typeof callId === "string" ? callId : "", typeof cipher === "string" ? cipher : "");
+  return out.ok ? { ok: true, status: out.status } : out;
 }
 
 export async function answerCall(callId: string, accept: boolean): Promise<Result> {
@@ -1044,20 +1069,21 @@ export async function signal(callId: string, payload: SealedSignal): Promise<Res
 // encrypt media through the media server, so its call (and everyone in it) connects directly instead.
 // `ring`: the people picked to ring (Select people). Without it, everyone in the group rings.
 // `tab`: the browser tab joining, so joining from another one moves the call there (call transfer).
-export async function startGroupCall(chatId: string, media: CallMedia, plain: boolean, ring?: string[], tab?: string): Promise<GroupStart> {
+// `kind: "voiceChat"` starts the group's voice chat, which rings nobody.
+export async function startGroupCall(chatId: string, media: CallMedia, plain: boolean, ring?: string[], tab?: string, kind?: "voiceChat"): Promise<GroupStart> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await startGroup(userId, chatId, media, plain === true, ring, tab);
+  return await startGroup(userId, chatId, media, plain === true, ring, tab, kind);
 }
 
 export async function joinGroupCall(callId: string, plain: boolean, tab?: string): Promise<GroupJoin> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return await joinGroup(userId, callId, plain === true, tab);
 }
 
 export async function leaveGroupCall(callId: string): Promise<Result> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return await leaveGroup(userId, callId);
 }
@@ -1065,25 +1091,25 @@ export async function leaveGroupCall(callId: string): Promise<Result> {
 // The media server for a group call or call-link room (lib/server/sfu.ts, via lib/server/calls.ts). A browser
 // connects its send and receive transports, sends its tracks as producers, and receives everyone else's.
 export async function groupMediaRoom(callId: string): Promise<Result<{ rtpCapabilities: unknown; producers: { producerId: string; userId: string; kind: string }[] }>> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaRoom(userId, callId);
 }
 
 export async function groupMediaTransport(callId: string, direction: "send" | "recv"): Promise<Result<{ id: string; iceParameters: unknown; iceCandidates: unknown; dtlsParameters: unknown }>> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaTransport(userId, callId, direction === "send" ? "send" : "recv");
 }
 
 export async function groupMediaConnect(callId: string, direction: "send" | "recv", dtlsParameters: unknown): Promise<Result> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaConnect(userId, callId, direction === "send" ? "send" : "recv", dtlsParameters);
 }
 
 export async function groupMediaProduce(callId: string, track: "audio" | "video", rtpParameters: unknown): Promise<Result<{ id: string }>> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaProduce(userId, callId, track === "video" ? "video" : "audio", rtpParameters);
 }
@@ -1091,20 +1117,20 @@ export async function groupMediaProduce(callId: string, track: "audio" | "video"
 // Receives several of the call's producers in one request (the browser asks for them together). Each entry is null if
 // that one can't be received.
 export async function groupMediaConsume(callId: string, producerIds: string[], rtpCapabilities: unknown): Promise<Result<{ consumers: ({ id: string; producerId: string; kind: string; rtpParameters: unknown } | null)[] }>> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaConsume(userId, callId, Array.isArray(producerIds) ? producerIds.filter((id) => typeof id === "string") : [], rtpCapabilities);
 }
 
 // Chooses the simulcast layer (0 smallest, 2 largest) of one video the call sends this person, by its consumer id.
 export async function groupMediaLayer(callId: string, consumerId: string, layer: number): Promise<Result> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaLayer(userId, callId, String(consumerId), Number(layer));
 }
 
 export async function groupState(callId: string, video: boolean, screen: boolean, muted: boolean): Promise<Result> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return setGroupState(userId, callId, video === true, screen === true, muted === true);
 }
@@ -1118,14 +1144,14 @@ export async function groupRing(callId: string, otherId: string): Promise<Result
 
 // Passes a sealed media key to each of these people in the group call or call-link room (lib/call-keys.ts).
 export async function groupKey(callId: string, to: string[], cipher: string): Promise<Result> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return relayGroupKey(userId, callId, Array.isArray(to) ? to : [], cipher);
 }
 
 // Passes a sealed WebRTC offer or answer to one person in a mesh group call (lib/server/calls.ts groupSignal).
 export async function groupSignal(callId: string, to: string, cipher: string): Promise<Result> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return relayGroupSignal(userId, callId, typeof to === "string" ? to : "", typeof cipher === "string" ? cipher : "");
 }
@@ -1142,8 +1168,37 @@ export async function newCallLink(media: CallMedia, approval = false): Promise<R
 // The page behind a link, before joining.
 export async function peekCallLink(token: string): Promise<CallLinkPreview> {
   const userId = await requireUser();
-  if (!userId) return { state: "invalid", creatorName: "" };
+  // Signed out (or a guest): what a guest may see before joining.
+  if (!userId) return await callLinkPreviewForGuest(typeof token === "string" ? token : "");
   return await callLinkPreview(userId, token);
+}
+
+// Joins a call link's call without an account, as WhatsApp's guest calls do: a short-lived guest account with the name
+// typed, signed in on this browser (lib/server/guests.ts). The guest then waits for the link's maker to let them in.
+export async function joinAsGuest(token: string, name: string, botToken?: string): Promise<Result<{ linkId: string }>> {
+  if (await currentUserId()) return failure("calls.guestSignedIn");
+  const who = guestName(name);
+  if (!who) return failure("calls.guestName");
+  // As many guests from one address as accounts, so the form can't be used to make guests in bulk.
+  const address = clientAddress(await headers());
+  if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
+  const bot = await checkBot(botToken, address);
+  if (bot === "failed" || bot === "unreachable") return failure("auth.botCheck");
+  const row = await linkForGuest(typeof token === "string" ? token : "");
+  if (!row.ok) return row;
+  const id = await createGuest(who, row.link);
+  await startSession(id);
+  return { ok: true, linkId: row.link.id };
+}
+
+// A guest is done with the call: their account goes, and so does this browser's sign-in.
+export async function leaveAsGuest(): Promise<Result> {
+  const id = await currentUserId();
+  if (!id || !isGuestId(id)) return { ok: true };
+  await guestLeaving(id);
+  await deleteGuest(id);
+  (await cookies()).delete(SESSION_COOKIE);
+  return { ok: true };
 }
 
 // Opening a link that works lets this person into its room from then on, while the link works.
@@ -1168,7 +1223,7 @@ export async function addToCall(callId: string, userIds: string[]): Promise<Resu
 }
 
 export async function joinCallLink(linkId: string, plain: boolean, tab?: string): Promise<GroupJoin> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return await joinLinkRoom(userId, typeof linkId === "string" ? linkId : "", plain === true, tab);
 }
@@ -1181,7 +1236,7 @@ export async function answerJoinRequest(linkId: string, userId: string, allow: b
 }
 
 export async function cancelJoinRequest(linkId: string): Promise<Result> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return await cancelRequestServer(userId, typeof linkId === "string" ? linkId : "");
 }
@@ -1213,7 +1268,7 @@ export async function pushPublicKey(): Promise<string | null> {
 
 export async function savePushSubscription(sub: PushSubscriptionInput): Promise<Result> {
   const session = await currentSession();
-  if (!session) return failure("session.signInAgain");
+  if (!session || isGuestId(session.userId)) return failure("session.signInAgain");
   if (!(await saveSubscription(session.userId, session.sessionId, sub))) return failure("push.failed");
   return { ok: true };
 }
@@ -1227,7 +1282,7 @@ export async function removePushSubscription(endpoint: string): Promise<Result> 
 // Native apps (Capacitor): this app install's push token, for alerts while the app is closed (lib/server/native-push.ts).
 export async function registerNativePush(platform: string, token: string): Promise<Result> {
   const session = await currentSession();
-  if (!session) return failure("session.signInAgain");
+  if (!session || isGuestId(session.userId)) return failure("session.signInAgain");
   if (!(await saveNativeToken(session.userId, session.sessionId, typeof platform === "string" ? platform : "", typeof token === "string" ? token : ""))) {
     return failure("push.failed");
   }
@@ -1351,7 +1406,7 @@ export async function e2eUnclaimed(): Promise<number | null> {
 
 // The devices of the given people, for those this person may reach.
 export async function e2eDevices(userIds: string[]): Promise<Result<{ devices: DeviceInfo[] }>> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   if (!Array.isArray(userIds) || userIds.length > 500) return failure("e2e.badKeys");
   return { ok: true, devices: await devicesOf(userId, userIds.filter((x) => typeof x === "string")) };
@@ -1366,7 +1421,7 @@ export async function statusAudienceDevices(): Promise<Result<{ devices: DeviceI
 
 // One key per device, to start a session with it.
 export async function e2eClaim(deviceIds: string[], group: { chatId: string | null } | null = null): Promise<Result<{ claims: KeyClaim[] }>> {
-  const userId = await requireUser();
+  const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   if (!Array.isArray(deviceIds) || deviceIds.length > 1000) return failure("e2e.badKeys");
   if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");

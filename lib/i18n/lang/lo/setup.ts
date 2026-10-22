@@ -46,7 +46,7 @@ export const lo: Translation<typeof en> = {
   "seenAs.others": "ຄົນອື່ນທັງໝົດເຫັນ",
   "alerts.list": "ທ່ານຈະໄດ້ຮັບແຈ້ງເຕືອນກ່ຽວກັບ",
   "alerts.messages": "ຂໍ້ຄວາມໃໝ່, ທັງແບບສ່ວນຕົວ ແລະ ໃນກຸ່ມ",
-  "alerts.calls": "ການໂທເຂົ້າ ແລະ ສາຍທີ່ໃຫຍ່ຂາດ",
+  "alerts.calls": "ການໂທເຂົ້າ ແລະ ສາຍທີ່ບໍ່ໄດ້ຮັບ",
   "alerts.reminders": "ການເຕືອນສຳລັບການໂທທີ່ທ່ານນັດໄວ້",
   "alerts.turningOn": "ກຳລັງເປີດ…",
   "alerts.turnOn": "ເປີດການແຈ້ງເຕືອນ",

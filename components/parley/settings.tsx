@@ -59,6 +59,7 @@ import { useI18n, useT } from "./i18n";
 import { LanguageList } from "./language-picker";
 import { MeetSettings } from "./meet-editors";
 import type { MeetProfile } from "@/lib/meet";
+import { screeningMode, type CallScreening } from "@/lib/call-screening";
 import { languageInfo, type Key, type Translate } from "@/lib/i18n";
 import { answered, failure } from "@/lib/i18n/errors";
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
@@ -910,6 +911,13 @@ function PrivacySection() {
     setPick(null);
     setHashDone(true);
   };
+  const [filterOpen, setFilterOpen] = useState(false);
+  const filtering = screeningMode(s);
+  const filterShown: Record<CallScreening, string> = {
+    never: t("settings.privacy.filterNever"),
+    ask: t("settings.privacy.filterAsk"),
+    silence: t("settings.privacy.silenceCalls"),
+  };
   const shown: Record<Visibility, string> = {
     everyone: t("settings.visibility.everyone"),
     contacts: t("settings.visibility.contacts"),
@@ -947,7 +955,7 @@ function PrivacySection() {
         <Row icon={Users} title={t("settings.privacy.groupsQuestion")} subtitle={shown[s.groupsAdd]} onClick={() => choose("groups")} />
       </Group>
       <Group title={t("settings.privacy.calls")}>
-        <Row icon={PhoneOff} title={t("settings.privacy.silenceCalls")} subtitle={t("settings.privacy.silenceCallsSub")} chevron={false} trailing={<Switch checked={s.silenceUnknownCalls} onChange={(v) => set({ silenceUnknownCalls: v })} label={t("settings.privacy.silenceCalls")} />} />
+        <Row icon={PhoneOff} title={t("settings.privacy.callFiltering")} subtitle={filterShown[filtering]} onClick={() => setFilterOpen(true)} />
         {state.callRelay && (
           <Row icon={ShieldCheck} title={t("settings.privacy.protectIp")} subtitle={t("settings.privacy.protectIpSub")} chevron={false} trailing={<Switch checked={s.protectCallIp === true} onChange={(v) => set({ protectCallIp: v })} label={t("settings.privacy.protectIp")} />} />
         )}
@@ -1001,6 +1009,26 @@ function PrivacySection() {
           />
         </div>
         {sheet.note && <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{sheet.note}</p>}
+      </PickerSheet>
+      {/* Calls from people who aren't contacts: ring as usual, ask the caller why they're calling first, or don't ring. */}
+      <PickerSheet open={filterOpen} onClose={() => setFilterOpen(false)} title={t("settings.privacy.callFiltering")}>
+        <div className={SHEET_CARD}>
+          <Choices
+            label={t("settings.privacy.callFiltering")}
+            value={filtering}
+            options={[
+              { value: "never", label: filterShown.never, sub: t("settings.privacy.filterNeverSub") },
+              { value: "ask", label: filterShown.ask, sub: t("settings.privacy.filterAskSub") },
+              { value: "silence", label: filterShown.silence, sub: t("settings.privacy.silenceCallsSub") },
+            ]}
+            onChange={(v) => {
+              // The old switch is kept in step, for a Parley that only knows that.
+              set({ callScreening: v, silenceUnknownCalls: v === "silence" });
+              setFilterOpen(false);
+            }}
+          />
+        </div>
+        <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("settings.privacy.callFilteringNote")}</p>
       </PickerSheet>
       <PickerSheet open={open === "status"} onClose={close} title={t("status.privacy.title")}>
         <StatusPrivacy inSheet />

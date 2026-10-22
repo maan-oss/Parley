@@ -513,4 +513,10 @@ export const sl: Translation<typeof en> = {
   "privacy.protectIpSub": "Vaši klici potekajo prek posredniškega strežnika Parley, zato osebe, ki jih kličete, ne vidijo vašega naslova IP. Kakovost klica je lahko nekoliko slabša.",
   "privacy.cameraEffects": "Dovoli učinke kamere",
   "privacy.cameraEffectsSub": "Filtri in ozadja za kamero v videoklicih. Če je izklopljeno, je gumb za učinke skrit.",
+  "privacy.callFiltering": "Klici neznanih oseb",
+  "privacy.callFilteringNote": "Neznane osebe so osebe, ki niso med vašimi stiki. Klici vaših stikov vedno zvonijo.",
+  "privacy.filterNever": "Zvoni kot običajno",
+  "privacy.filterNeverSub": "Klici vseh, ki vas lahko pokličejo, zvonijo kot običajno.",
+  "privacy.filterAsk": "Vprašaj, zakaj kličejo",
+  "privacy.filterAskSub": "Klicatelja prosimo, naj pove, kdo je in zakaj kliče. Ob zvonjenju vidite njegove besede in se odločite, ali se boste oglasili.",
 };

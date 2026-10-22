@@ -488,4 +488,10 @@ export const tr: Translation<typeof en> = {
   "privacy.protectIpSub": "Aramalarınız Parley’nin aktarma sunucusu üzerinden geçer, böylece aradığınız kişiler IP adresinizi göremez. Arama kalitesi biraz düşebilir.",
   "privacy.cameraEffects": "Kamera efektlerine izin ver",
   "privacy.cameraEffectsSub": "Görüntülü aramalarda kameranız için filtreler ve arka planlar. Kapalıyken efekt düğmesi gizlenir.",
+  "privacy.callFiltering": "Bilinmeyen kişilerden gelen aramalar",
+  "privacy.callFilteringNote": "Bilinmeyen kişiler, kişilerinizde olmayan kişilerdir. Kişilerinizden gelen aramalar her zaman çalar.",
+  "privacy.filterNever": "Her zamanki gibi çalsın",
+  "privacy.filterNeverSub": "Sizi arayabilen herkesin araması çalar.",
+  "privacy.filterAsk": "Neden aradıklarını sor",
+  "privacy.filterAskSub": "Kim olduklarını ve neden aradıklarını söylemeleri istenir. Telefon çaldığında sözlerini görür ve yanıtlayıp yanıtlamayacağınıza karar verirsiniz.",
 };

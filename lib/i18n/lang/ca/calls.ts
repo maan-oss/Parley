@@ -466,4 +466,66 @@ export const ca: Translation<typeof en> = {
   "effects.bg.forest": "Bosc",
   "effects.bg.mountains": "Muntanyes",
   "info.title": "Informació de la trucada",
+  "guest.label": "{name} (convidat)",
+  "guest.nameLabel": "El seu nom",
+  "guest.namePlaceholder": "Escrigui el seu nom",
+  "guest.note": "No necessita cap compte de Parley. L’amfitrió l’admetrà, i la trucada està xifrada de principi a fi.",
+  "guest.signIn": "Inicia sessió a Parley en lloc d’això",
+  "guest.openParley": "Obre Parley",
+  "guest.leftTitle": "Ha sortit de la trucada",
+  "guest.leftThanks": "Gràcies per unir-se a la trucada de {name}.",
+  "guest.leftThanksAnon": "Gràcies per unir-se a la trucada.",
+  "guest.rejoin": "Torna a unir-te",
+  "guest.getParley": "Obtén Parley",
+  "screening.title": "{name} filtra les trucades de persones que no coneix",
+  "screening.text": "Digui qui és i per què truca. {name} veurà les seves paraules quan soni el telèfon i decidirà si respon.",
+  "screening.label": "Per què truca",
+  "screening.placeholder": "Hola, soc…",
+  "screening.speak": "Parla",
+  "screening.stopSpeaking": "Atura",
+  "screening.listening": "Escoltant…",
+  "screening.send": "Envia",
+  "screening.sending": "Enviant…",
+  "screening.left": "En queden {count}",
+  "screening.sent": "Enviat a {name}",
+  "screening.status": "S’està filtrant la seva trucada",
+  "screening.ring": "Trucada filtrada",
+  "screening.ringNote": "No és als seus contactes",
+  "callback.remind": "Recorda-m’ho",
+  "callback.remindLong": "Recorda’m que torni la trucada",
+  "callback.title": "Recorda’m que torni la trucada a {name}",
+  "callback.in30": "D’aquí a 30 minuts",
+  "callback.in2h": "D’aquí a 2 hores",
+  "callback.evening": "Aquest vespre",
+  "callback.tomorrow": "Demà al matí",
+  "callback.custom": "Tria una data i una hora",
+  "callback.date": "Data",
+  "callback.time": "Hora",
+  "callback.setAction": "Defineix el recordatori",
+  "callback.setFor": "Recordatori definit per a {when}",
+  "callback.bubble": "Recordatori · {when}",
+  "callback.tomorrowAt": "Demà, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Triï una hora entre d’aquí a un minut i d’aquí a 30 dies.",
+  "callback.remove": "Elimina el recordatori",
+  "callback.removed": "S’ha eliminat el recordatori",
+  "callback.note": "Només vostè veu aquest recordatori.",
+  "callback.dueTitle": "Torna la trucada a {name}",
+  "callback.dueVoice": "Trucada de veu perduda · {time}",
+  "callback.dueVideo": "Videotrucada perduda · {time}",
+  "callback.call": "Truca a {name}",
+  "callback.dismiss": "Descarta el recordatori",
+  "callback.alertVoice": "Ha definit un recordatori per a la trucada de veu perduda de {name}.",
+  "callback.alertVideo": "Ha definit un recordatori per a la videotrucada perduda de {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

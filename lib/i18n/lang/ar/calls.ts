@@ -508,4 +508,66 @@ export const ar: Translation<typeof en> = {
   "effects.bg.forest": "غابة",
   "effects.bg.mountains": "جبال",
   "info.title": "تفاصيل المكالمة",
+  "guest.label": "{name} (ضيف)",
+  "guest.nameLabel": "اسمك",
+  "guest.namePlaceholder": "اكتب اسمك",
+  "guest.note": "لا تحتاج إلى حساب على Parley. سيسمح لك المضيف بالدخول، والمكالمة مشفّرة من الطرف إلى الطرف.",
+  "guest.signIn": "تسجيل الدخول إلى Parley بدلًا من ذلك",
+  "guest.openParley": "فتح Parley",
+  "guest.leftTitle": "غادرت المكالمة",
+  "guest.leftThanks": "شكرًا لانضمامك إلى مكالمة {name}.",
+  "guest.leftThanksAnon": "شكرًا لانضمامك إلى المكالمة.",
+  "guest.rejoin": "إعادة الانضمام",
+  "guest.getParley": "احصل على Parley",
+  "screening.title": "يفحص {name} المكالمات من أشخاص لا يعرفهم",
+  "screening.text": "قل من أنت ولماذا تتصل. سيرى {name} كلماتك عندما يرن الهاتف، ويقرر ما إذا كان سيرد.",
+  "screening.label": "سبب اتصالك",
+  "screening.placeholder": "مرحبًا، أنا…",
+  "screening.speak": "تحدّث",
+  "screening.stopSpeaking": "إيقاف",
+  "screening.listening": "جارٍ الاستماع…",
+  "screening.send": "إرسال",
+  "screening.sending": "جارٍ الإرسال…",
+  "screening.left": "تبقّى {count}",
+  "screening.sent": "تم الإرسال إلى {name}",
+  "screening.status": "جارٍ فحص مكالمتك",
+  "screening.ring": "مكالمة تم فحصها",
+  "screening.ringNote": "ليس في جهات اتصالك",
+  "callback.remind": "ذكّرني",
+  "callback.remindLong": "ذكّرني بمعاودة الاتصال",
+  "callback.title": "ذكّرني بمعاودة الاتصال بـ{name}",
+  "callback.in30": "بعد 30 دقيقة",
+  "callback.in2h": "بعد ساعتين",
+  "callback.evening": "هذا المساء",
+  "callback.tomorrow": "صباح الغد",
+  "callback.custom": "اختيار تاريخ ووقت",
+  "callback.date": "التاريخ",
+  "callback.time": "الوقت",
+  "callback.setAction": "ضبط التذكير",
+  "callback.setFor": "تم ضبط التذكير على {when}",
+  "callback.bubble": "تذكير · {when}",
+  "callback.tomorrowAt": "غدًا، {time}",
+  "callback.dayAt": "{day}، {time}",
+  "callback.badTime": "اختر وقتًا بين دقيقة واحدة و30 يومًا من الآن.",
+  "callback.remove": "إزالة التذكير",
+  "callback.removed": "تمت إزالة التذكير",
+  "callback.note": "لا يرى هذا التذكير أحد غيرك.",
+  "callback.dueTitle": "عاود الاتصال بـ{name}",
+  "callback.dueVoice": "مكالمة صوتية فائتة · {time}",
+  "callback.dueVideo": "مكالمة فيديو فائتة · {time}",
+  "callback.call": "الاتصال بـ{name}",
+  "callback.dismiss": "إغلاق التذكير",
+  "callback.alertVoice": "لقد ضبطت تذكيرًا للمكالمة الصوتية الفائتة من {name}.",
+  "callback.alertVideo": "لقد ضبطت تذكيرًا لمكالمة الفيديو الفائتة من {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

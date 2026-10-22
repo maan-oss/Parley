@@ -466,4 +466,66 @@ export const pa: Translation<typeof en> = {
   "effects.bg.forest": "ਜੰਗਲ",
   "effects.bg.mountains": "ਪਹਾੜ",
   "info.title": "ਕਾਲ ਦੀ ਜਾਣਕਾਰੀ",
+  "guest.label": "{name} (ਮਹਿਮਾਨ)",
+  "guest.nameLabel": "ਤੁਹਾਡਾ ਨਾਮ",
+  "guest.namePlaceholder": "ਆਪਣਾ ਨਾਮ ਟਾਈਪ ਕਰੋ",
+  "guest.note": "ਤੁਹਾਨੂੰ Parley ਖਾਤੇ ਦੀ ਲੋੜ ਨਹੀਂ। ਹੋਸਟ ਤੁਹਾਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇਵੇਗਾ, ਅਤੇ ਕਾਲ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਹੈ।",
+  "guest.signIn": "ਇਸਦੀ ਬਜਾਏ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ",
+  "guest.openParley": "Parley ਖੋਲ੍ਹੋ",
+  "guest.leftTitle": "ਤੁਸੀਂ ਕਾਲ ਛੱਡ ਦਿੱਤੀ",
+  "guest.leftThanks": "{name} ਦੀ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਧੰਨਵਾਦ।",
+  "guest.leftThanksAnon": "ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਧੰਨਵਾਦ।",
+  "guest.rejoin": "ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ",
+  "guest.getParley": "Parley ਪ੍ਰਾਪਤ ਕਰੋ",
+  "screening.title": "{name} ਅਣਜਾਣ ਲੋਕਾਂ ਦੀਆਂ ਕਾਲਾਂ ਸਕ੍ਰੀਨ ਕਰਦੇ ਹਨ",
+  "screening.text": "ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕੌਣ ਹੋ ਅਤੇ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹੋ। ਘੰਟੀ ਵੱਜਣ 'ਤੇ {name} ਤੁਹਾਡੇ ਸ਼ਬਦ ਦੇਖਣਗੇ, ਅਤੇ ਫ਼ੈਸਲਾ ਕਰਨਗੇ ਕਿ ਜਵਾਬ ਦੇਣਾ ਹੈ ਜਾਂ ਨਹੀਂ।",
+  "screening.label": "ਤੁਸੀਂ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹੋ",
+  "screening.placeholder": "ਹੈਲੋ, ਮੈਂ…",
+  "screening.speak": "ਬੋਲੋ",
+  "screening.stopSpeaking": "ਰੋਕੋ",
+  "screening.listening": "ਸੁਣ ਰਹੇ ਹਾਂ…",
+  "screening.send": "ਭੇਜੋ",
+  "screening.sending": "ਭੇਜ ਰਹੇ ਹਾਂ…",
+  "screening.left": "{count} ਬਾਕੀ",
+  "screening.sent": "{name} ਨੂੰ ਭੇਜਿਆ ਗਿਆ",
+  "screening.status": "ਤੁਹਾਡੀ ਕਾਲ ਸਕ੍ਰੀਨ ਹੋ ਰਹੀ ਹੈ",
+  "screening.ring": "ਸਕ੍ਰੀਨ ਕੀਤੀ ਕਾਲ",
+  "screening.ringNote": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ",
+  "callback.remind": "ਮੈਨੂੰ ਯਾਦ ਕਰਵਾਓ",
+  "callback.remindLong": "ਮੈਨੂੰ ਵਾਪਸ ਕਾਲ ਕਰਨ ਦੀ ਯਾਦ ਕਰਵਾਓ",
+  "callback.title": "ਮੈਨੂੰ {name} ਨੂੰ ਵਾਪਸ ਕਾਲ ਕਰਨ ਦੀ ਯਾਦ ਕਰਵਾਓ",
+  "callback.in30": "30 ਮਿੰਟਾਂ ਵਿੱਚ",
+  "callback.in2h": "2 ਘੰਟਿਆਂ ਵਿੱਚ",
+  "callback.evening": "ਅੱਜ ਸ਼ਾਮ",
+  "callback.tomorrow": "ਕੱਲ੍ਹ ਸਵੇਰੇ",
+  "callback.custom": "ਤਾਰੀਖ਼ ਅਤੇ ਸਮਾਂ ਚੁਣੋ",
+  "callback.date": "ਤਾਰੀਖ਼",
+  "callback.time": "ਸਮਾਂ",
+  "callback.setAction": "ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕਰੋ",
+  "callback.setFor": "ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਹੋਈ: {when}",
+  "callback.bubble": "ਯਾਦ-ਦਹਾਨੀ · {when}",
+  "callback.tomorrowAt": "ਕੱਲ੍ਹ {time} ਵਜੇ",
+  "callback.dayAt": "{day} ਨੂੰ {time} ਵਜੇ",
+  "callback.badTime": "ਹੁਣ ਤੋਂ ਇੱਕ ਮਿੰਟ ਅਤੇ 30 ਦਿਨਾਂ ਦੇ ਵਿਚਕਾਰ ਦਾ ਸਮਾਂ ਚੁਣੋ।",
+  "callback.remove": "ਯਾਦ-ਦਹਾਨੀ ਹਟਾਓ",
+  "callback.removed": "ਯਾਦ-ਦਹਾਨੀ ਹਟਾਈ ਗਈ",
+  "callback.note": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸਿਰਫ਼ ਤੁਹਾਨੂੰ ਦਿਖਦੀ ਹੈ।",
+  "callback.dueTitle": "{name} ਨੂੰ ਵਾਪਸ ਕਾਲ ਕਰੋ",
+  "callback.dueVoice": "ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ · {time}",
+  "callback.dueVideo": "ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ · {time}",
+  "callback.call": "{name} ਨੂੰ ਕਾਲ ਕਰੋ",
+  "callback.dismiss": "ਯਾਦ-ਦਹਾਨੀ ਬੰਦ ਕਰੋ",
+  "callback.alertVoice": "ਤੁਸੀਂ {name} ਵੱਲੋਂ ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ ਲਈ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕੀਤੀ ਹੈ।",
+  "callback.alertVideo": "ਤੁਸੀਂ {name} ਵੱਲੋਂ ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ ਲਈ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਕੀਤੀ ਹੈ।",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

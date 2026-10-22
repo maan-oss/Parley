@@ -466,4 +466,66 @@ export const sq: Translation<typeof en> = {
   "effects.bg.forest": "Pylli",
   "effects.bg.mountains": "Malet",
   "info.title": "Informacioni i telefonatës",
+  "guest.label": "{name} (i ftuar)",
+  "guest.nameLabel": "Emri juaj",
+  "guest.namePlaceholder": "Shkruani emrin tuaj",
+  "guest.note": "Nuk ju nevojitet llogari Parley. Organizatori ju lejon të hyni, dhe telefonata është e enkriptuar end-to-end.",
+  "guest.signIn": "Hyr në Parley",
+  "guest.openParley": "Hap Parley",
+  "guest.leftTitle": "U larguat nga telefonata",
+  "guest.leftThanks": "Faleminderit që u bashkuat me telefonatën e {name}.",
+  "guest.leftThanksAnon": "Faleminderit që u bashkuat me telefonatën.",
+  "guest.rejoin": "Bashkohu përsëri",
+  "guest.getParley": "Merr Parley",
+  "screening.title": "{name} filtron telefonatat nga persona që nuk i njeh",
+  "screening.text": "Thoni kush jeni dhe pse po telefononi. {name} i sheh fjalët tuaja kur bie zilja dhe vendos nëse do të përgjigjet.",
+  "screening.label": "Pse po telefononi",
+  "screening.placeholder": "Përshëndetje, jam…",
+  "screening.speak": "Fol",
+  "screening.stopSpeaking": "Ndalo",
+  "screening.listening": "Po dëgjohet…",
+  "screening.send": "Dërgo",
+  "screening.sending": "Po dërgohet…",
+  "screening.left": "Mbeten {count}",
+  "screening.sent": "U dërgua te {name}",
+  "screening.status": "Telefonata juaj po filtrohet",
+  "screening.ring": "Telefonatë e filtruar",
+  "screening.ringNote": "Nuk është në kontaktet tuaja",
+  "callback.remind": "Më kujto",
+  "callback.remindLong": "Më kujto të telefonoj përsëri",
+  "callback.title": "Më kujto ta telefonoj përsëri {name}",
+  "callback.in30": "Pas 30 minutash",
+  "callback.in2h": "Pas 2 orësh",
+  "callback.evening": "Këtë mbrëmje",
+  "callback.tomorrow": "Nesër në mëngjes",
+  "callback.custom": "Zgjidh datën dhe orën",
+  "callback.date": "Data",
+  "callback.time": "Ora",
+  "callback.setAction": "Vendos kujtesën",
+  "callback.setFor": "Kujtesa u vendos për {when}",
+  "callback.bubble": "Kujtesë · {when}",
+  "callback.tomorrowAt": "Nesër, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Zgjidhni një kohë nga një minutë deri në 30 ditë nga tani.",
+  "callback.remove": "Hiq kujtesën",
+  "callback.removed": "Kujtesa u hoq",
+  "callback.note": "Vetëm ju e shihni këtë kujtesë.",
+  "callback.dueTitle": "Telefono përsëri {name}",
+  "callback.dueVoice": "Telefonatë zanore e humbur · {time}",
+  "callback.dueVideo": "Telefonatë video e humbur · {time}",
+  "callback.call": "Telefono {name}",
+  "callback.dismiss": "Mbyll kujtesën",
+  "callback.alertVoice": "Keni vendosur një kujtesë për telefonatën zanore të humbur nga {name}.",
+  "callback.alertVideo": "Keni vendosur një kujtesë për telefonatën video të humbur nga {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

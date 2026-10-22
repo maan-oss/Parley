@@ -488,4 +488,10 @@ export const id: Translation<typeof en> = {
   "privacy.protectIpSub": "Panggilan Anda melewati relay Parley, jadi orang yang Anda panggil tidak bisa melihat alamat IP Anda. Kualitas panggilan mungkin sedikit lebih rendah.",
   "privacy.cameraEffects": "Izinkan efek kamera",
   "privacy.cameraEffectsSub": "Filter dan latar belakang untuk kamera Anda dalam panggilan video. Jika dimatikan, tombol efek disembunyikan.",
+  "privacy.callFiltering": "Panggilan dari orang tak dikenal",
+  "privacy.callFilteringNote": "Orang tak dikenal adalah orang yang tidak ada di kontak Anda. Panggilan dari kontak Anda selalu berdering.",
+  "privacy.filterNever": "Berdering seperti biasa",
+  "privacy.filterNeverSub": "Panggilan dari siapa pun yang bisa menelepon Anda akan berdering.",
+  "privacy.filterAsk": "Tanyakan alasan mereka menelepon",
+  "privacy.filterAskSub": "Mereka diminta menyebutkan siapa mereka dan alasan mereka menelepon. Anda melihat kata-kata mereka saat berdering, lalu memutuskan apakah akan menjawab.",
 };

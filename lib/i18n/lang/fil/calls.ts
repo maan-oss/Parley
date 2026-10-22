@@ -466,4 +466,66 @@ export const fil: Translation<typeof en> = {
   "effects.bg.forest": "Kagubatan",
   "effects.bg.mountains": "Mga bundok",
   "info.title": "Impormasyon ng tawag",
+  "guest.label": "{name} (Bisita)",
+  "guest.nameLabel": "Iyong pangalan",
+  "guest.namePlaceholder": "I-type ang iyong pangalan",
+  "guest.note": "Hindi mo kailangan ng Parley account. Ang host ang magpapapasok sa iyo, at naka-end-to-end encrypt ang tawag.",
+  "guest.signIn": "Mag-sign in na lang sa Parley",
+  "guest.openParley": "Buksan ang Parley",
+  "guest.leftTitle": "Umalis ka sa tawag",
+  "guest.leftThanks": "Salamat sa pagsali sa tawag ni {name}.",
+  "guest.leftThanksAnon": "Salamat sa pagsali sa tawag.",
+  "guest.rejoin": "Sumali ulit",
+  "guest.getParley": "Kunin ang Parley",
+  "screening.title": "Sini-screen ni {name} ang mga tawag mula sa mga taong hindi niya kilala",
+  "screening.text": "Sabihin kung sino ka at bakit ka tumatawag. Makikita ni {name} ang iyong mga salita habang nagri-ring, at siya ang magpapasya kung sasagutin.",
+  "screening.label": "Bakit ka tumatawag",
+  "screening.placeholder": "Hi, ako si…",
+  "screening.speak": "Magsalita",
+  "screening.stopSpeaking": "Ihinto",
+  "screening.listening": "Nakikinig…",
+  "screening.send": "Ipadala",
+  "screening.sending": "Ipinapadala…",
+  "screening.left": "{count} pa ang natitira",
+  "screening.sent": "Naipadala kay {name}",
+  "screening.status": "Sini-screen ang iyong tawag",
+  "screening.ring": "Na-screen na tawag",
+  "screening.ringNote": "Wala sa iyong mga contact",
+  "callback.remind": "Paalalahanan ako",
+  "callback.remindLong": "Paalalahanan akong tumawag pabalik",
+  "callback.title": "Paalalahanan akong tawagan pabalik si {name}",
+  "callback.in30": "Sa loob ng 30 minuto",
+  "callback.in2h": "Sa loob ng 2 oras",
+  "callback.evening": "Mamayang gabi",
+  "callback.tomorrow": "Bukas ng umaga",
+  "callback.custom": "Pumili ng petsa at oras",
+  "callback.date": "Petsa",
+  "callback.time": "Oras",
+  "callback.setAction": "Itakda ang paalala",
+  "callback.setFor": "Naitakda ang paalala sa {when}",
+  "callback.bubble": "Paalala · {when}",
+  "callback.tomorrowAt": "Bukas, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Pumili ng oras mula isang minuto hanggang 30 araw mula ngayon.",
+  "callback.remove": "Alisin ang paalala",
+  "callback.removed": "Inalis ang paalala",
+  "callback.note": "Ikaw lang ang nakakakita ng paalalang ito.",
+  "callback.dueTitle": "Tawagan pabalik si {name}",
+  "callback.dueVoice": "Hindi nasagot na voice call · {time}",
+  "callback.dueVideo": "Hindi nasagot na video call · {time}",
+  "callback.call": "Tawagan si {name}",
+  "callback.dismiss": "Isara ang paalala",
+  "callback.alertVoice": "Nagtakda ka ng paalala para sa hindi nasagot na voice call ni {name}.",
+  "callback.alertVideo": "Nagtakda ka ng paalala para sa hindi nasagot na video call ni {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

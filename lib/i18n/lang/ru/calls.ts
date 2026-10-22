@@ -494,4 +494,66 @@ export const ru: Translation<typeof en> = {
   "effects.bg.forest": "Лес",
   "effects.bg.mountains": "Горы",
   "info.title": "Сведения о звонке",
+  "guest.label": "{name} (гость)",
+  "guest.nameLabel": "Ваше имя",
+  "guest.namePlaceholder": "Введите имя",
+  "guest.note": "Аккаунт Parley не нужен. Организатор впустит вас, а звонок защищён сквозным шифрованием.",
+  "guest.signIn": "Войти в Parley",
+  "guest.openParley": "Открыть Parley",
+  "guest.leftTitle": "Вы вышли из звонка",
+  "guest.leftThanks": "Спасибо, что присоединились к звонку от {name}.",
+  "guest.leftThanksAnon": "Спасибо, что присоединились к звонку.",
+  "guest.rejoin": "Присоединиться снова",
+  "guest.getParley": "Скачать Parley",
+  "screening.title": "{name} фильтрует звонки от незнакомых людей",
+  "screening.text": "Скажите, кто вы и зачем звоните. {name} увидит ваши слова во время звонка и решит, отвечать ли.",
+  "screening.label": "Причина звонка",
+  "screening.placeholder": "Здравствуйте, это…",
+  "screening.speak": "Надиктовать",
+  "screening.stopSpeaking": "Стоп",
+  "screening.listening": "Слушаем…",
+  "screening.send": "Отправить",
+  "screening.sending": "Отправляем…",
+  "screening.left": "Осталось: {count}",
+  "screening.sent": "Отправлено: {name}",
+  "screening.status": "Звонок проходит фильтр",
+  "screening.ring": "Фильтр звонков",
+  "screening.ringNote": "Нет в ваших контактах",
+  "callback.remind": "Напомнить",
+  "callback.remindLong": "Напомнить перезвонить",
+  "callback.title": "Напомнить перезвонить: {name}",
+  "callback.in30": "Через 30 минут",
+  "callback.in2h": "Через 2 часа",
+  "callback.evening": "Сегодня вечером",
+  "callback.tomorrow": "Завтра утром",
+  "callback.custom": "Выбрать дату и время",
+  "callback.date": "Дата",
+  "callback.time": "Время",
+  "callback.setAction": "Установить напоминание",
+  "callback.setFor": "Напоминание установлено на {when}",
+  "callback.bubble": "Напоминание · {when}",
+  "callback.tomorrowAt": "Завтра, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Выберите время не раньше чем через минуту и не позже чем через 30 дней.",
+  "callback.remove": "Удалить напоминание",
+  "callback.removed": "Напоминание удалено",
+  "callback.note": "Это напоминание видите только вы.",
+  "callback.dueTitle": "Перезвонить: {name}",
+  "callback.dueVoice": "Пропущенный голосовой звонок · {time}",
+  "callback.dueVideo": "Пропущенный видеозвонок · {time}",
+  "callback.call": "Позвонить: {name}",
+  "callback.dismiss": "Закрыть напоминание",
+  "callback.alertVoice": "Вы установили напоминание о пропущенном голосовом звонке от {name}.",
+  "callback.alertVideo": "Вы установили напоминание о пропущенном видеозвонке от {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

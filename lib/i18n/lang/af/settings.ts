@@ -488,4 +488,10 @@ export const af: Translation<typeof en> = {
   "privacy.protectIpSub": "U oproepe gaan deur Parley se aflosbediener, sodat die mense wat u bel nie u IP-adres kan sien nie. Oproepgehalte kan effens laer wees.",
   "privacy.cameraEffects": "Laat kamera-effekte toe",
   "privacy.cameraEffectsSub": "Filters en agtergronde vir u kamera in video-oproepe. As dit af is, word die effekte-knoppie versteek.",
+  "privacy.callFiltering": "Oproepe van onbekende mense",
+  "privacy.callFilteringNote": "Onbekende mense is mense wat nie in u kontakte is nie. Oproepe van u kontakte lui altyd.",
+  "privacy.filterNever": "Lui soos gewoonlik",
+  "privacy.filterNeverSub": "Enigiemand wat u kan bel, lui deur.",
+  "privacy.filterAsk": "Vra waarom hulle bel",
+  "privacy.filterAskSub": "Hulle word gevra om te sê wie hulle is en waarom hulle bel. U sien hul woorde wanneer dit lui, en besluit of u antwoord.",
 };

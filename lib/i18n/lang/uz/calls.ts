@@ -466,4 +466,66 @@ export const uz: Translation<typeof en> = {
   "effects.bg.forest": "O‘rmon",
   "effects.bg.mountains": "Tog‘lar",
   "info.title": "Qo‘ng‘iroq ma’lumotlari",
+  "guest.label": "{name} (Mehmon)",
+  "guest.nameLabel": "Ismingiz",
+  "guest.namePlaceholder": "Ismingizni kiriting",
+  "guest.note": "Parley hisobi shart emas. Tashkilotchi sizni kiritadi va qo‘ng‘iroq uchidan uchigacha shifrlangan.",
+  "guest.signIn": "Buning o‘rniga Parley’ga kirish",
+  "guest.openParley": "Parley’ni ochish",
+  "guest.leftTitle": "Siz qo‘ng‘iroqdan chiqdingiz",
+  "guest.leftThanks": "{name} ning qo‘ng‘irog‘iga qo‘shilganingiz uchun rahmat.",
+  "guest.leftThanksAnon": "Qo‘ng‘iroqqa qo‘shilganingiz uchun rahmat.",
+  "guest.rejoin": "Qayta qo‘shilish",
+  "guest.getParley": "Parley’ni yuklab olish",
+  "screening.title": "{name} notanish odamlardan kelgan qo‘ng‘iroqlarni filtrlaydi",
+  "screening.text": "Kimligingizni va nega qo‘ng‘iroq qilayotganingizni ayting. {name} qo‘ng‘iroq jiringlaganda so‘zlaringizni ko‘radi va javob berish-bermaslikni hal qiladi.",
+  "screening.label": "Qo‘ng‘iroq sababi",
+  "screening.placeholder": "Salom, men…",
+  "screening.speak": "Gapirish",
+  "screening.stopSpeaking": "To‘xtatish",
+  "screening.listening": "Tinglanmoqda…",
+  "screening.send": "Yuborish",
+  "screening.sending": "Yuborilmoqda…",
+  "screening.left": "{count} ta qoldi",
+  "screening.sent": "Yuborildi: {name}",
+  "screening.status": "Qo‘ng‘irog‘ingiz filtrlanmoqda",
+  "screening.ring": "Filtrlangan qo‘ng‘iroq",
+  "screening.ringNote": "Kontaktlaringizda yo‘q",
+  "callback.remind": "Eslatish",
+  "callback.remindLong": "Qayta qo‘ng‘iroq qilishni eslatish",
+  "callback.title": "{name} ga qayta qo‘ng‘iroq qilishni eslatish",
+  "callback.in30": "30 daqiqadan keyin",
+  "callback.in2h": "2 soatdan keyin",
+  "callback.evening": "Bugun kechqurun",
+  "callback.tomorrow": "Ertaga ertalab",
+  "callback.custom": "Sana va vaqtni tanlash",
+  "callback.date": "Sana",
+  "callback.time": "Vaqt",
+  "callback.setAction": "Eslatma qo‘yish",
+  "callback.setFor": "Eslatma qo‘yildi: {when}",
+  "callback.bubble": "Eslatma · {when}",
+  "callback.tomorrowAt": "Ertaga, soat {time}",
+  "callback.dayAt": "{day}, soat {time}",
+  "callback.badTime": "Hozirdan boshlab bir daqiqadan 30 kungacha bo‘lgan vaqtni tanlang.",
+  "callback.remove": "Eslatmani o‘chirish",
+  "callback.removed": "Eslatma o‘chirildi",
+  "callback.note": "Bu eslatmani faqat siz ko‘rasiz.",
+  "callback.dueTitle": "{name} ga qayta qo‘ng‘iroq qiling",
+  "callback.dueVoice": "O‘tkazib yuborilgan ovozli qo‘ng‘iroq · {time}",
+  "callback.dueVideo": "O‘tkazib yuborilgan video qo‘ng‘iroq · {time}",
+  "callback.call": "{name} ga qo‘ng‘iroq qilish",
+  "callback.dismiss": "Eslatmani yopish",
+  "callback.alertVoice": "{name} dan o‘tkazib yuborilgan ovozli qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
+  "callback.alertVideo": "{name} dan o‘tkazib yuborilgan video qo‘ng‘iroq uchun eslatma qo‘ydingiz.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

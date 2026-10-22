@@ -466,4 +466,66 @@ export const vi: Translation<typeof en> = {
   "effects.bg.forest": "Rừng",
   "effects.bg.mountains": "Núi",
   "info.title": "Thông tin cuộc gọi",
+  "guest.label": "{name} (Khách)",
+  "guest.nameLabel": "Tên của bạn",
+  "guest.namePlaceholder": "Nhập tên của bạn",
+  "guest.note": "Bạn không cần tài khoản Parley. Người tổ chức sẽ cho bạn vào, và cuộc gọi được mã hóa đầu cuối.",
+  "guest.signIn": "Đăng nhập bằng tài khoản Parley",
+  "guest.openParley": "Mở Parley",
+  "guest.leftTitle": "Bạn đã rời cuộc gọi",
+  "guest.leftThanks": "Cảm ơn bạn đã tham gia cuộc gọi của {name}.",
+  "guest.leftThanksAnon": "Cảm ơn bạn đã tham gia cuộc gọi.",
+  "guest.rejoin": "Tham gia lại",
+  "guest.getParley": "Tải Parley",
+  "screening.title": "{name} sàng lọc cuộc gọi từ người lạ",
+  "screening.text": "Hãy cho biết bạn là ai và vì sao bạn gọi. {name} sẽ thấy lời bạn nói khi cuộc gọi đổ chuông và quyết định có trả lời hay không.",
+  "screening.label": "Lý do bạn gọi",
+  "screening.placeholder": "Xin chào, tôi là…",
+  "screening.speak": "Nói",
+  "screening.stopSpeaking": "Dừng",
+  "screening.listening": "Đang nghe…",
+  "screening.send": "Gửi",
+  "screening.sending": "Đang gửi…",
+  "screening.left": "Còn {count}",
+  "screening.sent": "Đã gửi cho {name}",
+  "screening.status": "Đang sàng lọc cuộc gọi của bạn",
+  "screening.ring": "Cuộc gọi đã sàng lọc",
+  "screening.ringNote": "Không có trong danh bạ của bạn",
+  "callback.remind": "Nhắc tôi",
+  "callback.remindLong": "Nhắc tôi gọi lại",
+  "callback.title": "Nhắc tôi gọi lại cho {name}",
+  "callback.in30": "Sau 30 phút",
+  "callback.in2h": "Sau 2 giờ",
+  "callback.evening": "Tối nay",
+  "callback.tomorrow": "Sáng mai",
+  "callback.custom": "Chọn ngày và giờ",
+  "callback.date": "Ngày",
+  "callback.time": "Giờ",
+  "callback.setAction": "Đặt lời nhắc",
+  "callback.setFor": "Đã đặt lời nhắc vào {when}",
+  "callback.bubble": "Lời nhắc · {when}",
+  "callback.tomorrowAt": "Ngày mai, {time}",
+  "callback.dayAt": "{day} lúc {time}",
+  "callback.badTime": "Hãy chọn thời điểm từ 1 phút đến 30 ngày kể từ bây giờ.",
+  "callback.remove": "Xóa lời nhắc",
+  "callback.removed": "Đã xóa lời nhắc",
+  "callback.note": "Chỉ bạn thấy lời nhắc này.",
+  "callback.dueTitle": "Gọi lại cho {name}",
+  "callback.dueVoice": "Cuộc gọi thoại nhỡ · {time}",
+  "callback.dueVideo": "Cuộc gọi video nhỡ · {time}",
+  "callback.call": "Gọi {name}",
+  "callback.dismiss": "Đóng lời nhắc",
+  "callback.alertVoice": "Bạn đã đặt lời nhắc cho cuộc gọi thoại nhỡ từ {name}.",
+  "callback.alertVideo": "Bạn đã đặt lời nhắc cho cuộc gọi video nhỡ từ {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

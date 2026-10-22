@@ -335,4 +335,9 @@ export const ar: Translation<typeof en> = {
   "calls.removedFromCall": "تمت إزالتك من هذه المكالمة.",
   "calls.waitApproval": "في انتظار أن يسمح لك المضيف بالدخول.",
   "calls.lobbyFull": "هناك عدد كبير جدًا من الأشخاص ينتظرون الانضمام إلى هذه المكالمة. حاول مرة أخرى لاحقًا.",
+  "calls.guestSignedIn": "أنت مسجّل الدخول إلى Parley. انضم بحسابك بدلًا من ذلك.",
+  "calls.guestName": "اكتب اسمك للانضمام.",
+  "calls.reasonEmpty": "قل أو اكتب سبب اتصالك أولًا.",
+  "calls.reminderUnavailable": "لا يمكن ضبط هذا التذكير.",
+  "calls.reminderTime": "اختر وقتًا بين دقيقة واحدة و30 يومًا من الآن.",
 };

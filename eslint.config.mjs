@@ -29,6 +29,8 @@ const eslintConfig = defineConfig([
     // Native app projects (Capacitor): their build output and copied web files are generated, not source.
     "android/**",
     "ios/**",
+    // MediaPipe's own build of its WebAssembly loader, served as it is (lib/video-effects).
+    "public/video-effects/wasm/**",
   ]),
 ]);
 

@@ -55,6 +55,8 @@ export interface User {
   online: boolean;
   lastSeen: number | null;
   isMe: boolean;
+  // Someone without an account who joined a call through a call link (lib/server/guests.ts). Shown as "Name (Guest)".
+  guest?: boolean;
 }
 
 // One photo inside an album message. Every src is an uploaded file on the server.
@@ -355,6 +357,8 @@ export interface CallLog {
   at: number;
   duration: number;
   link?: CallLinkInfo;
+  // A group's voice chat (no one was rung): how many people joined it. `duration` is how long it went on.
+  voiceChat?: { joined: number };
 }
 
 // A call link as it shows in the call log, for the person who made it and for everyone who opened it.
@@ -377,6 +381,17 @@ export interface ScheduledCall {
   media: CallMedia;
   at: number;
   note: string;
+}
+
+// A reminder to call someone back, set on a call they missed (its bubble in the chat, or the Calls tab): at `at` Parley
+// says "Call Ben back", in the app or as an alert.
+export interface CallReminder {
+  id: Id;
+  // The call it was set on (CallLog.id).
+  callId: Id;
+  userId: Id;
+  media: CallMedia;
+  at: number;
 }
 
 export interface Community {
@@ -451,6 +466,9 @@ export interface Settings {
   // On: this person's one-to-one calls (and mesh group calls) go through the server's relay (TURN), so the other person
   // never learns their IP address, as WhatsApp's "Protect IP address in calls". Calls through the media server always do.
   protectCallIp?: boolean;
+  // Settings → Privacy → Calls → Call filtering: "never", "ask" (unknown callers say why first) or "silence". Unset
+  // follows silenceUnknownCalls, as accounts from before the choice had it.
+  callScreening?: "never" | "ask" | "silence";
   // Settings → Privacy → Allow camera effects: filters and backgrounds in video calls. On unless turned off.
   allowCameraEffects?: boolean;
 }
@@ -479,6 +497,7 @@ export interface State {
   // Whether the server has a relay (TURN) for calls, which "Protect IP address in calls" needs.
   callRelay?: boolean;
   scheduled: ScheduledCall[];
+  callbacks: CallReminder[];
   shortcuts: Id[];
   folders: ChatFolder[];
   communities: Community[];

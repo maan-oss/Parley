@@ -490,4 +490,10 @@ export const fi: Translation<typeof en> = {
   "privacy.protectIpSub": "Puhelunne kulkevat Parleyn välityspalvelimen kautta, joten henkilöt, joille soitatte, eivät näe IP-osoitettanne. Puhelun laatu voi olla hieman heikompi.",
   "privacy.cameraEffects": "Salli kameratehosteet",
   "privacy.cameraEffectsSub": "Suodattimet ja taustat kamerallenne videopuheluissa. Kun asetus on pois päältä, tehostepainike on piilotettu.",
+  "privacy.callFiltering": "Puhelut tuntemattomilta",
+  "privacy.callFilteringNote": "Tuntemattomat ovat henkilöitä, jotka eivät ole yhteystiedoissanne. Puhelut yhteystiedoiltanne soivat aina.",
+  "privacy.filterNever": "Soi tavalliseen tapaan",
+  "privacy.filterNeverSub": "Kaikkien, jotka voivat soittaa teille, puhelut soivat.",
+  "privacy.filterAsk": "Kysy, miksi he soittavat",
+  "privacy.filterAskSub": "Heitä pyydetään kertomaan, keitä he ovat ja miksi he soittavat. Näette heidän sanansa, kun puhelin soi, ja päätätte, vastaatteko.",
 };

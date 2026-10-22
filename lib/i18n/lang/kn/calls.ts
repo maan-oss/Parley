@@ -466,4 +466,66 @@ export const kn: Translation<typeof en> = {
   "effects.bg.forest": "ಕಾಡು",
   "effects.bg.mountains": "ಪರ್ವತಗಳು",
   "info.title": "ಕರೆ ಮಾಹಿತಿ",
+  "guest.label": "{name} (ಅತಿಥಿ)",
+  "guest.nameLabel": "ನಿಮ್ಮ ಹೆಸರು",
+  "guest.namePlaceholder": "ನಿಮ್ಮ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ",
+  "guest.note": "ನಿಮಗೆ Parley ಖಾತೆ ಬೇಕಿಲ್ಲ. ಹೋಸ್ಟ್ ನಿಮ್ಮನ್ನು ಒಳಗೆ ಬಿಡುತ್ತಾರೆ, ಮತ್ತು ಕರೆ ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ.",
+  "guest.signIn": "ಬದಲಿಗೆ Parley ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+  "guest.openParley": "Parley ತೆರೆಯಿರಿ",
+  "guest.leftTitle": "ನೀವು ಕರೆಯಿಂದ ಹೊರಬಂದಿದ್ದೀರಿ",
+  "guest.leftThanks": "{name} ಅವರ ಕರೆಗೆ ಸೇರಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.",
+  "guest.leftThanksAnon": "ಕರೆಗೆ ಸೇರಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.",
+  "guest.rejoin": "ಮತ್ತೆ ಸೇರಿ",
+  "guest.getParley": "Parley ಪಡೆಯಿರಿ",
+  "screening.title": "{name} ಅವರು ತಮಗೆ ಪರಿಚಯವಿಲ್ಲದ ಜನರ ಕರೆಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ",
+  "screening.text": "ನೀವು ಯಾರು ಮತ್ತು ಏಕೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದೀರಿ ಎಂದು ಹೇಳಿ. ರಿಂಗ್ ಆದಾಗ {name} ನಿಮ್ಮ ಮಾತುಗಳನ್ನು ನೋಡಿ, ಉತ್ತರಿಸಬೇಕೇ ಎಂದು ನಿರ್ಧರಿಸುತ್ತಾರೆ.",
+  "screening.label": "ನೀವು ಕರೆ ಮಾಡುತ್ತಿರುವ ಕಾರಣ",
+  "screening.placeholder": "ನಮಸ್ಕಾರ, ನಾನು…",
+  "screening.speak": "ಮಾತನಾಡಿ",
+  "screening.stopSpeaking": "ನಿಲ್ಲಿಸಿ",
+  "screening.listening": "ಆಲಿಸಲಾಗುತ್ತಿದೆ…",
+  "screening.send": "ಕಳುಹಿಸಿ",
+  "screening.sending": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+  "screening.left": "{count} ಉಳಿದಿದೆ",
+  "screening.sent": "{name} ಅವರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+  "screening.status": "ನಿಮ್ಮ ಕರೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ",
+  "screening.ring": "ಪರಿಶೀಲಿಸಿದ ಕರೆ",
+  "screening.ringNote": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ ಇಲ್ಲ",
+  "callback.remind": "ನನಗೆ ನೆನಪಿಸಿ",
+  "callback.remindLong": "ಮರಳಿ ಕರೆ ಮಾಡಲು ನನಗೆ ನೆನಪಿಸಿ",
+  "callback.title": "{name} ಅವರಿಗೆ ಮರಳಿ ಕರೆ ಮಾಡಲು ನನಗೆ ನೆನಪಿಸಿ",
+  "callback.in30": "30 ನಿಮಿಷಗಳಲ್ಲಿ",
+  "callback.in2h": "2 ಗಂಟೆಗಳಲ್ಲಿ",
+  "callback.evening": "ಇಂದು ಸಂಜೆ",
+  "callback.tomorrow": "ನಾಳೆ ಬೆಳಿಗ್ಗೆ",
+  "callback.custom": "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ",
+  "callback.date": "ದಿನಾಂಕ",
+  "callback.time": "ಸಮಯ",
+  "callback.setAction": "ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿ",
+  "callback.setFor": "ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಲಾಗಿದೆ: {when}",
+  "callback.bubble": "ನೆನಪಿಸುವಿಕೆ · {when}",
+  "callback.tomorrowAt": "ನಾಳೆ, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "ಈಗಿನಿಂದ ಒಂದು ನಿಮಿಷದಿಂದ 30 ದಿನಗಳೊಳಗಿನ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+  "callback.remove": "ನೆನಪಿಸುವಿಕೆ ತೆಗೆದುಹಾಕಿ",
+  "callback.removed": "ನೆನಪಿಸುವಿಕೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "callback.note": "ಈ ನೆನಪಿಸುವಿಕೆಯನ್ನು ನೀವು ಮಾತ್ರ ನೋಡುತ್ತೀರಿ.",
+  "callback.dueTitle": "{name} ಅವರಿಗೆ ಮರಳಿ ಕರೆ ಮಾಡಿ",
+  "callback.dueVoice": "ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆ · {time}",
+  "callback.dueVideo": "ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆ · {time}",
+  "callback.call": "{name} ಅವರಿಗೆ ಕರೆ ಮಾಡಿ",
+  "callback.dismiss": "ನೆನಪಿಸುವಿಕೆ ಮುಚ್ಚಿ",
+  "callback.alertVoice": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
+  "callback.alertVideo": "{name} ಅವರಿಂದ ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆಗೆ ನೀವು ನೆನಪಿಸುವಿಕೆ ಹೊಂದಿಸಿದ್ದೀರಿ.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

@@ -494,4 +494,66 @@ export const uk: Translation<typeof en> = {
   "effects.bg.forest": "Ліс",
   "effects.bg.mountains": "Гори",
   "info.title": "Відомості про дзвінок",
+  "guest.label": "{name} (гість)",
+  "guest.nameLabel": "Ваше ім’я",
+  "guest.namePlaceholder": "Введіть своє ім’я",
+  "guest.note": "Обліковий запис Parley не потрібен. Організатор впустить вас, а дзвінок захищено наскрізним шифруванням.",
+  "guest.signIn": "Натомість увійти в Parley",
+  "guest.openParley": "Відкрити Parley",
+  "guest.leftTitle": "Ви вийшли з дзвінка",
+  "guest.leftThanks": "Дякуємо, що приєдналися до дзвінка: {name}.",
+  "guest.leftThanksAnon": "Дякуємо, що приєдналися до дзвінка.",
+  "guest.rejoin": "Приєднатися знову",
+  "guest.getParley": "Завантажити Parley",
+  "screening.title": "{name} перевіряє дзвінки від незнайомих людей",
+  "screening.text": "Скажіть, хто ви і чому дзвоните. {name} побачить ваші слова під час дзвінка й вирішить, чи відповідати.",
+  "screening.label": "Чому ви дзвоните",
+  "screening.placeholder": "Привіт, це…",
+  "screening.speak": "Говорити",
+  "screening.stopSpeaking": "Зупинити",
+  "screening.listening": "Слухаємо…",
+  "screening.send": "Надіслати",
+  "screening.sending": "Надсилаємо…",
+  "screening.left": "Залишилося: {count}",
+  "screening.sent": "Надіслано: {name}",
+  "screening.status": "Ваш дзвінок перевіряється",
+  "screening.ring": "Дзвінок із перевіркою",
+  "screening.ringNote": "Немає у ваших контактах",
+  "callback.remind": "Нагадати",
+  "callback.remindLong": "Нагадати передзвонити",
+  "callback.title": "Нагадати передзвонити: {name}",
+  "callback.in30": "Через 30 хвилин",
+  "callback.in2h": "Через 2 години",
+  "callback.evening": "Сьогодні ввечері",
+  "callback.tomorrow": "Завтра вранці",
+  "callback.custom": "Вибрати дату й час",
+  "callback.date": "Дата",
+  "callback.time": "Час",
+  "callback.setAction": "Встановити нагадування",
+  "callback.setFor": "Нагадування встановлено: {when}",
+  "callback.bubble": "Нагадування · {when}",
+  "callback.tomorrowAt": "Завтра о {time}",
+  "callback.dayAt": "{day} о {time}",
+  "callback.badTime": "Виберіть час у межах від хвилини до 30 днів від цього моменту.",
+  "callback.remove": "Видалити нагадування",
+  "callback.removed": "Нагадування видалено",
+  "callback.note": "Це нагадування бачите лише ви.",
+  "callback.dueTitle": "Передзвонити: {name}",
+  "callback.dueVoice": "Пропущений голосовий дзвінок · {time}",
+  "callback.dueVideo": "Пропущений відеодзвінок · {time}",
+  "callback.call": "Подзвонити: {name}",
+  "callback.dismiss": "Закрити нагадування",
+  "callback.alertVoice": "Ви встановили нагадування про пропущений голосовий дзвінок ({name}).",
+  "callback.alertVideo": "Ви встановили нагадування про пропущений відеодзвінок ({name}).",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

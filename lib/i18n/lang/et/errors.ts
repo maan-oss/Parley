@@ -311,4 +311,9 @@ export const et: Translation<typeof en> = {
   "calls.removedFromCall": "Teid eemaldati sellest kõnest.",
   "calls.waitApproval": "Ootan, et korraldaja teid sisse laseks.",
   "calls.lobbyFull": "Selle kõnega liitumist ootab liiga palju inimesi. Proovige hiljem uuesti.",
+  "calls.guestSignedIn": "Olete Parleysse sisse logitud. Liituge hoopis oma kontoga.",
+  "calls.guestName": "Liitumiseks sisestage oma nimi.",
+  "calls.reasonEmpty": "Öelge või kirjutage kõigepealt, miks helistate.",
+  "calls.reminderUnavailable": "Seda meeldetuletust ei saa määrata.",
+  "calls.reminderTime": "Valige aeg, mis on vähemalt minuti ja kõige rohkem 30 päeva pärast.",
 };

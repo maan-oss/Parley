@@ -466,4 +466,66 @@ export const ur: Translation<typeof en> = {
   "effects.bg.forest": "جنگل",
   "effects.bg.mountains": "پہاڑ",
   "info.title": "کال کی معلومات",
+  "guest.label": "{name} (مہمان)",
+  "guest.nameLabel": "آپ کا نام",
+  "guest.namePlaceholder": "اپنا نام لکھیں",
+  "guest.note": "آپ کو Parley اکاؤنٹ کی ضرورت نہیں۔ میزبان آپ کو اندر آنے دیں گے، اور کال اینڈ ٹو اینڈ انکرپٹڈ ہے۔",
+  "guest.signIn": "اس کی بجائے Parley میں سائن ان کریں",
+  "guest.openParley": "Parley کھولیں",
+  "guest.leftTitle": "آپ نے کال چھوڑ دی",
+  "guest.leftThanks": "{name} کی کال میں شامل ہونے کا شکریہ۔",
+  "guest.leftThanksAnon": "کال میں شامل ہونے کا شکریہ۔",
+  "guest.rejoin": "دوبارہ شامل ہوں",
+  "guest.getParley": "Parley حاصل کریں",
+  "screening.title": "{name} ان لوگوں کی کالز فلٹر کرتے ہیں جنہیں وہ نہیں جانتے",
+  "screening.text": "بتائیں کہ آپ کون ہیں اور کال کیوں کر رہے ہیں۔ گھنٹی بجنے پر {name} آپ کے الفاظ دیکھیں گے، اور فیصلہ کریں گے کہ جواب دینا ہے یا نہیں۔",
+  "screening.label": "آپ کال کیوں کر رہے ہیں",
+  "screening.placeholder": "ہیلو، میں…",
+  "screening.speak": "بولیں",
+  "screening.stopSpeaking": "روکیں",
+  "screening.listening": "سن رہے ہیں…",
+  "screening.send": "بھیجیں",
+  "screening.sending": "بھیجا جا رہا ہے…",
+  "screening.left": "{count} باقی",
+  "screening.sent": "{name} کو بھیج دیا گیا",
+  "screening.status": "آپ کی کال فلٹر ہو رہی ہے",
+  "screening.ring": "فلٹر شدہ کال",
+  "screening.ringNote": "آپ کے رابطوں میں نہیں",
+  "callback.remind": "یاد دلائیں",
+  "callback.remindLong": "واپس کال کرنے کی یاد دلائیں",
+  "callback.title": "مجھے {name} کو واپس کال کرنے کی یاد دلائیں",
+  "callback.in30": "30 منٹ میں",
+  "callback.in2h": "2 گھنٹے میں",
+  "callback.evening": "آج شام",
+  "callback.tomorrow": "کل صبح",
+  "callback.custom": "تاریخ اور وقت منتخب کریں",
+  "callback.date": "تاریخ",
+  "callback.time": "وقت",
+  "callback.setAction": "یاد دہانی سیٹ کریں",
+  "callback.setFor": "یاد دہانی {when} کے لیے سیٹ ہو گئی",
+  "callback.bubble": "یاد دہانی · {when}",
+  "callback.tomorrowAt": "کل، {time}",
+  "callback.dayAt": "{day}، {time}",
+  "callback.badTime": "ابھی سے ایک منٹ سے 30 دن کے اندر کا وقت منتخب کریں۔",
+  "callback.remove": "یاد دہانی ہٹائیں",
+  "callback.removed": "یاد دہانی ہٹا دی گئی",
+  "callback.note": "یہ یاد دہانی صرف آپ کو نظر آتی ہے۔",
+  "callback.dueTitle": "{name} کو واپس کال کریں",
+  "callback.dueVoice": "چھوٹی ہوئی صوتی کال · {time}",
+  "callback.dueVideo": "چھوٹی ہوئی ویڈیو کال · {time}",
+  "callback.call": "{name} کو کال کریں",
+  "callback.dismiss": "یاد دہانی بند کریں",
+  "callback.alertVoice": "آپ نے {name} کی چھوٹی ہوئی صوتی کال کے لیے یاد دہانی سیٹ کی تھی۔",
+  "callback.alertVideo": "آپ نے {name} کی چھوٹی ہوئی ویڈیو کال کے لیے یاد دہانی سیٹ کی تھی۔",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

@@ -476,4 +476,66 @@ export const sk: Translation<typeof en> = {
   "effects.bg.forest": "Les",
   "effects.bg.mountains": "Hory",
   "info.title": "Informácie o hovore",
+  "guest.label": "{name} (hosť)",
+  "guest.nameLabel": "Vaše meno",
+  "guest.namePlaceholder": "Zadajte svoje meno",
+  "guest.note": "Účet Parley nepotrebujete. Hostiteľ vás pustí dnu a hovor je šifrovaný end-to-end.",
+  "guest.signIn": "Prihlásiť sa do Parley",
+  "guest.openParley": "Otvoriť Parley",
+  "guest.leftTitle": "Opustili ste hovor",
+  "guest.leftThanks": "Ďakujeme, že ste sa pripojili k hovoru od {name}.",
+  "guest.leftThanksAnon": "Ďakujeme, že ste sa pripojili k hovoru.",
+  "guest.rejoin": "Znova sa pripojiť",
+  "guest.getParley": "Získať Parley",
+  "screening.title": "{name} preveruje hovory od neznámych ľudí",
+  "screening.text": "Povedzte, kto ste a prečo voláte. {name} uvidí vaše slová, keď zazvoní, a rozhodne sa, či hovor prijme.",
+  "screening.label": "Prečo voláte",
+  "screening.placeholder": "Dobrý deň, tu je…",
+  "screening.speak": "Hovoriť",
+  "screening.stopSpeaking": "Zastaviť",
+  "screening.listening": "Počúva sa…",
+  "screening.send": "Poslať",
+  "screening.sending": "Odosiela sa…",
+  "screening.left": "Zostáva: {count}",
+  "screening.sent": "Odoslané: {name}",
+  "screening.status": "Váš hovor sa preveruje",
+  "screening.ring": "Preverený hovor",
+  "screening.ringNote": "Nie je vo vašich kontaktoch",
+  "callback.remind": "Pripomenúť",
+  "callback.remindLong": "Pripomenúť spätné zavolanie",
+  "callback.title": "Pripomenúť zavolať späť: {name}",
+  "callback.in30": "O 30 minút",
+  "callback.in2h": "O 2 hodiny",
+  "callback.evening": "Dnes večer",
+  "callback.tomorrow": "Zajtra ráno",
+  "callback.custom": "Vybrať dátum a čas",
+  "callback.date": "Dátum",
+  "callback.time": "Čas",
+  "callback.setAction": "Nastaviť pripomienku",
+  "callback.setFor": "Pripomienka nastavená na {when}",
+  "callback.bubble": "Pripomienka · {when}",
+  "callback.tomorrowAt": "Zajtra o {time}",
+  "callback.dayAt": "{day} o {time}",
+  "callback.badTime": "Vyberte čas od jednej minúty do 30 dní odteraz.",
+  "callback.remove": "Odstrániť pripomienku",
+  "callback.removed": "Pripomienka bola odstránená",
+  "callback.note": "Túto pripomienku vidíte iba vy.",
+  "callback.dueTitle": "Zavolať späť: {name}",
+  "callback.dueVoice": "Zmeškaný hlasový hovor · {time}",
+  "callback.dueVideo": "Zmeškaný video hovor · {time}",
+  "callback.call": "Zavolať: {name}",
+  "callback.dismiss": "Zavrieť pripomienku",
+  "callback.alertVoice": "Nastavili ste si pripomienku na zmeškaný hlasový hovor od {name}.",
+  "callback.alertVideo": "Nastavili ste si pripomienku na zmeškaný video hovor od {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

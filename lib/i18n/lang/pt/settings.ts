@@ -488,4 +488,10 @@ export const pt: Translation<typeof en> = {
   "privacy.protectIpSub": "Suas ligações passam pelo servidor de retransmissão do Parley, então as pessoas para quem você liga não conseguem ver seu endereço IP. A qualidade das ligações pode ficar um pouco menor.",
   "privacy.cameraEffects": "Permitir efeitos de câmera",
   "privacy.cameraEffectsSub": "Filtros e planos de fundo para sua câmera em chamadas de vídeo. Se desativado, o botão de efeitos fica oculto.",
+  "privacy.callFiltering": "Chamadas de pessoas desconhecidas",
+  "privacy.callFilteringNote": "Pessoas desconhecidas são as que não estão nos seus contatos. Chamadas dos seus contatos sempre tocam.",
+  "privacy.filterNever": "Tocar normalmente",
+  "privacy.filterNeverSub": "As chamadas de qualquer pessoa que pode ligar para você tocam.",
+  "privacy.filterAsk": "Perguntar por que estão ligando",
+  "privacy.filterAskSub": "A pessoa precisa dizer quem é e por que está ligando. Você vê as palavras dela quando tocar e decide se vai atender.",
 };

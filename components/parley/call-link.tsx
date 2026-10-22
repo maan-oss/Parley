@@ -364,13 +364,17 @@ function listNames(names: string[], lang: string): string {
 // ----- The call -----
 
 // A call link's room: the same call as a group call, for whoever holds the link.
-export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomInfo; cameraOff?: boolean }) {
+// `guest`: this person joined without an account (lib/server/guests.ts). They have no Calls to go back to and no link to
+// look after: leaving, cancelling or finishing calls `onLeave` instead, and there's no minimise or link details.
+export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }: { info: CallLinkRoomInfo; cameraOff?: boolean; guest?: boolean; onLeave?: () => void }) {
   const { state, group, groupController: controller, toast } = useApp();
   const { t, format, lang, errorText } = useI18n();
   const router = useRouter();
   const now = useNow(1000);
   const [closed, setClosed] = useState<GroupView["error"]>(null);
   const [people, setPeople] = useState(false);
+  // Where leaving goes: back to Calls, or for a guest, out of Parley.
+  const leave = () => (guest && onLeave ? onLeave() : router.replace("/calls"));
   const [layout, setLayout] = useState<CallLayout>("grid");
   const started = useRef(false);
   const linkId = info.ok ? info.linkId : null;
@@ -421,7 +425,7 @@ export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomIn
           <h1 className="text-[22px] font-semibold tracking-[-0.01em]">{t("calls.room.cantJoin")}</h1>
           <p role="alert" className="mt-2 text-[15px] leading-relaxed text-(--call-dim)">{errorText(info)}</p>
         </div>
-        <button onClick={() => router.replace("/calls")} className="relative h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
+        <button onClick={leave} className="relative h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
           {t("calls.backToCalls")}
         </button>
       </div>
@@ -434,10 +438,11 @@ export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomIn
     someone: t("common.someone"),
     connecting: t("calls.status.connecting"),
     failed: t("calls.tile.failed"),
+    guest: (name) => t("calls.guest.label", { name }),
   });
   const alone = inCall && others.length === 0;
   // Once others are in, the call is named after them ("Ben, Cy"), as a call that grew from a one-to-one call should be.
-  const peerNames = others.length > 0 ? listNames(others.map((p) => first(state.users[p.id]?.name ?? t("common.someone"))), lang) : "";
+  const peerNames = others.length > 0 ? listNames(others.map((p) => { const u = state.users[p.id]; const n = first(u?.name ?? t("common.someone")); return u?.guest ? t("calls.guest.label", { name: n }) : n; }), lang) : "";
   const deviceStop = ended && group.endReason === "permission" && !!group.error;
 
   const removedBy = ended && group.endReason === "removed" ? (group.removedBy ? (state.users[group.removedBy]?.name ?? info.creator.name) : info.creator.name) : null;
@@ -464,7 +469,7 @@ export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomIn
     <div className="focus-light relative flex min-h-0 flex-1 flex-col overflow-hidden bg-(--call-stage) text-white select-none">
       <CallHeader
         start={
-          inCall ? (
+          inCall && !guest ? (
             <TopButton label={t("calls.control.minimise")} onClick={() => router.push("/calls")}>
               <MinimiseIcon />
             </TopButton>
@@ -483,9 +488,11 @@ export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomIn
         }
         end={
           <>
-            <TopButton label={t("calls.room.details")} onClick={() => setDetails(true)}>
-              <Link2 size={19} />
-            </TopButton>
+            {!guest && (
+              <TopButton label={t("calls.room.details")} onClick={() => setDetails(true)}>
+                <Link2 size={19} />
+              </TopButton>
+            )}
             {inCall && (
               <TopButton label={t("calls.participants.open")} onClick={() => setPeople(true)}>
                 <Users size={19} strokeWidth={2.1} />
@@ -596,7 +603,7 @@ export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomIn
             label={t("common.cancel")}
             onClick={() => {
               void controller.cancelWaiting();
-              router.replace("/calls");
+              leave();
             }}
           />
         </ControlBar>
@@ -608,7 +615,7 @@ export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomIn
             tone="light"
             onClick={() => {
               void controller.cancelWaiting();
-              router.replace("/calls");
+              leave();
             }}
           >
             <X size={28} strokeWidth={2.2} aria-hidden />
@@ -623,7 +630,7 @@ export function CallLinkRoom({ info, cameraOff = false }: { info: CallLinkRoomIn
         <EndedActions
           onDone={() => {
             controller.reset();
-            router.replace("/calls");
+            leave();
           }}
           again={deviceStop ? { label: t("calls.end.tryAgain"), onClick: retry } : undefined}
         />

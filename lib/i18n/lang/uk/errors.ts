@@ -329,4 +329,9 @@ export const uk: Translation<typeof en> = {
   "calls.removedFromCall": "Вас видалено з цього дзвінка.",
   "calls.waitApproval": "Очікуємо, поки організатор вас впустить.",
   "calls.lobbyFull": "Забагато людей чекають на приєднання до цього дзвінка. Спробуйте пізніше.",
+  "calls.guestSignedIn": "Ви ввійшли в Parley. Приєднайтеся через свій обліковий запис.",
+  "calls.guestName": "Введіть своє ім’я, щоб приєднатися.",
+  "calls.reasonEmpty": "Спочатку скажіть або напишіть, чому ви дзвоните.",
+  "calls.reminderUnavailable": "Не вдалося встановити це нагадування.",
+  "calls.reminderTime": "Виберіть час у межах від хвилини до 30 днів від цього моменту.",
 };

@@ -319,4 +319,9 @@ export const lv: Translation<typeof en> = {
   "calls.removedFromCall": "Jūs noņēma no šī zvana.",
   "calls.waitApproval": "Gaida, kad organizators jūs ielaidīs.",
   "calls.lobbyFull": "Pārāk daudz cilvēku gaida, lai pievienotos šim zvanam. Mēģiniet vēlāk.",
+  "calls.guestSignedIn": "Jūs esat pierakstījies Parley. Tā vietā pievienojieties ar savu kontu.",
+  "calls.guestName": "Ierakstiet savu vārdu, lai pievienotos.",
+  "calls.reasonEmpty": "Vispirms pasakiet vai uzrakstiet, kāpēc zvanāt.",
+  "calls.reminderUnavailable": "Šo atgādinājumu nevar iestatīt.",
+  "calls.reminderTime": "Izvēlieties laiku no vienas minūtes līdz 30 dienām no šī brīža.",
 };

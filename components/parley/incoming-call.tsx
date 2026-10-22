@@ -10,6 +10,7 @@ import type { Key } from "@/lib/i18n";
 import { answered } from "@/lib/i18n/errors";
 import type { Id } from "@/lib/types";
 import { AnswerButtons, CallHalo, CallSheet, EncryptedLine, SheetAction, VideoOffPill } from "./call-screen";
+import { ScreenedWords } from "./call-screening";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
 import { fade, Avatar, spring, useIsDesktop } from "./ui";
@@ -73,6 +74,8 @@ interface Ring {
   onWriteOwn?: () => void;
   // A group call: who is in it already, shown on the ring, and its keys read Ignore and Join.
   group?: { inCall: { id: Id; name: string; hue: number; photo?: string }[] };
+  // A screened call: what the caller said about who they are and why they're calling.
+  reason?: string | null;
 }
 
 // The quick replies offered when turning a call down with a message.
@@ -139,7 +142,7 @@ function InCallFaces({ people, size }: { people: { id: Id; name: string; hue: nu
 // how under it, their picture large in the middle (with who's in a group call under it, and "Turn off your video" for a
 // video call), and decline, accept and message at the foot where a thumb rests. On a computer it is a card in the corner,
 // so the window behind stays in view, with decline and accept as two pills and the quick replies opening inside it.
-function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDecline, onReply, onWriteOwn, group }: Ring) {
+function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDecline, onReply, onWriteOwn, group, reason }: Ring) {
   const desktop = useIsDesktop();
   const t = useT();
   const [replying, setReplying] = useState(false);
@@ -170,6 +173,7 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
             {from && <p className="truncate text-[13px] text-(--call-dim)">{from}</p>}
           </div>
         </div>
+        {reason && <ScreenedWords text={reason} className="mt-3" />}
         {group && group.inCall.length > 0 && (
           <div className="mt-3 flex justify-start">
             <InCallFaces people={group.inCall} size={24} />
@@ -230,7 +234,8 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
         {from && <p className="mt-0.5 truncate text-[14px] text-(--call-dim)">{from}</p>}
       </div>
       <div className="flex w-full flex-1 flex-col items-center justify-center gap-6">
-        <CallHalo name={name} hue={hue} photo={photo} size={156} ringing />
+        <CallHalo name={name} hue={hue} photo={photo} size={reason ? 120 : 156} ringing />
+        {reason && <ScreenedWords text={reason} className="w-full max-w-[360px]" />}
         {group && <InCallFaces people={group.inCall} size={30} />}
         {video && <VideoOffPill off={videoOff} onToggle={() => setVideoOff((v) => !v)} />}
       </div>
@@ -431,6 +436,8 @@ export function IncomingCall() {
       hue={other.hue}
       photo={other.photo}
       video={video}
+      from={call.reason ? t("calls.screening.ringNote") : undefined}
+      reason={call.reason}
       onAccept={(options) => void accept(options)}
       onDecline={() => void controller.decline()}
       onReply={(text) => void reply(text)}

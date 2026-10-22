@@ -466,4 +466,66 @@ export const ko: Translation<typeof en> = {
   "effects.bg.forest": "숲",
   "effects.bg.mountains": "산",
   "info.title": "통화 정보",
+  "guest.label": "{name} (게스트)",
+  "guest.nameLabel": "이름",
+  "guest.namePlaceholder": "이름을 입력하세요",
+  "guest.note": "Parley 계정이 없어도 돼요. 호스트가 입장을 수락하며, 통화는 종단간 암호화돼요.",
+  "guest.signIn": "대신 Parley에 로그인",
+  "guest.openParley": "Parley 열기",
+  "guest.leftTitle": "통화에서 나갔어요",
+  "guest.leftThanks": "{name}님의 통화에 참여해 주셔서 감사해요.",
+  "guest.leftThanksAnon": "통화에 참여해 주셔서 감사해요.",
+  "guest.rejoin": "다시 참여",
+  "guest.getParley": "Parley 받기",
+  "screening.title": "{name}님은 모르는 사람의 전화를 선별해서 받아요",
+  "screening.text": "누구인지, 왜 전화했는지 말씀해 주세요. 전화가 울릴 때 {name}님이 내용을 보고 받을지 결정해요.",
+  "screening.label": "전화한 이유",
+  "screening.placeholder": "안녕하세요, 저는…",
+  "screening.speak": "말하기",
+  "screening.stopSpeaking": "중지",
+  "screening.listening": "듣는 중…",
+  "screening.send": "보내기",
+  "screening.sending": "보내는 중…",
+  "screening.left": "{count}자 남음",
+  "screening.sent": "{name}님에게 보냈어요",
+  "screening.status": "통화 선별 중",
+  "screening.ring": "선별된 통화",
+  "screening.ringNote": "연락처에 없음",
+  "callback.remind": "알림 받기",
+  "callback.remindLong": "다시 전화하도록 알림 받기",
+  "callback.title": "{name}님에게 다시 전화하도록 알림 받기",
+  "callback.in30": "30분 후",
+  "callback.in2h": "2시간 후",
+  "callback.evening": "오늘 저녁",
+  "callback.tomorrow": "내일 아침",
+  "callback.custom": "날짜 및 시간 선택",
+  "callback.date": "날짜",
+  "callback.time": "시간",
+  "callback.setAction": "알림 설정",
+  "callback.setFor": "{when}에 알림이 설정됐어요",
+  "callback.bubble": "알림 · {when}",
+  "callback.tomorrowAt": "내일 {time}",
+  "callback.dayAt": "{day} {time}",
+  "callback.badTime": "지금부터 1분 후에서 30일 이내의 시간을 선택하세요.",
+  "callback.remove": "알림 삭제",
+  "callback.removed": "알림을 삭제했어요",
+  "callback.note": "이 알림은 나만 볼 수 있어요.",
+  "callback.dueTitle": "{name}님에게 다시 전화하기",
+  "callback.dueVoice": "부재중 음성 통화 · {time}",
+  "callback.dueVideo": "부재중 영상 통화 · {time}",
+  "callback.call": "{name}님에게 전화 걸기",
+  "callback.dismiss": "알림 닫기",
+  "callback.alertVoice": "{name}님의 부재중 음성 통화에 대해 알림을 설정했어요.",
+  "callback.alertVideo": "{name}님의 부재중 영상 통화에 대해 알림을 설정했어요.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

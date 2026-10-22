@@ -2,17 +2,18 @@
 
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Link2Off, Phone, Video } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link2Off, Lock, Phone, Video } from "lucide-react";
 import { sameDay } from "@/lib/format";
 import type { Translate } from "@/lib/i18n";
 import type { Failure } from "@/lib/i18n/errors";
-import { openCallLink, peekCallLink } from "@/app/actions";
+import { botCheckSiteKey, joinAsGuest, openCallLink, peekCallLink } from "@/app/actions";
 import type { CallLinkPreview, LinkPerson } from "@/lib/server/calls";
 import { callBackdrop } from "./call-screen";
 import { linkUrl, rememberLink } from "./call-link-store";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Empty, spring, useNow } from "./ui";
+import { loadTurnstile, turnstileApi } from "./auth-screen";
 
 
 const first = (name: string) => name.split(" ")[0];
@@ -25,9 +26,57 @@ function whoIsIn(t: Translate, people: LinkPerson[]) {
   return t("calls.lobby.more", { first: names[0], second: names[1], count: names.length - 2 });
 }
 
-// The page behind a call link: whose call it is, who's in it now, and a button to join.
-// Signed-out visitors are sent to sign in first and come back here (see app/call-link/[token]/page.tsx).
-export function CallLinkLobby({ token, preview }: { token: string; preview: CallLinkPreview }) {
+// Where a guest's browser keeps the link they came in through, so "Rejoin" can bring them back to it after they leave.
+export const GUEST_LINK_KEY = "parley:guest-link";
+
+// The bot check (Cloudflare Turnstile) for joining as a guest, when the server has it on: the same as signing up.
+function useBotCheck(on: boolean) {
+  // The element the check is drawn into, set by its ref callback.
+  const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const token = useRef<string | undefined>(undefined);
+  const widget = useRef<string | undefined>(undefined);
+  const [siteKey, setSiteKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (!on) return;
+    let live = true;
+    botCheckSiteKey().then((key) => { if (live) setSiteKey(key); }).catch(() => {});
+    return () => { live = false; };
+  }, [on]);
+  useEffect(() => {
+    if (!siteKey || !box) return;
+    let cancelled = false;
+    const draw = () => {
+      const api = turnstileApi();
+      if (cancelled || !api || widget.current) return;
+      widget.current = api.render(box, {
+        sitekey: siteKey,
+        callback: (value: string) => { token.current = value; },
+        "expired-callback": () => { token.current = undefined; },
+        "error-callback": () => { token.current = undefined; },
+      });
+    };
+    if (turnstileApi()) draw();
+    else void loadTurnstile().then(draw);
+    return () => {
+      cancelled = true;
+      const api = turnstileApi();
+      if (api && widget.current) api.remove(widget.current);
+      widget.current = undefined;
+      token.current = undefined;
+    };
+  }, [siteKey, box]);
+  const reset = () => {
+    token.current = undefined;
+    const api = turnstileApi();
+    if (api && widget.current) api.reset(widget.current);
+  };
+  return { setBox, shown: !!siteKey, token: () => token.current, reset };
+}
+
+// The page behind a call link: whose call it is, who's in it now, and a button to join. Someone signed out joins as a
+// guest, as WhatsApp's guest calls let anyone: they type a name and ask to join, and the link's maker lets them in. They
+// can sign in instead (and come back here).
+export function CallLinkLobby({ token, preview, signedOut = false }: { token: string; preview: CallLinkPreview; signedOut?: boolean }) {
   const router = useRouter();
   const { t, format, errorText } = useI18n();
   const [view, setView] = useState(preview);
@@ -35,6 +84,9 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
   // The refusal itself, not its words, so it follows a change of language.
   const [error, setError] = useState<Failure | null>(null);
   const now = useNow(30_000);
+  const guest = view.state === "open" && view.guest === true;
+  const [name, setName] = useState("");
+  const { setBox: setBotBox, shown: botShown, token: botToken, reset: botReset } = useBotCheck(guest);
 
   // Who's in the call is kept fresh while the page is open.
   useEffect(() => {
@@ -54,7 +106,7 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
     return (
       <div className="app-canvas flex min-h-dvh items-center justify-center p-6">
         <div role="alert">
-          <Empty icon={Link2Off} title={copy.title} text={copy.text} action={<Button variant="glass" onClick={() => router.push("/calls")}>{t("calls.lobby.goToCalls")}</Button>} />
+          <Empty icon={Link2Off} title={copy.title} text={copy.text} action={<Button variant="glass" onClick={() => router.push(signedOut ? "/welcome" : "/calls")}>{signedOut ? t("calls.guest.openParley") : t("calls.lobby.goToCalls")}</Button>} />
         </div>
       </div>
     );
@@ -64,6 +116,24 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
   const join = async () => {
     setBusy(true);
     setError(null);
+    if (guest) {
+      const res = await joinAsGuest(token, name, botToken());
+      if (!res.ok) {
+        setBusy(false);
+        setError(res);
+        botReset();
+        return;
+      }
+      try {
+        window.sessionStorage.setItem(GUEST_LINK_KEY, window.location.href);
+      } catch {
+        // Without it there's no Rejoin later; the call itself works.
+      }
+      // A full load, so the page starts with the guest's sign-in.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign(`/guest/${res.linkId}`);
+      return;
+    }
     const res = await openCallLink(token);
     if (!res.ok) {
       setBusy(false);
@@ -125,18 +195,56 @@ export function CallLinkLobby({ token, preview }: { token: string; preview: Call
 
           {view.approval && !view.mine && <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{t("calls.lobby.needsApproval", { name: first(view.creator.name) })}</p>}
 
+          {/* Without an account: a name to join with, as WhatsApp's guests type one. */}
+          {guest && (
+            <form
+              className="mt-5 w-full text-start"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (name.trim() && !busy && !view.full) void join();
+              }}
+            >
+              <label htmlFor="guest-name" className="text-[13px] font-medium text-muted-foreground">
+                {t("calls.guest.nameLabel")}
+              </label>
+              <input
+                id="guest-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={40}
+                autoComplete="name"
+                autoFocus
+                placeholder={t("calls.guest.namePlaceholder")}
+                className="glass mt-1.5 h-12 w-full rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-(--fresh-ink)/40"
+              />
+              <p className="mt-2 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                <Lock size={13} strokeWidth={2.4} className="mt-[3px] shrink-0" aria-hidden />
+                {t("calls.guest.note")}
+              </p>
+              {botShown && <div ref={setBotBox} className="mt-3 flex justify-center" />}
+            </form>
+          )}
+
           {error && (
             <p role="alert" className="mt-4 text-[13.5px] text-(--danger)">
               {errorText(error)}
             </p>
           )}
 
-          <Button className="mt-6 w-full" disabled={busy || view.full} onClick={() => void join()}>
-            {video ? <Video size={17} /> : <Phone size={17} />} {busy ? t("calls.lobby.joining") : view.approval && !view.mine ? t("calls.lobby.askToJoin") : t("calls.link.joinCall")}
+          <Button className="mt-6 w-full" disabled={busy || view.full || (guest && !name.trim())} onClick={() => void join()}>
+            {video ? <Video size={17} /> : <Phone size={17} />} {busy ? t("calls.lobby.joining") : (view.approval && !view.mine) || guest ? t("calls.lobby.askToJoin") : t("calls.link.joinCall")}
           </Button>
-          <Button variant="ghost" className="mt-1.5 w-full" onClick={() => router.push("/calls")}>
-            {t("calls.lobby.notNow")}
-          </Button>
+          {guest ? (
+            // A full load: the welcome page starts fresh, without this page kept behind it.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            <Button variant="ghost" className="mt-1.5 w-full" onClick={() => window.location.assign(`/welcome?next=${encodeURIComponent(`/call-link/${token}`)}`)}>
+              {t("calls.guest.signIn")}
+            </Button>
+          ) : (
+            <Button variant="ghost" className="mt-1.5 w-full" onClick={() => router.push("/calls")}>
+              {t("calls.lobby.notNow")}
+            </Button>
+          )}
         </div>
       </motion.main>
     </div>

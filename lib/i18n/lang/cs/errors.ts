@@ -320,4 +320,9 @@ export const cs: Translation<typeof en> = {
   "calls.removedFromCall": "Byli jste odebráni z tohoto hovoru.",
   "calls.waitApproval": "Čeká se, až vás hostitel pustí dovnitř.",
   "calls.lobbyFull": "Na připojení k tomuto hovoru čeká příliš mnoho lidí. Zkuste to později.",
+  "calls.guestSignedIn": "Jste přihlášeni do Parley. Připojte se raději se svým účtem.",
+  "calls.guestName": "Pro připojení zadejte své jméno.",
+  "calls.reasonEmpty": "Nejdřív řekněte nebo napište, proč voláte.",
+  "calls.reminderUnavailable": "Toto připomenutí nelze nastavit.",
+  "calls.reminderTime": "Vyberte čas nejdříve za minutu a nejpozději za 30 dní.",
 };

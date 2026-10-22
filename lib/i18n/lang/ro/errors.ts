@@ -319,4 +319,9 @@ export const ro: Translation<typeof en> = {
   "calls.removedFromCall": "Ați fost eliminat din acest apel.",
   "calls.waitApproval": "Se așteaptă ca organizatorul să vă lase să intrați.",
   "calls.lobbyFull": "Prea multe persoane așteaptă să intre în acest apel. Încercați mai târziu.",
+  "calls.guestSignedIn": "Sunteți conectat la Parley. Intrați cu contul dumneavoastră.",
+  "calls.guestName": "Scrieți-vă numele ca să intrați.",
+  "calls.reasonEmpty": "Mai întâi spuneți sau scrieți de ce sunați.",
+  "calls.reminderUnavailable": "Acest memento nu poate fi setat.",
+  "calls.reminderTime": "Alegeți o oră între un minut și 30 de zile de acum.",
 };

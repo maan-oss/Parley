@@ -61,7 +61,7 @@ export function normaliseState(s: State): State {
     const { muted, ...rest } = legacy;
     return { ...rest, mutedUntil: rest.mutedUntil ?? (muted ? "always" : 0), locked: rest.locked ?? false } as Chat;
   });
-  return { ...s, settings, chats, mutedUpdates: s.mutedUpdates ?? [], broadcasts: s.broadcasts ?? [], folders: s.folders ?? [] };
+  return { ...s, settings, chats, mutedUpdates: s.mutedUpdates ?? [], broadcasts: s.broadcasts ?? [], folders: s.folders ?? [], callbacks: s.callbacks ?? [] };
 }
 
 // A brand-new account starts with only its own profile. Everyone else is added by
@@ -79,6 +79,7 @@ export function emptyState(me: User, settings: Settings = defaultSettings()): St
     mutedUpdates: [],
     calls: [],
     scheduled: [],
+    callbacks: [],
     shortcuts: [],
     folders: [],
     communities: [],

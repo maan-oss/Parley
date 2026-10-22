@@ -466,4 +466,66 @@ export const tr: Translation<typeof en> = {
   "effects.bg.forest": "Orman",
   "effects.bg.mountains": "Dağlar",
   "info.title": "Arama bilgisi",
+  "guest.label": "{name} (Misafir)",
+  "guest.nameLabel": "Adınız",
+  "guest.namePlaceholder": "Adınızı yazın",
+  "guest.note": "Parley hesabına ihtiyacınız yok. Arama sahibi sizi içeri alır ve arama uçtan uca şifrelidir.",
+  "guest.signIn": "Bunun yerine Parley’de oturum aç",
+  "guest.openParley": "Parley’i aç",
+  "guest.leftTitle": "Aramadan ayrıldınız",
+  "guest.leftThanks": "{name} aramasına katıldığınız için teşekkürler.",
+  "guest.leftThanksAnon": "Aramaya katıldığınız için teşekkürler.",
+  "guest.rejoin": "Yeniden katıl",
+  "guest.getParley": "Parley’i indir",
+  "screening.title": "{name}, tanımadığı kişilerden gelen aramaları filtreliyor",
+  "screening.text": "Kim olduğunuzu ve neden aradığınızı söyleyin. {name}, telefon çaldığında sözlerinizi görür ve yanıtlayıp yanıtlamayacağına karar verir.",
+  "screening.label": "Arama nedeniniz",
+  "screening.placeholder": "Merhaba, ben…",
+  "screening.speak": "Konuş",
+  "screening.stopSpeaking": "Durdur",
+  "screening.listening": "Dinleniyor…",
+  "screening.send": "Gönder",
+  "screening.sending": "Gönderiliyor…",
+  "screening.left": "{count} kaldı",
+  "screening.sent": "{name} adlı kişiye gönderildi",
+  "screening.status": "Aramanız filtreleniyor",
+  "screening.ring": "Filtrelenen arama",
+  "screening.ringNote": "Kişilerinizde yok",
+  "callback.remind": "Hatırlat",
+  "callback.remindLong": "Geri aramayı hatırlat",
+  "callback.title": "{name} adlı kişiyi geri aramayı hatırlat",
+  "callback.in30": "30 dakika sonra",
+  "callback.in2h": "2 saat sonra",
+  "callback.evening": "Bu akşam",
+  "callback.tomorrow": "Yarın sabah",
+  "callback.custom": "Tarih ve saat seç",
+  "callback.date": "Tarih",
+  "callback.time": "Saat",
+  "callback.setAction": "Hatırlatıcı kur",
+  "callback.setFor": "Hatırlatıcı kuruldu: {when}",
+  "callback.bubble": "Hatırlatıcı · {when}",
+  "callback.tomorrowAt": "Yarın {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Şu andan itibaren bir dakika ile 30 gün arasında bir zaman seçin.",
+  "callback.remove": "Hatırlatıcıyı kaldır",
+  "callback.removed": "Hatırlatıcı kaldırıldı",
+  "callback.note": "Bu hatırlatıcıyı yalnızca siz görürsünüz.",
+  "callback.dueTitle": "{name} adlı kişiyi geri ara",
+  "callback.dueVoice": "Cevapsız sesli arama · {time}",
+  "callback.dueVideo": "Cevapsız görüntülü arama · {time}",
+  "callback.call": "{name} ara",
+  "callback.dismiss": "Hatırlatıcıyı kapat",
+  "callback.alertVoice": "{name} adlı kişiden gelen cevapsız sesli arama için hatırlatıcı kurdunuz.",
+  "callback.alertVideo": "{name} adlı kişiden gelen cevapsız görüntülü arama için hatırlatıcı kurdunuz.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

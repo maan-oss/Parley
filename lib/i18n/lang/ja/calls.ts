@@ -466,4 +466,66 @@ export const ja: Translation<typeof en> = {
   "effects.bg.forest": "森",
   "effects.bg.mountains": "山",
   "info.title": "通話情報",
+  "guest.label": "{name}（ゲスト）",
+  "guest.nameLabel": "あなたの名前",
+  "guest.namePlaceholder": "名前を入力",
+  "guest.note": "Parley のアカウントは必要ありません。ホストが参加を許可します。通話はエンドツーエンドで暗号化されています。",
+  "guest.signIn": "Parley アカウントでサインイン",
+  "guest.openParley": "Parley を開く",
+  "guest.leftTitle": "通話から退出しました",
+  "guest.leftThanks": "{name}さんの通話にご参加いただきありがとうございました。",
+  "guest.leftThanksAnon": "通話にご参加いただきありがとうございました。",
+  "guest.rejoin": "再参加",
+  "guest.getParley": "Parley を入手",
+  "screening.title": "{name}さんは知らない人からの通話をスクリーニングしています",
+  "screening.text": "お名前と通話の用件を伝えてください。着信時に{name}さんにその内容が表示され、応答するかどうかが決められます。",
+  "screening.label": "通話の用件",
+  "screening.placeholder": "もしもし、…",
+  "screening.speak": "話す",
+  "screening.stopSpeaking": "停止",
+  "screening.listening": "聞き取り中…",
+  "screening.send": "送信",
+  "screening.sending": "送信中…",
+  "screening.left": "残り {count} 文字",
+  "screening.sent": "{name}さんに送信しました",
+  "screening.status": "通話をスクリーニング中",
+  "screening.ring": "スクリーニング済みの通話",
+  "screening.ringNote": "連絡先にありません",
+  "callback.remind": "リマインド",
+  "callback.remindLong": "かけ直すようリマインド",
+  "callback.title": "{name}さんにかけ直すようリマインド",
+  "callback.in30": "30 分後",
+  "callback.in2h": "2 時間後",
+  "callback.evening": "今晩",
+  "callback.tomorrow": "明日の朝",
+  "callback.custom": "日時を選択",
+  "callback.date": "日付",
+  "callback.time": "時刻",
+  "callback.setAction": "リマインダーを設定",
+  "callback.setFor": "{when}にリマインダーを設定しました",
+  "callback.bubble": "リマインダー · {when}",
+  "callback.tomorrowAt": "明日 {time}",
+  "callback.dayAt": "{day} {time}",
+  "callback.badTime": "1 分後から 30 日後までの時刻を選んでください。",
+  "callback.remove": "リマインダーを削除",
+  "callback.removed": "リマインダーを削除しました",
+  "callback.note": "このリマインダーはあなたにしか表示されません。",
+  "callback.dueTitle": "{name}さんにかけ直す",
+  "callback.dueVoice": "不在の音声通話 · {time}",
+  "callback.dueVideo": "不在のビデオ通話 · {time}",
+  "callback.call": "{name}さんに発信",
+  "callback.dismiss": "リマインダーを閉じる",
+  "callback.alertVoice": "{name}さんからの不在の音声通話にリマインダーを設定しました。",
+  "callback.alertVideo": "{name}さんからの不在のビデオ通話にリマインダーを設定しました。",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

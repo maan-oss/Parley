@@ -488,4 +488,10 @@ export const nb: Translation<typeof en> = {
   "privacy.protectIpSub": "Samtalene dine går via Parleys relé, så de du ringer, kan ikke se IP-adressen din. Samtalekvaliteten kan bli litt lavere.",
   "privacy.cameraEffects": "Tillat kameraeffekter",
   "privacy.cameraEffectsSub": "Filtre og bakgrunner for kameraet ditt i videosamtaler. Av skjuler effektknappen.",
+  "privacy.callFiltering": "Samtaler fra ukjente personer",
+  "privacy.callFilteringNote": "Ukjente personer er personer som ikke er i kontaktene dine. Samtaler fra kontaktene dine ringer alltid.",
+  "privacy.filterNever": "Ring som vanlig",
+  "privacy.filterNeverSub": "Alle som kan ringe deg, kommer gjennom.",
+  "privacy.filterAsk": "Spør hvorfor de ringer",
+  "privacy.filterAskSub": "De blir bedt om å si hvem de er og hvorfor de ringer. Du ser ordene deres når det ringer, og bestemmer om du vil svare.",
 };

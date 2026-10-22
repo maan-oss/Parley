@@ -466,4 +466,66 @@ export const ml: Translation<typeof en> = {
   "effects.bg.forest": "വനം",
   "effects.bg.mountains": "മലകൾ",
   "info.title": "കോൾ വിവരം",
+  "guest.label": "{name} (അതിഥി)",
+  "guest.nameLabel": "നിങ്ങളുടെ പേര്",
+  "guest.namePlaceholder": "നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക",
+  "guest.note": "നിങ്ങൾക്ക് Parley അക്കൗണ്ട് ആവശ്യമില്ല. ഹോസ്റ്റ് നിങ്ങളെ പ്രവേശിപ്പിക്കും, കോൾ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തതാണ്.",
+  "guest.signIn": "പകരം Parley-ൽ സൈൻ ഇൻ ചെയ്യുക",
+  "guest.openParley": "Parley തുറക്കുക",
+  "guest.leftTitle": "നിങ്ങൾ കോൾ വിട്ടു",
+  "guest.leftThanks": "{name}-ന്റെ കോളിൽ ചേർന്നതിന് നന്ദി.",
+  "guest.leftThanksAnon": "കോളിൽ ചേർന്നതിന് നന്ദി.",
+  "guest.rejoin": "വീണ്ടും ചേരുക",
+  "guest.getParley": "Parley നേടുക",
+  "screening.title": "അറിയാത്തവരിൽ നിന്നുള്ള കോളുകൾ {name} സ്ക്രീൻ ചെയ്യുന്നു",
+  "screening.text": "നിങ്ങൾ ആരാണെന്നും എന്തിനാണ് വിളിക്കുന്നതെന്നും പറയുക. റിംഗ് ചെയ്യുമ്പോൾ {name} നിങ്ങളുടെ വാക്കുകൾ കാണും, കോൾ എടുക്കണോ എന്ന് തീരുമാനിക്കും.",
+  "screening.label": "നിങ്ങൾ വിളിക്കുന്നതിന്റെ കാരണം",
+  "screening.placeholder": "ഹലോ, ഞാൻ…",
+  "screening.speak": "സംസാരിക്കുക",
+  "screening.stopSpeaking": "നിർത്തുക",
+  "screening.listening": "കേൾക്കുന്നു…",
+  "screening.send": "അയയ്ക്കുക",
+  "screening.sending": "അയയ്ക്കുന്നു…",
+  "screening.left": "{count} ബാക്കി",
+  "screening.sent": "{name}-ന് അയച്ചു",
+  "screening.status": "നിങ്ങളുടെ കോൾ സ്ക്രീൻ ചെയ്യുന്നു",
+  "screening.ring": "സ്ക്രീൻ ചെയ്ത കോൾ",
+  "screening.ringNote": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഇല്ല",
+  "callback.remind": "ഓർമ്മിപ്പിക്കുക",
+  "callback.remindLong": "തിരികെ വിളിക്കാൻ ഓർമ്മിപ്പിക്കുക",
+  "callback.title": "{name}-നെ തിരികെ വിളിക്കാൻ ഓർമ്മിപ്പിക്കുക",
+  "callback.in30": "30 മിനിറ്റിനുള്ളിൽ",
+  "callback.in2h": "2 മണിക്കൂറിനുള്ളിൽ",
+  "callback.evening": "ഇന്ന് വൈകുന്നേരം",
+  "callback.tomorrow": "നാളെ രാവിലെ",
+  "callback.custom": "തീയതിയും സമയവും തിരഞ്ഞെടുക്കുക",
+  "callback.date": "തീയതി",
+  "callback.time": "സമയം",
+  "callback.setAction": "ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്യുക",
+  "callback.setFor": "{when}-ന് ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു",
+  "callback.bubble": "ഓർമ്മപ്പെടുത്തൽ · {when}",
+  "callback.tomorrowAt": "നാളെ, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "ഇപ്പോൾ മുതൽ ഒരു മിനിറ്റിനും 30 ദിവസത്തിനും ഇടയിലുള്ള ഒരു സമയം തിരഞ്ഞെടുക്കുക.",
+  "callback.remove": "ഓർമ്മപ്പെടുത്തൽ നീക്കം ചെയ്യുക",
+  "callback.removed": "ഓർമ്മപ്പെടുത്തൽ നീക്കം ചെയ്തു",
+  "callback.note": "ഈ ഓർമ്മപ്പെടുത്തൽ നിങ്ങൾക്ക് മാത്രമേ കാണാനാകൂ.",
+  "callback.dueTitle": "{name}-നെ തിരികെ വിളിക്കുക",
+  "callback.dueVoice": "മിസ്സായ വോയ്സ് കോൾ · {time}",
+  "callback.dueVideo": "മിസ്സായ വീഡിയോ കോൾ · {time}",
+  "callback.call": "{name}-നെ വിളിക്കുക",
+  "callback.dismiss": "ഓർമ്മപ്പെടുത്തൽ ഒഴിവാക്കുക",
+  "callback.alertVoice": "{name}-ൽ നിന്നുള്ള മിസ്സായ വോയ്സ് കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
+  "callback.alertVideo": "{name}-ൽ നിന്നുള്ള മിസ്സായ വീഡിയോ കോളിന് നിങ്ങൾ ഒരു ഓർമ്മപ്പെടുത്തൽ സെറ്റ് ചെയ്തു.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

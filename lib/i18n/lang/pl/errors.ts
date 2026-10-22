@@ -329,4 +329,9 @@ export const pl: Translation<typeof en> = {
   "calls.removedFromCall": "Usunięto Cię z tej rozmowy.",
   "calls.waitApproval": "Czekam, aż organizator Cię wpuści.",
   "calls.lobbyFull": "Zbyt wiele osób czeka na dołączenie do tej rozmowy. Spróbuj później.",
+  "calls.guestSignedIn": "Jesteś zalogowany w Parley. Zamiast tego dołącz za pomocą swojego konta.",
+  "calls.guestName": "Wpisz swoje imię, aby dołączyć.",
+  "calls.reasonEmpty": "Najpierw powiedz lub wpisz, dlaczego dzwonisz.",
+  "calls.reminderUnavailable": "Nie można ustawić tego przypomnienia.",
+  "calls.reminderTime": "Wybierz termin od 1 minuty do 30 dni od teraz.",
 };

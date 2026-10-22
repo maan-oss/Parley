@@ -111,7 +111,7 @@ async function candidatesFor(viewer: string, me: M.MeetProfile, scope: Scope, in
     meet_visibility: string;
   }>(
     `SELECT u.id, u.languages, u.interests, u.area_label, u.area_lat, u.area_lng, u.area_range, u.meet_visibility FROM users u
-       WHERE u.id <> ? AND u.meet_visibility IN ('everyone', 'contacts')
+       WHERE u.id <> ? AND u.id NOT LIKE 'gu\\_%' ESCAPE '\\' AND u.meet_visibility IN ('everyone', 'contacts')
          AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.user_id = ? AND b.blocked_id = u.id) OR (b.user_id = u.id AND b.blocked_id = ?))
          AND (${terms.join(" OR ")})
        ORDER BY u.last_seen DESC NULLS LAST

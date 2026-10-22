@@ -466,4 +466,66 @@ export const ha: Translation<typeof en> = {
   "effects.bg.forest": "Daji",
   "effects.bg.mountains": "Duwatsu",
   "info.title": "Bayanan kira",
+  "guest.label": "{name} (Baƙo)",
+  "guest.nameLabel": "Sunanku",
+  "guest.namePlaceholder": "Rubuta sunanku",
+  "guest.note": "Ba ku buƙatar asusun Parley. Mai masaukin baki zai bar ku ku shiga, kuma an rufe kiran daga ƙarshe zuwa ƙarshe.",
+  "guest.signIn": "Shiga Parley a maimakon haka",
+  "guest.openParley": "Buɗe Parley",
+  "guest.leftTitle": "Kun bar kiran",
+  "guest.leftThanks": "Mun gode da shiga kiran {name}.",
+  "guest.leftThanksAnon": "Mun gode da shiga kiran.",
+  "guest.rejoin": "Sake shiga",
+  "guest.getParley": "Sami Parley",
+  "screening.title": "{name} yana tantance kira daga mutanen da bai sani ba",
+  "screening.text": "Faɗi ko ku wanene da kuma dalilin da kuke kira. {name} zai ga kalmominku idan wayar ta yi ringi, kuma zai yanke shawarar ko zai amsa.",
+  "screening.label": "Dalilin da kuke kira",
+  "screening.placeholder": "Sannu, ni ne…",
+  "screening.speak": "Yi magana",
+  "screening.stopSpeaking": "Tsaya",
+  "screening.listening": "Ana sauraro…",
+  "screening.send": "Aika",
+  "screening.sending": "Ana aikawa…",
+  "screening.left": "Saura {count}",
+  "screening.sent": "An aika zuwa {name}",
+  "screening.status": "Ana tantance kiranku",
+  "screening.ring": "Kiran da aka tantance",
+  "screening.ringNote": "Ba ya cikin abokan hulɗarku",
+  "callback.remind": "Tunatar da ni",
+  "callback.remindLong": "Tunatar da ni in mayar da kira",
+  "callback.title": "Tunatar da ni in mayar da kira ga {name}",
+  "callback.in30": "Cikin minti 30",
+  "callback.in2h": "Cikin awa 2",
+  "callback.evening": "Yau da yamma",
+  "callback.tomorrow": "Gobe da safe",
+  "callback.custom": "Zaɓi kwanan wata da lokaci",
+  "callback.date": "Kwanan wata",
+  "callback.time": "Lokaci",
+  "callback.setAction": "Saita tunatarwa",
+  "callback.setFor": "An saita tunatarwa don {when}",
+  "callback.bubble": "Tunatarwa · {when}",
+  "callback.tomorrowAt": "Gobe da {time}",
+  "callback.dayAt": "{day} da {time}",
+  "callback.badTime": "Zaɓi lokaci tsakanin minti ɗaya zuwa kwana 30 daga yanzu.",
+  "callback.remove": "Cire tunatarwa",
+  "callback.removed": "An cire tunatarwa",
+  "callback.note": "Ku kaɗai ne kuke ganin wannan tunatarwar.",
+  "callback.dueTitle": "Mayar da kira ga {name}",
+  "callback.dueVoice": "An rasa kiran murya · {time}",
+  "callback.dueVideo": "An rasa kiran bidiyo · {time}",
+  "callback.call": "Kira {name}",
+  "callback.dismiss": "Rufe tunatarwa",
+  "callback.alertVoice": "Kun saita tunatarwa don kiran murya na {name} da aka rasa.",
+  "callback.alertVideo": "Kun saita tunatarwa don kiran bidiyo na {name} da aka rasa.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

@@ -496,4 +496,10 @@ export const ro: Translation<typeof en> = {
   "privacy.protectIpSub": "Apelurile dumneavoastră trec prin serverul releu Parley, astfel încât persoanele pe care le sunați nu vă pot vedea adresa IP. Calitatea apelului poate fi puțin mai scăzută.",
   "privacy.cameraEffects": "Permiteți efectele camerei",
   "privacy.cameraEffectsSub": "Filtre și fundaluri pentru cameră în apelurile video. Dacă este dezactivat, butonul de efecte este ascuns.",
+  "privacy.callFiltering": "Apeluri de la persoane necunoscute",
+  "privacy.callFilteringNote": "Persoanele necunoscute sunt cele care nu sunt în contactele dumneavoastră. Apelurile de la contacte sună întotdeauna.",
+  "privacy.filterNever": "Sună ca de obicei",
+  "privacy.filterNeverSub": "Apelurile de la oricine vă poate suna sună normal.",
+  "privacy.filterAsk": "Întrebați de ce sună",
+  "privacy.filterAskSub": "Li se cere să spună cine sunt și de ce sună. Le vedeți cuvintele când sună telefonul și decideți dacă răspundeți.",
 };

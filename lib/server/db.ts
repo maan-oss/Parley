@@ -513,10 +513,11 @@ export function migrate(): Promise<void> {
   return migrated;
 }
 
-// The latest time of a scheduled call, when the person wants call reminders; null otherwise (see docs.ts).
-export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean } }; scheduled?: { at: number }[] }): number | null {
+// The latest time of a scheduled call or a reminder to call back, when the person wants call reminders; null otherwise
+// (see docs.ts). The scheduler only reads the copies whose time hasn't long passed.
+export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean } }; scheduled?: { at: number }[]; callbacks?: { at: number }[] }): number | null {
   if (!doc.settings?.notifications?.calls) return null;
   let latest: number | null = null;
-  for (const c of doc.scheduled ?? []) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
+  for (const c of [...(doc.scheduled ?? []), ...(doc.callbacks ?? [])]) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
   return latest;
 }

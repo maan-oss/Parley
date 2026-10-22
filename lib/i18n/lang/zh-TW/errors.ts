@@ -310,4 +310,9 @@ export const zhTW: Translation<typeof en> = {
   "calls.removedFromCall": "你已被移出這通通話。",
   "calls.waitApproval": "正在等待主持人讓你進入。",
   "calls.lobbyFull": "等待加入這通通話的人太多了。請稍後再試。",
+  "calls.guestSignedIn": "你已登入 Parley。請改用你的帳號加入。",
+  "calls.guestName": "請輸入你的名字以加入。",
+  "calls.reasonEmpty": "請先說出或輸入你的來電原因。",
+  "calls.reminderUnavailable": "無法設定這則提醒。",
+  "calls.reminderTime": "請選擇從現在起 1 分鐘到 30 天內的時間。",
 };

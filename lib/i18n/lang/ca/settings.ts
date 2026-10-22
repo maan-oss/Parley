@@ -490,4 +490,10 @@ export const ca: Translation<typeof en> = {
   "privacy.protectIpSub": "Les seves trucades passen pel servidor de retransmissió de Parley, de manera que les persones a qui truca no poden veure la seva adreça IP. La qualitat de la trucada pot ser una mica més baixa.",
   "privacy.cameraEffects": "Permet els efectes de càmera",
   "privacy.cameraEffectsSub": "Filtres i fons per a la seva càmera a les videotrucades. Si està desactivat, s’amaga el botó d’efectes.",
+  "privacy.callFiltering": "Trucades de persones desconegudes",
+  "privacy.callFilteringNote": "Les persones desconegudes són les que no són als seus contactes. Les trucades dels seus contactes sempre sonen.",
+  "privacy.filterNever": "Sona com sempre",
+  "privacy.filterNeverSub": "Les trucades de qualsevol persona que pugui trucar-lo sonen normalment.",
+  "privacy.filterAsk": "Pregunta per què truquen",
+  "privacy.filterAskSub": "Se’ls demana que diguin qui són i per què truquen. Veurà les seves paraules quan soni el telèfon i decidirà si respon.",
 };

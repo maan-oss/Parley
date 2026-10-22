@@ -309,4 +309,9 @@ export const af: Translation<typeof en> = {
   "calls.removedFromCall": "U is uit hierdie oproep verwyder.",
   "calls.waitApproval": "Wag vir die gasheer om u in te laat.",
   "calls.lobbyFull": "Te veel mense wag om by hierdie oproep aan te sluit. Probeer later weer.",
+  "calls.guestSignedIn": "U is by Parley aangemeld. Sluit eerder met u rekening aan.",
+  "calls.guestName": "Tik u naam om aan te sluit.",
+  "calls.reasonEmpty": "Sê of tik eers waarom u bel.",
+  "calls.reminderUnavailable": "Hierdie herinnering kan nie gestel word nie.",
+  "calls.reminderTime": "Kies ’n tyd van een minuut tot 30 dae van nou af.",
 };

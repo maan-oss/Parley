@@ -325,4 +325,9 @@ export const ga: Translation<typeof en> = {
   "calls.removedFromCall": "Baineadh as an nglao seo thú.",
   "calls.waitApproval": "Ag fanacht go ligfidh an t-óstach isteach thú.",
   "calls.lobbyFull": "Tá an iomarca daoine ag fanacht le dul isteach sa ghlao seo. Bain triail eile as níos déanaí.",
+  "calls.guestSignedIn": "Tá tú logáilte isteach ar Parley. Téigh isteach le do chuntas ina ionad sin.",
+  "calls.guestName": "Clóscríobh d’ainm chun dul isteach.",
+  "calls.reasonEmpty": "Abair nó clóscríobh ar dtús cén fáth a bhfuil tú ag glaoch.",
+  "calls.reminderUnavailable": "Ní féidir an meabhrúchán seo a shocrú.",
+  "calls.reminderTime": "Roghnaigh am idir nóiméad amháin agus 30 lá ó anois.",
 };

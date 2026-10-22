@@ -466,4 +466,66 @@ export const hu: Translation<typeof en> = {
   "effects.bg.forest": "Erdő",
   "effects.bg.mountains": "Hegyek",
   "info.title": "Hívás adatai",
+  "guest.label": "{name} (vendég)",
+  "guest.nameLabel": "Az Ön neve",
+  "guest.namePlaceholder": "Írja be a nevét",
+  "guest.note": "Nincs szüksége Parley-fiókra. A házigazda engedi be, és a hívást végpontok közötti titkosítás védi.",
+  "guest.signIn": "Inkább bejelentkezés a Parleyba",
+  "guest.openParley": "Parley megnyitása",
+  "guest.leftTitle": "Kilépett a hívásból",
+  "guest.leftThanks": "Köszönjük, hogy csatlakozott {name} hívásához.",
+  "guest.leftThanksAnon": "Köszönjük, hogy csatlakozott a híváshoz.",
+  "guest.rejoin": "Újracsatlakozás",
+  "guest.getParley": "Parley letöltése",
+  "screening.title": "{name} szűri az ismeretlenektől érkező hívásokat",
+  "screening.text": "Mondja el, ki Ön, és miért hív. {name} csörgéskor látja a szavait, és eldönti, hogy fogadja-e a hívást.",
+  "screening.label": "Miért hív",
+  "screening.placeholder": "Szia, itt…",
+  "screening.speak": "Diktálás",
+  "screening.stopSpeaking": "Leállítás",
+  "screening.listening": "Hallgatás…",
+  "screening.send": "Küldés",
+  "screening.sending": "Küldés…",
+  "screening.left": "{count} karakter maradt",
+  "screening.sent": "Elküldve neki: {name}",
+  "screening.status": "A hívás szűrése folyamatban",
+  "screening.ring": "Szűrt hívás",
+  "screening.ringNote": "Nincs a névjegyei között",
+  "callback.remind": "Emlékeztető",
+  "callback.remindLong": "Emlékeztető a visszahíváshoz",
+  "callback.title": "Emlékeztető {name} visszahívásához",
+  "callback.in30": "30 perc múlva",
+  "callback.in2h": "2 óra múlva",
+  "callback.evening": "Ma este",
+  "callback.tomorrow": "Holnap reggel",
+  "callback.custom": "Dátum és időpont kiválasztása",
+  "callback.date": "Dátum",
+  "callback.time": "Időpont",
+  "callback.setAction": "Emlékeztető beállítása",
+  "callback.setFor": "Emlékeztető beállítva: {when}",
+  "callback.bubble": "Emlékeztető · {when}",
+  "callback.tomorrowAt": "Holnap, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Válasszon mostantól számítva egy perc és 30 nap közötti időpontot.",
+  "callback.remove": "Emlékeztető eltávolítása",
+  "callback.removed": "Emlékeztető eltávolítva",
+  "callback.note": "Ezt az emlékeztetőt csak Ön látja.",
+  "callback.dueTitle": "{name} visszahívása",
+  "callback.dueVoice": "Nem fogadott hanghívás · {time}",
+  "callback.dueVideo": "Nem fogadott videóhívás · {time}",
+  "callback.call": "{name} hívása",
+  "callback.dismiss": "Emlékeztető elvetése",
+  "callback.alertVoice": "Emlékeztetőt állított be {name} nem fogadott hanghívásához.",
+  "callback.alertVideo": "Emlékeztetőt állított be {name} nem fogadott videóhívásához.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

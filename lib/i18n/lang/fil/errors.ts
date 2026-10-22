@@ -311,4 +311,9 @@ export const fil: Translation<typeof en> = {
   "calls.removedFromCall": "Inalis kayo sa tawag na ito.",
   "calls.waitApproval": "Hinihintay na papasukin kayo ng host.",
   "calls.lobbyFull": "Masyadong maraming tao ang naghihintay na sumali sa tawag na ito. Subukan ulit mamaya.",
+  "calls.guestSignedIn": "Naka-sign in ka sa Parley. Sumali na lang gamit ang iyong account.",
+  "calls.guestName": "I-type ang iyong pangalan para sumali.",
+  "calls.reasonEmpty": "Sabihin o i-type muna kung bakit ka tumatawag.",
+  "calls.reminderUnavailable": "Hindi maitakda ang paalalang ito.",
+  "calls.reminderTime": "Pumili ng oras mula isang minuto hanggang 30 araw mula ngayon.",
 };

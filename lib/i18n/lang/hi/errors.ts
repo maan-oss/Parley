@@ -311,4 +311,9 @@ export const hi: Translation<typeof en> = {
   "calls.removedFromCall": "आपको इस कॉल से हटा दिया गया।",
   "calls.waitApproval": "होस्ट के अंदर आने देने का इंतज़ार है।",
   "calls.lobbyFull": "इस कॉल में शामिल होने के लिए बहुत सारे लोग इंतज़ार कर रहे हैं। थोड़ी देर बाद फिर से कोशिश करें।",
+  "calls.guestSignedIn": "आप Parley में साइन इन हैं। इसके बजाय अपने अकाउंट से शामिल हों।",
+  "calls.guestName": "शामिल होने के लिए अपना नाम लिखें।",
+  "calls.reasonEmpty": "पहले बोलकर या लिखकर बताएँ कि आप क्यों कॉल कर रहे हैं।",
+  "calls.reminderUnavailable": "यह रिमाइंडर सेट नहीं किया जा सकता।",
+  "calls.reminderTime": "अभी से एक मिनट से 30 दिन के बीच का समय चुनें।",
 };

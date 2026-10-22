@@ -310,4 +310,9 @@ export const ko: Translation<typeof en> = {
   "calls.removedFromCall": "이 통화에서 내보내졌어요.",
   "calls.waitApproval": "호스트가 입장을 수락하기를 기다리는 중이에요.",
   "calls.lobbyFull": "이 통화에 참여하려고 기다리는 사람이 너무 많아요. 나중에 다시 시도하세요.",
+  "calls.guestSignedIn": "Parley에 로그인되어 있어요. 대신 계정으로 참여하세요.",
+  "calls.guestName": "참여하려면 이름을 입력하세요.",
+  "calls.reasonEmpty": "먼저 전화한 이유를 말하거나 입력하세요.",
+  "calls.reminderUnavailable": "이 알림은 설정할 수 없어요.",
+  "calls.reminderTime": "지금부터 1분 후에서 30일 이내의 시간을 선택하세요.",
 };

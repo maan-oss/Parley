@@ -311,4 +311,9 @@ export const vi: Translation<typeof en> = {
   "calls.removedFromCall": "Bạn đã bị xóa khỏi cuộc gọi này.",
   "calls.waitApproval": "Đang chờ người tổ chức cho bạn vào.",
   "calls.lobbyFull": "Có quá nhiều người đang chờ tham gia cuộc gọi này. Hãy thử lại sau.",
+  "calls.guestSignedIn": "Bạn đã đăng nhập Parley. Hãy tham gia bằng tài khoản của bạn.",
+  "calls.guestName": "Hãy nhập tên của bạn để tham gia.",
+  "calls.reasonEmpty": "Hãy nói hoặc nhập lý do bạn gọi trước.",
+  "calls.reminderUnavailable": "Không thể đặt lời nhắc này.",
+  "calls.reminderTime": "Hãy chọn thời điểm từ 1 phút đến 30 ngày kể từ bây giờ.",
 };

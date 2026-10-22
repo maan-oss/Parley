@@ -490,4 +490,10 @@ export const sv: Translation<typeof en> = {
   "privacy.protectIpSub": "Era samtal går via Parleys relä, så de ni ringer kan inte se er IP-adress. Samtalskvaliteten kan bli något sämre.",
   "privacy.cameraEffects": "Tillåt kameraeffekter",
   "privacy.cameraEffectsSub": "Filter och bakgrunder för er kamera i videosamtal. När det är av döljs effektknappen.",
+  "privacy.callFiltering": "Samtal från okända personer",
+  "privacy.callFilteringNote": "Okända personer är personer som inte finns bland era kontakter. Samtal från era kontakter ringer alltid.",
+  "privacy.filterNever": "Ring som vanligt",
+  "privacy.filterNeverSub": "Alla som kan ringa er kommer fram som vanligt.",
+  "privacy.filterAsk": "Fråga varför de ringer",
+  "privacy.filterAskSub": "De ombeds berätta vem de är och varför de ringer. Ni ser deras ord när det ringer och bestämmer om ni ska svara.",
 };

@@ -480,4 +480,66 @@ export const ro: Translation<typeof en> = {
   "effects.bg.forest": "Pădure",
   "effects.bg.mountains": "Munți",
   "info.title": "Informații despre apel",
+  "guest.label": "{name} (invitat)",
+  "guest.nameLabel": "Numele dumneavoastră",
+  "guest.namePlaceholder": "Scrieți-vă numele",
+  "guest.note": "Nu aveți nevoie de un cont Parley. Organizatorul vă lasă să intrați, iar apelul este criptat integral.",
+  "guest.signIn": "Conectați-vă la Parley",
+  "guest.openParley": "Deschideți Parley",
+  "guest.leftTitle": "Ați părăsit apelul",
+  "guest.leftThanks": "Vă mulțumim că ați participat la apelul de la {name}.",
+  "guest.leftThanksAnon": "Vă mulțumim că ați participat la apel.",
+  "guest.rejoin": "Intrați din nou",
+  "guest.getParley": "Descărcați Parley",
+  "screening.title": "{name} filtrează apelurile de la persoane pe care nu le cunoaște",
+  "screening.text": "Spuneți cine sunteți și de ce sunați. {name} vă vede cuvintele când sună telefonul și decide dacă răspunde.",
+  "screening.label": "De ce sunați",
+  "screening.placeholder": "Bună, sunt…",
+  "screening.speak": "Vorbiți",
+  "screening.stopSpeaking": "Opriți",
+  "screening.listening": "Se ascultă…",
+  "screening.send": "Trimiteți",
+  "screening.sending": "Se trimite…",
+  "screening.left": "{count} rămase",
+  "screening.sent": "Trimis către {name}",
+  "screening.status": "Se filtrează apelul",
+  "screening.ring": "Apel filtrat",
+  "screening.ringNote": "Nu este în contactele dumneavoastră",
+  "callback.remind": "Amintiți-mi",
+  "callback.remindLong": "Amintiți-mi să sun înapoi",
+  "callback.title": "Amintiți-mi să sun înapoi pe {name}",
+  "callback.in30": "Peste 30 de minute",
+  "callback.in2h": "Peste 2 ore",
+  "callback.evening": "Diseară",
+  "callback.tomorrow": "Mâine dimineață",
+  "callback.custom": "Alegeți data și ora",
+  "callback.date": "Data",
+  "callback.time": "Ora",
+  "callback.setAction": "Setați mementoul",
+  "callback.setFor": "Memento setat pentru {when}",
+  "callback.bubble": "Memento · {when}",
+  "callback.tomorrowAt": "Mâine, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Alegeți o oră între un minut și 30 de zile de acum.",
+  "callback.remove": "Eliminați mementoul",
+  "callback.removed": "Mementoul a fost eliminat",
+  "callback.note": "Doar dumneavoastră vedeți acest memento.",
+  "callback.dueTitle": "Sunați înapoi pe {name}",
+  "callback.dueVoice": "Apel vocal pierdut · {time}",
+  "callback.dueVideo": "Apel video pierdut · {time}",
+  "callback.call": "Sunați pe {name}",
+  "callback.dismiss": "Închideți mementoul",
+  "callback.alertVoice": "Ați setat un memento pentru apelul vocal pierdut de la {name}.",
+  "callback.alertVideo": "Ați setat un memento pentru apelul video pierdut de la {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

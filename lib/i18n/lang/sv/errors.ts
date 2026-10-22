@@ -311,4 +311,9 @@ export const sv: Translation<typeof en> = {
   "calls.removedFromCall": "Ni togs bort från det här samtalet.",
   "calls.waitApproval": "Väntar på att värden ska släppa in er.",
   "calls.lobbyFull": "För många personer väntar på att ansluta till det här samtalet. Försök igen senare.",
+  "calls.guestSignedIn": "Ni är inloggade på Parley. Anslut med ert konto i stället.",
+  "calls.guestName": "Skriv ert namn för att ansluta.",
+  "calls.reasonEmpty": "Säg eller skriv först varför ni ringer.",
+  "calls.reminderUnavailable": "Den här påminnelsen kan inte ställas in.",
+  "calls.reminderTime": "Välj en tid från om en minut till om 30 dagar.",
 };

@@ -318,4 +318,9 @@ export const sk: Translation<typeof en> = {
   "calls.removedFromCall": "Boli ste odstránení z tohto hovoru.",
   "calls.waitApproval": "Čaká sa, kým vás hostiteľ pustí dnu.",
   "calls.lobbyFull": "Na pripojenie k tomuto hovoru čaká príliš veľa ľudí. Skúste to neskôr.",
+  "calls.guestSignedIn": "Ste prihlásení do Parley. Pripojte sa radšej so svojím účtom.",
+  "calls.guestName": "Ak sa chcete pripojiť, zadajte svoje meno.",
+  "calls.reasonEmpty": "Najprv povedzte alebo napíšte, prečo voláte.",
+  "calls.reminderUnavailable": "Túto pripomienku nie je možné nastaviť.",
+  "calls.reminderTime": "Vyberte čas od jednej minúty do 30 dní odteraz.",
 };

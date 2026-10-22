@@ -1,3 +1,4 @@
+import { screeningMode } from "../call-screening";
 import { randomUUID } from "node:crypto";
 import { liveFn } from "./live";
 import { emit, isOnline } from "./bus";
@@ -5,9 +6,10 @@ import { userFor, userRow } from "./accounts";
 import { isContact } from "./contacts";
 import { chatRow, commitOp, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
 import { one, tx } from "./pg";
-import { readDoc } from "./docs";
+import { docPrivacy, readDoc } from "./docs";
 import { pushToUser } from "./push";
 import { addGuest, audience, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, setApproval, type CallLinkRow, type LinkState } from "./call-links";
+import { isGuestId } from "./guests";
 import type { CallLog, CallMedia, CallResult, User } from "../types";
 import { MAX_SIGNAL_CHARS, type CallEvent, type CallMode, type GroupEvent, type SealedSignal } from "../protocol";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
@@ -27,6 +29,9 @@ interface LiveCall {
   answeredAt: number | null;
   timer: ReturnType<typeof setTimeout> | null;
   graceTimer: ReturnType<typeof setTimeout> | null;
+  // A call that was screened (call filtering's "Ask why they're calling"): why the caller says they're calling, sealed
+  // to the person called. Answering it is what makes the two contacts.
+  reason?: string;
 }
 
 type Globals = typeof globalThis & { __parleyLiveCalls?: Map<string, LiveCall> };
@@ -37,7 +42,7 @@ const RING_MS = 40_000;
 const RECONNECT_GRACE_MS = 8_000;
 
 // Refusals carry an error code (errors.calls.*), so each person sees them in their own language.
-type Outcome = { ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" } | Failure;
+type Outcome = { ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" } | Failure;
 
 function callEvent(userId: string, event: CallEvent) {
   emit(userId, { type: "call", event });
@@ -58,7 +63,30 @@ function ringingFor(userId: string): boolean {
 function busy(userId: string): boolean {
   for (const c of live.values()) if (c.callerId === userId || c.calleeId === userId) return true;
   for (const c of silenced.values()) if (c.callerId === userId) return true;
+  for (const c of screening.values()) if (c.callerId === userId) return true;
   return inGroupCall(userId);
+}
+
+// A call being screened: the caller has been asked why they're calling, and nothing rings yet. Kept apart from `live`, so
+// the person called isn't busy meanwhile. The caller has SCREEN_MS to answer; then it's logged as missed.
+interface ScreenedCall {
+  id: string;
+  callerId: string;
+  calleeId: string;
+  media: CallMedia;
+  ringingAt: number;
+  timer: ReturnType<typeof setTimeout> | null;
+}
+const screening = new Map<string, ScreenedCall>();
+const SCREEN_MS = 60_000;
+// The longest sealed reason the server passes on (a few hundred characters of text, sealed for each of the devices).
+const MAX_REASON_CHARS = 60_000;
+
+async function finishScreening(call: ScreenedCall) {
+  if (call.timer) clearTimeout(call.timer);
+  if (!screening.delete(call.id)) return;
+  await tx(() => logCall(call, "missed", 0));
+  callEvent(call.callerId, { kind: "ended", callId: call.id, reason: "missed" });
 }
 
 // A call from someone the person doesn't know, when they've chosen to silence those. Nothing rings and no alert goes
@@ -75,7 +103,11 @@ interface SilencedCall {
 const silenced = new Map<string, SilencedCall>();
 
 async function silencesCallFrom(callee: string, caller: string): Promise<boolean> {
-  return (await readDoc(callee))?.settings.silenceUnknownCalls === true && !(await isContact(callee, caller));
+  return screeningMode((await readDoc(callee))?.settings) === "silence" && !(await isContact(callee, caller));
+}
+
+async function screensCallFrom(callee: string, caller: string): Promise<boolean> {
+  return screeningMode((await readDoc(callee))?.settings) === "ask" && !(await isContact(callee, caller));
 }
 
 async function finishSilenced(call: SilencedCall) {
@@ -158,6 +190,14 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
   if ((await isBlocked(callee, caller)) || (await isBlocked(caller, callee))) return failure("calls.blocked");
   if (busy(caller)) return failure("calls.busy");
 
+  // Screened: the caller is asked why they're calling; nothing rings until they say (screenReason).
+  if (await screensCallFrom(callee, caller)) {
+    const asked: ScreenedCall = { id: randomUUID(), callerId: caller, calleeId: callee, media, ringingAt: Date.now(), timer: null };
+    screening.set(asked.id, asked);
+    asked.timer = setTimeout(() => void finishScreening(asked), SCREEN_MS);
+    return { ok: true, callId: asked.id, status: "screen" };
+  }
+
   if (await silencesCallFrom(callee, caller)) {
     const quiet: SilencedCall = { id: randomUUID(), callerId: caller, calleeId: callee, media, ringingAt: Date.now(), timer: null };
     silenced.set(quiet.id, quiet);
@@ -206,6 +246,11 @@ async function respondCall$impl(callee: string, callId: string, accept: boolean)
     if (call.timer) clearTimeout(call.timer);
     call.timer = null;
     callEvent(call.callerId, { kind: "accepted", callId });
+    // A screened call: answering it is what makes the two contacts, as an ordinary call does when it's placed.
+    if (call.reason !== undefined) {
+      await makeContact(callee, call.callerId);
+      await makeContact(call.callerId, callee);
+    }
     return { ok: true, callId };
   }
   await finish(call, "declined");
@@ -213,6 +258,11 @@ async function respondCall$impl(callee: string, callId: string, accept: boolean)
 }
 
 async function endCall$impl(actor: string, callId: string): Promise<Outcome> {
+  const asked = screening.get(callId);
+  if (asked) {
+    if (actor === asked.callerId) await finishScreening(asked);
+    return { ok: true, callId };
+  }
   const quiet = silenced.get(callId);
   if (quiet) {
     if (actor === quiet.callerId) await finishSilenced(quiet);
@@ -230,6 +280,35 @@ async function endCall$impl(actor: string, callId: string): Promise<Outcome> {
   }
   await finish(call, "hangup");
   return { ok: true, callId };
+}
+
+// The caller of a screened call says why they're calling (text, sealed to the devices of the person called: the server
+// can't read it). Now it rings, with the reason on the ring, as an ordinary call from them would.
+async function screenReason$impl(caller: string, callId: string, cipher: string): Promise<Outcome> {
+  const asked = screening.get(callId);
+  if (!asked || asked.callerId !== caller) return failure("calls.ended");
+  if (typeof cipher !== "string" || cipher.length === 0 || cipher.length > MAX_REASON_CHARS) return failure("calls.badSignal");
+  if (asked.timer) clearTimeout(asked.timer);
+  screening.delete(callId);
+  const callee = asked.calleeId;
+  const call: LiveCall = { id: callId, callerId: caller, calleeId: callee, media: asked.media, ringingAt: asked.ringingAt, answeredAt: null, timer: null, graceTimer: null, reason: cipher };
+  // Busy meanwhile: as for any call.
+  if (busy(callee) && (ringingFor(callee) || !(await isOnline(callee)))) {
+    await tx(() => logCall(call, "missed", 0));
+    callEvent(caller, { kind: "ended", callId, reason: "busy" });
+    return { ok: true, callId, status: "busy" };
+  }
+  live.set(callId, call);
+  if (await isOnline(callee)) {
+    const from = await userFor(callee, caller);
+    if (from) callEvent(callee, { kind: "ring", callId, from, media: call.media, reason: cipher });
+  } else {
+    await alertIncoming(callee, caller, call.media, callId);
+  }
+  call.timer = setTimeout(() => {
+    if (live.has(callId) && !call.answeredAt) finish(call, "missed").catch(logBackground("ending a call"));
+  }, RING_MS);
+  return { ok: true, callId, status: "ringing" };
 }
 
 function relaySignal$impl(actor: string, callId: string, payload: SealedSignal): Outcome {
@@ -286,7 +365,7 @@ async function connectionBack$impl(userId: string) {
     // A call still ringing for this person (started while they had no tab) rings on the tab that just opened.
     if (call.calleeId === userId && !call.answeredAt) {
       const from = await userFor(userId, call.callerId);
-      if (from && live.has(call.id) && !call.answeredAt) callEvent(userId, { kind: "ring", callId: call.id, from, media: call.media });
+      if (from && live.has(call.id) && !call.answeredAt) callEvent(userId, { kind: "ring", callId: call.id, from, media: call.media, ...(call.reason !== undefined ? { reason: call.reason } : {}) });
     }
   }
   for (const grp of groupsByChat.values()) {
@@ -352,7 +431,18 @@ interface LiveGroup {
   // this call, who can't come back into it.
   admitted: Set<string>;
   removed: Set<string>;
+  // A call link's room with only guests left in it ends after GUEST_ONLY_MS, as WhatsApp's does.
+  guestsOnly: ReturnType<typeof setTimeout> | null;
+  // A group's voice chat, as WhatsApp's: it rings nobody (the group sees it's on, and joins from the chat), it's voice
+  // only, and it goes on until everyone has left, or until someone has been alone in it for VOICE_CHAT_ALONE_MS.
+  voiceChat: boolean;
 }
+
+// How long a voice chat waits with one person in it (nobody joined yet, or everyone else left) before it ends.
+const VOICE_CHAT_ALONE_MS = 60 * 60_000;
+
+// How long a call link's room goes on with nobody but guests in it.
+const GUEST_ONLY_MS = 60 * 60_000;
 
 type GroupGlobals = typeof globalThis & { __parleyGroupCalls?: Map<string, LiveGroup> };
 const groupsByChat: Map<string, LiveGroup> = ((globalThis as GroupGlobals).__parleyGroupCalls ??= new Map());
@@ -397,7 +487,32 @@ function clearGrace(grp: LiveGroup, userId: string) {
 }
 
 function liveEvent(grp: LiveGroup): GroupEvent {
-  return { kind: "live", chatId: grp.chatId, callId: grp.id, media: grp.media, count: grp.members.size, members: [...grp.members.keys()] };
+  return { kind: "live", chatId: grp.chatId, callId: grp.id, media: grp.media, count: grp.members.size, members: [...grp.members.keys()], ...(grp.voiceChat ? { voiceChat: true } : {}) };
+}
+
+// A voice chat with one person left in it (or none joined yet) ends after VOICE_CHAT_ALONE_MS; anyone joining stops that.
+function voiceChatAlone(grp: LiveGroup) {
+  if (!grp.voiceChat) return;
+  if (grp.timer) clearTimeout(grp.timer);
+  grp.timer = null;
+  if (grp.members.size !== 1) return;
+  grp.timer = setTimeout(() => {
+    if (groupsByChat.get(grp.chatId) === grp && grp.members.size <= 1) void finishGroup(grp, "timeout");
+  }, VOICE_CHAT_ALONE_MS);
+}
+
+// A voice chat that starts tells the members who have no open tab, quietly: it doesn't ring (WhatsApp's are silent).
+async function alertVoiceChat(member: string, who: string, chatId: string, chatName: string) {
+  const doc = await readDoc(member);
+  if (!doc?.settings.notifications.groups) return;
+  const chat = doc.chats.find((c) => c.id === chatId);
+  if (chat && isMuted(chat)) return;
+  const lang = parseLang(doc.settings.language);
+  if (chat?.locked) {
+    void pushToUser(member, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
+    return;
+  }
+  void pushToUser(member, { title: t(lang, "group-call.voiceChat.push", { name: who.split(" ")[0] }), body: chatName, tag: `voice-chat-${chatId}`, url: `/chats/${chatId}` });
 }
 
 // Who hears that a call is up, how many are in it, or that it has ended: everyone in the group, or for a
@@ -452,8 +567,11 @@ async function alertGroupCall(member: string, who: string, chatId: string, chatN
 
 // The people a group call rings: everyone in the group, or the ones picked (WhatsApp's Select people, at most one fewer than
 // a call holds). The others can still join from the chat.
-async function startGroupCall$impl(caller: string, chatId: string, media: CallMedia, plain: boolean, ring?: unknown, tab?: unknown): Promise<GroupStart> {
+// `kind: "voiceChat"` starts the group's voice chat instead: voice only, and nobody is rung.
+async function startGroupCall$impl(caller: string, chatId: string, media: CallMedia, plain: boolean, ring?: unknown, tab?: unknown, kind?: unknown): Promise<GroupStart> {
   const picked = Array.isArray(ring) ? new Set(ring.filter((id): id is string => typeof id === "string").slice(0, callMax() - 1)) : null;
+  const voiceChat = kind === "voiceChat";
+  if (voiceChat) media = "voice";
   if (media !== "voice" && media !== "video") return failure("calls.pickMedia");
   const chat = await chatRow(chatId);
   if (!chat || chat.kind !== "group" || !(await isMember(chatId, caller))) return failure("calls.notInGroup");
@@ -485,8 +603,21 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     graces: new Map(),
     admitted: new Set(),
     removed: new Set(),
+    guestsOnly: null,
+    voiceChat,
   };
   groupsByChat.set(chatId, grp);
+
+  if (voiceChat) {
+    const from = await userRow(caller);
+    for (const m of await memberIds(chatId)) {
+      if (m === caller || (await isOnline(m))) continue;
+      await alertVoiceChat(m, from?.name ?? "", chatId, await labelFor(m, chat));
+    }
+    voiceChatAlone(grp);
+    await tellRoom(grp, liveEvent(grp));
+    return { ok: true, callId: grp.id, status: "ringing" };
+  }
 
   for (const m of await memberIds(chatId)) {
     // Someone in another group call can't take this one; someone on a one-to-one call hears it as call waiting.
@@ -548,7 +679,8 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean, tab?: s
         if ((await isBlocked(m, userId)) || (await isBlocked(userId, m))) return failure("calls.cantJoin");
       }
       // "Require approval to join": everyone but the link's maker waits until the maker lets them in.
-      if (grp.link.approval && userId !== grp.link.creator_id && !grp.admitted.has(userId)) return await waitInLobby(grp.link, userId);
+      // A guest (no account) always waits, whatever the link's setting, as WhatsApp's guests do.
+      if ((grp.link.approval || isGuestId(userId)) && userId !== grp.link.creator_id && !grp.admitted.has(userId)) return await waitInLobby(grp.link, userId);
     }
   }
   // People in a call link's room may share no chat, so each side gets the other's profile (as their
@@ -590,10 +722,15 @@ async function enterRoom(grp: LiveGroup, userId: string, plain: boolean, tab?: s
     if (grp.timer) clearTimeout(grp.timer);
     grp.timer = null;
   }
+  voiceChatAlone(grp);
   for (const [id] of others) groupEvent(id, { kind: "joined", callId, userId, video: false, screen: false, muted: false });
   await tellRoom(grp, liveEvent(grp));
   // The link's maker, coming into the call, sees who is waiting to be let in.
   if (grp.link && userId === grp.link.creator_id) tellLobby(grp.link);
+  if (!isGuestId(userId) && grp.guestsOnly) {
+    clearTimeout(grp.guestsOnly);
+    grp.guestsOnly = null;
+  }
   return {
     ok: true,
     callId,
@@ -629,13 +766,28 @@ async function leaveGroupCall$impl(userId: string, callId: string): Promise<Outc
   dropMedia(grp, userId);
   // The call is over once nobody is left, or once one person is left alone after a real conversation.
   // A call link's room stays open while anyone is in it, as people come and go through the link.
-  if (grp.members.size === 0 || (!grp.link && grp.answeredAt && grp.members.size === 1)) {
+  // A voice chat goes on until it's empty, as people drop in and out.
+  if (grp.members.size === 0 || (!grp.link && !grp.voiceChat && grp.answeredAt && grp.members.size === 1)) {
     await finishGroup(grp, "hangup");
     return { ok: true, callId };
   }
+  voiceChatAlone(grp);
   for (const id of grp.members.keys()) groupEvent(id, { kind: "left", callId, userId });
   await tellRoom(grp, liveEvent(grp));
+  await checkGuestsOnly(grp);
   return { ok: true, callId };
+}
+
+// A call link's room where everyone left is a guest: while someone is still waiting to be let in, nobody can let them in,
+// so the call ends for everyone; otherwise the guests may go on for an hour. As WhatsApp's guest calls do.
+async function checkGuestsOnly(grp: LiveGroup) {
+  if (!grp.link || groupsByChat.get(grp.chatId) !== grp || grp.members.size === 0) return;
+  if ([...grp.members.keys()].some((id) => !isGuestId(id))) return;
+  if ((lobbies.get(grp.link.id)?.size ?? 0) > 0) {
+    await finishGroup(grp, "hangup");
+    return;
+  }
+  grp.guestsOnly ??= setTimeout(() => void finishGroup(grp, "expired"), GUEST_ONLY_MS);
 }
 
 async function finishGroup(grp: LiveGroup, reason: "hangup" | "timeout" | "revoked" | "expired") {
@@ -643,12 +795,13 @@ async function finishGroup(grp: LiveGroup, reason: "hangup" | "timeout" | "revok
   groupsByChat.delete(grp.chatId);
   if (grp.timer) clearTimeout(grp.timer);
   if (grp.expiry) clearTimeout(grp.expiry);
+  if (grp.guestsOnly) clearTimeout(grp.guestsOnly);
   for (const t of grp.graces.values()) clearTimeout(t);
   // The room's transports, producers and router close with the call.
   closeRoom(grp.id);
   await tx(() => (grp.link ? logLinkCall(grp) : logGroupCall(grp)));
   for (const id of new Set([...grp.members.keys(), ...grp.invited])) groupEvent(id, { kind: "ended", callId: grp.id, reason });
-  await tellRoom(grp, { kind: "live", chatId: grp.chatId, callId: null, media: grp.media, count: 0 });
+  await tellRoom(grp, { kind: "live", chatId: grp.chatId, callId: null, media: grp.media, count: 0, ...(grp.voiceChat ? { voiceChat: true } : {}) });
   // The waiting room empties with the call, as WhatsApp's does.
   if (grp.link) closeLobby(grp.link);
 }
@@ -750,13 +903,89 @@ async function removeFromCall$impl(actor: string, callId: string, userId: string
   groupEvent(userId, { kind: "removed", callId, by: actor });
   for (const id of grp.members.keys()) groupEvent(id, { kind: "left", callId, userId });
   await tellRoom(grp, liveEvent(grp));
-  if (block === true) await commitOp(actor, { type: "block", userId, value: true }, "calls");
+  // A guest has no account to block: they're removed only, as in WhatsApp.
+  if (block === true && !isGuestId(userId)) await commitOp(actor, { type: "block", userId, value: true }, "calls");
   return { ok: true };
+}
+
+// ----- Guests (lib/server/guests.ts) -----
+
+// What someone without an account sees on a call link's page before joining: whose call it is, the kind of call and who
+// is in it, by name only (photos as their owners show them to anyone).
+async function callLinkPreviewForGuest$impl(token: string): Promise<CallLinkPreview> {
+  const row = await linkByToken(token);
+  if (!row) return { state: "invalid", creatorName: "" };
+  const state = linkState(row);
+  const creator = await publicPerson(row.creator_id);
+  if (state !== "open" || !creator) return { state: state === "open" ? "invalid" : state, creatorName: creator?.name ?? "" };
+  const grp = groupsByChat.get(row.id);
+  const inCall: LinkPerson[] = [];
+  for (const id of grp?.members.keys() ?? []) {
+    const p = await publicPerson(id);
+    if (p) inCall.push(p);
+  }
+  return { state, linkId: row.id, media: row.media, creator, mine: false, expiresAt: row.expires_at, inCall, full: inCall.length >= callMax(), max: callMax(), approval: true, guest: true };
+}
+
+// A person as anyone may see them: the name and colour, and the photo only when its owner shows it to everyone.
+async function publicPerson(id: string): Promise<LinkPerson | null> {
+  const u = await userFor(id, id);
+  if (!u) return null;
+  const privacy = await docPrivacy(id);
+  return { id: u.id, name: u.name, hue: u.hue, photo: privacy.photo === "everyone" ? u.photo : "" };
+}
+
+// The link a guest is joining through, while it works and has room.
+async function linkForGuest$impl(token: string): Promise<LinkResult<{ link: CallLinkRow }>> {
+  const row = await linkByToken(token);
+  if (!row) return failure("calls.linkInvalid");
+  const refused = linkRefusal(linkState(row));
+  if (refused) return failure(refused);
+  const grp = groupsByChat.get(row.id);
+  if (grp && grp.members.size >= callMax()) return failure("calls.full", { count: callMax() });
+  return { ok: true, link: row };
+}
+
+// A guest is leaving for good (their account is about to go): out of any call and any waiting room.
+async function guestLeaving$impl(guestId: string): Promise<void> {
+  if (!isGuestId(guestId)) return;
+  for (const grp of [...groupsByChat.values()]) if (grp.members.has(guestId)) await leaveGroupCall$impl(guestId, grp.id);
+  for (const [linkId, lobby] of lobbies) {
+    if (!lobby.delete(guestId)) continue;
+    const row = groupsByChat.get(linkId)?.link ?? (await linkById(linkId));
+    if (row) tellLobby(row);
+  }
+}
+
+// Whether two people are in the same group call or call link's call now. Being in a call together lets them reach each
+// other's devices for the call's keys (lib/server/e2e.ts), as sharing a chat does; a call link joins strangers.
+function sharesCall$impl(a: string, b: string): boolean {
+  for (const grp of groupsByChat.values()) if (grp.members.has(a) && grp.members.has(b)) return true;
+  // A one-to-one call, or one being screened: the caller seals why they're calling, and the call's signals, to the other.
+  const pair = (c: { callerId: string; calleeId: string }) => (c.callerId === a && c.calleeId === b) || (c.callerId === b && c.calleeId === a);
+  for (const c of live.values()) if (pair(c)) return true;
+  for (const c of screening.values()) if (pair(c)) return true;
+  return false;
+}
+
+// Whether this person is in any group call or call link's call now (the guest sweep leaves those alone).
+function inAnyCall$impl(userId: string): boolean {
+  return inGroupCall(userId);
 }
 
 // One entry for each person in the group, through the same path as every other change.
 async function logGroupCall(grp: LiveGroup) {
   const duration = grp.answeredAt ? Math.round((Date.now() - grp.answeredAt) / 1000) : 0;
+  // A voice chat is logged for everyone in the group, as a line in the chat with how long it went on (from its start) and
+  // how many joined. It never rang, so it's no one's missed call.
+  if (grp.voiceChat) {
+    const length = Math.round((Date.now() - grp.startedAt) / 1000);
+    for (const m of await memberIds(grp.chatId)) {
+      const entry: CallLog = { id: randomUUID(), userId: grp.chatId, chatId: grp.chatId, media: "voice", direction: m === grp.startedBy ? "out" : "in", result: grp.attended.has(m) ? "answered" : "missed", at: grp.startedAt, duration: length, voiceChat: { joined: grp.attended.size } };
+      await send(m, [{ type: "addCall", call: entry }]);
+    }
+    return;
+  }
   for (const m of await memberIds(grp.chatId)) {
     const out = m === grp.startedBy;
     const result: CallResult = out
@@ -982,6 +1211,8 @@ function linkRefusal(state: LinkState): ErrorCode | null {
 // Updates this person's call log entry for the link, keeping the time and length of their last call unless
 // a new call gives new ones. With `onlyIfKept`, someone who deleted the entry doesn't get it back.
 async function upsertLinkLog(row: CallLinkRow, userId: string, patch?: { at?: number; duration?: number }, onlyIfKept = false) {
+  // A guest has no call log: their account goes when they leave (lib/server/guests.ts).
+  if (isGuestId(userId)) return;
   const existing = (await readDoc(userId))?.calls.find((c) => c.id === `link-${row.id}`);
   if (!existing && onlyIfKept) return;
   const entry = logEntry(row, userId, { at: patch?.at ?? existing?.at, duration: patch?.duration ?? existing?.duration });
@@ -1016,7 +1247,7 @@ export interface LinkPerson {
 }
 
 export type CallLinkPreview =
-  | { state: "open"; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; inCall: LinkPerson[]; full: boolean; max: number; approval: boolean }
+  | { state: "open"; linkId: string; media: CallMedia; creator: LinkPerson; mine: boolean; expiresAt: number; inCall: LinkPerson[]; full: boolean; max: number; approval: boolean; guest?: boolean }
   | { state: "expired" | "ended" | "invalid"; creatorName: string };
 
 const person = (u: User): LinkPerson => ({ id: u.id, name: u.name, hue: u.hue, photo: u.photo });
@@ -1126,6 +1357,8 @@ function openLinkRoom(row: CallLinkRow, startedBy: string): LiveGroup {
     graces: new Map(),
     admitted: new Set(),
     removed: new Set(),
+    guestsOnly: null,
+    voiceChat: false,
   };
   room.expiry = setTimeout(() => void finishGroup(room, "expired"), Math.max(0, row.expires_at - Date.now()));
   groupsByChat.set(row.id, room);
@@ -1213,6 +1446,7 @@ export const startCall = liveFn("calls.startCall", startCall$impl);
 export const respondCall = liveFn("calls.respondCall", respondCall$impl);
 export const endCall = liveFn("calls.endCall", endCall$impl);
 export const relaySignal = liveFn("calls.relaySignal", relaySignal$impl);
+export const screenReason = liveFn("calls.screenReason", screenReason$impl);
 export const connectionLost = liveFn("calls.connectionLost", connectionLost$impl);
 export const connectionBack = liveFn("calls.connectionBack", connectionBack$impl);
 export const liveGroupEventsFor = liveFn("calls.liveGroupEventsFor", liveGroupEventsFor$impl);
@@ -1239,4 +1473,9 @@ export const answerJoinRequest = liveFn("calls.answerJoinRequest", answerJoinReq
 export const cancelJoinRequest = liveFn("calls.cancelJoinRequest", cancelJoinRequest$impl);
 export const setLinkApproval = liveFn("calls.setLinkApproval", setLinkApproval$impl);
 export const removeFromCall = liveFn("calls.removeFromCall", removeFromCall$impl);
+export const callLinkPreviewForGuest = liveFn("calls.callLinkPreviewForGuest", callLinkPreviewForGuest$impl);
+export const linkForGuest = liveFn("calls.linkForGuest", linkForGuest$impl);
+export const guestLeaving = liveFn("calls.guestLeaving", guestLeaving$impl);
+export const sharesCall = liveFn("calls.sharesCall", sharesCall$impl);
+export const inAnyCall = liveFn("calls.inAnyCall", inAnyCall$impl);
 export const revokeCallLink = liveFn("calls.revokeCallLink", revokeCallLink$impl);

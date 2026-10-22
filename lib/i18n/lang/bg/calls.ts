@@ -466,4 +466,66 @@ export const bg: Translation<typeof en> = {
   "effects.bg.forest": "Гора",
   "effects.bg.mountains": "Планини",
   "info.title": "Информация за обаждането",
+  "guest.label": "{name} (гост)",
+  "guest.nameLabel": "Вашето име",
+  "guest.namePlaceholder": "Въведете името си",
+  "guest.note": "Не ви трябва акаунт в Parley. Домакинът ще ви пусне, а обаждането е шифровано от край до край.",
+  "guest.signIn": "Влез в Parley вместо това",
+  "guest.openParley": "Отвори Parley",
+  "guest.leftTitle": "Напуснахте обаждането",
+  "guest.leftThanks": "Благодарим, че се включихте в обаждането на {name}.",
+  "guest.leftThanksAnon": "Благодарим, че се включихте в обаждането.",
+  "guest.rejoin": "Включи се отново",
+  "guest.getParley": "Изтегли Parley",
+  "screening.title": "{name} проверява обажданията от непознати хора",
+  "screening.text": "Кажете кой сте и защо се обаждате. {name} ще види думите ви, когато телефонът звъни, и ще реши дали да отговори.",
+  "screening.label": "Защо се обаждате",
+  "screening.placeholder": "Здравейте, аз съм…",
+  "screening.speak": "Говори",
+  "screening.stopSpeaking": "Спри",
+  "screening.listening": "Слушане…",
+  "screening.send": "Изпрати",
+  "screening.sending": "Изпращане…",
+  "screening.left": "Остават {count}",
+  "screening.sent": "Изпратено до {name}",
+  "screening.status": "Обаждането ви се проверява",
+  "screening.ring": "Проверено обаждане",
+  "screening.ringNote": "Не е в контактите ви",
+  "callback.remind": "Напомни ми",
+  "callback.remindLong": "Напомни ми да върна обаждането",
+  "callback.title": "Напомни ми да върна обаждането на {name}",
+  "callback.in30": "След 30 минути",
+  "callback.in2h": "След 2 часа",
+  "callback.evening": "Тази вечер",
+  "callback.tomorrow": "Утре сутрин",
+  "callback.custom": "Избери дата и час",
+  "callback.date": "Дата",
+  "callback.time": "Час",
+  "callback.setAction": "Задай напомняне",
+  "callback.setFor": "Напомнянето е зададено за {when}",
+  "callback.bubble": "Напомняне · {when}",
+  "callback.tomorrowAt": "Утре, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Изберете час между една минута и 30 дни от сега.",
+  "callback.remove": "Премахни напомнянето",
+  "callback.removed": "Напомнянето е премахнато",
+  "callback.note": "Само вие виждате това напомняне.",
+  "callback.dueTitle": "Върнете обаждането на {name}",
+  "callback.dueVoice": "Пропуснато гласово обаждане · {time}",
+  "callback.dueVideo": "Пропуснато видео обаждане · {time}",
+  "callback.call": "Обади се на {name}",
+  "callback.dismiss": "Затвори напомнянето",
+  "callback.alertVoice": "Зададохте напомняне за пропуснатото гласово обаждане от {name}.",
+  "callback.alertVideo": "Зададохте напомняне за пропуснатото видео обаждане от {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

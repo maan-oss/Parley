@@ -488,4 +488,10 @@ export const et: Translation<typeof en> = {
   "privacy.protectIpSub": "Teie kõned liiguvad läbi Parley releeserveri, nii et inimesed, kellele helistate, ei näe teie IP-aadressi. Kõne kvaliteet võib olla veidi madalam.",
   "privacy.cameraEffects": "Luba kaameraefektid",
   "privacy.cameraEffectsSub": "Filtrid ja taustad teie kaamerale videokõnedes. Kui see on väljas, on efektide nupp peidetud.",
+  "privacy.callFiltering": "Kõned tundmatutelt inimestelt",
+  "privacy.callFilteringNote": "Tundmatud inimesed on need, kes ei ole teie kontaktides. Teie kontaktide kõned helisevad alati.",
+  "privacy.filterNever": "Helise nagu tavaliselt",
+  "privacy.filterNeverSub": "Kõigi kõned, kes saavad teile helistada, helisevad.",
+  "privacy.filterAsk": "Küsi, miks nad helistavad",
+  "privacy.filterAskSub": "Neil palutakse öelda, kes nad on ja miks nad helistavad. Näete nende sõnu, kui telefon heliseb, ja otsustate, kas vastata.",
 };

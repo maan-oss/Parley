@@ -309,4 +309,9 @@ export const sw: Translation<typeof en> = {
   "calls.removedFromCall": "Umeondolewa kwenye simu hii.",
   "calls.waitApproval": "Inasubiri mwenyeji akuruhusu uingie.",
   "calls.lobbyFull": "Watu wengi mno wanasubiri kujiunga na simu hii. Jaribu tena baadaye.",
+  "calls.guestSignedIn": "Umeingia kwenye Parley. Jiunge kwa akaunti yako badala yake.",
+  "calls.guestName": "Andika jina lako ili ujiunge.",
+  "calls.reasonEmpty": "Kwanza sema au andika kwa nini unapiga simu.",
+  "calls.reminderUnavailable": "Kikumbusho hiki hakiwezi kuwekwa.",
+  "calls.reminderTime": "Chagua muda kati ya dakika moja na siku 30 kuanzia sasa.",
 };

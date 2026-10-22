@@ -500,4 +500,10 @@ export const ga: Translation<typeof en> = {
   "privacy.protectIpSub": "Téann do ghlaonna trí athsheachadán Parley, mar sin ní féidir leis na daoine a nglaonn tú orthu do sheoladh IP a fheiceáil. D’fhéadfadh cáilíocht an ghlao a bheith beagán níos ísle.",
   "privacy.cameraEffects": "Ceadaigh éifeachtaí ceamara",
   "privacy.cameraEffectsSub": "Scagairí agus cúlrianta do do cheamara i nglaonna físe. Nuair atá sé múchta, cuirtear cnaipe na n-éifeachtaí i bhfolach.",
+  "privacy.callFiltering": "Glaonna ó dhaoine anaithnide",
+  "privacy.callFilteringNote": "Is iad daoine anaithnide na daoine nach bhfuil i do theagmhálacha. Buaileann glaonna ó do theagmhálacha i gcónaí.",
+  "privacy.filterNever": "Buail mar is gnách",
+  "privacy.filterNeverSub": "Buaileann glaonna ó dhuine ar bith ar féidir leo glaoch ort.",
+  "privacy.filterAsk": "Fiafraigh cén fáth a bhfuil siad ag glaoch",
+  "privacy.filterAskSub": "Iarrtar orthu a rá cé hiad féin agus cén fáth a bhfuil siad ag glaoch. Feiceann tú a gcuid focal nuair a bhuaileann an fón, agus cinneann tú an bhfreagróidh tú.",
 };

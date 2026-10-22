@@ -68,6 +68,7 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     online: self ? true : (await isOnline(targetId)) && seen,
     lastSeen: self || !seen || reciprocal ? null : row.last_seen,
     isMe: self,
+    ...(row.id.startsWith("gu_") ? { guest: true } : {}),
   };
 }
 
@@ -223,7 +224,7 @@ export async function searchDirectory(viewerId: string, query: string): Promise<
   const phone = digits.length >= 6 && digits.length <= 15 ? digits : "";
   const rows = await all<{ id: string }>(
       `SELECT id FROM users
-       WHERE id != ? AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone = ?))
+       WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone = ?))
        ORDER BY name LIMIT 30`,
     [viewerId, `%${likeText(q)}%`, `${likeText(q)}%`, phone, phone],
   );

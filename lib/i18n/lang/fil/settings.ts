@@ -488,4 +488,10 @@ export const fil: Translation<typeof en> = {
   "privacy.protectIpSub": "Dumadaan ang iyong mga tawag sa relay ng Parley, kaya hindi makikita ng mga tinatawagan mo ang iyong IP address. Maaaring bahagyang bumaba ang kalidad ng tawag.",
   "privacy.cameraEffects": "Payagan ang mga effect ng camera",
   "privacy.cameraEffectsSub": "Mga filter at background para sa iyong camera sa mga video call. Kapag naka-off, nakatago ang button ng mga effect.",
+  "privacy.callFiltering": "Mga tawag mula sa hindi kilalang tao",
+  "privacy.callFilteringNote": "Ang hindi kilalang tao ay mga taong wala sa iyong mga contact. Laging tumutunog ang mga tawag mula sa iyong mga contact.",
+  "privacy.filterNever": "Mag-ring gaya ng dati",
+  "privacy.filterNeverSub": "Tutunog ang tawag ng sinumang maaaring tumawag sa iyo.",
+  "privacy.filterAsk": "Itanong kung bakit sila tumatawag",
+  "privacy.filterAskSub": "Hihilingin sa kanilang sabihin kung sino sila at bakit sila tumatawag. Makikita mo ang kanilang mga salita habang nagri-ring, at ikaw ang magpapasya kung sasagutin.",
 };

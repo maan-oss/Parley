@@ -488,4 +488,10 @@ export const vi: Translation<typeof en> = {
   "privacy.protectIpSub": "Cuộc gọi của bạn đi qua máy chủ chuyển tiếp của Parley, nên người bạn gọi không thể thấy địa chỉ IP của bạn. Chất lượng cuộc gọi có thể giảm đôi chút.",
   "privacy.cameraEffects": "Cho phép hiệu ứng camera",
   "privacy.cameraEffectsSub": "Bộ lọc và nền cho camera của bạn trong cuộc gọi video. Khi tắt, nút hiệu ứng sẽ bị ẩn.",
+  "privacy.callFiltering": "Cuộc gọi từ người lạ",
+  "privacy.callFilteringNote": "Người lạ là những người không có trong danh bạ của bạn. Cuộc gọi từ danh bạ của bạn luôn đổ chuông.",
+  "privacy.filterNever": "Đổ chuông như bình thường",
+  "privacy.filterNeverSub": "Cuộc gọi từ bất kỳ ai có thể gọi cho bạn đều đổ chuông.",
+  "privacy.filterAsk": "Hỏi lý do họ gọi",
+  "privacy.filterAskSub": "Họ sẽ được yêu cầu cho biết họ là ai và vì sao họ gọi. Bạn sẽ thấy lời họ nói khi cuộc gọi đổ chuông và quyết định có trả lời hay không.",
 };

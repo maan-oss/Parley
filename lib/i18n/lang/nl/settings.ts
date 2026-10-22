@@ -488,4 +488,10 @@ export const nl: Translation<typeof en> = {
   "privacy.protectIpSub": "Uw oproepen lopen via de relayserver van Parley, zodat de mensen die u belt uw IP-adres niet kunnen zien. De gesprekskwaliteit kan iets lager zijn.",
   "privacy.cameraEffects": "Camera-effecten toestaan",
   "privacy.cameraEffectsSub": "Filters en achtergronden voor uw camera in videooproepen. Als dit uit staat, is de effectenknop verborgen.",
+  "privacy.callFiltering": "Oproepen van onbekenden",
+  "privacy.callFilteringNote": "Onbekenden zijn mensen die niet in uw contacten staan. Oproepen van uw contacten gaan altijd over.",
+  "privacy.filterNever": "Normaal laten overgaan",
+  "privacy.filterNeverSub": "Iedereen die u kan bellen, komt gewoon door.",
+  "privacy.filterAsk": "Vragen waarom ze bellen",
+  "privacy.filterAskSub": "Ze worden gevraagd te zeggen wie ze zijn en waarom ze bellen. U ziet hun woorden als de telefoon overgaat en beslist of u opneemt.",
 };

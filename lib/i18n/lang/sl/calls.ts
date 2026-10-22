@@ -486,4 +486,66 @@ export const sl: Translation<typeof en> = {
   "effects.bg.forest": "Gozd",
   "effects.bg.mountains": "Gore",
   "info.title": "Podatki o klicu",
+  "guest.label": "{name} (gost)",
+  "guest.nameLabel": "Vaše ime",
+  "guest.namePlaceholder": "Vnesite svoje ime",
+  "guest.note": "Računa Parley ne potrebujete. Gostitelj vas spusti noter, klic pa je šifriran od konca do konca.",
+  "guest.signIn": "Prijaviti se v Parley",
+  "guest.openParley": "Odpreti Parley",
+  "guest.leftTitle": "Zapustili ste klic",
+  "guest.leftThanks": "Hvala, ker ste se pridružili klicu osebe {name}.",
+  "guest.leftThanksAnon": "Hvala, ker ste se pridružili klicu.",
+  "guest.rejoin": "Ponovno se pridružiti",
+  "guest.getParley": "Prenesti Parley",
+  "screening.title": "{name} preverja klice oseb, ki jih ne pozna",
+  "screening.text": "Povejte, kdo ste in zakaj kličete. Oseba {name} bo ob zvonjenju videla vaše besede in se odločila, ali se bo oglasila.",
+  "screening.label": "Zakaj kličete",
+  "screening.placeholder": "Pozdravljeni, tukaj…",
+  "screening.speak": "Govoriti",
+  "screening.stopSpeaking": "Ustaviti",
+  "screening.listening": "Poslušam…",
+  "screening.send": "Poslati",
+  "screening.sending": "Pošiljam…",
+  "screening.left": "Preostalo: {count}",
+  "screening.sent": "Poslano: {name}",
+  "screening.status": "Preverjanje vašega klica",
+  "screening.ring": "Preverjen klic",
+  "screening.ringNote": "Ni med vašimi stiki",
+  "callback.remind": "Opomni me",
+  "callback.remindLong": "Opomni me, naj pokličem nazaj",
+  "callback.title": "Opomni me, naj pokličem nazaj: {name}",
+  "callback.in30": "Čez 30 minut",
+  "callback.in2h": "Čez 2 uri",
+  "callback.evening": "Danes zvečer",
+  "callback.tomorrow": "Jutri zjutraj",
+  "callback.custom": "Izbrati datum in čas",
+  "callback.date": "Datum",
+  "callback.time": "Čas",
+  "callback.setAction": "Nastaviti opomnik",
+  "callback.setFor": "Opomnik je nastavljen za {when}",
+  "callback.bubble": "Opomnik · {when}",
+  "callback.tomorrowAt": "Jutri ob {time}",
+  "callback.dayAt": "{day} ob {time}",
+  "callback.badTime": "Izberite čas med eno minuto in 30 dnevi od zdaj.",
+  "callback.remove": "Odstraniti opomnik",
+  "callback.removed": "Opomnik je odstranjen",
+  "callback.note": "Ta opomnik vidite samo vi.",
+  "callback.dueTitle": "Pokliči nazaj: {name}",
+  "callback.dueVoice": "Zgrešen glasovni klic · {time}",
+  "callback.dueVideo": "Zgrešen videoklic · {time}",
+  "callback.call": "Pokliči {name}",
+  "callback.dismiss": "Opustiti opomnik",
+  "callback.alertVoice": "Nastavili ste opomnik za zgrešeni glasovni klic od {name}.",
+  "callback.alertVideo": "Nastavili ste opomnik za zgrešeni videoklic od {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

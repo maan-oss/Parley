@@ -496,4 +496,10 @@ export const lt: Translation<typeof en> = {
   "privacy.protectIpSub": "Jūsų skambučiai perduodami per Parley perdavimo serverį, todėl žmonės, kuriems skambinate, nemato jūsų IP adreso. Skambučio kokybė gali būti šiek tiek prastesnė.",
   "privacy.cameraEffects": "Leisti kameros efektus",
   "privacy.cameraEffectsSub": "Filtrai ir fonai jūsų kamerai vaizdo skambučiuose. Išjungus efektų mygtukas paslepiamas.",
+  "privacy.callFiltering": "Skambučiai iš nežinomų žmonių",
+  "privacy.callFilteringNote": "Nežinomi žmonės – tai žmonės, kurių nėra jūsų kontaktuose. Jūsų kontaktų skambučiai visada skamba.",
+  "privacy.filterNever": "Skambėti kaip įprasta",
+  "privacy.filterNeverSub": "Visi, kurie gali jums skambinti, prisiskambina.",
+  "privacy.filterAsk": "Klausti, kodėl skambina",
+  "privacy.filterAskSub": "Jų paprašoma pasakyti, kas jie ir kodėl skambina. Kai skamba, matote jų žodžius ir nusprendžiate, ar atsiliepti.",
 };

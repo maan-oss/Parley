@@ -466,4 +466,66 @@ export const si: Translation<typeof en> = {
   "effects.bg.forest": "වනාන්තරය",
   "effects.bg.mountains": "කඳු",
   "info.title": "ඇමතුම් තොරතුරු",
+  "guest.label": "{name} (අමුත්තා)",
+  "guest.nameLabel": "ඔබේ නම",
+  "guest.namePlaceholder": "ඔබේ නම ටයිප් කරන්න",
+  "guest.note": "ඔබට Parley ගිණුමක් අවශ්‍ය නැත. සංවිධායක ඔබට ඇතුළු වීමට ඉඩ දෙයි, සහ ඇමතුම අගින් අගටම සංකේතනය කර ඇත.",
+  "guest.signIn": "ඒ වෙනුවට Parley වෙත පිවිසෙන්න",
+  "guest.openParley": "Parley විවෘත කරන්න",
+  "guest.leftTitle": "ඔබ ඇමතුමෙන් ඉවත් වුණා",
+  "guest.leftThanks": "{name} ගේ ඇමතුමට එක්වීම ගැන ස්තූතියි.",
+  "guest.leftThanksAnon": "ඇමතුමට එක්වීම ගැන ස්තූතියි.",
+  "guest.rejoin": "නැවත එක්වන්න",
+  "guest.getParley": "Parley ලබා ගන්න",
+  "screening.title": "{name} නොදන්නා අයගේ ඇමතුම් පෙරයි",
+  "screening.text": "ඔබ කවුද සහ ඇයි අමතන්නේ කියා කියන්න. නාද වන විට {name} ට ඔබේ වචන පෙනෙන අතර, පිළිතුරු දිය යුතුද යන්න ඔවුන් තීරණය කරයි.",
+  "screening.label": "ඔබ අමතන හේතුව",
+  "screening.placeholder": "ආයුබෝවන්, මම…",
+  "screening.speak": "කතා කරන්න",
+  "screening.stopSpeaking": "නවත්වන්න",
+  "screening.listening": "සවන් දෙමින්…",
+  "screening.send": "යවන්න",
+  "screening.sending": "යවමින්…",
+  "screening.left": "{count} ක් ඉතිරියි",
+  "screening.sent": "{name} වෙත යැව්වා",
+  "screening.status": "ඔබේ ඇමතුම පෙරමින්",
+  "screening.ring": "පෙරූ ඇමතුම",
+  "screening.ringNote": "ඔබේ සම්බන්ධතා වල නැත",
+  "callback.remind": "මට මතක් කරන්න",
+  "callback.remindLong": "ආපසු ඇමතීමට මට මතක් කරන්න",
+  "callback.title": "{name} ආපසු ඇමතීමට මට මතක් කරන්න",
+  "callback.in30": "මිනිත්තු 30 කින්",
+  "callback.in2h": "පැය 2 කින්",
+  "callback.evening": "අද සවස",
+  "callback.tomorrow": "හෙට උදේ",
+  "callback.custom": "දිනයක් සහ වේලාවක් තෝරන්න",
+  "callback.date": "දිනය",
+  "callback.time": "වේලාව",
+  "callback.setAction": "මතක් කිරීම සකසන්න",
+  "callback.setFor": "{when} සඳහා මතක් කිරීම සැකසුවා",
+  "callback.bubble": "මතක් කිරීම · {when}",
+  "callback.tomorrowAt": "හෙට, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "දැන් සිට මිනිත්තුවක් සහ දින 30 ක් අතර වේලාවක් තෝරන්න.",
+  "callback.remove": "මතක් කිරීම ඉවත් කරන්න",
+  "callback.removed": "මතක් කිරීම ඉවත් කළා",
+  "callback.note": "මෙම මතක් කිරීම ඔබට පමණක් පෙනේ.",
+  "callback.dueTitle": "{name} ආපසු අමතන්න",
+  "callback.dueVoice": "මග හැරුණු හඬ ඇමතුම · {time}",
+  "callback.dueVideo": "මග හැරුණු වීඩියෝ ඇමතුම · {time}",
+  "callback.call": "{name} අමතන්න",
+  "callback.dismiss": "මතක් කිරීම ඉවත ලන්න",
+  "callback.alertVoice": "ඔබ {name} ගේ මග හැරුණු හඬ ඇමතුම සඳහා මතක් කිරීමක් සැකසුවා.",
+  "callback.alertVideo": "ඔබ {name} ගේ මග හැරුණු වීඩියෝ ඇමතුම සඳහා මතක් කිරීමක් සැකසුවා.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

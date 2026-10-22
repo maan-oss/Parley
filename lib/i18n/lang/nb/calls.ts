@@ -466,4 +466,66 @@ export const nb: Translation<typeof en> = {
   "effects.bg.forest": "Skog",
   "effects.bg.mountains": "Fjell",
   "info.title": "Samtaleinfo",
+  "guest.label": "{name} (gjest)",
+  "guest.nameLabel": "Navnet ditt",
+  "guest.namePlaceholder": "Skriv inn navnet ditt",
+  "guest.note": "Du trenger ikke en Parley-konto. Verten slipper deg inn, og samtalen er ende-til-ende-kryptert.",
+  "guest.signIn": "Logg inn på Parley i stedet",
+  "guest.openParley": "Åpne Parley",
+  "guest.leftTitle": "Du forlot samtalen",
+  "guest.leftThanks": "Takk for at du ble med i {name}s samtale.",
+  "guest.leftThanksAnon": "Takk for at du ble med i samtalen.",
+  "guest.rejoin": "Bli med igjen",
+  "guest.getParley": "Last ned Parley",
+  "screening.title": "{name} filtrerer samtaler fra ukjente personer",
+  "screening.text": "Si hvem du er og hvorfor du ringer. {name} ser ordene dine når det ringer, og bestemmer om samtalen skal besvares.",
+  "screening.label": "Hvorfor du ringer",
+  "screening.placeholder": "Hei, det er…",
+  "screening.speak": "Snakk",
+  "screening.stopSpeaking": "Stopp",
+  "screening.listening": "Lytter…",
+  "screening.send": "Send",
+  "screening.sending": "Sender…",
+  "screening.left": "{count} igjen",
+  "screening.sent": "Sendt til {name}",
+  "screening.status": "Samtalen din filtreres",
+  "screening.ring": "Filtrert samtale",
+  "screening.ringNote": "Ikke i kontaktene dine",
+  "callback.remind": "Minn meg på det",
+  "callback.remindLong": "Minn meg på å ringe tilbake",
+  "callback.title": "Minn meg på å ringe {name} tilbake",
+  "callback.in30": "Om 30 minutter",
+  "callback.in2h": "Om 2 timer",
+  "callback.evening": "I kveld",
+  "callback.tomorrow": "I morgen tidlig",
+  "callback.custom": "Velg dato og klokkeslett",
+  "callback.date": "Dato",
+  "callback.time": "Tid",
+  "callback.setAction": "Sett påminnelse",
+  "callback.setFor": "Påminnelse satt til {when}",
+  "callback.bubble": "Påminnelse · {when}",
+  "callback.tomorrowAt": "I morgen kl. {time}",
+  "callback.dayAt": "{day} kl. {time}",
+  "callback.badTime": "Velg et tidspunkt mellom ett minutt og 30 dager fra nå.",
+  "callback.remove": "Fjern påminnelse",
+  "callback.removed": "Påminnelse fjernet",
+  "callback.note": "Bare du ser denne påminnelsen.",
+  "callback.dueTitle": "Ring {name} tilbake",
+  "callback.dueVoice": "Tapt stemmesamtale · {time}",
+  "callback.dueVideo": "Tapt videosamtale · {time}",
+  "callback.call": "Ring {name}",
+  "callback.dismiss": "Avvis påminnelse",
+  "callback.alertVoice": "Du har satt en påminnelse om den tapte stemmesamtalen fra {name}.",
+  "callback.alertVideo": "Du har satt en påminnelse om den tapte videosamtalen fra {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

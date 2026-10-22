@@ -29,6 +29,7 @@ import { ActivityMark, MessageRow, TypingBubble, activityLine, captionOf, nameLi
 import { requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
 import { MessageInfoSheet } from "./message-info";
 import { GroupCallBanner } from "./group-call-screen";
+import { VoiceChatDock, useVoiceChat } from "./voice-chat";
 import { GroupCallMenu } from "./group-call-start";
 import { CallBubble, callRows, GroupCallLine } from "./call-bubble";
 import { Band } from "./banner";
@@ -60,6 +61,8 @@ export function partnerOf(chat: Chat, meId: Id): Id {
 
 export function ThreadScreen({ chatId, className }: { chatId: Id; className?: string }) {
   const { state, act, typing, toast, markRead, send, sync, lockedOpen, outbox, retrySend, cancelSend, discardSend } = useApp();
+  // A voice chat going on in this group docks over the composer.
+  const voiceChat = useVoiceChat(chatId);
   const { t, lang, locale, dir, format, errorText } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
@@ -372,6 +375,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const canPost = chat.kind !== "announcement" || chat.admins.includes(state.me.id);
   // A group whose admins have set "Send messages" to Only admins. The server refuses anyone else too.
   const adminsOnly = chat.kind === "group" && !chat.exited && !mayInGroup(chat, state.me.id, "send");
+  const voiceLive = chat.kind === "group" && !chat.exited && !!voiceChat.live;
   // Whether the composer is there to reply with.
   const canReply = !blocked && canPost && !adminsOnly && !chat.exited;
   // Group calls are for groups, not channels, and for people who are still in the group.
@@ -948,10 +952,12 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           )}
         </AnimatePresence>
 
-        {/* The composer floats over the foot of the chat, above everything in it, with its menus. */}
-        {!picked && !blocked && canPost && !adminsOnly && (
+        {/* The composer floats over the foot of the chat, above everything in it, with its menus. A group's voice chat
+            docks on top of it (voice-chat.tsx), even where the person can't write. */}
+        {!picked && ((!blocked && canPost && !adminsOnly) || voiceLive) && (
           <div ref={dockRef} data-dock className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
-            <Composer key={chat.id} chat={chat} replyTo={replyTo} onCancelReply={() => setReplyTo(null)} editing={editing} onCancelEdit={() => setEditing(null)} />
+            <AnimatePresence initial={false}>{voiceLive && <VoiceChatDock key="voice-chat" chat={chat} />}</AnimatePresence>
+            {!blocked && canPost && !adminsOnly && <Composer key={chat.id} chat={chat} replyTo={replyTo} onCancelReply={() => setReplyTo(null)} editing={editing} onCancelEdit={() => setEditing(null)} />}
           </div>
         )}
       </div>

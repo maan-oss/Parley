@@ -19,6 +19,7 @@ import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow } from "./ui";
+import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
 
@@ -1040,6 +1041,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       case "outgoing":
         // "Calling…" until the other person's Parley is ringing, and "In another call" when they're on one.
         if (call.calleeBusy) return t("calls.status.inAnotherCall");
+        if (call.screening === "screen") return t("calls.screening.status");
         return call.callId ? t("calls.status.ringing") : t("calls.status.placing");
       case "incoming":
         return media === "video" ? t("calls.incoming.video") : t("calls.incoming.voice");
@@ -1096,6 +1098,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   }
 
   const incoming = onThisCall && call.phase === "incoming";
+  const screeningShown = onThisCall && call.phase === "outgoing" && call.screening === "screen";
   const ringing = onThisCall && (call.phase === "outgoing" || call.phase === "incoming");
   const pill = live && call.error && call.error !== closed ? call.error : null;
   // Below the top bar, and above the controls (which are taller while they show).
@@ -1226,7 +1229,12 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
             </div>
           )}
           <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 py-6">
-            <CallHalo name={name} hue={hue} photo={person.photo} size={desktop ? 168 : 156} ringing={ringing} />
+            <CallHalo name={name} hue={hue} photo={person.photo} size={screeningShown ? (desktop ? 120 : 104) : desktop ? 168 : 156} ringing={ringing && !screeningShown} />
+            {/* A screened call: the caller says why they're calling before it rings; then their words, sent. The person
+                called sees the words on the ring. */}
+            {screeningShown && <ScreeningPanel name={firstName} onSend={(text) => controller.sendReason(text)} />}
+            {onThisCall && call.phase === "outgoing" && call.screening === "sent" && call.reason && <ScreeningSent name={firstName} text={call.reason} />}
+            {incoming && call.reason && <ScreenedWords text={call.reason} className="w-full max-w-[360px]" />}
             {active && call.remoteMuted && (
               <p className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.1] px-3 py-1 text-[13px] text-(--call-ink)">
                 <MicOff size={14} strokeWidth={2.3} aria-hidden />

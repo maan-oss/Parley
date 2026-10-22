@@ -311,4 +311,9 @@ export const ptPT: Translation<typeof en> = {
   "calls.removedFromCall": "Foi removido desta chamada.",
   "calls.waitApproval": "A aguardar que o anfitrião o deixe entrar.",
   "calls.lobbyFull": "Há demasiadas pessoas a aguardar para entrar nesta chamada. Tente novamente mais tarde.",
+  "calls.guestSignedIn": "Tem sessão iniciada no Parley. Entre com a sua conta.",
+  "calls.guestName": "Escreva o seu nome para entrar.",
+  "calls.reasonEmpty": "Primeiro, diga ou escreva porque está a ligar.",
+  "calls.reminderUnavailable": "Não é possível definir este lembrete.",
+  "calls.reminderTime": "Escolha uma hora entre daqui a um minuto e daqui a 30 dias.",
 };

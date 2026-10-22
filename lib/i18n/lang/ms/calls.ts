@@ -466,4 +466,66 @@ export const ms: Translation<typeof en> = {
   "effects.bg.forest": "Hutan",
   "effects.bg.mountains": "Pergunungan",
   "info.title": "Maklumat panggilan",
+  "guest.label": "{name} (Tetamu)",
+  "guest.nameLabel": "Nama anda",
+  "guest.namePlaceholder": "Taip nama anda",
+  "guest.note": "Anda tidak memerlukan akaun Parley. Hos akan membenarkan anda masuk, dan panggilan ini disulitkan hujung ke hujung.",
+  "guest.signIn": "Log masuk ke Parley sebaliknya",
+  "guest.openParley": "Buka Parley",
+  "guest.leftTitle": "Anda telah keluar daripada panggilan",
+  "guest.leftThanks": "Terima kasih kerana menyertai panggilan {name}.",
+  "guest.leftThanksAnon": "Terima kasih kerana menyertai panggilan.",
+  "guest.rejoin": "Sertai semula",
+  "guest.getParley": "Dapatkan Parley",
+  "screening.title": "{name} menyaring panggilan daripada orang yang tidak dikenali",
+  "screening.text": "Nyatakan siapa anda dan sebab anda memanggil. {name} melihat kata-kata anda semasa telefon berdering, dan memutuskan sama ada mahu menjawab.",
+  "screening.label": "Sebab anda memanggil",
+  "screening.placeholder": "Hai, ini…",
+  "screening.speak": "Bercakap",
+  "screening.stopSpeaking": "Berhenti",
+  "screening.listening": "Mendengar…",
+  "screening.send": "Hantar",
+  "screening.sending": "Menghantar…",
+  "screening.left": "{count} lagi",
+  "screening.sent": "Dihantar kepada {name}",
+  "screening.status": "Menyaring panggilan anda",
+  "screening.ring": "Panggilan disaring",
+  "screening.ringNote": "Bukan dalam kenalan anda",
+  "callback.remind": "Ingatkan saya",
+  "callback.remindLong": "Ingatkan saya untuk panggil semula",
+  "callback.title": "Ingatkan saya untuk panggil semula {name}",
+  "callback.in30": "Dalam 30 minit",
+  "callback.in2h": "Dalam 2 jam",
+  "callback.evening": "Petang ini",
+  "callback.tomorrow": "Esok pagi",
+  "callback.custom": "Pilih tarikh dan masa",
+  "callback.date": "Tarikh",
+  "callback.time": "Masa",
+  "callback.setAction": "Tetapkan peringatan",
+  "callback.setFor": "Peringatan ditetapkan untuk {when}",
+  "callback.bubble": "Peringatan · {when}",
+  "callback.tomorrowAt": "Esok pada {time}",
+  "callback.dayAt": "{day} pada {time}",
+  "callback.badTime": "Pilih masa antara satu minit hingga 30 hari dari sekarang.",
+  "callback.remove": "Alih keluar peringatan",
+  "callback.removed": "Peringatan dialih keluar",
+  "callback.note": "Hanya anda yang melihat peringatan ini.",
+  "callback.dueTitle": "Panggil semula {name}",
+  "callback.dueVoice": "Panggilan suara tidak dijawab · {time}",
+  "callback.dueVideo": "Panggilan video tidak dijawab · {time}",
+  "callback.call": "Panggil {name}",
+  "callback.dismiss": "Ketepikan peringatan",
+  "callback.alertVoice": "Anda menetapkan peringatan untuk panggilan suara tidak dijawab daripada {name}.",
+  "callback.alertVideo": "Anda menetapkan peringatan untuk panggilan video tidak dijawab daripada {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

@@ -480,4 +480,66 @@ export const be: Translation<typeof en> = {
   "effects.bg.forest": "Лес",
   "effects.bg.mountains": "Горы",
   "info.title": "Звесткі пра выклік",
+  "guest.label": "{name} (госць)",
+  "guest.nameLabel": "Ваша імя",
+  "guest.namePlaceholder": "Увядзіце сваё імя",
+  "guest.note": "Уліковы запіс Parley не патрэбны. Арганізатар пусціць вас, а выклік абаронены скразным шыфраваннем.",
+  "guest.signIn": "Увайсці ў Parley замест гэтага",
+  "guest.openParley": "Адкрыць Parley",
+  "guest.leftTitle": "Вы выйшлі з выкліку",
+  "guest.leftThanks": "Дзякуй, што далучыліся да выкліку з {name}.",
+  "guest.leftThanksAnon": "Дзякуй, што далучыліся да выкліку.",
+  "guest.rejoin": "Далучыцца зноў",
+  "guest.getParley": "Атрымаць Parley",
+  "screening.title": "{name} правярае выклікі ад незнаёмых людзей",
+  "screening.text": "Скажыце, хто вы і чаму тэлефануеце. {name} убачыць вашы словы, калі тэлефон зазвоніць, і вырашыць, ці адказваць.",
+  "screening.label": "Чаму вы тэлефануеце",
+  "screening.placeholder": "Прывітанне, гэта…",
+  "screening.speak": "Сказаць",
+  "screening.stopSpeaking": "Спыніць",
+  "screening.listening": "Слухаем…",
+  "screening.send": "Адправіць",
+  "screening.sending": "Адпраўка…",
+  "screening.left": "Засталося: {count}",
+  "screening.sent": "Адпраўлена: {name}",
+  "screening.status": "Ваш выклік правяраецца",
+  "screening.ring": "Правераны выклік",
+  "screening.ringNote": "Няма ў вашых кантактах",
+  "callback.remind": "Нагадаць",
+  "callback.remindLong": "Нагадаць ператэлефанаваць",
+  "callback.title": "Нагадаць ператэлефанаваць {name}",
+  "callback.in30": "Праз 30 хвілін",
+  "callback.in2h": "Праз 2 гадзіны",
+  "callback.evening": "Сёння ўвечары",
+  "callback.tomorrow": "Заўтра раніцай",
+  "callback.custom": "Выбраць дату і час",
+  "callback.date": "Дата",
+  "callback.time": "Час",
+  "callback.setAction": "Усталяваць нагадванне",
+  "callback.setFor": "Нагадванне ўсталявана на {when}",
+  "callback.bubble": "Нагадванне · {when}",
+  "callback.tomorrowAt": "Заўтра, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Абярыце час не раней чым праз хвіліну і не пазней чым праз 30 дзён.",
+  "callback.remove": "Выдаліць нагадванне",
+  "callback.removed": "Нагадванне выдалена",
+  "callback.note": "Гэта нагадванне бачыце толькі вы.",
+  "callback.dueTitle": "Ператэлефанаваць {name}",
+  "callback.dueVoice": "Прапушчаны галасавы выклік · {time}",
+  "callback.dueVideo": "Прапушчаны відэавыклік · {time}",
+  "callback.call": "Патэлефанаваць {name}",
+  "callback.dismiss": "Закрыць нагадванне",
+  "callback.alertVoice": "Вы ўсталявалі нагадванне пра прапушчаны галасавы выклік ад {name}.",
+  "callback.alertVideo": "Вы ўсталявалі нагадванне пра прапушчаны відэавыклік ад {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

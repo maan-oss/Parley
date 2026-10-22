@@ -309,4 +309,9 @@ export const bg: Translation<typeof en> = {
   "calls.removedFromCall": "Бяхте премахнати от това обаждане.",
   "calls.waitApproval": "Изчаква се домакинът да ви пусне.",
   "calls.lobbyFull": "Твърде много хора чакат да се включат в това обаждане. Опитайте отново по-късно.",
+  "calls.guestSignedIn": "Влезли сте в Parley. Включете се с акаунта си.",
+  "calls.guestName": "Въведете името си, за да се включите.",
+  "calls.reasonEmpty": "Първо кажете или напишете защо се обаждате.",
+  "calls.reminderUnavailable": "Това напомняне не може да бъде зададено.",
+  "calls.reminderTime": "Изберете час между една минута и 30 дни от сега.",
 };

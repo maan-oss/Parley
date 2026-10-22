@@ -468,4 +468,66 @@ export const lv: Translation<typeof en> = {
   "effects.bg.forest": "Mežs",
   "effects.bg.mountains": "Kalni",
   "info.title": "Zvana informācija",
+  "guest.label": "{name} (viesis)",
+  "guest.nameLabel": "Jūsu vārds",
+  "guest.namePlaceholder": "Ierakstiet savu vārdu",
+  "guest.note": "Parley konts nav vajadzīgs. Organizators jūs ielaidīs, un zvans ir šifrēts no gala līdz galam.",
+  "guest.signIn": "Tā vietā pierakstīties Parley",
+  "guest.openParley": "Atvērt Parley",
+  "guest.leftTitle": "Jūs pametāt zvanu",
+  "guest.leftThanks": "Paldies, ka pievienojāties zvanam ar {name}.",
+  "guest.leftThanksAnon": "Paldies, ka pievienojāties zvanam.",
+  "guest.rejoin": "Pievienoties vēlreiz",
+  "guest.getParley": "Iegūt Parley",
+  "screening.title": "{name} pārbauda zvanus no nepazīstamiem cilvēkiem",
+  "screening.text": "Pasakiet, kas jūs esat un kāpēc zvanāt. {name} redzēs jūsu vārdus, kad zvanīs, un izlems, vai atbildēt.",
+  "screening.label": "Kāpēc zvanāt",
+  "screening.placeholder": "Sveiki, te…",
+  "screening.speak": "Runāt",
+  "screening.stopSpeaking": "Apturēt",
+  "screening.listening": "Klausās…",
+  "screening.send": "Sūtīt",
+  "screening.sending": "Sūta…",
+  "screening.left": "Atlikušas: {count}",
+  "screening.sent": "Nosūtīts: {name}",
+  "screening.status": "Jūsu zvans tiek pārbaudīts",
+  "screening.ring": "Pārbaudīts zvans",
+  "screening.ringNote": "Nav jūsu kontaktos",
+  "callback.remind": "Atgādināt",
+  "callback.remindLong": "Atgādināt atzvanīt",
+  "callback.title": "Atgādināt atzvanīt {name}",
+  "callback.in30": "Pēc 30 minūtēm",
+  "callback.in2h": "Pēc 2 stundām",
+  "callback.evening": "Šovakar",
+  "callback.tomorrow": "Rīt no rīta",
+  "callback.custom": "Izvēlēties datumu un laiku",
+  "callback.date": "Datums",
+  "callback.time": "Laiks",
+  "callback.setAction": "Iestatīt atgādinājumu",
+  "callback.setFor": "Atgādinājums iestatīts: {when}",
+  "callback.bubble": "Atgādinājums · {when}",
+  "callback.tomorrowAt": "Rīt plkst. {time}",
+  "callback.dayAt": "{day} plkst. {time}",
+  "callback.badTime": "Izvēlieties laiku no vienas minūtes līdz 30 dienām no šī brīža.",
+  "callback.remove": "Noņemt atgādinājumu",
+  "callback.removed": "Atgādinājums noņemts",
+  "callback.note": "Šo atgādinājumu redzat tikai jūs.",
+  "callback.dueTitle": "Atzvanīt {name}",
+  "callback.dueVoice": "Neatbildēts balss zvans · {time}",
+  "callback.dueVideo": "Neatbildēts video zvans · {time}",
+  "callback.call": "Zvanīt {name}",
+  "callback.dismiss": "Aizvērt atgādinājumu",
+  "callback.alertVoice": "Jūs iestatījāt atgādinājumu par neatbildētu balss zvanu no {name}.",
+  "callback.alertVideo": "Jūs iestatījāt atgādinājumu par neatbildētu video zvanu no {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

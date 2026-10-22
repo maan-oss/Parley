@@ -488,4 +488,10 @@ export const ja: Translation<typeof en> = {
   "privacy.protectIpSub": "通話は Parley のリレーを経由するため、通話相手にあなたの IP アドレスは表示されません。通話品質が少し下がる場合があります。",
   "privacy.cameraEffects": "カメラエフェクトを許可",
   "privacy.cameraEffectsSub": "ビデオ通話でカメラにフィルターや背景を使えます。オフにするとエフェクトボタンが非表示になります。",
+  "privacy.callFiltering": "不明な人からの通話",
+  "privacy.callFilteringNote": "不明な人とは、連絡先にない人のことです。連絡先からの通話は常に着信音が鳴ります。",
+  "privacy.filterNever": "通常どおり着信音を鳴らす",
+  "privacy.filterNeverSub": "あなたに発信できる人からの通話は、すべて着信音が鳴ります。",
+  "privacy.filterAsk": "通話の用件を尋ねる",
+  "privacy.filterAskSub": "相手に名前と通話の用件を伝えるよう求めます。着信時にその内容が表示されるので、応答するかどうかを決められます。",
 };

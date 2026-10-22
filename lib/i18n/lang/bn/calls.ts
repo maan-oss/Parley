@@ -466,4 +466,66 @@ export const bn: Translation<typeof en> = {
   "effects.bg.forest": "বন",
   "effects.bg.mountains": "পাহাড়",
   "info.title": "কলের তথ্য",
+  "guest.label": "{name} (অতিথি)",
+  "guest.nameLabel": "আপনার নাম",
+  "guest.namePlaceholder": "আপনার নাম লিখুন",
+  "guest.note": "আপনার Parley অ্যাকাউন্ট লাগবে না। হোস্ট আপনাকে ভেতরে আসতে দেবেন, এবং কলটি এন্ড-টু-এন্ড এনক্রিপ্টেড।",
+  "guest.signIn": "বরং Parley-তে সাইন ইন করুন",
+  "guest.openParley": "Parley খুলুন",
+  "guest.leftTitle": "আপনি কল ছেড়ে গেছেন",
+  "guest.leftThanks": "{name}-এর কলে যোগ দেওয়ার জন্য ধন্যবাদ।",
+  "guest.leftThanksAnon": "কলে যোগ দেওয়ার জন্য ধন্যবাদ।",
+  "guest.rejoin": "আবার যোগ দিন",
+  "guest.getParley": "Parley ডাউনলোড করুন",
+  "screening.title": "{name} অচেনা মানুষের কল যাচাই করেন",
+  "screening.text": "আপনি কে এবং কেন কল করছেন তা বলুন। রিং হওয়ার সময় {name} আপনার কথাগুলো দেখবেন, এবং উত্তর দেবেন কি না ঠিক করবেন।",
+  "screening.label": "আপনি কেন কল করছেন",
+  "screening.placeholder": "হ্যালো, আমি…",
+  "screening.speak": "বলুন",
+  "screening.stopSpeaking": "থামুন",
+  "screening.listening": "শোনা হচ্ছে…",
+  "screening.send": "পাঠান",
+  "screening.sending": "পাঠানো হচ্ছে…",
+  "screening.left": "{count} বাকি",
+  "screening.sent": "{name}-কে পাঠানো হয়েছে",
+  "screening.status": "আপনার কল যাচাই করা হচ্ছে",
+  "screening.ring": "যাচাই করা কল",
+  "screening.ringNote": "আপনার কন্টাক্টে নেই",
+  "callback.remind": "আমাকে মনে করিয়ে দিন",
+  "callback.remindLong": "ফিরতি কল করতে মনে করিয়ে দিন",
+  "callback.title": "{name}-কে ফিরতি কল করতে মনে করিয়ে দিন",
+  "callback.in30": "30 মিনিট পরে",
+  "callback.in2h": "2 ঘণ্টা পরে",
+  "callback.evening": "আজ সন্ধ্যায়",
+  "callback.tomorrow": "আগামীকাল সকালে",
+  "callback.custom": "তারিখ ও সময় বেছে নিন",
+  "callback.date": "তারিখ",
+  "callback.time": "সময়",
+  "callback.setAction": "রিমাইন্ডার সেট করুন",
+  "callback.setFor": "রিমাইন্ডার সেট করা হয়েছে: {when}",
+  "callback.bubble": "রিমাইন্ডার · {when}",
+  "callback.tomorrowAt": "আগামীকাল, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "এখন থেকে এক মিনিট থেকে 30 দিনের মধ্যে একটি সময় বেছে নিন।",
+  "callback.remove": "রিমাইন্ডার সরান",
+  "callback.removed": "রিমাইন্ডার সরানো হয়েছে",
+  "callback.note": "এই রিমাইন্ডার শুধু আপনি দেখতে পাবেন।",
+  "callback.dueTitle": "{name}-কে ফিরতি কল করুন",
+  "callback.dueVoice": "মিসড ভয়েস কল · {time}",
+  "callback.dueVideo": "মিসড ভিডিও কল · {time}",
+  "callback.call": "{name}-কে কল করুন",
+  "callback.dismiss": "রিমাইন্ডার বন্ধ করুন",
+  "callback.alertVoice": "আপনি {name}-এর মিসড ভয়েস কলের জন্য একটি রিমাইন্ডার সেট করেছিলেন।",
+  "callback.alertVideo": "আপনি {name}-এর মিসড ভিডিও কলের জন্য একটি রিমাইন্ডার সেট করেছিলেন।",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

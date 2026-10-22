@@ -488,4 +488,10 @@ export const sw: Translation<typeof en> = {
   "privacy.protectIpSub": "Simu zako zinapitia seva ya kupitisha ya Parley, kwa hiyo watu unaowapigia hawawezi kuona anwani yako ya IP. Ubora wa simu unaweza kupungua kidogo.",
   "privacy.cameraEffects": "Ruhusu madoido ya kamera",
   "privacy.cameraEffectsSub": "Vichujio na mandhari ya nyuma kwa kamera yako kwenye simu za video. Ukizima, kitufe cha madoido kinafichwa.",
+  "privacy.callFiltering": "Simu kutoka kwa watu wasiojulikana",
+  "privacy.callFilteringNote": "Watu wasiojulikana ni watu ambao si anwani zako. Simu kutoka kwa anwani zako zinalia kila wakati.",
+  "privacy.filterNever": "Zilie kama kawaida",
+  "privacy.filterNeverSub": "Simu za yeyote anayeweza kukupigia zinalia kama kawaida.",
+  "privacy.filterAsk": "Uliza kwa nini wanapiga simu",
+  "privacy.filterAskSub": "Wanaombwa waseme wao ni nani na kwa nini wanapiga simu. Unaona maneno yao simu ikilia, kisha unaamua kama ujibu.",
 };

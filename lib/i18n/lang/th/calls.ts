@@ -466,4 +466,66 @@ export const th: Translation<typeof en> = {
   "effects.bg.forest": "ป่า",
   "effects.bg.mountains": "ภูเขา",
   "info.title": "ข้อมูลการโทร",
+  "guest.label": "{name} (แขก)",
+  "guest.nameLabel": "ชื่อของคุณ",
+  "guest.namePlaceholder": "พิมพ์ชื่อของคุณ",
+  "guest.note": "คุณไม่จำเป็นต้องมีบัญชี Parley โฮสต์จะให้คุณเข้ามา และการโทรนี้เข้ารหัสแบบ end-to-end",
+  "guest.signIn": "ลงชื่อเข้าใช้ Parley แทน",
+  "guest.openParley": "เปิด Parley",
+  "guest.leftTitle": "คุณออกจากการโทรแล้ว",
+  "guest.leftThanks": "ขอบคุณที่เข้าร่วมการโทรของ {name}",
+  "guest.leftThanksAnon": "ขอบคุณที่เข้าร่วมการโทร",
+  "guest.rejoin": "เข้าร่วมอีกครั้ง",
+  "guest.getParley": "ดาวน์โหลด Parley",
+  "screening.title": "{name} คัดกรองสายจากคนที่ไม่รู้จัก",
+  "screening.text": "บอกว่าคุณเป็นใครและโทรมาเรื่องอะไร {name} จะเห็นข้อความของคุณเมื่อสายดังขึ้น แล้วจึงตัดสินใจว่าจะรับสายหรือไม่",
+  "screening.label": "เหตุผลที่คุณโทร",
+  "screening.placeholder": "สวัสดี นี่คือ…",
+  "screening.speak": "พูด",
+  "screening.stopSpeaking": "หยุด",
+  "screening.listening": "กำลังฟัง…",
+  "screening.send": "ส่ง",
+  "screening.sending": "กำลังส่ง…",
+  "screening.left": "เหลือ {count}",
+  "screening.sent": "ส่งถึง {name} แล้ว",
+  "screening.status": "กำลังคัดกรองสายของคุณ",
+  "screening.ring": "สายที่คัดกรองแล้ว",
+  "screening.ringNote": "ไม่ได้อยู่ในผู้ติดต่อของคุณ",
+  "callback.remind": "เตือนฉัน",
+  "callback.remindLong": "เตือนให้โทรกลับ",
+  "callback.title": "เตือนให้ฉันโทรกลับหา {name}",
+  "callback.in30": "อีก 30 นาที",
+  "callback.in2h": "อีก 2 ชั่วโมง",
+  "callback.evening": "เย็นนี้",
+  "callback.tomorrow": "พรุ่งนี้เช้า",
+  "callback.custom": "เลือกวันที่และเวลา",
+  "callback.date": "วันที่",
+  "callback.time": "เวลา",
+  "callback.setAction": "ตั้งการเตือน",
+  "callback.setFor": "ตั้งการเตือนไว้ {when} แล้ว",
+  "callback.bubble": "การเตือน · {when}",
+  "callback.tomorrowAt": "พรุ่งนี้ {time}",
+  "callback.dayAt": "{day} เวลา {time}",
+  "callback.badTime": "เลือกเวลาตั้งแต่ 1 นาทีถึง 30 วันนับจากนี้",
+  "callback.remove": "ลบการเตือน",
+  "callback.removed": "ลบการเตือนแล้ว",
+  "callback.note": "มีเพียงคุณที่เห็นการเตือนนี้",
+  "callback.dueTitle": "โทรกลับหา {name}",
+  "callback.dueVoice": "สายโทรเสียงที่ไม่ได้รับ · {time}",
+  "callback.dueVideo": "สายโทรวิดีโอที่ไม่ได้รับ · {time}",
+  "callback.call": "โทรหา {name}",
+  "callback.dismiss": "ปิดการเตือน",
+  "callback.alertVoice": "คุณตั้งการเตือนสำหรับสายโทรเสียงที่ไม่ได้รับจาก {name}",
+  "callback.alertVideo": "คุณตั้งการเตือนสำหรับสายโทรวิดีโอที่ไม่ได้รับจาก {name}",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

@@ -487,4 +487,66 @@ export const ga: Translation<typeof en> = {
   "effects.bg.forest": "Foraois",
   "effects.bg.mountains": "Sléibhte",
   "info.title": "Faisnéis an ghlao",
+  "guest.label": "{name} (Aoi)",
+  "guest.nameLabel": "D’ainm",
+  "guest.namePlaceholder": "Clóscríobh d’ainm",
+  "guest.note": "Níl cuntas Parley de dhíth ort. Ligeann an t-óstach isteach thú, agus tá an glao criptithe ó cheann go ceann.",
+  "guest.signIn": "Logáil isteach ar Parley ina ionad sin",
+  "guest.openParley": "Oscail Parley",
+  "guest.leftTitle": "D’fhág tú an glao",
+  "guest.leftThanks": "Go raibh maith agat as teacht isteach i nglao {name}.",
+  "guest.leftThanksAnon": "Go raibh maith agat as teacht isteach sa ghlao.",
+  "guest.rejoin": "Téigh isteach arís",
+  "guest.getParley": "Faigh Parley",
+  "screening.title": "Scagann {name} glaonna ó dhaoine nach bhfuil aithne acu orthu",
+  "screening.text": "Abair cé thú féin agus cén fáth a bhfuil tú ag glaoch. Feicfidh {name} do chuid focal nuair a bhuaileann an fón, agus cinnfidh siad an bhfreagróidh siad.",
+  "screening.label": "Cén fáth a bhfuil tú ag glaoch",
+  "screening.placeholder": "Dia duit, seo…",
+  "screening.speak": "Labhair",
+  "screening.stopSpeaking": "Stop",
+  "screening.listening": "Ag éisteacht…",
+  "screening.send": "Seol",
+  "screening.sending": "Á sheoladh…",
+  "screening.left": "{count} fágtha",
+  "screening.sent": "Seolta chuig {name}",
+  "screening.status": "Do ghlao á scagadh",
+  "screening.ring": "Glao scagtha",
+  "screening.ringNote": "Níl i do theagmhálacha",
+  "callback.remind": "Meabhraigh dom",
+  "callback.remindLong": "Meabhraigh dom glaoch ar ais",
+  "callback.title": "Meabhraigh dom glaoch ar ais ar {name}",
+  "callback.in30": "I gceann 30 nóiméad",
+  "callback.in2h": "I gceann 2 uair an chloig",
+  "callback.evening": "Tráthnóna inniu",
+  "callback.tomorrow": "Maidin amárach",
+  "callback.custom": "Roghnaigh dáta agus am",
+  "callback.date": "Dáta",
+  "callback.time": "Am",
+  "callback.setAction": "Socraigh meabhrúchán",
+  "callback.setFor": "Meabhrúchán socraithe: {when}",
+  "callback.bubble": "Meabhrúchán · {when}",
+  "callback.tomorrowAt": "Amárach ag {time}",
+  "callback.dayAt": "{day} ag {time}",
+  "callback.badTime": "Roghnaigh am idir nóiméad amháin agus 30 lá ó anois.",
+  "callback.remove": "Bain an meabhrúchán",
+  "callback.removed": "Baineadh an meabhrúchán",
+  "callback.note": "Is tusa amháin a fheiceann an meabhrúchán seo.",
+  "callback.dueTitle": "Glaoigh ar ais ar {name}",
+  "callback.dueVoice": "Glao gutha caillte · {time}",
+  "callback.dueVideo": "Glao físe caillte · {time}",
+  "callback.call": "Glaoigh ar {name}",
+  "callback.dismiss": "Dún an meabhrúchán",
+  "callback.alertVoice": "Shocraigh tú meabhrúchán do ghlao gutha caillte ó {name}.",
+  "callback.alertVideo": "Shocraigh tú meabhrúchán do ghlao físe caillte ó {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

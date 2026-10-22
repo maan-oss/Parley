@@ -488,4 +488,10 @@ export const ko: Translation<typeof en> = {
   "privacy.protectIpSub": "통화가 Parley 릴레이를 거쳐 연결되므로 통화 상대가 내 IP 주소를 볼 수 없어요. 통화 품질이 조금 낮아질 수 있어요.",
   "privacy.cameraEffects": "카메라 효과 허용",
   "privacy.cameraEffectsSub": "영상 통화에서 카메라에 필터와 배경을 사용할 수 있어요. 끄면 효과 버튼이 숨겨져요.",
+  "privacy.callFiltering": "모르는 사람의 통화",
+  "privacy.callFilteringNote": "모르는 사람은 연락처에 없는 사람이에요. 연락처에 있는 사람의 통화는 항상 울려요.",
+  "privacy.filterNever": "평소처럼 울리기",
+  "privacy.filterNeverSub": "나에게 전화할 수 있는 모든 사람의 통화가 울려요.",
+  "privacy.filterAsk": "전화한 이유 묻기",
+  "privacy.filterAskSub": "상대방에게 누구인지, 왜 전화했는지 말해 달라고 요청해요. 전화가 울릴 때 내용을 보고 받을지 결정할 수 있어요.",
 };

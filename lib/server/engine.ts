@@ -857,6 +857,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
+  if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
   return null;
@@ -1463,6 +1464,26 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       await send(actor, [{ ...op, folders }], clientId);
       return { ok: true };
     }
+
+    case "remindCall": {
+      // On a call in this person's log, with someone they know of, for a time between now and a month from now.
+      const r = op.reminder;
+      const doc = await readDoc(actor);
+      const now = Date.now();
+      if (!doc || typeof r?.id !== "string" || r.id.length > 64 || typeof r.callId !== "string") return failure("calls.reminderUnavailable");
+      const call = doc.calls.find((c) => c.id === r.callId);
+      if (!call || call.userId !== r.userId || !doc.users[r.userId]) return failure("calls.reminderUnavailable");
+      if (r.media !== "voice" && r.media !== "video") return failure("calls.reminderUnavailable");
+      if (!Number.isFinite(r.at) || r.at < now - 60_000 || r.at > now + 31 * 86_400_000) return failure("calls.reminderTime");
+      if (doc.callbacks.filter((c) => c.at > now && c.callId !== r.callId).length >= 50) return failure("calls.reminderUnavailable");
+      await send(actor, [{ type: "remindCall", reminder: { id: r.id, callId: r.callId, userId: r.userId, media: r.media, at: Math.round(r.at) } }], clientId);
+      return { ok: true };
+    }
+
+    case "unremindCall":
+      if (typeof op.id !== "string") return { ok: true };
+      await send(actor, [op], clientId);
+      return { ok: true };
 
     case "favorite":
     case "shortcut":

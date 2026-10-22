@@ -466,4 +466,66 @@ export const mk: Translation<typeof en> = {
   "effects.bg.forest": "Шума",
   "effects.bg.mountains": "Планини",
   "info.title": "Информации за повикот",
+  "guest.label": "{name} (гостин)",
+  "guest.nameLabel": "Вашето име",
+  "guest.namePlaceholder": "Внесете го вашето име",
+  "guest.note": "Не ви треба сметка на Parley. Домаќинот ве пушта внатре, а повикот е шифриран од крај до крај.",
+  "guest.signIn": "Најави се на Parley наместо тоа",
+  "guest.openParley": "Отвори Parley",
+  "guest.leftTitle": "Го напуштивте повикот",
+  "guest.leftThanks": "Ви благодариме што се придруживте на повикот на {name}.",
+  "guest.leftThanksAnon": "Ви благодариме што се придруживте на повикот.",
+  "guest.rejoin": "Придружи се повторно",
+  "guest.getParley": "Преземи Parley",
+  "screening.title": "{name} ги проверува повиците од непознати луѓе",
+  "screening.text": "Кажете кои сте и зошто се јавувате. {name} ќе ги види вашите зборови кога ќе ѕвони и ќе одлучи дали да одговори.",
+  "screening.label": "Зошто се јавувате",
+  "screening.placeholder": "Здраво, јас сум…",
+  "screening.speak": "Зборувај",
+  "screening.stopSpeaking": "Запри",
+  "screening.listening": "Се слуша…",
+  "screening.send": "Испрати",
+  "screening.sending": "Се испраќа…",
+  "screening.left": "Преостануваат: {count}",
+  "screening.sent": "Испратено до {name}",
+  "screening.status": "Вашиот повик се проверува",
+  "screening.ring": "Проверен повик",
+  "screening.ringNote": "Не е во вашите контакти",
+  "callback.remind": "Потсети ме",
+  "callback.remindLong": "Потсети ме да вратам повик",
+  "callback.title": "Потсети ме да вратам повик на {name}",
+  "callback.in30": "За 30 минути",
+  "callback.in2h": "За 2 часа",
+  "callback.evening": "Оваа вечер",
+  "callback.tomorrow": "Утре наутро",
+  "callback.custom": "Избери датум и време",
+  "callback.date": "Датум",
+  "callback.time": "Време",
+  "callback.setAction": "Постави потсетник",
+  "callback.setFor": "Потсетникот е поставен за {when}",
+  "callback.bubble": "Потсетник · {when}",
+  "callback.tomorrowAt": "Утре во {time}",
+  "callback.dayAt": "{day} во {time}",
+  "callback.badTime": "Изберете време од една минута до 30 дена од сега.",
+  "callback.remove": "Отстрани потсетник",
+  "callback.removed": "Потсетникот е отстранет",
+  "callback.note": "Само вие го гледате овој потсетник.",
+  "callback.dueTitle": "Врати повик на {name}",
+  "callback.dueVoice": "Пропуштен гласовен повик · {time}",
+  "callback.dueVideo": "Пропуштен видео повик · {time}",
+  "callback.call": "Повикај {name}",
+  "callback.dismiss": "Отфрли го потсетникот",
+  "callback.alertVoice": "Поставивте потсетник за пропуштениот гласовен повик од {name}.",
+  "callback.alertVideo": "Поставивте потсетник за пропуштениот видео повик од {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

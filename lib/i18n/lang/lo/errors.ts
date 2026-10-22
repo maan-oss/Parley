@@ -311,4 +311,9 @@ export const lo: Translation<typeof en> = {
   "calls.removedFromCall": "ທ່ານຖືກລຶບອອກຈາກການໂທນີ້.",
   "calls.waitApproval": "ກຳລັງລໍຖ້າເຈົ້າພາບອະນຸຍາດໃຫ້ທ່ານເຂົ້າ.",
   "calls.lobbyFull": "ມີຄົນລໍຖ້າເຂົ້າຮ່ວມການໂທນີ້ຫຼາຍເກີນໄປ. ລອງໃໝ່ໃນພາຍຫຼັງ.",
+  "calls.guestSignedIn": "ທ່ານເຂົ້າສູ່ລະບົບ Parley ຢູ່ແລ້ວ. ກະລຸນາເຂົ້າຮ່ວມດ້ວຍບັນຊີຂອງທ່ານແທນ.",
+  "calls.guestName": "ພິມຊື່ຂອງທ່ານເພື່ອເຂົ້າຮ່ວມ.",
+  "calls.reasonEmpty": "ກະລຸນາເວົ້າ ຫຼື ພິມເຫດຜົນທີ່ທ່ານໂທກ່ອນ.",
+  "calls.reminderUnavailable": "ບໍ່ສາມາດຕັ້ງການເຕືອນນີ້ໄດ້.",
+  "calls.reminderTime": "ເລືອກເວລາຕັ້ງແຕ່ໜຶ່ງນາທີ ຫາ 30 ວັນນັບຈາກນີ້.",
 };

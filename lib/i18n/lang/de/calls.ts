@@ -466,4 +466,66 @@ export const de: Translation<typeof en> = {
   "effects.bg.forest": "Wald",
   "effects.bg.mountains": "Berge",
   "info.title": "Anrufinfo",
+  "guest.label": "{name} (Gast)",
+  "guest.nameLabel": "Ihr Name",
+  "guest.namePlaceholder": "Namen eingeben",
+  "guest.note": "Sie brauchen kein Parley-Konto. Die gastgebende Person lässt Sie herein, und der Anruf ist Ende-zu-Ende-verschlüsselt.",
+  "guest.signIn": "Stattdessen bei Parley anmelden",
+  "guest.openParley": "Parley öffnen",
+  "guest.leftTitle": "Sie haben den Anruf verlassen",
+  "guest.leftThanks": "Danke, dass Sie am Anruf von {name} teilgenommen haben.",
+  "guest.leftThanksAnon": "Danke, dass Sie am Anruf teilgenommen haben.",
+  "guest.rejoin": "Erneut beitreten",
+  "guest.getParley": "Parley holen",
+  "screening.title": "{name} überprüft Anrufe von unbekannten Personen",
+  "screening.text": "Sagen Sie, wer Sie sind und warum Sie anrufen. {name} sieht Ihre Worte, wenn es klingelt, und entscheidet, ob der Anruf angenommen wird.",
+  "screening.label": "Grund Ihres Anrufs",
+  "screening.placeholder": "Hallo, hier ist…",
+  "screening.speak": "Sprechen",
+  "screening.stopSpeaking": "Stopp",
+  "screening.listening": "Hört zu…",
+  "screening.send": "Senden",
+  "screening.sending": "Wird gesendet…",
+  "screening.left": "Noch {count}",
+  "screening.sent": "An {name} gesendet",
+  "screening.status": "Ihr Anruf wird überprüft",
+  "screening.ring": "Überprüfter Anruf",
+  "screening.ringNote": "Nicht in Ihren Kontakten",
+  "callback.remind": "Erinnern",
+  "callback.remindLong": "Ans Zurückrufen erinnern",
+  "callback.title": "Erinnern, {name} zurückzurufen",
+  "callback.in30": "In 30 Minuten",
+  "callback.in2h": "In 2 Stunden",
+  "callback.evening": "Heute Abend",
+  "callback.tomorrow": "Morgen früh",
+  "callback.custom": "Datum und Uhrzeit wählen",
+  "callback.date": "Datum",
+  "callback.time": "Uhrzeit",
+  "callback.setAction": "Erinnerung einstellen",
+  "callback.setFor": "Erinnerung für {when} eingestellt",
+  "callback.bubble": "Erinnerung · {when}",
+  "callback.tomorrowAt": "Morgen, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Wählen Sie eine Uhrzeit zwischen einer Minute und 30 Tagen ab jetzt.",
+  "callback.remove": "Erinnerung entfernen",
+  "callback.removed": "Erinnerung entfernt",
+  "callback.note": "Nur Sie sehen diese Erinnerung.",
+  "callback.dueTitle": "{name} zurückrufen",
+  "callback.dueVoice": "Verpasster Sprachanruf · {time}",
+  "callback.dueVideo": "Verpasster Videoanruf · {time}",
+  "callback.call": "{name} anrufen",
+  "callback.dismiss": "Erinnerung schließen",
+  "callback.alertVoice": "Sie haben eine Erinnerung für den verpassten Sprachanruf von {name} eingestellt.",
+  "callback.alertVideo": "Sie haben eine Erinnerung für den verpassten Videoanruf von {name} eingestellt.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

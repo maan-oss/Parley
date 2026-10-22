@@ -466,4 +466,66 @@ export const ka: Translation<typeof en> = {
   "effects.bg.forest": "ტყე",
   "effects.bg.mountains": "მთები",
   "info.title": "ზარის ინფორმაცია",
+  "guest.label": "{name} (სტუმარი)",
+  "guest.nameLabel": "თქვენი სახელი",
+  "guest.namePlaceholder": "შეიყვანეთ თქვენი სახელი",
+  "guest.note": "Parley-ის ანგარიში არ გჭირდებათ. ორგანიზატორი შემოგიშვებთ, ზარი კი ბოლომდე დაშიფრულია.",
+  "guest.signIn": "ამის ნაცვლად Parley-ში შესვლა",
+  "guest.openParley": "Parley-ის გახსნა",
+  "guest.leftTitle": "ზარიდან გახვედით",
+  "guest.leftThanks": "გმადლობთ, რომ {name}-ის ზარს შემოუერთდით.",
+  "guest.leftThanksAnon": "გმადლობთ, რომ ზარს შემოუერთდით.",
+  "guest.rejoin": "ხელახლა შემოერთება",
+  "guest.getParley": "Parley-ის ჩამოტვირთვა",
+  "screening.title": "{name} ამოწმებს ზარებს უცნობი ადამიანებისგან",
+  "screening.text": "თქვით, ვინ ხართ და რატომ რეკავთ. როცა დარეკავს, {name} თქვენს სიტყვებს დაინახავს და გადაწყვეტს, უპასუხოს თუ არა.",
+  "screening.label": "რატომ რეკავთ",
+  "screening.placeholder": "გამარჯობა, ეს არის…",
+  "screening.speak": "ლაპარაკი",
+  "screening.stopSpeaking": "შეწყვეტა",
+  "screening.listening": "ისმენს…",
+  "screening.send": "გაგზავნა",
+  "screening.sending": "იგზავნება…",
+  "screening.left": "დარჩა {count}",
+  "screening.sent": "გაეგზავნა: {name}",
+  "screening.status": "თქვენი ზარი მოწმდება",
+  "screening.ring": "გადამოწმებული ზარი",
+  "screening.ringNote": "არ არის თქვენს კონტაქტებში",
+  "callback.remind": "შემახსენე",
+  "callback.remindLong": "შემახსენე გადარეკვა",
+  "callback.title": "შემახსენე {name}-სთვის გადარეკვა",
+  "callback.in30": "30 წუთში",
+  "callback.in2h": "2 საათში",
+  "callback.evening": "დღეს საღამოს",
+  "callback.tomorrow": "ხვალ დილით",
+  "callback.custom": "თარიღისა და დროის არჩევა",
+  "callback.date": "თარიღი",
+  "callback.time": "დრო",
+  "callback.setAction": "შეხსენების დაყენება",
+  "callback.setFor": "შეხსენება დაყენებულია: {when}",
+  "callback.bubble": "შეხსენება · {when}",
+  "callback.tomorrowAt": "ხვალ, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "აირჩიეთ დრო ახლიდან ერთი წუთიდან 30 დღემდე.",
+  "callback.remove": "შეხსენების წაშლა",
+  "callback.removed": "შეხსენება წაიშალა",
+  "callback.note": "ამ შეხსენებას მხოლოდ თქვენ ხედავთ.",
+  "callback.dueTitle": "გადაურეკეთ {name}-ს",
+  "callback.dueVoice": "გამოტოვებული ხმოვანი ზარი · {time}",
+  "callback.dueVideo": "გამოტოვებული ვიდეოზარი · {time}",
+  "callback.call": "{name}-ს დარეკვა",
+  "callback.dismiss": "შეხსენების დახურვა",
+  "callback.alertVoice": "{name}-ის გამოტოვებული ხმოვანი ზარისთვის შეხსენება დააყენეთ.",
+  "callback.alertVideo": "{name}-ის გამოტოვებული ვიდეოზარისთვის შეხსენება დააყენეთ.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

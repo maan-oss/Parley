@@ -488,4 +488,10 @@ export const it: Translation<typeof en> = {
   "privacy.protectIpSub": "Le Sue chiamate passano attraverso il relay di Parley, così le persone che chiama non possono vedere il Suo indirizzo IP. La qualità della chiamata potrebbe essere leggermente inferiore.",
   "privacy.cameraEffects": "Consenti effetti della fotocamera",
   "privacy.cameraEffectsSub": "Filtri e sfondi per la Sua fotocamera nelle videochiamate. Se disattivato, il pulsante degli effetti viene nascosto.",
+  "privacy.callFiltering": "Chiamate da persone sconosciute",
+  "privacy.callFilteringNote": "Le persone sconosciute sono quelle che non sono nei Suoi contatti. Le chiamate dei Suoi contatti squillano sempre.",
+  "privacy.filterNever": "Squilla normalmente",
+  "privacy.filterNeverSub": "Le chiamate di chiunque possa chiamarLa squillano normalmente.",
+  "privacy.filterAsk": "Chiedi il motivo della chiamata",
+  "privacy.filterAskSub": "Viene chiesto loro di dire chi sono e perché chiamano. Lei vede le loro parole quando squilla e decide se rispondere.",
 };

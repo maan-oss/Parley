@@ -466,4 +466,66 @@ export const rw: Translation<typeof en> = {
   "effects.bg.forest": "Ishyamba",
   "effects.bg.mountains": "Imisozi",
   "info.title": "Amakuru y’ihamagarwa",
+  "guest.label": "{name} (Umushyitsi)",
+  "guest.nameLabel": "Izina ryawe",
+  "guest.namePlaceholder": "Andika izina ryawe",
+  "guest.note": "Ntukeneye konti ya Parley. Uwateguye ihamagarwa ni we ukwemerera kwinjira, kandi ihamagarwa ririnzwe kuva ku ruhande rumwe kugeza ku rundi.",
+  "guest.signIn": "Ahubwo injira muri konti ya Parley",
+  "guest.openParley": "Fungura Parley",
+  "guest.leftTitle": "Wavuye mu ihamagarwa",
+  "guest.leftThanks": "Urakoze kwinjira mu ihamagarwa rya {name}.",
+  "guest.leftThanksAnon": "Urakoze kwinjira mu ihamagarwa.",
+  "guest.rejoin": "Ongera winjire",
+  "guest.getParley": "Shaka Parley",
+  "screening.title": "{name} asuzuma amahamagarwa y’abantu atazi",
+  "screening.text": "Vuga uwo uri we n’impamvu uhamagaye. {name} abona amagambo yawe iyo telefone irira, akahitamo kwitaba cyangwa kutitaba.",
+  "screening.label": "Impamvu uhamagaye",
+  "screening.placeholder": "Muraho, ni…",
+  "screening.speak": "Vuga",
+  "screening.stopSpeaking": "Hagarika",
+  "screening.listening": "Irumva…",
+  "screening.send": "Ohereza",
+  "screening.sending": "Birimo koherezwa…",
+  "screening.left": "Hasigaye {count}",
+  "screening.sent": "Byoherejwe kuri {name}",
+  "screening.status": "Ihamagarwa ryawe rirasuzumwa",
+  "screening.ring": "Ihamagarwa ryasuzumwe",
+  "screening.ringNote": "Ntari mu bo muvugana",
+  "callback.remind": "Nyibutsa",
+  "callback.remindLong": "Nyibutsa kongera guhamagara",
+  "callback.title": "Nyibutsa kongera guhamagara {name}",
+  "callback.in30": "Mu minota 30",
+  "callback.in2h": "Mu masaha 2",
+  "callback.evening": "Uyu mugoroba",
+  "callback.tomorrow": "Ejo mu gitondo",
+  "callback.custom": "Hitamo itariki n’isaha",
+  "callback.date": "Itariki",
+  "callback.time": "Isaha",
+  "callback.setAction": "Shyiraho ibyibutsa",
+  "callback.setFor": "Ibyibutsa byashyizweho kuri {when}",
+  "callback.bubble": "Ibyibutsa · {when}",
+  "callback.tomorrowAt": "Ejo, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Hitamo igihe kiri hagati y’umunota umwe n’iminsi 30 uhereye ubu.",
+  "callback.remove": "Kuraho ibyibutsa",
+  "callback.removed": "Ibyibutsa byakuweho",
+  "callback.note": "Ni wowe wenyine ubona ibi byibutsa.",
+  "callback.dueTitle": "Subiza ihamagarwa rya {name}",
+  "callback.dueVoice": "Ihamagarwa ry’amajwi ryabuze · {time}",
+  "callback.dueVideo": "Ihamagarwa rya video ryabuze · {time}",
+  "callback.call": "Hamagara {name}",
+  "callback.dismiss": "Funga ibyibutsa",
+  "callback.alertVoice": "Washyizeho ibyibutsa by’ihamagarwa ry’amajwi ryabuze riva kuri {name}.",
+  "callback.alertVideo": "Washyizeho ibyibutsa by’ihamagarwa rya video ryabuze riva kuri {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

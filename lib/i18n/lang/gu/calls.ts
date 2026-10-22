@@ -466,4 +466,66 @@ export const gu: Translation<typeof en> = {
   "effects.bg.forest": "જંગલ",
   "effects.bg.mountains": "પહાડો",
   "info.title": "કૉલની માહિતી",
+  "guest.label": "{name} (મહેમાન)",
+  "guest.nameLabel": "તમારું નામ",
+  "guest.namePlaceholder": "તમારું નામ લખો",
+  "guest.note": "તમને Parley એકાઉન્ટની જરૂર નથી. હોસ્ટ તમને અંદર આવવા દેશે, અને કૉલ એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ છે.",
+  "guest.signIn": "તેના બદલે Parley માં સાઇન ઇન કરો",
+  "guest.openParley": "Parley ખોલો",
+  "guest.leftTitle": "તમે કૉલ છોડી દીધો",
+  "guest.leftThanks": "{name} ના કૉલમાં જોડાવા બદલ આભાર.",
+  "guest.leftThanksAnon": "કૉલમાં જોડાવા બદલ આભાર.",
+  "guest.rejoin": "ફરી જોડાઓ",
+  "guest.getParley": "Parley મેળવો",
+  "screening.title": "{name} અજાણ્યા લોકોના કૉલ સ્ક્રીન કરે છે",
+  "screening.text": "તમે કોણ છો અને શા માટે કૉલ કરી રહ્યા છો તે કહો. રિંગ વાગે ત્યારે {name} તમારા શબ્દો જોશે, અને જવાબ આપવો કે નહીં તે નક્કી કરશે.",
+  "screening.label": "તમે શા માટે કૉલ કરી રહ્યા છો",
+  "screening.placeholder": "નમસ્તે, હું…",
+  "screening.speak": "બોલો",
+  "screening.stopSpeaking": "બંધ કરો",
+  "screening.listening": "સાંભળી રહ્યા છીએ…",
+  "screening.send": "મોકલો",
+  "screening.sending": "મોકલી રહ્યા છીએ…",
+  "screening.left": "{count} બાકી",
+  "screening.sent": "{name} ને મોકલ્યું",
+  "screening.status": "તમારો કૉલ સ્ક્રીન થઈ રહ્યો છે",
+  "screening.ring": "સ્ક્રીન કરેલો કૉલ",
+  "screening.ringNote": "તમારા સંપર્કોમાં નથી",
+  "callback.remind": "મને યાદ અપાવો",
+  "callback.remindLong": "મને કૉલ બેક કરવાનું યાદ અપાવો",
+  "callback.title": "મને {name} ને કૉલ બેક કરવાનું યાદ અપાવો",
+  "callback.in30": "30 મિનિટમાં",
+  "callback.in2h": "2 કલાકમાં",
+  "callback.evening": "આજે સાંજે",
+  "callback.tomorrow": "આવતીકાલે સવારે",
+  "callback.custom": "તારીખ અને સમય પસંદ કરો",
+  "callback.date": "તારીખ",
+  "callback.time": "સમય",
+  "callback.setAction": "રિમાઇન્ડર સેટ કરો",
+  "callback.setFor": "{when} માટે રિમાઇન્ડર સેટ થયું",
+  "callback.bubble": "રિમાઇન્ડર · {when}",
+  "callback.tomorrowAt": "આવતીકાલે, {time} વાગ્યે",
+  "callback.dayAt": "{day}, {time} વાગ્યે",
+  "callback.badTime": "હવેથી એક મિનિટથી 30 દિવસની વચ્ચેનો સમય પસંદ કરો.",
+  "callback.remove": "રિમાઇન્ડર દૂર કરો",
+  "callback.removed": "રિમાઇન્ડર દૂર કર્યું",
+  "callback.note": "આ રિમાઇન્ડર ફક્ત તમે જ જુઓ છો.",
+  "callback.dueTitle": "{name} ને કૉલ બેક કરો",
+  "callback.dueVoice": "ચૂકી ગયેલો વૉઇસ કૉલ · {time}",
+  "callback.dueVideo": "ચૂકી ગયેલો વિડિયો કૉલ · {time}",
+  "callback.call": "{name} ને કૉલ કરો",
+  "callback.dismiss": "રિમાઇન્ડર બંધ કરો",
+  "callback.alertVoice": "તમે {name} ના ચૂકી ગયેલા વૉઇસ કૉલ માટે રિમાઇન્ડર સેટ કર્યું છે.",
+  "callback.alertVideo": "તમે {name} ના ચૂકી ગયેલા વિડિયો કૉલ માટે રિમાઇન્ડર સેટ કર્યું છે.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

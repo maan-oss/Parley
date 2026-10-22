@@ -310,4 +310,9 @@ export const it: Translation<typeof en> = {
   "calls.removedFromCall": "È stato rimosso da questa chiamata.",
   "calls.waitApproval": "In attesa che l’organizzatore La faccia entrare.",
   "calls.lobbyFull": "Troppe persone sono in attesa di partecipare a questa chiamata. Riprovi più tardi.",
+  "calls.guestSignedIn": "Ha già effettuato l’accesso a Parley. Partecipi invece con il Suo account.",
+  "calls.guestName": "Scriva il Suo nome per partecipare.",
+  "calls.reasonEmpty": "Prima dica o scriva perché sta chiamando.",
+  "calls.reminderUnavailable": "Impossibile impostare questo promemoria.",
+  "calls.reminderTime": "Scelga un orario tra un minuto e 30 giorni da adesso.",
 };

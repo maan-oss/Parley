@@ -311,4 +311,9 @@ export const hu: Translation<typeof en> = {
   "calls.removedFromCall": "Eltávolították Önt ebből a hívásból.",
   "calls.waitApproval": "Várakozás, hogy a házigazda beengedje.",
   "calls.lobbyFull": "Túl sokan várnak arra, hogy csatlakozzanak ehhez a híváshoz. Próbálja újra később.",
+  "calls.guestSignedIn": "Be van jelentkezve a Parleyba. Inkább a fiókjával csatlakozzon.",
+  "calls.guestName": "A csatlakozáshoz írja be a nevét.",
+  "calls.reasonEmpty": "Először mondja el vagy írja be, miért hív.",
+  "calls.reminderUnavailable": "Ez az emlékeztető nem állítható be.",
+  "calls.reminderTime": "Válasszon mostantól számítva egy perc és 30 nap közötti időpontot.",
 };

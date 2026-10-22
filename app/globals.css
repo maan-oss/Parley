@@ -702,6 +702,26 @@ html[data-reduce-motion="true"] .scroll-recede {
   opacity: 0;
   animation: call-ring 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
 }
+/* Call screening's dictation: three bars that rise and fall while speech is heard. */
+@keyframes screening-bar {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+.screening-bar {
+  height: 4px;
+  animation: screening-bar 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .screening-bar {
+    animation: none;
+    height: 8px;
+  }
+}
 @keyframes call-answer {
   0% {
     box-shadow: 0 0 0 0 rgb(33 192 99 / 0.5);

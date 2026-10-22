@@ -492,4 +492,10 @@ export const lv: Translation<typeof en> = {
   "privacy.protectIpSub": "Jūsu zvani tiek novirzīti caur Parley retranslācijas serveri, tāpēc cilvēki, kuriem zvanāt, nevar redzēt jūsu IP adresi. Zvana kvalitāte var būt nedaudz zemāka.",
   "privacy.cameraEffects": "Atļaut kameras efektus",
   "privacy.cameraEffectsSub": "Filtri un foni jūsu kamerai video zvanos. Ja izslēgts, efektu poga tiek paslēpta.",
+  "privacy.callFiltering": "Zvani no nepazīstamiem cilvēkiem",
+  "privacy.callFilteringNote": "Nepazīstami cilvēki ir cilvēki, kuri nav jūsu kontaktos. Zvani no jūsu kontaktiem vienmēr zvana.",
+  "privacy.filterNever": "Zvanīt kā parasti",
+  "privacy.filterNeverSub": "Zvana visi, kas var jums zvanīt.",
+  "privacy.filterAsk": "Jautāt, kāpēc zvana",
+  "privacy.filterAskSub": "Viņiem lūdz pateikt, kas viņi ir un kāpēc zvana. Kad zvana, jūs redzat viņu vārdus un izlemjat, vai atbildēt.",
 };

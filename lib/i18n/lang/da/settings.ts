@@ -488,4 +488,10 @@ export const da: Translation<typeof en> = {
   "privacy.protectIpSub": "Dine opkald går gennem Parleys relæserver, så de personer, du ringer til, ikke kan se din IP-adresse. Opkaldskvaliteten kan være lidt lavere.",
   "privacy.cameraEffects": "Tillad kameraeffekter",
   "privacy.cameraEffectsSub": "Filtre og baggrunde til dit kamera i videoopkald. Når det er slået fra, skjules effektknappen.",
+  "privacy.callFiltering": "Opkald fra ukendte personer",
+  "privacy.callFilteringNote": "Ukendte personer er personer, der ikke er i dine kontakter. Opkald fra dine kontakter ringer altid.",
+  "privacy.filterNever": "Ring som normalt",
+  "privacy.filterNeverSub": "Alle, der kan ringe til dig, kommer igennem.",
+  "privacy.filterAsk": "Spørg, hvorfor de ringer",
+  "privacy.filterAskSub": "De bliver bedt om at sige, hvem de er, og hvorfor de ringer. Du ser deres ord, når det ringer, og beslutter, om du vil svare.",
 };

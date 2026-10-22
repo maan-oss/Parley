@@ -496,4 +496,10 @@ export const sk: Translation<typeof en> = {
   "privacy.protectIpSub": "Vaše hovory prechádzajú cez prenosový server Parley, takže ľudia, ktorým voláte, nevidia vašu IP adresu. Kvalita hovoru môže byť o niečo nižšia.",
   "privacy.cameraEffects": "Povoliť efekty kamery",
   "privacy.cameraEffectsSub": "Filtre a pozadia pre kameru vo video hovoroch. Ak je vypnuté, tlačidlo efektov sa skryje.",
+  "privacy.callFiltering": "Hovory od neznámych ľudí",
+  "privacy.callFilteringNote": "Neznámi ľudia sú tí, ktorí nie sú vo vašich kontaktoch. Hovory od vašich kontaktov zvonia vždy.",
+  "privacy.filterNever": "Zvoniť ako zvyčajne",
+  "privacy.filterNeverSub": "Hovory od všetkých, ktorí vám môžu volať, zvonia normálne.",
+  "privacy.filterAsk": "Opýtať sa, prečo volajú",
+  "privacy.filterAskSub": "Volajúci je vyzvaný, aby povedal, kto je a prečo volá. Keď zazvoní, uvidíte jeho slová a rozhodnete sa, či hovor prijmete.",
 };

@@ -488,4 +488,10 @@ export const zhTW: Translation<typeof en> = {
   "privacy.protectIpSub": "你的通話會透過 Parley 的中繼伺服器轉送，因此你撥打的對象無法看到你的 IP 位址。通話品質可能會稍微降低。",
   "privacy.cameraEffects": "允許相機特效",
   "privacy.cameraEffectsSub": "在視訊通話中為你的相機套用濾鏡和背景。關閉後會隱藏特效按鈕。",
+  "privacy.callFiltering": "陌生人來電",
+  "privacy.callFilteringNote": "陌生人是指不在你聯絡人中的人。來自聯絡人的來電一律會響鈴。",
+  "privacy.filterNever": "照常響鈴",
+  "privacy.filterNeverSub": "任何可以撥打給你的人來電時都會照常響鈴。",
+  "privacy.filterAsk": "詢問來電原因",
+  "privacy.filterAskSub": "對方會被要求說明自己是誰以及來電原因。響鈴時你會看到對方的話，並決定是否接聽。",
 };

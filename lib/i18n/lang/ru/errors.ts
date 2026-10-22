@@ -328,4 +328,9 @@ export const ru: Translation<typeof en> = {
   "calls.removedFromCall": "Вас удалили из этого звонка.",
   "calls.waitApproval": "Ждём, пока организатор впустит вас.",
   "calls.lobbyFull": "Слишком много людей ждут входа в этот звонок. Попробуйте позже.",
+  "calls.guestSignedIn": "Вы вошли в Parley. Присоединяйтесь через свой аккаунт.",
+  "calls.guestName": "Введите имя, чтобы присоединиться.",
+  "calls.reasonEmpty": "Сначала скажите или напишите, зачем вы звоните.",
+  "calls.reminderUnavailable": "Это напоминание нельзя установить.",
+  "calls.reminderTime": "Выберите время не раньше чем через минуту и не позже чем через 30 дней.",
 };

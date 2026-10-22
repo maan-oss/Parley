@@ -488,4 +488,10 @@ export const hu: Translation<typeof en> = {
   "privacy.protectIpSub": "A hívásai a Parley továbbítószerverén keresztül haladnak, így akiket hív, nem látják az IP-címét. A hívás minősége kissé gyengébb lehet.",
   "privacy.cameraEffects": "Kameraeffektusok engedélyezése",
   "privacy.cameraEffectsSub": "Szűrők és háttérképek a kamerájához videóhívásokban. Kikapcsolva az effektusok gombja rejtve marad.",
+  "privacy.callFiltering": "Ismeretlenek hívásai",
+  "privacy.callFilteringNote": "Ismeretlenek azok, akik nincsenek a névjegyei között. A névjegyeitől érkező hívások mindig csengenek.",
+  "privacy.filterNever": "Csengetés a szokásos módon",
+  "privacy.filterNeverSub": "Mindenki hívása kicseng, aki felhívhatja Önt.",
+  "privacy.filterAsk": "A hívás okának megkérdezése",
+  "privacy.filterAskSub": "Meg kell mondaniuk, kik ők, és miért hívnak. Csörgéskor látja a szavaikat, és eldönti, hogy fogadja-e a hívást.",
 };

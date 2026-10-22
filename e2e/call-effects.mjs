@@ -128,6 +128,20 @@ try {
     await shot(B, "5-ben-sees-blur");
   });
 
+  await check("Effects has looks on and round the face; Confetti (no face needed) is picked and kept", async () => {
+    await tray.getByRole("tab", { name: "Effects", exact: true }).click();
+    for (const name of ["Puppy ears", "Cat ears", "Sunglasses", "Crown", "Hearts", "Tears", "Underwater", "Karaoke", "Sunny day", "Confetti"]) {
+      await tray.getByRole("radio", { name, exact: true }).waitFor({ timeout: T });
+    }
+    await tray.getByRole("radio", { name: "Confetti", exact: true }).click();
+    if ((await tray.getByRole("radio", { name: "Confetti", exact: true }).getAttribute("aria-checked")) !== "true") throw new Error("Confetti isn't picked");
+    const kept = await A.evaluate(() => JSON.parse(localStorage.getItem("parley:call-effects") ?? "{}").effect);
+    if (kept !== "confetti") throw new Error(`kept ${kept}`);
+    await A.waitForTimeout(2000);
+    await shot(A, "4b-confetti");
+    await shot(B, "5b-ben-sees-confetti");
+  });
+
   await check("Remove all effects gives Ben the colour back", async () => {
     await tray.getByRole("button", { name: "Remove all effects", exact: true }).click();
     const back = await colourUntil(B, (c) => c > before * 0.6, "the colour didn't come back");

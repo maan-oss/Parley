@@ -106,11 +106,13 @@ export function GroupCallMini() {
   const found = !linkRoom && group.chatId ? state.chats.find((c) => c.id === group.chatId) : undefined;
   const chat = linkRoom && group.chatId ? { id: group.chatId, name: group.chatName, hue: group.chatHue, photo: "" } : found;
   const inCall = group.phase === "live";
-  const show = inCall && !onGroupScreen && !!chat;
+  // A voice chat docks in its own chat (voice-chat.tsx), so there it needs no bar; elsewhere the bar leads back to the chat.
+  const inVoiceChatHere = group.voiceChat && !!chat && pathname === `/chats/${chat.id}`;
+  const show = inCall && !onGroupScreen && !!chat && !inVoiceChatHere;
   const elapsed = group.startedAt && now ? Math.max(0, Math.floor((now - group.startedAt) / 1000)) : 0;
   const back = () => {
     if (!chat) return;
-    router.push(linkRoom ? `/call-room/${chat.id}` : `/group-call/${chat.id}?media=${group.media}&dir=in`);
+    router.push(linkRoom ? `/call-room/${chat.id}` : group.voiceChat ? `/chats/${chat.id}` : `/group-call/${chat.id}?media=${group.media}&dir=in`);
   };
 
   return (
@@ -150,7 +152,7 @@ export function GroupCallMini() {
             <button type="button" onClick={back} className="min-w-0 flex-1 text-start">
               <span className="block truncate text-[14px] font-semibold">{chat.name}</span>
               <span className="block truncate text-[12.5px] tabular-nums text-muted-foreground">
-                {group.peers.length ? format.callDuration(elapsed) : linkRoom ? t("calls.mini.waiting") : t("calls.status.ringing")}
+                {group.voiceChat ? t("group-call.voiceChat.title") : group.peers.length ? format.callDuration(elapsed) : linkRoom ? t("calls.mini.waiting") : t("calls.status.ringing")}
               </span>
             </button>
             <button

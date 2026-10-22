@@ -2,6 +2,7 @@ import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import type { ServerEvent } from "../protocol";
 import { audienceOf, statusReaches } from "./status-audience";
+import { sharesCall } from "./calls";
 import { mayAddToGroups } from "./contacts";
 import { MAX_ENVELOPE_CHARS, parseEnvelope, type Envelope } from "../e2e/envelope";
 
@@ -120,7 +121,10 @@ async function mayReach(viewer: string, other: string): Promise<boolean> {
   if (viewer === other) return true;
   const row = await one("SELECT 1 FROM chat_members a JOIN chat_members b ON a.chat_id = b.chat_id WHERE a.user_id = ? AND b.user_id = ? LIMIT 1", [viewer, other]);
   if (row) return true;
-  return statusReaches(viewer, other);
+  if (await statusReaches(viewer, other)) return true;
+  // People in the same call now, a call link's call among strangers (or with guests) included: the call's keys are
+  // sealed to each other's devices.
+  return sharesCall(viewer, other);
 }
 
 // Whether a group's key may be claimed for this device, as groupDevicesOf lists it: for a chat, the viewer must be a member

@@ -310,4 +310,9 @@ export const ur: Translation<typeof en> = {
   "calls.removedFromCall": "آپ کو اس کال سے نکال دیا گیا۔",
   "calls.waitApproval": "میزبان کی جانب سے اندر آنے کی اجازت کا انتظار ہے۔",
   "calls.lobbyFull": "اس کال میں شامل ہونے کے لیے بہت زیادہ لوگ انتظار کر رہے ہیں۔ بعد میں دوبارہ کوشش کریں۔",
+  "calls.guestSignedIn": "آپ Parley میں سائن ان ہیں۔ اس کی بجائے اپنے اکاؤنٹ سے شامل ہوں۔",
+  "calls.guestName": "شامل ہونے کے لیے اپنا نام لکھیں۔",
+  "calls.reasonEmpty": "پہلے بولیں یا لکھیں کہ آپ کال کیوں کر رہے ہیں۔",
+  "calls.reminderUnavailable": "یہ یاد دہانی سیٹ نہیں کی جا سکتی۔",
+  "calls.reminderTime": "ابھی سے ایک منٹ سے 30 دن کے اندر کا وقت منتخب کریں۔",
 };

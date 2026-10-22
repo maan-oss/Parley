@@ -466,4 +466,66 @@ export const te: Translation<typeof en> = {
   "effects.bg.forest": "అడవి",
   "effects.bg.mountains": "పర్వతాలు",
   "info.title": "కాల్ సమాచారం",
+  "guest.label": "{name} (అతిథి)",
+  "guest.nameLabel": "మీ పేరు",
+  "guest.namePlaceholder": "మీ పేరు టైప్ చేయండి",
+  "guest.note": "మీకు Parley ఖాతా అవసరం లేదు. హోస్ట్ మిమ్మల్ని లోపలికి అనుమతిస్తారు, మరియు కాల్ ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడింది.",
+  "guest.signIn": "బదులుగా Parleyకి సైన్ ఇన్ చేయండి",
+  "guest.openParley": "Parley తెరవండి",
+  "guest.leftTitle": "మీరు కాల్ నుండి వెళ్లిపోయారు",
+  "guest.leftThanks": "{name} కాల్‌లో చేరినందుకు ధన్యవాదాలు.",
+  "guest.leftThanksAnon": "కాల్‌లో చేరినందుకు ధన్యవాదాలు.",
+  "guest.rejoin": "మళ్ళీ చేరండి",
+  "guest.getParley": "Parley పొందండి",
+  "screening.title": "{name} తెలియని వ్యక్తుల నుండి వచ్చే కాల్స్‌ను స్క్రీన్ చేస్తారు",
+  "screening.text": "మీరు ఎవరో, ఎందుకు కాల్ చేస్తున్నారో చెప్పండి. రింగ్ అయినప్పుడు {name} మీ మాటలు చూసి, జవాబివ్వాలో లేదో నిర్ణయిస్తారు.",
+  "screening.label": "మీరు ఎందుకు కాల్ చేస్తున్నారు",
+  "screening.placeholder": "హాయ్, నేను…",
+  "screening.speak": "మాట్లాడండి",
+  "screening.stopSpeaking": "ఆపండి",
+  "screening.listening": "వింటోంది…",
+  "screening.send": "పంపండి",
+  "screening.sending": "పంపుతోంది…",
+  "screening.left": "{count} మిగిలి ఉన్నాయి",
+  "screening.sent": "{name}కి పంపబడింది",
+  "screening.status": "మీ కాల్ స్క్రీన్ అవుతోంది",
+  "screening.ring": "స్క్రీన్ చేసిన కాల్",
+  "screening.ringNote": "మీ కాంటాక్ట్‌లలో లేరు",
+  "callback.remind": "గుర్తు చేయండి",
+  "callback.remindLong": "తిరిగి కాల్ చేయమని గుర్తు చేయండి",
+  "callback.title": "{name}కి తిరిగి కాల్ చేయమని గుర్తు చేయండి",
+  "callback.in30": "30 నిమిషాల్లో",
+  "callback.in2h": "2 గంటల్లో",
+  "callback.evening": "ఈ రోజు సాయంత్రం",
+  "callback.tomorrow": "రేపు ఉదయం",
+  "callback.custom": "తేదీ మరియు సమయం ఎంచుకోండి",
+  "callback.date": "తేదీ",
+  "callback.time": "సమయం",
+  "callback.setAction": "రిమైండర్ సెట్ చేయండి",
+  "callback.setFor": "{when}కి రిమైండర్ సెట్ అయింది",
+  "callback.bubble": "రిమైండర్ · {when}",
+  "callback.tomorrowAt": "రేపు, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "ఇప్పటి నుండి ఒక నిమిషం నుండి 30 రోజుల లోపు సమయం ఎంచుకోండి.",
+  "callback.remove": "రిమైండర్‌ను తీసేయండి",
+  "callback.removed": "రిమైండర్ తీసేయబడింది",
+  "callback.note": "ఈ రిమైండర్ మీకు మాత్రమే కనిపిస్తుంది.",
+  "callback.dueTitle": "{name}కి తిరిగి కాల్ చేయండి",
+  "callback.dueVoice": "మిస్ అయిన వాయిస్ కాల్ · {time}",
+  "callback.dueVideo": "మిస్ అయిన వీడియో కాల్ · {time}",
+  "callback.call": "{name}కి కాల్ చేయండి",
+  "callback.dismiss": "రిమైండర్‌ను మూసివేయండి",
+  "callback.alertVoice": "{name} నుండి మిస్ అయిన వాయిస్ కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
+  "callback.alertVideo": "{name} నుండి మిస్ అయిన వీడియో కాల్ కోసం మీరు రిమైండర్ సెట్ చేశారు.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

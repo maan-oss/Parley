@@ -1,14 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowDownLeft, ArrowUpRight, Phone, PhoneMissed, Video, VideoOff } from "lucide-react";
+import { useState } from "react";
+import { AlarmClock, ArrowDownLeft, AudioLines, ArrowUpRight, Phone, PhoneMissed, Video, VideoOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallLog, Chat, Id, Message } from "@/lib/types";
 import { groupCallHref } from "./group-call-screen";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Tail } from "./messages";
-import { useIsDesktop } from "./ui";
+import { useIsDesktop, useNow } from "./ui";
+import { RemindSheet, reminderWhen, useCallReminder } from "./call-reminders";
 
 // Calls in a chat, as WhatsApp shows them among the messages: each call this person had with the other person (or in the
 // group) is a row in the chat, dated when it rang. They come from the call log, so they're never sent anywhere: these
@@ -46,11 +48,15 @@ export function lengthOf(seconds: number, t: ReturnType<typeof useI18n>["t"]): s
 
 // One call in a one-to-one chat: a bubble on this person's side (a call they made) or the other's (one that came in), with
 // the kind of call, what became of it ("Missed voice call", "No answer", "16 sec") and the time. Tapping it calls back.
-// A call nobody answered offers Record voice message under it, as WhatsApp's does.
+// A call nobody answered offers Record voice message under it, as WhatsApp's does; a call this person missed offers
+// Remind me (to call back), and shows the reminder once it's set.
 export function CallBubble({ message, onRecord }: { message: Message; onRecord: () => void }) {
   const { t, format } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
+  const [reminding, setReminding] = useState(false);
+  const reminder = useCallReminder(message.meta.callLog?.id);
+  const now = useNow(60_000);
   const call = message.meta.callLog;
   if (!call) return null;
   const mine = call.direction === "out";
@@ -74,7 +80,7 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
     <div data-call-row className={cn("my-1 flex px-3 md:px-6", mine ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "relative w-[260px] max-w-[85%] rounded-[18px]",
+          "relative w-[276px] max-w-[85%] rounded-[18px]",
           mine ? "rounded-se-none bg-(--bubble-out) text-(--bubble-out-text) shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_2px_6px_rgb(31_29_26/0.1)]" : "rounded-ss-none bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05),0_1px_2px_rgb(31_29_26/0.07)]",
         )}
       >
@@ -97,6 +103,17 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
             {t("calls.end.recordVoice")}
           </button>
         )}
+        {missed && (
+          <button
+            type="button"
+            onClick={() => setReminding(true)}
+            className={cn("flex w-full items-center justify-center gap-1.5 border-t border-foreground/[0.08] px-3 py-2.5 text-[14.5px] font-semibold", reminder ? "text-foreground" : "text-(--fresh-ink)")}
+          >
+            <AlarmClock size={16} strokeWidth={2.2} aria-hidden className={reminder ? "text-(--fresh-ink)" : undefined} />
+            <span suppressHydrationWarning>{reminder && now ? t("calls.callback.bubble", { when: reminderWhen(reminder.at, now, t, format) }) : t("calls.callback.remind")}</span>
+          </button>
+        )}
+        {missed && <RemindSheet call={reminding ? call : null} open={reminding} onClose={() => setReminding(false)} />}
       </div>
     </div>
   );
@@ -110,6 +127,20 @@ export function GroupCallLine({ message, chatId }: { message: Message; chatId: I
   const { group } = useApp();
   const call = message.meta.callLog;
   if (!call) return null;
+  // A voice chat that has ended: how long it went on, and how many joined. It rang no one, so nobody missed it.
+  if (call.voiceChat) {
+    return (
+      <div data-call-row className="my-2 flex justify-center px-3">
+        <p className="inline-flex max-w-full items-center gap-2 rounded-full bg-foreground/[0.05] px-3 py-1.5 text-[12.5px] text-muted-foreground">
+          <AudioLines size={14} strokeWidth={2.2} className="shrink-0" aria-hidden />
+          <span className="truncate font-medium text-foreground">{t("group-call.voiceChat.ended")}</span>
+          <span className="shrink-0">· {lengthOf(call.duration, t)}</span>
+          <span className="shrink-0">· {t("group-call.voiceChat.joined", { count: call.voiceChat.joined })}</span>
+          <span suppressHydrationWarning className="shrink-0 tabular-nums">· {format.clock(call.at)}</span>
+        </p>
+      </div>
+    );
+  }
   const video = call.media === "video";
   const missed = call.direction === "in" && call.result !== "answered";
   const title = missed ? (video ? t("calls.bubble.groupMissedVideo") : t("calls.bubble.groupMissedVoice")) : video ? t("calls.bubble.groupVideo") : t("calls.bubble.groupVoice");

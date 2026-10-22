@@ -510,4 +510,10 @@ export const ar: Translation<typeof en> = {
   "privacy.protectIpSub": "تمر مكالماتك عبر خادم الترحيل في Parley، فلا يتمكن من تتصل بهم من رؤية عنوان IP الخاص بك. قد تنخفض جودة المكالمة قليلًا.",
   "privacy.cameraEffects": "السماح بتأثيرات الكاميرا",
   "privacy.cameraEffectsSub": "فلاتر وخلفيات لكاميرتك في مكالمات الفيديو. عند إيقافها يُخفى زر التأثيرات.",
+  "privacy.callFiltering": "المكالمات من أشخاص غير معروفين",
+  "privacy.callFilteringNote": "الأشخاص غير المعروفين هم من ليسوا في جهات اتصالك. ترنّ المكالمات من جهات اتصالك دائمًا.",
+  "privacy.filterNever": "الرنين كالمعتاد",
+  "privacy.filterNeverSub": "ترنّ مكالمات أي شخص يمكنه الاتصال بك.",
+  "privacy.filterAsk": "السؤال عن سبب الاتصال",
+  "privacy.filterAskSub": "يُطلب منهم أن يقولوا من هم ولماذا يتصلون. سترى كلماتهم عندما يرن الهاتف، وتقرر ما إذا كنت سترد.",
 };

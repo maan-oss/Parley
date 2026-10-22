@@ -466,4 +466,66 @@ export const it: Translation<typeof en> = {
   "effects.bg.forest": "Foresta",
   "effects.bg.mountains": "Montagne",
   "info.title": "Info chiamata",
+  "guest.label": "{name} (ospite)",
+  "guest.nameLabel": "Il Suo nome",
+  "guest.namePlaceholder": "Scriva il Suo nome",
+  "guest.note": "Non serve un account Parley. L’organizzatore La fa entrare e la chiamata è protetta dalla crittografia end-to-end.",
+  "guest.signIn": "Accedi invece a Parley",
+  "guest.openParley": "Apri Parley",
+  "guest.leftTitle": "Ha lasciato la chiamata",
+  "guest.leftThanks": "Grazie per aver partecipato alla chiamata di {name}.",
+  "guest.leftThanksAnon": "Grazie per aver partecipato alla chiamata.",
+  "guest.rejoin": "Rientra",
+  "guest.getParley": "Scarica Parley",
+  "screening.title": "{name} filtra le chiamate delle persone che non conosce",
+  "screening.text": "Dica chi è e perché sta chiamando. {name} vede le Sue parole quando squilla e decide se rispondere.",
+  "screening.label": "Perché sta chiamando",
+  "screening.placeholder": "Salve, sono…",
+  "screening.speak": "Parla",
+  "screening.stopSpeaking": "Interrompi",
+  "screening.listening": "In ascolto…",
+  "screening.send": "Invia",
+  "screening.sending": "Invio in corso…",
+  "screening.left": "Rimanenti: {count}",
+  "screening.sent": "Inviato a {name}",
+  "screening.status": "La Sua chiamata viene filtrata",
+  "screening.ring": "Chiamata filtrata",
+  "screening.ringNote": "Non è nei Suoi contatti",
+  "callback.remind": "Ricordamelo",
+  "callback.remindLong": "Ricordami di richiamare",
+  "callback.title": "Ricordami di richiamare {name}",
+  "callback.in30": "Tra 30 minuti",
+  "callback.in2h": "Tra 2 ore",
+  "callback.evening": "Stasera",
+  "callback.tomorrow": "Domani mattina",
+  "callback.custom": "Scegli data e ora",
+  "callback.date": "Data",
+  "callback.time": "Ora",
+  "callback.setAction": "Imposta promemoria",
+  "callback.setFor": "Promemoria impostato: {when}",
+  "callback.bubble": "Promemoria · {when}",
+  "callback.tomorrowAt": "Domani alle {time}",
+  "callback.dayAt": "{day} alle {time}",
+  "callback.badTime": "Scelga un orario tra un minuto e 30 giorni da adesso.",
+  "callback.remove": "Rimuovi promemoria",
+  "callback.removed": "Promemoria rimosso",
+  "callback.note": "Solo Lei vede questo promemoria.",
+  "callback.dueTitle": "Richiama {name}",
+  "callback.dueVoice": "Chiamata vocale persa · {time}",
+  "callback.dueVideo": "Videochiamata persa · {time}",
+  "callback.call": "Chiama {name}",
+  "callback.dismiss": "Chiudi promemoria",
+  "callback.alertVoice": "Ha impostato un promemoria per la chiamata vocale persa di {name}.",
+  "callback.alertVideo": "Ha impostato un promemoria per la videochiamata persa di {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

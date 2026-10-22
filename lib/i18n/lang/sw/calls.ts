@@ -466,4 +466,66 @@ export const sw: Translation<typeof en> = {
   "effects.bg.forest": "Msitu",
   "effects.bg.mountains": "Milima",
   "info.title": "Maelezo ya simu",
+  "guest.label": "{name} (Mgeni)",
+  "guest.nameLabel": "Jina lako",
+  "guest.namePlaceholder": "Andika jina lako",
+  "guest.note": "Huhitaji akaunti ya Parley. Mwenyeji atakuruhusu uingie, na simu imesimbwa fiche kutoka mwanzo hadi mwisho.",
+  "guest.signIn": "Ingia kwenye Parley badala yake",
+  "guest.openParley": "Fungua Parley",
+  "guest.leftTitle": "Umeondoka kwenye simu",
+  "guest.leftThanks": "Asante kwa kujiunga na simu ya {name}.",
+  "guest.leftThanksAnon": "Asante kwa kujiunga na simu.",
+  "guest.rejoin": "Jiunge tena",
+  "guest.getParley": "Pata Parley",
+  "screening.title": "{name} huchuja simu kutoka kwa watu asiowajua",
+  "screening.text": "Sema wewe ni nani na kwa nini unapiga simu. {name} ataona maneno yako simu ikilia, kisha aamue kama ajibu.",
+  "screening.label": "Sababu ya kupiga simu",
+  "screening.placeholder": "Habari, mimi ni…",
+  "screening.speak": "Ongea",
+  "screening.stopSpeaking": "Acha",
+  "screening.listening": "Inasikiliza…",
+  "screening.send": "Tuma",
+  "screening.sending": "Inatuma…",
+  "screening.left": "Zimebaki {count}",
+  "screening.sent": "Imetumwa kwa {name}",
+  "screening.status": "Simu yako inachujwa",
+  "screening.ring": "Simu iliyochujwa",
+  "screening.ringNote": "Hayumo kwenye anwani zako",
+  "callback.remind": "Nikumbushe",
+  "callback.remindLong": "Nikumbushe kupiga tena",
+  "callback.title": "Nikumbushe kumpigia {name} tena",
+  "callback.in30": "Baada ya dakika 30",
+  "callback.in2h": "Baada ya saa 2",
+  "callback.evening": "Leo jioni",
+  "callback.tomorrow": "Kesho asubuhi",
+  "callback.custom": "Chagua tarehe na saa",
+  "callback.date": "Tarehe",
+  "callback.time": "Saa",
+  "callback.setAction": "Weka kikumbusho",
+  "callback.setFor": "Kikumbusho kimewekwa: {when}",
+  "callback.bubble": "Kikumbusho · {when}",
+  "callback.tomorrowAt": "Kesho saa {time}",
+  "callback.dayAt": "{day} saa {time}",
+  "callback.badTime": "Chagua muda kati ya dakika moja na siku 30 kuanzia sasa.",
+  "callback.remove": "Ondoa kikumbusho",
+  "callback.removed": "Kikumbusho kimeondolewa",
+  "callback.note": "Ni wewe tu unayeona kikumbusho hiki.",
+  "callback.dueTitle": "Mpigie {name} tena",
+  "callback.dueVoice": "Simu ya sauti iliyokosekana · {time}",
+  "callback.dueVideo": "Simu ya video iliyokosekana · {time}",
+  "callback.call": "Mpigie {name}",
+  "callback.dismiss": "Funga kikumbusho",
+  "callback.alertVoice": "Uliweka kikumbusho kwa simu ya sauti iliyokosekana kutoka kwa {name}.",
+  "callback.alertVideo": "Uliweka kikumbusho kwa simu ya video iliyokosekana kutoka kwa {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

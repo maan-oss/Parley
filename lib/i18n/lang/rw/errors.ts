@@ -310,4 +310,9 @@ export const rw: Translation<typeof en> = {
   "calls.removedFromCall": "Wakuwe muri iri hamagarwa.",
   "calls.waitApproval": "Dutegereje ko uwateguye ihamagarwa akwemerera kwinjira.",
   "calls.lobbyFull": "Abantu benshi cyane bategereje kwinjira muri iri hamagarwa. Ongera ugerageze nyuma.",
+  "calls.guestSignedIn": "Winjiye muri Parley. Ahubwo injira ukoresheje konti yawe.",
+  "calls.guestName": "Andika izina ryawe kugira ngo winjire.",
+  "calls.reasonEmpty": "Banza uvuge cyangwa wandike impamvu uhamagaye.",
+  "calls.reminderUnavailable": "Ibi byibutsa ntibishobora gushyirwaho.",
+  "calls.reminderTime": "Hitamo igihe kiri hagati y’umunota umwe n’iminsi 30 uhereye ubu.",
 };

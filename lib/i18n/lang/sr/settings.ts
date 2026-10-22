@@ -496,4 +496,10 @@ export const sr: Translation<typeof en> = {
   "privacy.protectIpSub": "Vaši pozivi idu preko Parley relej servera, pa osobe koje pozivate ne mogu da vide vašu IP adresu. Kvalitet poziva može biti malo slabiji.",
   "privacy.cameraEffects": "Dozvoli efekte kamere",
   "privacy.cameraEffectsSub": "Filteri i pozadine za kameru u video pozivima. Kada je isključeno, dugme za efekte je skriveno.",
+  "privacy.callFiltering": "Pozivi od nepoznatih osoba",
+  "privacy.callFilteringNote": "Nepoznate osobe su osobe koje nisu među vašim kontaktima. Pozivi od vaših kontakata uvek zvone.",
+  "privacy.filterNever": "Zvoni kao i obično",
+  "privacy.filterNeverSub": "Pozivi od svih koji mogu da vas pozovu zvone kao i obično.",
+  "privacy.filterAsk": "Pitaj zašto zovu",
+  "privacy.filterAskSub": "Od pozivaoca se traži da kaže ko je i zašto zove. Vi vidite njegove reči dok zvoni i odlučujete da li ćete se javiti.",
 };

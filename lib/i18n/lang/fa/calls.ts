@@ -466,4 +466,66 @@ export const fa: Translation<typeof en> = {
   "effects.bg.forest": "جنگل",
   "effects.bg.mountains": "کوهستان",
   "info.title": "اطلاعات تماس",
+  "guest.label": "{name} (مهمان)",
+  "guest.nameLabel": "نام شما",
+  "guest.namePlaceholder": "نام خود را وارد کنید",
+  "guest.note": "به حساب Parley نیازی ندارید. میزبان شما را راه می‌دهد و تماس به‌صورت سرتاسری رمزنگاری شده است.",
+  "guest.signIn": "ورود به Parley به‌جای آن",
+  "guest.openParley": "باز کردن Parley",
+  "guest.leftTitle": "تماس را ترک کردید",
+  "guest.leftThanks": "از اینکه به تماس {name} پیوستید سپاسگزاریم.",
+  "guest.leftThanksAnon": "از اینکه به تماس پیوستید سپاسگزاریم.",
+  "guest.rejoin": "پیوستن دوباره",
+  "guest.getParley": "دریافت Parley",
+  "screening.title": "{name} تماس‌های افرادی را که نمی‌شناسد بررسی می‌کند",
+  "screening.text": "بگویید چه کسی هستید و چرا تماس می‌گیرید. {name} هنگام زنگ خوردن حرف‌های شما را می‌بیند و تصمیم می‌گیرد پاسخ بدهد یا نه.",
+  "screening.label": "دلیل تماس شما",
+  "screening.placeholder": "سلام، من…",
+  "screening.speak": "صحبت کردن",
+  "screening.stopSpeaking": "توقف",
+  "screening.listening": "در حال گوش دادن…",
+  "screening.send": "ارسال",
+  "screening.sending": "در حال ارسال…",
+  "screening.left": "{count} باقی مانده",
+  "screening.sent": "برای {name} ارسال شد",
+  "screening.status": "در حال بررسی تماس شما",
+  "screening.ring": "تماس بررسی‌شده",
+  "screening.ringNote": "در مخاطبین شما نیست",
+  "callback.remind": "یادآوری به من",
+  "callback.remindLong": "یادآوری برای تماس دوباره",
+  "callback.title": "یادآوری برای تماس دوباره با {name}",
+  "callback.in30": "۳۰ دقیقه دیگر",
+  "callback.in2h": "۲ ساعت دیگر",
+  "callback.evening": "امروز عصر",
+  "callback.tomorrow": "فردا صبح",
+  "callback.custom": "انتخاب تاریخ و ساعت",
+  "callback.date": "تاریخ",
+  "callback.time": "ساعت",
+  "callback.setAction": "تنظیم یادآوری",
+  "callback.setFor": "یادآوری برای {when} تنظیم شد",
+  "callback.bubble": "یادآوری · {when}",
+  "callback.tomorrowAt": "فردا ساعت {time}",
+  "callback.dayAt": "{day} ساعت {time}",
+  "callback.badTime": "زمانی بین یک دقیقه تا ۳۰ روز دیگر انتخاب کنید.",
+  "callback.remove": "حذف یادآوری",
+  "callback.removed": "یادآوری حذف شد",
+  "callback.note": "فقط شما این یادآوری را می‌بینید.",
+  "callback.dueTitle": "تماس دوباره با {name}",
+  "callback.dueVoice": "تماس صوتی بی‌پاسخ · {time}",
+  "callback.dueVideo": "تماس تصویری بی‌پاسخ · {time}",
+  "callback.call": "تماس با {name}",
+  "callback.dismiss": "بستن یادآوری",
+  "callback.alertVoice": "برای تماس صوتی بی‌پاسخ {name} یادآوری تنظیم کردید.",
+  "callback.alertVideo": "برای تماس تصویری بی‌پاسخ {name} یادآوری تنظیم کردید.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

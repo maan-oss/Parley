@@ -466,4 +466,66 @@ export const fi: Translation<typeof en> = {
   "effects.bg.forest": "Metsä",
   "effects.bg.mountains": "Vuoret",
   "info.title": "Puhelun tiedot",
+  "guest.label": "{name} (vieras)",
+  "guest.nameLabel": "Nimenne",
+  "guest.namePlaceholder": "Kirjoita nimi",
+  "guest.note": "Parley-tiliä ei tarvita. Isäntä päästää teidät sisään, ja puhelu on salattu päästä päähän.",
+  "guest.signIn": "Kirjaudu sen sijaan Parleyyn",
+  "guest.openParley": "Avaa Parley",
+  "guest.leftTitle": "Poistuitte puhelusta",
+  "guest.leftThanks": "Kiitos, että liityitte henkilön {name} puheluun.",
+  "guest.leftThanksAnon": "Kiitos, että liityitte puheluun.",
+  "guest.rejoin": "Liity uudelleen",
+  "guest.getParley": "Hanki Parley",
+  "screening.title": "{name} seuloo puhelut tuntemattomilta",
+  "screening.text": "Kertokaa, kuka olette ja miksi soitatte. {name} näkee sananne, kun puhelin soi, ja päättää, vastaako.",
+  "screening.label": "Miksi soitatte",
+  "screening.placeholder": "Hei, täällä…",
+  "screening.speak": "Puhu",
+  "screening.stopSpeaking": "Lopeta",
+  "screening.listening": "Kuunnellaan…",
+  "screening.send": "Lähetä",
+  "screening.sending": "Lähetetään…",
+  "screening.left": "{count} jäljellä",
+  "screening.sent": "Lähetetty: {name}",
+  "screening.status": "Puheluanne seulotaan",
+  "screening.ring": "Seulottu puhelu",
+  "screening.ringNote": "Ei yhteystiedoissanne",
+  "callback.remind": "Muistuta",
+  "callback.remindLong": "Muistuta soittamaan takaisin",
+  "callback.title": "Muistuta soittamaan takaisin: {name}",
+  "callback.in30": "30 minuutin kuluttua",
+  "callback.in2h": "2 tunnin kuluttua",
+  "callback.evening": "Tänä iltana",
+  "callback.tomorrow": "Huomenna aamulla",
+  "callback.custom": "Valitse päivä ja aika",
+  "callback.date": "Päivämäärä",
+  "callback.time": "Aika",
+  "callback.setAction": "Aseta muistutus",
+  "callback.setFor": "Muistutus asetettu: {when}",
+  "callback.bubble": "Muistutus · {when}",
+  "callback.tomorrowAt": "Huomenna klo {time}",
+  "callback.dayAt": "{day} klo {time}",
+  "callback.badTime": "Valitse aika, joka on vähintään minuutin ja enintään 30 päivän päässä.",
+  "callback.remove": "Poista muistutus",
+  "callback.removed": "Muistutus poistettu",
+  "callback.note": "Vain te näette tämän muistutuksen.",
+  "callback.dueTitle": "Soita takaisin: {name}",
+  "callback.dueVoice": "Vastaamatta jäänyt äänipuhelu · {time}",
+  "callback.dueVideo": "Vastaamatta jäänyt videopuhelu · {time}",
+  "callback.call": "Soita: {name}",
+  "callback.dismiss": "Sulje muistutus",
+  "callback.alertVoice": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä äänipuhelusta.",
+  "callback.alertVideo": "Asetitte muistutuksen henkilön {name} vastaamatta jääneestä videopuhelusta.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

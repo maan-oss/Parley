@@ -86,6 +86,8 @@ export interface GroupLive {
   media: CallMedia;
   // Who is in it, when the server said (for "Join here" on another device).
   members?: Id[];
+  // The group's voice chat: it rang no one, and the group joins it from the chat.
+  voiceChat?: boolean;
 }
 
 // This tab's id, sent with each join. Joining the same call from another tab or device moves the call there, and this tab
@@ -132,6 +134,8 @@ export interface GroupView {
   removedBy: Id | null;
   // Which way the camera faces on a phone (switch camera).
   facing: "user" | "environment";
+  // This is the group's voice chat (voice-chat.tsx), not a call that rang.
+  voiceChat: boolean;
 }
 
 type Res = { ok: true } | Failure;
@@ -147,6 +151,7 @@ interface GroupApi {
     plain: boolean,
     ring?: Id[],
     tab?: string,
+    kind?: "voiceChat",
   ): Promise<
     | { ok: true; callId: string; status: "ringing" }
     | { ok: true; callId: string; status: "joined"; mode: CallMode; participants: { userId: Id; video: boolean; screen: boolean; muted: boolean }[] }
@@ -220,6 +225,7 @@ const EMPTY: GroupView = {
   admission: null,
   removedBy: null,
   facing: "user",
+  voiceChat: false,
 };
 
 // How long a reaction floats over a tile, and a notice stays at the top of the call.
@@ -362,12 +368,15 @@ export class GroupCallController {
 
   // ----- Starting, joining, leaving -----
 
-  // `ring`: the people picked to ring (Select people); everyone in the group without it.
-  async start(chatId: Id, chatName: string, chatHue: number, media: CallMedia, options: { ring?: Id[] } = {}): Promise<void> {
+  // `ring`: the people picked to ring (Select people); everyone in the group without it. `voiceChat`: starts the group's
+  // voice chat instead, which rings no one.
+  async start(chatId: Id, chatName: string, chatHue: number, media: CallMedia, options: { ring?: Id[]; voiceChat?: boolean } = {}): Promise<void> {
     if (this.view.phase === "live" || this.view.phase === "incoming") return;
     this.reset();
+    const voiceChat = options.voiceChat === true;
+    if (voiceChat) media = "voice";
     // The call shows as live before the server answers. Its id arrives on the event that announces the call.
-    this.set({ phase: "live", chatId, chatName, chatHue, media, startedAt: Date.now(), endReason: null, error: null });
+    this.set({ phase: "live", chatId, chatName, chatHue, media, startedAt: Date.now(), endReason: null, error: null, voiceChat });
     // A browser that can't encrypt media through the media server starts a call in mesh mode, for everyone in it.
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
@@ -381,7 +390,7 @@ export class GroupCallController {
       return this.camera.stop();
     }
     this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.startGroupCall(chatId, media, plain, options.ring, TAB);
+    const res = await this.api.startGroupCall(chatId, media, plain, voiceChat ? undefined : options.ring, TAB, voiceChat ? "voiceChat" : undefined);
     if (session !== this.session) {
       // Left while the call was being started: the server is told, so the person isn't left seated in it.
       if (res.ok && res.callId) void this.api.leaveGroupCall(res.callId).catch(() => {});
@@ -408,7 +417,7 @@ export class GroupCallController {
     const live = this.view.live[chatId];
     if (!live || this.view.phase === "live") return;
     this.reset();
-    this.set({ phase: "live", callId: live.callId, chatId, chatName, chatHue, media: live.media, startedAt: Date.now(), endReason: null, error: null });
+    this.set({ phase: "live", callId: live.callId, chatId, chatName, chatHue, media: live.media, startedAt: Date.now(), endReason: null, error: null, voiceChat: live.voiceChat === true });
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
@@ -850,7 +859,7 @@ export class GroupCallController {
       }
       case "live": {
         const live = { ...this.view.live };
-        if (event.callId) live[event.chatId] = { callId: event.callId, count: event.count, media: event.media, ...(Array.isArray(event.members) ? { members: event.members } : {}) };
+        if (event.callId) live[event.chatId] = { callId: event.callId, count: event.count, media: event.media, ...(Array.isArray(event.members) ? { members: event.members } : {}), ...(event.voiceChat ? { voiceChat: true } : {}) };
         else delete live[event.chatId];
         this.set({ live });
         // The call we are starting learns its id from this event, which comes before anyone else can join.

@@ -466,4 +466,66 @@ export const fr: Translation<typeof en> = {
   "effects.bg.forest": "Forêt",
   "effects.bg.mountains": "Montagnes",
   "info.title": "Infos sur l’appel",
+  "guest.label": "{name} (invité)",
+  "guest.nameLabel": "Votre nom",
+  "guest.namePlaceholder": "Saisissez votre nom",
+  "guest.note": "Aucun compte Parley n’est nécessaire. L’organisateur vous laisse entrer, et l’appel est chiffré de bout en bout.",
+  "guest.signIn": "Se connecter plutôt à Parley",
+  "guest.openParley": "Ouvrir Parley",
+  "guest.leftTitle": "Vous avez quitté l’appel",
+  "guest.leftThanks": "Merci d’avoir rejoint l’appel de {name}.",
+  "guest.leftThanksAnon": "Merci d’avoir rejoint l’appel.",
+  "guest.rejoin": "Rejoindre à nouveau",
+  "guest.getParley": "Obtenir Parley",
+  "screening.title": "{name} filtre les appels des personnes inconnues",
+  "screening.text": "Dites qui vous êtes et pourquoi vous appelez. {name} verra vos mots quand son téléphone sonnera et décidera de répondre ou non.",
+  "screening.label": "Raison de votre appel",
+  "screening.placeholder": "Bonjour, c’est…",
+  "screening.speak": "Parler",
+  "screening.stopSpeaking": "Arrêter",
+  "screening.listening": "À l’écoute…",
+  "screening.send": "Envoyer",
+  "screening.sending": "Envoi…",
+  "screening.left": "Caractères restants : {count}",
+  "screening.sent": "Envoyé à {name}",
+  "screening.status": "Filtrage de votre appel",
+  "screening.ring": "Appel filtré",
+  "screening.ringNote": "Pas dans vos contacts",
+  "callback.remind": "Me le rappeler",
+  "callback.remindLong": "Me rappeler de rappeler",
+  "callback.title": "Me rappeler de rappeler {name}",
+  "callback.in30": "Dans 30 minutes",
+  "callback.in2h": "Dans 2 heures",
+  "callback.evening": "Ce soir",
+  "callback.tomorrow": "Demain matin",
+  "callback.custom": "Choisir une date et une heure",
+  "callback.date": "Date",
+  "callback.time": "Heure",
+  "callback.setAction": "Programmer le rappel",
+  "callback.setFor": "Rappel programmé : {when}",
+  "callback.bubble": "Rappel · {when}",
+  "callback.tomorrowAt": "Demain à {time}",
+  "callback.dayAt": "{day} à {time}",
+  "callback.badTime": "Choisissez une heure comprise entre 1 minute et 30 jours à partir de maintenant.",
+  "callback.remove": "Supprimer le rappel",
+  "callback.removed": "Rappel supprimé",
+  "callback.note": "Ce rappel n’est visible que par vous.",
+  "callback.dueTitle": "Rappeler {name}",
+  "callback.dueVoice": "Appel vocal manqué · {time}",
+  "callback.dueVideo": "Appel vidéo manqué · {time}",
+  "callback.call": "Appeler {name}",
+  "callback.dismiss": "Ignorer le rappel",
+  "callback.alertVoice": "Vous avez programmé un rappel pour l’appel vocal manqué de {name}.",
+  "callback.alertVideo": "Vous avez programmé un rappel pour l’appel vidéo manqué de {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

@@ -311,4 +311,9 @@ export const az: Translation<typeof en> = {
   "calls.removedFromCall": "Siz bu zəngdən çıxarıldınız.",
   "calls.waitApproval": "Aparıcının sizi içəri buraxması gözlənilir.",
   "calls.lobbyFull": "Bu zəngə qoşulmağı gözləyən çox adam var. Sonra yenidən cəhd edin.",
+  "calls.guestSignedIn": "Siz Parley-ə daxil olmusunuz. Əvəzinə hesabınızla qoşulun.",
+  "calls.guestName": "Qoşulmaq üçün adınızı yazın.",
+  "calls.reasonEmpty": "Əvvəlcə niyə zəng etdiyinizi deyin və ya yazın.",
+  "calls.reminderUnavailable": "Bu xatırlatmanı qurmaq mümkün deyil.",
+  "calls.reminderTime": "İndidən bir dəqiqə ilə 30 gün arasında vaxt seçin.",
 };

@@ -466,4 +466,66 @@ export const da: Translation<typeof en> = {
   "effects.bg.forest": "Skov",
   "effects.bg.mountains": "Bjerge",
   "info.title": "Opkaldsinfo",
+  "guest.label": "{name} (gæst)",
+  "guest.nameLabel": "Dit navn",
+  "guest.namePlaceholder": "Skriv dit navn",
+  "guest.note": "Du behøver ikke en Parley-konto. Værten lukker dig ind, og opkaldet er end-to-end-krypteret.",
+  "guest.signIn": "Log ind på Parley i stedet",
+  "guest.openParley": "Åbn Parley",
+  "guest.leftTitle": "Du forlod opkaldet",
+  "guest.leftThanks": "Tak, fordi du deltog i opkaldet fra {name}.",
+  "guest.leftThanksAnon": "Tak, fordi du deltog i opkaldet.",
+  "guest.rejoin": "Deltag igen",
+  "guest.getParley": "Hent Parley",
+  "screening.title": "{name} screener opkald fra folk, de ikke kender",
+  "screening.text": "Sig, hvem du er, og hvorfor du ringer. {name} ser dine ord, når det ringer, og beslutter, om de vil svare.",
+  "screening.label": "Hvorfor du ringer",
+  "screening.placeholder": "Hej, det er…",
+  "screening.speak": "Tal",
+  "screening.stopSpeaking": "Stop",
+  "screening.listening": "Lytter…",
+  "screening.send": "Send",
+  "screening.sending": "Sender…",
+  "screening.left": "{count} tilbage",
+  "screening.sent": "Sendt til {name}",
+  "screening.status": "Dit opkald screenes",
+  "screening.ring": "Screenet opkald",
+  "screening.ringNote": "Ikke i dine kontakter",
+  "callback.remind": "Mind mig om det",
+  "callback.remindLong": "Mind mig om at ringe tilbage",
+  "callback.title": "Mind mig om at ringe tilbage til {name}",
+  "callback.in30": "Om 30 minutter",
+  "callback.in2h": "Om 2 timer",
+  "callback.evening": "I aften",
+  "callback.tomorrow": "I morgen tidlig",
+  "callback.custom": "Vælg dato og tidspunkt",
+  "callback.date": "Dato",
+  "callback.time": "Tidspunkt",
+  "callback.setAction": "Sæt påmindelse",
+  "callback.setFor": "Påmindelse sat til {when}",
+  "callback.bubble": "Påmindelse · {when}",
+  "callback.tomorrowAt": "I morgen kl. {time}",
+  "callback.dayAt": "{day} kl. {time}",
+  "callback.badTime": "Vælg et tidspunkt fra om et minut til om 30 dage.",
+  "callback.remove": "Fjern påmindelse",
+  "callback.removed": "Påmindelse fjernet",
+  "callback.note": "Kun du kan se denne påmindelse.",
+  "callback.dueTitle": "Ring tilbage til {name}",
+  "callback.dueVoice": "Ubesvaret taleopkald · {time}",
+  "callback.dueVideo": "Ubesvaret videoopkald · {time}",
+  "callback.call": "Ring til {name}",
+  "callback.dismiss": "Luk påmindelse",
+  "callback.alertVoice": "Du har sat en påmindelse for det ubesvarede taleopkald fra {name}.",
+  "callback.alertVideo": "Du har sat en påmindelse for det ubesvarede videoopkald fra {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

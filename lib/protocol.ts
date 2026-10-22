@@ -3,7 +3,8 @@ import type { Op } from "./ops";
 
 // Events the server pushes to a person's open browser tabs.
 export type CallEvent =
-  | { kind: "ring"; callId: Id; from: User; media: CallMedia }
+  // `reason`: a screened call (call filtering), with why the caller says they're calling, sealed to this person's devices.
+  | { kind: "ring"; callId: Id; from: User; media: CallMedia; reason?: string }
   | { kind: "accepted"; callId: Id }
   | { kind: "declined"; callId: Id }
   | { kind: "ended"; callId: Id; reason: "hangup" | "missed" | "unavailable" | "busy" | "timeout" }
@@ -22,7 +23,9 @@ export type SignalPayload =
   // Whether this person's microphone is muted, and a reaction they sent (one of CALL_REACTIONS).
   | { kind: "mic"; muted: boolean }
   | { kind: "react"; emoji: string }
-  | { kind: "hand"; up: boolean };
+  | { kind: "hand"; up: boolean }
+  // A screened call (call filtering): why the caller says they're calling, before it rings.
+  | { kind: "reason"; text: string };
 
 // The reactions a call offers, as WhatsApp's do. Anything else that arrives as a reaction is dropped.
 export const CALL_REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🙏"] as const;
@@ -43,7 +46,8 @@ export type GroupEvent =
   // `room: "link"` for a call that has a room of its own (a one-to-one call people were added to), not a group's.
   | { kind: "invite"; callId: Id; chatId: Id; chatName: string; chatHue: number; from: User; media: CallMedia; inCall: Id[]; room?: "link" }
   // `members`: who is in the call, so a person in it on another device can be offered "Join here" (call transfer).
-  | { kind: "live"; chatId: Id; callId: Id | null; media: CallMedia; count: number; members?: Id[] }
+  // `voiceChat`: the group's voice chat (it rings no one; the group joins from the chat).
+  | { kind: "live"; chatId: Id; callId: Id | null; media: CallMedia; count: number; members?: Id[]; voiceChat?: boolean }
   | { kind: "joined"; callId: Id; userId: Id; video: boolean; screen: boolean; muted: boolean }
   | { kind: "left"; callId: Id; userId: Id }
   | { kind: "state"; callId: Id; userId: Id; video: boolean; screen: boolean; muted: boolean }

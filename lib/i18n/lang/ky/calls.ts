@@ -466,4 +466,66 @@ export const ky: Translation<typeof en> = {
   "effects.bg.forest": "Токой",
   "effects.bg.mountains": "Тоолор",
   "info.title": "Чалуу тууралуу маалымат",
+  "guest.label": "{name} (конок)",
+  "guest.nameLabel": "Атыңыз",
+  "guest.namePlaceholder": "Атыңызды жазыңыз",
+  "guest.note": "Parley аккаунту керек эмес. Уюштуруучу сизди киргизет, ал эми чалуу башынан аягына чейин шифрленген.",
+  "guest.signIn": "Анын ордуна Parley'ге кирүү",
+  "guest.openParley": "Parley'ди ачуу",
+  "guest.leftTitle": "Сиз чалуудан чыктыңыз",
+  "guest.leftThanks": "{name} адамынын чалуусуна кошулганыңыз үчүн рахмат.",
+  "guest.leftThanksAnon": "Чалууга кошулганыңыз үчүн рахмат.",
+  "guest.rejoin": "Кайра кошулуу",
+  "guest.getParley": "Parley'ди жүктөп алуу",
+  "screening.title": "{name} тааныбаган адамдардын чалууларын текшерет",
+  "screening.text": "Ким экениңизди жана эмне үчүн чалып жатканыңызды айтыңыз. Чалуу шыңгыраганда {name} сөздөрүңүздү көрүп, жооп берүү-бербөөнү чечет.",
+  "screening.label": "Эмне үчүн чалып жатасыз",
+  "screening.placeholder": "Саламатсызбы, бул…",
+  "screening.speak": "Сүйлөө",
+  "screening.stopSpeaking": "Токтотуу",
+  "screening.listening": "Угуп жатат…",
+  "screening.send": "Жөнөтүү",
+  "screening.sending": "Жөнөтүлүүдө…",
+  "screening.left": "{count} калды",
+  "screening.sent": "Жөнөтүлдү: {name}",
+  "screening.status": "Чалууңуз текшерилүүдө",
+  "screening.ring": "Текшерилген чалуу",
+  "screening.ringNote": "Байланыштарыңызда жок",
+  "callback.remind": "Эскертүү",
+  "callback.remindLong": "Кайра чалууну эскертүү",
+  "callback.title": "{name} адамга кайра чалууну эскертүү",
+  "callback.in30": "30 мүнөттөн кийин",
+  "callback.in2h": "2 сааттан кийин",
+  "callback.evening": "Бүгүн кечинде",
+  "callback.tomorrow": "Эртең эртең менен",
+  "callback.custom": "Күн менен убакытты тандоо",
+  "callback.date": "Күнү",
+  "callback.time": "Убакыт",
+  "callback.setAction": "Эскертме коюу",
+  "callback.setFor": "Эскертме коюлду: {when}",
+  "callback.bubble": "Эскертме · {when}",
+  "callback.tomorrowAt": "Эртең, саат {time}",
+  "callback.dayAt": "{day}, саат {time}",
+  "callback.badTime": "Азыртадан бир мүнөттөн 30 күнгө чейинки убакытты тандаңыз.",
+  "callback.remove": "Эскертмени өчүрүү",
+  "callback.removed": "Эскертме өчүрүлдү",
+  "callback.note": "Бул эскертмени сиз гана көрөсүз.",
+  "callback.dueTitle": "Кайра чалуу: {name}",
+  "callback.dueVoice": "Өткөрүлүп жиберилген үн чалуусу · {time}",
+  "callback.dueVideo": "Өткөрүлүп жиберилген видео чалуу · {time}",
+  "callback.call": "Чалуу: {name}",
+  "callback.dismiss": "Эскертмени жабуу",
+  "callback.alertVoice": "{name} адамынан өткөрүлүп жиберилген үн чалуусу үчүн эскертме койдуңуз.",
+  "callback.alertVideo": "{name} адамынан өткөрүлүп жиберилген видео чалуу үчүн эскертме койдуңуз.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

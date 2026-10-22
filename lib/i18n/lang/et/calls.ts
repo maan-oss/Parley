@@ -466,4 +466,66 @@ export const et: Translation<typeof en> = {
   "effects.bg.forest": "Mets",
   "effects.bg.mountains": "Mäed",
   "info.title": "Kõne teave",
+  "guest.label": "{name} (külaline)",
+  "guest.nameLabel": "Teie nimi",
+  "guest.namePlaceholder": "Sisesta oma nimi",
+  "guest.note": "Parley kontot pole vaja. Korraldaja laseb teid sisse ja kõne on läbivalt krüptitud.",
+  "guest.signIn": "Logi hoopis Parleysse sisse",
+  "guest.openParley": "Ava Parley",
+  "guest.leftTitle": "Lahkusite kõnest",
+  "guest.leftThanks": "Aitäh, et liitusite {name} kõnega.",
+  "guest.leftThanksAnon": "Aitäh, et liitusite kõnega.",
+  "guest.rejoin": "Liitu uuesti",
+  "guest.getParley": "Hangi Parley",
+  "screening.title": "{name} filtreerib kõnesid inimestelt, keda ta ei tunne",
+  "screening.text": "Öelge, kes te olete ja miks helistate. {name} näeb teie sõnu, kui telefon heliseb, ja otsustab, kas vastata.",
+  "screening.label": "Miks te helistate",
+  "screening.placeholder": "Tere, siin…",
+  "screening.speak": "Räägi",
+  "screening.stopSpeaking": "Peata",
+  "screening.listening": "Kuulan…",
+  "screening.send": "Saada",
+  "screening.sending": "Saadan…",
+  "screening.left": "Jäänud {count}",
+  "screening.sent": "Saadetud: {name}",
+  "screening.status": "Teie kõnet filtreeritakse",
+  "screening.ring": "Filtreeritud kõne",
+  "screening.ringNote": "Pole teie kontaktides",
+  "callback.remind": "Tuleta meelde",
+  "callback.remindLong": "Tuleta meelde tagasi helistada",
+  "callback.title": "Tuleta meelde tagasi helistada: {name}",
+  "callback.in30": "30 minuti pärast",
+  "callback.in2h": "2 tunni pärast",
+  "callback.evening": "Täna õhtul",
+  "callback.tomorrow": "Homme hommikul",
+  "callback.custom": "Vali kuupäev ja kellaaeg",
+  "callback.date": "Kuupäev",
+  "callback.time": "Kellaaeg",
+  "callback.setAction": "Määra meeldetuletus",
+  "callback.setFor": "Meeldetuletus määratud: {when}",
+  "callback.bubble": "Meeldetuletus · {when}",
+  "callback.tomorrowAt": "Homme kell {time}",
+  "callback.dayAt": "{day} kell {time}",
+  "callback.badTime": "Valige aeg, mis on vähemalt minuti ja kõige rohkem 30 päeva pärast.",
+  "callback.remove": "Eemalda meeldetuletus",
+  "callback.removed": "Meeldetuletus eemaldati",
+  "callback.note": "Seda meeldetuletust näete ainult teie.",
+  "callback.dueTitle": "Helista tagasi: {name}",
+  "callback.dueVoice": "Vastamata häälkõne · {time}",
+  "callback.dueVideo": "Vastamata videokõne · {time}",
+  "callback.call": "Helista: {name}",
+  "callback.dismiss": "Sulge meeldetuletus",
+  "callback.alertVoice": "Seadsite meeldetuletuse {name} vastamata häälkõne kohta.",
+  "callback.alertVideo": "Seadsite meeldetuletuse {name} vastamata videokõne kohta.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

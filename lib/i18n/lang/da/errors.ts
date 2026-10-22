@@ -310,4 +310,9 @@ export const da: Translation<typeof en> = {
   "calls.removedFromCall": "Du blev fjernet fra dette opkald.",
   "calls.waitApproval": "Venter på, at værten lukker dig ind.",
   "calls.lobbyFull": "For mange venter på at deltage i dette opkald. Prøv igen senere.",
+  "calls.guestSignedIn": "Du er logget ind på Parley. Deltag med din konto i stedet.",
+  "calls.guestName": "Skriv dit navn for at deltage.",
+  "calls.reasonEmpty": "Sig eller skriv først, hvorfor du ringer.",
+  "calls.reminderUnavailable": "Denne påmindelse kan ikke sættes.",
+  "calls.reminderTime": "Vælg et tidspunkt fra om et minut til om 30 dage.",
 };

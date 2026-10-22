@@ -488,4 +488,10 @@ export const zu: Translation<typeof en> = {
   "privacy.protectIpSub": "Amakholi akho adlula ku-relay ye-Parley, ngakho abantu obashayelayo abakwazi ukubona ikheli lakho le-IP. Ikhwalithi yekholi ingehla kancane.",
   "privacy.cameraEffects": "Vumela imiphumela yekhamera",
   "privacy.cameraEffectsSub": "Izihlungi nezingemuva zekhamera yakho kumakholi evidiyo. Uma kuvaliwe, inkinobho yemiphumela iyafihlwa.",
+  "privacy.callFiltering": "Amakholi avela kubantu abangaziwa",
+  "privacy.callFilteringNote": "Abantu abangaziwa ngabantu abangekho koxhumana nabo. Amakholi avela koxhumana nabo ahlale eklinga.",
+  "privacy.filterNever": "Klinga njengokujwayelekile",
+  "privacy.filterNeverSub": "Noma ubani ongakushayela, ikholi yakhe iyaklinga.",
+  "privacy.filterAsk": "Buza ukuthi kungani beshayela",
+  "privacy.filterAskSub": "Bayacelwa ukuthi basho ukuthi bangobani nokuthi kungani beshayela. Ubona amazwi abo lapho ikholi iklinga, bese unquma ukuthi uyaphendula yini.",
 };

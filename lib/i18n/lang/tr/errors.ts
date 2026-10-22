@@ -310,4 +310,9 @@ export const tr: Translation<typeof en> = {
   "calls.removedFromCall": "Bu aramadan çıkarıldınız.",
   "calls.waitApproval": "Arama sahibinin sizi içeri alması bekleniyor.",
   "calls.lobbyFull": "Bu aramaya katılmak için bekleyen çok fazla kişi var. Lütfen daha sonra yeniden deneyin.",
+  "calls.guestSignedIn": "Parley’de oturum açtınız. Bunun yerine hesabınızla katılın.",
+  "calls.guestName": "Katılmak için adınızı yazın.",
+  "calls.reasonEmpty": "Önce neden aradığınızı söyleyin ya da yazın.",
+  "calls.reminderUnavailable": "Bu hatırlatıcı kurulamıyor.",
+  "calls.reminderTime": "Şu andan itibaren bir dakika ile 30 gün arasında bir zaman seçin.",
 };

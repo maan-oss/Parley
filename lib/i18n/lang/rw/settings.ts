@@ -488,4 +488,10 @@ export const rw: Translation<typeof en> = {
   "privacy.protectIpSub": "Amahamagarwa yawe anyura kuri seriveri ya Parley iyahuza, ku buryo abo uhamagara batabona aderesi yawe ya IP. Ireme ry’ihamagarwa rishobora kugabanuka gato.",
   "privacy.cameraEffects": "Emerera imitako ya kamera",
   "privacy.cameraEffectsSub": "Uduyunguruzo n’amashusho y’inyuma bya kamera yawe mu mahamagarwa ya video. Iyo bizimye, buto y’imitako ihishwa.",
+  "privacy.callFiltering": "Amahamagarwa y’abatazi",
+  "privacy.callFilteringNote": "Abatazi ni abantu batari mu bo muvugana. Amahamagarwa y’abo muvugana ahora avuza.",
+  "privacy.filterNever": "Vuza nk’ibisanzwe",
+  "privacy.filterNeverSub": "Amahamagarwa y’umuntu wese ushobora kuguhamagara avuza nk’ibisanzwe.",
+  "privacy.filterAsk": "Babaze impamvu bahamagaye",
+  "privacy.filterAskSub": "Basabwa kuvuga abo ari bo n’impamvu bahamagaye. Ubona amagambo yabo iyo telefone irira, ugahitamo kwitaba cyangwa kutitaba.",
 };

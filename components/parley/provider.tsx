@@ -12,7 +12,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, sendTyping, setLinkApproval, signal, startGroupCall } from "@/app/actions";
+import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sendTyping, setLinkApproval, signal, startGroupCall } from "@/app/actions";
 import { CallController, type CallView } from "./call-controller";
 import { GroupCallController, type GroupView } from "./group-call-controller";
 import { playTone, primeAudio } from "./tones";
@@ -139,6 +139,8 @@ export function uid() {
 // sends them to the person's other tabs, but not back to this one.
 const OPTIMISTIC = new Set<Op["type"]>([
   "meet",
+  "remindCall",
+  "unremindCall",
   "insert",
   "react",
   "edit",
@@ -185,7 +187,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "joinApproval",
 ]);
 
-const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, addToCall, seal: sealCallSignal, open: openCallSignal };
+const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
 const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume, groupMediaLayer, groupRing, sendKey: groupKey, sendSignal: groupSignal, answerJoinRequest, cancelJoinRequest, setLinkApproval, removeFromCall };
 
 // Linking a new browser: the sheet showing the code listens for these (see LinkDeviceSheet in settings).
@@ -800,6 +802,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   }, [link]);
 
   // Scheduled calls: a reminder five minutes before each one, and it stays up for ten minutes after the start time.
+  // Reminders to call back alert when their time comes.
   const reminded = useRef(new Set<string>());
   useEffect(() => {
     const check = () => {
@@ -823,6 +826,15 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           soon ? t(lang, "calls.reminder.startsIn", { count }) : t(lang, "calls.reminder.startsNow"),
           `sched-${call.id}`,
         );
+      }
+      // Reminders to call back: the card shows in the app (call-reminders.tsx); with Parley in the background, an alert too.
+      for (const r of stateRef.current.callbacks) {
+        const key = `back:${r.id}`;
+        if (r.at > now || r.at < now - 10 * 60_000 || reminded.current.has(key)) continue;
+        reminded.current.add(key);
+        const lang = stateRef.current.settings.language;
+        const name = stateRef.current.users[r.userId]?.name ?? t(lang, "calls.link.someone");
+        showAlert(t(lang, "calls.callback.dueTitle", { name }), t(lang, r.media === "video" ? "calls.callback.alertVideo" : "calls.callback.alertVoice", { name: name.split(" ")[0] }), `back-${r.id}`);
       }
     };
     const id = window.setInterval(check, 15_000);

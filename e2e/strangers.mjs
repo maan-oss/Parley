@@ -105,9 +105,9 @@ try {
 
   // ----- 2. Someone who silences unknown callers doesn't ring for a stranger; the caller hears it ring -----
   await H.goto(`${BASE}/settings/privacy`);
-  const silence = H.getByRole("switch", { name: "Silence unknown callers", exact: true });
-  await silence.click();
-  await H.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Silence unknown callers"]')?.getAttribute("aria-checked") === "true", null, { timeout: 8000 });
+  await H.getByRole("button", { name: /^Calls from unknown people/ }).click();
+  await H.getByRole("radio", { name: /^Silence unknown callers/ }).click();
+  await H.getByRole("button", { name: /^Calls from unknown people.*Silence unknown callers/ }).waitFor({ timeout: 8000 });
   await storedSetting(halId, "silenceUnknownCalls", true);
 
   await dialFromCalls(F, HAL);

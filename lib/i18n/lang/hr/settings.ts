@@ -504,4 +504,10 @@ export const hr: Translation<typeof en> = {
   "privacy.protectIpSub": "Vaši pozivi idu preko Parleyjeva poslužitelja za prosljeđivanje pa osobe koje zovete ne mogu vidjeti vašu IP adresu. Kvaliteta poziva mogla bi biti malo slabija.",
   "privacy.cameraEffects": "Dopusti efekte kamere",
   "privacy.cameraEffectsSub": "Filtri i pozadine za vašu kameru u video pozivima. Kad je isključeno, gumb za efekte je skriven.",
+  "privacy.callFiltering": "Pozivi od nepoznatih osoba",
+  "privacy.callFilteringNote": "Nepoznate osobe su osobe koje nisu u vašim kontaktima. Pozivi od vaših kontakata uvijek zvone.",
+  "privacy.filterNever": "Zvoni kao i obično",
+  "privacy.filterNeverSub": "Pozivi od svakoga tko vas može nazvati zvone.",
+  "privacy.filterAsk": "Pitaj zašto zovu",
+  "privacy.filterAskSub": "Od njih se traži da kažu tko su i zašto zovu. Vi vidite njihove riječi kad zazvoni i odlučujete hoćete li se javiti.",
 };

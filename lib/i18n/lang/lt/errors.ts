@@ -318,4 +318,9 @@ export const lt: Translation<typeof en> = {
   "calls.removedFromCall": "Jūs buvote pašalinti iš šio skambučio.",
   "calls.waitApproval": "Laukiama, kol organizatorius jus įleis.",
   "calls.lobbyFull": "Per daug žmonių laukia, kol galės prisijungti prie šio skambučio. Bandykite vėliau.",
+  "calls.guestSignedIn": "Esate prisijungę prie Parley. Verčiau prisijunkite prie skambučio su savo paskyra.",
+  "calls.guestName": "Įveskite savo vardą, kad prisijungtumėte.",
+  "calls.reasonEmpty": "Pirmiausia pasakykite arba parašykite, kodėl skambinate.",
+  "calls.reminderUnavailable": "Šio priminimo nustatyti negalima.",
+  "calls.reminderTime": "Pasirinkite laiką nuo 1 minutės iki 30 dienų nuo dabar.",
 };

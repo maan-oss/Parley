@@ -466,4 +466,66 @@ export const nl: Translation<typeof en> = {
   "effects.bg.forest": "Bos",
   "effects.bg.mountains": "Bergen",
   "info.title": "Gespreksinfo",
+  "guest.label": "{name} (gast)",
+  "guest.nameLabel": "Uw naam",
+  "guest.namePlaceholder": "Typ uw naam",
+  "guest.note": "U heeft geen Parley-account nodig. De organisator laat u binnen en de oproep is eind-tot-eind versleuteld.",
+  "guest.signIn": "In plaats daarvan inloggen bij Parley",
+  "guest.openParley": "Parley openen",
+  "guest.leftTitle": "U heeft de oproep verlaten",
+  "guest.leftThanks": "Bedankt voor het deelnemen aan de oproep van {name}.",
+  "guest.leftThanksAnon": "Bedankt voor het deelnemen aan de oproep.",
+  "guest.rejoin": "Opnieuw deelnemen",
+  "guest.getParley": "Parley downloaden",
+  "screening.title": "{name} screent oproepen van onbekenden",
+  "screening.text": "Zeg wie u bent en waarom u belt. {name} ziet uw woorden als de telefoon overgaat en beslist dan of de oproep wordt beantwoord.",
+  "screening.label": "Waarom u belt",
+  "screening.placeholder": "Hallo, met…",
+  "screening.speak": "Inspreken",
+  "screening.stopSpeaking": "Stoppen",
+  "screening.listening": "Luisteren…",
+  "screening.send": "Versturen",
+  "screening.sending": "Versturen…",
+  "screening.left": "Nog {count}",
+  "screening.sent": "Verstuurd naar {name}",
+  "screening.status": "Uw oproep wordt gescreend",
+  "screening.ring": "Gescreende oproep",
+  "screening.ringNote": "Niet in uw contacten",
+  "callback.remind": "Herinner me",
+  "callback.remindLong": "Herinner me eraan terug te bellen",
+  "callback.title": "Herinner me eraan {name} terug te bellen",
+  "callback.in30": "Over 30 minuten",
+  "callback.in2h": "Over 2 uur",
+  "callback.evening": "Vanavond",
+  "callback.tomorrow": "Morgenochtend",
+  "callback.custom": "Datum en tijd kiezen",
+  "callback.date": "Datum",
+  "callback.time": "Tijd",
+  "callback.setAction": "Herinnering instellen",
+  "callback.setFor": "Herinnering ingesteld voor {when}",
+  "callback.bubble": "Herinnering · {when}",
+  "callback.tomorrowAt": "Morgen om {time}",
+  "callback.dayAt": "{day} om {time}",
+  "callback.badTime": "Kies een tijdstip tussen één minuut en 30 dagen vanaf nu.",
+  "callback.remove": "Herinnering verwijderen",
+  "callback.removed": "Herinnering verwijderd",
+  "callback.note": "Alleen u ziet deze herinnering.",
+  "callback.dueTitle": "{name} terugbellen",
+  "callback.dueVoice": "Gemiste spraakoproep · {time}",
+  "callback.dueVideo": "Gemiste videooproep · {time}",
+  "callback.call": "{name} bellen",
+  "callback.dismiss": "Herinnering sluiten",
+  "callback.alertVoice": "U heeft een herinnering ingesteld voor de gemiste spraakoproep van {name}.",
+  "callback.alertVideo": "U heeft een herinnering ingesteld voor de gemiste videooproep van {name}.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

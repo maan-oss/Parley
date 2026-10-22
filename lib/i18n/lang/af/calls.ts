@@ -466,4 +466,66 @@ export const af: Translation<typeof en> = {
   "effects.bg.forest": "Woud",
   "effects.bg.mountains": "Berge",
   "info.title": "Oproepbesonderhede",
+  "guest.label": "{name} (Gas)",
+  "guest.nameLabel": "U naam",
+  "guest.namePlaceholder": "Tik u naam",
+  "guest.note": "U het nie ’n Parley-rekening nodig nie. Die gasheer laat u in, en die oproep is end-tot-end geënkripteer.",
+  "guest.signIn": "Meld eerder by Parley aan",
+  "guest.openParley": "Maak Parley oop",
+  "guest.leftTitle": "U het die oproep verlaat",
+  "guest.leftThanks": "Dankie dat u by {name} se oproep aangesluit het.",
+  "guest.leftThanksAnon": "Dankie dat u by die oproep aangesluit het.",
+  "guest.rejoin": "Sluit weer aan",
+  "guest.getParley": "Kry Parley",
+  "screening.title": "{name} sif oproepe van mense wat hulle nie ken nie",
+  "screening.text": "Sê wie u is en waarom u bel. {name} sien u woorde wanneer dit lui, en besluit of hulle antwoord.",
+  "screening.label": "Waarom u bel",
+  "screening.placeholder": "Hallo, dis…",
+  "screening.speak": "Praat",
+  "screening.stopSpeaking": "Hou op",
+  "screening.listening": "Luister…",
+  "screening.send": "Stuur",
+  "screening.sending": "Stuur tans…",
+  "screening.left": "{count} oor",
+  "screening.sent": "Aan {name} gestuur",
+  "screening.status": "U oproep word gesif",
+  "screening.ring": "Gesifte oproep",
+  "screening.ringNote": "Nie in u kontakte nie",
+  "callback.remind": "Herinner my",
+  "callback.remindLong": "Herinner my om terug te bel",
+  "callback.title": "Herinner my om {name} terug te bel",
+  "callback.in30": "Oor 30 minute",
+  "callback.in2h": "Oor 2 uur",
+  "callback.evening": "Vanaand",
+  "callback.tomorrow": "Môreoggend",
+  "callback.custom": "Kies ’n datum en tyd",
+  "callback.date": "Datum",
+  "callback.time": "Tyd",
+  "callback.setAction": "Stel herinnering",
+  "callback.setFor": "Herinnering gestel vir {when}",
+  "callback.bubble": "Herinnering · {when}",
+  "callback.tomorrowAt": "Môre, {time}",
+  "callback.dayAt": "{day}, {time}",
+  "callback.badTime": "Kies ’n tyd van een minuut tot 30 dae van nou af.",
+  "callback.remove": "Verwyder herinnering",
+  "callback.removed": "Herinnering verwyder",
+  "callback.note": "Net u sien hierdie herinnering.",
+  "callback.dueTitle": "Bel {name} terug",
+  "callback.dueVoice": "Gemiste stemoproep · {time}",
+  "callback.dueVideo": "Gemiste video-oproep · {time}",
+  "callback.call": "Bel {name}",
+  "callback.dismiss": "Maak herinnering toe",
+  "callback.alertVoice": "U het ’n herinnering gestel vir {name} se gemiste stemoproep.",
+  "callback.alertVideo": "U het ’n herinnering gestel vir {name} se gemiste video-oproep.",
+  "effects.tab.effects": "Effects", // en
+  "effects.fx.puppy": "Puppy ears", // en
+  "effects.fx.cat": "Cat ears", // en
+  "effects.fx.sunglasses": "Sunglasses", // en
+  "effects.fx.crown": "Crown", // en
+  "effects.fx.hearts": "Hearts", // en
+  "effects.fx.tears": "Tears", // en
+  "effects.fx.underwater": "Underwater", // en
+  "effects.fx.karaoke": "Karaoke", // en
+  "effects.fx.sunnyDay": "Sunny day", // en
+  "effects.fx.confetti": "Confetti", // en
 };

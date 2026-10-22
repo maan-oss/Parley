@@ -228,9 +228,10 @@ try {
   await signUp(E, EVE);
   const eveId = await userIdOf(EVE.handle);
   await E.goto(`${BASE}/settings/privacy`);
-  const silence = E.getByRole("switch", { name: "Silence unknown callers", exact: true });
-  await silence.click();
-  await check("Eve turns on Silence unknown callers", E.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Silence unknown callers"]')?.getAttribute("aria-checked") === "true", null, { timeout: 8000 }));
+  // Calls from unknown people → Silence unknown callers, as WhatsApp's switch.
+  await E.getByRole("button", { name: /^Calls from unknown people/ }).click();
+  await E.getByRole("radio", { name: /^Silence unknown callers/ }).click();
+  await check("Eve turns on Silence unknown callers", E.getByRole("button", { name: /^Calls from unknown people.*Silence unknown callers/ }).waitFor({ timeout: 8000 }));
   await storedSetting(eveId, "silenceUnknownCalls", true);
 
   const placeCall = (page, calleeId) =>
@@ -251,8 +252,9 @@ try {
 
   // The same kind of call rings once the setting is off. Ben makes it: Dee's silenced call is still open for a while.
   await E.goto(`${BASE}/settings/privacy`);
-  await E.getByRole("switch", { name: "Silence unknown callers", exact: true }).click();
-  await E.waitForFunction(() => document.querySelector('[role="switch"][aria-label="Silence unknown callers"]')?.getAttribute("aria-checked") === "false", null, { timeout: 8000 });
+  await E.getByRole("button", { name: /^Calls from unknown people/ }).click();
+  await E.getByRole("radio", { name: /^Ring as usual/ }).click();
+  await E.getByRole("button", { name: /^Calls from unknown people.*Ring as usual/ }).waitFor({ timeout: 8000 });
   await storedSetting(eveId, "silenceUnknownCalls", false);
   await placeCall(B, eveId);
   await check("with the setting off, the call rings for Eve", E.getByRole("dialog", { name: "Incoming call" }).waitFor({ timeout: T }));
