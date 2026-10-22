@@ -257,7 +257,8 @@ export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, d
         )}
       </AnimatePresence>
 
-      {!mine && isGroup && <div className="w-7 shrink-0 self-end">{!groupNext && <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={28} />}</div>}
+      {/* The gutter for the sender's photo in a group. The photo itself sits with the bubble below. */}
+      {!mine && isGroup && <div aria-hidden className="w-7 shrink-0" />}
 
       {desktop && mine && !picking && !inert && (
         <HoverTools
@@ -309,7 +310,16 @@ export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, d
         {quoted && !m.deleted && <ReplyQuote quoted={quoted} mine={mine} state={state} onJump={onJump} />}
         <OutgoingCtx.Provider value={outgoing ?? null}>
           <PinnedCtx.Provider value={pinned && !m.deleted}>
-            {body}
+            {/* In a group, the sender's photo sits beside the first bubble of their run, level with its top, where the
+                tail and their name are, as WhatsApp does: photo, name and tail mark the same message. */}
+            <div className="relative max-w-full">
+              {!mine && isGroup && !groupPrev && (
+                <span data-sender-photo className="absolute top-0 -start-9">
+                  <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={28} />
+                </span>
+              )}
+              {body}
+            </div>
           </PinnedCtx.Provider>
           <FailedLine mine={mine} />
         </OutgoingCtx.Provider>
@@ -599,6 +609,7 @@ export function Tail({ mine }: { mine: boolean }) {
   return (
     <svg
       aria-hidden
+      data-tail
       viewBox="0 0 10 14"
       className={cn(
         "pointer-events-none absolute top-0 h-3.5 w-2.5",
