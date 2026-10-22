@@ -7,7 +7,8 @@ import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, Circl
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { hueGradient, isLightStatus, statusBackground } from "@/lib/look";
-import { StickerArt } from "./sticker-art";
+import { StickerArt, stickerName } from "./sticker-art";
+import { stickerLook, stickerSrc } from "@/lib/stickers";
 import { clock } from "@/lib/format";
 import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
@@ -613,8 +614,8 @@ export function Tail({ mine }: { mine: boolean }) {
 // the words keep a straight edge. Inside, the time and ticks keep the interface's order. Reactions hang off the
 // other corner (see reactionsAtEnd).
 // `onMedia` puts it in a dark pill in the corner of a photo; `pill` is the same pill where its parent places it (a video
-// message lays it out beside its length).
-function Stamp({ m, mine, inline, onMedia, onPage, pill }: { m: Message; mine: boolean; inline?: boolean; onMedia?: boolean; onPage?: boolean; pill?: boolean }) {
+// message lays it out beside its length). `soft` is a light pill for something standing on the chat itself (a sticker).
+function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; mine: boolean; inline?: boolean; onMedia?: boolean; onPage?: boolean; pill?: boolean; soft?: boolean }) {
   const { t, format, dir } = useI18n();
   const failed = !!useOutgoing()?.error;
   const pinned = useContext(PinnedCtx);
@@ -627,7 +628,9 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill }: { m: Message; mine: b
         !inline && !dark && "justify-end",
         dark && "pointer-events-none h-6 rounded-full bg-black/45 px-2 text-white backdrop-blur-sm",
         onMedia && "absolute end-1.5 bottom-1.5",
-        !dark && (mine && !onPage ? "text-current opacity-70" : "text-muted-foreground"),
+        soft &&
+          "pointer-events-none h-[22px] rounded-full bg-[color-mix(in_oklab,var(--bubble-in)_88%,transparent)] px-2 shadow-[inset_0_0_0_1px_rgb(31_29_26/0.06),0_1px_3px_rgb(31_29_26/0.1)] backdrop-blur-sm",
+        !dark && (mine && !onPage && !soft ? "text-current opacity-70" : "text-muted-foreground"),
       )}
     >
       <span dir={dir} className="flex items-center gap-1">
@@ -638,7 +641,7 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill }: { m: Message; mine: b
         <time dir="ltr" dateTime={new Date(m.createdAt).toISOString()} suppressHydrationWarning className="tabular-nums">
           {format.clock(m.createdAt)}
         </time>
-        {mine && !m.deleted && (failed ? <AlertCircle aria-label={t("thread.send.notSent")} className="size-[14px] text-[#ff8a6b]" /> : <TickMark ticks={m.ticks} tone={dark ? "media" : onPage ? "page" : "bubble"} />)}
+        {mine && !m.deleted && (failed ? <AlertCircle aria-label={t("thread.send.notSent")} className="size-[14px] text-[#ff8a6b]" /> : <TickMark ticks={m.ticks} tone={dark ? "media" : onPage || soft ? "page" : "bubble"} />)}
       </span>
     </span>
   );
@@ -878,17 +881,48 @@ function Content({
       return <LocationBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} />;
 
     case "sticker":
-      return (
-        <div className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
-          {hasHeader && <div className="mb-1 max-w-[260px]">{header}</div>}
-          <StickerArt className="w-[124px]" glyph={m.meta.glyph ?? ""} hue={m.meta.hue ?? 200} motion={m.meta.motion} />
-          <div className="mt-1 self-end px-1"><Stamp m={m} mine={mine} onPage /></div>
-        </div>
-      );
+      return <StickerMessage m={m} mine={mine} header={hasHeader ? header : null} />;
 
     default:
       return null;
   }
+}
+
+// A sticker stands on its own, as in WhatsApp and Telegram: no bubble and no tile, about 140 pixels on a phone, with its
+// time on a small pill at its foot. A built-in one plays while it's on screen (sticker-art.tsx). One from before the
+// animated packs shows as the built-in sticker of the same emoji, or as the emoji itself when there isn't one. One of
+// the sender's own shows its upload's progress over it while it goes.
+function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header: ReactNode }) {
+  const { t } = useI18n();
+  const out = useOutgoing();
+  const look = stickerLook(m.meta);
+  const alt = look?.kind === "pack" ? stickerName(look.sticker, t) : t("thread.preview.sticker");
+  return (
+    <div className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
+      {header && <div className="mb-1 max-w-[260px]">{header}</div>}
+      <div className="relative size-[140px] md:size-[156px]" data-sticker-message={look?.kind ?? "none"}>
+        {look ? (
+          <StickerArt look={look} alt={alt} className={cn(out?.error && "opacity-60")} />
+        ) : (
+          <span className="grid size-full place-items-center rounded-[28px] border border-dashed border-foreground/15 text-[13px] text-muted-foreground">{alt}</span>
+        )}
+        {out && (out.progress !== null || out.error) && (
+          <span className="absolute inset-0 grid place-items-center" onClick={(e) => e.stopPropagation()}>
+            {out.progress !== null ? <UploadRing value={out.progress} onCancel={out.onCancel} /> : retryable(out.error) ? <RetryDisc onRetry={out.onRetry} /> : null}
+          </span>
+        )}
+        <span className="absolute end-0.5 bottom-0.5">
+          <Stamp m={m} mine={mine} soft />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+// The picture a reply's quote shows for a sticker: a built-in one's first frame, or the sender's own picture.
+function stickerThumb(m: Message): string | null {
+  const look = stickerLook(m.meta);
+  return look?.kind === "pack" ? stickerSrc(look.sticker.id, true) : look?.kind === "custom" ? look.src : null;
 }
 
 // A photo tile at its natural shape, capped to a comfortable size.
@@ -1095,6 +1129,7 @@ export function quoteThumb(m: Message): string | null {
   if (m.kind === "image") return m.meta.src ?? null;
   if (m.kind === "album") return m.meta.items?.[0]?.src ?? null;
   if (m.kind === "video") return m.meta.poster ?? null;
+  if (m.kind === "sticker") return stickerThumb(m);
   return null;
 }
 

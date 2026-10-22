@@ -227,7 +227,6 @@ export const ko: Translation<typeof en> = {
   "emoji.tone5": "어두운 피부",
   "composer.keyboard": "키보드 표시",
   "gif.search": "GIF 검색",
-  "gif.notSetUp": "이 서버에서는 아직 GIF를 사용할 수 없어요. 서버 운영자가 GIPHY_API_KEY를 추가해야 해요.",
   "gif.none": "GIF를 찾지 못했어요.",
   "gif.send": "이 GIF 보내기",
   "gif.powered": "GIPHY 제공",
@@ -236,19 +235,6 @@ export const ko: Translation<typeof en> = {
   "contactSheet.contacts": "연락처",
   "contactSheet.noMatch": "아직 일치하는 사람이 없어요.",
   "contactSheet.empty": "누군가와 채팅하거나 통화하면 여기에 연락처가 나타나요.",
-  "sticker.title": "스티커와 움직임",
-  "sticker.motion": "움직임",
-  "sticker.send": "{glyph} 스티커 보내기",
-  "sticker.sendMotion": "{name} 움직임 스티커 보내기",
-  "sticker.note": "움직이는 스티커가 기본으로 들어 있어요. 채팅에서 반복 재생돼요.",
-  "sticker.wave": "안녕",
-  "sticker.pop": "야호",
-  "sticker.spin": "회전",
-  "sticker.bounce": "튕기기",
-  "sticker.pulse": "사랑",
-  "sticker.shake": "흔들기",
-  "sticker.float": "둥둥",
-  "sticker.flicker": "반짝",
   "wallpaper.title": "채팅 테마",
   "wallpaper.applied": "{name} 적용됨",
   "wallpaper.chatOnly": "채팅 테마는 이 채팅에만 적용돼요.",
@@ -355,4 +341,37 @@ export const ko: Translation<typeof en> = {
   "wallpaper.blush": "블러시",
   "wallpaper.peach": "피치",
   "wallpaper.butter": "버터",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };

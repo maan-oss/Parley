@@ -2,18 +2,18 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clock3, Hand, Heart, ImageOff, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
+import { Check, Clock3, Hand, Heart, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { MOTION_STICKERS, STICKER_PACKS, type StickerPackId, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, type StatusBackground } from "@/lib/look";
+import { STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, type StatusBackground } from "@/lib/look";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
-import type { Chat, Id, Meta, MotionName, User } from "@/lib/types";
+import type { Chat, Id, Meta, User } from "@/lib/types";
 import { findPeople, placeAtSpot, saveGif, searchGifs, type GifResult } from "@/app/actions";
 import { LIVE_DURATIONS } from "@/lib/message-meta";
 import { roundCoord } from "@/lib/meet";
 import { useApp } from "./provider";
 import { Avatar, Button, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
 import { MapArt, PinMark, mapSeed } from "./messages";
-import { StickerArt } from "./sticker-art";
+import { StickerPanel, type StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";
 import { LocateFixed } from "lucide-react";
@@ -56,28 +56,6 @@ export function wallpaperName(id: string, t: Translate): string {
   const key = WALLPAPER_NAMES[id];
   return key ? t(key) : t("settings.wallpaper.plain");
 }
-
-const STICKER_PACK_NAMES: Record<StickerPackId, Key> = {
-  moods: "media.sticker.pack.moods",
-  critters: "media.sticker.pack.critters",
-  treats: "media.sticker.pack.treats",
-};
-
-// A motion sticker's name, for the button that sends it. One not listed here keeps its English label from lib/look.ts.
-const MOTION_STICKER_NAMES: Record<string, Key> = {
-  hi: "media.sticker.hi",
-  love: "media.sticker.love",
-  lol: "media.sticker.lol",
-  yay: "media.sticker.yay",
-  lit: "media.sticker.lit",
-  woo: "media.sticker.woo",
-  aww: "media.sticker.aww",
-  boo: "media.sticker.boo",
-  ball: "media.sticker.ball",
-  up: "media.sticker.up",
-  star: "media.sticker.star",
-  waddle: "media.sticker.waddle",
-};
 
 const STATUS_BACKGROUND_NAMES: Record<StatusBackground, Key> = {
   teal: "status.bg.teal",
@@ -141,6 +119,11 @@ function rememberCategory(category: EmojiCategory | "recent") {
   memory.category = category;
 }
 
+// Where a section starts in a scrolling list, as the list's scrollTop that brings it to the top.
+function offsetIn(list: HTMLElement, el: HTMLElement): number {
+  return el.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+}
+
 const CATEGORY_ICONS: Record<EmojiCategory | "recent", typeof Smile> = {
   recent: Clock3,
   smileys: Smile,
@@ -165,17 +148,20 @@ const CATEGORY_NAMES: Record<EmojiCategory | "recent", Key> = {
 };
 
 // Emoji, GIFs and stickers in one panel, as in WhatsApp. Emoji: a search, the ones used lately, a skin tone, and
-// the categories in one scrolling list that the bar along the top follows and jumps through. GIFs and stickers
-// get their tabs only where they can be sent. The panel keeps its tab between openings. Picking an emoji doesn't
-// take the focus from the message box, so several can go in one after another.
+// the categories in one scrolling list that the bar along the top follows and jumps through. Stickers: see
+// sticker-panel.tsx. GIFs and stickers get their tabs only where they can be sent, and GIFs only when this server
+// can search GIPHY. The panel keeps its tab between openings. Picking an emoji doesn't take the focus from the
+// message box, so several can go in one after another.
 export function EmojiPanel({
   onPick,
   onGif,
   onSticker,
+  onCreateSticker,
 }: {
   onPick: (emoji: string) => void;
   onGif?: (gif: GifPick) => void;
-  onSticker?: (glyph: string, hue: number, motion?: MotionName) => void;
+  onSticker?: (pick: StickerPick) => void;
+  onCreateSticker?: () => void;
 }) {
   const { t } = useI18n();
   const tabs: PickerTab[] = ["emoji", ...(onGif ? (["gif"] as const) : []), ...(onSticker ? (["stickers"] as const) : [])];
@@ -209,8 +195,15 @@ export function EmojiPanel({
           ))}
         </div>
       )}
-      <div className="h-[296px] md:h-[312px]">
-        {tab === "gif" && onGif ? <GifPanel onPick={onGif} /> : tab === "stickers" && onSticker ? <StickerGrid onPick={onSticker} /> : <EmojiGrid onPick={onPick} />}
+      {/* A little taller where stickers can be picked, so a pack shows more than two rows. */}
+      <div className={onSticker ? "h-[320px] md:h-[340px]" : "h-[296px] md:h-[312px]"}>
+        {tab === "gif" && onGif ? (
+          <GifPanel onPick={onGif} />
+        ) : tab === "stickers" && onSticker ? (
+          <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} />
+        ) : (
+          <EmojiGrid onPick={onPick} />
+        )}
       </div>
     </div>
   );
@@ -238,7 +231,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   useLayoutEffect(() => {
     const list = listRef.current;
     const el = list?.querySelector<HTMLElement>(`[data-section="${memory.category ?? ""}"]`);
-    if (list && el) list.scrollTop = el.offsetTop - list.offsetTop;
+    if (list && el) list.scrollTop = offsetIn(list, el);
   }, []);
 
   const pick = (e: string) => {
@@ -260,14 +253,14 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     if (!list || !el) return;
     rememberCategory(c);
     setActive(c);
-    list.scrollTo({ top: el.offsetTop - list.offsetTop, behavior: "smooth" });
+    list.scrollTo({ top: offsetIn(list, el), behavior: "smooth" });
   };
   const onScroll = () => {
     const list = listRef.current;
     if (!list) return;
     let current = sections[0];
     for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
-      if (el.offsetTop - list.offsetTop <= list.scrollTop + 12) current = el.dataset.section as EmojiCategory | "recent";
+      if (offsetIn(list, el) <= list.scrollTop + 12) current = el.dataset.section as EmojiCategory | "recent";
     }
     if (current !== active) {
       rememberCategory(current);
@@ -398,47 +391,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   );
 }
 
-// The built-in stickers in the panel's Stickers tab: three packs of still ones, then the ones that move.
-function StickerGrid({ onPick }: { onPick: (glyph: string, hue: number, motion?: MotionName) => void }) {
-  const { t } = useI18n();
-  const heading = "px-0.5 pt-3.5 pb-2 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase";
-  // The lift on hover and the press are on the button; the tile inside clips its own glyph.
-  const tile = "block w-full rounded-[28%] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.92]";
-  return (
-    <div className="h-full overflow-y-auto overscroll-contain px-3 pb-3">
-      {STICKER_PACKS.map((pack) => (
-        <section key={pack.id} aria-labelledby={`sticker-pack-${pack.id}`}>
-          <h4 id={`sticker-pack-${pack.id}`} className={heading}>{t(STICKER_PACK_NAMES[pack.id])}</h4>
-          <div className="grid grid-cols-4 gap-2.5">
-            {pack.stickers.map((s) => (
-              <button key={s.glyph} type="button" onClick={() => onPick(s.glyph, s.hue)} className={tile} aria-label={t("thread.sticker.send", { glyph: s.glyph })}>
-                <StickerArt glyph={s.glyph} hue={s.hue} />
-              </button>
-            ))}
-          </div>
-        </section>
-      ))}
-      <section aria-labelledby="sticker-pack-motion">
-        <h4 id="sticker-pack-motion" className={heading}>{t("thread.sticker.motion")}</h4>
-        <div className="grid grid-cols-4 gap-2.5">
-          {MOTION_STICKERS.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => onPick(m.glyph, m.hue, m.motion)}
-              className={tile}
-              aria-label={t("thread.sticker.sendMotion", { name: MOTION_STICKER_NAMES[m.id] ? t(MOTION_STICKER_NAMES[m.id]) : m.label })}
-            >
-              <StickerArt glyph={m.glyph} hue={m.hue} motion={m.motion} />
-            </button>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
-}
-
-// Search GIPHY. Works only when the server has a GIPHY_API_KEY; otherwise it says so.
+// Search GIPHY. The tab is there only when the server has a GIPHY_API_KEY (components/parley/features.tsx).
 function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
@@ -475,14 +428,7 @@ function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
         <Search size={15} className="shrink-0 text-muted-foreground" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("thread.gif.search")} aria-label={t("thread.gif.search")} className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground" />
       </label>
-      {current && !current.configured ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center" role="note">
-          <span className="grid size-12 place-items-center rounded-[16px] bg-foreground/[0.06] text-muted-foreground">
-            <ImageOff size={22} strokeWidth={1.6} />
-          </span>
-          <p className="max-w-[32ch] text-[13.5px] leading-relaxed text-muted-foreground">{t("thread.gif.notSetUp")}</p>
-        </div>
-      ) : !current ? (
+      {!current ? (
         <div className="grid flex-1 grid-cols-3 gap-1.5 md:grid-cols-4" aria-busy="true" aria-label={t("common.loading")}>
           {Array.from({ length: 9 }, (_, i) => (
             <span key={i} className="animate-pulse rounded-[12px] bg-foreground/[0.06]" />

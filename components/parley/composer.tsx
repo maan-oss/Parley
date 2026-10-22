@@ -31,6 +31,10 @@ import { HoldBar, LockPill, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecor
 import { RecordFace, VideoLockedBar, VideoNoteStage, setRecordMode, useRecordMode, useVideoNoteRecorder, type VideoNoteTake } from "./video-note-recorder";
 import { useI18n } from "./i18n";
 import { SPEECH_LANG } from "./transcript";
+import { useFeatures } from "./features";
+import { StickerMaker, STICKER_SIDE } from "./sticker-maker";
+import type { StickerPick } from "./sticker-panel";
+import { addOwnSticker, noteStickerSent, pictureBlob, pictureRef } from "@/lib/sticker-store";
 
 // The same picture as a JPEG Blob, the way photos in an album go up. In full quality the file goes up as it was taken.
 async function imageToBlob(file: File, fullQuality: boolean, maxSide = 1280): Promise<{ blob: Blob; w: number; h: number }> {
@@ -212,6 +216,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const [editor, setEditor] = useState<{ file: File; viewOnce: boolean; seed: string } | null>(null);
   // Videos chosen in the gallery, each shown before it goes (VideoSend), one after another. `src` is the clip's preview.
   const [clips, setClips] = useState<{ id: string; file: File; src: string }[]>([]);
+  // The sticker maker, for the photo chosen from the Stickers tab's Create tile.
+  const [stickerPhoto, setStickerPhoto] = useState<File | null>(null);
+  const { gifs } = useFeatures();
   // The photo tray: several photos chosen at once, before they go (PhotoTray).
   const [tray, setTray] = useState<TrayPhoto[] | null>(null);
   // The @ list in a group: where the "@" is, what has been typed after it, and which row is picked.
@@ -290,6 +297,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       if (e.key !== "Escape") return;
       const el = e.target as HTMLElement | null;
       if (el instanceof HTMLInputElement && el.value && panelRef.current?.contains(el)) return;
+      // A sticker's menu inside the panel closes first (sticker-panel.tsx).
+      if (panelRef.current?.querySelector("[data-sticker-menu-open]")) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       setPanel(null);
@@ -931,6 +940,47 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     );
   };
 
+  // ----- Stickers -----
+
+  // A built-in sticker goes as its id alone (lib/stickers.ts), sealed like any message. A picture sticker (one made here,
+  // or someone's kept as a favourite) goes the way a photo does: sealed and uploaded, then the message points at it. A
+  // new copy of the bytes each time, so each send is its own upload.
+  const sendPictureSticker = (picture: Blob) => {
+    const blob = new Blob([picture], { type: picture.type || "image/webp" });
+    const preview = URL.createObjectURL(blob);
+    const size = { w: STICKER_SIDE, h: STICKER_SIDE };
+    sendFiles(
+      { kind: "sticker", meta: { src: preview, ...size }, replyToId: reply },
+      async (report, signal) => {
+        const id = mediaIdFor(blob);
+        const res = await uploadMessageBlob(id, blob, { signal, onProgress: report });
+        return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...size } } : res;
+      },
+      () => URL.revokeObjectURL(preview),
+    );
+  };
+  const sendSticker = (pick: StickerPick) => {
+    setPanel(null);
+    if (pick.kind === "pack") {
+      sendTo({ kind: "sticker", meta: { sticker: pick.id }, replyToId: reply });
+      onCancelReply();
+      noteStickerSent(pick.id);
+      return;
+    }
+    const picture = pictureBlob(pick.id);
+    if (!picture) return;
+    sendPictureSticker(picture);
+    noteStickerSent(pictureRef(pick.id));
+  };
+  // A sticker made from a photo is kept under Your stickers, then sent.
+  const sendMadeSticker = async (blob: Blob) => {
+    setStickerPhoto(null);
+    sendPictureSticker(blob);
+    const id = await addOwnSticker(blob).catch(() => null);
+    if (id) noteStickerSent(pictureRef(id));
+  };
+  const stickerInput = useRef<HTMLInputElement>(null);
+
   const gallery = useFileInput("image/*,video/*", true, onGallery);
   const camera = useFileInput("image/*;capture=camera", false, onImages);
   const docs = useFileInput(".pdf,.doc,.docx,.txt,.xlsx,.pptx,.zip", false, onDocs);
@@ -1006,7 +1056,20 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       {camera.input}
       {docs.input}
       {audio.input}
-
+      <input
+        ref={stickerInput}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        data-sticker-input
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          if (!f.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
+          setStickerPhoto(f);
+        }}
+      />
       {/* While a video message records: the camera, large and round over the chat (under this dock). */}
       <AnimatePresence>
         {noteOn && (
@@ -1152,28 +1215,32 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             <motion.div
               key="emoji"
               ref={panelRef}
-              className="absolute inset-x-0 bottom-full z-30 mb-2 origin-bottom md:end-auto md:w-[420px] md:origin-bottom-left rtl:md:origin-bottom-right"
+              // On a phone the panel stands where the keyboard would, so the chat doesn't show through between it and the
+              // message box: a surface of the page's own colour fills in behind both, down to the foot of the screen
+              // (under the box, which sits a layer above), as the keyboard's own tray would.
+              className="absolute inset-x-0 bottom-full z-10 mb-2 origin-bottom md:end-auto md:z-30 md:w-[420px] md:origin-bottom-left rtl:md:origin-bottom-right"
               initial={{ opacity: 0, y: 14, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.97, transition: fadeFast }}
               transition={spring}
             >
+              {!desktop && <span aria-hidden data-panel-tray className="absolute -inset-x-3 -top-5 -bottom-[480px] -z-10 bg-[linear-gradient(to_bottom,transparent,var(--background)_18px)]" />}
               <EmojiPanel
                 onPick={insertEmoji}
-                onSticker={
-                  broadcast
-                    ? undefined
-                    : (glyph, hue, m) => {
+                onSticker={broadcast ? undefined : sendSticker}
+                onCreateSticker={() => {
+                  setPanel(null);
+                  stickerInput.current?.click();
+                }}
+                onGif={
+                  gifs
+                    ? (gif) => {
                         setPanel(null);
-                        sendTo({ kind: "sticker", meta: { glyph, hue, motion: m }, replyToId: reply });
+                        sendTo({ kind: "image", body: "", meta: { src: gif.src, w: gif.w, h: gif.h }, replyToId: reply });
                         onCancelReply();
                       }
+                    : undefined
                 }
-                onGif={(gif) => {
-                  setPanel(null);
-                  sendTo({ kind: "image", body: "", meta: { src: gif.src, w: gif.w, h: gif.h }, replyToId: reply });
-                  onCancelReply();
-                }}
               />
             </motion.div>
           )}
@@ -1469,6 +1536,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       <EventSheet open={sheet === "event"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "event", meta })} />
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
+      <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(blob) => void sendMadeSticker(blob)} />
       <AnimatePresence>
         {tray && (
           <PhotoTray

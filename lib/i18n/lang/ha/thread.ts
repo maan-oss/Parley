@@ -227,7 +227,6 @@ export const ha: Translation<typeof en> = {
   "emoji.tone5": "Duhu",
   "composer.keyboard": "Nuna madannai",
   "gif.search": "Bincika GIF",
-  "gif.notSetUp": "Ba a saita GIF a wannan sabar ba tukuna. Mai sabar yana buƙatar ƙara GIPHY_API_KEY.",
   "gif.none": "Ba a sami GIF ba.",
   "gif.send": "Aika wannan GIF",
   "gif.powered": "GIPHY ne ke samar da shi",
@@ -236,19 +235,6 @@ export const ha: Translation<typeof en> = {
   "contactSheet.contacts": "Abokan hulɗa",
   "contactSheet.noMatch": "Babu wanda ya dace tukuna.",
   "contactSheet.empty": "Abokan hulɗarku suna bayyana a nan da zarar kun yi hira ko kira wani.",
-  "sticker.title": "Sitika da motsi",
-  "sticker.motion": "Motsi",
-  "sticker.send": "Aika sitika {glyph}",
-  "sticker.sendMotion": "Aika sitikan motsi na {name}",
-  "sticker.note": "Sitikan motsi, an gina su a ciki. Suna maimaita kansu a hira.",
-  "sticker.wave": "Sannu",
-  "sticker.pop": "Murna",
-  "sticker.spin": "Juyawa",
-  "sticker.bounce": "Tsalle",
-  "sticker.pulse": "Soyayya",
-  "sticker.shake": "Girgiza",
-  "sticker.float": "Shawagi",
-  "sticker.flicker": "Kunna",
   "wallpaper.title": "Salon hira",
   "wallpaper.applied": "An yi amfani da {name}",
   "wallpaper.chatOnly": "Salon hira yana aiki ga wannan hira kawai.",
@@ -355,4 +341,37 @@ export const ha: Translation<typeof en> = {
   "wallpaper.blush": "Ruwan hoda",
   "wallpaper.peach": "Ruwan lemu",
   "wallpaper.butter": "Man shanu",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };

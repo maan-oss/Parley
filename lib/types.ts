@@ -21,7 +21,6 @@ export type Ticks = "sending" | "sent" | "delivered" | "read";
 export type ChatKind = "direct" | "group" | "announcement";
 export type CallMedia = "voice" | "video";
 export type CallResult = "answered" | "missed" | "declined";
-export type MotionName = "wave" | "pop" | "spin" | "bounce" | "pulse" | "shake" | "float" | "flicker";
 // The app is white only, so light is the one theme.
 export type ThemeMode = "light";
 export type Disappearing = "off" | "24h" | "7d" | "90d";
@@ -128,10 +127,14 @@ export interface Meta {
   // An encrypted poll's votes: each voter's whole selection, sealed with the poll's key (lib/e2e/poll.ts). The server keeps these
   // in each copy and never reads them; a plain poll keeps its votes in options instead.
   votes?: Record<Id, string>;
-  // stickers and text backgrounds
+  // A built-in sticker's id (lib/stickers.ts). A sticker of the sender's own is a picture instead (src, w and h).
+  sticker?: string;
+  // Stickers from before the animated packs: an emoji drawn on a colour, some of them moving in a loop (`motion`, one
+  // of eight names). They now show as the built-in sticker of the same emoji (lib/stickers.ts, stickerLook). Also
+  // text backgrounds.
   glyph?: string;
   hue?: number;
-  motion?: MotionName;
+  motion?: string;
   // A reply to a status update: what the update looked like, filled in by the server.
   status?: StatusQuote;
   // View once: a photo or video each recipient can open one time. The server refuses the file after that.

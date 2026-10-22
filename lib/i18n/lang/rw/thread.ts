@@ -227,7 +227,6 @@ export const rw: Translation<typeof en> = {
   "emoji.tone5": "Yirabura",
   "composer.keyboard": "Erekana ikibaho cy’inyuguti",
   "gif.search": "Shakisha GIF",
-  "gif.notSetUp": "GIF ntiziragera kuri iyi seriveri. Nyirayo akeneye kongeramo GIPHY_API_KEY.",
   "gif.none": "Nta GIF yabonetse.",
   "gif.send": "Ohereza iyi GIF",
   "gif.powered": "Byatanzwe na GIPHY",
@@ -236,19 +235,6 @@ export const rw: Translation<typeof en> = {
   "contactSheet.contacts": "Abo muvugana",
   "contactSheet.noMatch": "Nta muntu uhuye n’ibyo kugeza ubu.",
   "contactSheet.empty": "Abo muvugana bazagaragara hano nimumara kuvugana cyangwa guhamagarana.",
-  "sticker.title": "Ibisitikeri n’imigendere",
-  "sticker.motion": "Imigendere",
-  "sticker.send": "Ohereza isitikeri {glyph}",
-  "sticker.sendMotion": "Ohereza isitikeri y’imigendere ya {name}",
-  "sticker.note": "Ibisitikeri bigenda, biri muri porogaramu. Bisubiramo mu kiganiro.",
-  "sticker.wave": "Muraho",
-  "sticker.pop": "Yee",
-  "sticker.spin": "Kuzunguruka",
-  "sticker.bounce": "Gusimbuka",
-  "sticker.pulse": "Urukundo",
-  "sticker.shake": "Guhinda",
-  "sticker.float": "Kureremba",
-  "sticker.flicker": "Byaka",
   "wallpaper.title": "Insanganyamatsiko y’ikiganiro",
   "wallpaper.applied": "{name} yashyizweho",
   "wallpaper.chatOnly": "Insanganyamatsiko z’ibiganiro zireba iki kiganiro gusa.",
@@ -355,4 +341,37 @@ export const rw: Translation<typeof en> = {
   "wallpaper.blush": "Iroza ryoroshye",
   "wallpaper.peach": "Icunga ryoroshye",
   "wallpaper.butter": "Amavuta",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };

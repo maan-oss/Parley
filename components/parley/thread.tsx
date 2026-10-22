@@ -10,7 +10,9 @@ import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Video, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
+  Heart, HeartOff,
 } from "lucide-react";
+import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
 import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
@@ -630,6 +632,20 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     // A photo, video, voice message or document can be kept in Message yourself: a forward there, saved to the Files view.
     if (!selfChat && forwardable(m) && isFileMessage(m) && !chat.advancedPrivacy) items.push({ key: "saveFiles", label: t("thread.msg.saveToFiles"), icon: FolderDown, onSelect: () => void saveToFiles({ ...forwardInput(m), forwarded: true }) });
     if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
+    // A sticker can go in the favourites row of the Stickers tab, kept on this device (lib/sticker-store.ts).
+    const stickerRef = m.kind === "sticker" && !outbox[m.id] ? stickerRefOf(m.meta) : null;
+    if (stickerRef) {
+      const fav = isFavourite(stickerRef);
+      items.push({
+        key: "favouriteSticker",
+        label: fav ? t("thread.sticker.removeFavourite") : t("thread.sticker.addFavourite"),
+        icon: fav ? HeartOff : Heart,
+        onSelect: () =>
+          void favouriteSticker(m.meta, !fav).then((ok) =>
+            toast(ok ? (fav ? t("thread.sticker.unfavourited") : t("thread.sticker.favourited")) : t("thread.sticker.favouriteFailed")),
+          ),
+      });
+    }
     if (!chat.exited) {
       // Unpinning is at once; pinning asks for how long it should stay at the top.
       const pinned = isPinned(m, now ?? nowAtMount);

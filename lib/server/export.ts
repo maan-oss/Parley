@@ -9,6 +9,7 @@ import { isViewOnceMedia } from "./view-once";
 import { blobKey, readBlob } from "./blobs";
 import { parseLang, t } from "../i18n";
 import { noticeText } from "../notices";
+import { stickerGlyph } from "../stickers";
 import type { ZipEntry } from "./zip";
 import type { Id, Message, Meta, State } from "../types";
 
@@ -154,7 +155,8 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
     if (m.question) out.question = m.question;
     if (m.options) out.options = await many(m.options, async (o) => ({ text: o.text, votes: await handles(o.votes) }));
     if (m.multi !== undefined) out.multipleChoice = m.multi;
-    if (m.glyph) out.sticker = m.glyph;
+    if (m.sticker) out.sticker = stickerGlyph(m.sticker);
+    else if (m.glyph) out.sticker = m.glyph;
     return out;
   };
 

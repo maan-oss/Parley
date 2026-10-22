@@ -1,0 +1,404 @@
+"use client";
+
+// The Stickers tab of the composer's emoji panel. From the top: a search over the stickers' names, a bar of the
+// sections to jump between, then one scrolling list: Recent (one row), Favourites, Your stickers (with the tile that
+// makes one from a photo) and the six built-in packs (lib/stickers.ts). Every sticker plays while it can be seen
+// (sticker-art.tsx). A long press, or a right click, on a sticker offers Add to favourites, and Delete for one's own.
+// The lists live on this device only (lib/sticker-store.ts).
+
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { Clock3, Heart, HeartOff, ImagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
+import { buzz } from "@/lib/buzz";
+import { cn } from "@/lib/cn";
+import type { Key } from "@/lib/i18n";
+import { ALL_PACK_STICKERS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type StickerPackId } from "@/lib/stickers";
+import { pictureIdOf, pictureRef, removeOwnSticker, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
+import { useI18n } from "./i18n";
+import { useApp } from "./provider";
+import { spring } from "./ui";
+import { PackStickerImage, stickerName } from "./sticker-art";
+
+export type StickerPick = { kind: "pack"; id: string } | { kind: "picture"; id: string };
+
+type Section = "recent" | "favourites" | "yours" | StickerPackId;
+
+const PACK_NAMES: Record<StickerPackId, Key> = {
+  reactions: "media.sticker.pack.reactions",
+  love: "media.sticker.pack.love",
+  celebrate: "media.sticker.pack.celebrate",
+  feelings: "media.sticker.pack.feelings",
+  daily: "media.sticker.pack.daily",
+  animals: "media.sticker.pack.animals",
+};
+
+const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, favourites: Heart, yours: StickerIcon };
+
+// A sticker as the panel lists it: a built-in one, or a picture kept on this device.
+type Cell = { ref: string; pack: PackSticker; url?: undefined; own: false } | { ref: string; pack?: undefined; url: string; own: boolean };
+
+function useShelf(): Shelf {
+  return useSyncExternalStore(subscribeShelf, shelfSnapshot, serverShelf);
+}
+
+function cellOf(ref: string, shelf: Shelf): Cell | null {
+  const pid = pictureIdOf(ref);
+  if (pid) {
+    const url = shelf.urls[pid];
+    return url ? { ref, url, own: shelf.own.includes(pid) } : null;
+  }
+  const pack = packSticker(ref);
+  return pack ? { ref, pack, own: false } : null;
+}
+
+const LONG_PRESS_MS = 450;
+
+// Where a section starts in the list, as the scrollTop that brings it to the top.
+function offsetIn(list: HTMLElement, el: HTMLElement): number {
+  return el.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+}
+
+export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick) => void; onCreate: () => void }) {
+  const { t, dir } = useI18n();
+  const { toast } = useApp();
+  const shelf = useShelf();
+  const [q, setQ] = useState("");
+  const [menu, setMenu] = useState<{ cell: Cell; x: number; y: number; below: boolean; scrollTop: number } | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
+  // A tap outside an open menu only closes it: the sticker under that tap isn't sent.
+  const dismissing = useRef(false);
+
+  const recent = shelf.recent.map((r) => cellOf(r, shelf)).filter((c): c is Cell => !!c);
+  const favourites = shelf.favourites.map((r) => cellOf(r, shelf)).filter((c): c is Cell => !!c);
+  const own = shelf.own.map((id) => cellOf(pictureRef(id), shelf)).filter((c): c is Cell => !!c);
+  const sections: Section[] = [...(recent.length ? (["recent"] as const) : []), ...(favourites.length ? (["favourites"] as const) : []), "yours", ...STICKER_PACKS.map((p) => p.id)];
+  // The list always opens at its top, so Recent is the first thing seen.
+  const [active, setActive] = useState<Section>(sections[0]);
+  const shownActive = sections.includes(active) ? active : sections[0];
+
+  const needle = q.trim().toLocaleLowerCase();
+  const results = needle
+    ? ALL_PACK_STICKERS.filter((s) => `${stickerName(s, t)} ${s.name} ${s.tags}`.toLocaleLowerCase().includes(needle))
+    : null;
+
+  useEffect(() => () => window.clearTimeout(press.current?.timer), []);
+
+  const jump = (s: Section) => {
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>(`[data-section="${s}"]`);
+    if (!list || !el) return;
+    setActive(s);
+    list.scrollTo({ top: offsetIn(list, el), behavior: "smooth" });
+  };
+
+  const onScroll = () => {
+    const list = listRef.current;
+    if (!list) return;
+    // The list moving away from under an open menu closes it (a scroll that was still arriving as it opened doesn't).
+    if (menu && Math.abs(list.scrollTop - menu.scrollTop) > 6) setMenu(null);
+    let current = sections[0];
+    for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
+      if (offsetIn(list, el) <= list.scrollTop + 12) current = el.dataset.section as Section;
+    }
+    if (current !== active) setActive(current);
+  };
+
+  const pick = (cell: Cell) => {
+    if (cell.pack) onPick({ kind: "pack", id: cell.pack.id });
+    else onPick({ kind: "picture", id: pictureIdOf(cell.ref) ?? "" });
+  };
+
+  // The menu opens over the sticker (under it near the top of the panel), inside the panel's edges.
+  const openMenu = (cell: Cell, target: HTMLElement) => {
+    const root = rootRef.current;
+    if (!root) return;
+    const box = root.getBoundingClientRect();
+    const r = target.getBoundingClientRect();
+    const below = r.top - box.top < 112;
+    const x = Math.min(Math.max(r.left + r.width / 2 - box.left, 112), box.width - 112);
+    setMenu({ cell, x, y: below ? r.bottom - box.top + 4 : r.top - box.top - 4, below, scrollTop: listRef.current?.scrollTop ?? 0 });
+  };
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLButtonElement>, cell: Cell) => {
+    if (e.pointerType === "mouse") return;
+    const target = e.currentTarget;
+    window.clearTimeout(press.current?.timer);
+    const timer = window.setTimeout(() => {
+      if (!press.current) return;
+      press.current.fired = true;
+      buzz(10);
+      openMenu(cell, target);
+    }, LONG_PRESS_MS);
+    press.current = { timer, x: e.clientX, y: e.clientY, fired: false };
+  };
+  const onPointerMove = (e: ReactPointerEvent) => {
+    const p = press.current;
+    if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 8) {
+      window.clearTimeout(p.timer);
+      press.current = null;
+    }
+  };
+  const onPointerEnd = () => {
+    const p = press.current;
+    if (p && !p.fired) {
+      window.clearTimeout(p.timer);
+      press.current = null;
+    }
+  };
+
+  const cellButton = (cell: Cell, key: string, className?: string) => {
+    const label = cell.pack ? t("thread.sticker.sendNamed", { name: stickerName(cell.pack, t) }) : t("thread.sticker.sendPicture");
+    return (
+      <button
+        key={key}
+        type="button"
+        data-sticker={cell.ref}
+        aria-label={label}
+        title={cell.pack ? stickerName(cell.pack, t) : undefined}
+        onClick={() => {
+          // A long press opened the menu: the finger lifting isn't a pick.
+          if (press.current?.fired) {
+            press.current = null;
+            return;
+          }
+          if (dismissing.current) {
+            dismissing.current = false;
+            return;
+          }
+          pick(cell);
+        }}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          openMenu(cell, e.currentTarget);
+        }}
+        onPointerDown={(e) => onPointerDown(e, cell)}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onPointerLeave={onPointerEnd}
+        className={cn(
+          "group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[8%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.06] active:scale-[0.9]",
+          menu?.cell.ref === cell.ref && "bg-foreground/[0.07]",
+          className,
+        )}
+      >
+        {cell.pack ? (
+          <PackStickerImage id={cell.pack.id} className="size-full transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={cell.url} alt="" draggable={false} className="block size-full object-contain transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
+        )}
+      </button>
+    );
+  };
+
+  const grid = "grid grid-cols-4 gap-1 md:grid-cols-5";
+  const heading =
+    // Nearly solid and the list's full width, so stickers scrolling under it don't show through.
+    "sticky top-0 z-[1] -mx-1.5 bg-[color-mix(in_oklab,var(--card)_97%,transparent)] px-3 pt-2.5 pb-1.5 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase backdrop-blur-md";
+  const sectionName = (s: Section): string =>
+    s === "recent" ? t("thread.sticker.recent") : s === "favourites" ? t("thread.sticker.favourites") : s === "yours" ? t("thread.sticker.yours") : t(PACK_NAMES[s]);
+
+  const favourite = menu ? shelf.favourites.includes(menu.cell.ref) : false;
+  const closeMenu = (focusBack = false) => {
+    const ref = menu?.cell.ref;
+    setMenu(null);
+    if (focusBack && ref) rootRef.current?.querySelector<HTMLElement>(`[data-sticker="${CSS.escape(ref)}"]`)?.focus();
+  };
+  const onMenuKey = (e: ReactKeyboardEvent) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMenu(true);
+    }
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      // While a sticker's menu is open, Escape is the menu's (composer.tsx leaves it alone).
+      data-sticker-menu-open={menu ? "" : undefined}
+      className="relative flex h-full flex-col"
+      onPointerDown={(e) => {
+        dismissing.current = false;
+        if (menu && !(e.target as HTMLElement).closest("[data-sticker-menu]")) {
+          dismissing.current = true;
+          setMenu(null);
+        }
+      }}
+    >
+      <div className="px-2 pt-2">
+        <label className="flex h-9 items-center gap-2 rounded-full bg-foreground/[0.06] px-3 transition-colors focus-within:bg-foreground/[0.09]">
+          <Search size={15} className="shrink-0 text-muted-foreground" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && q) {
+                e.stopPropagation();
+                e.nativeEvent.stopImmediatePropagation();
+                setQ("");
+              }
+            }}
+            placeholder={t("thread.sticker.search")}
+            aria-label={t("thread.sticker.search")}
+            className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
+          />
+          {q && (
+            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setQ("")} className="hit-area relative grid size-6 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
+              <X size={14} />
+            </button>
+          )}
+        </label>
+      </div>
+
+      {!results && (
+        <div role="toolbar" aria-label={t("thread.sticker.sections")} className="flex items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1">
+          {sections.map((s) => {
+            const on = shownActive === s;
+            const Icon = SECTION_ICONS[s];
+            const pack = STICKER_PACKS.find((p) => p.id === s);
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => jump(s)}
+                aria-label={sectionName(s)}
+                aria-pressed={on}
+                title={sectionName(s)}
+                className={cn("relative grid h-8 min-w-0 flex-1 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              >
+                {on && <motion.span layoutId="sticker-section" className="absolute inset-0 rounded-full bg-foreground/[0.08]" transition={spring} />}
+                {Icon ? (
+                  <Icon size={17} strokeWidth={1.9} className="relative" />
+                ) : pack ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={stickerSrc(pack.icon, true)} alt="" draggable={false} className={cn("relative size-[22px] transition-[filter,opacity] duration-200", !on && "opacity-75 grayscale-[35%]")} />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir}>
+        {results ? (
+          results.length ? (
+            <div className={cn(grid, "pt-2")}>{results.map((s) => cellButton({ ref: s.id, pack: s, own: false }, `q-${s.id}`))}</div>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
+              <p className="text-[14px] font-medium">{t("thread.sticker.noResults", { query: q.trim() })}</p>
+              <p className="text-[12.5px] text-muted-foreground">{t("thread.sticker.searchNote")}</p>
+            </div>
+          )
+        ) : (
+          <>
+            {recent.length > 0 && (
+              <section data-section="recent" aria-label={sectionName("recent")}>
+                <h4 className={heading}>{sectionName("recent")}</h4>
+                {/* One row: four on a phone, five on a computer. */}
+                <div className={grid}>{recent.slice(0, 5).map((c, i) => cellButton(c, `r-${c.ref}`, i === 4 ? "max-md:hidden" : undefined))}</div>
+              </section>
+            )}
+            {favourites.length > 0 && (
+              <section data-section="favourites" aria-label={sectionName("favourites")}>
+                <h4 className={heading}>{sectionName("favourites")}</h4>
+                <div className={grid}>{favourites.map((c) => cellButton(c, `f-${c.ref}`))}</div>
+              </section>
+            )}
+            <section data-section="yours" aria-label={sectionName("yours")}>
+              <h4 className={heading}>{sectionName("yours")}</h4>
+              <div className={grid}>
+                <button
+                  type="button"
+                  onClick={onCreate}
+                  data-sticker-create
+                  aria-label={t("thread.sticker.createLabel")}
+                  title={t("thread.sticker.createLabel")}
+                  className="group/create m-[3px] flex aspect-square min-w-0 flex-col items-center justify-center gap-1.5 rounded-[16px] border border-dashed border-foreground/25 bg-foreground/[0.025] text-foreground/80 transition-[background-color,border-color,transform] duration-150 hover:border-foreground/35 hover:bg-foreground/[0.05] active:scale-[0.94]"
+                >
+                  <span className="grid size-9 place-items-center rounded-full bg-foreground/[0.08] transition-colors duration-150 group-hover/create:bg-foreground/[0.12]">
+                    <ImagePlus size={18} strokeWidth={1.8} />
+                  </span>
+                  <span className="text-[12px] leading-none font-medium">{t("thread.sticker.create")}</span>
+                </button>
+                {own.map((c) => cellButton(c, `o-${c.ref}`))}
+              </div>
+            </section>
+            {STICKER_PACKS.map((p) => (
+              <section key={p.id} data-section={p.id} aria-label={sectionName(p.id)}>
+                <h4 className={heading}>{sectionName(p.id)}</h4>
+                <div className={grid}>{p.stickers.map((s) => cellButton({ ref: s.id, pack: s, own: false }, s.id))}</div>
+              </section>
+            ))}
+            <p className="px-3 pt-4 pb-1 text-center text-[11px] leading-snug text-muted-foreground/80">{t("thread.sticker.credit")}</p>
+          </>
+        )}
+      </div>
+
+      <AnimatePresence>
+        {menu && (
+          <motion.div
+            key={menu.cell.ref}
+            data-sticker-menu
+            role="menu"
+            aria-label={menu.cell.pack ? stickerName(menu.cell.pack, t) : t("thread.sticker.yours")}
+            onKeyDown={onMenuKey}
+            className={cn(
+              "glass-strong absolute z-10 w-[208px] -translate-x-1/2 rounded-[16px] bg-[color-mix(in_oklab,var(--card)_97%,transparent)]! p-1 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.45)]",
+              !menu.below && "-translate-y-full",
+            )}
+            style={{ left: menu.x, top: menu.y }}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.12 } }}
+            transition={spring}
+          >
+            <MenuButton
+              autoFocus
+              icon={favourite ? HeartOff : Heart}
+              label={favourite ? t("thread.sticker.removeFavourite") : t("thread.sticker.addFavourite")}
+              onClick={() => {
+                setFavourite(menu.cell.ref, !favourite);
+                toast(favourite ? t("thread.sticker.unfavourited") : t("thread.sticker.favourited"));
+                closeMenu(true);
+              }}
+            />
+            {menu.cell.own && (
+              <MenuButton
+                danger
+                icon={Trash2}
+                label={t("thread.sticker.delete")}
+                onClick={() => {
+                  const id = pictureIdOf(menu.cell.ref);
+                  closeMenu();
+                  if (id) void removeOwnSticker(id).then(() => toast(t("thread.sticker.deleted")));
+                }}
+              />
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function MenuButton({ icon: Icon, label, onClick, danger = false, autoFocus = false }: { icon: LucideIcon; label: string; onClick: () => void; danger?: boolean; autoFocus?: boolean }) {
+  return (
+    <button
+      type="button"
+      role="menuitem"
+      autoFocus={autoFocus}
+      onClick={onClick}
+      className={cn(
+        "focus-inset flex w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
+        danger && "text-(--danger)",
+      )}
+    >
+      <Icon size={17} strokeWidth={1.9} className="shrink-0" />
+      {label}
+    </button>
+  );
+}

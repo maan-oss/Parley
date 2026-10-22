@@ -227,7 +227,6 @@ export const zhCN: Translation<typeof en> = {
   "emoji.tone5": "深色",
   "composer.keyboard": "显示键盘",
   "gif.search": "搜索 GIF",
-  "gif.notSetUp": "此服务器尚未设置 GIF 功能。服务器管理员需要添加 GIPHY_API_KEY。",
   "gif.none": "未找到 GIF。",
   "gif.send": "发送此 GIF",
   "gif.powered": "由 GIPHY 提供支持",
@@ -236,19 +235,6 @@ export const zhCN: Translation<typeof en> = {
   "contactSheet.contacts": "联系人",
   "contactSheet.noMatch": "目前没有符合的人。",
   "contactSheet.empty": "你与某人聊过天或通过话后，他们的联系人会显示在这里。",
-  "sticker.title": "贴纸和动效",
-  "sticker.motion": "动效",
-  "sticker.send": "发送贴纸 {glyph}",
-  "sticker.sendMotion": "发送{name}动效贴纸",
-  "sticker.note": "内置的动态贴纸。在聊天中会循环播放。",
-  "sticker.wave": "你好",
-  "sticker.pop": "耶",
-  "sticker.spin": "旋转",
-  "sticker.bounce": "弹跳",
-  "sticker.pulse": "爱你",
-  "sticker.shake": "摇晃",
-  "sticker.float": "漂浮",
-  "sticker.flicker": "点亮",
   "wallpaper.title": "聊天主题",
   "wallpaper.applied": "已应用{name}",
   "wallpaper.chatOnly": "聊天主题仅应用于此聊天。",
@@ -355,4 +341,37 @@ export const zhCN: Translation<typeof en> = {
   "wallpaper.blush": "腮红",
   "wallpaper.peach": "蜜桃",
   "wallpaper.butter": "奶油黄",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };

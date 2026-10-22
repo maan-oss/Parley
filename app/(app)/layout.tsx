@@ -12,6 +12,7 @@ import { NativePush } from "@/components/parley/native-push";
 import { IncomingFiles } from "@/components/parley/incoming-files";
 import { AppLockGate } from "@/components/parley/app-lock";
 import { CallbackReminders } from "@/components/parley/call-reminders";
+import { FeaturesProvider } from "@/components/parley/features";
 
 export const instant = false;
 
@@ -28,9 +29,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   if (!state) redirect("/welcome");
   return (
     <AppProvider initial={state}>
-      <AppLockGate>
-        <AppShell>{children}</AppShell>
-      </AppLockGate>
+      <FeaturesProvider value={{ gifs: !!process.env.GIPHY_API_KEY }}>
+        <AppLockGate>
+          <AppShell>{children}</AppShell>
+        </AppLockGate>
+      </FeaturesProvider>
       <IncomingCall />
       <IncomingGroupCall />
       <LiveLocationSharer />

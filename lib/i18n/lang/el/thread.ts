@@ -227,7 +227,6 @@ export const el: Translation<typeof en> = {
   "emoji.tone5": "Σκουρόχρωμο",
   "composer.keyboard": "Εμφάνιση πληκτρολογίου",
   "gif.search": "Αναζήτηση GIF",
-  "gif.notSetUp": "Τα GIF δεν έχουν ρυθμιστεί ακόμη σε αυτόν τον διακομιστή. Ο διαχειριστής πρέπει να προσθέσει ένα GIPHY_API_KEY.",
   "gif.none": "Δεν βρέθηκαν GIF.",
   "gif.send": "Αποστολή αυτού του GIF",
   "gif.powered": "Με την υποστήριξη του GIPHY",
@@ -236,19 +235,6 @@ export const el: Translation<typeof en> = {
   "contactSheet.contacts": "Επαφές",
   "contactSheet.noMatch": "Κανείς δεν ταιριάζει ακόμη.",
   "contactSheet.empty": "Οι επαφές σας εμφανίζονται εδώ αφού συνομιλήσετε ή καλέσετε κάποιον.",
-  "sticker.title": "Αυτοκόλλητα και κίνηση",
-  "sticker.motion": "Κίνηση",
-  "sticker.send": "Αποστολή αυτοκόλλητου {glyph}",
-  "sticker.sendMotion": "Αποστολή κινούμενου αυτοκόλλητου {name}",
-  "sticker.note": "Κινούμενα αυτοκόλλητα, ενσωματωμένα. Επαναλαμβάνονται στη συνομιλία.",
-  "sticker.wave": "Γεια",
-  "sticker.pop": "Ναι!",
-  "sticker.spin": "Περιστροφή",
-  "sticker.bounce": "Αναπήδηση",
-  "sticker.pulse": "Αγάπη",
-  "sticker.shake": "Σείεται",
-  "sticker.float": "Αιώρηση",
-  "sticker.flicker": "Φωτιά",
   "wallpaper.title": "Θέμα συνομιλίας",
   "wallpaper.applied": "Εφαρμόστηκε το {name}",
   "wallpaper.chatOnly": "Τα θέματα συνομιλίας ισχύουν μόνο για αυτή τη συνομιλία.",
@@ -355,4 +341,37 @@ export const el: Translation<typeof en> = {
   "wallpaper.blush": "Ροζ πούδρα",
   "wallpaper.peach": "Ροδακινί",
   "wallpaper.butter": "Βούτυρο",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };

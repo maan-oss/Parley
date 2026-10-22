@@ -227,7 +227,6 @@ export const ml: Translation<typeof en> = {
   "emoji.tone5": "ഇരുണ്ട",
   "composer.keyboard": "കീബോർഡ് കാണിക്കുക",
   "gif.search": "GIF-കൾ തിരയുക",
-  "gif.notSetUp": "ഈ സെർവറിൽ GIF-കൾ ഇതുവരെ സെറ്റ് ചെയ്തിട്ടില്ല. ഉടമ GIPHY_API_KEY ചേർക്കേണ്ടതുണ്ട്.",
   "gif.none": "GIF-കളൊന്നും കണ്ടെത്തിയില്ല.",
   "gif.send": "ഈ GIF അയയ്ക്കുക",
   "gif.powered": "GIPHY യുടെ സഹായത്തോടെ",
@@ -236,19 +235,6 @@ export const ml: Translation<typeof en> = {
   "contactSheet.contacts": "കോൺടാക്റ്റുകൾ",
   "contactSheet.noMatch": "ഇതുവരെ ആരും ചേരുന്നില്ല.",
   "contactSheet.empty": "നിങ്ങൾ ആരോടെങ്കിലും ചാറ്റ് ചെയ്യുകയോ വിളിക്കുകയോ ചെയ്താൽ നിങ്ങളുടെ കോൺടാക്റ്റുകൾ ഇവിടെ കാണാം.",
-  "sticker.title": "സ്റ്റിക്കറുകളും ചലനവും",
-  "sticker.motion": "ചലനം",
-  "sticker.send": "{glyph} സ്റ്റിക്കർ അയയ്ക്കുക",
-  "sticker.sendMotion": "{name} മോഷൻ സ്റ്റിക്കർ അയയ്ക്കുക",
-  "sticker.note": "ആനിമേറ്റഡ് സ്റ്റിക്കറുകൾ, ബിൽറ്റ്-ഇൻ. ചാറ്റിൽ അവ ആവർത്തിച്ച് പ്ലേ ചെയ്യും.",
-  "sticker.wave": "ഹലോ",
-  "sticker.pop": "യേയ്",
-  "sticker.spin": "സ്പിൻ",
-  "sticker.bounce": "ബൗൺസ്",
-  "sticker.pulse": "സ്നേഹം",
-  "sticker.shake": "കുലുക്കം",
-  "sticker.float": "ഫ്ലോട്ട്",
-  "sticker.flicker": "തെളിഞ്ഞു",
   "wallpaper.title": "ചാറ്റ് തീം",
   "wallpaper.applied": "{name} പ്രയോഗിച്ചു",
   "wallpaper.chatOnly": "ചാറ്റ് തീമുകൾ ഈ ചാറ്റിന് മാത്രമേ ബാധകമാകൂ.",
@@ -355,4 +341,37 @@ export const ml: Translation<typeof en> = {
   "wallpaper.blush": "ഇളം റോസ്",
   "wallpaper.peach": "പീച്ച്",
   "wallpaper.butter": "വെണ്ണ",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };

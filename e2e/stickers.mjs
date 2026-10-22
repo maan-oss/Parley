@@ -1,0 +1,300 @@
+// Stickers, across a computer (Ada) and a phone (Ben): a built-in sticker reaching the other person as an animation with
+// no tile under it, Recent, Favourites (from a chat and from the panel), making a sticker from a photo (Rounded and Cut
+// out person) and sending it, no GIFs tab on a server without a GIPHY key, and sticker messages from before the animated
+// packs still showing. Screenshots go to OUT.
+//   PARLEY_URL=http://localhost:3200 CHROME_PATH=/path/to/chromium node e2e/stickers.mjs
+import { chromium } from "playwright-core";
+import os from "node:os";
+import fs from "node:fs";
+import path from "node:path";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "stickers");
+fs.mkdirSync(OUT, { recursive: true });
+const PHOTO = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../public/marketing/people/smiling-selfie-portrait.jpg");
+const R = Date.now().toString(36).slice(-5);
+const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "stickers-pass-1" };
+const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "stickers-pass-2" };
+const T = 30000;
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+let failed = 0;
+const log = (ok, label, extra = "") => {
+  if (!ok) failed += 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
+const check = async (label, promise, extra) => log(await promise.then(() => true, () => false), label, extra);
+const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
+
+async function signUp(page, who) {
+  await page.goto(`${BASE}/welcome`);
+  await page.getByRole("tab", { name: "Create account", exact: true }).click();
+  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page.waitForURL("**/setup", { timeout: T });
+  await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+
+async function openChatWith(page, who) {
+  await page.goto(`${BASE}/new/chat`);
+  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.locator(`button:has-text("${who.name}")`).first().click();
+  await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  await page.getByLabel("Message", { exact: true }).waitFor();
+  return page.url();
+}
+
+async function sendText(page, text) {
+  const box = page.getByLabel("Message", { exact: true });
+  await box.fill(text);
+  await box.press("Control+Enter");
+}
+
+async function openStickers(page) {
+  await page.getByRole("button", { name: "Emoji and stickers", exact: true }).click();
+  await page.locator("[data-emoji-panel]").waitFor({ timeout: 5000 });
+  await page.getByRole("tab", { name: "Stickers", exact: true }).click();
+  await page.locator("[data-section=yours]").waitFor({ timeout: 5000 });
+}
+
+// A finger held on an element, as the message list sees it: a touch pointer going down and, a moment later, up.
+async function longPress(page, locator, ms = 700) {
+  const box = await locator.boundingBox();
+  const at = { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
+  await locator.dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, ...at });
+  await page.waitForTimeout(ms);
+  await locator.dispatchEvent("pointerup", { pointerType: "touch", isPrimary: true, ...at });
+}
+
+// True when nothing from the sticker up to its row paints a ground: no bubble colour, no gradient tile, no picture.
+const bareSticker = (img) =>
+  img.evaluate((el) => {
+    for (let n = el; n && !n.matches("[data-bubble]"); n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.backgroundImage !== "none") return false;
+      const c = s.backgroundColor;
+      if (c && c !== "transparent" && !/rgba\(.*,\s*0\)$/.test(c)) return false;
+    }
+    return true;
+  });
+
+// The share of the maker's canvas that is see-through.
+const clearShare = (page) =>
+  page.locator("[data-sticker-maker] canvas").evaluate((c) => {
+    const { data } = c.getContext("2d").getImageData(0, 0, c.width, c.height);
+    let clear = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] < 8) clear += 1;
+    return clear / (data.length / 4);
+  });
+
+// Rewrites what this browser has read for a message (IndexedDB parley-e2e, "plain"), as an old sticker would have been.
+const rewriteRead = (page, id, meta) =>
+  page.evaluate(
+    ({ id, meta }) =>
+      new Promise((resolve, reject) => {
+        const req = indexedDB.open("parley-e2e");
+        req.onsuccess = () => {
+          const tx = req.result.transaction("plain", "readwrite");
+          const store = tx.objectStore("plain");
+          const get = store.get(id);
+          get.onsuccess = () => {
+            if (!get.result) return reject(new Error(`nothing read for ${id}`));
+            store.put({ ...get.result, meta }, id);
+          };
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        };
+        req.onerror = () => reject(req.error);
+      }),
+    { id, meta },
+  );
+
+const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
+const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const A = await ctxA.newPage();
+const B = await ctxB.newPage();
+const errors = [];
+for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => !/Failed to fetch/.test(e.message) && errors.push(`${n}: ${e.message}`));
+
+try {
+  await signUp(A, ADA);
+  await signUp(B, BEN);
+  await openChatWith(A, BEN);
+  await openChatWith(B, ADA);
+  await sendText(A, "Stickers test");
+  await B.locator("[data-bubble]").filter({ hasText: "Stickers test" }).waitFor({ timeout: T });
+
+  // ----- 1. No GIFs tab without a GIPHY key -----
+  await A.getByRole("button", { name: "Emoji and stickers", exact: true }).click();
+  await A.locator("[data-emoji-panel]").waitFor({ timeout: 5000 });
+  log((await A.getByRole("tab", { name: "GIFs" }).count()) === 0, "a server without a GIPHY key shows no GIFs tab");
+  log(!(await A.locator("[data-emoji-panel]").innerText()).includes("GIPHY"), "and says nothing about GIPHY");
+  const tabs = (await A.locator("[data-emoji-panel]").getByRole("tab").allInnerTexts()).join(",");
+  log(tabs === "Emoji,Stickers", "the panel has Emoji and Stickers", tabs);
+  await A.keyboard.press("Escape");
+
+  // ----- 2. A built-in sticker, sent from the computer, plays on the phone with no tile -----
+  await openStickers(A);
+  await A.waitForTimeout(600);
+  await shot(A, "1-a-panel-desktop.png");
+  const playingInPanel = await A.locator("[data-section=reactions] img[data-playing]").count();
+  log(playingInPanel > 0, "stickers in view play in the panel", `${playingInPanel} playing`);
+  await A.getByRole("button", { name: "Send sticker: Laughing", exact: true }).click();
+  await check("the panel closes once a sticker is sent", A.locator("[data-emoji-panel]").waitFor({ state: "detached", timeout: 3000 }));
+  const bSticker = B.locator('[data-sticker-message=pack] img[data-sticker-id="1f602"]').last();
+  await check("Ben gets the sticker", bSticker.waitFor({ timeout: T }));
+  await bSticker.scrollIntoViewIfNeeded();
+  await check("it plays while it's on screen", B.waitForFunction(() => {
+    const img = [...document.querySelectorAll('[data-sticker-message=pack] img[data-sticker-id="1f602"]')].at(-1);
+    return !!img && img.hasAttribute("data-playing") && img.currentSrc.endsWith("/stickers/1f602.webp") && img.complete && img.naturalWidth === 256;
+  }, null, { timeout: 8000 }));
+  log(await bareSticker(bSticker), "it stands on the chat with no bubble or tile under it");
+  const box = await bSticker.boundingBox();
+  log(!!box && box.width >= 130 && box.width <= 150, "it's about 140 px wide on a phone", box ? `${Math.round(box.width)} px` : "");
+  const pill = B.locator("[data-sticker-message=pack]").last().locator("time");
+  await check("its time is on it", pill.waitFor({ timeout: 3000 }));
+  await shot(B, "2-b-sticker-in-chat.png");
+
+  // ----- 3. Recent -----
+  await openStickers(A);
+  await check("Recent is the top row and starts with the sticker just sent", A.locator('[data-section=recent] [data-sticker="1f602"]').first().waitFor({ timeout: 3000 }));
+  log((await A.locator("[data-section]").first().getAttribute("data-section")) === "recent", "Recent comes first");
+  await A.getByRole("button", { name: "Send sticker: Party face", exact: true }).click();
+  await B.locator('[data-sticker-message=pack] img[data-sticker-id="1f973"]').waitFor({ timeout: T });
+  await openStickers(A);
+  const recent = await A.locator("[data-section=recent] [data-sticker]").evaluateAll((els) => els.map((e) => e.getAttribute("data-sticker")));
+  log(recent[0] === "1f973" && recent[1] === "1f602", "the newest sent goes to the front of Recent", recent.join(","));
+  await A.getByLabel("Search stickers").fill("pizza");
+  await check("search finds a sticker by name", A.getByRole("button", { name: "Send sticker: Pizza", exact: true }).waitFor({ timeout: 3000 }));
+  await A.keyboard.press("Escape");
+  log((await A.getByLabel("Search stickers").inputValue()) === "", "Escape clears the search first");
+  await A.getByRole("toolbar", { name: "Sticker packs" }).getByRole("button", { name: "Feelings", exact: true }).click();
+  await A.waitForTimeout(900);
+  const gap = await A.evaluate(() => {
+    const section = document.querySelector("[data-section=feelings]");
+    const list = section?.parentElement;
+    return section && list ? Math.round(section.getBoundingClientRect().top - list.getBoundingClientRect().top) : null;
+  });
+  log(gap !== null && Math.abs(gap) <= 2, "a pack on the bar scrolls to the top of its section", `${gap} px`);
+  log((await A.getByRole("button", { name: "Feelings", exact: true }).getAttribute("aria-pressed")) === "true", "and the bar marks it");
+  await shot(A, "3b-a-panel-pack.png");
+
+  // ----- 4. Favourites: from the panel (right click) and from a chat (long press on the phone) -----
+  await A.locator('[data-section=love] [data-sticker="2764_fe0f"]').click({ button: "right" });
+  await A.getByRole("menuitem", { name: "Add to favourites" }).click();
+  await check("a right click adds a sticker to the favourites", A.locator('[data-section=favourites] [data-sticker="2764_fe0f"]').waitFor({ timeout: 3000 }));
+  await check("and its menu closes", A.locator("[data-sticker-menu]").waitFor({ state: "detached", timeout: 3000 }));
+  await A.keyboard.press("Escape");
+  await check("Escape closes the panel", A.locator("[data-emoji-panel]").waitFor({ state: "detached", timeout: 3000 }));
+
+  await longPress(B, bSticker);
+  const msgMenu = B.getByRole("menu");
+  await msgMenu.getByRole("menuitem", { name: "Add to favourites" }).waitFor({ timeout: 5000 });
+  await B.waitForTimeout(400);
+  await shot(B, "3a-b-message-menu.png");
+  await msgMenu.getByRole("menuitem", { name: "Add to favourites" }).click();
+  await check("a long press on a sticker in a chat adds it to the favourites", B.getByText("Added to favourite stickers").waitFor({ timeout: 5000 }));
+  // Enough messages to fill Ben's screen down to the message box, so something could show through.
+  for (let i = 1; i <= 8; i++) await sendText(A, `Filler message ${i}, long enough to take a couple of lines on a phone screen`);
+  await B.locator("[data-bubble]").filter({ hasText: "Filler message 8" }).waitFor({ timeout: T });
+  await B.getByLabel("Message", { exact: true }).click();
+  await openStickers(B);
+  await check("Favourites has its own row", B.locator('[data-section=favourites] [data-sticker="1f602"]').waitFor({ timeout: 3000 }));
+  await B.waitForTimeout(600);
+  await shot(B, "3-b-panel-phone.png");
+  const panelBox = await B.locator("[data-emoji-panel]").boundingBox();
+  log((await B.locator("[data-section=reactions] [data-sticker]").first().boundingBox()).width > 70, "four to a row on a phone");
+  // Nothing of the chat shows between the panel and the message box.
+  const leak = await B.evaluate(({ bottom }) => {
+    const box = document.querySelector("[data-composer-dock] textarea")?.closest("div.glass-strong")?.getBoundingClientRect();
+    if (!box) return "no box";
+    for (let y = Math.ceil(bottom) + 1; y < box.top; y += 2) {
+      for (let x = 40; x < innerWidth - 40; x += 25) {
+        const el = document.elementFromPoint(x, y);
+        if (el?.closest("[data-bubble], [data-call-row]")) return `${el.tagName} at ${x},${y}`;
+      }
+    }
+    return "";
+  }, { bottom: panelBox.y + panelBox.height });
+  log(leak === "", "no message shows between the panel and the message box", leak);
+  const overflow = await B.evaluate(() => document.scrollingElement.scrollHeight - innerHeight);
+  log(overflow <= 1, "and the surface behind it doesn't make the page scroll", `${overflow} px`);
+  await B.keyboard.press("Escape").catch(() => {});
+
+  // ----- 5. Making a sticker from a photo -----
+  await openStickers(A);
+  const [chooser] = await Promise.all([A.waitForEvent("filechooser", { timeout: 5000 }), A.locator("[data-sticker-create]").click()]);
+  await chooser.setFiles(PHOTO);
+  const maker = A.locator("[data-sticker-maker]");
+  await check("the photo opens in the sticker maker", maker.waitFor({ timeout: 8000 }));
+  await check("and is ready to send once the photo is read", A.waitForFunction(() => {
+    const send = document.querySelector("[data-sticker-send]");
+    return !!send && !send.disabled;
+  }, null, { timeout: 15000 }));
+  await A.waitForTimeout(500);
+  const rounded = await clearShare(A);
+  log(rounded > 0.08 && rounded < 0.3, "Rounded fills the frame but its corners and edge", `${Math.round(rounded * 100)}% clear`);
+  await shot(A, "4-a-maker-rounded.png");
+  await A.getByRole("tab", { name: "Cut out person", exact: true }).click();
+  await check("Cut out finds the person", A.getByText("Finding the person…").waitFor({ state: "detached", timeout: 60000 }));
+  await A.waitForTimeout(400);
+  const cut = await clearShare(A);
+  log((await A.getByRole("tab", { name: "Cut out person", exact: true }).getAttribute("aria-selected")) === "true" && cut > rounded + 0.1, "Cut out keeps only the person", `${Math.round(cut * 100)}% clear`);
+  await shot(A, "5-a-maker-cutout.png");
+  await A.getByRole("button", { name: "Send sticker", exact: true }).click();
+  await check("the maker closes on Send", maker.waitFor({ state: "detached", timeout: 5000 }));
+  const custom = B.locator("[data-sticker-message=custom] img").last();
+  await check("Ben gets the sticker made from the photo", custom.waitFor({ timeout: T }));
+  await check("it opens on Ben's phone (sealed, then decrypted there)", B.waitForFunction(() => {
+    const img = [...document.querySelectorAll("[data-sticker-message=custom] img")].at(-1);
+    return !!img && img.complete && img.naturalWidth === 512;
+  }, null, { timeout: T }));
+  log(await bareSticker(custom), "it stands on the chat with no bubble");
+  await openStickers(A);
+  await check("it's kept under Your stickers", A.locator('[data-section=yours] [data-sticker^="img:"]').first().waitFor({ timeout: 5000 }));
+  await check("and is the newest in Recent", A.locator('[data-section=recent] [data-sticker^="img:"]').first().waitFor({ timeout: 3000 }));
+  await shot(A, "6-a-panel-yours.png");
+  await A.locator('[data-section=yours] [data-sticker^="img:"]').first().click();
+  await check("one's own sticker sends again from the panel", B.waitForFunction(() => document.querySelectorAll("[data-sticker-message=custom] img").length >= 2, null, { timeout: T }));
+  await B.waitForTimeout(800);
+  await shot(B, "7-b-chat-stickers.png");
+  await A.waitForTimeout(800);
+  await shot(A, "8-a-chat-stickers.png");
+
+  // ----- 6. Sticker messages from before the animated packs -----
+  const ids = await B.locator("[data-sticker-message=pack]").evaluateAll((els) => els.map((e) => e.closest("[data-message]")?.getAttribute("data-message")));
+  log(ids.length >= 2, "two built-in stickers to turn into old ones", ids.join(","));
+  await rewriteRead(B, ids[0], { glyph: "😂", hue: 222 });
+  await rewriteRead(B, ids[1], { glyph: "👻", hue: 0, motion: "float" });
+  await B.reload();
+  await check("an old sticker whose emoji is in a pack shows as that animated sticker", B.locator(`[data-message="${ids[0]}"] [data-sticker-message=pack] img[data-sticker-id="1f602"]`).waitFor({ timeout: T }));
+  const ghost = B.locator(`[data-message="${ids[1]}"] [data-sticker-message=glyph]`);
+  await check("one whose emoji isn't shows the emoji itself", ghost.waitFor({ timeout: T }));
+  log((await ghost.innerText()).includes("👻"), "the emoji is there, large");
+  log(await bareSticker(ghost.locator("[role=img]")), "with no coloured tile under it");
+  await ghost.scrollIntoViewIfNeeded();
+  await shot(B, "9-b-old-stickers.png");
+
+  // ----- 7. Reduced motion: the first frame only -----
+  await B.emulateMedia({ reducedMotion: "reduce" });
+  await B.reload();
+  const still = B.locator("[data-sticker-message=pack] img").first();
+  await still.waitFor({ timeout: T });
+  await still.scrollIntoViewIfNeeded();
+  await B.waitForTimeout(800);
+  log((await still.getAttribute("src"))?.includes("/stickers/still/") && !(await still.getAttribute("data-playing")), "under reduced motion a sticker shows its first frame");
+
+  log(errors.length === 0, "no page errors", errors.join(" | "));
+} catch (err) {
+  failed += 1;
+  console.log(`FAIL ${err.stack ?? err}`);
+  await shot(A, "x-a-error.png");
+  await shot(B, "x-b-error.png");
+} finally {
+  await browser.close();
+}
+console.log(failed ? `${failed} failed` : "all passed");
+process.exit(failed ? 1 : 0);

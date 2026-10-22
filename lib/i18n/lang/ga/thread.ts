@@ -248,7 +248,6 @@ export const ga: Translation<typeof en> = {
   "emoji.tone5": "Dorcha",
   "composer.keyboard": "Taispeáin an méarchlár",
   "gif.search": "Cuardaigh GIFanna",
-  "gif.notSetUp": "Níl GIFanna socraithe ar an bhfreastalaí seo fós. Caithfidh an t-úinéir GIPHY_API_KEY a chur leis.",
   "gif.none": "Níor aimsíodh GIFanna.",
   "gif.send": "Seol an GIF seo",
   "gif.powered": "Faoi chumhacht GIPHY",
@@ -257,19 +256,6 @@ export const ga: Translation<typeof en> = {
   "contactSheet.contacts": "Teagmhálacha",
   "contactSheet.noMatch": "Níl aon duine ag teacht leis sin fós.",
   "contactSheet.empty": "Taispeánfar do theagmhálacha anseo nuair a bheidh comhrá nó glao déanta agat le duine.",
-  "sticker.title": "Greamáin agus gluaiseacht",
-  "sticker.motion": "Gluaiseacht",
-  "sticker.send": "Seol greamán {glyph}",
-  "sticker.sendMotion": "Seol greamán gluaiseachta {name}",
-  "sticker.note": "Greamáin bheoite, ionchorpraithe. Lúbann siad sa chomhrá.",
-  "sticker.wave": "Dia duit",
-  "sticker.pop": "Hurá",
-  "sticker.spin": "Casadh",
-  "sticker.bounce": "Preabadh",
-  "sticker.pulse": "Grá",
-  "sticker.shake": "Crith",
-  "sticker.float": "Snámh",
-  "sticker.flicker": "Lasadh",
   "wallpaper.title": "Téama an chomhrá",
   "wallpaper.applied": "Cuireadh {name} i bhfeidhm",
   "wallpaper.chatOnly": "Níl téamaí comhrá ann ach don chomhrá seo.",
@@ -391,4 +377,37 @@ export const ga: Translation<typeof en> = {
   "wallpaper.blush": "Luisne",
   "wallpaper.peach": "Péitseog",
   "wallpaper.butter": "Im",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };

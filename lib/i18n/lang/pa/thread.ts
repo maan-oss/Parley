@@ -227,7 +227,6 @@ export const pa: Translation<typeof en> = {
   "emoji.tone5": "ਗੂੜ੍ਹਾ",
   "composer.keyboard": "ਕੀਬੋਰਡ ਦਿਖਾਓ",
   "gif.search": "GIF ਖੋਜੋ",
-  "gif.notSetUp": "ਇਸ ਸਰਵਰ 'ਤੇ GIF ਅਜੇ ਸੈੱਟ ਨਹੀਂ ਹਨ। ਮਾਲਕ ਨੂੰ GIPHY_API_KEY ਜੋੜਨ ਦੀ ਲੋੜ ਹੈ।",
   "gif.none": "ਕੋਈ GIF ਨਹੀਂ ਮਿਲਿਆ।",
   "gif.send": "ਇਹ GIF ਭੇਜੋ",
   "gif.powered": "GIPHY ਵੱਲੋਂ",
@@ -236,19 +235,6 @@ export const pa: Translation<typeof en> = {
   "contactSheet.contacts": "ਸੰਪਰਕ",
   "contactSheet.noMatch": "ਅਜੇ ਇਸ ਨਾਲ ਕੋਈ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
   "contactSheet.empty": "ਜਦੋਂ ਤੁਸੀਂ ਕਿਸੇ ਨਾਲ ਚੈਟ ਜਾਂ ਕਾਲ ਕਰਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡੇ ਸੰਪਰਕ ਇੱਥੇ ਦਿਖਣਗੇ।",
-  "sticker.title": "ਸਟਿੱਕਰ ਅਤੇ ਹਰਕਤ",
-  "sticker.motion": "ਹਰਕਤ",
-  "sticker.send": "ਸਟਿੱਕਰ {glyph} ਭੇਜੋ",
-  "sticker.sendMotion": "{name} ਹਰਕਤ ਵਾਲਾ ਸਟਿੱਕਰ ਭੇਜੋ",
-  "sticker.note": "ਐਨੀਮੇਟਡ ਸਟਿੱਕਰ, ਬਣੇ-ਬਣਾਏ। ਇਹ ਚੈਟ ਵਿੱਚ ਲੂਪ ਹੁੰਦੇ ਹਨ।",
-  "sticker.wave": "ਹੈਲੋ",
-  "sticker.pop": "ਵਾਹ",
-  "sticker.spin": "ਘੁੰਮਣਾ",
-  "sticker.bounce": "ਉਛਲਣਾ",
-  "sticker.pulse": "ਪਿਆਰ",
-  "sticker.shake": "ਹਿਲਾਉਣਾ",
-  "sticker.float": "ਤੈਰਨਾ",
-  "sticker.flicker": "ਚਮਕਣਾ",
   "wallpaper.title": "ਚੈਟ ਥੀਮ",
   "wallpaper.applied": "{name} ਲਾਗੂ ਹੋ ਗਿਆ",
   "wallpaper.chatOnly": "ਚੈਟ ਥੀਮ ਸਿਰਫ਼ ਇਸ ਚੈਟ 'ਤੇ ਲਾਗੂ ਹੁੰਦੇ ਹਨ।",
@@ -355,4 +341,37 @@ export const pa: Translation<typeof en> = {
   "wallpaper.blush": "ਹਲਕਾ ਗੁਲਾਬੀ",
   "wallpaper.peach": "ਆੜੂ",
   "wallpaper.butter": "ਮੱਖਣ",
+  "sticker.search": "Search stickers", // en
+  "sticker.searchNote": "Searches the stickers’ names", // en
+  "sticker.noResults": "No stickers match “{query}”", // en
+  "sticker.sections": "Sticker packs", // en
+  "sticker.recent": "Recent", // en
+  "sticker.favourites": "Favourites", // en
+  "sticker.yours": "Your stickers", // en
+  "sticker.create": "Create", // en
+  "sticker.createLabel": "Make a sticker from a photo", // en
+  "sticker.sendNamed": "Send sticker: {name}", // en
+  "sticker.addFavourite": "Add to favourites", // en
+  "sticker.removeFavourite": "Remove from favourites", // en
+  "sticker.favourited": "Added to favourite stickers", // en
+  "sticker.unfavourited": "Removed from favourite stickers", // en
+  "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.", // en
+  "sticker.delete": "Delete sticker", // en
+  "sticker.deleted": "Sticker deleted", // en
+  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0", // en
+  "stickerMaker.title": "New sticker", // en
+  "stickerMaker.preview": "Your sticker as it will look", // en
+  "stickerMaker.hint": "Drag the photo to place it. Pinch or use the slider to zoom.", // en
+  "stickerMaker.zoom": "Zoom", // en
+  "stickerMaker.zoomIn": "Zoom in", // en
+  "stickerMaker.zoomOut": "Zoom out", // en
+  "stickerMaker.shape": "Sticker shape", // en
+  "stickerMaker.rounded": "Rounded", // en
+  "stickerMaker.cutOut": "Cut out person", // en
+  "stickerMaker.cutting": "Finding the person…", // en
+  "stickerMaker.noPerson": "There’s no one to cut out in this photo, so it stays rounded.", // en
+  "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.", // en
+  "stickerMaker.outline": "White outline", // en
+  "stickerMaker.send": "Send sticker", // en
+  "sticker.sendPicture": "Send this sticker", // en
 };
