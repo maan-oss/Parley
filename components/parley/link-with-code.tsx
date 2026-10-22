@@ -67,12 +67,57 @@ function readScan(text: string): Found {
 }
 
 interface Detector {
-  detect(source: CanvasImageSource): Promise<{ rawValue: string }[]>;
+  detect(source: ImageBitmapSource): Promise<{ rawValue: string }[]>;
+}
+
+// The browser's own QR reader, where it has one that reads QR codes.
+async function qrDetector(): Promise<Detector | null> {
+  const BD = (window as unknown as { BarcodeDetector?: { new (o: { formats: string[] }): Detector; getSupportedFormats?: () => Promise<string[]> } }).BarcodeDetector;
+  if (!BD) return null;
+  try {
+    const formats = (await BD.getSupportedFormats?.()) ?? [];
+    return formats.includes("qr_code") ? new BD({ formats: ["qr_code"] }) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Reads the QR code in a picture (Scan from a photo): the browser's own reader where it has one, otherwise jsQR, on the
+// picture at most 1600 pixels across and again at 800 (a code that fills a large photo reads better smaller). Null when
+// there is none it can read; throws when the file isn't a picture.
+export async function decodeQrImage(file: Blob): Promise<string | null> {
+  const bmp = await createImageBitmap(file);
+  try {
+    const detector = await qrDetector();
+    if (detector) {
+      const hit = (await detector.detect(bmp).catch(() => []))[0]?.rawValue;
+      if (hit) return hit;
+    }
+    const jsQR = (await import("jsqr")).default;
+    for (const side of [1600, 800]) {
+      const k = Math.min(1, side / Math.max(bmp.width, bmp.height));
+      const w = Math.max(1, Math.round(bmp.width * k));
+      const h = Math.max(1, Math.round(bmp.height * k));
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(bmp, 0, 0, w, h);
+      const text = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: "attemptBoth" })?.data;
+      if (text) return text;
+    }
+    return null;
+  } finally {
+    bmp.close();
+  }
 }
 
 // Reads QR codes from the camera: the browser's own BarcodeDetector where it has one, otherwise jsQR on
-// frames drawn to a canvas. Stops the camera as soon as it finds one, or when it is closed.
-function Scanner({ onFound, onClose }: { onFound: (text: string) => void; onClose: (problem?: Problem) => void }) {
+// frames drawn to a canvas. Stops the camera as soon as it finds one, or when it is closed. `hint` is the line
+// over the picture once the camera is on (by default, how to scan a link code). Also the Scan code tab of
+// Settings → QR code (qr-code.tsx).
+export function QrScanner({ onFound, onClose, hint }: { onFound: (text: string) => void; onClose: (problem?: Problem) => void; hint?: string }) {
   const t = useI18n().t;
   const video = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
@@ -94,17 +139,6 @@ function Scanner({ onFound, onClose }: { onFound: (text: string) => void; onClos
       stream?.getTracks().forEach((t) => t.stop());
     };
 
-    const detectorFor = async (): Promise<Detector | null> => {
-      const BD = (window as unknown as { BarcodeDetector?: { new (o: { formats: string[] }): Detector; getSupportedFormats?: () => Promise<string[]> } }).BarcodeDetector;
-      if (!BD) return null;
-      try {
-        const formats = (await BD.getSupportedFormats?.()) ?? [];
-        return formats.includes("qr_code") ? new BD({ formats: ["qr_code"] }) : null;
-      } catch {
-        return null;
-      }
-    };
-
     void (async () => {
       try {
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
@@ -118,7 +152,7 @@ function Scanner({ onFound, onClose }: { onFound: (text: string) => void; onClos
       el.srcObject = stream;
       await el.play().catch(() => {});
       setReady(true);
-      const detector = await detectorFor();
+      const detector = await qrDetector();
       const jsQR = detector ? null : (await import("jsqr")).default;
       const scan = async () => {
         if (stopped) return;
@@ -161,7 +195,7 @@ function Scanner({ onFound, onClose }: { onFound: (text: string) => void; onClos
         ))}
       </div>
       <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-8 pb-3 text-center text-[13px] text-white/90" role="status">
-        {ready ? t("calls.device.pointCamera") : t("calls.device.startingCamera")}
+        {ready ? (hint ?? t("calls.device.pointCamera")) : t("calls.device.startingCamera")}
       </p>
     </div>
   );
@@ -301,7 +335,7 @@ export function LinkWithCode({ initialToken, onSignedIn, onBack }: { initialToke
       <AnimatePresence initial={false} mode="wait">
         {scanning ? (
           <motion.div key="scan" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={spring} className="flex flex-col gap-3">
-            <Scanner
+            <QrScanner
               onFound={onScanned}
               onClose={(problem) => {
                 setScanning(false);

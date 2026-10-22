@@ -318,4 +318,10 @@ export const ta: Translation<typeof en> = {
   "media.cameraMissing": "கேமரா எதுவும் கண்டறியப்படவில்லை. ஒன்றை இணைத்து மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.cameraBusy": "உங்கள் கேமரா வேறொரு ஆப்பால் பயன்பாட்டில் உள்ளது. அதை மூடிவிட்டு மீண்டும் முயற்சி செய்யுங்கள்.",
   "media.cameraUnsupported": "இந்த உலாவியால் இங்கே வீடியோவைப் பதிவு செய்ய முடியாது. வீடியோ செய்திகளுக்குப் பாதுகாப்பான (HTTPS) இணைப்பு தேவை.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

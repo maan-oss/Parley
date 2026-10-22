@@ -335,4 +335,10 @@ export const ru: Translation<typeof en> = {
   "media.cameraMissing": "Камера не найдена. Подключите её и попробуйте снова.",
   "media.cameraBusy": "Ваша камера занята другим приложением. Закройте его и попробуйте снова.",
   "media.cameraUnsupported": "Этот браузер не может записывать видео здесь. Для видеосообщений нужно защищённое (HTTPS) соединение.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

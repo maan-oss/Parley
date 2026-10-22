@@ -55,6 +55,7 @@ import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
 import { LinkDeviceSheet } from "./device-link";
 import { BackupSheet } from "./backup";
 import { deviceName } from "./link-with-code";
+import { QrCodeSheet } from "./qr-code";
 import { useI18n, useT } from "./i18n";
 import { LanguageList } from "./language-picker";
 import { MeetSettings } from "./meet-editors";
@@ -112,6 +113,7 @@ function SettingsHome({ selected }: { selected?: string }) {
   const t = useT();
   const [signingOut, setSigningOut] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const [qr, setQr] = useState(false);
 
   const logout = async () => {
     setSigningOut(true);
@@ -138,7 +140,8 @@ function SettingsHome({ selected }: { selected?: string }) {
     <>
       <PageTitle title={t("settings.title")} />
       <ScrollPage>
-        {/* Who is signed in, at a glance. It opens nothing: Account is its own row below. */}
+        {/* Who is signed in, at a glance. Account is its own row below; the QR code beside the name is your own code to
+            share, and the camera to scan someone else's (as WhatsApp puts it). */}
         <Tilt max={4} className="mx-4 md:mx-5">
           <div className="glass flex items-center gap-4 rounded-[24px] p-4">
             <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={64} />
@@ -147,8 +150,10 @@ function SettingsHome({ selected }: { selected?: string }) {
               <span className="mt-1 block truncate text-[14px] text-muted-foreground"><bdi>{state.me.about || t("settings.home.aboutEmpty")}</bdi></span>
               <span className="mt-0.5 block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{state.me.handle}</bdi></span>
             </span>
+            <IconButton label={t("settings.qr.open")} icon={QrCode} tone="ghost" className="-me-1 self-center" onClick={() => setQr(true)} />
           </div>
         </Tilt>
+        <QrCodeSheet open={qr} onClose={() => setQr(false)} />
 
         <div className="mt-6 flex flex-col px-4 md:px-5">
           <Group>

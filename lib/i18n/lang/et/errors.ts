@@ -318,4 +318,10 @@ export const et: Translation<typeof en> = {
   "media.cameraMissing": "Kaamerat ei leitud. Ühendage see ja proovige uuesti.",
   "media.cameraBusy": "Kaamera on kasutusel teises rakenduses. Sulgege see ja proovige uuesti.",
   "media.cameraUnsupported": "See brauser ei saa siin videot salvestada. Videosõnumid vajavad turvalist (HTTPS) ühendust.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

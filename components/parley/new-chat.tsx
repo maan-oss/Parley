@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, UserPlus, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, ScanQrCode, UserPlus, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/look";
@@ -18,6 +18,7 @@ import { SearchField, useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
 import { PhoneContactsSheet } from "./phone-contacts";
+import { QrCodeSheet } from "./qr-code";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 
@@ -82,6 +83,8 @@ function NewChat() {
   // In the Capacitor apps the phone's contacts come from the contacts plugin, and the person ticks who to check.
   const [native, setNative] = useState(false);
   const [phoneList, setPhoneList] = useState<PhoneContact[] | null>(null);
+  // Scan QR code: the QR code sheet, open on its camera (Settings → QR code).
+  const [scanning, setScanning] = useState(false);
   useEffect(() => {
     void isNativeShell().then(setNative);
   }, []);
@@ -152,6 +155,7 @@ function NewChat() {
         <div className="mb-2">
           <Row icon={NotebookPen} title={t("chats.messageYourself")} subtitle={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} />
           <Row icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
+          <Row icon={ScanQrCode} title={t("chats.new.scanQr")} subtitle={t("chats.new.scanQrHint")} onClick={() => setScanning(true)} />
           <Row icon={Megaphone} title={t("chats.menu.newBroadcast")} subtitle={t("chats.new.broadcastHint")} href="/new/broadcast" />
           {canImport && (
             <Row
@@ -172,6 +176,7 @@ function NewChat() {
             </ul>
           </>
         )}
+        <QrCodeSheet open={scanning} onClose={() => setScanning(false)} tab="scan" />
         {phoneList && (
           <PhoneContactsSheet
             contacts={phoneList}

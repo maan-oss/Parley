@@ -86,6 +86,14 @@ export async function mayMessage(person: string, sender: string): Promise<boolea
   return visibleTo((await ruleOf(person, "messagesFrom")) as Visibility, person, sender);
 }
 
+// The same, for someone who holds the person's own contact link (Settings → QR code, lib/server/contact-links.ts). The
+// person shared it, so it counts as letting the holder in under My contacts. Nobody still means nobody, and blocks are
+// checked by the caller, as above.
+export async function mayMessageByLink(person: string, sender: string): Promise<boolean> {
+  if (await mayMessage(person, sender)) return true;
+  return (await ruleOf(person, "messagesFrom")) === "contacts";
+}
+
 // The saved copy's choice for one "who can" setting (lib/types.ts Settings). Read here rather than in SQL, since the JSON
 // is parsed once, as the copy is. Accounts made before a choice existed allow everyone.
 async function ruleOf(person: string, setting: "groupsAdd" | "messagesFrom"): Promise<string> {

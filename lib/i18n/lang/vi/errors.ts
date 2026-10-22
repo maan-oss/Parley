@@ -318,4 +318,10 @@ export const vi: Translation<typeof en> = {
   "media.cameraMissing": "Không tìm thấy camera. Hãy kết nối camera và thử lại.",
   "media.cameraBusy": "Camera của bạn đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó và thử lại.",
   "media.cameraUnsupported": "Trình duyệt này không thể quay video ở đây. Tin nhắn video cần kết nối an toàn (HTTPS).",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

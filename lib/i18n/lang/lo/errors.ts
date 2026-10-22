@@ -318,4 +318,10 @@ export const lo: Translation<typeof en> = {
   "media.cameraMissing": "ບໍ່ພົບກ້ອງ. ເຊື່ອມຕໍ່ໜຶ່ງອັນ ແລ້ວລອງອີກຄັ້ງ.",
   "media.cameraBusy": "ກ້ອງຂອງທ່ານກຳລັງຖືກໃຊ້ໂດຍແອັບອື່ນ. ປິດແອັບນັ້ນ ແລ້ວລອງອີກຄັ້ງ.",
   "media.cameraUnsupported": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດບັນທຶກວິດີໂອຢູ່ບ່ອນນີ້ໄດ້. ຂໍ້ຄວາມວິດີໂອຕ້ອງໃຊ້ການເຊື່ອມຕໍ່ທີ່ປອດໄພ (HTTPS).",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

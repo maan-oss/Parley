@@ -317,4 +317,10 @@ export const da: Translation<typeof en> = {
   "media.cameraMissing": "Intet kamera fundet. Tilslut et, og prøv igen.",
   "media.cameraBusy": "Dit kamera bruges af en anden app. Luk den, og prøv igen.",
   "media.cameraUnsupported": "Denne browser kan ikke optage video her. Videobeskeder kræver en sikker (HTTPS) forbindelse.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

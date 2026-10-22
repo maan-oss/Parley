@@ -316,4 +316,10 @@ export const uz: Translation<typeof en> = {
   "media.cameraMissing": "Kamera topilmadi. Kamera ulab, qayta urinib ko‘ring.",
   "media.cameraBusy": "Kamera boshqa ilova tomonidan band. Uni yoping va qayta urinib ko‘ring.",
   "media.cameraUnsupported": "Bu brauzer bu yerda video yozib ola olmaydi. Video xabarlar xavfsiz (HTTPS) ulanishni talab qiladi.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

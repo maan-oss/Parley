@@ -326,4 +326,10 @@ export const lv: Translation<typeof en> = {
   "media.cameraMissing": "Kamera nav atrasta. Pievienojiet to un mēģiniet vēlreiz.",
   "media.cameraBusy": "Jūsu kameru izmanto cita lietotne. Aizveriet to un mēģiniet vēlreiz.",
   "media.cameraUnsupported": "Šī pārlūkprogramma šeit nevar ierakstīt video. Video ziņām nepieciešams drošs (HTTPS) savienojums.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

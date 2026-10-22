@@ -5,9 +5,20 @@ import type { Messages } from "../types";
 // the rail and the search palette (shell.tsx). The key caps under "keys.*" are what the keyboard itself shows.
 // "alert.*" are the words of message alerts, in the open tab (provider.tsx) and in Web Push (lib/server/engine.ts).
 // "feedback.*" is the Report a bug sheet the rail opens (FeedbackSheet in chat-controls.tsx).
+// "contactLink.*" is the card a contact link or QR code opens, at /add/<token> (contact-link.tsx).
 
 export const en = {
   "imported": "Imported chats",
+  "new.scanQr": "Scan QR code",
+  "new.scanQrHint": "Message someone by scanning their code",
+  "contactLink.message": "Message",
+  "contactLink.opening": "Opening…",
+  "contactLink.notNow": "Not now",
+  "contactLink.self": "This is your own QR code. People scan it to message you.",
+  "contactLink.signedOut": "Sign in to Parley to message {name}.",
+  "contactLink.invalidTitle": "This QR code isn’t valid anymore",
+  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.",
+  "contactLink.openParley": "Open Parley",
   "new.fromContacts": "From your phone’s contacts",
   "new.fromContactsHint": "Check numbers from your contacts",
   "new.importing": "Checking…",

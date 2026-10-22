@@ -318,4 +318,10 @@ export const th: Translation<typeof en> = {
   "media.cameraMissing": "ไม่พบกล้อง กรุณาเชื่อมต่อกล้องแล้วลองอีกครั้ง",
   "media.cameraBusy": "กล้องของคุณกำลังถูกใช้โดยแอปอื่น กรุณาปิดแอปนั้นแล้วลองอีกครั้ง",
   "media.cameraUnsupported": "เบราว์เซอร์นี้บันทึกวิดีโอที่นี่ไม่ได้ ข้อความวิดีโอต้องใช้การเชื่อมต่อที่ปลอดภัย (HTTPS)",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

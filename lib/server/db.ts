@@ -296,6 +296,14 @@ export const SCHEMA = `
     PRIMARY KEY (link_id, user_id)
   );
 
+  -- Contact links (lib/server/contact-links.ts): each account's own link, /add/<token>, which its QR code holds. The token
+  -- is kept as it is, so the owner can show the same code again; Reset replaces it, and the old one stops working.
+  CREATE TABLE IF NOT EXISTS contact_links (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    token TEXT NOT NULL UNIQUE,
+    created_at BIGINT NOT NULL
+  );
+
   -- Device links (lib/server/device-link.ts): a code shown on a signed-in browser that lets a new browser sign in once
   -- it is approved there. Codes, QR tokens and the new browser's secret are kept as hashes.
   CREATE TABLE IF NOT EXISTS device_links (

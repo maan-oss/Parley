@@ -2,16 +2,33 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { Check, Crop, Maximize2, RotateCw, Send, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+  type Ref,
+} from "react";
+import { ALargeSmall, Check, Crop, Maximize2, Pencil, RotateCw, Send, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { buzz } from "@/lib/buzz";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { useI18n } from "./i18n";
-import { fade, ViewOnceIcon, spring, useLayer, useMounted } from "./ui";
+import { fade, ViewOnceIcon, spring, useLayer, useMounted, useReduceMotion } from "./ui";
 
 // The photo editor that opens after choosing one photo to send. Crop to any shape, zoom in, turn it a quarter at a
-// time, tap Done, add a caption or make it view once, and send. What goes is the edited picture, drawn in the
-// browser as a JPEG of at most 1280 pixels on its longer side; the original file never leaves the device.
+// time, draw on it, write on it, tap Done, add a caption or make it view once, and send. What goes is the edited
+// picture, drawn in the browser as a JPEG of at most 1280 pixels on its longer side; the original file never leaves
+// the device.
+//
+// Drawings and text are kept in the photo's own pixels, as it was taken (before any turn), so they stay where they
+// were put through a crop, a turn or a zoom, and they are drawn into the JPEG at its full size when it is sent.
 
 // What went wrong, as an error code (errors.media.*), so the caller can show it in the person's language and
 // act on the code: "media.photoUnreadable" means the picture can't be edited at all.
@@ -45,15 +62,106 @@ type Rotation = 0 | 90 | 180 | 270;
 type Corner = "nw" | "ne" | "sw" | "se";
 type DragKind = "move" | "pan" | Corner;
 
+// A point of the photo as it was taken, in its own pixels.
+interface Point {
+  x: number;
+  y: number;
+}
+
+// One pen stroke: its points in the photo's pixels, and its width in the same pixels.
+interface Stroke {
+  id: string;
+  color: string;
+  width: number;
+  points: Point[];
+}
+
+type TextStyle = "plain" | "box";
+
+// A piece of text on the photo. (x, y) is its middle and `size` its letters' size, both in the photo's pixels; `angle`
+// turns it (radians), and `wrap` is the widest a line gets, in units of its size, so it keeps its lines when resized.
+interface TextMark {
+  id: string;
+  text: string;
+  color: string;
+  style: TextStyle;
+  x: number;
+  y: number;
+  size: number;
+  angle: number;
+  wrap: number;
+}
+
+interface Marks {
+  strokes: Stroke[];
+  texts: TextMark[];
+}
+
+// The editor as it was before one edit, for Undo. `kind` says what the edit was, so Undo while drawing only takes
+// back strokes.
+interface Snapshot {
+  rotation: Rotation;
+  frame: Frame;
+  marks: Marks;
+  kind: "transform" | "draw" | "text";
+}
+
+// Writing a piece of text: the words live in the field itself; this is how they look. `px` is the letters' size on
+// screen, and `id` the text being changed (null for new text).
+interface Typing {
+  id: string | null;
+  initial: string;
+  color: string;
+  style: TextStyle;
+  px: number;
+  startPx: number;
+  empty: boolean;
+}
+
 const FULL: Rect = { x: 0, y: 0, w: 1, h: 1 };
 const START: Frame = { crop: FULL, view: FULL };
+const NO_MARKS: Marks = { strokes: [], texts: [] };
 const MAX_SIDE = 1280;
 const MIN_CROP_PX = 44;
 const MAX_ZOOM = 5;
 const STEP = 0.02;
 const ZOOM_STEP = 0.25;
+const MAX_HISTORY = 200;
+const MAX_TEXT = 300;
+
+// The pen's widths and the text's sizes, in pixels on screen.
+const PEN_MIN = 3;
+const PEN_MAX = 36;
+const TEXT_MIN = 16;
+const TEXT_MAX = 96;
+const TEXT_START = 34;
+
+// How text is set: bold, lines 1.25 apart, at most 11 letters' sizes wide; a box has this much room around the words.
+const TEXT_WEIGHT = 700;
+const LINE_EM = 1.25;
+const WRAP_EM = 11;
+const BOX_PAD = { x: 0.42, y: 0.2, radius: 0.36 };
+const PLAIN_PAD = { x: 0.12, y: 0.06 };
+
+// The colours to draw and write in. Light ones get dark words on their box.
+const SWATCHES = [
+  { key: "white", value: "#ffffff" },
+  { key: "black", value: "#161514" },
+  { key: "red", value: "#f03e3e" },
+  { key: "orange", value: "#ff8a1c" },
+  { key: "yellow", value: "#ffd43b" },
+  { key: "green", value: "#2fb36d" },
+  { key: "blue", value: "#2f74f0" },
+  { key: "purple", value: "#9452f0" },
+] as const;
+const LIGHT = new Set<string>(["#ffffff", "#ffd43b"]);
+const INK = "#161514";
+const RTL_TEXT = /^[^A-Za-zÀ-ɏͰ-ϿЀ-ӿऀ-෿]*[֐-ࣿיִ-﷿ﹰ-﻿]/;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+// The time an edit was made, for grouping a burst of them into one step of Undo. Only read in event handlers.
+const clock = () => Date.now();
+const mid = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
 function rotatedSize(bmp: ImageBitmap, rotation: Rotation) {
   return rotation % 180 ? { rw: bmp.height, rh: bmp.width } : { rw: bmp.width, rh: bmp.height };
@@ -62,6 +170,26 @@ function rotatedSize(bmp: ImageBitmap, rotation: Rotation) {
 // The crop turns with the picture: a quarter turn clockwise maps (x, y) to (1 - y, x).
 function rotateRect(r: Rect): Rect {
   return { x: 1 - r.y - r.h, y: r.x, w: r.h, h: r.w };
+}
+
+// Where a point of the photo (its own pixels) is in the turned picture, in 0–1 units, and back. The same turns as
+// place() below.
+function turned(bmp: ImageBitmap, rotation: Rotation, p: Point): Point {
+  const W = bmp.width;
+  const H = bmp.height;
+  if (rotation === 90) return { x: (H - p.y) / H, y: p.x / W };
+  if (rotation === 180) return { x: (W - p.x) / W, y: (H - p.y) / H };
+  if (rotation === 270) return { x: p.y / H, y: (W - p.x) / W };
+  return { x: p.x / W, y: p.y / H };
+}
+
+function unturned(bmp: ImageBitmap, rotation: Rotation, u: Point): Point {
+  const W = bmp.width;
+  const H = bmp.height;
+  if (rotation === 90) return { x: u.y * W, y: H - u.x * H };
+  if (rotation === 180) return { x: W - u.x * W, y: H - u.y * H };
+  if (rotation === 270) return { x: W - u.y * W, y: u.x * H };
+  return { x: u.x * W, y: u.y * H };
 }
 
 // Inside the picture, and at least the smallest size a frame can be.
@@ -111,15 +239,12 @@ function panBy(f: Frame, dx: number, dy: number): Frame {
   return { crop: { ...f.crop, x: f.crop.x + sx, y: f.crop.y + sy }, view: { ...f.view, x: f.view.x + sx, y: f.view.y + sy } };
 }
 
-// Draws one region of the turned picture (in 0–1 units of the turned picture) at outW × outH.
-function draw(canvas: HTMLCanvasElement, bmp: ImageBitmap, rotation: Rotation, region: Rect, outW: number, outH: number) {
-  canvas.width = Math.max(1, Math.round(outW));
-  canvas.height = Math.max(1, Math.round(outH));
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+// Sets a canvas up to draw in the photo's own pixels, showing one region of the turned picture (0–1 units) across the
+// whole canvas.
+function place(ctx: CanvasRenderingContext2D, w: number, h: number, bmp: ImageBitmap, rotation: Rotation, region: Rect) {
   const { rw, rh } = rotatedSize(bmp, rotation);
-  ctx.imageSmoothingQuality = "high";
-  ctx.scale(canvas.width / (region.w * rw), canvas.height / (region.h * rh));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(w / (region.w * rw), h / (region.h * rh));
   ctx.translate(-region.x * rw, -region.y * rh);
   if (rotation === 90) {
     ctx.translate(rw, 0);
@@ -131,8 +256,188 @@ function draw(canvas: HTMLCanvasElement, bmp: ImageBitmap, rotation: Rotation, r
     ctx.translate(0, rh);
     ctx.rotate(-Math.PI / 2);
   }
-  ctx.drawImage(bmp, 0, 0);
 }
+
+function strokeStyle(ctx: CanvasRenderingContext2D, s: Stroke) {
+  ctx.strokeStyle = s.color;
+  ctx.fillStyle = s.color;
+  ctx.lineWidth = s.width;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+}
+
+// A stroke, smoothed: straight to the middle of its first two points, then a curve through each point to the middle of
+// the next pair, then straight to its last point. Drawn piece by piece while the finger moves (paintPiece), the same
+// pieces in the same order, so what is drawn live is what is kept.
+function paintStroke(ctx: CanvasRenderingContext2D, s: Stroke) {
+  const p = s.points;
+  strokeStyle(ctx, s);
+  if (p.length === 1) {
+    ctx.beginPath();
+    ctx.arc(p[0].x, p[0].y, s.width / 2, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+  ctx.beginPath();
+  ctx.moveTo(p[0].x, p[0].y);
+  const m0 = mid(p[0], p[1]);
+  ctx.lineTo(m0.x, m0.y);
+  for (let i = 1; i < p.length - 1; i++) {
+    const m = mid(p[i], p[i + 1]);
+    ctx.quadraticCurveTo(p[i].x, p[i].y, m.x, m.y);
+  }
+  const last = p[p.length - 1];
+  ctx.lineTo(last.x, last.y);
+  ctx.stroke();
+}
+
+// The piece of a stroke that point k adds, or (end) the last straight piece. Point 0 alone is a dot.
+function paintPiece(ctx: CanvasRenderingContext2D, s: Stroke, k: number, end = false) {
+  const p = s.points;
+  strokeStyle(ctx, s);
+  ctx.beginPath();
+  if (k === 0) {
+    ctx.arc(p[0].x, p[0].y, s.width / 2, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+  if (end) {
+    const a = mid(p[k - 1], p[k]);
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(p[k].x, p[k].y);
+  } else if (k === 1) {
+    const m = mid(p[0], p[1]);
+    ctx.moveTo(p[0].x, p[0].y);
+    ctx.lineTo(m.x, m.y);
+  } else {
+    const a = mid(p[k - 2], p[k - 1]);
+    const b = mid(p[k - 1], p[k]);
+    ctx.moveTo(a.x, a.y);
+    ctx.quadraticCurveTo(p[k - 1].x, p[k - 1].y, b.x, b.y);
+  }
+  ctx.stroke();
+}
+
+const fontOf = (size: number, family: string) => `${TEXT_WEIGHT} ${size}px ${family || "sans-serif"}`;
+
+let measurer: CanvasRenderingContext2D | null = null;
+function measureContext() {
+  measurer ??= document.createElement("canvas").getContext("2d");
+  return measurer;
+}
+
+// A text's lines, broken where the next word no longer fits (a word longer than a line is broken where it reaches the
+// edge), as the field it was typed in breaks them.
+function wrapText(ctx: CanvasRenderingContext2D, text: string, max: number): string[] {
+  const out: string[] = [];
+  const fits = (s: string) => ctx.measureText(s).width <= max;
+  for (const para of text.split("\n")) {
+    let line = "";
+    for (const word of para.split(" ")) {
+      const next = line === "" ? word : `${line} ${word}`;
+      if (fits(next)) {
+        line = next;
+        continue;
+      }
+      if (line !== "") out.push(line);
+      let rest = Array.from(word);
+      while (rest.length > 1 && !fits(rest.join(""))) {
+        let n = rest.length - 1;
+        while (n > 1 && !fits(rest.slice(0, n).join(""))) n -= 1;
+        out.push(rest.slice(0, n).join(""));
+        rest = rest.slice(n);
+      }
+      line = rest.join("");
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+interface TextLayout {
+  lines: string[];
+  lineH: number;
+  // The words' block, and the block with the room around it (the box, or the hit area of plain text).
+  w: number;
+  h: number;
+  outerW: number;
+  outerH: number;
+}
+
+function layoutText(m: TextMark, family: string): TextLayout {
+  const ctx = measureContext();
+  const lineH = m.size * LINE_EM;
+  if (!ctx) return { lines: [m.text], lineH, w: m.size, h: lineH, outerW: m.size, outerH: lineH };
+  ctx.font = fontOf(m.size, family);
+  const lines = wrapText(ctx, m.text, m.wrap * m.size);
+  const w = Math.max(m.size * 0.5, ...lines.map((l) => ctx.measureText(l).width));
+  const h = lines.length * lineH;
+  const pad = m.style === "box" ? BOX_PAD : PLAIN_PAD;
+  return { lines, lineH, w, h, outerW: w + pad.x * 2 * m.size, outerH: h + pad.y * 2 * m.size };
+}
+
+// The colour of the words: their own colour, or on a box, white (dark on a light box).
+const inkOf = (m: Pick<TextMark, "style" | "color">) => (m.style === "box" ? (LIGHT.has(m.color) ? INK : "#ffffff") : m.color);
+
+function paintText(ctx: CanvasRenderingContext2D, m: TextMark, family: string, faded: boolean) {
+  const L = layoutText(m, family);
+  ctx.save();
+  if (faded) ctx.globalAlpha = 0.4;
+  ctx.translate(m.x, m.y);
+  ctx.rotate(m.angle);
+  // A shadow is set in canvas pixels, whatever the drawing's scale, so it is sized from that scale.
+  const T = ctx.getTransform();
+  const k = Math.hypot(T.a, T.b);
+  if (m.style === "box") {
+    ctx.fillStyle = m.color;
+    ctx.beginPath();
+    ctx.roundRect(-L.outerW / 2, -L.outerH / 2, L.outerW, L.outerH, BOX_PAD.radius * m.size);
+    ctx.fill();
+  } else if (m.color !== INK) {
+    ctx.shadowColor = "rgb(0 0 0 / 0.35)";
+    ctx.shadowBlur = m.size * 0.18 * k;
+    ctx.shadowOffsetY = m.size * 0.03 * k;
+  }
+  ctx.fillStyle = inkOf(m);
+  ctx.font = fontOf(m.size, family);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.direction = RTL_TEXT.test(m.text) ? "rtl" : "ltr";
+  L.lines.forEach((line, i) => ctx.fillText(line, 0, -L.h / 2 + (i + 0.5) * L.lineH));
+  ctx.restore();
+}
+
+// Draws one region of the turned picture (in 0–1 units of the turned picture) at outW × outH, with the drawings and
+// text on it. `hide` leaves out a text being written, and `faded` dims one about to be thrown away.
+function draw(
+  canvas: HTMLCanvasElement,
+  bmp: ImageBitmap,
+  rotation: Rotation,
+  region: Rect,
+  outW: number,
+  outH: number,
+  marks: Marks = NO_MARKS,
+  family = "",
+  hide: string | null = null,
+  faded: string | null = null,
+) {
+  canvas.width = Math.max(1, Math.round(outW));
+  canvas.height = Math.max(1, Math.round(outH));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.imageSmoothingQuality = "high";
+  place(ctx, canvas.width, canvas.height, bmp, rotation, region);
+  ctx.drawImage(bmp, 0, 0);
+  // In the order they were made, so a line drawn over a text stays over it.
+  const layers = [...marks.strokes.map((s) => ({ n: layerOf(s.id), s, m: null })), ...marks.texts.map((m) => ({ n: layerOf(m.id), s: null, m }))].sort((a, b) => a.n - b.n);
+  for (const { s, m } of layers) {
+    if (s) paintStroke(ctx, s);
+    else if (m && m.id !== hide) paintText(ctx, m, family, m.id === faded);
+  }
+}
+
+// Strokes and texts are numbered as they are made ("s3", "t4"): the number is their layer.
+const layerOf = (id: string) => Number(id.slice(1)) || 0;
 
 // The largest box of a given shape that fits in an area, centred.
 function fit(w: number, h: number, maxW: number, maxH: number) {
@@ -153,6 +458,30 @@ function toJpeg(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
 export function sendIconNudge(size: number, rtl: boolean) {
   const d = (size * 1.4) / 24;
   return `${rtl ? d : -d}px ${d}px`;
+}
+
+// The part of the window the keyboard leaves free, while writing on a phone: the text and its colours stay above it.
+function subscribeViewport(cb: () => void) {
+  const v = window.visualViewport;
+  v?.addEventListener("resize", cb);
+  v?.addEventListener("scroll", cb);
+  return () => {
+    v?.removeEventListener("resize", cb);
+    v?.removeEventListener("scroll", cb);
+  };
+}
+function useVisibleArea() {
+  const raw = useSyncExternalStore(
+    subscribeViewport,
+    () => {
+      const v = window.visualViewport;
+      return v ? `${v.offsetTop}:${v.height}` : "";
+    },
+    () => "",
+  );
+  if (!raw) return null;
+  const [top, height] = raw.split(":").map(Number);
+  return { top, height };
 }
 
 export function PhotoEditor({
@@ -188,6 +517,7 @@ export function PhotoEditor({
 }) {
   const mounted = useMounted();
   const { t, dir, locale } = useI18n();
+  const reduce = useReduceMotion();
   const [bmp, setBmp] = useState<ImageBitmap | null>(null);
   const [rotation, setRotation] = useState<Rotation>(0);
   const [frame, setFrame] = useState<Frame>(START);
@@ -197,16 +527,56 @@ export function PhotoEditor({
   // Send original: the file goes up exactly as it is, edits set aside (README: Send original). Starts as the Settings choice.
   const [original, setOriginal] = useState(keepOriginal);
   const [stage, setStage] = useState({ w: 0, h: 0 });
+  // Drawings and text, and the edits Undo can take back, newest last.
+  const [marks, setMarks] = useState<Marks>(NO_MARKS);
+  const [past, setPast] = useState<Snapshot[]>([]);
+  // Draw: the pen is on, and a stroke is being drawn now. Text: a piece of text is being written.
+  const [drawing, setDrawing] = useState(false);
+  const [stroking, setStroking] = useState(false);
+  const [pen, setPen] = useState<{ color: string; size: number }>({ color: SWATCHES[4].value, size: 8 });
+  const [typing, setTyping] = useState<Typing | null>(null);
+  const [typingKey, setTypingKey] = useState(0);
+  // The look the next new text starts with: the last one chosen.
+  const [textLook, setTextLook] = useState<{ color: string; style: TextStyle }>({ color: "#ffffff", style: "plain" });
+  // A text being moved, and whether it is over the bin.
+  const [dragging, setDragging] = useState<{ id: string; over: boolean } | null>(null);
+  // The font text is set in (the page's), once it has loaded, and a tick to draw again when more of it loads.
+  const [family, setFamily] = useState("");
+  const [fontTick, setFontTick] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cropBoxRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLInputElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const trashRef = useRef<HTMLSpanElement>(null);
+  const drawButtonRef = useRef<HTMLButtonElement>(null);
+  const textButtonRef = useRef<HTMLButtonElement>(null);
+  const swatchesRef = useRef<HTMLDivElement>(null);
   const before = useRef<{ rotation: Rotation; frame: Frame } | null>(null);
   const drag = useRef<{ kind: DragKind; start: Frame; px: number; py: number } | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ start: Frame; dist: number; mid: { x: number; y: number }; px: number; py: number } | null>(null);
+  // The stroke being drawn now, outside React's state so each move only adds its piece to the canvas.
+  const live = useRef<{ pointerId: number; stroke: Stroke } | null>(null);
+  // A finger or two on a piece of text: moving it, or pinching it larger, smaller and round.
+  const gesture = useRef<{
+    id: string;
+    pointers: Map<number, Point>;
+    start: TextMark;
+    from: Point;
+    now: TextMark;
+    moved: boolean;
+    over: boolean;
+    pinch: { dist: number; angle: number; mid: Point; mark: TextMark } | null;
+    before: Snapshot;
+  } | null>(null);
+  // Keyboard and wheel changes to one text come in bursts: a burst is one step of Undo.
+  const burst = useRef<{ key: string; at: number } | null>(null);
+  const nextId = useRef(0);
+  const focusNext = useRef<string | null>(null);
   const { crop, view } = frame;
+  const visible = useVisibleArea();
 
   // Load the picture once.
   useEffect(() => {
@@ -236,6 +606,24 @@ export function PhotoEditor({
     return () => ro.disconnect();
   }, [mounted]);
 
+  // Text is set in the page's own font, in bold, once that has loaded.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const fam = getComputedStyle(el).fontFamily;
+    let alive = true;
+    void document.fonts
+      .load(fontOf(40, fam))
+      .catch(() => [])
+      .then(() => {
+        if (alive) setFamily(fam);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [mounted]);
+
   const { rw, rh } = bmp ? rotatedSize(bmp, rotation) : { rw: 4, rh: 3 };
   // While cropping, the view is on screen (it has the picture's shape, so the box doesn't change as it zooms);
   // otherwise the cropped picture.
@@ -245,18 +633,54 @@ export function PhotoEditor({
   // The smallest crop frame, as a share of the view.
   const minShare = { w: MIN_CROP_PX / Math.max(1, box.width), h: MIN_CROP_PX / Math.max(1, box.height) };
   const zoom = 1 / view.w;
+  // Pixels on screen for each pixel of the photo, as it is shown now.
+  const scale = box.width ? box.width / (region.w * rw) : 1;
 
-  // Repaint whenever the picture, the turn, the region or the space changes.
+  // Repaint whenever the picture, the turn, the region, the space, the drawings or the text change.
+  const hidden = typing?.id ?? null;
+  const faded = dragging?.over ? dragging.id : null;
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !bmp || !box.width) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    draw(canvas, bmp, rotation, region, box.width * dpr, box.height * dpr);
-  }, [bmp, rotation, region, box.width, box.height]);
+    draw(canvas, bmp, rotation, region, box.width * dpr, box.height * dpr, marks, family, hidden, faded);
+  }, [bmp, rotation, region, box.width, box.height, marks, family, hidden, faded, fontTick]);
 
-  const changed = rotation !== 0 || crop.x !== 0 || crop.y !== 0 || crop.w !== 1 || crop.h !== 1;
+  // A text just written or moved by keyboard keeps the focus, on its own handle.
+  useEffect(() => {
+    const id = focusNext.current;
+    if (!id) return;
+    focusNext.current = null;
+    rootRef.current?.querySelector<HTMLElement>(`[data-text-mark="${id}"]`)?.focus({ preventScroll: true });
+  });
+
+  // ----- Undo -----
+
+  const snapshot = (kind: Snapshot["kind"]): Snapshot => ({ rotation, frame, marks, kind });
+  // Puts the editor as it was before an edit on the Undo list. With `key`, edits with the same key close together (a
+  // run of arrow keys on one text) are one step.
+  const remember = (s: Snapshot, key?: string) => {
+    const now = clock();
+    const last = burst.current;
+    burst.current = key ? { key, at: now } : null;
+    if (key && last && last.key === key && now - last.at < 1200) return;
+    setPast((p) => [...p.slice(-(MAX_HISTORY - 1)), s]);
+  };
+  const undo = () => {
+    const last = past[past.length - 1];
+    if (!last) return;
+    burst.current = null;
+    setPast((p) => p.slice(0, -1));
+    setRotation(last.rotation);
+    setFrame(last.frame);
+    setMarks(last.marks);
+  };
+  const lastKind = past[past.length - 1]?.kind;
+
+  // ----- Turn and crop -----
 
   const rotate = () => {
+    if (!cropping) remember(snapshot("transform"));
     setRotation((r) => ((r + 90) % 360) as Rotation);
     setFrame((f) => ({ crop: rotateRect(f.crop), view: rotateRect(f.view) }));
   };
@@ -267,6 +691,8 @@ export function PhotoEditor({
     requestAnimationFrame(() => cropBoxRef.current?.focus());
   };
   const finishCrop = () => {
+    const was = before.current;
+    if (was && (was.rotation !== rotation || was.frame !== frame)) remember({ ...was, marks, kind: "transform" });
     before.current = null;
     setCropping(false);
     requestAnimationFrame(() => captionRef.current?.focus());
@@ -279,11 +705,12 @@ export function PhotoEditor({
     before.current = null;
     setCropping(false);
   }, []);
-
-  const reset = () => {
+  // Reset, while cropping: the whole picture, upright, again. Cancel still goes back to how it was before.
+  const resetCrop = () => {
     setRotation(0);
     setFrame(START);
   };
+  const cropChanged = rotation !== 0 || crop.x !== 0 || crop.y !== 0 || crop.w !== 1 || crop.h !== 1 || view.w !== 1;
 
   // Zoom from the buttons, the slider and the keys: about the middle of the crop.
   const zoomTo = useCallback(
@@ -298,11 +725,33 @@ export function PhotoEditor({
     return { x: f.view.x + ((clientX - r.left) / r.width) * f.view.w, y: f.view.y + ((clientY - r.top) / r.height) * f.view.h };
   };
 
+  // The photo's own pixel under a spot on screen, and where one of its pixels is on screen (in the window, and in the
+  // box the picture is drawn in).
+  const toPhoto = (clientX: number, clientY: number): Point | null => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (!bmp || !r || !r.width) return null;
+    return unturned(bmp, rotation, { x: region.x + ((clientX - r.left) / r.width) * region.w, y: region.y + ((clientY - r.top) / r.height) * region.h });
+  };
+  const inBox = (p: Point): Point => {
+    if (!bmp) return { x: 0, y: 0 };
+    const u = turned(bmp, rotation, p);
+    return { x: ((u.x - region.x) / region.w) * box.width, y: ((u.y - region.y) / region.h) * box.height };
+  };
+  const onScreen = (p: Point): Point => {
+    const r = boxRef.current?.getBoundingClientRect();
+    const b = inBox(p);
+    return { x: (r?.left ?? 0) + b.x, y: (r?.top ?? 0) + b.y };
+  };
+
   // Wheel and trackpad pinch zoom while cropping, about the pointer. Needs a listener that isn't passive.
   const frameRef = useRef(frame);
+  const marksRef = useRef(marks);
+  const scaleRef = useRef(scale);
   useEffect(() => {
     frameRef.current = frame;
-  }, [frame]);
+    marksRef.current = marks;
+    scaleRef.current = scale;
+  }, [frame, marks, scale]);
   useEffect(() => {
     const el = stageRef.current;
     if (!el || !cropping) return;
@@ -317,6 +766,313 @@ export function PhotoEditor({
     return () => el.removeEventListener("wheel", onWheel);
   }, [cropping, minShare.w, minShare.h]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ----- Text: changing one piece -----
+
+  const sizeLimits = (s: number) => ({ lo: 10 / Math.max(s, 1e-6), hi: 220 / Math.max(s, 1e-6) });
+  const setText = (id: string, next: TextMark) => setMarks((m) => ({ ...m, texts: m.texts.map((x) => (x.id === id ? next : x)) }));
+  const removeText = (id: string) => setMarks((m) => ({ ...m, texts: m.texts.filter((x) => x.id !== id) }));
+
+  // The wheel (or a trackpad pinch) over a piece of text makes it larger or smaller.
+  const textWheelOn = !cropping && !drawing && !typing;
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || !textWheelOn) return;
+    const onWheel = (e: WheelEvent) => {
+      const id = (e.target as Element | null)?.closest<HTMLElement>("[data-text-mark]")?.dataset.textMark;
+      const m = id ? marksRef.current.texts.find((x) => x.id === id) : undefined;
+      if (!m) return;
+      e.preventDefault();
+      const { lo, hi } = sizeLimits(scaleRef.current);
+      const size = clamp(m.size * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), lo, hi);
+      const now = clock();
+      const last = burst.current;
+      const key = `wheel:${m.id}`;
+      burst.current = { key, at: now };
+      if (!last || last.key !== key || now - last.at >= 1200) {
+        const s: Snapshot = { rotation, frame: frameRef.current, marks: marksRef.current, kind: "text" };
+        setPast((p) => [...p.slice(-(MAX_HISTORY - 1)), s]);
+      }
+      setMarks((cur) => ({ ...cur, texts: cur.texts.map((x) => (x.id === m.id ? { ...x, size } : x)) }));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [textWheelOn, rotation]);
+
+  // ----- Draw -----
+
+  const startDraw = () => {
+    setDrawing(true);
+    requestAnimationFrame(() => swatchesRef.current?.querySelector<HTMLElement>("[aria-checked=true]")?.focus());
+  };
+  const finishDraw = useCallback(() => {
+    setDrawing(false);
+    requestAnimationFrame(() => drawButtonRef.current?.focus());
+  }, []);
+  const undoStroke = () => {
+    if (lastKind === "draw") undo();
+  };
+
+  // Paints on the canvas on screen in the photo's pixels, outside React's repaint.
+  const paint = (fn: (ctx: CanvasRenderingContext2D) => void) => {
+    const c = canvasRef.current;
+    const ctx = c?.getContext("2d");
+    if (!c || !ctx || !bmp) return;
+    ctx.save();
+    place(ctx, c.width, c.height, bmp, rotation, region);
+    fn(ctx);
+    ctx.restore();
+  };
+
+  const startStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (live.current || !bmp || !box.width) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const p = toPhoto(e.clientX, e.clientY);
+    if (!p) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const stroke: Stroke = { id: `s${(nextId.current += 1)}`, color: pen.color, width: pen.size / scale, points: [p] };
+    live.current = { pointerId: e.pointerId, stroke };
+    paint((ctx) => paintPiece(ctx, stroke, 0));
+    setStroking(true);
+  };
+  const moveStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const l = live.current;
+    if (!l || l.pointerId !== e.pointerId) return;
+    // Every point the device saw since the last frame, so a quick line stays round instead of turning into corners.
+    const seen = typeof e.nativeEvent.getCoalescedEvents === "function" ? e.nativeEvent.getCoalescedEvents() : [];
+    const events = seen.length ? seen : [e.nativeEvent];
+    const gap = 1.2 / scale;
+    const pts = l.stroke.points;
+    for (const ev of events) {
+      const p = toPhoto(ev.clientX, ev.clientY);
+      if (!p) continue;
+      const last = pts[pts.length - 1];
+      if (Math.hypot(p.x - last.x, p.y - last.y) < gap) continue;
+      pts.push(p);
+      const k = pts.length - 1;
+      paint((ctx) => paintPiece(ctx, l.stroke, k));
+    }
+  };
+  const endStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const l = live.current;
+    if (!l || l.pointerId !== e.pointerId) return;
+    live.current = null;
+    const s = l.stroke;
+    if (s.points.length > 1) paint((ctx) => paintPiece(ctx, s, s.points.length - 1, true));
+    setStroking(false);
+    remember(snapshot("draw"));
+    setMarks((m) => ({ ...m, strokes: [...m.strokes, s] }));
+  };
+
+  // ----- Text: writing -----
+
+  const openText = (id: string | null) => {
+    const m = id ? marks.texts.find((x) => x.id === id) : undefined;
+    const px = m ? Math.round(clamp(m.size * scale, TEXT_MIN, TEXT_MAX)) : TEXT_START;
+    setTyping({ id: m?.id ?? null, initial: m?.text ?? "", color: m?.color ?? textLook.color, style: m?.style ?? textLook.style, px, startPx: px, empty: !m?.text });
+    setTypingKey((k) => k + 1);
+  };
+
+  // The field takes its words and the focus when it opens, with the caret at the end.
+  useLayoutEffect(() => {
+    const el = textRef.current;
+    if (!el || !typingKey) return;
+    el.textContent = typing?.initial ?? "";
+    el.focus({ preventScroll: true });
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    range.collapse(false);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+  }, [typingKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The widest a line of the field gets, on screen: 11 letters' sizes, or the width of the screen.
+  const typingPad = typing ? (typing.style === "box" ? BOX_PAD : PLAIN_PAD) : PLAIN_PAD;
+  const typingMax = typing ? Math.max(typing.px * 2, Math.min(WRAP_EM * typing.px, stage.w - 48 - typingPad.x * 2 * typing.px)) : 0;
+
+  const finishText = () => {
+    const ty = typing;
+    if (!ty) return;
+    const raw = (textRef.current?.innerText ?? "").replace(/ /g, " ");
+    const text = Array.from(raw.replace(/^(?:[ \t]*\n)+/, "").replace(/\s+$/, "")).slice(0, MAX_TEXT).join("");
+    setTyping(null);
+    setTextLook({ color: ty.color, style: ty.style });
+    const existing = ty.id ? marks.texts.find((x) => x.id === ty.id) : undefined;
+    const wrap = typingMax / ty.px;
+    if (!bmp) return;
+    if (!text) {
+      if (existing) {
+        remember(snapshot("text"));
+        removeText(existing.id);
+      }
+      requestAnimationFrame(() => textButtonRef.current?.focus());
+      return;
+    }
+    // More of the font may be needed for these letters (another script): draw again once it's here.
+    void document.fonts
+      .load(fontOf(40, family), text)
+      .catch(() => [])
+      .then(() => setFontTick((n) => n + 1));
+    if (existing) {
+      const size = ty.px === ty.startPx ? existing.size : ty.px / scale;
+      const same = existing.text === text && existing.color === ty.color && existing.style === ty.style && existing.size === size;
+      if (!same) {
+        remember(snapshot("text"));
+        setText(existing.id, { ...existing, text, color: ty.color, style: ty.style, size, wrap });
+      }
+      focusNext.current = existing.id;
+      return;
+    }
+    remember(snapshot("text"));
+    // New text goes in the middle of what's on screen, upright on screen whichever way the photo is turned.
+    const c = unturned(bmp, rotation, { x: crop.x + crop.w / 2, y: crop.y + crop.h / 2 });
+    const id = `t${(nextId.current += 1)}`;
+    const mark: TextMark = { id, text, color: ty.color, style: ty.style, x: c.x, y: c.y, size: ty.px / scale, angle: (-rotation * Math.PI) / 180, wrap };
+    setMarks((m) => ({ ...m, texts: [...m.texts, mark] }));
+    focusNext.current = id;
+  };
+
+  // ----- Text: moving, pinching and throwing away -----
+
+  const overTrash = (x: number, y: number) => {
+    const r = trashRef.current?.getBoundingClientRect();
+    if (!r) return false;
+    return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width / 2 + 30;
+  };
+
+  const startPinch = () => {
+    const g = gesture.current;
+    if (!g) return;
+    const [a, b] = [...g.pointers.values()];
+    g.pinch = { dist: Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)), angle: Math.atan2(b.y - a.y, b.x - a.x), mid: mid(a, b), mark: g.now };
+    g.moved = true;
+    g.over = false;
+    setDragging(null);
+  };
+
+  const textPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (g) {
+      // A second finger on the stage pinches the text the first one holds.
+      if (g.pointers.size === 1 && !g.pointers.has(e.pointerId)) {
+        e.preventDefault();
+        stageRef.current?.setPointerCapture(e.pointerId);
+        g.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        startPinch();
+      }
+      return;
+    }
+    const el = (e.target as Element).closest<HTMLElement>("[data-text-mark]");
+    const m = el ? marks.texts.find((x) => x.id === el.dataset.textMark) : undefined;
+    if (!el || !m || (e.pointerType === "mouse" && e.button !== 0)) return;
+    e.preventDefault();
+    el.focus({ preventScroll: true });
+    stageRef.current?.setPointerCapture(e.pointerId);
+    gesture.current = {
+      id: m.id,
+      pointers: new Map([[e.pointerId, { x: e.clientX, y: e.clientY }]]),
+      start: m,
+      from: { x: e.clientX, y: e.clientY },
+      now: m,
+      moved: false,
+      over: false,
+      pinch: null,
+      before: snapshot("text"),
+    };
+  };
+
+  const textPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || !g.pointers.has(e.pointerId)) return;
+    g.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = g.pinch;
+    if (p && g.pointers.size >= 2) {
+      const [a, b] = [...g.pointers.values()];
+      const m = mid(a, b);
+      const at = onScreen(p.mark);
+      const c = toPhoto(at.x + m.x - p.mid.x, at.y + m.y - p.mid.y);
+      if (!c) return;
+      const { lo, hi } = sizeLimits(scale);
+      const size = clamp((p.mark.size * Math.max(1, Math.hypot(b.x - a.x, b.y - a.y))) / p.dist, lo, hi);
+      g.now = { ...p.mark, x: c.x, y: c.y, size, angle: p.mark.angle + Math.atan2(b.y - a.y, b.x - a.x) - p.angle };
+      setText(g.id, g.now);
+      return;
+    }
+    const dx = e.clientX - g.from.x;
+    const dy = e.clientY - g.from.y;
+    if (!g.moved && Math.hypot(dx, dy) < 6) return;
+    g.moved = true;
+    const at = onScreen(g.start);
+    const c = toPhoto(at.x + dx, at.y + dy);
+    if (!c) return;
+    const over = overTrash(e.clientX, e.clientY);
+    if (over && !g.over) buzz(10);
+    g.over = over;
+    g.now = { ...g.start, x: c.x, y: c.y };
+    setDragging((d) => (d && d.id === g.id && d.over === over ? d : { id: g.id, over }));
+    setText(g.id, g.now);
+  };
+
+  const textPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || !g.pointers.has(e.pointerId)) return;
+    g.pointers.delete(e.pointerId);
+    if (g.pointers.size === 1 && g.pinch) {
+      // One finger left after a pinch carries on moving the text from where it is now.
+      const [rest] = [...g.pointers.values()];
+      g.pinch = null;
+      g.start = g.now;
+      g.from = rest;
+      return;
+    }
+    if (g.pointers.size > 0) return;
+    gesture.current = null;
+    setDragging(null);
+    if (!g.moved) {
+      // A tap: write in it again.
+      if (e.type === "pointerup") openText(g.id);
+      return;
+    }
+    remember(g.before);
+    if (g.over) {
+      buzz(16);
+      removeText(g.id);
+    }
+  };
+
+  // Keys on a text's handle: arrows move it (further with Shift), plus and minus resize it, Delete throws it away,
+  // and Enter (the handle's click) writes in it again.
+  const onTextKey = (e: ReactKeyboardEvent<HTMLButtonElement>, m: TextMark) => {
+    const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const a = arrows[e.key];
+    if (a) {
+      e.preventDefault();
+      const step = e.shiftKey ? 24 : 6;
+      const at = onScreen(m);
+      const c = toPhoto(at.x + a[0] * step, at.y + a[1] * step);
+      if (!c) return;
+      remember(snapshot("text"), `key:${m.id}`);
+      setText(m.id, { ...m, x: c.x, y: c.y });
+      return;
+    }
+    if (e.key === "+" || e.key === "=" || e.key === "-" || e.key === "_") {
+      e.preventDefault();
+      const { lo, hi } = sizeLimits(scale);
+      remember(snapshot("text"), `key:${m.id}`);
+      setText(m.id, { ...m, size: clamp(m.size * (e.key === "+" || e.key === "=" ? 1.1 : 1 / 1.1), lo, hi) });
+      return;
+    }
+    if (e.key === "Delete" || e.key === "Backspace") {
+      e.preventDefault();
+      remember(snapshot("text"));
+      removeText(m.id);
+      requestAnimationFrame(() => textButtonRef.current?.focus());
+    }
+  };
+
+  // ----- The stage: cropping, drawing, or moving text -----
+
   // Every finger on the stage is counted first, so a second one turns any drag into a pinch.
   const onStagePointerDownCapture = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!cropping) return;
@@ -326,16 +1082,18 @@ export function PhotoEditor({
       e.preventDefault();
       stageRef.current?.setPointerCapture(e.pointerId);
       const [a, b] = [...pointers.current.values()];
-      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-      const p = pictureAt(frame, mid.x, mid.y);
+      const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const p = pictureAt(frame, m.x, m.y);
       drag.current = null;
-      pinch.current = { start: frame, dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mid, px: p.x, py: p.y };
+      pinch.current = { start: frame, dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mid: m, px: p.x, py: p.y };
     }
   };
 
   // A finger or the mouse on the picture outside the frame moves the picture under it.
   const onStagePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!cropping || pointers.current.size > 1) return;
+    if (drawing) return startStroke(e);
+    if (!cropping) return textPointerDown(e);
+    if (pointers.current.size > 1) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { kind: "pan", start: frame, px: e.clientX, py: e.clientY };
@@ -351,15 +1109,17 @@ export function PhotoEditor({
   };
 
   const onStagePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!cropping || !box.width) return;
+    if (drawing) return moveStroke(e);
+    if (!cropping) return textPointerMove(e);
+    if (!box.width) return;
     if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const pz = pinch.current;
     if (pz && pointers.current.size >= 2) {
       const [a, b] = [...pointers.current.values()];
       const dist = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
-      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
       const zoomed = zoomAbout(pz.start, (1 / pz.start.view.w) * (dist / pz.dist), pz.px, pz.py, minShare);
-      setFrame(panBy(zoomed, (-(mid.x - pz.mid.x) / box.width) * zoomed.view.w, (-(mid.y - pz.mid.y) / box.height) * zoomed.view.h));
+      setFrame(panBy(zoomed, (-(m.x - pz.mid.x) / box.width) * zoomed.view.w, (-(m.y - pz.mid.y) / box.height) * zoomed.view.h));
       return;
     }
     const d = drag.current;
@@ -393,6 +1153,8 @@ export function PhotoEditor({
   };
 
   const onStagePointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (drawing) return endStroke(e);
+    if (!cropping) return textPointerUp(e);
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinch.current = null;
     if (pointers.current.size === 0) drag.current = null;
@@ -443,6 +1205,8 @@ export function PhotoEditor({
     });
   };
 
+  const edited = marks.strokes.length > 0 || marks.texts.length > 0 || cropChanged;
+
   const send = async () => {
     if (!bmp) return;
     const text = viewOnce ? "" : caption.trim();
@@ -455,11 +1219,13 @@ export function PhotoEditor({
     }
     const cw = crop.w * w;
     const ch = crop.h * h;
-    const scale = Math.min(1, MAX_SIDE / Math.max(cw, ch));
-    const outW = Math.max(1, Math.round(cw * scale));
-    const outH = Math.max(1, Math.round(ch * scale));
+    const k = Math.min(1, MAX_SIDE / Math.max(cw, ch));
+    const outW = Math.max(1, Math.round(cw * k));
+    const outH = Math.max(1, Math.round(ch * k));
+    // The letters of every text are loaded before they are drawn in, at the photo's full size.
+    if (marks.texts.length) await document.fonts.load(fontOf(40, family), marks.texts.map((m) => m.text).join(" ")).catch(() => []);
     const canvas = document.createElement("canvas");
-    draw(canvas, bmp, rotation, crop, outW, outH);
+    draw(canvas, bmp, rotation, crop, outW, outH, marks, family);
     try {
       onSend({ blob: await toJpeg(canvas, 0.88), w: outW, h: outH, caption: text, viewOnce });
     } catch {
@@ -467,10 +1233,18 @@ export function PhotoEditor({
     }
   };
 
-  // On the stack of layers: Escape leaves the crop (undoing it), or closes the editor, and only when the editor
-  // is the top layer. Tab stays inside it.
-  const rootRef = useRef<HTMLDivElement>(null);
-  useLayer(true, () => (cropping ? cancelCrop() : onCancel()), rootRef);
+  // On the stack of layers: Escape leaves the crop (undoing it), finishes the text or the drawing, or closes the
+  // editor, and only when the editor is the top layer. Tab stays inside it.
+  useLayer(true, () => (cropping ? cancelCrop() : typing ? finishText() : drawing ? finishDraw() : onCancel()), rootRef);
+
+  // The handles of the texts on the photo, where they are on screen.
+  const handles = useMemo(() => {
+    if (!family || !bmp || !box.width) return [];
+    return marks.texts.map((m) => {
+      const L = layoutText(m, family);
+      return { m, L };
+    });
+  }, [marks.texts, family, bmp, box.width]);
 
   if (!mounted) return null;
 
@@ -481,8 +1255,13 @@ export function PhotoEditor({
     height: (crop.h / view.h) * box.height,
   };
   const tool = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:opacity-35";
+  const doneButton = "metal-bright inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96] focus-light";
   const fill = ((zoom - 1) / (MAX_ZOOM - 1)) * 100;
   const rtl = dir === "rtl";
+  // The bars step aside while a stroke is drawn, a text is moved or written, as WhatsApp's do.
+  const quiet = stroking || !!dragging || !!typing;
+  const bars = cn("transition-opacity duration-200", quiet && "pointer-events-none opacity-0");
+  const showHandles = !cropping && !drawing && !typing;
 
   return createPortal(
     <motion.div
@@ -497,38 +1276,87 @@ export function PhotoEditor({
       exit={{ opacity: 0 }}
       transition={fade}
     >
-      <div className="flex items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2">
+      <div className={cn("flex min-h-[60px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2", bars)}>
         {cropping ? (
-          <button type="button" onClick={cancelCrop} className="h-10 rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
-            {t("common.cancel")}
-          </button>
-        ) : (
-          <button type="button" aria-label={t("media.editor.close")} title={t("media.editor.close")} onClick={onCancel} className={tool}>
-            <X size={20} strokeWidth={1.8} />
-          </button>
-        )}
-        <p className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold">{cropping ? t("media.editor.cropZoom") : ""}</p>
-        <AnimatePresence initial={false}>
-          {changed && (
-            <motion.button key="reset" type="button" aria-label={t("media.editor.undo")} title={t("media.editor.undo")} onClick={reset} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.7 }} transition={spring} className={tool}>
+          <>
+            <button type="button" onClick={cancelCrop} className="h-10 rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
+              {t("common.cancel")}
+            </button>
+            <p className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold">{t("media.editor.cropZoom")}</p>
+            <AnimatePresence initial={false}>
+              {cropChanged && (
+                <motion.button key="reset" type="button" onClick={resetCrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="h-10 rounded-full px-3.5 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
+                  {t("media.editor.reset")}
+                </motion.button>
+              )}
+            </AnimatePresence>
+            <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
+              <RotateCw size={20} strokeWidth={1.8} />
+            </button>
+          </>
+        ) : drawing ? (
+          <>
+            <button type="button" aria-label={t("media.editor.undoStep")} title={t("media.editor.undoStep")} onClick={undoStroke} disabled={lastKind !== "draw"} className={tool}>
               <Undo2 size={20} strokeWidth={1.8} />
-            </motion.button>
-          )}
-        </AnimatePresence>
-        <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
-          <RotateCw size={20} strokeWidth={1.8} />
-        </button>
-        {!cropping && (
-          <button type="button" aria-label={t("media.editor.crop")} title={t("media.editor.cropZoom")} onClick={startCrop} disabled={!bmp} className={tool}>
-            <Crop size={20} strokeWidth={1.8} />
-          </button>
+            </button>
+            <SizeSlider
+              label={t("media.editor.penSize")}
+              value={pen.size}
+              min={PEN_MIN}
+              max={PEN_MAX}
+              rtl={rtl}
+              onChange={(size) => setPen((p) => ({ ...p, size }))}
+              preview={<span className="block rounded-full shadow-[0_0_0_1px_rgb(255_255_255/0.35)]" style={{ width: Math.max(4, Math.min(30, pen.size)), height: Math.max(4, Math.min(30, pen.size)), background: pen.color }} />}
+            />
+            <button type="button" data-editor-tool="done" onClick={finishDraw} className={doneButton}>
+              <Check size={17} strokeWidth={2.4} /> {t("common.done")}
+            </button>
+          </>
+        ) : (
+          <>
+            <button type="button" data-editor-tool="close" aria-label={t("media.editor.close")} title={t("media.editor.close")} onClick={onCancel} className={tool}>
+              <X size={20} strokeWidth={1.8} />
+            </button>
+            <span className="min-w-0 flex-1" />
+            <AnimatePresence initial={false}>
+              {past.length > 0 && (
+                <motion.button
+                  key="undo"
+                  type="button"
+                  aria-label={t("media.editor.undoStep")}
+                  title={t("media.editor.undoStep")}
+                  onClick={undo}
+                  initial={{ opacity: 0, scale: reduce ? 1 : 0.7 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: reduce ? 1 : 0.7 }}
+                  transition={spring}
+                  className={tool}
+                >
+                  <Undo2 size={20} strokeWidth={1.8} />
+                </motion.button>
+              )}
+            </AnimatePresence>
+            <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
+              <RotateCw size={20} strokeWidth={1.8} />
+            </button>
+            <button type="button" aria-label={t("media.editor.crop")} title={t("media.editor.cropZoom")} onClick={startCrop} disabled={!bmp} className={tool}>
+              <Crop size={20} strokeWidth={1.8} />
+            </button>
+            <button ref={textButtonRef} type="button" data-editor-tool="text" aria-label={t("media.editor.addText")} title={t("media.editor.addText")} onClick={() => openText(null)} disabled={!bmp} className={tool}>
+              <Type size={20} strokeWidth={1.8} />
+            </button>
+            <button ref={drawButtonRef} type="button" data-editor-tool="draw" aria-label={t("media.editor.draw")} title={t("media.editor.draw")} onClick={startDraw} disabled={!bmp} className={tool}>
+              <Pencil size={19} strokeWidth={1.8} />
+            </button>
+          </>
         )}
       </div>
 
       <div
         ref={stageRef}
-        className={cn("relative min-h-0 flex-1 select-none", cropping && "cursor-grab active:cursor-grabbing")}
+        className={cn("relative min-h-0 flex-1 select-none", cropping && "cursor-grab active:cursor-grabbing", drawing && "cursor-crosshair")}
         style={{ touchAction: "none" }}
+        data-editor-stage
         onPointerDownCapture={onStagePointerDownCapture}
         onPointerDown={onStagePointerDown}
         onPointerMove={onStagePointerMove}
@@ -536,8 +1364,8 @@ export function PhotoEditor({
         onPointerCancel={onStagePointerUp}
       >
         {bmp && box.width > 0 && (
-          <div ref={boxRef} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: box.width, height: box.height }}>
-            <canvas ref={canvasRef} aria-hidden className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
+          <div ref={boxRef} data-editor-box className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: box.width, height: box.height }}>
+            <canvas ref={canvasRef} aria-hidden data-editor-canvas className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
             {cropping && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
@@ -582,11 +1410,42 @@ export function PhotoEditor({
                   />
                 </span>
               ))}
+            {/* Each text has a handle over where it's drawn: drag it, pinch it, tap it to write in it again, or use the keys. */}
+            {showHandles && handles.length > 0 && (
+              <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[4px]">
+                {handles.map(({ m, L }) => {
+                  const c = inBox(m);
+                  const w = Math.max(44, L.outerW * scale + 12);
+                  const h = Math.max(44, L.outerH * scale + 12);
+                  const held = dragging?.id === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      data-text-mark={m.id}
+                      aria-label={t("media.editor.textItem", { text: m.text })}
+                      aria-describedby="photo-editor-text-hint"
+                      onClick={(e) => {
+                        // A tap is handled as the finger lifts; this is Enter and Space.
+                        if (e.detail === 0) openText(m.id);
+                      }}
+                      onKeyDown={(e) => onTextKey(e, m)}
+                      className={cn(
+                        "focus-light pointer-events-auto absolute cursor-move touch-none rounded-[14px] transition-shadow duration-150 [--focus-offset:-2px]",
+                        !held && "hover:shadow-[0_0_0_1.5px_rgb(255_255_255/0.45)]",
+                      )}
+                      style={{ left: c.x - w / 2, top: c.y - h / 2, width: w, height: h, transform: `rotate(${m.angle + (rotation * Math.PI) / 180}rad)` }}
+                    />
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
+        <p id="photo-editor-text-hint" className="sr-only">{t("media.editor.textHint")}</p>
       </div>
 
-      <div className="px-4 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] md:px-6">
+      <div className={cn("px-4 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] md:px-6", bars)}>
         <div className="mx-auto w-full max-w-[640px]">
           {cropping ? (
             <div className="flex items-center gap-2">
@@ -602,22 +1461,23 @@ export function PhotoEditor({
                 aria-label={t("media.photo.zoom")}
                 aria-valuetext={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(zoom)}
                 onChange={(e) => zoomTo(Number(e.target.value))}
-                className={cn(
-                  "h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full [--focus-offset:4px] focus-light",
-                  "[&::-webkit-slider-thumb]:size-[22px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)] [&::-webkit-slider-thumb]:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_4px_10px_-3px_rgb(0_0_0/0.6)]",
-                  "[&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)]",
-                )}
+                className={cn(RANGE, "flex-1")}
                 style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${fill}%, rgb(255 255 255 / 0.2) ${fill}%)` }}
               />
               <button type="button" aria-label={t("media.photo.zoomIn")} title={t("media.photo.zoomIn")} onClick={() => zoomTo(zoom + ZOOM_STEP)} disabled={zoom >= MAX_ZOOM - 0.001} className={tool}>
                 <ZoomIn size={20} strokeWidth={1.8} />
               </button>
-              <button type="button" onClick={finishCrop} className="metal-bright ms-2 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96] focus-light">
+              <button type="button" onClick={finishCrop} className={cn(doneButton, "ms-2")}>
                 <Check size={17} strokeWidth={2.4} /> {t("common.done")}
               </button>
             </div>
+          ) : drawing ? (
+            <div className="flex h-12 items-center justify-center">
+              <Swatches ref={swatchesRef} label={t("media.editor.colour")} value={pen.color} rtl={rtl} onChange={(color) => setPen((p) => ({ ...p, color }))} />
+            </div>
           ) : (
             <>
+              {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
               <div className="flex items-center gap-2">
                 <label className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-white/10 ps-4 pe-1.5 transition-colors focus-within:bg-white/[0.14]">
                   <input
@@ -677,7 +1537,209 @@ export function PhotoEditor({
           )}
         </div>
       </div>
+
+      {/* The bin a text is dragged onto to throw it away. */}
+      <AnimatePresence>
+        {dragging && (
+          <motion.div
+            key="trash"
+            aria-hidden
+            data-editor-trash
+            className="pointer-events-none absolute inset-x-0 bottom-[max(22px,calc(env(safe-area-inset-bottom)+14px))] flex justify-center"
+            initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduce ? 0 : 12 }}
+            transition={spring}
+          >
+            <span
+              ref={trashRef}
+              data-over={dragging.over || undefined}
+              className={cn(
+                "grid size-14 place-items-center rounded-full border text-white backdrop-blur-md transition-[background-color,border-color,transform] duration-150",
+                dragging.over ? "scale-[1.18] border-transparent bg-(--danger)" : "border-white/25 bg-black/45",
+              )}
+            >
+              <Trash2 size={22} strokeWidth={1.9} />
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <p className="sr-only" aria-live="polite">{dragging?.over ? t("media.editor.releaseToDelete") : ""}</p>
+
+      {/* Writing: the photo dims, the words are written large in the middle, and their colours sit above the keyboard. It
+          fades in, and goes at once when done, so it never stands over the photo while the next tap lands. */}
+      {typing && (
+        <motion.div
+          key="typing"
+          data-editor-typing
+          className="fixed inset-x-0 z-10 flex flex-col bg-black/60"
+          style={visible ? { top: visible.top, height: visible.height } : { top: 0, bottom: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={fade}
+          onPointerDown={(e) => {
+            // A tap beside the words finishes them.
+            if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.typingSpace !== undefined) {
+              e.preventDefault();
+              finishText();
+            }
+          }}
+        >
+          <div className="flex min-h-[60px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2">
+            <button
+              type="button"
+              aria-label={t("media.editor.textBox")}
+              title={t("media.editor.textBox")}
+              aria-pressed={typing.style === "box"}
+              onClick={() => setTyping((ty) => (ty ? { ...ty, style: ty.style === "box" ? "plain" : "box" } : ty))}
+              className={tool}
+            >
+              <span className={cn("grid size-[26px] place-items-center rounded-[8px] border-[1.8px] border-white transition-colors", typing.style === "box" && "bg-white text-[#0d0d0c]")}>
+                <Type size={15} strokeWidth={2.2} />
+              </span>
+            </button>
+            <SizeSlider
+              label={t("media.editor.textSize")}
+              value={typing.px}
+              min={TEXT_MIN}
+              max={TEXT_MAX}
+              rtl={rtl}
+              onChange={(px) => setTyping((ty) => (ty ? { ...ty, px } : ty))}
+              preview={<ALargeSmall size={22} strokeWidth={1.8} className="text-white/80" />}
+            />
+            <button type="button" onClick={finishText} className={doneButton}>
+              <Check size={17} strokeWidth={2.4} /> {t("common.done")}
+            </button>
+          </div>
+          <div data-typing-space className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6">
+            <div
+              className="max-w-full font-bold"
+              style={{
+                fontSize: typing.px,
+                lineHeight: LINE_EM,
+                background: typing.style === "box" ? typing.color : undefined,
+                color: inkOf(typing),
+                padding: `${typingPad.y}em ${typingPad.x}em`,
+                borderRadius: `${BOX_PAD.radius}em`,
+                textShadow: typing.style === "plain" && typing.color !== INK ? "0 0.03em 0.18em rgb(0 0 0 / 0.35)" : undefined,
+              }}
+            >
+              <div className="grid text-center">
+                {typing.empty && (
+                  <span aria-hidden className="pointer-events-none [grid-area:1/1] opacity-45" style={{ maxWidth: typingMax }}>
+                    {t("media.editor.textPlaceholder")}
+                  </span>
+                )}
+                <div
+                  ref={textRef}
+                  contentEditable="plaintext-only"
+                  role="textbox"
+                  aria-multiline="true"
+                  aria-label={t("media.editor.textField")}
+                  dir="auto"
+                  enterKeyHint="done"
+                  data-editor-text-field
+                  onInput={(e) => {
+                    const empty = !(e.currentTarget.textContent ?? "").trim();
+                    setTyping((ty) => (ty && ty.empty !== empty ? { ...ty, empty } : ty));
+                  }}
+                  onKeyDown={(e) => {
+                    // Enter finishes, as on WhatsApp; Shift and Enter starts a new line.
+                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      finishText();
+                    }
+                  }}
+                  className="min-w-[0.6em] whitespace-pre-wrap outline-none [grid-area:1/1] [overflow-wrap:anywhere]"
+                  style={{ maxWidth: typingMax, caretColor: inkOf(typing), outline: "none" }}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex h-[60px] shrink-0 items-center justify-center px-4 pb-2">
+            <Swatches
+              label={t("media.editor.colour")}
+              value={typing.color}
+              rtl={rtl}
+              onChange={(color) => {
+                setTyping((ty) => (ty ? { ...ty, color } : ty));
+                textRef.current?.focus({ preventScroll: true });
+              }}
+            />
+          </div>
+        </motion.div>
+      )}
     </motion.div>,
     document.body,
+  );
+}
+
+// The slider the zoom, the pen and the text sizes share: white on the dark editor, with a metal thumb.
+const RANGE = cn(
+  "h-1.5 min-w-0 cursor-pointer appearance-none rounded-full [--focus-offset:4px] focus-light",
+  "[&::-webkit-slider-thumb]:size-[22px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)] [&::-webkit-slider-thumb]:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_4px_10px_-3px_rgb(0_0_0/0.6)]",
+  "[&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)]",
+);
+
+// A size, from a slider, with a picture of it beside it (the pen's dot, or letters).
+function SizeSlider({ label, value, min, max, rtl, onChange, preview }: { label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; preview: ReactNode }) {
+  const pct = ((value - min) / (max - min)) * 100;
+  return (
+    <div className="mx-1 flex min-w-0 flex-1 items-center justify-center gap-2.5">
+      <span aria-hidden className="grid size-8 shrink-0 place-items-center">
+        {preview}
+      </span>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={1}
+        value={value}
+        aria-label={label}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className={cn(RANGE, "w-full max-w-[260px] flex-1")}
+        style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${pct}%, rgb(255 255 255 / 0.2) ${pct}%)` }}
+      />
+    </div>
+  );
+}
+
+// The colours to pick from, one tap each. Arrow keys move along them, following the reading direction.
+function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string) => void; ref?: Ref<HTMLDivElement> }) {
+  const { t } = useI18n();
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const at = SWATCHES.findIndex((s) => s.value === value);
+    const to = (at + (rtl && (e.key === "ArrowRight" || e.key === "ArrowLeft") ? -step : step) + SWATCHES.length) % SWATCHES.length;
+    onChange(SWATCHES[to].value);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]")[to]?.focus();
+  };
+  return (
+    <div ref={ref} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="flex items-center justify-center gap-[clamp(5px,2.2vw,12px)]">
+      {SWATCHES.map((s) => {
+        const on = s.value === value;
+        return (
+          <button
+            key={s.key}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            aria-label={t(`media.editor.color.${s.key}`)}
+            title={t(`media.editor.color.${s.key}`)}
+            tabIndex={on ? 0 : -1}
+            onClick={() => onChange(s.value)}
+            data-swatch={s.key}
+            className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-transform duration-150 focus-light", on ? "scale-110" : "hover:scale-105 active:scale-95")}
+          >
+            <span
+              className="block size-[26px] rounded-full"
+              style={{ background: s.value, boxShadow: on ? "0 0 0 2.5px #0d0d0c, 0 0 0 4.5px #ffffff" : "inset 0 0 0 1.5px rgb(255 255 255 / 0.4)" }}
+            />
+          </button>
+        );
+      })}
+    </div>
   );
 }

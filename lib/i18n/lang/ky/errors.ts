@@ -316,4 +316,10 @@ export const ky: Translation<typeof en> = {
   "media.cameraMissing": "Камера табылган жок. Бирин туташтырып, кайра аракет кылыңыз.",
   "media.cameraBusy": "Камераңызды башка колдонмо колдонуп жатат. Аны жаап, кайра аракет кылыңыз.",
   "media.cameraUnsupported": "Бул браузер бул жерде видео жаздыра албайт. Видео билдирүүлөрү коопсуз (HTTPS) туташууну талап кылат.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

@@ -199,4 +199,14 @@ export const ja: Translation<typeof en> = {
   "recordingVideo": "動画を録画中",
   "recordingVideoNames_one": "{names}が動画を録画中",
   "recordingVideoNames_other": "{names}が動画を録画中",
+  "new.scanQr": "Scan QR code", // en
+  "new.scanQrHint": "Message someone by scanning their code", // en
+  "contactLink.message": "Message", // en
+  "contactLink.opening": "Opening…", // en
+  "contactLink.notNow": "Not now", // en
+  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
+  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
+  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
+  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
+  "contactLink.openParley": "Open Parley", // en
 };

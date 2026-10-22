@@ -318,4 +318,10 @@ export const te: Translation<typeof en> = {
   "media.cameraMissing": "కెమెరా కనబడలేదు. ఒకదాన్ని కనెక్ట్ చేసి మళ్ళీ ప్రయత్నించండి.",
   "media.cameraBusy": "మీ కెమెరా వేరే యాప్ వాడుతోంది. దాన్ని మూసివేసి మళ్ళీ ప్రయత్నించండి.",
   "media.cameraUnsupported": "ఈ బ్రౌజర్ ఇక్కడ వీడియో రికార్డ్ చేయలేదు. వీడియో మెసేజ్‌లకు సురక్షిత (HTTPS) కనెక్షన్ కావాలి.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

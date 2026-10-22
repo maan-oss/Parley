@@ -77,11 +77,11 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
   "auth.recoveryMismatch": "recovery",
 };
 
-// The invite link or call link the person opened before signing in, if any.
+// The invite link, call link or contact link (a QR code) the person opened before signing in, if any.
 function inviteNext() {
   if (typeof window === "undefined") return null;
   const next = new URLSearchParams(window.location.search).get("next");
-  return next && /^\/(join|call-link)\/[A-Za-z0-9_-]+$/.test(next) ? next : null;
+  return next && /^\/(join|call-link|add)\/[A-Za-z0-9_-]+$/.test(next) ? next : null;
 }
 
 // Where to go once signed in: back to that invite link, else their chats.
@@ -99,10 +99,11 @@ function afterSignUp() {
 // Nothing outside the page changes what a browser can do, so there is nothing to subscribe to.
 const noSubscribe = () => () => {};
 
-export function AuthScreen({ linkToken = null }: { linkToken?: string | null }) {
+// `create` opens on Create account (a contact link's Create account button).
+export function AuthScreen({ linkToken = null, create = false }: { linkToken?: string | null; create?: boolean }) {
   const router = useRouter();
   const { t, lang, setLang, errorText } = useI18n();
-  const [mode, setMode] = useState<Mode>(linkToken ? "link" : "in");
+  const [mode, setMode] = useState<Mode>(linkToken ? "link" : create ? "up" : "in");
   const [busy, setBusy] = useState(false);
   // The bot check's site key, once the server says it is on, and the token it gives for the next try.
   const [botKey, setBotKey] = useState<string | null>(null);

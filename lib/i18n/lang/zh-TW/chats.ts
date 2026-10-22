@@ -199,4 +199,14 @@ export const zhTW: Translation<typeof en> = {
   "recordingVideo": "錄製影片中",
   "recordingVideoNames_one": "{names} 正在錄製影片",
   "recordingVideoNames_other": "{names} 正在錄製影片",
+  "new.scanQr": "Scan QR code", // en
+  "new.scanQrHint": "Message someone by scanning their code", // en
+  "contactLink.message": "Message", // en
+  "contactLink.opening": "Opening…", // en
+  "contactLink.notNow": "Not now", // en
+  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
+  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
+  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
+  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
+  "contactLink.openParley": "Open Parley", // en
 };

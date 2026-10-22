@@ -1,0 +1,84 @@
+import { randomBytes } from "node:crypto";
+import { failure, type Failure } from "../i18n/errors";
+import { one, run, tx } from "./pg";
+import { userFor, userRow } from "./accounts";
+import { mayMessageByLink } from "./contacts";
+import { ensureDirectChat, isBlocked } from "./engine";
+import type { User } from "../types";
+
+// Contact links: each account's own link, /add/<token>, which its QR code holds (Settings → QR code). Opening it shows
+// the person's card, and Message opens a one-to-one chat with them. The token is random and kept as it is (as a group's
+// invite link is), so the owner sees the same code each time; Reset replaces it, and the old code and link stop working
+// at once.
+//
+// The owner shared the code, so a working one lets its holder open a chat with them even when their "Who can message
+// you" is My contacts. Never when it is Nobody, and never when either has blocked the other (README, QR code).
+
+const TOKEN = /^[A-Za-z0-9_-]{20,64}$/;
+
+// This person's link token, made the first time it is asked for. `reset` makes a new one in place of the old.
+export async function contactLinkFor(userId: string, reset: boolean): Promise<string> {
+  return tx(async () => {
+    const row = await one<{ token: string }>("SELECT token FROM contact_links WHERE user_id = ?", [userId]);
+    if (row && !reset) return row.token;
+    const token = randomBytes(18).toString("base64url");
+    await run(
+      "INSERT INTO contact_links (user_id, token, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET token = excluded.token, created_at = excluded.created_at",
+      [userId, token, Date.now()],
+    );
+    return token;
+  });
+}
+
+// Whose link this is, while it works.
+export async function contactLinkOwner(token: string): Promise<string | undefined> {
+  if (typeof token !== "string" || !TOKEN.test(token)) return undefined;
+  return (await one<{ user_id: string }>("SELECT user_id FROM contact_links WHERE token = ?", [token]))?.user_id;
+}
+
+// What the card says can happen: "open" offers Message. The rest say why not.
+export type ContactLinkState = "open" | "self" | "youBlocked" | "unreachable" | "refused";
+
+export interface ContactLinkCard {
+  user: User;
+  state: ContactLinkState;
+}
+
+async function stateFor(viewer: string, owner: string): Promise<ContactLinkState> {
+  if (viewer === owner) return "self";
+  if (await isBlocked(viewer, owner)) return "youBlocked";
+  if (await isBlocked(owner, viewer)) return "unreachable";
+  if (!(await mayMessageByLink(owner, viewer))) return "refused";
+  return "open";
+}
+
+// The card behind a link, as this person may see it: the photo and the about line follow the owner's privacy choices
+// (userFor). Null when the link is wrong or has been reset.
+export async function contactLinkCard(viewer: string, token: string): Promise<ContactLinkCard | null> {
+  const owner = await contactLinkOwner(token);
+  const user = owner ? await userFor(viewer, owner) : null;
+  if (!owner || !user) return null;
+  return { user, state: await stateFor(viewer, owner) };
+}
+
+// For someone not signed in: the name and its colour, nothing the owner's privacy choices cover.
+export async function contactLinkPreview(token: string): Promise<{ name: string; hue: number } | null> {
+  const owner = await contactLinkOwner(token);
+  const row = owner ? await userRow(owner) : undefined;
+  return row ? { name: row.name, hue: row.hue } : null;
+}
+
+// Message on the card: the one-to-one chat with the link's owner, made if it isn't there yet. The link is checked and the
+// chat made in one write, so a reset at the same moment can't let an old link through.
+export async function openByContactLink(actor: string, token: string): Promise<{ ok: true; chatId: string } | Failure> {
+  return tx(async (): Promise<{ ok: true; chatId: string } | Failure> => {
+    const owner = await contactLinkOwner(token);
+    const row = owner ? await userRow(owner) : undefined;
+    if (!owner || !row) return failure("qr.invalid");
+    if (owner === actor) return failure("qr.ownCode");
+    if (await isBlocked(actor, owner)) return failure("contacts.youBlocked");
+    if (await isBlocked(owner, actor)) return failure("contacts.unreachable");
+    if (!(await mayMessageByLink(owner, actor))) return failure("contacts.messagesRefused", { name: row.name });
+    return { ok: true, chatId: await ensureDirectChat(actor, owner) };
+  });
+}

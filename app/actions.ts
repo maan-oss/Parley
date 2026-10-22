@@ -120,6 +120,7 @@ import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON
 import type { SealedSignal, TypingKind } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
+import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
 // so a converted screen can show it in the person's language (lib/i18n/errors.ts).
@@ -715,6 +716,23 @@ export async function openDirect(otherId: string): Promise<Result<{ chatId: stri
   const out = await createDirect(userId, otherId);
   if (!out.ok) return out;
   return { ok: true, chatId: out.chatId! };
+}
+
+// This person's contact link token, for their QR code (Settings → QR code). `reset` makes a new one, and the old code
+// and link stop working.
+export async function myContactLink(reset = false): Promise<Result<{ token: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, token: await contactLinkFor(userId, reset === true) };
+}
+
+// Message, on the card a contact link opens: the one-to-one chat with the link's owner. Allowed under their "My contacts"
+// choice, since they shared the link; never under "Nobody" or a block (lib/server/contact-links.ts).
+export async function openContactLink(token: string): Promise<Result<{ chatId: string }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof token !== "string") return failure("qr.invalid");
+  return await openByContactLink(userId, token);
 }
 
 // People a group couldn't take because of their "Groups" privacy choice. The screen names them in the

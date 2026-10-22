@@ -199,4 +199,14 @@ export const mr: Translation<typeof en> = {
   "recordingVideo": "व्हिडिओ रेकॉर्ड करत आहेत",
   "recordingVideoNames_one": "{names} व्हिडिओ रेकॉर्ड करत आहे",
   "recordingVideoNames_other": "{names} व्हिडिओ रेकॉर्ड करत आहेत",
+  "new.scanQr": "Scan QR code", // en
+  "new.scanQrHint": "Message someone by scanning their code", // en
+  "contactLink.message": "Message", // en
+  "contactLink.opening": "Opening…", // en
+  "contactLink.notNow": "Not now", // en
+  "contactLink.self": "This is your own QR code. People scan it to message you.", // en
+  "contactLink.signedOut": "Sign in to Parley to message {name}.", // en
+  "contactLink.invalidTitle": "This QR code isn’t valid anymore", // en
+  "contactLink.invalidText": "It may have been reset. Ask the person for their current code or link.", // en
+  "contactLink.openParley": "Open Parley", // en
 };

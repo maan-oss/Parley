@@ -35,7 +35,6 @@ export const ta: Translation<typeof en> = {
   "editor.close": "திருத்தியை மூடு",
   "editor.crop": "செதுக்கு",
   "editor.cropZoom": "செதுக்கு மற்றும் பெரிதாக்கு",
-  "editor.undo": "திருத்தங்களைச் செயல்தவிர்",
   "editor.rotate": "90° சுழற்று",
   "editor.cropArea": "செதுக்கும் பகுதி, {width} x {height}. அம்புக் குறிகள் இதை நகர்த்தும்; அம்புக் குறிகளுடன் Shift அழுத்தினால் அளவு மாறும்; Enter முடிக்கும்.",
   "editor.caption": "தலைப்பைச் சேர்",
@@ -140,4 +139,26 @@ export const ta: Translation<typeof en> = {
   "videoSend.label": "Send video", // en
   "videoSend.preview": "The video you’re sending", // en
   "videoSend.close": "Don’t send this video", // en
+  "editor.undoStep": "Undo", // en
+  "editor.reset": "Reset", // en
+  "editor.originalNoEdits": "Send original sends the photo as it was taken, without your edits.", // en
+  "editor.addText": "Add text", // en
+  "editor.draw": "Draw", // en
+  "editor.penSize": "Pen size", // en
+  "editor.textSize": "Text size", // en
+  "editor.colour": "Colour", // en
+  "editor.color.white": "White", // en
+  "editor.color.black": "Black", // en
+  "editor.color.red": "Red", // en
+  "editor.color.orange": "Orange", // en
+  "editor.color.yellow": "Yellow", // en
+  "editor.color.green": "Green", // en
+  "editor.color.blue": "Blue", // en
+  "editor.color.purple": "Purple", // en
+  "editor.textBox": "Text on a colour box", // en
+  "editor.textField": "Text", // en
+  "editor.textPlaceholder": "Type something", // en
+  "editor.textItem": "Text: {text}", // en
+  "editor.textHint": "Drag to move it, pinch to resize or turn it, tap to change it. With the keyboard, arrow keys move it, plus and minus resize it, Enter changes it and Delete removes it.", // en
+  "editor.releaseToDelete": "Let go to delete the text", // en
 };

@@ -317,4 +317,10 @@ export const kn: Translation<typeof en> = {
   "media.cameraMissing": "ಕ್ಯಾಮೆರಾ ಸಿಗಲಿಲ್ಲ. ಒಂದನ್ನು ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "media.cameraBusy": "ನಿಮ್ಮ ಕ್ಯಾಮೆರಾವನ್ನು ಬೇರೊಂದು ಆ್ಯಪ್ ಬಳಸುತ್ತಿದೆ. ಅದನ್ನು ಮುಚ್ಚಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "media.cameraUnsupported": "ಈ ಬ್ರೌಸರ್ ಇಲ್ಲಿ ವೀಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗದು. ವೀಡಿಯೊ ಸಂದೇಶಗಳಿಗೆ ಸುರಕ್ಷಿತ (HTTPS) ಸಂಪರ್ಕ ಬೇಕು.",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

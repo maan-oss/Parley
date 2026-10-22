@@ -317,4 +317,10 @@ export const zhTW: Translation<typeof en> = {
   "media.cameraMissing": "找不到相機。請連接相機後再試一次。",
   "media.cameraBusy": "你的相機正被其他應用程式使用。請關閉該應用程式後再試一次。",
   "media.cameraUnsupported": "此瀏覽器無法在此錄製影片。影片訊息需要安全（HTTPS）連線。",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };

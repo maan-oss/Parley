@@ -1,0 +1,259 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Copy, Image as ImageIcon, RotateCw, ScanQrCode, Share2 } from "lucide-react";
+import { myContactLink } from "@/app/actions";
+import { copyToClipboard } from "@/lib/clipboard";
+import { answered, failure, type Failure } from "@/lib/i18n/errors";
+import { useApp } from "./provider";
+import { useI18n } from "./i18n";
+import { Avatar, Button, Loading, Segmented, Sheet, spring } from "./ui";
+import { QrPlate } from "./qr-plate";
+import { QrScanner, decodeQrImage } from "./link-with-code";
+import { ConfirmSheet } from "./thread";
+
+// Settings → QR code, as WhatsApp has it: My code, a QR code of your own contact link (/add/<token>) with your photo and
+// name, to share or reset; and Scan code, the camera (or a photo) to read someone else's, which opens their card. The
+// link and the rules for it are in lib/server/contact-links.ts. New chat opens the same sheet on Scan code.
+
+type Problem = Pick<Failure, "error" | "code" | "vars">;
+export type QrTab = "mine" | "scan";
+
+// The address a scanned code opens, when it is one of Parley's own links on this server: a contact link, a group's
+// invite link (with its key after #), a call link, or the older Share contact link. Anything else is not Parley's.
+export function parleyPath(text: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(text.trim());
+  } catch {
+    return null;
+  }
+  if (url.origin !== window.location.origin) return null;
+  const path = url.pathname;
+  if (/^\/add\/[A-Za-z0-9_-]{20,64}$/.test(path)) return path;
+  if (/^\/join\/[A-Za-z0-9_-]+$/.test(path)) return `${path}${url.hash}`;
+  if (/^\/call-link\/[A-Za-z0-9_-]+$/.test(path)) return path;
+  const q = url.searchParams.get("q");
+  if (path === "/new/chat" && q) return `/new/chat?q=${encodeURIComponent(q.slice(0, 64))}`;
+  return null;
+}
+
+export function QrCodeSheet({ open, onClose, tab = "mine" }: { open: boolean; onClose: () => void; tab?: QrTab }) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.qr.title")}>
+      <QrBody first={tab} onClose={onClose} />
+    </Sheet>
+  );
+}
+
+function QrBody({ first, onClose }: { first: QrTab; onClose: () => void }) {
+  const { t } = useI18n();
+  const [tab, setTab] = useState<QrTab>(first);
+  return (
+    <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+      <Segmented
+        id="qr-tabs"
+        label={t("settings.qr.title")}
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: "mine", label: t("settings.qr.mine") },
+          { value: "scan", label: t("settings.qr.scan") },
+        ]}
+      />
+      <AnimatePresence initial={false} mode="wait">
+        <motion.div key={tab} role="tabpanel" aria-label={t(tab === "mine" ? "settings.qr.mine" : "settings.qr.scan")} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={spring}>
+          {tab === "mine" ? <MyCode /> : <ScanCode onOpen={onClose} />}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// The last token this tab saw for each account, so the code shows at once when the sheet opens again; it is checked with
+// the server each time.
+const known = new Map<string, string>();
+
+function MyCode() {
+  const { state, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const me = state.me;
+  const [token, setToken] = useState<string | null>(() => known.get(me.id) ?? null);
+  const [problem, setProblem] = useState<Problem | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const [native] = useState(() => typeof navigator !== "undefined" && typeof navigator.share === "function");
+
+  useEffect(() => {
+    let live = true;
+    void answered(() => myContactLink(false)).then((res) => {
+      if (!live) return;
+      if (!res.ok) return setProblem(res);
+      known.set(me.id, res.token);
+      setToken(res.token);
+    });
+    return () => {
+      live = false;
+    };
+  }, [me.id]);
+
+  const url = token ? `${window.location.origin}/add/${token}` : null;
+  const copy = () => {
+    if (url) void copyToClipboard(url).then((ok) => toast(ok ? t("settings.qr.copied") : t("common.copyFailed")));
+  };
+  const share = () => {
+    if (url) void navigator.share({ title: me.name, text: t("settings.qr.shareText", { name: me.name }), url }).catch(() => {});
+  };
+  const reset = async () => {
+    setBusy(true);
+    const res = await answered(() => myContactLink(true));
+    setBusy(false);
+    if (!res.ok) return toast(errorText(res));
+    known.set(me.id, res.token);
+    setToken(res.token);
+    toast(t("settings.qr.resetDone"));
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="glass flex flex-col items-center rounded-[28px] px-5 pt-4 pb-5 md:pb-4">
+        <div className="flex max-w-full items-center gap-3 self-stretch">
+          <Avatar name={me.name} hue={me.hue} photo={me.photo} size={48} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[16.5px] leading-tight font-semibold tracking-tight" dir="auto">
+              {me.name}
+            </span>
+            <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{t("settings.qr.contact")}</span>
+          </span>
+        </div>
+        <div className="mt-4 aspect-square w-[min(264px,68vw)] rounded-[24px] p-2 shadow-[0_22px_44px_-24px_rgb(0_0_0/0.5)] ring-1 ring-foreground/10 md:w-[228px]" data-my-qr>
+          {url ? (
+            <QrPlate value={url} label={t("settings.qr.codeLabel", { name: me.name })} center={<Avatar name={me.name} hue={me.hue} photo={me.photo} size={40} className="!size-full" />} />
+          ) : problem ? (
+            <p role="alert" className="grid size-full place-items-center px-4 text-center text-[13.5px] leading-relaxed text-(--danger)">
+              {errorText(problem)}
+            </p>
+          ) : (
+            <Loading className="size-full py-0" />
+          )}
+        </div>
+      </div>
+      <p className="px-2 text-center text-[12.5px] leading-relaxed text-muted-foreground">{t("settings.qr.private")}</p>
+      <div className={native ? "grid grid-cols-2 gap-2.5" : "grid"}>
+        <Button variant={native ? "glass" : "metal"} disabled={!url} onClick={copy}>
+          <Copy size={16} aria-hidden /> {t("settings.qr.copyLink")}
+        </Button>
+        {native && (
+          <Button disabled={!url} onClick={share}>
+            <Share2 size={16} aria-hidden /> {t("common.share")}
+          </Button>
+        )}
+      </div>
+      <div className="flex justify-center">
+        <Button variant="danger" size="sm" disabled={busy || !url} onClick={() => setConfirm(true)}>
+          <RotateCw size={14} aria-hidden /> {t("settings.qr.reset")}
+        </Button>
+      </div>
+      <ConfirmSheet
+        state={confirm ? { title: t("settings.qr.resetTitle"), body: t("settings.qr.resetBody"), label: t("settings.qr.resetAction"), danger: true, run: () => void reset() } : null}
+        onClose={() => setConfirm(false)}
+      />
+    </div>
+  );
+}
+
+function ScanCode({ onOpen }: { onOpen: () => void }) {
+  const router = useRouter();
+  const { t, errorText } = useI18n();
+  const [camera, setCamera] = useState(true);
+  // A new scanner each time it starts again, so the camera is asked for afresh.
+  const [round, setRound] = useState(0);
+  const [problem, setProblem] = useState<Problem | null>(null);
+  const [reading, setReading] = useState(false);
+  const file = useRef<HTMLInputElement>(null);
+
+  // The camera stops once it reads a code, so one that isn't Parley's leaves it off until Scan again; a photo leaves it on.
+  const found = (text: string, fromCamera: boolean) => {
+    const path = parleyPath(text);
+    if (!path) {
+      if (fromCamera) setCamera(false);
+      setProblem(failure("qr.notParley"));
+      return;
+    }
+    onOpen();
+    router.push(path);
+  };
+
+  const fromPhoto = async (picked: File | undefined) => {
+    if (!picked) return;
+    setProblem(null);
+    setReading(true);
+    let text: string | null = null;
+    try {
+      text = await decodeQrImage(picked);
+    } catch {
+      setReading(false);
+      return setProblem(failure("qr.photoUnreadable"));
+    }
+    setReading(false);
+    if (!text) return setProblem(failure("qr.noCode"));
+    found(text, false);
+  };
+
+  const again = () => {
+    setProblem(null);
+    setCamera(true);
+    setRound((n) => n + 1);
+  };
+
+  return (
+    <div className="flex flex-col gap-3.5">
+      <div className="mx-auto w-full max-w-[360px]">
+        {camera ? (
+          <QrScanner
+            key={round}
+            hint={t("settings.qr.pointCamera")}
+            onFound={(text) => found(text, true)}
+            onClose={(p) => {
+              setCamera(false);
+              if (p) setProblem(failure("qr.cameraUnavailable"));
+            }}
+          />
+        ) : (
+          <div className="flex aspect-square w-full flex-col items-center justify-center gap-4 rounded-[26px] bg-foreground/[0.05] ring-1 ring-foreground/[0.06] ring-inset">
+            <span className="glass-strong grid size-16 place-items-center rounded-[22px] text-foreground/80">
+              <ScanQrCode size={28} strokeWidth={1.5} />
+            </span>
+            <Button variant="glass" size="sm" onClick={again}>
+              {t("settings.qr.scanAgain")}
+            </Button>
+          </div>
+        )}
+      </div>
+      {problem && (
+        <p role="alert" className="rounded-2xl bg-(--danger)/10 px-4 py-3 text-center text-[14px] leading-relaxed text-(--danger)">
+          {errorText(problem)}
+        </p>
+      )}
+      <p className="px-2 text-center text-[13px] leading-relaxed text-muted-foreground">{t("settings.qr.scanHint")}</p>
+      <Button variant="glass" className="w-full" disabled={reading} onClick={() => file.current?.click()}>
+        <ImageIcon size={17} aria-hidden /> {reading ? t("settings.qr.reading") : t("settings.qr.fromPhoto")}
+      </Button>
+      <input
+        ref={file}
+        type="file"
+        accept="image/*"
+        hidden
+        data-qr-photo
+        onChange={(e) => {
+          const picked = e.target.files?.[0];
+          e.target.value = "";
+          void fromPhoto(picked);
+        }}
+      />
+    </div>
+  );
+}

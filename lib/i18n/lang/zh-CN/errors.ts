@@ -318,4 +318,10 @@ export const zhCN: Translation<typeof en> = {
   "media.cameraMissing": "未找到摄像头。请连接摄像头后重试。",
   "media.cameraBusy": "你的摄像头正被其他应用占用。请关闭该应用后重试。",
   "media.cameraUnsupported": "此浏览器无法在此处录制视频。视频消息需要安全（HTTPS）连接。",
+  "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.", // en
+  "qr.ownCode": "This is your own QR code.", // en
+  "qr.notParley": "That QR code isn’t a Parley code.", // en
+  "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.", // en
+  "qr.photoUnreadable": "That photo can’t be opened.", // en
+  "qr.cameraUnavailable": "The camera isn’t available. Scan from a photo instead.", // en
 };
