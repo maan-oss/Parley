@@ -433,11 +433,29 @@ try {
   );
   const benVote = stored.find((v) => v.user_id === benId);
   const cyVote = stored.find((v) => v.user_id === cyId);
-  const benHtml = await (await B.request.get(`${BASE}/updates`)).text();
-  log(!!benVote && !!cyVote && benHtml.includes(benVote.self), "positive control: the page the server sends Ben holds his own sealed pick");
+  // A device with a copy gets no state in its page (app/(app)/layout.tsx): the server's statuses reach it in its sync delta. So
+  // what the server sends each device is read from a full sync from its own copy's cursor, with nothing held.
+  const syncText = (page) =>
+    page.evaluate(async () => {
+      const db = await new Promise((res, rej) => {
+        const r = indexedDB.open("parley-device");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+      const head = await new Promise((res, rej) => {
+        const q = db.transaction("meta", "readonly").objectStore("meta").get("head");
+        q.onsuccess = () => res(q.result);
+        q.onerror = () => rej(q.error);
+      });
+      const body = { v: 1, cursor: head.cursor, have: { chats: [], statuses: [], calls: [], users: {}, one: {}, presence: "" } };
+      const res = await fetch("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store" });
+      return res.text();
+    });
+  const benHtml = await syncText(B);
+  log(!!benVote && !!cyVote && benHtml.includes(benVote.self), "positive control: the server sends Ben's device his own sealed pick");
   log(!!benVote && !!cyVote && !benHtml.includes(cyVote.cipher) && !benHtml.includes(cyVote.self) && !benHtml.includes(benVote.cipher), "and no vote sealed for Ada, Cy's or his own");
-  const adaHtml = await (await A.request.get(`${BASE}/updates`)).text();
-  log(!!benVote && !!cyVote && adaHtml.includes(benVote.cipher) && adaHtml.includes(cyVote.cipher) && !adaHtml.includes(benVote.self), "the page the server sends Ada holds both votes sealed for her, and not the voters' own copies");
+  const adaHtml = await syncText(A);
+  log(!!benVote && !!cyVote && adaHtml.includes(benVote.cipher) && adaHtml.includes(cyVote.cipher) && !adaHtml.includes(benVote.self), "the server sends Ada's device both votes sealed for her, and not the voters' own copies");
   const pollWords = await storedFinds([POLL_Q, ...OPTIONS.map((o) => `"${o}"`)], []);
   log(!pollWords.has(POLL_Q), "the poll's question and options are stored only sealed", [...pollWords].join(", "));
 

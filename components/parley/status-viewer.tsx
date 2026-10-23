@@ -75,25 +75,52 @@ function thumbBox(userId: Id): Box | null {
   return boxOf(r);
 }
 
-export function StatusViewer({ ids, start, origin, onClose, onReshare }: { ids: Id[]; start: number; origin: Box | null; onClose: () => void; onReshare?: (status: Status) => void }) {
+// The run: the updates it opened with, and any their people post while it is open. A sync can bring those after the viewer has
+// opened (a device draws from its copy first), and they belong at the end of their person's updates.
+export function withArrivals(opened: Id[], statuses: Status[]): Id[] {
+  const owner = new Map<Id, Id>();
+  for (const s of statuses) owner.set(s.id, s.userId);
+  const people = new Set<Id>();
+  for (const id of opened) {
+    const who = owner.get(id);
+    if (who) people.add(who);
+  }
+  const have = new Set(opened);
+  const arrived = statuses.filter((s) => !have.has(s.id) && people.has(s.userId) && isLive(s)).sort((a, b) => a.createdAt - b.createdAt);
+  let run = opened;
+  for (const s of arrived) {
+    // Each goes after the last update of its person in the run; there is always one, since the person came from the run.
+    let after = -1;
+    run.forEach((id, i) => {
+      if (owner.get(id) === s.userId) after = i;
+    });
+    run = [...run.slice(0, after + 1), s.id, ...run.slice(after + 1)];
+  }
+  return run;
+}
+
+export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }: { ids: Id[]; start: number; origin: Box | null; onClose: () => void; onReshare?: (status: Status) => void }) {
   const { state } = useApp();
   const { dir, t } = useI18n();
   const desktop = useIsDesktop();
   const reduce = usePrefersReducedMotion();
+  const ids = useMemo(() => withArrivals(opened, state.statuses), [opened, state.statuses]);
   // Only the updates of the run still here: one deleted, expired or hidden from you while open drops out.
   const present = useMemo(() => {
     const map = new Map<Id, Status>();
     for (const s of state.statuses) if (ids.includes(s.id) && isLive(s)) map.set(s.id, s);
     return map;
   }, [state.statuses, ids]);
-  const [pos, setPos] = useState(start);
+  // The update on screen is held by id, so an update that arrives before it in the run doesn't move it.
+  const [shown, setShown] = useState<Id | undefined>(opened[start]);
+  const pos = shown === undefined ? -1 : ids.indexOf(shown);
   // The update at pos, or if it has gone, the next one still here (else the one before).
   let at = pos;
   if (!present.has(ids[at])) {
     at = ids.findIndex((id, i) => i > pos && present.has(id));
     if (at === -1) at = ids.findLastIndex((id, i) => i < pos && present.has(id));
   }
-  if (at !== -1 && at !== pos) setPos(at);
+  if (at !== -1 && at !== pos) setShown(ids[at]);
   const current = at === -1 ? undefined : present.get(ids[at]);
 
   useEffect(() => {
@@ -171,9 +198,9 @@ export function StatusViewer({ ids, start, origin, onClose, onReshare }: { ids: 
   // ----- Stepping -----
   const nextIndex = ids.findIndex((id, i) => i > at && present.has(id));
   const prevIndex = ids.findLastIndex((id, i) => i < at && present.has(id));
-  const goNext = () => (nextIndex === -1 ? requestClose() : setPos(nextIndex));
+  const goNext = () => (nextIndex === -1 ? requestClose() : setShown(ids[nextIndex]));
   const goPrev = () => {
-    if (prevIndex !== -1) setPos(prevIndex);
+    if (prevIndex !== -1) setShown(ids[prevIndex]);
   };
 
   // A finger pulls the card down; let go far or fast enough and it closes. A pull isn't a tap.
