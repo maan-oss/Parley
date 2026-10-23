@@ -5,6 +5,7 @@ import { adminsOf, chatPhotoFor, chatRow, groupKeyFields, isMember, isSealedGrou
 import { statusesFor } from "./statuses";
 import { meetOf } from "./meet-profile";
 import { callMax } from "./sfu";
+import { hydrateState, senderKeysOn } from "./sender-keys";
 import { reduce } from "../ops";
 import { screensOf } from "./screening";
 import type { Chat, State } from "../types";
@@ -66,6 +67,15 @@ export async function projectState(userId: string): Promise<State | null> {
   );
   // Applying the fresh profiles also refreshes each one-to-one chat's name, colour and photo.
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users: Object.values(users) });
-  // Meet people is kept in the database, so the copy here is always the saved one.
-  return { ...newestPage(state, HISTORY_PAGE), meet: await meetOf(userId), callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim() };
+  // Meet people is kept in the database, so the copy here is always the saved one. Group messages sealed once get their sealed
+  // copy back (lib/server/sender-keys.ts), and the browser learns whether to seal group messages that way.
+  const page = newestPage(state, HISTORY_PAGE);
+  return {
+    ...page,
+    messages: await hydrateState(page.messages),
+    meet: await meetOf(userId),
+    callMax: callMax(),
+    callRelay: !!process.env.PARLEY_TURN_URLS?.trim(),
+    senderKeys: senderKeysOn(),
+  };
 }

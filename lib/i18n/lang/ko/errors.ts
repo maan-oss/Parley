@@ -324,4 +324,7 @@ export const ko: Translation<typeof en> = {
   "qr.photoUnreadable": "그 사진을 열 수 없어요.",
   "qr.cameraUnavailable": "카메라를 사용할 수 없어요. 대신 사진에서 스캔하세요.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
+  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
+  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
 };

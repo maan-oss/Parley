@@ -4,6 +4,8 @@ import { DAY, normaliseState } from "../defaults";
 import { TIMER_MS, keptCallLogs } from "./retention";
 import { isLive } from "../status";
 import { reduce, type Op } from "../ops";
+import { isGroupCipher } from "../e2e/envelope";
+import { dropUnreferenced } from "./sender-keys";
 import type { Message, Settings, State, Visibility } from "../types";
 
 // Each person has one saved copy of what they see: their chats, messages, statuses and calls.
@@ -116,8 +118,13 @@ async function loadEntry(userId: string): Promise<Entry | null> {
   return e;
 }
 
-// Writes the messages that differ from what was last saved: new ones, changed ones, and ones that are gone.
+// Writes the messages that differ from what was last saved: new ones, changed ones, and ones that are gone. A group message's
+// one sealed copy goes with the last saved copy that points to it (lib/server/sender-keys.ts).
 async function persist(userId: string, e: Entry, messages: State["messages"]): Promise<void> {
+  const sealedGone: string[] = [];
+  const gone = (m: Message) => {
+    if (isGroupCipher(m.cipher)) sealedGone.push(m.id);
+  };
   for (const [chatId, list] of Object.entries(messages)) {
     const before = e.lists.get(chatId);
     if (before === list) continue;
@@ -137,6 +144,7 @@ async function persist(userId: string, e: Entry, messages: State["messages"]): P
         if (kept.has(m.id)) continue;
         await run("DELETE FROM messages WHERE user_id = ? AND id = ?", [userId, m.id]);
         e.refs.delete(m.id);
+        gone(m);
       }
     }
     e.count += list.length - (before?.length ?? 0);
@@ -148,10 +156,12 @@ async function persist(userId: string, e: Entry, messages: State["messages"]): P
     for (const m of before) {
       await run("DELETE FROM messages WHERE user_id = ? AND id = ?", [userId, m.id]);
       e.refs.delete(m.id);
+      gone(m);
     }
     e.count -= before.length;
     e.lists.delete(chatId);
   }
+  if (sealedGone.length) await dropUnreferenced(sealedGone);
 }
 
 async function entryOf(userId: string): Promise<Entry | null> {

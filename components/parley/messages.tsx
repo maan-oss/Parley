@@ -578,7 +578,8 @@ function FailedLine({ mine }: { mine: boolean }) {
 // The bubble shell. Text-only bubbles get a time stamp on their last line; media and
 // other kinds put the time underneath, so nothing is ever crowded.
 // Asks the sender's devices to send a message again to this device (lib/e2e/resend.ts). Once asked, the line says so.
-function AskAgain({ id }: { id: Id }) {
+// On one's own dark bubble (a message of yours from another of your devices) it takes the bubble's text colour.
+function AskAgain({ id, mine }: { id: Id; mine: boolean }) {
   const { t } = useI18n();
   const [state, setState] = useState<"idle" | "asking" | "asked" | "failed">("idle");
   if (state === "asked") return <p className="mt-1 text-xs text-muted-foreground">{t("thread.askedAgain")}</p>;
@@ -594,7 +595,7 @@ function AskAgain({ id }: { id: Id }) {
             () => setState("failed"),
           );
         }}
-        className="mt-1 text-xs font-semibold text-primary underline-offset-2 hover:underline disabled:opacity-60"
+        className={cn("mt-1 text-xs font-semibold underline-offset-2 hover:underline disabled:opacity-60", mine ? "text-(--bubble-out-text)" : "text-primary")}
       >
         {t("thread.askAgain")}
       </button>
@@ -815,7 +816,7 @@ function Content({
     return (
       <Bubble mine={mine} tail={tail} className="px-3 pt-1.5 pb-1.5">
         <p dir="auto" className="text-[15px] leading-snug italic text-muted-foreground">{t("thread.waiting")}</p>
-        <AskAgain id={m.id} />
+        <AskAgain id={m.id} mine={mine} />
         <Stamp m={m} mine={mine} inline />
       </Bubble>
     );

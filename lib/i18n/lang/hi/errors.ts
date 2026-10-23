@@ -325,4 +325,7 @@ export const hi: Translation<typeof en> = {
   "qr.photoUnreadable": "वह फ़ोटो खोली नहीं जा सकी।",
   "qr.cameraUnavailable": "कैमरा उपलब्ध नहीं है। इसकी जगह किसी फ़ोटो से स्कैन करें।",
   "message.notPayment": "That isn’t a payment card.", // en
+  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
+  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
+  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
 };

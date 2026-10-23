@@ -23,7 +23,8 @@ import { statusRule } from "./status-audience";
 import { pushToUser } from "./push";
 import { clearScreen, screenColumns, screenFor, screenKindOf, startsScreened } from "./screening";
 import { checkEnvelope, copyOrNull, envelopeFor, ownersOf } from "./e2e";
-import { clearMeta, encryptsKind, type Envelope } from "../e2e/envelope";
+import { clearMeta, encryptsKind, isGroupCipher, type Envelope, type GroupEnvelope } from "../e2e/envelope";
+import { checkGroupMessage, dropGroupMessage, groupCipherOf, hydrateOps, keepGroupMessage, slimOps } from "./sender-keys";
 import { hasOpened, isViewOnceMedia, recordOpen, registerViewOnce, viewOnceByMessage } from "./view-once";
 import { mediaUnusable, removeMedia } from "./uploads";
 import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
@@ -328,11 +329,12 @@ function systemMessage(chatId: string, senderId: string, line: Line): Message {
 }
 
 // Writes ops into one person's saved copy and pushes them to their open tabs.
-// Returns how many tabs received them.
+// Returns how many tabs received them. A group message's sealed copy is kept once (lib/server/sender-keys.ts): the saved copy
+// holds its stub, and what goes to the tabs carries the copy itself.
 export async function send(viewer: string, ops: Op[], exceptClientId?: string): Promise<number> {
   if (ops.length === 0) return 0;
-  await applyOps(viewer, ops);
-  return emit(viewer, { type: "ops", ops }, exceptClientId);
+  await applyOps(viewer, slimOps(ops));
+  return emit(viewer, { type: "ops", ops: await hydrateOps(ops) }, exceptClientId);
 }
 
 async function setTicks(owner: string, messageIds: string[], ticks: Ticks) {
@@ -389,9 +391,10 @@ async function contactOps(viewer: string, message: Message): Promise<Op[]> {
   return id ? usersOp(viewer, [id]) : [];
 }
 
-// A message as one person keeps it. An encrypted message keeps only that person's entries (lib/server/e2e.ts).
+// A message as one person keeps it. An encrypted message keeps only that person's entries (lib/server/e2e.ts). A group message
+// sealed once is the same for everyone.
 async function copyFor(message: Message, userId: string): Promise<Message> {
-  if (!message.cipher) return message;
+  if (!message.cipher || isGroupCipher(message.cipher)) return message;
   const envelope = JSON.parse(message.cipher) as Parameters<typeof envelopeFor>[0];
   return { ...message, cipher: envelopeFor(envelope, await ownersOf(Object.keys(envelope.c)), userId) };
 }
@@ -549,7 +552,17 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   if (message.kind !== "video") delete message.meta.videoNote;
   if (JSON.stringify(message.meta).length > MAX_META_CHARS) return failure("message.tooLong");
   // An encrypted message: the text and its details are in the envelope, and only the media pointers are in the clear.
-  if (m.cipher !== undefined) {
+  // A group message may be sealed once with the sender's group session (lib/server/sender-keys.ts), or per device as before.
+  let group: GroupEnvelope | null = null;
+  if (m.cipher !== undefined && isGroupCipher(m.cipher)) {
+    if (!encryptsKind(message.kind, message.meta) || row.kind === "direct") return failure("e2e.badEnvelope");
+    const checked = await checkGroupMessage(actor, row.id, m.cipher);
+    if (!checked.ok) return checked;
+    group = checked.envelope;
+    message.cipher = groupCipherOf(group);
+    message.body = "";
+    message.meta = clearMeta(message.meta);
+  } else if (m.cipher !== undefined) {
     if (!encryptsKind(message.kind, message.meta)) return failure("e2e.badEnvelope");
     const checked = await checkEnvelope(actor, m.cipher, undefined, await chatAllowsEmpty(row.id, actor));
     if (!checked.ok) return failure(checked.code);
@@ -586,6 +599,8 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   const mentions = await checkMentions(actor, row, message);
   if (mentions) return failure(mentions);
   if (message.meta.viewOnce && !(await registerViewOnce(mediaIdOf(message.meta.src)!, message.id, row.id, actor))) return failure("media.viewOnceAlreadySent");
+  // The one sealed copy of a group message, kept before it goes to anyone.
+  if (group && !(await keepGroupMessage(message, group))) return failure("sync.failed");
   // Replying to a message request accepts it, and writing in a group on its safety card is choosing to stay.
   if (await screenKindOf(row.id, actor)) await endScreen(actor, row.id);
   await deliverMessage(actor, row.id, message, clientId);
@@ -725,10 +740,23 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
 
   // An encrypted message's words change only as a sealed edit.
   if (op.type === "edit" && op.cipher === undefined && encryptsKind(found.message.kind, found.message.meta)) return failure("e2e.badEnvelope");
+  if (op.type === "edit" && op.cipher !== undefined && isGroupCipher(op.cipher)) {
+    // An edit of a group message, sealed once like the message: it replaces the sealed copy.
+    const chat = await chatRow(found.chatId);
+    if (!encryptsKind(found.message.kind, found.message.meta) || !chat || chat.kind === "direct") return failure("e2e.badEnvelope");
+    const checked = await checkGroupMessage(actor, found.chatId, op.cipher);
+    if (!checked.ok) return checked;
+    if (!(await keepGroupMessage({ ...found.message, chatId: found.chatId }, checked.envelope, true))) return failure("sync.failed");
+    const copy: Op = { type: "edit", messageId: op.messageId, body: "", cipher: groupCipherOf(checked.envelope) };
+    for (const m of await memberIds(found.chatId)) await send(m, [copy], m === actor ? clientId : undefined);
+    return { ok: true };
+  }
   if (op.type === "edit" && op.cipher !== undefined) {
     if (!encryptsKind(found.message.kind, found.message.meta)) return failure("e2e.badEnvelope");
     const checked = await checkEnvelope(actor, op.cipher, undefined, await chatAllowsEmpty(found.chatId, actor));
     if (!checked.ok) return failure(checked.code);
+    // A group message edited by a browser that seals per device: its old sealed copy goes, since every copy now holds the edit.
+    if (isGroupCipher(found.message.cipher)) await dropGroupMessage(op.messageId, found.chatId);
     for (const m of await memberIds(found.chatId)) {
       const copy: Op = { ...op, body: "", cipher: envelopeFor(checked.envelope, checked.owners, m) };
       await send(m, [copy], m === actor ? clientId : undefined);
@@ -741,6 +769,8 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   for (const m of await memberIds(found.chatId)) {
     await send(m, [shared], m === actor ? clientId : undefined);
   }
+  // A group message deleted for everyone takes its one sealed copy with it.
+  if (op.type === "delete" && op.forEveryone) await dropGroupMessage(messageId, found.chatId);
   // A new reaction (not taking one back) can alert the sender of the message, if their Reactions alerts are on.
   if (op.type === "react" && !(found.message.reactions?.[op.emoji] ?? []).includes(actor)) {
     void alertReaction(found.message.senderId, actor, found.chatId, op.emoji);

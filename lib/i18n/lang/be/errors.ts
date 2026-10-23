@@ -337,4 +337,7 @@ export const be: Translation<typeof en> = {
   "qr.photoUnreadable": "Не ўдаецца адкрыць гэта фота.",
   "qr.cameraUnavailable": "Камера недаступная. Адсканіруйце код з фота.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
+  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
+  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
 };

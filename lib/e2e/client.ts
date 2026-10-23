@@ -5,7 +5,7 @@
 import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
 import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
-import { clearAll, deleteItem, getItem, sealStore, setItem } from "./store";
+import { clearAll, deleteItem, getItem, getItems, sealStore, setItem, setItems } from "./store";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
 import { clearImports } from "@/lib/import/store";
 import { clearOwnPhotos } from "@/lib/video-effects/own-photos";
@@ -280,65 +280,77 @@ function saveSessions(deviceId: string, pickles: string[]): Promise<void> {
 // noOthers: the chat is the sender's own (message yourself). With no other device of theirs, an envelope with no entries is
 // made, and the sender's own copy stands on this device.
 function sealText(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null): Promise<string> {
-  return exclusive(async () => {
-    const Olm = await loadOlm();
-    const self = await identityUnlocked();
-    // Asked of the server each time: a device that signed out or was replaced must not be sealed for, and a new one must be.
-    // `known` is the device list already asked for (a status update's audience), used instead of the people's devices.
-    const listed = known ?? (await devicesUnlocked(userIds, true));
-    const targets = listed.filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
-    if (targets.length === 0 && !noOthers) throw new E2EError("e2e.noDevices");
-    const account = new Olm.Account();
-    try {
-      account.unpickle(self.pickleKey, (await getItem<string>("kv", "account"))!);
-      const needed: Device[] = [];
-      // A fresh session is made with each device sealed for, even where one is held (a copy sent again, lib/e2e/resend.ts).
-      for (const d of targets) if (fresh || (await sessionsWith(d.deviceId)).length === 0) needed.push(d);
-      if (needed.length) {
-        const res = await e2eClaim(needed.map((d) => d.deviceId), group);
-        if (!res.ok) throw new E2EError(res.code ?? "e2e.noDevices");
-        for (const d of needed) {
-          const claim = res.claims.find((c) => c.deviceId === d.deviceId);
-          if (!claim) throw new E2EError("e2e.noDevices");
-          // The one-time key must be signed by the device it was claimed for.
-          const utility = new Olm.Utility();
-          try {
-            utility.ed25519_verify(d.ed25519, claim.publicKey, claim.signature);
-          } catch {
-            throw new E2EError("e2e.badKeys");
-          } finally {
-            utility.free();
-          }
-          const session = new Olm.Session();
-          try {
-            session.create_outbound(account, d.curve25519, claim.publicKey);
-            // The new session goes first, so it is the one used to send; the sessions held stay for messages still to come.
-            await saveSessions(d.deviceId, [session.pickle(self.pickleKey), ...(await sessionsWith(d.deviceId))]);
-          } finally {
-            session.free();
-          }
-        }
-      }
-      const entries: Record<string, { t: 0 | 1; b: string }> = {};
-      for (const d of targets) {
-        // The most recent session is the one used to send; the rest are kept for messages still to arrive on them.
-        const held = await sessionsWith(d.deviceId);
-        if (!held[0]) throw new E2EError("e2e.noDevices");
-        const session = new Olm.Session();
+  return exclusive(() => sealUnlocked(text, userIds, onlyDevice, fresh, noOthers, known, group));
+}
+
+// sealText's work. Unlocked: call only from inside exclusive(). The sessions held with every device are read in one go and the
+// updated ones written in one go, so sealing to hundreds of devices (a group session's key, lib/e2e/sender-keys.ts) costs two
+// store transactions, not two per device.
+async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string, fresh = false, noOthers = false, known?: Device[], group: { chatId: string | null } | null = null): Promise<string> {
+  const Olm = await loadOlm();
+  const self = await identityUnlocked();
+  // Asked of the server each time: a device that signed out or was replaced must not be sealed for, and a new one must be.
+  // `known` is the device list already asked for (a status update's audience), used instead of the people's devices.
+  const listed = known ?? (await devicesUnlocked(userIds, true));
+  const targets = listed.filter((d) => d.deviceId !== self.deviceId && (onlyDevice === undefined || d.deviceId === onlyDevice));
+  if (targets.length === 0 && !noOthers) throw new E2EError("e2e.noDevices");
+  const heldBy = await sessionsOf(targets.map((d) => d.deviceId));
+  const account = new Olm.Account();
+  try {
+    account.unpickle(self.pickleKey, (await getItem<string>("kv", "account"))!);
+    // A fresh session is made with each device sealed for, even where one is held (a copy sent again, lib/e2e/resend.ts).
+    const needed = targets.filter((d) => fresh || (heldBy.get(d.deviceId) ?? []).length === 0);
+    const claims = new Map<string, string>();
+    if (needed.length) {
+      const res = await e2eClaim(needed.map((d) => d.deviceId), group);
+      if (!res.ok) throw new E2EError(res.code ?? "e2e.noDevices");
+      for (const d of needed) {
+        const claim = res.claims.find((c) => c.deviceId === d.deviceId);
+        if (!claim) throw new E2EError("e2e.noDevices");
+        // The one-time key must be signed by the device it was claimed for.
+        const utility = new Olm.Utility();
         try {
-          session.unpickle(self.pickleKey, held[0]);
-          const out = session.encrypt(text);
-          entries[d.deviceId] = { t: out.type as 0 | 1, b: out.body };
-          await saveSessions(d.deviceId, [session.pickle(self.pickleKey), ...held.slice(1)]);
+          utility.ed25519_verify(d.ed25519, claim.publicKey, claim.signature);
+        } catch {
+          throw new E2EError("e2e.badKeys");
         } finally {
-          session.free();
+          utility.free();
         }
+        claims.set(d.deviceId, claim.publicKey);
       }
-      return JSON.stringify({ v: ENVELOPE_VERSION, sd: self.deviceId, c: entries });
-    } finally {
-      account.free();
     }
-  });
+    const entries: Record<string, { t: 0 | 1; b: string }> = {};
+    const updated: [string, string[]][] = [];
+    for (const d of targets) {
+      const held = heldBy.get(d.deviceId) ?? [];
+      const claimed = claims.get(d.deviceId);
+      const session = new Olm.Session();
+      try {
+        // A new session goes first, so it is the one used to send; the sessions held stay for messages still to come on them.
+        // Otherwise the most recent session is the one used to send.
+        if (claimed !== undefined) session.create_outbound(account, d.curve25519, claimed);
+        else if (held[0]) session.unpickle(self.pickleKey, held[0]);
+        else throw new E2EError("e2e.noDevices");
+        const out = session.encrypt(text);
+        entries[d.deviceId] = { t: out.type as 0 | 1, b: out.body };
+        updated.push([d.deviceId, [session.pickle(self.pickleKey), ...(claimed !== undefined ? held : held.slice(1))].slice(0, MAX_SESSIONS)]);
+      } finally {
+        session.free();
+      }
+    }
+    await setItems("sessions", updated);
+    return JSON.stringify({ v: ENVELOPE_VERSION, sd: self.deviceId, c: entries });
+  } finally {
+    account.free();
+  }
+}
+
+// The sessions held with each of some devices, read in one go.
+async function sessionsOf(deviceIds: string[]): Promise<Map<string, string[]>> {
+  const kept = await getItems<string | string[]>("sessions", deviceIds);
+  const out = new Map<string, string[]>();
+  for (const [id, value] of kept) out.set(id, Array.isArray(value) ? value : [value]);
+  return out;
 }
 
 // Seals a batch of earlier messages for the one device that asked for them (lib/e2e/history.ts). Made like a message,
@@ -367,9 +379,11 @@ export function sealForDevice(payload: Payload, userId: string, deviceId: string
   return sealText(JSON.stringify(payload), [userId], deviceId, true);
 }
 
-// The text this browser has read or sent, by message id. Also keeps the keys of the files the text points to.
+// The text this browser has read or sent, by message id. Also keeps the keys of the files the text points to. A group message's
+// binding and any group session key that came with an answer (lib/e2e/sender-keys.ts) are not part of the text, so they aren't kept.
 export async function rememberPlain(messageId: string, payload: Payload): Promise<void> {
-  await setItem("plain", messageId, payload);
+  const { v, body, meta, media } = payload;
+  await setItem("plain", messageId, media === undefined ? { v, body, meta } : { v, body, meta, media });
   for (const [id, m] of Object.entries(payload.media ?? {})) {
     const record = mediaRecordOf(m);
     if (record) await rememberMediaKey(id, record);
@@ -606,3 +620,15 @@ export async function thisDeviceId(): Promise<string | null> {
     return null;
   }
 }
+
+// What the group sessions (lib/e2e/sender-keys.ts) build on: the same lock, library and device, Olm sealing to a list of devices
+// (an envelope with an entry for each, as sealKeyFor makes) and Olm opening. Everything but `exclusive` is unlocked: call it only
+// from inside exclusive().
+export const e2eCore = {
+  exclusive,
+  olm: loadOlm,
+  device: identityUnlocked,
+  sealTo: (text: string, devices: Device[], chatId: string) => sealUnlocked(text, [], undefined, false, true, devices, { chatId }),
+  open: decryptUnlocked,
+  payload: parsePayload,
+};

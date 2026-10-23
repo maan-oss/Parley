@@ -19,7 +19,8 @@ import { playTone, primeAudio } from "./tones";
 import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
-import { openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
+import { RESEAL_CODES, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
+import { groupKeysMayWait, storeGroupKeys, takeGroupKeys } from "@/lib/e2e/sender-keys";
 import { grantKeylessKeys, grantKeysTo } from "@/lib/e2e/group";
 import { pollMeta } from "@/lib/e2e/poll";
 import { keepLoadedHistory } from "@/lib/message-pages";
@@ -472,44 +473,55 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       queue.current = queue.current
         .then(async () => {
           // Encrypted before it leaves the browser (lib/e2e/flow.ts). A message that can't be encrypted is not sent.
-          const wire = await sealOp(op, stateRef.current);
-          if ("ok" in wire) {
+          const sealed = await sealOp(op, stateRef.current);
+          if ("ok" in sealed) {
             // Only a draft can fail to seal here (no connection, or no device to seal it for). It is saved with the next change.
             if (op.type === "chat") return;
             if (op.type === "insert") {
               await failedHere();
               dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });
-              setOutbox((o) => ({ ...o, [op.message.id]: { message: op.message, progress: null, error: failure(wire.code as ErrorCode) } }));
+              setOutbox((o) => ({ ...o, [op.message.id]: { message: op.message, progress: null, error: failure(sealed.code as ErrorCode) } }));
             } else {
-              pushToast(setToasts, failure(wire.code as ErrorCode).error);
+              pushToast(setToasts, failure(sealed.code as ErrorCode).error);
             }
             await settled();
             return;
           }
+          let wire: Op = sealed;
           let res: Awaited<ReturnType<typeof commit>>;
-          for (;;) {
-            try {
-              res = await commit(wire, clientId);
-              break;
-            } catch (err) {
-              if (!isNetworkError(err)) {
-                // The server failed on it: a message stays on screen as not sent, with a Retry. Anything else
-                // keeps the usual notice. What was kept here for it is taken back.
-                await undoSealed(wire);
-                if (op.type !== "insert") {
-                  await settled();
-                  throw err;
+          for (let attempt = 0; ; attempt++) {
+            for (;;) {
+              try {
+                res = await commit(wire, clientId);
+                break;
+              } catch (err) {
+                if (!isNetworkError(err)) {
+                  // The server failed on it: a message stays on screen as not sent, with a Retry. Anything else
+                  // keeps the usual notice. What was kept here for it is taken back.
+                  await undoSealed(wire);
+                  if (op.type !== "insert") {
+                    await settled();
+                    throw err;
+                  }
+                  await failedHere();
+                  dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });
+                  setOutbox((o) => ({ ...o, [op.message.id]: { message: op.message, progress: null, error: failure("message.notSent") } }));
+                  return;
                 }
-                await failedHere();
-                dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });
-                setOutbox((o) => ({ ...o, [op.message.id]: { message: op.message, progress: null, error: failure("message.notSent") } }));
-                return;
+                // No connection: it waits, with its clock, and goes (in order, after anything before it) once
+                // the server can be reached again. Nothing is lost by closing the bar or switching chats.
+                linkUp.current = false;
+                await whenLinked();
               }
-              // No connection: it waits, with its clock, and goes (in order, after anything before it) once
-              // the server can be reached again. Nothing is lost by closing the bar or switching chats.
-              linkUp.current = false;
-              await whenLinked();
             }
+            // A group message on a session that must reach a new device first, or be replaced (someone left): sealed again and
+            // sent again, a couple of times at most (lib/e2e/sender-keys.ts).
+            if (res.ok || !res.code || !RESEAL_CODES.has(res.code) || attempt >= 2) break;
+            // What the refused try kept here is taken back first, so the next one starts from the same place.
+            await undoSealed(wire);
+            const again = await sealOp(op, stateRef.current, { refresh: true });
+            if ("ok" in again) break;
+            wire = again;
           }
           if (!res.ok) {
             await undoSealed(wire);
@@ -610,8 +622,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     if ("serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     // Once the device is set up: a new device asks for its earlier messages, and any already waiting are stored (lib/e2e/history.ts).
     void ownDevice(stateRef.current.me.id).then(
-      () =>
-        earlierOnStart(stateRef.current.me.id).then(
+      () => {
+        // Group session keys waiting for this device are taken now, so the server lets go of them (lib/e2e/sender-keys.ts).
+        void takeGroupKeys().catch(() => 0);
+        return earlierOnStart(stateRef.current.me.id).then(
           (stored) => {
             if (stored) void resync();
           },
@@ -619,7 +633,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
             // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
             if (!signingOut()) console.error("[e2e] earlier messages could not be stored:", err);
           },
-        ),
+        );
+      },
       (e) => {
         if (!signingOut()) console.error("[e2e] this browser could not set up its device:", e);
       },
@@ -663,6 +678,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           }
           setStreamUp(true);
           setLinkUp(true);
+          // Group session keys given to this device while the stream was down are taken when a message needs one.
+          groupKeysMayWait();
           // Imported chats: whatever changed while this device was away is fetched now (lib/import/vault.ts).
           void syncVault().catch(() => undefined);
           // A fresh copy once whatever waited for the connection has gone, so nothing sent meanwhile is
@@ -683,7 +700,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           changes.current += 1;
           queueInbound(async () => {
             const ops = await openOps(event.ops, {
-              senderOf: (id) => findMessage(stateRef.current, id)?.senderId,
+              messageOf: (id) => findMessage(stateRef.current, id),
               chatOf: (id) => stateRef.current.chats.find((c) => c.id === id),
               userId: stateRef.current.me.id,
               lang: stateRef.current.settings.language,
@@ -763,6 +780,19 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           } else {
             window.dispatchEvent(new CustomEvent(HISTORY_EVENT, { detail: e }));
           }
+          return;
+        }
+        case "groupKeys": {
+          // A group session's key for this device, sent ahead of the messages sealed with it. Kept in the same order as the
+          // messages that follow. A message that arrived before its key (and so shows as waiting) opens with a fresh copy.
+          const keys = event.keys;
+          queueInbound(async () => {
+            const stored = await storeGroupKeys(keys).catch(() => 0);
+            if (stored === 0) return;
+            const chats = new Set(keys.map((k) => k.chatId));
+            const waiting = Object.entries(stateRef.current.messages).some(([chatId, list]) => chats.has(chatId) && list.some((m) => m.meta.undecryptable));
+            if (waiting) void resync();
+          });
           return;
         }
         case "resend": {
@@ -993,7 +1023,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         edited: false,
         reactions: {},
       };
-      const wire = await sealOp({ type: "insert", message, bumpUnread: false }, current);
+      // Sealed for each device even in a group: it goes later, when the group's session may have been replaced.
+      const wire = await sealOp({ type: "insert", message, bumpUnread: false }, current, { pairwise: true });
       if ("ok" in wire) return failure(wire.code as ErrorCode);
       const res = await scheduleMessage(wire, sendAt);
       if (!res.ok) await undoSealed(wire);

@@ -323,4 +323,7 @@ export const si: Translation<typeof en> = {
   "qr.photoUnreadable": "එම ඡායාරූපය විවෘත කළ නොහැක.",
   "qr.cameraUnavailable": "කැමරාව ලබා ගත නොහැක. ඒ වෙනුවට ඡායාරූපයකින් ස්කෑන් කරන්න.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
+  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
+  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
 };

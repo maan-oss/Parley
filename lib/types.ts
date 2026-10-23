@@ -544,6 +544,9 @@ export interface State {
   callMax?: number;
   // Whether the server has a relay (TURN) for calls, which "Protect IP address in calls" needs.
   callRelay?: boolean;
+  // Whether group messages are sealed once with the sender's group session (lib/e2e/sender-keys.ts) rather than per device.
+  // Set when the state is sent to a browser (PARLEY_SENDER_KEYS).
+  senderKeys?: boolean;
   scheduled: ScheduledCall[];
   callbacks: CallReminder[];
   shortcuts: Id[];
