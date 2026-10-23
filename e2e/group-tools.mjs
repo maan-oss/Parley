@@ -266,7 +266,8 @@ try {
   log(true, "a one-to-one chat offers Attach → Event");
   await A.getByPlaceholder("Event name").fill(LUNCH);
   await eventSheet.getByRole("button", { name: /^Date/ }).click();
-  const dayName = await A.evaluate(() => new Intl.DateTimeFormat(document.documentElement.lang || "en", { weekday: "long", day: "numeric", month: "long" }).format(new Date(Date.now() + 86_400_000)));
+  // Two days on, not tomorrow: the event starts at midnight, so its hour-before reminder is still ahead at any time of day.
+  const dayName = await A.evaluate(() => new Intl.DateTimeFormat(document.documentElement.lang || "en", { weekday: "long", day: "numeric", month: "long" }).format(new Date(Date.now() + 2 * 86_400_000)));
   const day = eventSheet.getByRole("button", { name: dayName, exact: true });
   if (!(await day.isVisible().catch(() => false))) await eventSheet.getByRole("button", { name: "Next month", exact: true }).click();
   await day.click();
