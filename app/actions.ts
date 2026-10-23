@@ -118,6 +118,7 @@ import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Sch
 import { dropSessions } from "@/lib/server/bus";
 import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/guests";
 import { purgeVault } from "@/lib/server/vault";
+import { purgeBackups } from "@/lib/server/cloud-backup";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
@@ -568,6 +569,8 @@ export async function deleteAccount(password: string): Promise<Result> {
     await forgetMeet(row.id);
     // Imported chats kept for the devices of the account: their stored bytes go with the account.
     await purgeVault(row.id);
+    // The account's chat backup: its sealed parts go now, and its rows with the account.
+    await purgeBackups(row.id);
     await run("DELETE FROM users WHERE id = ?", [row.id]);
     forgetDoc(row.id);
     return ids;

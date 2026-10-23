@@ -60,7 +60,7 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title={t("settings.backup.title")}>
+    <Sheet open={open} onClose={onClose} title={t("settings.chatBackup.fileRow")}>
       <div className="flex flex-col gap-7 px-5 pb-6">
         <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.backup.sub")}</p>
         <form onSubmit={save} className="flex flex-col gap-3">
