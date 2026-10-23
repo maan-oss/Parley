@@ -497,7 +497,8 @@ export function ContactSheet({
 }: {
   open: boolean;
   onClose: () => void;
-  onPick: (userId: Id) => void;
+  // The person comes too, for one found on Parley who isn't among the people this account knows yet.
+  onPick: (userId: Id, person: User) => void;
   title?: string;
   exclude?: Id[];
   emptyText?: string;
@@ -517,13 +518,13 @@ export function ContactSheet({
       {contacts.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.contactSheet.contacts")}</h4>}
       <ul role="list" className="flex flex-col">
         {contacts.map((u) => (
-          <PersonButton key={u.id} u={u} onClick={() => onPick(u.id)} />
+          <PersonButton key={u.id} u={u} onClick={() => onPick(u.id, u)} />
         ))}
       </ul>
       {others.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("chats.new.onParley")}</h4>}
       <ul role="list" className="flex flex-col">
         {others.map((u) => (
-          <PersonButton key={u.id} u={u} onClick={() => onPick(u.id)} />
+          <PersonButton key={u.id} u={u} onClick={() => onPick(u.id, u)} />
         ))}
       </ul>
       {searching && <p className="px-1 pt-3 text-[13px] text-muted-foreground">{t("common.searching")}</p>}

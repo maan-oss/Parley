@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { History, UserPlus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { messagesInSpan, type ShareSpan } from "@/lib/e2e/member-share";
-import type { Chat, Id } from "@/lib/types";
+import type { Chat, Id, User } from "@/lib/types";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Sheet } from "./ui";
@@ -20,39 +20,37 @@ const SPANS: { span: ShareSpan; label: "groups.share.none" | "groups.share.day" 
   { span: "hundred", label: "groups.share.hundred" },
 ];
 
-export function AddPersonSheet({ chat, personId, onClose, onAdd }: { chat: Chat; personId: Id | null; onClose: () => void; onAdd: (id: Id, span: ShareSpan) => Promise<void> }) {
-  const { state } = useApp();
+export function AddPersonSheet({ chat, person, onClose, onAdd }: { chat: Chat; person: User | null; onClose: () => void; onAdd: (id: Id, span: ShareSpan) => Promise<void> }) {
   const { t } = useI18n();
-  const person = personId ? state.users[personId] : undefined;
   return (
     <Sheet open={!!person} onClose={onClose} title={person ? t("groups.share.title", { name: person.name.split(" ")[0] }) : undefined}>
-      {person && <AddForm key={person.id} chat={chat} personId={person.id} onClose={onClose} onAdd={onAdd} />}
+      {person && <AddForm key={person.id} chat={chat} person={person} onClose={onClose} onAdd={onAdd} />}
     </Sheet>
   );
 }
 
-function AddForm({ chat, personId, onClose, onAdd }: { chat: Chat; personId: Id; onClose: () => void; onAdd: (id: Id, span: ShareSpan) => Promise<void> }) {
+// The person may be someone found on Parley who isn't among this account's people yet, so they come from the picker.
+function AddForm({ chat, person, onClose, onAdd }: { chat: Chat; person: User; onClose: () => void; onAdd: (id: Id, span: ShareSpan) => Promise<void> }) {
   const { state } = useApp();
   const { t } = useI18n();
   const [span, setSpan] = useState<ShareSpan>("none");
   const [busy, setBusy] = useState(false);
   const [now] = useState(() => Date.now());
-  const person = state.users[personId];
-  const first = person?.name.split(" ")[0] ?? "";
+  const first = person.name.split(" ")[0];
   // How many messages each span would share, as this device has them.
   const counts = useMemo(() => Object.fromEntries(SPANS.map((s) => [s.span, messagesInSpan(state, chat.id, s.span, now).length])) as Record<ShareSpan, number>, [state, chat.id, now]);
   const add = async () => {
     setBusy(true);
-    await onAdd(personId, span).finally(() => setBusy(false));
+    await onAdd(person.id, span).finally(() => setBusy(false));
     onClose();
   };
   const row = "focus-inset flex min-h-[54px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07] disabled:pointer-events-none disabled:opacity-45";
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
       <div className="flex items-center gap-3 px-1">
-        <Avatar name={person?.name ?? ""} hue={person?.hue ?? 0} photo={person?.photo} size={46} />
+        <Avatar name={person.name} hue={person.hue} photo={person.photo} size={46} />
         <p className="min-w-0 flex-1 text-[14.5px] leading-snug text-muted-foreground">
-          {t("groups.share.lead", { name: person?.name ?? "", group: chat.name })}
+          {t("groups.share.lead", { name: person.name, group: chat.name })}
         </p>
       </div>
       <section aria-labelledby="share-history">

@@ -130,7 +130,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [translating, setTranslating] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(false);
   // The person picked to add, while "Add Ben?" (with Share recent messages) asks.
-  const [addTarget, setAddTarget] = useState<Id | null>(null);
+  const [addTarget, setAddTarget] = useState<User | null>(null);
   const [notifyOpen, setNotifyOpen] = useState(false);
   // The member whose tag is being set.
   const [tagFor, setTagFor] = useState<Id | null>(null);
@@ -230,7 +230,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
   // Anyone whose "Groups" privacy refuses the add is named in a sheet, with a link to send instead. With Share recent messages,
   // the span picked goes to the people added, sealed for their devices (lib/e2e/member-share.ts).
-  const addPeople = async (id: Id, span: ShareSpan) => {
+  const addPeople = async (id: Id, span: ShareSpan, name = state.users[id]?.name) => {
     // An encrypted group's key goes to the people added, sealed to their devices (lib/e2e/group.ts).
     const res = await addGroupMembers(chat.id, [id], await keyEnvelopeForPeople(chat, [id]));
     if (!res.ok) return toast(errorText(res));
@@ -239,7 +239,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       return;
     }
     if (!res.added.length) return;
-    const added = state.users[id]?.name.split(" ")[0];
+    const added = name?.split(" ")[0];
     if (span === "none" || chat.kind !== "group") {
       toast(added ? t("info.addedTo", { name: added, group: chat.name }) : t("info.addedSomeone"));
       return;
@@ -726,14 +726,14 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         title={t("info.action.addPeople")}
         exclude={chat.memberIds}
         emptyText={t("info.addNoMatch")}
-        onPick={(id) => {
+        onPick={(id, person) => {
           setAddOpen(false);
           // A group asks first, with Share recent messages; a channel adds at once.
-          if (chat.kind === "group") setAddTarget(id);
+          if (chat.kind === "group") setAddTarget(person);
           else void addPeople(id, "none");
         }}
       />
-      {chat.kind === "group" && <AddPersonSheet chat={chat} personId={addTarget} onClose={() => setAddTarget(null)} onAdd={(id, span) => addPeople(id, span)} />}
+      {chat.kind === "group" && <AddPersonSheet chat={chat} person={addTarget} onClose={() => setAddTarget(null)} onAdd={(id, span) => addPeople(id, span, addTarget?.name)} />}
       <ChatNotificationsSheet open={notifyOpen} onClose={() => setNotifyOpen(false)} chat={chat} />
       <GroupTextSheet
         open={!!tagFor}

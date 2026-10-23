@@ -291,7 +291,12 @@ try {
   );
   const benAnswer = await withDb(async (db) => JSON.parse((await db.one("SELECT json FROM messages WHERE user_id = ? AND id = ?", annId, eventId)).json).meta);
   log(!!benAnswer.answers?.[benId] && SEALED.test(benAnswer.answers[benId]) && !benAnswer.rsvps, "the answer is kept sealed, with no plain choice", JSON.stringify(benAnswer).slice(0, 120));
-  const benReminders = (await docOf(benId)).reminders ?? [];
+  // The reminder is set as the answer goes; the server's copy follows a moment later.
+  let benReminders = [];
+  for (let i = 0; i < 20 && benReminders.length === 0; i++) {
+    benReminders = (await docOf(benId)).reminders ?? [];
+    if (benReminders.length === 0) await new Promise((r) => setTimeout(r, 250));
+  }
   log(benReminders.length === 1 && Object.keys(benReminders[0]).sort().join(",") === "at,cipher,id" && !benReminders[0].cipher.includes(LUNCH), "Ben's reminder is kept as a time, an id and a sealed value");
   log(((await docOf(annId)).reminders ?? []).length === 1, "Ann, who made the event, is reminded too");
   await shot(B, "2-b-event-card.png");
@@ -418,7 +423,7 @@ try {
     () => log(true, "picking the day closes the search and lights up that day's first message"),
     () => log(false, "picking the day closes the search and lights up that day's first message"),
   );
-  log((await A.locator("[data-chat-search]").count()) === 0, "the search bar has closed");
+  log(await A.locator("[data-chat-search]").waitFor({ state: "detached", timeout: 3000 }).then(() => true, () => false), "the search bar has closed");
 
   // ----- 6. Remind me on a message -----
   const reminderIds = async () => new Set(((await docOf(annId)).reminders ?? []).map((r) => r.id));
@@ -455,7 +460,8 @@ try {
     () => log(true, "a due reminder shows its card in the app"),
     () => log(false, "a due reminder shows its card in the app"),
   );
-  log((await due.getByText(BEN_SAYS, { exact: false }).count()) === 1, "the card shows the message");
+  // The card shows the message once its words are opened on this device.
+  log(await due.getByText(BEN_SAYS, { exact: false }).waitFor({ timeout: 8000 }).then(() => true, () => false), "the card shows the message");
   await settle(A, 500);
   await shot(A, "6-a-due-card.png");
   await due.getByRole("button", { name: "Go to message", exact: true }).click();
