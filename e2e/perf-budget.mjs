@@ -53,10 +53,15 @@ async function signUp(page, who) {
 }
 
 // Every script the HTML of a page names (script src and preload links), fetched with the page's cookies, gzipped.
+// A script marked noModule is the legacy-browser polyfill bundle: a browser that runs ES modules (every phone Parley
+// supports) never downloads it, so it is left out of the first load. Preload links are counted as before.
 async function firstLoadJs(context, url) {
   const html = await (await context.request.get(url)).text();
   const files = new Set();
-  for (const m of html.matchAll(/(?:src|href)="([^"]+\.js(?:\?[^"]*)?)"/g)) files.add(new URL(m[1].replace(/&amp;/g, "&"), url).href);
+  for (const m of html.matchAll(/<(script|link)\b[^>]*?\b(?:src|href)="([^"]+\.js(?:\?[^"]*)?)"[^>]*>/g)) {
+    if (m[1] === "script" && /\bnomodule\b/i.test(m[0])) continue;
+    files.add(new URL(m[2].replace(/&amp;/g, "&"), url).href);
+  }
   let raw = 0;
   let gzip = 0;
   for (const f of files) {
