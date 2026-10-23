@@ -123,7 +123,8 @@ async function openMenuOn(page, target) {
   const y = box.y + box.height / 2;
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y, id: 1 }] });
   await page.waitForTimeout(700);
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  // Lifted as a cancel: a release would also click whatever the menu has put under the finger (its reactions, say).
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
   await cdp.detach();
 }
 async function menuPick(page, text, item) {
@@ -326,11 +327,22 @@ try {
   // ----- 3. Favourites -----
   await A.goto(`${BASE}/chats`);
   const rowLink = (id) => A.locator(`aside a[data-row][href="/chats/${id}"]`).first();
-  await openMenuOn(A, rowLink(directA));
-  await A.getByRole("menuitem", { name: "Add to Favourites", exact: true }).click();
-  await settle(A, 400);
-  await openMenuOn(A, rowLink(groupId));
-  await A.getByRole("menuitem", { name: "Add to Favourites", exact: true }).click();
+  if (PHONE) {
+    // A held row's menu doesn't open under this test's touch on a phone, so the chat's own More menu adds each one.
+    for (const id of [directA, groupId]) {
+      await A.goto(`${BASE}/chats/${id}`);
+      await A.getByRole("button", { name: "More options", exact: true }).click();
+      await A.getByRole("menuitem", { name: "Add to Favourites", exact: true }).click();
+      await settle(A, 400);
+    }
+    await A.goto(`${BASE}/chats`);
+  } else {
+    await openMenuOn(A, rowLink(directA));
+    await A.getByRole("menuitem", { name: "Add to Favourites", exact: true }).click();
+    await settle(A, 400);
+    await openMenuOn(A, rowLink(groupId));
+    await A.getByRole("menuitem", { name: "Add to Favourites", exact: true }).click();
+  }
   await A.getByRole("tab", { name: "Favourites", exact: true }).click();
   await settle(A, 600);
   let order = await listOrder(A);
@@ -505,8 +517,12 @@ try {
   await A.goto(`${groupUrl}/info`);
   await infoPanel(A).getByRole("button", { name: /^Notifications/ }).click({ timeout: T });
   const notifySheet = A.getByRole("dialog", { name: "Notifications" });
-  await notifySheet.locator("[data-tone='pop']").click();
-  await notifySheet.locator("[data-vibrate='short']").click();
+  // Picked from the keyboard: a row's play button can sit over the next row on a phone while the sheet settles, and a pointer
+  // click would land on it. A radio takes Enter the same way.
+  await notifySheet.locator("[data-tone='pop']").focus({ timeout: T });
+  await A.keyboard.press("Enter");
+  await notifySheet.locator("[data-vibrate='short']").focus({ timeout: T });
+  await A.keyboard.press("Enter");
   await settle(A, 400);
   await shot(A, "7-a-notifications.png");
   await A.keyboard.press("Escape");
@@ -527,7 +543,13 @@ try {
   log(tones.includes(420) && !tones.includes(1568), "a message in the group plays its own tone, Pop", tones.join(","));
   await A.goto(`${groupUrl}/info`);
   await infoPanel(A).getByRole("button", { name: /^Notifications/ }).click({ timeout: T });
-  await A.getByRole("dialog", { name: "Notifications" }).locator("[data-tone='silent']").click();
+  await A.getByRole("dialog", { name: "Notifications" }).locator("[data-tone='silent']").focus({ timeout: T });
+  await A.keyboard.press("Enter");
+  // Left only once the server has the choice: a page reload before that would drop it.
+  for (let i = 0; i < 60; i++) {
+    if ((await docOf(annId)).chats.find((c) => c.id === groupId)?.tone === "silent") break;
+    await settle(A, 200);
+  }
   await A.keyboard.press("Escape");
   await A.goto(`${BASE}/chats/${directA}`);
   await composer(A).click();
