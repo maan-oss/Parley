@@ -19,7 +19,7 @@ function entries(file, name) {
   const body = src.slice(src.indexOf("{", start) + 1, src.indexOf("\n};", start));
   const out = new Map();
   for (const line of body.split("\n")) {
-    const m = line.match(/^\s*(?:"([^"]+)"|([A-Za-z_][\w]*)):\s*("(?:[^"\\]|\\.)*"),?\s*$/);
+    const m = line.match(/^\s*(?:"([^"]+)"|([A-Za-z_][\w]*)):\s*("(?:[^"\\]|\\.)*"),?\s*(?:\/\/.*)?$/);
     if (m) out.set(m[1] ?? m[2], JSON.parse(m[3]));
     else if (/^\s*"?[\w.\-]+"?:/.test(line)) out.set(`!bad:${line.trim().slice(0, 60)}`, "");
   }
