@@ -61,6 +61,12 @@ async function waitFlag(chatId, value) {
 }
 
 const bubble = (page, text) => page.locator("[data-bubble]").filter({ hasText: text }).last();
+// The page is drawn on the server first, so a click that lands before React has attached the switch's handler does
+// nothing. Wait for the handler.
+const hydrated = (loc) =>
+  loc.evaluate(async (el) => {
+    for (let i = 0; i < 400 && !Object.keys(el).some((k) => k.startsWith("__reactProps")); i++) await new Promise((r) => setTimeout(r, 25));
+  });
 // The actions the app sends to the server are named in the built client code (as in parity.mjs).
 const CHUNKS = path.join(process.env.PARLEY_DIR ?? process.cwd(), ".next/static/chunks");
 function actionId(name) {
@@ -110,6 +116,7 @@ try {
   await A.goto(`${BASE}/chats/${chatA}/info`);
   const switchA = A.getByRole("switch", { name: "Chat privacy", exact: true });
   await switchA.waitFor({ timeout: T });
+  await hydrated(switchA);
   await switchA.click();
   await waitFlag(chatA, 1);
   log((await flagOf(chatA)) === 1, "Ann turns advanced chat privacy on, and the server keeps it");
@@ -148,6 +155,7 @@ try {
 
   // Turning it off brings Forward and Export back.
   await A.goto(`${BASE}/chats/${chatA}/info`);
+  await hydrated(A.getByRole("switch", { name: "Chat privacy", exact: true }));
   await A.getByRole("switch", { name: "Chat privacy", exact: true }).click();
   await waitFlag(chatA, 0);
   await B.goto(`${BASE}/chats/${chatB}`);
