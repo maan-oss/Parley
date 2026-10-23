@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowDown, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";

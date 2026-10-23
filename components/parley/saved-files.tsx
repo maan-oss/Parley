@@ -193,9 +193,10 @@ function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) =>
   const outbox = useOutbox();
   const { t, format } = useI18n();
   const messages = state.messages[chatId];
-  // Newest first. A view once file or a live location is never saved, so it is never listed.
+  // Newest first. A view once file or a live location is never saved, so it is never listed. A file this browser hasn't
+  // opened yet (just after a reload) waits until it has, so it never shows without its name.
   const saved = useMemo(
-    () => (messages ?? []).filter((m) => !m.deleted && isFileMessage(m) && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable).sort((a, b) => b.createdAt - a.createdAt),
+    () => (messages ?? []).filter((m) => !m.cipher && !m.deleted && isFileMessage(m) && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable).sort((a, b) => b.createdAt - a.createdAt),
     [messages],
   );
   // Uploads still going from "Add file" here: shown with their progress until they are in the list.

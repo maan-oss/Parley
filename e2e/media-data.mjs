@@ -402,7 +402,8 @@ try {
     const wait = B.locator('[data-media-placeholder][aria-label="Load photo"]').last();
     await wait.waitFor({ timeout: T });
     await until(async () => Number((await wait.getAttribute("data-media-size")) || 0) > 0, "no size");
-    if (!(await wait.locator("[data-blur-thumb]").count())) throw new Error("no blurred picture");
+    // The blurred picture comes with the message's sealed words, which can open a moment after the size is known.
+    await until(async () => (await wait.locator("[data-blur-thumb]").count()) > 0, "no blurred picture");
     await B.waitForTimeout(400);
     await shot(B, "8-photo-waiting");
     await wait.click();
