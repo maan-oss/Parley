@@ -23,7 +23,7 @@ export default async function GuestCallPage({ params }: { params: Promise<{ id: 
   if (!state) redirect("/welcome");
   const info = await callLinkRoomInfo(userId, id);
   return (
-    <AppProvider initial={state}>
+    <AppProvider initial={state} expect={userId} keep={false}>
       <GuestCall info={info} />
     </AppProvider>
   );

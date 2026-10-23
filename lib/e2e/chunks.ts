@@ -1,6 +1,6 @@
 // Large files (format 2 in a message's file key, lib/e2e/media.ts). A file is cut into parts of 4 MiB of plaintext,
 // and each part is sealed on its own with AES-256-GCM under the file's key. The server keeps each sealed part as one
-// row (lib/server/uploads.ts), so neither side ever has to hold a whole file. public/sw.js opens the parts with the
+// row (lib/server/uploads.ts), so neither side ever has to hold a whole file. public/sw-core.js opens the parts with the
 // same rules; its copy of these numbers and layouts must change with this file.
 //
 // Stored size: a part of n bytes of plaintext is stored as n + 16 bytes (its AES-GCM tag). A file of S bytes has

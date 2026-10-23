@@ -273,7 +273,7 @@ export function stickerRefOf(meta: { sticker?: string; glyph?: string; src?: str
 }
 
 // Adds a sticker from a chat to the favourites, or takes it out. Someone's own picture is kept on this device first (the
-// service worker opens it, public/sw.js), so it can be sent again later. False when it couldn't be.
+// service worker opens it, public/sw-core.js), so it can be sent again later. False when it couldn't be.
 export async function favouriteSticker(meta: { sticker?: string; glyph?: string; src?: string }, on: boolean): Promise<boolean> {
   const ref = stickerRefOf(meta);
   if (!ref) return false;

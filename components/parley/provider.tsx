@@ -11,7 +11,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, setLinkApproval, signal, startGroupCall } from "@/app/actions";
+import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall } from "@/app/actions";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
@@ -21,7 +21,12 @@ import { playTone, primeAudio } from "./tones";
 import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
-import { RESEAL_CODES, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
+import { RESEAL_CODES, openFromKept, openMessage, openOps, openState, sealOp, findMessage, undoSealed } from "@/lib/e2e/flow";
+import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy, type DeviceCopy } from "@/lib/device-store";
+import { advance } from "@/lib/sync";
+import { keepEverything, keepScreens, registerWorker } from "@/lib/sw-client";
+import { BootShell } from "./boot-shell";
+import { setDrawingFromDevice } from "./first-draw";
 import { groupKeysMayWait, storeGroupKeys, takeGroupKeys } from "@/lib/e2e/sender-keys";
 import { grantKeylessKeys, grantKeysTo } from "@/lib/e2e/group";
 import { pollMeta } from "@/lib/e2e/poll";
@@ -100,6 +105,10 @@ interface AppContext {
   act: (op: Op) => void;
   refresh: () => Promise<void>;
   sync: () => Promise<void>;
+  // The state has come from the server, or been brought up to date by it, since the app started. Drawn from this device's
+  // copy, it can lag behind a change made just before the last close (the copy is written a moment after a change), so
+  // nothing is done on its say-so alone until then (the first-run setup, AppShell).
+  confirmed: boolean;
   // Resolves once every change made so far has reached the server.
   flush: () => Promise<void>;
   // Returns the new message's id, or null when the chat can't take messages.
@@ -274,14 +283,95 @@ function postTyping(chatId: Id, kind: TypingKind | null): Promise<void> {
   );
 }
 
-export function AppProvider({ initial, children }: { initial: State; children: ReactNode }) {
+// Where the app's first state comes from: the server's page (a first open on this browser, sealed as the server keeps it),
+// or this device's copy (lib/device-store.ts), already opened.
+type Source = "server" | "device";
+
+// The app's state for the screens. `initial` is the state the server sent with the page; null when this browser keeps a copy
+// on the device ((app)/layout.tsx), which is then drawn from at once, before anything is asked of the network. `expect` is
+// the signed-in account: a copy kept for anyone else is never shown, and is cleared. `keep={false}`: nothing is kept on the
+// device (a guest in a call link's call).
+export function AppProvider({ initial, expect, keep = true, children }: { initial: State | null; expect: string; keep?: boolean; children: ReactNode }) {
+  if (initial)
+    return (
+      <LiveApp initial={initial} from="server" keep={keep}>
+        {children}
+      </LiveApp>
+    );
+  return <DeviceBoot expect={expect}>{children}</DeviceBoot>;
+}
+
+// The page was sent without the state: draw from this device's copy. The page's early script has usually read it by the
+// time this runs, so the first frame after the page starts already shows the chats. With no copy (the browser cleared its
+// storage), the state is fetched, waiting for a network if there is none.
+function DeviceBoot({ expect, children }: { expect: string; children: ReactNode }) {
+  const router = useRouter();
+  const [boot, setBoot] = useState<{ state: State; from: Source } | null>(null);
+  const [waiting, setWaiting] = useState(false);
+  useLayoutEffect(() => {
+    let live = true;
+    const take = (copy: DeviceCopy | null | undefined): boolean => {
+      if (!copy || copy.owner !== expect) return false;
+      setDrawingFromDevice(true);
+      setBoot({ state: { ...copy.state, cursor: copy.cursor }, from: "device" });
+      return true;
+    };
+    const now = takeDeviceCopyNow();
+    if (take(now)) return;
+    void (async () => {
+      const copy = now === undefined ? await loadDeviceCopy() : now;
+      if (!live || take(copy)) return;
+      // Another account's copy is never drawn from: it goes, and this account's state comes from the server.
+      if (copy) await clearDeviceCopy(true).catch(() => undefined);
+      setWaiting(true);
+      try {
+        const fresh = await fetchState();
+        if (live) setBoot({ state: fresh, from: "server" });
+      } catch {
+        if (live && !signingOut()) router.replace("/welcome");
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [expect, router]);
+  if (!boot) return <BootShell waiting={waiting} />;
+  return (
+    <LiveApp initial={boot.state} from={boot.from} keep>
+      {children}
+    </LiveApp>
+  );
+}
+
+function LiveApp({ initial, from, keep, children }: { initial: State; from: Source; keep: boolean; children: ReactNode }) {
   const router = useRouter();
   // Read by callbacks that outlive a render, so they don't change (and re-run effects) when the router does.
   const routerRef = useRef(router);
   useLayoutEffect(() => {
     routerRef.current = router;
   }, [router]);
+  // The first screen is in the page: what shows from now on rises in as usual (first-draw.ts).
+  useLayoutEffect(() => setDrawingFromDevice(false), []);
   const [state, dispatch] = useReducer(reduce, initial);
+  const keepRef = useRef(keep);
+  // Where this copy's messages stand for delta sync (lib/sync.ts). It moves with the state, in the same render, so the copy
+  // saved on the device and its cursor always describe the same moment.
+  const [cursor, setCursor] = useState(initial.cursor ?? "");
+  const cursorRef = useRef(cursor);
+  // The copy on the device is written once the state is whole: opened (a first load), or with its older messages read
+  // back from the device. Syncs wait for that too (`whole`, settled once the render that holds it is done), so a sync never
+  // folds into a state that is about to be replaced by its opened self.
+  const [copyReady, setCopyReady] = useState(false);
+  // See AppContext.confirmed.
+  const [confirmed, setConfirmed] = useState(from === "server");
+  const [whole] = useState(() => {
+    let resolve = () => {};
+    const promise = new Promise<void>((r) => (resolve = r));
+    return { promise, resolve: () => resolve() };
+  });
+  useLayoutEffect(() => {
+    if (copyReady) whole.resolve();
+  }, [copyReady, whole]);
   const [typing, setTypingState] = useState<Record<Id, Typer[]>>({});
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [clientId] = useState(() => uid());
@@ -441,6 +531,9 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   useLayoutEffect(() => {
     stateRef.current = state;
   }, [state]);
+  useLayoutEffect(() => {
+    cursorRef.current = cursor;
+  }, [cursor]);
   const outboxRef = useRef(outbox);
   useLayoutEffect(() => {
     outboxRef.current = outbox;
@@ -458,6 +551,9 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     if (op.type === "delete") removedIds.current.add(op.messageId);
   }, []);
   const backfilling = useRef(false);
+  // Counts the times the older pages should be fetched again (after a full load, or a chat replaced by a sync). The fetch runs
+  // in an effect, once the render that holds the new state is done, so it starts from the messages now in it.
+  const [backfills, setBackfills] = useState(0);
   const clockWarned = useRef(false);
   const loadOlder = useCallback(async (chatId: string) => {
     const oldestAt = () => {
@@ -513,19 +609,57 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       backfilling.current = false;
     }
   }, [loadOlder]);
+  useEffect(() => {
+    if (copyReady) void startBackfill();
+  }, [copyReady, backfills, startBackfill]);
+
+  // Messages this browser holds but couldn't open, opened now if they can be: from text kept here since (earlier messages
+  // shared by another device), or, with `askServer`, from their envelopes again (a group session's key that has come since).
+  const reopenWaiting = useCallback(async (askServer: boolean, chatIds?: ReadonlySet<string>) => {
+    const waiting: Message[] = [];
+    for (const [chatId, list] of Object.entries(stateRef.current.messages)) {
+      if (chatIds && !chatIds.has(chatId)) continue;
+      for (const m of list) if (m.meta.undecryptable && !m.deleted) waiting.push(m);
+    }
+    if (waiting.length === 0) return;
+    const opened: Message[] = [];
+    const rest: Message[] = [];
+    for (const m of waiting) {
+      const kept = await openFromKept(m).catch(() => null);
+      if (kept) opened.push(kept);
+      else rest.push(m);
+    }
+    if (askServer && rest.length) {
+      try {
+        for (const m of await sealedMessages(rest.slice(-500).map((x) => x.id))) {
+          const open = await openMessage(m);
+          if (!open.meta.undecryptable) opened.push(open);
+        }
+      } catch {
+        // Tried again with the next key that comes.
+      }
+    }
+    if (opened.length) dispatch({ type: "opened", messages: opened });
+  }, []);
 
   // `inSlot` is set when called from inside the send queue: the queue can't be waited for from there (it is this very
   // job), so a copy that predates changes still queued is left out, and the next resync after the queue drains puts it back.
-  const resync = useCallback(async (inSlot = false) => {
+  // `drop`: the device's copy can't be brought up to date (lib/sync.ts reset), so older messages loaded before are let go too
+  // and load again.
+  const resync = useCallback(async (inSlot = false, drop = false) => {
     try {
+      await whole.promise;
       for (;;) {
         const before = changes.current;
         const fresh = await fetchState();
-        const opened = keepUnsent(keepLoadedHistory(await openState(fresh), stateRef.current), stateRef.current);
+        const openedFresh = await openState(fresh);
+        const opened = keepUnsent(drop ? openedFresh : keepLoadedHistory(openedFresh, stateRef.current), stateRef.current);
         if (changes.current === before) {
           dispatch({ type: "replace", state: withUnsettled(opened) });
+          setCursor(fresh.cursor ?? "");
+          setConfirmed(true);
           grantKeylessKeys(opened.chats, opened.me.id);
-          void startBackfill();
+          setBackfills((n) => n + 1);
           return;
         }
         if (inSlot) {
@@ -541,7 +675,77 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       // wipe is done.
       if (!signingOut()) routerRef.current.replace("/welcome");
     }
-  }, [startBackfill]);
+  }, [whole]);
+
+  // Asks the server only for what changed since this copy's cursor (lib/sync.ts), and folds it in. A copy without a cursor,
+  // or one the server can't bring up to date from it, loads everything instead. A sync that can't reach the server tries
+  // again a few times, then waits for the next connection.
+  const syncing = useRef<Promise<void> | null>(null);
+  // Until the send queue and the inbound queue have both run dry, and stayed so.
+  const drained = useCallback(async () => {
+    for (;;) {
+      const sending = queue.current;
+      const receiving = inbound.current;
+      await Promise.all([sending, receiving]);
+      if (sending === queue.current && receiving === inbound.current) return;
+    }
+  }, []);
+  const syncDelta = useCallback((): Promise<void> => {
+    if (syncing.current) return syncing.current;
+    const run = (async () => {
+      await whole.promise;
+      if (!cursorRef.current) return resync();
+      // The hashes and the opening load with the first sync, once the app has drawn, rather than with its first scripts.
+      let client: typeof import("@/lib/sync-client");
+      try {
+        client = await import("@/lib/sync-client");
+      } catch {
+        return resync();
+      }
+      const { fetchDelta, haveOf, openDelta } = client;
+      let failures = 0;
+      for (let tries = 0; tries < 6; tries++) {
+        // Asked only once everything made here has reached the server and everything received has been applied: an
+        // answer from before a change still on its way would put back what that change replaced.
+        await drained();
+        if (!cursorRef.current) return resync();
+        const before = changes.current;
+        const answer = await fetchDelta(cursorRef.current, haveOf(stateRef.current));
+        if (answer.kind === "signed-out") {
+          // The session is over: what this device keeps for it goes, as at sign-out.
+          if (signingOut()) return;
+          await clearDeviceCopy().catch(() => undefined);
+          routerRef.current.replace("/welcome");
+          return;
+        }
+        if (answer.kind === "failed") {
+          if (++failures > 3 || !navigator.onLine) return;
+          await new Promise((r) => setTimeout(r, 1500 * failures));
+          continue;
+        }
+        const { delta } = answer;
+        if (delta.reset) return resync(false, true);
+        const opened = await openDelta(delta, stateRef.current.me.id, stateRef.current.settings.language);
+        if (changes.current === before) {
+          // Settings changes still on their way stay as made here (as in resync).
+          const settings = delta.one?.settings as State["settings"] | undefined;
+          if (settings) opened.delta = { ...delta, one: { ...delta.one, settings: withUnsettled({ ...stateRef.current, settings }).settings } };
+          dispatch({ type: "synced", delta: opened, at: Date.now() });
+          setCursor(delta.cursor);
+          setConfirmed(true);
+          if (opened.chats?.set.length) grantKeylessKeys(opened.chats.set, stateRef.current.me.id);
+          if (delta.fresh) setBackfills((n) => n + 1);
+          return;
+        }
+        // Something changed while the answer was on its way: once that has landed, ask again from where things stand now.
+        // A copy that keeps changing is left as it is after a few tries; its cursor hasn't moved, so the next sync has it all.
+      }
+    })().finally(() => {
+      syncing.current = null;
+    });
+    syncing.current = run;
+    return run;
+  }, [drained, resync, whole]);
 
   const persist = useCallback(
     (op: Op, resumeKey?: string) => {
@@ -649,6 +853,11 @@ export function AppProvider({ initial, children }: { initial: State; children: R
             if (sending) dispatch({ type: "ticks", messageIds: [op.message.id], ticks: "sent" });
             if (kept) await forgetPending(op.message.id);
           }
+          // A draft's sealed copy, as the server now keeps it, goes beside the words here, so the chat compares equal to the
+          // server's at the next sync (lib/sync.ts).
+          if (wire.type === "chat" && wire.patch.draftCipher !== undefined) dispatch({ type: "chat", chatId: wire.chatId, patch: { draftCipher: wire.patch.draftCipher } });
+          // The screens kept on the device are drawn in the account's language: kept again in the new one (lib/sw-client.ts).
+          if (op.type === "settings" && op.patch.language !== undefined && keepRef.current) keepScreens(true);
           await settled();
         })
         .catch(() => pushToast(setToasts, t(stateRef.current.settings.language, "errors.sync.offline")));
@@ -726,10 +935,12 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     setTypingState((t) => (t[chatId]?.some((x) => x.id === userId) ? { ...t, [chatId]: t[chatId].filter((x) => x.id !== userId) } : t));
   }, []);
 
-  // On load: this browser's device is set up, the media service worker is in place, and the saved messages the server
-  // sent (encrypted) are opened. Queued before anything that arrives live, so nothing applied later is overwritten.
+  // On load: this browser's device is set up, the service worker is in place, and the state is made whole: the saved messages
+  // the server sent (encrypted) are opened, or, from this device's copy, its older messages are read back. Queued before
+  // anything that arrives live, so nothing applied later is overwritten.
+  const fromRef = useRef(from);
   useEffect(() => {
-    if ("serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    registerWorker();
     // Once the device is set up: a new device asks for its earlier messages, and any already waiting are stored (lib/e2e/history.ts).
     void ownDevice(stateRef.current.me.id).then(
       () => {
@@ -743,10 +954,16 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           },
         );
         // Group session keys waiting for this device are taken now, so the server lets go of them (lib/e2e/sender-keys.ts).
-        void takeGroupKeys().catch(() => 0);
+        // Messages that waited for one open with it.
+        void takeGroupKeys().then(
+          (stored) => {
+            if (stored > 0) void reopenWaiting(true);
+          },
+          () => 0,
+        );
         return earlierOnStart(stateRef.current.me.id).then(
           (stored) => {
-            if (stored) void resync();
+            if (stored) void reopenWaiting(false);
           },
           (err) => {
             // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
@@ -759,13 +976,75 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       },
     );
     queueInbound(async () => {
-      const opened = await openState(stateRef.current);
-      const merged = withUnsettled(opened);
-      dispatch({ type: "replace", state: merged });
-      grantKeylessKeys(opened.chats, opened.me.id);
-      void startBackfill();
+      if (fromRef.current === "server") {
+        const opened = await openState(stateRef.current);
+        dispatch({ type: "replace", state: withUnsettled(opened) });
+        grantKeylessKeys(opened.chats, opened.me.id);
+      } else {
+        const older = await loadOlderFromDevice();
+        if (Object.keys(older).length) dispatch({ type: "kept", messages: older });
+        grantKeylessKeys(stateRef.current.chats, stateRef.current.me.id);
+        // Text kept since this copy was saved (earlier messages from another device) opens what was waiting for it.
+        void reopenWaiting(false);
+      }
+      setCopyReady(true);
     });
-  }, [queueInbound, resync, startBackfill]);
+  }, [queueInbound, reopenWaiting]);
+
+  // The copy on the device follows the state: written a moment after it changes (all changes of a burst at once), and at
+  // once when the app goes out of sight, since a phone may close it then.
+  // The writing loads once the app has drawn (lib/device-save.ts), so it is there by the first save.
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const firstUnsaved = useRef(0);
+  const saver = useRef<typeof import("@/lib/device-save") | null>(null);
+  useEffect(() => {
+    if (!copyReady || !keep) return;
+    void import("@/lib/device-save").then((m) => void (saver.current = m)).catch(() => undefined);
+  }, [copyReady, keep]);
+  const saveNow = useCallback(() => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = null;
+    firstUnsaved.current = 0;
+    if (signingOut() || !cursorRef.current) return;
+    const s = stateRef.current;
+    const cursor = cursorRef.current;
+    const write = (m: typeof import("@/lib/device-save")) => m.saveDeviceCopy(s, cursor, s.me.id);
+    const saved = saver.current ? write(saver.current) : import("@/lib/device-save").then((m) => write((saver.current = m)));
+    saved.catch((err) => console.error("[device] the copy could not be saved:", err));
+  }, []);
+  useEffect(() => {
+    if (!copyReady || !keep) return;
+    const now = Date.now();
+    firstUnsaved.current ||= now;
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    // A burst of changes waits at most four seconds.
+    saveTimer.current = setTimeout(saveNow, now - firstUnsaved.current > 4000 ? 0 : 700);
+  }, [state, cursor, copyReady, keep, saveNow]);
+  // Once the copy is on the device, the service worker keeps the app's screens for this account, so Parley opens without a
+  // network (lib/sw-client.ts). They are drawn in the account's language, so they are kept again once the server has a new
+  // one (persist, above). The rest of the build's code follows once the app has settled.
+  const hasCursor = cursor !== "";
+  useEffect(() => {
+    if (!copyReady || !hasCursor || !keep) return;
+    const timer = window.setTimeout(() => keepScreens(false), 1500);
+    return () => window.clearTimeout(timer);
+  }, [copyReady, hasCursor, keep]);
+  useEffect(() => (copyReady && keep ? whenIdle(async () => keepEverything(), 8000) : undefined), [copyReady, keep]);
+
+  useEffect(() => {
+    const away = () => {
+      if (document.visibilityState === "hidden" && saveTimer.current) saveNow();
+    };
+    const leaving = () => {
+      if (saveTimer.current) saveNow();
+    };
+    document.addEventListener("visibilitychange", away);
+    window.addEventListener("pagehide", leaving);
+    return () => {
+      document.removeEventListener("visibilitychange", away);
+      window.removeEventListener("pagehide", leaving);
+    };
+  }, [saveNow]);
 
   useEffect(() => {
     const timers = typingTimers.current;
@@ -801,13 +1080,13 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           groupKeysMayWait();
           // Imported chats: whatever changed while this device was away is fetched now (lib/import/vault.ts).
           void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
-          // A fresh copy once whatever waited for the connection has gone, so nothing sent meanwhile is
-          // briefly missing from it.
-          void queue.current.then(() => resync(), () => resync());
+          // What changed while this tab was away (lib/sync.ts), once whatever waited for the connection has gone, so nothing
+          // sent meanwhile is briefly missing from it.
+          void queue.current.then(syncDelta, syncDelta);
           // Batches of earlier messages sent while the stream was down are still waiting on the server.
           void takeEarlier(stateRef.current.me.id).then(
             (stored) => {
-              if (stored) void resync();
+              if (stored) void reopenWaiting(false);
             },
             (err) => {
             // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
@@ -815,6 +1094,13 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           },
           );
           return;
+        case "rev": {
+          // The numbers of a change this tab made itself (it applied it already): its sync cursor moves on (lib/sync.ts), in
+          // turn with the changes that came before it.
+          const rev = event.rev;
+          queueInbound(async () => setCursor((c) => advance(c, rev)));
+          return;
+        }
         case "ops":
           changes.current += 1;
           queueInbound(async () => {
@@ -825,6 +1111,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
               userId: stateRef.current.me.id,
               lang: stateRef.current.settings.language,
             });
+            // In the same render as the changes, so the copy on the device never runs ahead of what it holds.
+            if (event.rev) setCursor((c) => advance(c, event.rev));
             for (const op of ops) {
               noteOp(op);
               dispatch(op);
@@ -906,7 +1194,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
             // A sealed batch for this device (only the device it is for takes it).
             void takeEarlierFor(e.to, stateRef.current.me.id).then(
               (stored) => {
-                if (stored) void resync();
+                if (stored) void reopenWaiting(false);
               },
               (err) => {
             // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
@@ -920,14 +1208,12 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         }
         case "groupKeys": {
           // A group session's key for this device, sent ahead of the messages sealed with it. Kept in the same order as the
-          // messages that follow. A message that arrived before its key (and so shows as waiting) opens with a fresh copy.
+          // messages that follow. A message that arrived before its key (and so shows as waiting) opens with its envelope again.
           const keys = event.keys;
           queueInbound(async () => {
             const stored = await storeGroupKeys(keys).catch(() => 0);
             if (stored === 0) return;
-            const chats = new Set(keys.map((k) => k.chatId));
-            const waiting = Object.entries(stateRef.current.messages).some(([chatId, list]) => chats.has(chatId) && list.some((m) => m.meta.undecryptable));
-            if (waiting) void resync();
+            void reopenWaiting(true, new Set(keys.map((k) => k.chatId)));
           });
           return;
         }
@@ -937,9 +1223,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           if (e.kind === "request") {
             void answerAskedAgain(e).catch((err) => console.error("[e2e] a message could not be sent again:", err));
           } else {
+            // The answer's text is kept here; a group session it carries opens the messages after it too.
             void takeAnswer(e).then(
               (stored) => {
-                if (stored) void resync();
+                if (stored) void reopenWaiting(true);
               },
               (err) => console.error("[e2e] a message could not be read again:", err),
             );
@@ -963,7 +1250,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       document.removeEventListener("visibilitychange", checkIn);
       for (const t of timers.values()) clearTimeout(t);
     };
-  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, resync, router, showAlert, setLinkUp, startBackfill, toast]);
+  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, router, showAlert, setLinkUp, syncDelta, toast]);
 
   // Uploads that stopped for want of a network start again once the server can be reached.
   useEffect(() => {
@@ -1041,7 +1328,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         const id = op.message.id;
         const chatId = op.message.chatId;
         const current = stateRef.current;
-        const landed = current.messages[chatId]?.some((m) => m.id === id);
+        // A copy the server already has holds it with its tick. (This device's copy never keeps one still on its way.)
+        const landed = current.messages[chatId]?.some((m) => m.id === id && m.ticks !== "sending");
         const chat = current.chats.find((c) => c.id === chatId);
         if (landed || !chat || chat.exited) {
           await forgetPending(id);
@@ -1329,8 +1617,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const setLanguage = useCallback((language: Lang) => act({ type: "settings", patch: { language } }), [act]);
 
   const value = useMemo<AppContext>(
-    () => ({ state, act, refresh, sync: resync, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, uid, user, chat, markRead, controller, groupController, listView, setListView, lockedOpen, setLockedOpen }),
-    [state, act, refresh, resync, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, user, chat, markRead, controller, groupController, listView, lockedOpen],
+    () => ({ state, act, refresh, sync: syncDelta, confirmed, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, uid, user, chat, markRead, controller, groupController, listView, setListView, lockedOpen, setLockedOpen }),
+    [state, act, refresh, syncDelta, confirmed, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, user, chat, markRead, controller, groupController, listView, lockedOpen],
   );
 
   const prefs = useMemo<Prefs>(() => ({ settings: state.settings, meet: state.meet, powerSave }), [state.settings, state.meet, powerSave]);
@@ -1362,15 +1650,22 @@ export function AppProvider({ initial, children }: { initial: State; children: R
 // bar) to match. A dark choice saved on this device before is cleared, so nothing reads it again.
 function paintTheme() {
   const root = document.documentElement;
-  root.classList.remove("dark");
-  root.style.colorScheme = "light";
+  // Changed only when it isn't so already (the page comes light): a change here restyles the whole page.
+  if (root.classList.contains("dark")) root.classList.remove("dark");
+  if (root.style.colorScheme !== "light") root.style.colorScheme = "light";
   try {
     localStorage.removeItem("parley.theme");
   } catch {
     // Private windows have no storage to clear.
   }
-  const bar = getComputedStyle(root).getPropertyValue("--background").trim();
-  if (bar) for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = bar;
+  // Read once the first screen is up: a computed style read as the app starts makes the browser style the whole page
+  // before it can show any of it.
+  const paintBar = () => {
+    const bar = getComputedStyle(root).getPropertyValue("--background").trim();
+    if (bar) for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = bar;
+  };
+  if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(paintBar, { timeout: 3000 });
+  else window.setTimeout(paintBar, 500);
 }
 
 // A toast stays about four seconds (longer for a long one), at most three at a time, the newest at the foot.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { answered } from "@/lib/i18n/errors";
-import { useRouter } from "next/navigation";
+import { useAppRouter } from "./app-nav";
 import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -102,7 +102,7 @@ function OneLine({ children }: { children: ReactNode }) {
 export function InfoScreen({ chatId, className }: { chatId: Id; className?: string }) {
   const { state, act, toast, sync, lockedOpen, setListView } = useApp();
   const { t, lang, locale, dir, format, errorText } = useI18n();
-  const router = useRouter();
+  const router = useAppRouter();
   const chat = state.chats.find((c) => c.id === chatId);
   const now = useNow(30_000);
   const mute = useMuteToggle();

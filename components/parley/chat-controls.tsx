@@ -4,7 +4,7 @@
 // before clearing, leaving or deleting a chat. The sheets they open live in chat-sheets.tsx and load the first time one
 // opens (fetched once the app is idle, so that is at once), so the chat list doesn't carry them.
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { useAppRouter } from "./app-nav";
 import { useEffect, useState, type ComponentProps } from "react";
 import { Archive, BellOff, Download, Eraser, Flag, LogOut, Trash2, UserX, type LucideIcon } from "lucide-react";
 import { isMuted } from "@/lib/mute";
@@ -95,7 +95,7 @@ export function MuteMark({ chat, left }: { chat: Chat; left: string | null }) {
 export function useOpenLocked() {
   const { setLockedOpen, setListView } = useApp();
   const { t } = useI18n();
-  const router = useRouter();
+  const router = useAppRouter();
   const [asking, setAsking] = useState<null | { go: boolean }>(null);
   const reveal = (go: boolean) => {
     setLockedOpen(true);

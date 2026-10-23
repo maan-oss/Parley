@@ -297,4 +297,7 @@ export const cs: Translation<typeof en> = {
   "reminder.set": "Reminder set", // en
   "reminder.yours": "Your message", // en
   "reminder.yoursIn": "Your message in {chat}", // en
+  "update.ready": "Update ready", // en
+  "update.restart": "Restart", // en
+  "update.later": "Not now", // en
 };

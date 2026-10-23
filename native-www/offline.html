@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  Shown by the Android and iPhone apps when Parley's server can't be reached and the app has nothing kept on the phone to
+  open from yet (the first launch, without a network). Once Parley has opened once, its service worker opens it from the
+  phone instead (public/sw-core.js). This page waits for the network and goes back to the app by itself; the button tries
+  at once. It has no words, so it reads the same in every language. app-url.js names the server (capacitor.config.ts).
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <title>Parley</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: grid; place-items: center; background: #f5f1e8; color: #1c1a17;
+        background-image: radial-gradient(900px 480px at 50% -140px, #fffdf7, transparent 72%);
+        font-family: system-ui, sans-serif;
+      }
+      main { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+      img { width: 76px; height: auto; filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.18)); }
+      .spin { width: 18px; height: 18px; animation: spin 0.9s linear infinite; color: #6f6a61; }
+      button {
+        display: grid; place-items: center; width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgb(0 0 0 / 0.08);
+        background: rgb(255 255 255 / 0.72); color: #1c1a17; box-shadow: 0 6px 18px rgb(0 0 0 / 0.08); cursor: pointer;
+      }
+      button:active { transform: scale(0.95); }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } }
+    </style>
+    <script src="app-url.js"></script>
+  </head>
+  <body>
+    <main>
+      <img src="logo.svg" alt="Parley" />
+      <svg class="spin" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2.5" />
+        <path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+      <button type="button" id="again" aria-label="Try again">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15 6.7L3 16" /><path d="M8 16H3v5" />
+        </svg>
+      </button>
+    </main>
+    <script>
+      (function () {
+        // The button's name in the phone's language (app-url.js has every language Parley speaks).
+        var labels = window.PARLEY_TRY_AGAIN || {};
+        var langs = (navigator.languages || [navigator.language || "en"]).concat("en");
+        for (var i = 0; i < langs.length; i++) {
+          var code = String(langs[i] || "");
+          var hit = labels[code] ? code : labels[code.split("-")[0]] ? code.split("-")[0] : null;
+          if (hit) {
+            document.getElementById("again").setAttribute("aria-label", labels[hit]);
+            document.documentElement.lang = hit;
+            break;
+          }
+        }
+        var app = (window.PARLEY_APP_URL || "").replace(/\/+$/, "");
+        if (!app) return;
+        var going = false;
+        function go() {
+          if (going) return;
+          going = true;
+          location.replace(app + "/chats");
+        }
+        // The server answering at all (even with an error) means the network is back.
+        function check() {
+          fetch(app + "/api/health", { cache: "no-store", mode: "no-cors" }).then(go, function () {});
+        }
+        document.getElementById("again").addEventListener("click", go);
+        window.addEventListener("online", check);
+        setInterval(check, 5000);
+      })();
+    </script>
+  </body>
+</html>

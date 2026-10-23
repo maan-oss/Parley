@@ -628,6 +628,9 @@ export interface State {
   // Whether group messages are sealed once with the sender's group session (lib/e2e/sender-keys.ts) rather than per device.
   // Set when the state is sent to a browser (PARLEY_SENDER_KEYS).
   senderKeys?: boolean;
+  // Where this copy's messages stand for delta sync ("<epoch>.<rev>", lib/sync.ts). Set when a full state is sent to a
+  // browser; the browser keeps it with its copy on the device and moves it on as changes arrive.
+  cursor?: string;
   scheduled: ScheduledCall[];
   callbacks: CallReminder[];
   // Reminders about messages and events (Reminder). Missing on copies saved before them.

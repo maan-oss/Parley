@@ -39,6 +39,9 @@ interface Entry {
   count: number;
   // The row's version when this copy was read or saved (Postgres's xmin, which changes with every update of the row).
   version: string;
+  // The highest number from the message_rev sequence that this person's message rows (and removals) have taken: where a
+  // device that has seen everything stands for delta sync (lib/sync.ts).
+  rev: number;
 }
 
 const g = globalThis as typeof globalThis & { __parleyDocs?: Map<string, Entry> };
@@ -72,11 +75,25 @@ function keep(userId: string, e: Entry) {
   }
 }
 
+// Every write of a message row takes the next number from message_rev, so a device can ask for the rows changed since a
+// number it has seen (lib/server/sync.ts). The person's copy keeps the highest (docs.rev).
 const UPSERT_MESSAGE =
-  "INSERT INTO messages (user_id, id, chat_id, created_at, json) VALUES (?, ?, ?, ?, ?) ON CONFLICT(user_id, id) DO UPDATE SET chat_id = excluded.chat_id, created_at = excluded.created_at, json = excluded.json";
+  "INSERT INTO messages (user_id, id, chat_id, created_at, json, rev) VALUES (?, ?, ?, ?, ?, nextval('message_rev')) ON CONFLICT(user_id, id) DO UPDATE SET chat_id = excluded.chat_id, created_at = excluded.created_at, json = excluded.json, rev = excluded.rev RETURNING rev";
 
-async function upsertMessage(userId: string, chatId: string, m: Message): Promise<void> {
-  await run(UPSERT_MESSAGE, [userId, m.id, chatId, m.createdAt, JSON.stringify(m)]);
+async function upsertMessage(userId: string, chatId: string, m: Message): Promise<number> {
+  const row = await one<{ rev: number }>(UPSERT_MESSAGE, [userId, m.id, chatId, m.createdAt, JSON.stringify(m)]);
+  return row?.rev ?? 0;
+}
+
+// A removed message leaves a note with a number of its own, so a device that had it drops it at its next sync. An empty id
+// stands for every message of the chat (it was cleared, or left). The notes are kept for 30 days (pruneGone).
+async function noteGone(userId: string, gone: [string, string][]): Promise<number> {
+  if (gone.length === 0) return 0;
+  const row = await one<{ rev: number | null }>(
+    "WITH t AS (INSERT INTO message_gone (user_id, chat_id, id, rev, at) SELECT ?, c, i, nextval('message_rev'), ? FROM unnest(?::text[], ?::text[]) AS u(c, i) RETURNING rev) SELECT max(rev) AS rev FROM t",
+    [userId, Date.now(), gone.map((g) => g[0]), gone.map((g) => g[1])],
+  );
+  return row?.rev ?? 0;
 }
 
 // Moves the messages a copy still keeps in its JSON into rows, and returns the copy's JSON without them (null when there is
@@ -88,8 +105,9 @@ async function copyWithoutLegacy(userId: string): Promise<string | null> {
     if (!row) return null;
     const { messages: legacy, ...rest } = JSON.parse(row.json) as State & { messages?: State["messages"] };
     if (legacy && Object.keys(legacy).length > 0) {
-      for (const [chatId, list] of Object.entries(legacy)) for (const m of list) await upsertMessage(userId, chatId, m);
-      await run("UPDATE docs SET json = ? WHERE user_id = ?", [JSON.stringify(rest), userId]);
+      let rev = 0;
+      for (const [chatId, list] of Object.entries(legacy)) for (const m of list) rev = Math.max(rev, await upsertMessage(userId, chatId, m));
+      await run("UPDATE docs SET json = ?, rev = GREATEST(rev, ?) WHERE user_id = ?", [JSON.stringify(rest), rev, userId]);
     }
     return JSON.stringify(rest);
   });
@@ -99,12 +117,12 @@ async function copyWithoutLegacy(userId: string): Promise<string | null> {
 // here, and the copy is saved again without them. Adding is safe to repeat, so a conversion stopped part-way is finished
 // by the next read; nothing already in the rows is removed.
 async function loadEntry(userId: string): Promise<Entry | null> {
-  const row = await one<{ json: string; version: string }>("SELECT json, xmin::text AS version FROM docs WHERE user_id = ?", [userId]);
+  const row = await one<{ json: string; version: string; rev: number | null }>("SELECT json, xmin::text AS version, rev FROM docs WHERE user_id = ?", [userId]);
   if (!row) return null;
   const json = row.json.includes('"messages":{"') ? await copyWithoutLegacy(userId) : row.json;
   if (json === null) return null;
   // A converted copy has a newer version than the one read here, so the next read sees the change and reads it again.
-  const e: Entry = { state: JSON.parse(json) as State, lists: new Map(), refs: new Map(), count: 0, version: row.version };
+  const e: Entry = { state: JSON.parse(json) as State, lists: new Map(), refs: new Map(), count: 0, version: row.version, rev: row.rev ?? 0 };
   const rows = await all<{ chat_id: string; json: string }>("SELECT chat_id, json FROM messages WHERE user_id = ? ORDER BY created_at, seq", [userId]);
   for (const r of rows) {
     const m = JSON.parse(r.json) as Message;
@@ -119,9 +137,12 @@ async function loadEntry(userId: string): Promise<Entry | null> {
 }
 
 // Writes the messages that differ from what was last saved: new ones, changed ones, and ones that are gone. A group message's
-// one sealed copy goes with the last saved copy that points to it (lib/server/sender-keys.ts).
-async function persist(userId: string, e: Entry, messages: State["messages"]): Promise<void> {
+// one sealed copy goes with the last saved copy that points to it (lib/server/sender-keys.ts). Returns the highest rev the
+// writes took, or 0 when no message changed.
+async function persist(userId: string, e: Entry, messages: State["messages"]): Promise<number> {
   const sealedGone: string[] = [];
+  const notes: [string, string][] = [];
+  let top = 0;
   const gone = (m: Message) => {
     if (isGroupCipher(m.cipher)) sealedGone.push(m.id);
   };
@@ -133,18 +154,21 @@ async function persist(userId: string, e: Entry, messages: State["messages"]): P
       const old = e.refs.get(m.id);
       if (old === m) continue;
       if (old === undefined) added += 1;
-      await upsertMessage(userId, chatId, m);
+      top = Math.max(top, await upsertMessage(userId, chatId, m));
       e.refs.set(m.id, m);
     }
     // Nothing was dropped unless the list is shorter than what it had plus what was added.
     const removed = (before?.length ?? 0) + added - list.length;
     if (removed > 0 && before) {
       const kept = new Set(list.map((m) => m.id));
+      // A chat emptied at once (cleared) leaves one note for all of it, not one per message.
+      if (list.length === 0) notes.push([chatId, ""]);
       for (const m of before) {
         if (kept.has(m.id)) continue;
         await run("DELETE FROM messages WHERE user_id = ? AND id = ?", [userId, m.id]);
         e.refs.delete(m.id);
         gone(m);
+        if (list.length > 0) notes.push([chatId, m.id]);
       }
     }
     e.count += list.length - (before?.length ?? 0);
@@ -158,10 +182,12 @@ async function persist(userId: string, e: Entry, messages: State["messages"]): P
       e.refs.delete(m.id);
       gone(m);
     }
+    if (before.length) notes.push([chatId, ""]);
     e.count -= before.length;
     e.lists.delete(chatId);
   }
   if (sealedGone.length) await dropUnreferenced(sealedGone);
+  return Math.max(top, await noteGone(userId, notes));
 }
 
 async function entryOf(userId: string): Promise<Entry | null> {
@@ -189,18 +215,33 @@ export async function readDoc(userId: string): Promise<State | null> {
   return e ? pruneState(normaliseState(e.state)) : null;
 }
 
+// The copy as readDoc gives it, with the rev its message rows have reached (lib/server/sync.ts). Both come from one read, so
+// every message change numbered up to that rev is in the copy, and none above it.
+export async function readDocAt(userId: string): Promise<{ state: State; rev: number } | null> {
+  const e = await entryOf(userId);
+  return e ? { state: pruneState(normaliseState(e.state)), rev: e.rev } : null;
+}
+
+// What a save did to the person's message rows: the copy's rev before it and after it. The two are equal when no message changed.
+export type RevSpan = [number, number];
+
 // Saves a copy. Reading the copy's messages and writing the save are one transaction, so two saves can't interleave.
-export async function writeDoc(userId: string, state: State): Promise<void> {
-  await tx(async () => {
+// Every save of a person's copy writes their docs row, so two saves of the same copy never both commit side by side: the
+// database makes the second run again after the first (lib/server/pg.ts). A person's revs therefore only grow in commit
+// order, and a device that has seen rev N has seen every change to their messages numbered N or below.
+export async function writeDoc(userId: string, state: State): Promise<RevSpan> {
+  return tx(async () => {
     const { messages, ...rest } = state;
     // Loaded before the copy is saved, so an older copy's messages are read from its rows, not lost to the overwrite.
-    const e = (await entryOf(userId)) ?? { state, lists: new Map(), refs: new Map(), count: 0, version: "" };
+    const e = (await entryOf(userId)) ?? { state, lists: new Map(), refs: new Map(), count: 0, version: "", rev: 0 };
+    const from = e.rev;
+    const rev = Math.max(from, await persist(userId, e, messages));
     const saved = await one<{ version: string }>(
-      "INSERT INTO docs (user_id, json, call_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET json = excluded.json, call_at = excluded.call_at RETURNING xmin::text AS version",
-      [userId, JSON.stringify(rest), callAtOf(state)],
+      "INSERT INTO docs (user_id, json, call_at, rev) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET json = excluded.json, call_at = excluded.call_at, rev = excluded.rev RETURNING xmin::text AS version",
+      [userId, JSON.stringify(rest), callAtOf(state), rev],
     );
-    await persist(userId, e, messages);
-    keep(userId, { ...e, state, version: saved?.version ?? "" });
+    keep(userId, { ...e, state, version: saved?.version ?? "", rev });
+    return [from, rev] as RevSpan;
   });
 }
 
@@ -231,19 +272,36 @@ export function forgetDoc(userId: string) {
 }
 
 // The read, the change and the save are one transaction: nothing else can save this copy in between.
-async function mutateDoc(userId: string, fn: (s: State) => State): Promise<State | null> {
-  return tx<State | null>(async () => {
+async function mutateDoc(userId: string, fn: (s: State) => State): Promise<{ state: State; rev: RevSpan } | null> {
+  return tx(async () => {
     const current = await readDoc(userId);
     if (!current) return null;
     const next = fn(current);
-    await writeDoc(userId, next);
-    return next;
+    const rev = await writeDoc(userId, next);
+    return { state: next, rev };
   });
 }
 
 export async function applyOps(userId: string, ops: Op[]): Promise<State | null> {
   if (ops.length === 0) return readDoc(userId);
-  return mutateDoc(userId, (s) => ops.reduce(reduce, s));
+  return (await mutateDoc(userId, (s) => ops.reduce(reduce, s)))?.state ?? null;
+}
+
+// applyOps, saying what the save did to the person's message rows, for the live event that tells their tabs (engine.ts send).
+export async function applyOpsAt(userId: string, ops: Op[]): Promise<RevSpan | null> {
+  if (ops.length === 0) return null;
+  return (await mutateDoc(userId, (s) => ops.reduce(reduce, s)))?.rev ?? null;
+}
+
+// Drops the notes of removed messages older than `days`, and records the highest rev dropped (gone_horizon): a device whose
+// cursor is below it may have missed a removal, so it loads everything again instead (lib/server/sync.ts).
+export async function pruneGone(days = 30): Promise<void> {
+  const row = await one<{ rev: number | null }>("WITH d AS (DELETE FROM message_gone WHERE at < ? RETURNING rev) SELECT max(rev) AS rev FROM d", [Date.now() - days * DAY]);
+  if (row?.rev === null || row?.rev === undefined) return;
+  await run(
+    "INSERT INTO config (key, value) VALUES ('gone_horizon', ?) ON CONFLICT (key) DO UPDATE SET value = GREATEST(config.value::bigint, EXCLUDED.value::bigint)::text",
+    [String(row.rev)],
+  );
 }
 
 interface Privacy {

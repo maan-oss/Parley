@@ -3,7 +3,7 @@
 import { pushPublicKey, removePushSubscription, savePushSubscription } from "@/app/actions";
 
 // Alerts that arrive when Parley is closed. Each browser turns them on for itself.
-// The service worker is public/sw.js; the server sends alerts to every subscribed device.
+// The service worker is public/sw-core.js (served as /sw.js); the server sends alerts to every subscribed device.
 
 export type PushState = "unsupported" | "denied" | "off" | "on";
 
@@ -41,7 +41,7 @@ export async function enablePush(): Promise<PushProblem | null> {
     if (answer !== "granted") return "notAllowed";
   }
   try {
-    const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/sw.js"));
+    const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }));
     await navigator.serviceWorker.ready;
     const key = await pushPublicKey();
     if (!key) return "signIn";

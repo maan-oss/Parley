@@ -2,6 +2,7 @@ import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
 import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, Reminder, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
 import { mergeSettings } from "./settings-merge";
+import { mergeDelta, type OpenedDelta } from "./sync-merge";
 
 // Every change to a person's view of Parley is one of these operations.
 // Client-made changes are applied at once (optimistic) and sent to the server, which
@@ -104,6 +105,13 @@ export type Op =
   // Whether a group approves new members (the server checks that only its admins change it).
   | { type: "joinApproval"; chatId: Id; value: boolean }
   | { type: "replace"; state: State } // local only: a full copy from the server
+  // Local only: older messages read back from this device's copy (lib/device-store.ts). Any the state already has stay as
+  // they are.
+  | { type: "kept"; messages: State["messages"] }
+  // Local only: messages this browser couldn't open before and can now (their keys came). Each replaces its waiting copy.
+  | { type: "opened"; messages: Message[] }
+  // Local only: what changed on the server since this copy last synced, opened (lib/sync-merge.ts). `at`: when it was taken.
+  | { type: "synced"; delta: OpenedDelta; at: number }
   | { type: "schedule"; call: ScheduledCall }
   | { type: "unschedule"; id: Id }
   | { type: "reschedule"; call: ScheduledCall }
@@ -147,6 +155,9 @@ export const LOCAL_OPS = new Set<Op["type"]>([
   "report",
   "presence",
   "replace",
+  "kept",
+  "opened",
+  "synced",
   "onboarded",
   "broadcastList",
   "removeBroadcast",
@@ -585,6 +596,30 @@ export function reduce(state: State, op: Op): State {
 
     case "replace":
       return op.state;
+
+    case "kept": {
+      let messages = state.messages;
+      for (const [chatId, older] of Object.entries(op.messages)) {
+        const list = messages[chatId] ?? [];
+        const known = new Set(list.map((m) => m.id));
+        const extra = older.filter((m) => !known.has(m.id));
+        if (extra.length) messages = { ...messages, [chatId]: [...extra, ...list].sort((a, b) => a.createdAt - b.createdAt) };
+      }
+      return messages === state.messages ? state : { ...state, messages };
+    }
+
+    case "synced":
+      return mergeDelta(state, op.delta, op.at);
+
+    case "opened": {
+      const byId = new Map(op.messages.map((m) => [m.id, m]));
+      let messages = state.messages;
+      for (const [chatId, list] of Object.entries(state.messages)) {
+        if (!list.some((m) => byId.has(m.id))) continue;
+        messages = { ...messages, [chatId]: list.map((m) => (byId.get(m.id)?.chatId === chatId && m.meta.undecryptable ? byId.get(m.id)! : m)) };
+      }
+      return messages === state.messages ? state : { ...state, messages };
+    }
 
     case "shortcut":
       return {

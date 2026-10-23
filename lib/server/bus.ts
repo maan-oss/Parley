@@ -32,7 +32,8 @@ const NODE = process.env.PARLEY_NODE_ID?.trim() || randomUUID();
 
 type Entry = { n: string; c: string; s: string; u: string; t: number };
 // What one machine receives from another: an event for a person's tabs, or sessions to sign out.
-type Wire = { k: "e"; u: string; x: string | null; ev: ServerEvent } | { k: "d"; ss: string[] };
+// `xe`: what the tab named by `x` gets instead of `ev`.
+type Wire = { k: "e"; u: string; x: string | null; ev: ServerEvent; xe?: ServerEvent } | { k: "d"; ss: string[] };
 type Net = { pub: Redis; ready?: Promise<void> };
 type Globals = typeof globalThis & {
   __parleyConns?: Map<string, Connection>;
@@ -104,7 +105,7 @@ function onWire(raw: string) {
   } catch {
     return;
   }
-  if (msg.k === "e") deliverHere(msg.u, msg.ev, msg.x ?? undefined);
+  if (msg.k === "e") deliverHere(msg.u, msg.ev, msg.x ?? undefined, msg.xe);
   else if (msg.k === "d") dropHere(msg.ss);
 }
 
@@ -330,35 +331,37 @@ function dropHere(sessionIds: string[]) {
 // ---- Events ---------------------------------------------------------------------------------------------------------
 
 // Sends an event to every tab of one person, here and on the machines holding their other tabs. Returns how many of
-// this machine's tabs received it. `exceptClientId` skips the tab that made the change, since it already applied it.
-export function emit(userId: string, event: ServerEvent, exceptClientId?: string): number {
+// this machine's tabs received it. `exceptClientId` skips the tab that made the change, since it already applied it; that
+// tab gets `toExcepted` instead, when there is one (the delta-sync numbers of its own change, lib/sync.ts).
+export function emit(userId: string, event: ServerEvent, exceptClientId?: string, toExcepted?: ServerEvent): number {
   // Inside a transaction the event waits for the commit: a retried transaction must not send twice, and no tab should
   // hear about a change that is then rolled back. The count is what this machine's tabs are about to receive.
   if (inTx()) {
     const tabs = [...(byUser.get(userId) ?? [])].filter((c) => c.clientId !== exceptClientId).length;
-    afterCommit(() => void emitNow(userId, event, exceptClientId));
+    afterCommit(() => void emitNow(userId, event, exceptClientId, toExcepted));
     return tabs;
   }
-  return emitNow(userId, event, exceptClientId);
+  return emitNow(userId, event, exceptClientId, toExcepted);
 }
 
-function emitNow(userId: string, event: ServerEvent, exceptClientId?: string): number {
-  const sent = deliverHere(userId, event, exceptClientId);
+function emitNow(userId: string, event: ServerEvent, exceptClientId?: string, toExcepted?: ServerEvent): number {
+  const sent = deliverHere(userId, event, exceptClientId, toExcepted);
   const n = net();
   if (n) {
-    const wire: Wire = { k: "e", u: userId, x: exceptClientId ?? null, ev: event };
+    const wire: Wire = { k: "e", u: userId, x: exceptClientId ?? null, ev: event, ...(toExcepted ? { xe: toExcepted } : {}) };
     routeTo(n.pub, userKey(userId), wire).catch((err: unknown) => console.error("bus: sending to other machines failed", err instanceof Error ? err.message : err));
   }
   return sent;
 }
 
-function deliverHere(userId: string, event: ServerEvent, exceptClientId?: string): number {
+function deliverHere(userId: string, event: ServerEvent, exceptClientId?: string, toExcepted?: ServerEvent): number {
   let sent = 0;
   for (const c of [...(byUser.get(userId) ?? [])]) {
-    if (c.clientId === exceptClientId) continue;
+    const ev = c.clientId === exceptClientId ? toExcepted : event;
+    if (!ev) continue;
     try {
-      c.send(event);
-      sent += 1;
+      c.send(ev);
+      if (ev === event) sent += 1;
     } catch {
       removeConnection(c.id);
     }

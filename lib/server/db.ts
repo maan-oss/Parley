@@ -65,6 +65,24 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS messages_time ON messages(user_id, created_at);
 
+  -- Delta sync (lib/server/sync.ts, lib/sync.ts). Every write of a message row, and every note of a removed one, takes the
+  -- next number from message_rev, and docs.rev is the highest a person's copy has reached. A device that has seen rev N asks
+  -- for what is above it. Rows written before this have no rev: a device always starts from a full load after them.
+  CREATE SEQUENCE IF NOT EXISTS message_rev;
+  ALTER TABLE messages ADD COLUMN IF NOT EXISTS rev BIGINT;
+  CREATE INDEX IF NOT EXISTS messages_rev ON messages(user_id, rev) WHERE rev IS NOT NULL;
+  ALTER TABLE docs ADD COLUMN IF NOT EXISTS rev BIGINT NOT NULL DEFAULT 0;
+  -- Messages removed from a person's copy, kept 30 days (docs.ts pruneGone). An empty id: every message of the chat.
+  CREATE TABLE IF NOT EXISTS message_gone (
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL,
+    id TEXT NOT NULL,
+    rev BIGINT NOT NULL,
+    at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS message_gone_rev ON message_gone(user_id, rev);
+  CREATE INDEX IF NOT EXISTS message_gone_at ON message_gone(at);
+
   CREATE TABLE IF NOT EXISTS media (
     id TEXT PRIMARY KEY,
     owner_id TEXT NOT NULL,
@@ -202,6 +220,9 @@ export const SCHEMA = `
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
   );
+  -- This database's name for delta sync cursors (lib/server/sync.ts): a cursor from another database, or from before it was
+  -- made again, doesn't carry it, and its device loads everything again.
+  INSERT INTO config (key, value) SELECT 'sync_epoch', substr(md5(random()::text || clock_timestamp()::text), 1, 12) ON CONFLICT (key) DO NOTHING;
 
   CREATE TABLE IF NOT EXISTS contacts (
     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

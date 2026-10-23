@@ -6,7 +6,8 @@ import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useAppRouter } from "./app-nav";
 import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
@@ -406,7 +407,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // recording at once, locked, as WhatsApp does. The address loses its ?record= so a reload doesn't start another.
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const router = useRouter();
+  const router = useAppRouter();
   const asked = broadcast ? null : searchParams.get("record");
   const autoRecord = asked === "voice" || asked === "video" ? asked : null;
   const autoRecorded = useRef(false);
