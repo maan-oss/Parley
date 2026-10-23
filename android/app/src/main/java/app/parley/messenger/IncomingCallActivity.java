@@ -1,9 +1,11 @@
 package app.parley.messenger;
 
-import android.app.Activity;
+import android.app.KeyguardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -11,22 +13,41 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
 
-// The full-screen ring: shown over the lock screen, with the two answers. Accept opens the app at the call (the web app
-// takes it from there); Decline, or going back, stops the ring.
-public class IncomingCallActivity extends Activity {
+// The full-screen ring: shown over the lock screen, with the two answers. Accept starts the call's service at once (this
+// screen is in view, so Android lets it hold the microphone even while the phone stays locked), asks for the phone to be
+// unlocked, and opens the app, which answers that call by itself (ParleyCallPlugin's "answer"). Decline, or going back,
+// stops the ring, and turns the call down in the web app when it's running.
+public class IncomingCallActivity extends ComponentActivity {
     private String tag = "";
     private String url = "/calls";
+    private String title = "Parley";
+    private String body = "";
+    private boolean answered;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
-                | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-                | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true);
+            setTurnScreenOn(true);
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        } else {
+            showWhenLockedBefore27();
+        }
+        // Going back declines, on every Android version: an app that targets Android 16 no longer gets onBackPressed, and
+        // AndroidX's dispatcher takes the back gesture and the back key alike.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                decline();
+            }
+        });
         Intent in = getIntent();
-        String title = text(in, CallRing.EXTRA_TITLE, "Parley");
-        String body = text(in, CallRing.EXTRA_BODY, "");
+        title = text(in, CallRing.EXTRA_TITLE, "Parley");
+        body = text(in, CallRing.EXTRA_BODY, "");
         String accept = text(in, CallRing.EXTRA_ACCEPT, "Accept");
         String decline = text(in, CallRing.EXTRA_DECLINE, "Decline");
         tag = text(in, CallRing.EXTRA_TAG, "");
@@ -80,13 +101,46 @@ public class IncomingCallActivity extends Activity {
         setContentView(root);
     }
 
-    @Override
-    public void onBackPressed() {
-        decline();
+    @SuppressWarnings("deprecation")
+    private void showWhenLockedBefore27() {
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
     private void accept() {
+        if (answered) return;
+        answered = true;
         CallRing.stop(this, tag);
+        // While this screen is in view: later, behind the lock screen, Android would refuse the microphone.
+        ParleyCallService.provisional(this, body.isEmpty() ? title : body, title);
+        KeyguardManager keyguard = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && keyguard != null && keyguard.isKeyguardLocked()) {
+            // The call screen is Parley's own, which shows once the phone is unlocked. Unlocking can be put off: the call is
+            // answered either way, and talks with the phone locked.
+            keyguard.requestDismissKeyguard(this, new KeyguardManager.KeyguardDismissCallback() {
+                @Override
+                public void onDismissSucceeded() {
+                    openCall();
+                }
+
+                @Override
+                public void onDismissCancelled() {
+                    openCall();
+                }
+
+                @Override
+                public void onDismissError() {
+                    openCall();
+                }
+            });
+            return;
+        }
+        openCall();
+    }
+
+    private void openCall() {
+        if (isFinishing()) return;
         Intent main = new Intent(this, MainActivity.class);
         main.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         // The push plugin reports a launch that carries a message id as a tap on that message. Its data holds the path
@@ -94,12 +148,17 @@ public class IncomingCallActivity extends Activity {
         main.putExtra("google.message_id", "ring-" + tag);
         main.putExtra(CallRing.EXTRA_URL, url);
         main.putExtra(CallRing.EXTRA_TAG, tag);
+        // And answers this call once its ring reaches the web app (ParleyCallPlugin).
+        main.putExtra(ParleyCallPlugin.EXTRA_ANSWER, tag);
         startActivity(main);
         finish();
     }
 
     private void decline() {
+        if (answered) return;
+        answered = true;
         CallRing.stop(this, tag);
+        ParleyCallPlugin.declined(tag);
         finish();
     }
 

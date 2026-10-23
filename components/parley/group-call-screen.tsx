@@ -940,13 +940,14 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
   const deviceStop = ended && group.endReason === "permission" && !!group.error;
 
   // While the call runs with others in it, the status line is its clock (see CallStatusLine).
-  const timerShown = !elsewhere && !nothingHere && group.phase === "live" && others.length > 0 && !group.reconnecting;
+  const timerShown = !elsewhere && !nothingHere && group.phase === "live" && others.length > 0 && !group.reconnecting && !group.held;
   const statusText = (() => {
     if (elsewhere) return t("calls.status.elsewhere");
     if (nothingHere) return t("group-call.nothingHere");
     switch (group.phase) {
       case "live":
         if (group.reconnecting) return t("calls.status.reconnecting");
+        if (group.held) return t("calls.status.onHold");
         return others.length === 0 ? t("calls.status.ringing") : format.callDuration(elapsed);
       case "ended":
         return group.error && !problemDevice(group.error) ? errorText(group.error) : t(GROUP_END_KEY[group.endReason ?? ""] ?? "calls.status.ended");

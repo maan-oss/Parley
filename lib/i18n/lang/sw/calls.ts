@@ -534,4 +534,8 @@ export const sw: Translation<typeof en> = {
   "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
   "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.", // en
   "screenShare.share": "Share screen", // en
+  "status.onHold": "On hold", // en
+  "native.ongoingVoice": "Ongoing voice call", // en
+  "native.ongoingVideo": "Ongoing video call", // en
+  "native.channel": "Ongoing calls", // en
 };

@@ -9,6 +9,7 @@ import { useEffect, useRef } from "react";
 import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
 import { useLatch, whenIdle } from "./lazy";
+import { hasNativePlugin } from "@/lib/native/plugin";
 
 const loadIncoming = () => import("./incoming-call");
 const loadMini = () => import("./call-mini");
@@ -66,4 +67,46 @@ export function CallMini() {
 export function GroupCallMini() {
   const group = useGroupView();
   return useLatch(group.phase === "live") ? <GroupMini /> : null;
+}
+
+// In the Android app, a call keeps going when Parley is left or the phone is locked, with its notification (call-native.ts).
+// Anywhere else this loads nothing and does nothing.
+export function NativeCalls() {
+  const { controller, groupController, state } = useApp();
+  const { t } = useI18n();
+  const router = useRouter();
+  const latest = useRef({ state, t, router });
+  const bound = useRef<{ refresh: () => void; stop: () => void } | null>(null);
+  useEffect(() => {
+    latest.current = { state, t, router };
+  });
+  useEffect(() => {
+    if (!hasNativePlugin("ParleyCall", "android")) return;
+    let live = true;
+    void import("./call-native").then(({ bindNativeCalls }) => {
+      if (!live) return;
+      bound.current = bindNativeCalls({
+        one: controller,
+        group: groupController,
+        text: (key) => latest.current.t(key),
+        photoOf: (kind, id) => {
+          const now = latest.current.state;
+          return (kind === "user" ? now.users[id]?.photo : now.chats.find((c) => c.id === id)?.photo) ?? "";
+        },
+        chatName: (id) => latest.current.state.chats.find((c) => c.id === id)?.name,
+        open: (path) => latest.current.router.push(path),
+      });
+    });
+    return () => {
+      live = false;
+      bound.current?.stop();
+      bound.current = null;
+    };
+  }, [controller, groupController]);
+  // A group's name opened on this device, or the language changed: the notification says so.
+  const chats = state.chats;
+  useEffect(() => {
+    bound.current?.refresh();
+  }, [chats, t]);
+  return null;
 }

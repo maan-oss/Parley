@@ -56,6 +56,9 @@ export interface CallView {
   reactions: CallReaction[];
   // The connection dropped and is being made again ("Reconnecting…").
   reconnecting: boolean;
+  // A phone call on the mobile network was answered in the Android app (lib/native/call-service.ts): this call waits
+  // ("On hold"), with this person's microphone off and the other person's voice silent, until that call is over.
+  held: boolean;
   // This person's hand is raised, and the other person's.
   hand: boolean;
   remoteHand: boolean;
@@ -324,10 +327,23 @@ export class CallController {
 
   toggleMute() {
     const muted = !this.view.muted;
-    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted));
+    const held = this.view.held;
+    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted && !held));
     this.set({ muted });
     // The other side shows it, sealed like every other signal.
-    if (this.view.callId) this.send(this.view.callId, { kind: "mic", muted });
+    if (this.view.callId) this.send(this.view.callId, { kind: "mic", muted: muted || held });
+  }
+
+  // A phone call on the mobile network took the microphone and the earpiece (the Android app says when), or gave them
+  // back. Meanwhile this call waits: nothing is sent from the microphone, the other person's voice is silent here, and
+  // they see this person muted. Afterwards the microphone is as the person left it.
+  setHeld(held: boolean) {
+    const { phase, callId } = this.view;
+    if (held === this.view.held || phase === "idle" || phase === "ended") return;
+    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !held && !this.view.muted));
+    for (const t of this.remoteTracks.values()) if (t.kind === "audio") t.enabled = !held;
+    this.set({ held });
+    if (callId) this.send(callId, { kind: "mic", muted: held || this.view.muted });
   }
 
   // Raises this person's hand, or lowers it. The other person sees a hand at the foot of their screen.
@@ -405,7 +421,7 @@ export class CallController {
       track.stop();
       return;
     }
-    track.enabled = !this.view.muted;
+    track.enabled = !this.view.muted && !this.view.held;
     await this.audioSender?.replaceTrack(track).catch(() => {});
     const old = this.view.localStream;
     old?.getAudioTracks().forEach((t) => t.stop());
@@ -694,6 +710,7 @@ export class CallController {
       pc.addTransceiver("video", { direction: "sendrecv" });
     }
     pc.ontrack = (event) => {
+      if (this.view.held && event.track.kind === "audio") event.track.enabled = false;
       this.remoteTracks.set(event.track.id, event.track);
       this.set({ remoteStream: new MediaStream([...this.remoteTracks.values()]) });
     };
@@ -707,7 +724,7 @@ export class CallController {
         if (this.view.phase !== "active") this.set({ phase: "active", startedAt: this.view.startedAt ?? Date.now() });
         this.announceVideo();
         // A microphone muted, or a hand raised, before the connection came up shows on the other side from the start.
-        if (this.view.muted) this.send(callId, { kind: "mic", muted: true });
+        if (this.view.muted || this.view.held) this.send(callId, { kind: "mic", muted: true });
         if (this.view.hand) this.send(callId, { kind: "hand", up: true });
         this.watchQuality(pc);
       } else if (state === "disconnected" || state === "failed") {
@@ -849,6 +866,7 @@ export class CallController {
       remoteMuted: false,
       reactions: [],
       reconnecting: false,
+      held: false,
       hand: false,
       remoteHand: false,
       quality: null,

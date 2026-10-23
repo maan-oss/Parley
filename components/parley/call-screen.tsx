@@ -1041,7 +1041,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const noAnswer = neverConnected && call.direction === "out" && (call.endReason === "missed" || call.endReason === "timeout");
 
   // While the call runs, the status line is its clock: screen readers hear "Connected" once, not every second.
-  const timerShown = onThisCall && call.phase === "active" && !call.reconnecting;
+  const timerShown = onThisCall && call.phase === "active" && !call.reconnecting && !call.held;
   const statusText = (() => {
     if (!onThisCall) return call.phase === "ended" ? t("calls.status.ended") : t("calls.status.calling");
     switch (call.phase) {
@@ -1055,7 +1055,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       case "connecting":
         return t("calls.status.connecting");
       case "active":
-        return call.reconnecting ? t("calls.status.reconnecting") : format.callDuration(elapsed);
+        if (call.reconnecting) return t("calls.status.reconnecting");
+        return call.held ? t("calls.status.onHold") : format.callDuration(elapsed);
       case "ended":
         // A refusal from the server says what happened better than "the connection dropped".
         if (call.error && !problemDevice(call.error)) return errorText(call.error);

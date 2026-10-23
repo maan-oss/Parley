@@ -6,7 +6,7 @@ import { guestLinkOf, isGuestId } from "@/lib/server/guests";
 import { projectState } from "@/lib/server/projection";
 import { AppProvider } from "@/components/parley/provider";
 import { AppShell } from "@/components/parley/shell";
-import { IncomingCall, IncomingGroupCall } from "@/components/parley/call-gates";
+import { IncomingCall, IncomingGroupCall, NativeCalls } from "@/components/parley/call-gates";
 import { LiveLocationSharer } from "@/components/parley/live-location";
 import { NativePush } from "@/components/parley/native-push";
 import { IncomingFiles } from "@/components/parley/incoming-files";
@@ -36,6 +36,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       </FeaturesProvider>
       <IncomingCall />
       <IncomingGroupCall />
+      <NativeCalls />
       <LiveLocationSharer />
       <NativePush />
       <IncomingFiles />

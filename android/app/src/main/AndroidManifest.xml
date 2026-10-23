@@ -74,6 +74,17 @@
             android:name=".CallRingReceiver"
             android:exported="false" />
 
+        <!-- A call going on while Parley is in the background or the phone is locked (ParleyCallService.java): a
+             foreground service of the phone-call and microphone types, and camera while a camera is on, with the
+             ongoing-call notification. Its Mute and Hang up come back through CallActionReceiver. -->
+        <service
+            android:name=".ParleyCallService"
+            android:exported="false"
+            android:foregroundServiceType="phoneCall|microphone|camera" />
+        <receiver
+            android:name=".CallActionReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -110,8 +121,17 @@
     <!-- The ring for an incoming call: the full-screen alert and the vibration. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- During a voice call through the earpiece, the screen goes dark against the ear. -->
+    <!-- During a voice call through the earpiece, the screen goes dark against the ear; and a call keeps the processor
+         awake while the screen is off. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- A call keeps going in the background (ParleyCallService.java): the foreground service and its three types.
+         MANAGE_OWN_CALLS is what Android 14 asks of a phoneCall service (the app makes its own calls); it is granted
+         with the app and shows no prompt. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>

@@ -106,6 +106,8 @@ export const en = {
   "reply.sent": "Message sent to {name}",
   "status.inAnotherCall": "In another call",
   "status.reconnecting": "Reconnecting…",
+  // A phone call on the mobile network was answered during this call (Android app): this call waits until it's over.
+  "status.onHold": "On hold",
   "quality.good": "Good connection",
   "quality.fair": "Fair connection",
   "quality.poor": "Poor connection",
@@ -543,4 +545,9 @@ export const en = {
   "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.",
   "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.",
   "screenShare.share": "Share screen",
+  // The Android app's notification for a call going on while Parley is in the background or the phone is locked
+  // (call-native.ts, ParleyCallService.java), and the name of its notification category in the phone's settings.
+  "native.ongoingVoice": "Ongoing voice call",
+  "native.ongoingVideo": "Ongoing video call",
+  "native.channel": "Ongoing calls",
 } satisfies Messages;
