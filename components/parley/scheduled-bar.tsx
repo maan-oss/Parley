@@ -11,8 +11,8 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 
 // The messages booked to go later in this chat, above the box. Each shows its words (read from this device, where they
-// were typed; another device shows a plain label), when it goes or why it couldn't, and Send now or Cancel. It reloads
-// when the chat's messages change, since a booked message going out shows up as one.
+// were typed; another device shows a plain label), when it goes or why it couldn't, and Send now or Cancel. While
+// something is booked it reloads when the chat's messages change, since a booked message going out shows up as one.
 export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: number }) {
   const { state, toast } = useApp();
   const { t, format, errorText } = useI18n();
@@ -22,7 +22,10 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
   const messages = state.messages[chatId];
   const mine = useMemo(() => rows.filter((r) => r.chatId === chatId), [rows, chatId]);
 
-  // Loads when the chat opens, when the bar's own list changes, and when the chat's messages change.
+  // Loads when the chat opens and when the bar's own list changes. While something is booked it loads again when the
+  // chat's messages change, since a booked message going out shows up as one. With nothing booked there is nothing to
+  // go, so a message sent or received doesn't ask the server (an ask would also hold up the send behind it).
+  const watched = mine.length > 0 ? messages : null;
   useEffect(() => {
     let live = true;
     listScheduled(chatId)
@@ -33,7 +36,7 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
     return () => {
       live = false;
     };
-  }, [chatId, refreshKey, messages]);
+  }, [chatId, refreshKey, watched]);
 
   const load = () =>
     listScheduled(chatId)

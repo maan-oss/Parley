@@ -6,7 +6,7 @@ import { screenShareCheck } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { Button, Sheet } from "./ui";
 import { useI18n } from "./i18n";
-import { nameList } from "./messages";
+import { nameList } from "./activity";
 
 // The warning before sharing a screen with someone who isn't a contact (as WhatsApp has it): scammers on a call ask for a
 // shared screen to read one-time codes and banking apps. The server says who in the call wasn't a contact before the call

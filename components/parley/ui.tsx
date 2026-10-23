@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, animate, motion, useDragControls, useReducedMotionConfig } from "motion/react";
+import { AnimatePresence, useDragControls, useReducedMotionConfig } from "motion/react";
+import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Check, CheckCheck, ChevronRight, Clock, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
 import { initials } from "@/lib/format";
-import { useApp } from "./provider";
+import { useApp, useToastList } from "./provider";
 import { useI18n } from "./i18n";
 import type { Ticks } from "@/lib/types";
 
@@ -37,10 +38,12 @@ import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 
 // Lists rise in row by row the first time they show in a visit, not every time a screen is opened again: the
-// second visit to Calls should feel instant, as it does in WhatsApp. `key` names the list.
+// second visit to Calls should feel instant, as it does in WhatsApp. `key` names the list. A list that comes with the page
+// itself (the server drew it) shows at once instead: rising in would hide rows the page already has until the app's code
+// has loaded and started, which on a slow phone is seconds. The page is marked hydrated once it has (root-motion.tsx).
 const shownLists = new Set<string>();
 export function useFirstShow(key: string) {
-  const [first] = useState(() => !shownLists.has(key));
+  const [first] = useState(() => !shownLists.has(key) && typeof document !== "undefined" && document.documentElement.dataset.hydrated === "true");
   useEffect(() => {
     shownLists.add(key);
   }, [key]);
@@ -572,8 +575,12 @@ export function useShake<T extends HTMLElement>(trigger: number | undefined) {
   useEffect(() => {
     const el = ref.current;
     if (!trigger || reduce || !el) return;
-    const run = animate(el, { x: [0, -8, 8, -6, 6, -3, 3, 0] }, { duration: 0.42, ease: "easeOut" });
-    return () => run.stop();
+    // The browser's own animation, so the first screen doesn't carry the animation engine for one shake.
+    const run = el.animate(
+      [0, -8, 8, -6, 6, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+      { duration: 420, easing: "ease-out" },
+    );
+    return () => run.cancel();
   }, [trigger, reduce]);
   return ref;
 }
@@ -1041,7 +1048,8 @@ export function Empty({ icon: Icon, title, text, action }: { icon: LucideIcon; t
 // start side (over the chat list, as in WhatsApp), above a call's bar when one is showing. At most three, the
 // newest at the foot; each goes after about four seconds, and waits while it is pointed at or focused.
 export function Toasts() {
-  const { toasts, dismissToast } = useApp();
+  const { dismissToast } = useApp();
+  const toasts = useToastList();
   const { t } = useI18n();
   return (
     <div
@@ -1116,5 +1124,35 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       <h1 className="text-[30px] leading-none font-bold tracking-[-0.02em] md:text-[26px]">{title}</h1>
       {trailing && <div className="flex items-center gap-3 md:gap-2">{trailing}</div>}
     </header>
+  );
+}
+
+// A question before something that can't be undone: what it does, Cancel, and the button that does it.
+export function ConfirmSheet({
+  state,
+  onClose,
+}: {
+  state: null | { title: string; body: string; label: string; danger?: boolean; run: () => void };
+  onClose: () => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={!!state} onClose={onClose} title={state?.title}>
+      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{state?.body}</p>
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
+          <Button
+            variant={state?.danger ? "destructive" : "metal"}
+            onClick={() => {
+              state?.run();
+              onClose();
+            }}
+          >
+            {state?.label}
+          </Button>
+        </div>
+      </div>
+    </Sheet>
   );
 }

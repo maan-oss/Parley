@@ -369,6 +369,38 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS e2e_devices_user ON e2e_devices(user_id);
 
+  -- Sender keys for groups (lib/server/sender-keys.ts, lib/e2e/sender-keys.ts). A group message is sealed once with the sending
+  -- device's Megolm session for the group: group_messages keeps that one ciphertext, and each person's row in messages keeps
+  -- only a stub ('{"v":2}'). group_sessions records each session (whose, for which chat, from which device) and
+  -- group_session_devices the devices it was given to. group_keys holds each session's key sealed with Olm to one device, until
+  -- that device takes it. The server never holds a session's key.
+  CREATE TABLE IF NOT EXISTS group_messages (
+    id TEXT PRIMARY KEY,
+    chat_id TEXT NOT NULL,
+    sender_id TEXT NOT NULL,
+    device_id TEXT NOT NULL,
+    session_id TEXT NOT NULL,
+    cipher TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS group_messages_chat ON group_messages(chat_id);
+  CREATE TABLE IF NOT EXISTS group_sessions (
+    id TEXT PRIMARY KEY,
+    chat_id TEXT NOT NULL,
+    sender_id TEXT NOT NULL,
+    device_id TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    messages BIGINT NOT NULL DEFAULT 0
+  );
+  CREATE INDEX IF NOT EXISTS group_sessions_time ON group_sessions(created_at);
+  CREATE TABLE IF NOT EXISTS group_session_devices (
+    session_id TEXT NOT NULL REFERENCES group_sessions(id) ON DELETE CASCADE,
+    device_id TEXT NOT NULL,
+    PRIMARY KEY (session_id, device_id)
+  );
+  -- The sweep of sealed copies no saved copy points to looks messages up by id.
+  CREATE INDEX IF NOT EXISTS messages_id ON messages(id);
+
   CREATE TABLE IF NOT EXISTS e2e_keys (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     device_id TEXT NOT NULL REFERENCES e2e_devices(id) ON DELETE CASCADE,
@@ -379,6 +411,20 @@ export const SCHEMA = `
     claimed_at BIGINT
   );
   CREATE INDEX IF NOT EXISTS e2e_keys_device ON e2e_keys(device_id, fallback, claimed_at);
+
+  -- A group session's key waiting for one device (lib/server/sender-keys.ts): an Olm entry from the sending device. It goes
+  -- when the device takes it, or with the device.
+  CREATE TABLE IF NOT EXISTS group_keys (
+    device_id TEXT NOT NULL REFERENCES e2e_devices(id) ON DELETE CASCADE,
+    session_id TEXT NOT NULL,
+    sender_id TEXT NOT NULL,
+    sender_device TEXT NOT NULL,
+    chat_id TEXT NOT NULL,
+    entry TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (device_id, session_id)
+  );
+  CREATE INDEX IF NOT EXISTS group_keys_time ON group_keys(created_at);
 
   -- Imported chats, kept for every device of the account (lib/server/vault.ts, lib/e2e/vault.ts). The server keeps only sealed
   -- bytes: a chat's document and each of its files are blobs under keys that name neither the chat nor the file. The key that

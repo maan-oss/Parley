@@ -6,13 +6,13 @@ import { guestLinkOf, isGuestId } from "@/lib/server/guests";
 import { projectState } from "@/lib/server/projection";
 import { AppProvider } from "@/components/parley/provider";
 import { AppShell } from "@/components/parley/shell";
-import { IncomingCall, IncomingGroupCall } from "@/components/parley/incoming-call";
+import { IncomingCall, IncomingGroupCall } from "@/components/parley/call-gates";
 import { LiveLocationSharer } from "@/components/parley/live-location";
 import { NativePush } from "@/components/parley/native-push";
 import { IncomingFiles } from "@/components/parley/incoming-files";
-import { AppLockGate } from "@/components/parley/app-lock";
-import { CallbackReminders } from "@/components/parley/call-reminders";
-import { DueReminders } from "@/components/parley/reminders";
+import { AppLockGate } from "@/components/parley/app-lock-gate";
+import { CallbackReminders } from "@/components/parley/call-reminder-cards";
+import { DueReminders } from "@/components/parley/reminder-cards";
 import { FeaturesProvider } from "@/components/parley/features";
 
 export const instant = false;

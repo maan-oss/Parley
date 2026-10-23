@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { Camera, Eye, ImagePlus, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
@@ -8,10 +9,9 @@ import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
-import { fade, ActionMenu, Avatar, Button, IconButton, spring, useIsDesktop, useLayer, useMounted, type MenuItem } from "./ui";
+import { fade, ActionMenu, Avatar, Button, IconButton, spring, useIsDesktop, useLayer, useMounted, type MenuItem, ConfirmSheet } from "./ui";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 import { PhotoViewer } from "./viewer";
-import { ConfirmSheet } from "./thread";
 
 // A photo is cropped in the browser to a square JPEG of at most this many pixels, then uploaded.
 const PHOTO_SIDE = 512;

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, Reorder, motion, useDragControls } from "motion/react";
+import { AnimatePresence, Reorder, useDragControls } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { GripVertical, Heart, Minus, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -11,20 +12,8 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Sheet, spring } from "./ui";
 
-// Favourites: adding a chat (from its menu or its info screen) and Edit favourites, where the list is put in order, added to
-// and trimmed. The rules are in lib/favorites.ts.
-
-// Adds a chat to the favourites or takes it out, and says so.
-export function useToggleFavorite() {
-  const { state, act, toast } = useApp();
-  const { t } = useI18n();
-  return (chat: Chat) => {
-    const on = !isFavorite(state, chat);
-    if (on && state.favorites.length >= MAX_FAVORITES) return toast(t("chats.favorites.full", { max: MAX_FAVORITES }));
-    act({ type: "favorites", ids: withFavorite(state, chat, on) });
-    toast(on ? t("chats.favorites.added", { name: chat.name }) : t("chats.favorites.removed", { name: chat.name }));
-  };
-}
+// Edit favourites, where the list is put in order, added to and trimmed. It loads when the chat list first needs it; adding a
+// chat from its menu or its info screen is favorite-toggle.ts. The rules are in lib/favorites.ts.
 
 // One favourite as the list shows it: its chat when there is one, else the person (a favourite from Calls).
 interface Entry {

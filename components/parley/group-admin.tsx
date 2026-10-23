@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Link2, MessageSquare, Pencil, Tag, UserPlus } from "lucide-react";
 import { cn } from "@/lib/cn";

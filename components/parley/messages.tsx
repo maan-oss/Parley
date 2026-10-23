@@ -1,8 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useTransform, animate, type PanInfo } from "motion/react";
+import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import * as motion from "motion/react-m";
+import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
-import { Fragment, createContext, useContext, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, createContext, memo, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlarmClock, AlertCircle, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
 import { castAnswer, openAnswers, sealAnswer } from "@/lib/e2e/event";
 import { beforeLabel, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
@@ -18,16 +20,17 @@ import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { openWith } from "@/lib/e2e/secret";
 import { castVote, openVotes, sealVote } from "@/lib/e2e/poll";
-import type { AlbumItem, Id, LinkPreview, Message, Meta, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
+import type { AlbumItem, Chat, Id, LinkPreview, Message, Meta, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
 import { EVERYONE, isVideoNote, liveState, mentionLabels } from "@/lib/message-meta";
-import type { TypingKind } from "@/lib/protocol";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion } from "./ui";
+import { TypingDots, placeLabel } from "./activity";
 import { VideoNoteBubble } from "./video-note";
 import { PaymentCard } from "./payments";
-import { useApp } from "./provider";
+import { useApp, usePrefs } from "./provider";
+import { useStillSrc } from "./still-frame";
 import { useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
 import { BlurThumb, DownloadPill, DownloadRing } from "./media-preview";
 import { cancelPrefetch, isOnDevice } from "@/lib/media-cache";
@@ -88,19 +91,7 @@ export function captionOf(m: Message): string {
   return m.meta.caption || (m.kind === "image" ? m.body : "");
 }
 
-// The words for where a location points. Parley's own default labels travel with the message, so they
-// show in the reader's language; a place someone named shows as they wrote it.
-export function placeLabel(place: string | undefined, t: Translate): string {
-  if (!place) return t("thread.preview.location");
-  if (place === "My current location") return t("thread.location.current");
-  if (place === "Live location") return t("thread.preview.live");
-  return place;
-}
 
-// "Ada, Ben, You" in the language's own way of listing names.
-export function nameList(names: string[], locale: string): string {
-  return new Intl.ListFormat(locale, { type: "unit", style: "short" }).format(names);
-}
 
 // Photos a viewer can step through, from one message.
 export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): ViewerItem[] {
@@ -140,6 +131,9 @@ interface MessageRowProps {
   flash: boolean;
   fresh: boolean;
   onReply: () => void;
+  // Whether swiping replies now. Callbacks are not compared when a row decides whether to draw again (MessageRow), so what
+  // onReply depends on comes as a prop too.
+  replyable?: boolean;
   // The bubble's own element comes along, so the reaction row and the menu can be placed around it.
   onFocus: (x: number, y: number, showMenu: boolean, bubble: HTMLElement | null) => void;
   onReactions?: () => void;
@@ -162,7 +156,89 @@ interface MessageRowProps {
   tag?: string;
 }
 
-export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
+// A row is drawn again only when what it shows changes: its message and the one it quotes, how it groups with its
+// neighbours, selection, the flash, the pin, its upload, and the people, chat and settings it reads (useRowState). A
+// typing dot, a toast, someone coming online or a message arriving leaves every other row of a long chat as it is.
+// Callbacks aren't compared: the thread passes ones that call its current handlers, so an older one still does the
+// right thing.
+export const MessageRow = memo(MessageRowView, (a, b) => {
+  const ao = a.outgoing;
+  const bo = b.outgoing;
+  const sameOutgoing = ao === bo || (!!ao && !!bo && ao.progress === bo.progress && ao.error === bo.error);
+  return (
+    a.message === b.message &&
+    a.state === b.state &&
+    a.quoted === b.quoted &&
+    a.isGroup === b.isGroup &&
+    a.groupPrev === b.groupPrev &&
+    a.groupNext === b.groupNext &&
+    a.desktop === b.desktop &&
+    a.flash === b.flash &&
+    a.fresh === b.fresh &&
+    a.picking === b.picking &&
+    a.picked === b.picked &&
+    a.pinned === b.pinned &&
+    a.replyable === b.replyable &&
+    a.tag === b.tag &&
+    !!a.onReactions === !!b.onReactions &&
+    sameOutgoing
+  );
+});
+
+// What a chat's rows read of the app's state, kept the same object while nothing they show changes: people's names,
+// handles, colours and photos (not whether they're online), this chat's own settings that a bubble reads, your own
+// profile and the settings. MessageRow compares it by identity.
+const SHOWN: (keyof User)[] = ["name", "handle", "hue", "photo", "isMe", "guest"];
+const CHAT_SHOWN: (keyof Chat)[] = ["id", "kind", "name", "advancedPrivacy", "autoTranslate"];
+const sameShownUsers = (a: State["users"], b: State["users"]) =>
+  Object.keys(a).length === Object.keys(b).length &&
+  Object.entries(b).every(([id, u]) => {
+    const was = a[id];
+    return !!was && SHOWN.every((k) => was[k] === u[k]);
+  });
+const sameIds = (a: Id[] | undefined, b: Id[] | undefined) => a === b || (!!a && !!b && a.length === b.length && a.every((x, i) => x === b[i]));
+// Whether a chat is still a message request or on its safety card (payment cards and requests read it).
+const sameScreen = (a: Chat["screen"], b: Chat["screen"]) => a === b || JSON.stringify(a) === JSON.stringify(b);
+const sameShownChat = (a: Chat | undefined, b: Chat | undefined) =>
+  !!a && !!b && CHAT_SHOWN.every((k) => a[k] === b[k]) && sameIds(a.memberIds, b.memberIds) && sameScreen(a.screen, b.screen);
+
+// The other chats, cut down to who is in them and whether they're still a request: enough for "is this person one of
+// your contacts" (payments.tsx isKnownPerson), without a row redrawing whenever another chat gets a message.
+type KnownChat = Pick<Chat, "id" | "kind" | "screen" | "memberIds">;
+const sameKnownChats = (a: KnownChat[], b: KnownChat[]) =>
+  a.length === b.length && a.every((c, i) => c.id === b[i].id && c.kind === b[i].kind && sameScreen(c.screen, b[i].screen) && sameIds(c.memberIds, b[i].memberIds));
+
+// The value from an earlier render while `same` says nothing that matters has changed, so what depends on it by identity
+// isn't redrawn. When it has changed, the new value is kept (React redraws this component once more, at once).
+function useStable<T>(value: T, same: (a: T, b: T) => boolean): T {
+  const [kept, setKept] = useState(value);
+  if (kept === value || same(kept, value)) return kept;
+  setKept(value);
+  return value;
+}
+
+export function useRowState(state: State, chatId: Id): State {
+  const users = useStable(state.users, sameShownUsers);
+  const chat = useStable(
+    state.chats.find((c) => c.id === chatId),
+    sameShownChat,
+  );
+  const known = useMemo(
+    () => state.chats.filter((c) => c.id !== chatId).map((c): KnownChat => ({ id: c.id, kind: c.kind, screen: c.screen, memberIds: c.memberIds })),
+    [state.chats, chatId],
+  );
+  const others = useStable(known, sameKnownChats);
+  const { me, settings, meet } = state;
+  // Rows read only the people, this chat (and who is in the others), you, the settings and Meet people's languages (for
+  // translations), so the copy is made again only when one of those changes. The rest of the state rides along as it was.
+  return useMemo(
+    () => ({ ...state, users, chats: [...(chat ? [chat] : []), ...(others as Chat[])] }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [users, chat, others, me, settings, meet],
+  );
+}
+
+function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
   const sign = dir === "rtl" ? -1 : 1;
@@ -189,11 +265,11 @@ export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, d
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (picking || outgoing || inert) {
-      animate(x, 0, spring);
+      springTo(x, 0, spring);
       return;
     }
     if (info.offset.x * sign > 56) replyRef.current();
-    animate(x, 0, spring);
+    springTo(x, 0, spring);
   };
 
   const body = (
@@ -584,7 +660,8 @@ function FailedLine({ mine }: { mine: boolean }) {
 // The bubble shell. Text-only bubbles get a time stamp on their last line; media and
 // other kinds put the time underneath, so nothing is ever crowded.
 // Asks the sender's devices to send a message again to this device (lib/e2e/resend.ts). Once asked, the line says so.
-function AskAgain({ id }: { id: Id }) {
+// On one's own dark bubble (a message of yours from another of your devices) it takes the bubble's text colour.
+function AskAgain({ id, mine }: { id: Id; mine: boolean }) {
   const { t } = useI18n();
   const [state, setState] = useState<"idle" | "asking" | "asked" | "failed">("idle");
   if (state === "asked") return <p className="mt-1 text-xs text-muted-foreground">{t("thread.askedAgain")}</p>;
@@ -600,7 +677,7 @@ function AskAgain({ id }: { id: Id }) {
             () => setState("failed"),
           );
         }}
-        className="mt-1 text-xs font-semibold text-primary underline-offset-2 hover:underline disabled:opacity-60"
+        className={cn("mt-1 text-xs font-semibold underline-offset-2 hover:underline disabled:opacity-60", mine ? "text-(--bubble-out-text)" : "text-primary")}
       >
         {t("thread.askAgain")}
       </button>
@@ -834,7 +911,7 @@ function Content({
     return (
       <Bubble mine={mine} tail={tail} className="px-3 pt-1.5 pb-1.5">
         <p dir="auto" className="text-[15px] leading-snug italic text-muted-foreground">{t("thread.waiting")}</p>
-        <AskAgain id={m.id} />
+        <AskAgain id={m.id} mine={mine} />
         <Stamp m={m} mine={mine} inline />
       </Bubble>
     );
@@ -1149,6 +1226,9 @@ function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: st
   const { t } = useI18n();
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
   const progress = useDownloadProgress(upLoaded ? undefined : mediaIdOf(item.src));
+  // Under power saving a GIF shows its first frame (still-frame.ts); the viewer still plays it.
+  const { powerSave } = usePrefs();
+  const shown = useStillSrc(item.src, powerSave);
   return (
     <button
       type="button"
@@ -1158,15 +1238,18 @@ function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: st
       className="relative block max-w-full overflow-hidden bg-foreground/[0.08]"
       style={size}
     >
-      <motion.img
-        ref={upAttach}
-        layoutId={layoutKey}
-        src={item.src}
-        alt=""
-        loading="lazy"
-        onLoad={upOnLoad}
-        className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
-      />
+      {shown && (
+        <motion.img
+          ref={upAttach}
+          layoutId={layoutKey}
+          src={shown}
+          alt=""
+          loading="lazy"
+          onLoad={upOnLoad}
+          data-still={shown !== item.src ? "" : undefined}
+          className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
+        />
+      )}
       {/* After the picture, so the picture is the bubble's image; drawn under it until it has come in. */}
       {thumb && !upLoaded && <BlurThumb src={thumb} />}
       {progress && progress.total > 0 && (
@@ -1180,17 +1263,22 @@ function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: st
 
 function AlbumTile({ it, thumb, layoutId }: { it: AlbumItem; thumb?: string; layoutId: string }) {
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
+  const { powerSave } = usePrefs();
+  const shown = useStillSrc(it.src, powerSave);
   return (
     <>
-      <motion.img
-        ref={upAttach}
-        layoutId={layoutId}
-        src={it.src}
-        alt=""
-        loading="lazy"
-        onLoad={upOnLoad}
-        className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
-      />
+      {shown && (
+        <motion.img
+          ref={upAttach}
+          layoutId={layoutId}
+          src={shown}
+          alt=""
+          loading="lazy"
+          onLoad={upOnLoad}
+          data-still={shown !== it.src ? "" : undefined}
+          className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
+        />
+      )}
       {thumb && !upLoaded && <BlurThumb src={thumb} />}
     </>
   );
@@ -2215,67 +2303,8 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
   );
 }
 
-// Three dots that rise in turn. Used for "is typing" everywhere it shows.
-function TypingDots({ className, tone = "muted" }: { className?: string; tone?: "muted" | "green" }) {
-  // Under reduced motion the dots stand still: the words beside them say what's happening.
-  const still = useReduceMotion();
-  return (
-    <span className={cn("inline-flex items-center gap-[3px]", className)} aria-hidden>
-      {[0, 1, 2].map((d) => (
-        <motion.span
-          key={d}
-          className={cn("size-[5px] rounded-full", tone === "green" ? "bg-(--fresh)" : "bg-foreground/55", still && "opacity-70")}
-          animate={still ? undefined : { y: [0, -3.5, 0], opacity: [0.35, 1, 0.35] }}
-          transition={{ duration: 1.05, repeat: Infinity, delay: d * 0.16, ease: "easeInOut" }}
-        />
-      ))}
-    </span>
-  );
-}
 
-// What the people in a chat are doing, as one line for a header or the chat list: "typing", "recording audio",
-// "recording video", or with names in a group ("Ada is recording audio"). Someone recording is named before anyone
-// typing, as it's the rarer and more telling of the two, and a video before a voice message. `place` picks the chat
-// list's shorter wording.
-const ACTIVITY_ORDER: TypingKind[] = ["recordingVideo", "recording", "typing"];
-export function activityLine(
-  typers: { name: string; kind: TypingKind }[],
-  direct: boolean,
-  place: "list" | "header",
-  t: Translate,
-  locale: string,
-): { kind: TypingKind; text: string } | null {
-  if (!typers.length) return null;
-  const kind = ACTIVITY_ORDER.find((k) => typers.some((x) => x.kind === k)) ?? "typing";
-  const who = typers.filter((x) => x.kind === kind).map((x) => x.name);
-  if (direct && who.length === 1) return { kind, text: t(kind === "recordingVideo" ? "chats.recordingVideo" : kind === "recording" ? "chats.recording" : "chats.typing") };
-  const names = nameList(who, locale);
-  const count = who.length;
-  if (place === "list") {
-    const key = kind === "recordingVideo" ? "chats.recordingVideoNames" : kind === "recording" ? "chats.recordingNames" : "chats.typingNames";
-    return { kind, text: t(key, { names, count }) };
-  }
-  const key = kind === "recordingVideo" ? "thread.recordingVideoNames" : kind === "recording" ? "thread.recordingNames" : "thread.typingNames";
-  return { kind, text: t(key, { names, count }) };
-}
 
-// The mark beside that line: the rising dots for typing, a small microphone (or camera, for a video message) that
-// breathes for recording.
-export function ActivityMark({ kind, className }: { kind: TypingKind; className?: string }) {
-  const still = useReduceMotion();
-  if (kind === "typing") return <TypingDots tone="green" className={className} />;
-  return (
-    <motion.span
-      aria-hidden
-      data-recording-mark
-      className={cn("inline-grid place-items-center text-(--fresh)", className)}
-      animate={still ? undefined : { opacity: [0.45, 1, 0.45], scale: [0.92, 1.05, 0.92] }}
-      transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-    >
-      {kind === "recordingVideo" ? <Video size={14} strokeWidth={2.3} /> : <Mic size={13} strokeWidth={2.4} />}
-    </motion.span>
-  );
-}
 
 // The bubble shown while someone is typing. It rises in and folds away when they stop.
 export function TypingBubble({ name, hue, photo, isGroup }: { name?: string; hue?: number; photo?: string; isGroup: boolean }) {

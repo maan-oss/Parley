@@ -4,7 +4,8 @@ import Link from "next/link";
 import { answered } from "@/lib/i18n/errors";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import {
   ArrowLeft,
   AtSign,
@@ -63,7 +64,7 @@ import { ChatNotificationsSheet, notifySummary } from "./chat-notify";
 import { cleanTag, sealTag, useMemberTags } from "./member-tags";
 import { MEMBER_TAG_MAX, groupsInCommon, mayTag } from "@/lib/groups";
 import { canFavorite, isFavorite } from "@/lib/favorites";
-import { useToggleFavorite } from "./favorites";
+import { useToggleFavorite } from "./favorite-toggle";
 import { nativeName } from "@/lib/meet";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -73,17 +74,18 @@ import { inviteLinkOf, inviteText, keyEnvelopeForPeople } from "@/lib/e2e/group"
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
-import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, SectionLabel, Sheet, Switch, spring, useNow, type MenuItem, Tick } from "./ui";
+import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, SectionLabel, Sheet, Switch, spring, useNow, type MenuItem, Tick, ConfirmSheet } from "./ui";
 import { SafetyNumberSheet } from "./safety-number";
 import { ContactSheet, ForwardSheet, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
 import { VoiceNote, mediaItems } from "./messages";
 import { translationTarget } from "./translation";
-import { ConfirmSheet, partnerOf } from "./thread";
+import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
 import { EditablePhoto, bannerTone } from "./profile-photo";
-import { LockGate, PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { LockGate } from "./chat-sheets";
 import { GroupPermissionsSheet, GroupTextSheet, RefusedSheet, permissionsSummary, type RefusedResult } from "./group-admin";
 import { useI18n } from "./i18n";
 import { QrPlate } from "./qr-plate";

@@ -71,6 +71,60 @@ export async function setItem(name: StoreName, key: string, value: unknown): Pro
   }
 }
 
+// Several values of one store, read in one transaction. Keys with no value are left out of the result.
+export async function getItems<T>(name: StoreName, keys: string[]): Promise<Map<string, T>> {
+  const out = new Map<string, T>();
+  if (keys.length === 0) return out;
+  if (!useMemory && typeof indexedDB !== "undefined") {
+    try {
+      const db = await open();
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(name, "readonly");
+        const store = tx.objectStore(name);
+        for (const key of keys) {
+          const req = store.get(key);
+          req.onsuccess = () => {
+            if (req.result !== undefined) out.set(key, req.result as T);
+          };
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+      return out;
+    } catch {
+      useMemory = true;
+    }
+  }
+  for (const key of keys) {
+    const value = memory.get(name)!.get(key) as T | undefined;
+    if (value !== undefined) out.set(key, value);
+  }
+  return out;
+}
+
+// Several values of one store, written in one transaction.
+export async function setItems(name: StoreName, entries: [string, unknown][]): Promise<void> {
+  if (sealed || entries.length === 0) return;
+  for (const [key, value] of entries) memory.get(name)!.set(key, value);
+  if (!useMemory && typeof indexedDB !== "undefined") {
+    try {
+      const db = await open();
+      if (sealed) return;
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(name, "readwrite");
+        const store = tx.objectStore(name);
+        for (const [key, value] of entries) store.put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    } catch {
+      useMemory = true;
+    }
+  }
+}
+
 // Empties every store. Sign-out uses it: the device's keys and the text it has read belong to the account on this browser.
 export async function clearAll(): Promise<void> {
   for (const name of STORES) memory.get(name)!.clear();

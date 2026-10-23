@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { Copy, Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
 import { recoverAccount, signIn, signUp, accountStatus, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";

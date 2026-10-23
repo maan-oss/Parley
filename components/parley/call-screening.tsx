@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Check, Mic, ShieldQuestionMark, Square } from "lucide-react";
 import { cn } from "@/lib/cn";

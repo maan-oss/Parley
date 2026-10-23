@@ -4,7 +4,8 @@ import type { Op } from "../ops";
 import type { Chat, LinkPreview, Message, Meta, State, Status, StatusMeta } from "../types";
 import { firstLink } from "../message-meta";
 import { linkPreviewFor } from "@/app/actions";
-import { ENVELOPE_VERSION, encryptsKind, clearMeta, type Payload, type PayloadMedia } from "./envelope";
+import { ENVELOPE_VERSION, encryptsKind, clearMeta, isGroupCipher, type Payload, type PayloadMedia } from "./envelope";
+import { openGroupMessage, sealForGroup } from "./sender-keys";
 import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { newKey, openWith, sealWith } from "./secret";
 import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience } from "./client";
@@ -102,10 +103,27 @@ export async function undoSealed(wire: Op): Promise<void> {
   if (undo) await undo();
 }
 
+// How sealOp seals. `refresh`: the server refused the last try because the group's session had to reach more devices or be
+// replaced, so it asks again first (lib/e2e/sender-keys.ts). `pairwise`: seal for each device even in a group (a scheduled
+// message, which goes later, when the group's session may have changed).
+export interface SealOptions {
+  refresh?: boolean;
+  pairwise?: boolean;
+}
+
+// The server refuses a group message with one of these when its session must reach more devices or be replaced. The browser
+// seals it again with `refresh` and sends it again.
+export const RESEAL_CODES: ReadonlySet<string> = new Set(["e2e.groupDevices", "e2e.groupRotate"]);
+
+// Whether a chat's messages are sealed once with this device's group session, rather than for each device.
+function sealsOnce(chat: Chat, state: State, options: SealOptions): boolean {
+  return state.senderKeys === true && !options.pairwise && chat.kind !== "direct";
+}
+
 // Turns an operation the browser made into the one the server should get. Messages and edits of text are encrypted;
 // anything else goes as it is. Returns a failure when a message can't be encrypted, such as when nobody it is for
 // has a device yet.
-export async function sealOp(op: Op, state: State): Promise<Op | SealFailure> {
+export async function sealOp(op: Op, state: State, options: SealOptions = {}): Promise<Op | SealFailure> {
   try {
     if (op.type === "insert" && encryptsKind(op.message.kind, op.message.meta)) {
       const chat = state.chats.find((c) => c.id === op.message.chatId);
@@ -117,7 +135,9 @@ export async function sealOp(op: Op, state: State): Promise<Op | SealFailure> {
       if (op.message.kind === "payment" && (typeof op.message.meta.key !== "string" || !op.message.meta.pay)) return { ok: false, code: "e2e.badEnvelope" };
       const id = op.message.id;
       const payload = await payloadFor(op.message.body, op.message.meta, await previewCard(op.message.kind, op.message.body));
-      const cipher = await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
+      const cipher = sealsOnce(chat, state, options)
+        ? await sealForGroup(chat.id, id, payload, options.refresh)
+        : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
       await rememberPlain(id, payload);
       // Sending carries the chat's draft away with the message: the words kept here for that draft are let go too, so an older
       // copy of the draft read back after a reload (one sent before the server cleared it) doesn't bring it back.
@@ -163,7 +183,9 @@ export async function sealOp(op: Op, state: State): Promise<Op | SealFailure> {
       const chat = state.chats.find((c) => c.id === message.chatId);
       if (!chat) return op;
       const payload = await payloadFor(op.body, message.meta);
-      const cipher = await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
+      const cipher = sealsOnce(chat, state, options)
+        ? await sealForGroup(chat.id, op.messageId, payload, options.refresh)
+        : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
       const before = await plainFor(op.messageId);
       await rememberPlain(op.messageId, payload);
       return sealedWith({ ...op, body: "", cipher }, () => (before ? rememberPlain(op.messageId, before) : forgetPlain(op.messageId)));
@@ -264,7 +286,8 @@ export async function openMessage(m: Message): Promise<Message> {
   const { cipher, ...rest } = m;
   // A message deleted for everyone shows no text, even where an older copy still holds its envelope.
   if (m.deleted) return rest;
-  const payload = await openEnvelope(m.id, m.senderId, cipher);
+  // A group message sealed once is opened with the sender's group session (lib/e2e/sender-keys.ts); any other with Olm.
+  const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher) : await openEnvelope(m.id, m.senderId, cipher);
   if (!payload) return { ...rest, body: "", meta: { ...rest.meta, undecryptable: true } };
   const meta: Meta = { ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined };
   return { ...rest, body: payload.body, meta };
@@ -292,10 +315,10 @@ export async function openStatus(s: Status): Promise<Status> {
   return { ...rest, body: content.body, bg: content.bg, meta: content.meta ?? {} };
 }
 
-// What opening the operations needs from the screen: who sent a message, the chat with an id (from this browser's copy), the
-// person whose devices sealed the drafts, and the language a placeholder name is shown in.
+// What opening the operations needs from the screen: a message by its id (who sent it, and in which chat), the chat with an id
+// (from this browser's copy), the person whose devices sealed the drafts, and the language a placeholder name is shown in.
 export interface OpsContext {
-  senderOf: (messageId: string) => string | undefined;
+  messageOf: (messageId: string) => Message | undefined;
   chatOf: (chatId: string) => Chat | undefined;
   userId: string;
   lang: Lang;
@@ -323,8 +346,12 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
       const key = chat ? await groupKeyOf(chat) : await keptGroupKey(op.chatId);
       out.push({ ...op, patch: await openGroupInfo(key, op.patch, ctx.lang) });
     } else if (op.type === "edit" && op.cipher) {
-      const sender = ctx.senderOf(op.messageId);
-      const payload = sender ? await openEnvelope(op.messageId, sender, op.cipher, true) : null;
+      const message = ctx.messageOf(op.messageId);
+      const payload = !message
+        ? null
+        : isGroupCipher(op.cipher)
+          ? await openGroupMessage(op.messageId, message.chatId, message.senderId, op.cipher, true)
+          : await openEnvelope(op.messageId, message.senderId, op.cipher, true);
       // An edit this browser can't read is left out, so the message keeps the text it had.
       if (payload) out.push({ type: "edit", messageId: op.messageId, body: payload.body });
     } else if (op.type === "delete" && op.forEveryone) {

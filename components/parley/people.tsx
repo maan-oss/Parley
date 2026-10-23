@@ -7,7 +7,7 @@ import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackA
 import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
 import type { Lang, Translate } from "@/lib/i18n";
 import { ScrollPage } from "./shell";
-import { CONNECTIONS_EVENT, useApp } from "./provider";
+import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { Avatar, Button, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, useNow } from "./ui";
 import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
@@ -30,7 +30,8 @@ const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
 };
 
 export function PeopleScreen() {
-  const { state, toast, refresh, refreshRequests, requests } = useApp();
+  const { state, toast, refresh, refreshRequests } = useApp();
+  const requests = useRequests();
   const { t, errorText, lang } = useI18n();
   const f = useFormat();
   const router = useRouter();

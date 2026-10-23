@@ -98,6 +98,17 @@ export type ResendEvent =
   | { kind: "request"; id: Id; messageId: string; requester: Id; device: string; at: number }
   | { kind: "answer"; id: Id; messageId: string; sender: Id };
 
+// A group session's key for one device (lib/server/sender-keys.ts): the sender, their device and session, the chat, and the key
+// sealed with Olm from that device to `device`. Only that device can open it.
+export interface GroupKeyRow {
+  device: string;
+  senderId: Id;
+  senderDevice: string;
+  chatId: Id;
+  sessionId: string;
+  entry: { t: 0 | 1; b: string };
+}
+
 // "recording" is a voice message, "recordingVideo" a video message.
 export type TypingKind = "typing" | "recording" | "recordingVideo";
 
@@ -116,6 +127,8 @@ export type ServerEvent =
   | { type: "link"; event: LinkEvent }
   | { type: "history"; event: HistoryEvent }
   | { type: "resend"; event: ResendEvent }
+  // A group session's keys for some of this person's devices, sent with Olm by the session's sender. Each device opens its own.
+  | { type: "groupKeys"; keys: GroupKeyRow[] }
   | { type: "bump"; event: BumpEvent }
   // A "say hi" request was sent to you, answered, or taken back. The browser refreshes the Meet people badge and lists.
   | { type: "connections" }

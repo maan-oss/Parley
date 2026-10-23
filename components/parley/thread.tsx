@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, type PinFor } from "@/lib/message-policy";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -16,8 +17,9 @@ import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
 import { useMemberTags } from "./member-tags";
-import { useToggleFavorite } from "./favorites";
-import { JUMP_EVENT, RemindMessageSheet, reminderWhen } from "./reminders";
+import { useToggleFavorite } from "./favorite-toggle";
+import { RemindMessageSheet, reminderWhen } from "./reminders";
+import { JUMP_EVENT } from "./reminder-cards";
 import { reminderOf } from "./reminder-store";
 import { DayCalendar } from "./schedule";
 import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store";
@@ -29,8 +31,8 @@ import { EMOJI_QUICK, findWallpaper } from "@/lib/look";
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State } from "@/lib/types";
-import { useApp, type SendInput } from "./provider";
-import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem } from "./ui";
+import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
+import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -39,7 +41,8 @@ import { encryptsKind } from "@/lib/e2e/envelope";
 import { forwardedManyTimes, nextForwards, searchableText, webSearchUrl } from "@/lib/forwarding";
 import { isRequest, onSafetyCard, requestChats } from "@/lib/requests";
 import { GroupSafetyCard, RequestPanel, useRequestActions } from "./requests";
-import { ActivityMark, MessageRow, TypingBubble, activityLine, captionOf, nameList, previewBody, quoteThumb, retryable } from "./messages";
+import { MessageRow, TypingBubble, captionOf, previewBody, quoteThumb, retryable, useRowState } from "./messages";
+import { ActivityMark, activityLine, nameList } from "./activity";
 import { requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
 import { MessageInfoSheet } from "./message-info";
 import { GroupCallBanner } from "./group-call-screen";
@@ -48,7 +51,8 @@ import { GroupCallMenu } from "./group-call-start";
 import { CallBubble, callRows, GroupCallLine } from "./call-bubble";
 import { Band } from "./banner";
 import { PhotoViewer, type ViewerItem } from "./viewer";
-import { LockGate, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { useChatDecisions, useMuteToggle } from "./chat-controls";
+import { LockGate } from "./chat-sheets";
 import { SavedFilesSheet, isFileMessage, useSaveToFiles } from "./saved-files";
 import { ScamWarning } from "./scam-warning";
 import { strangerWarning } from "@/lib/scam";
@@ -102,13 +106,16 @@ export function partnerOf(chat: Chat, meId: Id): Id {
 }
 
 export function ThreadScreen({ chatId, className }: { chatId: Id; className?: string }) {
-  const { state, act, typing, toast, markRead, send, sync, lockedOpen, outbox, retrySend, cancelSend, discardSend, setListView } = useApp();
+  const { state, act, toast, markRead, send, sync, lockedOpen, retrySend, cancelSend, discardSend, setListView } = useApp();
+  const typing = useTyping();
+  const outbox = useOutbox();
   // A voice chat going on in this group docks over the composer.
   const voiceChat = useVoiceChat(chatId);
   const { t, lang, locale, dir, format, errorText } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
-  const reduceMotion = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const calm = useCalmMotion();
+  const reduceMotion = usePrefersReducedMotion() || calm;
   const chat = state.chats.find((c) => c.id === chatId);
   // A locked chat asks for the PIN before showing anything, and isn't marked read until then.
   const gated = !!chat?.locked && !lockedOpen;
@@ -229,6 +236,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     if (!q && searchKind === "all") return messages;
     return messages.filter((m) => !m.deleted && m.kind !== "system" && !m.meta.callLog && !m.meta.undecryptable && kindMatches(m, searchKind) && (!q || searchableWords(m).toLowerCase().includes(q)));
   }, [messages, search, searchKind]);
+  // A row that wasn't drawn again keeps the callbacks of the render that drew it, so what they read must hold good later:
+  // jumping finds a message in the list as it is now.
   const visibleRef = useRef(visible);
   useLayoutEffect(() => {
     visibleRef.current = visible;
@@ -237,32 +246,59 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // Only the newest messages are drawn at first. Older ones are drawn as you scroll up, and whenever a jump, a link
   // or the unread line needs one. Searching shows every match, so it skips the window.
   const WINDOW = 60;
-  const [span, setSpan] = useState<{ chat: Id; extra: number; pin: Id | null }>({ chat: chatId, extra: 0, pin: null });
-  const current = span.chat === chatId ? span : { chat: chatId, extra: 0, pin: null };
-  const patchSpan = (change: (s: typeof current) => typeof current) => setSpan((s) => change(s.chat === chatId ? s : { chat: chatId, extra: 0, pin: null }));
-  const pinTo = (id: Id) => patchSpan((s) => ({ ...s, pin: id }));
+  // At most MAX_DRAWN rows are drawn at once, so a long chat read far back doesn't keep thousands of rows on the page:
+  // drawing older ones at the top lets go of the newest at the bottom, which come back as you scroll down again. `end`
+  // is the newest drawn message (null: the newest of all), and `extra` how many more than WINDOW are drawn above it.
+  // A message jumped to (`pin`) and the unread line are drawn wherever they are, until the reader scrolls on past
+  // them (`moved`).
+  const MAX_DRAWN = 200;
+  type Span = { chat: Id; extra: number; pin: Id | null; end: Id | null; moved: boolean };
+  const fresh = (): Span => ({ chat: chatId, extra: 0, pin: null, end: null, moved: false });
+  const [span, setSpan] = useState<Span>(fresh);
+  const current = span.chat === chatId ? span : fresh();
+  const patchSpan = (change: (s: Span) => Span) => setSpan((s) => change(s.chat === chatId ? s : fresh()));
+  const pinTo = (id: Id) => patchSpan((s) => ({ ...s, pin: id, moved: false }));
   const indexOf = (id: Id | null) => (id ? visible.findIndex((m) => m.id === id) : -1);
-  const windowStart = (() => {
-    if (search !== null) return 0;
-    let start = Math.max(0, visible.length - WINDOW - current.extra);
-    for (const id of [current.pin, unreadAnchor]) {
+  const [windowStart, windowEnd] = (() => {
+    if (search !== null) return [0, visible.length];
+    const endAt = current.end === null ? -1 : indexOf(current.end);
+    let end = endAt >= 0 ? endAt + 1 : visible.length;
+    let start = Math.max(0, end - WINDOW - current.extra);
+    for (const id of current.moved ? [] : [current.pin, unreadAnchor]) {
       const at = indexOf(id);
-      if (at >= 0 && at < start) start = at;
+      if (at < 0) continue;
+      // A page of what follows it is drawn with it.
+      if (at >= end) end = Math.min(visible.length, at + WINDOW);
+      if (at < start) start = at;
     }
-    return start;
+    if (end - start > MAX_DRAWN) end = start + MAX_DRAWN;
+    return [start, end];
   })();
-  // Older messages drawn above the reader: keep the row they were reading where it was. The row's own position is
+  // Moves the drawn rows to [start, end), keeping at most MAX_DRAWN, by message ids so that messages arriving or older
+  // pages loading don't shift them.
+  const drawRows = (start: number, end: number, moved: boolean) => {
+    const to = Math.min(visible.length, end);
+    const from = Math.max(0, Math.min(start, to - 1));
+    const id = to >= visible.length ? null : visible[to - 1].id;
+    patchSpan((s) => ({ ...s, end: id, extra: Math.max(0, to - from - WINDOW), moved: s.moved || moved }));
+  };
+  // Whether the newest message is among the drawn rows (so the foot of the list is the foot of the chat).
+  const drawsNewest = windowEnd >= visible.length;
+  // Rows drawn or let go above the reader: keep the row they were reading where it was. The row's own position is
   // measured before and after, so a browser that already holds the place (scroll anchoring) isn't corrected twice.
   const growing = useRef(false);
   const readerRow = useRef<{ id: string; top: number } | null>(null);
+  // How many rows past the first page are drawn, for the effect that follows your own new message.
+  const drawnExtra = useRef(0);
   useLayoutEffect(() => {
+    drawnExtra.current = current.extra;
     const el = scrollRef.current;
     const was = readerRow.current;
     const row = el && was ? document.getElementById(was.id) : null;
     if (el && row) el.scrollTop += row.getBoundingClientRect().top - was!.top;
     readerRow.current = null;
     growing.current = false;
-  }, [windowStart, current.extra]);
+  }, [windowStart, windowEnd, current.extra]);
 
   const picked = pick?.chatId === chatId ? pick.ids : null;
   const pickedMsgs = useMemo(() => (picked ? messages.filter((m) => picked.includes(m.id) && !m.deleted) : []), [picked, messages]);
@@ -285,10 +321,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // messages. A label in its own place among the messages always shows. DOM only: nothing here needs a render.
   const settleDays = (el: HTMLElement, moving: boolean) => {
     const top = el.getBoundingClientRect().top + (headRef.current?.offsetHeight ?? 0) + 9;
-    for (const day of el.querySelectorAll<HTMLElement>("[data-day]")) {
-      const label = day.firstElementChild as HTMLElement | null;
-      if (label) label.style.opacity = moving || day.getBoundingClientRect().top > top ? "" : "0";
-    }
+    // Every position is read before any label changes, so the page is laid out once, not once per label.
+    const days = [...el.querySelectorAll<HTMLElement>("[data-day]")].map((day) => ({ label: day.firstElementChild as HTMLElement | null, below: moving || day.getBoundingClientRect().top > top }));
+    for (const { label, below } of days) if (label) label.style.opacity = below ? "" : "0";
   };
 
   // The header floats over the messages, which scroll under its glass. Its height (it grows with the search
@@ -313,7 +348,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const line = el.querySelector<HTMLElement>("[data-unread-divider]");
     const head = headRef.current?.offsetHeight ?? 0;
     el.scrollTop = line ? Math.max(0, line.offsetTop - head - 12) : el.scrollHeight;
-    atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+    atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80 && drawsNewest;
     settleDays(el, false);
     lastId.current = messages.at(-1)?.id ?? null;
     // Only when the chat changes or comes out from behind its lock.
@@ -368,8 +403,19 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const last = messages.at(-1);
     const isNew = !!last && last.id !== lastId.current;
     lastId.current = last?.id ?? null;
-    if (atBottom.current || (isNew && last.senderId === state.me.id)) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
-  }, [messages, state.me.id, typers.length, reduceMotion]);
+    const mine = isNew && last.senderId === state.me.id;
+    // Your own message sent while reading far back: the newest page is drawn again, and the chat goes down to it. Sent
+    // with older pages still drawn above the newest, those are let go too, so the chat is light again for what follows.
+    if (mine && (!drawsNewest || drawnExtra.current > 0)) {
+      setSpan({ chat: chatId, extra: 0, pin: null, end: null, moved: true });
+      requestAnimationFrame(() => {
+        if (drawsNewest) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+        else el.scrollTop = el.scrollHeight;
+      });
+      return;
+    }
+    if (atBottom.current || mine) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [messages, state.me.id, typers.length, reduceMotion, chatId, drawsNewest]);
 
   // When the space for messages changes (the reply bar, the keyboard, a wider window), the newest message stays put.
   useEffect(() => {
@@ -420,7 +466,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         const el = scrollRef.current;
         if (!row) {
           if (settled || visibleRef.current.findIndex((m) => m.id === id) < 0) return;
-          setSpan((s) => ({ ...(s.chat === chatId ? s : { chat: chatId, extra: 0, pin: null }), pin: id }));
+          setSpan((s) => ({ ...(s.chat === chatId ? s : { chat: chatId, extra: 0, pin: null, end: null }), pin: id, moved: false }));
           requestAnimationFrame(() => requestAnimationFrame(() => go(true)));
           return;
         }
@@ -462,6 +508,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     window.addEventListener(JUMP_EVENT, on);
     return () => window.removeEventListener(JUMP_EVENT, on);
   }, [chatId, jumpAfterSearch]);
+
+  // What the rows read, kept the same object while nothing they show changes: a row is drawn again only when its own
+  // props change (MessageRow in messages.tsx), not on every typing dot, toast or message elsewhere in the chat.
+  const rowState = useRowState(state, chatId);
 
   if (!chat) {
     return (
@@ -522,7 +572,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // The messages a day at a time, as indexes into `visible`.
   const days: { key: string; at: number; items: number[] }[] = [];
   visible.forEach((m, i) => {
-    if (i < windowStart) return;
+    if (i < windowStart || i >= windowEnd) return;
     const last = days.at(-1);
     if (last && sameDay(last.at, m.createdAt)) last.items.push(i);
     else days.push({ key: `d-${m.id}`, at: m.createdAt, items: [i] });
@@ -536,21 +586,34 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     return visible.slice(from).filter((m) => m.senderId !== state.me.id && m.kind !== "system").length;
   })();
 
+  // The row the reader is looking at, measured, so it can be held in place while rows come and go around it.
+  const holdReader = (el: HTMLDivElement) => {
+    growing.current = true;
+    const top = el.getBoundingClientRect().top;
+    const row = [...el.querySelectorAll<HTMLElement>('[id^="m-"]')].find((r) => r.getBoundingClientRect().top > top + 1);
+    readerRow.current = row ? { id: row.id, top: row.getBoundingClientRect().top } : null;
+  };
+
   const onScroll = (el: HTMLDivElement) => {
-    // Near the top with older messages still undrawn: draw the next batch, and remember the height to hold the place.
+    const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
+    // Near the top with older messages still undrawn: draw the next batch (letting go of the newest drawn ones past
+    // MAX_DRAWN), and hold the reader's place.
     if (el.scrollTop < 400 && windowStart > 0 && !growing.current) {
-      growing.current = true;
-      const top = el.getBoundingClientRect().top;
-      const row = [...el.querySelectorAll<HTMLElement>('[id^="m-"]')].find((r) => r.getBoundingClientRect().top > top + 1);
-      readerRow.current = row ? { id: row.id, top: row.getBoundingClientRect().top } : null;
-      patchSpan((s) => ({ ...s, extra: s.extra + WINDOW }));
+      holdReader(el);
+      const start = Math.max(0, windowStart - WINDOW);
+      drawRows(start, Math.min(windowEnd, start + MAX_DRAWN), false);
+    } else if (gap < 400 && !drawsNewest && !growing.current) {
+      // Near the foot of the drawn rows with newer ones let go: draw them again, letting go of the oldest drawn.
+      holdReader(el);
+      const end = Math.min(visible.length, windowEnd + WINDOW);
+      drawRows(Math.max(windowStart, end - MAX_DRAWN), end, true);
     }
     settleDays(el, true);
     window.clearTimeout(dayTimer.current);
     dayTimer.current = window.setTimeout(() => settleDays(el, false), 1200);
-    const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
-    atBottom.current = gap < 80;
-    if (gap < 80) {
+    // At the bottom means at the newest message, not at the foot of rows drawn far back.
+    atBottom.current = gap < 80 && drawsNewest;
+    if (gap < 80 && drawsNewest) {
       if (away !== null) setAway(null);
       if (!reachedEnd) setReachedEnd(true);
     } else if (gap > 240 && away === null) {
@@ -562,7 +625,16 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
   const toBottom = () => {
     const el = scrollRef.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+    if (!el) return;
+    if (!drawsNewest) {
+      // Read far back: draw the newest page again and go straight to it.
+      setSpan({ ...fresh(), moved: true });
+      requestAnimationFrame(() => {
+        el.scrollTop = el.scrollHeight;
+      });
+      return;
+    }
+    el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   const jump = (id: Id) => jumpTo(id);
@@ -1075,13 +1147,14 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                       ) : (
                         <MessageRow
                           message={m}
-                          state={state}
+                          state={rowState}
                           isGroup={isGroup}
                           groupPrev={groupPrev}
                           groupNext={groupNext}
                           desktop={desktop}
                           flash={flashId === m.id}
                           fresh={m.createdAt > nowAtMount}
+                          replyable={canReply}
                           onReply={() => {
                             if (canReply) setReplyTo(m);
                           }}
@@ -1875,33 +1948,3 @@ function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onC
     </Sheet>
   );
 }
-
-export function ConfirmSheet({
-  state,
-  onClose,
-}: {
-  state: null | { title: string; body: string; label: string; danger?: boolean; run: () => void };
-  onClose: () => void;
-}) {
-  const { t } = useI18n();
-  return (
-    <Sheet open={!!state} onClose={onClose} title={state?.title}>
-      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{state?.body}</p>
-        <div className="grid grid-cols-2 gap-2.5">
-          <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
-          <Button
-            variant={state?.danger ? "destructive" : "metal"}
-            onClick={() => {
-              state?.run();
-              onClose();
-            }}
-          >
-            {state?.label}
-          </Button>
-        </div>
-      </div>
-    </Sheet>
-  );
-}
-

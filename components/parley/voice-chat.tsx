@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AudioLines, Maximize2, Mic, MicOff, PhoneOff } from "lucide-react";
@@ -8,7 +9,7 @@ import { cn } from "@/lib/cn";
 import type { Translate } from "@/lib/i18n";
 import type { Chat, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useGroupView } from "./provider";
 import { Avatar, spring } from "./ui";
 
 // A group's voice chat, as WhatsApp's: someone starts it from the group's call button, and it rings nobody. The group sees
@@ -76,14 +77,15 @@ function whoIsIn(t: Translate, names: string[]): string {
 
 // The live voice chat in this group, if there is one: what the dock above the composer shows.
 export function useVoiceChat(chatId: Id) {
-  const { group } = useApp();
+  const group = useGroupView();
   const live = group.live[chatId];
   const here = group.phase === "live" && group.voiceChat && group.chatId === chatId;
   return { live: live?.voiceChat ? live : here ? { callId: group.callId ?? "", count: group.peers.length + 1, media: "voice" as const, voiceChat: true } : undefined, here };
 }
 
 export function VoiceChatDock({ chat }: { chat: Chat }) {
-  const { state, group, groupController: controller, toast } = useApp();
+  const { state, groupController: controller, toast } = useApp();
+  const group = useGroupView();
   const { t } = useI18n();
   const router = useRouter();
   const { live, here } = useVoiceChat(chat.id);

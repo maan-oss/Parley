@@ -9,6 +9,7 @@ import { sweepStaleUploads } from "./uploads";
 import { sweepAttempts } from "./security";
 import { sweepGuests } from "./guests";
 import { inAnyCall } from "./calls";
+import { sweepGroupData } from "./sender-keys";
 import type { State } from "../types";
 
 // Reminders for scheduled calls: five minutes before, and for ten minutes after the start time. Reminders to call
@@ -108,6 +109,7 @@ export function stopScheduler() {
 }
 
 let guestsSweptAt = 0;
+let groupsSweptAt = 0;
 
 export function startScheduler() {
   if (g.__parleyScheduler) return;
@@ -137,6 +139,15 @@ export function startScheduler() {
         await sweepAttempts();
       } catch (err) {
         console.error("upload and attempt sweep", err);
+      }
+      // Group messages' sealed copies nobody keeps any more, and old group session records, every ten minutes.
+      if (Date.now() - groupsSweptAt > 10 * 60_000) {
+        groupsSweptAt = Date.now();
+        try {
+          await sweepGroupData();
+        } catch (err) {
+          console.error("group sweep", err);
+        }
       }
       // Guest accounts (call links without an account) older than a day, every ten minutes.
       if (Date.now() - guestsSweptAt > 10 * 60_000) {

@@ -12,7 +12,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Sheet, Spinner, spring } from "./ui";
 import { ReportSheet } from "./chat-controls";
-import { nameList } from "./messages";
+import { nameList } from "./activity";
 
 // Message requests and the group safety card (README: Message requests). The server keeps which chats these are
 // (lib/server/screening.ts); these screens decide them: Accept, Delete, Block or Report a request, and Exit group or Stay

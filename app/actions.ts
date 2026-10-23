@@ -36,7 +36,6 @@ import {
   communityGroups,
   listCommunities,
   setCommunityMembership,
-  setTyping as setTypingEngine,
   contactsOf,
   joinRequestsFor,
   decideJoin,
@@ -114,6 +113,8 @@ import type { Op } from "@/lib/ops";
 import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
 import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/history";
 import { ackShare, sharesFor, type ShareForDevice } from "@/lib/server/member-share";
+import { ackKeys, hydrateMessages, pendingKeys, sendTargets, shareSession } from "@/lib/server/sender-keys";
+import type { EnvelopeEntry } from "@/lib/e2e/envelope";
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
 import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
 import { dropSessions } from "@/lib/server/bus";
@@ -121,7 +122,7 @@ import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/gue
 import { purgeVault } from "@/lib/server/vault";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
-import type { SealedSignal, TypingKind } from "@/lib/protocol";
+import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
@@ -651,7 +652,7 @@ export async function olderMessages(chatId: string, before: number): Promise<{ o
   const doc = userId ? await readDoc(userId) : null;
   if (!doc || !doc.chats.some((c) => c.id === chatId)) return failure("chats.gone");
   const list = (doc.messages[chatId] ?? []).filter((m) => m.createdAt <= before).sort((a, b) => a.createdAt - b.createdAt);
-  const messages = list.slice(-HISTORY_PAGE);
+  const messages = await hydrateMessages(list.slice(-HISTORY_PAGE));
   return { ok: true, messages, more: list.length > messages.length };
 }
 
@@ -904,14 +905,6 @@ export async function groupsInCommunity(communityId: string) {
   const userId = await requireUser();
   if (!userId) return [];
   return await communityGroups(userId, communityId);
-}
-
-// Typing, recording a voice or video message, or neither (null). The browser refreshes it every few seconds while it
-// lasts; the server ends it by itself when the refreshes stop.
-export async function sendTyping(chatId: string, kind: TypingKind | null): Promise<void> {
-  const userId = await requireUser();
-  if (!userId || typeof chatId !== "string") return;
-  await setTypingEngine(userId, chatId, kind === "typing" || kind === "recording" || kind === "recordingVideo" ? kind : null);
 }
 
 // The card of someone the Calls screen can call, as this account sees it. Calling them makes them a contact (startCall).
@@ -1467,6 +1460,37 @@ export async function e2eClaim(deviceIds: string[], group: { chatId: string | nu
   if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
   const out = await claimKeys(userId, deviceIds.filter((x) => typeof x === "string"), group);
   return out.ok ? { ok: true, claims: out.claims } : failure(out.code);
+}
+
+// ----- Sender keys for groups (lib/server/sender-keys.ts; the browser side is lib/e2e/sender-keys.ts) -----
+
+// Before sealing on a group session: whether to start a new one, and the member devices it still has to be given to.
+export async function groupSendTargets(chatId: string, sessionId: string | null): Promise<Result<{ rotate: boolean; missing: DeviceInfo[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await sendTargets(userId, chatId, sessionId);
+  return out.ok ? { ok: true, rotate: out.rotate, missing: out.missing } : out;
+}
+
+// Gives this device's group session to some member devices: one Olm entry for each, by device id.
+export async function shareGroupKeys(chatId: string, sessionId: string, device: string, entries: Record<string, EnvelopeEntry>): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  return await shareSession(userId, { chatId, sessionId, device, entries });
+}
+
+// The group session keys waiting for this browser's device, a page at a time.
+export async function fetchGroupKeys(): Promise<Result<{ keys: GroupKeyRow[] }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return { ok: true, keys: await pendingKeys(session.userId, session.sessionId) };
+}
+
+// This device has taken these sessions' keys: they are deleted from the server.
+export async function ackGroupKeys(sessionIds: string[]): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return await ackKeys(session.userId, session.sessionId, sessionIds);
 }
 
 // ----- Earlier messages for a new device (lib/server/history.ts; the browser side is lib/e2e/history.ts) -----

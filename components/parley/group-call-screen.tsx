@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Check, Hand, LayoutGrid, Lock, MessageSquareText, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, SwitchCamera, UserMinus, UserPlus, Users, Video, Volume2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -15,7 +16,7 @@ import { EffectsIcon, EffectsTray } from "./call-effects";
 import { problemDevice } from "./call-media";
 import { canMuteNow, GROUP_END_KEY, MUTE_LIMIT, type GroupLive, type GroupView } from "./group-call-controller";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useGroupView } from "./provider";
 import { Band } from "./banner";
 import { Avatar, useIsDesktop, useNow } from "./ui";
 import { useScreenShareGuard } from "./screen-share-guard";
@@ -381,7 +382,8 @@ export function GroupStage({
   layout: CallLayout;
   host?: { approval: boolean; onApproval: (on: boolean) => void };
 }) {
-  const { state, group, groupController: controller, toast } = useApp();
+  const { state, groupController: controller, toast } = useApp();
+  const group = useGroupView();
   const { t, errorText } = useI18n();
   const router = useRouter();
   const now = useNow(1000);
@@ -773,7 +775,8 @@ export function callTiles(
 // The camera's chips at the top of a group call (or a call link's room) while it's on: switch camera on a phone with two,
 // and the effects wand.
 export function CameraChips({ onEffects }: { onEffects: () => void }) {
-  const { group, groupController: controller, state } = useApp();
+  const { groupController: controller, state } = useApp();
+  const group = useGroupView();
   const { t } = useI18n();
   const on = group.phase === "live" && group.cameraOn && !group.sharing;
   const cameras = useCameraCount(on);
@@ -797,7 +800,8 @@ export function CameraChips({ onEffects }: { onEffects: () => void }) {
 
 // The effects tray over a group call (or a call link's room).
 export function GroupEffects({ onClose }: { onClose: () => void }) {
-  const { group, groupController: controller } = useApp();
+  const { groupController: controller } = useApp();
+  const group = useGroupView();
   return (
     <div className="absolute inset-0 z-30 flex flex-col bg-(--call-stage)">
       <EffectsTray stream={group.localStream} mirror={group.facing === "user"} onChange={(patch) => void controller.setEffects(patch)} onClose={onClose} />
@@ -809,7 +813,8 @@ export function GroupEffects({ onClose }: { onClose: () => void }) {
 // call, the speaker view), camera, mute, then the red key to leave. A computer picks devices from the camera and microphone
 // keys, has the reactions and raise hand on the island, and adds screen sharing before the red key.
 export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => void; layout: CallLayout; onLayout: (layout: CallLayout) => void }) {
-  const { group, groupController: controller } = useApp();
+  const { groupController: controller } = useApp();
+  const group = useGroupView();
   const { t } = useI18n();
   const desktop = useIsDesktop();
   const canShare = useCanShareScreen();
@@ -868,7 +873,8 @@ export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => 
 // The call screen for one group. "start" rings the group, "join" joins a call already going, and "in" is a
 // person who has just accepted (or came back to the page mid-call, which joins again to re-link).
 export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }: { chatId: Id; media: CallMedia; dir: "start" | "join" | "in"; cameraOff?: boolean; ring?: Id[] }) {
-  const { state, group, groupController: controller } = useApp();
+  const { state, groupController: controller } = useApp();
+  const group = useGroupView();
   const { t, format, errorText } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
@@ -1037,7 +1043,8 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
 
 // A call going on in this group, shown above the messages, with a way in. Hidden while the person is in it.
 export function GroupCallBanner({ chatId }: { chatId: Id }) {
-  const { group, state } = useApp();
+  const { state } = useApp();
+  const group = useGroupView();
   const t = useI18n().t;
   const chat = state.chats.find((c) => c.id === chatId);
   const router = useRouter();

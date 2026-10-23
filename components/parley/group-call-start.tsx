@@ -9,13 +9,14 @@ import { groupCallHref } from "./group-call-screen";
 import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useGroupView } from "./provider";
 import { ActionMenu, Avatar, Sheet, type MenuItem } from "./ui";
 
 // A group chat's call button, as WhatsApp has it since 2025: one camera key with a small arrow, which opens Voice call,
 // Video call, Select people, Send call link and Schedule call. While a call is going on in the group, it joins that call.
 export function GroupCallMenu({ chat }: { chat: Chat }) {
-  const { group, groupController, state } = useApp();
+  const { groupController, state } = useApp();
+  const group = useGroupView();
   const { t, dir } = useI18n();
   const router = useRouter();
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);

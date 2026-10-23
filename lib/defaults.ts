@@ -43,6 +43,7 @@ export function defaultSettings(): Settings {
     silenceUnknownCalls: false,
     protectCallIp: false,
     allowCameraEffects: true,
+    powerSaving: "off",
   };
 }
 

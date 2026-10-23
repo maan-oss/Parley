@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { BellRing, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Phone, Video, Trash2 } from "lucide-react";
@@ -10,8 +11,7 @@ import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow } from "./ui";
-import { ConfirmSheet } from "./thread";
+import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet } from "./ui";
 
 const MIN = 60_000;
 const DAY = 86_400_000;

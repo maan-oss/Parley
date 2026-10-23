@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { Link2, Maximize2, Mic, MicOff, PhoneOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useCallView, useGroupView } from "./provider";
 import { callBackdrop, StreamView } from "./call-screen";
 import { useListHidden } from "./list-layout";
 import { Avatar, spring, useNow } from "./ui";
@@ -13,7 +14,8 @@ import { Avatar, spring, useNow } from "./ui";
 // A call that is running while the person is somewhere else in Parley. Tap it to go back to the call screen.
 // It also keeps the other person's voice playing, so a call never goes silent when the screen is left.
 export function CallMini() {
-  const { call, controller, state } = useApp();
+  const { controller, state } = useApp();
+  const call = useCallView();
   const { t, format } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
@@ -94,7 +96,8 @@ export function CallMini() {
 // A group call that is running while the person is somewhere else in Parley. Tap it to go back to the call.
 // Everyone's voices keep playing from here, so the call never goes silent when its screen is left.
 export function GroupCallMini() {
-  const { group, groupController: controller, state } = useApp();
+  const { groupController: controller, state } = useApp();
+  const group = useGroupView();
   const { t, format } = useI18n();
   const router = useRouter();
   const pathname = usePathname();

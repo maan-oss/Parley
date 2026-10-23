@@ -8,7 +8,7 @@ import type { CallLinkRoomInfo } from "@/lib/server/calls";
 import { CallLinkRoom } from "./call-link";
 import { GUEST_LINK_KEY } from "./call-link-lobby";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useCalmMotion } from "./provider";
 import { Logo, Toasts } from "./ui";
 
 // Where the page goes once a guest has left, and what it shows them.
@@ -17,8 +17,8 @@ const LEFT_KEY = "parley:guest-left";
 // A guest's call (someone without an account, in through a call link: lib/server/guests.ts): the call link's call screen
 // on its own, with nothing of the rest of Parley. Leaving ends the guest's account and goes to the page that says so.
 export function GuestCall({ info }: { info: CallLinkRoomInfo }) {
-  const { state, groupController } = useApp();
-  const reducedMotion = state.settings.reduceMotion ? "always" : "user";
+  const { groupController } = useApp();
+  const reducedMotion = useCalmMotion() ? "always" : "user";
   const leave = async () => {
     try {
       window.sessionStorage.setItem(LEFT_KEY, info.ok ? info.creator.name : "");

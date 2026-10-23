@@ -1,3 +1,4 @@
+import { EMPTY_GROUP } from "./call-idle";
 import type { Device, types as ms } from "mediasoup-client";
 import { isCallReaction, type CallMode, type GroupEvent } from "@/lib/protocol";
 import type { CallMedia, Id, User } from "@/lib/types";
@@ -194,38 +195,6 @@ export const GROUP_END_KEY: Record<string, Key> = {
   transferred: "group-call.end.transferred",
 };
 
-const EMPTY: GroupView = {
-  phase: "idle",
-  room: "chat",
-  callId: null,
-  chatId: null,
-  chatName: "",
-  chatHue: 200,
-  media: "voice",
-  from: null,
-  startedAt: null,
-  muted: false,
-  cameraOn: false,
-  sharing: false,
-  localStream: null,
-  screenStream: null,
-  peers: [],
-  live: {},
-  endReason: null,
-  error: null,
-  hand: false,
-  reactions: [],
-  notices: [],
-  reconnecting: false,
-  quality: null,
-  muteCounts: {},
-  ringIn: [],
-  lobby: [],
-  admission: null,
-  removedBy: null,
-  facing: "user",
-  voiceChat: false,
-};
 
 // How long a reaction floats over a tile, and a notice stays at the top of the call.
 const REACTION_MS = 2600;
@@ -246,7 +215,7 @@ export function canMuteNow(view: GroupView, peer: GroupPeer, now: number): boole
 const REACT_EVERY_MS = 350;
 
 export class GroupCallController {
-  private view: GroupView = EMPTY;
+  private view: GroupView = EMPTY_GROUP;
   private listeners = new Set<() => void>();
   private api: GroupApi;
   private ice: RTCIceServer[] | null = null;
@@ -556,7 +525,7 @@ export class GroupCallController {
   // Back to idle, once the person has seen how the call ended.
   reset() {
     this.teardown();
-    this.set({ ...EMPTY, live: this.view.live });
+    this.set({ ...EMPTY_GROUP, live: this.view.live });
   }
 
   // ----- Controls -----

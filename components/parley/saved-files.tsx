@@ -13,7 +13,7 @@ import { answered } from "@/lib/i18n/errors";
 import type { Chat, Id, Message } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { isVideoNote } from "@/lib/message-meta";
-import { useApp, type SendInput } from "./provider";
+import { useApp, type SendInput, useOutbox } from "./provider";
 import { useFileInput } from "./pickers";
 import { useI18n } from "./i18n";
 import { ActionMenu, Button, Empty, IconButton, Sheet, type MenuItem } from "./ui";
@@ -189,7 +189,8 @@ function FileRow({ m, title, size, onMenu }: { m: Message; title: string; size: 
 }
 
 function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) => void }) {
-  const { state, outbox, sendWithUpload, toast } = useApp();
+  const { state, sendWithUpload, toast } = useApp();
+  const outbox = useOutbox();
   const { t, format } = useI18n();
   const messages = state.messages[chatId];
   // Newest first. A view once file or a live location is never saved, so it is never listed.

@@ -1,4 +1,4 @@
-import { one } from "./pg";
+import { all, one } from "./pg";
 import { contactListOf, isContact } from "./contacts";
 import type { StatusAudience, Settings } from "../types";
 
@@ -15,9 +15,42 @@ export interface StatusRule {
 // The owner's choice, read from their saved settings. Accounts from before the choice existed share with all contacts.
 export async function statusRule(owner: string): Promise<StatusRule> {
   const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [owner]);
-  const s = (row ? (JSON.parse(row.json) as { settings?: Partial<Settings> | null }).settings ?? {} : {}) as Partial<Settings>;
+  return ruleFrom((row ? (JSON.parse(row.json) as { settings?: Partial<Settings> | null }).settings ?? {} : {}) as Partial<Settings>);
+}
+
+function ruleFrom(s: Partial<Settings>): StatusRule {
   const audience: StatusAudience = s.statusAudience === "except" || s.statusAudience === "only" ? s.statusAudience : "contacts";
   return { audience, except: new Set(s.statusExcept ?? []), only: new Set(s.statusOnly ?? []) };
+}
+
+// Of these owners, the ones who let this viewer see their updates, for owners who already have the viewer on their contact list
+// (statusesFor asks it of the people listedBy the viewer). The same rule as statusVisibleTo, in two queries for all of them.
+export async function statusOwnersVisibleTo(owners: string[], viewer: string): Promise<Set<string>> {
+  const others = [...new Set(owners)].filter((o) => o !== viewer);
+  const out = new Set(owners.filter((o) => o === viewer));
+  if (others.length === 0) return out;
+  const [rules, blocks] = await Promise.all([
+    // Only the three status choices come back, each copy's JSON parsed once (OFFSET 0 keeps the inner query whole).
+    all<{ user_id: string; s: string }>(
+      `SELECT user_id, json_build_object('statusAudience', s->'statusAudience', 'statusExcept', s->'statusExcept', 'statusOnly', s->'statusOnly')::text AS s
+         FROM (SELECT user_id, json::json->'settings' AS s FROM docs WHERE user_id = ANY(?::text[]) OFFSET 0) d`,
+      [others],
+    ),
+    all<{ user_id: string; blocked_id: string }>(
+      "SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))",
+      [viewer, others, viewer, others],
+    ),
+  ]);
+  const blocked = new Set(blocks.map((b) => (b.user_id === viewer ? b.blocked_id : b.user_id)));
+  const ruleOf = new Map(rules.map((r) => [r.user_id, ruleFrom(JSON.parse(r.s) as Partial<Settings>)]));
+  for (const owner of others) {
+    const rule = ruleOf.get(owner) ?? ruleFrom({});
+    if (rule.audience === "except" && rule.except.has(viewer)) continue;
+    if (rule.audience === "only" && !rule.only.has(viewer)) continue;
+    if (blocked.has(owner)) continue;
+    out.add(owner);
+  }
+  return out;
 }
 
 async function blockedEitherWay(a: string, b: string): Promise<boolean> {

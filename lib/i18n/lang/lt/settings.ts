@@ -601,4 +601,12 @@ export const lt: Translation<typeof en> = {
   "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
   "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
   "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
+  "storage.power": "Power saving", // en
+  "storage.powerOff": "Off", // en
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Automatic", // en
+  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
+  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
+  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
 };
