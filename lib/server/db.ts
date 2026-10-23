@@ -115,7 +115,8 @@ export const SCHEMA = `
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS key_from TEXT;
   -- A chat this member hasn't decided about yet (lib/server/screening.ts): 'request' for a one-to-one chat someone outside
   -- their contacts started, 'group' for a group someone outside their contacts added them to. Null once they accept,
-  -- reply or stay, and for everything made before screening existed. screen_by is who started or added, screen_at when.
+  -- reply or stay, and for everything made before screening existed. screen_by is who started or added, screen_at when;
+  -- once the member says yes, screen_at keeps when they did (contacts.ts, knownBefore: a call's screen-share warning).
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen TEXT;
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_by TEXT;
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_at BIGINT;

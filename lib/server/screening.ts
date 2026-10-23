@@ -6,7 +6,8 @@ import type { ChatScreen } from "../types";
 //
 // - A one-to-one chat someone outside your contacts starts is a message request for you. It sits under Message requests
 //   at the top of Chats, makes no sound or alert (the server sends no push for it) and keeps your read receipts and typing
-//   to yourself, until you accept it or reply. Opening a chat with them yourself, from New chat, accepts it too.
+//   to yourself, until you accept it or reply. Opening a chat with them yourself, from New chat, or answering their call
+//   accepts it too.
 // - A group someone outside your contacts adds you to opens on a safety card (who added you, how many are in it, when it
 //   was made, whether any of your contacts are in it) and stays quiet until you choose Stay. Exit group leaves it without
 //   showing what was said.
@@ -43,8 +44,10 @@ export function screenColumns(kind: ScreenKind | null, by: string, at: number): 
   return kind ? [kind, by, at] : [null, null, null];
 }
 
+// The member said yes. screen_at keeps when, so a call can tell a chat accepted before it began from one accepted by
+// answering it (contacts.ts, knownBefore).
 export async function clearScreen(chatId: string, userId: string): Promise<void> {
-  await run("UPDATE chat_members SET screen = NULL, screen_by = NULL, screen_at = NULL WHERE chat_id = ? AND user_id = ?", [chatId, userId]);
+  await run("UPDATE chat_members SET screen = NULL, screen_by = NULL, screen_at = ? WHERE chat_id = ? AND user_id = ?", [Date.now(), chatId, userId]);
 }
 
 // The screen as this person's copy of the chat carries it, or undefined when there is none. A group's card also gets when

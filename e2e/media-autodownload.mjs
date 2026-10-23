@@ -126,6 +126,8 @@ try {
 
   // Ben opens the chat on a computer (Wi-Fi). The photo and the voice message wait, the video loads by itself.
   await B.goto(`${BASE}/chats`);
+  // Ann isn't Ben's contact, so her chat waits under Message requests (message-requests.mjs).
+  await B.getByRole("button", { name: /^Message requests/ }).click({ timeout: T });
   await B.getByText(ANN.name, { exact: false }).first().click({ timeout: T });
   await B.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const benChat = B.url().match(/\/chats\/([^/?]+)/)[1];

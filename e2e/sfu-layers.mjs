@@ -202,6 +202,12 @@ try {
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatId = new URL(A.url()).pathname.split("/").pop();
+  // Ada isn't Ben's or Cy's contact, so the group opens on its safety card for each of them until they choose Stay.
+  for (const p of [B, C]) {
+    await p.goto(`${BASE}/chats/${chatId}`);
+    await p.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+    await p.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+  }
 
   // Ada starts a video call, Cy accepts, and Ben joins from the banner.
   await A.goto(`${BASE}/chats/${chatId}`);

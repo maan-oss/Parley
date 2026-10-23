@@ -17,6 +17,10 @@ import { fileURLToPath } from "node:url";
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "native-push");
 const account = JSON.parse(fs.readFileSync(path.join(FIXTURES, "service-account.json"), "utf8"));
+// The stand-ins' port: 3298, or FCM_PORT for a server pointed elsewhere (with a copy of the service account whose token_uri
+// names that port, as message-requests.mjs takes it).
+const PORT = Number(process.env.FCM_PORT ?? 3298);
+const TOKEN_URI = account.token_uri.replace(/:\d+\//, `:${PORT}/`);
 const fcmPub = crypto.createPublicKey(account.private_key);
 const apnsPub = crypto.createPublicKey(crypto.createPrivateKey(fs.readFileSync(path.join(FIXTURES, "apns-test.p8"), "utf8")));
 const R = Date.now().toString(36).slice(-5);
@@ -56,7 +60,7 @@ function route(req, body) {
   if (req.method === "POST" && url.pathname === "/token") {
     const form = new URLSearchParams(body);
     const jwt = readJwt(form.get("assertion") ?? "", fcmPub, "RS256");
-    const good = jwt.ok && jwt.claims.iss === account.client_email && jwt.claims.aud === account.token_uri;
+    const good = jwt.ok && jwt.claims.iss === account.client_email && jwt.claims.aud === TOKEN_URI;
     if (!good || form.get("grant_type") !== "urn:ietf:params:oauth:grant-type:jwt-bearer") return { status: 400, json: { error: "invalid_grant" } };
     const access = `fcm-access-${crypto.randomUUID()}`;
     issued.add(access);
@@ -103,7 +107,7 @@ const front = net.createServer((socket) => {
     upstream.on("error", () => socket.destroy());
   });
 });
-await listenOn(front, 3298);
+await listenOn(front, PORT);
 
 // ----- the browser -----
 // Stands in for the Capacitor bridge. The push plugin's calls land here, and "registration" fires after register().
@@ -183,6 +187,10 @@ async function until(what, fn) {
 // The fake camera and microphone let a call start: a call needs a microphone before it rings anyone.
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
 try {
+  const ctxAda = await browser.newContext();
+  const ada = await ctxAda.newPage();
+  await signUp(ada, ADA);
+
   // Ben on Android. Alerts are on by default, so the shell asks for permission and registers its token.
   const ctxAndroid = await browser.newContext();
   await ctxAndroid.addInitScript(nativeShell, { platform: "android", token: ANDROID_TOKEN });
@@ -190,12 +198,12 @@ try {
   const androidSaved = savedToken(ben, ANDROID_TOKEN);
   await signUp(ben, BEN);
   await androidSaved;
+  // Ben opens a chat with Ada, so her messages reach him as an ordinary chat: a first message from someone who isn't
+  // your contact is a message request, which pushes nothing (message-requests.mjs).
+  await openChatWith(ben, ADA);
   await ctxAndroid.close(); // Ben's app is closed: no open connection.
   check("Ben's Android shell registers its token", true);
 
-  const ctxAda = await browser.newContext();
-  const ada = await ctxAda.newPage();
-  await signUp(ada, ADA);
   await openChatWith(ada, BEN);
   await send(ada, FIRST);
   await until("the FCM send", () => seen.fcm.some((s) => s.body.message?.token === ANDROID_TOKEN));

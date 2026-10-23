@@ -468,6 +468,11 @@ try {
   await shot(Rp, "8-rae-safety-card-community.png");
 
   // ===== 9. Sharing a screen with a stranger asks first =====
+  // Zed writes first, so his chat is a request; answering his call says yes to it, but he still counts as a stranger for the
+  // screen, since that yes came with this call.
+  const zedChat = await writeTo(Z, RAE, `Rae, quick call about your parcel ${R}`);
+  await sleep(800);
+  log((await screenOf(idOf(zedChat), RAE.handle)) === "request", "Zed's message waits as a request");
   await Z.goto(`${BASE}/calls`);
   await Z.getByRole("button", { name: "New call", exact: true }).click();
   await Z.getByPlaceholder("Search by name, username or number").fill(RAE.handle);
@@ -477,6 +482,7 @@ try {
   await incoming.getByRole("button", { name: "Accept", exact: true }).click();
   await Rp.waitForURL(/\/call\//, { timeout: T });
   await Rp.getByRole("button", { name: "Share screen", exact: true }).waitFor({ timeout: T });
+  log((await screenOf(idOf(zedChat), RAE.handle)) === null, "answering Zed's call accepts his request, as replying would");
   await sleep(2500);
   await Rp.getByRole("button", { name: "Share screen", exact: true }).click();
   const warn = Rp.getByRole("dialog", { name: `Share your screen with ${ZED.name.split(" ")[0]}?` });

@@ -73,6 +73,13 @@ try {
   await signUp(A, ANN);
   await signUp(C, CAT);
 
+  // Ann opens a chat with Cat first, so Cat's message lands in her Chats: a first message from someone who isn't your
+  // contact would wait under Message requests (message-requests.mjs).
+  await A.goto(`${BASE}/new/chat`);
+  await A.getByPlaceholder("Name, username or phone").fill(CAT.handle);
+  await A.locator("button", { hasText: CAT.name }).first().click({ timeout: T });
+  await A.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+
   // Cat writes to Ann, and Ann reads it on her first browser.
   await C.goto(`${BASE}/new/chat`);
   await C.getByPlaceholder("Name, username or phone").fill(ANN.handle);

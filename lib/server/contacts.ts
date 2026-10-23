@@ -26,10 +26,10 @@ export async function isContact(owner: string, other: string): Promise<boolean> 
 }
 
 // Whether `other` was this person's contact before a call that started at `callStart` (ms): the same rule as isContact,
-// leaving out the contact the call itself made and any chat opened during it. A call makes the two people contacts as it is
-// placed, just before it rings,
-// so the warning before sharing a screen in a call asks this (lib/server/calls.ts, screenShareRisk). A contact an earlier
-// call made still counts.
+// leaving out the contact the call itself made, any chat opened during it, and a request accepted by answering it (a
+// scammer's usual order: a message, then a call, then "share your screen"). A call makes the two people contacts as it is
+// placed, just before it rings, so the warning before sharing a screen in a call asks this (lib/server/calls.ts,
+// screenShareRisk). A contact an earlier call made still counts.
 const CALL_CONTACT_MARGIN_MS = 60_000;
 export async function knownBefore(owner: string, other: string, callStart: number): Promise<boolean> {
   if (owner === other) return true;
@@ -38,8 +38,9 @@ export async function knownBefore(owner: string, other: string, callStart: numbe
        JOIN chat_members b ON b.chat_id = a.chat_id
        JOIN chats c ON c.id = a.chat_id
        WHERE a.user_id = ? AND b.user_id = ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL AND c.created_at < ?
+         AND (a.screen_at IS NULL OR a.screen_at < ?)
        LIMIT 1`,
-    [owner, other, callStart],
+    [owner, other, callStart, callStart],
   );
   if (shared) return true;
   const row = await one("SELECT 1 FROM contacts WHERE user_id = ? AND contact_id = ? AND (via IS NULL OR created_at < ?)", [owner, other, callStart - CALL_CONTACT_MARGIN_MS]);

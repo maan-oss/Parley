@@ -1654,6 +1654,12 @@ async function releaseReadTicks(actor: string, chatId: string, other: string) {
   await setTicks(other, theirs.slice(0, Math.max(0, theirs.length - unread)).map((m) => m.id), "read");
 }
 
+// Answering someone's call says yes to the message request they had sent you, as replying does.
+export async function acceptRequestFrom(actor: string, other: string): Promise<void> {
+  const chatId = directId(actor, other);
+  if ((await screenKindOf(chatId, actor)) === "request") await tx(() => endScreen(actor, chatId));
+}
+
 // Accept on a message request, or Stay on a group's safety card. Leaving the group from its card is an ordinary exit.
 export async function decideScreen(actor: string, chatId: string, kind: "request" | "group"): Promise<Result> {
   return tx(async (): Promise<Result> => {

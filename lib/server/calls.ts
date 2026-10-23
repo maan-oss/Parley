@@ -5,7 +5,7 @@ import { emit, isOnline } from "./bus";
 import { userFor, userRow } from "./accounts";
 import { isContact, knownBefore } from "./contacts";
 import { screenKindOf } from "./screening";
-import { chatRow, commitOp, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
+import { acceptRequestFrom, chatRow, commitOp, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
 import { one, tx } from "./pg";
 import { docPrivacy, readDoc } from "./docs";
 import { pushToUser } from "./push";
@@ -252,6 +252,8 @@ async function respondCall$impl(callee: string, callId: string, accept: boolean)
       await makeContact(callee, call.callerId, "call");
       await makeContact(call.callerId, callee, "call");
     }
+    // Answering also says yes to a message request the caller had sent, as replying does (lib/server/screening.ts).
+    await acceptRequestFrom(callee, call.callerId);
     return { ok: true, callId };
   }
   await finish(call, "declined");
