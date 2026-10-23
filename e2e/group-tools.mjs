@@ -552,13 +552,22 @@ try {
   await settle(A, 300);
   await shot(A, "8-a-add-share.png");
   const counted = await addSheet.locator("[data-share-span='hundred']").innerText();
+  // What Ann's browser sends for the share is read here: the server takes a share off as soon as Cy's open device has it, so
+  // a look at the table afterwards can miss it.
+  const shareBodies = [];
+  const onRequest = (req) => {
+    const body = req.postData();
+    if (body && body.includes('"batch"')) shareBodies.push(body);
+  };
+  A.on("request", onRequest);
   await addSheet.getByRole("button", { name: "Add and share", exact: true }).click();
   await A.getByText(/Added Cy and shared \d+ recent messages?/).first().waitFor({ timeout: T }).then(
     () => log(true, "Ann adds Cy and shares the last 100 messages", counted.replace(/\s+/g, " ")),
     () => log(false, "Ann adds Cy and shares the last 100 messages", counted.replace(/\s+/g, " ")),
   );
-  const share = await withDb(async (db) => db.one("SELECT s.batch, t.key_cipher FROM group_shares s JOIN group_share_targets t ON t.share_id = s.id WHERE s.chat_id = ? AND t.to_id = ?", groupId, cyId));
-  log(!!share && !share.batch.includes(HELLO) && !share.batch.includes(BEN_SAYS) && SEALED.test(share.batch), "the server holds the share sealed: none of the messages' words");
+  A.off("request", onRequest);
+  const sentShare = shareBodies.map((b) => { try { const a = JSON.parse(b); return Array.isArray(a) ? a[0] : a; } catch { return null; } }).find((a) => a && typeof a.batch === "string");
+  log(!!sentShare && SEALED.test(sentShare.batch) && shareBodies.every((b) => !b.includes(HELLO) && !b.includes(BEN_SAYS)), "what the server gets for the share is sealed: none of the messages' words", `${shareBodies.length} request(s)`);
   await C.goto(groupUrl);
   await C.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click({ timeout: T });
   await thread(C).getByText(BEN_SAYS).first().waitFor({ timeout: T }).then(
