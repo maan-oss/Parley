@@ -172,7 +172,6 @@ export const ha: Translation<typeof en> = {
   "passkey.notFound": "Wannan maɓallin shiga ba a haɗa shi da asusunku ba.",
   "passkey.signInFailed": "Wannan maɓallin shiga bai yi aiki ba. Ku sake gwadawa, ko ku shiga da kalmar sirrinku.",
   "message.rsvpChoice": "Wannan amsar ba ɗaya daga cikin zaɓuka ba ce.",
-  "message.eventGroupsOnly": "Ana iya yin taro a cikin rukunoni kawai.",
   "message.eventTitle": "Ba wa taron suna, har haruffa 120.",
   "message.eventTime": "Zaɓi lokacin da bai wuce ba, cikin shekara biyu masu zuwa.",
   "message.eventPlace": "Wurin ya yi tsayi da yawa. Ku rage shi ƙasa da haruffa 120.",
@@ -324,4 +323,15 @@ export const ha: Translation<typeof en> = {
   "qr.photoUnreadable": "Ba za a iya buɗe wannan hoton ba.",
   "qr.cameraUnavailable": "Kyamara ba ta samuwa. Maimakon haka, ku duba daga hoto.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

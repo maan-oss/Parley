@@ -176,7 +176,6 @@ export const hr: Translation<typeof en> = {
   "passkey.notFound": "Taj pristupni ključ nije povezan s vašim računom.",
   "passkey.signInFailed": "Taj pristupni ključ nije uspio. Pokušajte ponovo ili se prijavite lozinkom.",
   "message.rsvpChoice": "Taj odgovor nije među ponuđenim izborima.",
-  "message.eventGroupsOnly": "Događaji se mogu stvarati samo u grupama.",
   "message.eventTitle": "Dajte događaju naziv, do 120 znakova.",
   "message.eventTime": "Odaberite vrijeme koje nije prošlo i koje je unutar sljedeće dvije godine.",
   "message.eventPlace": "Mjesto je predugačko. Neka ima manje od 120 znakova.",
@@ -332,4 +331,15 @@ export const hr: Translation<typeof en> = {
   "qr.photoUnreadable": "Ta se fotografija ne može otvoriti.",
   "qr.cameraUnavailable": "Kamera nije dostupna. Umjesto toga skenirajte s fotografije.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

@@ -172,7 +172,6 @@ export const mr: Translation<typeof en> = {
   "passkey.notFound": "ती पासकी तुमच्या खात्याशी जोडलेली नाही.",
   "passkey.signInFailed": "ती पासकी काम करत नाही. पुन्हा प्रयत्न करा, किंवा तुमच्या पासवर्डने साइन इन करा.",
   "message.rsvpChoice": "ते उत्तर पर्यायांपैकी एक नाही.",
-  "message.eventGroupsOnly": "कार्यक्रम फक्त ग्रुपमध्ये बनवता येतात.",
   "message.eventTitle": "कार्यक्रमाला नाव द्या, 120 अक्षरांपर्यंत.",
   "message.eventTime": "पुढील दोन वर्षांत, आणि निघून न गेलेली वेळ निवडा.",
   "message.eventPlace": "ठिकाण खूप मोठे आहे. ते 120 अक्षरांपेक्षा कमी ठेवा.",
@@ -324,4 +323,15 @@ export const mr: Translation<typeof en> = {
   "qr.photoUnreadable": "तो फोटो उघडता येत नाही.",
   "qr.cameraUnavailable": "कॅमेरा उपलब्ध नाही. त्याऐवजी फोटोमधून स्कॅन करा.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

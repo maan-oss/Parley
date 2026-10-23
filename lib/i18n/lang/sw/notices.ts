@@ -48,4 +48,11 @@ export const sw: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "Umebadilisha mipangilio ya kikundi hiki ili wasimamizi pekee waweze kuwaongeza wengine kwenye kikundi hiki",
   "rule.addMembersAll": "{who} amebadilisha mipangilio ya kikundi hiki ili wanachama wote waweze kuwaongeza wengine kwenye kikundi hiki",
   "rule.addMembersAllYou": "Umebadilisha mipangilio ya kikundi hiki ili wanachama wote waweze kuwaongeza wengine kwenye kikundi hiki",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

@@ -15,6 +15,14 @@ interface PushPayload {
   ring?: boolean;
   // The two buttons of an incoming call, in the person's language (the Android ring shows them).
   actions?: { accept: string; decline: string };
+  // The alert's own words and address, sealed under the account's vault key by one of the person's devices (a reminder,
+  // lib/types.ts Reminder). The server can't read it; the service worker opens it on the device and shows it instead of
+  // title, body and url, which stay as the plain fallback.
+  sealed?: string;
+  // A chat set to Silent (Chat info → Notifications): the alert shows without sound or vibration.
+  silent?: boolean;
+  // A chat's own vibration, as a pattern of milliseconds, where the browser vibrates for alerts (Android).
+  vibrate?: number[];
 }
 
 export interface PushSubscriptionInput {

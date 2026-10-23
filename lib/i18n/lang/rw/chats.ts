@@ -234,4 +234,56 @@ export const rw: Translation<typeof en> = {
   "requests.scam": "Possible scam", // en
   "requests.addedBy": "Added by {name} · Tap to review", // en
   "requests.reviewGroup": "Waiting for you to review", // en
+  "filter.favorites": "Favourites", // en
+  "favorites.title": "Favourites", // en
+  "favorites.add": "Add to Favourites", // en
+  "favorites.remove": "Remove from Favourites", // en
+  "favorites.added": "{name} added to Favourites", // en
+  "favorites.removed": "{name} removed from Favourites", // en
+  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
+  "favorites.edit": "Edit Favourites", // en
+  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
+  "favorites.none": "No favourites yet", // en
+  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
+  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
+  "favorites.emptyAction": "Add favourites", // en
+  "favorites.addTitle": "Add to Favourites", // en
+  "favorites.addMore": "Add people or groups", // en
+  "favorites.addOne": "Add {name}", // en
+  "favorites.search": "Search chats", // en
+  "favorites.noMatch": "No more chats to add", // en
+  "favorites.count": "{shown} of {max}", // en
+  "favorites.move": "Move {name}", // en
+  "favorites.removeOne": "Remove {name} from Favourites", // en
+  "favorites.group": "Group", // en
+  "favorites.person": "Contact", // en
+  "favorites.rowTitle": "Favourite", // en
+  "favorites.rowHint": "Shows under Favourites in Chats", // en
+  "search.groupsInCommon": "Groups in common", // en
+  "search.withNames": "With {names}", // en
+  "reminder.alertTitle": "Reminder", // en
+  "reminder.alertBody": "You asked to be reminded about a message", // en
+  "reminder.menu": "Remind me", // en
+  "reminder.menuSet": "Reminder · {when}", // en
+  "reminder.title": "Remind me about this message", // en
+  "reminder.inHour": "In 1 hour", // en
+  "reminder.tonight": "Tonight", // en
+  "reminder.tomorrow": "Tomorrow morning", // en
+  "reminder.custom": "Pick a day and time", // en
+  "reminder.setAt": "Remind me {when}", // en
+  "reminder.setFor": "Reminder set for {when}", // en
+  "reminder.tomorrowAt": "Tomorrow, {time}", // en
+  "reminder.dayAt": "{day}, {time}", // en
+  "reminder.remove": "Remove reminder", // en
+  "reminder.removed": "Reminder removed", // en
+  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
+  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
+  "reminder.body": "{name}: {text}", // en
+  "reminder.bodyIn": "{name} in {chat}: {text}", // en
+  "reminder.from": "A message from {name}", // en
+  "reminder.fromIn": "A message from {name} in {chat}", // en
+  "reminder.open": "Go to message", // en
+  "reminder.dismiss": "Dismiss reminder", // en
+  "reminder.gone": "This message is no longer in the chat", // en
+  "reminder.set": "Reminder set", // en
 };

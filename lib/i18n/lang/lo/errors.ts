@@ -173,7 +173,6 @@ export const lo: Translation<typeof en> = {
   "passkey.notFound": "passkey ນັ້ນບໍ່ໄດ້ເຊື່ອມກັບບັນຊີຂອງທ່ານ.",
   "passkey.signInFailed": "passkey ນັ້ນໃຊ້ບໍ່ໄດ້. ລອງອີກຄັ້ງ, ຫຼື ເຂົ້າສູ່ລະບົບດ້ວຍລະຫັດຜ່ານ.",
   "message.rsvpChoice": "ຄຳຕອບນັ້ນບໍ່ແມ່ນໜຶ່ງໃນຕົວເລືອກ.",
-  "message.eventGroupsOnly": "ກິດຈະກຳສາມາດສ້າງໄດ້ສະເພາະໃນກຸ່ມເທົ່ານັ້ນ.",
   "message.eventTitle": "ຕັ້ງຊື່ໃຫ້ກິດຈະກຳ, ບໍ່ເກີນ 120 ຕົວອັກສອນ.",
   "message.eventTime": "ເລືອກເວລາທີ່ຍັງບໍ່ຜ່ານໄປ, ພາຍໃນສອງປີຂ້າງໜ້າ.",
   "message.eventPlace": "ສະຖານທີ່ຍາວເກີນໄປ. ກະລຸນາໃຫ້ຕ່ຳກວ່າ 120 ຕົວອັກສອນ.",
@@ -325,4 +324,15 @@ export const lo: Translation<typeof en> = {
   "qr.photoUnreadable": "ບໍ່ສາມາດເປີດຮູບນັ້ນໄດ້.",
   "qr.cameraUnavailable": "ກ້ອງບໍ່ສາມາດໃຊ້ໄດ້. ສະແກນຈາກຮູບແທນ.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

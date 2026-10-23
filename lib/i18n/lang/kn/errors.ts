@@ -172,7 +172,6 @@ export const kn: Translation<typeof en> = {
   "passkey.notFound": "ಆ ಪಾಸ್‌ಕೀ ನಿಮ್ಮ ಖಾತೆಗೆ ಲಿಂಕ್ ಆಗಿಲ್ಲ.",
   "passkey.signInFailed": "ಆ ಪಾಸ್‌ಕೀ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
   "message.rsvpChoice": "ಆ ಉತ್ತರ ಆಯ್ಕೆಗಳಲ್ಲಿ ಒಂದಲ್ಲ.",
-  "message.eventGroupsOnly": "ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಗುಂಪುಗಳಲ್ಲಿ ಮಾತ್ರ ರಚಿಸಬಹುದು.",
   "message.eventTitle": "ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಹೆಸರು ನೀಡಿ, 120 ಅಕ್ಷರಗಳವರೆಗೆ.",
   "message.eventTime": "ಕಳೆದುಹೋಗದ, ಮುಂದಿನ ಎರಡು ವರ್ಷಗಳೊಳಗಿನ ಸಮಯ ಆಯ್ಕೆಮಾಡಿ.",
   "message.eventPlace": "ಸ್ಥಳ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. 120 ಅಕ್ಷರಗಳಿಗಿಂತ ಕಡಿಮೆ ಇರಿಸಿ.",
@@ -324,4 +323,15 @@ export const kn: Translation<typeof en> = {
   "qr.photoUnreadable": "ಆ ಫೋಟೋವನ್ನು ತೆರೆಯಲಾಗುವುದಿಲ್ಲ.",
   "qr.cameraUnavailable": "ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ. ಬದಲಿಗೆ ಫೋಟೋದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

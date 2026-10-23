@@ -173,7 +173,6 @@ export const fi: Translation<typeof en> = {
   "passkey.notFound": "Tämä pääsyavain ei ole linkitetty tiliinne.",
   "passkey.signInFailed": "Tämä pääsyavain ei toiminut. Yritä uudelleen tai kirjaudu salasanalla.",
   "message.rsvpChoice": "Tuo vastaus ei ole yksi vaihtoehdoista.",
-  "message.eventGroupsOnly": "Tapahtumia voi luoda vain ryhmissä.",
   "message.eventTitle": "Anna tapahtumalle nimi, enintään 120 merkkiä.",
   "message.eventTime": "Valitse aika, joka ei ole mennyt ja on seuraavien kahden vuoden sisällä.",
   "message.eventPlace": "Paikka on liian pitkä. Pidä se alle 120 merkissä.",
@@ -325,4 +324,15 @@ export const fi: Translation<typeof en> = {
   "qr.photoUnreadable": "Kuvaa ei voi avata.",
   "qr.cameraUnavailable": "Kamera ei ole käytettävissä. Skannaa koodi kuvasta.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

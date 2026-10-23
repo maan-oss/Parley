@@ -12,6 +12,7 @@ import { NativePush } from "@/components/parley/native-push";
 import { IncomingFiles } from "@/components/parley/incoming-files";
 import { AppLockGate } from "@/components/parley/app-lock";
 import { CallbackReminders } from "@/components/parley/call-reminders";
+import { DueReminders } from "@/components/parley/reminders";
 import { FeaturesProvider } from "@/components/parley/features";
 
 export const instant = false;
@@ -40,6 +41,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       <NativePush />
       <IncomingFiles />
       <CallbackReminders />
+      <DueReminders />
     </AppProvider>
   );
 }

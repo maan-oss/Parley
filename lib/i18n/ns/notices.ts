@@ -54,4 +54,12 @@ export const en = {
   "rule.addMembersAdminsYou": "You changed this group's settings to allow only admins to add others to this group",
   "rule.addMembersAll": "{who} changed this group's settings to allow all members to add others to this group",
   "rule.addMembersAllYou": "You changed this group's settings to allow all members to add others to this group",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags",
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags",
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag",
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag",
+  // Recent messages shared with people as they were added (Add people → Share recent messages).
+  historyShared: "{who} shared recent messages with {names}",
+  historySharedYou: "You shared recent messages with {names}",
+  historySharedWithYou: "{who} shared recent messages with you",
 } satisfies Messages;

@@ -48,4 +48,11 @@ export const ta: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "நீங்கள் இந்தக் குழுவின் அமைப்புகளை மாற்றி, நிர்வாகிகள் மட்டுமே பிறரை இந்தக் குழுவில் சேர்க்க அனுமதித்தீர்கள்",
   "rule.addMembersAll": "{who} இந்தக் குழுவின் அமைப்புகளை மாற்றி, எல்லா உறுப்பினர்களும் பிறரை இந்தக் குழுவில் சேர்க்க அனுமதித்தார்",
   "rule.addMembersAllYou": "நீங்கள் இந்தக் குழுவின் அமைப்புகளை மாற்றி, எல்லா உறுப்பினர்களும் பிறரை இந்தக் குழுவில் சேர்க்க அனுமதித்தீர்கள்",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

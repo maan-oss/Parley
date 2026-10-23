@@ -48,4 +48,11 @@ export const lt: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "Jūs pakeitėte šios grupės nustatymus, leisdami tik administratoriams pridėti kitų narių į šią grupę",
   "rule.addMembersAll": "{who} pakeitė šios grupės nustatymus, leisdamas visiems nariams pridėti kitų narių į šią grupę",
   "rule.addMembersAllYou": "Jūs pakeitėte šios grupės nustatymus, leisdami visiems nariams pridėti kitų narių į šią grupę",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

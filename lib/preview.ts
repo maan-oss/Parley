@@ -32,7 +32,8 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
     case "poll":
       return t(lang, "thread.preview.poll");
     case "event":
-      return t(lang, "thread.preview.eventNamed", { title: m.meta.title ?? "" });
+      // An encrypted event's name is sealed: an open tab shows it, and the server's push says "Event".
+      return m.meta.title ? t(lang, "thread.preview.eventNamed", { title: m.meta.title }) : t(lang, "thread.preview.event");
     case "payment":
       // The amount and note are sealed: an open tab shows them, and the server's push says "Payment".
       return paymentLine(m, lang);

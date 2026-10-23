@@ -1,15 +1,37 @@
-import type { Chat, GroupPermissions, GroupWho, Id, Message, MessageKind, Ticks } from "./types";
+import type { Chat, GroupPermissions, GroupWho, Id, Message, MessageKind, State, Ticks } from "./types";
+
+// The groups you and someone are both in, newest first (a contact's info screen, and searching for a person). Groups you've left
+// are not counted; locked groups only while Locked chats are open.
+export function groupsInCommon(state: Pick<State, "chats" | "me">, userId: Id, includeLocked = false): Chat[] {
+  if (userId === state.me.id) return [];
+  return state.chats
+    .filter((c) => c.kind === "group" && !c.exited && (includeLocked || !c.locked) && c.memberIds.includes(userId) && c.memberIds.includes(state.me.id))
+    .sort((a, b) => b.lastAt - a.lastAt);
+}
 
 // Rules about groups and broadcast lists that the browser and the server both need. The browser uses them
 // to show only the controls a person may use; the server applies the same rules before anything changes.
 
-// A new group: only admins change its name, description and photo; everyone sends and adds people.
-export const DEFAULT_PERMISSIONS: GroupPermissions = { editInfo: "admins", send: "all", addMembers: "all" };
+// A new group: only admins change its name, description and photo; everyone sends, adds people and sets their own member tag.
+export const DEFAULT_PERMISSIONS: GroupPermissions = { editInfo: "admins", send: "all", addMembers: "all", tags: "all" };
 
 export const GROUP_WHO: GroupWho[] = ["all", "admins"];
 
 export const GROUP_NAME_MAX = 60;
 export const GROUP_DESCRIPTION_MAX = 300;
+
+// A member tag ("Treasurer", "Class 7B parent"): a short label beside someone's name in a group, sealed under the group's key.
+// The browser keeps it to this many characters; the server can only check the sealed text's length (MEMBER_TAG_SEALED_MAX).
+export const MEMBER_TAG_MAX = 30;
+export const MEMBER_TAG_SEALED_MAX = 400;
+
+// Whether `actor` may set or clear `target`'s member tag in a group, by its rules: an admin anyone's, anyone else their own while
+// the group lets everyone set tags. Only encrypted groups have tags (their tags are sealed under the group's key).
+export function mayTag(chat: Pick<Chat, "kind" | "admins" | "permissions" | "exited" | "nameCipher">, actor: Id, target: Id): boolean {
+  if (chat.kind !== "group" || chat.exited || chat.nameCipher === undefined) return false;
+  if (chat.admins.includes(actor)) return true;
+  return actor === target && groupPermissions(chat).tags === "all";
+}
 
 export function groupPermissions(chat: Pick<Chat, "permissions"> | null | undefined): GroupPermissions {
   return { ...DEFAULT_PERMISSIONS, ...chat?.permissions };

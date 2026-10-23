@@ -325,4 +325,29 @@ export const pl: Translation<typeof en> = {
   "encryption.groupCalls": "Połączenia głosowe i wideo",
   "encryption.groupName": "Nazwa i opis grupy",
   "encryption.groupNotYet": "Jeszcze nieszyfrowane: zdjęcie grupy, kto jest w grupie i kto jest jej administratorem, wydarzenia, reakcje i przypięte wiadomości.",
+  "notify.title": "Notifications", // en
+  "notify.tone": "Message tone", // en
+  "notify.default": "Default ({name})", // en
+  "notify.silent": "Silent", // en
+  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
+  "notify.play": "Play {name}", // en
+  "notify.vibrate": "Vibration", // en
+  "notify.vibrateDefault": "Default", // en
+  "notify.vibrateOff": "Off", // en
+  "notify.vibrateShort": "Short", // en
+  "notify.vibrateLong": "Long", // en
+  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
+  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
+  "notify.summary": "{tone} · {vibration} vibration", // en
+  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
+  "common.title_one": "{count} group in common", // en
+  "common.title_other": "{count} groups in common", // en
+  "common.none": "No groups in common", // en
+  "common.create": "Create group with {name}", // en
+  "common.all_one": "See all {count}", // en
+  "common.all_other": "See all {count}", // en
+  "common.less": "Show fewer", // en
+  "common.justYou": "You and {name}", // en
+  "common.withMore_one": "{names} +{count}", // en
+  "common.withMore_other": "{names} +{count}", // en
 };

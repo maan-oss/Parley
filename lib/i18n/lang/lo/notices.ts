@@ -48,4 +48,11 @@ export const lo: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "ທ່ານໄດ້ປ່ຽນການຕັ້ງຄ່າກຸ່ມນີ້ ໃຫ້ອະນຸຍາດພຽງຜູ້ດູແລເທົ່ານັ້ນທີ່ເພີ່ມຄົນອື່ນເຂົ້າກຸ່ມນີ້ໄດ້",
   "rule.addMembersAll": "{who} ໄດ້ປ່ຽນການຕັ້ງຄ່າກຸ່ມນີ້ ໃຫ້ສະມາຊິກທຸກຄົນເພີ່ມຄົນອື່ນເຂົ້າກຸ່ມນີ້ໄດ້",
   "rule.addMembersAllYou": "ທ່ານໄດ້ປ່ຽນການຕັ້ງຄ່າກຸ່ມນີ້ ໃຫ້ສະມາຊິກທຸກຄົນເພີ່ມຄົນອື່ນເຂົ້າກຸ່ມນີ້ໄດ້",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

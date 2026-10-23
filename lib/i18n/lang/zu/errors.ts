@@ -171,7 +171,6 @@ export const zu: Translation<typeof en> = {
   "passkey.notFound": "Leyo passkey ayixhunyiwe ne-akhawunti yakho.",
   "passkey.signInFailed": "Leyo passkey ayisebenzanga. Zama futhi, noma ngena ngephasiwedi yakho.",
   "message.rsvpChoice": "Lokho akusona esinye sezinketho.",
-  "message.eventGroupsOnly": "Izigameko zingenziwa emaqenjini kuphela.",
   "message.eventTitle": "Nika isigameko igama, elingafika kuzinhlamvu ezingu-120.",
   "message.eventTime": "Khetha isikhathi esingakadlule, ezinyakeni ezimbili ezizayo.",
   "message.eventPlace": "Indawo inde kakhulu. Gcina ingaphansi kwezinhlamvu ezingu-120.",
@@ -323,4 +322,15 @@ export const zu: Translation<typeof en> = {
   "qr.photoUnreadable": "Leso sithombe asikwazi ukuvulwa.",
   "qr.cameraUnavailable": "Ikhamera ayitholakali. Skena esithombeni esikhundleni salokho.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

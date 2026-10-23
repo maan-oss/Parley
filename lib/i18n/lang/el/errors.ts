@@ -173,7 +173,6 @@ export const el: Translation<typeof en> = {
   "passkey.notFound": "Αυτό το κλειδί πρόσβασης δεν είναι συνδεδεμένο με τον λογαριασμό σας.",
   "passkey.signInFailed": "Αυτό το κλειδί πρόσβασης δεν λειτούργησε. Δοκιμάστε ξανά ή συνδεθείτε με τον κωδικό πρόσβασής σας.",
   "message.rsvpChoice": "Αυτή η απάντηση δεν είναι από τις επιλογές.",
-  "message.eventGroupsOnly": "Οι εκδηλώσεις μπορούν να δημιουργηθούν μόνο σε ομάδες.",
   "message.eventTitle": "Δώστε στην εκδήλωση ένα όνομα, έως 120 χαρακτήρες.",
   "message.eventTime": "Επιλέξτε ώρα που δεν έχει περάσει, εντός των επόμενων δύο ετών.",
   "message.eventPlace": "Η τοποθεσία είναι πολύ μεγάλη. Κρατήστε την κάτω από 120 χαρακτήρες.",
@@ -325,4 +324,15 @@ export const el: Translation<typeof en> = {
   "qr.photoUnreadable": "Δεν είναι δυνατό το άνοιγμα αυτής της φωτογραφίας.",
   "qr.cameraUnavailable": "Η κάμερα δεν είναι διαθέσιμη. Σαρώστε από μια φωτογραφία αντί αυτού.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

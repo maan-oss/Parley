@@ -54,6 +54,7 @@ import {
   inviteTargets,
   grantGroupKey as grantGroupKeyEngine,
   decideScreen,
+  shareRecentHistory,
   type Refused,
 } from "@/lib/server/engine";
 import {
@@ -112,6 +113,7 @@ import { t } from "@/lib/i18n";
 import type { Op } from "@/lib/ops";
 import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
 import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/history";
+import { ackShare, sharesFor, type ShareForDevice } from "@/lib/server/member-share";
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
 import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Scheduled } from "@/lib/server/scheduled";
 import { dropSessions } from "@/lib/server/bus";
@@ -1540,4 +1542,27 @@ export async function sendScheduledMessageNow(id: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return await sendScheduledNow(userId, id);
+}
+
+// "Share recent messages" when adding people to a group: the sealed share from the browser of whoever added them
+// (lib/e2e/member-share.ts), relayed to the new members' devices without being read (lib/server/member-share.ts).
+export async function shareGroupHistory(input: { chatId: string; to: string[]; ids: string[]; key: string; batch: string }): Promise<Result<{ shared: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await shareRecentHistory(userId, input);
+  return out.ok ? { ok: true, shared: out.shared ?? 0 } : out;
+}
+
+// On a new member's device: the shares waiting for it, and saying one has been taken.
+export async function groupShares(): Promise<Result<{ shares: ShareForDevice[] }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return { ok: true, shares: await sharesFor(session.userId, session.sessionId) };
+}
+
+export async function ackGroupShare(shareId: string): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  await ackShare(session.userId, session.sessionId, shareId);
+  return { ok: true };
 }

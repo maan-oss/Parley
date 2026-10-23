@@ -173,7 +173,6 @@ export const fil: Translation<typeof en> = {
   "passkey.notFound": "Hindi naka-link sa iyong account ang passkey na iyon.",
   "passkey.signInFailed": "Hindi gumana ang passkey na iyon. Subukan ulit, o mag-sign in gamit ang password.",
   "message.rsvpChoice": "Hindi kabilang sa mga pagpipilian ang sagot na iyon.",
-  "message.eventGroupsOnly": "Sa mga grupo lang maaaring gumawa ng event.",
   "message.eventTitle": "Bigyan ng pangalan ang event, hanggang 120 karakter.",
   "message.eventTime": "Pumili ng oras na hindi pa lumilipas, sa loob ng susunod na dalawang taon.",
   "message.eventPlace": "Masyadong mahaba ang lugar. Gawing wala pang 120 karakter.",
@@ -325,4 +324,15 @@ export const fil: Translation<typeof en> = {
   "qr.photoUnreadable": "Hindi mabuksan ang larawang iyan.",
   "qr.cameraUnavailable": "Hindi available ang camera. Mag-scan na lang mula sa isang larawan.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

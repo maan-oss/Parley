@@ -25,6 +25,8 @@ import { findWallpaper, photoWallpaperId, wallpaperPhoto } from "@/lib/look";
 import { uid } from "./provider";
 import { canvasToJpeg, uploadBlob } from "./upload";
 import { DateTimeCard } from "./schedule";
+import { AlarmClock } from "lucide-react";
+import { EVENT_REMINDERS, beforeLabel } from "@/lib/events";
 
 // How long disappearing messages last, in the language's own words: "24 hours", "7 days" (or "24h", "7d").
 export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, locale: string, display: "long" | "narrow" = "long"): string {
@@ -639,12 +641,15 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
   const [title, setTitle] = useState("");
   const [place, setPlace] = useState("");
   const [at, setAt] = useState(() => Math.ceil((opened + HOUR / 2) / HOUR) * HOUR);
+  // The reminder for everyone who answers Going, in minutes before it starts, or null for none. An hour before by default.
+  const [remind, setRemind] = useState<number | null>(60);
   const past = at < opened;
   const valid = title.trim().length > 0 && !past;
   const send = () => {
     if (!valid) return;
-    onSend({ title: title.trim(), startsAt: at, ...(place.trim() ? { place: place.trim() } : {}) });
+    onSend({ title: title.trim(), startsAt: at, ...(place.trim() ? { place: place.trim() } : {}), ...(remind !== null ? { remind } : {}) });
   };
+  const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex flex-col gap-3 px-5 pb-4 md:px-6">
@@ -668,6 +673,31 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             className="min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-muted-foreground"
           />
         </label>
+        {/* A reminder for everyone going: a row of choices, the picked one in metal. */}
+        <div className="glass rounded-[22px] px-4 pt-3 pb-3.5">
+          <p id="event-remind" className="flex items-center gap-2 text-[15px]">
+            <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            {t("thread.event.remind.form")}
+          </p>
+          <div role="radiogroup" aria-labelledby="event-remind" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+            {choices.map((c) => {
+              const on = remind === c.value;
+              return (
+                <button
+                  key={String(c.value)}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => setRemind(c.value)}
+                  className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]")}
+                >
+                  {c.label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2.5 text-[12.5px] leading-snug text-muted-foreground">{t("thread.event.remind.formHint")}</p>
+        </div>
       </div>
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
         {past && (

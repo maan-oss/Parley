@@ -48,4 +48,11 @@ export const ml: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "നിങ്ങൾ ഈ ഗ്രൂപ്പിന്റെ സെറ്റിംഗ്സ് മാറ്റി: ഇനി അഡ്മിൻമാർക്ക് മാത്രമേ ഈ ഗ്രൂപ്പിലേക്ക് മറ്റുള്ളവരെ ചേർക്കാനാകൂ",
   "rule.addMembersAll": "{who} ഈ ഗ്രൂപ്പിന്റെ സെറ്റിംഗ്സ് മാറ്റി: ഇനി എല്ലാ അംഗങ്ങൾക്കും ഈ ഗ്രൂപ്പിലേക്ക് മറ്റുള്ളവരെ ചേർക്കാനാകും",
   "rule.addMembersAllYou": "നിങ്ങൾ ഈ ഗ്രൂപ്പിന്റെ സെറ്റിംഗ്സ് മാറ്റി: ഇനി എല്ലാ അംഗങ്ങൾക്കും ഈ ഗ്രൂപ്പിലേക്ക് മറ്റുള്ളവരെ ചേർക്കാനാകും",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

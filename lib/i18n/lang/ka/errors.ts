@@ -176,7 +176,6 @@ export const ka: Translation<typeof en> = {
   "passkey.notFound": "ეს წვდომის გასაღები თქვენს ანგარიშთან დაკავშირებული არ არის.",
   "passkey.signInFailed": "ეს წვდომის გასაღები არ იმუშავა. სცადეთ ხელახლა ან შედით პაროლით.",
   "message.rsvpChoice": "ეს პასუხი არჩევანთაგან არ არის.",
-  "message.eventGroupsOnly": "ღონისძიებები მხოლოდ ჯგუფებში შეიძლება შეიქმნას.",
   "message.eventTitle": "მიანიჭეთ ღონისძიებას სახელი, მაქსიმუმ 120 სიმბოლო.",
   "message.eventTime": "აირჩიეთ დრო, რომელიც არ გასულა და მომდევნო ორ წელში მოდის.",
   "message.eventPlace": "ადგილი ძალიან გრძელია. გამოიყენეთ 120 სიმბოლოზე ნაკლები.",
@@ -328,4 +327,15 @@ export const ka: Translation<typeof en> = {
   "qr.photoUnreadable": "ამ ფოტოს გახსნა ვერ ხერხდება.",
   "qr.cameraUnavailable": "კამერა მიუწვდომელია. სანაცვლოდ დაასკანერეთ ფოტოდან.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

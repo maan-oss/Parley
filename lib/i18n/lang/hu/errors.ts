@@ -173,7 +173,6 @@ export const hu: Translation<typeof en> = {
   "passkey.notFound": "Ez a jelszókulcs nincs a fiókjához kapcsolva.",
   "passkey.signInFailed": "Ez a jelszókulcs nem működött. Próbálja újra, vagy jelentkezzen be jelszóval.",
   "message.rsvpChoice": "Ez a válasz nincs a lehetőségek között.",
-  "message.eventGroupsOnly": "Eseményeket csak csoportokban lehet létrehozni.",
   "message.eventTitle": "Adjon nevet az eseménynek, legfeljebb 120 karakterben.",
   "message.eventTime": "Válasszon olyan időpontot, amely még nem telt el, és legfeljebb két éven belül van.",
   "message.eventPlace": "A helyszín túl hosszú. Tartsa 120 karakter alatt.",
@@ -325,4 +324,15 @@ export const hu: Translation<typeof en> = {
   "qr.photoUnreadable": "Ezt a fényképet nem lehet megnyitni.",
   "qr.cameraUnavailable": "A kamera nem érhető el. Olvassa be helyette egy fényképről.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

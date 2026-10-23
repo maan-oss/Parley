@@ -173,7 +173,6 @@ export const kk: Translation<typeof en> = {
   "passkey.notFound": "Бұл passkey аккаунтыңызға байланыстырылмаған.",
   "passkey.signInFailed": "Бұл passkey жұмыс істемеді. Қайта көріңіз немесе құпия сөзбен кіріңіз.",
   "message.rsvpChoice": "Бұл жауап таңдау нұсқаларының біреуі емес.",
-  "message.eventGroupsOnly": "Іс-шараларды тек топтарда жасауға болады.",
   "message.eventTitle": "Іс-шараға 120 таңбаға дейінгі атау беріңіз.",
   "message.eventTime": "Өтіп кетпеген, келесі екі жыл ішіндегі уақыт таңдаңыз.",
   "message.eventPlace": "Орын тым ұзын. 120 таңбадан аз етіңіз.",
@@ -325,4 +324,15 @@ export const kk: Translation<typeof en> = {
   "qr.photoUnreadable": "Бұл суретті ашу мүмкін емес.",
   "qr.cameraUnavailable": "Камера қолжетімсіз. Оның орнына суреттен сканерлеңіз.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

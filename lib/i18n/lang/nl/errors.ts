@@ -173,7 +173,6 @@ export const nl: Translation<typeof en> = {
   "passkey.notFound": "Die toegangssleutel is niet aan uw account gekoppeld.",
   "passkey.signInFailed": "Die toegangssleutel werkte niet. Probeer het opnieuw, of log in met uw wachtwoord.",
   "message.rsvpChoice": "Dat antwoord is geen van de keuzes.",
-  "message.eventGroupsOnly": "Evenementen kunnen alleen in groepen worden gemaakt.",
   "message.eventTitle": "Geef het evenement een naam van maximaal 120 tekens.",
   "message.eventTime": "Kies een tijdstip dat nog niet voorbij is en binnen de komende twee jaar ligt.",
   "message.eventPlace": "De plaats is te lang. Houd hem onder 120 tekens.",
@@ -325,4 +324,15 @@ export const nl: Translation<typeof en> = {
   "qr.photoUnreadable": "Die foto kan niet worden geopend.",
   "qr.cameraUnavailable": "De camera is niet beschikbaar. Scan in plaats daarvan vanaf een foto.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

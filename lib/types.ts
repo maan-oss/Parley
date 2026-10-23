@@ -131,6 +131,12 @@ export interface Meta {
   title?: string;
   startsAt?: number;
   rsvps?: Record<Id, RsvpChoice>;
+  // An encrypted event's answers: each person's answer sealed with the event's key (lib/e2e/event.ts). The server keeps these in
+  // each copy and never reads them, as it does a poll's votes. A plain event keeps its answers in rsvps instead.
+  answers?: Record<Id, string>;
+  // The reminder an event's maker suggests (minutes before it starts; 0 is at the time). Sealed in the event's payload. Someone
+  // who answers Going is reminded then, unless they have set a reminder of their own on it.
+  remind?: number;
   // polls. An encrypted poll's question, options and multi are sealed in its message, so the server's copy has none of them.
   question?: string;
   options?: PollOption[];
@@ -308,7 +314,18 @@ export interface Chat {
   // request), or a group someone outside their contacts added them to (the group safety card). Set and cleared by the
   // server only, from the person's own membership (chat_members.screen); missing once they accept, reply or stay.
   screen?: ChatScreen;
+  // An encrypted group's member tags ("Treasurer", "Bride's side"): each member's short label, sealed under the group's key
+  // (components/parley/member-tags.tsx). The server keeps the sealed text only. Missing when nobody has a tag.
+  tagCiphers?: Record<Id, string>;
+  // This person's own sound and vibration for the chat's messages (Chat info → Notifications). Missing means the app's
+  // default tone (Settings → Notifications) and no vibration of its own, as "default" does. "silent" plays nothing and makes
+  // alerts quiet.
+  tone?: ToneName | "silent" | "default";
+  vibrate?: VibrateChoice;
 }
+
+// A chat's own vibration for its messages: the device's default, none, or a short or long buzz.
+export type VibrateChoice = "default" | "off" | "short" | "long";
 
 export interface ChatScreen {
   kind: "request" | "group";
@@ -333,6 +350,8 @@ export interface GroupPermissions {
   send: GroupWho;
   // Add people and share the invite link.
   addMembers: GroupWho;
+  // Set member tags: everyone their own (admins anyone's), or only admins. Copies saved before tags read as everyone.
+  tags: GroupWho;
 }
 
 // A broadcast list: one message from you goes to each recipient's own one-to-one chat with you.
@@ -437,6 +456,16 @@ export interface CallReminder {
   at: number;
 }
 
+// A reminder of the person's own: a message to come back to, or an event about to start. The server keeps when it is due and
+// an opaque id; what it is about (the chat, the message, the alert's words) is sealed under the account's vault key, which only
+// the person's own devices hold (components/parley/reminders.tsx). At its time the scheduler sends the sealed alert, and the
+// service worker opens it on the device.
+export interface Reminder {
+  id: Id;
+  at: number;
+  cipher: string;
+}
+
 export interface Community {
   id: Id;
   name: string;
@@ -469,7 +498,7 @@ export interface Settings {
     // An alert when someone reacts to a message of mine. Separate from messages, so reactions can stay quiet.
     reactions: boolean;
   };
-  listFilter: "all" | "unread" | "groups" | "personal";
+  listFilter: "all" | "unread" | "favorites" | "groups" | "personal";
   // The sound an incoming message plays while Parley is open, when Sounds is on.
   tone: ToneName;
   // New chats start with this disappearing-messages timer. Each chat can still change its own.
@@ -546,9 +575,13 @@ export interface State {
   callRelay?: boolean;
   scheduled: ScheduledCall[];
   callbacks: CallReminder[];
+  // Reminders about messages and events (Reminder). Missing on copies saved before them.
+  reminders?: Reminder[];
   shortcuts: Id[];
   folders: ChatFolder[];
   communities: Community[];
+  // Favourites, in the person's own order: people (their user id, which also stands for your one-to-one chat with them) and
+  // groups (the chat's id). The Calls tab shows the people; the Favourites filter in Chats shows the chats.
   favorites: Id[];
   blocked: Id[];
   reports: { chatId: Id; at: number }[];

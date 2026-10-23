@@ -181,7 +181,6 @@ export const uk: Translation<typeof en> = {
   "passkey.notFound": "Цей ключ доступу не пов’язано з вашим обліковим записом.",
   "passkey.signInFailed": "Цей ключ доступу не спрацював. Спробуйте ще раз або ввійдіть за паролем.",
   "message.rsvpChoice": "Цієї відповіді немає серед варіантів.",
-  "message.eventGroupsOnly": "Події можна створювати лише в групах.",
   "message.eventTitle": "Дайте події назву до 120 символів.",
   "message.eventTime": "Виберіть час, який ще не минув, але не пізніше ніж через два роки.",
   "message.eventPlace": "Місце занадто довге. Зробіть його коротшим за 120 символів.",
@@ -343,4 +342,15 @@ export const uk: Translation<typeof en> = {
   "qr.photoUnreadable": "Не вдається відкрити це фото.",
   "qr.cameraUnavailable": "Камера недоступна. Натомість відскануйте код із фото.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

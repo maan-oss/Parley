@@ -48,4 +48,11 @@ export const te: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "మీరు ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: ఇతరులను గ్రూప్‌లో జోడించడం అడ్మిన్‌లకే పరిమితం",
   "rule.addMembersAll": "{who} ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: సభ్యులందరూ ఇతరులను గ్రూప్‌లో జోడించవచ్చు",
   "rule.addMembersAllYou": "మీరు ఈ గ్రూప్ సెట్టింగ్‌లను మార్చారు: సభ్యులందరూ ఇతరులను గ్రూప్‌లో జోడించవచ్చు",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

@@ -172,7 +172,6 @@ export const ko: Translation<typeof en> = {
   "passkey.notFound": "그 패스키는 내 계정에 연결되어 있지 않아요.",
   "passkey.signInFailed": "그 패스키가 작동하지 않았어요. 다시 시도하거나 비밀번호로 로그인하세요.",
   "message.rsvpChoice": "그 답변은 선택지에 없어요.",
-  "message.eventGroupsOnly": "일정은 그룹에서만 만들 수 있어요.",
   "message.eventTitle": "일정 이름을 120자 이내로 입력하세요.",
   "message.eventTime": "지나지 않은 시간을 2년 이내에서 선택하세요.",
   "message.eventPlace": "장소가 너무 길어요. 120자 미만으로 입력하세요.",
@@ -324,4 +323,15 @@ export const ko: Translation<typeof en> = {
   "qr.photoUnreadable": "그 사진을 열 수 없어요.",
   "qr.cameraUnavailable": "카메라를 사용할 수 없어요. 대신 사진에서 스캔하세요.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };

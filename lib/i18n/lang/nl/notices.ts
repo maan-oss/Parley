@@ -48,4 +48,11 @@ export const nl: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "U heeft de instellingen van deze groep zo gewijzigd dat alleen beheerders anderen aan deze groep kunnen toevoegen",
   "rule.addMembersAll": "{who} heeft de instellingen van deze groep zo gewijzigd dat alle leden anderen aan deze groep kunnen toevoegen",
   "rule.addMembersAllYou": "U heeft de instellingen van deze groep zo gewijzigd dat alle leden anderen aan deze groep kunnen toevoegen",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

@@ -18,18 +18,56 @@ self.addEventListener("push", (event) => {
     data = { title: "Parley", body: event.data ? event.data.text() : "" };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "Parley", {
-      body: data.body || "",
-      tag: data.tag || "parley",
-      renotify: false,
-      // An incoming call stays on screen until it is answered, declined or times out, instead of fading after a few seconds.
-      requireInteraction: data.ring === true,
-      icon: "/icon-192.png",
-      badge: "/icon-192.png",
-      data: { url: data.url || "/chats" },
-    }),
+    opened(data.sealed).then((own) =>
+      self.registration.showNotification((own && own.title) || data.title || "Parley", {
+        body: (own && own.body) || data.body || "",
+        tag: data.tag || "parley",
+        renotify: false,
+        // An incoming call stays on screen until it is answered, declined or times out, instead of fading after a few seconds.
+        requireInteraction: data.ring === true,
+        // A chat set to Silent shows its alert quietly; a chat's own vibration is a pattern (lib/chat-sound.ts).
+        silent: data.silent === true,
+        ...(Array.isArray(data.vibrate) && data.silent !== true ? { vibrate: data.vibrate } : {}),
+        icon: "/icon-192.png",
+        badge: "/icon-192.png",
+        data: { url: (own && own.url) || data.url || "/chats" },
+      }),
+    ),
   );
 });
+
+// A reminder's alert is sealed under the account's vault key by the device that set it (components/parley/reminders.tsx), so
+// the server never has its words. The key is in this browser's store (kept by lib/import/vault.ts as "vault:key"). Opens it to
+// { title, body, url }, or null when this browser can't: the plain words the server sent are shown then.
+async function opened(sealed) {
+  if (typeof sealed !== "string" || !sealed.includes(".")) return null;
+  try {
+    const db = await openStore();
+    const kept = await new Promise((resolve, reject) => {
+      const get = db.transaction("plain", "readonly").objectStore("plain").get("vault:key");
+      get.onsuccess = () => resolve(get.result);
+      get.onerror = () => reject(get.error);
+    });
+    db.close();
+    const key = kept && kept.meta && kept.meta.key;
+    if (typeof key !== "string") return null;
+    const bytes = (text) => {
+      const s = text.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(s + "=".repeat((4 - (s.length % 4)) % 4));
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    };
+    const [nonce, cipher] = sealed.split(".");
+    const aes = await crypto.subtle.importKey("raw", bytes(key), "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(nonce) }, aes, bytes(cipher));
+    const value = JSON.parse(new TextDecoder().decode(plain));
+    if (!value || typeof value.title !== "string") return null;
+    // Only an address inside Parley is opened.
+    const url = typeof value.url === "string" && value.url.startsWith("/") && !value.url.startsWith("//") ? value.url : null;
+    return { title: value.title.slice(0, 120), body: typeof value.body === "string" ? value.body.slice(0, 300) : "", url };
+  } catch {
+    return null;
+  }
+}
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();

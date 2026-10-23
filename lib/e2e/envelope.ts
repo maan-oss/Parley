@@ -96,11 +96,11 @@ export function parseEnvelope(raw: unknown, maxChars = MAX_ENVELOPE_CHARS): Enve
   return e as Envelope;
 }
 
-// Whether a message is sent encrypted. Events and system lines stay as they are for now: their answers and notices are small
-// operations the server has to read. A poll is encrypted like a text: its question and options are sealed in the message, and
-// each vote is a sealed selection the server keeps without reading (lib/e2e/poll.ts). A live location is encrypted like a
-// pin, and its position is sealed with the share's own key (lib/e2e/secret.ts); only a live flag on another kind keeps a
-// message in the clear.
+// Whether a message is sent encrypted. System lines stay as they are: their notices are written by the server. A poll is
+// encrypted like a text: its question and options are sealed in the message, and each vote is a sealed selection the server
+// keeps without reading (lib/e2e/poll.ts). An event is the same: its name, time and place are sealed, and each answer is
+// sealed with the event's key (lib/e2e/event.ts). A live location is encrypted like a pin, and its position is sealed with
+// the share's own key (lib/e2e/secret.ts); only a live flag on another kind keeps a message in the clear.
 export function encryptsKind(kind: string, meta: { live?: unknown }): boolean {
-  return kind !== "event" && kind !== "system" && (kind === "location" || !meta.live);
+  return kind !== "system" && (kind === "location" || !meta.live);
 }

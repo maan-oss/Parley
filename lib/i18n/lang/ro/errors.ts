@@ -176,7 +176,6 @@ export const ro: Translation<typeof en> = {
   "passkey.notFound": "Această cheie de acces nu este legată de contul dumneavoastră.",
   "passkey.signInFailed": "Cheia de acces nu a funcționat. Încercați din nou sau conectați-vă cu parola.",
   "message.rsvpChoice": "Acest răspuns nu este una dintre opțiuni.",
-  "message.eventGroupsOnly": "Evenimentele pot fi create doar în grupuri.",
   "message.eventTitle": "Dați evenimentului un nume de cel mult 120 de caractere.",
   "message.eventTime": "Alegeți o oră care nu a trecut, în următorii doi ani.",
   "message.eventPlace": "Locul este prea lung. Păstrați-l sub 120 de caractere.",
@@ -333,4 +332,15 @@ export const ro: Translation<typeof en> = {
   "qr.photoUnreadable": "Fotografia respectivă nu poate fi deschisă.",
   "qr.cameraUnavailable": "Camera nu este disponibilă. Scanați în schimb dintr-o fotografie.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
 };
