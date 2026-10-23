@@ -138,4 +138,21 @@ export const ko: Translation<typeof en> = {
   "invite.scan": "휴대폰 카메라로 스캔해 {name} 그룹에 참여하세요.",
   "invite.sendTitle": "초대장 보내기",
   "invite.sent": "{chat}에 초대장을 보냈어요",
+  "safety.subtitle": "Someone outside your contacts added you to this group", // en
+  "safety.about": "About this group", // en
+  "safety.addedBy": "{name} added you", // en
+  "safety.notContact": "Not in your contacts", // en
+  "safety.members_one": "{count} member", // en
+  "safety.members_other": "{count} members", // en
+  "safety.contactsIn_one": "{names} from your contacts is in it", // en
+  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
+  "safety.noContacts": "None of your contacts are in it", // en
+  "safety.made": "Made {when}", // en
+  "safety.madeOn": "Made on {date}", // en
+  "safety.community": "Part of the {name} community", // en
+  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
+  "safety.exit": "Exit group", // en
+  "safety.stay": "Stay", // en
+  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
+  "safety.left": "You left the group", // en
 };

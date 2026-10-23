@@ -94,6 +94,12 @@ const omarWords = ashaWords;
 try {
   await signUp(A, ASHA);
   await signUp(B, OMAR);
+  // Omar opens a chat with Asha first, so her message lands in his Chats: a first message from someone who isn't your
+  // contact would wait under Message requests (message-requests.mjs).
+  await B.goto(`${BASE}/new/chat`);
+  await B.getByPlaceholder("Name, username or phone").fill(ASHA.handle);
+  await B.locator(`button:has-text("${ASHA.name}")`).first().click();
+  await B.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
   await chooseLanguage(A, "हिन्दी", "hi", "ltr");
   log(true, "Asha's Parley is in Hindi (lang hi, dir ltr)");
   await chooseLanguage(B, "العربية", "ar", "rtl");

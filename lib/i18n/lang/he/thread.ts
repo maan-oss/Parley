@@ -374,4 +374,25 @@ export const he: Translation<typeof en> = {
   "stickerMaker.outline": "קו מתאר לבן",
   "stickerMaker.send": "שלח סטיקר",
   "sticker.sendPicture": "שלח את הסטיקר הזה",
+  "forwardedMany": "Forwarded many times", // en
+  "forward.search": "Search chats", // en
+  "forward.picked": "Chosen chats", // en
+  "forward.chats": "Chats", // en
+  "forward.unpick": "Remove {name}", // en
+  "forward.send": "Send", // en
+  "forward.count": "{n} of {max}", // en
+  "forward.pickOne": "Pick one chat", // en
+  "forward.pickUpTo": "Pick up to {count} chats", // en
+  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
+  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
+  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
+  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
+  "forward.noMatch": "No chats match “{query}”", // en
+  "forward.noChats": "No chats to forward to yet", // en
+  "forward.doneChats_one": "Forwarded to {count} chat", // en
+  "forward.doneChats_other": "Forwarded to {count} chats", // en
+  "searchWeb.action": "Search the web", // en
+  "searchWeb.title": "Search the web?", // en
+  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
+  "searchWeb.go": "Search", // en
 };

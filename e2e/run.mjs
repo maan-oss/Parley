@@ -150,6 +150,8 @@ try {
   await A.getByLabel("Message", { exact: true }).fill("Hello Ben, live test");
   await A.getByRole("button", { name: "Send", exact: true }).click();
   await see(A, "Hello Ben, live test");
+  // A first message from someone who isn't Ben's contact waits under Message requests; his reply below accepts it.
+  await B.getByRole("button", { name: /^Message requests/ }).click();
   await B.locator("aside").getByText(ADA.name, { exact: true }).first().waitFor({ timeout: T });
   await B.locator("aside").getByText(ADA.name, { exact: true }).first().click();
   await see(B, "Hello Ben, live test");

@@ -18,6 +18,7 @@ import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Band } from "./banner";
 import { Avatar, useIsDesktop, useNow } from "./ui";
+import { useScreenShareGuard } from "./screen-share-guard";
 
 // Where the group's call button leads: joining when a call is already going on, starting one otherwise.
 export function groupCallHref(chatId: Id, media: CallMedia, live?: GroupLive) {
@@ -813,10 +814,13 @@ export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => 
   const desktop = useIsDesktop();
   const canShare = useCanShareScreen();
   const choice = useDeviceChoice();
+  // Sharing the screen while someone in the call wasn't a contact before it (a call link's guests, say) asks first.
+  const shareGuard = useScreenShareGuard(group.phase === "live" ? group.callId : null, group.peers.map((p) => p.id).sort().join(","));
+  const toggleShare = () => (group.sharing ? void controller.stopScreen() : shareGuard.guard(() => void controller.startScreen()));
   const items: MoreItem[] = [
     { label: t("calls.participants.open"), icon: Users, onSelect: onPeople },
     layout === "grid" ? { label: t("calls.layout.speaker"), icon: Rows2, onSelect: () => onLayout("speaker") } : { label: t("calls.layout.grid"), icon: LayoutGrid, onSelect: () => onLayout("grid") },
-    ...(canShare && !desktop ? [{ label: group.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: group.sharing ? MonitorOff : MonitorUp, onSelect: () => void (group.sharing ? controller.stopScreen() : controller.startScreen()) }] : []),
+    ...(canShare && !desktop ? [{ label: group.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: group.sharing ? MonitorOff : MonitorUp, onSelect: toggleShare }] : []),
   ];
   const cameraKey = <CallButton label={group.cameraOn ? t("calls.control.cameraOff") : t("calls.control.cameraOn")} icon={Video} on={group.cameraOn} onClick={() => controller.toggleCamera()} />;
   const micKey = <CallButton label={group.muted ? t("calls.control.unmute") : t("calls.control.mute")} icon={MicOff} on={group.muted} pressed={group.muted} onClick={() => controller.toggleMute()} />;
@@ -852,10 +856,11 @@ export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => 
           label={group.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen")}
           icon={group.sharing ? MonitorOff : MonitorUp}
           on={group.sharing}
-          onClick={() => (group.sharing ? void controller.stopScreen() : void controller.startScreen())}
+          onClick={toggleShare}
         />
       )}
       <EndButton label={t("calls.control.leave")} onClick={() => void controller.leave()} />
+      {shareGuard.sheet}
     </ControlBar>
   );
 }

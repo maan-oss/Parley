@@ -136,7 +136,9 @@ try {
   await A.getByRole("button", { name: "Forward", exact: true }).click();
   const fwd = A.getByRole("dialog", { name: "Forward to" });
   await fwd.waitFor({ timeout: T });
+  // Tick Cy, then Send (a forward can go to up to five chats at once: forward-limits.mjs).
   await fwd.getByText(CY.name, { exact: true }).click();
+  await fwd.getByRole("button", { name: "Send", exact: true }).click();
   await A.getByText("Forwarded 3 messages").waitFor({ timeout: T });
   // Let the sends reach the server before the page reloads, then read the chat fresh.
   await A.waitForTimeout(1500);

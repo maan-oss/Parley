@@ -168,6 +168,10 @@ export interface Meta {
   // A system line ("Ada added Ben"), as a key and its values, so each person reads it in their own language
   // (lib/notices.ts). Written by the server only. The message's body keeps the English, for older copies.
   notice?: Notice;
+  // How many times this message has been forwarded on its way here, counted by each browser that forwards it
+  // (lib/forwarding.ts). It travels inside the sealed payload, so the server never has it. Missing on messages that
+  // were never forwarded, and on forwards from before the count existed (which then count as one).
+  forwards?: number;
 }
 
 export interface Notice {
@@ -293,6 +297,23 @@ export interface Chat {
   keyFrom?: Id;
   // The members who still have no key, listed to the members only, so one of them can send it (lib/e2e/group.ts).
   keyless?: Id[];
+  // Waiting for this person to decide about it: a one-to-one chat someone outside their contacts started (a message
+  // request), or a group someone outside their contacts added them to (the group safety card). Set and cleared by the
+  // server only, from the person's own membership (chat_members.screen); missing once they accept, reply or stay.
+  screen?: ChatScreen;
+}
+
+export interface ChatScreen {
+  kind: "request" | "group";
+  // Who started the chat, or who added this person to the group.
+  by: Id;
+  // When.
+  at: number;
+  // Groups only: when the group was made, the people in it who are this person's contacts (not counting whoever added
+  // them), worked out when they were added, and the name of the community the group is in.
+  made?: number;
+  contacts?: Id[];
+  community?: string;
 }
 
 // Who may do something in a group: everyone in it, or only its admins.

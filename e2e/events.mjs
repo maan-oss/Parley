@@ -92,6 +92,8 @@ try {
   const chatId = A.url().match(/\/chats\/([^/?]+)/)[1];
   await composer(A).waitFor({ timeout: T });
   await B.goto(`${BASE}/chats/${chatId}`);
+  // Ann isn't Ben's contact, so the group opens on its safety card for him until he chooses Stay.
+  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
   await composer(B).waitFor({ timeout: T });
 
   // Ann makes the event: Attach → Event, a name, tomorrow at 6:30 in the evening from the same date and time card as

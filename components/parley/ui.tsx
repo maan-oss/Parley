@@ -320,6 +320,18 @@ export function HdIcon({ size = 20, className, strokeWidth = 1.8 }: { size?: num
   );
 }
 
+// "Forwarded many times": the forward arrow with a second head in front of it, drawn in the same line as lucide's own
+// Forward, so the two labels read as one family (lib/forwarding.ts).
+export function ForwardedManyIcon({ size = 20, className, strokeWidth = 1.8 }: { size?: number; className?: string; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <path d="m10.5 17 5-5-5-5" />
+      <path d="m16 17 5-5-5-5" />
+      <path d="M3 18v-2a4 4 0 0 1 4-4h8.5" />
+    </svg>
+  );
+}
+
 // The video message mark: a small solid camera inside a ring, as the round clip it stands for. It takes the same props as
 // a lucide icon, so it can sit wherever one does (the chat list, quotes, the composer).
 export function VideoNoteIcon({ size = 20, className, strokeWidth = 1.8 }: { size?: number; className?: string; strokeWidth?: number }) {

@@ -529,4 +529,11 @@ export const lv: Translation<typeof en> = {
   "effects.bg.library": "Bibliotēka",
   "effects.bg.garden": "Dārzs",
   "effects.bg.loft": "Lofts",
+  "screenShare.title": "Share your screen?", // en
+  "screenShare.titleOne": "Share your screen with {name}?", // en
+  "screenShare.bodyOne": "{name} isn’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
+  "screenShare.bodyMany": "{names} aren’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
+  "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
+  "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.", // en
+  "screenShare.share": "Share screen", // en
 };

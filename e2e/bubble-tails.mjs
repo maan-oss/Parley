@@ -87,6 +87,8 @@ try {
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chat = new URL(A.url()).pathname;
   await B.goto(`${BASE}${chat}`);
+  // Ada isn't Ben's contact, so the group opens on its safety card for him until he chooses Stay.
+  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
   await composer(B).waitFor({ timeout: T });
 
   const theirs = ["Ben one", "Ben two, a little longer", "Ben three"];

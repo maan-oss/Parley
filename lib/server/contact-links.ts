@@ -3,7 +3,7 @@ import { failure, type Failure } from "../i18n/errors";
 import { one, run, tx } from "./pg";
 import { userFor, userRow } from "./accounts";
 import { mayMessageByLink } from "./contacts";
-import { ensureDirectChat, isBlocked } from "./engine";
+import { endScreen, ensureDirectChat, isBlocked } from "./engine";
 import type { User } from "../types";
 
 // Contact links: each account's own link, /add/<token>, which its QR code holds (Settings → QR code). Opening it shows
@@ -79,6 +79,10 @@ export async function openByContactLink(actor: string, token: string): Promise<{
     if (await isBlocked(actor, owner)) return failure("contacts.youBlocked");
     if (await isBlocked(owner, actor)) return failure("contacts.unreachable");
     if (!(await mayMessageByLink(owner, actor))) return failure("contacts.messagesRefused", { name: row.name });
-    return { ok: true, chatId: await ensureDirectChat(actor, owner) };
+    // The owner shared the code, which is their own invitation: the chat is an ordinary one for them, not a message
+    // request (lib/server/screening.ts), and one that was waiting as a request stops waiting.
+    const chatId = await ensureDirectChat(actor, owner, true);
+    await endScreen(owner, chatId);
+    return { ok: true, chatId };
   });
 }

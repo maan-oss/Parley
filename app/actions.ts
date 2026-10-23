@@ -53,6 +53,7 @@ import {
   broadcastCandidates,
   inviteTargets,
   grantGroupKey as grantGroupKeyEngine,
+  decideScreen,
   type Refused,
 } from "@/lib/server/engine";
 import {
@@ -84,6 +85,7 @@ import {
   respondCall,
   setGroupState,
   ringGroupMember,
+  screenShareRisk,
   groupKey as relayGroupKey,
   groupSignal as relayGroupSignal,
   startCall,
@@ -867,6 +869,15 @@ export async function decideJoinRequest(chatId: string, userId: string, approve:
   return await decideJoin(actor, chatId, userId, approve === true, typeof keyEnvelope === "string" ? keyEnvelope : undefined);
 }
 
+// Accept on a message request, or Stay on a group's safety card (lib/server/screening.ts). Delete, Block, Report and Exit
+// group are the ordinary operations.
+export async function decideChatScreen(chatId: string, kind: "request" | "group"): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof chatId !== "string" || chatId.length > 100 || (kind !== "request" && kind !== "group")) return failure("chats.notMember");
+  return await decideScreen(userId, chatId, kind);
+}
+
 export async function newCommunity(input: { name: string; description: string; hue: number }): Promise<Result<{ communityId: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
@@ -1151,6 +1162,15 @@ export async function groupState(callId: string, video: boolean, screen: boolean
   const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return setGroupState(userId, callId, video === true, screen === true, muted === true);
+}
+
+// Before sharing the screen in a call: who in it wasn't this person's contact before the call began, by name, so the screen
+// can warn first (lib/server/calls.ts). Works for a one-to-one call and a group or call link's call.
+export async function screenShareCheck(callId: string): Promise<Result<{ names: string[] }>> {
+  const userId = await requireCaller();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof callId !== "string" || callId.length > 100) return failure("calls.ended");
+  return screenShareRisk(userId, callId);
 }
 
 // Rings someone in the group who isn't in its call yet, from inside the call.

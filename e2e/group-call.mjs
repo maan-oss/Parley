@@ -91,8 +91,10 @@ try {
   await picture(B, "Ada");
   log(true, "Ben joins from the ring, and each of them gets the other's picture");
 
-  // Cy opens the group and joins from the banner.
+  // Cy opens the group and joins from the banner. Ada isn't his contact, so the group first opens on its safety card for
+  // him, and he chooses Stay.
   await C.goto(`${BASE}/chats/${chatId}`);
+  await C.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
   const banner = C.locator("button").filter({ hasText: "Group call in progress" });
   await banner.waitFor({ timeout: T });
   log(true, "a call going on shows as a banner in the group");
@@ -141,6 +143,8 @@ try {
 
   // The banner clears for Ben, and the call shows in Ada's call log under the group's name.
   await B.goto(`${BASE}/chats/${chatId}`);
+  // Ben joined the call from its ring, but hasn't chosen Stay on the group's safety card yet.
+  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
   await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   await B.waitForTimeout(600);
   const leftover = await B.locator("button").filter({ hasText: "Group call in progress" }).count();

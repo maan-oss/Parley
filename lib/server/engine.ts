@@ -21,6 +21,7 @@ import {
 } from "./statuses";
 import { statusRule } from "./status-audience";
 import { pushToUser } from "./push";
+import { clearScreen, screenColumns, screenFor, screenKindOf, startsScreened } from "./screening";
 import { checkEnvelope, copyOrNull, envelopeFor, ownersOf } from "./e2e";
 import { clearMeta, encryptsKind, type Envelope } from "../e2e/envelope";
 import { hasOpened, isViewOnceMedia, recordOpen, registerViewOnce, viewOnceByMessage } from "./view-once";
@@ -177,6 +178,7 @@ export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "pe
 // that predates that is dropped rather than stored. A draftCipher must be an envelope from this person's devices, or "" for
 // no draft. Returns the patch to apply, or null when the draft is malformed.
 type ChatPatch = Extract<Op, { type: "chat" }>["patch"];
+const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "disappearing", "unread", "autoTranslate"]);
 async function checkedDraft(userId: string, patch: ChatPatch): Promise<ChatPatch | null> {
   const kept: ChatPatch = { ...patch };
   delete kept.draft;
@@ -265,6 +267,8 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
     exited: false,
     ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
     ...(isSealedGroup(row) ? await groupKeyFields(row, viewer) : {}),
+    // A message request, or a group on its safety card, until this person decides (lib/server/screening.ts).
+    screen: row.kind === "announcement" ? undefined : await screenFor(row.id, viewer),
   };
 }
 
@@ -359,6 +363,8 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   delete out.votes;
   // And a system line's notice: only the server writes those.
   delete out.notice;
+  // How many times a message was forwarded travels sealed in its payload (lib/forwarding.ts); the server keeps none in the clear.
+  delete out.forwards;
   if (out.viewOnce !== true) delete out.viewOnce;
   // A video message's mark is a plain true (and only a clip keeps it: see commitInsert).
   if (out.videoNote !== true) delete out.videoNote;
@@ -420,9 +426,12 @@ async function deliverMessage(actor: string, chatId: string, message: Message, c
 // Being mentioned by name gets through a muted group, as it does on the open-tab alerts.
 async function alertWhileClosed(recipient: string, chatId: string, message: Message) {
   if ((await isBlocked(recipient, message.senderId)) || (await isBlocked(message.senderId, recipient))) return;
+  // A message request, or a group on its safety card, stays silent until the person decides, mentions included. Read from
+  // their own membership, so nothing the sender's browser does can make it ring (lib/server/screening.ts).
+  if (await screenKindOf(chatId, recipient)) return;
   const doc = await readDoc(recipient);
   const chat = doc?.chats.find((c) => c.id === chatId);
-  if (!doc || !chat) return;
+  if (!doc || !chat || chat.screen) return;
   const mention = mentionsUser(message, recipient);
   if (isMuted(chat) && mention !== "direct") return;
   const enabled = chat.kind === "direct" ? doc.settings.notifications.messages : doc.settings.notifications.groups;
@@ -460,6 +469,7 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
 // and shows the emoji, and never the words of the message. A muted or locked chat stays quiet or says nothing about it.
 async function alertReaction(recipient: string, reactor: string, chatId: string, emoji: string) {
   if (recipient === reactor || (await isBlocked(recipient, reactor)) || (await isBlocked(reactor, recipient))) return;
+  if (await screenKindOf(chatId, recipient)) return;
   const doc = await readDoc(recipient);
   const chat = doc?.chats.find((c) => c.id === chatId);
   if (!doc || !chat || !doc.settings.notifications.reactions) return;
@@ -574,6 +584,8 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   const mentions = await checkMentions(actor, row, message);
   if (mentions) return failure(mentions);
   if (message.meta.viewOnce && !(await registerViewOnce(mediaIdOf(message.meta.src)!, message.id, row.id, actor))) return failure("media.viewOnceAlreadySent");
+  // Replying to a message request accepts it, and writing in a group on its safety card is choosing to stay.
+  if (await screenKindOf(row.id, actor)) await endScreen(actor, row.id);
   await deliverMessage(actor, row.id, message, clientId);
   return { ok: true };
 }
@@ -798,6 +810,8 @@ async function markRead(actor: string, chatId: string, clientId: string) {
   await send(actor, [{ type: "read", chatId }], clientId);
   const row = await chatRow(chatId);
   if (!row || row.kind !== "direct") return;
+  // Someone who wrote to you without being your contact doesn't learn you've read it until you accept (endScreen).
+  if (await screenKindOf(chatId, actor)) return;
   const me = await readDoc(actor);
   if (!me || !me.settings.readReceipts) return;
   const other = (await memberIds(chatId)).find((x) => x !== actor);
@@ -1460,6 +1474,9 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (op.patch.disappearing !== undefined && !DISAPPEARING.includes(op.patch.disappearing)) return failure("settings.timerUnavailable");
       const patch = await checkedDraft(actor, op.patch);
       if (!patch) return failure("e2e.badEnvelope");
+      // Only this person's own settings for the chat. Whether it is a request or on its safety card is the server's to
+      // say (lib/server/screening.ts), and the chat's members, name and keys come from the chat itself.
+      for (const key of Object.keys(patch)) if (!CHAT_PATCH_KEYS.has(key)) delete (patch as Record<string, unknown>)[key];
       await send(actor, [{ ...op, patch }], clientId);
       return { ok: true };
     }
@@ -1541,12 +1558,12 @@ export async function callableUser(viewer: string, other: string): Promise<{ ok:
 
 // Makes `other` one of `viewer`'s contacts. A call does this both ways when it is placed (lib/server/calls.ts).
 // The status pair check before and after the contact is one write.
-export async function makeContact(viewer: string, other: string): Promise<Result> {
+export async function makeContact(viewer: string, other: string, via: "call" | null = null): Promise<Result> {
   return tx(async (): Promise<Result> => {
     if (viewer === other || !(await userRow(other))) return failure("contacts.notOnParley");
     if ((await isBlocked(viewer, other)) || (await isBlocked(other, viewer))) return failure("contacts.unreachable");
     const statusesBefore = await statusPairBefore(viewer, other);
-    await addToContacts(viewer, other);
+    await addToContacts(viewer, other, via);
     await statusPairChanged(viewer, other, statusesBefore);
     await send(viewer, await usersOp(viewer, [other]));
     // They are now this person's contact, so their view of this person may show more (photo, about, last seen).
@@ -1555,9 +1572,10 @@ export async function makeContact(viewer: string, other: string): Promise<Result
   });
 }
 
-// The one-to-one chat between two people, made if it isn't there yet. Checked and made as one write, so two callers
-// can't both make it.
-export async function ensureDirectChat(a: string, b: string): Promise<string> {
+// The one-to-one chat between two people, made if it isn't there yet, by `a`. Checked and made as one write, so two callers
+// can't both make it. When `a` isn't `b`'s contact the chat is a message request for `b` (lib/server/screening.ts), unless `b`
+// invited it: `consent` is set for a chat opened with b's own QR code or after b accepted a Meet people request.
+export async function ensureDirectChat(a: string, b: string, consent = false): Promise<string> {
   return tx(async (): Promise<string> => {
     const id = directId(a, b);
     if (await chatRow(id)) return id;
@@ -1568,12 +1586,18 @@ export async function ensureDirectChat(a: string, b: string): Promise<string> {
       await send(a, await chatOps(a, id));
       return id;
     }
+    const request = !consent && (await startsScreened(b, a));
     const statusesBefore = await statusPairBefore(a, b);
     await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'direct', '', '', 0, NULL, ?, ?)", [id, a, now]);
-    for (const m of [a, b]) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [id, m, now]);
+    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [id, a, now]);
+    await run(
+      "INSERT INTO chat_members (chat_id, user_id, role, joined_at, screen, screen_by, screen_at) VALUES (?, ?, 'member', ?, ?, ?, ?) ON CONFLICT (chat_id, user_id) DO NOTHING",
+      [id, b, now, ...screenColumns(request ? "request" : null, a, now)],
+    );
     await send(a, await chatOps(a, id));
     await send(b, await chatOps(b, id));
-    // A new one-to-one chat makes them each other's contacts, so their status updates show at once.
+    // A new one-to-one chat makes them each other's contacts, so their status updates show at once. A request makes `b` a
+    // contact of `a` only, until `b` accepts.
     await statusPairChanged(a, b, statusesBefore);
     return id;
   });
@@ -1590,7 +1614,61 @@ export async function createDirect(actor: string, partner: string): Promise<Resu
     if (!(await mayMessage(partner, actor))) return failure("contacts.messagesRefused", { name: them.name });
   }
   // ensureDirectChat makes the chat in one write, so two callers can't both make it.
-  return { ok: true, chatId: await ensureDirectChat(actor, partner) };
+  const chatId = await ensureDirectChat(actor, partner);
+  // Opening a chat with someone yourself, from New chat, says yes to a request they had sent you.
+  if (partner !== actor && (await screenKindOf(chatId, actor)) === "request") await tx(() => endScreen(actor, chatId));
+  return { ok: true, chatId };
+}
+
+// Ends a message request or a group's safety card for this person: they accepted, replied or chose Stay. The chat's people
+// become their contacts from now on (lib/server/contacts.ts), so each side gets the other's view again: status updates,
+// profile details shown to contacts, and for a request the read receipts that waited.
+export async function endScreen(actor: string, chatId: string): Promise<boolean> {
+  const kind = await screenKindOf(chatId, actor);
+  if (!kind) return false;
+  const others = (await memberIds(chatId)).filter((id) => id !== actor);
+  if (kind === "request") {
+    const other = others[0];
+    const statusesBefore = other ? await statusPairBefore(actor, other) : null;
+    await clearScreen(chatId, actor);
+    await send(actor, [{ type: "screen", chatId, screen: null }]);
+    if (!other) return true;
+    if (statusesBefore) await statusPairChanged(actor, other, statusesBefore);
+    if ((await readDoc(other))?.users[actor]) await send(other, await usersOp(other, [actor]));
+    await releaseReadTicks(actor, chatId, other);
+    return true;
+  }
+  await clearScreen(chatId, actor);
+  await send(actor, [{ type: "screen", chatId, screen: null }]);
+  for (const m of others) if ((await readDoc(m))?.users[actor]) await send(m, await usersOp(m, [actor]));
+  return true;
+}
+
+// The blue ticks held back while a chat was a request: for what this person has already read there (everything but the
+// unread messages at the end), when their read receipts are on.
+async function releaseReadTicks(actor: string, chatId: string, other: string) {
+  const me = await readDoc(actor);
+  if (!me || !me.settings.readReceipts) return;
+  const unread = me.chats.find((c) => c.id === chatId)?.unread ?? 0;
+  const theirs = (me.messages[chatId] ?? []).filter((m) => m.senderId === other && !m.deleted);
+  await setTicks(other, theirs.slice(0, Math.max(0, theirs.length - unread)).map((m) => m.id), "read");
+}
+
+// Accept on a message request, or Stay on a group's safety card. Leaving the group from its card is an ordinary exit.
+export async function decideScreen(actor: string, chatId: string, kind: "request" | "group"): Promise<Result> {
+  return tx(async (): Promise<Result> => {
+    if (!(await chatRow(chatId))) return failure("chats.gone");
+    if (!(await isMember(chatId, actor))) return failure("chats.notMember");
+    const now = await screenKindOf(chatId, actor);
+    // Already decided (on another device, or by replying): nothing more to do.
+    if (now === null) {
+      await send(actor, [{ type: "screen", chatId, screen: null }]);
+      return { ok: true };
+    }
+    if (now !== kind) return failure("sync.notAllowed");
+    await endScreen(actor, chatId);
+    return { ok: true };
+  });
 }
 
 // People someone tried to put in a group whose "Groups" privacy choice doesn't allow it, with their names.
@@ -1665,6 +1743,9 @@ export async function createGroup(
   if (!checked.ok) return checked;
   if (sealed && !checked.keys) return failure("e2e.badKeys");
   const keys = sealed ? checked.keys : null;
+  // Someone the maker isn't a contact of opens the group on its safety card (lib/server/screening.ts).
+  const screened = new Set<string>();
+  for (const m of others) if (await startsScreened(m, actor)) screened.add(m);
   return tx(async () => {
     const id = `g_${randomUUID()}`;
     const now = Date.now();
@@ -1683,7 +1764,14 @@ export async function createGroup(
     await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'admin', ?, ?, ?)", [id, actor, now, adminKey, adminFrom]);
     for (const m of others) {
       const [key, from] = keyColumns(keys, m, actor);
-      await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'member', ?, ?, ?)", [id, m, now + 1, key, from]);
+      await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from, screen, screen_by, screen_at) VALUES (?, ?, 'member', ?, ?, ?, ?, ?, ?)", [
+        id,
+        m,
+        now + 1,
+        key,
+        from,
+        ...screenColumns(screened.has(m) ? "group" : null, actor, now),
+      ]);
     }
     const members = await memberIds(id);
     const who = await nameOf(actor);
@@ -1757,7 +1845,16 @@ async function addPeople(actor: string, row: ChatRow, ids: string[], keys: Seale
   for (const id of adds) {
     const [key, from] = sealed ? keyColumns(keys, id, actor) : [null, null];
     if (sealed && key === null) keyless.push(id);
-    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from) VALUES (?, ?, 'member', ?, ?, ?)", [row.id, id, now, key, from]);
+    // Added by someone who isn't their contact: the group opens on its safety card for them (lib/server/screening.ts).
+    const screen = (await startsScreened(id, actor)) ? "group" : null;
+    await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at, key_envelope, key_from, screen, screen_by, screen_at) VALUES (?, ?, 'member', ?, ?, ?, ?, ?, ?)", [
+      row.id,
+      id,
+      now,
+      key,
+      from,
+      ...screenColumns(screen, actor, now),
+    ]);
   }
   const members = await memberIds(row.id);
   if (keyless.length) askForKeys(row.id, keyless, members);
@@ -2138,6 +2235,8 @@ async function emitTyping(actor: string, chatId: string, on: boolean, kind: Typi
 export async function setTyping(actor: string, chatId: string, kind: TypingKind | null): Promise<Result> {
   if (!(await isMember(chatId, actor))) return failure("chats.notMember");
   if (await blockedInChat(chatId, actor)) return { ok: true };
+  // Nothing of you shows in a message request or a group on its safety card until you accept or stay, typing included.
+  if (kind !== null && (await screenKindOf(chatId, actor))) return { ok: true };
   // Read before the in-memory state is touched, so nothing waits between the check and the change.
   const enabled = kind === null ? true : ((await settingsOf(actor))?.typingIndicator ?? true);
   const key = `${chatId}:${actor}`;

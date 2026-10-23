@@ -48,9 +48,11 @@ async function writeTo(page, who, text) {
   await page.getByRole("button", { name: "Send", exact: true }).click();
 }
 
-// Opens the chat with a stranger from Fay's chat list, after a reload so the list is current.
+// Opens the chat with a stranger from Fay's chat list, after a reload so the list is current. A stranger's first message is
+// a message request (message-requests.mjs), so it waits under Message requests.
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/chats`);
+  await page.getByRole("button", { name: /^Message requests/ }).click({ timeout: T });
   await page.locator("a[href^='/chats/']", { hasText: who.name }).first().click({ timeout: T });
   await page.getByText(who.name, { exact: false }).first().waitFor({ timeout: T });
 }

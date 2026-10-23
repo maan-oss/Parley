@@ -212,6 +212,12 @@ try {
     await B.goto(`${BASE}/chats`);
     await B.getByText(NAME, { exact: true }).first().waitFor({ timeout: T });
   })());
+  // Ben never answered Ada, so she isn't his contact yet: the group opens on its safety card for him until he chooses Stay.
+  await check("Ben chooses Stay on the group's safety card", (async () => {
+    await B.goto(`${BASE}/chats/${chatId}`);
+    await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+    await composer(B).waitFor({ timeout: T });
+  })());
   await check("Ben's copy of the group says Ada created the group", (async () => {
     await B.goto(`${BASE}/chats/${chatId}`);
     await thread(B).getByText("Ada created the group", { exact: true }).first().waitFor({ timeout: T });

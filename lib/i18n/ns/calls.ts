@@ -535,4 +535,12 @@ export const en = {
   "callback.dismiss": "Dismiss reminder",
   "callback.alertVoice": "You set a reminder for {name}’s missed voice call.",
   "callback.alertVideo": "You set a reminder for {name}’s missed video call.",
+  // The warning before sharing a screen with someone who isn't a contact (screen-share-guard.tsx).
+  "screenShare.title": "Share your screen?",
+  "screenShare.titleOne": "Share your screen with {name}?",
+  "screenShare.bodyOne": "{name} isn’t in your contacts. They’ll see everything on your screen, including messages and notifications.",
+  "screenShare.bodyMany": "{names} aren’t in your contacts. They’ll see everything on your screen, including messages and notifications.",
+  "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.",
+  "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.",
+  "screenShare.share": "Share screen",
 } satisfies Messages;

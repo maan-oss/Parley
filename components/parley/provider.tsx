@@ -46,8 +46,8 @@ interface Typer {
   kind: TypingKind;
 }
 
-// What the chat list shows: Chats, Archived, or Locked chats (only once opened with the PIN).
-type ListView = "chats" | "archived" | "locked";
+// What the chat list shows: Chats, Archived, Locked chats (only once opened with the PIN), or Message requests.
+type ListView = "chats" | "archived" | "locked" | "requests";
 
 export type Link = "online" | "connecting" | "offline";
 
@@ -571,6 +571,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       const chat = s.chats.find((c) => c.id === m.chatId);
       if (!chat || m.senderId === s.me.id) return;
       const lang = s.settings.language;
+      // A message request, or a group still on its safety card, is silent until the person decides, mentions and all.
+      if (chat.screen) return;
       const mention = mentionsUser(m, s.me.id);
       // A muted chat makes no sound and shows no alert until its mute runs out.
       if (isMuted(chat) && mention !== "direct") return;

@@ -123,6 +123,14 @@ try {
   const groupId = idOf(A);
   const groupUrl = `${BASE}/chats/${groupId}`;
   log(true, "Ada creates a group with Ben and Cy");
+  // Ada isn't Ben's or Cy's contact yet, so the group opens on its safety card for each of them (message-requests.mjs).
+  // Both choose Stay, which makes the three of them contacts.
+  for (const page of [B, C]) {
+    await page.goto(groupUrl);
+    await page.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click({ timeout: T });
+    await composer(page).waitFor({ timeout: T });
+  }
+  log(true, "Ben and Cy stay in the group from its safety card");
 
   // 2. Ben isn't an admin: no control to rename the group, and the server refuses him.
   await B.goto(`${groupUrl}/info`);

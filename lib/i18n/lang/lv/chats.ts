@@ -215,4 +215,29 @@ export const lv: Translation<typeof en> = {
   "contactLink.invalidTitle": "Šis QR kods vairs nav derīgs",
   "contactLink.invalidText": "Iespējams, tas ir atiestatīts. Palūdziet personai tās pašreizējo kodu vai saiti.",
   "contactLink.openParley": "Atvērt Parley",
+  "requests.title": "Message requests", // en
+  "requests.row_one": "Message requests, {count} waiting", // en
+  "requests.row_other": "Message requests, {count} waiting", // en
+  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
+  "requests.search": "Search requests", // en
+  "requests.empty": "No message requests", // en
+  "requests.accept": "Accept", // en
+  "requests.delete": "Delete", // en
+  "requests.block": "Block", // en
+  "requests.report": "Report", // en
+  "requests.accepted": "{name} moved to Chats", // en
+  "requests.deleted": "Request deleted", // en
+  "requests.blocked": "{name} blocked", // en
+  "requests.blockTitle": "Block {name}?", // en
+  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
+  "requests.panel": "Message request", // en
+  "requests.notContact": "{name} isn’t in your contacts", // en
+  "requests.noGroups": "No groups in common", // en
+  "requests.oneGroup": "You’re both in {name}", // en
+  "requests.groups_one": "{count} group in common", // en
+  "requests.groups_other": "{count} groups in common", // en
+  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
+  "requests.scam": "Possible scam", // en
+  "requests.addedBy": "Added by {name} · Tap to review", // en
+  "requests.reviewGroup": "Waiting for you to review", // en
 };

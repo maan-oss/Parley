@@ -7,18 +7,43 @@ import type { Visibility } from "../types";
 //     channels don't count: they can hold everyone in a community), or
 //   - you added them (calling someone from the Calls screen adds them).
 // It is your list, so it runs one way: you adding someone doesn't make you their contact.
+//
+// A chat you haven't said yes to doesn't count (lib/server/screening.ts): a one-to-one chat someone outside your contacts
+// started stays a message request until you accept or reply, and a group someone outside your contacts added you to stays
+// on its safety card until you choose Stay. Until then the people in it get only what you show everyone.
 export async function isContact(owner: string, other: string): Promise<boolean> {
   if (owner === other) return true;
   const shared = await one(
     `SELECT 1 FROM chat_members a
        JOIN chat_members b ON b.chat_id = a.chat_id
        JOIN chats c ON c.id = a.chat_id
-       WHERE a.user_id = ? AND b.user_id = ? AND c.kind IN ('direct', 'group')
+       WHERE a.user_id = ? AND b.user_id = ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL
        LIMIT 1`,
     [owner, other],
   );
   if (shared) return true;
   return (await one("SELECT 1 FROM contacts WHERE user_id = ? AND contact_id = ?", [owner, other])) !== undefined;
+}
+
+// Whether `other` was this person's contact before a call that started at `callStart` (ms): the same rule as isContact,
+// leaving out the contact the call itself made and any chat opened during it. A call makes the two people contacts as it is
+// placed, just before it rings,
+// so the warning before sharing a screen in a call asks this (lib/server/calls.ts, screenShareRisk). A contact an earlier
+// call made still counts.
+const CALL_CONTACT_MARGIN_MS = 60_000;
+export async function knownBefore(owner: string, other: string, callStart: number): Promise<boolean> {
+  if (owner === other) return true;
+  const shared = await one(
+    `SELECT 1 FROM chat_members a
+       JOIN chat_members b ON b.chat_id = a.chat_id
+       JOIN chats c ON c.id = a.chat_id
+       WHERE a.user_id = ? AND b.user_id = ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL AND c.created_at < ?
+       LIMIT 1`,
+    [owner, other, callStart],
+  );
+  if (shared) return true;
+  const row = await one("SELECT 1 FROM contacts WHERE user_id = ? AND contact_id = ? AND (via IS NULL OR created_at < ?)", [owner, other, callStart - CALL_CONTACT_MARGIN_MS]);
+  return row !== undefined;
 }
 
 // Everyone on this person's contact list: the same rule as isContact, for all of them at once.
@@ -27,7 +52,7 @@ export async function contactListOf(owner: string): Promise<string[]> {
     `SELECT b.user_id AS id FROM chat_members a
        JOIN chat_members b ON b.chat_id = a.chat_id
        JOIN chats c ON c.id = a.chat_id
-       WHERE a.user_id = ? AND b.user_id != ? AND c.kind IN ('direct', 'group')
+       WHERE a.user_id = ? AND b.user_id != ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL
        UNION
        SELECT contact_id AS id FROM contacts WHERE user_id = ?`,
     [owner, owner, owner],
@@ -41,7 +66,7 @@ export async function listedBy(person: string): Promise<string[]> {
     `SELECT a.user_id AS id FROM chat_members a
        JOIN chat_members b ON b.chat_id = a.chat_id
        JOIN chats c ON c.id = a.chat_id
-       WHERE b.user_id = ? AND a.user_id != ? AND c.kind IN ('direct', 'group')
+       WHERE b.user_id = ? AND a.user_id != ? AND c.kind IN ('direct', 'group') AND a.screen IS NULL
        UNION
        SELECT user_id AS id FROM contacts WHERE contact_id = ?`,
     [person, person, person],
@@ -49,8 +74,10 @@ export async function listedBy(person: string): Promise<string[]> {
   return rows.map((r) => r.id);
 }
 
-export async function addToContacts(owner: string, other: string) {
-  await run("INSERT INTO contacts (user_id, contact_id, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id, contact_id) DO NOTHING", [owner, other, Date.now()]);
+// `via` says how: "call" when a call made them contacts (lib/server/calls.ts). A contact who was already there keeps how
+// they were first made.
+export async function addToContacts(owner: string, other: string, via: "call" | null = null) {
+  await run("INSERT INTO contacts (user_id, contact_id, created_at, via) VALUES (?, ?, ?, ?) ON CONFLICT (user_id, contact_id) DO NOTHING", [owner, other, Date.now(), via]);
 }
 
 // Whether the owner's choice lets this viewer see something of theirs. You always see your own,

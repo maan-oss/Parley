@@ -3,7 +3,8 @@
 import { AnimatePresence, motion, useMotionValue, useTransform, animate, type PanInfo } from "motion/react";
 import { buzz } from "@/lib/buzz";
 import { Fragment, createContext, useContext, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
+import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
+import { forwardedManyTimes } from "@/lib/forwarding";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { hueGradient, isLightStatus, statusBackground } from "@/lib/look";
@@ -20,7 +21,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Avatar, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
+import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
 import { VideoNoteBubble } from "./video-note";
 import { useApp } from "./provider";
 import { useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
@@ -148,9 +149,12 @@ interface MessageRowProps {
   outgoing?: OutgoingView;
   // Pinned at the top of the chat right now: the bubble carries a small pin by its time.
   pinned?: boolean;
+  // A message forwarded many times with words in it: a round search button beside the bubble looks them up on the web
+  // (the thread asks first, since the words then leave Parley).
+  onSearchWeb?: () => void;
 }
 
-export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false }: MessageRowProps) {
+export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb }: MessageRowProps) {
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
   const sign = dir === "rtl" ? -1 : 1;
@@ -331,6 +335,19 @@ export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, d
           {reactions.length > 0 && <ReactionChip key="reactions" reactions={reactions} meId={state.me.id} onOpen={onReactions} disabled={picking || !onReactions} atEnd={reactionsAtEnd(m, dir)} />}
         </AnimatePresence>
       </motion.div>
+
+      {onSearchWeb && !mine && !picking && !inert && (
+        <button
+          type="button"
+          data-search-web
+          aria-label={t("thread.searchWeb.action")}
+          title={t("thread.searchWeb.action")}
+          onClick={onSearchWeb}
+          className="glass hit-area relative grid size-8 shrink-0 place-items-center self-center rounded-full text-muted-foreground transition-[transform,color,background-color] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]"
+        >
+          <Search size={15} strokeWidth={2} />
+        </button>
+      )}
 
       {desktop && !mine && !picking && !inert && (
         <HoverTools
@@ -776,11 +793,16 @@ function Content({
           {senderName}
         </p>
       )}
-      {m.forwarded && (
-        <p className="mb-0.5 flex items-center gap-1 text-[12px] italic opacity-70">
-          <Forward size={12} className="rtl:-scale-x-100" /> {t("thread.forwarded")}
-        </p>
-      )}
+      {m.forwarded &&
+        (forwardedManyTimes(m) ? (
+          <p data-forwarded="many" className="mb-0.5 flex items-center gap-1 text-[12px] font-medium italic opacity-75">
+            <ForwardedManyIcon size={13} strokeWidth={2} className="rtl:-scale-x-100" /> {t("thread.forwardedMany")}
+          </p>
+        ) : (
+          <p data-forwarded="once" className="mb-0.5 flex items-center gap-1 text-[12px] italic opacity-70">
+            <Forward size={12} className="rtl:-scale-x-100" /> {t("thread.forwarded")}
+          </p>
+        ))}
       {m.meta.status && <StatusQuoteCard quote={m.meta.status} mine={mine} state={state} />}
     </>
   );

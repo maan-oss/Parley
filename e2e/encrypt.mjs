@@ -326,9 +326,17 @@ await check("Ada edits her text, and Ben sees the edit", (async () => {
 // ===== 4. Group of three =====
 const groupUrl = await newGroup(A, GROUP, [BEN, CY]);
 await check("Ada sends to the group", send(A, WORDS.group));
+// Someone Ada isn't a contact of (Cy; Ben too unless he has answered her) sees the group's safety card first, and chooses Stay.
+const stayIfAsked = async (page) => {
+  const card = page.locator("[data-safety-card]");
+  await Promise.race([card.waitFor({ timeout: T }), composer(page).waitFor({ timeout: T })]);
+  if (await card.count()) await card.getByRole("button", { name: "Stay", exact: true }).click();
+};
 await check("Ben and Cy both read the group text", (async () => {
   await B.goto(groupUrl);
   await C.goto(groupUrl);
+  await stayIfAsked(B);
+  await stayIfAsked(C);
   await composer(B).waitFor({ timeout: T });
   await composer(C).waitFor({ timeout: T });
   await thread(B).getByText(WORDS.group, { exact: false }).first().waitFor({ timeout: T });

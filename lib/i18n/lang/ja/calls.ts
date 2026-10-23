@@ -527,4 +527,11 @@ export const ja: Translation<typeof en> = {
   "effects.bg.library": "図書館",
   "effects.bg.garden": "庭",
   "effects.bg.loft": "ロフト",
+  "screenShare.title": "Share your screen?", // en
+  "screenShare.titleOne": "Share your screen with {name}?", // en
+  "screenShare.bodyOne": "{name} isn’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
+  "screenShare.bodyMany": "{names} aren’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
+  "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
+  "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.", // en
+  "screenShare.share": "Share screen", // en
 };

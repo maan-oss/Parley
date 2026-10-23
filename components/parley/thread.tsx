@@ -26,7 +26,11 @@ import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsD
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
-import { DisappearingSheet, EmojiPanel, ForwardSheet, WallpaperSheet, disappearingLength } from "./pickers";
+import { DisappearingSheet, EmojiPanel, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
+import { encryptsKind } from "@/lib/e2e/envelope";
+import { forwardedManyTimes, nextForwards, searchableText, webSearchUrl } from "@/lib/forwarding";
+import { isRequest, onSafetyCard, requestChats } from "@/lib/requests";
+import { GroupSafetyCard, RequestPanel, useRequestActions } from "./requests";
 import { ActivityMark, MessageRow, TypingBubble, activityLine, captionOf, nameList, previewBody, quoteThumb, retryable } from "./messages";
 import { requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
 import { MessageInfoSheet } from "./message-info";
@@ -63,7 +67,7 @@ export function partnerOf(chat: Chat, meId: Id): Id {
 }
 
 export function ThreadScreen({ chatId, className }: { chatId: Id; className?: string }) {
-  const { state, act, typing, toast, markRead, send, sync, lockedOpen, outbox, retrySend, cancelSend, discardSend } = useApp();
+  const { state, act, typing, toast, markRead, send, sync, lockedOpen, outbox, retrySend, cancelSend, discardSend, setListView } = useApp();
   // A voice chat going on in this group docks over the composer.
   const voiceChat = useVoiceChat(chatId);
   const { t, lang, locale, dir, format, errorText } = useI18n();
@@ -73,6 +77,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const chat = state.chats.find((c) => c.id === chatId);
   // A locked chat asks for the PIN before showing anything, and isn't marked read until then.
   const gated = !!chat?.locked && !lockedOpen;
+  // A group someone outside your contacts added you to shows its safety card instead of its messages until you choose
+  // (components/parley/requests.tsx), and isn't marked read until then either.
+  const safety = !!chat && onSafetyCard(chat);
   const mute = useMuteToggle();
   // Where the "unread messages" line goes: above the oldest message that was unread when the chat opened,
   // counting only what others sent. Fixed for as long as the chat is open, as new messages arrive under it.
@@ -93,6 +100,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [nowAtMount] = useState(() => Date.now());
   const [focus, setFocus] = useState<Focus | null>(null);
   const [forwardMsgs, setForwardMsgs] = useState<Message[] | null>(null);
+  // "Search the web" on a message forwarded many times: its words, while the sheet asks first (they leave Parley).
+  const [searching, setSearching] = useState<string | null>(null);
   // Message yourself's Files view, and saving a message from another chat into it (saved-files.tsx).
   const [filesOpen, setFilesOpen] = useState(false);
   const saveToFiles = useSaveToFiles();
@@ -115,6 +124,12 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [disOpen, setDisOpen] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const decisions = useChatDecisions({ onGone: () => router.push("/chats") });
+  // A message request's Accept, Block, Report and Delete (requests.tsx). Once it is deleted or blocked, the screen goes back to
+  // the requests that are left, or to Chats.
+  const requestActions = useRequestActions((gone) => {
+    setListView(requestChats(state).some((c) => c.id !== gone.id) ? "requests" : "chats");
+    router.push("/chats");
+  });
   const [flashId, setFlashId] = useState<Id | null>(null);
   // Scrolled up from the newest message: the newest one at that moment (or START), so what arrives after it
   // can be counted on the button that takes you back down. Null at the bottom.
@@ -151,7 +166,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const flashTimer = useRef<number | undefined>(undefined);
   const dayTimer = useRef<number | undefined>(undefined);
   const lastId = useRef<Id | null>(null);
-  const shown = !!chat && !gated;
+  const shown = !!chat && !gated && !safety;
 
   // What this screen is still sending here (uploading, or not sent) comes after everything the server has, in the
   // order it was sent, until it goes.
@@ -217,8 +232,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
 
   useEffect(() => {
-    if (!gated) markRead(chatId);
-  }, [chatId, markRead, messages.length, gated]);
+    if (!gated && !safety) markRead(chatId);
+  }, [chatId, markRead, messages.length, gated, safety]);
 
   // The day labels float at the top of the chat while you scroll, then fade once you stop, so they don't sit over
   // messages. A label in its own place among the messages always shows. DOM only: nothing here needs a render.
@@ -232,16 +247,18 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
   // The header floats over the messages, which scroll under its glass. Its height (it grows with the search
   // bar) sets how far down the messages start and where the banners stick.
+  // The safety card measures from it too, so it is set whenever the header is drawn.
+  const headShown = !!chat && !gated;
   useLayoutEffect(() => {
     const head = headRef.current;
     const stage = stageRef.current;
-    if (!shown || !head || !stage) return;
+    if (!headShown || !head || !stage) return;
     const set = () => stage.style.setProperty("--head-h", `${head.offsetHeight}px`);
     set();
     const ro = new ResizeObserver(set);
     ro.observe(head);
     return () => ro.disconnect();
-  }, [shown]);
+  }, [headShown]);
 
   // Opening a chat: at the "unread messages" line when there is one, otherwise at the newest message.
   useLayoutEffect(() => {
@@ -383,8 +400,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const voiceLive = chat.kind === "group" && !chat.exited && !!voiceChat.live;
   // Whether the composer is there to reply with.
   const canReply = !blocked && canPost && !adminsOnly && !chat.exited;
-  // Group calls are for groups, not channels, and for people who are still in the group.
-  const canGroupCall = chat.kind === "group" && !chat.exited;
+  // Group calls are for groups, not channels, and for people who are still in the group (and have chosen to stay in it).
+  const canGroupCall = chat.kind === "group" && !chat.exited && !safety;
+  // A message request: the card over the message box offers Accept, Block, Report and Delete (requestActions above).
+  const request = isRequest(chat) && !blocked && !selfChat;
 
   // Deleting a group leaves it first, so it doesn't come back with the next message.
 
@@ -625,6 +644,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         },
       });
     }
+    // A message forwarded many times can be looked up on the web, after a word that its text then leaves Parley.
+    const lookUp = forwardedManyTimes(m) ? searchableText(m) : "";
+    if (lookUp) items.push({ key: "searchWeb", label: t("thread.searchWeb.action"), icon: Search, onSelect: () => setSearching(lookUp) });
     // A view once photo or video can't be forwarded or starred, and a live location isn't forwarded either.
     const once = !!m.meta.viewOnce;
     // With advanced chat privacy on, a message from this chat isn't forwarded anywhere.
@@ -711,7 +733,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/chats")} />
                 <button
                   data-chat-header
-                  onClick={() => router.push(`/chats/${chat.id}/info`)}
+                  onClick={() => !safety && router.push(`/chats/${chat.id}/info`)}
                   className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-1 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
                 >
                   <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
@@ -749,16 +771,19 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
                   {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" onClick={() => setFilesOpen(true)} />}
-                  {desktop && <IconButton label={t("thread.search.inChat")} icon={Search} tone="ghost" onClick={() => setSearch(search === null ? "" : null)} />}
-                  <IconButton
-                    label={t("thread.moreOptions")}
-                    icon={EllipsisVertical}
-                    tone="ghost"
-                    onClick={(e) => {
-                      const r = e.currentTarget.getBoundingClientRect();
-                      setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
-                    }}
-                  />
+                  {/* On a group's safety card the card's own choices are the only ones: nothing of the group is shown yet. */}
+                  {desktop && !safety && <IconButton label={t("thread.search.inChat")} icon={Search} tone="ghost" onClick={() => setSearch(search === null ? "" : null)} />}
+                  {!safety && (
+                    <IconButton
+                      label={t("thread.moreOptions")}
+                      icon={EllipsisVertical}
+                      tone="ghost"
+                      onClick={(e) => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
+                      }}
+                    />
+                  )}
                 </div>
               </motion.header>
             )}
@@ -780,6 +805,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
         <ScheduleSheet open={editCall.open} onClose={() => setEditCall((s) => ({ ...s, open: false }))} initial={editCall.call} />
 
+        {safety ? (
+          <GroupSafetyCard chat={chat} />
+        ) : (
+        <>
         <motion.div
           ref={scrollRef}
           // Layout animations inside (a bubble settling when the one above it grows) measure against the scroll, so a
@@ -926,6 +955,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           picking={!!picked}
                           picked={!!picked?.includes(m.id)}
                           onPick={() => togglePick(m.id)}
+                          onSearchWeb={forwardedManyTimes(m) && searchableText(m) ? () => setSearching(searchableText(m)) : undefined}
                           outgoing={
                             outbox[m.id]
                               ? { progress: outbox[m.id].progress, phase: outbox[m.id].phase ?? null, error: outbox[m.id].error, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
@@ -985,13 +1015,18 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
             docks on top of it (voice-chat.tsx), even where the person can't write. */}
         {!picked && ((!blocked && canPost && !adminsOnly) || voiceLive) && (
           <div ref={dockRef} data-dock className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
-            <AnimatePresence initial={false}>{voiceLive && <VoiceChatDock key="voice-chat" chat={chat} />}</AnimatePresence>
+            <AnimatePresence initial={false}>
+              {voiceLive && <VoiceChatDock key="voice-chat" chat={chat} />}
+              {request && <RequestPanel key="request" chat={chat} actions={requestActions} />}
+            </AnimatePresence>
             {!blocked && canPost && !adminsOnly && <Composer key={chat.id} chat={chat} replyTo={replyTo} onCancelReply={() => setReplyTo(null)} editing={editing} onCancelEdit={() => setEditing(null)} />}
           </div>
         )}
+        </>
+        )}
       </div>
 
-      {picked ? (
+      {safety ? null : picked ? (
         <SelectionBar
           allStarred={pickedMsgs.length > 0 && pickedMsgs.every((m) => m.starred)}
           hasText={pickedMsgs.some((m) => m.kind === "text")}
@@ -1035,22 +1070,25 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         items={focus ? messageItems(focus) : []}
       />
       <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
-      <ForwardSheet
+      <ForwardMessagesSheet
         open={!!forwardMsgs}
         onClose={() => setForwardMsgs(null)}
-        chatIds={[chat.id]}
-        onPick={(targetId) => {
+        messages={forwardMsgs ?? []}
+        except={[chat.id]}
+        onSend={(targets) => {
           // View once messages and live locations stay where they were sent, and so does a message this device
           // couldn't open or one still on its way out (there is nothing here to send on).
           const all = forwardMsgs ?? [];
           const list = all.filter((m) => forwardable(m) && !outbox[m.id]);
-          for (const m of list) send(targetId, { ...forwardInput(m), forwarded: true });
+          for (const target of targets) for (const m of list) send(target, forwardInput(m));
           endPick();
           setForwardMsgs(null);
           if (list.length < all.length) toast(list.length ? t("thread.forward.partial", { count: list.length }) : t("thread.forward.none"));
+          else if (targets.length > 1) toast(t("thread.forward.doneChats", { count: targets.length }));
           else toast(t("thread.forward.done", { count: list.length }));
         }}
       />
+      <ConfirmSheet state={searching ? { title: t("thread.searchWeb.title"), body: t("thread.searchWeb.body"), label: t("thread.searchWeb.go"), run: () => window.open(webSearchUrl(searching), "_blank", "noopener,noreferrer") } : null} onClose={() => setSearching(null)} />
       <MessageInfoSheet message={infoMsg} state={state} chat={chat} onClose={() => setInfoMsg(null)} />
       <ReactionsSheet message={reactionsOf ? (messages.find((m) => m.id === reactionsOf) ?? null) : null} state={state} onRemove={(m, emoji) => react(m.id, emoji)} onClose={() => setReactionsOf(null)} />
       <Sheet open={!!moreFor} onClose={() => setMoreFor(null)} title={t("thread.react.more")}>
@@ -1097,6 +1135,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       </AnimatePresence>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       {decisions.sheets}
+      {requestActions.sheets}
       {mute.sheet}
     </section>
   );
@@ -1110,21 +1149,24 @@ function forwardable(m: Message): boolean {
 // A forwarded message is a new message made of the original's content only, sealed for the new chat like anything
 // typed there (lib/e2e/flow.ts). Nothing that belonged to the original copy goes with it: who opened it, the status it
 // replied to, a broadcast's copies, a link card, mentions, a poll's votes or an event's answers, and this device's own
-// marks such as "couldn't be opened". The server builds the card and checks the files again for the new chat.
-function forwardInput(m: Message): SendInput {
+// marks such as "couldn't be opened". The server builds the card and checks the files again for the new chat. The copy
+// carries one more forward than the message it came from (lib/forwarding.ts), sealed with it; a kind the server reads in
+// the clear (an event) carries no count, so the server never has one.
+function forwardInput(m: Message): SendInput & { forwarded: true } {
   const meta: Meta = { ...m.meta };
-  for (const key of ["preview", "mentions", "mentionAll", "status", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce"] as const) {
+  for (const key of ["preview", "mentions", "mentionAll", "status", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards"] as const) {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));
+  if (encryptsKind(m.kind, meta)) meta.forwards = nextForwards(m);
   // An edited caption is the message's body; it goes on as the caption.
   const caption = captionOf(m);
   if (m.kind === "image" || m.kind === "album" || m.kind === "video") {
     if (caption) meta.caption = caption;
     else delete meta.caption;
-    return { kind: m.kind, body: "", meta };
+    return { kind: m.kind, body: "", meta, forwarded: true };
   }
-  return { kind: m.kind, body: m.body, meta };
+  return { kind: m.kind, body: m.body, meta, forwarded: true };
 }
 
 // Who is in a group, as its header lists them: everyone else by first name, then "You".

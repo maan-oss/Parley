@@ -20,6 +20,7 @@ import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
+import { useScreenShareGuard } from "./screen-share-guard";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
 
@@ -996,6 +997,9 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const effectsOk = useEffectsSupported() && state.settings.allowCameraEffects !== false;
   const [effects, setEffects] = useState(false);
   const effectsShown = effects && effectsOk && onThisCall && call.cameraOn && !call.sharing && live;
+  // Sharing the screen with someone who wasn't a contact before this call asks first (screen-share-guard.tsx).
+  const shareGuard = useScreenShareGuard(active ? call.callId : null, id);
+  const toggleShare = () => (call.sharing ? void controller.stopScreen() : shareGuard.guard(() => void controller.startScreen()));
 
   const knownHere = !!known;
   useEffect(() => {
@@ -1110,7 +1114,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const ownMirror = !call.sharing && call.facing === "user";
   const callAgainIcon = (onThisCall ? call.media : media) === "video" ? Video : Phone;
   const moreItems: MoreItem[] = [
-    ...(canShare && !desktop && active ? [{ label: call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: call.sharing ? MonitorOff : MonitorUp, onSelect: () => void (call.sharing ? controller.stopScreen() : controller.startScreen()) }] : []),
+    ...(canShare && !desktop && active ? [{ label: call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: call.sharing ? MonitorOff : MonitorUp, onSelect: toggleShare }] : []),
     ...(canPip && remoteVideoOn ? [{ label: t("calls.control.pip"), icon: PictureInPicture2, onSelect: () => void togglePip(remoteVideoEl.current) }] : []),
     { label: t("calls.more.message"), icon: MessageSquareText, onSelect: () => void messageDuringCall() },
   ];
@@ -1320,7 +1324,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
                 icon={call.sharing ? MonitorOff : MonitorUp}
                 on={call.sharing}
                 disabled={!active}
-                onClick={() => (call.sharing ? void controller.stopScreen() : void controller.startScreen())}
+                onClick={toggleShare}
               />
             )}
             <EndButton label={call.phase === "outgoing" ? t("calls.control.cancel") : t("calls.control.end")} onClick={() => void end()} />
@@ -1356,6 +1360,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           })
         }
       />
+      {shareGuard.sheet}
 
       {ended && (
         <Reveal>

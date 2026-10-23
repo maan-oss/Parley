@@ -11,7 +11,7 @@ import { CallMini, GroupCallMini } from "./call-mini";
 import { BumpSheet } from "./bump";
 import { Avatar, Button, DUR, EASE_CSS, Empty, fade, fadeFast, Kbd, Loading, Spinner, Ticks, Toasts, spring, useIsDesktop, useIsSplit, useLayer, useModKey, usePrefersReducedMotion } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
-import { isMuted } from "@/lib/mute";
+import { isQuiet, isRequest } from "@/lib/requests";
 import { isVideoNote } from "@/lib/message-meta";
 import { popSpring } from "./motion";
 import { setListHidden } from "./list-layout";
@@ -496,9 +496,10 @@ function TabBar({ pathname }: { pathname: string }) {
   );
 }
 
-// The Chats badge counts unread messages, leaving out muted, archived and locked chats.
-function unreadBadge(chats: { unread: number; archived: boolean; locked: boolean; mutedUntil: number | "always" }[]) {
-  return chats.reduce((n, c) => n + (c.archived || c.locked || isMuted(c) ? 0 : c.unread), 0);
+// The Chats badge counts unread messages, leaving out muted, archived and locked chats, message requests and groups still on
+// their safety card (lib/requests.ts): those show a quiet count on their own row instead.
+function unreadBadge(chats: Pick<Chat, "unread" | "archived" | "locked" | "mutedUntil" | "screen">[]) {
+  return chats.reduce((n, c) => n + (c.archived || c.locked || isQuiet(c) ? 0 : c.unread), 0);
 }
 
 interface PaletteHit {
@@ -537,7 +538,8 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const q = query.trim();
   const groups = useMemo(() => {
     // Locked chats only turn up here once they've been opened with the PIN.
-    const chats = state.chats.filter((c) => !c.locked || lockedOpen).sort((a, b) => b.lastAt - a.lastAt);
+    // Message requests stay in their own list, out of search (lib/requests.ts).
+    const chats = state.chats.filter((c) => (!c.locked || lockedOpen) && !isRequest(c)).sort((a, b) => b.lastAt - a.lastAt);
     if (!q) {
       // With no search, the latest chats, each with its last message.
       const recent = chats.filter((c) => !c.archived && !c.locked).slice(0, 6);

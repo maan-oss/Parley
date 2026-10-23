@@ -3,7 +3,8 @@ import { randomUUID } from "node:crypto";
 import { liveFn } from "./live";
 import { emit, isOnline } from "./bus";
 import { userFor, userRow } from "./accounts";
-import { isContact } from "./contacts";
+import { isContact, knownBefore } from "./contacts";
+import { screenKindOf } from "./screening";
 import { chatRow, commitOp, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
 import { one, tx } from "./pg";
 import { docPrivacy, readDoc } from "./docs";
@@ -207,8 +208,8 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia):
 
   // A call makes the two people contacts (README: "people you've called" are contacts), so each can see the other's
   // contacts-only details from now on. The person being called learns who is calling.
-  await makeContact(callee, caller);
-  await makeContact(caller, callee);
+  await makeContact(callee, caller, "call");
+  await makeContact(caller, callee, "call");
   // The contacts writes above wait on the database, so the caller is checked again before the call is recorded.
   if (busy(caller)) return failure("calls.busy");
 
@@ -248,8 +249,8 @@ async function respondCall$impl(callee: string, callId: string, accept: boolean)
     callEvent(call.callerId, { kind: "accepted", callId });
     // A screened call: answering it is what makes the two contacts, as an ordinary call does when it's placed.
     if (call.reason !== undefined) {
-      await makeContact(callee, call.callerId);
-      await makeContact(call.callerId, callee);
+      await makeContact(callee, call.callerId, "call");
+      await makeContact(call.callerId, callee, "call");
     }
     return { ok: true, callId };
   }
@@ -506,7 +507,8 @@ async function alertVoiceChat(member: string, who: string, chatId: string, chatN
   const doc = await readDoc(member);
   if (!doc?.settings.notifications.groups) return;
   const chat = doc.chats.find((c) => c.id === chatId);
-  if (chat && isMuted(chat)) return;
+  // A group still on its safety card is as quiet as a muted one (lib/server/screening.ts).
+  if (chat && (isMuted(chat) || (await screenKindOf(chatId, member)))) return;
   const lang = parseLang(doc.settings.language);
   if (chat?.locked) {
     void pushToUser(member, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
@@ -549,7 +551,7 @@ async function alertGroupCall(member: string, who: string, chatId: string, chatN
   const doc = await readDoc(member);
   if (!doc?.settings.notifications.calls) return;
   const chat = doc.chats.find((c) => c.id === chatId);
-  if (chat && isMuted(chat)) return;
+  if (chat && (isMuted(chat) || (await screenKindOf(chatId, member)))) return;
   const lang = parseLang(doc.settings.language);
   if (chat?.locked) {
     void pushToUser(member, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
@@ -971,6 +973,28 @@ function sharesCall$impl(a: string, b: string): boolean {
 // Whether this person is in any group call or call link's call now (the guest sweep leaves those alone).
 function inAnyCall$impl(userId: string): boolean {
   return inGroupCall(userId);
+}
+
+// Before someone shares their screen: the people in their call who weren't their contacts before it began (a call makes the
+// two people contacts as it is placed, so that one doesn't count), by name. Scammers ask for a shared screen to read one-time
+// codes and banking apps, so the screen warns first. Guests in a call link's call are never contacts.
+async function screenShareRisk$impl(actor: string, callId: string): Promise<{ ok: true; names: string[] } | Failure> {
+  const call = live.get(callId);
+  if (call) {
+    const other = partyOf(call, actor);
+    if (!other) return failure("calls.ended");
+    if (await knownBefore(actor, other, call.ringingAt)) return { ok: true, names: [] };
+    return { ok: true, names: [(await userRow(other))?.name ?? ""] };
+  }
+  const grp = groupById(callId);
+  if (!grp || !grp.members.has(actor)) return failure("calls.ended");
+  const names: string[] = [];
+  for (const id of grp.members.keys()) {
+    if (id === actor) continue;
+    if (!isGuestId(id) && (await knownBefore(actor, id, grp.startedAt))) continue;
+    names.push((await publicPerson(id))?.name ?? "");
+  }
+  return { ok: true, names };
 }
 
 // One entry for each person in the group, through the same path as every other change.
@@ -1478,4 +1502,5 @@ export const linkForGuest = liveFn("calls.linkForGuest", linkForGuest$impl);
 export const guestLeaving = liveFn("calls.guestLeaving", guestLeaving$impl);
 export const sharesCall = liveFn("calls.sharesCall", sharesCall$impl);
 export const inAnyCall = liveFn("calls.inAnyCall", inAnyCall$impl);
+export const screenShareRisk = liveFn("calls.screenShareRisk", screenShareRisk$impl);
 export const revokeCallLink = liveFn("calls.revokeCallLink", revokeCallLink$impl);

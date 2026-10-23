@@ -6,7 +6,8 @@ import { statusesFor } from "./statuses";
 import { meetOf } from "./meet-profile";
 import { callMax } from "./sfu";
 import { reduce } from "../ops";
-import type { State } from "../types";
+import { screensOf } from "./screening";
+import type { Chat, State } from "../types";
 
 // The state a signed-in person sees right now: their saved copy (brought up to date by readDoc, so settings
 // added since it was saved have their defaults), with people's presence, profile and
@@ -31,10 +32,21 @@ export async function projectState(userId: string): Promise<State | null> {
     const fresh = await userFor(userId, id);
     if (fresh) users[id] = fresh;
   }
+  // Whether each chat is still a message request or on its safety card comes from the person's own memberships
+  // (lib/server/screening.ts), so a reload shows it as the server keeps it.
+  const screens = await screensOf(userId);
+  const withScreen = (c: Chat): Chat => {
+    const screen = screens.get(c.id);
+    if (screen) return { ...c, screen };
+    if (!c.screen) return c;
+    const next = { ...c };
+    delete next.screen;
+    return next;
+  };
   // Group photos come from the chat itself, and only for the people still in it. So do a group's name,
   // description, admins and rules, so a reload always shows them as they are now.
   const chats = await Promise.all(
-    doc.chats.map(async (c) => {
+    doc.chats.map(withScreen).map(async (c) => {
       if (c.kind === "direct") return c;
       const row = await chatRow(c.id);
       if (!row) return { ...c, photo: "" };

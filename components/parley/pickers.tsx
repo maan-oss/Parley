@@ -2,17 +2,19 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clock3, Hand, Heart, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
+import { Check, Clock3, Forward, Hand, Heart, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, type StatusBackground } from "@/lib/look";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
-import type { Chat, Id, Meta, User } from "@/lib/types";
+import { canAdd, forwardLimit } from "@/lib/forwarding";
+import { mayInGroup } from "@/lib/groups";
+import type { Chat, Id, Message, Meta, State, User } from "@/lib/types";
 import { findPeople, placeAtSpot, saveGif, searchGifs, type GifResult } from "@/app/actions";
 import { LIVE_DURATIONS } from "@/lib/message-meta";
 import { roundCoord } from "@/lib/meet";
 import { useApp } from "./provider";
-import { Avatar, Button, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
-import { MapArt, PinMark, mapSeed } from "./messages";
+import { Avatar, Button, ForwardedManyIcon, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
+import { MapArt, PinMark, mapSeed, nameList } from "./messages";
 import { StickerPanel, type StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";
@@ -681,10 +683,25 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
   );
 }
 
+// The chats something can be sent on to: open ones you can write in, leaving out archived and (until opened) locked chats,
+// message requests and groups still on their safety card (lib/requests.ts), newest first.
+function sendableChats(state: State, lockedOpen: boolean, except: Id[]): Chat[] {
+  const me = state.me.id;
+  return state.chats
+    .filter((c) => {
+      if (c.exited || c.archived || except.includes(c.id) || c.screen || (c.locked && !lockedOpen)) return false;
+      if (c.kind === "announcement") return c.admins.includes(me);
+      if (c.kind === "group") return mayInGroup(c, me, "send");
+      const other = c.memberIds.find((id) => id !== me);
+      return !other || !state.blocked.includes(other);
+    })
+    .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.lastAt - a.lastAt);
+}
+
 export function ForwardSheet({ open, onClose, chatIds, onPick, title }: { open: boolean; onClose: () => void; chatIds: Id[]; onPick: (chatId: Id) => void; title?: string }) {
   const { state, lockedOpen } = useApp();
   const { t } = useI18n();
-  const list = state.chats.filter((c) => !c.exited && !chatIds.includes(c.id) && !c.archived && (!c.locked || lockedOpen));
+  const list = sendableChats(state, lockedOpen, chatIds);
   return (
     <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.forward.title")}>
       <ul role="list" className="flex flex-col">
@@ -697,6 +714,139 @@ export function ForwardSheet({ open, onClose, chatIds, onPick, title }: { open: 
           </li>
         ))}
       </ul>
+    </PickerSheet>
+  );
+}
+
+// Forwarding messages: tick the chats to send them to, then Send. A forward goes to at most five chats; messages forwarded
+// before go to one group at a time, and a message forwarded many times to one chat at a time (lib/forwarding.ts). Where only
+// one chat may be picked, picking another moves the tick. The note at the top says why when the limit is lower.
+export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }: { open: boolean; onClose: () => void; messages: Message[]; except: Id[]; onSend: (chatIds: Id[]) => void }) {
+  const { state, lockedOpen, toast } = useApp();
+  const { t, format, locale } = useI18n();
+  const [picked, setPicked] = useState<Id[]>([]);
+  const [q, setQ] = useState("");
+  const limit = forwardLimit(messages);
+  const chats = sendableChats(state, lockedOpen, except);
+  const needle = q.trim().toLowerCase();
+  const shown = needle ? chats.filter((c) => c.name.toLowerCase().includes(needle)) : chats;
+  const pickedChats = picked.map((id) => chats.find((c) => c.id === id)).filter((c): c is Chat => !!c);
+  const close = () => {
+    onClose();
+    setPicked([]);
+    setQ("");
+  };
+  const toggle = (c: Chat) => {
+    if (picked.includes(c.id)) return setPicked((p) => p.filter((id) => id !== c.id));
+    // One chat at a time: the tick moves.
+    if (limit.chats === 1) return setPicked([c.id]);
+    if (canAdd(pickedChats, c, limit)) return setPicked((p) => [...p, c.id]);
+    if (pickedChats.length >= limit.chats) toast(t("thread.forward.limitChats", { count: limit.chats }));
+    else toast(t("thread.forward.limitGroups"));
+  };
+  const send = () => {
+    if (!pickedChats.length) return;
+    onSend(pickedChats.map((c) => c.id));
+    setPicked([]);
+    setQ("");
+  };
+  const full = (c: Chat) => limit.chats > 1 && !picked.includes(c.id) && !canAdd(pickedChats, c, limit);
+  const names = nameList(pickedChats.map((c) => c.name), locale);
+
+  return (
+    <PickerSheet
+      open={open}
+      onClose={close}
+      title={t("thread.forward.title")}
+      footer={
+        <div className="flex items-center gap-3">
+          <p className="min-w-0 flex-1 truncate text-[14px]" aria-live="polite" dir="auto">
+            {pickedChats.length ? (
+              <span className="font-medium">{names}</span>
+            ) : (
+              <span className="text-muted-foreground">{limit.chats === 1 ? t("thread.forward.pickOne") : t("thread.forward.pickUpTo", { count: limit.chats })}</span>
+            )}
+          </p>
+          <span className="shrink-0 text-[12.5px] text-muted-foreground tabular-nums">{t("thread.forward.count", { n: format.number(pickedChats.length), max: format.number(limit.chats) })}</span>
+          <button
+            type="button"
+            onClick={send}
+            disabled={!pickedChats.length}
+            aria-label={t("thread.forward.send")}
+            className="metal-sheen hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[transform,filter,opacity] duration-base active:scale-[0.94] disabled:opacity-40"
+          >
+            <Send size={18} className="rtl:-scale-x-100" />
+          </button>
+        </div>
+      }
+    >
+      <div className="flex flex-col gap-3">
+        {/* The note, the search and the chosen chats stay in view while the list scrolls under them. */}
+        <div className="sticky top-0 z-10 -mx-5 flex flex-col gap-3 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] px-5 pb-1 backdrop-blur-xl">
+        {limit.reason && (
+          <p data-forward-limit={limit.reason} className="flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+            {limit.reason === "many" ? <ForwardedManyIcon size={15} className="mt-0.5 shrink-0 rtl:-scale-x-100" /> : <Forward size={15} aria-hidden className="mt-0.5 shrink-0 rtl:-scale-x-100" />}
+            {limit.reason === "many" ? t("thread.forward.manyNote") : t("thread.forward.forwardedNote")}
+          </p>
+        )}
+        <SearchField value={q} onChange={setQ} placeholder={t("thread.forward.search")} />
+        <AnimatePresence initial={false}>
+          {pickedChats.length > 0 && limit.chats > 1 && (
+            <motion.ul
+              key="chips"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={spring}
+              aria-label={t("thread.forward.picked")}
+              className="no-scrollbar -mx-1 flex shrink-0 gap-3 overflow-x-auto px-1"
+            >
+              {pickedChats.map((c) => (
+                <motion.li key={c.id} layout initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="w-[58px] shrink-0">
+                  <button type="button" onClick={() => toggle(c)} aria-label={t("thread.forward.unpick", { name: c.name })} className="group flex w-full flex-col items-center gap-1">
+                    <span className="relative">
+                      <Avatar name={c.name} hue={c.hue} photo={c.photo} size={46} />
+                      <span className="absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full bg-foreground text-background ring-2 ring-background transition-transform group-active:scale-90">
+                        <X size={11} strokeWidth={3} />
+                      </span>
+                    </span>
+                    <span className="w-full truncate text-center text-[11.5px] font-medium">{c.name.split(" ")[0]}</span>
+                  </button>
+                </motion.li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+        </div>
+        <ul role="list" aria-label={t("thread.forward.chats")} className="-mx-2 flex flex-col">
+          {shown.map((c) => {
+            const on = picked.includes(c.id);
+            const off = full(c);
+            return (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  role={limit.chats === 1 ? "radio" : "checkbox"}
+                  aria-checked={on}
+                  aria-disabled={off || undefined}
+                  onClick={() => toggle(c)}
+                  className={cn("focus-inset flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-[background-color,opacity] duration-150 hover:bg-foreground/[0.05] active:bg-foreground/[0.07]", off && "opacity-45")}
+                >
+                  <Avatar name={c.name} hue={c.hue} photo={c.photo} size={44} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15.5px] font-medium" dir="auto">{c.name}</span>
+                    {c.kind !== "direct" && <span className="block truncate text-[12.5px] text-muted-foreground">{t("chats.palette.group")}</span>}
+                  </span>
+                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
+                    <Tick on={on} size={13} strokeWidth={3} />
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+          {shown.length === 0 && <li className="px-2 py-6 text-center text-[14px] text-muted-foreground">{needle ? t("thread.forward.noMatch", { query: q.trim() }) : t("thread.forward.noChats")}</li>}
+        </ul>
+      </div>
     </PickerSheet>
   );
 }

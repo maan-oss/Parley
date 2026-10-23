@@ -251,6 +251,12 @@ try {
     press(A, A.getByRole("button", { name: "Accept", exact: true }), () => A.waitForURL(/\/chats\/[^/?]+$/, { timeout: 8000 }), { saves: true }),
   );
   await check("the chat has a message box", A.getByLabel("Message", { exact: true }).waitFor({ timeout: T }));
+  // Accepting is Ada's own yes, so the chat is an ordinary one for her: in Chats, not under Message requests.
+  const acceptedPath = new URL(A.url()).pathname;
+  log((await A.locator("[data-request-panel]").count()) === 0, "the accepted chat isn't a message request");
+  await A.goto(`${BASE}/chats`);
+  await check("Ada's accepted chat is in her Chats", A.locator(`aside a[href="${acceptedPath}"]`).waitFor({ timeout: T }));
+  log((await A.getByRole("button", { name: /^Message requests/ }).count()) === 0, "and nothing waits under Message requests");
 
   await B.goto(`${BASE}/chats`);
   await check("Ben's chat list has Ada after she accepts", B.getByText(ADA.name, { exact: true }).first().waitFor({ timeout: T }));

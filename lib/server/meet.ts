@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { all, one, run, tx } from "./pg";
 import { contactListOf, isContact } from "./contacts";
 import { userFor, userRow } from "./accounts";
-import { commitOp, ensureDirectChat, isBlocked, isMember } from "./engine";
+import { commitOp, endScreen, ensureDirectChat, isBlocked, isMember } from "./engine";
 import { emit } from "./bus";
 import { readDoc } from "./docs";
 import { pushToUser } from "./push";
@@ -361,7 +361,10 @@ export function answerRequest(actor: string, requestId: string, action: "accept"
       return { ok: true, chatId: null };
     }
     if ((await isBlocked(actor, row.from_id)) || (await isBlocked(row.from_id, actor))) return failure("meet.notAllowed");
-    const chatId = await ensureDirectChat(row.from_id, actor);
+    // Accepting is this person's yes, so the chat is an ordinary one for them, never a message request
+    // (lib/server/screening.ts), and one already waiting as a request stops waiting.
+    const chatId = await ensureDirectChat(row.from_id, actor, true);
+    await endScreen(actor, chatId);
     if (row.note && (await isMember(chatId, row.from_id))) {
       const message: Message = {
         id: randomUUID(),

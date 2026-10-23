@@ -87,8 +87,10 @@ try {
   log(!!gid, "Ann makes a group with Ben in it");
   const annId = await userIdOf(ANN.handle);
 
-  // Ben writes, Ann writes: each one is a message in the group.
+  // Ben writes, Ann writes: each one is a message in the group. Ann isn't Ben's contact, so the group first opens on its
+  // safety card for him, and he chooses Stay.
   await B.goto(`${BASE}/chats/${gid}`);
+  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
   await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   await B.getByLabel("Message", { exact: true }).fill("Ben says something");
   await B.getByLabel("Message", { exact: true }).press("Control+Enter");

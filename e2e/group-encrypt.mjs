@@ -143,6 +143,8 @@ try {
   await picture(A, "Ben");
   await picture(B, "Ada");
   await C.goto(`${BASE}/chats/${chatId}`);
+  // Ada isn't Cy's contact, so the group opens on its safety card for him until he chooses Stay.
+  await C.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
   const banner = C.locator("button").filter({ hasText: "Group call in progress" });
   await banner.waitFor({ timeout: T });
   await banner.click();

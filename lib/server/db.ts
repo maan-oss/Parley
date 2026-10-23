@@ -113,6 +113,13 @@ export const SCHEMA = `
   -- person who sealed it (lib/server/engine.ts, grantGroupKey).
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS key_envelope TEXT;
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS key_from TEXT;
+  -- A chat this member hasn't decided about yet (lib/server/screening.ts): 'request' for a one-to-one chat someone outside
+  -- their contacts started, 'group' for a group someone outside their contacts added them to. Null once they accept,
+  -- reply or stay, and for everything made before screening existed. screen_by is who started or added, screen_at when.
+  ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen TEXT;
+  ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_by TEXT;
+  ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_at BIGINT;
+  CREATE INDEX IF NOT EXISTS chat_members_screened ON chat_members(user_id) WHERE screen IS NOT NULL;
 
   CREATE TABLE IF NOT EXISTS invites (
     chat_id TEXT PRIMARY KEY REFERENCES chats(id) ON DELETE CASCADE,
@@ -177,6 +184,9 @@ export const SCHEMA = `
     PRIMARY KEY (user_id, contact_id)
   );
   CREATE INDEX IF NOT EXISTS contacts_contact ON contacts(contact_id);
+  -- How the contact was made: 'call' when placing (or answering) a call made it, null otherwise. The warning before sharing a
+  -- screen leaves out the contact a call made as it was placed (lib/server/contacts.ts, knownBefore).
+  ALTER TABLE contacts ADD COLUMN IF NOT EXISTS via TEXT;
 
   -- "Say hi" requests. Pending until the recipient answers; the note is the first line of the chat if accepted.
   CREATE TABLE IF NOT EXISTS connections (

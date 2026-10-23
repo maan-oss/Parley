@@ -159,6 +159,9 @@ try {
   await check("Ada's line: आपने ग्रुप का नाम बदला (you renamed)", line(A, "आपने ग्रुप का नाम बदला").waitFor({ timeout: T }));
   await check("Ada's line: आपने Ben को जोड़ा (you added Ben)", line(A, `आपने ${benFirst} को जोड़ा`).waitFor({ timeout: T }));
   await B.goto(groupUrl);
+  // Ada isn't Ben's contact, so the group opens on its safety card for him until he chooses Stay (its last button, after
+  // Exit group).
+  await B.locator("[data-safety-card]").getByRole("button").last().click();
   await check("Ben's line: Ada te añadió (Ada added you)", line(B, `${adaFirst} te añadió`).waitFor({ timeout: T }));
 
   // ----- 4. A refusal, in Ben's language -----

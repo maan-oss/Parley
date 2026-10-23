@@ -1,6 +1,6 @@
 import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
-import type { BroadcastList, Chat, ChatFolder, Community, GroupPermissions, Id, LinkPreview, Message, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
+import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
 import { mergeSettings } from "./settings-merge";
 
 // Every change to a person's view of Parley is one of these operations.
@@ -37,6 +37,9 @@ export type Op =
   | { type: "clear"; chatId: Id }
   | { type: "newChat"; chat: Chat; messages: Message[] }
   | { type: "exit"; chatId: Id; userId: Id; message: Message | null }
+  // A message request or a group's safety card starts (screen) or ends (null). Sent by the server only: a browser that
+  // sends one is refused, and Accept, Stay and replying go through the server (lib/server/screening.ts).
+  | { type: "screen"; chatId: Id; screen: ChatScreen | null }
   | { type: "remove"; chatId: Id }
   | { type: "members"; chatId: Id; memberIds: Id[]; message: Message | null }
   | { type: "setMembers"; chatId: Id; memberIds: Id[]; message: Message | null }
@@ -326,7 +329,8 @@ export function reduce(state: State, op: Op): State {
       return {
         ...state,
         chats: state.chats.map((c) =>
-          c.id === op.chat.id ? { ...c, ...op.chat, pinned: c.pinned, archived: c.archived, mutedUntil: c.mutedUntil, locked: c.locked, draft: c.draft, wallpaper: c.wallpaper, disappearing: c.disappearing, unread: c.unread, exited: false } : c,
+          // The server's copy of the chat says whether it is still a request or on its safety card, so that is taken as it is.
+          c.id === op.chat.id ? { ...c, ...op.chat, pinned: c.pinned, archived: c.archived, mutedUntil: c.mutedUntil, locked: c.locked, draft: c.draft, wallpaper: c.wallpaper, disappearing: c.disappearing, unread: c.unread, exited: false, screen: op.chat.screen } : c,
         ),
         messages: extra.length ? { ...state.messages, [op.chat.id]: [...(state.messages[op.chat.id] ?? []), ...extra] } : state.messages,
       };
@@ -340,6 +344,18 @@ export function reduce(state: State, op: Op): State {
       const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
       return { ...state, chats, messages };
     }
+
+    case "screen":
+      return {
+        ...state,
+        chats: state.chats.map((c) => {
+          if (c.id !== op.chatId) return c;
+          const next = { ...c };
+          if (op.screen) next.screen = op.screen;
+          else delete next.screen;
+          return next;
+        }),
+      };
 
     case "remove": {
       const messages = { ...state.messages };
