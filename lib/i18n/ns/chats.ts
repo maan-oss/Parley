@@ -292,6 +292,8 @@ export const en = {
   "reminder.bodyIn": "{name} in {chat}: {text}",
   "reminder.from": "A message from {name}",
   "reminder.fromIn": "A message from {name} in {chat}",
+  "reminder.yours": "Your message",
+  "reminder.yoursIn": "Your message in {chat}",
   "reminder.open": "Go to message",
   "reminder.dismiss": "Dismiss reminder",
   "reminder.gone": "This message is no longer in the chat",

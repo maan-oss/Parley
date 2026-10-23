@@ -291,4 +291,6 @@ export const ro: Translation<typeof en> = {
   "reminder.dismiss": "Dismiss reminder", // en
   "reminder.gone": "This message is no longer in the chat", // en
   "reminder.set": "Reminder set", // en
+  "reminder.yours": "Your message", // en
+  "reminder.yoursIn": "Your message in {chat}", // en
 };

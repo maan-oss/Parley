@@ -65,7 +65,7 @@ function AddForm({ chat, personId, onClose, onAdd }: { chat: Chat; personId: Id;
             const n = counts[s.span];
             const empty = s.span !== "none" && n === 0;
             return (
-              <li key={s.span}>
+              <li key={s.span} role="none">
                 <button type="button" role="radio" aria-checked={on} disabled={empty} data-share-span={s.span} onClick={() => setSpan(s.span)} className={row}>
                   <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150", on ? "border-foreground bg-foreground" : "border-foreground/30")}>
                     {on && <span className="size-2 rounded-full bg-background" />}

@@ -64,7 +64,7 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
             {choices.map((c) => {
               const on = current === c.value;
               return (
-                <li key={c.value} className="flex items-center">
+                <li key={c.value} role="none" className="flex items-center">
                   <button
                     type="button"
                     role="radio"

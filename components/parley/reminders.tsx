@@ -99,9 +99,13 @@ function messageAlert(m: Message, chat: Chat, state: State, t: Translate, lang: 
     ? group
       ? t("chats.reminder.bodyIn", { name, chat: chat.name, text })
       : t("chats.reminder.body", { name, text })
-    : group
-      ? t("chats.reminder.fromIn", { name, chat: chat.name })
-      : t("chats.reminder.from", { name });
+    : mine
+      ? group
+        ? t("chats.reminder.yoursIn", { chat: chat.name })
+        : t("chats.reminder.yours")
+      : group
+        ? t("chats.reminder.fromIn", { name, chat: chat.name })
+        : t("chats.reminder.from", { name });
   return { title: t("chats.reminder.alertTitle"), body };
 }
 
@@ -295,7 +299,7 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
           const on = current?.content.before === before;
           const past = now !== null && startsAt - before * MIN < now + 30_000;
           return (
-            <li key={before}>
+            <li key={before} role="none">
               <button type="button" role="radio" aria-checked={on} disabled={past} onClick={() => void pick(before)} className={row}>
                 <AlarmClock size={19} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
                 <span className="min-w-0 flex-1">{beforeLabel(before, t)}</span>
@@ -304,7 +308,7 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
             </li>
           );
         })}
-        <li>
+        <li role="none">
           <button type="button" role="radio" aria-checked={!current} onClick={remove} className={row}>
             <BellOff size={19} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
             <span className="min-w-0 flex-1">{t("thread.event.remind.none")}</span>
