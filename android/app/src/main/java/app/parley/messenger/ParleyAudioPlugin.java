@@ -19,6 +19,10 @@ import java.util.List;
 @CapacitorPlugin(name = "ParleyAudio")
 public class ParleyAudioPlugin extends Plugin {
     private PowerManager.WakeLock proximity;
+    // The route a call asked for last (setRoute), until reset: a phone call on the mobile network takes the sound over, and
+    // the call's service (ParleyCallService) puts it back with restoreRoute once that call is over.
+    private static volatile boolean routed;
+    private static volatile boolean lastSpeaker;
 
     @PluginMethod
     public void setRoute(PluginCall call) {
@@ -31,6 +35,8 @@ public class ParleyAudioPlugin extends Plugin {
         }
         audio.setMode(AudioManager.MODE_IN_COMMUNICATION);
         boolean headset = route(audio, speaker);
+        lastSpeaker = speaker;
+        routed = true;
         holdProximity(ear && !speaker && !headset);
         JSObject result = new JSObject();
         result.put("speaker", speaker);
@@ -38,8 +44,19 @@ public class ParleyAudioPlugin extends Plugin {
         call.resolve(result);
     }
 
+    // Puts the call's sound back where setRoute last sent it: the phone app leaves the audio mode at normal after a phone
+    // call on Android 11 and earlier, and may have taken the communication device on any version.
+    static void restoreRoute(Context context) {
+        if (!routed) return;
+        AudioManager audio = (AudioManager) context.getApplicationContext().getSystemService(Context.AUDIO_SERVICE);
+        if (audio == null) return;
+        audio.setMode(AudioManager.MODE_IN_COMMUNICATION);
+        route(audio, lastSpeaker);
+    }
+
     @PluginMethod
     public void reset(PluginCall call) {
+        routed = false;
         AudioManager audio = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
         if (audio != null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -55,12 +72,13 @@ public class ParleyAudioPlugin extends Plugin {
 
     @Override
     protected void handleOnDestroy() {
+        routed = false;
         holdProximity(false);
     }
 
     // Sends the sound to the loudspeaker, or else to a headset if one is connected and otherwise to the earpiece. Returns
     // whether a headset took it.
-    private boolean route(AudioManager audio, boolean speaker) {
+    private static boolean route(AudioManager audio, boolean speaker) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             List<AudioDeviceInfo> devices = audio.getAvailableCommunicationDevices();
             AudioDeviceInfo pick = null;

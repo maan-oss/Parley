@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The call notifications' accent (behind the small icon, and the buttons' words before Android 12): the web app's
+         call green (call-accent-hover in app/globals.css). -->
+    <color name="call_accent">#1DAA58</color>
+</resources>

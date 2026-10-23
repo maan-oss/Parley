@@ -67,7 +67,7 @@ export function CallMini() {
           <button type="button" onClick={() => router.push(`/call/${person.id}?media=${call.media}&dir=in`)} className="min-w-0 flex-1 text-start">
             <span className="block truncate text-[14px] font-semibold">{person.name}</span>
             <span className="block truncate text-[12.5px] tabular-nums text-muted-foreground">
-              {call.phase === "active" ? format.callDuration(elapsed) : call.phase === "outgoing" ? (call.callId ? t("calls.status.ringing") : t("calls.status.placing")) : t("calls.status.connecting")}
+              {call.phase === "active" ? (call.held ? t("calls.status.onHold") : format.callDuration(elapsed)) : call.phase === "outgoing" ? (call.callId ? t("calls.status.ringing") : t("calls.status.placing")) : t("calls.status.connecting")}
             </span>
           </button>
           <button
@@ -155,7 +155,7 @@ export function GroupCallMini() {
             <button type="button" onClick={back} className="min-w-0 flex-1 text-start">
               <span className="block truncate text-[14px] font-semibold">{chat.name}</span>
               <span className="block truncate text-[12.5px] tabular-nums text-muted-foreground">
-                {group.voiceChat ? t("group-call.voiceChat.title") : group.peers.length ? format.callDuration(elapsed) : linkRoom ? t("calls.mini.waiting") : t("calls.status.ringing")}
+                {group.held ? t("calls.status.onHold") : group.voiceChat ? t("group-call.voiceChat.title") : group.peers.length ? format.callDuration(elapsed) : linkRoom ? t("calls.mini.waiting") : t("calls.status.ringing")}
               </span>
             </button>
             <button

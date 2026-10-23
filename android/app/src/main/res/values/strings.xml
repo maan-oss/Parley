@@ -2,6 +2,8 @@
 <resources>
     <string name="app_name">Parley</string>
     <string name="calls_channel_name">Calls</string>
+    <!-- Until the web app gives the name in the person's language (ParleyCallService). -->
+    <string name="ongoing_calls_channel_name">Ongoing calls</string>
     <string name="title_activity_main">Parley</string>
     <string name="package_name">app.parley.messenger</string>
     <string name="custom_url_scheme">app.parley.messenger</string>
