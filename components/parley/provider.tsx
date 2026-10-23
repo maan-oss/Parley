@@ -984,8 +984,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         const older = await loadOlderFromDevice();
         if (Object.keys(older).length) dispatch({ type: "kept", messages: older });
         grantKeylessKeys(stateRef.current.chats, stateRef.current.me.id);
-        // Text kept since this copy was saved (earlier messages from another device) opens what was waiting for it.
-        void reopenWaiting(false);
+        // What the copy holds unopened is tried again: from text kept since it was saved (earlier messages from another device),
+        // then from its envelopes on the server, since a group key that came after the copy (a chat backup's restore brings
+        // them) can open a message the copy still shows as waiting.
+        void reopenWaiting(true);
       }
       setCopyReady(true);
     });

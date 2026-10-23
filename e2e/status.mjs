@@ -350,11 +350,14 @@ try {
     });
     await B.goto(`${BASE}/updates`);
     await B.getByText("My status", { exact: true }).waitFor({ timeout: T });
+    // The list draws from this browser's copy first; the server's answer, which drops the old update, comes with the next sync.
+    for (let i = 0; i < 30 && (await adaTile(B).count()) > 0; i++) await B.waitForTimeout(1000);
     log((await adaTile(B).count()) === 0, "updates more than a day old are gone from Ben's list");
     log((await fetchStatus(B, photoSrc)) === 404, "and the media route stops serving their files");
     // Cy has no reply quoting it, so nothing of it may be left in the page the server sends him.
     await C.goto(`${BASE}/updates`);
     await C.getByText("My status", { exact: true }).waitFor({ timeout: T });
+    for (let i = 0; i < 30 && (await adaTile(C).count()) > 0; i++) await C.waitForTimeout(1000);
     html = await pageHtml(C);
     log((await adaTile(C).count()) === 0 && !html.includes(TEXT), "and from Cy's list and what the server sends him");
     await A.goto(`${BASE}/updates`);
