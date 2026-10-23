@@ -650,7 +650,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     // A view once photo or video can't be forwarded or starred, and a live location isn't forwarded either.
     const once = !!m.meta.viewOnce;
     // With advanced chat privacy on, a message from this chat isn't forwarded anywhere.
-    if (!once && !m.meta.live && m.kind !== "payment" && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
+    if (forwardable(m) && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
     // A photo, video, voice message or document can be kept in Message yourself: a forward there, saved to the Files view.
     if (!selfChat && forwardable(m) && isFileMessage(m) && !chat.advancedPrivacy) items.push({ key: "saveFiles", label: t("thread.msg.saveToFiles"), icon: FolderDown, onSelect: () => void saveToFiles({ ...forwardInput(m), forwarded: true }) });
     if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
@@ -675,7 +675,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     }
     items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
-    const editable = m.kind === "text" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
+    const editable = (m.kind === "text" && !m.meta.statusMention) || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
     if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
@@ -1141,10 +1141,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   );
 }
 
-// A message that can be sent on: not view once, not a live location, readable on this device, and not deleted. A payment card
+// A message that can be sent on: not view once, not a live location, not a status mention note, readable on this device, and not deleted. A payment card
 // isn't either: passed on, it would ask other people to pay someone they never dealt with.
 function forwardable(m: Message): boolean {
-  return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && m.kind !== "system" && m.kind !== "payment";
+  return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && !m.meta.statusMention && m.kind !== "system" && m.kind !== "payment";
 }
 
 // A forwarded message is a new message made of the original's content only, sealed for the new chat like anything
@@ -1155,7 +1155,7 @@ function forwardable(m: Message): boolean {
 // the clear (an event) carries no count, so the server never has one.
 function forwardInput(m: Message): SendInput & { forwarded: true } {
   const meta: Meta = { ...m.meta };
-  for (const key of ["preview", "mentions", "mentionAll", "status", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards"] as const) {
+  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards"] as const) {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));

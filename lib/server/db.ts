@@ -262,6 +262,17 @@ export const SCHEMA = `
     PRIMARY KEY (status_id, user_id)
   );
 
+  -- Votes on a status update's poll sticker (lib/e2e/status-poll.ts): the vote sealed to the poll, for the owner, and the voter's
+  -- own pick sealed under the update's key, for the voter. The server reads neither.
+  CREATE TABLE IF NOT EXISTS status_votes (
+    status_id TEXT NOT NULL REFERENCES statuses(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    cipher TEXT NOT NULL,
+    self TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (status_id, user_id)
+  );
+
   -- View once photos and videos (lib/server/view-once.ts): which file belongs to which message, and who has opened it.
   CREATE TABLE IF NOT EXISTS view_once (
     media_id TEXT PRIMARY KEY,

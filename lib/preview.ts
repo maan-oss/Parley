@@ -11,6 +11,8 @@ import type { Message } from "./types";
 export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
   switch (m.kind) {
     case "text":
+      // A note that the sender mentioned you in their status update (sealed: an open tab reads it, the server's push can't).
+      if (m.meta.statusMention) return t(lang, "thread.preview.statusMention");
       return plainMarks(m.body.trim().slice(0, 200)) || t(lang, "thread.preview.message");
     case "image":
       return m.meta.viewOnce ? t(lang, "media.viewOnce.photoTitle") : t(lang, "thread.preview.photo");

@@ -8,10 +8,28 @@ export function isLive(s: Pick<Status, "createdAt">, now: number = Date.now()): 
   return now - s.createdAt < STATUS_TTL;
 }
 
-// A video update: the same file limits as a video message, and at most 30 seconds long.
-export const STATUS_VIDEO_MAX_SECONDS = 30;
-export const STATUS_VIDEO_MAX_BYTES = 12 * 1024 * 1024;
+// A video update: at most a minute long, as on WhatsApp. A clip is made smaller in the browser before it goes up (standard
+// quality, lib/media/video-plan.ts: about 9 MB a minute), so a minute fits well under STATUS_VIDEO_MAX_BYTES. The clip picked
+// may be much bigger (STATUS_VIDEO_SOURCE_MAX_BYTES); a browser that can't make it smaller sends it only if it fits as it is.
+export const STATUS_VIDEO_MAX_SECONDS = 60;
+export const STATUS_VIDEO_MAX_BYTES = 16 * 1024 * 1024;
+export const STATUS_VIDEO_SOURCE_MAX_BYTES = 500 * 1024 * 1024;
 export const STATUS_VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
+
+// A voice update: up to 30 seconds, recorded as a voice message is (mono Opus at 24 kbps), shown as this many bars.
+export const STATUS_VOICE_MAX_SECONDS = 30;
+export const STATUS_VOICE_BARS = 44;
+
+// A collage: two to six photos laid out on one picture (lib/collage.ts).
+export const COLLAGE_MIN = 2;
+export const COLLAGE_MAX = 6;
+
+// The most people one update may mention, and the lengths of a sticker's words.
+export const STATUS_MENTIONS_MAX = 10;
+export const STICKER_PROMPT_MAX = 80;
+export const POLL_OPTION_MAX = 40;
+export const POLL_OPTIONS_MIN = 2;
+export const POLL_OPTIONS_MAX = 4;
 
 // The six reactions offered under someone's update. Any other emoji is one tap further away.
 export const STATUS_REACTIONS = ["❤️", "😂", "😮", "😢", "👏", "🔥"];

@@ -18,6 +18,7 @@ import {
   statusPairChanged,
   statusSettingsProblem,
   viewStatus,
+  voteOnStatus,
 } from "./statuses";
 import { statusRule } from "./status-audience";
 import { pushToUser } from "./push";
@@ -355,6 +356,7 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   const out: Message["meta"] = { ...meta };
   // A status quote is sealed in a reply's payload (lib/e2e/flow.ts). One sent in the clear is dropped, so no quote is kept unsealed.
   delete out.status;
+  delete out.statusMention;
   // So are link previews, who has opened a view once message, and a live location's timing.
   delete out.preview;
   delete out.openedBy;
@@ -1416,6 +1418,9 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
 
     case "statusReact":
       return reactToStatus(actor, op.statusId, op.emoji, clientId);
+
+    case "statusVote":
+      return voteOnStatus(actor, op.statusId, op.cipher ?? "", op.self ?? "", clientId);
 
     case "schedule": {
       const call = op.call;

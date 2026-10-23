@@ -167,6 +167,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "addStatus",
   "removeStatus",
   "statusReact",
+  "statusVote",
   "muteUpdates",
   "profile",
   "photo",
@@ -598,6 +599,11 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       if (chat.locked) return showAlert("Parley", t(lang, "chats.alert.locked"), "locked-chats", toned);
       const sender = s.users[m.senderId]?.name.split(" ")[0] ?? chat.name;
       const previews = s.settings.notifications.previews;
+      // A note that someone mentioned you in their status update (status-mentions.tsx) says so, and what the update says.
+      if (m.meta.statusMention) {
+        const words = previews && m.meta.statusMention.text ? m.meta.statusMention.text : t(lang, "status.mention.alertBody");
+        return showAlert(t(lang, "status.mention.alert", { name: sender }), words, chat.id, toned);
+      }
       const body = previews ? messagePreview(m, lang) : t(lang, "chats.alert.newMessage");
       if (mention) {
         // "@everyone" is what people type to mention a whole group, so it stays as it is.
@@ -702,6 +708,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
             const ops = await openOps(event.ops, {
               messageOf: (id) => findMessage(stateRef.current, id),
               chatOf: (id) => stateRef.current.chats.find((c) => c.id === id),
+              statusOf: (id) => stateRef.current.statuses.find((s) => s.id === id),
               userId: stateRef.current.me.id,
               lang: stateRef.current.settings.language,
             });

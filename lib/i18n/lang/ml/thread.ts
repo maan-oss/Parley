@@ -525,4 +525,11 @@ export const ml: Translation<typeof en> = {
   "pay.form.payAction": "Pay", // en
   "pay.form.askId": "Ask {name} for their UPI ID", // en
   "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
+  "statusAnswer": "{name} · Question", // en
+  "statusMention.label": "Status mention", // en
+  "statusMention.theirs": "{name} mentioned you in their status", // en
+  "statusMention.mine": "You mentioned them in your status", // en
+  "statusMention.view": "View", // en
+  "statusMention.gone": "This status update has ended.", // en
+  "preview.statusMention": "Status mention", // en
 };

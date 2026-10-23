@@ -22,8 +22,9 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 import { useI18n } from "./i18n";
 import { fade, ViewOnceIcon, spring, useLayer, useMounted, useReduceMotion } from "./ui";
 import { HdButton, QualityHint, useQualityHint } from "./media-quality";
-import type { MediaQuality } from "@/lib/types";
+import type { MediaQuality, User } from "@/lib/types";
 import { PHOTO_SIDE, encodePhoto, primeImageFormats, tinyThumb } from "@/lib/media/image";
+import { useMentionPicker } from "./status-mentions";
 
 // The photo editor that opens after choosing one photo to send. Crop to any shape, zoom in, turn it a quarter at a
 // time, draw on it, write on it, tap Done, add a caption or make it view once, and send. What goes is the edited
@@ -485,6 +486,8 @@ function useVisibleArea() {
   return { top, height };
 }
 
+const NO_PEOPLE: User[] = [];
+
 export function PhotoEditor({
   file,
   keepOriginal = false,
@@ -495,6 +498,7 @@ export function PhotoEditor({
   sendLabel,
   maxCaption = 1000,
   footer,
+  mentionPeople,
   onCancel,
   onSend,
   onError,
@@ -515,6 +519,8 @@ export function PhotoEditor({
   maxCaption?: number;
   // A line under the caption (a status update's audience).
   footer?: ReactNode;
+  // The people "@" in the caption offers (a status update's audience, status-mentions.tsx). None: no list.
+  mentionPeople?: User[];
   onCancel: () => void;
   onSend: (photo: EditedPhoto) => void;
   onError: (problem: PhotoEditorError) => void;
@@ -561,6 +567,7 @@ export function PhotoEditor({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cropBoxRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLInputElement>(null);
+  const mentions = useMentionPicker({ value: caption, people: mentionPeople ?? NO_PEOPLE, inputRef: captionRef, onPicked: (next) => setCaption(next.slice(0, maxCaption)) });
   const textRef = useRef<HTMLDivElement>(null);
   const trashRef = useRef<HTMLSpanElement>(null);
   const drawButtonRef = useRef<HTMLButtonElement>(null);
@@ -1501,13 +1508,19 @@ export function PhotoEditor({
           ) : (
             <>
               {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
-              <div className="flex items-center gap-2">
+              <div className="relative flex items-center gap-2">
+                {mentions.open && <div className="absolute inset-x-0 bottom-full z-10 mb-2">{mentions.list}</div>}
                 <label className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-white/10 ps-4 pe-1.5 transition-colors focus-within:bg-white/[0.14]">
                   <input
                     ref={captionRef}
                     value={viewOnce ? "" : caption}
-                    onChange={(e) => setCaption(e.target.value)}
+                    onChange={(e) => {
+                      setCaption(e.target.value);
+                      if (mentionPeople?.length) mentions.detect(e.target.value, e.target.selectionStart);
+                    }}
+                    {...(mentionPeople?.length ? mentions.aria : {})}
                     onKeyDown={(e) => {
+                      if (mentions.onKeyDown(e)) return;
                       if (e.key === "Enter" && !e.shiftKey) {
                         e.preventDefault();
                         void send();

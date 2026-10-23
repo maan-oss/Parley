@@ -6,7 +6,7 @@ import { removeMedia, mediaUnusable } from "./uploads";
 import { listedBy, contactListOf } from "./contacts";
 import { isViewOnceMedia } from "./view-once";
 import { checkEnvelope, envelopeFor } from "./e2e";
-import { audienceOf, statusRule, statusVisibleTo, type StatusRule } from "./status-audience";
+import { audienceOf, statusRule, statusVisibleTo, visibleAmongContacts, type StatusRule } from "./status-audience";
 import { MAX_ENVELOPE_CHARS } from "../e2e/envelope";
 import { SINGLE_EMOJI, STATUS_TTL, isLive } from "../status";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
@@ -74,54 +74,123 @@ function parseMeta(raw: string): StatusMeta | undefined {
   }
 }
 
-// One update as this viewer sees it. The owner's copy carries who viewed it and who reacted; anyone
-// else's carries only whether they've seen it and their own reaction. For an encrypted update, the viewer's
-// envelope comes with it (their copy of the key), and nothing else about its content is in the clear.
+// What one viewer's copies of some updates carry besides the updates themselves: their envelopes, and on their own updates who
+// viewed, reacted and voted, or on anyone else's whether they've seen it, their reaction and their own vote. Read for all the
+// updates at once, a few statements in all, so a list of hundreds of updates costs the same handful of reads as one.
+interface Extras {
+  envelopes: Map<string, string>;
+  seen: Set<string>;
+  myReactions: Map<string, string>;
+  myVotes: Map<string, string>;
+  views: Map<string, { id: string; at: number }[]>;
+  reactions: Map<string, { id: string; emoji: string; at: number }[]>;
+  votes: Map<string, { id: string; cipher: string; at: number }[]>;
+}
+
+const IN_CHUNK = 500;
+async function inChunks<T>(sql: (marks: string) => string, ids: string[], before: unknown[] = []): Promise<T[]> {
+  const out: T[] = [];
+  for (let i = 0; i < ids.length; i += IN_CHUNK) {
+    const part = ids.slice(i, i + IN_CHUNK);
+    out.push(...(await all<T>(sql(part.map(() => "?").join(",")), [...before, ...part])));
+  }
+  return out;
+}
+
+function pushTo<K, V>(map: Map<K, V[]>, key: K, value: V) {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
+}
+
+async function extrasFor(viewer: string, rows: StatusRow[]): Promise<Extras> {
+  const x: Extras = { envelopes: new Map(), seen: new Set(), myReactions: new Map(), myVotes: new Map(), views: new Map(), reactions: new Map(), votes: new Map() };
+  if (rows.length === 0) return x;
+  const own = rows.filter((r) => r.user_id === viewer).map((r) => r.id);
+  const others = rows.filter((r) => r.user_id !== viewer).map((r) => r.id);
+  const sealed = rows.filter((r) => r.cipher !== null).map((r) => r.id);
+  for (const e of await inChunks<{ status_id: string; envelope: string }>((m) => `SELECT status_id, envelope FROM status_envelopes WHERE user_id = ? AND status_id IN (${m})`, sealed, [viewer])) {
+    x.envelopes.set(e.status_id, e.envelope);
+  }
+  if (others.length) {
+    for (const v of await inChunks<{ status_id: string }>((m) => `SELECT status_id FROM status_views WHERE viewer_id = ? AND status_id IN (${m})`, others, [viewer])) x.seen.add(v.status_id);
+    for (const r of await inChunks<{ status_id: string; emoji: string }>((m) => `SELECT status_id, emoji FROM status_reactions WHERE user_id = ? AND status_id IN (${m})`, others, [viewer])) x.myReactions.set(r.status_id, r.emoji);
+    for (const v of await inChunks<{ status_id: string; self: string }>((m) => `SELECT status_id, self FROM status_votes WHERE user_id = ? AND status_id IN (${m})`, others, [viewer])) x.myVotes.set(v.status_id, v.self);
+  }
+  if (own.length) {
+    for (const v of await inChunks<{ status_id: string; viewer_id: string; at: number }>((m) => `SELECT status_id, viewer_id, at FROM status_views WHERE status_id IN (${m}) ORDER BY at`, own)) {
+      pushTo(x.views, v.status_id, { id: v.viewer_id, at: v.at });
+    }
+    for (const r of await inChunks<{ status_id: string; user_id: string; emoji: string; at: number }>((m) => `SELECT status_id, user_id, emoji, at FROM status_reactions WHERE status_id IN (${m}) ORDER BY at`, own)) {
+      pushTo(x.reactions, r.status_id, { id: r.user_id, emoji: r.emoji, at: r.at });
+    }
+    for (const v of await inChunks<{ status_id: string; user_id: string; cipher: string; at: number }>((m) => `SELECT status_id, user_id, cipher, at FROM status_votes WHERE status_id IN (${m}) ORDER BY at`, own)) {
+      pushTo(x.votes, v.status_id, { id: v.user_id, cipher: v.cipher, at: v.at });
+    }
+  }
+  return x;
+}
+
+// One update as this viewer sees it. The owner's copy carries who viewed it, who reacted and the sealed votes on its poll;
+// anyone else's carries only whether they've seen it, their own reaction and their own sealed vote. For an encrypted update, the
+// viewer's envelope comes with it (their copy of the key), and nothing else about its content is in the clear.
 // Every object is built fresh, so it can be passed from the server to the browser.
-async function toStatus(viewer: string, row: StatusRow): Promise<Status> {
+async function toStatus(viewer: string, row: StatusRow, known?: Extras): Promise<Status> {
+  const x = known ?? (await extrasFor(viewer, [row]));
   const s: Status = { id: row.id, userId: row.user_id, kind: row.kind, body: row.body, bg: row.bg, createdAt: row.created_at, viewed: false };
   if (row.cipher !== null) {
     s.body = "";
     s.bg = "";
     s.cipher = row.cipher;
-    const kept = await one<{ envelope: string }>("SELECT envelope FROM status_envelopes WHERE status_id = ? AND user_id = ?", [row.id, viewer]);
-    if (kept) s.envelope = kept.envelope;
+    const kept = x.envelopes.get(row.id);
+    if (kept !== undefined) s.envelope = kept;
   } else {
     const meta = parseMeta(row.meta);
     if (meta) s.meta = meta;
   }
   if (row.user_id === viewer) {
     s.viewed = true;
-    const views = await all<{ viewer_id: string; at: number }>("SELECT viewer_id, at FROM status_views WHERE status_id = ? ORDER BY at", [row.id]);
-    const reactions = await all<{ user_id: string; emoji: string; at: number }>("SELECT user_id, emoji, at FROM status_reactions WHERE status_id = ? ORDER BY at", [row.id]);
-    s.viewers = views.map((v) => ({ id: v.viewer_id, at: v.at }));
-    s.reactions = reactions.map((r) => ({ id: r.user_id, emoji: r.emoji, at: r.at }));
+    s.viewers = (x.views.get(row.id) ?? []).map((v) => ({ ...v }));
+    s.reactions = (x.reactions.get(row.id) ?? []).map((r) => ({ ...r }));
+    const votes = x.votes.get(row.id);
+    if (votes?.length) s.votes = votes.map((v) => ({ ...v }));
   } else {
-    s.viewed = (await one("SELECT 1 FROM status_views WHERE status_id = ? AND viewer_id = ?", [row.id, viewer])) !== undefined;
-    const mine = await one<{ emoji: string }>("SELECT emoji FROM status_reactions WHERE status_id = ? AND user_id = ?", [row.id, viewer]);
-    if (mine) s.myReaction = mine.emoji;
+    s.viewed = x.seen.has(row.id);
+    const mine = x.myReactions.get(row.id);
+    if (mine) s.myReaction = mine;
+    const vote = x.myVotes.get(row.id);
+    if (vote) s.myVote = vote;
   }
   return s;
 }
 
 // The update as this person is given it, or null when they can't have it. An encrypted update reaches a person only with a key
 // in their envelope, which is kept when the update is posted for each person who may see it then (postStatus).
-async function deliverable(viewer: string, row: StatusRow): Promise<Status | null> {
-  const s = await toStatus(viewer, row);
+async function deliverable(viewer: string, row: StatusRow, known?: Extras): Promise<Status | null> {
+  const s = await toStatus(viewer, row, known);
   if (s.cipher !== undefined && s.envelope === undefined && row.user_id !== viewer) return null;
   return s;
 }
 
-// Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts).
+// Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts). Only the people who
+// have a live update are asked whether this person may see it, all together (visibleAmongContacts: their privacy choices
+// and blocks in a couple of statements), and the updates' envelopes, views and reactions are read together (extrasFor), so
+// the work stays a handful of statements however many people have updates.
 export async function statusesFor(viewer: string): Promise<Status[]> {
   const now = Date.now();
+  const listed = [...new Set(await listedBy(viewer))].filter((id) => id !== viewer);
+  const posting = new Set(
+    (await inChunks<{ user_id: string }>((m) => `SELECT DISTINCT user_id FROM statuses WHERE created_at > ? AND user_id IN (${m})`, listed, [now - STATUS_TTL])).map((r) => r.user_id),
+  );
+  const candidates = listed.filter((id) => posting.has(id));
+  const visible = await visibleAmongContacts(viewer, candidates);
+  const owners = [viewer, ...candidates.filter((id) => visible.has(id))];
+  const rows = await inChunks<StatusRow>((m) => `SELECT * FROM statuses WHERE created_at > ? AND user_id IN (${m}) ORDER BY created_at`, owners, [now - STATUS_TTL]);
+  const extras = await extrasFor(viewer, rows);
   const out: Status[] = [];
-  for (const owner of new Set([viewer, ...(await listedBy(viewer))])) {
-    if (owner !== viewer && !(await statusVisibleTo(owner, viewer))) continue;
-    for (const row of await liveRowsOf(owner, now)) {
-      const s = await deliverable(viewer, row);
-      if (s) out.push(s);
-    }
+  for (const row of rows) {
+    const s = await deliverable(viewer, row, extras);
+    if (s) out.push(s);
   }
   return out.sort((a, b) => b.createdAt - a.createdAt);
 }
@@ -167,7 +236,7 @@ async function storeKey(statusId: string, userId: string, envelope: string) {
 // A plain update is refused: nothing the server could read is kept for a new one.
 export async function postStatus(actor: string, s: Status, clientId: string): Promise<Result> {
   if (!s || typeof s.id !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(s.id)) return failure("status.cantShare");
-  if (s.kind !== "text" && s.kind !== "photo" && s.kind !== "video") return failure("status.kindUnsupported");
+  if (s.kind !== "text" && s.kind !== "photo" && s.kind !== "video" && s.kind !== "voice") return failure("status.kindUnsupported");
   if (typeof s.cipher !== "string" || s.cipher.length === 0 || s.cipher.length > MAX_STATUS_CIPHER_CHARS) return failure("e2e.badEnvelope");
   if (typeof s.envelope !== "string") return failure("e2e.badEnvelope");
   // Empty is allowed: an update with nobody else to see it still keeps the poster's own copy.
@@ -177,7 +246,7 @@ export async function postStatus(actor: string, s: Status, clientId: string): Pr
   let poster: string | null = null;
   if (s.kind !== "text") {
     media = await ownedFile(actor, s.meta?.src);
-    if (!media) return failure(s.kind === "photo" ? "media.photoNotUploaded" : "media.videoNotUploaded");
+    if (!media) return failure(s.kind === "photo" ? "media.photoNotUploaded" : s.kind === "voice" ? "media.voiceNotUploaded" : "media.videoNotUploaded");
   }
   if (s.kind === "video") {
     poster = await ownedFile(actor, s.meta?.poster);
@@ -280,6 +349,33 @@ export async function reactToStatus(actor: string, statusId: string, emoji: stri
     const op: Op = { type: "statusReact", statusId: row.id, userId: actor, emoji, at };
     await deliver(actor, [op], clientId);
     await deliver(row.user_id, [...(await recordView(actor, row)), op]);
+    return ok;
+  });
+}
+
+// ----- Poll stickers -----
+
+// A vote sealed to a poll (lib/e2e/status-poll.ts) is "key.nonce.ciphertext"; the voter's own copy is "nonce.ciphertext"
+// (lib/e2e/secret.ts). Both are a few hundred characters at most.
+const SEALED_VOTE = /^[A-Za-z0-9_-]{80,120}\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{20,400}$/;
+const SEALED_SELF = /^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{20,400}$/;
+
+// One vote per person per update; a new pick replaces the old one. The server can't read the vote or know whether the update has a
+// poll (its content is sealed): it keeps the sealed vote for the owner, and the voter's own sealed copy for the voter, both of
+// small and fixed shape, while the update lasts.
+export async function voteOnStatus(actor: string, statusId: string, cipher: string, self: string, clientId: string): Promise<Result> {
+  if (typeof cipher !== "string" || !SEALED_VOTE.test(cipher) || typeof self !== "string" || !SEALED_SELF.test(self)) return failure("e2e.badEnvelope");
+  return tx<Result>(async () => {
+    const row = typeof statusId === "string" ? await statusRow(statusId) : undefined;
+    if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor))) return failure("status.gone");
+    if (row.user_id === actor || row.cipher === null) return failure("status.voteOwn");
+    const at = Date.now();
+    await run(
+      "INSERT INTO status_votes (status_id, user_id, cipher, self, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (status_id, user_id) DO UPDATE SET cipher = excluded.cipher, self = excluded.self, at = excluded.at",
+      [row.id, actor, cipher, self, at],
+    );
+    await deliver(actor, [{ type: "statusVote", statusId: row.id, userId: actor, self, at }], clientId);
+    await deliver(row.user_id, [...(await recordView(actor, row)), { type: "statusVote", statusId: row.id, userId: actor, cipher, at }]);
     return ok;
   });
 }

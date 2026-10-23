@@ -3,7 +3,9 @@
 import { AnimatePresence, motion, useMotionValue, useTransform, animate, type PanInfo } from "motion/react";
 import { buzz } from "@/lib/buzz";
 import { Fragment, createContext, useContext, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
+import { AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { isLive } from "@/lib/status";
 import { forwardedManyTimes } from "@/lib/forwarding";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
@@ -48,6 +50,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
   if (m.kind === "location" && m.meta.live) return t("thread.preview.live");
   switch (m.kind) {
     case "text":
+      if (m.meta.statusMention) return t("thread.preview.statusMention");
       return plainMarks(m.body);
     case "image":
       return t("thread.preview.photo");
@@ -824,6 +827,18 @@ function Content({
 
   switch (m.kind) {
     case "text": {
+      // A note that someone mentioned you in their status update, with View and Reshare while it lasts.
+      if (m.meta.statusMention) {
+        return (
+          <Bubble mine={mine} tail={tail} className="w-[280px] max-w-full p-[3px]">
+            {hasHeader && <div className="px-2 pt-1 pb-0.5">{header}</div>}
+            <StatusMentionCard quote={m.meta.statusMention} mine={mine} state={state} />
+            <div className="flex justify-end px-2 pt-[5px] pb-1">
+              <Stamp m={m} mine={mine} />
+            </div>
+          </Bubble>
+        );
+      }
       // One to three emoji: large, with no bubble. The time sits under them.
       if (jumbo) {
         return (
@@ -1306,39 +1321,95 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
 
 // A reply to a status update carries a small picture of it: whose update, its words or caption, and a thumbnail.
 // It stays after the update itself has gone.
+// The little picture of a status update a quote, an answer or a mention note shows: its words on its colour, its picture, or a
+// voice update's microphone on its colour.
+function StatusQuoteThumb({ quote, className }: { quote: StatusQuote; className?: string }) {
+  const coloured = quote.kind === "text" || quote.kind === "voice";
+  const light = coloured && isLightStatus(quote.bg);
+  const Icon = quote.kind === "video" ? Video : quote.kind === "photo" ? Camera : quote.kind === "voice" ? Mic : null;
+  return (
+    <span
+      aria-hidden
+      className={cn("relative grid shrink-0 place-items-center overflow-hidden px-1 text-center text-[7.5px] leading-[1.15] font-bold", light ? "text-[#1d1b18]" : "text-white", className)}
+      style={{ background: coloured ? statusBackground(quote.bg) : "#12110f" }}
+    >
+      {quote.kind === "text" ? (
+        <span className="line-clamp-4 [overflow-wrap:anywhere]">{quote.text}</span>
+      ) : quote.thumb ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={quote.thumb} alt="" className="absolute inset-0 size-full object-cover" />
+          {quote.kind === "video" && <Play size={14} fill="currentColor" className="relative drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)]" />}
+        </>
+      ) : (
+        Icon && <Icon size={16} />
+      )}
+    </span>
+  );
+}
+
 function StatusQuoteCard({ quote, mine, state }: { quote: StatusQuote; mine: boolean; state: State }) {
   const { t } = useI18n();
   const owner = quote.ownerId === state.me.id ? t("common.you") : (state.users[quote.ownerId]?.name ?? t("thread.someone"));
-  const Icon = quote.kind === "video" ? Video : quote.kind === "photo" ? Camera : null;
-  const line = quote.text || (quote.kind === "video" ? t("thread.preview.video") : quote.kind === "photo" ? t("thread.preview.photo") : "");
-  const light = quote.kind === "text" && isLightStatus(quote.bg);
+  const Icon = quote.kind === "video" ? Video : quote.kind === "photo" ? Camera : quote.kind === "voice" ? Mic : null;
+  const line = quote.question || quote.text || (quote.kind === "video" ? t("thread.preview.video") : quote.kind === "photo" ? t("thread.preview.photo") : quote.kind === "voice" ? t("status.tile.voice") : "");
   return (
     <div data-status-quote className={cn("mb-1.5 flex min-h-[54px] w-full min-w-[200px] items-stretch overflow-hidden rounded-[10px]", mine ? "bg-white/12" : "bg-foreground/[0.06]")}>
       <span className="w-[3px] shrink-0 rounded-full" style={{ background: hueGradient(state.users[quote.ownerId]?.hue ?? state.me.hue) }} />
       <span className="flex min-w-0 flex-1 flex-col justify-center px-2.5 py-1.5">
-        <span className="block truncate text-[12.5px] font-semibold">{t("thread.statusQuote", { name: owner })}</span>
+        <span className="block truncate text-[12.5px] font-semibold">{quote.question ? t("thread.statusAnswer", { name: owner }) : t("thread.statusQuote", { name: owner })}</span>
         <span className="flex min-w-0 items-center gap-1 text-[12.5px] opacity-80">
-          {Icon && <Icon size={12} className="shrink-0" />}
+          {quote.question ? <MessageCircleQuestion size={12} className="shrink-0" /> : Icon && <Icon size={12} className="shrink-0" />}
           <span dir="auto" className="truncate">{line}</span>
         </span>
       </span>
-      <span
-        aria-hidden
-        className={cn("relative grid w-[46px] shrink-0 place-items-center overflow-hidden px-1 text-center text-[7.5px] leading-[1.15] font-bold", light ? "text-[#1d1b18]" : "text-white")}
-        style={{ background: quote.kind === "text" ? statusBackground(quote.bg) : "#12110f" }}
-      >
-        {quote.kind === "text" ? (
-          <span className="line-clamp-4 [overflow-wrap:anywhere]">{quote.text}</span>
-        ) : quote.thumb ? (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={quote.thumb} alt="" className="absolute inset-0 size-full object-cover" />
-            {quote.kind === "video" && <Play size={14} fill="currentColor" className="relative drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)]" />}
-          </>
+      <StatusQuoteThumb quote={quote} className="w-[46px]" />
+    </div>
+  );
+}
+
+// A note that someone mentioned this person in their status update (status-mentions.tsx): the update's little picture, who and
+// what, and while the update is still here, View and Reshare. The sender's own copy says whom they mentioned.
+function StatusMentionCard({ quote, mine, state }: { quote: StatusQuote; mine: boolean; state: State }) {
+  const { t } = useI18n();
+  const router = useRouter();
+  const live = state.statuses.find((s) => s.id === quote.id && isLive(s) && !s.meta?.undecryptable);
+  const owner = state.users[quote.ownerId]?.name.split(" ")[0] ?? t("thread.someone");
+  const line = quote.text || (quote.kind === "video" ? t("thread.preview.video") : quote.kind === "photo" ? t("thread.preview.photo") : quote.kind === "voice" ? t("status.tile.voice") : "");
+  return (
+    <div data-status-mention-card className={cn("overflow-hidden rounded-[15px]", mine ? "bg-white/[0.09]" : "bg-foreground/[0.05]")}>
+      <div className="flex items-center gap-3 p-2">
+        <StatusQuoteThumb quote={quote} className="h-[64px] w-[44px] rounded-[10px]" />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-1 text-[12px] font-semibold opacity-75">
+            <AtSign size={12} strokeWidth={2.4} aria-hidden /> {t("thread.statusMention.label")}
+          </span>
+          <span className="mt-0.5 block text-[14px] leading-snug font-semibold">{mine ? t("thread.statusMention.mine") : t("thread.statusMention.theirs", { name: owner })}</span>
+          {line && (
+            <span dir="auto" className="mt-0.5 line-clamp-1 text-[12.5px] opacity-75">
+              {line}
+            </span>
+          )}
+        </span>
+      </div>
+      {!mine &&
+        (live ? (
+          <div className={cn("grid grid-cols-2 border-t", mine ? "border-white/12" : "border-foreground/[0.08]")}>
+            <button type="button" onClick={() => router.push(`/updates?view=${encodeURIComponent(quote.id)}`)} className="flex h-10 items-center justify-center gap-1.5 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.05]">
+              <Eye size={15} aria-hidden /> {t("thread.statusMention.view")}
+            </button>
+            <button
+              type="button"
+              data-reshare
+              onClick={() => router.push(`/updates?reshare=${encodeURIComponent(quote.id)}`)}
+              className="flex h-10 items-center justify-center gap-1.5 border-s border-foreground/[0.08] text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.05]"
+            >
+              <Repeat2 size={15} aria-hidden /> {t("status.reshare.button")}
+            </button>
+          </div>
         ) : (
-          Icon && <Icon size={16} />
-        )}
-      </span>
+          <p className="border-t border-foreground/[0.08] px-3 py-2 text-[12.5px] opacity-70">{t("thread.statusMention.gone")}</p>
+        ))}
     </div>
   );
 }

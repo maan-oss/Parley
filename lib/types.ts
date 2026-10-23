@@ -151,8 +151,12 @@ export interface Meta {
   glyph?: string;
   hue?: number;
   motion?: string;
-  // A reply to a status update: what the update looked like, filled in by the server.
+  // A reply to a status update (or an answer to its question sticker): what the update looked like. Built by the browser and
+  // sealed in the reply (lib/e2e/flow.ts).
   status?: StatusQuote;
+  // A note that someone mentioned this person in their status update, sent to their one-to-one chat by the poster's browser
+  // when the update is shared, sealed like any message. It shows the update, with View and Reshare while it lasts.
+  statusMention?: StatusQuote;
   // View once: a photo or video each recipient can open one time. The server refuses the file after that.
   viewOnce?: boolean;
   // Who has opened a view once photo or video. A recipient's copy holds their own open; the sender's holds everyone's.
@@ -226,6 +230,10 @@ export interface StatusQuote {
   // A tiny JPEG (a data: URL) of a photo or a video's still frame. Kept with the message, so the
   // quote still shows after the update itself has gone.
   thumb?: string;
+  // An answer to the update's question sticker: the question it answers.
+  question?: string;
+  // A text update's face (lib/look.ts), so the quote's little picture of it is set the same way.
+  font?: string;
 }
 
 export interface Message {
@@ -348,7 +356,8 @@ export interface BroadcastList {
 export interface Status {
   id: Id;
   userId: Id;
-  kind: "text" | "photo" | "video";
+  // A voice update is up to 30 seconds of sound, shown as its waveform on a colour (bg).
+  kind: "text" | "photo" | "video" | "voice";
   // The words of a text update, or the /media/ path of the photo or the video clip. Empty for an encrypted update until the browser
   // has opened it (lib/e2e/flow.ts).
   body: string;
@@ -368,7 +377,29 @@ export interface Status {
   cipher?: string;
   // An encrypted update's key, for the person whose copy this is: an envelope (lib/e2e/envelope.ts) trimmed to their devices.
   envelope?: string;
+  // A poll sticker's votes, on the owner's copy only: each voter's choice sealed to the poll's own key (lib/e2e/status-poll.ts),
+  // which only the owner's devices hold. The server keeps them and never reads them.
+  votes?: { id: Id; cipher: string; at: number }[];
+  // The same votes once this browser has opened them: the option each voter picked. Never sent.
+  tally?: { id: Id; choice: number; at: number }[];
+  // On someone else's update: their own vote, sealed under the update's key (so their other devices show it), and once
+  // opened here, the option they picked.
+  myVote?: string;
+  myChoice?: number;
 }
+
+// Someone named with @ in an update's words or caption, as the poster wrote them.
+export interface StatusMention {
+  id: Id;
+  name: string;
+}
+
+// A sticker on an update that people can answer, placed by the poster (x and y are its middle, as fractions of the card).
+// A question's answers come to the poster as private replies in their chats; a poll's votes are sealed to the poster alone.
+export type StatusSticker =
+  | { kind: "question"; prompt: string; x: number; y: number }
+  // `pub` is the poll's own public key (P-256, base64url): votes are sealed to it, and only the poster's devices have its pair.
+  | { kind: "poll"; question: string; options: string[]; pub: string; x: number; y: number };
 
 export interface StatusMeta {
   w?: number;
@@ -381,6 +412,21 @@ export interface StatusMeta {
   duration?: number;
   // Text updates: the face the words are set in (STATUS_FONTS in lib/look.ts). Missing means the default.
   font?: string;
+  // Voice updates: the loudness along the clip, as bars from 0 to 1 (its length is `duration`).
+  wave?: number[];
+  // A photo made of several photos laid out together in the browser (lib/collage.ts): how many, and the layout.
+  collage?: { n: number; layout: string };
+  // People named with @ in the words or caption. Each is sent a note in their chat with the poster when it is shared.
+  mentions?: StatusMention[];
+  // Shared again from someone else's update that mentioned this person: whose it was.
+  reshare?: { id: Id; name: string };
+  // A question or a poll that people can answer.
+  sticker?: StatusSticker;
+  // The card for the first link in a text update, made when it is shared and sealed with it.
+  preview?: LinkPreview;
+  // A poll sticker's private key, while the poster's browser shares the update. It goes only to the poster's own devices (in
+  // their envelope of the update's key, lib/e2e/flow.ts), never in the update's content.
+  pollKey?: string;
   // Photos and videos: the /media/ path of the file. Sent with an encrypted update so the server can keep and check it; the copies
   // people see carry it inside the sealed content instead.
   src?: string;

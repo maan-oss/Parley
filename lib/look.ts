@@ -57,16 +57,17 @@ export function isLightStatus(bg: string | undefined) {
   return bg === "cream" || bg === "paper" || bg === "sand";
 }
 
-// The faces a text update can be set in. Each is a CSS variable from app/layout.tsx (loaded only when a page
-// shows that face) holding the face alone; the Devanagari and Arabic faces follow it, so Hindi and Arabic
-// words still have letters. The default is the app's own stack, which already has them.
-// `scale` evens out how big each face looks at the same size; `weight` is the one it's drawn in.
+// The faces a text update can be set in. Each is a whole stack from app/layout.tsx (each face loaded only when a page shows
+// it): the face for Latin letters, a face of the same kind for each Indian script (a serif, a hand, a condensed), then the
+// app's own stack for every other script. The default is the app's own stack.
+// `scale` evens out how big each Latin face looks at the same size; `weight` is the one it's drawn in; `stretch` draws a face
+// with a width axis narrow (the condensed face's Indian companions).
 export const STATUS_FONTS = {
-  sans: { family: "var(--font-stack)", scale: 1, weight: 700 },
-  serif: { family: "var(--font-status-serif)", scale: 1.04, weight: 600 },
-  hand: { family: "var(--font-status-hand)", scale: 1.32, weight: 700 },
-  condensed: { family: "var(--font-status-condensed)", scale: 1.12, weight: 600 },
-  mono: { family: "var(--font-status-mono)", scale: 0.86, weight: 700 },
+  sans: { family: "var(--font-stack)", scale: 1, weight: 700, stretch: undefined },
+  serif: { family: "var(--font-status-serif-stack, var(--font-status-serif))", scale: 1.04, weight: 600, stretch: undefined },
+  hand: { family: "var(--font-status-hand-stack, var(--font-status-hand))", scale: 1.32, weight: 700, stretch: undefined },
+  condensed: { family: "var(--font-status-condensed-stack, var(--font-status-condensed))", scale: 1.12, weight: 600, stretch: "78%" },
+  mono: { family: "var(--font-status-mono-stack, var(--font-status-mono))", scale: 0.86, weight: 700, stretch: undefined },
 } as const;
 export type StatusFont = keyof typeof STATUS_FONTS;
 export const STATUS_FONT_IDS = Object.keys(STATUS_FONTS) as StatusFont[];
@@ -75,20 +76,101 @@ export function isStatusFont(value: unknown): value is StatusFont {
   return typeof value === "string" && Object.hasOwn(STATUS_FONTS, value);
 }
 
+// Letters of the Indian scripts Parley has faces for (Devanagari to Malayalam), and of the scripts whose letters stack or join
+// tall (those, Arabic, Thai, Lao, Sinhala, Tibetan): lines of them need more room.
+const INDIC = /[ऀ-ൿ]/;
+const TALL = /[؀-ۿऀ-෿฀-໿ༀ-࿿]/;
+
+export function hasIndic(text: string): boolean {
+  return INDIC.test(text);
+}
+
+// The faces worth offering for these words. The typewriter face has no Indian letters (they would show in the plain sans), so
+// words in an Indian script cycle through the other four.
+export function statusFontsFor(text: string): StatusFont[] {
+  return hasIndic(text) ? STATUS_FONT_IDS.filter((f) => f !== "mono") : STATUS_FONT_IDS;
+}
+
+// The most and least a text update's words are drawn at, before the face's scale. The words are fitted between the two
+// (fitStatusText); statusTextStyle's size, which steps down as the words get longer, is where the fitting starts.
+export const STATUS_TEXT_MAX_PX = 44;
+export const STATUS_TEXT_MIN_PX = 16;
+
 // The font-family, size and weight for a text update's words. The size steps down as the words get longer, the
-// same in the composer, the viewer and (scaled) the thumbnail, so an update looks as it was written.
+// same in the composer, the viewer and (scaled) the thumbnail, so an update looks as it was written. A Latin face's scale
+// isn't used for words in an Indian script, which are drawn in that script's own face at its own size.
 export function statusTextStyle(text: string, font: string | undefined, base = 1) {
   const f = STATUS_FONTS[isStatusFont(font) ? font : "sans"];
   const n = [...text].length;
   const lines = text.split("\n").length;
   const weight = Math.max(n, lines * 18);
   const px = weight <= 24 ? 40 : weight <= 60 ? 33 : weight <= 120 ? 27 : weight <= 240 ? 22 : weight <= 420 ? 18.5 : 16;
+  const indic = hasIndic(text);
+  const tall = TALL.test(text);
+  const scale = indic ? Math.min(f.scale, 1.04) : f.scale;
   return {
-    fontFamily: f === STATUS_FONTS.sans ? f.family : `${f.family}, var(--font-devanagari), var(--font-arabic), system-ui, sans-serif`,
+    fontFamily: f.family,
     fontWeight: f.weight,
-    fontSize: Math.round(px * f.scale * base * 10) / 10,
-    lineHeight: px >= 27 ? 1.14 : 1.28,
+    fontStretch: f.stretch,
+    fontSize: Math.round(px * scale * base * 10) / 10,
+    lineHeight: tall ? (px >= 27 ? 1.36 : 1.45) : px >= 27 ? 1.14 : 1.28,
   };
+}
+
+// The size that fits these words into a box `width` wide and `height` high (the text area of the status card), as large as it
+// goes up to STATUS_TEXT_MAX_PX and no smaller than STATUS_TEXT_MIN_PX (longer words than that scroll). Measured in a hidden
+// element set in the same face, so it holds for every script. Remembered for each text, face and box, since the composer asks
+// on every key and the viewer on every frame it is drawn.
+const fitted = new Map<string, number>();
+let ruler: HTMLDivElement | null = null;
+export function fitStatusText(text: string, font: string | undefined, width: number, height: number): number {
+  const look = statusTextStyle(text, font);
+  if (typeof document === "undefined" || width <= 0 || height <= 0 || !text) return look.fontSize;
+  const id = `${font ?? ""}|${Math.round(width)}|${Math.round(height)}|${text}`;
+  const known = fitted.get(id);
+  if (known !== undefined) return known;
+  if (!ruler) {
+    ruler = document.createElement("div");
+    ruler.setAttribute("aria-hidden", "true");
+    ruler.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-0.015em;text-align:center;contain:layout style";
+    document.body.appendChild(ruler);
+  }
+  const el = ruler;
+  el.style.width = `${width}px`;
+  el.style.fontFamily = look.fontFamily;
+  el.style.fontWeight = String(look.fontWeight);
+  el.style.fontStretch = look.fontStretch ?? "";
+  el.style.lineHeight = String(look.lineHeight);
+  // A trailing newline still takes a line, as it does in the textarea.
+  el.textContent = text.endsWith("\n") ? `${text} ` : text;
+  const f = STATUS_FONTS[isStatusFont(font) ? font : "sans"];
+  const scale = hasIndic(text) ? Math.min(f.scale, 1.04) : f.scale;
+  const fits = (px: number) => {
+    el.style.fontSize = `${px}px`;
+    return el.scrollHeight <= height && el.scrollWidth <= width + 1;
+  };
+  let lo = STATUS_TEXT_MIN_PX * scale;
+  let hi = STATUS_TEXT_MAX_PX * scale;
+  let best = lo;
+  if (fits(hi)) best = hi;
+  else {
+    for (let i = 0; i < 7; i++) {
+      const mid = (lo + hi) / 2;
+      if (fits(mid)) {
+        best = mid;
+        lo = mid;
+      } else hi = mid;
+    }
+  }
+  const out = Math.floor(best * 2) / 2;
+  if (fitted.size > 400) fitted.clear();
+  fitted.set(id, out);
+  return out;
+}
+
+// Forgets the sizes worked out so far: a face has finished loading, so the words measure differently now.
+export function refitStatusText() {
+  fitted.clear();
 }
 
 // ----- Chat themes -----

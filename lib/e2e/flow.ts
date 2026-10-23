@@ -6,6 +6,7 @@ import { firstLink } from "../message-meta";
 import { linkPreviewFor } from "@/app/actions";
 import { ENVELOPE_VERSION, encryptsKind, clearMeta, isGroupCipher, type Payload, type PayloadMedia } from "./envelope";
 import { openGroupMessage, sealForGroup } from "./sender-keys";
+import { openOwnVote, openPollVote } from "./status-poll";
 import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { newKey, openWith, sealWith } from "./secret";
 import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience } from "./client";
@@ -66,6 +67,12 @@ async function previewCard(kind: string, body: string): Promise<LinkPreview | nu
   } finally {
     clearTimeout(timer);
   }
+}
+
+// The card for the first link in a status update's words, fetched the same way as a message's (and given up on after a few
+// seconds), for the composer to show and the update to carry.
+export function statusLinkCard(body: string): Promise<LinkPreview | null> {
+  return previewCard("text", body);
 }
 
 async function payloadFor(body: string, meta: Meta, preview: LinkPreview | null = null): Promise<Payload> {
@@ -189,7 +196,12 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       await rememberPlain(op.messageId, payload);
       return sealedWith({ ...op, body: "", cipher }, () => (before ? rememberPlain(op.messageId, before) : forgetPlain(op.messageId)));
     }
-    if (op.type === "addStatus" && op.status.cipher === undefined) return await sealStatus(op.status);
+    if (op.type === "addStatus" && op.status.cipher === undefined) return await sealStatus(op.status, state.me.id);
+    // A vote on a status poll goes as its two sealed copies only (lib/e2e/status-poll.ts): the pick shown on this screen stays here.
+    if (op.type === "statusVote") {
+      if (!op.cipher || !op.self) return { ok: false, code: "e2e.badEnvelope" };
+      return { type: "statusVote", statusId: op.statusId, userId: op.userId, at: op.at, cipher: op.cipher, self: op.self };
+    }
     if (op.type === "groupInfo" && (op.patch.name !== undefined || op.patch.description !== undefined)) {
       // An encrypted group's name and description are sealed with the group's key (lib/e2e/group.ts). A legacy group keeps its plain text.
       const chat = state.chats.find((c) => c.id === op.chatId);
@@ -228,16 +240,26 @@ interface StatusContent {
 }
 
 // The part of an update's meta that is its look and words, which goes inside the sealed content. The file paths are not in it:
-// they are in the update's body and meta.poster, and go in the clear to the server (see sealStatus).
+// they are in the update's body and meta.poster, and go in the clear to the server (see sealStatus). Neither is a poll's private
+// key (meta.pollKey), which only the poster's own devices are sent.
 function contentMetaOf(meta: StatusMeta | undefined): StatusMeta {
-  const { caption, w, h, thumb, font, duration, poster } = meta ?? {};
-  return { caption, w, h, thumb, font, duration, poster };
+  const { caption, w, h, thumb, font, duration, poster, wave, collage, mentions, reshare, sticker, preview } = meta ?? {};
+  const out: StatusMeta = { caption, w, h, thumb, font, duration, poster };
+  if (wave) out.wave = wave;
+  if (collage) out.collage = collage;
+  if (mentions?.length) out.mentions = mentions;
+  if (reshare) out.reshare = reshare;
+  if (sticker) out.sticker = sticker;
+  if (preview) out.preview = preview;
+  return out;
 }
 
 // Seals a status update. Its content is one ciphertext under the update's own key, which is made here. That key goes to each person
 // who may see the update, in an envelope to their devices (lib/server/statuses.ts keeps each person's copy). The server keeps the
 // update's kind, times and file paths, so it can see the files and who may have them. It never reads the words or the key.
-async function sealStatus(s: Status): Promise<Op | SealFailure> {
+// A poll sticker's private key (lib/e2e/status-poll.ts) goes along only in the envelope entries for the poster's own devices.
+// A text update's link card (meta.preview) was fetched by the composer for the link alone (statusLinkCard), as a message's is.
+async function sealStatus(s: Status, ownerId: string): Promise<Op | SealFailure> {
   if (s.body.length > STATUS_TEXT_MAX) return { ok: false, code: "status.tooLong" };
   const key = newKey();
   const content: StatusContent = {
@@ -248,9 +270,11 @@ async function sealStatus(s: Status): Promise<Op | SealFailure> {
   };
   const sealed = await sealWith(key, content);
   const payload: Payload = { v: ENVELOPE_VERSION, body: "", meta: { key } };
-  const envelope = await sealForAudience(payload);
+  const pollKey = s.meta?.sticker?.kind === "poll" ? s.meta.pollKey : undefined;
+  const own: Payload | undefined = pollKey ? { v: ENVELOPE_VERSION, body: "", meta: { key, pollKey } } : undefined;
+  const envelope = await sealForAudience(payload, own ? { payload: own, userId: ownerId } : undefined);
   // This browser keeps the key for its own copy, so its own update opens here without its envelope.
-  await rememberPlain(s.id, payload);
+  await rememberPlain(s.id, own ?? payload);
   const wire: Status = {
     id: s.id,
     userId: s.userId,
@@ -295,9 +319,10 @@ export async function openMessage(m: Message): Promise<Message> {
 // An update as this browser shows it. An encrypted update is opened with the key its envelope carries, and its words, look and
 // file keys become this browser's. The file keys go to the store the service worker reads (lib/e2e/media.ts), so its picture or
 // clip opens. An update this browser can't open stays, marked undecryptable, until it has a key. An update sent in the clear is
-// returned as it is.
+// returned as it is. A poll sticker's votes are opened too: all of them on the poster's copy (with the poll's private key, which
+// only the poster's devices have), and on anyone else's, their own pick.
 export async function openStatus(s: Status): Promise<Status> {
-  const { cipher, envelope, ...rest } = s;
+  const { cipher, envelope, votes, myVote, ...rest } = s;
   if (cipher === undefined) return s;
   const payload = await openEnvelope(s.id, s.userId, envelope ?? "");
   const key = payload?.meta.key;
@@ -311,7 +336,41 @@ export async function openStatus(s: Status): Promise<Status> {
       // A file key that doesn't read is left out; the rest of the update still opens.
     }
   }
-  return { ...rest, body: content.body, bg: content.bg, meta: content.meta ?? {} };
+  const meta = content.meta ?? {};
+  const out: Status = { ...rest, body: content.body, bg: content.bg, meta };
+  const sticker = meta.sticker;
+  if (sticker?.kind === "poll" && Array.isArray(sticker.options)) {
+    const options = sticker.options.length;
+    const pollKey = payload?.meta.pollKey;
+    if (votes?.length && typeof pollKey === "string") {
+      const tally: NonNullable<Status["tally"]> = [];
+      for (const v of votes) {
+        const choice = await openPollVote(pollKey, s.id, v.id, v.cipher, options);
+        if (choice !== null) tally.push({ id: v.id, choice, at: v.at });
+      }
+      out.tally = tally;
+    }
+    if (myVote && typeof key === "string") {
+      const choice = await openOwnVote(key, myVote, options);
+      if (choice !== null) out.myChoice = choice;
+    }
+  }
+  return out;
+}
+
+// A vote on a poll sticker, as it arrives: the poster's devices open the choice with the poll's private key, and the voter's
+// other devices open their own copy with the update's key. A vote this browser can't open is passed on without a choice, and
+// changes nothing.
+async function openStatusVote(op: Extract<Op, { type: "statusVote" }>, status: Status | undefined): Promise<Op> {
+  const { cipher, self, ...rest } = op;
+  const sticker = status?.meta?.sticker;
+  if (sticker?.kind !== "poll" || !Array.isArray(sticker.options)) return rest;
+  const kept = await plainFor(op.statusId);
+  const options = sticker.options.length;
+  let choice: number | null = null;
+  if (cipher && typeof kept?.meta.pollKey === "string") choice = await openPollVote(kept.meta.pollKey, op.statusId, op.userId, cipher, options);
+  else if (self && typeof kept?.meta.key === "string") choice = await openOwnVote(kept.meta.key, self, options);
+  return choice === null ? rest : { ...rest, choice };
 }
 
 // What opening the operations needs from the screen: a message by its id (who sent it, and in which chat), the chat with an id
@@ -319,6 +378,8 @@ export async function openStatus(s: Status): Promise<Status> {
 export interface OpsContext {
   messageOf: (messageId: string) => Message | undefined;
   chatOf: (chatId: string) => Chat | undefined;
+  // A status update by its id, as this browser has it (for a poll sticker's votes).
+  statusOf?: (statusId: string) => Status | undefined;
   userId: string;
   lang: Lang;
 }
@@ -327,6 +388,8 @@ export interface OpsContext {
 // Operations without encrypted parts pass through.
 export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
   const out: Op[] = [];
+  // Updates opened in this batch, so a vote that comes along with its update finds it.
+  const fresh = new Map<string, Status>();
   for (const op of ops) {
     if (op.type === "chat" && op.patch.draftCipher !== undefined) {
       const { draftCipher, ...rest } = op.patch;
@@ -336,7 +399,11 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
     } else if (op.type === "broadcastMessage" && op.message.cipher) {
       out.push({ ...op, message: await openMessage(op.message) });
     } else if (op.type === "addStatus" && op.status.cipher !== undefined) {
-      out.push({ ...op, status: await openStatus(op.status) });
+      const status = await openStatus(op.status);
+      fresh.set(status.id, status);
+      out.push({ ...op, status });
+    } else if (op.type === "statusVote" && (op.cipher !== undefined || op.self !== undefined)) {
+      out.push(await openStatusVote(op, fresh.get(op.statusId) ?? ctx.statusOf?.(op.statusId)));
     } else if (op.type === "newChat" && (op.chat.nameCipher !== undefined || op.messages.some((m) => m.cipher))) {
       const chat = await openChatText(op.chat, ctx.lang);
       out.push({ ...op, chat, messages: await Promise.all(op.messages.map(openMessage)) });

@@ -368,10 +368,18 @@ export function sealKeyFor(payload: Payload, devices: Device[], chatId: string |
 
 // Seals a status update's key for everyone who may see the update: the devices the server lists for its audience, this person's
 // own other devices included (lib/server/e2e.ts, audienceDevicesOf). An update with nobody else to see it is sealed to nothing.
-export async function sealForAudience(payload: Payload): Promise<string> {
+// `own`, with the poster's id: what the poster's own other devices get instead of `payload` (the key of a poll sticker's results
+// travels only to them, lib/e2e/status-poll.ts). The two are sealed apart and joined into one envelope, whose entries the server
+// shares out by device as before, so each person keeps only the entries for their own devices.
+export async function sealForAudience(payload: Payload, own?: { payload: Payload; userId: string }): Promise<string> {
   const res = await statusAudienceDevices();
   if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
-  return sealText(JSON.stringify(payload), [], undefined, false, true, res.devices);
+  if (!own) return sealText(JSON.stringify(payload), [], undefined, false, true, res.devices);
+  const others = res.devices.filter((d) => d.userId !== own.userId);
+  const mine = res.devices.filter((d) => d.userId === own.userId);
+  const a = JSON.parse(await sealText(JSON.stringify(payload), [], undefined, false, true, others)) as Envelope;
+  const b = JSON.parse(await sealText(JSON.stringify(own.payload), [], undefined, false, true, mine)) as Envelope;
+  return JSON.stringify({ v: a.v, sd: a.sd, c: { ...a.c, ...b.c } });
 }
 
 // Seals one message's text again for the one device that asked for it (lib/e2e/resend.ts), with a fresh session.

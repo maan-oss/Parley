@@ -82,6 +82,10 @@ export type Op =
   | { type: "statusView"; statusId: Id; viewer: Id; at: number }
   // Someone reacts to a status update. The owner's copy lists it; the reactor's copy remembers their pick.
   | { type: "statusReact"; statusId: Id; userId: Id; emoji: string; at: number }
+  // Someone votes on an update's poll sticker (lib/e2e/status-poll.ts). The voter sends `cipher` (the vote sealed to the poll,
+  // which the owner's copy keeps) and `self` (their own pick under the update's key, which their own copy keeps). The browser
+  // that opens one turns it into `choice`.
+  | { type: "statusVote"; statusId: Id; userId: Id; at: number; cipher?: string; self?: string; choice?: number }
   // Hide or show a person's updates in your own Updates list.
   | { type: "muteUpdates"; userId: Id; value: boolean }
   | { type: "addCall"; call: CallLog }
@@ -507,6 +511,26 @@ export function reduce(state: State, op: Op): State {
             return { ...s, reactions: [...(s.reactions ?? []).filter((r) => r.id !== op.userId), { id: op.userId, emoji: op.emoji, at: op.at }] };
           }
           return op.userId === state.me.id ? { ...s, myReaction: op.emoji } : s;
+        }),
+      };
+
+    case "statusVote":
+      return {
+        ...state,
+        statuses: state.statuses.map((s) => {
+          if (s.id !== op.statusId) return s;
+          if (s.userId === state.me.id) {
+            // The owner's copy: the sealed vote (kept by the server), and once opened in the browser, the choice.
+            const next: Status = { ...s };
+            if (op.cipher !== undefined) next.votes = [...(s.votes ?? []).filter((v) => v.id !== op.userId), { id: op.userId, cipher: op.cipher, at: op.at }];
+            if (op.choice !== undefined) next.tally = [...(s.tally ?? []).filter((v) => v.id !== op.userId), { id: op.userId, choice: op.choice, at: op.at }];
+            return next;
+          }
+          if (op.userId !== state.me.id) return s;
+          const next: Status = { ...s };
+          if (op.self !== undefined) next.myVote = op.self;
+          if (op.choice !== undefined) next.myChoice = op.choice;
+          return next;
         }),
       };
 

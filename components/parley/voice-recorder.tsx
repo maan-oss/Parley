@@ -56,12 +56,12 @@ function micProblem(err: unknown): Failure {
 }
 
 // The levels heard while recording, squeezed into the bars a voice message shows.
-function toWave(levels: number[]): number[] {
-  if (!levels.length) return Array.from({ length: BARS }, () => 0.3);
+function toWave(levels: number[], bars = BARS): number[] {
+  if (!levels.length) return Array.from({ length: bars }, () => 0.3);
   const out: number[] = [];
-  for (let i = 0; i < BARS; i++) {
-    const from = Math.floor((i * levels.length) / BARS);
-    const to = Math.max(from + 1, Math.floor(((i + 1) * levels.length) / BARS));
+  for (let i = 0; i < bars; i++) {
+    const from = Math.floor((i * levels.length) / bars);
+    const to = Math.max(from + 1, Math.floor(((i + 1) * levels.length) / bars));
     const slice = levels.slice(from, to);
     out.push(slice.reduce((a, b) => Math.max(a, b), 0));
   }
@@ -76,13 +76,20 @@ export function useVoiceRecorder({
   onProblem,
   onLimit,
   transcribe = null,
+  bars = BARS,
 }: {
   onSend: (note: VoiceNote) => void;
   onProblem: (problem: Failure) => void;
   onLimit: () => void;
   // The language to write the words down in, or null to make no text.
   transcribe?: string | null;
+  // How many bars the finished recording's waveform has (a voice status shows more than a voice message).
+  bars?: number;
 }) {
+  const barsRef = useRef(bars);
+  useEffect(() => {
+    barsRef.current = bars;
+  });
   const [state, setState] = useState<RecorderPhase>({ phase: "idle" });
   const [levels, setLevels] = useState<number[]>([]);
   const [elapsed, setElapsed] = useState(0);
@@ -187,7 +194,7 @@ export function useVoiceRecorder({
       recorder.onstop = () => {
         const duration = Math.max(1, Math.round((Date.now() - current.startedAt) / 1000));
         const blob = new Blob(current.chunks, { type: recorder.mimeType || "audio/webm" });
-        const wave = toWave(current.levels);
+        const wave = toWave(current.levels, barsRef.current);
         const then = current.then;
         const transcript = current.transcript;
         current.transcript = null;

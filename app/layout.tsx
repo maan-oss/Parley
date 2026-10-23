@@ -1,9 +1,33 @@
 import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import {
+  Anek_Bangla,
+  Anek_Devanagari,
+  Anek_Gujarati,
+  Anek_Gurmukhi,
+  Anek_Kannada,
+  Anek_Malayalam,
+  Anek_Tamil,
+  Anek_Telugu,
+  Baloo_Bhai_2,
+  Baloo_Chettan_2,
+  Baloo_Da_2,
+  Baloo_Paaji_2,
+  Baloo_Tamma_2,
+  Baloo_Tammudu_2,
+  Baloo_Thambi_2,
   Caveat,
   Fraunces,
   JetBrains_Mono,
+  Kalam,
+  Noto_Serif_Bengali,
+  Noto_Serif_Devanagari,
+  Noto_Serif_Gujarati,
+  Noto_Serif_Gurmukhi,
+  Noto_Serif_Kannada,
+  Noto_Serif_Malayalam,
+  Noto_Serif_Tamil,
+  Noto_Serif_Telugu,
   Noto_Sans,
   Noto_Sans_Arabic,
   Noto_Sans_Bengali,
@@ -83,6 +107,40 @@ const statusCondensed = Oswald({ variable: "--font-status-condensed", subsets: [
 const statusMono = JetBrains_Mono({ variable: "--font-status-mono", subsets: ["latin"], weight: ["700"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
 const statusFaces = [statusSerif, statusHand, statusCondensed, statusMono].map((f) => f.variable).join(" ");
 
+// The same faces for the Indian scripts, so Hindi, Gujarati, Tamil, Bengali and the rest change with the face too rather than all
+// falling back to the plain sans: a serif (Noto Serif), a hand (Kalam for Devanagari, and Ek Type's rounded Baloo for the other
+// scripts, which have no hand of their own here) and a condensed (Ek Type's Anek, drawn narrow on its width axis). The typewriter
+// face has no Indian letters anywhere, so its words in those scripts take the plain sans (lib/look.ts leaves it out of the cycle
+// for them). Like the faces above, none is preloaded, and each is fetched only for letters in its own script.
+// (next/font wants each face as a const of its own, with its options written out.)
+const serifDeva = Noto_Serif_Devanagari({ subsets: ["devanagari"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifBeng = Noto_Serif_Bengali({ subsets: ["bengali"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifGujr = Noto_Serif_Gujarati({ subsets: ["gujarati"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifGuru = Noto_Serif_Gurmukhi({ subsets: ["gurmukhi"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifTaml = Noto_Serif_Tamil({ subsets: ["tamil"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifTelu = Noto_Serif_Telugu({ subsets: ["telugu"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifKnda = Noto_Serif_Kannada({ subsets: ["kannada"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifMlym = Noto_Serif_Malayalam({ subsets: ["malayalam"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handDeva = Kalam({ subsets: ["devanagari"], weight: ["700"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handBeng = Baloo_Da_2({ subsets: ["bengali"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handGujr = Baloo_Bhai_2({ subsets: ["gujarati"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handGuru = Baloo_Paaji_2({ subsets: ["gurmukhi"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handTaml = Baloo_Thambi_2({ subsets: ["tamil"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handTelu = Baloo_Tammudu_2({ subsets: ["telugu"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handKnda = Baloo_Tamma_2({ subsets: ["kannada"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const handMlym = Baloo_Chettan_2({ subsets: ["malayalam"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowDeva = Anek_Devanagari({ subsets: ["devanagari"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowBeng = Anek_Bangla({ subsets: ["bengali"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowGujr = Anek_Gujarati({ subsets: ["gujarati"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowGuru = Anek_Gurmukhi({ subsets: ["gurmukhi"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowTaml = Anek_Tamil({ subsets: ["tamil"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowTelu = Anek_Telugu({ subsets: ["telugu"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowKnda = Anek_Kannada({ subsets: ["kannada"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const narrowMlym = Anek_Malayalam({ subsets: ["malayalam"], weight: "variable", axes: ["wdth"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
+const serifIndic = [serifDeva, serifBeng, serifGujr, serifGuru, serifTaml, serifTelu, serifKnda, serifMlym];
+const handIndic = [handDeva, handBeng, handGujr, handGuru, handTaml, handTelu, handKnda, handMlym];
+const condensedIndic = [narrowDeva, narrowBeng, narrowGujr, narrowGuru, narrowTaml, narrowTelu, narrowKnda, narrowMlym];
+
 // The order matters. Sora first for Latin letters; then the Devanagari and Arabic faces themselves; then
 // Sora's metric-matched fallback. Each Noto font's own fallback (a local Arial) is left out: Arial has
 // Arabic letters on Windows and macOS and would win them before Noto Sans Arabic was reached.
@@ -91,6 +149,16 @@ function families(font: { style: { fontFamily: string } }) {
 }
 const [soraFace, ...soraFallback] = families(sora);
 const fontStack = [soraFace, families(devanagari)[0], families(arabic)[0], ...scriptFaces.map((f) => families(f)[0]), ...soraFallback, "system-ui", "sans-serif"].join(", ");
+
+// A status face's whole stack: the face for Latin letters, its Indian companions, then the app's own stack for every other script.
+const statusStack = (face: { style: { fontFamily: string } }, companions: { style: { fontFamily: string } }[]) =>
+  [families(face)[0], ...companions.map((f) => families(f)[0]), "var(--font-stack)"].join(", ");
+const statusStacks = {
+  "--font-status-serif-stack": statusStack(statusSerif, serifIndic),
+  "--font-status-hand-stack": statusStack(statusHand, handIndic),
+  "--font-status-condensed-stack": statusStack(statusCondensed, condensedIndic),
+  "--font-status-mono-stack": statusStack(statusMono, []),
+};
 
 // The description is the welcome screen's line, in the language the page is drawn in.
 export async function generateMetadata(): Promise<Metadata> {
@@ -138,7 +206,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       dir={dir}
       className={`${sora.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased`}
-      style={{ "--font-stack": fontStack } as CSSProperties}
+      style={{ "--font-stack": fontStack, ...statusStacks } as CSSProperties}
       suppressHydrationWarning
     >
       <head>

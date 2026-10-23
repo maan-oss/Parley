@@ -318,6 +318,8 @@ export const en = {
   "status.reactOwn": "You can’t react to your own update.",
   "status.replyOwn": "You can’t reply to your own update.",
   "status.replyInChat": "Reply to an update in your chat with the person who shared it.",
+  "status.voteOwn": "You can’t vote on your own poll.",
+  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.",
   "status.cantMute": "That can't be muted.",
   "calls.pickPerson": "Pick someone to call.",
   "calls.pickTime": "Pick a time.",

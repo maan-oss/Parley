@@ -3,18 +3,20 @@
 import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { useEffect, useId, useMemo, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { Bell, BellOff, Camera, ChevronDown, CircleDashed, Lock, MessageCircle, MoreHorizontal, Pencil, Plus, RotateCw, X, ArrowLeft } from "lucide-react";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { BarChart3, Bell, BellOff, Camera, ChevronDown, CircleDashed, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { statusBackground } from "@/lib/look";
-import { STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive } from "@/lib/status";
-import type { Id, Status, User } from "@/lib/types";
+import { isLightStatus, statusBackground } from "@/lib/look";
+import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive } from "@/lib/status";
+import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp } from "./provider";
 import { statusRingFade, progressSpring, ActionMenu, Avatar, Button, Empty, IconButton, spring, useNow } from "./ui";
 import { ScrollPage } from "./shell";
 import { useFileInput } from "./pickers";
-import { PhotoComposer, TextComposer, VideoComposer, discardStatus, readVideo, retryStatus, usePendingStatuses, type PendingStatus, type PickedVideo } from "./status-composer";
+import { PhotoComposer, TextComposer, VideoComposer, discardStatus, readVideo, retryStatus, usePendingStatuses, type PendingStatus, type PickedVideo, type TextStart } from "./status-composer";
+import { CollageComposer } from "./status-collage";
+import { VoiceComposer, WaveBars, type VoiceTake } from "./status-voice";
 import { StatusViewer, StatusWords, useStatusTime } from "./status-viewer";
 import { useI18n } from "./i18n";
 
@@ -30,7 +32,14 @@ interface Person {
   unseen: number;
 }
 
-type Compose = { mode: "text" } | { mode: "photo"; file: File } | { mode: "video"; video: PickedVideo } | null;
+type Reshare = StatusMeta["reshare"];
+type Compose =
+  | { mode: "text"; start?: TextStart }
+  | { mode: "photo"; file: File; reshare?: Reshare }
+  | { mode: "video"; video: PickedVideo; reshare?: Reshare }
+  | { mode: "voice"; bg?: string; take?: VoiceTake; reshare?: Reshare }
+  | { mode: "collage"; files: File[] }
+  | null;
 
 // What the list shows while the viewer is open and just after: the updates and people as they were when it
 // opened. When it closes, the rings turn grey, and a moment later people move from Recent to Viewed.
@@ -58,7 +67,12 @@ export function UpdatesScreen() {
   const mine = useMemo(() => live.filter((s) => s.userId === meId).sort((a, b) => a.createdAt - b.createdAt), [live, meId]);
   const people = useMemo(() => {
     const by = new Map<Id, Status[]>();
-    for (const s of live) if (s.userId !== meId) by.set(s.userId, [...(by.get(s.userId) ?? []), s]);
+    for (const s of live) {
+      if (s.userId === meId) continue;
+      const list = by.get(s.userId);
+      if (list) list.push(s);
+      else by.set(s.userId, [s]);
+    }
     const out: Person[] = [];
     for (const [id, items] of by) {
       const user = state.users[id];
@@ -83,13 +97,26 @@ export function UpdatesScreen() {
   }, [snap, viewing]);
 
   // Opening someone plays their updates from the first one not yet seen, then carries on through the people after
-  // them. The viewer grows out of their picture.
-  const open = (section: Person[], person: Person, e: ReactMouseEvent<HTMLElement>) => {
-    const run = section.slice(section.indexOf(person));
-    const first = person.items.findIndex((s) => !s.viewed);
-    setSnap({ seen: new Set(live.filter((s) => s.viewed).map((s) => s.id)), recent: new Set(recent.map((p) => p.user.id)) });
-    setViewing({ ids: run.flatMap((p) => p.items.map((s) => s.id)), start: Math.max(0, first), origin: originOf(e) });
-  };
+  // them. The viewer grows out of their picture. Read through a ref, so each row keeps the same handler.
+  const sections = useRef({ recent, seen, quiet, live });
+  useEffect(() => {
+    sections.current = { recent, seen, quiet, live };
+  });
+  const open = useCallback((section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => {
+    const s = sections.current;
+    const list = s[section];
+    const at = list.findIndex((p) => p.user.id === personId);
+    if (at === -1) return;
+    const run = list.slice(at);
+    const first = list[at].items.findIndex((x) => !x.viewed);
+    setSnap({ seen: new Set(s.live.filter((x) => x.viewed).map((x) => x.id)), recent: new Set(s.recent.map((p) => p.user.id)) });
+    setViewing({ ids: run.flatMap((p) => p.items.map((x) => x.id)), start: Math.max(0, first), origin: originOf(e) });
+  }, []);
+  const openMenu = useCallback((personId: Id, anchor: { x: number; y: number } | null) => {
+    const s = sections.current;
+    const person = [...s.recent, ...s.seen, ...s.quiet].find((p) => p.user.id === personId);
+    if (person) setMenu({ person, anchor });
+  }, []);
   const openMine = (e: ReactMouseEvent<HTMLElement>) => setViewing({ ids: mine.map((s) => s.id), start: 0, origin: originOf(e) });
   const closeViewer = () => {
     setViewing(null);
@@ -110,18 +137,32 @@ export function UpdatesScreen() {
     router.push(`/chats/${chatId}`);
   };
 
-  // One picker for photos and videos, wherever it's opened from.
-  const choose = async (file: File) => {
+  // One picker for photos and videos, wherever it's opened from. Two or more photos picked together make a collage.
+  const videoProblem = (reason: "type" | "size" | "length" | "unreadable") => {
+    if (reason === "type") toast(t("status.compose.videoType"));
+    else if (reason === "size") toast(t("status.compose.videoSize", { size: t("common.size.megabytes", { n: STATUS_VIDEO_MAX_BYTES / 1024 / 1024 }) }));
+    else if (reason === "length") toast(t("status.compose.lengthUnknown"));
+    else toast(t("status.compose.unreadable"));
+  };
+  const choose = async (files: File[]) => {
+    const photos = files.filter((f) => f.type.startsWith("image/"));
+    if (photos.length >= COLLAGE_MIN) return setCompose({ mode: "collage", files: photos });
+    const file = files[0];
+    if (!file) return;
     if (file.type.startsWith("image/")) return setCompose({ mode: "photo", file });
     const res = await readVideo(file);
     if (res.ok) return setCompose({ mode: "video", video: res.video });
-    if (res.reason === "type") toast(t("status.compose.videoType"));
-    else if (res.reason === "size") toast(t("status.compose.videoSize", { size: t("common.size.megabytes", { n: STATUS_VIDEO_MAX_BYTES / 1024 / 1024 }) }));
-    else if (res.reason === "length") toast(t("status.compose.lengthUnknown"));
-    else toast(t("status.compose.unreadable"));
+    videoProblem(res.reason);
   };
-  const media = useFileInput(`image/*,${STATUS_VIDEO_TYPES.join(",")}`, false, (files) => {
-    if (files[0]) void choose(files[0]);
+  const media = useFileInput(`image/*,${STATUS_VIDEO_TYPES.join(",")}`, true, (files) => void choose([...files]));
+  // The photos for a collage: from the Layout button, or more for a collage already open.
+  const moreFor = useRef<((files: File[]) => void) | null>(null);
+  const layoutPicker = useFileInput("image/*", true, (files) => {
+    const list = [...files];
+    const take = moreFor.current;
+    moreFor.current = null;
+    if (take) return take(list);
+    setCompose({ mode: "collage", files: list });
   });
   // The clip's address is freed once the composer showing it has gone.
   useEffect(() => {
@@ -131,6 +172,53 @@ export function UpdatesScreen() {
     };
   }, [compose]);
 
+  // Reshare an update that mentioned you, with whose it was: its words and look, or its picture, clip or sound, fetched
+  // through the service worker (which opens it) and shared again as your own, under a key of your own.
+  const reshare = useCallback(
+    async (s: Status) => {
+      const owner = state.users[s.userId];
+      const from = { id: s.userId, name: owner?.name ?? t("common.someone") };
+      setViewing(null);
+      if (s.kind === "text") return setCompose({ mode: "text", start: { body: s.body, bg: s.bg, font: s.meta?.font, preview: s.meta?.preview, reshare: from } });
+      try {
+        const res = await fetch(s.body);
+        if (!res.ok) throw new Error(String(res.status));
+        const blob = await res.blob();
+        if (s.kind === "voice") return setCompose({ mode: "voice", bg: s.bg, take: { blob, duration: s.meta?.duration ?? 0, wave: s.meta?.wave ?? [] }, reshare: from });
+        const type = blob.type || (s.kind === "video" ? "video/mp4" : "image/jpeg");
+        const file = new File([blob], s.kind === "video" ? "status.mp4" : "status.jpg", { type });
+        if (s.kind === "photo") return setCompose({ mode: "photo", file, reshare: from });
+        const read = await readVideo(file);
+        if (read.ok) return setCompose({ mode: "video", video: read.video, reshare: from });
+        videoProblem(read.reason);
+      } catch {
+        toast(t("status.reshare.failed"));
+      }
+    },
+    // The helpers above read the latest state when called.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state.users, t, toast],
+  );
+  // From a mention note in a chat: /updates?view=<id> opens the update, /updates?reshare=<id> reshares it.
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("reshare") ?? params.get("view");
+    if (!id) return;
+    const s = state.statuses.find((x) => x.id === id);
+    if (!s) return;
+    asked.current = true;
+    router.replace("/updates");
+    const person = state.statuses.filter((x) => x.userId === s.userId && isLive(x)).sort((a, b) => a.createdAt - b.createdAt);
+    // Opened once the screen has drawn, as a tap on the update would.
+    window.setTimeout(() => {
+      if (s.meta?.undecryptable || !isLive(s)) return toast(t("status.reshare.gone"));
+      if (params.has("reshare")) return void reshare(s);
+      setViewing({ ids: person.map((x) => x.id), start: Math.max(0, person.findIndex((x) => x.id === s.id)), origin: null });
+    }, 0);
+  }, [state.statuses, reshare, router, toast, t]);
+
   // Off in Settings → Chats: this screen goes back to the chat list, and shows nothing meanwhile.
   const showUpdates = state.settings.showUpdates;
   useEffect(() => {
@@ -138,11 +226,11 @@ export function UpdatesScreen() {
   }, [showUpdates, router]);
   if (!showUpdates) return null;
 
-  const rows = (section: Person[], dim = false) => (
+  const rows = (key: "recent" | "seen" | "quiet", section: Person[], dim = false) => (
     <ul role="list" className="md:mx-2">
       <AnimatePresence initial={false}>
         {section.map((p) => (
-          <PersonRow key={p.user.id} person={p} dim={dim} now={now} shownSeen={shownSeen} onOpen={(e) => open(section, p, e)} onMenu={(anchor) => setMenu({ person: p, anchor })} />
+          <PersonRow key={p.user.id} section={key} person={p} dim={dim} now={now} seenKey={p.items.map((s) => (dim || shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
         ))}
       </AnimatePresence>
     </ul>
@@ -157,6 +245,7 @@ export function UpdatesScreen() {
       </header>
       <ScrollPage>
         {media.input}
+        {layoutPicker.input}
         <MyStatusRow
           mine={mine}
           pending={pending}
@@ -168,9 +257,9 @@ export function UpdatesScreen() {
 
         <LayoutGroup>
           {recent.length > 0 && <SectionHeading>{t("status.recent")}</SectionHeading>}
-          {recent.length > 0 && rows(recent)}
+          {recent.length > 0 && rows("recent", recent)}
           {seen.length > 0 && <SectionHeading>{t("status.viewed")}</SectionHeading>}
-          {seen.length > 0 && rows(seen)}
+          {seen.length > 0 && rows("seen", seen)}
 
           {quiet.length > 0 && (
             <motion.div layout="position" transition={spring}>
@@ -187,7 +276,7 @@ export function UpdatesScreen() {
               <AnimatePresence initial={false}>
                 {showMuted && (
                   <motion.div key="muted" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
-                    {rows(quiet, true)}
+                    {rows("quiet", quiet, true)}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -226,13 +315,34 @@ export function UpdatesScreen() {
         }
       />
 
-      {viewing && <StatusViewer key={`${viewing.ids[0]}-${viewing.start}`} ids={viewing.ids} start={viewing.start} origin={viewing.origin} onClose={closeViewer} />}
+      {viewing && <StatusViewer key={`${viewing.ids[0]}-${viewing.start}`} ids={viewing.ids} start={viewing.start} origin={viewing.origin} onClose={closeViewer} onReshare={(s) => void reshare(s)} />}
 
       <AnimatePresence>
-        {compose?.mode === "text" && <TextComposer key="text" onClose={() => setCompose(null)} onMedia={() => media.open()} />}
-        {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} onClose={() => setCompose(null)} onPickAnother={() => media.open()} />}
+        {compose?.mode === "text" && (
+          <TextComposer
+            key="text"
+            start={compose.start}
+            onClose={() => setCompose(null)}
+            onMedia={() => media.open()}
+            onLayout={() => layoutPicker.open()}
+            onVoice={(bg) => setCompose({ mode: "voice", bg })}
+          />
+        )}
+        {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} onClose={() => setCompose(null)} onPickAnother={() => media.open()} />}
+        {compose?.mode === "voice" && <VoiceComposer key="voice" initialBg={compose.bg} take={compose.take} reshare={compose.reshare} onClose={() => setCompose(null)} />}
+        {compose?.mode === "collage" && (
+          <CollageComposer
+            key="collage"
+            files={compose.files}
+            onClose={() => setCompose(null)}
+            onAddMore={(take) => {
+              moreFor.current = take;
+              layoutPicker.open();
+            }}
+          />
+        )}
       </AnimatePresence>
-      {compose?.mode === "photo" && <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} onClose={() => setCompose(null)} />}
+      {compose?.mode === "photo" && <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} onClose={() => setCompose(null)} />}
     </>
   );
 }
@@ -245,13 +355,15 @@ function originOf(e: ReactMouseEvent<HTMLElement>) {
   return { x: r.left, y: r.top, w: r.width, h: r.height };
 }
 
-function SectionHeading({ children }: { children: ReactNode }) {
+// A heading in the list. It moves with the rows (layout), and draws again only when its words change: a layout member that
+// draws again makes every row in the group measure itself, which a long list shouldn't pay for on every change.
+const SectionHeading = memo(function SectionHeading({ children }: { children: ReactNode }) {
   return (
     <motion.h3 layout="position" transition={spring} className="px-5 pt-6 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">
       {children}
     </motion.h3>
   );
-}
+});
 
 // ----- The ring and the picture in it -----
 
@@ -336,17 +448,30 @@ function StatusRing({
   );
 }
 
-// An update as a small round picture: the words on their background, the photo, or a video's still frame.
+// An update as a small round picture: the words on their background, the photo, a video's still frame, or a voice update's
+// waveform on its colour. A text update that is only a sticker shows the sticker's question.
 function StatusThumb({ status, size, dim = false, owner }: { status: Status; size: number; dim?: boolean; owner: Id }) {
+  const coloured = status.kind === "text" || status.kind === "voice";
+  const sticker = status.meta?.sticker;
+  const light = isLightStatus(status.bg);
   return (
     <span
       data-status-thumb={owner}
       className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full transition-[opacity,filter] duration-300", dim && "opacity-55 saturate-50")}
-      style={{ width: size, height: size, background: status.kind === "text" ? statusBackground(status.bg) : "#12110f" }}
+      style={{ width: size, height: size, background: coloured ? statusBackground(status.bg) : "#12110f" }}
     >
       {status.kind === "text" ? (
-        <span className="line-clamp-4 px-[14%]">
-          <StatusWords status={status} scale={size / 300} />
+        status.body ? (
+          <span className="line-clamp-4 px-[14%]">
+            <StatusWords status={status} scale={size / 300} />
+          </span>
+        ) : sticker ? (
+          <span className={light ? "text-[#1d1b18]" : "text-white"}>{sticker.kind === "poll" ? <BarChart3 size={size * 0.4} strokeWidth={2} /> : <MessageCircleQuestion size={size * 0.4} strokeWidth={2} />}</span>
+        ) : null
+      ) : status.kind === "voice" ? (
+        <span className={cn("flex flex-col items-center gap-0.5", light ? "text-[#1d1b18]" : "text-white")}>
+          <Mic size={size * 0.3} strokeWidth={2} />
+          {status.meta?.wave && <WaveBars wave={status.meta.wave.filter((_, i) => i % 4 === 0)} progress={1} light={light} className="h-[22%] w-[60%] gap-[1.5px] [&>span]:w-[2px]" />}
         </span>
       ) : (
         <>
@@ -378,17 +503,22 @@ function MyStatusRow({
   onMedia: () => void;
 }) {
   const { state } = useApp();
-  const { t, locale } = useI18n();
+  const { t, locale, errorText } = useI18n();
   const when = useStatusTime();
   const me = state.me;
   const failed = pending.filter((p) => p.error);
+  // A network failure is worth another try; anything else (a video still too big once made smaller) says why.
+  const reason = failed[0]?.error;
+  const lasting = !!reason?.code && reason.code !== "network";
   const going = pending.find((p) => !p.error);
   const shown = failed[0] ?? going;
   const latest = mine[mine.length - 1];
   const percent = going ? new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(going.progress) : "";
 
   const subtitle = failed.length ? (
-    <span className="text-(--danger)">{t("status.mine.failed")}</span>
+    <span className="text-(--danger)" data-status-error={reason?.code ?? "unknown"}>
+      {lasting && reason ? errorText(reason) : t("status.mine.failed")}
+    </span>
   ) : going ? (
     t("status.mine.sending", { percent })
   ) : mine.length ? (
@@ -400,9 +530,13 @@ function MyStatusRow({
 
   const picture = shown ? (
     <StatusRing segments={[]} size={52} progress={shown.error ? null : shown.progress} failed={!!shown.error}>
-      <span data-status-thumb={me.id} className="relative block size-[52px] overflow-hidden rounded-full bg-[#12110f]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shown.preview} alt="" className="size-full object-cover" />
+      <span data-status-thumb={me.id} className="relative grid size-[52px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
+        {shown.preview ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={shown.preview} alt="" className="size-full object-cover" />
+        ) : (
+          <Mic size={20} strokeWidth={2} className={isLightStatus(shown.bg) ? "text-[#1d1b18]" : "text-white"} />
+        )}
         {shown.error && (
           <span className="absolute inset-0 grid place-items-center bg-black/45 text-white">
             <RotateCw size={20} strokeWidth={2.2} />
@@ -467,72 +601,103 @@ function MyStatusRow({
 
 // ----- Someone else -----
 
-function PersonRow({
-  person,
-  dim,
-  now,
-  shownSeen,
-  onOpen,
-  onMenu,
-}: {
-  person: Person;
-  dim: boolean;
-  now: number | null;
-  shownSeen: (s: Status) => boolean;
-  onOpen: (e: ReactMouseEvent<HTMLElement>) => void;
-  onMenu: (anchor: { x: number; y: number } | null) => void;
-}) {
-  const { t, dir } = useI18n();
-  const when = useStatusTime();
-  const { user, latest: s, items } = person;
-  const what = s.meta?.undecryptable ? t("thread.waiting") : s.kind === "photo" ? t("status.tile.photo") : s.kind === "video" ? t("status.tile.video") : s.body;
-  const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
-  return (
-    <motion.li
-      layout="position"
-      layoutId={`status-person-${user.id}`}
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={spring}
-    >
-      <div
-        className="group flex items-center gap-1 px-3 select-none [-webkit-touch-callout:none] md:rounded-2xl md:px-1"
-        onContextMenu={(e) => {
-          e.preventDefault();
-          onMenu({ x: e.clientX, y: e.clientY });
-        }}
+// One person's row. It draws again only when what it shows changes (their updates, how each is seen, the minute), so a
+// long list stays quick while messages and presence change around it.
+const PersonRow = memo(
+  function PersonRow({
+    section,
+    person,
+    dim,
+    now,
+    seenKey,
+    onOpen,
+    onMenu,
+  }: {
+    section: "recent" | "seen" | "quiet";
+    person: Person;
+    dim: boolean;
+    now: number | null;
+    // Whether each update shows as seen, one digit each.
+    seenKey: string;
+    onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void;
+    onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void;
+  }) {
+    const { t, dir } = useI18n();
+    const when = useStatusTime();
+    const { user, latest: s, items } = person;
+    const sticker = s.meta?.sticker;
+    const what = s.meta?.undecryptable
+      ? t("thread.waiting")
+      : s.kind === "photo"
+        ? s.meta?.collage
+          ? t("status.tile.collage")
+          : t("status.tile.photo")
+        : s.kind === "video"
+          ? t("status.tile.video")
+          : s.kind === "voice"
+            ? t("status.tile.voice")
+            : s.body || (sticker?.kind === "question" ? sticker.prompt : sticker?.kind === "poll" ? sticker.question : "");
+    const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
+    return (
+      <motion.li
+        layout="position"
+        layoutId={`status-person-${user.id}`}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={spring}
       >
-        <button
-          type="button"
-          onClick={onOpen}
-          aria-label={label}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-1.5 text-start transition-colors outline-none hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
-        >
-          <StatusRing segments={items.map((it) => ({ id: it.id, seen: dim || shownSeen(it) }))} size={52}>
-            <StatusThumb status={s} size={52} dim={dim} owner={user.id} />
-          </StatusRing>
-          <span className={cn("min-w-0 flex-1 transition-opacity duration-300", dim && "opacity-60")}>
-            <span className="block truncate text-[15.5px] font-semibold">{user.name}</span>
-            <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground">
-              {when(s.createdAt, now)}
-            </span>
-          </span>
-        </button>
-        <button
-          type="button"
-          aria-label={t("status.tile.more", { name: user.name })}
-          title={t("status.tile.more", { name: user.name })}
-          aria-haspopup="menu"
-          onClick={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            onMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+        <div
+          className="group flex items-center gap-1 px-3 select-none [-webkit-touch-callout:none] md:rounded-2xl md:px-1"
+          onContextMenu={(e) => {
+            e.preventDefault();
+            onMenu(user.id, { x: e.clientX, y: e.clientY });
           }}
-          className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,opacity] duration-fast hover:bg-foreground/[0.07] hover:text-foreground md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
         >
-          <MoreHorizontal size={19} />
-        </button>
-      </div>
-    </motion.li>
-  );
-}
+          <button
+            type="button"
+            onClick={(e) => onOpen(section, user.id, e)}
+            aria-label={label}
+            className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-1.5 text-start transition-colors outline-none hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+          >
+            <StatusRing segments={items.map((it, i) => ({ id: it.id, seen: seenKey[i] === "1" }))} size={52}>
+              <StatusThumb status={s} size={52} dim={dim} owner={user.id} />
+            </StatusRing>
+            <span className={cn("min-w-0 flex-1 transition-opacity duration-300", dim && "opacity-60")}>
+              <span className="block truncate text-[15.5px] font-semibold">{user.name}</span>
+              <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground">
+                {when(s.createdAt, now)}
+              </span>
+            </span>
+          </button>
+          <button
+            type="button"
+            aria-label={t("status.tile.more", { name: user.name })}
+            title={t("status.tile.more", { name: user.name })}
+            aria-haspopup="menu"
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+            }}
+            className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,opacity] duration-fast hover:bg-foreground/[0.07] hover:text-foreground md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+          >
+            <MoreHorizontal size={19} />
+          </button>
+        </div>
+      </motion.li>
+    );
+  },
+  (a, b) =>
+    a.section === b.section &&
+    a.dim === b.dim &&
+    a.now === b.now &&
+    a.seenKey === b.seenKey &&
+    a.onOpen === b.onOpen &&
+    a.onMenu === b.onMenu &&
+    a.person.user.id === b.person.user.id &&
+    a.person.user.name === b.person.user.name &&
+    a.person.user.photo === b.person.user.photo &&
+    a.person.user.hue === b.person.user.hue &&
+    a.person.items.length === b.person.items.length &&
+    a.person.items.every((s, i) => s === b.person.items[i]),
+);
