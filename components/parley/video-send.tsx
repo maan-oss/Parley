@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Send, Video, Volume2, VolumeX, X } from "lucide-react";

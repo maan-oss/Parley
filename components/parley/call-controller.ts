@@ -1,3 +1,4 @@
+import { EMPTY_CALL } from "./call-idle";
 import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload } from "@/lib/protocol";
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
@@ -90,38 +91,6 @@ interface CallApi {
 const LESS_VIDEO_BPS = 300_000;
 const LESS_AUDIO_BPS = 32_000;
 
-const EMPTY: CallView = {
-  phase: "idle",
-  callId: null,
-  other: null,
-  media: "voice",
-  direction: "out",
-  muted: false,
-  cameraOff: false,
-  cameraOn: false,
-  sharing: false,
-  screenStream: null,
-  facing: "user",
-  remoteVideo: false,
-  remoteScreen: false,
-  startedAt: null,
-  endedAt: null,
-  localStream: null,
-  remoteStream: null,
-  endReason: null,
-  error: null,
-  remoteMuted: false,
-  reactions: [],
-  reconnecting: false,
-  hand: false,
-  remoteHand: false,
-  quality: null,
-  calleeBusy: false,
-  waiting: null,
-  movedTo: null,
-  screening: null,
-  reason: null,
-};
 
 // The longest reason a screened caller can give.
 export const MAX_REASON_CHARS = 300;
@@ -154,7 +123,7 @@ export function hasRelay(servers: RTCIceServer[]): boolean {
 }
 
 export class CallController {
-  private view: CallView = EMPTY;
+  private view: CallView = EMPTY_CALL;
   private listeners = new Set<() => void>();
   private pc: RTCPeerConnection | null = null;
   private videoSender: RTCRtpSender | null = null;
@@ -312,7 +281,7 @@ export class CallController {
     const { callId, phase } = this.view;
     if (callId && phase !== "ended" && phase !== "idle") await this.api.hangUp(callId).catch(() => {});
     this.teardown();
-    this.set({ ...EMPTY, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
+    this.set({ ...EMPTY_CALL, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
     await this.accept(options);
     return waiting.from;
   }
@@ -336,7 +305,7 @@ export class CallController {
   // Leaves this connection quietly (no "Call ended"): the call goes on in the room.
   private moveTo(linkId: string) {
     this.teardown();
-    this.set({ ...EMPTY, movedTo: linkId });
+    this.set({ ...EMPTY_CALL, movedTo: linkId });
   }
 
   // Call waiting: turns the call ringing down, and this one goes on.
@@ -568,7 +537,7 @@ export class CallController {
   // Returns the controller to idle once the person has seen how a call ended.
   reset() {
     this.teardown();
-    this.set({ ...EMPTY, startedAt: null });
+    this.set({ ...EMPTY_CALL, startedAt: null });
   }
 
   // ----- Server events -----
@@ -890,7 +859,7 @@ export class CallController {
       endedAt: Date.now(),
       callId: this.view.callId,
     });
-    if (waiting) this.set({ ...EMPTY, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
+    if (waiting) this.set({ ...EMPTY_CALL, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
   }
 
   private teardown() {

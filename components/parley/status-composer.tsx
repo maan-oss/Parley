@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Camera, ChevronDown, Clock3, Lock, Send, Smile, Video, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";

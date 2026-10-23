@@ -36,7 +36,6 @@ import {
   communityGroups,
   listCommunities,
   setCommunityMembership,
-  setTyping as setTypingEngine,
   contactsOf,
   joinRequestsFor,
   decideJoin,
@@ -121,7 +120,7 @@ import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/gue
 import { purgeVault } from "@/lib/server/vault";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
-import type { GroupKeyRow, SealedSignal, TypingKind } from "@/lib/protocol";
+import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
@@ -904,14 +903,6 @@ export async function groupsInCommunity(communityId: string) {
   const userId = await requireUser();
   if (!userId) return [];
   return await communityGroups(userId, communityId);
-}
-
-// Typing, recording a voice or video message, or neither (null). The browser refreshes it every few seconds while it
-// lasts; the server ends it by itself when the refreshes stop.
-export async function sendTyping(chatId: string, kind: TypingKind | null): Promise<void> {
-  const userId = await requireUser();
-  if (!userId || typeof chatId !== "string") return;
-  await setTypingEngine(userId, chatId, kind === "typing" || kind === "recording" || kind === "recordingVideo" ? kind : null);
 }
 
 // The card of someone the Calls screen can call, as this account sees it. Calling them makes them a contact (startCall).

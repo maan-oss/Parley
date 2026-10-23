@@ -66,9 +66,11 @@ try {
     // The browser's memory cache would serve the scripts this page already has, and the hold would never see them.
     const cdp = await ctx.newCDPSession(p);
     await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+    // The app fetches more code once it has settled (lazy.tsx), so a script can still be held when the page closes: its
+    // request is gone by then, and that is fine.
     await p.route("**/_next/static/**/*.js", async (route) => {
       await new Promise((r) => setTimeout(r, HOLD_MS));
-      await route.continue();
+      await route.continue().catch(() => {});
     });
     // The page is opened by its own navigation, not goto(): the shared helper waits for hydration after a goto(), and this
     // test has to look at the page before it hydrates. The navigation may end the script that started it.

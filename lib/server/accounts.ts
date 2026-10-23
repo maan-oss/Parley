@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { all, one, run } from "./pg";
-import { docPrivacy } from "./docs";
-import { visibleTo } from "./contacts";
+import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy } from "./docs";
+import { listedBy, visibleTo } from "./contacts";
 import { randomToken, sha256 } from "./security";
 import { dropSessions, isOnline } from "./bus";
 import type { User, Visibility } from "../types";
@@ -70,6 +70,53 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     isMe: self,
     ...(row.id.startsWith("gu_") ? { guest: true } : {}),
   };
+}
+
+// userFor for many people at once, with the same rules: a handful of queries in all, however many people there are, instead of
+// several for each one. Opening the app projects everyone in the person's chats and statuses (lib/server/projection.ts), which
+// for a busy account is hundreds of people. People who don't exist are left out. The result keeps the order of `targetIds`.
+export async function usersFor(viewerId: string, targetIds: Iterable<string>): Promise<User[]> {
+  const ids = [...new Set(targetIds)];
+  if (ids.length === 0) return [];
+  const others = ids.filter((id) => id !== viewerId);
+  const [rows, privacy, blockedBy, listing] = await Promise.all([
+    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, banner, last_seen FROM users WHERE id = ANY(?::text[])", [ids]),
+    docPrivacies([...others, viewerId]),
+    others.length ? all<{ user_id: string }>("SELECT user_id FROM blocks WHERE blocked_id = ? AND user_id = ANY(?::text[])", [viewerId, others]) : [],
+    // The people who have the viewer on their contact list (contacts.ts isContact, asked of every owner at once).
+    others.length ? listedBy(viewerId) : [],
+  ]);
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const blocked = new Set(blockedBy.map((r) => r.user_id));
+  const listed = new Set(listing);
+  const online = new Map(await Promise.all(others.map(async (id) => [id, await isOnline(id)] as const)));
+  const reciprocal = privacy.get(viewerId)?.lastSeen === "nobody";
+  const out: User[] = [];
+  for (const id of ids) {
+    const row = byId.get(id);
+    if (!row) continue;
+    const self = id === viewerId;
+    const rules = privacy.get(id) ?? PRIVACY_DEFAULTS;
+    // contacts.ts visibleTo, with the block and the contact list already read.
+    const may = (rule: Visibility) => self || (rule !== "nobody" && !blocked.has(id) && (rule === "everyone" || listed.has(id)));
+    const seen = may(rules.lastSeen);
+    const photoOk = may(rules.photo);
+    out.push({
+      id: row.id,
+      name: row.name,
+      handle: row.handle,
+      phone: self ? row.phone ?? "" : "",
+      hue: row.hue,
+      about: may(rules.about) ? row.about : "",
+      photo: row.photo && photoOk ? `/media/${row.photo}` : "",
+      banner: row.banner && photoOk ? `/media/${row.banner}` : "",
+      online: self ? true : (online.get(id) ?? false) && seen,
+      lastSeen: self || !seen || (!self && reciprocal) ? null : row.last_seen,
+      isMe: self,
+      ...(row.id.startsWith("gu_") ? { guest: true } : {}),
+    });
+  }
+  return out;
 }
 
 export async function touchLastSeen(userId: string): Promise<void> {
@@ -202,12 +249,10 @@ export async function usersByPhones(viewerId: string, phones: string[]): Promise
          AND id NOT IN (SELECT user_id FROM blocks WHERE blocked_id = ?)`,
     [viewerId, ...phones, viewerId, viewerId],
   );
-  const found: User[] = [];
-  for (const row of rows) {
-    const user = await userFor(viewerId, row.id);
-    if (user) found.push(user);
-  }
-  return found;
+  return usersFor(
+    viewerId,
+    rows.map((r) => r.id),
+  );
 }
 
 // LIKE patterns treat % and _ as wildcards; a person's search means them literally.

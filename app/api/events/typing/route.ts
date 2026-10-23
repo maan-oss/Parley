@@ -1,0 +1,27 @@
+import { sessionForCheckIn } from "@/lib/server/accounts";
+import { setTyping } from "@/lib/server/engine";
+import { isGuestId } from "@/lib/server/guests";
+import { fromOwnPage } from "@/lib/server/uploads";
+import type { TypingKind } from "@/lib/protocol";
+
+const KINDS: readonly TypingKind[] = ["typing", "recording", "recordingVideo"];
+
+// "Typing…" and "Recording…": a hint the box sends every few seconds while it lasts, and once when it stops. It comes
+// here rather than as a server action because the browser runs server actions one at a time, so a hint still on its way
+// would hold up the message sent after it. Only the chat and the kind come in, never what is being typed. The session is
+// read the way check-ins read it (cached for a minute), since this is asked for often.
+export async function POST(request: Request) {
+  if (!fromOwnPage(request)) return new Response(null, { status: 403 });
+  const session = await sessionForCheckIn();
+  if (!session || isGuestId(session.userId)) return new Response(null, { status: 401 });
+  let body: { chatId?: unknown; kind?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+  if (typeof body.chatId !== "string" || body.chatId.length > 200) return new Response(null, { status: 400 });
+  const kind = KINDS.find((k) => k === body.kind) ?? null;
+  await setTyping(session.userId, body.chatId, kind);
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { buzz } from "@/lib/buzz";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import * as motion from "motion/react-m";
+import { springTo } from "./motion-lazy";
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee } from "lucide-react";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -19,17 +21,17 @@ import { isMuted, muteLeftShort } from "@/lib/mute";
 import type { Chat, ChatFolder, Message, State } from "@/lib/types";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import type { TypingKind } from "@/lib/protocol";
-import { useApp } from "./provider";
+import { useApp, useOutbox, useTyping } from "./provider";
 import { hasFreshUpdates } from "@/lib/status";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow } from "./ui";
-import { ActivityMark, activityLine, placeLabel } from "./messages";
-import { ConfirmSheet } from "./thread";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
+import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
-import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked } from "./chat-controls";
-import { BroadcastSection } from "./broadcast";
+import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
+import { BroadcastSection } from "./broadcast-list";
 import { FolderSheet } from "./folders";
 import { useI18n } from "./i18n";
-import { useImportedCount } from "./import-chats";
+import { useImportedCount } from "./imported-count";
+import { whenIdle } from "./lazy";
 import { SIDEBAR_ITEMS } from "./shell";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
@@ -83,6 +85,10 @@ export function previewOf(m: Message | undefined, state: State, now: number | nu
 
 const MAX_SHORTCUTS = 6;
 
+// A chat is what's opened next from the list. Its screen's code (thread.tsx, and broadcast.tsx for a list) is fetched
+// and run once the list has settled, so the first chat opens without waiting for it.
+const loadThread = () => Promise.all([import("./thread"), import("./broadcast")]);
+
 const FILTERS: { value: State["settings"]["listFilter"]; label: "chats.filter.all" | "chats.filter.unread" | "chats.filter.groups" | "chats.filter.personal" }[] = [
   { value: "all", label: "chats.filter.all" },
   { value: "unread", label: "chats.filter.unread" },
@@ -111,10 +117,16 @@ const START_ACTIONS = 2;
 const END_ACTIONS = 3;
 
 export function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
-  const { state, act, typing, toast, refresh, listView, setListView, lockedOpen, setLockedOpen, outbox } = useApp();
+  const { state, act, toast, refresh, listView, setListView, lockedOpen, setLockedOpen } = useApp();
+  const typing = useTyping();
+  const outbox = useOutbox();
   const { t, dir, locale, format } = useI18n();
   const router = useRouter();
   const importedCount = useImportedCount();
+  usePreloadChatSheets();
+  useEffect(() => whenIdle(loadThread, 800), []);
+  // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
+  const shortcutsRise = useFirstShow("chat-shortcuts");
   const desktop = useIsDesktop();
   const now = useNow(30_000);
   const [query, setQuery] = useState("");
@@ -479,7 +491,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           {shortcutChats.map((c, i) => (
             <motion.button
               key={c.id}
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={shortcutsRise ? { opacity: 0, scale: 0.8 } : false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ ...spring, delay: i * 0.04 }}
               onClick={() => router.push(`/chats/${c.id}`)}
@@ -924,7 +936,8 @@ function ChatRow({
   typers: { name: string; kind: TypingKind }[];
   locale: string;
 }) {
-  const { state, markRead, outbox } = useApp();
+  const { state, markRead } = useApp();
+  const outbox = useOutbox();
   const { t, lang, dir, format } = useI18n();
   const activity = activityLine(typers, chat.kind === "direct", "list", t, locale);
   // Swipes and the actions under them follow the reading direction: "end" actions sit at the row's end.
@@ -969,7 +982,7 @@ function ChatRow({
   const muteLeft = now === null ? null : muteLeftShort(chat, now, lang);
   const adderFirst = safety ? (state.users[chat.screen?.by ?? ""]?.name ?? t("common.unknown")).split(" ")[0] : "";
 
-  const snap = (to: number) => animate(x, to, spring);
+  const snap = (to: number) => springTo(x, to, spring);
 
   // Another row opened, the list scrolled, or a menu took over: this one closes.
   useEffect(() => {

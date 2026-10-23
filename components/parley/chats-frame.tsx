@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { ChatList } from "./chat-list";
 import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
 import { screenEnter, useWide, type ScreenMove } from "./shell";
-import { useApp } from "./provider";
+import { useApp, useCalmMotion } from "./provider";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
 
@@ -50,10 +50,10 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const saved = useListWidth();
   const viewport = useViewportWidth();
   const { t, dir } = useI18n();
-  const { state } = useApp();
   const [dragging, setDragging] = useState(false);
   const trio = useWide("(min-width: 78.75rem)");
-  const reduce = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const calm = useCalmMotion();
+  const reduce = usePrefersReducedMotion() || calm;
   const paneRef = useRef<HTMLDivElement>(null);
   const shownPath = useRef(pathname);
 

@@ -519,7 +519,13 @@ export interface Settings {
   // Settings → Payments: your UPI ID, the name shown with it and whether to show its QR code, sealed under the account's
   // vault key (lib/e2e/pay.ts), so only your own devices can open it. "" or missing when none is saved.
   payCipher?: string;
+  // Settings → Storage and data → Power saving: stickers show their still, video messages don't loop, motion is turned
+  // down and surfaces are solid instead of blurred glass. "auto" turns it on while the battery is below 20% and not
+  // charging, where the browser says (components/parley/power.tsx).
+  powerSaving: PowerSaving;
 }
+
+export type PowerSaving = "off" | "on" | "auto";
 
 // A chat folder: a name and the chats in it. Only the person who made it sees it.
 export interface ChatFolder {

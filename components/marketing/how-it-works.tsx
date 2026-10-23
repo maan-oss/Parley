@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowRight, EyeOff, Lock, Server } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PRIVACY_NOT_YET, SIGN_IN_HREF } from "./content";

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useTransform, type MotionValue } from "motion/react";
+import { useTransform, type MotionValue } from "motion/react";
+import * as motion from "motion/react-m";
 import { useElementProgress, useMedia } from "./motion-kit";
 
 // The one claim the whole product rests on, written out in full. The words start grey and darken one by one as the

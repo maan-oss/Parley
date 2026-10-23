@@ -27,7 +27,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Group, Row, Segmented, Sheet, Spinner, Switch, Tick, progressSpring, useIsDesktop } from "./ui";
 import { QrPlate } from "./qr-plate";
-import { ConfirmSheet } from "./thread";
+import { ConfirmSheet } from "./ui";
 
 // ----- Shared -----
 

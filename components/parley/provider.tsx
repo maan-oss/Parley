@@ -1,6 +1,5 @@
 "use client";
 
-import { setEffectsAllowed } from "./camera-effects";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
@@ -12,9 +11,12 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sendTyping, setLinkApproval, signal, startGroupCall } from "@/app/actions";
-import { CallController, type CallView } from "./call-controller";
-import { GroupCallController, type GroupView } from "./group-call-controller";
+import { addToCall, answerCall, answerJoinRequest, cancelJoinRequest, commit, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, setLinkApproval, signal, startGroupCall } from "@/app/actions";
+import type { CallController, CallView } from "./call-controller";
+import type { GroupCallController, GroupView } from "./group-call-controller";
+import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
+import { lazyController } from "./call-lazy";
+import { whenIdle } from "./lazy";
 import { playTone, primeAudio } from "./tones";
 import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
@@ -31,8 +33,8 @@ import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
 import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
 import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
 import { HISTORY_EVENT, HistoryShare } from "./history-share";
+import { powerSaveOn, useBattery } from "./power";
 import { bumpMatched } from "./bump-store";
-import { syncVault } from "@/lib/import/vault";
 
 interface Toast {
   id: string;
@@ -96,7 +98,6 @@ interface AppContext {
   // A message with files: shown at once from `input` (previews from this device), sent once `upload` has put the
   // files on the server. `cleanup` runs when the previews are no longer needed.
   sendWithUpload: (chatId: Id, input: SendInput, upload: UploadJob, cleanup?: () => void) => Id | null;
-  outbox: Record<Id, Outgoing>;
   retrySend: (messageId: Id) => void;
   // Stops an upload; the bubble stays, with Retry.
   cancelSend: (messageId: Id) => void;
@@ -104,26 +105,17 @@ interface AppContext {
   discardSend: (messageId: Id) => void;
   // Books a text to go at sendAt (lib/server/scheduled.ts). It isn't shown in the chat until it goes.
   scheduleSend: (chatId: Id, input: SendInput, sendAt: number) => Promise<{ ok: true } | Failure>;
-  typing: Record<Id, Typer[]>;
   // What this person is doing in a chat: typing, recording a voice message, or neither (null).
   notifyTyping: (chatId: Id, kind: TypingKind | null) => void;
   toast: (text: string) => void;
   dismissToast: (id: string) => void;
-  toasts: Toast[];
-  // How many people are waiting for an answer to a request to talk (the People tab's badge).
-  requests: number;
   refreshRequests: () => void;
   uid: () => string;
   user: (id: Id) => User | undefined;
   chat: (id: Id) => Chat | undefined;
   markRead: (chatId: Id) => void;
-  call: CallView;
   controller: CallController;
-  group: GroupView;
   groupController: GroupCallController;
-  // The link to the server: "online", "connecting" (the device has a network but Parley can't reach the
-  // server) or "offline" (the device has no network). Changes made meanwhile wait and go once it's back.
-  link: Link;
   listView: ListView;
   setListView: (view: ListView) => void;
   // Locked chats are open on this screen. Kept in memory only: a reload, the Lock button, or a minute
@@ -133,6 +125,62 @@ interface AppContext {
 }
 
 const Ctx = createContext<AppContext | null>(null);
+
+// What changes many times a second or minute, each in a context of its own, so a typing dot, a toast, an upload's
+// progress or a call's state redraws only the screens that show it, not everything that reads the app's state.
+const TypingCtx = createContext<Record<Id, Typer[]>>({});
+const ToastsCtx = createContext<Toast[]>([]);
+const OutboxCtx = createContext<Record<Id, Outgoing>>({});
+// The link to the server: "online", "connecting" (the device has a network but Parley can't reach the server) or
+// "offline" (the device has no network). Changes made meanwhile wait and go once it's back.
+const LinkCtx = createContext<Link>("online");
+// How many people are waiting for an answer to a request to talk (the People tab's badge).
+const RequestsCtx = createContext(0);
+// The settings and Meet people's profile alone, for the parts of every message bubble that read a setting (media
+// auto-download, translations): they change far less often than the rest of the state. `powerSave` is whether Power
+// saving is on now on this device (components/parley/power.tsx).
+type Prefs = Pick<State, "settings" | "meet"> & { powerSave: boolean };
+const PrefsCtx = createContext<Prefs | null>(null);
+
+export function usePrefs(): Prefs {
+  const prefs = useContext(PrefsCtx);
+  if (!prefs) throw new Error("usePrefs must be used inside AppProvider");
+  return prefs;
+}
+
+// Whether motion is turned down now: Reduce motion, or Power saving while it is on.
+export function useCalmMotion(): boolean {
+  const { settings, powerSave } = usePrefs();
+  return settings.reduceMotion || powerSave;
+}
+
+// Who is typing or recording in each chat, as the server last said.
+export function useTyping(): Record<Id, Typer[]> {
+  return useContext(TypingCtx);
+}
+// The toasts on screen.
+export function useToastList(): Toast[] {
+  return useContext(ToastsCtx);
+}
+// What this screen is still sending (uploading, or not sent), by message id.
+export function useOutbox(): Record<Id, Outgoing> {
+  return useContext(OutboxCtx);
+}
+export function useLink(): Link {
+  return useContext(LinkCtx);
+}
+export function useRequests(): number {
+  return useContext(RequestsCtx);
+}
+// The one-to-one call and the group call, as their controllers see them now.
+export function useCallView(): CallView {
+  const { controller } = useApp();
+  return useSyncExternalStore(controller.subscribe, controller.getView, controller.getView);
+}
+export function useGroupView(): GroupView {
+  const { groupController } = useApp();
+  return useSyncExternalStore(groupController.subscribe, groupController.getView, groupController.getView);
+}
 
 export function uid() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -193,6 +241,8 @@ const OPTIMISTIC = new Set<Op["type"]>([
 ]);
 
 const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
+// Settings the controllers are given before any call: kept for them without loading their code (call-lazy.ts).
+const QUIET_CALL = ["setRelayOnly", "setLessData", "applyEffects"] as const;
 const GROUP_API = { startGroupCall, joinGroupCall, joinCallLink, leaveGroupCall, groupState, iceServers, groupMediaRoom, groupMediaTransport, groupMediaConnect, groupMediaProduce, groupMediaConsume, groupMediaLayer, groupRing, sendKey: groupKey, sendSignal: groupSignal, answerJoinRequest, cancelJoinRequest, setLinkApproval, removeFromCall };
 
 // Linking a new browser: the sheet showing the code listens for these (see LinkDeviceSheet in settings).
@@ -200,6 +250,15 @@ export const LINK_EVENT = "parley:link";
 
 // A request to talk was sent, answered or taken back. The People screen reloads its lists on this.
 export const CONNECTIONS_EVENT = "parley:connections";
+
+// Typing hints go to a route of their own (app/api/events/typing/route.ts), not a server action: the browser runs server
+// actions one at a time, and a hint on its way would hold up the message sent after it.
+function postTyping(chatId: Id, kind: TypingKind | null): Promise<void> {
+  return fetch("/api/events/typing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatId, kind }) }).then(
+    () => undefined,
+    () => undefined,
+  );
+}
 
 export function AppProvider({ initial, children }: { initial: State; children: ReactNode }) {
   const router = useRouter();
@@ -213,6 +272,8 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [clientId] = useState(() => uid());
   const queue = useRef<Promise<void>>(Promise.resolve());
+  // How many messages have been queued in each chat, for the drafts queued before them (persist).
+  const sendsQueued = useRef(new Map<Id, number>());
   // Counts the changes made here and the updates that came from the server. A fresh copy that was asked for before one of
   // them can be older than it, so resync checks this before it replaces anything.
   const changes = useRef(0);
@@ -231,10 +292,14 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const stateRef = useRef(state);
   const typingTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const lastTypingSent = useRef(new Map<string, { kind: TypingKind | null; at: number }>());
-  const [controller] = useState(() => new CallController(CALLABLE_API));
-  const call = useSyncExternalStore(controller.subscribe, controller.getView, controller.getView);
-  const [groupController] = useState(() => new GroupCallController(GROUP_API));
-  const group = useSyncExternalStore(groupController.subscribe, groupController.getView, groupController.getView);
+  // The call controllers' code loads the first time a call needs it (call-lazy.ts), and once the app has been idle a while.
+  const [calls] = useState(() => ({
+    one: lazyController<CallController>(() => import("./call-controller").then((m) => new m.CallController(CALLABLE_API)), EMPTY_CALL, QUIET_CALL),
+    group: lazyController<GroupCallController>(() => import("./group-call-controller").then((m) => new m.GroupCallController(GROUP_API)), EMPTY_GROUP, QUIET_CALL),
+  }));
+  const controller = calls.one.controller;
+  const groupController = calls.group.controller;
+  useEffect(() => whenIdle(() => Promise.all([calls.one.preload(), calls.group.preload()]), 8000), [calls]);
   // "Use less data for calls" applies to the call in progress, and to every call after it.
   const lessDataCalls = state.settings.lessDataCalls;
   const protectCallIp = state.settings.protectCallIp === true;
@@ -242,12 +307,25 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     controller.setRelayOnly(protectCallIp);
     groupController.setRelayOnly(protectCallIp);
   }, [controller, groupController, protectCallIp]);
-  // "Allow camera effects": off takes any effects off the camera in a call going on, and keeps them off.
+  // "Allow camera effects": off takes any effects off the camera in a call going on, and keeps them off. The switch lives
+  // with the camera effects, whose code loads with a call, so it is only sent there once it is off or has changed.
   const cameraEffects = state.settings.allowCameraEffects !== false;
+  const effectsSent = useRef(false);
   useEffect(() => {
-    setEffectsAllowed(cameraEffects);
-    void controller.applyEffects();
-    void groupController.applyEffects();
+    const apply = () => {
+      void controller.applyEffects();
+      void groupController.applyEffects();
+    };
+    if (!cameraEffects || effectsSent.current) {
+      effectsSent.current = true;
+      // The calls apply the effects once the switch is set, not before.
+      void import("./camera-effects").then((m) => {
+        m.setEffectsAllowed(cameraEffects);
+        apply();
+      });
+      return;
+    }
+    apply();
   }, [controller, groupController, cameraEffects]);
   useEffect(() => {
     controller.setLessData(lessDataCalls);
@@ -454,6 +532,11 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const persist = useCallback(
     (op: Op, resumeKey?: string) => {
       changes.current += 1;
+      // A draft still waiting its turn when a message is sent in its chat is dropped: sending clears the draft anyway
+      // (lib/ops.ts), and the message needn't wait behind it.
+      if (op.type === "insert") sendsQueued.current.set(op.message.chatId, (sendsQueued.current.get(op.message.chatId) ?? 0) + 1);
+      const draftOnly = op.type === "chat" && op.patch.draft !== undefined && Object.keys(op.patch).length === 1 ? op.chatId : null;
+      const sendsBefore = draftOnly ? (sendsQueued.current.get(draftOnly) ?? 0) : 0;
       if (op.type === "settings") unsettled.current = [...unsettled.current, op.patch];
       const kept = keepsAcrossReload(op);
       // Kept the moment it is queued, not when the queue reaches it: a send queued behind a request that is cut off
@@ -472,6 +555,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       };
       queue.current = queue.current
         .then(async () => {
+          if (draftOnly && (sendsQueued.current.get(draftOnly) ?? 0) !== sendsBefore) return;
           // Encrypted before it leaves the browser (lib/e2e/flow.ts). A message that can't be encrypted is not sent.
           const sealed = await sealOp(op, stateRef.current);
           if ("ok" in sealed) {
@@ -545,9 +629,11 @@ export function AppProvider({ initial, children }: { initial: State; children: R
             return;
           }
           if (op.type === "insert") {
-            if (kept) await forgetPending(op.message.id);
+            // The tick first: the server has it now, and letting go of the copy kept for a reload is this browser's own
+            // bookkeeping (a store write the person needn't wait for).
             const sending = stateRef.current.messages[op.message.chatId]?.find((m) => m.id === op.message.id)?.ticks === "sending";
             if (sending) dispatch({ type: "ticks", messageIds: [op.message.id], ticks: "sent" });
+            if (kept) await forgetPending(op.message.id);
           }
           await settled();
         })
@@ -681,7 +767,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           // Group session keys given to this device while the stream was down are taken when a message needs one.
           groupKeysMayWait();
           // Imported chats: whatever changed while this device was away is fetched now (lib/import/vault.ts).
-          void syncVault().catch(() => undefined);
+          void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
           // A fresh copy once whatever waited for the connection has gone, so nothing sent meanwhile is
           // briefly missing from it.
           void queue.current.then(() => resync(), () => resync());
@@ -758,7 +844,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           return;
         // Imported chats changed on one of this person's devices, or a device needs the key to them (lib/import/vault.ts).
         case "vault":
-          void syncVault().catch(() => undefined);
+          void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
           return;
         case "connections":
           refreshRequests();
@@ -827,7 +913,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       document.removeEventListener("visibilitychange", checkIn);
       for (const t of timers.values()) clearTimeout(t);
     };
-  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, resync, router, showAlert, setLinkUp, startBackfill]);
+  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, resync, router, showAlert, setLinkUp, startBackfill, toast]);
 
   // Uploads that stopped for want of a network start again once the server can be reached.
   useEffect(() => {
@@ -938,7 +1024,15 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     lastTypingSent.current.set(chatId, { kind, at: now });
     // Typing is only a hint: without a connection it is simply not said.
     if (!navigator.onLine) return;
-    sendTyping(chatId, kind).catch(() => {});
+    if (kind) {
+      void postTyping(chatId, kind);
+      return;
+    }
+    // Stopping goes after the changes queued so far, so the dots end as the message arrives rather than just before. A
+    // setTimeout, since the box says it stopped just before it sends. Not said at all if typing has started again.
+    window.setTimeout(() => {
+      void queue.current.then(() => (lastTypingSent.current.get(chatId)?.kind ? undefined : postTyping(chatId, null)));
+    }, 0);
   }, []);
 
   const user = useCallback((id: Id) => stateRef.current.users[id], []);
@@ -965,12 +1059,16 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     paintTheme();
   }, []);
 
-  // Reduced motion: the app setting and the OS setting both turn motion down.
+  // Reduced motion: the app setting and the OS setting both turn motion down, and so does Power saving while it is on.
+  // Power saving also draws the glass solid (app/globals.css, data-power-save).
+  const battery = useBattery();
+  const powerSave = powerSaveOn(state.settings.powerSaving, battery);
   useEffect(() => {
-    document.documentElement.dataset.reduceMotion = state.settings.reduceMotion ? "true" : "false";
+    document.documentElement.dataset.reduceMotion = state.settings.reduceMotion || powerSave ? "true" : "false";
+    document.documentElement.dataset.powerSave = powerSave ? "true" : "false";
     document.documentElement.style.setProperty("--text-scale", String(state.settings.textScale));
     document.documentElement.dataset.contrast = state.settings.highContrast ? "high" : "normal";
-  }, [state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast]);
+  }, [state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, powerSave]);
 
   const send = useCallback(
     (chatId: Id, input: SendInput) => {
@@ -1173,16 +1271,30 @@ export function AppProvider({ initial, children }: { initial: State; children: R
   const setLanguage = useCallback((language: Lang) => act({ type: "settings", patch: { language } }), [act]);
 
   const value = useMemo<AppContext>(
-    () => ({ state, act, refresh, sync: resync, flush, send, scheduleSend, sendWithUpload, outbox, retrySend, cancelSend, discardSend, typing, notifyTyping, toast, dismissToast, toasts, requests, refreshRequests, uid, user, chat, markRead, call, controller, group, groupController, link, listView, setListView, lockedOpen, setLockedOpen }),
-    [state, act, refresh, resync, flush, send, scheduleSend, sendWithUpload, outbox, retrySend, cancelSend, discardSend, typing, notifyTyping, toast, dismissToast, toasts, requests, refreshRequests, user, chat, markRead, call, controller, group, groupController, link, listView, lockedOpen],
+    () => ({ state, act, refresh, sync: resync, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, uid, user, chat, markRead, controller, groupController, listView, setListView, lockedOpen, setLockedOpen }),
+    [state, act, refresh, resync, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, user, chat, markRead, controller, groupController, listView, lockedOpen],
   );
+
+  const prefs = useMemo<Prefs>(() => ({ settings: state.settings, meet: state.meet, powerSave }), [state.settings, state.meet, powerSave]);
 
   return (
     <Ctx.Provider value={value}>
-      <AccountLanguage lang={state.settings.language} onChange={setLanguage}>
-        {children}
-        <HistoryShare state={state} />
-      </AccountLanguage>
+      <PrefsCtx.Provider value={prefs}>
+        <LinkCtx.Provider value={link}>
+          <RequestsCtx.Provider value={requests}>
+            <OutboxCtx.Provider value={outbox}>
+              <TypingCtx.Provider value={typing}>
+                <ToastsCtx.Provider value={toasts}>
+                  <AccountLanguage lang={state.settings.language} onChange={setLanguage}>
+                    {children}
+                    <HistoryShare state={state} />
+                  </AccountLanguage>
+                </ToastsCtx.Provider>
+              </TypingCtx.Provider>
+            </OutboxCtx.Provider>
+          </RequestsCtx.Provider>
+        </LinkCtx.Provider>
+      </PrefsCtx.Provider>
     </Ctx.Provider>
   );
 }

@@ -346,6 +346,20 @@ html[data-reduce-motion="true"] *::after {
   transition-duration: 0.01ms !important;
 }
 
+/* Power saving (components/parley/power.tsx): the glass is drawn solid, in the colour it shows over the page, and nothing
+   blurs what is behind it. A blur repaints on every frame that something moves under it, which is what costs a phone's
+   battery most while scrolling. Motion is turned down by data-reduce-motion, which power saving also sets. */
+html[data-power-save="true"] {
+  --glass: rgb(249 246 239);
+  --glass-strong: #fbf8f2;
+}
+html[data-power-save="true"] *,
+html[data-power-save="true"] *::before,
+html[data-power-save="true"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 html[data-contrast="high"] {
   --glass-line: rgb(31 29 26 / 0.45);
 }
@@ -642,10 +656,11 @@ body {
     animation-range: entry 0% entry 42%;
   }
 }
+/* No scale: a scaled row is drawn again on every frame of a scroll, which a slow phone feels. */
 @keyframes scroll-rise {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.975);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;

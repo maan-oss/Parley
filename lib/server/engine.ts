@@ -6,7 +6,7 @@ import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import { saveMeet } from "./meet-profile";
 import { applyOps, readDoc } from "./docs";
-import { userFor, userRow } from "./accounts";
+import { userFor, userRow, usersFor } from "./accounts";
 import { addToContacts, audienceOf, contactListOf, mayAddToGroups, mayMessage } from "./contacts";
 import {
   STATUS_SETTING_KEYS,
@@ -226,6 +226,72 @@ export async function groupKeyFields(row: ChatRow, viewer: string): Promise<Pick
   };
 }
 
+// What a fresh copy shows of each group and channel in a person's list, as projection.ts sets it over the saved chat: the photo
+// for members only, and for members the name, description, admins, rules and (encrypted groups) the key fields. Five queries
+// in all, whatever the number of groups. A chat that no longer exists maps to null (it shows with no photo).
+export type GroupFields = Partial<Pick<Chat, "photo" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless">>;
+export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise<Map<string, GroupFields | null>> {
+  const out = new Map<string, GroupFields | null>();
+  if (chatIds.length === 0) return out;
+  const [rows, mine] = await Promise.all([
+    all<ChatRow>("SELECT * FROM chats WHERE id = ANY(?::text[])", [chatIds]),
+    all<{ chat_id: string }>("SELECT chat_id FROM chat_members WHERE user_id = ? AND chat_id = ANY(?::text[])", [viewer, chatIds]),
+  ]);
+  const member = new Set(mine.map((r) => r.chat_id));
+  const inIds = rows.filter((r) => member.has(r.id)).map((r) => r.id);
+  const sealedIds = rows.filter((r) => member.has(r.id) && isSealedGroup(r)).map((r) => r.id);
+  const [admins, keys] = await Promise.all([
+    inIds.length ? all<{ chat_id: string; user_id: string }>("SELECT chat_id, user_id FROM chat_members WHERE chat_id = ANY(?::text[]) AND role = 'admin' ORDER BY joined_at, seq", [inIds]) : [],
+    sealedIds.length
+      ? all<{ chat_id: string; user_id: string; key_envelope: string | null; key_from: string | null }>(
+          "SELECT chat_id, user_id, key_envelope, key_from FROM chat_members WHERE chat_id = ANY(?::text[]) ORDER BY joined_at, seq",
+          [sealedIds],
+        )
+      : [],
+  ]);
+  const group = <T extends { chat_id: string }>(list: T[]) => {
+    const by = new Map<string, T[]>();
+    for (const r of list) by.set(r.chat_id, [...(by.get(r.chat_id) ?? []), r]);
+    return by;
+  };
+  const adminsBy = group(admins);
+  const keysBy = group(keys);
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  for (const id of chatIds) {
+    const row = byId.get(id);
+    if (!row) {
+      out.set(id, null);
+      continue;
+    }
+    const isIn = member.has(id);
+    const photo = row.photo && isIn ? `/media/${row.photo}` : "";
+    if (!isIn) {
+      out.set(id, { photo });
+      continue;
+    }
+    const fields: GroupFields = {
+      photo,
+      name: row.name,
+      description: row.description,
+      admins: (adminsBy.get(id) ?? []).map((r) => r.user_id),
+      ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
+    };
+    if (isSealedGroup(row)) {
+      const memberKeys = keysBy.get(id) ?? [];
+      const own = memberKeys.find((r) => r.user_id === viewer);
+      Object.assign(fields, {
+        nameCipher: row.name_cipher ?? "",
+        descriptionCipher: row.description_cipher ?? "",
+        keyEnvelope: own?.key_envelope ?? undefined,
+        keyFrom: own?.key_from ?? undefined,
+        keyless: memberKeys.filter((r) => r.key_envelope === null).map((r) => r.user_id),
+      });
+    }
+    out.set(id, fields);
+  }
+  return out;
+}
+
 async function chatView(viewer: string, row: ChatRow, members: string[], lastAt: number): Promise<Chat> {
   let name = row.name;
   let hue = row.hue;
@@ -274,11 +340,7 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
 }
 
 async function usersOp(viewer: string, ids: string[]): Promise<Op[]> {
-  const users: User[] = [];
-  for (const id of ids) {
-    const u = await userFor(viewer, id);
-    if (u) users.push(u);
-  }
+  const users = await usersFor(viewer, ids);
   return users.length ? [{ type: "upsertUsers", users }] : [];
 }
 
@@ -922,6 +984,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
+  if (patch.powerSaving !== undefined && !["off", "on", "auto"].includes(patch.powerSaving)) return "settings.unavailable";
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
   // Your UPI details are only ever kept sealed (lib/e2e/pay.ts): "" removes them, and anything else must be a sealed value.

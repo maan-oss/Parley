@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useMemo, useState } from "react";
 import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Delete, EllipsisVertical, Grid3x3, Info, Link2, Link2Off, Lock, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Video, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -8,15 +8,14 @@ import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
 import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
-import { ActionMenu, Avatar, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick } from "./ui";
+import { useApp, useGroupView } from "./provider";
+import { ActionMenu, Avatar, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, ConfirmSheet } from "./ui";
 import { ScrollPage } from "./shell";
 import { ContactSheet, useDirectory } from "./pickers";
 import { ScheduleSheet, UpcomingCalls } from "./schedule";
 import { useRouter } from "next/navigation";
 import { groupCallHref } from "./group-call-screen";
 import { CallLinkEntry, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call-link";
-import { ConfirmSheet } from "./thread";
 import { copyText, readKnownLink } from "./call-link-store";
 import { RemindSheet, reminderWhen } from "./call-reminders";
 
@@ -30,7 +29,8 @@ const KEYS = [
 export function CallsScreen() {
   // The rows rise in the first time Calls opens in a visit; after that it shows at once, as WhatsApp does.
   const firstShow = useFirstShow("calls");
-  const { state, act, toast, group } = useApp();
+  const { state, act, toast } = useApp();
+  const group = useGroupView();
   const { t, format, dir, errorText } = useI18n();
   const router = useRouter();
   const [tab, setTab] = useState<"all" | "missed">("all");

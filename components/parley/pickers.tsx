@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Clock3, Forward, Hand, Heart, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -14,7 +15,8 @@ import { LIVE_DURATIONS } from "@/lib/message-meta";
 import { roundCoord } from "@/lib/meet";
 import { useApp } from "./provider";
 import { Avatar, Button, ForwardedManyIcon, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
-import { MapArt, PinMark, mapSeed, nameList } from "./messages";
+import { MapArt, PinMark, mapSeed } from "./messages";
+import { nameList } from "./activity";
 import { StickerPanel, type StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";

@@ -1,12 +1,12 @@
 import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import { applyOps, readDoc } from "./docs";
-import { userFor } from "./accounts";
+import { userFor, usersFor } from "./accounts";
 import { removeMedia, mediaUnusable } from "./uploads";
 import { listedBy, contactListOf } from "./contacts";
 import { isViewOnceMedia } from "./view-once";
 import { checkEnvelope, envelopeFor } from "./e2e";
-import { audienceOf, statusRule, statusVisibleTo, type StatusRule } from "./status-audience";
+import { audienceOf, statusOwnersVisibleTo, statusRule, statusVisibleTo, type StatusRule } from "./status-audience";
 import { MAX_ENVELOPE_CHARS } from "../e2e/envelope";
 import { SINGLE_EMOJI, STATUS_TTL, isLive } from "../status";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
@@ -79,60 +79,82 @@ function parseMeta(raw: string): StatusMeta | undefined {
 // envelope comes with it (their copy of the key), and nothing else about its content is in the clear.
 // Every object is built fresh, so it can be passed from the server to the browser.
 async function toStatus(viewer: string, row: StatusRow): Promise<Status> {
-  const s: Status = { id: row.id, userId: row.user_id, kind: row.kind, body: row.body, bg: row.bg, createdAt: row.created_at, viewed: false };
-  if (row.cipher !== null) {
-    s.body = "";
-    s.bg = "";
-    s.cipher = row.cipher;
-    const kept = await one<{ envelope: string }>("SELECT envelope FROM status_envelopes WHERE status_id = ? AND user_id = ?", [row.id, viewer]);
-    if (kept) s.envelope = kept.envelope;
-  } else {
-    const meta = parseMeta(row.meta);
-    if (meta) s.meta = meta;
-  }
-  if (row.user_id === viewer) {
-    s.viewed = true;
-    const views = await all<{ viewer_id: string; at: number }>("SELECT viewer_id, at FROM status_views WHERE status_id = ? ORDER BY at", [row.id]);
-    const reactions = await all<{ user_id: string; emoji: string; at: number }>("SELECT user_id, emoji, at FROM status_reactions WHERE status_id = ? ORDER BY at", [row.id]);
-    s.viewers = views.map((v) => ({ id: v.viewer_id, at: v.at }));
-    s.reactions = reactions.map((r) => ({ id: r.user_id, emoji: r.emoji, at: r.at }));
-  } else {
-    s.viewed = (await one("SELECT 1 FROM status_views WHERE status_id = ? AND viewer_id = ?", [row.id, viewer])) !== undefined;
-    const mine = await one<{ emoji: string }>("SELECT emoji FROM status_reactions WHERE status_id = ? AND user_id = ?", [row.id, viewer]);
-    if (mine) s.myReaction = mine.emoji;
-  }
-  return s;
+  return (await toStatuses(viewer, [row]))[0];
 }
 
-// The update as this person is given it, or null when they can't have it. An encrypted update reaches a person only with a key
-// in their envelope, which is kept when the update is posted for each person who may see it then (postStatus).
+// toStatus for many updates at once: at most four queries, however many there are.
+async function toStatuses(viewer: string, rows: StatusRow[]): Promise<Status[]> {
+  const ids = (pick: (r: StatusRow) => boolean) => rows.filter(pick).map((r) => r.id);
+  const sealed = ids((r) => r.cipher !== null);
+  const own = ids((r) => r.user_id === viewer);
+  const theirs = ids((r) => r.user_id !== viewer);
+  const none = Promise.resolve([]);
+  const [envelopes, views, reactions, seen, mine] = await Promise.all([
+    sealed.length ? all<{ status_id: string; envelope: string }>("SELECT status_id, envelope FROM status_envelopes WHERE user_id = ? AND status_id = ANY(?::text[])", [viewer, sealed]) : none,
+    own.length ? all<{ status_id: string; viewer_id: string; at: number }>("SELECT status_id, viewer_id, at FROM status_views WHERE status_id = ANY(?::text[]) ORDER BY at", [own]) : none,
+    own.length ? all<{ status_id: string; user_id: string; emoji: string; at: number }>("SELECT status_id, user_id, emoji, at FROM status_reactions WHERE status_id = ANY(?::text[]) ORDER BY at", [own]) : none,
+    theirs.length ? all<{ status_id: string }>("SELECT status_id FROM status_views WHERE viewer_id = ? AND status_id = ANY(?::text[])", [viewer, theirs]) : none,
+    theirs.length ? all<{ status_id: string; emoji: string }>("SELECT status_id, emoji FROM status_reactions WHERE user_id = ? AND status_id = ANY(?::text[])", [viewer, theirs]) : none,
+  ]);
+  const envelopeOf = new Map(envelopes.map((e) => [e.status_id, e.envelope]));
+  const seenIds = new Set(seen.map((v) => v.status_id));
+  const myReaction = new Map<string, string>();
+  for (const r of mine) if (!myReaction.has(r.status_id)) myReaction.set(r.status_id, r.emoji);
+  return rows.map((row) => {
+    const s: Status = { id: row.id, userId: row.user_id, kind: row.kind, body: row.body, bg: row.bg, createdAt: row.created_at, viewed: false };
+    if (row.cipher !== null) {
+      s.body = "";
+      s.bg = "";
+      s.cipher = row.cipher;
+      const kept = envelopeOf.get(row.id);
+      if (kept !== undefined) s.envelope = kept;
+    } else {
+      const meta = parseMeta(row.meta);
+      if (meta) s.meta = meta;
+    }
+    if (row.user_id === viewer) {
+      s.viewed = true;
+      s.viewers = views.filter((v) => v.status_id === row.id).map((v) => ({ id: v.viewer_id, at: v.at }));
+      s.reactions = reactions.filter((r) => r.status_id === row.id).map((r) => ({ id: r.user_id, emoji: r.emoji, at: r.at }));
+    } else {
+      s.viewed = seenIds.has(row.id);
+      const emoji = myReaction.get(row.id);
+      if (emoji !== undefined) s.myReaction = emoji;
+    }
+    return s;
+  });
+}
+
+// An encrypted update reaches a person only with a key in their envelope, which is kept when the update is posted for each
+// person who may see it then (postStatus).
+const keyless = (viewer: string, s: Status) => s.cipher !== undefined && s.envelope === undefined && s.userId !== viewer;
+
+// The update as this person is given it, or null when they can't have it.
 async function deliverable(viewer: string, row: StatusRow): Promise<Status | null> {
   const s = await toStatus(viewer, row);
-  if (s.cipher !== undefined && s.envelope === undefined && row.user_id !== viewer) return null;
-  return s;
+  return keyless(viewer, s) ? null : s;
 }
 
-// Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts).
+// Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts). The live updates of
+// everyone who lists this person are read in one query; only the few owners who have one are then checked for whether this person
+// may see them.
 export async function statusesFor(viewer: string): Promise<Status[]> {
   const now = Date.now();
-  const out: Status[] = [];
-  for (const owner of new Set([viewer, ...(await listedBy(viewer))])) {
-    if (owner !== viewer && !(await statusVisibleTo(owner, viewer))) continue;
-    for (const row of await liveRowsOf(owner, now)) {
-      const s = await deliverable(viewer, row);
-      if (s) out.push(s);
-    }
-  }
+  const owners = [...new Set([viewer, ...(await listedBy(viewer))])];
+  const rows = await all<StatusRow>("SELECT * FROM statuses WHERE user_id = ANY(?::text[]) AND created_at > ? ORDER BY created_at", [owners, now - STATUS_TTL]);
+  const byOwner = new Map<string, StatusRow[]>();
+  for (const row of rows) byOwner.set(row.user_id, [...(byOwner.get(row.user_id) ?? []), row]);
+  const posting = owners.filter((o) => byOwner.has(o));
+  // Everyone in `owners` lists the viewer as a contact, which is the first half of statusVisibleTo.
+  const allowed = await statusOwnersVisibleTo(posting, viewer);
+  const kept = posting.filter((o) => allowed.has(o)).flatMap((o) => byOwner.get(o)!);
+  const out = (await toStatuses(viewer, kept)).filter((s) => !keyless(viewer, s));
   return out.sort((a, b) => b.createdAt - a.createdAt);
 }
 
 // The people this person can pick for "My contacts except…" and "Only share with…": their contact list.
 export async function statusContactsFor(viewer: string): Promise<User[]> {
-  const users: User[] = [];
-  for (const id of await contactListOf(viewer)) {
-    const u = await userFor(viewer, id);
-    if (u) users.push(u);
-  }
+  const users = await usersFor(viewer, await contactListOf(viewer));
   return users.sort((a, b) => a.name.localeCompare(b.name));
 }
 

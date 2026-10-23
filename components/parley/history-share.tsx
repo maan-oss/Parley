@@ -7,7 +7,7 @@ import type { State } from "@/lib/types";
 import { shareEarlier } from "@/lib/e2e/history";
 import { thisDeviceId } from "@/lib/e2e/client";
 import { useI18n } from "./i18n";
-import { DeviceIcon, deviceName } from "./link-with-code";
+import { DeviceIcon, deviceName } from "./device-name";
 import { Button, Loading, Sheet } from "./ui";
 
 // The provider passes the stream's history events here (HistoryEvent in lib/protocol.ts): a request, or the end of one.

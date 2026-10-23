@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useMemo } from "react";
 import { ArrowLeft, Star, StarOff } from "lucide-react";
 import Link from "next/link";

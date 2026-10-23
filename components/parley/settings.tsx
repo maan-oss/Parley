@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
-import type { AutoMediaKind, Disappearing, MediaQuality, Settings, SettingsPatch, Visibility } from "@/lib/types";
+import type { AutoMediaKind, Disappearing, MediaQuality, PowerSaving as PowerSavingChoice, Settings, SettingsPatch, Visibility } from "@/lib/types";
 import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindsOn, type Network } from "@/lib/auto-download";
 import { readDevice, subscribeDevice, deviceVersion } from "@/lib/media-cache";
 import { ManageStorage } from "./storage-manager";
@@ -40,10 +40,11 @@ import {
   signOut,
   signOutOtherDevices,
 } from "@/app/actions";
-import { useApp } from "./provider";
+import { useApp, useCalmMotion, usePrefs } from "./provider";
+import { AUTO_BELOW, useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick } from "./ui";
+import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
 import { ScrollPage } from "./shell";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -51,13 +52,12 @@ import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
 import { AppLockSettings } from "./app-lock";
 import { TONES, previewTone } from "./tones";
-import { ConfirmSheet } from "./thread";
 import { ProfileCard } from "./profile-card";
 import { BumpButton } from "./bump";
 import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
 import { LinkDeviceSheet } from "./device-link";
 import { BackupSheet } from "./backup";
-import { deviceName } from "./link-with-code";
+import { deviceName } from "./device-name";
 import { QrCodeSheet } from "./qr-code";
 import { PaymentsSettings } from "./payments";
 import { useI18n, useT } from "./i18n";
@@ -71,7 +71,7 @@ import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/brow
 import type { PasskeyInfo } from "@/lib/server/passkeys";
 import { copyToClipboard } from "@/lib/clipboard";
 import { getServerUsage, getUsage, resetUsage, subscribeUsage } from "@/lib/usage";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 
 // ----- Shared helpers -----
 
@@ -238,9 +238,9 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
 // from the start instead. Under reduced motion it only fades. Started before paint, so no frame shows it in place first.
 function useSectionTransition(section: string | undefined, split: boolean) {
   const ref = useRef<HTMLDivElement>(null);
-  const { state } = useApp();
   const { dir } = useI18n();
-  const reduce = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const calm = useCalmMotion();
+  const reduce = usePrefersReducedMotion() || calm;
   const last = useRef(section);
   useLayoutEffect(() => {
     const prev = last.current;
@@ -1577,6 +1577,48 @@ function NotificationsSection() {
 
 // ----- Storage -----
 
+// Power saving: Off, On, or Automatic below 20% battery (components/parley/power.tsx). The note under it says what it
+// changes and, for Automatic, whether it is on now, or that this browser can't tell.
+function PowerSaving() {
+  const { s, set } = useSettings();
+  const { powerSave } = usePrefs();
+  const battery = useBattery();
+  const { t, locale } = useI18n();
+  const percent = (n: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(n);
+  const choice = s.powerSaving ?? "off";
+  const options: { value: PowerSavingChoice; label: string }[] = [
+    { value: "off", label: t("settings.storage.powerOff") },
+    { value: "on", label: t("settings.storage.powerOn") },
+    { value: "auto", label: t("settings.storage.powerAuto") },
+  ];
+  const auto =
+    choice !== "auto"
+      ? null
+      : !battery.known
+        ? t("settings.storage.powerAutoUnknown")
+        : powerSave
+          ? t("settings.storage.powerAutoNow", { percent: percent(battery.level) })
+          : t("settings.storage.powerAutoNote", { percent: percent(AUTO_BELOW) });
+  return (
+    <Group
+      title={t("settings.storage.power")}
+      plain
+      note={
+        <>
+          {t("settings.storage.powerNote")}
+          {auto && (
+            <span data-power-auto className="mt-1.5 block">
+              {auto}
+            </span>
+          )}
+        </>
+      }
+    >
+      <Segmented id="power-saving" label={t("settings.storage.power")} options={options} value={choice} onChange={(v) => set({ powerSaving: v })} />
+    </Group>
+  );
+}
+
 // Your data, as WhatsApp's Storage and data: what this device keeps (Manage storage), what the network has carried, data
 // for calls, which media downloads by itself on mobile data and on Wi-Fi, the quality photos and videos go in, and what
 // the account keeps on the server.
@@ -1638,6 +1680,8 @@ function StorageSection() {
       <Group title={t("settings.storage.network")} note={t("settings.storage.lessDataNote")}>
         <Row icon={Phone} title={t("settings.storage.lessData")} subtitle={s.lessDataCalls ? t("settings.storage.lessDataOn") : t("settings.storage.lessDataOff")} chevron={false} trailing={<Switch checked={s.lessDataCalls} onChange={(v) => set({ lessDataCalls: v })} label={t("settings.storage.lessData")} />} />
       </Group>
+      <PowerSaving />
+
       <Group title={t("settings.storage.usage")} note={usage.since ? t("settings.storage.usageNote", { date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(usage.since) }) : undefined}>
         {usageRows.map((r) => (
           <div key={r.key} className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">

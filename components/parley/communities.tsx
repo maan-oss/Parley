@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { discoverCommunities, groupsInCommunity, joinCommunity, newCommunity } from "@/app/actions";
 import { hueFor, hueGradient } from "@/lib/look";
 import type { Community } from "@/lib/types";
 import { useApp } from "./provider";
-import { Button, Empty, IconButton, Row, Sheet, spring, Group as UiGroup, stagger, useFirstShow, Loading } from "./ui";
-import { ConfirmSheet } from "./thread";
+import { Button, Empty, IconButton, Row, Sheet, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet } from "./ui";
 import { ScrollPage } from "./shell";
 import { useI18n } from "./i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";

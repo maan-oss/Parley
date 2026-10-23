@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring } from "motion/react";
+import { useMotionTemplate, useMotionValue, useScroll, useSpring } from "motion/react";
+import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
 
 // A media query as a boolean, read on the client only. The server and the first paint get `false`, which is the

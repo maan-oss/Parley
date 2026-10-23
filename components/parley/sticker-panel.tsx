@@ -6,7 +6,8 @@
 // (sticker-art.tsx). A long press, or a right click, on a sticker offers Add to favourites, and Delete for one's own.
 // The lists live on this device only (lib/sticker-store.ts).
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { Clock3, Heart, HeartOff, ImagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
 import { buzz } from "@/lib/buzz";

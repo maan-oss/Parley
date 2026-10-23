@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
-import { AnimatePresence, animate, motion, useMotionValue } from "motion/react";
+import { AnimatePresence, animate, useMotionValue } from "motion/react";
+import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, Video, VideoOff, Volume2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -17,7 +18,7 @@ import { useEffectsSupported } from "./camera-effects";
 import { EffectsIcon, EffectsTray } from "./call-effects";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useCallView } from "./provider";
 import { Avatar, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
 import { useScreenShareGuard } from "./screen-share-guard";
@@ -954,7 +955,8 @@ export function PoorConnection({ className }: { className?: string }) {
 }
 
 export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: "in" | "out" }) {
-  const { state, call, controller, toast } = useApp();
+  const { state, controller, toast } = useApp();
+  const call = useCallView();
   const { t, format, errorText } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();

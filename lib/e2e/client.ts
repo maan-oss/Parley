@@ -7,11 +7,6 @@ import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, stat
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
 import { clearAll, deleteItem, getItem, getItems, sealStore, setItem, setItems } from "./store";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
-import { clearImports } from "@/lib/import/store";
-import { clearOwnPhotos } from "@/lib/video-effects/own-photos";
-import { clearStickers } from "@/lib/sticker-store";
-import { clearMediaCache } from "@/lib/media-cache";
-import * as OlmLib from "@matrix-org/olm";
 
 // Topped up when the server holds fewer than this many one-time keys for this device.
 const LOW_KEYS = 20;
@@ -24,7 +19,7 @@ export class E2EError extends Error {
   }
 }
 
-type Olm = typeof OlmLib;
+type Olm = typeof import("@matrix-org/olm");
 type Account = InstanceType<Olm["Account"]>;
 type Session = InstanceType<Olm["Session"]>;
 export type Device = { deviceId: string; userId: string; curve25519: string; ed25519: string };
@@ -41,16 +36,21 @@ function exclusive<T>(work: () => Promise<T>): Promise<T> {
   return run;
 }
 
+// libolm is a file of its own, loaded the first time encryption is needed (the app asks for it as it starts), so the
+// first screen doesn't wait for it.
 let olmReady: Promise<Olm> | null = null;
 function loadOlm(): Promise<Olm> {
-  olmReady ??= OlmLib.init({ locateFile: () => "/e2e/olm.wasm" }).then(() => liveOlm());
+  olmReady ??= import("@matrix-org/olm").then(async (lib) => {
+    await lib.init({ locateFile: () => "/e2e/olm.wasm" });
+    return liveOlm(lib);
+  });
   return olmReady;
 }
 
 // libolm adds its classes (Account, Session, ...) to the object it exports once it has started. A namespace import is
 // a copy taken before that, so the classes are read from the live export (the namespace's `default`) instead.
-function liveOlm(): Olm {
-  const exported = (OlmLib as unknown as { default?: Olm }).default;
+function liveOlm(lib: Olm): Olm {
+  const exported = (lib as unknown as { default?: Olm }).default;
   if (!exported || typeof exported.Account !== "function") throw new E2EError("e2e.badKeys");
   return exported;
 }
@@ -158,11 +158,7 @@ export function ownDevice(userId: string): Promise<Identity> {
         identityCache = null;
         deviceCache.clear();
         await clearAll();
-        await clearImports();
-        // The call backgrounds, the stickers and the media the other account kept are its own pictures too.
-        await clearOwnPhotos().catch(() => {});
-        await clearStickers().catch(() => {});
-        await clearMediaCache().catch(() => {});
+        await clearDeviceKept();
       }
       await setItem("kv", "owner", userId);
     }
@@ -188,11 +184,24 @@ export function forgetDevice(): Promise<void> {
     deviceCache.clear();
     navigator.serviceWorker?.controller?.postMessage({ type: "forget" });
     await clearAll();
-    await clearImports();
-    await clearOwnPhotos().catch(() => {});
-    await clearStickers().catch(() => {});
-    await clearMediaCache().catch(() => {});
+    await clearDeviceKept();
   });
+}
+
+// The other things this browser keeps for an account: imported chats, its own pictures (call backgrounds and
+// stickers) and the media it keeps. Their stores load only for this, so opening the app doesn't download them.
+async function clearDeviceKept(): Promise<void> {
+  const [{ clearImports }, { clearOwnPhotos }, { clearStickers }, { clearMediaCache }] = await Promise.all([
+    import("@/lib/import/store"),
+    import("@/lib/video-effects/own-photos"),
+    import("@/lib/sticker-store"),
+    import("@/lib/media-cache"),
+  ]);
+  await clearImports();
+  await clearOwnPhotos().catch(() => {});
+  await clearStickers().catch(() => {});
+  // The media this device keeps (Manage storage) was the other account's too.
+  await clearMediaCache().catch(() => {});
 }
 
 function publishable(account: Account): { keyId: string; publicKey: string; signature: string }[] {

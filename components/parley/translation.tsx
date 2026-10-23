@@ -6,7 +6,7 @@ import { translateMessage } from "@/app/actions";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { nativeName } from "@/lib/meet";
 import type { Chat, Message, State } from "@/lib/types";
-import { useApp } from "./provider";
+import { usePrefs } from "./provider";
 import { Spinner } from "./ui";
 import { useI18n } from "./i18n";
 
@@ -34,7 +34,7 @@ function subscribe(fn: () => void) {
   };
 }
 
-export function translationTarget(state: State): string {
+export function translationTarget(state: Pick<State, "settings" | "meet">): string {
   return state.meet.languages[0] ?? state.settings.language;
 }
 
@@ -101,10 +101,10 @@ function useTranslationEntry(messageId: string): Entry | undefined {
 // Under a text message: the translation, or a line saying it's on its way or couldn't be done. Automatic
 // translation shows nothing unless it finishes with something to say.
 export function TranslatedText({ chat, message, mine }: { chat: Chat; message: Message; mine: boolean }) {
-  const { state } = useApp();
+  const prefs = usePrefs();
   const { t, errorText } = useI18n();
   const entry = useTranslationEntry(message.id);
-  const target = translationTarget(state);
+  const target = translationTarget(prefs);
   const auto = !!chat.autoTranslate && !mine && !message.deleted && message.kind === "text" && !!message.body;
 
   useEffect(() => {

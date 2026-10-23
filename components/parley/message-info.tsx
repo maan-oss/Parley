@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { Check, CheckCheck, Clock, Eye, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Chat, Message, State } from "@/lib/types";

@@ -11,7 +11,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { buzz } from "@/lib/buzz";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
+import { AnimatePresence, useReducedMotion, type Transition } from "motion/react";
+import * as motion from "motion/react-m";
 import { Smartphone } from "lucide-react";
 import type { Key } from "@/lib/i18n";
 import type { User } from "@/lib/types";

@@ -30,7 +30,7 @@ import { useI18n } from "./i18n";
 import { Avatar, Button, Empty, Group, Row, Segmented, Tick, fadeFast, spring, useReduceMotion } from "./ui";
 import { ScrollPage } from "./shell";
 import { SubHeader } from "./settings";
-import { ConfirmSheet } from "./thread";
+import { ConfirmSheet } from "./ui";
 import { BlurThumb } from "./media-preview";
 import { mediaIdsOf } from "./media-gate";
 
