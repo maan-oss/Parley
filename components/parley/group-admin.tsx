@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Check, Link2, MessageSquare, Pencil, UserPlus } from "lucide-react";
+import { Check, Link2, MessageSquare, Pencil, Tag, UserPlus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueFor } from "@/lib/look";
 import { groupPermissions, type GroupAction } from "@/lib/groups";
@@ -112,6 +112,7 @@ const RULES: { action: GroupAction; title: Key; text: Key; icon: typeof Pencil }
   { action: "editInfo", title: "groups.admin.editInfo", text: "groups.admin.editInfoText", icon: Pencil },
   { action: "send", title: "groups.admin.send", text: "groups.admin.sendText", icon: MessageSquare },
   { action: "addMembers", title: "groups.admin.addMembers", text: "groups.admin.addMembersText", icon: UserPlus },
+  { action: "tags", title: "groups.admin.tags", text: "groups.admin.tagsText", icon: Tag },
 ];
 
 const WHO: { value: GroupWho; label: Key }[] = [
@@ -127,7 +128,8 @@ export function GroupPermissionsSheet({ open, onClose, chat }: { open: boolean; 
   return (
     <Sheet open={open} onClose={onClose} title={t("info.permissions")}>
       <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
-        {RULES.map((r) => (
+        {/* Member tags are sealed with the group's key, so only an encrypted group has them. */}
+        {RULES.filter((r) => r.action !== "tags" || chat.nameCipher !== undefined).map((r) => (
           <section key={r.action} className="glass rounded-[22px] p-4" aria-labelledby={`rule-${r.action}`}>
             <div className="flex items-start gap-3.5">
               <span className="metal grid size-9 shrink-0 place-items-center rounded-[11px]">

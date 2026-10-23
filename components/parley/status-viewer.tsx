@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
-import { AnimatePresence, animate, motion, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, animate, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";

@@ -14,6 +14,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.os.VibratorManager;
 import androidx.core.app.NotificationCompat;
 import java.util.Map;
 
@@ -66,7 +67,9 @@ final class CallRing {
         PendingIntent dismissed = PendingIntent.getBroadcast(app, base + 3, stopIntent, flags);
 
         Notification note = new NotificationCompat.Builder(app, CHANNEL)
-                .setSmallIcon(R.mipmap.ic_launcher)
+                // The status bar draws a small icon as a white shape: the phone glyph, not the full-colour app icon (a white
+                // square there).
+                .setSmallIcon(R.drawable.ic_stat_call)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setCategory(NotificationCompat.CATEGORY_CALL)
@@ -160,14 +163,29 @@ final class CallRing {
     }
 
     private static void startVibration(Context app) {
-        vibrator = (Vibrator) app.getSystemService(Context.VIBRATOR_SERVICE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            VibratorManager manager = (VibratorManager) app.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+            vibrator = manager != null ? manager.getDefaultVibrator() : null;
+        } else {
+            vibrator = legacyVibrator(app);
+        }
         if (vibrator == null) return;
         long[] pattern = {0, 800, 600};
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             vibrator.vibrate(VibrationEffect.createWaveform(pattern, 0));
         } else {
-            vibrator.vibrate(pattern, 0);
+            vibrateBefore26(vibrator, pattern);
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static Vibrator legacyVibrator(Context app) {
+        return (Vibrator) app.getSystemService(Context.VIBRATOR_SERVICE);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void vibrateBefore26(Vibrator vibrator, long[] pattern) {
+        vibrator.vibrate(pattern, 0);
     }
 
     private static String value(Map<String, String> data, String key, String fallback) {

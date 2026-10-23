@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { ShieldAlert } from "lucide-react";
 import type { Chat } from "@/lib/types";
 import { useApp } from "./provider";

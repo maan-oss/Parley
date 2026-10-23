@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowLeft, ArrowRight, ContactRound, Megaphone, NotebookPen, ScanQrCode, UserPlus, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
@@ -234,7 +234,12 @@ function NewGroup() {
   const communityId = params.get("community");
   const community = communityId ? state.communities.find((c) => c.id === communityId && c.joined) : undefined;
   const [step, setStep] = useState<1 | 2>(1);
-  const [picked, setPicked] = useState<Record<string, User>>({});
+  // "Create group with Ben" (a contact's info screen) starts with that person picked.
+  const [picked, setPicked] = useState<Record<string, User>>(() => {
+    const start = params.get("with");
+    const u = start ? state.users[start] : undefined;
+    return u && !u.isMe ? { [u.id]: u } : {};
+  });
   const [name, setName] = useState("");
   const [about, setAbout] = useState("");
   const [q, setQ] = useState("");

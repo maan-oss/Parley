@@ -1,3 +1,4 @@
+import { EMPTY_CALL } from "./call-idle";
 import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload } from "@/lib/protocol";
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
@@ -55,6 +56,9 @@ export interface CallView {
   reactions: CallReaction[];
   // The connection dropped and is being made again ("Reconnecting…").
   reconnecting: boolean;
+  // A phone call on the mobile network was answered in the Android app (lib/native/call-service.ts): this call waits
+  // ("On hold"), with this person's microphone off and the other person's voice silent, until that call is over.
+  held: boolean;
   // This person's hand is raised, and the other person's.
   hand: boolean;
   remoteHand: boolean;
@@ -90,38 +94,6 @@ interface CallApi {
 const LESS_VIDEO_BPS = 300_000;
 const LESS_AUDIO_BPS = 32_000;
 
-const EMPTY: CallView = {
-  phase: "idle",
-  callId: null,
-  other: null,
-  media: "voice",
-  direction: "out",
-  muted: false,
-  cameraOff: false,
-  cameraOn: false,
-  sharing: false,
-  screenStream: null,
-  facing: "user",
-  remoteVideo: false,
-  remoteScreen: false,
-  startedAt: null,
-  endedAt: null,
-  localStream: null,
-  remoteStream: null,
-  endReason: null,
-  error: null,
-  remoteMuted: false,
-  reactions: [],
-  reconnecting: false,
-  hand: false,
-  remoteHand: false,
-  quality: null,
-  calleeBusy: false,
-  waiting: null,
-  movedTo: null,
-  screening: null,
-  reason: null,
-};
 
 // The longest reason a screened caller can give.
 export const MAX_REASON_CHARS = 300;
@@ -154,7 +126,7 @@ export function hasRelay(servers: RTCIceServer[]): boolean {
 }
 
 export class CallController {
-  private view: CallView = EMPTY;
+  private view: CallView = EMPTY_CALL;
   private listeners = new Set<() => void>();
   private pc: RTCPeerConnection | null = null;
   private videoSender: RTCRtpSender | null = null;
@@ -312,7 +284,7 @@ export class CallController {
     const { callId, phase } = this.view;
     if (callId && phase !== "ended" && phase !== "idle") await this.api.hangUp(callId).catch(() => {});
     this.teardown();
-    this.set({ ...EMPTY, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
+    this.set({ ...EMPTY_CALL, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
     await this.accept(options);
     return waiting.from;
   }
@@ -336,7 +308,7 @@ export class CallController {
   // Leaves this connection quietly (no "Call ended"): the call goes on in the room.
   private moveTo(linkId: string) {
     this.teardown();
-    this.set({ ...EMPTY, movedTo: linkId });
+    this.set({ ...EMPTY_CALL, movedTo: linkId });
   }
 
   // Call waiting: turns the call ringing down, and this one goes on.
@@ -355,10 +327,23 @@ export class CallController {
 
   toggleMute() {
     const muted = !this.view.muted;
-    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted));
+    const held = this.view.held;
+    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted && !held));
     this.set({ muted });
     // The other side shows it, sealed like every other signal.
-    if (this.view.callId) this.send(this.view.callId, { kind: "mic", muted });
+    if (this.view.callId) this.send(this.view.callId, { kind: "mic", muted: muted || held });
+  }
+
+  // A phone call on the mobile network took the microphone and the earpiece (the Android app says when), or gave them
+  // back. Meanwhile this call waits: nothing is sent from the microphone, the other person's voice is silent here, and
+  // they see this person muted. Afterwards the microphone is as the person left it.
+  setHeld(held: boolean) {
+    const { phase, callId } = this.view;
+    if (held === this.view.held || phase === "idle" || phase === "ended") return;
+    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !held && !this.view.muted));
+    for (const t of this.remoteTracks.values()) if (t.kind === "audio") t.enabled = !held;
+    this.set({ held });
+    if (callId) this.send(callId, { kind: "mic", muted: held || this.view.muted });
   }
 
   // Raises this person's hand, or lowers it. The other person sees a hand at the foot of their screen.
@@ -436,7 +421,7 @@ export class CallController {
       track.stop();
       return;
     }
-    track.enabled = !this.view.muted;
+    track.enabled = !this.view.muted && !this.view.held;
     await this.audioSender?.replaceTrack(track).catch(() => {});
     const old = this.view.localStream;
     old?.getAudioTracks().forEach((t) => t.stop());
@@ -568,7 +553,7 @@ export class CallController {
   // Returns the controller to idle once the person has seen how a call ended.
   reset() {
     this.teardown();
-    this.set({ ...EMPTY, startedAt: null });
+    this.set({ ...EMPTY_CALL, startedAt: null });
   }
 
   // ----- Server events -----
@@ -725,6 +710,7 @@ export class CallController {
       pc.addTransceiver("video", { direction: "sendrecv" });
     }
     pc.ontrack = (event) => {
+      if (this.view.held && event.track.kind === "audio") event.track.enabled = false;
       this.remoteTracks.set(event.track.id, event.track);
       this.set({ remoteStream: new MediaStream([...this.remoteTracks.values()]) });
     };
@@ -738,7 +724,7 @@ export class CallController {
         if (this.view.phase !== "active") this.set({ phase: "active", startedAt: this.view.startedAt ?? Date.now() });
         this.announceVideo();
         // A microphone muted, or a hand raised, before the connection came up shows on the other side from the start.
-        if (this.view.muted) this.send(callId, { kind: "mic", muted: true });
+        if (this.view.muted || this.view.held) this.send(callId, { kind: "mic", muted: true });
         if (this.view.hand) this.send(callId, { kind: "hand", up: true });
         this.watchQuality(pc);
       } else if (state === "disconnected" || state === "failed") {
@@ -880,6 +866,7 @@ export class CallController {
       remoteMuted: false,
       reactions: [],
       reconnecting: false,
+      held: false,
       hand: false,
       remoteHand: false,
       quality: null,
@@ -890,7 +877,7 @@ export class CallController {
       endedAt: Date.now(),
       callId: this.view.callId,
     });
-    if (waiting) this.set({ ...EMPTY, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
+    if (waiting) this.set({ ...EMPTY_CALL, phase: "incoming", callId: waiting.callId, other: waiting.from, media: waiting.media, direction: "in" });
   }
 
   private teardown() {

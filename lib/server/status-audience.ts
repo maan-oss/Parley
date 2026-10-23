@@ -43,30 +43,30 @@ export async function statusVisibleTo(owner: string, viewer: string, known?: Sta
   return await isContact(owner, viewer);
 }
 
-// The same answer as statusVisibleTo for many owners at once, who are already known to have the viewer on their contact list
-// (listedBy, the same rule as isContact), in two statements for each few hundred of them: their choices (from their saved
-// copies) and any block either way. For the page a reload gets (lib/server/statuses.ts).
-const AMONG_CHUNK = 400;
-export async function visibleAmongContacts(viewer: string, owners: string[]): Promise<Set<string>> {
-  const out = new Set<string>();
-  for (let i = 0; i < owners.length; i += AMONG_CHUNK) {
-    const part = owners.slice(i, i + AMONG_CHUNK);
-    const marks = part.map(() => "?").join(",");
-    const rules = new Map<string, StatusRule>();
-    for (const r of await all<{ user_id: string; json: string }>(`SELECT user_id, json FROM docs WHERE user_id IN (${marks})`, part)) {
-      rules.set(r.user_id, ruleOf((JSON.parse(r.json) as { settings?: Partial<Settings> | null }).settings));
-    }
-    const blocked = new Set(
-      (
-        await all<{ id: string }>(
-          `SELECT blocked_id AS id FROM blocks WHERE user_id = ? AND blocked_id IN (${marks}) UNION SELECT user_id AS id FROM blocks WHERE blocked_id = ? AND user_id IN (${marks})`,
-          [viewer, ...part, viewer, ...part],
-        )
-      ).map((r) => r.id),
-    );
-    for (const owner of part) {
-      if (owner === viewer || (ruleAllows(rules.get(owner) ?? ruleOf(null), viewer) && !blocked.has(owner))) out.add(owner);
-    }
+// Of these owners, the ones who let this viewer see their updates, for owners who already have the viewer on their contact list
+// (statusesFor asks it of the people listedBy the viewer). The same rule as statusVisibleTo, in two queries for all of them.
+export async function statusOwnersVisibleTo(owners: string[], viewer: string): Promise<Set<string>> {
+  const others = [...new Set(owners)].filter((o) => o !== viewer);
+  const out = new Set(owners.filter((o) => o === viewer));
+  if (others.length === 0) return out;
+  const [rules, blocks] = await Promise.all([
+    // Only the three status choices come back, each copy's JSON parsed once (OFFSET 0 keeps the inner query whole).
+    all<{ user_id: string; s: string }>(
+      `SELECT user_id, json_build_object('statusAudience', s->'statusAudience', 'statusExcept', s->'statusExcept', 'statusOnly', s->'statusOnly')::text AS s
+         FROM (SELECT user_id, json::json->'settings' AS s FROM docs WHERE user_id = ANY(?::text[]) OFFSET 0) d`,
+      [others],
+    ),
+    all<{ user_id: string; blocked_id: string }>(
+      "SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))",
+      [viewer, others, viewer, others],
+    ),
+  ]);
+  const blocked = new Set(blocks.map((b) => (b.user_id === viewer ? b.blocked_id : b.user_id)));
+  const rulesBy = new Map(rules.map((r) => [r.user_id, ruleOf(JSON.parse(r.s) as Partial<Settings>)]));
+  for (const owner of others) {
+    if (!ruleAllows(rulesBy.get(owner) ?? ruleOf(null), viewer)) continue;
+    if (blocked.has(owner)) continue;
+    out.add(owner);
   }
   return out;
 }

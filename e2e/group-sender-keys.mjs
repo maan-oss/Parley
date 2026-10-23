@@ -115,6 +115,16 @@ const thread = (page) => page.locator("section[aria-label^='Chat with']").first(
 const bubble = (page, text) => page.locator("[data-bubble]").filter({ hasText: text });
 const seen = (page, text) => thread(page).getByText(text, { exact: false }).first().waitFor({ timeout: T });
 
+// Ada isn't Ben's or Cy's contact when she adds them, so the group first opens on its safety card for each of them
+// (message-requests.mjs); choosing Stay shows the messages.
+async function stayIfAsked(page) {
+  const stay = page.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true });
+  if (await stay.waitFor({ timeout: 5000 }).then(() => true, () => false)) {
+    await stay.click();
+    await stay.waitFor({ state: "detached", timeout: T });
+  }
+}
+
 async function send(page, text) {
   await composer(page).fill(text);
   await page.getByRole("button", { name: "Send", exact: true }).click();
@@ -385,11 +395,13 @@ try {
   })());
   await check("Ben, back, reads the old text (opened with Olm) and the new one (opened with the group session)", (async () => {
     await B.goto(groupUrl);
+    await stayIfAsked(B);
     await seen(B, W.legacy);
     await seen(B, W.first);
   })());
   await check("Cy reads both too", (async () => {
     await C.goto(groupUrl);
+    await stayIfAsked(C);
     await seen(C, W.legacy);
     await seen(C, W.first);
   })());
@@ -484,6 +496,7 @@ try {
   let s2 = null;
   await check("Ada's next text goes on a new session, which Ben reads", (async () => {
     await A.goto(groupUrl);
+    await stayIfAsked(A);
     await send(A, W.away);
     awayId = await newestFrom(ada, gid);
     await seen(B, W.away);
@@ -517,6 +530,7 @@ try {
   })());
   await check("Cy's screen doesn't get it either", (async () => {
     await C.goto(groupUrl);
+    await stayIfAsked(C);
     await C.waitForTimeout(1500);
     if (await thread(C).getByText(W.away, { exact: false }).count()) throw new Error("Cy sees the text sent after she left");
   })());
@@ -529,6 +543,8 @@ try {
     const sheet = A.getByRole("dialog", { name: "Add people" });
     await sheet.getByRole("textbox").fill(CY.handle);
     await sheet.getByRole("button", { name: new RegExp(CY.name) }).first().click();
+    // A group asks first, with Share recent messages (left at None here).
+    await A.getByRole("dialog", { name: `Add ${CY.name.split(" ")[0]}?` }).getByRole("button", { name: "Add", exact: true }).click();
     for (let i = 0; i < 75; i++) {
       if (await withDb((db) => db.one("SELECT 1 AS x FROM chat_members WHERE chat_id = ? AND user_id = ?", gid, cy))) return;
       await new Promise((r) => setTimeout(r, 200));
@@ -537,9 +553,11 @@ try {
   })());
   await check("Ada's next text reaches Cy, on the same session (a join doesn't replace it)", (async () => {
     await A.goto(groupUrl);
+    await stayIfAsked(A);
     await send(A, W.back);
     backId = await newestFrom(ada, gid);
     await C.goto(groupUrl);
+    await stayIfAsked(C);
     await seen(C, W.back);
     if ((await sealedRow(backId)).session_id !== s2) throw new Error("a new session was started");
   })());
@@ -566,6 +584,7 @@ try {
     await send(A, W.device);
     const id = await newestFrom(ada, gid);
     await B2.goto(groupUrl);
+    await stayIfAsked(B2);
     await seen(B2, W.device);
     await seen(B, W.device);
     if ((await sealedRow(id)).session_id !== s2) throw new Error("a new session was started");
@@ -584,6 +603,7 @@ try {
     await send(A, W.lost);
     lostId = await newestFrom(ada, gid);
     await B.goto(groupUrl);
+    await stayIfAsked(B);
     await B.getByRole("button", { name: "Ask again", exact: true }).last().waitFor({ timeout: T });
   })());
   await shot(B, "3-ben-ask-again.png");
@@ -613,6 +633,7 @@ try {
     await send(A, W.solo);
     const soloId = await newestFrom(ada, gid);
     await C.goto(groupUrl);
+    await stayIfAsked(C);
     await seen(B, W.solo);
     await seen(C, W.solo);
     // Deletes the text for this person, and waits until their copy is gone from the server.

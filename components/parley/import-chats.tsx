@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { CircleAlert, FileUp, Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { planFile, saveImport, type ImportPlan, type PlanChat, type SaveResult } from "@/lib/import/plan";
-import { listChats, subscribeImports } from "@/lib/import/store";
 import { syncVault } from "@/lib/import/vault";
 import { useApp } from "./provider";
 import { Button, Loading, Tick } from "./ui";
@@ -95,30 +94,6 @@ export function useChatImport() {
 }
 
 export type ChatImport = ReturnType<typeof useChatImport>;
-
-// How many chats are stored on this device, for the Chats list's shelf row. Zero while it loads or when storage
-// isn't available.
-export function useImportedCount(): number {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    let alive = true;
-    const read = () =>
-      listChats()
-        .then((chats) => {
-          if (alive) setCount(chats.length);
-        })
-        .catch(() => {});
-    void read();
-    const off = subscribeImports(() => {
-      void read();
-    });
-    return () => {
-      alive = false;
-      off();
-    };
-  }, []);
-  return count;
-}
 
 // The file picker and each step's body. `inline` puts the import button under the list (the Imported chats page);
 // without it, the setup's footer carries that button instead.

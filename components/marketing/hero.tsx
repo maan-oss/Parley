@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowRight, Eye, KeyRound, Lock } from "lucide-react";
 import { cn } from "@/lib/cn";
 import Grainient from "./vendor/react-bits/Grainient";

@@ -532,4 +532,35 @@ export const bg: Translation<typeof en> = {
   "statusMention.view": "View", // en
   "statusMention.gone": "This status update has ended.", // en
   "preview.statusMention": "Status mention", // en
+  "search.byDate": "Search by date", // en
+  "search.byDateTitle": "Go to date", // en
+  "search.byDateEmpty": "No messages here yet.", // en
+  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
+  "search.filters": "Search filters", // en
+  "event.remind.title": "Remind me", // en
+  "event.remind.atTime": "At the time", // en
+  "event.remind.min15": "15 minutes before", // en
+  "event.remind.hour1": "1 hour before", // en
+  "event.remind.day1": "1 day before", // en
+  "event.remind.none": "Don’t remind me", // en
+  "event.remind.on": "Reminder · {when}", // en
+  "event.remind.off": "Remind me", // en
+  "event.remind.done": "You’ll be reminded {when}", // en
+  "event.remind.alertTitle": "Event reminder", // en
+  "event.remind.startsNow": "Starting now · {time}", // en
+  "event.remind.startsAt": "Starts at {time}", // en
+  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
+  "event.remind.open": "Open event", // en
+  "event.remind.form": "Remind people who are going", // en
+  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
+  "event.calendar.action": "Add to calendar", // en
+  "event.calendar.title": "Add to calendar", // en
+  "event.calendar.google": "Google Calendar", // en
+  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
+  "event.calendar.file": "Calendar file (.ics)", // en
+  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
+  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
+  "event.calendar.saved": "Calendar file saved", // en
+  "event.calendar.from": "From a Parley chat", // en
+  "event.past.card": "This event has passed", // en
 };

@@ -2,17 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { Copy, Image as ImageIcon, RotateCw, ScanQrCode, Share2 } from "lucide-react";
 import { myContactLink } from "@/app/actions";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Loading, Segmented, Sheet, spring } from "./ui";
+import { Avatar, Button, Loading, Segmented, Sheet, spring, ConfirmSheet } from "./ui";
 import { QrPlate } from "./qr-plate";
 import { QrScanner, decodeQrImage } from "./link-with-code";
-import { ConfirmSheet } from "./thread";
 
 // Settings → QR code, as WhatsApp has it: My code, a QR code of your own contact link (/add/<token>) with your photo and
 // name, to share or reset; and Scan code, the camera (or a photo) to read someone else's, which opens their card. The

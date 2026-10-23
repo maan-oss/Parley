@@ -1,0 +1,43 @@
+"use client";
+
+// Wraps the app. When Parley has been away for longer than the lock allows, it covers the app with the PIN screen, and
+// the app underneath takes no clicks or focus until the PIN is right. The PIN screen's code (app-lock.tsx) loads only when
+// the lock is on; until it is there, a plain cover hides the app.
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { readAppLock } from "@/lib/app-lock";
+
+const LockScreen = dynamic(() => import("./app-lock").then((m) => m.LockScreen), {
+  ssr: false,
+  loading: () => <div aria-hidden className="fixed inset-0 z-[400] bg-background" />,
+});
+
+export function AppLockGate({ children }: { children: ReactNode }) {
+  const [locked, setLocked] = useState(false);
+  const awayAt = useRef<number | null>(null);
+  useEffect(() => {
+    // The lock lives in localStorage, which exists only after mount, so it is read here once.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLocked(readAppLock() !== null);
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        awayAt.current = Date.now();
+        return;
+      }
+      const since = awayAt.current;
+      awayAt.current = null;
+      const lock = readAppLock();
+      // The screen's code is fetched while the app is out of sight, so it is there when the person comes back.
+      if (lock) void import("./app-lock");
+      if (lock && since !== null && Date.now() - since >= lock.lockAfter) setLocked(true);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+  return (
+    <>
+      <div inert={locked || undefined}>{children}</div>
+      {locked && <LockScreen onUnlock={() => setLocked(false)} />}
+    </>
+  );
+}

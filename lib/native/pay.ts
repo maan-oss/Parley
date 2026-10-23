@@ -2,16 +2,13 @@
 // upi://pay, which the browser hands to the phone (Android shows its app chooser). In the Android app the web view would
 // hand it over without a word when no UPI app is installed, so the ParleyPay plugin (ParleyPayPlugin.java) checks for one
 // first, shows the chooser itself, and says whether anything opened. The Capacitor module is loaded only when it is needed.
+import { nativePlugin } from "./plugin";
 
 type PayPlugin = {
   openUpi(options: { url: string; title: string }): Promise<{ opened: boolean; apps: number }>;
 };
 
-let payPlugin: Promise<PayPlugin> | null = null;
-function plugin(): Promise<PayPlugin> {
-  payPlugin ??= import("@capacitor/core").then(({ registerPlugin }) => registerPlugin<PayPlugin>("ParleyPay"));
-  return payPlugin;
-}
+const plugin = nativePlugin<PayPlugin>("ParleyPay");
 
 type CapacitorGlobal = { isNativePlatform?: () => boolean; getPlatform?: () => string };
 
@@ -38,7 +35,7 @@ export function canOpenUpiApps(): boolean {
 // app is installed.
 export async function openUpiInApp(url: string, title: string): Promise<{ opened: boolean; apps: number } | null> {
   try {
-    return await (await plugin()).openUpi({ url, title });
+    return await (await plugin()).plugin.openUpi({ url, title });
   } catch {
     return null;
   }

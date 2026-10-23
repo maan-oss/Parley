@@ -97,6 +97,8 @@ export const SCHEMA = `
   -- legacy group, which keeps its plain name and description.
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS name_cipher TEXT;
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS description_cipher TEXT;
+  -- Who may set member tags: 'all' (each member their own, admins anyone's) or 'admins' (lib/groups.ts).
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS perm_tags TEXT NOT NULL DEFAULT 'all';
 
   CREATE TABLE IF NOT EXISTS chat_members (
     chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
@@ -121,6 +123,29 @@ export const SCHEMA = `
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_by TEXT;
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_at BIGINT;
   CREATE INDEX IF NOT EXISTS chat_members_screened ON chat_members(user_id) WHERE screen IS NOT NULL;
+  -- A member's tag in an encrypted group ("Treasurer"), sealed under the group's key by a browser; null for none. Goes with
+  -- the row when they leave.
+  ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS tag TEXT;
+
+  -- Recent messages shared with people just added to a group (lib/server/member-share.ts). The browser of whoever added them
+  -- seals the messages under a key of the share's own (batch), and that key to each new member's devices (key_cipher). The
+  -- server only relays them: each device named in a target's row takes the share once, and the row goes when all have.
+  CREATE TABLE IF NOT EXISTS group_shares (
+    id TEXT PRIMARY KEY,
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    from_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    batch TEXT NOT NULL,
+    ids TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS group_share_targets (
+    share_id TEXT NOT NULL REFERENCES group_shares(id) ON DELETE CASCADE,
+    to_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    key_cipher TEXT NOT NULL,
+    devices TEXT NOT NULL,
+    PRIMARY KEY (share_id, to_id)
+  );
+  CREATE INDEX IF NOT EXISTS group_share_targets_to ON group_share_targets(to_id);
 
   CREATE TABLE IF NOT EXISTS invites (
     chat_id TEXT PRIMARY KEY REFERENCES chats(id) ON DELETE CASCADE,
@@ -448,6 +473,48 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS vault_media_user ON vault_media(user_id);
   CREATE INDEX IF NOT EXISTS vault_media_chat ON vault_media(chat_id);
 
+  -- Chat backup (lib/server/cloud-backup.ts, lib/e2e/cloud-backup.ts): one current backup per account, sealed in the browser.
+  -- The server keeps the sealed parts as blobs ("bk-<id>.<n>") and only what isn't secret: sizes, times, the format, how the
+  -- backup is protected (a recovery key or a passkey), the salts and the key check. A new backup stays 'pending' until every
+  -- part is in, and the one before it is kept until then.
+  CREATE TABLE IF NOT EXISTS backups (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    state TEXT NOT NULL,
+    version BIGINT NOT NULL,
+    mode TEXT NOT NULL,
+    key_salt TEXT NOT NULL,
+    key_check TEXT NOT NULL,
+    prf_id TEXT,
+    prf_salt TEXT,
+    data_salt TEXT NOT NULL,
+    compression TEXT NOT NULL,
+    device_id TEXT,
+    device TEXT NOT NULL,
+    made_at BIGINT NOT NULL,
+    created_at BIGINT NOT NULL,
+    completed_at BIGINT,
+    parts BIGINT NOT NULL DEFAULT 0,
+    size BIGINT NOT NULL DEFAULT 0,
+    touched_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS backups_user ON backups(user_id, state);
+  CREATE TABLE IF NOT EXISTS backup_parts (
+    backup_id TEXT NOT NULL REFERENCES backups(id) ON DELETE CASCADE,
+    idx BIGINT NOT NULL,
+    size BIGINT NOT NULL,
+    PRIMARY KEY (backup_id, idx)
+  );
+  -- How often to back up, whether videos' keys go in, Wi-Fi only, and which device makes the backups.
+  CREATE TABLE IF NOT EXISTS backup_settings (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    frequency TEXT NOT NULL,
+    videos BIGINT NOT NULL,
+    wifi_only BIGINT NOT NULL,
+    device_id TEXT,
+    updated_at BIGINT NOT NULL
+  );
+
   -- Files in parts (lib/server/uploads.ts, lib/e2e/chunks.ts). A file's media row holds no bytes; media_chunks says how many
   -- parts it takes and whether it is finished, and media_parts holds each part as it was sealed.
   CREATE TABLE IF NOT EXISTS media_chunks (
@@ -589,11 +656,11 @@ export function migrate(): Promise<void> {
   return migrated;
 }
 
-// The latest time of a scheduled call or a reminder to call back, when the person wants call reminders; null otherwise
-// (see docs.ts). The scheduler only reads the copies whose time hasn't long passed.
-export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean } }; scheduled?: { at: number }[]; callbacks?: { at: number }[] }): number | null {
-  if (!doc.settings?.notifications?.calls) return null;
+// The latest time of a scheduled call or a reminder to call back (when the person wants call reminders), or of a reminder about
+// a message or an event; null when there is none (see docs.ts). The scheduler only reads the copies whose time hasn't long passed.
+export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean } }; scheduled?: { at: number }[]; callbacks?: { at: number }[]; reminders?: { at: number }[] }): number | null {
+  const calls = doc.settings?.notifications?.calls ? [...(doc.scheduled ?? []), ...(doc.callbacks ?? [])] : [];
   let latest: number | null = null;
-  for (const c of [...(doc.scheduled ?? []), ...(doc.callbacks ?? [])]) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
+  for (const c of [...calls, ...(doc.reminders ?? [])]) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
   return latest;
 }

@@ -36,7 +36,6 @@ import {
   communityGroups,
   listCommunities,
   setCommunityMembership,
-  setTyping as setTypingEngine,
   contactsOf,
   joinRequestsFor,
   decideJoin,
@@ -54,6 +53,7 @@ import {
   inviteTargets,
   grantGroupKey as grantGroupKeyEngine,
   decideScreen,
+  shareRecentHistory,
   type Refused,
 } from "@/lib/server/engine";
 import {
@@ -112,6 +112,7 @@ import { t } from "@/lib/i18n";
 import type { Op } from "@/lib/ops";
 import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, registerDevice, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
 import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/history";
+import { ackShare, sharesFor, type ShareForDevice } from "@/lib/server/member-share";
 import { ackKeys, hydrateMessages, pendingKeys, sendTargets, shareSession } from "@/lib/server/sender-keys";
 import type { EnvelopeEntry } from "@/lib/e2e/envelope";
 import { fetchResendFor, relayResend, requestResend } from "@/lib/server/resend";
@@ -119,9 +120,10 @@ import { cancelScheduled, scheduleSend, scheduledFor, sendScheduledNow, type Sch
 import { dropSessions } from "@/lib/server/bus";
 import { createGuest, deleteGuest, guestName, isGuestId } from "@/lib/server/guests";
 import { purgeVault } from "@/lib/server/vault";
+import { purgeBackups } from "@/lib/server/cloud-backup";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
-import type { GroupKeyRow, SealedSignal, TypingKind } from "@/lib/protocol";
+import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
@@ -569,6 +571,8 @@ export async function deleteAccount(password: string): Promise<Result> {
     await forgetMeet(row.id);
     // Imported chats kept for the devices of the account: their stored bytes go with the account.
     await purgeVault(row.id);
+    // The account's chat backup: its sealed parts go now, and its rows with the account.
+    await purgeBackups(row.id);
     await run("DELETE FROM users WHERE id = ?", [row.id]);
     forgetDoc(row.id);
     return ids;
@@ -904,14 +908,6 @@ export async function groupsInCommunity(communityId: string) {
   const userId = await requireUser();
   if (!userId) return [];
   return await communityGroups(userId, communityId);
-}
-
-// Typing, recording a voice or video message, or neither (null). The browser refreshes it every few seconds while it
-// lasts; the server ends it by itself when the refreshes stop.
-export async function sendTyping(chatId: string, kind: TypingKind | null): Promise<void> {
-  const userId = await requireUser();
-  if (!userId || typeof chatId !== "string") return;
-  await setTypingEngine(userId, chatId, kind === "typing" || kind === "recording" || kind === "recordingVideo" ? kind : null);
 }
 
 // The card of someone the Calls screen can call, as this account sees it. Calling them makes them a contact (startCall).
@@ -1573,4 +1569,27 @@ export async function sendScheduledMessageNow(id: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return await sendScheduledNow(userId, id);
+}
+
+// "Share recent messages" when adding people to a group: the sealed share from the browser of whoever added them
+// (lib/e2e/member-share.ts), relayed to the new members' devices without being read (lib/server/member-share.ts).
+export async function shareGroupHistory(input: { chatId: string; to: string[]; ids: string[]; key: string; batch: string }): Promise<Result<{ shared: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  const out = await shareRecentHistory(userId, input);
+  return out.ok ? { ok: true, shared: out.shared ?? 0 } : out;
+}
+
+// On a new member's device: the shares waiting for it, and saying one has been taken.
+export async function groupShares(): Promise<Result<{ shares: ShareForDevice[] }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return { ok: true, shares: await sharesFor(session.userId, session.sessionId) };
+}
+
+export async function ackGroupShare(shareId: string): Promise<Result> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  await ackShare(session.userId, session.sessionId, shareId);
+  return { ok: true };
 }

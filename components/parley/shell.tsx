@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { Bug, MessageCircle, Phone, Search, SearchX, Settings, UserRound, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useApp, type Link as LinkState } from "./provider";
-import { CallMini, GroupCallMini } from "./call-mini";
-import { BumpSheet } from "./bump";
+import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useRequests, useCalmMotion } from "./provider";
+import { CallMini, GroupCallMini } from "./call-gates";
+import dynamic from "next/dynamic";
+import { usePhase } from "./bump-store";
+import { useLatch } from "./lazy";
 import { Avatar, Button, DUR, EASE_CSS, Empty, fade, fadeFast, Kbd, Loading, Spinner, Ticks, Toasts, spring, useIsDesktop, useIsSplit, useLayer, useModKey, usePrefersReducedMotion } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { isQuiet, isRequest } from "@/lib/requests";
@@ -22,6 +25,12 @@ import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
 import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
+
+// Bump to share's sheet loads the first time a bump starts.
+const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
+function Bump() {
+  return useLatch(usePhase().kind !== "off") ? <BumpSheet /> : null;
+}
 
 interface RootTab {
   href: string;
@@ -114,9 +123,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [fullScreen, desktop, pathname, router, setListView]);
 
-  // Every animation in the app follows the device's reduced-motion setting and Parley's own Reduce motion
-  // switch: movement and scaling stop, fades stay.
-  const reducedMotion = state.settings.reduceMotion ? "always" : "user";
+  // Every animation in the app follows the device's reduced-motion setting, Parley's own Reduce motion switch and
+  // Power saving: movement and scaling stop, fades stay. Stickers then show their still, and video messages don't loop.
+  const calm = useCalmMotion();
+  const reducedMotion = calm ? "always" : "user";
 
   // While the first-run setup is being opened, a quiet spinner rather than an empty page.
   if (needsSetup) {
@@ -157,7 +167,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AnimatePresence>{showTabs && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
         <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
         <Toasts />
-        <BumpSheet />
+        <Bump />
         <CallAnnouncer pathname={pathname} />
       </div>
     </MotionConfig>
@@ -194,10 +204,10 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
 // window the panes beside each other stay put: only a change of area fades here, and the chat pane beside the
 // list moves on its own (ChatsFrame). A history of the screens visited tells forward from back.
 function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | null>) {
-  const { state } = useApp();
   const { dir } = useI18n();
   const split = useIsSplit();
-  const reduce = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const calm = useCalmMotion();
+  const reduce = usePrefersReducedMotion() || calm;
   const visited = useRef<string[]>([]);
   useLayoutEffect(() => {
     const stack = visited.current;
@@ -228,8 +238,8 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
   const ref = useRef<HTMLDivElement>(null);
   const trio = useWide("(min-width: 78.75rem)");
   const { dir } = useI18n();
-  const { state } = useApp();
-  const reduce = usePrefersReducedMotion() || state.settings.reduceMotion;
+  const calm = useCalmMotion();
+  const reduce = usePrefersReducedMotion() || calm;
   useLayoutEffect(() => {
     if (!trio) return;
     const el = ref.current;
@@ -254,7 +264,7 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
 // "Waiting for network" when the device itself is offline. It shows after a moment (a blip doesn't flash it)
 // and goes as soon as the connection is back. Messages sent meanwhile wait with their clock and go by themselves.
 function ConnectionBar() {
-  const { link } = useApp();
+  const link = useLink();
   const { t } = useI18n();
   const [shown, setShown] = useState<LinkState | null>(null);
   // For a moment after the bar goes, screen readers hear that the connection is back.
@@ -310,7 +320,8 @@ function ConnectionBar() {
 // A call going on while its screen isn't open (the bar at the top or the corner): its changes are said aloud
 // for screen readers (ringing, connected, ended). The call screens say their own.
 function CallAnnouncer({ pathname }: { pathname: string }) {
-  const { call, group } = useApp();
+  const call = useCallView();
+  const group = useGroupView();
   const { t } = useI18n();
   const onCallScreen = pathname.startsWith("/call/") || pathname.startsWith("/group-call/") || pathname.startsWith("/call-room/");
   const phase = call.phase === "outgoing" && call.callId ? "ringing" : call.phase;
@@ -404,7 +415,8 @@ const RAIL_ITEM =
 const RAIL_LABEL = "relative max-w-full truncate px-1 text-[10.5px] leading-[1.15] font-medium";
 
 function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }) {
-  const { state, requests } = useApp();
+  const { state } = useApp();
+  const requests = useRequests();
   const { t, format } = useI18n();
   const [feedback, setFeedback] = useState(false);
   const unread = unreadBadge(state.chats);
@@ -455,7 +467,8 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
 }
 
 function TabBar({ pathname }: { pathname: string }) {
-  const { state, requests } = useApp();
+  const { state } = useApp();
+  const requests = useRequests();
   const { t, format } = useI18n();
   const unread = unreadBadge(state.chats);
   return (

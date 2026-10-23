@@ -19,7 +19,7 @@ import {
   wasLoaded,
   type Progress,
 } from "@/lib/media-cache";
-import { useApp } from "./provider";
+import { usePrefs } from "./provider";
 
 // Media auto-download (Settings → Your data → Media auto-download), as in WhatsApp: photos, audio, videos and documents
 // from other people load by themselves on mobile data and on Wi-Fi as each list says. A file waits for a tap otherwise: it
@@ -72,8 +72,8 @@ export interface MediaGate {
 }
 
 export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): MediaGate {
-  const { state } = useApp();
-  const pref = state.settings.mediaAutoDownload[kind];
+  const { settings } = usePrefs();
+  const pref = settings.mediaAutoDownload[kind];
   const network = useNetwork();
   const ids = useMemo(() => mediaIdsOf(m), [m]);
   const key = ids.join(",");

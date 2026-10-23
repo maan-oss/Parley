@@ -1,3 +1,4 @@
+import { EMPTY_GROUP } from "./call-idle";
 import type { Device, types as ms } from "mediasoup-client";
 import { isCallReaction, type CallMode, type GroupEvent } from "@/lib/protocol";
 import type { CallMedia, Id, User } from "@/lib/types";
@@ -124,6 +125,8 @@ export interface GroupView {
   // The connection to the call dropped and is coming back; how good it is, read every few seconds.
   reconnecting: boolean;
   quality: CallQuality | null;
+  // A phone call on the mobile network has this call waiting ("On hold", see setHeld).
+  held: boolean;
   // How many times this person has muted each of the others in this call. WhatsApp allows three.
   muteCounts: Record<Id, number>;
   // A call link that needs approval. For its maker: the people waiting to be let in, oldest first. For someone else: they
@@ -194,38 +197,6 @@ export const GROUP_END_KEY: Record<string, Key> = {
   transferred: "group-call.end.transferred",
 };
 
-const EMPTY: GroupView = {
-  phase: "idle",
-  room: "chat",
-  callId: null,
-  chatId: null,
-  chatName: "",
-  chatHue: 200,
-  media: "voice",
-  from: null,
-  startedAt: null,
-  muted: false,
-  cameraOn: false,
-  sharing: false,
-  localStream: null,
-  screenStream: null,
-  peers: [],
-  live: {},
-  endReason: null,
-  error: null,
-  hand: false,
-  reactions: [],
-  notices: [],
-  reconnecting: false,
-  quality: null,
-  muteCounts: {},
-  ringIn: [],
-  lobby: [],
-  admission: null,
-  removedBy: null,
-  facing: "user",
-  voiceChat: false,
-};
 
 // How long a reaction floats over a tile, and a notice stays at the top of the call.
 const REACTION_MS = 2600;
@@ -246,7 +217,7 @@ export function canMuteNow(view: GroupView, peer: GroupPeer, now: number): boole
 const REACT_EVERY_MS = 350;
 
 export class GroupCallController {
-  private view: GroupView = EMPTY;
+  private view: GroupView = EMPTY_GROUP;
   private listeners = new Set<() => void>();
   private api: GroupApi;
   private ice: RTCIceServer[] | null = null;
@@ -556,15 +527,27 @@ export class GroupCallController {
   // Back to idle, once the person has seen how the call ended.
   reset() {
     this.teardown();
-    this.set({ ...EMPTY, live: this.view.live });
+    this.set({ ...EMPTY_GROUP, live: this.view.live });
   }
 
   // ----- Controls -----
 
   toggleMute() {
     const muted = !this.view.muted;
-    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted));
+    const held = this.view.held;
+    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !muted && !held));
     this.set({ muted });
+    this.announce();
+  }
+
+  // A phone call on the mobile network took the microphone and the earpiece (the Android app says when), or gave them
+  // back. Meanwhile this person sends nothing from the microphone and shows as muted, and the others are silent here.
+  // Afterwards the microphone is as the person left it. The same as the one-to-one call's setHeld.
+  setHeld(held: boolean) {
+    if (held === this.view.held || this.view.phase !== "live") return;
+    this.view.localStream?.getAudioTracks().forEach((t) => (t.enabled = !held && !this.view.muted));
+    for (const p of this.view.peers) p.stream?.getAudioTracks().forEach((t) => (t.enabled = !held));
+    this.set({ held });
     this.announce();
   }
 
@@ -686,7 +669,7 @@ export class GroupCallController {
       track.stop();
       return;
     }
-    track.enabled = !this.view.muted;
+    track.enabled = !this.view.muted && !this.view.held;
     if (this.mode === "mesh") this.mesh?.setAudio(track);
     else await this.audioP?.replaceTrack({ track }).catch(() => {});
     const old = this.view.localStream;
@@ -1425,6 +1408,7 @@ export class GroupCallController {
   }
 
   private upsertPeer(id: Id, patch: Partial<Omit<GroupPeer, "id">>) {
+    this.holdQuiet(patch.stream);
     const peers = this.view.peers;
     if (peers.some((p) => p.id === id)) {
       this.set({ peers: peers.map((p) => (p.id === id ? { ...p, ...patch } : p)) });
@@ -1436,13 +1420,19 @@ export class GroupCallController {
   // Changes a person already in the call. Someone who has left stays left.
   private updatePeer(id: Id, patch: Partial<Omit<GroupPeer, "id">>) {
     if (!this.view.peers.some((p) => p.id === id)) return;
+    this.holdQuiet(patch.stream);
     this.set({ peers: this.view.peers.map((p) => (p.id === id ? { ...p, ...patch } : p)) });
   }
 
+  // Someone's sound that arrives while the call is on hold stays silent until it's taken off hold.
+  private holdQuiet(stream: MediaStream | null | undefined) {
+    if (this.view.held) stream?.getAudioTracks().forEach((t) => (t.enabled = false));
+  }
+
   private announce() {
-    const { callId, sharing, cameraOn, muted } = this.view;
+    const { callId, sharing, cameraOn, muted, held } = this.view;
     if (!callId) return;
-    void this.api.groupState(callId, sharing || cameraOn, sharing, muted);
+    void this.api.groupState(callId, sharing || cameraOn, sharing, muted || held);
   }
 
   private endScreenTrack() {
@@ -1469,6 +1459,7 @@ export class GroupCallController {
       notices: [],
       reconnecting: false,
       quality: null,
+      held: false,
       muteCounts: {},
       lobby: [],
       admission: null,

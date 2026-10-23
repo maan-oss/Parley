@@ -10,9 +10,8 @@ import type { CallLinkRoomInfo } from "@/lib/server/calls";
 import { newCallLink, revokeCallLink, setLinkApproval } from "@/app/actions";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
-import { Avatar, Button, Group, Reveal, Row, Segmented, Sheet, Switch, useNow } from "./ui";
-import { ConfirmSheet } from "./thread";
+import { useApp, useGroupView } from "./provider";
+import { Avatar, Button, Group, Reveal, Row, Segmented, Sheet, Switch, useNow, ConfirmSheet } from "./ui";
 import { ForwardSheet } from "./pickers";
 import { CallButton, CallHalo, CallHeader, CallStatusLine, ControlBar, EncryptedLine, EndButton, EndedActions, LabelledKey, MinimiseIcon, PoorConnection, ProblemNote, StreamView, TopButton } from "./call-screen";
 import { problemDevice } from "./call-media";
@@ -80,7 +79,8 @@ export function NewCallLinkRow({ onClick }: { onClick: () => void }) {
 
 // One call link in the call log.
 export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link: CallLinkInfo }; onOpen: () => void; onMenu: (x: number, y: number) => void }) {
-  const { state, group } = useApp();
+  const { state } = useApp();
+  const group = useGroupView();
   const { t, format, locale } = useI18n();
   const router = useRouter();
   const now = useNow(30_000) ?? call.at;
@@ -225,7 +225,8 @@ export function CallLinkSheet({ open, onClose, linkId, fallback }: { open: boole
 }
 
 function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }) {
-  const { state, toast, send, group } = useApp();
+  const { state, toast, send } = useApp();
+  const group = useGroupView();
   const { t, format, lang, errorText } = useI18n();
   const router = useRouter();
   const url = useKnownLink(info.id);
@@ -367,7 +368,8 @@ function listNames(names: string[], lang: string): string {
 // `guest`: this person joined without an account (lib/server/guests.ts). They have no Calls to go back to and no link to
 // look after: leaving, cancelling or finishing calls `onLeave` instead, and there's no minimise or link details.
 export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }: { info: CallLinkRoomInfo; cameraOff?: boolean; guest?: boolean; onLeave?: () => void }) {
-  const { state, group, groupController: controller, toast } = useApp();
+  const { state, groupController: controller, toast } = useApp();
+  const group = useGroupView();
   const { t, format, lang, errorText } = useI18n();
   const router = useRouter();
   const now = useNow(1000);

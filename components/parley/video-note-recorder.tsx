@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Mic, SwitchCamera, Trash2 } from "lucide-react";

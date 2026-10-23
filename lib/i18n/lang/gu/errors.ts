@@ -173,7 +173,6 @@ export const gu: Translation<typeof en> = {
   "passkey.notFound": "એ પાસકી તમારા એકાઉન્ટ સાથે જોડાયેલી નથી.",
   "passkey.signInFailed": "એ પાસકી કામ કરી નહીં. ફરી પ્રયાસ કરો, અથવા તમારા પાસવર્ડથી સાઇન ઇન કરો.",
   "message.rsvpChoice": "એ જવાબ વિકલ્પોમાંથી એક નથી.",
-  "message.eventGroupsOnly": "ઇવેન્ટ ફક્ત ગ્રુપમાં જ બનાવી શકાય છે.",
   "message.eventTitle": "ઇવેન્ટને નામ આપો, 120 અક્ષર સુધીનું.",
   "message.eventTime": "એવો સમય પસંદ કરો જે વીતી ગયો ન હોય અને આવતા બે વર્ષની અંદરનો હોય.",
   "message.eventPlace": "જગ્યાનું નામ ઘણું લાંબું છે. 120 અક્ષરથી ઓછું રાખો.",
@@ -325,9 +324,37 @@ export const gu: Translation<typeof en> = {
   "qr.photoUnreadable": "એ ફોટો ખોલી શકાતો નથી.",
   "qr.cameraUnavailable": "કૅમેરા ઉપલબ્ધ નથી. તેના બદલે ફોટામાંથી સ્કૅન કરો.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
   "status.voteOwn": "You can’t vote on your own poll.", // en
   "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
+  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
+  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
+  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
+  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
+  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
+  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
+  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
+  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
+  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
+  "cloudBackup.none": "There’s no backup for this account.", // en
+  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
+  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
+  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
+  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
+  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
+  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
+  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
 };

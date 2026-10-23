@@ -258,6 +258,10 @@ try {
     await A.getByText("Saved to my files", { exact: true }).first().waitFor({ timeout: T });
   })());
   await check("Ann saves the document to her files from its menu", saveFromMenu(A, thread(A).getByText(DOC_NAME, { exact: false }).first()));
+  // Both copies are on the server before the page is left: the next step loads Message yourself afresh.
+  const selfChatId = selfUrl.split("/chats/")[1]?.split(/[?#]/)[0];
+  await check("the server has both saved copies", until("two saved copies on the server", async () =>
+    Number((await withDb(async (db) => db.one("SELECT COUNT(*) AS n FROM messages WHERE chat_id = ?", selfChatId))).n) >= 2, T));
 
   // ===== 6. Her Files view on the first device: two files, sizes that add up =====
   await A.goto(selfUrl);

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import * as motion from "motion/react-m";
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { ChevronLeft, ChevronRight, Download, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";

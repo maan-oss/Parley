@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Link2Off, Lock, Phone, Video } from "lucide-react";

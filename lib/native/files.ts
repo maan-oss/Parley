@@ -3,6 +3,7 @@
 // time, so a large export never has to sit in memory whole. In a browser nothing is handed over and every call does
 // nothing. The Capacitor modules are loaded only when they are needed, so the browser's bundle doesn't change.
 import type { PluginListenerHandle } from "@capacitor/core";
+import { nativePlugin } from "./plugin";
 
 export type SharedFileInfo = { id: string; name: string; size: number };
 
@@ -17,12 +18,8 @@ type FilesPlugin = {
 const CHUNK = 1024 * 1024;
 const MIME: Record<string, string> = { zip: "application/zip", txt: "text/plain", json: "application/json", vcf: "text/vcard" };
 
-let filesPlugin: Promise<FilesPlugin> | null = null;
 // The ParleyFiles plugin: Android's ParleyFilesPlugin.java, iPhone's ParleyFilesPlugin.swift.
-function files(): Promise<FilesPlugin> {
-  filesPlugin ??= import("@capacitor/core").then(({ registerPlugin }) => registerPlugin<FilesPlugin>("ParleyFiles"));
-  return filesPlugin;
-}
+const files = nativePlugin<FilesPlugin>("ParleyFiles");
 
 // Whether this is one of the Capacitor apps (not a browser).
 export async function isNativeShell(): Promise<boolean> {
@@ -68,7 +65,7 @@ export class SharedFile extends Blob {
 
   // Reads [offset, offset + count) of this piece from the device.
   private async readAt(offset: number, count: number): Promise<Uint8Array<ArrayBuffer>> {
-    const plugin = await files();
+    const { plugin } = await files();
     const out = new Uint8Array(new ArrayBuffer(count));
     let done = 0;
     while (done < count) {
@@ -115,7 +112,7 @@ export class SharedFile extends Blob {
 export async function pendingSharedFiles(): Promise<SharedFileInfo[]> {
   if (!(await isNativeShell())) return [];
   try {
-    return (await (await files()).listPending()).files;
+    return (await (await files()).plugin.listPending()).files;
   } catch {
     return [];
   }
@@ -133,7 +130,7 @@ export async function onSharedFile(onFile: (file: SharedFileInfo) => void): Prom
   const { Capacitor } = await import("@capacitor/core");
   const platform = Capacitor.getPlatform();
   if (platform === "android") {
-    const handle = await (await files()).addListener("incomingFile", onFile);
+    const handle = await (await files()).plugin.addListener("incomingFile", onFile);
     return () => void handle.remove();
   }
   if (platform === "ios") {
@@ -141,7 +138,7 @@ export async function onSharedFile(onFile: (file: SharedFileInfo) => void): Prom
     const handle = await App.addListener("appUrlOpen", ({ url }) => {
       if (!url.startsWith("file:")) return;
       void files()
-        .then((plugin) => plugin.importUrl({ url }))
+        .then(({ plugin }) => plugin.importUrl({ url }))
         .then(onFile)
         .catch(() => {});
     });
@@ -152,5 +149,5 @@ export async function onSharedFile(onFile: (file: SharedFileInfo) => void): Prom
 
 export async function discardSharedFile(id: string): Promise<void> {
   if (!(await isNativeShell())) return;
-  await (await files()).discard({ id }).catch(() => {});
+  await (await files()).plugin.discard({ id }).catch(() => {});
 }

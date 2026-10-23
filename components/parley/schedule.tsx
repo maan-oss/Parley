@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { BellRing, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Phone, Video, Trash2 } from "lucide-react";
@@ -10,8 +11,7 @@ import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow } from "./ui";
-import { ConfirmSheet } from "./thread";
+import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet } from "./ui";
 
 const MIN = 60_000;
 const DAY = 86_400_000;
@@ -650,21 +650,29 @@ function PickerRow({ label, value, open, onToggle }: { label: string; value: str
   );
 }
 
+// A day in the past, picked from the same month calendar: between `min` and `max`, with only the days `allowed` says open (a
+// chat's search by date opens the days that have messages). Today is ringed.
+export function DayCalendar({ value, min, max, allowed, onPick }: { value: number; min: number; max: number; allowed: (day: number) => boolean; onPick: (day: number) => void }) {
+  const [today] = useState(() => startOfDay(Date.now()).getTime());
+  return <MonthCalendar value={value} min={min} max={max} allowed={allowed} today={today} onPick={onPick} />;
+}
+
 // A month at a time: the weekdays across the top in the person's order, today ringed, the chosen day in metal, and days
-// before today or more than a year on greyed out.
-function MonthCalendar({ value, min, max, onPick }: { value: number; min: number; max: number; onPick: (day: number) => void }) {
+// before today or more than a year on greyed out (or, given `allowed`, the days it doesn't allow).
+function MonthCalendar({ value, min, max, onPick, allowed, today: ringed }: { value: number; min: number; max: number; onPick: (day: number) => void; allowed?: (day: number) => boolean; today?: number }) {
   const { t, locale, format } = useI18n();
   const [month, setMonth] = useState(() => monthOf(value));
   const first = firstWeekday(locale);
   const weekday = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
-  const longDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" });
+  const longDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", ...(allowed ? { year: "numeric" } : {}) });
   const title = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month);
   const start = new Date(month);
   // Jan 4 2026 is a Sunday: weekday n (1 Monday … 7 Sunday) is Jan 4 + n.
   const heads = Array.from({ length: 7 }, (_, i) => weekday.format(new Date(2026, 0, 4 + (((first - 1 + i) % 7) + 1))));
   const lead = (start.getDay() + 7 - (first % 7)) % 7;
   const daysIn = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
-  const today = startOfDay(min).getTime();
+  const earliest = startOfDay(min).getTime();
+  const today = ringed ?? earliest;
   const last = startOfDay(max).getTime();
   const chosen = startOfDay(value).getTime();
   const canBack = month > monthOf(min);
@@ -686,7 +694,7 @@ function MonthCalendar({ value, min, max, onPick }: { value: number; min: number
       <div className="grid grid-cols-7 gap-y-1" role="group" aria-label={title}>
         {cells.map((d, i) => {
           if (d === null) return <span key={`b-${i}`} />;
-          const off = d < today || d > last;
+          const off = d < earliest || d > last || (allowed ? !allowed(d) : false);
           const on = d === chosen;
           const isToday = d === today;
           return (

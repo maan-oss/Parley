@@ -1,46 +1,17 @@
 "use client";
 
 // The app lock's screen and its settings. The PIN and its rules live in lib/app-lock.ts; this only shows them.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Fingerprint, KeyRound, ShieldCheck, Timer } from "lucide-react";
 import { LOCK_AFTER, changeAppPin, checkAppPin, readAppLock, setAppPin, setBiometricUnlock, setLockAfter, turnOffAppLock, type AppLock, type LockAfter } from "@/lib/app-lock";
 import { biometricsAvailable, unlockWithBiometrics } from "@/lib/native/biometric";
 import { Button, Group, Reveal, Row, Switch } from "./ui";
-import { PinFlow, PinSheet } from "./chat-controls";
+import { PinFlow, PinSheet } from "./chat-sheets";
 import { useApp } from "./provider";
 import { useT } from "./i18n";
 
-// Wraps the app. When Parley has been away for longer than the lock allows, it covers the app with the PIN screen, and
-// the app underneath takes no clicks or focus until the PIN is right.
-export function AppLockGate({ children }: { children: ReactNode }) {
-  const [locked, setLocked] = useState(false);
-  const awayAt = useRef<number | null>(null);
-  useEffect(() => {
-    // The lock lives in localStorage, which exists only after mount, so it is read here once.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLocked(readAppLock() !== null);
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") {
-        awayAt.current = Date.now();
-        return;
-      }
-      const since = awayAt.current;
-      awayAt.current = null;
-      const lock = readAppLock();
-      if (lock && since !== null && Date.now() - since >= lock.lockAfter) setLocked(true);
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, []);
-  return (
-    <>
-      <div inert={locked || undefined}>{children}</div>
-      {locked && <LockScreen onUnlock={() => setLocked(false)} />}
-    </>
-  );
-}
-
-function LockScreen({ onUnlock }: { onUnlock: () => void }) {
+// The PIN screen over the app while it is locked (app-lock-gate.tsx puts it there).
+export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   const t = useT();
   const [biometric, setBiometric] = useState(false);
   const reason = t("settings.appLock.biometricReason");

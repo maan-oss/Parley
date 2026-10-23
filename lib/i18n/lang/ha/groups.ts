@@ -155,4 +155,33 @@ export const ha: Translation<typeof en> = {
   "safety.stay": "Stay", // en
   "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
   "safety.left": "You left the group", // en
+  "admin.tags": "Set member tags", // en
+  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
+  "tags.yours": "Your member tag", // en
+  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
+  "tags.label": "Member tag", // en
+  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
+  "tags.forName": "{name}’s member tag", // en
+  "tags.set": "Set member tag", // en
+  "tags.edit": "Edit member tag", // en
+  "tags.clear": "Remove member tag", // en
+  "tags.saved": "Member tag saved", // en
+  "tags.cleared": "Member tag removed", // en
+  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
+  "share.title": "Add {name}?", // en
+  "share.lead": "{name} will be added to {group}.", // en
+  "share.history": "Share recent messages", // en
+  "share.none": "Don’t share", // en
+  "share.day": "Last 24 hours", // en
+  "share.week": "Last 7 days", // en
+  "share.hundred": "Last 100 messages", // en
+  "share.messages_one": "{count} message", // en
+  "share.messages_other": "{count} messages", // en
+  "share.countNone": "None", // en
+  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
+  "share.add": "Add", // en
+  "share.addShare": "Add and share", // en
+  "share.done_one": "Added {name} and shared {count} recent message", // en
+  "share.done_other": "Added {name} and shared {count} recent messages", // en
+  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
 };

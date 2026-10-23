@@ -9,7 +9,8 @@ import { cancelDeviceLink, decideDeviceLink, startDeviceLink } from "@/app/actio
 import { useI18n } from "./i18n";
 import { LINK_EVENT, useApp } from "./provider";
 import { Button, Sheet, useNow, Loading } from "./ui";
-import { CodeCells, DeviceIcon, deviceName } from "./link-with-code";
+import { CodeCells } from "./link-with-code";
+import { DeviceIcon, deviceName } from "./device-name";
 
 interface Code {
   id: string;

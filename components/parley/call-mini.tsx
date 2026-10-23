@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { Link2, Maximize2, Mic, MicOff, PhoneOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useCallView, useGroupView } from "./provider";
 import { callBackdrop, StreamView } from "./call-screen";
 import { useListHidden } from "./list-layout";
 import { Avatar, spring, useNow } from "./ui";
@@ -13,7 +14,8 @@ import { Avatar, spring, useNow } from "./ui";
 // A call that is running while the person is somewhere else in Parley. Tap it to go back to the call screen.
 // It also keeps the other person's voice playing, so a call never goes silent when the screen is left.
 export function CallMini() {
-  const { call, controller, state } = useApp();
+  const { controller, state } = useApp();
+  const call = useCallView();
   const { t, format } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
@@ -65,7 +67,7 @@ export function CallMini() {
           <button type="button" onClick={() => router.push(`/call/${person.id}?media=${call.media}&dir=in`)} className="min-w-0 flex-1 text-start">
             <span className="block truncate text-[14px] font-semibold">{person.name}</span>
             <span className="block truncate text-[12.5px] tabular-nums text-muted-foreground">
-              {call.phase === "active" ? format.callDuration(elapsed) : call.phase === "outgoing" ? (call.callId ? t("calls.status.ringing") : t("calls.status.placing")) : t("calls.status.connecting")}
+              {call.phase === "active" ? (call.held ? t("calls.status.onHold") : format.callDuration(elapsed)) : call.phase === "outgoing" ? (call.callId ? t("calls.status.ringing") : t("calls.status.placing")) : t("calls.status.connecting")}
             </span>
           </button>
           <button
@@ -94,7 +96,8 @@ export function CallMini() {
 // A group call that is running while the person is somewhere else in Parley. Tap it to go back to the call.
 // Everyone's voices keep playing from here, so the call never goes silent when its screen is left.
 export function GroupCallMini() {
-  const { group, groupController: controller, state } = useApp();
+  const { groupController: controller, state } = useApp();
+  const group = useGroupView();
   const { t, format } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
@@ -152,7 +155,7 @@ export function GroupCallMini() {
             <button type="button" onClick={back} className="min-w-0 flex-1 text-start">
               <span className="block truncate text-[14px] font-semibold">{chat.name}</span>
               <span className="block truncate text-[12.5px] tabular-nums text-muted-foreground">
-                {group.voiceChat ? t("group-call.voiceChat.title") : group.peers.length ? format.callDuration(elapsed) : linkRoom ? t("calls.mini.waiting") : t("calls.status.ringing")}
+                {group.held ? t("calls.status.onHold") : group.voiceChat ? t("group-call.voiceChat.title") : group.peers.length ? format.callDuration(elapsed) : linkRoom ? t("calls.mini.waiting") : t("calls.status.ringing")}
               </span>
             </button>
             <button

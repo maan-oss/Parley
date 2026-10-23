@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState, type ButtonHTMLAttributes, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { Download, Eye, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { languageInfo, type Key, type Lang, type Translate } from "@/lib/i18n";

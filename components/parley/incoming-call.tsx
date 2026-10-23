@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { buzz } from "@/lib/buzz";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import { MessageSquare, Pencil } from "lucide-react";
 import { openDirect } from "@/app/actions";
@@ -12,7 +13,7 @@ import type { Id } from "@/lib/types";
 import { AnswerButtons, CallHalo, CallSheet, EncryptedLine, SheetAction, VideoOffPill } from "./call-screen";
 import { ScreenedWords } from "./call-screening";
 import { useI18n, useT } from "./i18n";
-import { useApp } from "./provider";
+import { useApp, useCallView, useGroupView } from "./provider";
 import { fade, Avatar, spring, useIsDesktop } from "./ui";
 
 // A two-tone ring made in the browser, so there is no audio file to ship. On a phone that can, it vibrates
@@ -309,8 +310,12 @@ function useWaitingTone(active: boolean) {
 }
 
 // Shown wherever the person is in the app.
+// The ringing screen of a one-to-one call, and call waiting. It loads when a call first rings (call-gates.tsx), which also
+// keeps what has to run while nothing rings: following a call that moved to a room, and the note for a missed call.
 export function IncomingCall() {
-  const { call, controller, toast, send, sync, chat, state, group, groupController } = useApp();
+  const { controller, toast, send, sync, chat, state, groupController } = useApp();
+  const call = useCallView();
+  const group = useGroupView();
   const { t, errorText } = useI18n();
   const router = useRouter();
   const ringing = call.phase === "incoming";
@@ -319,29 +324,6 @@ export function IncomingCall() {
   const waiting = call.waiting;
   useRingtone(ringing && !duringGroup);
   useWaitingTone(!!waiting || duringGroup);
-
-  // People were added to the call: it moved to a room of its own, and the screen follows it there.
-  const movedTo = call.movedTo;
-  useEffect(() => {
-    if (!movedTo) return;
-    controller.clearMoved();
-    router.push(`/call-room/${movedTo}`);
-  }, [movedTo, controller, router]);
-
-  // A call that stops ringing before it is answered (the caller gave up, or nobody picked up) leaves a note,
-  // so it isn't missed without a trace.
-  const rang = useRef<{ name: string; video: boolean } | null>(null);
-  useEffect(() => {
-    if (call.phase === "incoming" && call.other) {
-      rang.current = { name: call.other.name.split(" ")[0], video: call.media === "video" };
-      return;
-    }
-    const was = rang.current;
-    rang.current = null;
-    if (was && call.phase === "ended" && (call.endReason === "missed" || call.endReason === "timeout")) {
-      toast(t(was.video ? "calls.toast.missedVideo" : "calls.toast.missedVoice", { name: was.name }));
-    }
-  }, [call.phase, call.other, call.media, call.endReason, toast, t]);
 
   if (waiting) {
     const from = waiting.from;
@@ -449,7 +431,9 @@ export function IncomingCall() {
 // The ring for a group call. The people in the group see it the same way; joining joins the call. Someone on a one-to-one
 // call gets it as call waiting: joining ends that call.
 export function IncomingGroupCall() {
-  const { group, groupController: controller, state, call, controller: oneToOne } = useApp();
+  const { groupController: controller, state, controller: oneToOne } = useApp();
+  const group = useGroupView();
+  const call = useCallView();
   const t = useT();
   const router = useRouter();
   const ringing = group.phase === "incoming";

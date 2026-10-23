@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import type { CallLog, Chat, Id, Message } from "@/lib/types";
 import { groupCallHref } from "./group-call-screen";
 import { useI18n } from "./i18n";
-import { useApp } from "./provider";
+import { useGroupView } from "./provider";
 import { Tail } from "./messages";
 import { useIsDesktop, useNow } from "./ui";
 import { RemindSheet, reminderWhen, useCallReminder } from "./call-reminders";
@@ -124,7 +124,7 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
 export function GroupCallLine({ message, chatId }: { message: Message; chatId: Id }) {
   const { t, format } = useI18n();
   const router = useRouter();
-  const { group } = useApp();
+  const group = useGroupView();
   const call = message.meta.callLog;
   if (!call) return null;
   // A voice chat that has ended: how long it went on, and how many joined. It rang no one, so nobody missed it.

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { answered } from "@/lib/i18n/errors";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import {
   ArrowLeft,
   AtSign,
@@ -51,8 +52,19 @@ import {
   UserMinus,
   Languages,
   UserPlus,
+  Heart,
+  Tag,
+  BellRing,
+  ChevronDown,
   type LucideIcon,
 } from "lucide-react";
+import { AddPersonSheet } from "./add-person";
+import { shareRecent, type ShareSpan } from "@/lib/e2e/member-share";
+import { ChatNotificationsSheet, notifySummary } from "./chat-notify";
+import { cleanTag, sealTag, useMemberTags } from "./member-tags";
+import { MEMBER_TAG_MAX, groupsInCommon, mayTag } from "@/lib/groups";
+import { canFavorite, isFavorite } from "@/lib/favorites";
+import { useToggleFavorite } from "./favorite-toggle";
 import { nativeName } from "@/lib/meet";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -62,17 +74,18 @@ import { inviteLinkOf, inviteText, keyEnvelopeForPeople } from "@/lib/e2e/group"
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
-import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, SectionLabel, Sheet, Switch, spring, useNow, type MenuItem, Tick } from "./ui";
+import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, SectionLabel, Sheet, Switch, spring, useNow, type MenuItem, Tick, ConfirmSheet } from "./ui";
 import { SafetyNumberSheet } from "./safety-number";
 import { ContactSheet, ForwardSheet, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
 import { VoiceNote, mediaItems } from "./messages";
 import { translationTarget } from "./translation";
-import { ConfirmSheet, partnerOf } from "./thread";
+import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
 import { EditablePhoto, bannerTone } from "./profile-photo";
-import { LockGate, PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { LockGate } from "./chat-sheets";
 import { GroupPermissionsSheet, GroupTextSheet, RefusedSheet, permissionsSummary, type RefusedResult } from "./group-admin";
 import { useI18n } from "./i18n";
 import { QrPlate } from "./qr-plate";
@@ -116,6 +129,14 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [invite, setInvite] = useState<string | null>(null);
   const [translating, setTranslating] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(false);
+  // The person picked to add, while "Add Ben?" (with Share recent messages) asks.
+  const [addTarget, setAddTarget] = useState<User | null>(null);
+  const [notifyOpen, setNotifyOpen] = useState(false);
+  // The member whose tag is being set.
+  const [tagFor, setTagFor] = useState<Id | null>(null);
+  const [allCommon, setAllCommon] = useState(false);
+  const tags = useMemberTags(chat);
+  const toggleFavorite = useToggleFavorite();
 
   if (!chat) return <div className="p-8 text-muted-foreground">{t("info.gone")}</div>;
   // On a computer the chat beside this panel asks for the PIN, so the panel stays empty.
@@ -183,6 +204,16 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // A person's banner, as their privacy lets this viewer see it. A group has none: its band takes the group's colour.
   const banner = partner?.banner || (selfChat ? state.me.banner : "") || "";
 
+  // Groups in common with the person, newest first. Locked groups stay out until Locked chats are open.
+  const commonGroups = partner ? groupsInCommon(state, partner.id, lockedOpen) : [];
+  // Under each group in common: who is in it, them first ("Ben, Ana, Cy +4"), or just the two of you.
+  const commonLine = (g: Chat) => {
+    const others = g.memberIds.filter((id) => id !== state.me.id && id !== partner?.id).map((id) => state.users[id]?.name.split(" ")[0]).filter(Boolean) as string[];
+    if (others.length === 0) return t("info.common.justYou", { name: first });
+    const list = new Intl.ListFormat(locale, { type: "unit", style: "short" }).format([first, ...others.slice(0, 2)]);
+    return others.length > 2 ? t("info.common.withMore", { names: list, count: others.length - 2 }) : list;
+  };
+
   const toggleShortcut = () => {
     if (!isShortcut && state.shortcuts.length >= SHORTCUT_LIMIT) return toast(t("errors.chats.shortcutsFull", { max: SHORTCUT_LIMIT }));
     act({ type: "shortcut", chatId: chat.id, value: !isShortcut });
@@ -197,19 +228,36 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     { key: "clear", label: t("info.clear.action"), icon: Eraser, danger: true, divider: true, onSelect: () => decisions.clear(chat) },
   ];
 
-  // Anyone whose "Groups" privacy refuses the add is named in a sheet, with a link to send instead.
-  const addPeople = async (id: Id) => {
-    setAddOpen(false);
+  // Anyone whose "Groups" privacy refuses the add is named in a sheet, with a link to send instead. With Share recent messages,
+  // the span picked goes to the people added, sealed for their devices (lib/e2e/member-share.ts).
+  const addPeople = async (id: Id, span: ShareSpan, name = state.users[id]?.name) => {
     // An encrypted group's key goes to the people added, sealed to their devices (lib/e2e/group.ts).
     const res = await addGroupMembers(chat.id, [id], await keyEnvelopeForPeople(chat, [id]));
     if (!res.ok) return toast(errorText(res));
     if (res.refused.length) {
       setRefused({ chatId: chat.id, chatName: chat.name, refused: res.refused, canInvite: chat.kind === "group" && canAddPeople });
-    } else if (res.added.length) {
-      const added = state.users[id]?.name.split(" ")[0];
-      toast(added ? t("info.addedTo", { name: added, group: chat.name }) : t("info.addedSomeone"));
+      return;
     }
+    if (!res.added.length) return;
+    const added = name?.split(" ")[0];
+    if (span === "none" || chat.kind !== "group") {
+      toast(added ? t("info.addedTo", { name: added, group: chat.name }) : t("info.addedSomeone"));
+      return;
+    }
+    const shared = await shareRecent(state, chat.id, res.added, span);
+    if (!shared.ok || shared.shared === 0) toast(t("groups.share.failed", { name: added ?? "" }));
+    else toast(t("groups.share.done", { count: shared.count, name: added ?? "" }));
   };
+
+  // A member tag, sealed under the group's key before it goes (member-tags.tsx). "" clears it.
+  const saveTag = async (userId: Id | null, text: string) => {
+    if (!userId) return;
+    const cipher = await sealTag(chat, text);
+    if (cipher === null) return toast(t("groups.tags.noKey"));
+    act({ type: "memberTag", chatId: chat.id, userId, cipher });
+    toast(cleanTag(text) ? t("groups.tags.saved") : t("groups.tags.cleared"));
+  };
+  const canTagSelf = mayTag(chat, state.me.id, state.me.id);
 
   // The group's invite link is loaded first, so its sheet opens with the QR code already drawn. An encrypted group's link carries its key
   // after # (lib/e2e/group.ts).
@@ -234,6 +282,11 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     const firstName = u?.name.split(" ")[0] ?? t("info.them");
     const isAdmin = chat.admins.includes(id);
     const items: MenuItem[] = [{ key: "message", label: t("info.member.message", { name: firstName }), icon: MessageCircle, onSelect: () => void messagePerson(id) }];
+    // An admin sets or clears anyone's member tag.
+    if (mayTag(chat, state.me.id, id)) {
+      items.push({ key: "tag", label: tags[id] ? t("groups.tags.edit") : t("groups.tags.set"), icon: Tag, onSelect: () => setTagFor(id) });
+      if (tags[id]) items.push({ key: "untag", label: t("groups.tags.clear"), icon: Eraser, onSelect: () => void saveTag(id, "") });
+    }
     if (amAdmin && chat.kind === "group") {
       items.push(
         isAdmin
@@ -463,6 +516,16 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
         {/* How this chat behaves for you: each row a name, a switch and one line saying what it does. */}
         <Group title={t("info.section.chat")} className="mb-0">
+          {canFavorite(state, chat) && (
+            <Row
+              icon={Heart}
+              title={t("chats.favorites.rowTitle")}
+              subtitle={<OneLine>{t("chats.favorites.rowHint")}</OneLine>}
+              trailing={<Switch checked={isFavorite(state, chat)} onChange={() => toggleFavorite(chat)} label={t("chats.favorites.rowTitle")} />}
+              chevron={false}
+              onClick={() => toggleFavorite(chat)}
+            />
+          )}
           <Row
             icon={muted ? BellOff : Bell}
             title={t("info.mute.title")}
@@ -471,6 +534,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             chevron={false}
             onClick={() => mute.toggle(chat)}
           />
+          <Row icon={BellRing} title={t("info.notify.title")} subtitle={<OneLine>{notifySummary(chat, state.settings, t)}</OneLine>} onClick={() => setNotifyOpen(true)} />
           <Row
             icon={Timer}
             title={t("thread.disappearing.title")}
@@ -545,14 +609,31 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
         {isGroup && (
           <Group title={t("info.members", { count: members.length })} className="mb-0">
+            {/* Your own member tag: a short label beside your name in this group, sealed with the group's key. */}
+            {canTagSelf && (
+              <Row
+                icon={Tag}
+                title={t("groups.tags.yours")}
+                subtitle={<OneLine>{tags[state.me.id] ? <bdi>{tags[state.me.id]}</bdi> : t("groups.tags.addHint")}</OneLine>}
+                onClick={() => setTagFor(state.me.id)}
+              />
+            )}
             {members.map((u) => {
               const admin = chat.admins.includes(u.id);
+              const tag = tags[u.id];
               const body = (
                 <>
                   <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15.5px] font-medium"><bdi>{u.isMe ? t("common.you") : u.name}</bdi></span>
-                    <span className="block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{u.handle}</bdi></span>
+                    <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
+                      {tag && (
+                        <span data-member-tag className="min-w-0 max-w-[70%] shrink truncate rounded-full bg-foreground/[0.06] px-2 py-px text-[12.5px] font-medium text-foreground/80" dir="auto">
+                          {tag}
+                        </span>
+                      )}
+                      <bdi dir="ltr" className="min-w-0 truncate">@{u.handle}</bdi>
+                    </span>
                   </span>
                   {admin && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-foreground/75">{t("info.admin")}</span>}
                 </>
@@ -563,7 +644,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                 <button
                   key={u.id}
                   type="button"
-                  aria-label={admin ? t("info.memberAdmin", { name: u.name }) : u.name}
+                  aria-label={[admin ? t("info.memberAdmin", { name: u.name }) : u.name, tag].filter(Boolean).join(", ")}
                   aria-haspopup="menu"
                   onClick={(e) => {
                     const r = e.currentTarget.getBoundingClientRect();
@@ -579,6 +660,33 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                 </button>
               );
             })}
+          </Group>
+        )}
+
+        {/* The groups you're both in, newest first, as WhatsApp lists them on a contact; and a new group with them. */}
+        {partner && !selfChat && (
+          <Group title={commonGroups.length ? t("info.common.title", { count: commonGroups.length }) : t("info.common.none")} className="mb-0">
+            {!blocked && <Row icon={Users} title={t("info.common.create", { name: first })} onClick={() => router.push(`/new/group?with=${encodeURIComponent(partner.id)}`)} />}
+            {(allCommon ? commonGroups : commonGroups.slice(0, 4)).map((g) => (
+              <Link
+                key={g.id}
+                href={`/chats/${g.id}`}
+                data-common-group={g.id}
+                className="focus-inset flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+              >
+                <Avatar name={g.name} hue={g.hue} photo={g.photo} size={42} />
+                <span className="min-w-0 flex-1">
+                  <span dir="auto" className="block truncate text-start text-[15.5px] font-medium">{g.name}</span>
+                  <span className="block truncate text-[13px] text-muted-foreground">{commonLine(g)}</span>
+                </span>
+              </Link>
+            ))}
+            {commonGroups.length > 4 && (
+              <button type="button" onClick={() => setAllCommon((v) => !v)} className="focus-inset flex min-h-[52px] w-full items-center justify-center gap-1.5 px-4 text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.04]">
+                {allCommon ? t("info.common.less") : t("info.common.all", { count: commonGroups.length })}
+                <ChevronDown size={16} aria-hidden className={cn("transition-transform duration-200", allCommon && "rotate-180")} />
+              </button>
+            )}
           </Group>
         )}
 
@@ -612,7 +720,32 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       {chat.kind === "direct" && partner && <SafetyNumberSheet open={safety} onClose={() => setSafety(false)} name={first} userIds={[state.me.id, partner.id]} />}
       {shareUser && <ShareContactSheet open={sharing} onClose={() => setSharing(false)} user={shareUser} />}
       {canInvite && <InviteSheet url={invite} onUrl={setInvite} onClose={() => setInvite(null)} chat={chat} />}
-      <ContactSheet open={addOpen} onClose={() => setAddOpen(false)} title={t("info.action.addPeople")} exclude={chat.memberIds} emptyText={t("info.addNoMatch")} onPick={(id) => void addPeople(id)} />
+      <ContactSheet
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        title={t("info.action.addPeople")}
+        exclude={chat.memberIds}
+        emptyText={t("info.addNoMatch")}
+        onPick={(id, person) => {
+          setAddOpen(false);
+          // A group asks first, with Share recent messages; a channel adds at once.
+          if (chat.kind === "group") setAddTarget(person);
+          else void addPeople(id, "none");
+        }}
+      />
+      {chat.kind === "group" && <AddPersonSheet chat={chat} person={addTarget} onClose={() => setAddTarget(null)} onAdd={(id, span) => addPeople(id, span, addTarget?.name)} />}
+      <ChatNotificationsSheet open={notifyOpen} onClose={() => setNotifyOpen(false)} chat={chat} />
+      <GroupTextSheet
+        open={!!tagFor}
+        onClose={() => setTagFor(null)}
+        title={tagFor === state.me.id ? t("groups.tags.yours") : t("groups.tags.forName", { name: state.users[tagFor ?? ""]?.name.split(" ")[0] ?? "" })}
+        label={t("groups.tags.label")}
+        initial={tags[tagFor ?? ""] ?? ""}
+        max={MEMBER_TAG_MAX}
+        hint={t("groups.tags.hint")}
+        preview={tagFor ? { name: state.users[tagFor]?.name ?? "", hue: state.users[tagFor]?.hue ?? 0, photo: state.users[tagFor]?.photo ?? "" } : undefined}
+        onSave={(text) => void saveTag(tagFor, text)}
+      />
       <ActionMenu
         open={!!memberMenu}
         onClose={() => setMemberMenu(null)}

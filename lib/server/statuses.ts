@@ -1,12 +1,12 @@
 import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import { applyOps, readDoc } from "./docs";
-import { userFor } from "./accounts";
+import { userFor, usersFor } from "./accounts";
 import { removeMedia, mediaUnusable } from "./uploads";
 import { listedBy, contactListOf } from "./contacts";
 import { isViewOnceMedia } from "./view-once";
 import { checkEnvelope, envelopeFor } from "./e2e";
-import { audienceOf, statusRule, statusVisibleTo, visibleAmongContacts, type StatusRule } from "./status-audience";
+import { audienceOf, statusOwnersVisibleTo, statusRule, statusVisibleTo, type StatusRule } from "./status-audience";
 import { MAX_ENVELOPE_CHARS } from "../e2e/envelope";
 import { SINGLE_EMOJI, STATUS_TTL, isLive } from "../status";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
@@ -172,23 +172,23 @@ async function deliverable(viewer: string, row: StatusRow, known?: Extras): Prom
   return s;
 }
 
-// Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts). Only the people who
-// have a live update are asked whether this person may see it, all together (visibleAmongContacts: their privacy choices
-// and blocks in a couple of statements), and the updates' envelopes, views and reactions are read together (extrasFor), so
-// the work stays a handful of statements however many people have updates.
+// Every live update this person may see, their own first-hand, for a fresh copy (lib/server/projection.ts). The live updates of
+// everyone who lists this person come in one query; only the owners who have one are then checked for whether this person may
+// see them (statusOwnersVisibleTo, two queries in all), and the kept updates' envelopes, views, reactions and votes are read
+// together (extrasFor), so the work stays a handful of statements however many people have updates.
 export async function statusesFor(viewer: string): Promise<Status[]> {
   const now = Date.now();
-  const listed = [...new Set(await listedBy(viewer))].filter((id) => id !== viewer);
-  const posting = new Set(
-    (await inChunks<{ user_id: string }>((m) => `SELECT DISTINCT user_id FROM statuses WHERE created_at > ? AND user_id IN (${m})`, listed, [now - STATUS_TTL])).map((r) => r.user_id),
-  );
-  const candidates = listed.filter((id) => posting.has(id));
-  const visible = await visibleAmongContacts(viewer, candidates);
-  const owners = [viewer, ...candidates.filter((id) => visible.has(id))];
-  const rows = await inChunks<StatusRow>((m) => `SELECT * FROM statuses WHERE created_at > ? AND user_id IN (${m}) ORDER BY created_at`, owners, [now - STATUS_TTL]);
-  const extras = await extrasFor(viewer, rows);
+  const owners = [...new Set([viewer, ...(await listedBy(viewer))])];
+  const rows = await all<StatusRow>("SELECT * FROM statuses WHERE user_id = ANY(?::text[]) AND created_at > ? ORDER BY created_at", [owners, now - STATUS_TTL]);
+  const byOwner = new Map<string, StatusRow[]>();
+  for (const row of rows) byOwner.set(row.user_id, [...(byOwner.get(row.user_id) ?? []), row]);
+  const posting = owners.filter((o) => byOwner.has(o));
+  // Everyone in `owners` lists the viewer as a contact, which is the first half of statusVisibleTo.
+  const allowed = await statusOwnersVisibleTo(posting, viewer);
+  const kept = posting.filter((o) => allowed.has(o)).flatMap((o) => byOwner.get(o)!);
+  const extras = await extrasFor(viewer, kept);
   const out: Status[] = [];
-  for (const row of rows) {
+  for (const row of kept) {
     const s = await deliverable(viewer, row, extras);
     if (s) out.push(s);
   }
@@ -197,11 +197,7 @@ export async function statusesFor(viewer: string): Promise<Status[]> {
 
 // The people this person can pick for "My contacts except…" and "Only share with…": their contact list.
 export async function statusContactsFor(viewer: string): Promise<User[]> {
-  const users: User[] = [];
-  for (const id of await contactListOf(viewer)) {
-    const u = await userFor(viewer, id);
-    if (u) users.push(u);
-  }
+  const users = await usersFor(viewer, await contactListOf(viewer));
   return users.sort((a, b) => a.name.localeCompare(b.name));
 }
 

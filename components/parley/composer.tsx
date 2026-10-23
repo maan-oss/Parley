@@ -1,6 +1,8 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
+import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
+import * as motion from "motion/react-m";
+import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
@@ -17,6 +19,7 @@ import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
 import { PaymentSheet } from "./payments";
+import { useEventReminder } from "./reminders";
 import { ScheduleMessageSheet } from "./schedule";
 import { ScheduledBar } from "./scheduled-bar";
 import { captionOf, previewBody, quoteThumb } from "./messages";
@@ -148,6 +151,8 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, index: nu
 const MAX_PHOTOS = 100;
 // How much of a video's ring making it smaller fills, before its upload fills the rest.
 const PREPARE_SHARE = 0.5;
+// How long the box waits after the last keystroke before saving its words as the chat's draft.
+const DRAFT_SAVE_MS = 1000;
 
 // Where the caret goes once the new words are on screen (the layout effect in Composer moves it there).
 function placeCaret(ref: { current: number | null }, at: number) {
@@ -173,6 +178,7 @@ const NOTE_HOLD_DELAY = 180;
 
 export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
+  const remindEvent = useEventReminder();
   const { t, format, errorText, dir } = useI18n();
   const megabytes = (n: number) => t("common.size.megabytes", { n: format.number(n) });
   // A reply to a message in this chat points at it. One to a message in another chat (Message privately) carries a copy.
@@ -442,8 +448,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // (Never, to begin with: a click in the page's first moments is a real click, not a tap's echo.)
   const touchEnded = useRef(Number.NEGATIVE_INFINITY);
   const settleMic = () => {
-    void animate(dragX, 0, spring);
-    void animate(dragY, 0, spring);
+    springTo(dragX, 0, spring);
+    springTo(dragY, 0, spring);
   };
   const stopFor = (mode: "voice" | "video", then: "send" | "cancel") => (mode === "video" ? note.stop(then) : voice.stop(then));
 
@@ -461,8 +467,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       gesture.current = null;
       stopVoice("cancel");
       stopNote("cancel");
-      void animate(dragX, 0, spring);
-      void animate(dragY, 0, spring);
+      springTo(dragX, 0, spring);
+      springTo(dragY, 0, spring);
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
@@ -619,10 +625,12 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     window.clearTimeout(draftTimer.current);
     const chatId = chat.id;
     pendingDraft.current = { chatId, value };
+    // Saved after a second without typing: a message is usually sent sooner than that, and a draft still on its way
+    // would hold the message up behind it (changes go to the server one at a time). Leaving the chat saves it at once.
     draftTimer.current = window.setTimeout(() => {
       pendingDraft.current = null;
       act({ type: "chat", chatId, patch: { draft: value } });
-    }, 350);
+    }, DRAFT_SAVE_MS);
   };
 
   // The @ mentions in a group's words, as a message carries them (none outside a group).
@@ -640,11 +648,12 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       act({ type: "edit", messageId: editing.id, body });
       onCancelEdit();
     } else {
-      sendTo({ kind: "text", body, meta: mentionsFor(body), replyToId: reply });
+      const sent = sendTo({ kind: "text", body, meta: mentionsFor(body), replyToId: reply });
       onCancelReply();
       window.clearTimeout(draftTimer.current);
       pendingDraft.current = null;
-      if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
+      // A message sent takes its chat's draft with it (lib/ops.ts). Only one that couldn't go clears the draft here.
+      if (chat.draft && !sent) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
       setText("");
     }
     setMention(null);
@@ -1044,15 +1053,14 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "payment", label: t("thread.pay.attach"), icon: IndianRupee, run: () => setSheet("payment") },
     { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
   ];
-  // Events are for groups only: a one-to-one chat or a broadcast doesn't offer them. A broadcast list sends photos and videos.
-  // A UPI payment card is for a chat with someone else in it: a one-to-one chat or a group (not Message yourself, and not a
-  // community's announcements).
-  const payable = isGroup || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
+  // Events are for groups and one-to-one chats with someone else (not Message yourself, a community's announcements or a
+  // broadcast). A broadcast list sends photos and videos. A UPI payment card is for a chat with someone else in it too.
+  const payable = chat.kind === "group" || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
   const attachItems = broadcast
     ? allItems.filter((i) => i.key === "gallery" || i.key === "camera")
-    : allItems.filter((i) => (i.key !== "event" || isGroup) && (i.key !== "payment" || payable));
-  // On a phone the grid has four across when that fills its rows (eight items) or leaves fewer gaps (ten, in a group), else
-  // three (nine, in a one-to-one chat).
+    : allItems.filter((i) => (i.key !== "event" || payable) && (i.key !== "payment" || payable));
+  // On a phone the grid has four across when that fills its rows (eight items) or leaves fewer gaps (ten, in a group or a
+  // one-to-one chat), else three (nine).
   const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 3 === 0 ? 3 : 4;
   const runAttach = (item: AttachItem) => {
     setPanel(null);
@@ -1562,7 +1570,15 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         }}
       />
       <PollSheet open={sheet === "poll"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "poll", meta })} />
-      <EventSheet open={sheet === "event"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "event", meta })} />
+      <EventSheet
+        open={sheet === "event"}
+        onClose={() => setSheet(null)}
+        onCreate={(meta) => {
+          const id = sendTo({ kind: "event", meta });
+          // Whoever makes an event with a reminder for those going is reminded too.
+          if (id && typeof meta.remind === "number") void remindEvent({ id, chatId: chat.id, meta } as Message, meta.remind, undefined, true);
+        }}
+      />
       {!broadcast && <PaymentSheet open={sheet === "payment"} onClose={() => setSheet(null)} chat={chat} onSend={(meta) => sendTo({ kind: "payment", meta })} />}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />

@@ -48,4 +48,11 @@ export const vi: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "Bạn đã thay đổi cài đặt nhóm, chỉ quản trị viên được thêm người khác vào nhóm này",
   "rule.addMembersAll": "{who} đã thay đổi cài đặt nhóm, mọi thành viên đều được thêm người khác vào nhóm này",
   "rule.addMembersAllYou": "Bạn đã thay đổi cài đặt nhóm, mọi thành viên đều được thêm người khác vào nhóm này",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

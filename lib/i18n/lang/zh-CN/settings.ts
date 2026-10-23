@@ -67,7 +67,6 @@ export const zhCN: Translation<typeof en> = {
   "privacy.messagesQuestion": "谁可以给你发消息",
   "privacy.messagesNote": "无法给你发消息的人在尝试发起聊天时会收到提示。你们已经在聊的聊天仍会保持开放。",
   "privacy.noMessagesSub": "没有人可以与你发起聊天",
-  "backup.title": "加密备份",
   "backup.sub": "将你的消息保存在只能用口令打开的文件中",
   "backup.saveTitle": "保存备份",
   "backup.saveBody": "Parley 会将此浏览器已读取的消息写入一个文件，并使用你的口令加密。Parley 不会保存该文件。如果你忘记了口令，备份将无法打开。",
@@ -593,4 +592,132 @@ export const zhCN: Translation<typeof en> = {
   "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
   "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
   "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
+  "storage.power": "Power saving", // en
+  "storage.powerOff": "Off", // en
+  "storage.powerOn": "On", // en
+  "storage.powerAuto": "Automatic", // en
+  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
+  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
+  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
+  "section.chatBackup": "Chat backup", // en
+  "chatBackup.row": "Chat backup", // en
+  "chatBackup.rowOff": "Off", // en
+  "chatBackup.rowLast": "Last backup: {when}", // en
+  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
+  "chatBackup.offTitle": "Back up your chats", // en
+  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
+  "chatBackup.turnOn": "Turn on backup", // en
+  "chatBackup.onTitle": "Your chats are backed up", // en
+  "chatBackup.noneYetTitle": "Backup is on", // en
+  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
+  "chatBackup.lastBackup": "Last backup", // en
+  "chatBackup.size": "Size", // en
+  "chatBackup.when": "{day}, {time}", // en
+  "chatBackup.madeHere": "Made on this device", // en
+  "chatBackup.madeOn": "Made on {device}", // en
+  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
+  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
+  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
+  "chatBackup.backUpNow": "Back up now", // en
+  "chatBackup.preparing": "Sealing your messages…", // en
+  "chatBackup.backingUp": "Backing up… {percent}", // en
+  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
+  "chatBackup.finishing": "Finishing…", // en
+  "chatBackup.doneToast": "Your chats are backed up.", // en
+  "chatBackup.settings": "Back up", // en
+  "chatBackup.frequency": "Back up automatically", // en
+  "chatBackup.daily": "Daily", // en
+  "chatBackup.dailySub": "Once a day, while Parley is open", // en
+  "chatBackup.weekly": "Weekly", // en
+  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
+  "chatBackup.monthly": "Monthly", // en
+  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
+  "chatBackup.off": "Off", // en
+  "chatBackup.offSub": "Only when you tap Back up now", // en
+  "chatBackup.videos": "Include videos", // en
+  "chatBackup.videosOn": "Videos play on a new phone", // en
+  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
+  "chatBackup.wifi": "Back up on Wi-Fi only", // en
+  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
+  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
+  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
+  "chatBackup.protection": "End-to-end encryption", // en
+  "chatBackup.byKey": "Protected with a recovery key", // en
+  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
+  "chatBackup.byPasskey": "Protected with a passkey", // en
+  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
+  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
+  "chatBackup.changeTitle": "Change protection", // en
+  "chatBackup.changeKey": "Change recovery key", // en
+  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
+  "chatBackup.usePasskey": "Use a passkey instead", // en
+  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
+  "chatBackup.useKey": "Use a recovery key instead", // en
+  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
+  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
+  "chatBackup.restoreRow": "Restore from backup", // en
+  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
+  "chatBackup.fileGroup": "Backup file", // en
+  "chatBackup.fileRow": "Backup file", // en
+  "chatBackup.turnOff": "Turn off backup", // en
+  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
+  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
+  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
+  "chatBackup.turnOffAction": "Turn off", // en
+  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
+  "chatBackup.protectTitle": "Protect your backup", // en
+  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
+  "chatBackup.passkeyOption": "Passkey", // en
+  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
+  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
+  "chatBackup.keyOption": "64-digit recovery key", // en
+  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
+  "chatBackup.recommended": "Recommended", // en
+  "chatBackup.continue": "Continue", // en
+  "chatBackup.keyTitle": "Your recovery key", // en
+  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
+  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
+  "chatBackup.copy": "Copy", // en
+  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
+  "chatBackup.download": "Save as file", // en
+  "chatBackup.saved": "I’ve saved it", // en
+  "chatBackup.group": "Group {n}", // en
+  "chatBackup.groupDigits": "Group {n}: {digits}", // en
+  "chatBackup.confirmTitle": "Confirm your key", // en
+  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
+  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
+  "chatBackup.showAgain": "Show key", // en
+  "chatBackup.confirm": "Turn on backup", // en
+  "chatBackup.confirmChange": "Use the new key", // en
+  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
+  "chatBackup.passkeyName": "Chat backup", // en
+  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
+  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
+  "chatBackup.restoreTitle": "Restore your chats", // en
+  "chatBackup.restoreFrom": "Backup from {when}", // en
+  "chatBackup.restoreSize": "{size}, made on {device}", // en
+  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
+  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
+  "chatBackup.keyLabel": "Recovery key", // en
+  "chatBackup.keyPlaceholder": "64 digits", // en
+  "chatBackup.keyCount": "{count} of 64 digits", // en
+  "chatBackup.restore": "Restore", // en
+  "chatBackup.restorePasskey": "Restore with passkey", // en
+  "chatBackup.notNow": "Not now", // en
+  "chatBackup.checking": "Checking your key…", // en
+  "chatBackup.downloading": "{got} of {total}", // en
+  "chatBackup.restoring": "Restoring… {percent}", // en
+  "chatBackup.restoredTitle": "Chats restored", // en
+  "chatBackup.restored_one": "{count} message came back from your backup.", // en
+  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
+  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
+  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
+  "chatBackup.close": "Done", // en
+  "chatBackup.unlockTitle": "Back up from this device", // en
+  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
+  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
+  "chatBackup.unlock": "Continue", // en
+  "chatBackup.unlockPasskey": "Use passkey", // en
+  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
 };

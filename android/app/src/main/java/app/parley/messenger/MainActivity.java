@@ -17,6 +17,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ParleyFilesPlugin.class);
         registerPlugin(ParleyAudioPlugin.class);
         registerPlugin(ParleyPayPlugin.class);
+        registerPlugin(ParleyCallPlugin.class);
         super.onCreate(savedInstanceState);
     }
 

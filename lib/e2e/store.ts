@@ -103,10 +103,14 @@ export async function getItems<T>(name: StoreName, keys: string[]): Promise<Map<
   return out;
 }
 
-// Several values of one store, written in one transaction.
-export async function setItems(name: StoreName, entries: [string, unknown][]): Promise<void> {
+// Several values of one store, written in one transaction. `mirror: false` keeps them only in IndexedDB, not also in this
+// visit's memory, for a restore of a whole backup (lib/e2e/cloud-backup.ts); they go to memory only if IndexedDB fails.
+export async function setItems(name: StoreName, entries: [string, unknown][], mirror = true): Promise<void> {
   if (sealed || entries.length === 0) return;
-  for (const [key, value] of entries) memory.get(name)!.set(key, value);
+  const keep = () => {
+    for (const [key, value] of entries) memory.get(name)!.set(key, value);
+  };
+  if (mirror) keep();
   if (!useMemory && typeof indexedDB !== "undefined") {
     try {
       const db = await open();
@@ -119,10 +123,12 @@ export async function setItems(name: StoreName, entries: [string, unknown][]): P
         tx.onerror = () => reject(tx.error);
         tx.onabort = () => reject(tx.error);
       });
+      return;
     } catch {
       useMemory = true;
     }
   }
+  if (!mirror) keep();
 }
 
 // Empties every store. Sign-out uses it: the device's keys and the text it has read belong to the account on this browser.
@@ -163,6 +169,62 @@ export async function entriesOf(name: StoreName): Promise<[string, unknown][]> {
     }
   }
   return [...memory.get(name)!.entries()];
+}
+
+// The keys a page of a store starts at and stops before: every key, or only those that begin with `prefix`.
+function rangeOf(after: string | null, prefix?: string): IDBKeyRange | undefined {
+  const high = prefix !== undefined ? `${prefix}￿` : undefined;
+  if (after !== null) return high !== undefined ? IDBKeyRange.bound(after, high, true, false) : IDBKeyRange.lowerBound(after, true);
+  if (prefix !== undefined) return IDBKeyRange.bound(prefix, high!, false, false);
+  return undefined;
+}
+
+// One page of a store, in key order: up to `limit` entries after the key `after` (from the start when null), only keys that
+// begin with `prefix` when it is given. The chat backup reads the store this way (lib/e2e/cloud-backup.ts), so a store of
+// hundreds of thousands of messages is never in memory at once.
+export async function entriesPage(name: StoreName, after: string | null, limit: number, prefix?: string): Promise<[string, unknown][]> {
+  if (!useMemory && typeof indexedDB !== "undefined") {
+    try {
+      const db = await open();
+      return await new Promise<[string, unknown][]>((resolve, reject) => {
+        const tx = db.transaction(name, "readonly");
+        const store = tx.objectStore(name);
+        const range = rangeOf(after, prefix);
+        const keys = store.getAllKeys(range, limit);
+        const values = store.getAll(range, limit);
+        tx.oncomplete = () => resolve((keys.result as IDBValidKey[]).map((k, i) => [String(k), values.result[i]]));
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    } catch {
+      useMemory = true;
+    }
+  }
+  const all = [...memory.get(name)!.entries()]
+    .filter(([k]) => (after === null || k > after) && (prefix === undefined || k.startsWith(prefix)))
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  return all.slice(0, limit);
+}
+
+// How many entries a store holds (only keys that begin with `prefix`, when it is given).
+export async function countOf(name: StoreName, prefix?: string): Promise<number> {
+  if (!useMemory && typeof indexedDB !== "undefined") {
+    try {
+      const db = await open();
+      return await new Promise<number>((resolve, reject) => {
+        const tx = db.transaction(name, "readonly");
+        const req = tx.objectStore(name).count(rangeOf(null, prefix));
+        tx.oncomplete = () => resolve(req.result);
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    } catch {
+      useMemory = true;
+    }
+  }
+  let n = 0;
+  for (const k of memory.get(name)!.keys()) if (prefix === undefined || k.startsWith(prefix)) n++;
+  return n;
 }
 
 export async function deleteItem(name: StoreName, key: string): Promise<void> {

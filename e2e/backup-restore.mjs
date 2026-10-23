@@ -1,5 +1,5 @@
-// The encrypted backup, end to end. Ann reads a message from Cat, then saves a backup from Settings → Account → Encrypted
-// backup. The file doesn't show the message's words. On a new browser (a new profile, with no messages in it) the message
+// The encrypted backup file, end to end. Ann reads a message from Cat, then saves a backup file from Settings → Chats → Chat
+// backup → Backup file. The file doesn't show the message's words. On a new browser (a new profile, with no messages in it) the message
 // can't be read, since the server seals it for Ann's first browser only. A wrong passphrase is refused. The right one brings
 // the words back, after the page reloads. Needs PARLEY_URL and DATABASE_URL (the same as the other suites).
 import { chromium } from "playwright-core";
@@ -46,20 +46,20 @@ async function signIn(page, who) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 
-// The backup sheet, from the account settings. Its two forms are told apart by their order inside the sheet.
+// The backup file's sheet, from the Chat backup page. Its two forms are told apart by their order inside the sheet.
 // A click that lands before the page has loaded its scripts does nothing, so the row is clicked again until the sheet opens.
 async function openBackup(page) {
-  await page.goto(`${BASE}/settings/account`);
-  const row = page.getByRole("button", { name: /Encrypted backup/ });
+  await page.goto(`${BASE}/settings/chat-backup`);
+  const row = page.getByRole("button", { name: /Backup file/ });
   const heading = page.getByRole("heading", { name: "Save a backup", exact: true });
   await row.waitFor({ timeout: T });
   for (let i = 0; i < 6; i++) {
     await row.click();
     if (await heading.waitFor({ timeout: 3000 }).then(() => true, () => false)) return;
   }
-  throw new Error("the encrypted backup sheet didn't open");
+  throw new Error("the backup file sheet didn't open");
 }
-const sheet = (page) => page.getByRole("dialog", { name: "Encrypted backup", exact: true });
+const sheet = (page) => page.getByRole("dialog", { name: "Backup file", exact: true });
 const saveForm = (page) => sheet(page).locator("form").nth(0);
 const restoreForm = (page) => sheet(page).locator("form").nth(1);
 

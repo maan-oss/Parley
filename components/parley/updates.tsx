@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import { AnimatePresence, LayoutGroup } from "motion/react";
+import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { BarChart3, Bell, BellOff, Camera, ChevronDown, CircleDashed, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/cn";

@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { buzz } from "@/lib/buzz";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import * as motion from "motion/react-m";
+import { springTo } from "./motion-lazy";
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff } from "lucide-react";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";
 import { paymentLine } from "@/lib/pay-text";
@@ -14,22 +17,25 @@ import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { systemText } from "@/lib/notices";
 import { folderFilter, folderOf } from "@/lib/folders";
+import { canFavorite, favoriteIdOf, isFavorite } from "@/lib/favorites";
+import { groupsInCommon } from "@/lib/groups";
+import { useToggleFavorite } from "./favorite-toggle";
 import { plainMarks } from "@/lib/format-text";
 import { isMuted, muteLeftShort } from "@/lib/mute";
 import type { Chat, ChatFolder, Message, State } from "@/lib/types";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import type { TypingKind } from "@/lib/protocol";
-import { useApp } from "./provider";
+import { useApp, useOutbox, useTyping } from "./provider";
 import { hasFreshUpdates } from "@/lib/status";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow } from "./ui";
-import { ActivityMark, activityLine, placeLabel } from "./messages";
-import { ConfirmSheet } from "./thread";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
+import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
-import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked } from "./chat-controls";
-import { BroadcastSection } from "./broadcast";
+import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
+import { BroadcastSection } from "./broadcast-list";
 import { FolderSheet } from "./folders";
 import { useI18n } from "./i18n";
-import { useImportedCount } from "./import-chats";
+import { useImportedCount } from "./imported-count";
+import { useLatch, whenIdle } from "./lazy";
 import { SIDEBAR_ITEMS } from "./shell";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
@@ -85,9 +91,21 @@ export function previewOf(m: Message | undefined, state: State, now: number | nu
 
 const MAX_SHORTCUTS = 6;
 
-const FILTERS: { value: State["settings"]["listFilter"]; label: "chats.filter.all" | "chats.filter.unread" | "chats.filter.groups" | "chats.filter.personal" }[] = [
+// Edit favourites (favorites.tsx) loads the first time it opens, so the list doesn't carry it, and stays mounted after so it
+// can animate away.
+const LazyEditFavorites = dynamic(() => import("./favorites").then((m) => m.EditFavoritesSheet), { ssr: false });
+function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
+  return useLatch(props.open) ? <LazyEditFavorites {...props} /> : null;
+}
+
+// A chat is what's opened next from the list. Its screen's code (thread.tsx, and broadcast.tsx for a list) is fetched
+// and run once the list has settled, so the first chat opens without waiting for it.
+const loadThread = () => Promise.all([import("./thread"), import("./broadcast")]);
+
+const FILTERS: { value: State["settings"]["listFilter"]; label: "chats.filter.all" | "chats.filter.unread" | "chats.filter.favorites" | "chats.filter.groups" | "chats.filter.personal" }[] = [
   { value: "all", label: "chats.filter.all" },
   { value: "unread", label: "chats.filter.unread" },
+  { value: "favorites", label: "chats.filter.favorites" },
   { value: "groups", label: "chats.filter.groups" },
   { value: "personal", label: "chats.filter.personal" },
 ];
@@ -113,15 +131,23 @@ const START_ACTIONS = 2;
 const END_ACTIONS = 3;
 
 export function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
-  const { state, act, typing, toast, refresh, listView, setListView, lockedOpen, setLockedOpen, outbox } = useApp();
+  const { state, act, toast, refresh, listView, setListView, lockedOpen, setLockedOpen } = useApp();
+  const typing = useTyping();
+  const outbox = useOutbox();
   const { t, dir, locale, format } = useI18n();
   const router = useRouter();
   const importedCount = useImportedCount();
+  usePreloadChatSheets();
+  useEffect(() => whenIdle(loadThread, 800), []);
+  // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
+  const shortcutsRise = useFirstShow("chat-shortcuts");
   const desktop = useIsDesktop();
   const now = useNow(30_000);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<string>(state.settings.listFilter);
   const [folderSheet, setFolderSheet] = useState<{ open: boolean; folder: ChatFolder | null }>({ open: false, folder: null });
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
+  const toggleFavorite = useToggleFavorite();
   const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
@@ -181,19 +207,42 @@ export function ChatList({ className, selectedId }: { className?: string; select
         .filter((c) => {
           if (activeFilter === "all") return true;
           if (activeFilter === "unread") return c.unread > 0;
+          if (activeFilter === "favorites") return isFavorite({ me: state.me, favorites: state.favorites }, c);
           if (activeFilter === "groups") return c.kind !== "direct";
           if (activeFilter === "personal") return c.kind === "direct";
           return folderOf(activeFilter, state.folders)?.chatIds.includes(c.id) ?? false;
         }),
-    [state.chats, state.folders, view, searching, activeFilter, requests],
+    [state.chats, state.folders, state.favorites, state.me, view, searching, activeFilter, requests],
   );
-  // A chat with a message still going up (on this screen) sorts by that message, as it will once it's sent.
+  // A chat with a message still going up (on this screen) sorts by that message, as it will once it's sent. Favourites keep
+  // the person's own order (Edit favourites), as WhatsApp's Favourites list does.
   const chats = useMemo(() => {
     const sendingAt = new Map<string, number>();
     for (const o of Object.values(outbox)) sendingAt.set(o.message.chatId, Math.max(sendingAt.get(o.message.chatId) ?? 0, o.message.createdAt));
     const at = (c: Chat) => Math.max(c.lastAt, sendingAt.get(c.id) ?? 0);
-    return scoped.filter((c) => !q || c.name.toLowerCase().includes(q)).sort((a, b) => Number(b.pinned) - Number(a.pinned) || at(b) - at(a));
-  }, [scoped, q, outbox]);
+    const matching = scoped.filter((c) => !q || c.name.toLowerCase().includes(q));
+    if (activeFilter === "favorites" && !q) {
+      const rank = (c: Chat) => state.favorites.indexOf(favoriteIdOf({ me: state.me }, c));
+      return matching.sort((a, b) => rank(a) - rank(b));
+    }
+    return matching.sort((a, b) => Number(b.pinned) - Number(a.pinned) || at(b) - at(a));
+  }, [scoped, q, outbox, activeFilter, state.favorites, state.me]);
+  // Searching for a person also finds the groups you share with them ("Groups in common"), as WhatsApp's search does.
+  const commonHits = useMemo(() => {
+    if (!searching || view === "requests" || view === "locked") return [];
+    const people = Object.values(state.users).filter((u) => !u.isMe && u.name.toLowerCase().includes(q));
+    const shown = new Set(chats.map((c) => c.id));
+    const out: { chat: Chat; with: string[] }[] = [];
+    for (const u of people.slice(0, 8)) {
+      for (const g of groupsInCommon({ chats: state.chats, me: state.me }, u.id)) {
+        if (shown.has(g.id) || g.screen) continue;
+        const hit = out.find((h) => h.chat.id === g.id);
+        if (hit) hit.with.push(u.name.split(" ")[0]);
+        else out.push({ chat: g, with: [u.name.split(" ")[0]] });
+      }
+    }
+    return out.slice(0, 12);
+  }, [searching, q, view, state.users, state.chats, state.me, chats]);
   // What was said in a group still on its safety card stays unseen, in search too.
   const messageHits = useMemo(() => (searching ? searchMessages(state, scoped.filter((c) => !c.screen), q) : []), [searching, state, scoped, q]);
 
@@ -263,6 +312,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
     },
     { key: "archived", label: showArchived ? t("chats.backToChats") : t("chats.menu.archive"), icon: Archive, section: 1, phone: false, hint: !showArchived && archivedCount ? format.number(archivedCount) : undefined, onSelect: () => setListView(showArchived ? "chats" : "archived") },
     ...(folder ? [{ key: "editFolder", label: t("chats.folders.edit"), icon: FolderPen, section: 2 as const, onSelect: () => setFolderSheet({ open: true, folder }) }] : []),
+    ...(activeFilter === "favorites" ? [{ key: "editFavorites", label: t("chats.favorites.edit"), icon: Heart, section: 2 as const, onSelect: () => setFavoritesOpen(true) }] : []),
     ...(lockedChats.length > 0
       ? [{ key: "locked", label: view === "locked" ? t("chats.backToChats") : t("chats.locked"), icon: Lock, section: 2 as const, phone: !state.settings.lockedChatsInList, onSelect: () => (view === "locked" ? setListView("chats") : lockedOpen ? setListView("locked") : openLocked.ask()) }]
       : []),
@@ -283,8 +333,10 @@ export function ChatList({ className, selectedId }: { className?: string; select
 
   const chatItems = (chat: Chat): MenuItem[] => {
     const a = actionsFor(chat);
+    const fav = isFavorite(state, chat);
     return [
       { key: "shortcut", label: state.shortcuts.includes(chat.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: Zap, onSelect: () => toggleShortcut(chat.id) },
+      ...(canFavorite(state, chat) ? [{ key: "favorite", label: fav ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: fav ? HeartOff : Heart, onSelect: () => toggleFavorite(chat) }] : []),
       { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, onSelect: a.pin },
       { key: "mute", label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"), icon: isMuted(chat) ? Bell : BellOff, onSelect: a.mute },
       { key: "read", label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"), icon: chat.unread ? Eye : EyeOff, onSelect: a.read },
@@ -340,7 +392,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
     locale,
   });
 
-  const noMatch = searching && chats.length === 0 && messageHits.length === 0;
+  const noMatch = searching && chats.length === 0 && messageHits.length === 0 && commonHits.length === 0;
 
   return (
     <aside className={cn("flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
@@ -481,7 +533,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           {shortcutChats.map((c, i) => (
             <motion.button
               key={c.id}
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={shortcutsRise ? { opacity: 0, scale: 0.8 } : false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ ...spring, delay: i * 0.04 }}
               onClick={() => router.push(`/chats/${c.id}`)}
@@ -590,6 +642,40 @@ export function ChatList({ className, selectedId }: { className?: string; select
         ) : (
           <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
         )}
+        {view === "chats" && activeFilter === "favorites" && !searching && chats.length > 0 && (
+          <div className="flex justify-center px-5 pt-4">
+            <Button variant="glass" size="sm" onClick={() => setFavoritesOpen(true)}>
+              <Heart size={15} aria-hidden /> {t("chats.favorites.edit")}
+            </Button>
+          </div>
+        )}
+
+        {commonHits.length > 0 && (
+          <section aria-labelledby="chat-search-common" data-search-common>
+            <ResultsHeading id="chat-search-common" className="pt-4">
+              {t("chats.search.groupsInCommon")}
+            </ResultsHeading>
+            <ul role="list" className="flex flex-col">
+              {commonHits.map((hit) => (
+                <li key={hit.chat.id}>
+                  <Link
+                    href={`/chats/${hit.chat.id}`}
+                    data-row=""
+                    className="focus-inset flex items-center gap-3.5 px-5 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
+                  >
+                    <Avatar name={hit.chat.name} hue={hit.chat.hue} photo={hit.chat.photo} size={desktop ? 46 : 52} />
+                    <span className="min-w-0 flex-1">
+                      <span dir="auto" className="block truncate text-start text-[0.96875rem] font-semibold tracking-[-0.01em]">{hit.chat.name}</span>
+                      <span className="mt-0.5 block truncate text-[0.875rem] text-muted-foreground">
+                        <Highlight text={t("chats.search.withNames", { names: new Intl.ListFormat(locale, { type: "conjunction" }).format(hit.with) })} query={q} />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {messageHits.length > 0 && (
           <section aria-labelledby="chat-search-messages">
@@ -622,7 +708,19 @@ export function ChatList({ className, selectedId }: { className?: string; select
             <p className="max-w-[30ch] text-[14px] text-muted-foreground">{t("chats.empty.noMatch", { query })}</p>
           </div>
         )}
-        {!searching && chats.length === 0 && (hasChats || view === "requests") && (
+        {!searching && chats.length === 0 && hasChats && view === "chats" && activeFilter === "favorites" ? (
+          // The Favourites filter with none yet: what it is, and a way to pick some.
+          <div data-favorites-empty className="flex flex-col items-center gap-3 px-8 py-12 text-center">
+            <span className="glass-strong grid size-14 place-items-center rounded-[20px]">
+              <Heart size={24} strokeWidth={1.7} aria-hidden />
+            </span>
+            <p className="text-[16px] font-semibold tracking-tight">{t("chats.favorites.none")}</p>
+            <p className="max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{t("chats.favorites.emptyText")}</p>
+            <Button size="sm" onClick={() => setFavoritesOpen(true)}>
+              <Heart size={15} aria-hidden /> {t("chats.favorites.emptyAction")}
+            </Button>
+          </div>
+        ) : !searching && chats.length === 0 && (hasChats || view === "requests") && (
           <div className="flex flex-col items-center gap-4 px-8 py-14 text-center">
             <p className="max-w-[30ch] text-[14px] text-muted-foreground">
               {view === "archived" ? t("chats.empty.archived") : view === "locked" ? t("chats.empty.locked") : view === "requests" ? t("chats.requests.empty") : t("chats.empty.filter")}
@@ -639,6 +737,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       {openLocked.sheet}
       <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <FolderSheet open={folderSheet.open} onClose={() => setFolderSheet((s) => ({ ...s, open: false }))} folder={folderSheet.folder} onDelete={deleteFolder} />
+      <EditFavoritesSheet open={favoritesOpen} onClose={() => setFavoritesOpen(false)} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       {decisions.sheets}
       <FeedbackSheet open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
@@ -926,7 +1025,8 @@ function ChatRow({
   typers: { name: string; kind: TypingKind }[];
   locale: string;
 }) {
-  const { state, markRead, outbox } = useApp();
+  const { state, markRead } = useApp();
+  const outbox = useOutbox();
   const { t, lang, dir, format } = useI18n();
   const activity = activityLine(typers, chat.kind === "direct", "list", t, locale);
   // Swipes and the actions under them follow the reading direction: "end" actions sit at the row's end.
@@ -971,7 +1071,7 @@ function ChatRow({
   const muteLeft = now === null ? null : muteLeftShort(chat, now, lang);
   const adderFirst = safety ? (state.users[chat.screen?.by ?? ""]?.name ?? t("common.unknown")).split(" ")[0] : "";
 
-  const snap = (to: number) => animate(x, to, spring);
+  const snap = (to: number) => springTo(x, to, spring);
 
   // Another row opened, the list scrolled, or a menu took over: this one closes.
   useEffect(() => {

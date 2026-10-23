@@ -48,4 +48,11 @@ export const da: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "Du ændrede gruppens indstillinger, så kun admins kan tilføje andre til gruppen",
   "rule.addMembersAll": "{who} ændrede gruppens indstillinger, så alle medlemmer kan tilføje andre til gruppen",
   "rule.addMembersAllYou": "Du ændrede gruppens indstillinger, så alle medlemmer kan tilføje andre til gruppen",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

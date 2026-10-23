@@ -1,12 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AnimatePresence, MotionConfig, motion, type Variants } from "motion/react";
+import { AnimatePresence, MotionConfig, type Variants } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowLeft, Bell, BellOff, CalendarClock, Check, CircleAlert, MessageCircle, Minus, Phone, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Settings } from "@/lib/types";
-import { useApp } from "./provider";
+import { useApp, useCalmMotion } from "./provider";
 import { enablePush, pushState, pushSupported, type PushProblem } from "./push";
 import { Button, CharCount, fade, fadeFast, IconButton, nearLimit, popSpring, spring, usePrefersReducedMotion, useReduceMotion, useShake } from "./ui";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
@@ -55,7 +56,8 @@ export function Setup({ next }: { next: string | null }) {
   const { t, dir: textDir } = useI18n();
   const router = useRouter();
   const deviceReduce = usePrefersReducedMotion();
-  const reduce = state.settings.reduceMotion || deviceReduce;
+  const calm = useCalmMotion();
+  const reduce = calm || deviceReduce;
   // Fixed when the page opens: finishing the first run turns the account to "done" before leaving.
   const [firstRun] = useState(() => state.onboarding === "pending");
   const [step, setStep] = useState(0);
@@ -152,7 +154,7 @@ export function Setup({ next }: { next: string | null }) {
 
   return (
     // Motion follows the device's reduced-motion setting, and the app's own Reduce motion switch.
-    <MotionConfig reducedMotion={state.settings.reduceMotion ? "always" : "user"}>
+    <MotionConfig reducedMotion={calm ? "always" : "user"}>
       <div className="flex min-h-0 flex-1 justify-center md:items-center md:p-6">
         <section
           aria-label={firstRun ? t("setup.label") : t("setup.labelAgain")}

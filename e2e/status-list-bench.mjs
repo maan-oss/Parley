@@ -96,10 +96,12 @@ try {
           }
         }
       } else {
-        // Who has a live update, their choices and blocks all together (visibleAmongContacts), then all their updates and
-        // what goes with them.
+        // As lib/server/statuses.ts reads them now: the live updates of everyone listed, in one query; then, for the few people
+        // who have one, their choices and blocks together (two queries); then each kept update's views, reactions and votes.
         const marks = (n) => Array.from({ length: n }, () => "?").join(",");
-        const posting = (await q(`SELECT DISTINCT user_id FROM statuses WHERE created_at > ? AND user_id IN (${marks(listed.length)})`, cutoff, ...listed)).map((r) => r.user_id);
+        const owners = [viewerId, ...listed];
+        const rows = await q(`SELECT * FROM statuses WHERE user_id IN (${marks(owners.length)}) AND created_at > ? ORDER BY created_at`, ...owners, cutoff);
+        const posting = [...new Set(rows.map((r) => r.user_id))].filter((id) => id !== viewerId);
         await q(`SELECT user_id, json FROM docs WHERE user_id IN (${marks(posting.length)})`, ...posting);
         await q(
           `SELECT blocked_id AS id FROM blocks WHERE user_id = ? AND blocked_id IN (${marks(posting.length)}) UNION SELECT user_id AS id FROM blocks WHERE blocked_id = ? AND user_id IN (${marks(posting.length)})`,
@@ -108,9 +110,7 @@ try {
           viewerId,
           ...posting,
         );
-        const owners = [viewerId, ...posting];
-        const rows = await q(`SELECT * FROM statuses WHERE created_at > ? AND user_id IN (${marks(owners.length)}) ORDER BY created_at`, cutoff, ...owners);
-        const ids = rows.map((r) => r.id);
+        const ids = rows.filter((r) => r.user_id === viewerId || posting.includes(r.user_id)).map((r) => r.id);
         await q(`SELECT status_id FROM status_views WHERE viewer_id = ? AND status_id IN (${marks(ids.length)})`, viewerId, ...ids);
         await q(`SELECT status_id, emoji FROM status_reactions WHERE user_id = ? AND status_id IN (${marks(ids.length)})`, viewerId, ...ids);
         await q(`SELECT status_id, self FROM status_votes WHERE user_id = ? AND status_id IN (${marks(ids.length)})`, viewerId, ...ids);

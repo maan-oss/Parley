@@ -7,7 +7,7 @@
 // lib/pay.ts.
 
 import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import {
   AtSign, CircleAlert, CircleCheck, CircleSlash, Clock3, Copy, Hourglass, IndianRupee, Info, QrCode, ShieldAlert, Trash2, type LucideIcon,
 } from "lucide-react";
@@ -27,7 +27,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Group, Row, Segmented, Sheet, Spinner, Switch, Tick, progressSpring, useIsDesktop } from "./ui";
 import { QrPlate } from "./qr-plate";
-import { ConfirmSheet } from "./thread";
+import { ConfirmSheet } from "./ui";
 
 // ----- Shared -----
 

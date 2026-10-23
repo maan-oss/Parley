@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { ArrowRight, Bookmark, Copy, Plus, Search, Settings } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { SIGN_IN_HREF } from "./content";

@@ -27,10 +27,23 @@ export function searchMessages(state: State, chats: Chat[], query: string, limit
   return hits.sort((a, b) => b.message.createdAt - a.message.createdAt).slice(0, limit);
 }
 
-// The words a message can be found by: its text, or a photo's or video's caption.
+// The words a message can be found by: its text, a photo's or video's caption, a document's name, a voice message's transcript,
+// an event's name and place, or a poll's question and options.
 export function messageText(m: Message): string {
-  if (m.kind === "text") return m.body;
-  return m.meta.caption ?? "";
+  switch (m.kind) {
+    case "text":
+      return m.body;
+    case "voice":
+      return m.meta.transcript ?? "";
+    case "document":
+      return [m.meta.name, m.meta.caption].filter(Boolean).join(" · ");
+    case "event":
+      return [m.meta.title, m.meta.place].filter(Boolean).join(" · ");
+    case "poll":
+      return [m.meta.question, ...(m.meta.options ?? []).map((o) => o.text)].filter(Boolean).join(" · ");
+    default:
+      return m.meta.caption ?? "";
+  }
 }
 
 // A long message is cut so the match shows: the start is dropped, up to a word, with an ellipsis.
