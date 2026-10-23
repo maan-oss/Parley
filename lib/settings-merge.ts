@@ -1,9 +1,10 @@
 import type { AutoDownload, MediaAutoDownload, Settings, SettingsPatch } from "./types";
 
 // Reads the media choices as they were saved. Before each kind had its own choice, one choice held for photos and videos,
-// and voice messages waited for a tap; that is kept exactly, and the next save writes the per-kind shape.
+// and voice messages waited for a tap; that is kept exactly, and the next save writes the per-kind shape. Documents, which
+// had no choice before, start at the default (Wi-Fi only).
 export function readMediaAutoDownload(saved: AutoDownload | Partial<MediaAutoDownload> | undefined, base: MediaAutoDownload): MediaAutoDownload {
-  if (typeof saved === "string") return { photos: saved, videos: saved, audio: "never" };
+  if (typeof saved === "string") return { ...base, photos: saved, videos: saved, audio: "never" };
   return { ...base, ...saved };
 }
 

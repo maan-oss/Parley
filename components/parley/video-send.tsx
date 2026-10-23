@@ -8,16 +8,22 @@ import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { fade, useLayer, useMounted, ViewOnceIcon } from "./ui";
 import { sendIconNudge } from "./photo-editor";
+import { HdButton, QualityHint, useQualityHint } from "./media-quality";
+import type { MediaQuality } from "@/lib/types";
+import { planVideo } from "@/lib/media/video-plan";
 
 // A video from the gallery before it goes, as in WhatsApp: the clip plays large on a dark stage (muted, looping; the
-// speaker turns the sound on), its length at the top, a caption under it, and the "1" that sends it view once. A view
-// once clip goes without a caption or a still frame, as a view once photo does. Escape or the close button lets it go.
+// speaker turns the sound on), its length and about how big it will go at the top, HD, a caption under it, and the "1"
+// that sends it view once. In standard quality the clip is made smaller before it goes (lib/media/video-plan.ts); HD
+// sends it larger. A view once clip goes without a caption or a still frame, as a view once photo does. Escape or the
+// close button lets it go.
 export function VideoSend({
   file,
   src,
   allowViewOnce,
   viewOnceMax,
   maxCaption = 1000,
+  initialQuality = "standard",
   onTooBigForViewOnce,
   onCancel,
   onSend,
@@ -30,9 +36,11 @@ export function VideoSend({
   // The largest clip that can go view once, in bytes.
   viewOnceMax: number;
   maxCaption?: number;
+  // Standard or HD to start with (Settings → Your data → Media upload quality).
+  initialQuality?: MediaQuality;
   onTooBigForViewOnce: () => void;
   onCancel: () => void;
-  onSend: (choice: { caption: string; viewOnce: boolean }) => void;
+  onSend: (choice: { caption: string; viewOnce: boolean; quality: MediaQuality }) => void;
 }) {
   const mounted = useMounted();
   const { t, dir, format } = useI18n();
@@ -40,15 +48,26 @@ export function VideoSend({
   const [viewOnce, setViewOnce] = useState(false);
   const [sound, setSound] = useState(false);
   const [seconds, setSeconds] = useState<number | null>(null);
+  const [shape, setShape] = useState<{ w: number; h: number } | null>(null);
+  const [hd, setHd] = useState(initialQuality === "hd");
+  const [hint, showHint] = useQualityHint();
+  const quality: MediaQuality = hd ? "hd" : "standard";
+  // About how big the clip goes at this quality: the clip itself when it is already that small.
+  const plan = seconds && shape ? planVideo({ bytes: file.size, seconds, width: shape.w, height: shape.h }, quality) : null;
+  const goes = plan?.bytes ?? file.size;
   const rootRef = useRef<HTMLDivElement>(null);
   useLayer(true, onCancel, rootRef);
   const rtl = dir === "rtl";
 
   const toggleOnce = () => {
-    if (!viewOnce && file.size > viewOnceMax) return onTooBigForViewOnce();
+    if (!viewOnce && goes > viewOnceMax) return onTooBigForViewOnce();
     setViewOnce((v) => !v);
   };
-  const send = () => onSend({ caption: viewOnce ? "" : caption.trim(), viewOnce });
+  const toggleHd = () => {
+    showHint(hd ? "standard" : "hd");
+    setHd((v) => !v);
+  };
+  const send = () => onSend({ caption: viewOnce ? "" : caption.trim(), viewOnce, quality });
 
   if (!mounted) return null;
   const tool = "glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90 focus-light";
@@ -74,7 +93,11 @@ export function VideoSend({
           playsInline
           muted={!sound}
           aria-label={t("media.videoSend.preview")}
-          onLoadedMetadata={(e) => setSeconds(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : null)}
+          onLoadedMetadata={(e) => {
+            const v = e.currentTarget;
+            setSeconds(Number.isFinite(v.duration) ? v.duration : null);
+            if (v.videoWidth && v.videoHeight) setShape({ w: v.videoWidth, h: v.videoHeight });
+          }}
           className="absolute inset-0 size-full object-contain px-2 pt-[max(64px,calc(env(safe-area-inset-top)+56px))] pb-2"
         />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
@@ -84,15 +107,21 @@ export function VideoSend({
           </button>
           <span className="flex-1" />
           {seconds !== null && (
-            <span className="glass-dark flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold tabular-nums">
+            <span className="glass-dark flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold tabular-nums" data-video-estimate={goes}>
               <Video size={14} strokeWidth={2} aria-hidden />
               <span dir="ltr">{format.callDuration(Math.max(1, Math.round(seconds)))}</span>
+              <span aria-hidden className="text-white/45">·</span>
+              <span className="font-medium text-white/80" title={t("media.videoSend.sizeTitle")}>
+                {plan?.compress ? t("media.videoSend.about", { size: format.bytes(goes) }) : format.bytes(goes)}
+              </span>
             </span>
           )}
+          <HdButton hd={hd} onToggle={toggleHd} className={hd ? undefined : "glass-dark"} />
           <button type="button" aria-label={sound ? t("media.viewer.mute") : t("media.viewer.unmute")} aria-pressed={sound} onClick={() => setSound((v) => !v)} className={tool}>
             {sound ? <Volume2 size={19} strokeWidth={1.8} /> : <VolumeX size={19} strokeWidth={1.8} />}
           </button>
         </div>
+        <QualityHint quality={hint} className="absolute inset-x-0 top-[max(64px,calc(env(safe-area-inset-top)+56px))]" />
       </div>
 
       <div className="px-4 pt-3 pb-[max(14px,env(safe-area-inset-bottom))] md:px-6">

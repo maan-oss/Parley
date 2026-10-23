@@ -6,13 +6,16 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, type LucideIcon,
+  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, Video, ImageUp, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
-import type { AutoDownload, Disappearing, MediaAutoDownload, Settings, SettingsPatch, Visibility } from "@/lib/types";
+import type { AutoMediaKind, Disappearing, MediaQuality, Settings, SettingsPatch, Visibility } from "@/lib/types";
+import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindsOn, type Network } from "@/lib/auto-download";
+import { readDevice, subscribeDevice, deviceVersion } from "@/lib/media-cache";
+import { ManageStorage } from "./storage-manager";
 import {
   changeChatLockPin,
   changePassword,
@@ -43,7 +46,7 @@ import { forgetDevice } from "@/lib/e2e/client";
 import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick } from "./ui";
 import { ScrollPage } from "./shell";
 import { Tilt } from "@/components/marketing/motion-kit";
-import { SECTION_TITLES } from "./settings-sections";
+import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
 import { AppLockSettings } from "./app-lock";
@@ -133,7 +136,7 @@ function SettingsHome({ selected }: { selected?: string }) {
   };
 
   const row = (section: string, icon: LucideIcon, subtitle: ReactNode) => (
-    <Row icon={icon} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={selected === section} />
+    <Row icon={icon} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={(selected && SECTION_PARENTS[selected]) === section || selected === section} />
   );
 
   return (
@@ -164,7 +167,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           <Group>
             {row("chats", MessageCircle, t("settings.home.chatsSub"))}
             {row("notifications", Bell, t("settings.home.notificationsSub"))}
-            {row("storage", Database, t("settings.home.storageSub"))}
+            {row("storage", Database, t("settings.home.storageMediaSub"))}
           </Group>
           <Group>
             {row("accessibility", Accessibility, t("settings.home.accessibilitySub"))}
@@ -277,6 +280,7 @@ export function SettingsPicker() {
 export function SettingsSection({ section }: { section: string }) {
   const t = useT();
   const title = Object.hasOwn(SECTION_TITLES, section) ? SECTION_TITLES[section] : undefined;
+  if (section === "manage-storage") return <ManageStorage />;
   return (
     <>
       <SubHeader title={t(title ?? "settings.section.notFound")} />
@@ -287,14 +291,16 @@ export function SettingsSection({ section }: { section: string }) {
   );
 }
 
-function SubHeader({ title }: { title: string }) {
+// A section's header. `back` is where its back button goes: the settings list (on a phone only, since on a computer the
+// list is beside the section), or a page inside a section (Manage storage), which shows it on a computer too.
+export function SubHeader({ title, back, backLabel, trailing }: { title: string; back?: string; backLabel?: string; trailing?: ReactNode }) {
   const router = useRouter();
   const t = useT();
   return (
-    // On a computer the list is beside the section, so there is nothing to go back to.
     <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:px-8 md:pt-6 md:pb-4">
-      <IconButton label={t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/settings")} />
-      <h1 className="min-w-0 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[22px]">{title}</h1>
+      <IconButton label={backLabel ?? t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className={back ? undefined : "split:hidden"} onClick={() => router.push(back ?? "/settings")} />
+      <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[22px]">{title}</h1>
+      {trailing}
     </header>
   );
 }
@@ -1179,14 +1185,6 @@ function timerOptions(t: Translate): { value: Disappearing; label: string; sub: 
   ];
 }
 
-function downloadOptions(t: Translate): { value: AutoDownload; label: string; sub: string }[] {
-  return [
-    { value: "cellular", label: t("settings.download.cellular"), sub: t("settings.download.cellularSub") },
-    { value: "wifi", label: t("settings.download.wifi"), sub: t("settings.download.wifiSub") },
-    { value: "never", label: t("settings.download.never"), sub: t("settings.download.neverSub") },
-  ];
-}
-
 // A list of choices where exactly one is picked. Arrow keys aren't needed: each choice is its own button.
 function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub: string }[]; onChange: (v: T) => void }) {
   return (
@@ -1251,7 +1249,7 @@ function ChatsSection() {
           onClick={() => setTimer(true)}
         />
       </Group>
-      <Group title={t("settings.chats.fullQuality")} note={t("settings.chats.fullQualityNote")}>
+      <Group title={t("settings.chats.fullQuality")} note={t("settings.chats.fullQualityHdNote")}>
         <Row
           icon={ImageIcon}
           title={t("settings.chats.fullQuality")}
@@ -1283,20 +1281,6 @@ function ChatsSection() {
           chevron={false}
           trailing={<Switch checked={s.showUpdates} onChange={(v) => set({ showUpdates: v })} label={t("settings.chats.showUpdates")} />}
         />
-      </Group>
-      <Group title={t("settings.chats.autoDownload")} note={t("settings.chats.autoDownloadNote")}>
-        {(
-          [
-            ["photos", t("media.attach.photos")],
-            ["videos", t("info.action.video")],
-            ["audio", t("info.action.audio")],
-          ] as const
-        ).map(([kind, name]) => (
-          <div key={kind}>
-            <p className="px-4 pt-3 text-[13px] font-semibold text-foreground/60">{name}</p>
-            <Choices label={name} value={s.mediaAutoDownload[kind]} options={downloadOptions(t)} onChange={(v) => set({ mediaAutoDownload: { [kind]: v } as Partial<MediaAutoDownload> })} />
-          </div>
-        ))}
       </Group>
       <Group title={t("settings.chats.voiceTranscripts")} note={t("settings.chats.voiceTranscriptsNote")}>
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} subtitle={s.voiceTranscripts ? t("settings.chats.voiceTranscriptsOn") : t("settings.chats.voiceTranscriptsOff")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
@@ -1589,11 +1573,16 @@ function NotificationsSection() {
 
 // ----- Storage -----
 
+// Your data, as WhatsApp's Storage and data: what this device keeps (Manage storage), what the network has carried, data
+// for calls, which media downloads by itself on mobile data and on Wi-Fi, the quality photos and videos go in, and what
+// the account keeps on the server.
 function StorageSection() {
   const { state, toast } = useApp();
   const { s, set } = useSettings();
   const { t, format: f, locale } = useI18n();
   const usage = useSyncExternalStore(subscribeUsage, getUsage, getServerUsage);
+  const [sheet, setSheet] = useState<null | Network | "quality">(null);
+  const kept = useKeptBytes();
   const usageRows = [
     { key: "sent", label: t("settings.storage.sent"), value: f.bytes(usage.sent) },
     { key: "received", label: t("settings.storage.received"), value: f.bytes(usage.received) },
@@ -1614,20 +1603,35 @@ function StorageSection() {
     { key: "statuses", label: t("settings.storage.statuses"), value: t("settings.storage.statusesValue", { mine, others: state.statuses.length - mine }) },
     { key: "calls", label: t("settings.storage.calls"), value: f.number(state.calls.length) },
   ];
+  const kindName = (k: AutoMediaKind) => t(`settings.autoDownload.${k}`);
+  const listOf = (network: Network) => {
+    const on = kindsOn(s.mediaAutoDownload, network);
+    if (!on.length) return t("settings.autoDownload.none");
+    if (on.length === AUTO_MEDIA_KINDS.length) return t("settings.autoDownload.all");
+    return new Intl.ListFormat(locale, { style: "short", type: "unit" }).format(on.map(kindName));
+  };
+  const qualities: { value: MediaQuality; label: string; sub: string }[] = [
+    { value: "standard", label: t("settings.quality.standard"), sub: t("settings.quality.standardSub") },
+    { value: "hd", label: t("settings.quality.hd"), sub: t("settings.quality.hdSub") },
+  ];
   return (
     <Pad>
-      <Group title={t("settings.storage.saved")} note={t("settings.storage.note")}>
-        {rows.map((r) => (
-          <div key={r.key} className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">
-            <span className="text-[15px] font-medium">{r.label}</span>
-            <span className="text-end text-[14px] tabular-nums text-muted-foreground">{r.value}</span>
-          </div>
-        ))}
+      <Group title={t("settings.storage.device")}>
+        <Row
+          icon={HardDrive}
+          title={t("settings.storage.manage")}
+          subtitle={kept === null ? "\u00a0" : kept > 0 ? t("settings.storage.manageSub", { size: f.bytes(kept) }) : t("settings.storage.manageSubNone")}
+          href="/settings/manage-storage"
+        />
       </Group>
-      <Group>
-        <Row icon={FileUp} title={t("settings.import.row.title")} subtitle={t("settings.import.row.sub")} href="/imports" />
+      <Group title={t("settings.autoDownload.title")} note={t("settings.autoDownload.note")}>
+        <Row icon={Signal} title={t("settings.autoDownload.mobile")} subtitle={listOf("mobile")} onClick={() => setSheet("mobile")} />
+        <Row icon={Wifi} title={t("settings.autoDownload.wifi")} subtitle={listOf("wifi")} onClick={() => setSheet("wifi")} />
       </Group>
-      <Group note={t("settings.storage.lessDataNote")}>
+      <Group title={t("settings.quality.title")} note={t("settings.quality.note")}>
+        <Row icon={ImageUp} title={t("settings.quality.row")} subtitle={qualities.find((q) => q.value === s.mediaQuality)?.label} onClick={() => setSheet("quality")} />
+      </Group>
+      <Group title={t("settings.storage.network")} note={t("settings.storage.lessDataNote")}>
         <Row icon={Phone} title={t("settings.storage.lessData")} subtitle={s.lessDataCalls ? t("settings.storage.lessDataOn") : t("settings.storage.lessDataOff")} chevron={false} trailing={<Switch checked={s.lessDataCalls} onChange={(v) => set({ lessDataCalls: v })} label={t("settings.storage.lessData")} />} />
       </Group>
       <Group title={t("settings.storage.usage")} note={usage.since ? t("settings.storage.usageNote", { date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(usage.since) }) : undefined}>
@@ -1639,10 +1643,105 @@ function StorageSection() {
         ))}
         <Row icon={RotateCcw} title={t("settings.storage.resetUsage")} chevron={false} onClick={resetUsage} />
       </Group>
+      <Group title={t("settings.storage.saved")} note={t("settings.storage.note")}>
+        {rows.map((r) => (
+          <div key={r.key} className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">
+            <span className="text-[15px] font-medium">{r.label}</span>
+            <span className="text-end text-[14px] tabular-nums text-muted-foreground">{r.value}</span>
+          </div>
+        ))}
+      </Group>
+      <Group>
+        <Row icon={FileUp} title={t("settings.import.row.title")} subtitle={t("settings.import.row.sub")} href="/imports" />
+      </Group>
       <Group note={t("settings.storage.zipNote")} className="mb-0">
         <Row icon={Download} title={t("settings.data.download")} subtitle={t("settings.data.downloadSub")} chevron={false} onClick={() => downloadData(toast, t)} />
       </Group>
+      <AutoDownloadSheet network={sheet === "mobile" || sheet === "wifi" ? sheet : null} onClose={() => setSheet(null)} />
+      <PickerSheet open={sheet === "quality"} onClose={() => setSheet(null)} title={t("settings.quality.title")}>
+        <div className={SHEET_CARD}>
+          <Choices
+            label={t("settings.quality.title")}
+            value={s.mediaQuality}
+            options={qualities}
+            onChange={(v) => {
+              set({ mediaQuality: v });
+              setSheet(null);
+            }}
+          />
+        </div>
+        <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("settings.quality.note")}</p>
+      </PickerSheet>
     </Pad>
+  );
+}
+
+// The sealed bytes this device keeps (lib/media-cache.ts), for the Manage storage row. Null until read.
+function useKeptBytes(): number | null {
+  const version = useSyncExternalStore(subscribeDevice, deviceVersion, () => -1);
+  const [bytes, setBytes] = useState<number | null>(null);
+  useEffect(() => {
+    if (version < 0) return;
+    let live = true;
+    void readDevice().then((files) => {
+      if (live) setBytes([...files.values()].reduce((n, f) => n + f.bytes, 0));
+    });
+    return () => {
+      live = false;
+    };
+  }, [version]);
+  return bytes;
+}
+
+const KIND_ICONS: Record<AutoMediaKind, LucideIcon> = { photos: ImageIcon, audio: Headphones, videos: Video, documents: FileText };
+
+// One network's list, as in WhatsApp: a box for each kind. A change is saved at once, for that kind alone.
+function AutoDownloadSheet({ network, onClose }: { network: Network | null; onClose: () => void }) {
+  const { s, set } = useSettings();
+  const t = useT();
+  // Kept while the sheet closes, so its words don't change as it goes.
+  const [shown, setShown] = useState<Network>("mobile");
+  if (network && network !== shown) setShown(network);
+  const net = network ?? shown;
+  const title = net === "mobile" ? t("settings.autoDownload.mobile") : t("settings.autoDownload.wifi");
+  const subs: Partial<Record<AutoMediaKind, string>> = { audio: t("settings.autoDownload.audioSub"), documents: t("settings.autoDownload.documentsSub") };
+  return (
+    <PickerSheet open={!!network} onClose={onClose} title={title}>
+      <div role="group" aria-label={title} className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>
+        {AUTO_MEDIA_KINDS.map((kind) => {
+          const choice = s.mediaAutoDownload[kind];
+          const on = downloadsOn(choice, net);
+          const Icon = KIND_ICONS[kind];
+          const name = t(`settings.autoDownload.${kind}`);
+          return (
+            <button
+              key={kind}
+              type="button"
+              role="checkbox"
+              aria-checked={on}
+              onClick={() => {
+                const mobile = net === "mobile" ? !on : downloadsOn(choice, "mobile");
+                const wifi = net === "wifi" ? !on : downloadsOn(choice, "wifi");
+                set({ mediaAutoDownload: { [kind]: choiceFor(mobile, wifi) } });
+              }}
+              className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07] text-foreground">
+                <Icon size={18} strokeWidth={1.8} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] leading-snug font-medium">{name}</span>
+                {subs[kind] && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{subs[kind]}</span>}
+              </span>
+              <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-[7px] border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+                <Tick on={on} size={13} strokeWidth={2.6} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("settings.autoDownload.sheetNote")}</p>
+    </PickerSheet>
   );
 }
 

@@ -1,6 +1,7 @@
 // A video message end to end: Ada sends a clip, Ben sees it arrive with a still frame, presses play,
-// and the picture moves on. Then a clip of about 5 MB, which goes up as binary with its progress on the bubble,
-// plays on Ben's side too, and a clip over 100 MB is refused before anything is sent. Screenshots go to OUT.
+// and the picture moves on. Then a clip of about 5 MB, which is made smaller in the browser before it goes (standard
+// quality), goes up as binary with its progress on the bubble, plays on Ben's side too, and a clip over 100 MB is refused
+// before anything is sent. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
 import os from "node:os";
@@ -151,9 +152,14 @@ try {
     const total = Number((head.headers()["content-range"] ?? "").split("/")[1]);
     // A clip over one request goes in parts (lib/e2e/chunks.ts): the server holds each 4 MiB part sealed, with AES-GCM's
     // 16-byte tag after it, so the stored size is the clip plus 16 bytes for every part.
+    // It went in standard quality, so the clip on the server is the one the browser made smaller, not the 5 MB file.
     const PART = 4 * MB;
-    const sealed = bigSize + 16 * Math.ceil(bigSize / PART);
-    log(total === sealed, "the server holds every byte of it, encrypted in parts", `${total} of ${sealed}`);
+    const parts = Math.ceil(total / (PART + 16));
+    const plain = total - 16 * parts;
+    const sealed = plain + 16 * Math.ceil(plain / PART);
+    log(total === sealed && plain > 0, "the server holds every byte of it, encrypted in parts", `${total} bytes for ${plain}`);
+    // Pure noise is the worst case for an encoder (nothing repeats), so this only asks that it came out smaller.
+    log(plain < bigSize * 0.9, "and it went made smaller, in standard quality", `${(bigSize / MB).toFixed(2)} MB → ${(plain / MB).toFixed(2)} MB`);
   }
   await B.screenshot({ path: path.join(OUT, "5-b-big-playing.png") });
 

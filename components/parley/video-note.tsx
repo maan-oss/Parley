@@ -5,7 +5,8 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNod
 import { Download, Pause, Play, VolumeX } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Message } from "@/lib/types";
-import { useMediaGate } from "./media-gate";
+import { mediaIdsOf, useMediaGate, useMediaSize } from "./media-gate";
+import { BlurThumb, DownloadPill } from "./media-preview";
 import { useI18n } from "./i18n";
 import { fadeFast, spring, useIsDesktop, useReduceMotion } from "./ui";
 
@@ -59,7 +60,8 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
   const desktop = useIsDesktop();
   const width = useWidth();
   const still = useReduceMotion();
-  const gate = useMediaGate(m.id, mine, "videos");
+  const gate = useMediaGate(m, mine, "videos");
+  const bytes = useMediaSize(gate.show ? [] : mediaIdsOf({ meta: { src: m.meta.src } }));
   const id = useId();
   const videoRef = useRef<HTMLVideoElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -219,16 +221,29 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
             onClick={gate.load}
             aria-label={t("thread.videoNote.load")}
             data-media-placeholder
+            data-media-size={bytes ?? undefined}
             className="group/load absolute inset-0 grid place-items-center overflow-hidden rounded-full bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.06),0_10px_30px_-18px_rgb(31_29_26/0.45)]"
           >
-            <span aria-hidden className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--foreground) 5%, transparent) 11px 22px)" }} />
-            <span className="relative flex flex-col items-center gap-2 px-6 text-center">
-              <span className="metal grid size-12 place-items-center rounded-full transition-transform duration-200 group-hover/load:scale-105 group-active/load:scale-95">
-                <Download size={20} strokeWidth={1.9} />
-              </span>
-              <span className="text-[13.5px] font-semibold">{m.meta.duration ? t("thread.videoNote.length", { length: lengthText }) : t("thread.preview.videoNote")}</span>
-              <span className="text-[11.5px] text-muted-foreground">{t("media.tapToLoad")}</span>
-            </span>
+            {m.meta.thumb ? (
+              <>
+                <BlurThumb src={m.meta.thumb} round />
+                <span aria-hidden className="absolute inset-0 rounded-full bg-black/[0.08]" />
+                {gate.ready && <DownloadPill text={bytes ? format.bytes(bytes) : m.meta.duration ? lengthText : t("thread.preview.videoNote")} className="relative" />}
+              </>
+            ) : (
+              <>
+                <span aria-hidden className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--foreground) 5%, transparent) 11px 22px)" }} />
+                {gate.ready && (
+                  <span className="relative flex flex-col items-center gap-2 px-6 text-center">
+                    <span className="metal grid size-12 place-items-center rounded-full transition-transform duration-200 group-hover/load:scale-105 group-active/load:scale-95">
+                      <Download size={20} strokeWidth={1.9} />
+                    </span>
+                    <span className="text-[13.5px] font-semibold">{m.meta.duration ? t("thread.videoNote.length", { length: lengthText }) : t("thread.preview.videoNote")}</span>
+                    <span className="text-[11.5px] text-muted-foreground">{bytes ? t("media.tapToLoadSize", { size: format.bytes(bytes) }) : t("media.tapToLoad")}</span>
+                  </span>
+                )}
+              </>
+            )}
           </button>
         ) : (
           <button

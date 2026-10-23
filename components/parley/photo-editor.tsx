@@ -21,11 +21,14 @@ import { buzz } from "@/lib/buzz";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { useI18n } from "./i18n";
 import { fade, ViewOnceIcon, spring, useLayer, useMounted, useReduceMotion } from "./ui";
+import { HdButton, QualityHint, useQualityHint } from "./media-quality";
+import type { MediaQuality } from "@/lib/types";
+import { PHOTO_SIDE, encodePhoto, primeImageFormats, tinyThumb } from "@/lib/media/image";
 
 // The photo editor that opens after choosing one photo to send. Crop to any shape, zoom in, turn it a quarter at a
 // time, draw on it, write on it, tap Done, add a caption or make it view once, and send. What goes is the edited
-// picture, drawn in the browser as a JPEG of at most 1280 pixels on its longer side; the original file never leaves
-// the device.
+// picture, drawn in the browser at most 1280 pixels on its longer side, or 2560 with HD on (lib/media/image.ts: WebP
+// where the browser writes it, otherwise JPEG); the original file never leaves the device unless Send original is on.
 //
 // Drawings and text are kept in the photo's own pixels, as it was taken (before any turn), so they stay where they
 // were put through a crop, a turn or a zoom, and they are drawn into the JPEG at its full size when it is sent.
@@ -41,6 +44,9 @@ export interface EditedPhoto {
   h: number;
   caption: string;
   viewOnce: boolean;
+  // A tiny picture of it for the message (lib/media/image.ts), so it shows blurred where it waits for a tap.
+  thumb?: string;
+  quality: MediaQuality;
 }
 
 interface Rect {
@@ -121,7 +127,6 @@ interface Typing {
 const FULL: Rect = { x: 0, y: 0, w: 1, h: 1 };
 const START: Frame = { crop: FULL, view: FULL };
 const NO_MARKS: Marks = { strokes: [], texts: [] };
-const MAX_SIDE = 1280;
 const MIN_CROP_PX = 44;
 const MAX_ZOOM = 5;
 const STEP = 0.02;
@@ -449,10 +454,6 @@ function fit(w: number, h: number, maxW: number, maxH: number) {
 const ORIGINAL_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const MAX_ORIGINAL_BYTES = 100 * 1024 * 1024;
 
-function toJpeg(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("canvas"))), "image/jpeg", quality));
-}
-
 // The paper plane in lucide's Send sits towards its top-right corner: its weight is about 1.4 of the icon's 24 units
 // right of and above the middle. Moving it back by that much puts it in the middle of a round button.
 export function sendIconNudge(size: number, rtl: boolean) {
@@ -487,6 +488,7 @@ function useVisibleArea() {
 export function PhotoEditor({
   file,
   keepOriginal = false,
+  initialQuality = "standard",
   initialCaption = "",
   initialViewOnce = false,
   allowViewOnce = true,
@@ -500,6 +502,8 @@ export function PhotoEditor({
   file: File;
   // Sent as the file was taken when nothing was cropped or turned (the full quality setting).
   keepOriginal?: boolean;
+  // Standard or HD to start with (Settings → Your data → Media upload quality); the HD button changes it for this photo.
+  initialQuality?: MediaQuality;
   initialCaption?: string;
   initialViewOnce?: boolean;
   // Off where view once can't be sent (a broadcast list): the "1" button isn't shown.
@@ -526,6 +530,15 @@ export function PhotoEditor({
   const [viewOnce, setViewOnce] = useState(initialViewOnce);
   // Send original: the file goes up exactly as it is, edits set aside (README: Send original). Starts as the Settings choice.
   const [original, setOriginal] = useState(keepOriginal);
+  const [hd, setHd] = useState(initialQuality === "hd");
+  const [hint, showHint] = useQualityHint();
+  const toggleHd = () => {
+    showHint(hd ? "standard" : "hd");
+    setHd((v) => !v);
+  };
+  useEffect(() => {
+    void primeImageFormats();
+  }, []);
   const [stage, setStage] = useState({ w: 0, h: 0 });
   // Drawings and text, and the edits Undo can take back, newest last.
   const [marks, setMarks] = useState<Marks>(NO_MARKS);
@@ -578,7 +591,12 @@ export function PhotoEditor({
   const { crop, view } = frame;
   const visible = useVisibleArea();
 
-  // Load the picture once.
+  // Load the picture once for the file. The error callback is read through a ref, so a caller that makes a new one on
+  // each render (the status composer) doesn't close the picture while it is still being drawn.
+  const onErrorRef = useRef(onError);
+  useEffect(() => {
+    onErrorRef.current = onError;
+  });
   useEffect(() => {
     let alive = true;
     let made: ImageBitmap | null = null;
@@ -588,12 +606,12 @@ export function PhotoEditor({
         made = b;
         setBmp(b);
       })
-      .catch(() => onError(failure("media.photoUnreadable")));
+      .catch(() => onErrorRef.current(failure("media.photoUnreadable")));
     return () => {
       alive = false;
       made?.close();
     };
-  }, [file, onError]);
+  }, [file]);
 
   // The stage's size, for fitting the picture.
   useLayoutEffect(() => {
@@ -1211,15 +1229,17 @@ export function PhotoEditor({
     if (!bmp) return;
     const text = viewOnce ? "" : caption.trim();
     const { rw: w, rh: h } = rotatedSize(bmp, rotation);
+    const quality: MediaQuality = hd ? "hd" : "standard";
+    const thumb = viewOnce ? undefined : tinyThumb(bmp, bmp.width, bmp.height);
     if (original) {
       if (!ORIGINAL_TYPES.includes(file.type)) return onError(failure("media.originalType"));
       if (file.size > MAX_ORIGINAL_BYTES) return onError(failure("media.originalTooBig", { size: "100 MB" }));
-      onSend({ blob: file, w: bmp.width, h: bmp.height, caption: text, viewOnce });
+      onSend({ blob: file, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality });
       return;
     }
     const cw = crop.w * w;
     const ch = crop.h * h;
-    const k = Math.min(1, MAX_SIDE / Math.max(cw, ch));
+    const k = Math.min(1, PHOTO_SIDE[quality] / Math.max(cw, ch));
     const outW = Math.max(1, Math.round(cw * k));
     const outH = Math.max(1, Math.round(ch * k));
     // The letters of every text are loaded before they are drawn in, at the photo's full size.
@@ -1227,7 +1247,7 @@ export function PhotoEditor({
     const canvas = document.createElement("canvas");
     draw(canvas, bmp, rotation, crop, outW, outH, marks, family);
     try {
-      onSend({ blob: await toJpeg(canvas, 0.88), w: outW, h: outH, caption: text, viewOnce });
+      onSend({ blob: await encodePhoto(canvas, quality), w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality });
     } catch {
       onError(failure("media.photoUnreadable"));
     }
@@ -1336,6 +1356,8 @@ export function PhotoEditor({
                 </motion.button>
               )}
             </AnimatePresence>
+            {/* HD: the photo goes at up to 2560 pixels instead of 1280. Send original sends the file itself, so HD rests then. */}
+            <HdButton hd={hd && !original} disabled={!bmp || original} onToggle={toggleHd} />
             <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
               <RotateCw size={20} strokeWidth={1.8} />
             </button>
@@ -1351,6 +1373,7 @@ export function PhotoEditor({
           </>
         )}
       </div>
+      <QualityHint quality={hint} className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+56px)] z-[3]" />
 
       <div
         ref={stageRef}

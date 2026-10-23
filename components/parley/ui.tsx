@@ -309,6 +309,17 @@ export function ViewOnceIcon({ size = 20, opened = false, className, strokeWidth
   );
 }
 
+// The HD mark of the photo editor, the photo tray and the video send screen: the letters in a rounded frame, as the toggle
+// for sending photos and videos in HD quality.
+export function HdIcon({ size = 20, className, strokeWidth = 1.8 }: { size?: number; className?: string; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <rect x="2.5" y="5" width="19" height="14" rx="3.5" />
+      <path d="M7 9.25v5.5M7 12h3.6M10.6 9.25v5.5M13.6 9.25v5.5h1.3a2.75 2.75 0 0 0 0-5.5Z" />
+    </svg>
+  );
+}
+
 // The video message mark: a small solid camera inside a ring, as the round clip it stands for. It takes the same props as
 // a lucide icon, so it can sit wherever one does (the chat list, quotes, the composer).
 export function VideoNoteIcon({ size = 20, className, strokeWidth = 1.8 }: { size?: number; className?: string; strokeWidth?: number }) {

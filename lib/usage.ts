@@ -91,6 +91,17 @@ export function countSent(bytes: number, media: boolean) {
   add(media ? { sent: bytes, mediaSent: bytes } : { sent: bytes });
 }
 
+// Counts bytes received that the page's own timing can't see: what the service worker fetched from the network for
+// media (public/sw.js). A file opened from what this device keeps isn't counted, since nothing was downloaded.
+export function countReceived(bytes: number, media: boolean) {
+  if (!(bytes > 0)) return;
+  add(media ? { received: bytes, mediaReceived: bytes } : { received: bytes });
+}
+
+// Media requests go through the service worker once it runs this page. It reports what it really downloads, so the
+// page's own entries for them (which would count a file opened from this device as downloaded) are left out then.
+const workerCounts = () => typeof navigator !== "undefined" && !!navigator.serviceWorker?.controller;
+
 function bodyBytes(body: BodyInit | null | undefined): number {
   if (!body) return 0;
   if (typeof body === "string") return new TextEncoder().encode(body).length;
@@ -117,11 +128,14 @@ export function startUsage() {
     const observer = new PerformanceObserver((list) => {
       let received = 0;
       let mediaReceived = 0;
+      const byWorker = workerCounts();
       for (const entry of list.getEntries()) {
         const bytes = (entry as PerformanceResourceTiming).transferSize ?? 0;
         if (bytes <= 0) continue;
+        const media = entry.name.includes(MEDIA_PATH);
+        if (media && byWorker) continue;
         received += bytes;
-        if (entry.name.includes(MEDIA_PATH)) mediaReceived += bytes;
+        if (media) mediaReceived += bytes;
       }
       if (received > 0) add({ received, mediaReceived });
     });

@@ -1,7 +1,9 @@
-// Media auto-download, kind by kind. Settings → Chats gives photos, videos and voice messages each their own choice, and
-// what loads by itself follows that choice. Ben's choices: photos wait for a tap, videos load by themselves (Wi-Fi only,
-// and a desktop browser counts as Wi-Fi), voice messages wait for a tap. Later he lets voice messages load by themselves,
-// and a new one is ready before anyone taps. A tapped photo stays loaded on this browser.
+// Media auto-download, kind by kind and network by network, as WhatsApp's Storage and data. Your data → Media auto-download
+// has a list for mobile data and one for Wi-Fi, each with Photos, Audio, Videos and Documents, and what loads by itself
+// follows the list for the network the browser says it is on (a desktop browser counts as Wi-Fi). Ben unticks Photos and
+// Audio on Wi-Fi: photos and voice messages wait for a tap, videos load by themselves. Later he ticks Audio again, and a new
+// voice message is ready before anyone taps. A tapped photo stays loaded on this browser. Settings saved before the lists
+// (one choice per kind) read the same.
 // Needs PARLEY_URL and ffmpeg with libvpx (for the short clip). Run with: node e2e/media-autodownload.mjs
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
@@ -66,15 +68,23 @@ async function signUp(p, who) {
   await p.waitForURL("**/chats", { timeout: T });
 }
 
-// The radio for one choice in one kind's group (Photos, Video, Audio).
-const choice = (p, group, option) => p.getByRole("radiogroup", { name: group, exact: true }).getByRole("radio", { name: option });
-async function choose(p, group, option) {
-  await p.goto(`${BASE}/settings/chats`);
-  const radio = choice(p, group, option);
-  await radio.waitFor({ timeout: T });
-  // Wait for the save itself: the POST whose body carries the setting. Another request could finish first, and leaving the
-  // page before this one lands would lose the change.
-  await Promise.all([p.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes("mediaAutoDownload"), { timeout: T }), radio.click()]);
+// One kind's box in one network's list (Your data → Media auto-download).
+async function openList(p, network) {
+  await p.goto(`${BASE}/settings/storage`);
+  const name = network === "wifi" ? "When connected on Wi-Fi" : "When using mobile data";
+  await p.getByRole("button", { name: new RegExp(`^${name}`) }).click();
+  const sheet = p.getByRole("dialog", { name });
+  await sheet.waitFor({ timeout: T });
+  return sheet;
+}
+async function setKind(p, network, kind, on) {
+  const sheet = await openList(p, network);
+  const box = sheet.getByRole("checkbox", { name: new RegExp(`^${kind}`) });
+  if (((await box.getAttribute("aria-checked")) === "true") !== on) {
+    // Wait for the save itself: the POST whose body carries the setting, so leaving the page can't lose it.
+    await Promise.all([p.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes("mediaAutoDownload"), { timeout: T }), box.click()]);
+  }
+  await sheet.getByRole("button", { name: "Close", exact: true }).click();
 }
 async function recordNote(p) {
   await p.getByRole("button", { name: "Record a voice message", exact: true }).click();
@@ -86,12 +96,17 @@ try {
   await signUp(A, ANN);
   await signUp(B, BEN);
 
-  await choose(B, "Photos", "Never");
-  await choose(B, "Audio", "Never");
-  await B.goto(`${BASE}/settings/chats`);
-  const saved = async (group, option) => (await choice(B, group, option).getAttribute("aria-checked")) === "true";
-  const states = { photos: await saved("Photos", "Never"), videos: await saved("Video", "Wi-Fi only"), audio: await saved("Audio", "Never") };
-  log(states.photos && states.videos && states.audio, "the three choices are saved, one for each kind", JSON.stringify(states));
+  await setKind(B, "wifi", "Photos", false);
+  await setKind(B, "wifi", "Audio", false);
+  const sheet = await openList(B, "wifi");
+  const states = Object.fromEntries(
+    await Promise.all(["Photos", "Audio", "Videos", "Documents"].map(async (k) => [k, await sheet.getByRole("checkbox", { name: new RegExp(`^${k}`) }).getAttribute("aria-checked")])),
+  );
+  await B.screenshot({ path: path.join(OUT, "wifi-list.png") });
+  await sheet.getByRole("button", { name: "Close", exact: true }).click();
+  log(states.Photos === "false" && states.Audio === "false" && states.Videos === "true" && states.Documents === "true", "the Wi-Fi list is saved, a box for each kind", JSON.stringify(states));
+  const mobile = await B.getByRole("button", { name: /^When using mobile data/ }).innerText();
+  log(/Photos/.test(mobile) && /Audio/.test(mobile) && !/Videos/.test(mobile), "the mobile data list keeps its own choices (photos and audio)", mobile.replace(/\s+/g, " "));
 
   // Ann sends Ben a photo, a video and a voice note.
   await A.goto(`${BASE}/new/chat`);
@@ -109,7 +124,7 @@ try {
   await A.getByRole("dialog", { name: "Send video" }).getByRole("button", { name: "Send video", exact: true }).click();
   await recordNote(A);
 
-  // Ben opens the chat. The photo and the voice message wait, the video loads by itself.
+  // Ben opens the chat on a computer (Wi-Fi). The photo and the voice message wait, the video loads by itself.
   await B.goto(`${BASE}/chats`);
   await B.getByText(ANN.name, { exact: false }).first().click({ timeout: T });
   await B.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
@@ -120,13 +135,16 @@ try {
   await B.waitForTimeout(2500);
   const beforeTap = {
     photosWaiting: await B.getByRole("button", { name: "Load photo", exact: true }).count(),
+    photoBlurred: await B.locator('[data-media-placeholder][aria-label="Load photo"] [data-blur-thumb]').count(),
+    photoSize: Number((await B.getByRole("button", { name: "Load photo", exact: true }).getAttribute("data-media-size")) || 0),
     videoPreview: await B.getByRole("button", { name: "Play video", exact: true }).count(),
     videoWaits: await B.getByRole("button", { name: "Load video", exact: true }).count(),
     voices: await B.evaluate(() => window.__audioSrc.length),
   };
+  await B.screenshot({ path: path.join(OUT, "waiting.png") });
   log(
-    beforeTap.photosWaiting === 1 && beforeTap.videoPreview === 1 && beforeTap.videoWaits === 0 && beforeTap.voices === 0,
-    "photos and voice messages wait for a tap, and the video's preview shows without one",
+    beforeTap.photosWaiting === 1 && beforeTap.photoBlurred === 1 && beforeTap.photoSize > 0 && beforeTap.videoPreview === 1 && beforeTap.videoWaits === 0 && beforeTap.voices === 0,
+    "photos (blurred, with their size) and voice messages wait for a tap, and the video's preview shows without one",
     JSON.stringify(beforeTap),
   );
 
@@ -137,8 +155,8 @@ try {
   await B.waitForFunction(() => window.__audioSrc.length === 1, null, { timeout: T });
   log(true, "a tap loads the photo, and play loads the voice message");
 
-  // Ben lets voice messages load by themselves. Ann sends another; Ben's next visit has it ready before he taps anything.
-  await choose(B, "Audio", "Wi-Fi and cellular");
+  // Ben lets voice messages load by themselves on Wi-Fi. Ann sends another; Ben's next visit has it ready before he taps.
+  await setKind(B, "wifi", "Audio", true);
   await A.goto(`${BASE}/chats/${annChat}`);
   await recordNote(A);
   await B.evaluate(() => localStorage.removeItem("parley.loadedMedia"));
@@ -147,11 +165,12 @@ try {
   await B.waitForTimeout(2500);
   const afterChange = {
     voices: await B.evaluate(() => window.__audioSrc.length),
+    // The photo tapped earlier is on this device now, so it shows even though Photos is off.
     photoWaits: await B.getByRole("button", { name: "Load photo", exact: true }).count(),
   };
   log(
-    afterChange.voices === 2 && afterChange.photoWaits === 1,
-    "once Audio loads by itself, both voice messages are ready before a tap, and photos still wait",
+    afterChange.voices === 2 && afterChange.photoWaits === 0,
+    "once Audio loads by itself, both voice messages are ready before a tap, and the photo already on this device shows",
     JSON.stringify(afterChange),
   );
 } catch (err) {

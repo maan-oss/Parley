@@ -26,11 +26,15 @@ export type ThemeMode = "light";
 export type Disappearing = "off" | "24h" | "7d" | "90d";
 // The short sounds an incoming message can play. Each is made with the Web Audio API (components/parley/tones.ts).
 export type ToneName = "glass" | "pop" | "chime" | "drop";
-// When media from other people loads by itself: on any network, only on Wi-Fi, or only when tapped.
-export type AutoDownload = "cellular" | "wifi" | "never";
-// The kinds of media with their own setting. Documents aren't among them: a browser can't keep a document on the device
-// except by downloading it, so a document always waits for a tap.
-export type AutoMediaKind = "photos" | "videos" | "audio";
+// When media from other people loads by itself, kind by kind: on mobile data and on Wi-Fi ("cellular", the name it had
+// before the two lists), on Wi-Fi only, on mobile data only, or only when tapped (lib/auto-download.ts reads them).
+export type AutoDownload = "cellular" | "wifi" | "mobileOnly" | "never";
+// The kinds of media with their own choice, as in WhatsApp's Storage and data. A document that loads by itself is kept on
+// this device ahead of time (lib/media-cache.ts), so it opens at once and without a network.
+export type AutoMediaKind = "photos" | "videos" | "audio" | "documents";
+// The size photos and videos are sent at: standard (smaller, for mobile data) or HD. The photo editor, the photo tray and
+// the video send screen start from it, and each send can change it.
+export type MediaQuality = "standard" | "hd";
 export type MediaAutoDownload = Record<AutoMediaKind, AutoDownload>;
 // A change to the settings. It may name one kind of media alone; the rest of the choices stay as they are.
 export type SettingsPatch = Omit<Partial<Settings>, "mediaAutoDownload"> & { mediaAutoDownload?: Partial<MediaAutoDownload> };
@@ -98,6 +102,11 @@ export interface Meta {
   caption?: string;
   // albums: two to one hundred photos sent together
   items?: AlbumItem[];
+  // A tiny picture of a photo or a video's still frame (a data: URL of a few hundred bytes, lib/media/image.ts), and of an
+  // album's first four photos. Sealed in the message like the caption, so media that waits for a tap shows blurred, with
+  // nothing downloaded. Not in AlbumItem: an album's items travel in the clear for the server.
+  thumb?: string;
+  thumbs?: string[];
   // videos: a still frame shown before playback
   poster?: string;
   // A video message ("video note"): a short square clip from the camera, recorded in the chat and shown round
@@ -439,14 +448,16 @@ export interface Settings {
   defaultDisappearing: Disappearing;
   // How long call logs are kept, on the timers that messages use. Off keeps them until they're deleted.
   callLogKeep: Disappearing;
-  // Photos go up as they were taken, not reduced to 1280 pixels. Videos and documents always go up as they are.
+  // Photos go up as they were taken, not reduced to 1280 pixels (2560 in HD). Documents always go up as they are.
   fullQualityPhotos: boolean;
   // On: an archived chat stays archived when a message arrives. Off: it comes back to Chats.
   keepArchived: boolean;
   // On: the Updates row shows in the chat list. Off: it is hidden, and the Updates screen goes back to Chats.
   showUpdates: boolean;
-  // When photos, videos and voice messages from other people load by themselves, per kind. A document waits for a tap.
+  // When photos, voice messages, videos and documents from other people load by themselves, per kind and network.
   mediaAutoDownload: MediaAutoDownload;
+  // The quality photos and videos start at when they are sent (Settings → Your data → Media upload quality).
+  mediaQuality: MediaQuality;
   // On: calls send a smaller picture and sound, so they use less data. Off: the browser picks the rate, as usual.
   lessDataCalls: boolean;
   // On: links you send get a preview card (the server fetches the page), and cards show in your chats.

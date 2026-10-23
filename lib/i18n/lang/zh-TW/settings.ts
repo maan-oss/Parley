@@ -108,7 +108,6 @@ export const zhTW: Translation<typeof en> = {
   "home.chatsSub": "新聊天、封存、媒體、已鎖定的聊天",
   "home.notificationsSub": "訊息、群組、通話、訊息提示音",
   "home.accessibilitySub": "動態效果、文字大小、對比度",
-  "home.storageSub": "已儲存的內容，以及下載",
   "home.helpSub": "常見問題、鍵盤快速鍵、Parley 尚未提供的功能",
   "home.signOut": "登出",
   "home.signingOut": "正在登出…",
@@ -263,12 +262,6 @@ export const zhTW: Translation<typeof en> = {
   "timer.7dSub": "訊息將在一週後消失",
   "timer.90d": "90 天",
   "timer.90dSub": "訊息將在三個月後消失",
-  "download.cellular": "Wi-Fi 與行動網路",
-  "download.cellularSub": "在任何網路下，照片和影片都會自動載入",
-  "download.wifi": "僅限 Wi-Fi",
-  "download.wifiSub": "使用行動數據時，點選照片或影片即可載入",
-  "download.never": "從不",
-  "download.neverSub": "點選每張照片或影片即可載入",
   "chats.display": "顯示",
   "chats.enterSends": "Enter 鍵傳送",
   "chats.enterSendsSub": "電腦上：Enter 傳送，Shift+Enter 換行",
@@ -283,8 +276,6 @@ export const zhTW: Translation<typeof en> = {
   "chats.keepArchived": "保持聊天為封存狀態",
   "chats.keepArchivedOn": "新訊息不會將其取消封存",
   "chats.keepArchivedOff": "新訊息會將其移回",
-  "chats.autoDownload": "媒體自動下載",
-  "chats.autoDownloadNote": "你自己的照片和影片一律會顯示。大多數電腦不會告訴瀏覽器目前連接的網路，因此「僅限 Wi-Fi」在電腦上會載入所有內容。",
   "chats.links": "連結",
   "chats.linkPreviews": "連結預覽",
   "chats.linkPreviewsOn": "聊天中的網頁連結顯示卡片",
@@ -427,7 +418,6 @@ export const zhTW: Translation<typeof en> = {
   "chats.callLogOn": "通話紀錄將在 {length} 後刪除",
   "chats.fullQuality": "以原始畫質傳送照片",
   "chats.fullQualitySub": "照片保留原本的大小和細節",
-  "chats.fullQualityNote": "關閉時，照片會先縮小再傳送。開啟後，照片會以拍攝時的樣子傳送，會耗用較多流量。影片和檔案一律以原樣傳送。",
   "appLock.title": "應用程式鎖定",
   "appLock.note": "在此裝置上開啟 Parley 時需要輸入 PIN 碼。這不是手機的鎖定。PIN 碼只存在此裝置上，用來鎖定畫面；聊天內容維持不變。",
   "appLock.onSub": "已開啟。Parley 離開一段時間後會要求輸入 PIN 碼",
@@ -507,4 +497,69 @@ export const zhTW: Translation<typeof en> = {
   "qr.fromPhoto": "從照片掃描",
   "qr.scanAgain": "重新掃描",
   "qr.reading": "正在讀取照片…",
+  "section.manageStorage": "Manage storage", // en
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "storage.device": "On this device", // en
+  "storage.manage": "Manage storage", // en
+  "storage.manageSub": "{size} of media on this device", // en
+  "storage.manageSubNone": "No media kept on this device yet", // en
+  "storage.network": "Network", // en
+  "autoDownload.title": "Media auto-download", // en
+  "autoDownload.mobile": "When using mobile data", // en
+  "autoDownload.wifi": "When connected on Wi-Fi", // en
+  "autoDownload.none": "No media", // en
+  "autoDownload.all": "All media", // en
+  "autoDownload.photos": "Photos", // en
+  "autoDownload.audio": "Audio", // en
+  "autoDownload.videos": "Videos", // en
+  "autoDownload.documents": "Documents", // en
+  "autoDownload.audioSub": "Voice messages and audio files", // en
+  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
+  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
+  "quality.title": "Media upload quality", // en
+  "quality.row": "Photos and videos", // en
+  "quality.standard": "Standard quality", // en
+  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
+  "quality.hd": "HD quality", // en
+  "quality.hdSub": "Sharper, and about four times larger", // en
+  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
+  "manage.onDevice": "Media on this device", // en
+  "manage.legendMedia": "Media", // en
+  "manage.legendOther": "Other Parley data", // en
+  "manage.legendFree": "Free for Parley", // en
+  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
+  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.review": "Review and delete items", // en
+  "manage.large": "Larger than 5 MB", // en
+  "manage.chats": "Chats", // en
+  "manage.statuses": "Status updates", // en
+  "manage.other": "Other media", // en
+  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
+  "manage.count_one": "{count} file · {size}", // en
+  "manage.count_other": "{count} files · {size}", // en
+  "manage.emptyTitle": "Nothing kept here yet", // en
+  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.sort": "Sort", // en
+  "manage.largest": "Largest", // en
+  "manage.newest": "Newest", // en
+  "manage.selectAll": "Select all", // en
+  "manage.selectNone": "Select none", // en
+  "manage.selected_one": "{count} selected · {size}", // en
+  "manage.selected_other": "{count} selected · {size}", // en
+  "manage.delete": "Delete from this device", // en
+  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
+  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
+  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
+  "manage.freeUp": "Free up space", // en
+  "manage.freeUpTitle": "Free up {size}?", // en
+  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
+  "manage.freed": "Freed {size}", // en
+  "manage.pick": "Select {name}", // en
+  "manage.chatEmpty": "Nothing from this chat is on this device", // en
+  "manage.back": "Back to Manage storage", // en
+  "manage.file": "File", // en
+  "manage.files_one": "{count} file", // en
+  "manage.files_other": "{count} files", // en
 };

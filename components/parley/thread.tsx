@@ -928,7 +928,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           onPick={() => togglePick(m.id)}
                           outgoing={
                             outbox[m.id]
-                              ? { progress: outbox[m.id].progress, error: outbox[m.id].error, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
+                              ? { progress: outbox[m.id].progress, phase: outbox[m.id].phase ?? null, error: outbox[m.id].error, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
                               : undefined
                           }
                         />

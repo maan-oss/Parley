@@ -10,6 +10,7 @@ import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
 import { clearImports } from "@/lib/import/store";
 import { clearOwnPhotos } from "@/lib/video-effects/own-photos";
 import { clearStickers } from "@/lib/sticker-store";
+import { clearMediaCache } from "@/lib/media-cache";
 import * as OlmLib from "@matrix-org/olm";
 
 // Topped up when the server holds fewer than this many one-time keys for this device.
@@ -158,9 +159,10 @@ export function ownDevice(userId: string): Promise<Identity> {
         deviceCache.clear();
         await clearAll();
         await clearImports();
-        // The call backgrounds and the stickers the other account kept are its own pictures too.
+        // The call backgrounds, the stickers and the media the other account kept are its own pictures too.
         await clearOwnPhotos().catch(() => {});
         await clearStickers().catch(() => {});
+        await clearMediaCache().catch(() => {});
       }
       await setItem("kv", "owner", userId);
     }
@@ -175,7 +177,7 @@ export function signingOut(): boolean {
 }
 
 // Sign-out: this browser forgets its device and everything it has read, and the service worker drops the files it
-// has decrypted. The next sign-in on this browser starts a device of its own.
+// has decrypted, with the media this device keeps. The next sign-in on this browser starts a device of its own.
 export function forgetDevice(): Promise<void> {
   leaving = true;
   signedOut = true;
@@ -189,6 +191,7 @@ export function forgetDevice(): Promise<void> {
     await clearImports();
     await clearOwnPhotos().catch(() => {});
     await clearStickers().catch(() => {});
+    await clearMediaCache().catch(() => {});
   });
 }
 

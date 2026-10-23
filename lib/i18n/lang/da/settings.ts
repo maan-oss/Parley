@@ -108,7 +108,6 @@ export const da: Translation<typeof en> = {
   "home.chatsSub": "Nye chats, arkiv, medier, låste chats",
   "home.notificationsSub": "Beskeder, grupper, opkald, beskedtone",
   "home.accessibilitySub": "Bevægelse, tekststørrelse, kontrast",
-  "home.storageSub": "Hvad der gemmes, og hent det",
   "home.helpSub": "Spørgsmål, tastaturgenveje, hvad Parley ikke kan endnu",
   "home.signOut": "Log ud",
   "home.signingOut": "Logger ud…",
@@ -263,12 +262,6 @@ export const da: Translation<typeof en> = {
   "timer.7dSub": "Beskeder forsvinder efter en uge",
   "timer.90d": "90 dage",
   "timer.90dSub": "Beskeder forsvinder efter tre måneder",
-  "download.cellular": "Wi-Fi og mobildata",
-  "download.cellularSub": "Billeder og videoer indlæses af sig selv på alle netværk",
-  "download.wifi": "Kun Wi-Fi",
-  "download.wifiSub": "På mobildata trykker du på et billede eller en video for at indlæse det",
-  "download.never": "Aldrig",
-  "download.neverSub": "Tryk på hvert billede eller hver video for at indlæse det",
   "chats.display": "Visning",
   "chats.enterSends": "Enter sender",
   "chats.enterSendsSub": "På computer: Enter sender, Shift+Enter tilføjer en linje",
@@ -283,8 +276,6 @@ export const da: Translation<typeof en> = {
   "chats.keepArchived": "Behold chats i arkivet",
   "chats.keepArchivedOn": "Nye beskeder henter dem ikke ud af arkivet",
   "chats.keepArchivedOff": "Nye beskeder flytter dem tilbage",
-  "chats.autoDownload": "Automatisk download af medier",
-  "chats.autoDownloadNote": "Dine egne billeder og videoer vises altid. De fleste computere fortæller ikke browseren, hvilket netværk de bruger, så kun Wi-Fi indlæser alt dér.",
   "chats.links": "Links",
   "chats.linkPreviews": "Linkforhåndsvisninger",
   "chats.linkPreviewsOn": "Kort for weblinks i chats",
@@ -427,7 +418,6 @@ export const da: Translation<typeof en> = {
   "chats.callLogOn": "Opkaldslogs slettes efter {length}",
   "chats.fullQuality": "Send billeder i fuld kvalitet",
   "chats.fullQualitySub": "Billeder beholder deres størrelse og detaljer",
-  "chats.fullQualityNote": "Fra: Billeder gøres mindre, før de sendes. Til: De sendes, som de blev taget, og det bruger mere data. Videoer og filer sendes altid, som de er.",
   "appLock.title": "App-lås",
   "appLock.note": "Beder om en pinkode for at åbne Parley på denne enhed. Det er ikke din telefons lås. Den gemmes kun på denne enhed og låser skærmen; chats bliver, som de er.",
   "appLock.onSub": "Til. Parley beder om sin pinkode, efter at du har været væk",
@@ -507,4 +497,69 @@ export const da: Translation<typeof en> = {
   "qr.fromPhoto": "Scan fra et billede",
   "qr.scanAgain": "Scan igen",
   "qr.reading": "Læser billedet…",
+  "section.manageStorage": "Manage storage", // en
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "storage.device": "On this device", // en
+  "storage.manage": "Manage storage", // en
+  "storage.manageSub": "{size} of media on this device", // en
+  "storage.manageSubNone": "No media kept on this device yet", // en
+  "storage.network": "Network", // en
+  "autoDownload.title": "Media auto-download", // en
+  "autoDownload.mobile": "When using mobile data", // en
+  "autoDownload.wifi": "When connected on Wi-Fi", // en
+  "autoDownload.none": "No media", // en
+  "autoDownload.all": "All media", // en
+  "autoDownload.photos": "Photos", // en
+  "autoDownload.audio": "Audio", // en
+  "autoDownload.videos": "Videos", // en
+  "autoDownload.documents": "Documents", // en
+  "autoDownload.audioSub": "Voice messages and audio files", // en
+  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
+  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
+  "quality.title": "Media upload quality", // en
+  "quality.row": "Photos and videos", // en
+  "quality.standard": "Standard quality", // en
+  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
+  "quality.hd": "HD quality", // en
+  "quality.hdSub": "Sharper, and about four times larger", // en
+  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
+  "manage.onDevice": "Media on this device", // en
+  "manage.legendMedia": "Media", // en
+  "manage.legendOther": "Other Parley data", // en
+  "manage.legendFree": "Free for Parley", // en
+  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
+  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.review": "Review and delete items", // en
+  "manage.large": "Larger than 5 MB", // en
+  "manage.chats": "Chats", // en
+  "manage.statuses": "Status updates", // en
+  "manage.other": "Other media", // en
+  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
+  "manage.count_one": "{count} file · {size}", // en
+  "manage.count_other": "{count} files · {size}", // en
+  "manage.emptyTitle": "Nothing kept here yet", // en
+  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.sort": "Sort", // en
+  "manage.largest": "Largest", // en
+  "manage.newest": "Newest", // en
+  "manage.selectAll": "Select all", // en
+  "manage.selectNone": "Select none", // en
+  "manage.selected_one": "{count} selected · {size}", // en
+  "manage.selected_other": "{count} selected · {size}", // en
+  "manage.delete": "Delete from this device", // en
+  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
+  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
+  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
+  "manage.freeUp": "Free up space", // en
+  "manage.freeUpTitle": "Free up {size}?", // en
+  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
+  "manage.freed": "Freed {size}", // en
+  "manage.pick": "Select {name}", // en
+  "manage.chatEmpty": "Nothing from this chat is on this device", // en
+  "manage.back": "Back to Manage storage", // en
+  "manage.file": "File", // en
+  "manage.files_one": "{count} file", // en
+  "manage.files_other": "{count} files", // en
 };

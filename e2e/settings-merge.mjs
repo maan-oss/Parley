@@ -58,4 +58,15 @@ log(
 );
 log(JSON.stringify(readMediaAutoDownload(undefined, base)) === JSON.stringify(base), "nothing saved gives the defaults");
 
+// Documents had no choice before the per-network lists: a saved copy without one gets the default.
+const four = { photos: "cellular", videos: "wifi", audio: "cellular", documents: "wifi" };
+log(readMediaAutoDownload({ photos: "never" }, four).documents === "wifi", "documents, missing from an older copy, start at Wi-Fi only");
+log(readMediaAutoDownload("cellular", four).documents === "wifi", "a saved single choice leaves documents at the default");
+
+// The two lists (mobile data, Wi-Fi) are each kind's one saved choice, both ways.
+const { choiceFor, downloadsOn, kindsOn } = await import("../lib/auto-download.ts");
+const pairs = [[true, true, "cellular"], [false, true, "wifi"], [true, false, "mobileOnly"], [false, false, "never"]];
+log(pairs.every(([m, w, c]) => choiceFor(m, w) === c && downloadsOn(c, "mobile") === m && downloadsOn(c, "wifi") === w), "each pair of answers is one choice, and reads back the same");
+log(JSON.stringify(kindsOn(four, "mobile")) === JSON.stringify(["photos", "audio"]) && kindsOn(four, "wifi").length === 4, "the default lists: photos and audio on mobile data, everything on Wi-Fi");
+
 if (failed > 0) process.exitCode = 1;

@@ -16,6 +16,20 @@ import { startTranscript, type Transcript } from "./transcript";
 // under the 100 MB a file may be.
 
 const VOICE_MAX_BYTES = 99.5 * 1024 * 1024;
+// Voice messages are speech, so they go as mono Opus at 24 kbps where the browser records Opus (Chrome, Edge, Firefox,
+// and the Android app): wideband speech stays clear at that rate, and a minute comes to about 130–180 KB, against about
+// 860 KB at Chrome's own default (115 kbps). Safari records AAC in MP4 and takes the same rate as its target.
+const VOICE_BPS = 24_000;
+const VOICE_TYPES = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4;codecs=opus", "audio/mp4"];
+function voiceRecorder(stream: MediaStream): MediaRecorder {
+  const type = typeof MediaRecorder.isTypeSupported === "function" ? VOICE_TYPES.find((t) => MediaRecorder.isTypeSupported(t)) : undefined;
+  try {
+    return new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: VOICE_BPS });
+  } catch {
+    // A browser that refuses the options records at its own settings.
+    return new MediaRecorder(stream);
+  }
+}
 const BARS = 30;
 
 type RecorderPhase =
@@ -141,7 +155,7 @@ export function useVoiceRecorder({
       setElapsed(0);
       let stream: MediaStream;
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: { ideal: 1 } } });
       } catch (err) {
         teardown();
         setState({ phase: "idle" });
@@ -158,7 +172,7 @@ export function useVoiceRecorder({
       current.stream = stream;
       // The words are written down while it records (transcript.ts); a browser without that makes no text.
       current.transcript = callbacks.current.transcribe ? startTranscript(callbacks.current.transcribe) : null;
-      const recorder = new MediaRecorder(stream);
+      const recorder = voiceRecorder(stream);
       current.recorder = recorder;
       recorder.ondataavailable = (e) => {
         if (!e.data.size) return;

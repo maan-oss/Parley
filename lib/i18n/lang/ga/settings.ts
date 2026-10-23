@@ -117,7 +117,6 @@ export const ga: Translation<typeof en> = {
   "home.chatsSub": "Comhráite nua, cartlann, meáin, comhráite faoi ghlas",
   "home.notificationsSub": "Teachtaireachtaí, grúpaí, glaonna, fuaim teachtaireachta",
   "home.accessibilitySub": "Gluaiseacht, méid téacs, codarsnacht",
-  "home.storageSub": "Cad atá stóráilte, agus íoslódáil é",
   "home.helpSub": "Ceisteanna, aicearraí méarchláir, cad nach ndéanann Parley fós",
   "home.signOut": "Logáil amach",
   "home.signingOut": "Ag logáil amach…",
@@ -272,12 +271,6 @@ export const ga: Translation<typeof en> = {
   "timer.7dSub": "Imíonn teachtaireachtaí tar éis seachtaine",
   "timer.90d": "90 lá",
   "timer.90dSub": "Imíonn teachtaireachtaí tar éis trí mhí",
-  "download.cellular": "Wi-Fi agus líonra soghluaiste",
-  "download.cellularSub": "Lódálann grianghraif agus físeáin iad féin ar aon líonra",
-  "download.wifi": "Wi-Fi amháin",
-  "download.wifiSub": "Ar shonraí soghluaiste, tapáil grianghraf nó físeán chun é a lódáil",
-  "download.never": "Riamh",
-  "download.neverSub": "Tapáil gach grianghraf nó físeán chun é a lódáil",
   "chats.display": "Taispeáint",
   "chats.enterSends": "Seolann Enter",
   "chats.enterSendsSub": "Ar dheasc: seolann Enter, cuireann Shift+Enter líne leis",
@@ -292,8 +285,6 @@ export const ga: Translation<typeof en> = {
   "chats.keepArchived": "Coinnigh comhráite cartlannaithe",
   "chats.keepArchivedOn": "Ní dhíchartlannaíonn teachtaireachtaí nua iad",
   "chats.keepArchivedOff": "Filleann teachtaireachtaí nua ar ais iad",
-  "chats.autoDownload": "Íoslódáil meán go huathoibríoch",
-  "chats.autoDownloadNote": "Taispeántar do ghrianghraif agus do chuid físeán féin i gcónaí. Ní insíonn an chuid is mó de na ríomhairí don bhrabhsálaí cén líonra ina bhfuil siad, mar sin lódálann Wi-Fi amháin gach rud ansin.",
   "chats.links": "Naisc",
   "chats.linkPreviews": "Réamhamharc naisc",
   "chats.linkPreviewsOn": "Cártaí le haghaidh naisc ghréasáin sa chomhrá",
@@ -439,7 +430,6 @@ export const ga: Translation<typeof en> = {
   "chats.callLogOn": "Scriostar loganna glaonna tar éis {length}",
   "chats.fullQuality": "Seol grianghraif ar cháilíocht iomlán",
   "chats.fullQualitySub": "Coinníonn grianghraif a méid agus a mionsonraí",
-  "chats.fullQualityNote": "As, déantar grianghraif níos lú sula seoltar iad. Air, seoltar iad mar a tógadh iad, rud a úsáideann níos mó sonraí. Seoltar físeáin agus comhaid mar atá siad i gcónaí.",
   "appLock.title": "Glas na haipe",
   "appLock.note": "Iarrann PIN chun Parley a oscailt ar an bhfeiste seo. Ní glas do ghutháin é. Coinnítear ar an bhfeiste seo amháin é, agus glasann sé an scáileán; fanann na comhráite mar atá siad.",
   "appLock.onSub": "Air. Iarrann Parley a PIN tar éis tú a bheith as láthair",
@@ -519,4 +509,69 @@ export const ga: Translation<typeof en> = {
   "qr.fromPhoto": "Scan ó ghrianghraf",
   "qr.scanAgain": "Scan arís",
   "qr.reading": "Ag léamh an ghrianghraif…",
+  "section.manageStorage": "Manage storage", // en
+  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "storage.device": "On this device", // en
+  "storage.manage": "Manage storage", // en
+  "storage.manageSub": "{size} of media on this device", // en
+  "storage.manageSubNone": "No media kept on this device yet", // en
+  "storage.network": "Network", // en
+  "autoDownload.title": "Media auto-download", // en
+  "autoDownload.mobile": "When using mobile data", // en
+  "autoDownload.wifi": "When connected on Wi-Fi", // en
+  "autoDownload.none": "No media", // en
+  "autoDownload.all": "All media", // en
+  "autoDownload.photos": "Photos", // en
+  "autoDownload.audio": "Audio", // en
+  "autoDownload.videos": "Videos", // en
+  "autoDownload.documents": "Documents", // en
+  "autoDownload.audioSub": "Voice messages and audio files", // en
+  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
+  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
+  "quality.title": "Media upload quality", // en
+  "quality.row": "Photos and videos", // en
+  "quality.standard": "Standard quality", // en
+  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
+  "quality.hd": "HD quality", // en
+  "quality.hdSub": "Sharper, and about four times larger", // en
+  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
+  "manage.onDevice": "Media on this device", // en
+  "manage.legendMedia": "Media", // en
+  "manage.legendOther": "Other Parley data", // en
+  "manage.legendFree": "Free for Parley", // en
+  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
+  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.review": "Review and delete items", // en
+  "manage.large": "Larger than 5 MB", // en
+  "manage.chats": "Chats", // en
+  "manage.statuses": "Status updates", // en
+  "manage.other": "Other media", // en
+  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
+  "manage.count_one": "{count} file · {size}", // en
+  "manage.count_other": "{count} files · {size}", // en
+  "manage.emptyTitle": "Nothing kept here yet", // en
+  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.sort": "Sort", // en
+  "manage.largest": "Largest", // en
+  "manage.newest": "Newest", // en
+  "manage.selectAll": "Select all", // en
+  "manage.selectNone": "Select none", // en
+  "manage.selected_one": "{count} selected · {size}", // en
+  "manage.selected_other": "{count} selected · {size}", // en
+  "manage.delete": "Delete from this device", // en
+  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
+  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
+  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
+  "manage.freeUp": "Free up space", // en
+  "manage.freeUpTitle": "Free up {size}?", // en
+  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
+  "manage.freed": "Freed {size}", // en
+  "manage.pick": "Select {name}", // en
+  "manage.chatEmpty": "Nothing from this chat is on this device", // en
+  "manage.back": "Back to Manage storage", // en
+  "manage.file": "File", // en
+  "manage.files_one": "{count} file", // en
+  "manage.files_other": "{count} files", // en
 };

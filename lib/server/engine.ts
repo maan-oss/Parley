@@ -44,6 +44,7 @@ import { notice, noticeText, type NoticeKey, type NoticeVars } from "../notices"
 import { messagePreview } from "../preview";
 import { isMuted } from "../mute";
 import type { ServerEvent, TypingKind } from "../protocol";
+import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 
 // ----- Chat and membership lookups (the authoritative copy lives in Postgres) -----
@@ -844,7 +845,8 @@ export async function broadcastPresence(userId: string) {
 const VISIBILITY: Visibility[] = ["everyone", "contacts", "nobody"];
 const DISAPPEARING: Disappearing[] = ["off", "24h", "7d", "90d"];
 const TONES: ToneName[] = ["glass", "pop", "chime", "drop"];
-const AUTO_DOWNLOAD: AutoDownload[] = ["cellular", "wifi", "never"];
+const AUTO_DOWNLOAD: readonly AutoDownload[] = AUTO_DOWNLOAD_CHOICES;
+const AUTO_KINDS: readonly string[] = AUTO_MEDIA_KINDS;
 
 // The chat settings that take a fixed set of values. A patch with anything else is refused.
 function settingsProblem(patch: SettingsPatch): ErrorCode | null {
@@ -852,11 +854,12 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.defaultDisappearing !== undefined && !DISAPPEARING.includes(patch.defaultDisappearing)) return "settings.timerUnavailable";
   if (patch.callLogKeep !== undefined && !DISAPPEARING.includes(patch.callLogKeep)) return "settings.timerUnavailable";
   if (patch.mediaAutoDownload !== undefined) {
-    // A patch may name one kind or all three. Each kind it names must get one of the choices; any other key is refused.
+    // A patch may name one kind or all four. Each kind it names must get one of the choices; any other key is refused.
     const choices = patch.mediaAutoDownload as Record<string, unknown> | null;
-    const ok = !!choices && typeof choices === "object" && Object.entries(choices).every(([k, v]) => ["photos", "videos", "audio"].includes(k) && AUTO_DOWNLOAD.includes(v as AutoDownload));
+    const ok = !!choices && typeof choices === "object" && Object.entries(choices).every(([k, v]) => AUTO_KINDS.includes(k) && AUTO_DOWNLOAD.includes(v as AutoDownload));
     if (!ok) return "settings.downloadUnavailable";
   }
+  if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
   for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }

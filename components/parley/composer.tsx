@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
-import type { AlbumItem, Chat, Id, Message, Meta, User } from "@/lib/types";
+import type { AlbumItem, Chat, Id, MediaQuality, Message, Meta, User } from "@/lib/types";
 import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
 import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
@@ -24,6 +24,10 @@ import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-ed
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
 import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, uploadBlob as uploadBlobRaw } from "./upload";
+import { HdButton, QualityHint, useQualityHint } from "./media-quality";
+import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
+import { planVideo } from "@/lib/media/video-plan";
+import { compressVideo } from "@/lib/media/video-compress";
 
 // Every file in a message is encrypted before it goes up (lib/e2e/media.ts).
 const uploadMessageBlob = (id: string, blob: Blob, opts: Parameters<typeof uploadBlobRaw>[2] = {}) => uploadBlobRaw(id, blob, { ...opts, encrypt: true });
@@ -36,29 +40,18 @@ import { StickerMaker, STICKER_SIDE } from "./sticker-maker";
 import type { StickerPick } from "./sticker-panel";
 import { addOwnSticker, noteStickerSent, pictureBlob, pictureRef } from "@/lib/sticker-store";
 
-// The same picture as a JPEG Blob, the way photos in an album go up. In full quality the file goes up as it was taken.
-async function imageToBlob(file: File, fullQuality: boolean, maxSide = 1280): Promise<{ blob: Blob; w: number; h: number }> {
-  if (fullQuality) {
-    const bmp = await createImageBitmap(file);
-    const size = { w: bmp.width, h: bmp.height };
-    bmp.close();
-    return { blob: file, ...size };
-  }
-  const { canvas, w, h } = await drawImage(file, maxSide);
-  return { blob: await canvasToJpeg(canvas, 0.86), w, h };
-}
-
-async function drawImage(file: File, maxSide: number) {
+// A photo of an album as it goes up: at most 1280 pixels on its longer side (2560 in HD), as WebP or JPEG
+// (lib/media/image.ts), with a tiny picture of it for the message. In full quality the file goes up as it was taken.
+async function imageToBlob(file: File, fullQuality: boolean, quality: MediaQuality, withThumb: boolean): Promise<{ blob: Blob; w: number; h: number; thumb?: string }> {
   const bmp = await createImageBitmap(file);
-  const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
-  const w = Math.round(bmp.width * scale);
-  const h = Math.round(bmp.height * scale);
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  canvas.getContext("2d")?.drawImage(bmp, 0, 0, w, h);
-  bmp.close();
-  return { canvas, w, h };
+  try {
+    const thumb = withThumb ? tinyThumb(bmp, bmp.width, bmp.height) : undefined;
+    if (fullQuality) return { blob: file, w: bmp.width, h: bmp.height, thumb };
+    const { canvas, w, h } = drawScaled(bmp, PHOTO_SIDE[quality]);
+    return { blob: await encodePhoto(canvas, quality), w, h, thumb };
+  } finally {
+    bmp.close();
+  }
 }
 
 // One thing in the attach menu: its name, its icon and what a tap does.
@@ -151,6 +144,8 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, index: nu
 }
 
 const MAX_PHOTOS = 100;
+// How much of a video's ring making it smaller fills, before its upload fills the rest.
+const PREPARE_SHARE = 0.5;
 
 // Where the caret goes once the new words are on screen (the layout effect in Composer moves it there).
 function placeCaret(ref: { current: number | null }, at: number) {
@@ -370,13 +365,15 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // it is sealed the same way. View once is chosen on the locked recorder; a view once note carries no still, as a view
   // once video doesn't.
   const [noteOnce, setNoteOnce] = useState(false);
-  const sendVideoNote = (take: VideoNoteTake) => {
+  const sendVideoNote = async (take: VideoNoteTake) => {
     const once = noteOnce && !broadcast;
     if (once && take.blob.size > VIEW_ONCE_MAX_BYTES) return toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }));
-    sendClip(take.blob, once ? null : take.poster, { w: take.side, h: take.side, duration: take.duration, videoNote: true, ...(once ? { viewOnce: true } : {}) }, once);
+    // Recorded small already (video-note-recorder.tsx), so it goes as it is.
+    const thumb = !once && take.poster ? await tinyThumbOf(take.poster) : undefined;
+    sendClip(take.blob, once ? null : take.poster, { w: take.side, h: take.side, duration: take.duration, videoNote: true, ...(once ? { viewOnce: true } : {}), ...(thumb ? { thumb } : {}) }, once);
   };
   const note = useVideoNoteRecorder({
-    onSend: sendVideoNote,
+    onSend: (take) => void sendVideoNote(take),
     onProblem: showNotice,
     onLimit: () => toast(t("thread.videoNote.limitSent")),
   });
@@ -767,7 +764,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
   // The tray's photos as one message: an album, or a photo when one is left. It shows at once from this device while
   // the photos upload, at their real shapes.
-  const sendPhotos = (picked: TrayPhoto[], caption: string) => {
+  const sendPhotos = (picked: TrayPhoto[], caption: string, quality: MediaQuality) => {
     if (!picked.length) return;
     if (state.settings.fullQualityPhotos && picked.some((p) => p.file.size > MAX_UPLOAD_BYTES)) return toast(t("errors.media.fileTooBig", { size: megabytes(100) }));
     const cap = caption.trim() || undefined;
@@ -781,10 +778,14 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         const done = new Array<number>(picked.length).fill(0);
         const tick = () => report(done.reduce((a, b) => a + b, 0) / picked.length);
         let problem: Failure | null = null;
+        // The first four photos are the ones an album shows, so they each get a tiny picture for the message.
+        const thumbs = new Array<string | undefined>(picked.length);
+        await primeImageFormats();
         const results = await mapLimit(picked, 3, async ({ file: f }, i): Promise<AlbumItem | null> => {
           if (signal.aborted) return null;
           try {
-            const { blob, w, h } = await imageToBlob(f, state.settings.fullQualityPhotos);
+            const { blob, w, h, thumb } = await imageToBlob(f, state.settings.fullQualityPhotos, quality, i < 4);
+            thumbs[i] = thumb;
             done[i] = 0.15;
             tick();
             const id = mediaIdFor(blob);
@@ -811,7 +812,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         if (signal.aborted || items.length === 0) return problem ?? failure("media.uploadFailed");
         if (items.length < picked.length) toast(t("errors.media.someSkipped"));
         const withCaption = cap ? { caption: cap } : {};
-        return items.length === 1 ? { ok: true, kind: "image", meta: { ...items[0], ...withCaption } } : { ok: true, kind: "album", meta: { items, ...withCaption } };
+        const kept = thumbs.filter((_, i) => results[i] !== null);
+        if (items.length === 1) return { ok: true, kind: "image", meta: { ...items[0], ...withCaption, ...(kept[0] ? { thumb: kept[0] } : {}) } };
+        const first = kept.slice(0, 4);
+        return { ok: true, kind: "album", meta: { items, ...withCaption, ...(first.every(Boolean) ? { thumbs: first as string[] } : {}) } };
       },
       () => previews.forEach((u) => URL.revokeObjectURL(u)),
     );
@@ -825,20 +829,24 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   };
 
-  // A clip up to 100 MB with its caption, from VideoSend, with its still frame made here (a view once clip: 12 MB, and no
-  // still frame or caption). A clip this browser can't read still goes, without one.
-  const sendVideo = async (f: File, viewOnce: boolean, caption: string) => {
+  // A clip up to 100 MB with its caption, from VideoSend, with its still frame (and a tiny picture of it) made here. In
+  // standard quality it is made smaller before it goes, and in HD too when it's larger than HD (lib/media/video-plan.ts); a
+  // clip this browser can't make smaller goes as it is. A view once clip: 12 MB once made, and no still frame or caption.
+  // A clip this browser can't read still goes, without a still.
+  const sendVideo = async (f: File, viewOnce: boolean, caption: string, quality: MediaQuality) => {
     if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: megabytes(100) }));
-    if (viewOnce && f.size > VIEW_ONCE_MAX_BYTES) return toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }));
     const cap = viewOnce ? undefined : caption.trim() || undefined;
-    let frame: { blob: Blob; w: number; h: number; duration: number } | null = null;
+    let frame: { blob: Blob; w: number; h: number; duration: number; thumb?: string } | null = null;
     try {
+      await primeImageFormats();
       const g = await grabFrame(f);
-      frame = { blob: await canvasToJpeg(g.canvas, 0.82), w: g.w, h: g.h, duration: g.duration };
+      frame = { blob: await canvasToJpeg(g.canvas, 0.82), w: g.w, h: g.h, duration: g.duration, thumb: tinyThumb(g.canvas, g.canvas.width, g.canvas.height) };
     } catch {
       frame = null;
     }
-    // A view once clip carries no still frame and no caption, so nothing of it shows before it's opened.
+    const plan = frame ? planVideo({ bytes: f.size, seconds: frame.duration, width: frame.w, height: frame.h }, quality) : { compress: true, bytes: f.size };
+    if (viewOnce && plan.bytes > VIEW_ONCE_MAX_BYTES) return toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }));
+    // A view once clip carries no still frame, no tiny picture and no caption, so nothing of it shows before it's opened.
     const still = frame && !viewOnce ? frame.blob : null;
     const base = {
       w: frame?.w ?? 16,
@@ -846,28 +854,42 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       ...(frame?.duration ? { duration: Math.round(frame.duration) } : {}),
       ...(cap ? { caption: cap } : {}),
       ...(viewOnce ? { viewOnce: true } : {}),
+      ...(frame?.thumb && !viewOnce ? { thumb: frame.thumb } : {}),
     };
-    sendClip(f, still, base, viewOnce);
+    sendClip(f, still, base, viewOnce, plan.compress ? quality : null);
   };
 
   // A clip with its still frame (if any). It shows at once from this device and goes through the sealed upload
-  // (lib/e2e/media.ts): the still first, then the clip. A video from the gallery and a recorded video message both go this way.
-  const sendClip = (clip: Blob, still: Blob | null, base: Meta, viewOnce: boolean) => {
+  // (lib/e2e/media.ts): first made smaller when `compress` says so (the ring fills its first half while that runs, and a tap
+  // on it stops it), then the still, then the clip. A Retry doesn't make it again. A video from the gallery and a recorded
+  // video message both go this way.
+  const sendClip = (clip: Blob, still: Blob | null, base: Meta, viewOnce: boolean, compress: MediaQuality | null = null) => {
     const src = URL.createObjectURL(clip);
     const poster = still ? URL.createObjectURL(still) : undefined;
+    // What goes up once it's been made smaller: undefined until tried, null to send the clip as it is.
+    let made: Blob | null | undefined = compress ? undefined : null;
     sendFiles(
       { kind: "video", body: "", meta: { src, ...(poster ? { poster } : {}), ...base }, replyToId: reply },
       async (report, signal) => {
-        const total = clip.size + (still?.size ?? 0);
+        const prep = compress ? PREPARE_SHARE : 0;
+        if (made === undefined) {
+          const out = await compressVideo(clip, compress ?? "standard", { signal, onProgress: (p) => report(p * prep, "preparing") });
+          if (signal.aborted) return failure("media.uploadCancelled");
+          made = out?.blob ?? null;
+        }
+        const file = made ?? clip;
+        if (viewOnce && file.size > VIEW_ONCE_MAX_BYTES) return failure("media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 });
+        const total = file.size + (still?.size ?? 0);
+        const up = (done: number) => report(prep + (1 - prep) * (done / total));
         let posterSrc: string | undefined;
         if (still) {
           const pid = mediaIdFor(still);
-          const pr = await uploadMessageBlob(pid, still, { signal, onProgress: (p) => report((p * still.size) / total) });
+          const pr = await uploadMessageBlob(pid, still, { signal, onProgress: (p) => up(p * still.size) });
           if (!pr.ok) return pr;
           posterSrc = `/media/${pid}`;
         }
-        const id = mediaIdFor(clip);
-        const res = await uploadMessageBlob(id, clip, { signal, once: viewOnce, onProgress: (p) => report(((still?.size ?? 0) + p * clip.size) / total) });
+        const id = mediaIdFor(file);
+        const res = await uploadMessageBlob(id, file, { signal, once: viewOnce, onProgress: (p) => up((still?.size ?? 0) + p * file.size) });
         if (!res.ok) return res;
         return { ok: true, meta: { src: `/media/${id}`, ...(posterSrc ? { poster: posterSrc } : {}), ...base } };
       },
@@ -899,7 +921,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
     }
     const preview = URL.createObjectURL(photo.blob);
-    const meta = { w: photo.w, h: photo.h, ...(photo.caption ? { caption: photo.caption } : {}), ...(photo.viewOnce ? { viewOnce: true } : {}) };
+    const meta = { w: photo.w, h: photo.h, ...(photo.caption ? { caption: photo.caption } : {}), ...(photo.viewOnce ? { viewOnce: true } : {}), ...(photo.thumb ? { thumb: photo.thumb } : {}) };
     sendFiles(
       { kind: "image", body: "", meta: { src: preview, ...meta }, replyToId: reply },
       async (report, signal) => {
@@ -1552,8 +1574,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               setTray(rest.length ? rest : null);
             }}
             onClose={closeTray}
-            onSend={(caption) => {
-              sendPhotos(tray, caption);
+            initialQuality={state.settings.mediaQuality}
+            onSend={(caption, quality) => {
+              sendPhotos(tray, caption, quality);
               setTray(null);
             }}
           />
@@ -1563,6 +1586,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         {editor && (
           <PhotoEditor
             keepOriginal={state.settings.fullQualityPhotos}
+            initialQuality={state.settings.mediaQuality}
             key="editor"
             file={editor.file}
             initialCaption={editor.seed}
@@ -1582,10 +1606,11 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
             src={clips[0].src}
             allowViewOnce={!broadcast}
             viewOnceMax={VIEW_ONCE_MAX_BYTES}
+            initialQuality={state.settings.mediaQuality}
             onTooBigForViewOnce={() => toast(t("errors.media.viewOnceTooBig", { mb: VIEW_ONCE_MAX_BYTES / 1024 / 1024 }))}
             onCancel={nextClip}
-            onSend={({ caption: words, viewOnce }) => {
-              void sendVideo(clips[0].file, viewOnce, words);
+            onSend={({ caption: words, viewOnce, quality }) => {
+              void sendVideo(clips[0].file, viewOnce, words, quality);
               nextClip();
             }}
           />
@@ -1619,6 +1644,7 @@ function PhotoTray({
   onRemove,
   onClose,
   onSend,
+  initialQuality = "standard",
 }: {
   items: TrayPhoto[];
   max: number;
@@ -1626,12 +1652,15 @@ function PhotoTray({
   onMeasure: (id: string, w: number, h: number) => void;
   onRemove: (id: string) => void;
   onClose: () => void;
-  onSend: (caption: string) => void;
+  onSend: (caption: string, quality: MediaQuality) => void;
+  initialQuality?: MediaQuality;
 }) {
   const mounted = useMounted();
   const { t, dir } = useI18n();
   const sign = dir === "rtl" ? -1 : 1;
   const [caption, setCaption] = useState("");
+  const [hd, setHd] = useState(initialQuality === "hd");
+  const [hint, showHint] = useQualityHint();
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   // Which way the last move went (1 on, -1 back), so the photos slide the way the person moved.
   const [step, setStep] = useState(0);
@@ -1657,7 +1686,7 @@ function PhotoTray({
     }
     onRemove(current.id);
   };
-  const send = () => onSend(caption);
+  const send = () => onSend(caption, hd ? "hd" : "standard");
 
   // The strip keeps the photo being looked at in view, and shows the end of the strip when photos are added.
   useEffect(() => {
@@ -1696,19 +1725,32 @@ function PhotoTray({
         exit={{ y: 16 }}
         transition={{ duration: 0.34, ease: EASE }}
       >
-        <header className="flex items-center gap-2 px-3 pt-2.5 pb-2 md:px-5">
-          <button type="button" onClick={onClose} aria-label={t("common.close")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
-            <X size={20} strokeWidth={1.8} />
-          </button>
-          <p className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold" aria-live="polite">
+        <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pt-2.5 pb-2 md:px-5">
+          <span className="flex justify-start">
+            <button type="button" onClick={onClose} aria-label={t("common.close")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+              <X size={20} strokeWidth={1.8} />
+            </button>
+          </span>
+          <p className="min-w-0 truncate text-center text-[15px] font-semibold" aria-live="polite">
             {t("thread.preview.photos", { count })}
           </p>
-          <button type="button" onClick={remove} aria-label={t("thread.tray.remove")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
-            <Trash2 size={18} strokeWidth={1.8} />
-          </button>
+          <span className="flex justify-end gap-2">
+            <HdButton
+              hd={hd}
+              className={hd ? undefined : "glass-dark"}
+              onToggle={() => {
+                showHint(hd ? "standard" : "hd");
+                setHd((v) => !v);
+              }}
+            />
+            <button type="button" onClick={remove} aria-label={t("thread.tray.remove")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+              <Trash2 size={18} strokeWidth={1.8} />
+            </button>
+          </span>
         </header>
 
         <div className="relative min-h-0 flex-1 overflow-hidden">
+          <QualityHint quality={hint} className="absolute inset-x-0 top-2 z-[3]" />
           <AnimatePresence initial={false} custom={step * sign}>
             <motion.img
               key={current.id}

@@ -174,7 +174,7 @@ try {
     if (!(b.t !== a.t)) throw new Error(`time didn't move (${a.t} → ${b.t})`);
     return `muted, ${a.t.toFixed(2)}s → ${b.t.toFixed(2)}s`;
   });
-  await check("its length shows, and it's small: under ~1.1 MB for ten seconds", async () => {
+  await check("its length shows, and it's small: under ~0.8 MB for ten seconds", async () => {
     const pill = await B.locator("[data-video-note] [data-note-length]").first().innerText();
     const size = await B.evaluate(async () => {
       const v = document.querySelector("[data-video-note] video");
@@ -185,7 +185,7 @@ try {
     const secs = Number(/0:0(\d)/.exec(pill)?.[1] ?? 0);
     if (secs < 3 || secs > 9) throw new Error(`length shows ${pill}`);
     const perTen = (size / secs) * 10;
-    if (perTen > 1.15 * 1024 * 1024) throw new Error(`${Math.round(perTen / 1024)} KB per ten seconds`);
+    if (perTen > 0.8 * 1024 * 1024) throw new Error(`${Math.round(perTen / 1024)} KB per ten seconds`);
     return `${secs}s, ${Math.round(size / 1024)} KB (${Math.round(perTen / 1024)} KB per 10 s)`;
   });
   await check("Ada's own copy is round in her chat, at about 240px", async () => {

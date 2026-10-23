@@ -23,7 +23,9 @@ import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { Avatar, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
 import { VideoNoteBubble } from "./video-note";
 import { useApp } from "./provider";
-import { useMediaGate } from "./media-gate";
+import { useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
+import { BlurThumb, DownloadPill, DownloadRing } from "./media-preview";
+import { cancelPrefetch, isOnDevice } from "@/lib/media-cache";
 import { forgetLiveShare } from "./live-location";
 import { ViewOnceViewer, type ViewerItem } from "./viewer";
 import { TranslatedText } from "./translation";
@@ -271,6 +273,7 @@ export function MessageRow({ message: m, state, isGroup, groupPrev, groupNext, d
         ref={bubbleRef}
         data-bubble
         data-message={m.id}
+        data-media-src={m.meta.src?.startsWith("/media/") ? m.meta.src : undefined}
         style={{ x: desktop ? 0 : x, transformOrigin: mine ? "100% 100%" : "0% 100%" }}
         drag={desktop || picking || inert ? false : "x"}
         dragConstraints={sign === 1 ? { left: 0, right: 72 } : { left: -72, right: 0 }}
@@ -392,6 +395,8 @@ function ReactionCount({ n, className = "text-[11px] font-semibold text-muted-fo
 // wrong a Retry and the reason under it. Read through context, so every kind of bubble can show it.
 interface OutgoingView {
   progress: number | null;
+  // "preparing" while a video is made smaller before its upload.
+  phase?: "preparing" | null;
   error: Failure | null;
   onRetry: () => void;
   onCancel: () => void;
@@ -481,11 +486,12 @@ function RetryDisc({ size = 48, tone = "dark", onRetry, label }: { size?: number
 
 // Over a photo, an album or a clip while it uploads: a dimmed picture, the ring, and for an album how many are
 // going. Once it has stopped, Retry (or nothing, when retrying can't help; the line under the bubble says why).
-function UploadVeil({ label }: { label?: string }) {
+function UploadVeil({ label: given }: { label?: string }) {
   const out = useOutgoing();
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
   if (!out || (out.progress === null && !out.error)) return null;
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(out.progress ?? 0);
+  const label = out.phase === "preparing" ? t("media.preparingVideo") : given;
   return (
     <div data-upload-veil className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 bg-black/30" onClick={(e) => e.stopPropagation()}>
       {out.progress !== null ? (
@@ -841,7 +847,7 @@ function Content({
           mine={mine}
           tail={tail}
           header={hasHeader ? header : null}
-          media={<PhotoMedia id={m.id} items={items} mine={mine} onOpen={open} />}
+          media={<PhotoMedia m={m} items={items} mine={mine} onOpen={open} />}
           veil={<UploadVeil label={m.kind === "album" ? t("media.sending.photos", { count: items.length }) : undefined} />}
         />
       );
@@ -949,60 +955,147 @@ function fitPhoto(w: number, h: number) {
   return { width: Math.round(Math.max(120, width)), height: Math.round(Math.max(90, height)) };
 }
 
-// A photo or album, or, when auto-download holds it back, a placeholder of the same size until tapped.
-function PhotoMedia({ id, items, mine, onOpen }: { id: Id; items: AlbumItem[]; mine: boolean; onOpen: (index: number) => void }) {
-  const gate = useMediaGate(id, mine, "photos");
-  const { t } = useI18n();
+// A photo or album, or, when auto-download holds it back, a placeholder of the same size until tapped: its tiny pictures
+// blurred (sealed in the message, so nothing is downloaded for them), and how big it is.
+function PhotoMedia({ m, items, mine, onOpen }: { m: Message; items: AlbumItem[]; mine: boolean; onOpen: (index: number) => void }) {
+  const gate = useMediaGate(m, mine, "photos");
+  const { t, format } = useI18n();
+  const ids = items.map((i) => mediaIdOf(i.src)).filter((x): x is string => !!x);
+  const bytes = useMediaSize(gate.show ? [] : ids);
+  const thumbs = m.kind === "album" ? m.meta.thumbs : m.meta.thumb ? [m.meta.thumb] : undefined;
   if (items.length === 0) {
     return <div className="grid h-[120px] w-[260px] place-items-center text-muted-foreground"><span className="text-[13px]">{t("media.photoUnavailable")}</span></div>;
   }
   if (!gate.show) {
     const n = items.length;
     const size = n === 1 ? fitPhoto(items[0].w, items[0].h) : { width: 272, height: n === 2 ? 136 : n === 3 ? 204 : 272 };
+    const label = n === 1 ? t("thread.preview.photo") : t("thread.preview.photos", { count: n });
     return (
       <MediaPlaceholder
-        label={n === 1 ? t("thread.preview.photo") : t("thread.preview.photos", { count: n })}
+        label={label}
         aria={n === 1 ? t("media.loadPhoto") : t("media.loadPhotos", { count: n })}
         size={size}
+        bytes={bytes}
+        quiet={!gate.ready}
         onLoad={gate.load}
+        backdrop={thumbs?.length ? n === 1 ? <BlurThumb src={thumbs[0]} /> : <AlbumBlur items={items} thumbs={thumbs} /> : null}
+        pill={bytes ? (n === 1 ? format.bytes(bytes) : t("media.photosSize", { count: n, size: format.bytes(bytes) })) : label}
       />
     );
   }
-  return items.length === 1 ? <Photo item={items[0]} layoutKey={`${id}-0`} onOpen={() => onOpen(0)} /> : <Album items={items} layoutKey={id} mine={mine} onOpen={onOpen} />;
+  return items.length === 1 ? (
+    <Photo item={items[0]} thumb={thumbs?.[0]} layoutKey={`${m.id}-0`} onOpen={() => onOpen(0)} />
+  ) : (
+    <Album items={items} thumbs={thumbs} layoutKey={m.id} mine={mine} onOpen={onOpen} />
+  );
 }
 
-// Stands in for a photo or video that auto-download didn't load. One tap loads it.
-function MediaPlaceholder({ label, aria, size, onLoad, overlay }: { label: string; aria: string; size: { width: number; height: number }; onLoad: () => void; overlay?: ReactNode }) {
-  const { t } = useI18n();
+const MEDIA_SRC = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
+const mediaIdOf = (src: string | undefined) => MEDIA_SRC.exec(src ?? "")?.[1];
+
+// An album that waits: the same grid as the album, each of its first four tiles its own blurred tiny picture.
+function AlbumBlur({ items, thumbs }: { items: AlbumItem[]; thumbs: string[] }) {
+  const n = items.length;
+  const grid = n === 2 ? "grid-cols-2 grid-rows-1" : "grid-cols-2 grid-rows-2";
+  return (
+    <span aria-hidden className={cn("absolute inset-0 grid gap-[3px] overflow-hidden", grid)}>
+      {items.slice(0, 4).map((_, i) => (
+        <span key={i} className={cn("relative min-h-0 overflow-hidden bg-foreground/[0.08]", n === 3 && i === 0 && "row-span-2")}>
+          {thumbs[i] && <BlurThumb src={thumbs[i]} />}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// Stands in for a photo, an album or a video that auto-download didn't load. One tap loads it. With its tiny picture it
+// shows that, blurred, and a pill with its size; older messages, sent without one, show a soft pattern instead.
+function MediaPlaceholder({
+  label,
+  aria,
+  size,
+  bytes,
+  quiet,
+  backdrop,
+  pill,
+  onLoad,
+  overlay,
+}: {
+  label: string;
+  aria: string;
+  size: { width: number; height: number };
+  bytes?: number | null;
+  // Before this browser knows whether it loads by itself: no button words, so nothing flashes when it does.
+  quiet?: boolean;
+  backdrop?: ReactNode;
+  pill?: string;
+  onLoad: () => void;
+  overlay?: ReactNode;
+}) {
+  const { t, format } = useI18n();
   return (
     <button
       type="button"
       onClick={onLoad}
       aria-label={aria}
       data-media-placeholder
+      data-media-size={bytes ?? undefined}
       className="group/load relative grid max-w-full place-items-center overflow-hidden bg-(--bubble-in) text-foreground"
       style={size}
     >
-      <span
-        aria-hidden
-        className="absolute inset-0"
-        style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--foreground) 5%, transparent) 11px 22px)" }}
-      />
-      <span className="relative flex flex-col items-center gap-2 px-4 text-center">
-        <span className="metal grid size-12 place-items-center rounded-full transition-transform duration-200 group-hover/load:scale-105 group-active/load:scale-95">
-          <Download size={20} strokeWidth={1.9} />
-        </span>
-        <span className="text-[13.5px] font-semibold">{label}</span>
-        <span className="text-[11.5px] text-muted-foreground">{t("media.tapToLoad")}</span>
-      </span>
+      {backdrop ? (
+        <>
+          {backdrop}
+          <span aria-hidden className="absolute inset-0 bg-black/[0.08]" />
+          {!quiet && <DownloadPill text={pill ?? label} className="relative" />}
+        </>
+      ) : (
+        <>
+          <span
+            aria-hidden
+            className="absolute inset-0"
+            style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--foreground) 5%, transparent) 11px 22px)" }}
+          />
+          {!quiet && (
+            <span className="relative flex flex-col items-center gap-2 px-4 text-center">
+              <span className="metal grid size-12 place-items-center rounded-full transition-transform duration-200 group-hover/load:scale-105 group-active/load:scale-95">
+                <Download size={20} strokeWidth={1.9} />
+              </span>
+              <span className="text-[13.5px] font-semibold">{label}</span>
+              <span className="text-[11.5px] text-muted-foreground">{bytes ? t("media.tapToLoadSize", { size: format.bytes(bytes) }) : t("media.tapToLoad")}</span>
+            </span>
+          )}
+        </>
+      )}
       {overlay}
     </button>
   );
 }
 
-function Photo({ item, layoutKey, onOpen }: { item: AlbumItem; layoutKey: string; onOpen: () => void }) {
+// A picture coming in: its tiny picture blurred until the picture itself has loaded, which then fades in over it, with
+// the download's ring while the service worker fetches it. One that opens at once from this device just shows.
+const shownAt = new WeakMap<HTMLImageElement, number>();
+function useBlurUp() {
+  const [loaded, setLoaded] = useState(false);
+  const [fade, setFade] = useState(false);
+  // Called as the picture is put on the page: one that is already there (from memory) counts as loaded at once.
+  const attach = (el: HTMLImageElement | null) => {
+    if (!el) return;
+    if (!shownAt.has(el)) shownAt.set(el, performance.now());
+    if (el.complete && el.naturalWidth > 0 && !loaded) setLoaded(true);
+  };
+  const onLoad = (e: { currentTarget: HTMLImageElement }) => {
+    setFade(performance.now() - (shownAt.get(e.currentTarget) ?? 0) > 90);
+    setLoaded(true);
+  };
+  return { loaded, fade, attach, onLoad };
+}
+
+function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: string; layoutKey: string; onOpen: () => void }) {
   const size = fitPhoto(item.w, item.h);
   const { t } = useI18n();
+  const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
+  const progress = useDownloadProgress(upLoaded ? undefined : mediaIdOf(item.src));
   return (
     <button
       type="button"
@@ -1012,13 +1105,46 @@ function Photo({ item, layoutKey, onOpen }: { item: AlbumItem; layoutKey: string
       className="relative block max-w-full overflow-hidden bg-foreground/[0.08]"
       style={size}
     >
-      <motion.img layoutId={layoutKey} src={item.src} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+      <motion.img
+        ref={upAttach}
+        layoutId={layoutKey}
+        src={item.src}
+        alt=""
+        loading="lazy"
+        onLoad={upOnLoad}
+        className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
+      />
+      {/* After the picture, so the picture is the bubble's image; drawn under it until it has come in. */}
+      {thumb && !upLoaded && <BlurThumb src={thumb} />}
+      {progress && progress.total > 0 && (
+        <span className="absolute inset-0 z-[2] grid place-items-center">
+          <DownloadRing value={progress.loaded / progress.total} />
+        </span>
+      )}
     </button>
   );
 }
 
+function AlbumTile({ it, thumb, layoutId }: { it: AlbumItem; thumb?: string; layoutId: string }) {
+  const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
+  return (
+    <>
+      <motion.img
+        ref={upAttach}
+        layoutId={layoutId}
+        src={it.src}
+        alt=""
+        loading="lazy"
+        onLoad={upOnLoad}
+        className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
+      />
+      {thumb && !upLoaded && <BlurThumb src={thumb} />}
+    </>
+  );
+}
+
 // Two to a hundred photos: a grid like the one in the chat list. The fourth tile says how many are left.
-function Album({ items, layoutKey, mine, onOpen }: { items: AlbumItem[]; layoutKey: string; mine: boolean; onOpen: (index: number) => void }) {
+function Album({ items, thumbs, layoutKey, mine, onOpen }: { items: AlbumItem[]; thumbs?: string[]; layoutKey: string; mine: boolean; onOpen: (index: number) => void }) {
   const { t, format } = useI18n();
   const n = items.length;
   const more = n - 4;
@@ -1036,9 +1162,9 @@ function Album({ items, layoutKey, mine, onOpen }: { items: AlbumItem[]; layoutK
           aria-label={t("media.openPhotoOf", { index: i + 1, count: n })}
           className={cn("relative min-h-0 overflow-hidden bg-foreground/[0.08]", n === 3 && i === 0 && "row-span-2")}
         >
-          <motion.img layoutId={`${layoutKey}-${i}`} src={it.src} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+          <AlbumTile it={it} thumb={thumbs?.[i]} layoutId={`${layoutKey}-${i}`} />
           {i === 3 && more > 0 && (
-            <span className="absolute inset-0 grid place-items-center bg-black/50 text-[24px] font-semibold text-white" dir="ltr">+{format.number(more)}</span>
+            <span className="absolute inset-0 z-[2] grid place-items-center bg-black/50 text-[24px] font-semibold text-white" dir="ltr">+{format.number(more)}</span>
           )}
         </button>
       ))}
@@ -1046,17 +1172,50 @@ function Album({ items, layoutKey, mine, onOpen }: { items: AlbumItem[]; layoutK
   );
 }
 
-// A video shows its still frame and plays in place when tapped.
+// A video shows its still frame and plays in place when tapped. One that auto-download allows, or that was tapped to
+// download, is also read through once in the background (lib/media-cache.ts), so it plays at once and without a network
+// later; a small ring at its top corner shows how far that has got, and a tap on the ring stops it.
 function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; overlay?: ReactNode; onOpen?: () => void }) {
   const { t, format } = useI18n();
   const [playing, setPlaying] = useState(false);
-  const gate = useMediaGate(m.id, mine, "videos");
+  const gate = useMediaGate(m, mine, "videos");
+  const out = useOutgoing();
+  const id = mediaIdOf(m.meta.src);
+  const bytes = useMediaSize(id ? [id] : []);
+  const kept = !!id && isOnDevice(id);
+  const [nearRef, near] = useNearScreen<HTMLDivElement>();
+  usePrefetch(m.meta.src, gate.show && near && !out && !m.meta.viewOnce, kept);
+  const progress = useDownloadProgress(gate.show && !playing ? id : undefined);
+  const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
   const w = m.meta.w ?? 16;
   const h = m.meta.h ?? 9;
   const size = fitPhoto(w, h);
+  const duration = m.meta.duration ? (
+    <span dir="ltr" className="absolute start-1.5 bottom-1.5 flex h-6 items-center gap-1 rounded-full bg-black/45 px-2 text-[11px] font-medium text-white tabular-nums backdrop-blur-sm">
+      <Video size={12} strokeWidth={2} />
+      {format.callDuration(Math.round(m.meta.duration))}
+    </span>
+  ) : null;
   if (!gate.show) {
     const label = m.meta.duration ? t("media.videoLength", { length: format.callDuration(Math.round(m.meta.duration)) }) : t("thread.preview.video");
-    return <MediaPlaceholder label={label} aria={t("media.loadVideo")} size={size} onLoad={gate.load} overlay={overlay} />;
+    return (
+      <MediaPlaceholder
+        label={label}
+        aria={t("media.loadVideo")}
+        size={size}
+        bytes={bytes}
+        quiet={!gate.ready}
+        onLoad={gate.load}
+        backdrop={m.meta.thumb ? <BlurThumb src={m.meta.thumb} /> : null}
+        pill={bytes ? format.bytes(bytes) : t("thread.preview.video")}
+        overlay={
+          <>
+            {m.meta.thumb && duration}
+            {overlay}
+          </>
+        }
+      />
+    );
   }
   if (playing && m.meta.src) {
     return (
@@ -1073,26 +1232,40 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
     );
   }
   return (
-    <button type="button" onClick={() => (onOpen ? onOpen() : setPlaying(true))} aria-label={t("media.playVideo")} className="group/video relative block max-w-full overflow-hidden bg-black" style={size}>
+    <div ref={nearRef} className="relative max-w-full" style={size}>
+    <button type="button" onClick={() => (onOpen ? onOpen() : setPlaying(true))} aria-label={t("media.playVideo")} className="group/video relative block size-full overflow-hidden bg-black">
+      {m.meta.thumb && !upLoaded && <BlurThumb src={m.meta.thumb} />}
       {m.meta.poster ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={m.meta.poster} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />
+        <img
+          ref={upAttach}
+          src={m.meta.poster}
+          alt=""
+          onLoad={upOnLoad}
+          className={cn("absolute inset-0 size-full object-cover", upFade && "transition-opacity duration-200 ease-out", m.meta.thumb && !upLoaded && "opacity-0")}
+          loading="lazy"
+        />
       ) : (
-        <span className="absolute inset-0 grid place-items-center text-white/70"><Video size={36} strokeWidth={1.4} /></span>
+        !m.meta.thumb && <span className="absolute inset-0 grid place-items-center text-white/70"><Video size={36} strokeWidth={1.4} /></span>
       )}
-      <span className="absolute inset-0 grid place-items-center">
-        <span className="grid size-[52px] place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md transition-transform duration-200 group-hover/video:scale-105 group-active/video:scale-95">
-          <Play size={22} fill="currentColor" className="ml-0.5" />
+      {/* While it is being sent, the upload's ring takes the play button's place. */}
+      {!out && (
+        <span className="absolute inset-0 grid place-items-center">
+          <span className="grid size-[52px] place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md transition-transform duration-200 group-hover/video:scale-105 group-active/video:scale-95">
+            <Play size={22} fill="currentColor" className="ml-0.5" />
+          </span>
         </span>
-      </span>
-      {m.meta.duration ? (
-        <span dir="ltr" className="absolute start-1.5 bottom-1.5 flex h-6 items-center gap-1 rounded-full bg-black/45 px-2 text-[11px] font-medium text-white tabular-nums backdrop-blur-sm">
-          <Video size={12} strokeWidth={2} />
-          {format.callDuration(Math.round(m.meta.duration))}
-        </span>
-      ) : null}
+      )}
+      {duration}
       {overlay}
     </button>
+      {progress && progress.total > 0 && !out && (
+        <span className="absolute end-1.5 top-1.5 flex h-7 items-center gap-1.5 rounded-full bg-black/45 ps-0.5 pe-2.5 text-[11px] font-medium text-white tabular-nums backdrop-blur-sm" data-video-download>
+          <DownloadRing value={progress.loaded / progress.total} size={24} className="bg-transparent ring-0 backdrop-blur-none" onCancel={m.meta.src ? () => cancelPrefetch(m.meta.src!) : undefined} />
+          <span dir="ltr">{format.bytes(progress.loaded)} / {format.bytes(progress.total)}</span>
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -1535,6 +1708,12 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
 function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: boolean; className?: string; restricted: boolean }) {
   const { t, format } = useI18n();
   const out = useOutgoing();
+  // A document that auto-download allows is kept on this device ahead of time, so it opens at once and without a network.
+  const gate = useMediaGate(m, mine, "documents");
+  const docId = mediaIdOf(m.meta.src);
+  const [nearRef, near] = useNearScreen<HTMLDivElement>();
+  usePrefetch(m.meta.src, gate.show && near && !out, gate.onDevice);
+  const fetching = useDownloadProgress(out ? undefined : docId);
   const name = m.meta.name ?? t("thread.preview.document");
   const ext = (/\.([a-z0-9]{1,5})$/i.exec(m.meta.name ?? "")?.[1] ?? "").toUpperCase();
   const details = [m.meta.pages ? t("thread.doc.pages", { count: m.meta.pages }) : null, ext || null, m.meta.size ? format.bytes(m.meta.size) : null].filter(Boolean).join(" · ");
@@ -1548,7 +1727,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
     </>
   );
   return (
-    <div className="flex w-[272px] max-w-full flex-col">
+    <div ref={nearRef} className="flex w-[272px] max-w-full flex-col">
       <div className={cn("flex items-center gap-1 rounded-[15px] p-1", mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", className)}>
         {m.meta.src && !out ? (
           <a
@@ -1565,6 +1744,10 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
         )}
         {out && out.progress !== null ? (
           <span className="me-1"><UploadRing value={out.progress} size={36} tone="bubble" onCancel={out.onCancel} /></span>
+        ) : fetching && fetching.total > 0 ? (
+          <span className="me-1">
+            <DownloadRing value={fetching.loaded / fetching.total} size={36} className={mine ? "bg-white/15 text-current ring-0 backdrop-blur-none" : "bg-foreground/[0.07] text-foreground ring-0 backdrop-blur-none"} onCancel={m.meta.src ? () => cancelPrefetch(m.meta.src!) : undefined} />
+          </span>
         ) : out?.error && retryable(out.error) ? (
           <span className="me-1"><RetryDisc size={36} tone="bubble" onRetry={out.onRetry} /></span>
         ) : m.meta.src && !restricted && (
@@ -1639,7 +1822,7 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
 
   // Voice messages that load by themselves (Settings → Chats → Media auto-download) get their audio made now, so the
   // file starts coming in before anyone taps play. Otherwise the audio is made on the first tap.
-  const gate = useMediaGate(m.id, mine, "audio");
+  const gate = useMediaGate(m, mine, "audio");
   const prefetch = gate.show;
   useEffect(() => {
     if (prefetch && m.meta.src) player();

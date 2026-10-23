@@ -5,13 +5,14 @@ import { MAX_FILE_BYTES, PART_BYTES, SINGLE_FILE_BYTES, partCount, partKey, plai
 import { encryptFile, mediaKey, rememberMediaKey } from "@/lib/e2e/media";
 import { finishMedia, startMedia } from "@/app/actions";
 import { countSent } from "@/lib/usage";
+import { keepSealedPart } from "@/lib/media-cache";
 
 // Uploads one file as binary, never as text. Three ways, by what the file is:
 // - Not encrypted (profile photos, statuses): one request, PUT /media/<id>, up to 12 MB.
 // - Encrypted, view once: one request, up to 12 MB, served whole and once (lib/server/view-once.ts).
 // - Encrypted, anything else: in parts of 4 MiB (lib/e2e/chunks.ts, app/media/[id]/parts). The file is read and sealed a
 //   part at a time and each part is sent as it's sealed. The server says which parts it already has, so an upload that
-//   stopped (or a Retry of it) sends only what's missing.
+//   stopped (or a Retry of it) sends only what's missing. Each part sent is also kept on this device, sealed as it went.
 // XMLHttpRequest rather than fetch, because only it reports how far a part has got. Resolves with the server's { ok } or
 // its refusal; a dropped connection or a cancel resolves with errors.media.uploadFailed. Never rejects.
 
@@ -122,6 +123,9 @@ async function uploadParts(id: string, blob: Blob, opts: UploadOptions): Promise
         onProgress: (p) => opts.onProgress?.((i + p) / parts),
       });
       if (!res.ok) return res;
+      // Kept on this device as sent (lib/media-cache.ts), so the sender's own copy never has to come back down. Waited
+      // for, so it is there before the message shows the file from the server.
+      await keepSealedPart(id, i, sealed);
     }
     const done = await finishMedia(id);
     if (!done.ok) return done;

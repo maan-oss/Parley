@@ -73,12 +73,15 @@ interface Outgoing {
   message: Message;
   // 0 to 1 while the file goes up; null otherwise.
   progress: number | null;
+  // "preparing" while a video is made smaller before it goes up (lib/media/video-compress.ts).
+  phase?: "preparing" | null;
   error: Failure | null;
 }
 
 // Uploads a message's files, reporting how far it has got, and gives back what the message carries once they're
 // on the server (the kind can change: an album whose other photos failed goes as one photo).
-export type UploadJob = (report: (fraction: number) => void, signal: AbortSignal) => Promise<({ ok: true; meta: Meta; kind?: MessageKind }) | Failure>;
+// `phase` says what the progress is of, when it isn't the upload itself ("preparing": a video being made smaller).
+export type UploadJob = (report: (fraction: number, phase?: "preparing") => void, signal: AbortSignal) => Promise<({ ok: true; meta: Meta; kind?: MessageKind }) | Failure>;
 
 interface AppContext {
   state: State;
@@ -1005,25 +1008,28 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       job.abort?.abort();
       const abort = new AbortController();
       job.abort = abort;
-      setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: 0, error: null } } : o));
+      setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: 0, phase: null, error: null } } : o));
       let last = 0;
-      const report = (fraction: number) => {
+      let lastPhase: "preparing" | null = null;
+      const report = (fraction: number, phase?: "preparing") => {
+        const now = phase ?? null;
         // At most one repaint a frame's worth of progress.
-        if (fraction < 1 && fraction - last < 0.01) return;
+        if (fraction < 1 && fraction - last < 0.01 && now === lastPhase) return;
         last = fraction;
-        setOutbox((o) => (o[id] && o[id].progress !== null ? { ...o, [id]: { ...o[id], progress: Math.max(o[id].progress ?? 0, fraction) } } : o));
+        lastPhase = now;
+        setOutbox((o) => (o[id] && o[id].progress !== null ? { ...o, [id]: { ...o[id], progress: Math.max(o[id].progress ?? 0, fraction), phase: now } } : o));
       };
       void job.upload(report, abort.signal).then((out) => {
         if (job.abort !== abort) return;
         job.abort = null;
         if (abort.signal.aborted) {
-          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, error: failure("media.uploadCancelled") } } : o));
+          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, phase: null, error: failure("media.uploadCancelled") } } : o));
           return;
         }
         if (!out.ok) {
           // Lost the network on the way: it shows Retry, and starts again by itself once it's back.
           if (out.code === "media.uploadFailed" && (!navigator.onLine || !linkUp.current)) waitingUploads.current.add(id);
-          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, error: out } } : o));
+          setOutbox((o) => (o[id] ? { ...o, [id]: { ...o[id], progress: null, phase: null, error: out } } : o));
           return;
         }
         const current = stateRef.current;

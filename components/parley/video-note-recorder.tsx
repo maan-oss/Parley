@@ -17,14 +17,15 @@ import { VIEW_ONCE_MAX_BYTES } from "./upload";
 // video message may last; at the minute it is sent by itself.
 //
 // The camera is drawn into a square canvas (the middle of the picture, 480 × 480) and the canvas is what is recorded,
-// with the microphone. So the file is small (about 0.8 MB for ten seconds), every screen shows exactly what was seen
-// here, and switching between the front and back camera mid-recording doesn't stop it.
+// with the microphone, at 500 kbps for the picture and 32 kbps for the sound (speech, as in a voice message). So the file
+// is small (about 0.65 MB for ten seconds, under 4 MB for the full minute), every screen shows exactly what was seen here,
+// and switching between the front and back camera mid-recording doesn't stop it.
 
 export const VIDEO_NOTE_MAX_MS = 60_000;
 const SIDE = 480;
 const FPS = 30;
-const VIDEO_BPS = 600_000;
-const AUDIO_BPS = 48_000;
+const VIDEO_BPS = 500_000;
+const AUDIO_BPS = 32_000;
 // A note never outgrows what a view once file may be (one request of 12 MB), with room to spare.
 const NOTE_MAX_BYTES = VIEW_ONCE_MAX_BYTES - 512 * 1024;
 // Most compatible first: VP8 encodes cheaply on older phones and plays wherever WebM does; Safari records MP4.
@@ -183,7 +184,7 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
       setElapsed(0);
       let stream: MediaStream;
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ video: cameraAsk("user"), audio: { echoCancellation: true, noiseSuppression: true } });
+        stream = await navigator.mediaDevices.getUserMedia({ video: cameraAsk("user"), audio: { echoCancellation: true, noiseSuppression: true, channelCount: { ideal: 1 } } });
       } catch (err) {
         // No microphone (a desktop without one): the camera alone still makes a video message, silent.
         const name = err instanceof DOMException ? err.name : "";

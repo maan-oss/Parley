@@ -305,14 +305,16 @@ try {
   await A.goto(cyChat);
   await send(A, `Export me ${R}`);
 
-  // ----- 5. Media auto-download: Never for photos holds Cy's photo back until tapped -----
-  await A.goto(`${BASE}/settings/chats`);
-  // Each kind has its own choice, so this is the Photos group's Never. Wait for the save itself before leaving the page.
-  const photosNever = A.getByRole("radiogroup", { name: "Photos", exact: true }).getByRole("radio", { name: /^Never/ });
+  // ----- 5. Media auto-download: Photos off for Wi-Fi holds Cy's photo back until tapped -----
+  // A computer counts as Wi-Fi, so this is the Wi-Fi list's Photos box. Wait for the save itself before leaving the page.
+  await A.goto(`${BASE}/settings/storage`);
+  await A.getByRole("button", { name: /^When connected on Wi-Fi/ }).click();
+  const wifiList = A.getByRole("dialog", { name: "When connected on Wi-Fi" });
   await Promise.all([
     A.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes("mediaAutoDownload"), { timeout: T }),
-    photosNever.click(),
+    wifiList.getByRole("checkbox", { name: /^Photos/ }).click(),
   ]);
+  await wifiList.getByRole("button", { name: "Close", exact: true }).click();
   const cyThread = await openChatWith(C, { ...ADA, handle: NEW_HANDLE });
   await C.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await makePhoto(C));
   // One photo opens the photo editor first; send it from there.

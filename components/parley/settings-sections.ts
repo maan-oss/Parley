@@ -11,5 +11,12 @@ export const SECTION_TITLES: Record<string, Key> = {
   appearance: "settings.section.appearance",
   accessibility: "settings.section.accessibility",
   storage: "settings.section.storage",
+  // Opened from Your data, never from the list itself (SECTION_PARENTS).
+  "manage-storage": "settings.section.manageStorage",
   help: "settings.section.help",
+};
+
+// Pages opened from inside a section: on a computer the list keeps their section's row lit.
+export const SECTION_PARENTS: Record<string, string> = {
+  "manage-storage": "storage",
 };

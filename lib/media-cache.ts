@@ -1,0 +1,426 @@
+// Media kept on this device. public/sw.js keeps each file's sealed parts (the bytes exactly as the server stores them,
+// still encrypted) in the Cache Storage cache MEDIA_CACHE the first time it fetches them, and opens them from there after
+// that, so a photo seen once never downloads again. An upload keeps the parts it sends there too (components/parley/
+// upload.ts), so a sender never downloads their own photo either. This module is the page's side of it: what is on this
+// device and how big it is (Settings → Your data → Manage storage), taking files off this device, which chat each file is
+// from, which messages wait for a tap (auto-download, components/parley/media-gate.ts), and the download progress the
+// service worker reports. The file keys stay where they always were (lib/e2e/media.ts); without them the parts here are
+// unreadable, and signing out removes both.
+import { getItem, setItem } from "@/lib/e2e/store";
+import { countReceived } from "@/lib/usage";
+
+export const MEDIA_CACHE = "parley-media-v1";
+// The made-up address each kept part is filed under. It is never fetched from the network; public/sw.js builds the same one.
+// A file in parts (format 2) keeps part 0, 1, 2…; a file sent in one request keeps "w", the whole sealed file.
+const PREFIX = "/__parley-media/";
+export type PartName = number | "w";
+
+export function partUrl(id: string, part: PartName, bytes?: number): string {
+  const base = `${PREFIX}${encodeURIComponent(id)}/${part}`;
+  return bytes === undefined ? base : `${base}?b=${bytes}&t=${Date.now()}`;
+}
+
+function parsePart(url: string): { id: string; part: string; bytes: number; at: number } | null {
+  let u: URL;
+  try {
+    u = new URL(url, "http://x");
+  } catch {
+    return null;
+  }
+  if (!u.pathname.startsWith(PREFIX)) return null;
+  const [id, part] = u.pathname.slice(PREFIX.length).split("/");
+  if (!id || !part) return null;
+  return { id: decodeURIComponent(id), part, bytes: Number(u.searchParams.get("b")) || 0, at: Number(u.searchParams.get("t")) || 0 };
+}
+
+const hasCaches = () => typeof caches !== "undefined";
+
+async function openCache(): Promise<Cache | null> {
+  if (!hasCaches()) return null;
+  try {
+    return await caches.open(MEDIA_CACHE);
+  } catch {
+    return null;
+  }
+}
+
+// ----- What is on this device -----
+
+export interface OnDevice {
+  // Sealed bytes kept here, over all the parts kept.
+  bytes: number;
+  parts: Set<string>;
+  // When the newest part was kept (ms).
+  at: number;
+}
+
+let files: Map<string, OnDevice> | null = null;
+let reading: Promise<Map<string, OnDevice>> | null = null;
+let version = 0;
+const listeners = new Set<() => void>();
+
+function changed() {
+  version += 1;
+  for (const l of listeners) l();
+}
+
+export function subscribeDevice(listener: () => void): () => void {
+  listeners.add(listener);
+  startMediaCache();
+  void readDevice();
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export const deviceVersion = () => version;
+// Whether the list of kept files has been read in this page yet.
+export const deviceRead = () => files !== null;
+
+// Whether any part of the file is on this device. False until the cache has been read.
+export function isOnDevice(id: string): boolean {
+  return !!files?.has(id);
+}
+
+export function deviceFile(id: string): OnDevice | undefined {
+  return files?.get(id);
+}
+
+function keep(id: string, part: string, bytes: number, at: number) {
+  // Not read yet: the read that is coming includes it.
+  if (!files) return void readDevice();
+  const f = files.get(id) ?? { bytes: 0, parts: new Set<string>(), at: 0 };
+  if (!f.parts.has(part)) {
+    f.parts.add(part);
+    f.bytes += bytes;
+  }
+  f.at = Math.max(f.at, at);
+  files.set(id, f);
+}
+
+// Reads the list of kept parts once (and again when asked), building the per-file totals.
+export function readDevice(fresh = false): Promise<Map<string, OnDevice>> {
+  if (files && !fresh) return Promise.resolve(files);
+  if (reading && !fresh) return reading;
+  reading = (async () => {
+    const cache = await openCache();
+    const next = new Map<string, OnDevice>();
+    if (cache) {
+      try {
+        for (const req of await cache.keys()) {
+          const p = parsePart(req.url);
+          if (!p) continue;
+          const f = next.get(p.id) ?? { bytes: 0, parts: new Set<string>(), at: 0 };
+          if (!f.parts.has(p.part)) {
+            f.parts.add(p.part);
+            f.bytes += p.bytes;
+          }
+          f.at = Math.max(f.at, p.at);
+          next.set(p.id, f);
+        }
+      } catch {
+        // The cache can't be listed (storage blocked): nothing counts as kept.
+      }
+    }
+    files = next;
+    reading = null;
+    changed();
+    return next;
+  })();
+  return reading;
+}
+
+// Keeps one sealed part of a file this browser has just uploaded, so it opens from here without being downloaded.
+export async function keepSealedPart(id: string, part: PartName, sealed: Uint8Array<ArrayBuffer> | Blob): Promise<void> {
+  const cache = await openCache();
+  if (!cache) return;
+  const bytes = sealed instanceof Blob ? sealed.size : sealed.byteLength;
+  try {
+    await cache.put(partUrl(id, part, bytes), new Response(sealed, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(bytes) } }));
+    keep(id, String(part), bytes, Date.now());
+    changed();
+  } catch {
+    // Storage full or blocked: the file is fetched from the server when it is next shown, as before.
+  }
+}
+
+// Takes files off this device. Their messages stay, and they download again from the server when they are next opened.
+// Returns the bytes freed.
+export async function dropFromDevice(ids: Iterable<string>): Promise<number> {
+  const list = [...new Set(ids)];
+  const cache = await openCache();
+  const map = await readDevice();
+  let freed = 0;
+  for (const id of list) {
+    const f = map.get(id);
+    if (cache) {
+      const parts = f ? [...f.parts] : ["w", "0"];
+      await Promise.all(parts.map((part) => cache.delete(partUrl(id, part === "w" ? "w" : Number(part)), { ignoreSearch: true }).catch(() => false)));
+    }
+    if (f) freed += f.bytes;
+    map.delete(id);
+  }
+  // The service worker also forgets the copies it holds open in memory.
+  navigator.serviceWorker?.controller?.postMessage({ type: "drop", ids: list });
+  changed();
+  return freed;
+}
+
+// Sign-out: every kept file goes, with what the page remembers about them.
+export async function clearMediaCache(): Promise<void> {
+  files = new Map();
+  index = {};
+  loaded = [];
+  freed = [];
+  for (const key of [LOADED_KEY, FREED_KEY]) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // Blocked storage: there is nothing kept to remove.
+    }
+  }
+  if (hasCaches()) await caches.delete(MEDIA_CACHE).catch(() => false);
+  changed();
+}
+
+// How much this browser holds for Parley in all (keys, read text, stickers, media) and how much it may hold.
+export async function storageEstimate(): Promise<{ usage: number; quota: number } | null> {
+  try {
+    const e = await navigator.storage?.estimate?.();
+    if (!e || typeof e.usage !== "number" || typeof e.quota !== "number") return null;
+    return { usage: e.usage, quota: e.quota };
+  } catch {
+    return null;
+  }
+}
+
+// ----- Which chat a file is from -----
+
+// Each file shown in a chat is noted with its chat, its message and its kind, so Manage storage can group what is kept
+// by chat even for messages older than the ones this screen has loaded. Kept with the encryption store (kv "mediaIndex"),
+// which sign-out clears.
+export interface MediaOwner {
+  c: string;
+  m: string;
+  k: string;
+}
+const INDEX_KEY = "mediaIndex";
+const INDEX_MAX = 20_000;
+let index: Record<string, MediaOwner> | null = null;
+let indexLoad: Promise<Record<string, MediaOwner>> | null = null;
+let indexDirty = new Set<string>();
+let indexTimer: ReturnType<typeof setTimeout> | null = null;
+
+function loadIndex(): Promise<Record<string, MediaOwner>> {
+  if (index) return Promise.resolve(index);
+  indexLoad ??= getItem<Record<string, MediaOwner>>("kv", INDEX_KEY)
+    .catch(() => undefined)
+    .then((saved) => {
+      index = { ...(saved ?? {}), ...(index ?? {}) };
+      return index;
+    });
+  return indexLoad;
+}
+
+function saveIndexSoon() {
+  if (indexTimer) return;
+  indexTimer = setTimeout(() => {
+    indexTimer = null;
+    const dirty = indexDirty;
+    indexDirty = new Set();
+    void (async () => {
+      // Read again and merged, so another tab's notes are kept.
+      const saved = (await getItem<Record<string, MediaOwner>>("kv", INDEX_KEY).catch(() => undefined)) ?? {};
+      const mine = index ?? {};
+      const next: Record<string, MediaOwner> = { ...saved };
+      for (const id of dirty) if (mine[id]) next[id] = mine[id];
+      const keys = Object.keys(next);
+      for (const id of keys.slice(0, Math.max(0, keys.length - INDEX_MAX))) delete next[id];
+      index = { ...next, ...mine };
+      await setItem("kv", INDEX_KEY, next).catch(() => undefined);
+    })();
+  }, 800);
+}
+
+const noted = new Set<string>();
+export function noteMedia(ids: string[], owner: MediaOwner): void {
+  if (typeof window === "undefined") return;
+  const fresh = ids.filter((id) => !noted.has(id));
+  if (!fresh.length) return;
+  void loadIndex().then((idx) => {
+    for (const id of fresh) {
+      noted.add(id);
+      const was = idx[id];
+      if (was && was.c === owner.c && was.m === owner.m) continue;
+      idx[id] = owner;
+      indexDirty.add(id);
+    }
+    if (indexDirty.size) saveIndexSoon();
+  });
+}
+
+export function mediaOwners(): Promise<Record<string, MediaOwner>> {
+  return loadIndex();
+}
+
+// ----- Which messages wait for a tap -----
+
+// A message whose media was tapped to load (or loaded by itself) here, and one whose media was taken off this device: a
+// file taken off doesn't download again by itself, as on WhatsApp, until it is tapped. Both stay in this browser.
+const LOADED_KEY = "parley.loadedMedia";
+const FREED_KEY = "parley.freedMedia";
+const LOADED_MAX = 600;
+const FREED_MAX = 5000;
+let loaded: string[] | null = null;
+let freed: string[] | null = null;
+
+function readList(key: string): string[] {
+  try {
+    const raw = JSON.parse(globalThis.localStorage?.getItem(key) ?? "[]");
+    return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+function writeList(key: string, list: string[]) {
+  try {
+    globalThis.localStorage?.setItem(key, JSON.stringify(list));
+  } catch {
+    // Not remembered after a reload, but it holds for now.
+  }
+}
+
+export function wasLoaded(messageId: string): boolean {
+  loaded ??= readList(LOADED_KEY);
+  return loaded.includes(messageId);
+}
+export function wasFreed(messageId: string): boolean {
+  freed ??= readList(FREED_KEY);
+  return freed.includes(messageId);
+}
+
+export function markLoaded(messageId: string): void {
+  loaded ??= readList(LOADED_KEY);
+  freed ??= readList(FREED_KEY);
+  loaded = [...loaded.filter((x) => x !== messageId), messageId].slice(-LOADED_MAX);
+  writeList(LOADED_KEY, loaded);
+  if (freed.includes(messageId)) {
+    freed = freed.filter((x) => x !== messageId);
+    writeList(FREED_KEY, freed);
+  }
+  changed();
+}
+
+export function markFreed(messageIds: string[]): void {
+  if (!messageIds.length) return;
+  loaded ??= readList(LOADED_KEY);
+  freed ??= readList(FREED_KEY);
+  const gone = new Set(messageIds);
+  loaded = loaded.filter((x) => !gone.has(x));
+  freed = [...freed.filter((x) => !gone.has(x)), ...gone].slice(-FREED_MAX);
+  writeList(LOADED_KEY, loaded);
+  writeList(FREED_KEY, freed);
+  changed();
+}
+
+// ----- Download progress -----
+
+// While the service worker fetches a file it says how far it has got (sealed bytes of the whole file), so a bubble can
+// show a ring. Done files are dropped from this list.
+export interface Progress {
+  loaded: number;
+  total: number;
+}
+const progress = new Map<string, Progress>();
+let progressVersion = 0;
+const progressListeners = new Set<() => void>();
+export function subscribeProgress(listener: () => void): () => void {
+  progressListeners.add(listener);
+  startMediaCache();
+  return () => {
+    progressListeners.delete(listener);
+  };
+}
+export const progressVersionNow = () => progressVersion;
+export const progressOf = (id: string): Progress | undefined => progress.get(id);
+function progressChanged() {
+  progressVersion += 1;
+  for (const l of progressListeners) l();
+}
+
+// ----- Messages from the service worker -----
+
+let started = false;
+export function startMediaCache(): void {
+  if (started || typeof navigator === "undefined" || !navigator.serviceWorker) return;
+  started = true;
+  navigator.serviceWorker.addEventListener("message", (event: MessageEvent) => {
+    const d = event.data as { type?: string; id?: string; part?: string; bytes?: number; at?: number; loaded?: number; total?: number; done?: boolean } | null;
+    if (!d || typeof d.type !== "string") return;
+    if (d.type === "media-stored" && d.id && d.part !== undefined) {
+      keep(d.id, String(d.part), d.bytes ?? 0, d.at ?? Date.now());
+      changed();
+    } else if (d.type === "media-progress" && d.id) {
+      if (d.done || (d.total && (d.loaded ?? 0) >= d.total)) progress.delete(d.id);
+      else progress.set(d.id, { loaded: d.loaded ?? 0, total: d.total ?? 0 });
+      progressChanged();
+    } else if (d.type === "media-net" && typeof d.bytes === "number") {
+      // What the service worker really fetched from the network for media, for Network usage. A file opened from this
+      // device costs nothing here.
+      countReceived(d.bytes, true);
+    } else if (d.type === "media-dropped" && d.id) {
+      files?.delete(d.id);
+      changed();
+    }
+  });
+}
+
+// ----- Fetching a file ahead of time -----
+
+// Videos and documents that auto-download allows, and ones tapped to download, are read through once in the background,
+// one at a time, so they open at once and without a network later. Reading the whole response is enough: the service
+// worker keeps each part as it goes.
+const queue: { src: string; resolve: () => void }[] = [];
+const queued = new Set<string>();
+let running = false;
+let current: AbortController | null = null;
+let currentSrc: string | null = null;
+
+export function prefetchMedia(src: string): Promise<void> {
+  if (typeof window === "undefined" || queued.has(src)) return Promise.resolve();
+  queued.add(src);
+  return new Promise<void>((resolve) => {
+    queue.push({ src, resolve });
+    void pump();
+  });
+}
+
+export function cancelPrefetch(src: string): void {
+  const at = queue.findIndex((q) => q.src === src);
+  if (at >= 0) {
+    queue.splice(at, 1)[0].resolve();
+    queued.delete(src);
+  }
+  if (currentSrc === src) current?.abort();
+}
+
+async function pump() {
+  if (running) return;
+  running = true;
+  while (queue.length) {
+    const next = queue.shift()!;
+    current = new AbortController();
+    currentSrc = next.src;
+    try {
+      const res = await fetch(next.src, { credentials: "same-origin", signal: current.signal });
+      const reader = res.body?.getReader();
+      if (reader) for (;;) if ((await reader.read()).done) break;
+    } catch {
+      // Stopped, or offline: it can be tapped again later.
+    }
+    queued.delete(next.src);
+    currentSrc = null;
+    next.resolve();
+  }
+  running = false;
+}

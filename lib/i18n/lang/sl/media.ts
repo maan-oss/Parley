@@ -276,4 +276,19 @@ export const sl: Translation<typeof en> = {
   "sticker.name.deal": "Dogovorjeno",
   "sticker.name.thumbsDown": "Palec dol",
   "sticker.name.crown": "Krona",
+  "hd.label": "HD quality", // en
+  "hd.on": "Sending in HD quality", // en
+  "hd.off": "Send in HD quality", // en
+  "hd.hintOnTitle": "HD quality", // en
+  "hd.hintOn": "sharper, takes more data", // en
+  "hd.hintOffTitle": "Standard quality", // en
+  "hd.hintOff": "smaller, quicker to send", // en
+  "preparingVideo": "Preparing", // en
+  "photosSize_one": "{count} photo · {size}", // en
+  "photosSize_other": "{count} photos · {size}", // en
+  "tapToLoadSize": "Tap to load · {size}", // en
+  "videoSend.sizeTitle": "About how big it goes", // en
+  "videoSend.about": "about {size}", // en
+  "downloading": "Downloading, {percent}", // en
+  "stopDownload": "Stop download", // en
 };
