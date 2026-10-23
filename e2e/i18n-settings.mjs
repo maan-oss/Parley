@@ -120,7 +120,7 @@ const L = {
     appearance: { title: "Apparence", theme: "Thème" },
     accessibility: { title: "Accessibilité", motion: "Réduire les animations", size: "Taille du texte", larger: "Grande" },
     storage: { title: "Vos données", saved: "Enregistré pour votre compte", texts: "Messages texte", download: /^Télécharger mes données/ },
-    help: { title: "Aide et informations", again: /^Configurer Parley à nouveau/, faq: /^Comment trouver quelqu’un/, doesnt: "Ce que Parley ne fait pas encore", keys: /^Raccourcis clavier/ },
+    help: { title: "Aide et informations", again: /^Configurer Parley à nouveau/, faq: /^Comment trouver quelqu’un/, questions: "Questions fréquentes", keys: /^Raccourcis clavier/ },
     updates: { title: "Actualités", add: "Ajouter à mon statut", text: "Texte du statut", share: "Partager le statut", one: "1 statut ·", mine: "Mon statut, 1 statut", viewer: `Statut de ${FLEUR.name}`, noViews: "Pas encore de vues", close: "Fermer les statuts", theirs: new RegExp(`^${RAVI.name}\\s: `), status: "Bonjour de Paris" },
     broadcast: { title: "Nouvelle liste de diffusion", zero: "0 sur 256 sélectionnés", one: "1 sur 256 sélectionnés", next: "Suivant", name: "Nom de la liste", create: "Créer la liste de diffusion", empty: "Rien d’envoyé pour l’instant", info: "Infos de la liste de diffusion", subtitle: "Liste de diffusion · 1 destinataire", list: "Famille" },
     group: { search: "Rechercher des personnes", next: "Suivant", name: "Nom du groupe", create: "Créer le groupe", perms: "Autorisations du groupe", send: "Envoyer des messages", admins: "Admins seulement", summary: "Seuls les admins peuvent modifier les infos et écrire", group: "Équipe" },
@@ -138,7 +138,7 @@ const L = {
     appearance: { title: "रूप-रंग", theme: "थीम" },
     accessibility: { title: "सुलभता", motion: "एनिमेशन कम करें", size: "टेक्स्ट का साइज़", larger: "बड़ा" },
     storage: { title: "आपका डेटा", saved: "आपके खाते में सेव", texts: "टेक्स्ट मैसेज", download: /^मेरा डेटा डाउनलोड करें/ },
-    help: { title: "मदद और जानकारी", again: /^Parley फिर से सेट अप करें/, faq: /^मैं किसी को कैसे ढूँढूँ/, doesnt: "Parley अभी क्या नहीं करता", keys: /^कीबोर्ड शॉर्टकट/ },
+    help: { title: "मदद और जानकारी", again: /^Parley फिर से सेट अप करें/, faq: /^मैं किसी को कैसे ढूँढूँ/, questions: "आम सवाल", keys: /^कीबोर्ड शॉर्टकट/ },
     updates: { title: "अपडेट", add: "मेरे स्टेटस में जोड़ें", text: "स्टेटस का टेक्स्ट", share: "अपडेट शेयर करें", one: "1 अपडेट ·", mine: "मेरा स्टेटस, 1 अपडेट", viewer: `${RAVI.name} का अपडेट`, noViews: "अभी किसी ने नहीं देखा", close: "अपडेट बंद करें", theirs: new RegExp(`^${FLEUR.name}: `), status: "दिल्ली से नमस्ते" },
     broadcast: { title: "नई ब्रॉडकास्ट लिस्ट", zero: "256 में से 0 चुने गए", one: "256 में से 1 चुने गए", next: "आगे", name: "लिस्ट का नाम", create: "ब्रॉडकास्ट लिस्ट बनाएँ", empty: "अभी कुछ नहीं भेजा गया", info: "ब्रॉडकास्ट लिस्ट की जानकारी", subtitle: "ब्रॉडकास्ट लिस्ट · 1 प्राप्तकर्ता", list: "परिवार" },
     group: { search: "लोगों को खोजें", next: "आगे", name: "ग्रुप का नाम", create: "ग्रुप बनाएँ", perms: "ग्रुप की अनुमतियाँ", send: "मैसेज भेजना", admins: "सिर्फ़ एडमिन", summary: "सिर्फ़ एडमिन जानकारी बदल सकते हैं और मैसेज भेज सकते हैं", group: "टीम" },
@@ -281,7 +281,7 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: set up again`, page.getByRole("link", { name: s.help.again }).waitFor({ timeout: T }));
   await check(`${lang}: first question, open`, page.getByRole("button", { name: s.help.faq, expanded: true }).waitFor({ timeout: T }));
   await check(`${lang}: shortcuts row`, page.getByRole("button", { name: s.help.keys }).waitFor({ timeout: T }));
-  await check(`${lang}: what Parley doesn't do`, page.getByRole("heading", { name: s.help.doesnt, exact: true }).waitFor({ timeout: T }));
+  await check(`${lang}: the common questions`, page.getByRole("heading", { name: s.help.questions, exact: true }).waitFor({ timeout: T }));
   await noEnglish(page, lang, "Help");
 }
 
