@@ -462,6 +462,48 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS vault_media_user ON vault_media(user_id);
   CREATE INDEX IF NOT EXISTS vault_media_chat ON vault_media(chat_id);
 
+  -- Chat backup (lib/server/cloud-backup.ts, lib/e2e/cloud-backup.ts): one current backup per account, sealed in the browser.
+  -- The server keeps the sealed parts as blobs ("bk-<id>.<n>") and only what isn't secret: sizes, times, the format, how the
+  -- backup is protected (a recovery key or a passkey), the salts and the key check. A new backup stays 'pending' until every
+  -- part is in, and the one before it is kept until then.
+  CREATE TABLE IF NOT EXISTS backups (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    state TEXT NOT NULL,
+    version BIGINT NOT NULL,
+    mode TEXT NOT NULL,
+    key_salt TEXT NOT NULL,
+    key_check TEXT NOT NULL,
+    prf_id TEXT,
+    prf_salt TEXT,
+    data_salt TEXT NOT NULL,
+    compression TEXT NOT NULL,
+    device_id TEXT,
+    device TEXT NOT NULL,
+    made_at BIGINT NOT NULL,
+    created_at BIGINT NOT NULL,
+    completed_at BIGINT,
+    parts BIGINT NOT NULL DEFAULT 0,
+    size BIGINT NOT NULL DEFAULT 0,
+    touched_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS backups_user ON backups(user_id, state);
+  CREATE TABLE IF NOT EXISTS backup_parts (
+    backup_id TEXT NOT NULL REFERENCES backups(id) ON DELETE CASCADE,
+    idx BIGINT NOT NULL,
+    size BIGINT NOT NULL,
+    PRIMARY KEY (backup_id, idx)
+  );
+  -- How often to back up, whether videos' keys go in, Wi-Fi only, and which device makes the backups.
+  CREATE TABLE IF NOT EXISTS backup_settings (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    frequency TEXT NOT NULL,
+    videos BIGINT NOT NULL,
+    wifi_only BIGINT NOT NULL,
+    device_id TEXT,
+    updated_at BIGINT NOT NULL
+  );
+
   -- Files in parts (lib/server/uploads.ts, lib/e2e/chunks.ts). A file's media row holds no bytes; media_chunks says how many
   -- parts it takes and whether it is finished, and media_parts holds each part as it was sealed.
   CREATE TABLE IF NOT EXISTS media_chunks (

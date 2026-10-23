@@ -38,6 +38,10 @@ import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
 import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
 import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
 import { HISTORY_EVENT, HistoryShare } from "./history-share";
+import { BackupBoot } from "./backup-boot";
+
+// The account's chat backup changed (a "backup" event from the server).
+export const BACKUP_EVENT = "parley:backup";
 import { powerSaveOn, useBattery } from "./power";
 import { bumpMatched } from "./bump-store";
 
@@ -869,6 +873,10 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         case "vault":
           void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
           return;
+        case "backup":
+          // The chat backup screen, if it is open, asks the server again (components/parley/chat-backup.tsx).
+          window.dispatchEvent(new Event(BACKUP_EVENT));
+          return;
         case "connections":
           refreshRequests();
           window.dispatchEvent(new Event(CONNECTIONS_EVENT));
@@ -1331,6 +1339,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
                   <AccountLanguage lang={state.settings.language} onChange={setLanguage}>
                     {children}
                     <HistoryShare state={state} />
+                    <BackupBoot userId={state.me.id} />
                   </AccountLanguage>
                 </ToastsCtx.Provider>
               </TypingCtx.Provider>

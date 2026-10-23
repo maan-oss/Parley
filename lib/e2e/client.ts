@@ -75,6 +75,7 @@ let signedOut = false;
 // Set when this browser has just registered its keys, so the account's other devices are asked for the messages from
 // before it (lib/e2e/history.ts). Read once, by takeNewRegistration.
 let newlyRegistered = false;
+let registeredNow = false;
 export function takeNewRegistration(): boolean {
   const was = newlyRegistered;
   newlyRegistered = false;
@@ -145,6 +146,16 @@ export function safetyNumber(userIds: string[]): Promise<string> {
 
 // This browser's device, for the signed-in account. A device made for another account on this browser is not used: its
 // keys and read text are cleared first, so one account never reads with another's keys.
+// Resolves once ownDevice has set this browser's device up for the signed-in account, so work that reads the store for that
+// account (the chat backup's start, components/parley/backup-boot.tsx) never runs before another account's store is cleared.
+let deviceSet: () => void = () => {};
+const deviceSetUp = new Promise<void>((resolve) => {
+  deviceSet = resolve;
+});
+export function whenDeviceReady(): Promise<void> {
+  return deviceSetUp;
+}
+
 export function ownDevice(userId: string): Promise<Identity> {
   // A page that has signed out is only left by going to the sign-in page (which loads the app again), so nothing here may
   // make a device or open the store again.
@@ -162,7 +173,9 @@ export function ownDevice(userId: string): Promise<Identity> {
       }
       await setItem("kv", "owner", userId);
     }
-    return identityUnlocked();
+    const id = await identityUnlocked();
+    deviceSet();
+    return id;
   });
 }
 
@@ -230,6 +243,7 @@ async function registerUnlocked(account: Account, pickleKey: string, deviceId: s
   await setItem("kv", "account", account.pickle(pickleKey));
   await setItem("kv", "registered", deviceId);
   newlyRegistered = true;
+  registeredNow = true;
 }
 
 async function topUpUnlocked(account: Account, pickleKey: string, unclaimed: number) {
@@ -397,6 +411,33 @@ export async function rememberPlain(messageId: string, payload: Payload): Promis
     const record = mediaRecordOf(m);
     if (record) await rememberMediaKey(id, record);
   }
+}
+
+// Keeps the text of many messages at once, from a chat backup (lib/e2e/cloud-backup.ts), with the keys of their files. Only
+// messages this browser has no text for are written: what it has read itself, or was given by another device, is as new or
+// newer. Two store transactions for the whole batch. Returns how many were new here.
+export async function rememberPlainMany(entries: { id: string; p: Payload }[]): Promise<number> {
+  const held = await getItems<Payload>("plain", entries.map((e) => e.id));
+  const plain: [string, unknown][] = [];
+  const keys: [string, unknown][] = [];
+  for (const { id, p } of entries) {
+    if (held.has(id)) continue;
+    const { v, body, meta, media } = p;
+    plain.push([id, media === undefined ? { v, body, meta } : { v, body, meta, media }]);
+    for (const [mediaId, m] of Object.entries(media ?? {})) {
+      const record = mediaRecordOf(m);
+      if (record) keys.push([mediaId, record]);
+    }
+  }
+  await setItems("media", keys, false);
+  await setItems("plain", plain, false);
+  return plain.length;
+}
+
+// Whether this browser registered its keys during this visit: a browser that has just signed in. Unlike takeNewRegistration it
+// can be read any number of times (the chat backup's restore offer reads it, components/parley/backup-boot.tsx).
+export function registeredThisVisit(): boolean {
+  return registeredNow;
 }
 
 export async function plainFor(messageId: string): Promise<Payload | undefined> {

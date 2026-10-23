@@ -337,4 +337,21 @@ export const ps: Translation<typeof en> = {
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
+  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
+  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
+  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
+  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
+  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
+  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
+  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
+  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
+  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
+  "cloudBackup.none": "There’s no backup for this account.", // en
+  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
+  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
+  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
+  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
+  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
+  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
+  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
 };

@@ -14,10 +14,13 @@ export const SECTION_TITLES: Record<string, Key> = {
   payments: "settings.section.payments",
   // Opened from Your data, never from the list itself (SECTION_PARENTS).
   "manage-storage": "settings.section.manageStorage",
+  // Opened from Chats (SECTION_PARENTS).
+  "chat-backup": "settings.section.chatBackup",
   help: "settings.section.help",
 };
 
 // Pages opened from inside a section: on a computer the list keeps their section's row lit.
 export const SECTION_PARENTS: Record<string, string> = {
   "manage-storage": "storage",
+  "chat-backup": "chats",
 };

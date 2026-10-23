@@ -19,7 +19,7 @@ import { ackGroupKeys, fetchGroupKeys, groupSendTargets, shareGroupKeys } from "
 import type { GroupKeyRow } from "../protocol";
 import { ENVELOPE_VERSION, isDeviceId, isSessionId, parseGroupEnvelope, type EnvelopeEntry, type GroupKeyShare, type Payload } from "./envelope";
 import { E2EError, e2eCore, plainFor, rememberPlain, type Device } from "./client";
-import { getItem, setItem } from "./store";
+import { countOf, entriesPage, getItem, setItem } from "./store";
 
 // When a session is replaced, as Megolm recommends. The server refuses one well past either (lib/server/sender-keys.ts).
 const ROTATE_MESSAGES = 100;
@@ -307,6 +307,69 @@ export function groupKeyFor(messageId: string): Promise<GroupKeyShare | null> {
     } finally {
       session.free();
     }
+  });
+}
+
+// ----- Chat backup -----
+
+// A group session this device reads with, as a chat backup carries it (lib/e2e/cloud-backup.ts): whose session it is, for which
+// chat, its id, and its key exported from the first index this device knows. Only sessions to read with are ever exported: this
+// device's own sending session stays here, since two devices sending on one session would reuse its message keys.
+export interface BackupSession {
+  sender: string;
+  sd: string;
+  chat: string;
+  s: string;
+  k: string;
+}
+
+const IN_PREFIX = "mg-in:";
+
+// How many sessions to read with this device holds.
+export function inboundCount(): Promise<number> {
+  return countOf("sessions", IN_PREFIX);
+}
+
+// One page of the sessions to read with, exported, after the store key `after` (from the start when null). Returns the page
+// and the key to go on from (null at the end). Each page holds the encryption lock only while it is read.
+export function exportInbound(after: string | null, limit: number): Promise<{ rows: BackupSession[]; next: string | null; seen: number }> {
+  return e2eCore.exclusive(async () => {
+    const page = await entriesPage("sessions", after, limit, IN_PREFIX);
+    if (page.length === 0) return { rows: [], next: null, seen: 0 };
+    const olm = await e2eCore.olm();
+    const self = await e2eCore.device();
+    const rows: BackupSession[] = [];
+    for (const [key, value] of page) {
+      const held = value as Inbound;
+      const s = key.split(":").pop() ?? "";
+      if (!held || typeof held.pickle !== "string" || !isSessionId(s)) continue;
+      const session = new olm.InboundGroupSession();
+      try {
+        session.unpickle(self.pickleKey, held.pickle);
+        rows.push({ sender: held.sender, sd: held.sd, chat: held.chat, s, k: session.export_session(session.first_known_index()) });
+      } catch {
+        // A session that no longer opens is left out.
+      } finally {
+        session.free();
+      }
+    }
+    return { rows, next: page.length < limit ? null : page[page.length - 1][0], seen: page.length };
+  });
+}
+
+// Keeps the sessions a restored backup carried, for this device. Each must be the session it says (its id is checked against
+// the key) and is kept for the sender, device and chat it was filed under, as a session shared over Olm would be. One held
+// already stays, unless the backup's opens from an earlier index. Returns how many were new or wider here.
+export function importInbound(rows: BackupSession[]): Promise<number> {
+  return e2eCore.exclusive(async () => {
+    const olm = await e2eCore.olm();
+    const self = await e2eCore.device();
+    let kept = 0;
+    for (const r of rows) {
+      if (!r || typeof r.sender !== "string" || !isDeviceId(r.sd) || typeof r.chat !== "string" || !isSessionId(r.s) || typeof r.k !== "string") continue;
+      if (await keepInbound(olm, self.pickleKey, r.k, true, { chat: r.chat, sender: r.sender, sd: r.sd }, r.s)) kept += 1;
+    }
+    return kept;
   });
 }
 

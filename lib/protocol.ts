@@ -138,3 +138,6 @@ export type ServerEvent =
   // Recent messages of a group were shared with you as you were added (lib/server/member-share.ts). Each of your devices fetches
   // the sealed share and opens it; the event carries no content.
   | { type: "groupShare" };
+  // The account's chat backup changed: a new one finished, its settings changed, or it was turned off (lib/server/cloud-backup.ts).
+  // Screens that show it ask the server again; the event carries nothing.
+  | { type: "backup" };

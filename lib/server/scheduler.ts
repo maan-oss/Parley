@@ -6,6 +6,7 @@ import { pushToUser } from "./push";
 import { sweepStatuses } from "./statuses";
 import { deliverDue } from "./scheduled";
 import { sweepStaleUploads } from "./uploads";
+import { sweepStaleBackups } from "./cloud-backup";
 import { sweepAttempts } from "./security";
 import { sweepGuests } from "./guests";
 import { inAnyCall } from "./calls";
@@ -136,6 +137,7 @@ export function startScheduler() {
       }
       try {
         await sweepStaleUploads();
+        await sweepStaleBackups();
         await sweepAttempts();
       } catch (err) {
         console.error("upload and attempt sweep", err);
