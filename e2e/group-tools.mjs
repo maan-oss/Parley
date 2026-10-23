@@ -154,7 +154,8 @@ const editDoc = (id, fn) =>
   withDb(async (db) => {
     const doc = JSON.parse((await db.one("SELECT json FROM docs WHERE user_id = ?", id)).json);
     fn(doc);
-    await db.run("UPDATE docs SET json = ? WHERE user_id = ?", JSON.stringify(doc), id);
+    // The saved copy's rev moves on as well: a device's copy takes what changed at its next sync (lib/server/sync.ts).
+    await db.run("UPDATE docs SET json = ?, rev = nextval('message_rev') WHERE user_id = ?", JSON.stringify(doc), id);
   });
 const SEALED = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 // The ids of the chat rows a list shows, in order.
@@ -401,8 +402,12 @@ try {
     const row = await db.one("SELECT json FROM messages WHERE user_id = ? AND id = ?", annId, helloId);
     const m = JSON.parse(row.json);
     m.createdAt = back;
-    await db.run("UPDATE messages SET created_at = ?, json = ? WHERE user_id = ? AND id = ?", back, JSON.stringify(m), annId, helloId);
-    await db.run("UPDATE docs SET json = json WHERE user_id = ?", annId);
+    // A new rev as well, so a device's copy takes the moved message at its next sync (lib/sync.ts): a change the server
+    // makes always takes a rev.
+    // A new rev, and the saved copy's rev moved up to it: the sync sends what is at or below the copy's rev (lib/server/sync.ts).
+    const bumped = Number((await db.one("SELECT nextval('message_rev') AS n")).n);
+    await db.run("UPDATE messages SET created_at = ?, json = ?, rev = ? WHERE user_id = ? AND id = ?", back, JSON.stringify(m), bumped, annId, helloId);
+    await db.run("UPDATE docs SET json = json, rev = GREATEST(rev, ?) WHERE user_id = ?", bumped, annId);
   });
   await A.goto(groupUrl);
   await composer(A).waitFor({ timeout: T });
