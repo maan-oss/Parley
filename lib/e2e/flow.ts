@@ -292,6 +292,27 @@ export async function openMessage(m: Message): Promise<Message> {
   return { ...rest, body: payload.body, meta };
 }
 
+// A message as openMessage gives it, for one that may have been edited since this browser last read it (a delta sync,
+// lib/sync-client.ts): its envelope is opened afresh first, since the text kept here is the one from before the edit. An
+// envelope this browser has opened already can't be opened twice, so then the kept text stands (it is the newest one).
+export async function openEdited(m: Message): Promise<Message> {
+  if (!m.cipher || m.deleted || !m.edited) return openMessage(m);
+  const { cipher, ...rest } = m;
+  const payload = isGroupCipher(cipher) ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher, true) : await openEnvelope(m.id, m.senderId, cipher, true);
+  if (!payload) return openMessage(m);
+  return { ...rest, body: payload.body, meta: { ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined } };
+}
+
+// A message this browser couldn't open, opened from text kept here since (earlier messages shared by another device, or
+// Ask again), or null when there is none yet.
+export async function openFromKept(m: Message): Promise<Message | null> {
+  const payload = await plainFor(m.id);
+  if (!payload) return null;
+  const { undecryptable: _, ...clear } = m.meta;
+  void _;
+  return { ...m, body: payload.body, meta: { ...(payload.meta as Meta), ...clear } };
+}
+
 // An update as this browser shows it. An encrypted update is opened with the key its envelope carries, and its words, look and
 // file keys become this browser's. The file keys go to the store the service worker reads (lib/e2e/media.ts), so its picture or
 // clip opens. An update this browser can't open stays, marked undecryptable, until it has a key. An update sent in the clear is
@@ -329,8 +350,8 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
   const out: Op[] = [];
   for (const op of ops) {
     if (op.type === "chat" && op.patch.draftCipher !== undefined) {
-      const { draftCipher, ...rest } = op.patch;
-      out.push({ ...op, patch: { ...rest, draft: await openDraft(op.chatId, draftCipher, ctx.userId) } });
+      // The sealed draft stays beside the opened one, so the chat compares equal to the server's at the next sync (lib/sync.ts).
+      out.push({ ...op, patch: { ...op.patch, draft: await openDraft(op.chatId, op.patch.draftCipher, ctx.userId) } });
     } else if (op.type === "insert" && op.message.cipher) {
       out.push({ ...op, message: await openMessage(op.message) });
     } else if (op.type === "broadcastMessage" && op.message.cipher) {
@@ -371,9 +392,10 @@ export async function openState(state: State): Promise<State> {
     messages[chatId] = await Promise.all(list.map(openMessage));
   }
   const chats: Chat[] = [];
-  for (const { draftCipher, ...chat } of state.chats) {
+  for (const chat of state.chats) {
+    // The sealed draft stays beside the opened one, so the chat compares equal to the server's at the next sync (lib/sync.ts).
     const opened = await openChatText(chat, state.settings.language);
-    chats.push({ ...opened, draft: await openDraft(chat.id, draftCipher ?? "", state.me.id) });
+    chats.push({ ...opened, draft: await openDraft(chat.id, chat.draftCipher ?? "", state.me.id) });
   }
   const statuses: Status[] = [];
   for (const s of state.statuses) statuses.push(await openStatus(s));

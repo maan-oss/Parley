@@ -138,7 +138,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       dir={dir}
       className={`${sora.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased`}
-      style={{ "--font-stack": fontStack } as CSSProperties}
+      style={{ "--font-stack": fontStack, colorScheme: "light" } as CSSProperties}
       suppressHydrationWarning
     >
       <head>

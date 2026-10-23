@@ -6,6 +6,8 @@ import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
 import { e2eAddKeys, e2eClaim, e2eDevices, e2eRegisterDevice, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
 import { clearAll, deleteItem, getItem, getItems, sealStore, setItem, setItems } from "./store";
+import { clearDeviceCopy, unsealDeviceCopy } from "../device-store";
+import { forgetKeptScreens } from "../sw-client";
 import { mediaRecordOf, rememberMediaKey, toBase64 } from "./media";
 
 // Topped up when the server holds fewer than this many one-time keys for this device.
@@ -151,6 +153,7 @@ export function ownDevice(userId: string): Promise<Identity> {
   if (leaving) return Promise.reject(new E2EError("session.signInAgain"));
   signedOut = false;
   sealStore(false);
+  unsealDeviceCopy();
   return exclusive(async () => {
     const owner = await getItem<string>("kv", "owner");
     if (owner !== userId) {
@@ -179,12 +182,16 @@ export function forgetDevice(): Promise<void> {
   signedOut = true;
   // Sealed at once, so nothing that is still decrypting can write after the wipe below.
   sealStore(true);
+  // The copy of the account the app opens from (lib/device-store.ts), and the screens the service worker keeps for it, go
+  // at once: they don't wait for the encryption work below, and without them nothing of the account opens here again.
+  const copyGone = Promise.all([clearDeviceCopy().catch(() => {}), forgetKeptScreens().catch(() => {})]);
   return exclusive(async () => {
     identityCache = null;
     deviceCache.clear();
     navigator.serviceWorker?.controller?.postMessage({ type: "forget" });
     await clearAll();
     await clearDeviceKept();
+    await copyGone;
   });
 }
 

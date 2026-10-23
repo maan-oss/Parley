@@ -654,6 +654,20 @@ export async function olderMessages(chatId: string, before: number): Promise<{ o
   return { ok: true, messages, more: list.length > messages.length };
 }
 
+// Messages this browser holds but couldn't open, as the server keeps them (sealed), so it can try them again once their
+// keys have come (a group session's key, earlier messages shared from another device, Ask again). The browser's copy on the
+// device keeps what it opened, not the envelopes, so it asks for these few again. Only the person's own copy is read.
+export async function sealedMessages(ids: string[]): Promise<Message[]> {
+  const userId = await requireUser();
+  if (!userId || !Array.isArray(ids) || ids.length === 0) return [];
+  const want = new Set(ids.filter((id) => typeof id === "string").slice(0, 500));
+  const doc = await readDoc(userId);
+  if (!doc) return [];
+  const found: Message[] = [];
+  for (const list of Object.values(doc.messages)) for (const m of list) if (want.has(m.id) && m.cipher) found.push(m);
+  return hydrateMessages(found);
+}
+
 // The card for the first link in a text message the browser is about to send. The message is sealed on the browser, so
 // this is the only place the link is read: the server fetches the page, keeps nothing, and the card goes into the message.
 export async function linkPreviewFor(url: string): Promise<LinkPreview | null> {

@@ -234,4 +234,7 @@ export const hu: Translation<typeof en> = {
   "requests.scam": "Possible scam", // en
   "requests.addedBy": "Added by {name} · Tap to review", // en
   "requests.reviewGroup": "Waiting for you to review", // en
+  "update.ready": "Update ready", // en
+  "update.restart": "Restart", // en
+  "update.later": "Not now", // en
 };

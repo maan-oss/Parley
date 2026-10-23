@@ -1,6 +1,6 @@
 // The browser's own store for encryption: the device's keys, its sessions with other devices, the text it has
 // already read, and the keys of the files in messages. Kept in IndexedDB, which the service worker can read too
-// (public/sw.js decrypts media from the same database). If IndexedDB isn't there, it falls back to memory for
+// (public/sw-core.js decrypts media from the same database). If IndexedDB isn't there, it falls back to memory for
 // this visit: encrypted messages still work until the page is closed.
 
 const E2E_DB = "parley-e2e";

@@ -1,7 +1,7 @@
 import { parseLang, t } from "../i18n";
 import { normaliseState } from "../defaults";
 import { all, one, run } from "./pg";
-import { moveLegacyMessages } from "./docs";
+import { moveLegacyMessages, pruneGone } from "./docs";
 import { pushToUser } from "./push";
 import { sweepStatuses } from "./statuses";
 import { deliverDue } from "./scheduled";
@@ -124,11 +124,13 @@ export function startScheduler() {
       } catch (err) {
         console.error("upload and attempt sweep", err);
       }
-      // Group messages' sealed copies nobody keeps any more, and old group session records, every ten minutes.
+      // Group messages' sealed copies nobody keeps any more, and old group session records, every ten minutes. The notes of
+      // removed messages that delta sync reads (lib/server/sync.ts) go after 30 days, at the same time.
       if (Date.now() - groupsSweptAt > 10 * 60_000) {
         groupsSweptAt = Date.now();
         try {
           await sweepGroupData();
+          await pruneGone();
         } catch (err) {
           console.error("group sweep", err);
         }

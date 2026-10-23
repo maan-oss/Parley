@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Building2, CalendarDays, Check, Flag, LogOut, ShieldAlert, ShieldQuestion, Trash2, UserRoundPlus, UserX, Users } from "lucide-react";
@@ -186,7 +186,7 @@ export function GroupSafetyCard({ chat }: { chat: Chat }) {
   const { state, act, toast, sync, chat: chatById } = useApp();
   const i18n = useI18n();
   const { t, locale, errorText } = i18n;
-  const router = useRouter();
+  const router = useAppRouter();
   const [busy, setBusy] = useState(false);
   const [now] = useState(() => Date.now());
   const screen = chat.screen;

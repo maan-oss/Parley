@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { JUMP_EVENT, useAppRouter } from "./app-nav";
 import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, type PinFor } from "@/lib/message-policy";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -76,7 +76,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // A voice chat going on in this group docks over the composer.
   const voiceChat = useVoiceChat(chatId);
   const { t, lang, locale, dir, format, errorText } = useI18n();
-  const router = useRouter();
+  const router = useAppRouter();
   const desktop = useIsDesktop();
   const calm = useCalmMotion();
   const reduceMotion = usePrefersReducedMotion() || calm;
@@ -306,28 +306,34 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chatId, shown]);
 
-  // A link to one message (from Starred messages) opens the chat there and lights that row up.
+  // A link to one message (from Starred messages, or a search) opens the chat there and lights that row up. A link to a
+  // message of the chat already open moves in place (app-nav.ts), which says so with JUMP_EVENT.
   useEffect(() => {
     if (!shown) return;
-    const hash = window.location.hash;
-    if (!hash.startsWith("#m-")) return;
-    const id = hash.slice(3);
-    if (document.getElementById(hash.slice(1))) {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
-    } else {
-      // Older than the drawn window: draw it, then scroll to it.
-      if (indexOf(id) < 0) return;
-      window.setTimeout(() => {
-        pinTo(id);
-        requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" })));
-      }, 0);
-    }
-    window.clearTimeout(flashTimer.current);
-    flashTimer.current = window.setTimeout(() => {
-      setFlashId(id);
-      flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
-    }, 120);
-    // Runs once when the chat opens with a link to a message; the helpers it reads are current at that moment.
+    const jump = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#m-")) return;
+      const id = hash.slice(3);
+      if (document.getElementById(hash.slice(1))) {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
+      } else {
+        // Older than the drawn window: draw it, then scroll to it.
+        if (indexOf(id) < 0) return;
+        window.setTimeout(() => {
+          pinTo(id);
+          requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" })));
+        }, 0);
+      }
+      window.clearTimeout(flashTimer.current);
+      flashTimer.current = window.setTimeout(() => {
+        setFlashId(id);
+        flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
+      }, 120);
+    };
+    jump();
+    window.addEventListener(JUMP_EVENT, jump);
+    return () => window.removeEventListener(JUMP_EVENT, jump);
+    // Runs when the chat opens with a link to a message; the helpers it reads are current at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chatId, shown]);
 

@@ -36,14 +36,16 @@ import { MARK } from "./mark";
 import { buzz } from "@/lib/buzz";
 import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
+import { drawingFromDevice } from "./first-draw";
 
 // Lists rise in row by row the first time they show in a visit, not every time a screen is opened again: the
 // second visit to Calls should feel instant, as it does in WhatsApp. `key` names the list. A list that comes with the page
 // itself (the server drew it) shows at once instead: rising in would hide rows the page already has until the app's code
 // has loaded and started, which on a slow phone is seconds. The page is marked hydrated once it has (root-motion.tsx).
 const shownLists = new Set<string>();
+// The same goes for a screen drawn from this device's copy as the app starts (first-draw.ts): it stands in for the server's.
 export function useFirstShow(key: string) {
-  const [first] = useState(() => !shownLists.has(key) && typeof document !== "undefined" && document.documentElement.dataset.hydrated === "true");
+  const [first] = useState(() => !drawingFromDevice() && !shownLists.has(key) && typeof document !== "undefined" && document.documentElement.dataset.hydrated === "true");
   useEffect(() => {
     shownLists.add(key);
   }, [key]);

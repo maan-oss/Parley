@@ -1,14 +1,259 @@
-// Parley service worker: shows alerts that arrive while Parley isn't open, and opens the right chat when one is tapped.
-// It also opens the encrypted files in messages for the page, and keeps them on this device (below).
+// Parley service worker: keeps the app itself on this device, so it opens at once and without a network (below); shows
+// alerts that arrive while Parley isn't open, and opens the right chat when one is tapped; and opens the encrypted files in
+// messages for the page, and keeps them on this device (further down).
 // The server writes each alert in the language the person reads Parley in (lib/server/push.ts and its callers),
 // so nothing here needs translating. The only fallback title is the name Parley, which stays as it is.
+//
+// app/sw.js/route.ts serves this file as /sw.js with the build it belongs to written in front: self.PARLEY_BUILD (the build's
+// id) and self.PARLEY_FILES (every script and stylesheet of the build). Without them (in development) the app isn't kept.
+
+// ----- The app, kept on this device -----
+//
+// Each build's files are kept in a cache of their own (APP_CACHE): the screens below as the server draws them without the
+// state (each says id="parley-shell"; the app draws from the device's copy, lib/device-store.ts), the scripts, styles and
+// fonts those screens load, and libolm's code. A new build's worker fills its cache completely before it may take over,
+// taking what is unchanged from the build before, so the app is never a mix of two builds. It then waits until Parley is next
+// opened, or until the page asks it to take over (lib/sw-client.ts). The build before stays kept too, for any tab still
+// running it.
+const BUILD = self.PARLEY_BUILD || "";
+const FILES = Array.isArray(self.PARLEY_FILES) ? self.PARLEY_FILES : [];
+const APP_PREFIX = "parley-app-";
+const APP_CACHE = APP_PREFIX + BUILD;
+// Stickers and other files from public/, kept as they are first shown.
+const PUBLIC_CACHE = "parley-public-v1";
+// Profile photos and link pictures (files that aren't end to end encrypted), kept as they are first shown, so avatars show
+// without a network. Cleared on sign-out (lib/sw-client.ts forgetKeptScreens).
+const PHOTO_CACHE = "parley-photos-v1";
+// The screens kept: each tab's. A chat opens from the chats screen (it draws the chat from the address).
+const SHELLS = ["/chats", "/people", "/calls", "/settings", "/updates"];
+const SHELL_PREFIX = "/__parley-shell";
+const BUILT_KEY = "/__parley-built";
+// Kept with every build, whatever its screens load.
+const ALWAYS = ["/e2e/olm.wasm", "/icon-192.png", "/icon.svg", "/manifest.webmanifest"];
+// The app's own addresses, which open from a kept screen.
+const APP_PATH = /^\/(?:chats|people|calls|settings|updates|communities|starred|new|imports)(?:\/|$)/;
+
+const shellUrl = (path) => new URL(SHELL_PREFIX + path, self.location.origin).href;
+
+// The kept screen an address opens from: the chats screen for anything in the chats area, a tab's screen for that tab.
+function shellFor(pathname) {
+  if (pathname === "/chats" || pathname.startsWith("/chats/")) return "/chats";
+  return SHELLS.includes(pathname) ? pathname : null;
+}
+
+// Whether this device keeps a copy of the account (lib/device-store.ts). Without one, pages come from the network as
+// before, since a kept screen has nothing to draw.
+function hasCopy() {
+  return new Promise((resolve) => {
+    let req;
+    try {
+      req = indexedDB.open("parley-device", 1);
+    } catch {
+      return resolve(false);
+    }
+    req.onupgradeneeded = () => {
+      for (const name of ["meta", "tails", "chunks"]) if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name);
+    };
+    req.onerror = req.onblocked = () => resolve(false);
+    req.onsuccess = () => {
+      const db = req.result;
+      try {
+        const get = db.transaction("meta", "readonly").objectStore("meta").get("head");
+        get.onsuccess = () => {
+          db.close();
+          resolve(!!get.result);
+        };
+        get.onerror = () => {
+          db.close();
+          resolve(false);
+        };
+      } catch {
+        db.close();
+        resolve(false);
+      }
+    };
+  });
+}
+
+// A screen as the server draws it for this device's copy, and the files it loads. Null when the server sent something else
+// (the sign-in page, for someone signed out).
+async function fetchShell(path) {
+  const res = await fetch(path, { headers: { "X-Parley-Shell": "1", Accept: "text/html" }, credentials: "same-origin", cache: "no-store" });
+  if (!res.ok) return null;
+  const html = await res.text();
+  if (!html.includes('id="parley-shell"')) return null;
+  const files = new Set();
+  for (const m of html.matchAll(/\/_next\/static\/[A-Za-z0-9_\-./~%]+?\.(?:js|css|woff2)/g)) files.add(m[0]);
+  return { html, files: [...files] };
+}
+
+// Puts a file in `cache`: from any cache that already has it (the build before), or from the network.
+async function keepFile(cache, url) {
+  if (await cache.match(url, { ignoreVary: true })) return;
+  const kept = await caches.match(url, { ignoreVary: true });
+  if (kept) return cache.put(url, kept);
+  const res = await fetch(url, { credentials: "same-origin" });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  await cache.put(url, res);
+}
+
+// `strict`: one file that can't be kept fails it all (an install, which must be whole). Otherwise each is tried on its own.
+async function keepAll(cache, urls, at = 4, strict = true) {
+  const list = [...urls];
+  const work = Array.from({ length: Math.min(at, list.length) }, async () => {
+    for (let url = list.shift(); url; url = list.shift()) {
+      if (strict) await keepFile(cache, url);
+      else await keepFile(cache, url).catch(() => undefined);
+    }
+  });
+  await Promise.all(work);
+}
+
+// The screens of this build for the signed-in account, and what they load. Returns false when nobody is signed in.
+async function keepShells(fresh) {
+  if (!BUILD) return false;
+  const cache = await caches.open(APP_CACHE);
+  if (!fresh && (await cache.match(shellUrl("/chats")))) return true;
+  const shells = [];
+  for (const path of SHELLS) {
+    const shell = await fetchShell(path);
+    if (!shell) return false;
+    shells.push([path, shell]);
+  }
+  await keepAll(cache, [...new Set([...ALWAYS, ...shells.flatMap(([, s]) => s.files)])]);
+  for (const [path, shell] of shells) {
+    await cache.put(shellUrl(path), new Response(shell.html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } }));
+  }
+  return true;
+}
+
+async function installBuild() {
+  const cache = await caches.open(APP_CACHE);
+  await cache.put(BUILT_KEY, new Response(String(Date.now())));
+  // Everything a screen loads must be here before this build may take over; a failure fails the install, and the browser
+  // tries again later. Nobody signed in: only the files every build keeps; the screens come once someone signs in.
+  const signedIn = await keepShells(true);
+  if (!signedIn) await keepAll(cache, ALWAYS);
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(self.skipWaiting());
+  if (!BUILD) {
+    event.waitUntil(self.skipWaiting());
+    return;
+  }
+  event.waitUntil(
+    (async () => {
+      // The first build to keep the app has no earlier one to wait for: the worker before it kept no screens.
+      const first = !(await caches.keys()).some((name) => name.startsWith(APP_PREFIX) && name !== APP_CACHE);
+      await installBuild();
+      if (first) await self.skipWaiting();
+    })(),
+  );
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      // This build's cache and the one before it stay (a tab may still run it); older ones go.
+      if (BUILD) {
+        const builds = [];
+        for (const name of await caches.keys()) {
+          if (!name.startsWith(APP_PREFIX) || name === APP_CACHE) continue;
+          const at = await (await caches.open(name)).match(BUILT_KEY);
+          builds.push([name, at ? Number(await at.text()) || 0 : 0]);
+        }
+        builds.sort((a, b) => b[1] - a[1]);
+        for (const [name] of builds.slice(1)) await caches.delete(name);
+      }
+      await self.clients.claim();
+    })(),
+  );
 });
+
+// A kept screen, as a fresh response.
+async function keptShell(path) {
+  if (!BUILD) return null;
+  const cache = await caches.open(APP_CACHE);
+  return (await cache.match(shellUrl(path))) ?? null;
+}
+
+// Opening a page of the app. With a copy of the account on this device, the app's screens open from here at once; the app
+// then asks the server only for what changed. Without one, or for any other page, the network as usual, falling back to a
+// kept screen when there is no network.
+async function navigate(request, url) {
+  const path = url.pathname;
+  const copy = await hasCopy();
+  // The landing page is for people who aren't signed in: with a copy, Parley opens on the chats.
+  if (path === "/" && copy && (await keptShell("/chats"))) return Response.redirect(new URL("/chats", self.location.origin).href, 302);
+  const shell = shellFor(path);
+  if (copy && shell) {
+    const hit = await keptShell(shell);
+    if (hit) return hit;
+  }
+  try {
+    return await fetch(request);
+  } catch (err) {
+    if (!APP_PATH.test(path) && path !== "/") throw err;
+    // No network: the screen that fits, or the chats.
+    if (shell) {
+      const hit = await keptShell(shell);
+      if (hit) return hit;
+    }
+    if (await keptShell("/chats")) return Response.redirect(new URL("/chats", self.location.origin).href, 302);
+    throw err;
+  }
+}
+
+// The build's own files never change under one address, so a kept one is served at once. One not kept yet is kept as it
+// comes, in this build's cache.
+async function staticFile(request) {
+  const hit = await caches.match(request, { ignoreVary: true, ignoreSearch: false });
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (res.ok && BUILD) {
+    const copy = res.clone();
+    void caches
+      .open(APP_CACHE)
+      .then((c) => c.put(request, copy))
+      .catch(() => undefined);
+  }
+  return res;
+}
+
+// Files from public/ (stickers): kept as first shown, served from here at once, and brought up to date in the background.
+async function publicFile(request) {
+  const cache = await caches.open(PUBLIC_CACHE);
+  const hit = await cache.match(request, { ignoreVary: true });
+  const fresh = fetch(request)
+    .then((res) => {
+      if (res.ok) void cache.put(request, res.clone()).catch(() => undefined);
+      return res;
+    })
+    .catch(() => null);
+  if (hit) return hit;
+  return (await fresh) ?? Response.error();
+}
+
+// A file that isn't end to end encrypted (a profile photo, a link's picture): from the network, and kept so it shows without
+// one. Only whole images are kept.
+async function plainMedia(request) {
+  try {
+    const res = await fetch(request);
+    const type = res.headers.get("Content-Type") ?? "";
+    if (res.status === 200 && type.startsWith("image/") && !request.headers.get("range")) {
+      const copy = res.clone();
+      void caches
+        .open(PHOTO_CACHE)
+        .then((c) => c.put(request.url, copy))
+        .catch(() => undefined);
+    }
+    return res;
+  } catch (err) {
+    const kept = await caches.match(request.url, { cacheName: PHOTO_CACHE });
+    if (kept) return kept;
+    throw err;
+  }
+}
 
 self.addEventListener("push", (event) => {
   let data = {};
@@ -70,7 +315,9 @@ const inflight = new Map();
 let cacheOpen = null;
 
 // The page asks for "forget" on sign-out, so files opened for the account that just left aren't held, and "drop" when it
-// takes files off this device (Manage storage).
+// takes files off this device (Manage storage). For the app itself (lib/sw-client.ts): "shells" once the account's copy is on
+// this device (again, `fresh`, after the language changes), "fill" for the rest of the build's code, "skip-waiting" to take
+// over now (Update ready), and "version", answered with this worker's build.
 self.addEventListener("message", (event) => {
   const d = event.data;
   if (d?.type === "forget") {
@@ -82,6 +329,14 @@ self.addEventListener("message", (event) => {
       decrypted.delete(id);
       checked.delete(id);
     }
+  } else if (d?.type === "shells") {
+    event.waitUntil(keepShells(!!d.fresh).catch(() => false));
+  } else if (d?.type === "fill") {
+    event.waitUntil(BUILD ? caches.open(APP_CACHE).then((cache) => keepAll(cache, FILES, 2, false)).catch(() => undefined) : Promise.resolve());
+  } else if (d?.type === "skip-waiting") {
+    event.waitUntil(self.skipWaiting());
+  } else if (d?.type === "version") {
+    event.ports?.[0]?.postMessage(BUILD);
   }
 });
 
@@ -487,7 +742,7 @@ async function serveMedia(request, id, clientId) {
   } catch {
     record = undefined;
   }
-  if (!record) return fetch(request);
+  if (!record) return plainMedia(request);
   if (record.format === 2) {
     try {
       return await serveLarge(request, id, record, clientId);
@@ -524,9 +779,23 @@ async function serveMedia(request, id, clientId) {
 }
 
 self.addEventListener("fetch", (event) => {
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith("/media/") || event.request.method !== "GET") return;
-  const id = decodeURIComponent(url.pathname.slice("/media/".length));
-  if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) return;
-  event.respondWith(serveMedia(event.request, id, event.clientId || event.resultingClientId));
+  const request = event.request;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || request.method !== "GET") return;
+  if (url.pathname.startsWith("/media/")) {
+    const id = decodeURIComponent(url.pathname.slice("/media/".length));
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) return;
+    event.respondWith(serveMedia(request, id, event.clientId || event.resultingClientId));
+    return;
+  }
+  if (!BUILD) return;
+  if (request.mode === "navigate") {
+    if (APP_PATH.test(url.pathname) || url.pathname === "/") event.respondWith(navigate(request, url));
+    return;
+  }
+  if (url.pathname.startsWith("/_next/static/") || ALWAYS.includes(url.pathname)) {
+    event.respondWith(staticFile(request));
+    return;
+  }
+  if (url.pathname.startsWith("/stickers/")) event.respondWith(publicFile(request));
 });

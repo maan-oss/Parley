@@ -1,4 +1,4 @@
-// Media kept on this device. public/sw.js keeps each file's sealed parts (the bytes exactly as the server stores them,
+// Media kept on this device. public/sw-core.js keeps each file's sealed parts (the bytes exactly as the server stores them,
 // still encrypted) in the Cache Storage cache MEDIA_CACHE the first time it fetches them, and opens them from there after
 // that, so a photo seen once never downloads again. An upload keeps the parts it sends there too (components/parley/
 // upload.ts), so a sender never downloads their own photo either. This module is the page's side of it: what is on this
@@ -10,7 +10,7 @@ import { getItem, setItem } from "@/lib/e2e/store";
 import { countReceived } from "@/lib/usage";
 
 export const MEDIA_CACHE = "parley-media-v1";
-// The made-up address each kept part is filed under. It is never fetched from the network; public/sw.js builds the same one.
+// The made-up address each kept part is filed under. It is never fetched from the network; public/sw-core.js builds the same one.
 // A file in parts (format 2) keeps part 0, 1, 2…; a file sent in one request keeps "w", the whole sealed file.
 const PREFIX = "/__parley-media/";
 export type PartName = number | "w";

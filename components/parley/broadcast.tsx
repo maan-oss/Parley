@@ -2,7 +2,7 @@
 
 import { serverNow } from "@/lib/clock";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useAppRouter } from "./app-nav";
 import { copyToClipboard } from "@/lib/clipboard";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -151,7 +151,7 @@ function RecipientPicker({ people, picked, onChange }: { people: User[] | null; 
 export function NewBroadcast() {
   const { state, act } = useApp();
   const t = useT();
-  const router = useRouter();
+  const router = useAppRouter();
   const [step, setStep] = useState<1 | 2>(1);
   const [picked, setPicked] = useState<Id[]>([]);
   const [name, setName] = useState("");
@@ -288,7 +288,7 @@ function RecipientsForm({ list, onDone }: { list: BroadcastList; onDone: () => v
 function useListActions(list: BroadcastList | undefined) {
   const { act, toast } = useApp();
   const t = useT();
-  const router = useRouter();
+  const router = useAppRouter();
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [editing, setEditing] = useState<null | "name" | "recipients">(null);
   const remove = () => {
@@ -397,7 +397,7 @@ function useListUploads(listId: Id) {
 export function BroadcastThread({ listId, className }: { listId: Id; className?: string }) {
   const { state, act, toast } = useApp();
   const { t, format: f, dir } = useI18n();
-  const router = useRouter();
+  const router = useAppRouter();
   const desktop = useIsDesktop();
   const list = state.broadcasts.find((b) => b.id === listId);
   const messages = useMemo(() => state.messages[listId] ?? [], [state.messages, listId]);
@@ -622,7 +622,7 @@ function BroadcastInfoSheet({ message, list, onClose }: { message: Message | nul
 export function BroadcastInfo({ listId, className }: { listId: Id; className?: string }) {
   const { state, toast, sync } = useApp();
   const { t, format: f, errorText } = useI18n();
-  const router = useRouter();
+  const router = useAppRouter();
   const list = state.broadcasts.find((b) => b.id === listId);
   const actions = useListActions(list);
   const [scrolled, setScrolled] = useState(false);

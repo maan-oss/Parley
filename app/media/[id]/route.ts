@@ -60,7 +60,7 @@ function spanOf(header: string | null, size: number): Span | "unsatisfiable" {
 }
 
 // A file in parts is served as the ciphertext it is stored as (the server holds no key). The service worker opens it
-// (public/sw.js), asking for the byte ranges of the parts it needs. Parts are read one at a time as the body goes out.
+// (public/sw-core.js), asking for the byte ranges of the parts it needs. Parts are read one at a time as the body goes out.
 function serveChunked(request: Request, id: string, file: ChunkedFile): Response {
   if (!file.complete) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
   const total = sealedBytes(file.size);

@@ -1,6 +1,6 @@
 import { newestPage } from "../message-pages";
 import { usersFor } from "./accounts";
-import { readDoc } from "./docs";
+import { readDocAt } from "./docs";
 import { groupFieldsFor } from "./engine";
 import { statusesFor } from "./statuses";
 import { meetOf } from "./meet-profile";
@@ -8,6 +8,7 @@ import { callMax } from "./sfu";
 import { hydrateState, senderKeysOn } from "./sender-keys";
 import { reduce } from "../ops";
 import { screensOf } from "./screening";
+import { syncCursor } from "./sync-epoch";
 import type { Chat, State } from "../types";
 
 // The state a signed-in person sees right now: their saved copy (brought up to date by readDoc, so settings
@@ -16,11 +17,13 @@ import type { Chat, State } from "../types";
 // How many messages of a chat the first load carries. The older ones come a page at a time (olderMessages).
 export const HISTORY_PAGE = Number(process.env.PARLEY_HISTORY_PAGE) || 200;
 
-// Every open of the app renders this, so its cost is a fixed handful of queries, run side by side where they don't depend on each
+// The projected copy with every message it holds (not yet paged or hydrated), and the rev its messages had reached when it
+// was read (lib/server/sync.ts). Its cost is a fixed handful of queries, run side by side where they don't depend on each
 // other, however many chats, groups and people the account has (usersFor, groupFieldsFor and statusesFor each batch theirs).
-export async function projectState(userId: string): Promise<State | null> {
-  const doc = await readDoc(userId);
-  if (!doc) return null;
+export async function projectBase(userId: string): Promise<{ state: State; rev: number } | null> {
+  const read = await readDocAt(userId);
+  if (!read) return null;
+  const doc = read.state;
   const groupIds = doc.chats.filter((c) => c.kind !== "direct").map((c) => c.id);
   const [statuses, groups, meet] = await Promise.all([
     // Status updates come from the statuses table, filtered by each owner's choice at this moment, so someone
@@ -59,15 +62,19 @@ export async function projectState(userId: string): Promise<State | null> {
   });
   // Applying the fresh profiles also refreshes each one-to-one chat's name, colour and photo.
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users });
-  // Group messages sealed once get their sealed copy back (lib/server/sender-keys.ts), and the browser learns whether
-  // to seal group messages that way.
-  const page = newestPage(state, HISTORY_PAGE);
   return {
-    ...page,
-    messages: await hydrateState(page.messages),
-    meet,
-    callMax: callMax(),
-    callRelay: !!process.env.PARLEY_TURN_URLS?.trim(),
-    senderKeys: senderKeysOn(),
+    // The browser learns whether to seal group messages once (lib/e2e/sender-keys.ts).
+    state: { ...state, meet, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), senderKeys: senderKeysOn() },
+    rev: read.rev,
   };
+}
+
+// Every open of the app without a copy on the device renders this. Each chat carries its newest page of messages; group
+// messages sealed once get their sealed copy back (lib/server/sender-keys.ts). `cursor` is where the browser's delta sync
+// starts from (lib/server/sync.ts).
+export async function projectState(userId: string): Promise<State | null> {
+  const base = await projectBase(userId);
+  if (!base) return null;
+  const page = newestPage(base.state, HISTORY_PAGE);
+  return { ...page, messages: await hydrateState(page.messages), cursor: await syncCursor(base.rev) };
 }
