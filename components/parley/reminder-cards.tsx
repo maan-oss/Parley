@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AlarmClock, CalendarDays, X } from "lucide-react";
 import { messagePreview } from "@/lib/preview";
-import { accountKey, onVaultKey } from "@/lib/import/vault";
 import { openWith } from "@/lib/e2e/secret";
 import type { Id, Reminder } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -18,17 +17,35 @@ import { openedContent, openedReminders, publishReminders, readContent, subscrib
 
 const DAY = 86_400_000;
 
+// The account's vault (lib/import/vault.ts) holds the key reminders are sealed with. It loads only once there is a reminder
+// to open, so the first screen doesn't carry it.
+const vault = () => import("@/lib/import/vault");
+
 // Opens the reminders the person's copy holds, as they change. Rendered once, in the app's layout (DueReminders).
 function useReminderSync(reminders: Reminder[]) {
   const [keyed, setKeyed] = useState(0);
+  const any = reminders.length > 0;
   // A device that gets the vault key later opens what it couldn't before.
-  useEffect(() => onVaultKey(() => setKeyed((n) => n + 1)), []);
+  useEffect(() => {
+    if (!any) return;
+    let off: (() => void) | undefined;
+    let alive = true;
+    void vault().then((m) => {
+      if (alive) off = m.onVaultKey(() => setKeyed((n) => n + 1));
+    });
+    return () => {
+      alive = false;
+      off?.();
+    };
+  }, [any]);
   useEffect(() => {
     let alive = true;
     const run = async () => {
       const waiting = reminders.filter((r) => !openedContent.get(r.cipher));
       if (waiting.length) {
-        const key = await accountKey(false).catch(() => null);
+        const key = await vault()
+          .then((m) => m.accountKey(false))
+          .catch(() => null);
         for (const r of waiting) openedContent.set(r.cipher, key ? readContent(await openWith(key, r.cipher)) : null);
       }
       if (alive) publishReminders(reminders);
