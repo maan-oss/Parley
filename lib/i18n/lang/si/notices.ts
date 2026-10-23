@@ -48,4 +48,11 @@ export const si: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "ඔබ මෙම ග්‍රූප් සැකසීම් වෙනස් කර, පරිපාලකයින්ට පමණක් මෙම ග්‍රූප් එකට අන් අය එකතු කිරීමට ඉඩ දුන්නා",
   "rule.addMembersAll": "{who} මෙම ග්‍රූප් සැකසීම් වෙනස් කර, සියලු සාමාජිකයින්ට මෙම ග්‍රූප් එකට අන් අය එකතු කිරීමට ඉඩ දුන්නා",
   "rule.addMembersAllYou": "ඔබ මෙම ග්‍රූප් සැකසීම් වෙනස් කර, සියලු සාමාජිකයින්ට මෙම ග්‍රූප් එකට අන් අය එකතු කිරීමට ඉඩ දුන්නා",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

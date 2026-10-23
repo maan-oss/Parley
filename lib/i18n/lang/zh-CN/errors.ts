@@ -173,7 +173,6 @@ export const zhCN: Translation<typeof en> = {
   "passkey.notFound": "该通行密钥未关联到你的账户。",
   "passkey.signInFailed": "该通行密钥无法使用。请重试，或使用密码登录。",
   "message.rsvpChoice": "该回复不是可选项之一。",
-  "message.eventGroupsOnly": "只能在群组中创建活动。",
   "message.eventTitle": "请为活动命名，最多 120 个字符。",
   "message.eventTime": "请选择尚未过去、且在两年内的时间。",
   "message.eventPlace": "地点太长。请控制在 120 个字符以内。",
@@ -325,6 +324,17 @@ export const zhCN: Translation<typeof en> = {
   "qr.photoUnreadable": "无法打开该照片。",
   "qr.cameraUnavailable": "摄像头不可用。请改为从照片中扫描。",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en

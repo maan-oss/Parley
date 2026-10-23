@@ -5,7 +5,10 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
 import { Fragment, createContext, memo, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, BarChart3, Camera, Check, CalendarDays, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
+import { AlarmClock, AlertCircle, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, FileText, Forward, Loader2, MapPin, MessageCircle, Mic, Pause, Pin, Play, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, Video, X } from "lucide-react";
+import { castAnswer, openAnswers, sealAnswer } from "@/lib/e2e/event";
+import { beforeLabel, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
+import { EventReminderSheet, useEventReminder, useReminderFor } from "./reminders";
 import { forwardedManyTimes } from "@/lib/forwarding";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
@@ -22,7 +25,7 @@ import { EVERYONE, isVideoNote, liveState, mentionLabels } from "@/lib/message-m
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
+import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion } from "./ui";
 import { TypingDots, placeLabel } from "./activity";
 import { VideoNoteBubble } from "./video-note";
 import { PaymentCard } from "./payments";
@@ -149,6 +152,8 @@ interface MessageRowProps {
   // A message forwarded many times with words in it: a round search button beside the bubble looks them up on the web
   // (the thread asks first, since the words then leave Parley).
   onSearchWeb?: () => void;
+  // The sender's member tag in a group ("Treasurer"), shown beside their name (components/parley/member-tags.tsx).
+  tag?: string;
 }
 
 // A row is drawn again only when what it shows changes: its message and the one it quotes, how it groups with its
@@ -174,6 +179,7 @@ export const MessageRow = memo(MessageRowView, (a, b) => {
     a.picked === b.picked &&
     a.pinned === b.pinned &&
     a.replyable === b.replyable &&
+    a.tag === b.tag &&
     !!a.onReactions === !!b.onReactions &&
     sameOutgoing
   );
@@ -232,7 +238,7 @@ export function useRowState(state: State, chatId: Id): State {
   );
 }
 
-function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb }: MessageRowProps) {
+function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
   const sign = dir === "rtl" ? -1 : 1;
@@ -277,6 +283,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
       onOpenContact={onOpenContact}
       showName={showName}
       senderName={sender?.name ?? t("common.unknown")}
+      senderTag={tag}
     />
   );
 
@@ -732,6 +739,8 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
   const { t, format, dir } = useI18n();
   const failed = !!useOutgoing()?.error;
   const pinned = useContext(PinnedCtx);
+  // A reminder set on this message ("Remind me"): a small clock by the time. An event shows its reminder on its card.
+  const reminded = !!useReminderFor(m.id) && m.kind !== "event";
   const dark = onMedia || pill;
   return (
     <span
@@ -749,6 +758,7 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
       <span dir={dir} className="flex items-center gap-1">
         {pinned && <Pin size={10} strokeWidth={2.2} aria-label={t("thread.pinned.one")} className="rotate-45 fill-current opacity-80" />}
         {m.starred && <Star size={10} className="fill-current opacity-80" />}
+        {reminded && <AlarmClock data-reminded size={10.5} strokeWidth={2.4} aria-label={t("chats.reminder.set")} className="opacity-80" />}
         {m.edited && !m.deleted && <span data-edited>{t("thread.edited")}</span>}
         {/* The time is always left-to-right, so "10:49 pm" never reorders inside an Arabic or Hebrew line. */}
         <time dir="ltr" dateTime={new Date(m.createdAt).toISOString()} suppressHydrationWarning className="tabular-nums">
@@ -831,6 +841,7 @@ function Content({
   onOpenContact,
   showName,
   senderName,
+  senderTag,
 }: {
   m: Message;
   state: State;
@@ -841,6 +852,7 @@ function Content({
   onOpenContact: (id: Id) => void;
   showName: boolean;
   senderName: string;
+  senderTag?: string;
 }) {
   const { t, lang } = useI18n();
   // Advanced chat privacy: a document in such a chat has no save button.
@@ -868,8 +880,16 @@ function Content({
   const header = (
     <>
       {showName && (
-        <p className="mb-0.5 truncate text-[12.5px] font-semibold name-ink" style={{ "--nh": state.users[m.senderId]?.hue ?? 0 } as CSSProperties}>
-          {senderName}
+        <p className="mb-0.5 flex min-w-0 items-baseline gap-1.5 text-[12.5px]">
+          <span className="min-w-0 shrink truncate font-semibold name-ink" style={{ "--nh": state.users[m.senderId]?.hue ?? 0 } as CSSProperties}>
+            {senderName}
+          </span>
+          {/* The sender's member tag, quieter than the name, in its own direction. */}
+          {senderTag && (
+            <span data-member-tag dir="auto" className="min-w-0 max-w-[60%] shrink-[2] truncate font-medium text-muted-foreground">
+              {senderTag}
+            </span>
+          )}
         </p>
       )}
       {m.forwarded &&
@@ -1610,10 +1630,39 @@ const RSVP_OPTIONS = [
   { choice: "no", label: "thread.event.cantGo" },
 ] as const satisfies readonly { choice: RsvpChoice; label: "thread.event.going" | "thread.event.maybe" | "thread.event.cantGo" }[];
 
+// The answers to an event: an encrypted event's, opened with its key (lib/e2e/event.ts), or a plain event's as they are. Null
+// while an encrypted event's answers open, which keeps the last counts on screen meanwhile.
+function useEventAnswers(m: Message): Record<Id, RsvpChoice> | null {
+  const answers = m.meta.answers;
+  const key = m.meta.key;
+  const [opened, setOpened] = useState<Record<Id, RsvpChoice> | null>(null);
+  useEffect(() => {
+    if (!answers || key === undefined) return;
+    let alive = true;
+    void openAnswers(key, answers).then((picks) => {
+      if (alive) setOpened(picks);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [answers, key]);
+  if (key === undefined) return m.meta.rsvps ?? {};
+  return answers ? opened : {};
+}
+
+// An event: its name, day and time, and place; Going, Maybe and Can't go with their counts, and who is going; then this
+// person's reminder and Add to calendar. An encrypted event sends each answer sealed (lib/e2e/event.ts). Answering Going to an
+// event that reminds those going sets this person's reminder, unless they have one; leaving Going takes back one Parley set.
 function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: ReactNode }) {
-  const { act } = useApp();
+  const { act, toast } = useApp();
   const { t, format } = useI18n();
-  const rsvps = m.meta.rsvps ?? {};
+  const answers = useEventAnswers(m);
+  const reminder = useReminderFor(m.id);
+  const remind = useEventReminder();
+  const now = useNow(60_000);
+  const [remindOpen, setRemindOpen] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const rsvps = answers ?? {};
   const counts: Record<RsvpChoice, number> = { yes: 0, maybe: 0, no: 0 };
   for (const choice of Object.values(rsvps)) counts[choice] += 1;
   const mineChoice = rsvps[state.me.id] ?? null;
@@ -1621,11 +1670,28 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
     .filter(([, choice]) => choice === "yes")
     .map(([id]) => (id === state.me.id ? t("common.you") : (state.users[id]?.name ?? t("common.unknown"))));
   const startsAt = m.meta.startsAt;
+  const key = m.meta.key;
+  const sending = m.ticks === "sending";
+  const past = now !== null && startsAt !== undefined && startsAt < now;
+  const answer = (choice: RsvpChoice | null) => {
+    if (key === undefined) {
+      act({ type: "rsvp", messageId: m.id, userId: state.me.id, choice });
+    } else {
+      castAnswer(m.id, choice, async (c) => act({ type: "rsvp", messageId: m.id, userId: state.me.id, cipher: await sealAnswer(key, c) }));
+    }
+    if (choice === "yes" && !reminder && typeof m.meta.remind === "number") {
+      void remind(m, m.meta.remind, undefined, true).then((res) => {
+        if (res === "set") toast(t("thread.event.remind.done", { when: beforeLabel(m.meta.remind ?? 0, t) }));
+      });
+    } else if (choice !== "yes" && reminder?.content.auto) {
+      act({ type: "unremind", id: reminder.id });
+    }
+  };
   return (
     <div className="flex w-[268px] max-w-full flex-col">
       <p dir="auto" className="text-start text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]">{m.meta.title}</p>
       {startsAt !== undefined && (
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-[13px] opacity-80">
+        <p suppressHydrationWarning className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-[13px] opacity-80">
           <CalendarDays size={13} className="shrink-0" />
           <span>{format.date(startsAt)}</span>
           <span>{format.clock(startsAt)}</span>
@@ -1645,9 +1711,10 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
               key={choice}
               type="button"
               aria-pressed={on}
-              onClick={() => act({ type: "rsvp", messageId: m.id, userId: state.me.id, choice: on ? null : choice })}
+              disabled={sending || (key !== undefined && answers === null)}
+              onClick={() => answer(on ? null : choice)}
               className={cn(
-                "flex flex-col items-center gap-0.5 rounded-2xl px-1 py-2 text-center text-[12.5px] font-semibold transition-colors",
+                "flex flex-col items-center gap-0.5 rounded-2xl px-1 py-2 text-center text-[12.5px] font-semibold transition-colors disabled:opacity-60",
                 on ? "bg-current/20 ring-1 ring-current/40" : "bg-current/[0.07] hover:bg-current/[0.12]",
               )}
             >
@@ -1660,8 +1727,88 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
       {going.length > 0 && (
         <p dir="auto" className="mt-2 text-start text-[12.5px] opacity-80 [overflow-wrap:anywhere]">{t("thread.event.goingNames", { names: going.join(", ") })}</p>
       )}
+      {/* This person's reminder, and the event into their calendar. */}
+      {past ? (
+        <p data-event-past className="mt-2.5 text-[12.5px] italic opacity-70">{t("thread.event.past.card")}</p>
+      ) : (
+        startsAt !== undefined &&
+        !sending && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              data-event-remind
+              onClick={() => setRemindOpen(true)}
+              className={cn("inline-flex h-8 min-w-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-colors", reminder ? "bg-current/20 ring-1 ring-current/30" : "bg-current/[0.07] hover:bg-current/[0.12]")}
+            >
+              <AlarmClock size={14} aria-hidden className="shrink-0" />
+              <span className="truncate">{reminder ? t("thread.event.remind.on", { when: beforeLabel(reminder.content.before ?? 0, t) }) : t("thread.event.remind.off")}</span>
+            </button>
+            <button type="button" data-event-calendar onClick={() => setCalendarOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-current/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-current/[0.12]">
+              <CalendarPlus size={14} aria-hidden className="shrink-0" />
+              {t("thread.event.calendar.action")}
+            </button>
+          </div>
+        )
+      )}
       <div className="mt-2.5 flex items-center justify-end">{stamp}</div>
+      <EventReminderSheet message={remindOpen ? m : null} onClose={() => setRemindOpen(false)} />
+      <CalendarSheet message={calendarOpen ? m : null} before={reminder?.content.before} onClose={() => setCalendarOpen(false)} />
     </div>
+  );
+}
+
+// Add to calendar: Google Calendar's page with the event filled in, or a calendar file for any other calendar app. Both are made
+// here: the event's words leave Parley only for the calendar picked, as the sheet says.
+function CalendarSheet({ message, before, onClose }: { message: Message | null; before?: number; onClose: () => void }) {
+  const { toast } = useApp();
+  const { t } = useI18n();
+  const event: CalendarEvent | null =
+    message && message.meta.startsAt !== undefined
+      ? { id: message.id, title: message.meta.title ?? t("thread.preview.event"), startsAt: message.meta.startsAt, place: message.meta.place, note: t("thread.event.calendar.from"), before }
+      : null;
+  const download = () => {
+    if (!event) return;
+    const url = URL.createObjectURL(new Blob([icsFor(event)], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = icsName(event.title);
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(t("thread.event.calendar.saved"));
+    onClose();
+  };
+  const row = "focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
+  return (
+    <Sheet open={!!event} onClose={onClose} title={t("thread.event.calendar.title")}>
+      <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
+        <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
+          <li>
+            <a href={event ? googleCalendarUrl(event) : undefined} target="_blank" rel="noopener noreferrer" onClick={onClose} className={row} data-calendar-google>
+              <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07]">
+                <CalendarDays size={18} strokeWidth={1.8} aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-medium">{t("thread.event.calendar.google")}</span>
+                <span className="block text-[13px] leading-snug text-muted-foreground">{t("thread.event.calendar.googleHint")}</span>
+              </span>
+              <ExternalLink size={16} aria-hidden className="shrink-0 text-muted-foreground" />
+            </a>
+          </li>
+          <li>
+            <button type="button" onClick={download} className={row} data-calendar-file>
+              <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07]">
+                <Download size={18} strokeWidth={1.8} aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-medium">{t("thread.event.calendar.file")}</span>
+                <span className="block text-[13px] leading-snug text-muted-foreground">{t("thread.event.calendar.fileHint")}</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+        <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("thread.event.calendar.note")}</p>
+      </div>
+    </Sheet>
   );
 }
 

@@ -25,6 +25,11 @@ import { RESEAL_CODES, openMessage, openOps, openState, sealOp, findMessage, und
 import { groupKeysMayWait, storeGroupKeys, takeGroupKeys } from "@/lib/e2e/sender-keys";
 import { grantKeylessKeys, grantKeysTo } from "@/lib/e2e/group";
 import { pollMeta } from "@/lib/e2e/poll";
+import { eventMeta } from "@/lib/e2e/event";
+import { takeShares } from "@/lib/e2e/member-share";
+import { toneFor, vibrationFor } from "@/lib/chat-sound";
+import { buzz } from "@/lib/buzz";
+import { openedReminders } from "./reminder-store";
 import { keepLoadedHistory } from "@/lib/message-pages";
 import { ownDevice, signingOut } from "@/lib/e2e/client";
 import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
@@ -238,6 +243,10 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "folders",
   "chatPrivacy",
   "joinApproval",
+  "memberTag",
+  "favorites",
+  "remind",
+  "unremind",
 ]);
 
 const CALLABLE_API = { placeCall, answerCall, hangUp, signal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
@@ -677,9 +686,14 @@ export function AppProvider({ initial, children }: { initial: State; children: R
       if (isMuted(chat) && mention !== "direct") return;
       const enabled = chat.kind === "direct" ? s.settings.notifications.messages : s.settings.notifications.groups;
       if (!enabled) return;
-      // The tone plays unless this very chat is open in front of the person.
+      // The tone plays unless this very chat is open in front of the person: the chat's own (Chat info → Notifications), the
+      // app's, or none for a chat set to Silent. A chat with its own vibration buzzes too, where the device can.
       const watching = !document.hidden && window.location.pathname.startsWith(`/chats/${chat.id}`);
-      const toned = s.settings.notifications.sounds && !watching ? playTone(s.settings.tone) : false;
+      const tone = toneFor(chat, s.settings);
+      // `toned` also keeps the desktop alert quiet: it has played its own tone, or the chat is set to Silent.
+      const toned = (s.settings.notifications.sounds && !watching && tone ? playTone(tone) : false) || chat.tone === "silent";
+      const pattern = vibrationFor(chat);
+      if (pattern && !watching && !document.hidden) buzz(pattern);
       // A locked chat's alert names neither the chat nor the sender, and shows no text.
       if (chat.locked) return showAlert("Parley", t(lang, "chats.alert.locked"), "locked-chats", toned);
       const sender = s.users[m.senderId]?.name.split(" ")[0] ?? chat.name;
@@ -709,6 +723,15 @@ export function AppProvider({ initial, children }: { initial: State; children: R
     // Once the device is set up: a new device asks for its earlier messages, and any already waiting are stored (lib/e2e/history.ts).
     void ownDevice(stateRef.current.me.id).then(
       () => {
+        // Recent messages of a group shared with this person as they were added (lib/e2e/member-share.ts).
+        void takeShares().then(
+          (kept) => {
+            if (kept) void resync();
+          },
+          (err) => {
+            if (!signingOut()) console.error("[e2e] shared messages could not be stored:", err);
+          },
+        );
         // Group session keys waiting for this device are taken now, so the server lets go of them (lib/e2e/sender-keys.ts).
         void takeGroupKeys().catch(() => 0);
         return earlierOnStart(stateRef.current.me.id).then(
@@ -850,6 +873,18 @@ export function AppProvider({ initial, children }: { initial: State; children: R
           refreshRequests();
           window.dispatchEvent(new Event(CONNECTIONS_EVENT));
           return;
+        // Recent messages of a group were shared with this person: their text is taken, then the copy is read again, so
+        // the messages show with their words (lib/e2e/member-share.ts).
+        case "groupShare":
+          void takeShares().then(
+            (kept) => {
+              if (kept) void resync();
+            },
+            (err) => {
+              if (!signingOut()) console.error("[e2e] shared messages could not be stored:", err);
+            },
+          );
+          return;
         case "history": {
           const e = event.event;
           if (e.kind === "batch") {
@@ -957,6 +992,14 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         const lang = stateRef.current.settings.language;
         const name = stateRef.current.users[r.userId]?.name ?? t(lang, "calls.link.someone");
         showAlert(t(lang, "calls.callback.dueTitle", { name }), t(lang, r.media === "video" ? "calls.callback.alertVideo" : "calls.callback.alertVoice", { name: name.split(" ")[0] }), `back-${r.id}`);
+      }
+      // Reminders about messages and events: the card shows in the app (reminders.tsx); in the background, the alert too, with
+      // the words it was set with.
+      for (const r of openedReminders()) {
+        const key = `rem:${r.id}`;
+        if (r.at > now || r.at < now - 10 * 60_000 || reminded.current.has(key)) continue;
+        reminded.current.add(key);
+        showAlert(r.content.title || t(stateRef.current.settings.language, "chats.reminder.alertTitle"), r.content.body, `rem-${r.id}`);
       }
     };
     const id = window.setInterval(check, 15_000);
@@ -1081,7 +1124,7 @@ export function AppProvider({ initial, children }: { initial: State; children: R
         senderId: current.me.id,
         kind: input.kind,
         body: input.body ?? "",
-        meta: input.kind === "poll" ? pollMeta(input.meta) : (input.meta ?? {}),
+        meta: input.kind === "poll" ? pollMeta(input.meta) : input.kind === "event" ? eventMeta(input.meta) : (input.meta ?? {}),
         replyToId: input.replyToId ?? null,
         forwarded: input.forwarded ?? false,
         createdAt: serverNow(),

@@ -275,7 +275,12 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
     }),
     communities: doc.communities.map((c) => ({ id: c.id, name: c.name, description: c.description, joined: c.joined })),
     blocked: await many(doc.blocked, personOf),
-    favourites: await many(doc.favorites, personOf),
+    // People are listed as people; a group in the favourites as the group (lib/favorites.ts).
+    favourites: await many(doc.favorites, async (id) => {
+      const chat = doc.chats.find((c) => c.id === id);
+      if (!chat) return personOf(id);
+      return chat.kind === "direct" ? { chat: id, name: chat.name } : { group: id, name: groupLabel(chat, id) };
+    }),
     media: [...files.values()].map((f) => ({ file: f.path, type: f.mime, bytes: f.size, uploadedAt: iso(f.created) })),
   };
 

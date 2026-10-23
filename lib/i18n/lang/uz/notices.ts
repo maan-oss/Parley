@@ -48,4 +48,11 @@ export const uz: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "Siz bu guruh sozlamalarini o‘zgartirib, guruhga boshqalarni qo‘shishni faqat administratorlarga ruxsat etdingiz",
   "rule.addMembersAll": "{who} bu guruh sozlamalarini o‘zgartirib, guruhga boshqalarni qo‘shishni barcha a’zolarga ruxsat etdi",
   "rule.addMembersAllYou": "Siz bu guruh sozlamalarini o‘zgartirib, guruhga boshqalarni qo‘shishni barcha a’zolarga ruxsat etdingiz",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

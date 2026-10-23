@@ -19,6 +19,7 @@ import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
 import { PaymentSheet } from "./payments";
+import { useEventReminder } from "./reminders";
 import { ScheduleMessageSheet } from "./schedule";
 import { ScheduledBar } from "./scheduled-bar";
 import { captionOf, previewBody, quoteThumb } from "./messages";
@@ -177,6 +178,7 @@ const NOTE_HOLD_DELAY = 180;
 
 export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
+  const remindEvent = useEventReminder();
   const { t, format, errorText, dir } = useI18n();
   const megabytes = (n: number) => t("common.size.megabytes", { n: format.number(n) });
   // A reply to a message in this chat points at it. One to a message in another chat (Message privately) carries a copy.
@@ -1051,15 +1053,14 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "payment", label: t("thread.pay.attach"), icon: IndianRupee, run: () => setSheet("payment") },
     { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
   ];
-  // Events are for groups only: a one-to-one chat or a broadcast doesn't offer them. A broadcast list sends photos and videos.
-  // A UPI payment card is for a chat with someone else in it: a one-to-one chat or a group (not Message yourself, and not a
-  // community's announcements).
-  const payable = isGroup || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
+  // Events are for groups and one-to-one chats with someone else (not Message yourself, a community's announcements or a
+  // broadcast). A broadcast list sends photos and videos. A UPI payment card is for a chat with someone else in it too.
+  const payable = chat.kind === "group" || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
   const attachItems = broadcast
     ? allItems.filter((i) => i.key === "gallery" || i.key === "camera")
-    : allItems.filter((i) => (i.key !== "event" || isGroup) && (i.key !== "payment" || payable));
-  // On a phone the grid has four across when that fills its rows (eight items) or leaves fewer gaps (ten, in a group), else
-  // three (nine, in a one-to-one chat).
+    : allItems.filter((i) => (i.key !== "event" || payable) && (i.key !== "payment" || payable));
+  // On a phone the grid has four across when that fills its rows (eight items) or leaves fewer gaps (ten, in a group or a
+  // one-to-one chat), else three (nine).
   const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 3 === 0 ? 3 : 4;
   const runAttach = (item: AttachItem) => {
     setPanel(null);
@@ -1569,7 +1570,15 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
         }}
       />
       <PollSheet open={sheet === "poll"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "poll", meta })} />
-      <EventSheet open={sheet === "event"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "event", meta })} />
+      <EventSheet
+        open={sheet === "event"}
+        onClose={() => setSheet(null)}
+        onCreate={(meta) => {
+          const id = sendTo({ kind: "event", meta });
+          // Whoever makes an event with a reminder for those going is reminded too.
+          if (id && typeof meta.remind === "number") void remindEvent({ id, chatId: chat.id, meta } as Message, meta.remind, undefined, true);
+        }}
+      />
       {!broadcast && <PaymentSheet open={sheet === "payment"} onClose={() => setSheet(null)} chat={chat} onSend={(meta) => sendTo({ kind: "payment", meta })} />}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />

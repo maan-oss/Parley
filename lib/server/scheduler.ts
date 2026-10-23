@@ -47,6 +47,22 @@ async function tick() {
     } catch {
       continue;
     }
+    // Reminders about messages and events: the alert's words are sealed for the person's own devices (Reminder in
+    // lib/types.ts), so the push carries them sealed, with a plain "Reminder" for a device that can't open them. The service
+    // worker opens them on the device (public/sw.js).
+    for (const r of doc.reminders ?? []) {
+      if (r.at > now || r.at < now - 10 * 60_000) continue;
+      const first = await one<{ key: string }>("INSERT INTO call_reminders (key, sent_at) VALUES (?, ?) ON CONFLICT (key) DO NOTHING RETURNING key", [`rem:${row.user_id}:${r.id}`, now]);
+      if (!first) continue;
+      const lang = parseLang(doc.settings.language);
+      void pushToUser(row.user_id, {
+        title: t(lang, "chats.reminder.alertTitle"),
+        body: t(lang, "chats.reminder.alertBody"),
+        tag: `rem-${r.id}`,
+        url: `/chats?reminder=${encodeURIComponent(r.id)}`,
+        sealed: r.cipher,
+      });
+    }
     if (!doc.settings.notifications.calls) continue;
     for (const call of doc.scheduled) {
       const key = `${row.user_id}:${call.id}`;

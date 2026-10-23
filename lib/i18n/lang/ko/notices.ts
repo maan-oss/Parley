@@ -48,4 +48,11 @@ export const ko: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "이 그룹 설정을 바꿔, 관리자만 다른 사람을 이 그룹에 추가할 수 있게 했습니다.",
   "rule.addMembersAll": "{who}님이 이 그룹 설정을 바꿔, 모든 멤버가 다른 사람을 이 그룹에 추가할 수 있게 했습니다.",
   "rule.addMembersAllYou": "이 그룹 설정을 바꿔, 모든 멤버가 다른 사람을 이 그룹에 추가할 수 있게 했습니다.",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

@@ -15,9 +15,10 @@ import type { Lang } from "../i18n/languages";
 const MEDIA = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 
 // Meta that the server writes itself, so it isn't part of what the sender encrypts. A poll's votes are recorded by the server
-// (lib/ops.ts), each voter's sealed selection in its own copy, and so are the sealed entries on a payment card. A reply's status
+// (lib/ops.ts), each voter's sealed selection in its own copy, and so are the sealed entries on a payment card and the answers to
+// an event (sealed, or plain on an event from before events were sealed). A reply's status
 // quote is not one of these: the browser builds it and it travels sealed in the reply.
-export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "votes", "payStates"] as const;
+export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "votes", "payStates", "rsvps", "answers"] as const;
 
 // The most a status update's words may run to, as it is typed.
 const STATUS_TEXT_MAX = 700;
@@ -129,7 +130,7 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       if (!chat) return op;
       // A poll's votes are sealed with its key, which the poll is made with (lib/e2e/poll.ts). A poll without one would have
       // votes this browser can't read back, so it isn't sent.
-      if (op.message.kind === "poll" && typeof op.message.meta.key !== "string") return { ok: false, code: "e2e.badEnvelope" };
+      if ((op.message.kind === "poll" || op.message.kind === "event") && typeof op.message.meta.key !== "string") return { ok: false, code: "e2e.badEnvelope" };
       // A payment card's entries are sealed with its key the same way (lib/e2e/pay.ts).
       if (op.message.kind === "payment" && (typeof op.message.meta.key !== "string" || !op.message.meta.pay)) return { ok: false, code: "e2e.badEnvelope" };
       const id = op.message.id;

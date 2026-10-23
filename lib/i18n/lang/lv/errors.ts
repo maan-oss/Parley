@@ -176,7 +176,6 @@ export const lv: Translation<typeof en> = {
   "passkey.notFound": "Šī piekļuves atslēga nav saistīta ar jūsu kontu.",
   "passkey.signInFailed": "Šī piekļuves atslēga nedarbojās. Mēģiniet vēlreiz vai pieteikdieties ar paroli.",
   "message.rsvpChoice": "Šī atbilde nav viena no izvēlēm.",
-  "message.eventGroupsOnly": "Pasākumus var veidot tikai grupās.",
   "message.eventTitle": "Dodiet pasākumam nosaukumu, līdz 120 rakstzīmēm.",
   "message.eventTime": "Izvēlieties laiku, kas vēl nav pagājis un ir nākamo divu gadu laikā.",
   "message.eventPlace": "Vietas nosaukums ir pārāk garš. Izmantojiet mazāk par 120 rakstzīmēm.",
@@ -333,6 +332,17 @@ export const lv: Translation<typeof en> = {
   "qr.photoUnreadable": "Šo fotoattēlu nevar atvērt.",
   "qr.cameraUnavailable": "Kamera nav pieejama. Tās vietā skenējiet no fotoattēla.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en

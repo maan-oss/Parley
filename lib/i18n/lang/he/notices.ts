@@ -48,4 +48,11 @@ export const he: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "שינית את הגדרות הקבוצה כך שרק מנהלים יוכלו להוסיף אחרים לקבוצה",
   "rule.addMembersAll": "הגדרות הקבוצה שונו על ידי {who} כך שכל החברים יוכלו להוסיף אחרים לקבוצה",
   "rule.addMembersAllYou": "שינית את הגדרות הקבוצה כך שכל החברים יוכלו להוסיף אחרים לקבוצה",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

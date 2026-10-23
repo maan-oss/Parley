@@ -39,15 +39,18 @@ import {
   GROUP_DESCRIPTION_MAX,
   GROUP_NAME_MAX,
   GROUP_WHO,
+  MEMBER_TAG_SEALED_MAX,
   permissionNotice,
   type GroupAction,
 } from "../groups";
 import { notice, noticeText, type NoticeKey, type NoticeVars } from "../notices";
 import { messagePreview } from "../preview";
 import { isMuted } from "../mute";
-import type { ServerEvent, TypingKind } from "../protocol";
+import { VIBRATE_CHOICES, alertFeel } from "../chat-sound";
+import { MAX_SIGNAL_CHARS, type ServerEvent, type TypingKind } from "../protocol";
+import { storeShare } from "./member-share";
 import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
-import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
+import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 
 // ----- Chat and membership lookups (the authoritative copy lives in Postgres) -----
 
@@ -69,6 +72,8 @@ interface ChatRow {
   join_approval: number;
   perm_send: string;
   perm_add: string;
+  // Who may set member tags ('all' or 'admins'). Rows from before tags read as 'all'.
+  perm_tags?: string | null;
   // An encrypted group's name and description, sealed under the group's key (lib/e2e/group.ts). Null for a legacy group. The plain
   // name and description of an encrypted group are left empty.
   name_cipher: string | null;
@@ -169,8 +174,8 @@ export async function adminsOf(chatId: string): Promise<string[]> {
 const who = (v: string | null | undefined): GroupWho => (v === "admins" ? "admins" : "all");
 
 // A group's rules as saved. Rows from before the rules existed read as the defaults.
-export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "perm_add">): GroupPermissions {
-  return { editInfo: row.perm_edit === "all" ? "all" : "admins", send: who(row.perm_send), addMembers: who(row.perm_add) };
+export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "perm_add" | "perm_tags">): GroupPermissions {
+  return { editInfo: row.perm_edit === "all" ? "all" : "admins", send: who(row.perm_send), addMembers: who(row.perm_add), tags: who(row.perm_tags) };
 }
 
 // Whether this person may do this in a chat by its rules: admins always may, other members of a group
@@ -179,7 +184,7 @@ export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "pe
 // that predates that is dropped rather than stored. A draftCipher must be an envelope from this person's devices, or "" for
 // no draft. Returns the patch to apply, or null when the draft is malformed.
 type ChatPatch = Extract<Op, { type: "chat" }>["patch"];
-const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "disappearing", "unread", "autoTranslate"]);
+const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "disappearing", "unread", "autoTranslate", "tone", "vibrate"]);
 async function checkedDraft(userId: string, patch: ChatPatch): Promise<ChatPatch | null> {
   const kept: ChatPatch = { ...patch };
   delete kept.draft;
@@ -226,10 +231,16 @@ export async function groupKeyFields(row: ChatRow, viewer: string): Promise<Pick
   };
 }
 
+// An encrypted group's member tags, sealed as the members' browsers sent them (lib/groups.ts, mayTag). The server never reads them.
+async function tagsOf(chatId: string): Promise<Record<string, string>> {
+  const rows = await all<{ user_id: string; tag: string }>("SELECT user_id, tag FROM chat_members WHERE chat_id = ? AND tag IS NOT NULL", [chatId]);
+  return Object.fromEntries(rows.map((r) => [r.user_id, r.tag]));
+}
+
 // What a fresh copy shows of each group and channel in a person's list, as projection.ts sets it over the saved chat: the photo
 // for members only, and for members the name, description, admins, rules and (encrypted groups) the key fields. Five queries
 // in all, whatever the number of groups. A chat that no longer exists maps to null (it shows with no photo).
-export type GroupFields = Partial<Pick<Chat, "photo" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless">>;
+export type GroupFields = Partial<Pick<Chat, "photo" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless" | "tagCiphers">>;
 export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise<Map<string, GroupFields | null>> {
   const out = new Map<string, GroupFields | null>();
   if (chatIds.length === 0) return out;
@@ -243,8 +254,8 @@ export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise
   const [admins, keys] = await Promise.all([
     inIds.length ? all<{ chat_id: string; user_id: string }>("SELECT chat_id, user_id FROM chat_members WHERE chat_id = ANY(?::text[]) AND role = 'admin' ORDER BY joined_at, seq", [inIds]) : [],
     sealedIds.length
-      ? all<{ chat_id: string; user_id: string; key_envelope: string | null; key_from: string | null }>(
-          "SELECT chat_id, user_id, key_envelope, key_from FROM chat_members WHERE chat_id = ANY(?::text[]) ORDER BY joined_at, seq",
+      ? all<{ chat_id: string; user_id: string; key_envelope: string | null; key_from: string | null; tag: string | null }>(
+          "SELECT chat_id, user_id, key_envelope, key_from, tag FROM chat_members WHERE chat_id = ANY(?::text[]) ORDER BY joined_at, seq",
           [sealedIds],
         )
       : [],
@@ -285,6 +296,7 @@ export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise
         keyEnvelope: own?.key_envelope ?? undefined,
         keyFrom: own?.key_from ?? undefined,
         keyless: memberKeys.filter((r) => r.key_envelope === null).map((r) => r.user_id),
+        tagCiphers: Object.fromEntries(memberKeys.filter((r) => r.tag !== null).map((r) => [r.user_id, r.tag as string])),
       });
     }
     out.set(id, fields);
@@ -333,7 +345,7 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
     disappearing: (await settingsOf(viewer))?.defaultDisappearing ?? "off",
     exited: false,
     ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
-    ...(isSealedGroup(row) ? await groupKeyFields(row, viewer) : {}),
+    ...(isSealedGroup(row) ? { ...(await groupKeyFields(row, viewer)), tagCiphers: await tagsOf(row.id) } : {}),
     // A message request, or a group on its safety card, until this person decides (lib/server/screening.ts).
     screen: row.kind === "announcement" ? undefined : await screenFor(row.id, viewer),
   };
@@ -424,7 +436,10 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   delete out.copies;
   // Who is going to an event is recorded by rsvp, never taken from the message. Votes are recorded by vote the same way.
   delete out.rsvps;
+  delete out.answers;
   delete out.votes;
+  // An event's suggested reminder travels sealed in its payload.
+  delete out.remind;
   // A payment card's entries come one at a time (payState), never with the card.
   delete out.payStates;
   // And a system line's notice: only the server writes those.
@@ -514,6 +529,8 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   const label = chat.nameCipher !== undefined ? t(lang, "chats.palette.group") : chat.name;
   const sender = doc.users[message.senderId]?.name.split(" ")[0] ?? label;
   const text = doc.settings.notifications.previews ? messagePreview(message, lang) : t(lang, "chats.alert.newMessage");
+  // The chat's own sound and vibration: quiet when it is set to Silent (lib/chat-sound.ts).
+  const feel = alertFeel(chat);
   if (mention) {
     const me = doc.me.name;
     void pushToUser(recipient, {
@@ -521,6 +538,7 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
       body: doc.settings.notifications.previews ? text : mention === "direct" ? `@${me}` : "@everyone",
       tag: `chat-${chatId}`,
       url: `/chats/${chatId}`,
+      ...feel,
     });
     return;
   }
@@ -529,6 +547,7 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
     body: chat.kind === "direct" ? text : t(lang, "chats.alert.fromSender", { name: sender, text }),
     tag: `chat-${chatId}`,
     url: `/chats/${chatId}`,
+    ...feel,
   });
 }
 
@@ -669,12 +688,16 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   return { ok: true };
 }
 
-// An event is a card in a group: a name, a start time that is not long past (nor more than two years away), and an
-// optional place. Its answers come later, one at a time (commitShared), so none are kept here.
+// An event is a card in a group or a one-to-one chat: a name, a start time that is not long past (nor more than two years
+// away), and an optional place. Its answers come later, one at a time (commitShared), so none are kept here. An encrypted
+// event carries all of that sealed in its message, where the server can't read or check it: the browser keeps to the same
+// limits. A plain event (from before events were sealed) is checked here.
 const EVENT_LOOKAHEAD_MS = 2 * 365 * 24 * 3_600_000;
 const EVENT_GRACE_MS = 6 * 3_600_000;
 function checkEvent(row: ChatRow, message: Message): ErrorCode | null {
-  if (row.kind !== "group") return "message.eventGroupsOnly";
+  if (row.kind !== "group" && row.kind !== "direct") return "message.eventChatsOnly";
+  if (message.cipher !== undefined) return null;
+  if (row.kind !== "group") return "message.eventChatsOnly";
   const meta = message.meta;
   const title = typeof meta.title === "string" ? meta.title.trim() : "";
   if (!title || title.length > 120) return "message.eventTitle";
@@ -797,7 +820,13 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   if (op.type === "rsvp") {
     if (found.message.deleted) return failure("message.gone");
     if (found.message.kind !== "event") return failure("message.notEvent");
-    if (op.choice !== null && !RSVP_CHOICES.includes(op.choice)) return failure("message.rsvpChoice");
+    // An encrypted event takes an answer only as the person's sealed answer, which is kept without being read; a plain event
+    // only as one of the choices.
+    const sealed = "cipher" in op;
+    if (sealed !== (found.message.cipher !== undefined)) return failure("e2e.badEnvelope");
+    if ("cipher" in op) {
+      if (typeof op.cipher !== "string" || op.cipher.length === 0 || op.cipher.length > MAX_VOTE_CHARS || !SEALED_VALUE.test(op.cipher)) return failure("e2e.badEnvelope");
+    } else if (op.choice !== null && !RSVP_CHOICES.includes(op.choice)) return failure("message.rsvpChoice");
   }
 
   // An encrypted message's words change only as a sealed edit.
@@ -965,12 +994,14 @@ export async function broadcastPresence(userId: string) {
 const VISIBILITY: Visibility[] = ["everyone", "contacts", "nobody"];
 const DISAPPEARING: Disappearing[] = ["off", "24h", "7d", "90d"];
 const TONES: ToneName[] = ["glass", "pop", "chime", "drop"];
+const LIST_FILTERS: Settings["listFilter"][] = ["all", "unread", "favorites", "groups", "personal"];
 const AUTO_DOWNLOAD: readonly AutoDownload[] = AUTO_DOWNLOAD_CHOICES;
 const AUTO_KINDS: readonly string[] = AUTO_MEDIA_KINDS;
 
 // The chat settings that take a fixed set of values. A patch with anything else is refused.
 function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.tone !== undefined && !TONES.includes(patch.tone)) return "settings.toneUnavailable";
+  if (patch.listFilter !== undefined && !LIST_FILTERS.includes(patch.listFilter)) return "settings.unavailable";
   if (patch.defaultDisappearing !== undefined && !DISAPPEARING.includes(patch.defaultDisappearing)) return "settings.timerUnavailable";
   if (patch.callLogKeep !== undefined && !DISAPPEARING.includes(patch.callLogKeep)) return "settings.timerUnavailable";
   if (patch.mediaAutoDownload !== undefined) {
@@ -1091,7 +1122,9 @@ async function commitPermissions(actor: string, op: Extract<Op, { type: "groupPe
   if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
   if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
   const current = permissionsOf(row);
-  const columns: Record<GroupAction, string> = { editInfo: "perm_edit", send: "perm_send", addMembers: "perm_add" };
+  const columns: Record<GroupAction, string> = { editInfo: "perm_edit", send: "perm_send", addMembers: "perm_add", tags: "perm_tags" };
+  // Member tags are for encrypted groups only, where they are sealed under the group's key.
+  if (op.patch?.tags !== undefined && !isSealedGroup(row)) return failure("groups.tagsUnavailable");
   const changes: { action: GroupAction; value: GroupWho }[] = [];
   for (const action of Object.keys(columns) as GroupAction[]) {
     const value = op.patch?.[action];
@@ -1584,6 +1617,9 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       const m = op.patch.mutedUntil;
       if (m !== undefined && m !== "always" && !(typeof m === "number" && Number.isFinite(m) && m >= 0)) return failure("chats.muteUnavailable");
       if (op.patch.disappearing !== undefined && !DISAPPEARING.includes(op.patch.disappearing)) return failure("settings.timerUnavailable");
+      // A chat's own tone (or silent) and vibration.
+      if (op.patch.tone !== undefined && op.patch.tone !== "silent" && op.patch.tone !== "default" && !TONES.includes(op.patch.tone)) return failure("settings.toneUnavailable");
+      if (op.patch.vibrate !== undefined && !VIBRATE_CHOICES.includes(op.patch.vibrate)) return failure("settings.unavailable");
       const patch = await checkedDraft(actor, op.patch);
       if (!patch) return failure("e2e.badEnvelope");
       // Only this person's own settings for the chat. Whether it is a request or on its safety card is the server's to
@@ -1620,6 +1656,36 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       await send(actor, [op], clientId);
       return { ok: true };
 
+    case "memberTag":
+      return commitMemberTag(actor, op, clientId);
+
+    case "favorites": {
+      const ids = await checkedFavorites(actor, op.ids);
+      if (!ids) return failure("chats.favoritesUnavailable");
+      await send(actor, [{ type: "favorites", ids }], clientId);
+      return { ok: true };
+    }
+
+    case "remind": {
+      // Kept with the person's own copy. The server knows when it is due and nothing else: what it is about is sealed.
+      const r = op.reminder;
+      const now = Date.now();
+      if (typeof r?.id !== "string" || !REMINDER_ID.test(r.id)) return failure("chats.reminderUnavailable");
+      if (!Number.isFinite(r.at) || r.at < now - 60_000 || r.at > now + 2 * 366 * 86_400_000) return failure("chats.reminderTime");
+      if (typeof r.cipher !== "string" || r.cipher.length > REMINDER_SEALED_MAX || !SEALED_VALUE.test(r.cipher)) return failure("e2e.badEnvelope");
+      const doc = await readDoc(actor);
+      if (!doc) return failure("session.missingData");
+      if ((doc.reminders ?? []).filter((x) => x.at > now && x.id !== r.id).length >= MAX_REMINDERS) return failure("chats.remindersFull", { max: MAX_REMINDERS });
+      const reminder: Reminder = { id: r.id, at: Math.round(r.at), cipher: r.cipher };
+      await send(actor, [{ type: "remind", reminder }], clientId);
+      return { ok: true };
+    }
+
+    case "unremind":
+      if (typeof op.id !== "string") return { ok: true };
+      await send(actor, [op], clientId);
+      return { ok: true };
+
     case "favorite":
     case "shortcut":
     case "removeCall":
@@ -1635,6 +1701,42 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (LOCAL_OPS.has(op.type)) return { ok: true };
       return failure("sync.notAllowed");
   }
+}
+
+// Reminders about messages and events (the Reminder type): an id the browser picks, a time, and the sealed rest.
+const REMINDER_ID = /^[A-Za-z0-9_-]{8,64}$/;
+const REMINDER_SEALED_MAX = 4_000;
+const MAX_REMINDERS = 200;
+
+// Favourites, checked: at most MAX_FAVORITES, each someone this person knows of (a person) or a group they are in.
+const MAX_FAVORITES = 100;
+async function checkedFavorites(actor: string, ids: unknown): Promise<string[] | null> {
+  if (!Array.isArray(ids) || ids.length > MAX_FAVORITES) return null;
+  const doc = await readDoc(actor);
+  if (!doc) return null;
+  const kept: string[] = [];
+  for (const id of new Set(ids)) {
+    if (typeof id !== "string" || id.length > 100) return null;
+    if (doc.users[id] ? id !== actor : await isMember(id, actor)) kept.push(id);
+  }
+  return kept;
+}
+
+// A member's tag in an encrypted group: sealed under the group's key by the browser, or "" to clear it. Each member sets their
+// own while the group lets everyone; admins set or clear anyone's. Everyone in the group gets the change; the tag is never read.
+async function commitMemberTag(actor: string, op: Extract<Op, { type: "memberTag" }>, clientId: string): Promise<Result> {
+  const row = await chatRow(op.chatId);
+  if (!row || row.kind !== "group" || !isSealedGroup(row)) return failure("groups.tagsUnavailable");
+  const role = await roleOf(row.id, actor);
+  if (role === null) return failure("chats.notMember");
+  if (typeof op.userId !== "string" || !(await isMember(row.id, op.userId))) return failure("groups.tagNotMember");
+  if (role !== "admin" && (op.userId !== actor || permissionsOf(row).tags !== "all")) return failure("groups.tagAdminsOnly");
+  const cipher = typeof op.cipher === "string" ? op.cipher : null;
+  if (cipher === null || (cipher !== "" && (cipher.length > MEMBER_TAG_SEALED_MAX || !SEALED_VALUE.test(cipher)))) return failure("e2e.badEnvelope");
+  await run("UPDATE chat_members SET tag = ? WHERE chat_id = ? AND user_id = ?", [cipher || null, row.id, op.userId]);
+  const shared: Op = { type: "memberTag", chatId: row.id, userId: op.userId, cipher };
+  for (const m of await memberIds(row.id)) await send(m, [shared], m === actor ? clientId : undefined);
+  return { ok: true };
 }
 
 // The folders a person sends back, checked: at most MAX_FOLDERS, each with a name and an id, and only chats they are in.
@@ -1945,6 +2047,86 @@ export async function addMembers(actor: string, chatId: string, ids: string[], k
     const checked = await keysFrom(actor, keyEnvelope);
     if (!checked.ok) return checked;
     return addPeople(actor, row, ids.slice(0, BROADCAST_MAX), checked.keys);
+  });
+}
+
+// "Share recent messages" when adding people to a group (as WhatsApp's recent history sharing). The browser of whoever added them
+// seals the chosen messages under a key of the share's own and that key to the new members' devices (lib/e2e/member-share.ts);
+// the server checks what it can and relays the share, never reading it. Each new member's copy gets the shared messages' rows
+// (their times, senders and kinds, as every member's copy has them, with no text: that is in the share), and everyone in the
+// group sees a line saying who shared recent messages with whom.
+export const SHARE_MAX_MESSAGES = 500;
+const SHARE_MAX_AGE_MS = 90 * 86_400_000;
+const SHARE_JOIN_WINDOW_MS = 30 * 60_000;
+const SHARE_MAX_CHARS = 8_000_000;
+export async function shareRecentHistory(
+  actor: string,
+  input: { chatId: string; to: string[]; ids: string[]; key: string; batch: string },
+): Promise<Result & { shared?: number }> {
+  const { chatId, to, ids, key, batch } = input ?? ({} as typeof input);
+  if (typeof chatId !== "string" || !Array.isArray(to) || !Array.isArray(ids) || typeof batch !== "string") return failure("groups.shareUnavailable");
+  if (ids.length === 0 || ids.length > SHARE_MAX_MESSAGES || to.length === 0 || to.length > BROADCAST_MAX) return failure("groups.shareUnavailable");
+  if (batch.length > SHARE_MAX_CHARS || !SEALED_VALUE.test(batch)) return failure("e2e.badEnvelope");
+  return tx(async (): Promise<Result & { shared?: number }> => {
+    const row = await chatRow(chatId);
+    if (!row || row.kind !== "group") return failure("groups.shareUnavailable");
+    if (!(await isMember(row.id, actor))) return failure("chats.notMember");
+    if (!(await allowedIn(row, actor, "addMembers"))) return failure("groups.addAdminsOnly");
+    const checked = await checkEnvelope(actor, key, MAX_SIGNAL_CHARS);
+    if (!checked.ok) return failure(checked.code);
+    // Only people who have just joined, and not the person sharing.
+    const now = Date.now();
+    const targets: string[] = [];
+    for (const id of new Set(to)) {
+      if (typeof id !== "string" || id === actor) continue;
+      const joined = await one<{ joined_at: number }>("SELECT joined_at FROM chat_members WHERE chat_id = ? AND user_id = ?", [row.id, id]);
+      if (joined && Number(joined.joined_at) >= now - SHARE_JOIN_WINDOW_MS) targets.push(id);
+    }
+    if (targets.length === 0) return failure("groups.shareTooLate");
+    // Messages of this chat in the sharer's own copy, still there and not system lines or view once media, from the last 90 days.
+    const own = await readDoc(actor);
+    const list = own?.messages[row.id] ?? [];
+    const byId = new Map(list.map((m) => [m.id, m] as const));
+    const shared: Message[] = [];
+    // Anything else named is left out (a message that has since gone, say).
+    for (const id of new Set(ids)) {
+      const m = typeof id === "string" ? byId.get(id) : undefined;
+      if (!m || m.deleted || m.kind === "system" || m.meta.viewOnce || m.createdAt < now - SHARE_MAX_AGE_MS) continue;
+      shared.push(m);
+    }
+    if (shared.length === 0) return failure("groups.shareUnavailable");
+    shared.sort((a, b) => a.createdAt - b.createdAt);
+    const keys: { to: string; key: string; devices: string[] }[] = [];
+    for (const target of targets) {
+      const copy = copyOrNull(checked.envelope, checked.owners, target);
+      if (!copy) continue;
+      keys.push({ to: target, key: copy, devices: Object.keys((JSON.parse(copy) as Envelope).c) });
+    }
+    if (keys.length === 0) return failure("e2e.noDevices");
+    const shareId = randomUUID();
+    await storeShare({ id: shareId, chatId: row.id, from: actor, batch, ids: shared.map((m) => m.id), keys, at: now });
+    const who = await nameOf(actor);
+    const names: string[] = [];
+    for (const k of keys) names.push(await nameOf(k.to));
+    const line = systemMessage(row.id, actor, { key: "historyShared", vars: { who, names } });
+    const reached = keys.map((k) => k.to);
+    for (const m of await memberIds(row.id)) {
+      if (reached.includes(m)) {
+        // The rows of what was shared, as this person's copy keeps them: the sealed text is not in them, and comes in the share.
+        const rows: Message[] = [];
+        for (const s of shared) rows.push({ ...(await copyFor(s, m)), starred: false, ticks: "read", ticksAt: undefined, pinnedAt: undefined, pinnedUntil: undefined });
+        const doc = await readDoc(m);
+        const more = doc?.chats.find((c) => c.id === row.id)?.historyMore ?? false;
+        // Kept in their copy without being pushed: their open tabs take the share first (its text), then read the copy again,
+        // so the messages show with their words rather than as waiting for a moment.
+        await applyOps(m, [{ type: "older", chatId: row.id, messages: rows, more }]);
+        await send(m, [{ type: "insert", message: withLine(line, { key: "historySharedWithYou", vars: { who } }), bumpUnread: false }]);
+        emit(m, { type: "groupShare" });
+      } else {
+        await send(m, [{ type: "insert", message: m === actor ? withLine(line, { key: "historySharedYou", vars: { names } }) : line, bumpUnread: false }]);
+      }
+    }
+    return { ok: true, shared: reached.length };
   });
 }
 

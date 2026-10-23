@@ -1,6 +1,6 @@
 import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
-import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
+import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, Reminder, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
 import { mergeSettings } from "./settings-merge";
 
 // Every change to a person's view of Parley is one of these operations.
@@ -21,8 +21,10 @@ export type Op =
   // One person's word on a payment card (paid, received, cancelled, their UPI ID…): their whole entry, sealed with the card's
   // key (lib/e2e/pay.ts). The server keeps it as meta.payStates[userId] and does not read it.
   | { type: "payState"; messageId: Id; cipher: string; userId: Id }
-  // A person answers a group event. `choice: null` takes the answer back.
+  // A person answers an event. `choice: null` takes the answer back. An encrypted event takes the answer sealed with its key
+  // (lib/e2e/event.ts), which the server keeps as meta.answers[userId] without reading it.
   | { type: "rsvp"; messageId: Id; userId: Id; choice: RsvpChoice | null }
+  | { type: "rsvp"; messageId: Id; userId: Id; cipher: string }
   | { type: "ticks"; messageIds: Id[]; ticks: Ticks; at?: number }
   // Someone opened a view once photo or video. Sent by the server only, to the opener and the sender.
   | { type: "viewOnceOpened"; messageId: Id; userId: Id; at: number }
@@ -35,7 +37,7 @@ export type Op =
   | { type: "liveStop"; messageId: Id; at: number }
   // Your own settings for one chat. `locked` is set by the server only, after the PIN is checked.
   | { type: "older"; chatId: Id; messages: Message[]; more: boolean }
-  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "disappearing" | "unread" | "autoTranslate">> }
+  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "disappearing" | "unread" | "autoTranslate" | "tone" | "vibrate">> }
   | { type: "read"; chatId: Id }
   | { type: "clear"; chatId: Id }
   | { type: "newChat"; chat: Chat; messages: Message[] }
@@ -64,6 +66,9 @@ export type Op =
   | { type: "groupInfo"; chatId: Id; patch: { name?: string; description?: string; nameCipher?: string; descriptionCipher?: string }; message: Message | null }
   // Sent to a group's members when someone in it has no key yet. A member whose browser has the key sends it (lib/e2e/group.ts).
   | { type: "keyNeeded"; chatId: Id; userId: Id }
+  // A member's tag in an encrypted group, sealed under the group's key, or "" to clear it. The server checks who may
+  // (lib/groups.ts, mayTag) and never reads the tag.
+  | { type: "memberTag"; chatId: Id; userId: Id; cipher: string }
   | { type: "groupPermissions"; chatId: Id; patch: Partial<GroupPermissions>; message: Message | null }
   // Someone made a group admin, or dismissed as one. Only the person it happens to gets a line.
   | { type: "admin"; chatId: Id; userId: Id; value: boolean; message: Message | null }
@@ -102,6 +107,11 @@ export type Op =
   | { type: "remindCall"; reminder: CallReminder }
   | { type: "unremindCall"; id: Id }
   | { type: "favorite"; userId: Id; value: boolean }
+  // The whole list of favourites (people and groups) in the person's order, as Edit favourites leaves it.
+  | { type: "favorites"; ids: Id[] }
+  // A reminder about a message or an event (setting it again with the same id moves it), and taking it away.
+  | { type: "remind"; reminder: Reminder }
+  | { type: "unremind"; id: Id }
   | { type: "upsertUsers"; users: User[] }
   | { type: "presence"; users: { id: Id; online: boolean; lastSeen: number | null }[] }
   | { type: "upsertCommunity"; community: Community }
@@ -120,6 +130,9 @@ export const LOCAL_OPS = new Set<Op["type"]>([
   "older",
   "settings",
   "favorite",
+  "favorites",
+  "remind",
+  "unremind",
   "shortcut",
   "removeCall",
   "clearCalls",
@@ -242,6 +255,8 @@ export function reduce(state: State, op: Op): State {
 
     case "rsvp":
       return mapMessage(state, op.messageId, (m) => {
+        // An encrypted event: the person's sealed answer replaces their last one, opened by the card (lib/e2e/event.ts).
+        if ("cipher" in op) return { ...m, meta: { ...m.meta, answers: { ...(m.meta.answers ?? {}), [op.userId]: op.cipher } } };
         const rsvps = { ...(m.meta.rsvps ?? {}) };
         if (op.choice) rsvps[op.userId] = op.choice;
         else delete rsvps[op.userId];
@@ -379,8 +394,8 @@ export function reduce(state: State, op: Op): State {
     }
 
     case "setMembers": {
-      // Someone who has left is no longer one of the admins either.
-      const chats = state.chats.map((c) => (c.id === op.chatId ? { ...c, memberIds: op.memberIds, admins: c.admins.filter((u) => op.memberIds.includes(u)) } : c));
+      // Someone who has left is no longer one of the admins either, and their member tag goes with them.
+      const chats = state.chats.map((c) => (c.id === op.chatId ? tagsOfMembers({ ...c, memberIds: op.memberIds, admins: c.admins.filter((u) => op.memberIds.includes(u)) }) : c));
       const messages = op.message ? { ...state.messages, [op.chatId]: [...(state.messages[op.chatId] ?? []), op.message] } : state.messages;
       return { ...state, chats, messages };
     }
@@ -434,6 +449,18 @@ export function reduce(state: State, op: Op): State {
     case "keyNeeded":
       return state;
 
+    case "memberTag":
+      return {
+        ...state,
+        chats: state.chats.map((c) => {
+          if (c.id !== op.chatId) return c;
+          const tags = { ...c.tagCiphers };
+          if (op.cipher) tags[op.userId] = op.cipher;
+          else delete tags[op.userId];
+          return { ...c, tagCiphers: tags };
+        }),
+      };
+
     case "groupPermissions":
       return withLine(
         { ...state, chats: state.chats.map((c) => (c.id === op.chatId ? { ...c, permissions: { ...DEFAULT_PERMISSIONS, ...c.permissions, ...op.patch } } : c)) },
@@ -458,7 +485,7 @@ export function reduce(state: State, op: Op): State {
         {
           ...state,
           chats: state.chats.map((c) =>
-            c.id !== op.chatId ? c : { ...c, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId) },
+            c.id !== op.chatId ? c : tagsOfMembers({ ...c, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId) }),
           ),
         },
         op.chatId,
@@ -574,6 +601,19 @@ export function reduce(state: State, op: Op): State {
     case "favorite":
       return { ...state, favorites: op.value ? Array.from(new Set([...state.favorites, op.userId])) : state.favorites.filter((u) => u !== op.userId) };
 
+    case "favorites":
+      return { ...state, favorites: Array.from(new Set(op.ids)) };
+
+    case "remind": {
+      // Reminders more than a day past are dropped as new ones come, as reminders to call back are.
+      const old = Date.now() - 86_400_000;
+      const rest = (state.reminders ?? []).filter((r) => r.id !== op.reminder.id && r.at > old);
+      return { ...state, reminders: [...rest, op.reminder].sort((a, b) => a.at - b.at) };
+    }
+
+    case "unremind":
+      return { ...state, reminders: (state.reminders ?? []).filter((r) => r.id !== op.id) };
+
     case "upsertUsers": {
       const users = { ...state.users };
       let me = state.me;
@@ -613,6 +653,14 @@ export function reduce(state: State, op: Op): State {
     case "onboarded":
       return { ...state, onboarding: "done" };
   }
+}
+
+// Keeps only the member tags of people still in the group.
+function tagsOfMembers(c: Chat): Chat {
+  if (!c.tagCiphers) return c;
+  const tags: Record<Id, string> = {};
+  for (const [id, cipher] of Object.entries(c.tagCiphers)) if (c.memberIds.includes(id)) tags[id] = cipher;
+  return { ...c, tagCiphers: tags };
 }
 
 // Adds a system line to a chat, once: the optimistic copy of a change carries none, the server's does.

@@ -11,8 +11,17 @@ import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Video, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
-  Heart, HeartOff,
+  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic,
 } from "lucide-react";
+import { messageText } from "./search-results";
+import { canFavorite, isFavorite } from "@/lib/favorites";
+import { firstLink } from "@/lib/message-meta";
+import { useMemberTags } from "./member-tags";
+import { useToggleFavorite } from "./favorite-toggle";
+import { RemindMessageSheet, reminderWhen } from "./reminders";
+import { JUMP_EVENT } from "./reminder-cards";
+import { reminderOf } from "./reminder-store";
+import { DayCalendar } from "./schedule";
 import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
@@ -53,6 +62,33 @@ import { StatusAction, StatusScreen } from "./status-screen";
 import { GroupEncryptionSheet, SafetyNumberSheet } from "./safety-number";
 
 const FIVE_MIN = 5 * 60_000;
+
+// The search filters in a chat: photos and videos, links, documents, and voice messages and audio.
+type SearchKind = "all" | "media" | "links" | "docs" | "audio";
+const SEARCH_KINDS: { kind: Exclude<SearchKind, "all">; label: "info.media.tabMedia" | "info.media.tabLinks" | "info.media.tabDocs" | "info.media.tabAudio"; icon: typeof Search }[] = [
+  { kind: "media", label: "info.media.tabMedia", icon: ImageIcon },
+  { kind: "links", label: "info.media.tabLinks", icon: Link2 },
+  { kind: "docs", label: "info.media.tabDocs", icon: FileText },
+  { kind: "audio", label: "info.media.tabAudio", icon: Mic },
+];
+
+function kindMatches(m: Message, kind: SearchKind): boolean {
+  switch (kind) {
+    case "all":
+      return true;
+    case "media":
+      return m.kind === "image" || m.kind === "album" || m.kind === "video";
+    case "links":
+      return m.kind === "text" && !!firstLink(m.body);
+    case "docs":
+      return m.kind === "document";
+    case "audio":
+      // Voice messages and audio files, as the info screen's Audio tab counts them.
+      return m.kind === "voice";
+  }
+}
+
+const searchableWords = (m: Message) => messageText(m);
 // The messages fade out as they pass under the floating composer: solid down to its top edge, gone by the time they
 // reach the gap under it. --dock-h is the composer's height (0 while selecting, when the bar below takes its place).
 const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
@@ -119,6 +155,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // Every pinned message, in a sheet opened from the pinned bar.
   const [pinsOpen, setPinsOpen] = useState(false);
   const [infoMsg, setInfoMsg] = useState<Message | null>(null);
+  // The message whose reminder is being set (Remind me in its menu).
+  const [reminding, setReminding] = useState<Message | null>(null);
   const [reactionsOf, setReactionsOf] = useState<Id | null>(null);
   const [moreFor, setMoreFor] = useState<Id | null>(null);
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
@@ -188,11 +226,22 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     if (calls.length === 0) return withPending;
     return [...withPending, ...calls].sort((a, b) => a.createdAt - b.createdAt);
   }, [chat, state.messages, pending, state.calls, state.me.id]);
+  // Searching shows the messages that match: their words (a text, a caption, a file's name, a voice note's transcript, an event,
+  // a poll), within one kind when a filter is picked (photos and videos, links, documents, voice and audio).
+  const [searchKind, setSearchKind] = useState<SearchKind>("all");
+  const [dateOpen, setDateOpen] = useState(false);
   const visible = useMemo(() => {
     if (search === null) return messages;
     const q = search.trim().toLowerCase();
-    return messages.filter((m) => !q || (m.kind === "text" && !m.deleted && m.body.toLowerCase().includes(q)));
-  }, [messages, search]);
+    if (!q && searchKind === "all") return messages;
+    return messages.filter((m) => !m.deleted && m.kind !== "system" && !m.meta.callLog && !m.meta.undecryptable && kindMatches(m, searchKind) && (!q || searchableWords(m).toLowerCase().includes(q)));
+  }, [messages, search, searchKind]);
+  // A row that wasn't drawn again keeps the callbacks of the render that drew it, so what they read must hold good later:
+  // jumping finds a message in the list as it is now.
+  const visibleRef = useRef(visible);
+  useLayoutEffect(() => {
+    visibleRef.current = visible;
+  }, [visible]);
 
   // Only the newest messages are drawn at first. Older ones are drawn as you scroll up, and whenever a jump, a link
   // or the unread line needs one. Searching shows every match, so it skips the window.
@@ -404,16 +453,65 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     if (state.chats.some((c) => c.kind === "group" && c.memberIds.includes(other) && c.memberIds.includes(state.me.id))) return null;
     return strangerWarning({ myId: state.me.id, senderId: other, messages: state.messages[chat.id] ?? [] }) ? other : null;
   }, [chat, state.chats, state.me.id, state.messages, state.users]);
+  // The group's member tags, beside each sender's name (member-tags.tsx).
+  const tags = useMemberTags(chat);
+  const toggleFavorite = useToggleFavorite();
+
+  // Jumping to a message (a quote, the pinned banner, a reminder, a day picked in search): scroll it to the middle unless it's
+  // already in view, then wash its row for a moment. One older than the drawn window is drawn first.
+  const jumpTo = useCallback(
+    (id: Id) => {
+      const go = (settled: boolean) => {
+        const row = document.getElementById(`m-${id}`);
+        const el = scrollRef.current;
+        if (!row) {
+          if (settled || visibleRef.current.findIndex((m) => m.id === id) < 0) return;
+          setSpan((s) => ({ ...(s.chat === chatId ? s : { chat: chatId, extra: 0, pin: null, end: null }), pin: id, moved: false }));
+          requestAnimationFrame(() => requestAnimationFrame(() => go(true)));
+          return;
+        }
+        if (!el) return;
+        const r = row.getBoundingClientRect();
+        const v = el.getBoundingClientRect();
+        const head = headRef.current?.offsetHeight ?? 0;
+        const inView = r.top >= v.top + head && r.bottom <= v.bottom;
+        if (!inView) row.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        window.clearTimeout(flashTimer.current);
+        setFlashId(null);
+        flashTimer.current = window.setTimeout(
+          () => {
+            setFlashId(id);
+            flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
+          },
+          inView || reduceMotion ? 30 : 420,
+        );
+      };
+      go(false);
+    },
+    [chatId, reduceMotion],
+  );
+  // Closes the search, then jumps once the whole chat is drawn again.
+  const jumpAfterSearch = useCallback(
+    (id: Id) => {
+      setSearch(null);
+      setSearchKind("all");
+      requestAnimationFrame(() => requestAnimationFrame(() => jumpTo(id)));
+    },
+    [jumpTo],
+  );
+  // A reminder opened while this chat is on screen (reminders.tsx) jumps here to its message.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ chatId: Id; messageId: Id }>).detail;
+      if (d?.chatId === chatId) jumpAfterSearch(d.messageId);
+    };
+    window.addEventListener(JUMP_EVENT, on);
+    return () => window.removeEventListener(JUMP_EVENT, on);
+  }, [chatId, jumpAfterSearch]);
 
   // What the rows read, kept the same object while nothing they show changes: a row is drawn again only when its own
   // props change (MessageRow in messages.tsx), not on every typing dot, toast or message elsewhere in the chat.
   const rowState = useRowState(state, chatId);
-  // A row that wasn't drawn again keeps the callbacks of the render that drew it, so what they read must hold good later:
-  // jumping finds a message in the list as it is now.
-  const visibleRef = useRef(visible);
-  useLayoutEffect(() => {
-    visibleRef.current = visible;
-  }, [visible]);
 
   if (!chat) {
     return (
@@ -539,34 +637,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
-  // Jumping to a message (a quote, the pinned banner): scroll it to the middle unless it's already in view, then
-  // wash its row for a moment.
-  const jump = (id: Id, settled = false) => {
-    const row = document.getElementById(`m-${id}`);
-    const el = scrollRef.current;
-    if (!row) {
-      // Older than the drawn window: draw it, then come back for it on the next frames.
-      if (settled || !visibleRef.current.some((m) => m.id === id)) return;
-      pinTo(id);
-      requestAnimationFrame(() => requestAnimationFrame(() => jump(id, true)));
-      return;
-    }
-    if (!el) return;
-    const r = row.getBoundingClientRect();
-    const v = el.getBoundingClientRect();
-    const head = headRef.current?.offsetHeight ?? 0;
-    const inView = r.top >= v.top + head && r.bottom <= v.bottom;
-    if (!inView) row.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
-    window.clearTimeout(flashTimer.current);
-    setFlashId(null);
-    flashTimer.current = window.setTimeout(
-      () => {
-        setFlashId(id);
-        flashTimer.current = window.setTimeout(() => setFlashId(null), 1600);
-      },
-      inView || reduceMotion ? 30 : 420,
-    );
-  };
+  const jump = (id: Id) => jumpTo(id);
 
   const exportChat = () => {
     // The calls among the messages are this browser's own view of the call log, not part of the chat.
@@ -584,9 +655,13 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     toast(t("info.exported"));
   };
 
+  const favorite = isFavorite(state, chat);
   const headerItems: MenuItem[] = [
     { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
     { key: "search", label: t("common.search"), icon: Search, onSelect: () => setSearch("") },
+    ...(canFavorite(state, chat)
+      ? [{ key: "favorite", label: favorite ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: favorite ? HeartOff : Heart, onSelect: () => toggleFavorite(chat) }]
+      : []),
     {
       key: "mute",
       label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"),
@@ -729,6 +804,11 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     // A photo, video, voice message or document can be kept in Message yourself: a forward there, saved to the Files view.
     if (!selfChat && forwardable(m) && isFileMessage(m) && !chat.advancedPrivacy) items.push({ key: "saveFiles", label: t("thread.msg.saveToFiles"), icon: FolderDown, onSelect: () => void saveToFiles({ ...forwardInput(m), forwarded: true }) });
     if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
+    // Remind me about this message, sealed for this person's devices (reminders.tsx). An event has its own on its card.
+    if (m.kind !== "event" && !m.meta.undecryptable) {
+      const set = reminderOf(m.id);
+      items.push({ key: "remind", label: set ? t("chats.reminder.menuSet", { when: reminderWhen(set.at, at, t, format) }) : t("chats.reminder.menu"), icon: AlarmClock, onSelect: () => setReminding(m) });
+    }
     // A sticker can go in the favourites row of the Stickers tab, kept on this device (lib/sticker-store.ts).
     const stickerRef = m.kind === "sticker" && !outbox[m.id] ? stickerRefOf(m.meta) : null;
     if (stickerRef) {
@@ -847,7 +927,17 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                   {canGroupCall && <GroupCallMenu chat={chat} />}
                   {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" onClick={() => setFilesOpen(true)} />}
                   {/* On a group's safety card the card's own choices are the only ones: nothing of the group is shown yet. */}
-                  {desktop && !safety && <IconButton label={t("thread.search.inChat")} icon={Search} tone="ghost" onClick={() => setSearch(search === null ? "" : null)} />}
+                  {desktop && !safety && (
+                    <IconButton
+                      label={t("thread.search.inChat")}
+                      icon={Search}
+                      tone="ghost"
+                      onClick={() => {
+                        setSearch(search === null ? "" : null);
+                        setSearchKind("all");
+                      }}
+                    />
+                  )}
                   {!safety && (
                     <IconButton
                       label={t("thread.moreOptions")}
@@ -867,11 +957,58 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           <AnimatePresence initial={false}>
             {search !== null && (
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
-                <div className="glass-strong flex items-center gap-2 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_95%,transparent)]! px-3 py-2">
-                  <Search size={16} className="ms-1 text-muted-foreground" />
-                  <input autoFocus value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("thread.search.placeholder")} className="min-w-0 flex-1 bg-transparent py-1 text-[15px] outline-none placeholder:text-muted-foreground" aria-label={t("thread.search.placeholder")} onKeyDown={(e) => e.key === "Escape" && setSearch(null)} />
-                  <span className="text-[12px] text-muted-foreground tabular-nums">{t("thread.search.found", { count: visible.length })}</span>
-                  <IconButton label={t("thread.search.close")} icon={X} size="sm" tone="ghost" onClick={() => setSearch(null)} />
+                <div data-chat-search className="glass-strong border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_95%,transparent)]! px-3 pt-2 pb-2.5">
+                  <div className="flex items-center gap-1.5">
+                    <Search size={16} className="ms-1 shrink-0 text-muted-foreground" />
+                    <input
+                      autoFocus
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder={t("thread.search.placeholder")}
+                      className="min-w-0 flex-1 bg-transparent py-1 text-[15px] outline-none placeholder:text-muted-foreground"
+                      aria-label={t("thread.search.placeholder")}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          setSearch(null);
+                          setSearchKind("all");
+                        }
+                      }}
+                    />
+                    {(search.trim() || searchKind !== "all") && <span aria-live="polite" className="shrink-0 text-[12px] text-muted-foreground tabular-nums">{t("thread.search.found", { count: visible.length })}</span>}
+                    <IconButton label={t("thread.search.byDate")} icon={CalendarSearch} size="sm" tone="ghost" onClick={() => setDateOpen(true)} />
+                    <IconButton
+                      label={t("thread.search.close")}
+                      icon={X}
+                      size="sm"
+                      tone="ghost"
+                      onClick={() => {
+                        setSearch(null);
+                        setSearchKind("all");
+                      }}
+                    />
+                  </div>
+                  {/* What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go. */}
+                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar -mx-3 mt-1.5 flex gap-1.5 overflow-x-auto px-3">
+                    {SEARCH_KINDS.map((k) => {
+                      const on = searchKind === k.kind;
+                      return (
+                        <button
+                          key={k.kind}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          onClick={() => setSearchKind(on ? "all" : k.kind)}
+                          className={cn(
+                            "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-[background-color,color] duration-150",
+                            on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]",
+                          )}
+                        >
+                          <k.icon size={14} strokeWidth={1.9} aria-hidden />
+                          {t(k.label)}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -1032,6 +1169,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           picked={!!picked?.includes(m.id)}
                           onPick={() => togglePick(m.id)}
                           onSearchWeb={forwardedManyTimes(m) && searchableText(m) ? () => setSearching(searchableText(m)) : undefined}
+                          tag={isGroup ? tags[m.senderId] : undefined}
                           outgoing={
                             outbox[m.id]
                               ? { progress: outbox[m.id].progress, phase: outbox[m.id].phase ?? null, error: outbox[m.id].error, onRetry: () => retrySend(m.id), onCancel: () => cancelSend(m.id), onDiscard: () => discardSend(m.id) }
@@ -1166,6 +1304,16 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       />
       <ConfirmSheet state={searching ? { title: t("thread.searchWeb.title"), body: t("thread.searchWeb.body"), label: t("thread.searchWeb.go"), run: () => window.open(webSearchUrl(searching), "_blank", "noopener,noreferrer") } : null} onClose={() => setSearching(null)} />
       <MessageInfoSheet message={infoMsg} state={state} chat={chat} onClose={() => setInfoMsg(null)} />
+      <RemindMessageSheet message={reminding} onClose={() => setReminding(null)} />
+      <DateJumpSheet
+        open={dateOpen}
+        onClose={() => setDateOpen(false)}
+        messages={messages}
+        onPick={(id) => {
+          setDateOpen(false);
+          jumpAfterSearch(id);
+        }}
+      />
       <ReactionsSheet message={reactionsOf ? (messages.find((m) => m.id === reactionsOf) ?? null) : null} state={state} onRemove={(m, emoji) => react(m.id, emoji)} onClose={() => setReactionsOf(null)} />
       <Sheet open={!!moreFor} onClose={() => setMoreFor(null)} title={t("thread.react.more")}>
         <div className="px-3 pt-1 pb-5">
@@ -1751,6 +1899,52 @@ function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { 
           );
         })}
       </ul>
+    </Sheet>
+  );
+}
+
+// Search by date: a month calendar of the days this chat has messages on, from its first to today. Picking a day jumps to its
+// first message. While older messages are still loading (lib/message-pages.ts), the calendar reaches as far back as they have.
+function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onClose: () => void; messages: Message[]; onPick: (messageId: Id) => void }) {
+  const { t, format } = useI18n();
+  const shown = useMemo(() => messages.filter((m) => !m.meta.callLog && m.kind !== "system"), [messages]);
+  const days = useMemo(() => {
+    const out = new Map<number, Id>();
+    for (const m of shown) {
+      const d = new Date(m.createdAt);
+      d.setHours(0, 0, 0, 0);
+      if (!out.has(d.getTime())) out.set(d.getTime(), m.id);
+    }
+    return out;
+  }, [shown]);
+  const now = useNow(60_000);
+  const first = shown[0]?.createdAt ?? 0;
+  const last = shown.at(-1)?.createdAt ?? 0;
+  return (
+    <Sheet open={open} onClose={onClose} title={t("thread.search.byDateTitle")}>
+      <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
+        {days.size === 0 ? (
+          <p className="py-6 text-center text-[14px] text-muted-foreground">{t("thread.search.byDateEmpty")}</p>
+        ) : (
+          <>
+            <div className="glass overflow-hidden rounded-[22px] pt-2" data-date-jump>
+              <DayCalendar
+                value={last}
+                min={first}
+                max={Math.max(now ?? 0, last)}
+                allowed={(day) => days.has(day)}
+                onPick={(day) => {
+                  const id = days.get(day);
+                  if (id) onPick(id);
+                }}
+              />
+            </div>
+            <p suppressHydrationWarning className="px-1 text-[12.5px] leading-snug text-muted-foreground">
+              {t("thread.search.byDateNote", { from: format.date(first) })}
+            </p>
+          </>
+        )}
+      </div>
     </Sheet>
   );
 }

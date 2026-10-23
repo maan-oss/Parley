@@ -173,7 +173,6 @@ export const te: Translation<typeof en> = {
   "passkey.notFound": "ఆ పాస్‌కీ మీ ఖాతాతో లింక్ కాలేదు.",
   "passkey.signInFailed": "ఆ పాస్‌కీ పనిచేయలేదు. మళ్ళీ ప్రయత్నించండి, లేదా మీ పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.",
   "message.rsvpChoice": "ఆ సమాధానం ఎంపికలలో ఒకటి కాదు.",
-  "message.eventGroupsOnly": "ఈవెంట్‌లు గ్రూప్‌లలో మాత్రమే తయారు చేయవచ్చు.",
   "message.eventTitle": "ఈవెంట్‌కు పేరు ఇవ్వండి, 120 అక్షరాల వరకు.",
   "message.eventTime": "గడిచిపోని, తర్వాతి రెండు సంవత్సరాలలోపు సమయం ఎంచుకోండి.",
   "message.eventPlace": "స్థలం చాలా పొడవుగా ఉంది. 120 అక్షరాల లోపు ఉంచండి.",
@@ -325,6 +324,17 @@ export const te: Translation<typeof en> = {
   "qr.photoUnreadable": "ఆ ఫోటోను తెరవడం సాధ్యం కాదు.",
   "qr.cameraUnavailable": "కెమెరా అందుబాటులో లేదు. బదులుగా ఫోటో నుండి స్కాన్ చేయండి.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en

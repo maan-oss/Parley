@@ -173,7 +173,6 @@ export const hi: Translation<typeof en> = {
   "passkey.notFound": "वह पासकी आपके खाते से जुड़ी नहीं है।",
   "passkey.signInFailed": "वह पासकी काम नहीं की। फिर से कोशिश करें, या अपने पासवर्ड से साइन इन करें।",
   "message.rsvpChoice": "यह जवाब उपलब्ध विकल्पों में नहीं है।",
-  "message.eventGroupsOnly": "इवेंट सिर्फ़ ग्रुप में बनाए जा सकते हैं।",
   "message.eventTitle": "इवेंट को एक नाम दें, 120 अक्षरों तक।",
   "message.eventTime": "ऐसा समय चुनें जो बीत न गया हो, और अगले दो साल के भीतर हो।",
   "message.eventPlace": "जगह का नाम बहुत लंबा है। 120 अक्षरों से कम रखें।",
@@ -325,6 +324,17 @@ export const hi: Translation<typeof en> = {
   "qr.photoUnreadable": "वह फ़ोटो खोली नहीं जा सकी।",
   "qr.cameraUnavailable": "कैमरा उपलब्ध नहीं है। इसकी जगह किसी फ़ोटो से स्कैन करें।",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en

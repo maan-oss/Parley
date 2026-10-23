@@ -172,7 +172,6 @@ export const it: Translation<typeof en> = {
   "passkey.notFound": "Quella passkey non è collegata al Suo account.",
   "passkey.signInFailed": "Quella passkey non ha funzionato. Riprovi, oppure acceda con la password.",
   "message.rsvpChoice": "Quella risposta non è tra le opzioni.",
-  "message.eventGroupsOnly": "Gli eventi si possono creare solo nei gruppi.",
   "message.eventTitle": "Dia un nome all’evento, fino a 120 caratteri.",
   "message.eventTime": "Scelga un orario non ancora passato, entro i prossimi due anni.",
   "message.eventPlace": "Il luogo è troppo lungo. Lo mantenga sotto i 120 caratteri.",
@@ -324,6 +323,17 @@ export const it: Translation<typeof en> = {
   "qr.photoUnreadable": "Non è possibile aprire quella foto.",
   "qr.cameraUnavailable": "La fotocamera non è disponibile. Scansioni invece da una foto.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en

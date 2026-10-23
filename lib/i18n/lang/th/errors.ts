@@ -173,7 +173,6 @@ export const th: Translation<typeof en> = {
   "passkey.notFound": "พาสคีย์นั้นไม่ได้เชื่อมกับบัญชีของคุณ",
   "passkey.signInFailed": "พาสคีย์นั้นใช้ไม่ได้ กรุณาลองอีกครั้ง หรือลงชื่อเข้าใช้ด้วยรหัสผ่าน",
   "message.rsvpChoice": "คำตอบนั้นไม่ได้อยู่ในตัวเลือก",
-  "message.eventGroupsOnly": "สร้างกิจกรรมได้เฉพาะในกลุ่มเท่านั้น",
   "message.eventTitle": "ตั้งชื่อกิจกรรม ไม่เกิน 120 ตัวอักษร",
   "message.eventTime": "เลือกเวลาที่ยังไม่ผ่านมา ภายในสองปีข้างหน้า",
   "message.eventPlace": "สถานที่ยาวเกินไป กรุณาใช้ไม่เกิน 120 ตัวอักษร",
@@ -325,6 +324,17 @@ export const th: Translation<typeof en> = {
   "qr.photoUnreadable": "เปิดรูปภาพนั้นไม่ได้",
   "qr.cameraUnavailable": "ใช้กล้องไม่ได้ สแกนจากรูปภาพแทน",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en

@@ -173,7 +173,6 @@ export const ta: Translation<typeof en> = {
   "passkey.notFound": "அந்த பாஸ்கீ உங்கள் கணக்குடன் இணைக்கப்படவில்லை.",
   "passkey.signInFailed": "அந்த பாஸ்கீ வேலை செய்யவில்லை. மீண்டும் முயற்சி செய்யுங்கள், அல்லது உங்கள் கடவுச்சொல்லால் உள்நுழையுங்கள்.",
   "message.rsvpChoice": "அந்தப் பதில் தேர்வுகளில் ஒன்றல்ல.",
-  "message.eventGroupsOnly": "குழுக்களில் மட்டுமே நிகழ்வுகளை உருவாக்க முடியும்.",
   "message.eventTitle": "நிகழ்வுக்கு 120 எழுத்துகள் வரை ஒரு பெயர் கொடுங்கள்.",
   "message.eventTime": "கடக்காத, அடுத்த இரண்டு ஆண்டுகளுக்குள் உள்ள ஒரு நேரத்தைத் தேர்ந்தெடுங்கள்.",
   "message.eventPlace": "இடம் மிக நீளமாக உள்ளது. 120 எழுத்துகளுக்குள் வையுங்கள்.",
@@ -325,6 +324,17 @@ export const ta: Translation<typeof en> = {
   "qr.photoUnreadable": "அந்தப் படத்தைத் திறக்க முடியாது.",
   "qr.cameraUnavailable": "கேமரா கிடைக்கவில்லை. அதற்குப் பதிலாக ஒரு படத்திலிருந்து ஸ்கேன் செய்யுங்கள்.",
   "message.notPayment": "That isn’t a payment card.", // en
+  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
+  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
+  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
+  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
+  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
+  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
+  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
+  "groups.tagNotMember": "That person isn't in this group any more.", // en
+  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
+  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
+  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
   "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
   "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
   "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en

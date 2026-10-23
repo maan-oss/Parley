@@ -48,4 +48,11 @@ export const zhCN: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "你将此群组的设置改为仅管理员可以添加他人进入此群组",
   "rule.addMembersAll": "{who} 将此群组的设置改为允许所有成员添加他人进入此群组",
   "rule.addMembersAllYou": "你将此群组的设置改为允许所有成员添加他人进入此群组",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };

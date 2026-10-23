@@ -97,6 +97,8 @@ export const SCHEMA = `
   -- legacy group, which keeps its plain name and description.
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS name_cipher TEXT;
   ALTER TABLE chats ADD COLUMN IF NOT EXISTS description_cipher TEXT;
+  -- Who may set member tags: 'all' (each member their own, admins anyone's) or 'admins' (lib/groups.ts).
+  ALTER TABLE chats ADD COLUMN IF NOT EXISTS perm_tags TEXT NOT NULL DEFAULT 'all';
 
   CREATE TABLE IF NOT EXISTS chat_members (
     chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
@@ -121,6 +123,29 @@ export const SCHEMA = `
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_by TEXT;
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_at BIGINT;
   CREATE INDEX IF NOT EXISTS chat_members_screened ON chat_members(user_id) WHERE screen IS NOT NULL;
+  -- A member's tag in an encrypted group ("Treasurer"), sealed under the group's key by a browser; null for none. Goes with
+  -- the row when they leave.
+  ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS tag TEXT;
+
+  -- Recent messages shared with people just added to a group (lib/server/member-share.ts). The browser of whoever added them
+  -- seals the messages under a key of the share's own (batch), and that key to each new member's devices (key_cipher). The
+  -- server only relays them: each device named in a target's row takes the share once, and the row goes when all have.
+  CREATE TABLE IF NOT EXISTS group_shares (
+    id TEXT PRIMARY KEY,
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    from_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    batch TEXT NOT NULL,
+    ids TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS group_share_targets (
+    share_id TEXT NOT NULL REFERENCES group_shares(id) ON DELETE CASCADE,
+    to_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    key_cipher TEXT NOT NULL,
+    devices TEXT NOT NULL,
+    PRIMARY KEY (share_id, to_id)
+  );
+  CREATE INDEX IF NOT EXISTS group_share_targets_to ON group_share_targets(to_id);
 
   CREATE TABLE IF NOT EXISTS invites (
     chat_id TEXT PRIMARY KEY REFERENCES chats(id) ON DELETE CASCADE,
@@ -578,11 +603,11 @@ export function migrate(): Promise<void> {
   return migrated;
 }
 
-// The latest time of a scheduled call or a reminder to call back, when the person wants call reminders; null otherwise
-// (see docs.ts). The scheduler only reads the copies whose time hasn't long passed.
-export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean } }; scheduled?: { at: number }[]; callbacks?: { at: number }[] }): number | null {
-  if (!doc.settings?.notifications?.calls) return null;
+// The latest time of a scheduled call or a reminder to call back (when the person wants call reminders), or of a reminder about
+// a message or an event; null when there is none (see docs.ts). The scheduler only reads the copies whose time hasn't long passed.
+export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean } }; scheduled?: { at: number }[]; callbacks?: { at: number }[]; reminders?: { at: number }[] }): number | null {
+  const calls = doc.settings?.notifications?.calls ? [...(doc.scheduled ?? []), ...(doc.callbacks ?? [])] : [];
   let latest: number | null = null;
-  for (const c of [...(doc.scheduled ?? []), ...(doc.callbacks ?? [])]) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
+  for (const c of [...calls, ...(doc.reminders ?? [])]) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
   return latest;
 }

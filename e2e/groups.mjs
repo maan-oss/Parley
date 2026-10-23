@@ -372,6 +372,8 @@ try {
   const addSheet = A.getByRole("dialog", { name: "Add people" });
   await addSheet.getByRole("textbox").fill(BEN.handle);
   await addSheet.getByRole("button", { name: new RegExp(BEN.name) }).first().click();
+  // A group asks first, with Share recent messages (left at None here).
+  await A.getByRole("dialog", { name: `Add ${BEN.name.split(" ")[0]}?` }).getByRole("button", { name: "Add", exact: true }).click();
   await check("Add people names Ben as refused too", A.getByRole("dialog", { name: "Couldn’t add Ben" }).waitFor({ timeout: T }));
   await A.keyboard.press("Escape");
   await B.reload();

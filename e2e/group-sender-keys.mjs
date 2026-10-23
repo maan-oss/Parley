@@ -543,6 +543,8 @@ try {
     const sheet = A.getByRole("dialog", { name: "Add people" });
     await sheet.getByRole("textbox").fill(CY.handle);
     await sheet.getByRole("button", { name: new RegExp(CY.name) }).first().click();
+    // A group asks first, with Share recent messages (left at None here).
+    await A.getByRole("dialog", { name: `Add ${CY.name.split(" ")[0]}?` }).getByRole("button", { name: "Add", exact: true }).click();
     for (let i = 0; i < 75; i++) {
       if (await withDb((db) => db.one("SELECT 1 AS x FROM chat_members WHERE chat_id = ? AND user_id = ?", gid, cy))) return;
       await new Promise((r) => setTimeout(r, 200));

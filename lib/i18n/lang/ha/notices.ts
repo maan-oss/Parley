@@ -48,4 +48,11 @@ export const ha: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "Kun canja saitunan wannan rukunin don masu gudanarwa kawai su iya ƙara wasu a rukunin",
   "rule.addMembersAll": "{who} ya canja saitunan wannan rukunin don duk mambobi su iya ƙara wasu a rukunin",
   "rule.addMembersAllYou": "Kun canja saitunan wannan rukunin don duk mambobi su iya ƙara wasu a rukunin",
+  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
+  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
+  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
+  "historyShared": "{who} shared recent messages with {names}", // en
+  "historySharedYou": "You shared recent messages with {names}", // en
+  "historySharedWithYou": "{who} shared recent messages with you", // en
 };
