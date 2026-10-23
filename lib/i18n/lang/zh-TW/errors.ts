@@ -323,4 +323,5 @@ export const zhTW: Translation<typeof en> = {
   "qr.noCode": "在該照片中找不到 QR code。請改用 QR code 清晰、且在畫面中占比較大的照片。",
   "qr.photoUnreadable": "無法開啟該照片。",
   "qr.cameraUnavailable": "無法使用相機。請改為從照片掃描。",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

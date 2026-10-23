@@ -338,4 +338,5 @@ export const ga: Translation<typeof en> = {
   "qr.noCode": "Níor aimsíodh cód QR sa ghrianghraf sin. Bain triail as ceann ina bhfuil an cód géar agus ina líonann sé níos mó den phictiúr.",
   "qr.photoUnreadable": "Ní féidir an grianghraf sin a oscailt.",
   "qr.cameraUnavailable": "Níl an ceamara ar fáil. Scan ó ghrianghraf ina ionad sin.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

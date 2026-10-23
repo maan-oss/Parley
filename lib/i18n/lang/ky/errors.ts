@@ -322,4 +322,5 @@ export const ky: Translation<typeof en> = {
   "qr.noCode": "Ал сүрөттөн QR код табылган жок. Коду так көрүнгөн жана сүрөттүн көбүрөөк бөлүгүн ээлеген сүрөттү колдонуп көрүңүз.",
   "qr.photoUnreadable": "Ал сүрөттү ачуу мүмкүн эмес.",
   "qr.cameraUnavailable": "Камера жеткиликсиз. Анын ордуна сүрөттөн сканерлеңиз.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

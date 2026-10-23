@@ -181,6 +181,7 @@ export const en = {
   "message.cantEdit": "That message can't be edited.",
   "message.notPoll": "That isn't a poll.",
   "message.notEvent": "That isn’t an event.",
+  "message.notPayment": "That isn’t a payment card.",
   "passkey.limit": "You can keep up to {max} passkeys. Remove one to add another.",
   "passkey.failed": "That passkey couldn’t be checked. Try again.",
   "passkey.notFound": "That passkey isn’t linked to your account.",

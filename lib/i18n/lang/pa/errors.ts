@@ -323,4 +323,5 @@ export const pa: Translation<typeof en> = {
   "qr.noCode": "ਉਸ ਫ਼ੋਟੋ ਵਿੱਚ ਕੋਈ QR ਕੋਡ ਨਹੀਂ ਮਿਲਿਆ। ਕੋਈ ਅਜਿਹੀ ਫ਼ੋਟੋ ਅਜ਼ਮਾਓ ਜਿਸ ਵਿੱਚ ਕੋਡ ਸਾਫ਼ ਹੋਵੇ ਅਤੇ ਤਸਵੀਰ ਦਾ ਵੱਧ ਹਿੱਸਾ ਭਰਦਾ ਹੋਵੇ।",
   "qr.photoUnreadable": "ਉਹ ਫ਼ੋਟੋ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।",
   "qr.cameraUnavailable": "ਕੈਮਰਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ ਕਿਸੇ ਫ਼ੋਟੋ ਤੋਂ ਸਕੈਨ ਕਰੋ।",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

@@ -332,4 +332,5 @@ export const lv: Translation<typeof en> = {
   "qr.noCode": "Šajā fotoattēlā netika atrasts QR kods. Izmēģiniet tādu, kurā kods ir ass un aizņem lielāku attēla daļu.",
   "qr.photoUnreadable": "Šo fotoattēlu nevar atvērt.",
   "qr.cameraUnavailable": "Kamera nav pieejama. Tās vietā skenējiet no fotoattēla.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

@@ -5,7 +5,7 @@
 //
 // No imports: this file is also run on its own by the tests (e2e/scam-signals.mjs).
 
-export type ScamSignal = "link" | "shortLink" | "app" | "urgency" | "money" | "codes" | "prize" | "official" | "secrecy";
+export type ScamSignal = "link" | "shortLink" | "app" | "urgency" | "money" | "codes" | "prize" | "official" | "secrecy" | "moneyRequest";
 
 // Each signal counts once however many messages show it, so one repeated word can't warn on its own. Codes weigh more
 // than anything else: no bank, company or government office asks for a one-time code in a chat.
@@ -63,6 +63,10 @@ const RULES: ReadonlyArray<{ signal: ScamSignal; weight: number; patterns: reado
     weight: 2,
     patterns: [/\b(?:don'?t|do not) tell (?:anyone|anybody)\b/i, /\bkeep (?:this|it) (?:a )?secret\b/i],
   },
+  // A UPI payment card from a stranger (Attach → Payment): asking to be paid, or offering to pay and asking for your UPI ID,
+  // which is how "refund" and "you've received money, enter your PIN" scams start. It warns by itself. It is read from the
+  // message's kind, not its words (strangerWarning), so it has no patterns.
+  { signal: "moneyRequest", weight: 4, patterns: [] },
 ];
 
 // The score at which a chat gets a warning. One code request (weight 4) warns by itself; a link with a prize and a
@@ -94,7 +98,7 @@ export function looksLikeScam(texts: readonly string[]): boolean {
 
 // Whether a chat with someone outside your contacts should show the warning. The chat has to be one that they started:
 // you haven't sent anything in it, and it has none of the signs of someone you know (a shared group is checked by the
-// caller). Deleted messages don't count, and only text is read.
+// caller). Deleted messages don't count. Text is read for the signs above, and a payment card from them is a sign by itself.
 export function strangerWarning(input: {
   myId: string;
   senderId: string;
@@ -102,6 +106,8 @@ export function strangerWarning(input: {
 }): boolean {
   const live = input.messages.filter((m) => !m.deleted);
   if (live.some((m) => m.senderId === input.myId)) return false;
-  const texts = live.filter((m) => m.senderId === input.senderId && m.kind === "text").map((m) => m.body);
-  return looksLikeScam(texts);
+  const theirs = live.filter((m) => m.senderId === input.senderId);
+  const signals = scamSignals(theirs.filter((m) => m.kind === "text").map((m) => m.body));
+  if (theirs.some((m) => m.kind === "payment")) signals.push("moneyRequest");
+  return scamScore(signals) >= WARNING_SCORE;
 }

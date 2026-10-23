@@ -348,4 +348,5 @@ export const ar: Translation<typeof en> = {
   "qr.noCode": "لم يُعثر على رمز QR في هذه الصورة. جرّب صورة يكون فيها الرمز واضحًا ويملأ جزءًا أكبر منها.",
   "qr.photoUnreadable": "تعذّر فتح هذه الصورة.",
   "qr.cameraUnavailable": "الكاميرا غير متاحة. امسح الرمز من صورة بدلًا من ذلك.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

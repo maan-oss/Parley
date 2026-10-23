@@ -1,5 +1,6 @@
 import type { Lang } from "./i18n/languages";
 import type { MeetProfile } from "./meet";
+import type { PayCard } from "./pay";
 
 export type Id = string;
 
@@ -15,6 +16,7 @@ export type MessageKind =
   | "album"
   | "video"
   | "event"
+  | "payment"
   | "system";
 
 export type Ticks = "sending" | "sent" | "delivered" | "read";
@@ -136,6 +138,11 @@ export interface Meta {
   // An encrypted poll's votes: each voter's whole selection, sealed with the poll's key (lib/e2e/poll.ts). The server keeps these
   // in each copy and never reads them; a plain poll keeps its votes in options instead.
   votes?: Record<Id, string>;
+  // A UPI payment card (lib/pay.ts): who should pay whom, how much and for what. Sealed in the message with its key (`key`).
+  pay?: PayCard;
+  // What each person has said on a payment card (paid, received, their UPI ID…), each sealed with the card's key
+  // (lib/e2e/pay.ts). The server keeps these in each copy and never reads them, as it does a poll's votes.
+  payStates?: Record<Id, string>;
   // A built-in sticker's id (lib/stickers.ts). A sticker of the sender's own is a picture instead (src, w and h).
   sticker?: string;
   // Stickers from before the animated packs: an emoji drawn on a colour, some of them moving in a loop (`motion`, one
@@ -509,6 +516,9 @@ export interface Settings {
   callScreening?: "never" | "ask" | "silence";
   // Settings → Privacy → Allow camera effects: filters and backgrounds in video calls. On unless turned off.
   allowCameraEffects?: boolean;
+  // Settings → Payments: your UPI ID, the name shown with it and whether to show its QR code, sealed under the account's
+  // vault key (lib/e2e/pay.ts), so only your own devices can open it. "" or missing when none is saved.
+  payCipher?: string;
 }
 
 // A chat folder: a name and the chats in it. Only the person who made it sees it.

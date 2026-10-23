@@ -85,6 +85,15 @@
         </provider>
     </application>
 
+    <!-- Pay with UPI on a payment card (ParleyPayPlugin.java): from Android 11 an app sees only the apps it names here, so
+         this lets it check that a UPI app can take a upi://pay link before opening one. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="upi" android:host="pay" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

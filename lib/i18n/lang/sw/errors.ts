@@ -322,4 +322,5 @@ export const sw: Translation<typeof en> = {
   "qr.noCode": "Hakuna msimbo wa QR uliopatikana kwenye picha hiyo. Jaribu picha ambayo msimbo uko wazi na unajaza sehemu kubwa zaidi ya picha.",
   "qr.photoUnreadable": "Picha hiyo haiwezi kufunguliwa.",
   "qr.cameraUnavailable": "Kamera haipatikani. Changanua kutoka kwenye picha badala yake.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

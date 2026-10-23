@@ -18,6 +18,9 @@ export type Op =
   // sealed with the poll's key; the server keeps it as meta.votes[userId] and does not read it.
   | { type: "vote"; messageId: Id; index: number; userId: Id }
   | { type: "vote"; messageId: Id; cipher: string; userId: Id }
+  // One person's word on a payment card (paid, received, cancelled, their UPI ID…): their whole entry, sealed with the card's
+  // key (lib/e2e/pay.ts). The server keeps it as meta.payStates[userId] and does not read it.
+  | { type: "payState"; messageId: Id; cipher: string; userId: Id }
   // A person answers a group event. `choice: null` takes the answer back.
   | { type: "rsvp"; messageId: Id; userId: Id; choice: RsvpChoice | null }
   | { type: "ticks"; messageIds: Id[]; ticks: Ticks; at?: number }
@@ -232,6 +235,10 @@ export function reduce(state: State, op: Op): State {
         });
         return { ...m, meta: { ...m.meta, options } };
       });
+
+    case "payState":
+      // The person's new entry replaces their last one. It stays sealed here; the card opens it (components/parley/payments.tsx).
+      return mapMessage(state, op.messageId, (m) => ({ ...m, meta: { ...m.meta, payStates: { ...(m.meta.payStates ?? {}), [op.userId]: op.cipher } } }));
 
     case "rsvp":
       return mapMessage(state, op.messageId, (m) => {

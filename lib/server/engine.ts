@@ -345,7 +345,7 @@ async function settingsOf(userId: string): Promise<Settings | null> {
 
 // ----- Messages -----
 
-const KINDS: MessageKind[] = ["text", "image", "document", "voice", "contact", "poll", "location", "sticker", "album", "video", "event"];
+const KINDS: MessageKind[] = ["text", "image", "document", "voice", "contact", "poll", "location", "sticker", "album", "video", "event", "payment"];
 const RSVP_CHOICES = ["yes", "maybe", "no"];
 const MAX_ALBUM = 100;
 
@@ -361,6 +361,8 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   // Who is going to an event is recorded by rsvp, never taken from the message. Votes are recorded by vote the same way.
   delete out.rsvps;
   delete out.votes;
+  // A payment card's entries come one at a time (payState), never with the card.
+  delete out.payStates;
   // And a system line's notice: only the server writes those.
   delete out.notice;
   // How many times a message was forwarded travels sealed in its payload (lib/forwarding.ts); the server keeps none in the clear.
@@ -671,6 +673,10 @@ async function checkMentions(actor: string, row: ChatRow, message: Message): Pro
 
 // The longest sealed vote the server keeps: a voter's whole selection, a few dozen characters in practice.
 const MAX_VOTE_CHARS = 2_000;
+// The longest sealed entry on a payment card: one person's paid, received and UPI ID, a few hundred characters for a large
+// split. Sealed text is "nonce.ciphertext" in base64url (lib/e2e/secret.ts).
+const MAX_PAY_STATE_CHARS = 8_000;
+const SEALED_VALUE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 
 // React, edit, vote and delete-for-everyone change one message in every copy of its chat.
 async function commitShared(actor: string, op: Op, clientId: string): Promise<Result> {
@@ -681,7 +687,15 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   const found = findMessage(own, messageId);
   if (!found) return failure("message.gone");
   if (!(await isMember(found.chatId, actor))) return failure("chats.notMember");
-  if ((op.type === "react" || op.type === "vote" || op.type === "rsvp") && (await blockedInChat(found.chatId, actor))) return failure("chats.blocked");
+  if ((op.type === "react" || op.type === "vote" || op.type === "rsvp" || op.type === "payState") && (await blockedInChat(found.chatId, actor))) return failure("chats.blocked");
+  if (op.type === "payState") {
+    // A payment card takes each person's word only as their sealed entry, which the server keeps without reading. Who may say
+    // what (only the payer "paid", only the person paid "received") is checked by every browser as it opens the entries.
+    if (found.message.kind !== "payment") return failure("message.notPayment");
+    if (found.message.deleted) return failure("message.gone");
+    if (found.message.cipher === undefined) return failure("e2e.badEnvelope");
+    if (typeof op.cipher !== "string" || op.cipher.length === 0 || op.cipher.length > MAX_PAY_STATE_CHARS || !SEALED_VALUE.test(op.cipher)) return failure("e2e.badEnvelope");
+  }
   if (op.type === "edit" && found.message.senderId !== actor) return failure("message.editOwnOnly");
   // The windows are kept here too, not only in the browser: a sender can edit for EDIT_WINDOW_MS and unsend for
   // UNSEND_WINDOW_MS. An admin can delete anyone's message for everyone at any time.
@@ -723,7 +737,7 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   }
 
   const shared: Op =
-    op.type === "react" || op.type === "vote" || op.type === "rsvp" ? { ...op, userId: actor } : op;
+    op.type === "react" || op.type === "vote" || op.type === "rsvp" || op.type === "payState" ? { ...op, userId: actor } : op;
   for (const m of await memberIds(found.chatId)) {
     await send(m, [shared], m === actor ? clientId : undefined);
   }
@@ -880,6 +894,10 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
+  // Your UPI details are only ever kept sealed (lib/e2e/pay.ts): "" removes them, and anything else must be a sealed value.
+  if (patch.payCipher !== undefined && (typeof patch.payCipher !== "string" || patch.payCipher.length > 2_000 || (patch.payCipher !== "" && !SEALED_VALUE.test(patch.payCipher)))) {
+    return "settings.unavailable";
+  }
   return null;
 }
 // The browser crops a photo to a square JPEG of at most 512 pixels, which comes to well under this.
@@ -1259,6 +1277,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
     case "edit":
     case "vote":
     case "rsvp":
+    case "payState":
       return commitShared(actor, op, clientId);
 
     case "delete":

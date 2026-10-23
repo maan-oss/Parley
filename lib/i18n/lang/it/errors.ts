@@ -323,4 +323,5 @@ export const it: Translation<typeof en> = {
   "qr.noCode": "Nessun codice QR trovato in quella foto. Ne provi una in cui il codice sia nitido e occupi una parte maggiore dell’immagine.",
   "qr.photoUnreadable": "Non è possibile aprire quella foto.",
   "qr.cameraUnavailable": "La fotocamera non è disponibile. Scansioni invece da una foto.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

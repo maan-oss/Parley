@@ -23,6 +23,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useReduceMotion } from "./ui";
 import { VideoNoteBubble } from "./video-note";
+import { PaymentCard } from "./payments";
 import { useApp } from "./provider";
 import { useDownloadProgress, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
 import { BlurThumb, DownloadPill, DownloadRing } from "./media-preview";
@@ -64,6 +65,8 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
       return t("thread.preview.poll");
     case "event":
       return t("thread.preview.eventNamed", { title: m.meta.title ?? "" });
+    case "payment":
+      return m.meta.pay?.type === "request" ? t("thread.preview.paymentRequest") : t("thread.preview.payment");
     case "location":
       return t("thread.preview.location");
     case "sticker":
@@ -919,6 +922,15 @@ function Content({
 
     case "location":
       return <LocationBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} />;
+
+    case "payment":
+      // A UPI payment card (payments.tsx): the amount, the note, where it stands and Pay with UPI.
+      return (
+        <Bubble mine={mine} tail={tail} className="p-[3px]">
+          {hasHeader && <div className="px-2 pt-1 pb-0.5">{header}</div>}
+          <PaymentCard m={m} mine={mine} state={state} stamp={<Stamp m={m} mine={mine} />} panelClassName={!hasHeader ? tailCorner(mine, tail) : undefined} />
+        </Bubble>
+      );
 
     case "sticker":
       return <StickerMessage m={m} mine={mine} header={hasHeader ? header : null} />;

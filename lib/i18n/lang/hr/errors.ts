@@ -331,4 +331,5 @@ export const hr: Translation<typeof en> = {
   "qr.noCode": "Na toj fotografiji nije pronađen QR kod. Pokušajte s fotografijom na kojoj je kod oštar i zauzima veći dio slike.",
   "qr.photoUnreadable": "Ta se fotografija ne može otvoriti.",
   "qr.cameraUnavailable": "Kamera nije dostupna. Umjesto toga skenirajte s fotografije.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

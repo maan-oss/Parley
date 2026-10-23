@@ -11,6 +11,7 @@ export const SECTION_TITLES: Record<string, Key> = {
   appearance: "settings.section.appearance",
   accessibility: "settings.section.accessibility",
   storage: "settings.section.storage",
+  payments: "settings.section.payments",
   // Opened from Your data, never from the list itself (SECTION_PARENTS).
   "manage-storage": "settings.section.manageStorage",
   help: "settings.section.help",

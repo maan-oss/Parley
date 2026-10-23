@@ -324,4 +324,5 @@ export const gu: Translation<typeof en> = {
   "qr.noCode": "એ ફોટામાં કોઈ QR કોડ મળ્યો નથી. એવો ફોટો અજમાવો જેમાં કોડ સ્પષ્ટ હોય અને ચિત્રનો વધુ ભાગ રોકતો હોય.",
   "qr.photoUnreadable": "એ ફોટો ખોલી શકાતો નથી.",
   "qr.cameraUnavailable": "કૅમેરા ઉપલબ્ધ નથી. તેના બદલે ફોટામાંથી સ્કૅન કરો.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

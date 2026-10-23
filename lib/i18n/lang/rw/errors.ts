@@ -323,4 +323,5 @@ export const rw: Translation<typeof en> = {
   "qr.noCode": "Nta kode ya QR yabonetse kuri iyo foto. Gerageza ifoto aho kode igaragara neza kandi ifata igice kinini cy’ifoto.",
   "qr.photoUnreadable": "Iyo foto ntishobora gufungurwa.",
   "qr.cameraUnavailable": "Kamera ntiboneka. Ahubwo sikana uhereye ku ifoto.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

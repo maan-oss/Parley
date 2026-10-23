@@ -323,4 +323,5 @@ export const ps: Translation<typeof en> = {
   "qr.noCode": "په هغه عکس کې هیڅ QR کوډ ونه موندل شو. داسې عکس وازمویئ چې کوډ پکې روښانه وي او د انځور ډېره برخه ونیسي.",
   "qr.photoUnreadable": "هغه عکس نه پرانیستل کېږي.",
   "qr.cameraUnavailable": "کامره شتون نه لري. پر ځای یې له یو عکس څخه سکین کړئ.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

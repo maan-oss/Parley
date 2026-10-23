@@ -5,7 +5,7 @@ import { buzz } from "@/lib/buzz";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, Send, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -16,6 +16,7 @@ import { quoteOf } from "@/lib/private-reply";
 import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
+import { PaymentSheet } from "./payments";
 import { ScheduleMessageSheet } from "./schedule";
 import { ScheduledBar } from "./scheduled-bar";
 import { captionOf, previewBody, quoteThumb } from "./messages";
@@ -73,6 +74,7 @@ const ATTACH_TONES: Record<string, string> = {
   audio: "#e5602a",
   poll: "#b98300",
   event: "#e0434a",
+  payment: "#0e8a62",
   schedule: "#0f8577",
 };
 
@@ -204,7 +206,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   }, [chat.draft]);
   // One popover at a time over the box: emoji (with GIFs and stickers), or the attach menu.
   const [panel, setPanel] = useState<null | "emoji" | "attach">(null);
-  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule">(null);
+  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "payment">(null);
   // Bumped when a message is booked or changed from the bar, so the bar reloads its list.
   const [bookings, setBookings] = useState(0);
   // The photo editor, for one chosen photo. `seed` is the composer's words, carried in as the caption.
@@ -1039,14 +1041,19 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     { key: "audio", label: t("media.attach.audio"), icon: Headphones, run: () => audio.open() },
     { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, run: () => setSheet("poll") },
     { key: "event", label: t("media.attach.event"), icon: CalendarDays, run: () => setSheet("event") },
+    { key: "payment", label: t("thread.pay.attach"), icon: IndianRupee, run: () => setSheet("payment") },
     { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
   ];
   // Events are for groups only: a one-to-one chat or a broadcast doesn't offer them. A broadcast list sends photos and videos.
+  // A UPI payment card is for a chat with someone else in it: a one-to-one chat or a group (not Message yourself, and not a
+  // community's announcements).
+  const payable = isGroup || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
   const attachItems = broadcast
     ? allItems.filter((i) => i.key === "gallery" || i.key === "camera")
-    : allItems.filter((i) => i.key !== "event" || isGroup);
-  // On a phone the grid has four across when that fills its rows (eight items), else three (nine, in a group).
-  const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 4 === 0 ? 4 : 3;
+    : allItems.filter((i) => (i.key !== "event" || isGroup) && (i.key !== "payment" || payable));
+  // On a phone the grid has four across when that fills its rows (eight items) or leaves fewer gaps (ten, in a group), else
+  // three (nine, in a one-to-one chat).
+  const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 3 === 0 ? 3 : 4;
   const runAttach = (item: AttachItem) => {
     setPanel(null);
     item.run();
@@ -1556,6 +1563,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       />
       <PollSheet open={sheet === "poll"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "poll", meta })} />
       <EventSheet open={sheet === "event"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "event", meta })} />
+      {!broadcast && <PaymentSheet open={sheet === "payment"} onClose={() => setSheet(null)} chat={chat} onSend={(meta) => sendTo({ kind: "payment", meta })} />}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
       <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(blob) => void sendMadeSticker(blob)} />

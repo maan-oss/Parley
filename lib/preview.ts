@@ -2,6 +2,7 @@ import { DEFAULT_LANG, t, type Lang } from "./i18n";
 import { plainMarks } from "./format-text";
 import { systemText } from "./notices";
 import { isVideoNote } from "./message-meta";
+import { paymentLine } from "./pay-text";
 import type { Message } from "./types";
 
 // The words an alert shows for a message, in the language the person reads Parley in. Used by the
@@ -32,6 +33,9 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
       return t(lang, "thread.preview.poll");
     case "event":
       return t(lang, "thread.preview.eventNamed", { title: m.meta.title ?? "" });
+    case "payment":
+      // The amount and note are sealed: an open tab shows them, and the server's push says "Payment".
+      return paymentLine(m, lang);
     case "system":
       // "Ada added you", in the reader's language (lib/notices.ts).
       return systemText(m, lang);

@@ -331,4 +331,5 @@ export const sk: Translation<typeof en> = {
   "qr.noCode": "Na tejto fotke sa nenašiel žiadny QR kód. Skúste fotku, na ktorej je kód ostrý a zaberá väčšiu časť obrázka.",
   "qr.photoUnreadable": "Túto fotku nemožno otvoriť.",
   "qr.cameraUnavailable": "Kamera nie je k dispozícii. Naskenujte namiesto toho kód z fotky.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

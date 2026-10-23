@@ -322,4 +322,5 @@ export const af: Translation<typeof en> = {
   "qr.noCode": "Geen QR-kode is in daardie foto gevind nie. Probeer een waarin die kode skerp is en meer van die prent vul.",
   "qr.photoUnreadable": "Daardie foto kan nie oopgemaak word nie.",
   "qr.cameraUnavailable": "Die kamera is nie beskikbaar nie. Skandeer eerder vanaf ’n foto.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

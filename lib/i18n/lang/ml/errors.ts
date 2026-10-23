@@ -322,4 +322,5 @@ export const ml: Translation<typeof en> = {
   "qr.noCode": "ആ ഫോട്ടോയിൽ QR കോഡ് ഒന്നും കണ്ടെത്തിയില്ല. കോഡ് വ്യക്തമായതും ചിത്രത്തിന്റെ കൂടുതൽ ഭാഗം ഉൾക്കൊള്ളുന്നതുമായ ഒരു ഫോട്ടോ ശ്രമിക്കുക.",
   "qr.photoUnreadable": "ആ ഫോട്ടോ തുറക്കാനാകില്ല.",
   "qr.cameraUnavailable": "ക്യാമറ ലഭ്യമല്ല. പകരം ഒരു ഫോട്ടോയിൽ നിന്ന് സ്കാൻ ചെയ്യുക.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

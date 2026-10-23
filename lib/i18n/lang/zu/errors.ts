@@ -322,4 +322,5 @@ export const zu: Translation<typeof en> = {
   "qr.noCode": "Ayikho ikhodi ye-QR etholakele kuleso sithombe. Zama esinye lapho ikhodi icacile futhi igcwalisa ingxenye enkulu yesithombe.",
   "qr.photoUnreadable": "Leso sithombe asikwazi ukuvulwa.",
   "qr.cameraUnavailable": "Ikhamera ayitholakali. Skena esithombeni esikhundleni salokho.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

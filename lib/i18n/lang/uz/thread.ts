@@ -395,4 +395,134 @@ export const uz: Translation<typeof en> = {
   "searchWeb.title": "Search the web?", // en
   "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
   "searchWeb.go": "Search", // en
+  "preview.payment": "Payment", // en
+  "preview.paymentRequest": "Payment request", // en
+  "pay.preview.request": "{amount} request", // en
+  "pay.preview.send": "{amount} payment", // en
+  "pay.preview.withNote": "{line} · {note}", // en
+  "pay.attach": "Payment", // en
+  "pay.copyId": "Copy UPI ID", // en
+  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
+  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
+  "pay.chooser": "Pay with", // en
+  "pay.payShare": "Pay {amount}", // en
+  "pay.payWithUpi": "Pay with UPI", // en
+  "pay.iPaid": "I’ve paid", // en
+  "pay.shareId": "Share my UPI ID", // en
+  "pay.shared": "Your UPI ID is on the card", // en
+  "pay.received": "Received", // en
+  "pay.notReceived": "Not received", // en
+  "pay.label.send": "Payment", // en
+  "pay.label.split_one": "Split bill · {count} person", // en
+  "pay.label.split_other": "Split bill · {count} people", // en
+  "pay.label.request": "Payment request", // en
+  "pay.stranger.title": "{name} isn’t in your contacts.", // en
+  "pay.stranger.body": "Only pay people you know.", // en
+  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
+  "pay.details": "Details", // en
+  "pay.detailsTitle": "Payment details", // en
+  "pay.qr.title": "Pay with UPI", // en
+  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
+  "pay.qr.to": "to {name}", // en
+  "pay.qr.toFor": "to {name} · {note}", // en
+  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
+  "pay.qr.scan": "Scan with any UPI app", // en
+  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
+  "pay.upiId": "UPI ID", // en
+  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
+  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
+  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
+  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
+  "pay.strangerSheet.payAnyway": "Pay anyway", // en
+  "pay.cancel.title": "Cancel this request?", // en
+  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
+  "pay.cancel.action": "Cancel request", // en
+  "pay.cancel.sendTitle": "Cancel this payment?", // en
+  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
+  "pay.cancel.sendAction": "Cancel payment", // en
+  "pay.status.due": "Not paid yet", // en
+  "pay.status.dueYou": "Not paid yet", // en
+  "pay.status.waiting": "Waiting for {name} to pay", // en
+  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
+  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
+  "pay.status.received": "Received · confirmed by {name}", // en
+  "pay.status.receivedYou": "Received · you confirmed it", // en
+  "pay.status.missing": "{name} says it hasn’t arrived", // en
+  "pay.status.missingYou": "You said it hasn’t arrived", // en
+  "pay.status.declined": "{name} declined", // en
+  "pay.status.declinedYou": "You declined", // en
+  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
+  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
+  "pay.status.cancelled": "{name} cancelled this request", // en
+  "pay.status.cancelledYou": "You cancelled this request", // en
+  "pay.status.cancelledSend": "{name} cancelled this payment", // en
+  "pay.status.cancelledSendYou": "You cancelled this payment", // en
+  "pay.status.cancelledSplit": "Cancelled", // en
+  "pay.tally": "{received} of {total} received", // en
+  "pay.confirmShort": "Confirm", // en
+  "pay.chip.due": "Not paid", // en
+  "pay.chip.paid": "Paid", // en
+  "pay.chip.received": "Received", // en
+  "pay.chip.missing": "Not received", // en
+  "pay.chip.declined": "Declined", // en
+  "pay.paid.title": "Mark as paid", // en
+  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
+  "pay.paid.utr": "UPI transaction ID (optional)", // en
+  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
+  "pay.paid.notYet": "Not yet", // en
+  "pay.confirm.title": "Payment from {name}", // en
+  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
+  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
+  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
+  "pay.utr": "Transaction ID", // en
+  "pay.utrShort": "UTR {utr}", // en
+  "pay.detail.paid": "Paid · {time}", // en
+  "pay.detail.received": "Received · {time}", // en
+  "pay.detail.missing": "Not received · {time}", // en
+  "pay.payTo": "Pay to", // en
+  "pay.noIdYet": "No UPI ID shared yet", // en
+  "pay.from": "From", // en
+  "pay.who": "Who pays", // en
+  "pay.markReceived": "Mark received", // en
+  "pay.unpaid": "I haven’t paid yet", // en
+  "pay.decline": "Decline request", // en
+  "pay.declineSend": "Decline payment", // en
+  "pay.sheetTitle": "Payment", // en
+  "pay.form.request": "Request money", // en
+  "pay.form.send": "Send money", // en
+  "pay.form.payWho": "Pay who?", // en
+  "pay.form.total": "Total", // en
+  "pay.form.amount": "Amount", // en
+  "pay.form.limit": "Up to {max} per payment", // en
+  "pay.form.each_one": "{each} from 1 person", // en
+  "pay.form.each_other": "{each} each from {count} people", // en
+  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
+  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
+  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
+  "pay.form.note": "Note", // en
+  "pay.form.splitWith": "Split with", // en
+  "pay.form.all": "All", // en
+  "pay.form.none": "None", // en
+  "pay.form.equally": "Equally", // en
+  "pay.form.custom": "Custom amounts", // en
+  "pay.form.withMe": "Count my share", // en
+  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
+  "pay.form.shareOf": "{name}’s share", // en
+  "pay.form.paidTo": "Paid to your UPI ID", // en
+  "pay.form.change": "Change", // en
+  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
+  "pay.form.idFromCard": "From a payment card {name} sent", // en
+  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
+  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
+  "pay.form.pickSomeone": "Pick at least one person.", // en
+  "pay.form.pickPayee": "Pick who you’re paying.", // en
+  "pay.form.enterAmount": "Enter an amount.", // en
+  "pay.form.range": "Enter an amount between {min} and {max}.", // en
+  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
+  "pay.form.requestAmount": "Request {amount}", // en
+  "pay.form.requestAction": "Request money", // en
+  "pay.form.payAmount": "Pay {amount}", // en
+  "pay.form.payAction": "Pay", // en
+  "pay.form.askId": "Ask {name} for their UPI ID", // en
+  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
 };

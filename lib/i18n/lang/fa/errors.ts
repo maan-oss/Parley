@@ -323,4 +323,5 @@ export const fa: Translation<typeof en> = {
   "qr.noCode": "هیچ کد QR در آن عکس پیدا نشد. عکسی را امتحان کنید که کد در آن واضح باشد و بخش بیشتری از تصویر را پر کند.",
   "qr.photoUnreadable": "آن عکس باز نمی‌شود.",
   "qr.cameraUnavailable": "دوربین در دسترس نیست. به جای آن از یک عکس اسکن کنید.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

@@ -323,4 +323,5 @@ export const ko: Translation<typeof en> = {
   "qr.noCode": "그 사진에서 QR 코드를 찾지 못했어요. 코드가 선명하고 화면을 더 많이 채우는 사진으로 다시 시도하세요.",
   "qr.photoUnreadable": "그 사진을 열 수 없어요.",
   "qr.cameraUnavailable": "카메라를 사용할 수 없어요. 대신 사진에서 스캔하세요.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

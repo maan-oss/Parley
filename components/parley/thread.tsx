@@ -650,7 +650,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     // A view once photo or video can't be forwarded or starred, and a live location isn't forwarded either.
     const once = !!m.meta.viewOnce;
     // With advanced chat privacy on, a message from this chat isn't forwarded anywhere.
-    if (!once && !m.meta.live && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
+    if (!once && !m.meta.live && m.kind !== "payment" && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
     // A photo, video, voice message or document can be kept in Message yourself: a forward there, saved to the Files view.
     if (!selfChat && forwardable(m) && isFileMessage(m) && !chat.advancedPrivacy) items.push({ key: "saveFiles", label: t("thread.msg.saveToFiles"), icon: FolderDown, onSelect: () => void saveToFiles({ ...forwardInput(m), forwarded: true }) });
     if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
@@ -1141,9 +1141,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   );
 }
 
-// A message that can be sent on: not view once, not a live location, readable on this device, and not deleted.
+// A message that can be sent on: not view once, not a live location, readable on this device, and not deleted. A payment card
+// isn't either: passed on, it would ask other people to pay someone they never dealt with.
 function forwardable(m: Message): boolean {
-  return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && m.kind !== "system";
+  return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && m.kind !== "system" && m.kind !== "payment";
 }
 
 // A forwarded message is a new message made of the original's content only, sealed for the new chat like anything

@@ -323,4 +323,5 @@ export const ha: Translation<typeof en> = {
   "qr.noCode": "Ba a sami lambar QR a wannan hoton ba. Ku gwada hoton da lambar ke bayyane sosai kuma ta cika babban ɓangare na hoton.",
   "qr.photoUnreadable": "Ba za a iya buɗe wannan hoton ba.",
   "qr.cameraUnavailable": "Kyamara ba ta samuwa. Maimakon haka, ku duba daga hoto.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

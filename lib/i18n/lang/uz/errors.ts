@@ -322,4 +322,5 @@ export const uz: Translation<typeof en> = {
   "qr.noCode": "Bu rasmda QR kod topilmadi. Kod aniq ko‘rinadigan va rasmning kattaroq qismini egallagan boshqa rasmni sinab ko‘ring.",
   "qr.photoUnreadable": "Bu rasmni ochib bo‘lmaydi.",
   "qr.cameraUnavailable": "Kamera mavjud emas. Buning o‘rniga rasmdan skanerlang.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

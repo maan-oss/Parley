@@ -327,4 +327,5 @@ export const ka: Translation<typeof en> = {
   "qr.noCode": "ამ ფოტოში QR კოდი ვერ მოიძებნა. სცადეთ ფოტო, სადაც კოდი მკვეთრია და სურათის უფრო დიდ ნაწილს იკავებს.",
   "qr.photoUnreadable": "ამ ფოტოს გახსნა ვერ ხერხდება.",
   "qr.cameraUnavailable": "კამერა მიუწვდომელია. სანაცვლოდ დაასკანერეთ ფოტოდან.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

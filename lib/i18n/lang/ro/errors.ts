@@ -332,4 +332,5 @@ export const ro: Translation<typeof en> = {
   "qr.noCode": "Nu s-a găsit niciun cod QR în fotografia respectivă. Încercați una în care codul este clar și ocupă o parte mai mare din imagine.",
   "qr.photoUnreadable": "Fotografia respectivă nu poate fi deschisă.",
   "qr.cameraUnavailable": "Camera nu este disponibilă. Scanați în schimb dintr-o fotografie.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

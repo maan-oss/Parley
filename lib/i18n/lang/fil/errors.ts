@@ -324,4 +324,5 @@ export const fil: Translation<typeof en> = {
   "qr.noCode": "Walang nakitang QR code sa larawang iyan. Subukan ang larawang malinaw ang code at mas malaki ang sakop nito sa larawan.",
   "qr.photoUnreadable": "Hindi mabuksan ang larawang iyan.",
   "qr.cameraUnavailable": "Hindi available ang camera. Mag-scan na lang mula sa isang larawan.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

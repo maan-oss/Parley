@@ -324,4 +324,5 @@ export const lo: Translation<typeof en> = {
   "qr.noCode": "ບໍ່ພົບລະຫັດ QR ໃນຮູບນັ້ນ. ລອງໃຊ້ຮູບທີ່ລະຫັດຄົມຊັດ ແລະ ກວມເອົາພື້ນທີ່ຂອງຮູບຫຼາຍຂຶ້ນ.",
   "qr.photoUnreadable": "ບໍ່ສາມາດເປີດຮູບນັ້ນໄດ້.",
   "qr.cameraUnavailable": "ກ້ອງບໍ່ສາມາດໃຊ້ໄດ້. ສະແກນຈາກຮູບແທນ.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

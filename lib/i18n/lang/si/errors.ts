@@ -322,4 +322,5 @@ export const si: Translation<typeof en> = {
   "qr.noCode": "එම ඡායාරූපයේ QR කේතයක් හමු නොවීය. කේතය පැහැදිලි සහ පින්තූරයේ වැඩි කොටසක් ආවරණය කරන ඡායාරූපයක් උත්සාහ කරන්න.",
   "qr.photoUnreadable": "එම ඡායාරූපය විවෘත කළ නොහැක.",
   "qr.cameraUnavailable": "කැමරාව ලබා ගත නොහැක. ඒ වෙනුවට ඡායාරූපයකින් ස්කෑන් කරන්න.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

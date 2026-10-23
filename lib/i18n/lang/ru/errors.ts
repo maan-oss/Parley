@@ -341,4 +341,5 @@ export const ru: Translation<typeof en> = {
   "qr.noCode": "На этом фото не найден QR-код. Попробуйте фото, где код чёткий и занимает большую часть кадра.",
   "qr.photoUnreadable": "Не удаётся открыть это фото.",
   "qr.cameraUnavailable": "Камера недоступна. Отсканируйте код с фото.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

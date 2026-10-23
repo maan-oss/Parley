@@ -5,9 +5,10 @@ import { buzz } from "@/lib/buzz";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX } from "lucide-react";
+import { AlertCircle, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee } from "lucide-react";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";
+import { paymentLine } from "@/lib/pay-text";
 import { useRequestActions } from "./requests";
 import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
@@ -67,6 +68,8 @@ export function previewOf(m: Message | undefined, state: State, now: number | nu
       return { icon: BarChart3, text: t("thread.preview.pollNamed", { question: m.meta.question ?? "" }) };
     case "event":
       return { icon: CalendarDays, text: t("thread.preview.eventNamed", { title: m.meta.title ?? "" }) };
+    case "payment":
+      return { icon: IndianRupee, text: paymentLine(m, lang) };
     case "location":
       if (m.meta.live) return { icon: MapPin, text: now !== null && liveState(m.meta, now) === "ended" ? t("thread.preview.liveEnded") : t("thread.preview.live") };
       return { icon: MapPin, text: placeLabel(m.meta.place, t) };

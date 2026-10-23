@@ -324,4 +324,5 @@ export const vi: Translation<typeof en> = {
   "qr.noCode": "Không tìm thấy mã QR nào trong ảnh đó. Hãy thử ảnh có mã rõ nét và chiếm phần lớn khung hình hơn.",
   "qr.photoUnreadable": "Không thể mở ảnh đó.",
   "qr.cameraUnavailable": "Camera không khả dụng. Hãy quét từ ảnh thay thế.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

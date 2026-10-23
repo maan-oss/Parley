@@ -324,4 +324,5 @@ export const nl: Translation<typeof en> = {
   "qr.noCode": "Er is geen QR-code gevonden op die foto. Probeer een foto waarop de code scherp is en een groter deel van de afbeelding vult.",
   "qr.photoUnreadable": "Die foto kan niet worden geopend.",
   "qr.cameraUnavailable": "De camera is niet beschikbaar. Scan in plaats daarvan vanaf een foto.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

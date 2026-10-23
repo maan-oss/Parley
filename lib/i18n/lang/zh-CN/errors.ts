@@ -324,4 +324,5 @@ export const zhCN: Translation<typeof en> = {
   "qr.noCode": "该照片中未找到二维码。请换一张二维码清晰、且在画面中占比更大的照片。",
   "qr.photoUnreadable": "无法打开该照片。",
   "qr.cameraUnavailable": "摄像头不可用。请改为从照片中扫描。",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

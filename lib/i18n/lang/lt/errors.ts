@@ -331,4 +331,5 @@ export const lt: Translation<typeof en> = {
   "qr.noCode": "Toje nuotraukoje QR kodo nerasta. Pabandykite nuotrauką, kurioje kodas ryškus ir užima didesnę vaizdo dalį.",
   "qr.photoUnreadable": "Tos nuotraukos atidaryti nepavyksta.",
   "qr.cameraUnavailable": "Kamera nepasiekiama. Vietoj to nuskaitykite iš nuotraukos.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

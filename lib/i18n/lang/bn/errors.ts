@@ -322,4 +322,5 @@ export const bn: Translation<typeof en> = {
   "qr.noCode": "ওই ছবিতে কোনো QR কোড পাওয়া যায়নি। এমন একটি ছবি দিয়ে চেষ্টা করুন যেখানে কোডটি স্পষ্ট এবং ছবির বেশিরভাগ জুড়ে আছে।",
   "qr.photoUnreadable": "ওই ছবিটি খোলা যাচ্ছে না।",
   "qr.cameraUnavailable": "ক্যামেরা পাওয়া যাচ্ছে না। বরং একটি ছবি থেকে স্ক্যান করুন।",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

@@ -324,4 +324,5 @@ export const hu: Translation<typeof en> = {
   "qr.noCode": "Ezen a fényképen nem található QR-kód. Próbáljon olyat, amelyen a kód éles, és a kép nagyobb részét kitölti.",
   "qr.photoUnreadable": "Ezt a fényképet nem lehet megnyitni.",
   "qr.cameraUnavailable": "A kamera nem érhető el. Olvassa be helyette egy fényképről.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

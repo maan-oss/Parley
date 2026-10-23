@@ -324,4 +324,5 @@ export const az: Translation<typeof en> = {
   "qr.noCode": "Bu fotoşəkildə QR kod tapılmadı. Kodun aydın göründüyü və şəklin daha böyük hissəsini tutduğu birini sınayın.",
   "qr.photoUnreadable": "Bu fotoşəkli açmaq mümkün deyil.",
   "qr.cameraUnavailable": "Kamera əlçatan deyil. Bunun əvəzinə fotoşəkildən skan edin.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

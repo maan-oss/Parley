@@ -324,4 +324,5 @@ export const fi: Translation<typeof en> = {
   "qr.noCode": "Kuvasta ei löytynyt QR-koodia. Kokeile kuvaa, jossa koodi on tarkka ja täyttää suuremman osan kuvasta.",
   "qr.photoUnreadable": "Kuvaa ei voi avata.",
   "qr.cameraUnavailable": "Kamera ei ole käytettävissä. Skannaa koodi kuvasta.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

@@ -323,4 +323,5 @@ export const da: Translation<typeof en> = {
   "qr.noCode": "Der blev ikke fundet nogen QR-kode på billedet. Prøv et, hvor koden er skarp og fylder mere af billedet.",
   "qr.photoUnreadable": "Billedet kan ikke åbnes.",
   "qr.cameraUnavailable": "Kameraet er ikke tilgængeligt. Scan fra et billede i stedet.",
+  "message.notPayment": "That isn’t a payment card.", // en
 };

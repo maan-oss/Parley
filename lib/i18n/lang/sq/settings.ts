@@ -564,4 +564,35 @@ export const sq: Translation<typeof en> = {
   "manage.file": "File", // en
   "manage.files_one": "{count} file", // en
   "manage.files_other": "{count} files", // en
+  "section.payments": "Payments", // en
+  "home.paymentsSub": "Your UPI ID for payment requests", // en
+  "payments.yourId": "Your UPI ID", // en
+  "payments.idLabel": "UPI ID", // en
+  "payments.idPlaceholder": "yourname@bank", // en
+  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
+  "payments.nameLabel": "Name shown to payers", // en
+  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
+  "payments.saved": "UPI ID saved", // en
+  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
+  "payments.emptyTitle": "Add your UPI ID", // en
+  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
+  "payments.add": "Add UPI ID", // en
+  "payments.change": "Change UPI ID", // en
+  "payments.shownAs": "Shown as {name}", // en
+  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
+  "payments.showQr": "Show my UPI QR", // en
+  "payments.showQrSub": "A code anyone can scan to pay you", // en
+  "payments.qrLabel": "UPI QR code to pay {name}", // en
+  "payments.qrScan": "Scan with any UPI app to pay", // en
+  "payments.remove": "Remove UPI ID", // en
+  "payments.removeTitle": "Remove your UPI ID?", // en
+  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
+  "payments.lockedTitle": "Saved on your other devices", // en
+  "payments.lockedSub": "Sealed so only your devices can read it", // en
+  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
+  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
+  "payments.howTitle": "How payments work", // en
+  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
+  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
+  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
 };
