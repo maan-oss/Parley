@@ -4,7 +4,7 @@
 // the app underneath takes no clicks or focus until the PIN is right. The PIN screen's code (app-lock.tsx) loads only when
 // the lock is on; until it is there, a plain cover hides the app.
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { readAppLock } from "@/lib/app-lock";
 
 const LockScreen = dynamic(() => import("./app-lock").then((m) => m.LockScreen), {
@@ -12,13 +12,21 @@ const LockScreen = dynamic(() => import("./app-lock").then((m) => m.LockScreen),
   loading: () => <div aria-hidden className="fixed inset-0 z-[400] bg-background" />,
 });
 
+const noChange = () => () => {};
+
 export function AppLockGate({ children }: { children: ReactNode }) {
-  const [locked, setLocked] = useState(false);
+  // Whether the app opens locked. Drawn by the server, the page can't know (the lock lives in this device's localStorage),
+  // so it opens unlocked and locks once mounted, as before. Drawn first here (from this device's copy, lib/device-store.ts),
+  // it knows at once, so nothing of the app shows before the PIN screen.
+  const lockedAtStart = useSyncExternalStore(noChange, () => readAppLock() !== null, () => false);
+  const [locked, setLocked] = useState<boolean | null>(null);
   const awayAt = useRef<number | null>(null);
   useEffect(() => {
     // The lock lives in localStorage, which exists only after mount, so it is read here once.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLocked(readAppLock() !== null);
+    setLocked((was) => was ?? readAppLock() !== null);
+    // With a lock set, its screen's code is fetched now, so this device keeps it and can ask for the PIN without a network.
+    if (readAppLock()) void import("./app-lock");
     const onVisibility = () => {
       if (document.visibilityState === "hidden") {
         awayAt.current = Date.now();
@@ -34,10 +42,11 @@ export function AppLockGate({ children }: { children: ReactNode }) {
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
+  const shown = locked ?? lockedAtStart;
   return (
     <>
-      <div inert={locked || undefined}>{children}</div>
-      {locked && <LockScreen onUnlock={() => setLocked(false)} />}
+      <div inert={shown || undefined}>{children}</div>
+      {shown && <LockScreen onUnlock={() => setLocked(false)} />}
     </>
   );
 }

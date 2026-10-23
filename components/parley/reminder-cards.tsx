@@ -63,7 +63,8 @@ export function useOpenedReminders(): OpenedReminder[] {
 }
 
 // Opens a chat at one message. On the chat already, the chat jumps to it (thread.tsx listens for JUMP_EVENT).
-export const JUMP_EVENT = "parley:jump";
+export { JUMP_EVENT } from "./app-nav";
+import { JUMP_EVENT } from "./app-nav";
 export function openAt(router: ReturnType<typeof useRouter>, chatId: Id, messageId: Id) {
   if (window.location.pathname === `/chats/${chatId}`) {
     window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: { chatId, messageId } }));

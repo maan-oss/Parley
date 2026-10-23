@@ -1,9 +1,13 @@
 import { connection } from "next/server";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { currentUserId } from "@/lib/server/accounts";
 import { guestLinkOf, isGuestId } from "@/lib/server/guests";
 import { projectState } from "@/lib/server/projection";
+import { buildId } from "@/lib/server/build-id";
+import { COPY_COOKIE } from "@/lib/device-store";
+import { DEVICE_COPY_SCRIPT } from "@/lib/device-copy-script";
 import { AppProvider } from "@/components/parley/provider";
 import { AppShell } from "@/components/parley/shell";
 import { IncomingCall, IncomingGroupCall, NativeCalls } from "@/components/parley/call-gates";
@@ -17,6 +21,10 @@ import { FeaturesProvider } from "@/components/parley/features";
 
 export const instant = false;
 
+// The service worker asks for a screen with this header when it keeps it on the device (public/sw-core.js): the page
+// without the state, which the app draws from the device's copy.
+const SHELL_HEADER = "x-parley-shell";
+
 export default async function AppLayout({ children }: { children: ReactNode }) {
   await connection();
   const userId = await currentUserId();
@@ -26,23 +34,32 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     const linkId = await guestLinkOf(userId);
     redirect(linkId ? `/guest/${linkId}` : "/welcome");
   }
-  const state = await projectState(userId);
-  if (!state) redirect("/welcome");
+  // A browser that keeps a copy of this account (lib/device-store.ts) gets the page without the state: it draws from its
+  // copy at once, and asks only for what changed since (lib/sync.ts). Anyone else gets the state with the page, as before.
+  const fromDevice = (await headers()).get(SHELL_HEADER) === "1" || (await cookies()).get(COPY_COOKIE)?.value === userId;
+  const state = fromDevice ? null : await projectState(userId);
+  if (!fromDevice && !state) redirect("/welcome");
   return (
-    <AppProvider initial={state}>
-      <FeaturesProvider value={{ gifs: !!process.env.GIPHY_API_KEY }}>
-        <AppLockGate>
-          <AppShell>{children}</AppShell>
-        </AppLockGate>
-      </FeaturesProvider>
-      <IncomingCall />
-      <IncomingGroupCall />
-      <NativeCalls />
-      <LiveLocationSharer />
-      <NativePush />
-      <IncomingFiles />
-      <CallbackReminders />
-      <DueReminders />
-    </AppProvider>
+    <>
+      {/* Which build drew the page, for the service worker's updates (lib/sw-client.ts). */}
+      <template id="parley-build" data-build={buildId() ?? ""} />
+      {/* Starts reading the copy before the page's code has loaded, so it is ready when the app first draws. */}
+      {fromDevice && <script id="parley-shell" dangerouslySetInnerHTML={{ __html: DEVICE_COPY_SCRIPT }} />}
+      <AppProvider initial={state} expect={userId}>
+        <FeaturesProvider value={{ gifs: !!process.env.GIPHY_API_KEY }}>
+          <AppLockGate>
+            <AppShell>{children}</AppShell>
+          </AppLockGate>
+        </FeaturesProvider>
+        <IncomingCall />
+        <IncomingGroupCall />
+        <NativeCalls />
+        <LiveLocationSharer />
+        <NativePush />
+        <IncomingFiles />
+        <CallbackReminders />
+        <DueReminders />
+      </AppProvider>
+    </>
   );
 }

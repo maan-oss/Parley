@@ -118,7 +118,10 @@ export type BumpEvent = { kind: "matched"; id: string; person: User; at: number 
 
 export type ServerEvent =
   | { type: "hello"; at?: number }
-  | { type: "ops"; ops: Op[] }
+  // `rev`: when the change touched the person's messages, their copy's rev before and after it (lib/sync.ts advance).
+  | { type: "ops"; ops: Op[]; rev?: [number, number] }
+  // The same numbers alone, for the tab that made the change (it has applied it already).
+  | { type: "rev"; rev: [number, number] }
   // Someone typing, or recording a voice message, in a chat. "on" is refreshed while it lasts; the server
   // sends "off" itself when it hasn't been refreshed for a few seconds (lib/server/engine.ts, setTyping).
   | { type: "typing"; chatId: Id; userId: Id; on: boolean; kind: TypingKind }

@@ -92,7 +92,7 @@ export function countSent(bytes: number, media: boolean) {
 }
 
 // Counts bytes received that the page's own timing can't see: what the service worker fetched from the network for
-// media (public/sw.js). A file opened from what this device keeps isn't counted, since nothing was downloaded.
+// media (public/sw-core.js). A file opened from what this device keeps isn't counted, since nothing was downloaded.
 export function countReceived(bytes: number, media: boolean) {
   if (!(bytes > 0)) return;
   add(media ? { received: bytes, mediaReceived: bytes } : { received: bytes });

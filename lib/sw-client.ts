@@ -1,0 +1,160 @@
+// The page's side of the service worker (public/sw-core.js, served with its build at /sw.js by app/sw.js/route.ts): putting
+// it in place, telling it when to keep the app's screens for this account, and its updates.
+//
+// Updates: a new build's worker downloads everything that build needs while the page keeps running the build it started
+// with, then waits. It takes over when Parley is next opened (every tab of it closed), or at once when the person restarts
+// from the Update ready bar (or the page has only just opened and nothing is on its way out, so a restart costs nothing).
+// The page and the worker are never of different builds while the page runs: a worker that takes over another tab's page
+// reloads it.
+import { useSyncExternalStore } from "react";
+
+let ready = false;
+let waiting: ServiceWorker | null = null;
+// Another tab restarted into an update, so the worker now in charge is of a newer build than this page.
+let outdated = false;
+const listeners = new Set<() => void>();
+const openedAt = typeof performance !== "undefined" ? performance.now() : 0;
+
+function tell() {
+  for (const l of listeners) l();
+}
+
+// The build this page was drawn by ((app)/layout.tsx), and the one a worker belongs to.
+function pageBuild(): string | null {
+  return document.getElementById("parley-build")?.getAttribute("data-build") || null;
+}
+function workerBuild(worker: ServiceWorker): Promise<string | null> {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(null), 3000);
+    channel.port1.onmessage = (e) => {
+      clearTimeout(timer);
+      resolve(typeof e.data === "string" ? e.data : null);
+    };
+    worker.postMessage({ type: "version" }, [channel.port2]);
+  });
+}
+
+function watch(reg: ServiceWorkerRegistration) {
+  const check = () => {
+    // A waiting worker beside an active one is an update. Without an active one, it is this browser's first and takes over by itself.
+    const next = reg.waiting && reg.active ? reg.waiting : null;
+    if (next !== waiting) {
+      waiting = next;
+      tell();
+    }
+  };
+  check();
+  reg.addEventListener("updatefound", () => {
+    const worker = reg.installing;
+    worker?.addEventListener("statechange", check);
+  });
+}
+
+// Puts the worker in place (or checks it is the newest), once per page.
+export function registerWorker(): void {
+  if (ready || typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+  ready = true;
+  // A worker that takes over while this page runs: the first one this browser has, or another tab restarted into an update.
+  // A newer build's worker keeps this page's own files too, so the page goes on working, and offers the restart.
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    const worker = navigator.serviceWorker.controller;
+    const mine = pageBuild();
+    if (!worker || !mine) return;
+    void workerBuild(worker).then((theirs) => {
+      if (!theirs || theirs === mine || outdated) return;
+      outdated = true;
+      tell();
+    });
+  });
+  whenSettled(() => {
+    void navigator.serviceWorker
+      .register("/sw.js", { updateViaCache: "none" })
+      .then((reg) => {
+        watch(reg);
+        // Opening the app is when an update is looked for. The browser does too, but at most once a day for a page it serves.
+        void reg.update().catch(() => undefined);
+      })
+      .catch(() => undefined);
+  });
+}
+
+// Once the app has settled after opening: the page has loaded, then a quiet moment. A first install keeps every screen of
+// the app, and an update downloads a new build, and either would otherwise compete with this very open.
+function whenSettled(run: () => void) {
+  const idle = () => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 5000 });
+    else run();
+  };
+  const later = () => window.setTimeout(idle, 3000);
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later, { once: true });
+}
+
+function post(message: unknown) {
+  void navigator.serviceWorker?.ready.then((reg) => reg.active?.postMessage(message)).catch(() => undefined);
+}
+
+// The app's screens for this account, kept on the device so it opens without a network. Asked for once the account's copy
+// is on the device, and again after the language changes (`fresh`), since each screen is drawn in it.
+export function keepScreens(fresh = false): void {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+  post({ type: "shells", fresh });
+}
+
+// The rest of the build's code, fetched once the app has settled, so every screen opens without a network. Only where data
+// isn't counted: on a metered connection, or with Data Saver, code is kept as each screen first loads it instead.
+export function keepEverything(): void {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; type?: string; effectiveType?: string } }).connection;
+  if (conn?.saveData) return;
+  if (conn?.type && conn.type !== "wifi" && conn.type !== "ethernet" && conn.type !== "unknown") return;
+  post({ type: "fill" });
+}
+
+// Sign-out: the screens kept for the account (they carry its language and id), and the profile photos kept with them.
+export async function forgetKeptScreens(): Promise<void> {
+  if (typeof caches === "undefined") return;
+  for (const name of await caches.keys()) {
+    if (name === "parley-photos-v1") {
+      await caches.delete(name);
+      continue;
+    }
+    if (!name.startsWith("parley-app-")) continue;
+    const cache = await caches.open(name);
+    for (const req of await cache.keys()) if (new URL(req.url).pathname.startsWith("/__parley-shell/")) await cache.delete(req);
+  }
+}
+
+// Whether an update is ready, for the Update ready bar.
+export function useUpdateReady(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      listeners.add(cb);
+      return () => listeners.delete(cb);
+    },
+    () => waiting !== null || outdated,
+    () => false,
+  );
+}
+
+// Restarts into the update: the waiting worker takes over, and this page loads again from it.
+export function applyUpdate(): void {
+  if (!waiting) {
+    window.location.reload();
+    return;
+  }
+  navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload(), { once: true });
+  waiting.postMessage({ type: "skip-waiting" });
+}
+
+// A page opened a moment ago, not yet touched, with nothing on its way out, loses nothing by restarting, so the update is
+// taken at once.
+let touched = false;
+if (typeof window !== "undefined") {
+  for (const type of ["pointerdown", "keydown"]) window.addEventListener(type, () => void (touched = true), { capture: true, passive: true, once: true });
+}
+export function updateCostsNothing(): boolean {
+  return !touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000;
+}

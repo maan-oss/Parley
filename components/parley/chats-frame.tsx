@@ -5,10 +5,12 @@ import * as motion from "motion/react-m";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
+import { isBroadcastId } from "@/lib/groups";
 import { ChatList } from "./chat-list";
 import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
-import { screenEnter, useWide, type ScreenMove } from "./shell";
+import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
@@ -195,8 +197,31 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         </motion.div>
       )}
       <div ref={paneRef} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", open ? "flex" : "hidden split:flex")}>
-        {children}
+        {selectedId ? <ChatPane chatId={decodeURIComponent(selectedId)} info={/^\/chats\/[^/]+\/info\/?$/.test(pathname)} /> : children}
       </div>
+    </div>
+  );
+}
+
+// The open chat, or its info, drawn from the address alone. The chat pages themselves draw nothing (app/(app)/chats/[id]), so a
+// chat opens in place, without a page from the server, and from this device's copy when there is no network
+// (components/parley/app-nav.ts). Their code loads the first time a chat opens (the list fetches it once it has settled).
+const ThreadScreen = dynamic(() => import("./thread").then((m) => m.ThreadScreen));
+const BroadcastThread = dynamic(() => import("./broadcast").then((m) => m.BroadcastThread));
+const InfoScreen = dynamic(() => import("./info").then((m) => m.InfoScreen));
+const BroadcastInfo = dynamic(() => import("./broadcast").then((m) => m.BroadcastInfo));
+
+function ChatPane({ chatId, info }: { chatId: string; info: boolean }) {
+  // A broadcast list opens its own thread: what was sent to it, and a composer that sends to everyone on it.
+  const list = isBroadcastId(chatId);
+  if (!info) return list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" />;
+  // A chat's info. On a wide window (the `trio` breakpoint) it is a third pane beside the conversation; narrower, it takes the
+  // conversation's place, with the chat list still beside it from `split` up.
+  const panel = "min-h-0 w-full flex-1 trio:w-[400px] trio:flex-none trio:border-s trio:border-foreground/[0.07]";
+  return (
+    <div className="flex min-h-0 flex-1">
+      {list ? <BroadcastThread key={chatId} listId={chatId} className="hidden trio:flex" /> : <ThreadScreen key={chatId} chatId={chatId} className="hidden trio:flex" />}
+      <PanelIn className={panel}>{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 // Files in messages are encrypted before they are uploaded. Each file gets its own AES-256-GCM key, which travels
 // inside the message's encrypted text (lib/e2e/flow.ts). A file sent in one request (a view once file) is stored as the
 // 12-byte nonce followed by the ciphertext. A larger file is stored as sealed parts (format 2, lib/e2e/chunks.ts), and its
-// key record says so. The service worker (public/sw.js) decrypts a file when the page asks for it, using the key stored here.
+// key record says so. The service worker (public/sw-core.js) decrypts a file when the page asks for it, using the key stored here.
 import { PREFIX_BYTES, partCount } from "./chunks";
 import type { PayloadMedia } from "./envelope";
 import { getItem, setItem } from "./store";
@@ -13,7 +13,7 @@ interface MediaKey {
   key: Uint8Array;
   // The file's real type, which the server doesn't know (it stores the file as application/octet-stream).
   mime: string;
-  // A view once file is decrypted once and never kept by the browser (public/sw.js).
+  // A view once file is decrypted once and never kept by the browser (public/sw-core.js).
   once?: boolean;
   // A file in parts (format 2): its size in plaintext bytes, its part count, and the prefix of its nonces.
   format?: 2;

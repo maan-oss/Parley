@@ -15,6 +15,8 @@ import type { Failure } from "@/lib/i18n/errors";
 import { CharCount, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
 import { LinkWithCode } from "./link-with-code";
 import { copyToClipboard } from "@/lib/clipboard";
+import { clearDeviceCopy } from "@/lib/device-store";
+import { forgetKeptScreens } from "@/lib/sw-client";
 import { useI18n } from "./i18n";
 import { LanguageButton } from "./language-picker";
 
@@ -209,10 +211,13 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
   };
 
   // Someone who is already signed in goes straight to their chats. A fresh sign-up stays here to show its recovery code.
+  // Nobody signed in: a copy of an account this browser kept to open from (its session ended elsewhere, or ran out) goes,
+  // with the screens kept for it, so nothing of it opens on this device again (lib/device-store.ts).
   useEffect(() => {
     let alive = true;
     void accountStatus().then((status) => {
       if (alive && status.signedIn) router.replace(afterSignIn());
+      else if (alive) void Promise.all([clearDeviceCopy(true), forgetKeptScreens()]).catch(() => undefined);
     });
     return () => {
       alive = false;

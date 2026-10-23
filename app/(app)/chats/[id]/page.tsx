@@ -1,12 +1,5 @@
-import { ThreadScreen } from "@/components/parley/thread";
-import { BroadcastThread } from "@/components/parley/broadcast";
-import { isBroadcastId } from "@/lib/groups";
-
-export const instant = false;
-
-export default async function ChatPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  // A broadcast list opens its own thread: what was sent to it, and a composer that sends to everyone on it.
-  if (isBroadcastId(id)) return <BroadcastThread key={id} listId={id} className="flex-1" />;
-  return <ThreadScreen key={id} chatId={id} className="flex-1" />;
+// A chat is drawn by the chats layout from the address alone (ChatPane in components/parley/chats-frame.tsx), so it opens
+// in place, and from this device's copy without a network. This page only gives the address a route.
+export default function ChatPage() {
+  return null;
 }

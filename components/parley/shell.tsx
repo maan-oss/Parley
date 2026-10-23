@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { Bug, MessageCircle, Phone, Search, SearchX, Settings, UserRound, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useRequests, useCalmMotion } from "./provider";
+import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
+import { applyUpdate, updateCostsNothing, useUpdateReady } from "@/lib/sw-client";
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { usePhase } from "./bump-store";
@@ -81,15 +83,18 @@ function isActive(pathname: string, href: string) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const { state, setListView } = useApp();
+  const router = useAppRouter();
+  const { state, confirmed, setListView } = useApp();
   const desktop = useIsDesktop();
   const [paletteOpen, setPaletteOpen] = useState(false);
-  // A new account goes through the first-run setup before anything else. Calls still get through.
+  // A new account goes through the first-run setup before anything else. Calls still get through. Drawn from this device's
+  // copy, the app waits for the server's word first: the copy may predate the setup being finished or skipped.
   const fullScreen = pathname.startsWith("/call/") || pathname.startsWith("/group-call/") || pathname.startsWith("/call-room/") || pathname === "/setup";
-  const needsSetup = state.onboarding === "pending" && !fullScreen;
+  const needsSetup = state.onboarding === "pending" && confirmed && !fullScreen;
   const mainRef = useRef<HTMLElement>(null);
   usePageTransition(pathname, mainRef);
+  // Links inside the chats area move in place; without a network, a tab opens from this device (app-nav.ts).
+  useInPlaceLinks();
 
   useEffect(() => {
     if (needsSetup) router.replace(pathname === "/chats" ? "/setup" : `/setup?next=${encodeURIComponent(pathname)}`);
@@ -156,6 +161,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <DocumentTitle pathname={pathname} />
       <div className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
         <ConnectionBar />
+        <UpdateBar />
         <div className="flex min-h-0 w-full flex-1 overflow-hidden">
           <Rail pathname={pathname} onSearch={() => setPaletteOpen(true)} />
           <main ref={mainRef} className="relative flex min-h-0 min-w-0 flex-1 flex-col">
@@ -314,6 +320,42 @@ function ConnectionBar() {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+// A new build of Parley is kept on the device and ready (lib/sw-client.ts). It takes over by itself the next time Parley
+// opens; this bar offers it now. Right after Parley opens, with nothing on its way out and no call, the restart costs
+// nothing, so it happens at once instead, before the person has started on anything.
+function UpdateBar() {
+  const ready = useUpdateReady();
+  const { state } = useApp();
+  const outbox = useOutbox();
+  const call = useCallView();
+  const group = useGroupView();
+  const { t } = useI18n();
+  const [later, setLater] = useState(false);
+  const busy = Object.keys(outbox).length > 0 || call.phase !== "idle" || group.phase !== "idle";
+  useEffect(() => {
+    if (!ready || busy || !updateCostsNothing()) return;
+    if (Object.values(state.messages).some((list) => list.some((m) => m.ticks === "sending"))) return;
+    applyUpdate();
+  }, [ready, busy, state.messages]);
+  return (
+    <AnimatePresence initial={false}>
+      {ready && !later && (
+        <motion.div key="update" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="shrink-0 overflow-hidden">
+          <div role="status" className="flex items-center justify-center gap-3 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+5px)] pb-1 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl md:pt-1">
+            <span className="min-w-0 truncate">{t("chats.update.ready")}</span>
+            <button type="button" onClick={applyUpdate} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.07] active:scale-[0.97]">
+              {t("chats.update.restart")}
+            </button>
+            <button type="button" onClick={() => setLater(true)} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] transition-colors hover:bg-foreground/[0.07] active:scale-[0.97]">
+              {t("chats.update.later")}
+            </button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -524,7 +566,7 @@ interface PaletteHit {
 function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { state, lockedOpen } = useApp();
   const { t, format } = useI18n();
-  const router = useRouter();
+  const router = useAppRouter();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);

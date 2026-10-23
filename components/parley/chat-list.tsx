@@ -3,11 +3,12 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { buzz } from "@/lib/buzz";
-import { useRouter } from "next/navigation";
+import { useAppRouter } from "./app-nav";
+import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
-import { useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff } from "lucide-react";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";
@@ -133,7 +134,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const typing = useTyping();
   const outbox = useOutbox();
   const { t, dir, locale, format } = useI18n();
-  const router = useRouter();
+  const router = useAppRouter();
   const importedCount = useImportedCount();
   usePreloadChatSheets();
   useEffect(() => whenIdle(loadThread, 800), []);
@@ -754,14 +755,32 @@ function ChatRows({ chats, rowProps, sign, listKey, label }: { chats: Chat[]; ro
   // The rise plays the first time each list shows in a visit; coming back to Chats later, it is simply there.
   // A chat that arrives afterwards still rises in on its own.
   const firstShow = useFirstShow(`chat-rows-${listKey}`);
+  // Drawn from this device's copy as the app starts (first-draw.ts), the rows the screen can show come first and the rest
+  // straight after, without holding up the first frame: on a slow phone the whole list takes seconds to draw. The later
+  // rows simply appear, below the fold.
+  const [firstRows] = useState(() => (drawingFromDevice() ? Math.ceil(window.innerHeight / 60) + 2 : 0));
+  const [allRows, setAllRows] = useState(!firstRows);
+  useEffect(() => {
+    if (allRows) return;
+    // After the frame with the first rows has been painted.
+    let timer = 0;
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => startTransition(() => setAllRows(true)));
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [allRows]);
+  const shown = allRows ? chats : chats.slice(0, firstRows);
   return (
     <ul role="list" aria-label={label} className="relative flex flex-col">
       <AnimatePresence mode="popLayout" initial={firstShow}>
-        {chats.map((chat, i) => (
+        {shown.map((chat, i) => (
           <motion.li
             key={chat.id}
             layout="position"
-            initial={{ opacity: 0, y: 8 }}
+            initial={firstRows && i >= firstRows ? false : { opacity: 0, y: 8 }}
             // The delay only plays when a row first appears; after that the row only moves (layout) or leaves.
             animate={{ opacity: 1, y: 0, transition: { ...spring, delay: stagger(i, 0.022, 12) } }}
             exit={{ opacity: 0, x: -32 * sign, transition: fadeFast }}
@@ -779,7 +798,7 @@ function ChatRows({ chats, rowProps, sign, listKey, label }: { chats: Chat[]; ro
 // same four are in each row's menu (right-click, a long press, or the chevron on a computer). A request whose words look
 // like a scam (lib/scam.ts, run here on what this browser has read) says so in its row.
 function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selectedId?: string; desktop: boolean; now: number | null }) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { t } = useI18n();
   const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
   const actions = useRequestActions((chat) => {
@@ -836,6 +855,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
       {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-2 inset-y-0 rounded-2xl" transition={spring} />}
       <Link
         href={`/chats/${chat.id}`}
+        prefetch={false}
         data-row=""
         data-request-row={chat.id}
         draggable={false}
@@ -949,6 +969,7 @@ function MessageHitRow({ hit, query, desktop }: { hit: MessageHit; query: string
   return (
     <Link
       href={`/chats/${chat.id}#m-${m.id}`}
+      prefetch={false}
       data-row=""
       className="focus-inset flex items-center gap-3.5 px-5 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-2 md:rounded-2xl md:px-3 md:py-2.5"
     >
@@ -1179,6 +1200,7 @@ function ChatRow({
         {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-2 inset-y-0 rounded-2xl" transition={spring} />}
         <Link
           href={`/chats/${chat.id}`}
+          prefetch={false}
           data-row=""
           draggable={false}
           aria-current={selected ? "page" : undefined}

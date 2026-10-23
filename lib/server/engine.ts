@@ -5,7 +5,7 @@ import { t } from "../i18n";
 import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import { saveMeet } from "./meet-profile";
-import { applyOps, readDoc } from "./docs";
+import { applyOps, applyOpsAt, readDoc } from "./docs";
 import { userFor, userRow, usersFor } from "./accounts";
 import { addToContacts, audienceOf, contactListOf, mayAddToGroups, mayMessage } from "./contacts";
 import {
@@ -405,10 +405,15 @@ function systemMessage(chatId: string, senderId: string, line: Line): Message {
 // Writes ops into one person's saved copy and pushes them to their open tabs.
 // Returns how many tabs received them. A group message's sealed copy is kept once (lib/server/sender-keys.ts): the saved copy
 // holds its stub, and what goes to the tabs carries the copy itself.
+// When the save changed the person's messages, the event carries the copy's rev before and after it, so a tab that has seen
+// everything up to the first keeps its delta-sync cursor current (lib/sync.ts advance). The tab that made the change gets
+// the numbers alone, since it has applied the change already.
 export async function send(viewer: string, ops: Op[], exceptClientId?: string): Promise<number> {
   if (ops.length === 0) return 0;
-  await applyOps(viewer, slimOps(ops));
-  return emit(viewer, { type: "ops", ops: await hydrateOps(ops) }, exceptClientId);
+  const span = await applyOpsAt(viewer, slimOps(ops));
+  const rev = span && span[1] > span[0] ? span : undefined;
+  const event: ServerEvent = rev ? { type: "ops", ops: await hydrateOps(ops), rev } : { type: "ops", ops: await hydrateOps(ops) };
+  return emit(viewer, event, exceptClientId, rev && exceptClientId ? { type: "rev", rev } : undefined);
 }
 
 async function setTicks(owner: string, messageIds: string[], ticks: Ticks) {
