@@ -25,6 +25,7 @@ export const SINGLE_KEYS = [
   "broadcasts",
   "mutedUpdates",
   "scheduled",
+  "reminders",
   "callbacks",
   "shortcuts",
   "folders",
