@@ -4,7 +4,7 @@
 // scheduled call, and each opens the call log. Along the way the main labels are found by role in each
 // language, the accessible names on the Calls tab are checked for English words, call times use the
 // language's own digits, and Layla's screens run right to left: the minimise button on the right, end call on
-// the left of the controls, today first on the right of the day picker. Screenshots go to OUT.
+// the left of the controls, and the calendar's weekdays run from the right. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -225,13 +225,15 @@ try {
   await A.getByRole("menuitem", { name: "Programar una llamada", exact: true }).click();
   const sheetA = A.getByRole("dialog", { name: "Programar una llamada" });
   await check("Sofia's schedule sheet is in Spanish", sheetA.waitFor({ timeout: T }));
-  for (const label of ["Con", "Tipo", "Día", "Hora", "Nota"]) {
+  // The Calls tab's sheet (calls.tsx) has a person, the call type, a month calendar and the time. Its call type has no heading
+  // of its own: the choice is labelled by the tab list below.
+  for (const label of ["Con", "Día", "Hora"]) {
     await check(`schedule label “${label}”`, sheetA.getByRole("heading", { name: label, exact: true }).waitFor({ timeout: T }));
   }
   await check("the call type reads Voz / Video", sheetA.getByRole("tablist", { name: "Tipo de llamada" }).getByRole("tab", { name: "Voz" }).waitFor({ timeout: T }));
-  const daysA = sheetA.locator("section").filter({ has: A.getByRole("heading", { name: "Día", exact: true }) }).locator("button");
-  await check("the first day is Hoy", daysA.first().filter({ hasText: "Hoy" }).waitFor({ timeout: T }));
-  await check("the note field asks in Spanish", sheetA.getByPlaceholder("¿De qué se trata? (opcional)").waitFor({ timeout: T }));
+  // Days are named by their weekday and long date in the language (calls.tsx longDay): today's cell on the month calendar.
+  const todayEs = await A.evaluate(() => new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long" }).format(new Date()));
+  await check("today's day is named in Spanish on the calendar", sheetA.getByRole("button", { name: new RegExp(`^${todayEs}`) }).first().waitFor({ timeout: T }));
   await shot(A, "06-spanish-schedule.png");
   await sheetA.getByRole("button", { name: "Programar llamada", exact: true }).click();
   const upcomingA = A.getByRole("region", { name: "Próximas llamadas" });
@@ -243,20 +245,16 @@ try {
   await B.getByRole("menuitem", { name: "جدولة مكالمة", exact: true }).click();
   const sheetB = B.getByRole("dialog", { name: "جدولة مكالمة" });
   await check("Layla's schedule sheet is in Arabic", sheetB.waitFor({ timeout: T }));
-  for (const label of ["مع", "النوع", "التاريخ", "الوقت", "ملاحظة"]) {
+  for (const label of ["مع", "التاريخ", "الوقت"]) {
     await check(`schedule label “${label}”`, sheetB.getByRole("heading", { name: label, exact: true }).waitFor({ timeout: T }));
   }
-  const days = sheetB.locator("section").filter({ has: B.getByRole("heading", { name: "التاريخ", exact: true }) }).locator("button");
-  const today = await box(days.nth(0));
-  const tomorrow = await box(days.nth(1));
-  log((await days.nth(0).innerText()).includes("اليوم") && today.x > tomorrow.x, "the day picker starts with اليوم on the right", `today x=${Math.round(today.x)}, next x=${Math.round(tomorrow.x)}`);
-  const dayText = (await days.nth(1).innerText()).replace(/\s+/g, " ");
-  const dayExpected = await B.evaluate(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return [new Intl.DateTimeFormat("ar", { weekday: "short" }).format(d), new Intl.DateTimeFormat("ar", { day: "numeric" }).format(d)];
-  });
-  log(dayExpected.every((part) => dayText.includes(part)), "tomorrow's chip is written the Arabic way", `${dayText} (expected ${dayExpected.join(" ")})`);
+  const todayAr = await B.evaluate(() => new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long" }).format(new Date()));
+  await check("today's day is named in Arabic on the calendar", sheetB.getByRole("button", { name: new RegExp(`^${todayAr}`) }).first().waitFor({ timeout: T }));
+  // The calendar's weekday headings run right to left: the first one is on the right.
+  const weekdays = sheetB.locator("div.grid.grid-cols-7").first().locator("span");
+  const firstWeekday = await box(weekdays.first());
+  const lastWeekday = await box(weekdays.last());
+  log(firstWeekday.x > lastWeekday.x, "the calendar runs right to left: its first weekday is on the right", `first x=${Math.round(firstWeekday.x)}, last x=${Math.round(lastWeekday.x)}`);
   // Sofia's call is in Layla's diary too, so the first free time is taken; she picks the last one.
   await sheetB.locator("section").filter({ has: B.getByRole("heading", { name: "الوقت", exact: true }) }).locator("button:not([disabled])").last().click();
   await sheetB.getByRole("button", { name: "جدولة المكالمة", exact: true }).scrollIntoViewIfNeeded();
