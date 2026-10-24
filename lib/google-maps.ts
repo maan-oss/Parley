@@ -116,9 +116,12 @@ function nameFrom(results: GeocodeResult[]): string | null {
 const names = new Map<string, Promise<string | null>>();
 const MAX_NAMES = 300;
 
-export function placeNameFor(at: LatLng, lang: string): Promise<string | null> {
+// A place's name needs no more precision than about a kilometre, so the coordinates are rounded to two decimal places
+// before they go to the geocoder. The exact point stays in the chat and on the map the user is looking at.
+export function placeNameFor(exact: LatLng, lang: string): Promise<string | null> {
   if (!mapsEnabled) return Promise.resolve(null);
-  const key = `${lang}|${at.lat.toFixed(5)},${at.lng.toFixed(5)}`;
+  const at = { lat: Math.round(exact.lat * 100) / 100, lng: Math.round(exact.lng * 100) / 100 };
+  const key = `${lang}|${at.lat.toFixed(2)},${at.lng.toFixed(2)}`;
   const known = names.get(key);
   if (known) return known;
   const found = mapsApi().then(async (api) => {
