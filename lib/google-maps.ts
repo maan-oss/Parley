@@ -1,0 +1,180 @@
+// Google Maps for the location feature, in the browser only. Everything here is off when no key is set
+// (NEXT_PUBLIC_GOOGLE_MAPS_API_KEY): then `mapsEnabled` is false, nothing loads, and the drawn map and the
+// server's place names are used instead (components/parley/messages.tsx, pickers.tsx).
+//
+// The script is loaded once, through the official loader, with places and marker. The key is only ever put in
+// the script's URL; it is never logged or shown.
+
+export interface LatLng {
+  lat: number;
+  lng: number;
+}
+
+const KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() ?? "";
+// A map ID is what Google's advanced markers and vector maps need. Its demo ID works until a real one is set.
+export const mapsEnabled = KEY.length > 0;
+export const MAP_ID = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID?.trim() || "DEMO_MAP_ID";
+
+// The part of the Maps JavaScript API this app uses, typed by hand so no extra types package is needed.
+export interface GMap {
+  setCenter(p: LatLng): void;
+  getCenter(): { lat(): number; lng(): number } | null | undefined;
+  addListener(event: string, handler: () => void): unknown;
+}
+export interface GMarker {
+  position: LatLng | null;
+  map: GMap | null;
+}
+interface GeocodeResult {
+  formatted_address: string;
+  types: string[];
+  address_components: { long_name: string; types: string[] }[];
+}
+interface PlacePrediction {
+  placeId: string;
+  text: { text: string };
+  mainText?: { text: string } | null;
+  secondaryText?: { text: string } | null;
+}
+export interface MapsApi {
+  Map: new (el: HTMLElement, options: Record<string, unknown>) => GMap;
+  AdvancedMarkerElement: new (options: Record<string, unknown>) => GMarker;
+  Geocoder: new () => { geocode(req: { location: LatLng; language?: string }): Promise<{ results: GeocodeResult[] }> };
+  AutocompleteSessionToken: new () => unknown;
+  AutocompleteSuggestion: {
+    fetchAutocompleteSuggestions(req: Record<string, unknown>): Promise<{ suggestions: { placePrediction?: PlacePrediction | null }[] }>;
+  };
+  Place: new (options: { id: string }) => { location?: { lat(): number; lng(): number } | null; fetchFields(req: { fields: string[] }): Promise<unknown> };
+}
+
+interface GoogleGlobal {
+  maps?: { importLibrary?: (name: string) => Promise<unknown> };
+}
+
+function loadScript(): Promise<void> {
+  const g = (window as Window & { google?: GoogleGlobal }).google;
+  if (g?.maps?.importLibrary) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(KEY)}&libraries=places,marker&loading=async&v=weekly`;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      script.remove();
+      reject(new Error("maps script"));
+    };
+    document.head.append(script);
+  });
+}
+
+async function loadApi(): Promise<MapsApi> {
+  await loadScript();
+  const maps = (window as Window & { google?: GoogleGlobal }).google?.maps;
+  const load = maps?.importLibrary?.bind(maps);
+  if (!load) throw new Error("maps api");
+  const [core, marker, places, geocoding] = (await Promise.all(["maps", "marker", "places", "geocoding"].map((name) => load(name)))) as Record<string, unknown>[];
+  return {
+    Map: core.Map as MapsApi["Map"],
+    AdvancedMarkerElement: marker.AdvancedMarkerElement as MapsApi["AdvancedMarkerElement"],
+    Geocoder: geocoding.Geocoder as MapsApi["Geocoder"],
+    AutocompleteSessionToken: places.AutocompleteSessionToken as MapsApi["AutocompleteSessionToken"],
+    AutocompleteSuggestion: places.AutocompleteSuggestion as MapsApi["AutocompleteSuggestion"],
+    Place: places.Place as MapsApi["Place"],
+  };
+}
+
+// One shared load. A failed load is forgotten, so the next use tries again.
+let apiPromise: Promise<MapsApi> | null = null;
+export function mapsApi(): Promise<MapsApi> {
+  apiPromise ??= loadApi().catch((error: unknown) => {
+    apiPromise = null;
+    throw error;
+  });
+  return apiPromise;
+}
+
+// The name a person would recognise: a business that is at the spot, else the neighbourhood with its city, else the
+// first two parts of the address.
+function nameFrom(results: GeocodeResult[]): string | null {
+  if (results.length === 0) return null;
+  const parts = (r: GeocodeResult) => r.formatted_address.split(",").map((p) => p.trim()).filter(Boolean);
+  const component = (...types: string[]) => results.flatMap((r) => r.address_components).find((c) => types.some((t) => c.types.includes(t)))?.long_name;
+  const city = component("locality", "postal_town") ?? component("administrative_area_level_2");
+  const place = results.find((r) => r.types.includes("establishment") || r.types.includes("point_of_interest"));
+  if (place) {
+    const name = parts(place)[0];
+    return [name, city].filter((p, i, all) => !!p && all.indexOf(p) === i).join(", ").slice(0, 80) || null;
+  }
+  const local = component("neighborhood") ?? component("sublocality_level_1", "sublocality") ?? component("locality");
+  const joined = [local, city].filter((p, i, all) => !!p && all.indexOf(p) === i).join(", ");
+  if (joined) return joined.slice(0, 80);
+  return parts(results[0]).slice(0, 2).join(", ").slice(0, 80) || null;
+}
+
+// Place names by spot, kept in memory for the page's life. A spot is one about 1 m square (five decimals), and
+// a language has its own names.
+const names = new Map<string, Promise<string | null>>();
+const MAX_NAMES = 300;
+
+export function placeNameFor(at: LatLng, lang: string): Promise<string | null> {
+  if (!mapsEnabled) return Promise.resolve(null);
+  const key = `${lang}|${at.lat.toFixed(5)},${at.lng.toFixed(5)}`;
+  const known = names.get(key);
+  if (known) return known;
+  const found = mapsApi().then(async (api) => {
+    try {
+      const { results } = await new api.Geocoder().geocode({ location: { lat: at.lat, lng: at.lng }, language: lang });
+      return nameFrom(results);
+    } catch {
+      // ZERO_RESULTS (open water, say) has no name; a failure is not kept, so it is tried again.
+      names.delete(key);
+      return null;
+    }
+  });
+  if (names.size >= MAX_NAMES) names.delete(names.keys().next().value as string);
+  names.set(key, found);
+  return found;
+}
+
+// Google's Maps link for a spot. Same on every device: it opens the app where there is one.
+export function mapsLink(at: LatLng): string {
+  return `https://www.google.com/maps/search/?api=1&query=${at.lat},${at.lng}`;
+}
+
+// Places search, as someone types. A session token ties the typing and the pick together for billing; it ends
+// once a place is picked (endPlaceSession).
+export interface PlaceOption {
+  id: string;
+  name: string;
+  detail: string;
+}
+let session: unknown = null;
+
+export async function suggestPlaces(query: string, lang: string, near: LatLng | null): Promise<PlaceOption[]> {
+  const api = await mapsApi();
+  session ??= new api.AutocompleteSessionToken();
+  const { suggestions } = await api.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+    input: query,
+    sessionToken: session,
+    language: lang,
+    ...(near ? { locationBias: { center: near, radius: 50_000 } } : {}),
+  });
+  return suggestions.flatMap((s) => {
+    const p = s.placePrediction;
+    if (!p) return [];
+    return [{ id: p.placeId, name: p.mainText?.text ?? p.text.text, detail: p.secondaryText?.text ?? "" }];
+  });
+}
+
+export async function placeCoords(placeId: string): Promise<LatLng | null> {
+  const api = await mapsApi();
+  const place = new api.Place({ id: placeId });
+  await place.fetchFields({ fields: ["location"] });
+  const at = place.location;
+  session = null;
+  return at ? { lat: at.lat(), lng: at.lng() } : null;
+}
+
+export function endPlaceSession() {
+  session = null;
+}

@@ -460,6 +460,7 @@ try {
   await A.waitForTimeout(300);
   await shot(A, "14-a-location-sheet.png");
   await sheet.getByRole("radio", { name: "15 minutes", exact: true }).click();
+  await sheet.getByRole("radio", { name: "Live", exact: true }).click();
   await sheet.getByRole("button", { name: "Share live location", exact: true }).click();
   const liveB = B.locator("[data-live-location]").last();
   await check("the live location arrives with its end time", liveB.getByText(/^Live until /).waitFor({ timeout: T }));
@@ -522,6 +523,7 @@ try {
   }
   await attach(A, "Location");
   await sheet.waitFor({ timeout: T });
+  await sheet.getByRole("radio", { name: "Live", exact: true }).click();
   await sheet.getByRole("button", { name: "Share live location", exact: true }).click();
   await B.locator('[data-live-location][data-live-state="live"]').waitFor({ timeout: T });
   const liveK = K.locator("[data-live-location]").last();

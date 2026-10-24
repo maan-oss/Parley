@@ -28,7 +28,9 @@ import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion } from "./ui";
-import { TypingDots, placeLabel } from "./activity";
+import { TypingDots } from "./activity";
+import { GoogleMap, shownPlace, usePlaceName } from "./google-map";
+import { mapsEnabled, mapsLink } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
 import { PaymentCard } from "./payments";
 import { useApp, usePrefs } from "./provider";
@@ -2954,8 +2956,8 @@ function mapPlan(seed: number): MapPlan {
 }
 
 // A drawn map: streets, an avenue and a road, water and parks, the same drawing every time for the same `seed`.
-// Parley doesn't load map tiles from anyone, so nothing about a location leaves the server until someone opens it
-// in Maps. The middle of the map is the spot itself.
+// Without a Maps key (google-map.tsx has the real map), Parley doesn't load map tiles from anyone, so nothing about a
+// location leaves the server until someone opens it in Maps. The middle of the map is the spot itself.
 export function MapArt({ id, seed, dim = false, className, children }: { id: string; seed?: string; dim?: boolean; className?: string; children?: ReactNode }) {
   const key = seed ?? id;
   const plan = mapPlan(seedOf(key));
@@ -3080,7 +3082,9 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
   const now = useLiveNow(live && !live.ended ? live.until : null);
   const status = live ? (now === null ? (live.ended ? "ended" : "live") : liveState(m.meta, now)) : null;
   const point = usePosition(m.meta);
-  const maps = point ? `https://maps.google.com/?q=${point.lat},${point.lng}` : undefined;
+  // A pin without a name of its own shows the spot's name from Google (when there is a key); a live share has none here.
+  const named = usePlaceName(live ? null : point);
+  const maps = point ? mapsLink(point) : undefined;
   const sender = state.users[m.senderId];
 
   if (!live) {
@@ -3088,16 +3092,20 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
       <Bubble mine={mine} tail={tail} className="p-1">
         {header && <div className="px-2 pt-1">{header}</div>}
         <div className="flex w-[262px] max-w-full flex-col">
-          <a href={maps} target="_blank" rel="noreferrer" aria-label={t("thread.location.openMaps")} className={cn("block overflow-hidden rounded-[14px]", !header && tailCorner(mine, tail))}>
-            <MapArt id={m.id} seed={point ? mapSeed(point.lat, point.lng) : undefined}>
-              <PinMark />
-            </MapArt>
+          <a href={maps} target="_blank" rel="noreferrer" aria-label={t("thread.location.openGoogle")} className={cn("block overflow-hidden rounded-[14px]", !header && tailCorner(mine, tail))}>
+            {mapsEnabled && point ? (
+              <GoogleMap center={point} className="h-[132px] w-full" />
+            ) : (
+              <MapArt id={m.id} seed={point ? mapSeed(point.lat, point.lng) : undefined}>
+                <PinMark />
+              </MapArt>
+            )}
           </a>
           <div className="flex items-end justify-between gap-2 px-2 pt-2 pb-1">
             <span className="min-w-0">
-              <span dir="auto" className="block truncate text-start text-[14.5px] font-medium">{placeLabel(m.meta.place, t)}</span>
+              <span dir="auto" className="block truncate text-start text-[14.5px] font-medium">{shownPlace(m.meta.place, named, t)}</span>
               <a href={maps} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-                {t("thread.location.openMaps")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+                {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
               </a>
             </span>
             <Stamp m={m} mine={mine} />
@@ -3118,19 +3126,23 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
     <Bubble mine={mine} tail={tail} className="p-1">
       {header && <div className="px-2 pt-1">{header}</div>}
       <div className="flex w-[262px] max-w-full flex-col" data-live-location={m.id} data-live-state={status ?? "none"} data-live-point={point ? `${point.lat.toFixed(4)},${point.lng.toFixed(4)}` : undefined}>
-        <MapArt id={m.id} dim={!running}>
-          <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            {running && !still && (
-              <>
-                <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/35" animate={{ scale: [1, 2.3], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
-                <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/30" animate={{ scale: [1, 2.3], opacity: [0.6, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut", delay: 1.1 }} />
-              </>
-            )}
-            <span className={cn("relative block rounded-full p-[3px] shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)]", running ? "bg-(--fresh)" : "bg-white/80")}>
-              <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={38} />
+        {mapsEnabled && point ? (
+          <GoogleMap center={point} dim={!running} className="h-[132px] w-full" />
+        ) : (
+          <MapArt id={m.id} dim={!running}>
+            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+              {running && !still && (
+                <>
+                  <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/35" animate={{ scale: [1, 2.3], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
+                  <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/30" animate={{ scale: [1, 2.3], opacity: [0.6, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut", delay: 1.1 }} />
+                </>
+              )}
+              <span className={cn("relative block rounded-full p-[3px] shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)]", running ? "bg-(--fresh)" : "bg-white/80")}>
+                <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={38} />
+              </span>
             </span>
-          </span>
-        </MapArt>
+          </MapArt>
+        )}
         <div className="px-2 pt-2 pb-1">
           <p className="flex items-center gap-1.5 text-[14.5px] font-medium">
             {running && <span aria-hidden className="size-2 shrink-0 rounded-full bg-(--fresh) shadow-[0_0_0_3px_rgb(52_199_123/0.22)]" />}
@@ -3139,7 +3151,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
           <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{running ? t("thread.location.updated", { time: format.clock(live.at) }) : t("thread.location.lastUpdated", { time: format.clock(live.at) })}</p>
           <div className="mt-1.5 flex items-center gap-3">
             <a href={maps} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-              {t("thread.location.openMaps")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+              {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
             </a>
             <span className="ms-auto"><Stamp m={m} mine={mine} /></span>
           </div>

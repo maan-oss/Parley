@@ -133,6 +133,7 @@ try {
   await sheet.waitFor({ timeout: T });
   await sheet.getByText(/Koramangala/).first().waitFor({ timeout: T });
   await sheet.getByRole("radio", { name: "15 minutes", exact: true }).click();
+  await sheet.getByRole("radio", { name: "Live", exact: true }).click();
   await sheet.getByRole("button", { name: "Share live location", exact: true }).click();
   const liveB = B.locator("[data-live-location]").last();
   await check("Ben sees the live share with its end time", liveB.getByText(/^Live until /).waitFor({ timeout: T }));

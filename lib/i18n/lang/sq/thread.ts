@@ -565,4 +565,19 @@ export const sq: Translation<typeof en> = {
   "event.calendar.saved": "Calendar file saved", // en
   "event.calendar.from": "From a Parley chat", // en
   "event.past.card": "This event has passed", // en
+  "location.openGoogle": "Open in Google Maps", // en
+  "location.modes": "What to share", // en
+  "location.mode.current": "Current", // en
+  "location.mode.live": "Live", // en
+  "location.mode.search": "Search", // en
+  "location.mode.pin": "Pin a spot", // en
+  "location.searchPlaceholder": "Search for a place", // en
+  "location.searchTitle": "Search for a place", // en
+  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
+  "location.searchEmpty": "Nothing matches “{query}”.", // en
+  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
+  "location.sendPlace": "Send this place", // en
+  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
+  "location.sendSpot": "Send this spot", // en
+  "location.pinned": "Pinned spot", // en
 };

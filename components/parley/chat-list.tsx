@@ -30,6 +30,7 @@ import { useApp, useOutbox, useTyping } from "./provider";
 import { hasFreshUpdates } from "@/lib/status";
 import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
+import { locationPin, isDefaultPlace, usePlaceName } from "./google-map";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { BroadcastSection } from "./broadcast-list";
@@ -88,6 +89,11 @@ export function previewOf(m: Message | undefined, state: State, now: number | nu
       // A group's own lines ("Ada added Ben") in the reader's language. Old ones keep their saved words.
       return { text: systemText(m, lang) };
   }
+}
+
+// A pin with no name of its own reads as the spot's name from Google, when there is one (google-map.tsx).
+function withPlaceName(preview: { icon?: PreviewIcon; text: string; you?: string }, m: Message | undefined, named: string | null | undefined) {
+  return named && m?.kind === "location" && isDefaultPlace(m.meta.place) ? { ...preview, text: named } : preview;
 }
 
 const MAX_SHORTCUTS = 6;
@@ -843,7 +849,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   const other = chat.memberIds.find((id) => id !== state.me.id) ?? "";
   const messages = state.messages[chat.id];
   const last = messages?.at(-1);
-  const preview = previewOf(last, state, now, t, lang);
+  const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
   const scam = useMemo(() => strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }), [state.me.id, other, messages]);
   const press = useRef<number | null>(null);
   const held = useRef(false);
@@ -1078,7 +1084,7 @@ function ChatRow({
   const pendingLast = outgoing && (!sentLast || outgoing.message.createdAt >= sentLast.createdAt) ? outgoing : undefined;
   const last = pendingLast?.message ?? sentLast;
   const lastAt = pendingLast ? Math.max(chat.lastAt, pendingLast.message.createdAt) : chat.lastAt;
-  const preview = previewOf(last, state, now, t, lang);
+  const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
   // Someone mentioned you in a message you haven't read yet: an "@" sits by the count, as in WhatsApp.
   const unreadMention = chat.kind !== "direct" && chat.unread > 0 && messages.slice(-chat.unread).some((m) => !m.deleted && mentionsUser(m, state.me.id) !== null);
   const fromMe = last?.senderId === state.me.id;
