@@ -277,7 +277,11 @@ try {
   // 9. Two-step verification (Ben)
   step = "two-step setup";
   await openSettings(B, "account");
-  await B.getByRole("button", { name: "Set up", exact: true }).click();
+  // The account page settles after it scrolls the button into view; a click sent during that shift misses the button.
+  const setUp = B.getByRole("button", { name: "Set up", exact: true });
+  await setUp.scrollIntoViewIfNeeded();
+  await B.waitForTimeout(500);
+  await setUp.click();
   await B.waitForTimeout(800);
   const shown = (await B.locator("code").first().innerText()).replace(/\s/g, "");
   const secret = /^[A-Z2-7]{16,}$/.test(shown) ? shown : null;
