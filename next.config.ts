@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
       crypto: { browser: "./lib/e2e/empty.ts" },
     },
   },
+  // The same libolm names, for the webpack build (next build --webpack), which does not read the turbopack block above.
+  webpack: (config: { resolve: { fallback?: Record<string, false> } }) => {
+    config.resolve.fallback = { ...config.resolve.fallback, fs: false, path: false, crypto: false };
+    return config;
+  },
   experimental: {
     // Without a connection, moving between screens and the app's server calls wait for it to come back and
     // then carry on, instead of the browser's "No internet" page (node_modules/next/dist/docs/01-app/
