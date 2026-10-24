@@ -132,7 +132,6 @@ export const ptPT: Translation<typeof en> = {
   "bump.listenTitle": "Encoste os telemóveis um ao outro",
   "bump.timeout": "Nenhum telemóvel ficou perto o suficiente",
   "bump.again": "Tentar novamente",
-  "bump.desktop": "Encostar funciona entre dois telemóveis, com o Parley aberto em cada um",
   "bump.noSound": "Este navegador não consegue partilhar por som",
   "bump.micOff": "Permita o microfone para o Parley poder usar o encostar",
   "bump.save": "Guardar contacto",
@@ -326,7 +325,7 @@ export const ptPT: Translation<typeof en> = {
   "notify.calls": "Chamadas",
   "notify.callsSub": "Chamadas de voz e de vídeo recebidas",
   "notify.previews": "Mostrar pré-visualizações",
-  "notify.previewsSub": "Texto da mensagem no alerta",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sons",
   "notify.soundsSub": "Um som com cada alerta",
   "notify.permGranted": "Ativo enquanto o Parley estiver aberto noutro separador",

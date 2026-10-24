@@ -255,6 +255,8 @@ async function plainMedia(request) {
   }
 }
 
+// The alert's words are in the payload (lib/server/push.ts), so it is shown at once. Only a sealed alert (a reminder) waits to
+// be opened on this device first.
 self.addEventListener("push", (event) => {
   let data = {};
   try {
@@ -262,23 +264,21 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { title: "Parley", body: event.data ? event.data.text() : "" };
   }
-  event.waitUntil(
-    opened(data.sealed).then((own) =>
-      self.registration.showNotification((own && own.title) || data.title || "Parley", {
-        body: (own && own.body) || data.body || "",
-        tag: data.tag || "parley",
-        renotify: false,
-        // An incoming call stays on screen until it is answered, declined or times out, instead of fading after a few seconds.
-        requireInteraction: data.ring === true,
-        // A chat set to Silent shows its alert quietly; a chat's own vibration is a pattern (lib/chat-sound.ts).
-        silent: data.silent === true,
-        ...(Array.isArray(data.vibrate) && data.silent !== true ? { vibrate: data.vibrate } : {}),
-        icon: "/icon-192.png",
-        badge: "/icon-192.png",
-        data: { url: (own && own.url) || data.url || "/chats" },
-      }),
-    ),
-  );
+  const show = (own) =>
+    self.registration.showNotification((own && own.title) || data.title || "Parley", {
+      body: (own && own.body) || data.body || "",
+      tag: data.tag || "parley",
+      renotify: false,
+      // An incoming call stays on screen until it is answered, declined or times out, instead of fading after a few seconds.
+      requireInteraction: data.ring === true,
+      // A chat set to Silent shows its alert quietly; a chat's own vibration is a pattern (lib/chat-sound.ts).
+      silent: data.silent === true,
+      ...(Array.isArray(data.vibrate) && data.silent !== true ? { vibrate: data.vibrate } : {}),
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
+      data: { url: (own && own.url) || data.url || "/chats" },
+    });
+  event.waitUntil(typeof data.sealed === "string" ? opened(data.sealed).then(show) : show(null));
 });
 
 // A reminder's alert is sealed under the account's vault key by the device that set it (components/parley/reminders.tsx), so

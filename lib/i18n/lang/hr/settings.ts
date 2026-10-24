@@ -145,7 +145,6 @@ export const hr: Translation<typeof en> = {
   "bump.listenTitle": "Dodirnite telefone jedan o drugi",
   "bump.timeout": "Nijedan telefon nije bio dovoljno blizu",
   "bump.again": "Pokušaj ponovo",
-  "bump.desktop": "Dodirivanje radi između dva telefona s otvorenim Parleyjem na oba",
   "bump.noSound": "Ovaj preglednik ne može dijeliti zvukom",
   "bump.micOff": "Dopustite pristup mikrofonu za Parley da biste koristili dodir telefona",
   "bump.save": "Spremi kontakt",
@@ -340,7 +339,7 @@ export const hr: Translation<typeof en> = {
   "notify.calls": "Pozivi",
   "notify.callsSub": "Dolazni glasovni i video pozivi",
   "notify.previews": "Prikaži pretpreglede",
-  "notify.previewsSub": "Tekst poruke u obavijesti",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Zvukovi",
   "notify.soundsSub": "Zvuk uz svaku obavijest",
   "notify.permGranted": "Uključeno dok je Parley otvoren u drugoj kartici",

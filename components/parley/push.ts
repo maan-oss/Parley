@@ -32,28 +32,47 @@ export async function pushState(): Promise<PushState> {
   return sub && Notification.permission === "granted" ? "on" : "off";
 }
 
+// Whether a subscription was made with this application server key already, so it can be kept as it is.
+function sameKey(sub: PushSubscription, key: Uint8Array): boolean {
+  const have = sub.options?.applicationServerKey;
+  if (!have) return false;
+  const bytes = new Uint8Array(have);
+  return bytes.length === key.length && bytes.every((b, i) => b === key[i]);
+}
+
 // Returns null on success, or the reason it couldn't be turned on.
+// The key is asked for while the permission prompt is up, and a subscription this build already made is kept rather than
+// replaced, so turning alerts on takes one server round trip to save it, not one for each step in turn.
 export async function enablePush(): Promise<PushProblem | null> {
   if (!pushSupported()) return "unsupported";
   if (Notification.permission === "denied") return "blocked";
+  const keyed = pushPublicKey().catch(() => null);
   if (Notification.permission === "default") {
     const answer = await Notification.requestPermission();
     if (answer !== "granted") return "notAllowed";
   }
   try {
     const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }));
-    await navigator.serviceWorker.ready;
-    const key = await pushPublicKey();
+    const key = await keyed;
     if (!key) return "signIn";
-    // Replace any older subscription, so the server always has the key this build uses.
+    const bytes = keyBytes(key);
+    await navigator.serviceWorker.ready;
+    // Replace only a subscription made with another key, so the server always has the key this build uses.
     const old = await reg.pushManager.getSubscription();
-    if (old) {
-      await removePushSubscription(old.endpoint);
-      await old.unsubscribe();
+    const keep = old && sameKey(old, bytes) ? old : null;
+    if (old && !keep) await Promise.all([removePushSubscription(old.endpoint), old.unsubscribe()]);
+    const save = (s: PushSubscription) => {
+      const json = s.toJSON();
+      return savePushSubscription({ endpoint: s.endpoint, p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" });
+    };
+    let sub = keep ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes }));
+    let saved = await save(sub);
+    // A subscription kept from before may belong to another account on the server; then this device gets a fresh one.
+    if (!saved.ok && keep) {
+      await keep.unsubscribe();
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+      saved = await save(sub);
     }
-    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) });
-    const json = sub.toJSON();
-    const saved = await savePushSubscription({ endpoint: sub.endpoint, p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" });
     if (!saved.ok) {
       await sub.unsubscribe();
       return saved.code === "session.signInAgain" ? "signIn" : "failed";
@@ -70,6 +89,5 @@ export async function disablePush(): Promise<void> {
   const reg = await navigator.serviceWorker.getRegistration();
   const sub = await reg?.pushManager.getSubscription();
   if (!sub) return;
-  await removePushSubscription(sub.endpoint);
-  await sub.unsubscribe();
+  await Promise.all([removePushSubscription(sub.endpoint), sub.unsubscribe()]);
 }

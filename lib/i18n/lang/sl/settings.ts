@@ -153,7 +153,6 @@ export const sl: Translation<typeof en> = {
   "bump.listenTitle": "Dotaknite se telefonov skupaj",
   "bump.timeout": "Noben telefon ni bil dovolj blizu",
   "bump.again": "Poskusite znova",
-  "bump.desktop": "Trkanje deluje med dvema telefonoma, na vsakem je odprt Parley",
   "bump.noSound": "Ta brskalnik ne more deliti z zvokom",
   "bump.micOff": "Za trkanje dovolite Parleyju dostop do mikrofona",
   "bump.save": "Shraniti stik",
@@ -349,7 +348,7 @@ export const sl: Translation<typeof en> = {
   "notify.calls": "Klici",
   "notify.callsSub": "Dohodni glasovni klici in videoklici",
   "notify.previews": "Prikaži predoglede",
-  "notify.previewsSub": "Besedilo sporočila v obvestilu",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Zvoki",
   "notify.soundsSub": "Zvok ob vsakem obvestilu",
   "notify.permGranted": "Vklopljeno, ko je Parley odprt v drugem zavihku",

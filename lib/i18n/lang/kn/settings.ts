@@ -132,7 +132,6 @@ export const kn: Translation<typeof en> = {
   "bump.listenTitle": "ಫೋನ್‌ಗಳನ್ನು ಒಟ್ಟಿಗೆ ಸ್ಪರ್ಶಿಸಿ",
   "bump.timeout": "ಸಾಕಷ್ಟು ಹತ್ತಿರ ಯಾವ ಫೋನ್ ಬರಲಿಲ್ಲ",
   "bump.again": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
-  "bump.desktop": "ಬಂಪ್ ಮಾಡುವುದು ಎರಡು ಫೋನ್‌ಗಳ ನಡುವೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಪ್ರತಿಯೊಂದರಲ್ಲೂ Parley ತೆರೆದಿರಬೇಕು",
   "bump.noSound": "ಈ ಬ್ರೌಸರ್ ಧ್ವನಿಯ ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ",
   "bump.micOff": "ಬಂಪ್ ಮಾಡಲು Parley ಗೆ ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿಸಿ",
   "bump.save": "ಸಂಪರ್ಕ ಉಳಿಸಿ",
@@ -326,7 +325,7 @@ export const kn: Translation<typeof en> = {
   "notify.calls": "ಕರೆಗಳು",
   "notify.callsSub": "ಒಳಬರುವ ಧ್ವನಿ ಮತ್ತು ವೀಡಿಯೊ ಕರೆಗಳು",
   "notify.previews": "ಪೂರ್ವವೀಕ್ಷಣೆ ತೋರಿಸಿ",
-  "notify.previewsSub": "ಎಚ್ಚರಿಕೆಯಲ್ಲಿ ಸಂದೇಶದ ಪಠ್ಯ",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "ಶಬ್ದಗಳು",
   "notify.soundsSub": "ಪ್ರತಿ ಎಚ್ಚರಿಕೆಯೊಂದಿಗೆ ಒಂದು ಶಬ್ದ",
   "notify.permGranted": "ಇನ್ನೊಂದು ಟ್ಯಾಬ್‌ನಲ್ಲಿ Parley ತೆರೆದಿರುವಾಗ ಆನ್",

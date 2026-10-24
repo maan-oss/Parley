@@ -139,7 +139,6 @@ export const lt: Translation<typeof en> = {
   "bump.listenTitle": "Palieskite telefonus vieną prie kito",
   "bump.timeout": "Nė vienas telefonas nebuvo pakankamai arti",
   "bump.again": "Bandyti dar kartą",
-  "bump.desktop": "Susidūrimas veikia tarp dviejų telefonų, kuriuose atidarytas Parley",
   "bump.noSound": "Ši naršyklė negali bendrinti garsu",
   "bump.micOff": "Leiskite Parley naudoti mikrofoną, kad veiktų susidūrimas",
   "bump.save": "Išsaugoti kontaktą",
@@ -334,7 +333,7 @@ export const lt: Translation<typeof en> = {
   "notify.calls": "Skambučiai",
   "notify.callsSub": "Gaunami balso ir vaizdo skambučiai",
   "notify.previews": "Rodyti peržiūras",
-  "notify.previewsSub": "Žinutės tekstas įspėjime",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Garsai",
   "notify.soundsSub": "Garsas su kiekvienu įspėjimu",
   "notify.permGranted": "Įjungta, kol Parley atidarytas kitame skirtuke",

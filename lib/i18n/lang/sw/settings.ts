@@ -132,7 +132,6 @@ export const sw: Translation<typeof en> = {
   "bump.listenTitle": "Gusa simu pamoja",
   "bump.timeout": "Hakuna simu iliyokaribia vya kutosha",
   "bump.again": "Jaribu tena",
-  "bump.desktop": "Kugusanisha kunafanya kazi kati ya simu mbili, Parley ikiwa wazi kwenye kila moja",
   "bump.noSound": "Kivinjari hiki hakiwezi kushiriki kwa sauti",
   "bump.micOff": "Ruhusu maikrofoni ili Parley igusanishe",
   "bump.save": "Hifadhi anwani",
@@ -326,7 +325,7 @@ export const sw: Translation<typeof en> = {
   "notify.calls": "Simu",
   "notify.callsSub": "Simu za sauti na video zinazoingia",
   "notify.previews": "Onyesha muhtasari",
-  "notify.previewsSub": "Maandishi ya ujumbe kwenye arifa",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sauti",
   "notify.soundsSub": "Sauti kwa kila arifa",
   "notify.permGranted": "Zimewashwa Parley ikiwa wazi kwenye kichupo kingine",

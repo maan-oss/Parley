@@ -150,7 +150,9 @@ async function sendWeb(userId: string, payload: PushPayload): Promise<void> {
   await Promise.all(
     subs.map(async (s) => {
       try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, payload.ring ? { TTL: 60, urgency: "high" } : { TTL: 60 * 60 });
+        // Every alert is high urgency: a push service holds a normal one back while the device sleeps, which is the delay people
+        // see when Parley is closed. A ring lasts a minute; a message alert is kept an hour for a device that is offline.
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, { TTL: payload.ring ? 60 : 60 * 60, urgency: "high" });
       } catch (err) {
         // The device has revoked permission or uninstalled: forget it.
         const code = (err as { statusCode?: number }).statusCode;

@@ -132,7 +132,6 @@ export const zu: Translation<typeof en> = {
   "bump.listenTitle": "Thinta amafoni ndawonye",
   "bump.timeout": "Akekho ufoni osondele ngokwanele",
   "bump.again": "Zama futhi",
-  "bump.desktop": "Ukushaya kusebenza phakathi kwamafoni amabili, ne-Parley ivulekile kuwo ngamunye",
   "bump.noSound": "Lesi siphequluli asikwazi ukwabelana ngomsindo",
   "bump.micOff": "Vumela imakrofoni ukuze i-Parley ishaye",
   "bump.save": "Gcina oxhumana naye",
@@ -326,7 +325,7 @@ export const zu: Translation<typeof en> = {
   "notify.calls": "Amakholi",
   "notify.callsSub": "Amakholi ezwi namavidiyo angenayo",
   "notify.previews": "Bonisa okubukwayo",
-  "notify.previewsSub": "Umbhalo womlayezo kwisexwayiso",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Imisindo",
   "notify.soundsSub": "Umsindo ngesexwayiso ngasinye",
   "notify.permGranted": "Kuvuliwe ngenkathi i-Parley ivulekile kwenye ithebhu",

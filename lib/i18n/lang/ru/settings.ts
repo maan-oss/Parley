@@ -146,7 +146,6 @@ export const ru: Translation<typeof en> = {
   "bump.listenTitle": "Прикоснитесь телефонами друг к другу",
   "bump.timeout": "Ни один телефон не оказался достаточно близко",
   "bump.again": "Попробовать снова",
-  "bump.desktop": "Касание работает между двумя телефонами, на каждом из которых открыт Parley",
   "bump.noSound": "Этот браузер не может передавать контакт звуком",
   "bump.micOff": "Разрешите Parley доступ к микрофону, чтобы использовать касание",
   "bump.save": "Сохранить контакт",
@@ -342,7 +341,7 @@ export const ru: Translation<typeof en> = {
   "notify.calls": "Звонки",
   "notify.callsSub": "Входящие голосовые и видеозвонки",
   "notify.previews": "Показывать предпросмотр",
-  "notify.previewsSub": "Текст сообщения в оповещении",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Звуки",
   "notify.soundsSub": "Звук при каждом оповещении",
   "notify.permGranted": "Включено, пока Parley открыт в другой вкладке",

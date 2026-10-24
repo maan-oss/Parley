@@ -132,7 +132,6 @@ export const ky: Translation<typeof en> = {
   "bump.listenTitle": "Телефондорду бири-бирине тийгизиңиз",
   "bump.timeout": "Жетиштүү жакын телефон табылган жок",
   "bump.again": "Кайра аракет кылуу",
-  "bump.desktop": "Тийгизүү эки телефондо тең Parley ачык болгондо иштейт",
   "bump.noSound": "Бул браузер үн аркылуу бөлүшө албайт",
   "bump.micOff": "Тийгизүү үчүн Parley'ге микрофонго уруксат бериңиз",
   "bump.save": "Байланышты сактоо",
@@ -326,7 +325,7 @@ export const ky: Translation<typeof en> = {
   "notify.calls": "Чалуулар",
   "notify.callsSub": "Кирүүчү үн жана видео чалуулар",
   "notify.previews": "Алдын ала көрүнүштү көрсөтүү",
-  "notify.previewsSub": "Билдирмедеги билдирүүнүн тексти",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Үндөр",
   "notify.soundsSub": "Ар бир билдирме менен үн",
   "notify.permGranted": "Parley башка өтмөктө ачык турганда күйгүзүлгөн",

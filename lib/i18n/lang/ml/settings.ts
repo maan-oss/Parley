@@ -132,7 +132,6 @@ export const ml: Translation<typeof en> = {
   "bump.listenTitle": "ഫോണുകൾ ഒന്നിച്ചു തൊടുവിക്കുക",
   "bump.timeout": "മതിയായ അടുത്ത് ഒരു ഫോണും എത്തിയില്ല",
   "bump.again": "വീണ്ടും ശ്രമിക്കുക",
-  "bump.desktop": "രണ്ട് ഫോണുകൾക്കിടയിൽ, ഓരോന്നിലും Parley തുറന്നിരിക്കുമ്പോൾ ബമ്പിംഗ് പ്രവർത്തിക്കും",
   "bump.noSound": "ഈ ബ്രൗസറിന് ശബ്ദം വഴി പങ്കിടാനാകില്ല",
   "bump.micOff": "ബമ്പ് ചെയ്യാൻ Parley-ക്ക് മൈക്രോഫോൺ അനുവദിക്കുക",
   "bump.save": "കോൺടാക്റ്റ് സേവ് ചെയ്യുക",
@@ -326,7 +325,7 @@ export const ml: Translation<typeof en> = {
   "notify.calls": "കോളുകൾ",
   "notify.callsSub": "വരുന്ന വോയ്സ്, വീഡിയോ കോളുകൾ",
   "notify.previews": "പ്രിവ്യൂ കാണിക്കുക",
-  "notify.previewsSub": "അലേർട്ടിലെ സന്ദേശ ടെക്സ്റ്റ്",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "ശബ്ദങ്ങൾ",
   "notify.soundsSub": "ഓരോ അലേർട്ടിനൊപ്പവും ഒരു ശബ്ദം",
   "notify.permGranted": "Parley മറ്റൊരു ടാബിൽ തുറന്നിരിക്കുമ്പോൾ ഓൺ",

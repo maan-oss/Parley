@@ -139,7 +139,6 @@ export const cs: Translation<typeof en> = {
   "bump.listenTitle": "Přiložte telefony k sobě",
   "bump.timeout": "Žádný telefon nebyl dost blízko",
   "bump.again": "Zkusit znovu",
-  "bump.desktop": "Klepání funguje mezi dvěma telefony, na každém s otevřeným Parley",
   "bump.noSound": "Tento prohlížeč neumí sdílet zvukem",
   "bump.micOff": "Povolte mikrofon, aby Parley mohl využít klepnutí",
   "bump.save": "Uložit kontakt",
@@ -334,7 +333,7 @@ export const cs: Translation<typeof en> = {
   "notify.calls": "Hovory",
   "notify.callsSub": "Příchozí hlasové a video hovory",
   "notify.previews": "Zobrazovat náhledy",
-  "notify.previewsSub": "Text zprávy v upozornění",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Zvuky",
   "notify.soundsSub": "Zvuk u každého upozornění",
   "notify.permGranted": "Zapnuto, když je Parley otevřen v jiné kartě",

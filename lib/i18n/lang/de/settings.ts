@@ -132,7 +132,6 @@ export const de: Translation<typeof en> = {
   "bump.listenTitle": "Halten Sie die Telefone aneinander",
   "bump.timeout": "Kein Telefon war nah genug",
   "bump.again": "Erneut versuchen",
-  "bump.desktop": "Aneinanderstoßen funktioniert zwischen zwei Telefonen, auf denen Parley geöffnet ist",
   "bump.noSound": "Dieser Browser kann nicht über Ton teilen",
   "bump.micOff": "Erlauben Sie Parley den Zugriff auf das Mikrofon, um aneinanderzustoßen",
   "bump.save": "Kontakt speichern",
@@ -326,7 +325,7 @@ export const de: Translation<typeof en> = {
   "notify.calls": "Anrufe",
   "notify.callsSub": "Eingehende Sprach- und Videoanrufe",
   "notify.previews": "Vorschau anzeigen",
-  "notify.previewsSub": "Nachrichtentext in der Benachrichtigung",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Töne",
   "notify.soundsSub": "Ein Ton bei jeder Benachrichtigung",
   "notify.permGranted": "An, während Parley in einem anderen Tab geöffnet ist",

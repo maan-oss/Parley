@@ -132,7 +132,6 @@ export const es: Translation<typeof en> = {
   "bump.listenTitle": "Junta los teléfonos",
   "bump.timeout": "Ningún teléfono se acercó lo suficiente",
   "bump.again": "Probar otra vez",
-  "bump.desktop": "Juntar funciona entre dos teléfonos, con Parley abierto en cada uno",
   "bump.noSound": "Este navegador no puede compartir por sonido",
   "bump.micOff": "Permite el micrófono para Parley y juntar",
   "bump.save": "Guardar contacto",
@@ -326,7 +325,7 @@ export const es: Translation<typeof en> = {
   "notify.calls": "Llamadas",
   "notify.callsSub": "Llamadas de voz y video entrantes",
   "notify.previews": "Mostrar vista previa",
-  "notify.previewsSub": "El texto del mensaje en la notificación",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sonidos",
   "notify.soundsSub": "Un sonido con cada notificación",
   "notify.permGranted": "Activadas mientras Parley está abierto en otra pestaña",

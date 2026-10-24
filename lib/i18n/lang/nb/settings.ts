@@ -132,7 +132,6 @@ export const nb: Translation<typeof en> = {
   "bump.listenTitle": "Berør telefonene mot hverandre",
   "bump.timeout": "Ingen telefon kom nær nok",
   "bump.again": "Prøv igjen",
-  "bump.desktop": "Støting fungerer mellom to telefoner, med Parley åpen på hver",
   "bump.noSound": "Denne nettleseren kan ikke dele med lyd",
   "bump.micOff": "Tillat mikrofonen, slik at Parley kan støte",
   "bump.save": "Lagre kontakt",
@@ -326,7 +325,7 @@ export const nb: Translation<typeof en> = {
   "notify.calls": "Samtaler",
   "notify.callsSub": "Innkommende tale- og videosamtaler",
   "notify.previews": "Vis forhåndsvisninger",
-  "notify.previewsSub": "Meldingsteksten i varselet",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Lyder",
   "notify.soundsSub": "En lyd for hvert varsel",
   "notify.permGranted": "På mens Parley er åpen i en annen fane",

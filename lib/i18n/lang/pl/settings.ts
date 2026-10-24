@@ -146,7 +146,6 @@ export const pl: Translation<typeof en> = {
   "bump.listenTitle": "Dotknij telefony razem",
   "bump.timeout": "Żaden telefon nie znalazł się wystarczająco blisko",
   "bump.again": "Spróbuj ponownie",
-  "bump.desktop": "Stukanie działa między dwoma telefonami, z otwartym Parley na każdym",
   "bump.noSound": "Ta przeglądarka nie może udostępniać dźwiękiem",
   "bump.micOff": "Zezwól Parley na dostęp do mikrofonu, aby mogło działać stukanie",
   "bump.save": "Zapisz kontakt",
@@ -342,7 +341,7 @@ export const pl: Translation<typeof en> = {
   "notify.calls": "Połączenia",
   "notify.callsSub": "Przychodzące połączenia głosowe i wideo",
   "notify.previews": "Pokazuj podglądy",
-  "notify.previewsSub": "Treść wiadomości w alercie",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Dźwięki",
   "notify.soundsSub": "Dźwięk przy każdym alercie",
   "notify.permGranted": "Włączone, gdy Parley jest otwarte w innej karcie",

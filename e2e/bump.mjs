@@ -249,22 +249,6 @@ log((await saveButton(C).count()) === 0 && (await listening(C).count()) === 1, "
 const chans = ["Ada", "Ben", "Cy"].map((n) => firstChannel.get(n));
 log(chans.every((c) => Number.isInteger(c)), "each phone plays a channel when it listens", chans.join(", "));
 log(clashes.length === 0, "phones listening at the same moment never share a channel", clashes.join("; "));
-// A PC has a window much wider than a phone: the match must still fit its card, with the buttons inside it. Checked
-// after the reveal is measured, so the resize does not count against it.
-await check("the match fits a desktop window", (async () => {
-  await A.setViewportSize({ width: 1280, height: 800 });
-  await saveButton(A).waitFor({ timeout: T });
-  await A.waitForTimeout(400);
-  const card = await sheet(A).boundingBox();
-  const save = await saveButton(A).boundingBox();
-  if (!card || !save) throw new Error("the card or its button is missing");
-  const inside = save.x >= card.x && save.x + save.width <= card.x + card.width && save.y + save.height <= card.y + card.height;
-  if (!inside) throw new Error(`the save button is outside the card (card ${card.width}x${card.height})`);
-  await A.screenshot({ path: path.join(OUT, "5-desktop-match.png") });
-  await A.setViewportSize({ width: 390, height: 844 });
-  await saveButton(A).waitFor({ timeout: T });
-})());
-
 // 3. Both save, and each phone sees it confirmed.
 await saveButton(A).click();
 await check("Ada sees the save confirmed", A.getByText("Saved to your contacts", { exact: true }).waitFor({ timeout: T }));

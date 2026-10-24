@@ -132,7 +132,6 @@ export const pt: Translation<typeof en> = {
   "bump.listenTitle": "Encoste os celulares",
   "bump.timeout": "Nenhum celular chegou perto o bastante",
   "bump.again": "Tentar de novo",
-  "bump.desktop": "Encostar funciona entre dois celulares, com o Parley aberto em cada um",
   "bump.noSound": "Este navegador não consegue compartilhar pelo som",
   "bump.micOff": "Permita o microfone para o Parley encostar",
   "bump.save": "Salvar contato",
@@ -326,7 +325,7 @@ export const pt: Translation<typeof en> = {
   "notify.calls": "Ligações",
   "notify.callsSub": "Chamadas de voz e vídeo recebidas",
   "notify.previews": "Mostrar prévias",
-  "notify.previewsSub": "O texto da mensagem no alerta",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sons",
   "notify.soundsSub": "Um som a cada alerta",
   "notify.permGranted": "Ativados com o Parley aberto em outra aba",

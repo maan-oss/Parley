@@ -151,7 +151,6 @@ export const ar: Translation<typeof en> = {
   "bump.listenTitle": "قرّب الهاتفين من بعضهما",
   "bump.timeout": "لم يقترب أي هاتف بما يكفي",
   "bump.again": "حاول مرة أخرى",
-  "bump.desktop": "الاصطدام يكون بين هاتفين، مع فتح Parley على كل منهما",
   "bump.noSound": "هذا المتصفح لا يستطيع المشاركة بالصوت",
   "bump.micOff": "اسمح بالميكروفون لـ Parley للاصطدام",
   "bump.save": "حفظ جهة الاتصال",
@@ -348,7 +347,7 @@ export const ar: Translation<typeof en> = {
   "notify.calls": "المكالمات",
   "notify.callsSub": "المكالمات الصوتية ومكالمات الفيديو الواردة",
   "notify.previews": "إظهار المعاينة",
-  "notify.previewsSub": "نص الرسالة في التنبيه",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "الأصوات",
   "notify.soundsSub": "صوت مع كل تنبيه",
   "notify.permGranted": "مفعّلة عندما يكون Parley مفتوحًا في علامة تبويب أخرى",

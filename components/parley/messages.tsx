@@ -2043,7 +2043,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
   );
 }
 
-const DOC_KINDS: Record<string, { color: string }> = {
+export const DOC_KINDS: Record<string, { color: string }> = {
   PDF: { color: "#E5484D" },
   DOC: { color: "#2F6FEB" },
   DOCX: { color: "#2F6FEB" },

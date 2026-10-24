@@ -132,7 +132,6 @@ export const he: Translation<typeof en> = {
   "bump.listenTitle": "גע בטלפונים זה בזה",
   "bump.timeout": "לא הגיע טלפון קרוב מספיק",
   "bump.again": "נסה שוב",
-  "bump.desktop": "הצמדה עובדת בין שני טלפונים, כש-Parley פתוח בשניהם",
   "bump.noSound": "הדפדפן הזה לא יכול לשתף באמצעות צליל",
   "bump.micOff": "אשר גישה למיקרופון כדי ש-Parley יוכל להצמיד",
   "bump.save": "שמור איש קשר",
@@ -326,7 +325,7 @@ export const he: Translation<typeof en> = {
   "notify.calls": "שיחות",
   "notify.callsSub": "שיחות קוליות ווידאו נכנסות",
   "notify.previews": "הצג תצוגה מקדימה",
-  "notify.previewsSub": "טקסט ההודעה בהתראה",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "צלילים",
   "notify.soundsSub": "צליל עם כל התראה",
   "notify.permGranted": "פועל כש-Parley פתוח בכרטיסייה אחרת",

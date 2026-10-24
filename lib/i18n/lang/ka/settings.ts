@@ -139,7 +139,6 @@ export const ka: Translation<typeof en> = {
   "bump.listenTitle": "შეახეთ ტელეფონები ერთმანეთს",
   "bump.timeout": "ვერც ერთი ტელეფონი საკმარისად ახლოს ვერ მოვიდა",
   "bump.again": "ხელახლა ცდა",
-  "bump.desktop": "შეხებით გაზიარება მუშაობს ორ ტელეფონს შორის, თითოეულზე გახსნილი Parley-ით",
   "bump.noSound": "ეს ბრაუზერი ხმით გაზიარებას ვერ უზრუნველყოფს",
   "bump.micOff": "მიეცით Parley-ს მიკროფონის ნებართვა შეხებით გაზიარებისთვის",
   "bump.save": "კონტაქტის შენახვა",
@@ -333,7 +332,7 @@ export const ka: Translation<typeof en> = {
   "notify.calls": "ზარები",
   "notify.callsSub": "შემომავალი ხმოვანი და ვიდეოზარები",
   "notify.previews": "გადახედვის ჩვენება",
-  "notify.previewsSub": "შეტყობინების ტექსტი გაფრთხილებაში",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "ხმები",
   "notify.soundsSub": "ხმა ყოველ გაფრთხილებასთან ერთად",
   "notify.permGranted": "ჩართულია, როცა Parley სხვა ჩანართში გახსნილია",

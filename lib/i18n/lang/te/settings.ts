@@ -132,7 +132,6 @@ export const te: Translation<typeof en> = {
   "bump.listenTitle": "ఫోన్‌లను కలిపి తాకండి",
   "bump.timeout": "తగినంత దగ్గరగా ఏ ఫోన్ రాలేదు",
   "bump.again": "మళ్ళీ ప్రయత్నించండి",
-  "bump.desktop": "బంపింగ్ రెండు ఫోన్‌ల మధ్య పనిచేస్తుంది, ప్రతిదానిలో Parley తెరిచి ఉండాలి",
   "bump.noSound": "ఈ బ్రౌజర్ శబ్దం ద్వారా షేర్ చేయలేదు",
   "bump.micOff": "బంప్ చేయడానికి Parleyకి మైక్రోఫోన్ అనుమతించండి",
   "bump.save": "కాంటాక్ట్ సేవ్ చేయండి",
@@ -326,7 +325,7 @@ export const te: Translation<typeof en> = {
   "notify.calls": "కాల్స్",
   "notify.callsSub": "వస్తున్న వాయిస్ మరియు వీడియో కాల్స్",
   "notify.previews": "ప్రివ్యూలు చూపించు",
-  "notify.previewsSub": "అలర్ట్‌లో మెసేజ్ టెక్స్ట్",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "శబ్దాలు",
   "notify.soundsSub": "ప్రతి అలర్ట్‌తో ఒక శబ్దం",
   "notify.permGranted": "Parley వేరే ట్యాబ్‌లో తెరిచి ఉన్నప్పుడు ఆన్‌లో ఉంది",

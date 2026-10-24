@@ -132,7 +132,6 @@ export const fil: Translation<typeof en> = {
   "bump.listenTitle": "Pagdikitin ang mga telepono",
   "bump.timeout": "Walang telepono ang lumapit nang sapat",
   "bump.again": "Subukan ulit",
-  "bump.desktop": "Gumagana ang bump sa pagitan ng dalawang telepono, na bukas ang Parley sa bawat isa",
   "bump.noSound": "Hindi kayang magbahagi sa pamamagitan ng tunog ang browser na ito",
   "bump.micOff": "Payagan ang mikropono para makapag-bump ang Parley",
   "bump.save": "I-save ang contact",
@@ -326,7 +325,7 @@ export const fil: Translation<typeof en> = {
   "notify.calls": "Mga tawag",
   "notify.callsSub": "Mga papasok na voice at video call",
   "notify.previews": "Ipakita ang preview",
-  "notify.previewsSub": "Teksto ng mensahe sa alerto",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Mga tunog",
   "notify.soundsSub": "Isang tunog sa bawat alerto",
   "notify.permGranted": "Naka-on habang bukas ang Parley sa ibang tab",

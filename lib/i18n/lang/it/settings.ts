@@ -132,7 +132,6 @@ export const it: Translation<typeof en> = {
   "bump.listenTitle": "Avvicini i telefoni l’uno all’altro",
   "bump.timeout": "Nessun telefono si è avvicinato abbastanza",
   "bump.again": "Riprova",
-  "bump.desktop": "Lo scambio per avvicinamento funziona tra due telefoni, con Parley aperto su entrambi",
   "bump.noSound": "Questo browser non può condividere tramite suono",
   "bump.micOff": "Consenta a Parley l’uso del microfono per l’avvicinamento",
   "bump.save": "Salva contatto",
@@ -326,7 +325,7 @@ export const it: Translation<typeof en> = {
   "notify.calls": "Chiamate",
   "notify.callsSub": "Chiamate vocali e video in arrivo",
   "notify.previews": "Mostra anteprime",
-  "notify.previewsSub": "Testo del messaggio nell’avviso",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Suoni",
   "notify.soundsSub": "Un suono per ogni avviso",
   "notify.permGranted": "Attivi mentre Parley è aperto in un’altra scheda",

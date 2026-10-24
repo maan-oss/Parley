@@ -132,7 +132,6 @@ export const ur: Translation<typeof en> = {
   "bump.listenTitle": "فونز کو آپس میں ملائیں",
   "bump.timeout": "کوئی فون اتنا قریب نہیں آیا",
   "bump.again": "دوبارہ کوشش کریں",
-  "bump.desktop": "بمپ کرنا دو فونز کے درمیان کام کرتا ہے، ہر ایک پر Parley کھلا ہو",
   "bump.noSound": "یہ براؤزر آواز کے ذریعے شیئر نہیں کر سکتا",
   "bump.micOff": "بمپ کرنے کے لیے Parley کو مائیکروفون کی اجازت دیں",
   "bump.save": "رابطہ محفوظ کریں",
@@ -326,7 +325,7 @@ export const ur: Translation<typeof en> = {
   "notify.calls": "کالز",
   "notify.callsSub": "آنے والی صوتی اور ویڈیو کالز",
   "notify.previews": "جھلکیاں دکھائیں",
-  "notify.previewsSub": "الرٹ میں پیغام کا متن",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "آوازیں",
   "notify.soundsSub": "ہر الرٹ کے ساتھ ایک آواز",
   "notify.permGranted": "جب Parley کسی دوسرے ٹیب میں کھلا ہو تو آن",

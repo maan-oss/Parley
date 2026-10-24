@@ -141,7 +141,6 @@ export const ga: Translation<typeof en> = {
   "bump.listenTitle": "Cuir na fóin le chéile",
   "bump.timeout": "Ní raibh fón ar bith in aice go leor",
   "bump.again": "Bain triail eile as",
-  "bump.desktop": "Oibríonn bualadh idir dhá fhón, le Parley oscailte ar gach ceann",
   "bump.noSound": "Ní féidir leis an mbrabhsálaí seo a roinnt trí fhuaim",
   "bump.micOff": "Ceadaigh an micreafón do Parley chun bualadh",
   "bump.save": "Sábháil an teagmháil",
@@ -338,7 +337,7 @@ export const ga: Translation<typeof en> = {
   "notify.calls": "Glaonna",
   "notify.callsSub": "Glaonna gutha agus físe isteach",
   "notify.previews": "Taispeáin réamhamhairc",
-  "notify.previewsSub": "Téacs na teachtaireachta sa fhógra",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Fuaimeanna",
   "notify.soundsSub": "Fuaim le gach fógra",
   "notify.permGranted": "Ar siúl nuair a bhíonn Parley oscailte i gcluaisín eile",

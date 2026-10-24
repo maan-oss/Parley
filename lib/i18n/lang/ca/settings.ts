@@ -132,7 +132,6 @@ export const ca: Translation<typeof en> = {
   "bump.listenTitle": "Toqui els telèfons junts",
   "bump.timeout": "Cap telèfon no ha estat prou a prop",
   "bump.again": "Torna-ho a provar",
-  "bump.desktop": "Tocar funciona entre dos telèfons, amb Parley obert a cadascun",
   "bump.noSound": "Aquest navegador no pot compartir pel so",
   "bump.micOff": "Permeti el micròfon perquè Parley pugui fer el toc",
   "bump.save": "Desa el contacte",
@@ -326,7 +325,7 @@ export const ca: Translation<typeof en> = {
   "notify.calls": "Trucades",
   "notify.callsSub": "Trucades de veu i vídeo entrants",
   "notify.previews": "Mostra les vistes prèvies",
-  "notify.previewsSub": "El text del missatge a l’alerta",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sons",
   "notify.soundsSub": "Un so amb cada alerta",
   "notify.permGranted": "Activat mentre Parley està obert en una altra pestanya",

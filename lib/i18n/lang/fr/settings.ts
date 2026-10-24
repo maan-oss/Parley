@@ -132,7 +132,6 @@ export const fr: Translation<typeof en> = {
   "bump.listenTitle": "Rapprochez les téléphones",
   "bump.timeout": "Aucun téléphone n’est venu assez près",
   "bump.again": "Réessayer",
-  "bump.desktop": "Cogner se fait entre deux téléphones, avec Parley ouvert sur chacun",
   "bump.noSound": "Ce navigateur ne peut pas partager par le son",
   "bump.micOff": "Autorisez le micro pour Parley pour cogner",
   "bump.save": "Enregistrer le contact",
@@ -326,7 +325,7 @@ export const fr: Translation<typeof en> = {
   "notify.calls": "Appels",
   "notify.callsSub": "Appels vocaux et vidéo entrants",
   "notify.previews": "Afficher les aperçus",
-  "notify.previewsSub": "Le texte du message dans l’alerte",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sons",
   "notify.soundsSub": "Un son à chaque alerte",
   "notify.permGranted": "Activées quand Parley est ouvert dans un autre onglet",

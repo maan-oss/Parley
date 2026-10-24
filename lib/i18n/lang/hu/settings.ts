@@ -132,7 +132,6 @@ export const hu: Translation<typeof en> = {
   "bump.listenTitle": "Érintse össze a telefonokat",
   "bump.timeout": "Nem volt elég közel másik telefon",
   "bump.again": "Próbálja újra",
-  "bump.desktop": "A koppintás két telefon között működik, mindkettőn megnyitott Parleyval",
   "bump.noSound": "Ez a böngésző nem tud hang alapján megosztani",
   "bump.micOff": "Engedélyezze a mikrofont, hogy a Parley koppintással működhessen",
   "bump.save": "Névjegy mentése",
@@ -326,7 +325,7 @@ export const hu: Translation<typeof en> = {
   "notify.calls": "Hívások",
   "notify.callsSub": "Bejövő hang- és videóhívások",
   "notify.previews": "Előnézet megjelenítése",
-  "notify.previewsSub": "Az üzenet szövege az értesítésben",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Hangok",
   "notify.soundsSub": "Hang minden értesítésnél",
   "notify.permGranted": "Be van kapcsolva, amíg a Parley nyitva van egy másik lapon",

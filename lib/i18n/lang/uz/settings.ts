@@ -132,7 +132,6 @@ export const uz: Translation<typeof en> = {
   "bump.listenTitle": "Telefonlarni bir-biriga tekkizing",
   "bump.timeout": "Hech qanday telefon yetarlicha yaqin kelmadi",
   "bump.again": "Qayta urinib ko‘ring",
-  "bump.desktop": "Urish ikki telefon o‘rtasida ishlaydi, har birida Parley ochiq bo‘lishi kerak",
   "bump.noSound": "Bu brauzer ovoz orqali ulasha olmaydi",
   "bump.micOff": "Parley urishi uchun mikrofonga ruxsat bering",
   "bump.save": "Kontaktni saqlash",
@@ -326,7 +325,7 @@ export const uz: Translation<typeof en> = {
   "notify.calls": "Qo‘ng‘iroqlar",
   "notify.callsSub": "Kiruvchi ovozli va video qo‘ng‘iroqlar",
   "notify.previews": "Oldindan ko‘rinishni ko‘rsatish",
-  "notify.previewsSub": "Bildirishnomadagi xabar matni",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Ovozlar",
   "notify.soundsSub": "Har bir bildirishnoma bilan ovoz",
   "notify.permGranted": "Parley boshqa oynada ochiq bo‘lganda yoqilgan",
