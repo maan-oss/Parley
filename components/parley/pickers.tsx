@@ -1043,7 +1043,7 @@ export function WallpaperSheet({
         )}
       </div>
       {/* A little room above the first row, so a picked tile's ring and the focus ring are never cut by the sheet's edge. */}
-      <div role="group" aria-label={t("thread.wallpaper.title")} data-bubble={bubbleDrawn} className={grid}>
+      <div role="group" aria-label={t("thread.wallpaper.title")} data-chat-bubble={bubbleDrawn} className={grid}>
         {WALLPAPERS.map((w) => (
           <ThemeTile
             key={w.id}

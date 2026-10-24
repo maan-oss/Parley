@@ -1,5 +1,5 @@
 // The bubble styles a chat can wear. Each is a set of colours and a shape that app/globals.css draws through the
-// --bubble-* variables on a chat's stage (`data-bubble`), which messages.tsx reads. The styles are shown in the Theme
+// --bubble-* variables on a chat's stage (`data-chat-bubble`), which messages.tsx reads. The styles are shown in the Theme
 // sheet's Chat tab (components/parley/theme-bubbles.tsx).
 export const BUBBLE_STYLES = ["classic", "soft", "outline", "glass", "sharp", "pill", "candy", "forest"] as const;
 export type BubbleStyle = (typeof BUBBLE_STYLES)[number];

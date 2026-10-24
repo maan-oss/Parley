@@ -20,7 +20,7 @@ export function bubbleName(id: string, t: Translate): string {
   return t(BUBBLE_NAMES[isBubbleStyle(id) ? id : "classic"]);
 }
 
-// A chat in miniature in the bubble style `data-bubble` names on it or above it: two messages in, one out, in the
+// A chat in miniature in the bubble style `data-chat-bubble` names on it or above it: two messages in, one out, in the
 // style's own colours and shape. It draws nothing of its own, so it takes whatever style its place sets.
 export function MiniChat() {
   return (
@@ -51,7 +51,7 @@ function MiniBubble({ mine, width }: { mine: boolean; width: string }) {
 // One bubble style, previewed on a tile: its own variables are set here, so the preview is the real look.
 export function BubbleSample({ id }: { id: BubbleStyle }) {
   return (
-    <span data-bubble={id} aria-hidden className="absolute inset-0">
+    <span data-chat-bubble={id} aria-hidden className="absolute inset-0">
       <MiniChat />
     </span>
   );

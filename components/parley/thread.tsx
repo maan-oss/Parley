@@ -877,7 +877,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
   return (
     <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("thread.label", { name: chat.name })}>
-      <div ref={stageRef} data-bubble={chatBubble(chat.bubble, state.settings.bubbleDefault)} className="relative flex min-h-0 flex-1 flex-col" style={{ background: wall && wall.id !== "default" ? `${wall.css}, transparent` : undefined }}>
+      <div ref={stageRef} data-chat-bubble={chatBubble(chat.bubble, state.settings.bubbleDefault)} className="relative flex min-h-0 flex-1 flex-col" style={{ background: wall && wall.id !== "default" ? `${wall.css}, transparent` : undefined }}>
         <div ref={headRef} className="absolute inset-x-0 top-0 z-20">
           <AnimatePresence initial={false} mode="popLayout">
             {picked ? (

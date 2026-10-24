@@ -134,7 +134,7 @@
 }
 
 /* Message bubbles. Sent is the ink tone, received is a near-white card, so both read at a glance. The colours and the
-   shape are variables, so a bubble style (lib/bubbles.ts) sets them on a chat's stage (data-bubble) and messages.tsx
+   shape are variables, so a bubble style (lib/bubbles.ts) sets them on a chat's stage (data-chat-bubble) and messages.tsx
    reads them. This is Classic, the default. */
 :root {
   --bubble-in: #fffdf8;
@@ -148,7 +148,7 @@
   --bubble-out-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 2px 6px rgb(31 29 26 / 0.1);
   --bubble-backdrop: none;
 }
-[data-bubble="soft"] {
+[data-chat-bubble="soft"] {
   --bubble-radius: 22px;
   --bubble-in: #ffffff;
   --bubble-out: #d7e6ff;
@@ -157,7 +157,7 @@
   --bubble-in-shadow: 0 2px 10px rgb(70 80 120 / 0.12);
   --bubble-out-shadow: 0 2px 10px rgb(70 100 170 / 0.18);
 }
-[data-bubble="outline"] {
+[data-chat-bubble="outline"] {
   --bubble-radius: 18px;
   --bubble-corner: 18px;
   --bubble-tail: none;
@@ -168,7 +168,7 @@
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.3);
   --bubble-out-shadow: inset 0 0 0 1.5px var(--foreground);
 }
-[data-bubble="glass"] {
+[data-chat-bubble="glass"] {
   --bubble-radius: 20px;
   --bubble-in: rgb(255 255 255 / 0.5);
   --bubble-out: rgb(43 40 36 / 0.62);
@@ -177,7 +177,7 @@
   --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 6px 18px rgb(31 29 26 / 0.14);
   --bubble-backdrop: blur(14px) saturate(1.5);
 }
-[data-bubble="sharp"] {
+[data-chat-bubble="sharp"] {
   --bubble-radius: 3px;
   --bubble-corner: 3px;
   --bubble-tail: none;
@@ -186,7 +186,7 @@
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.16);
   --bubble-out-shadow: none;
 }
-[data-bubble="pill"] {
+[data-chat-bubble="pill"] {
   --bubble-radius: 26px;
   --bubble-corner: 26px;
   --bubble-tail: none;
@@ -195,7 +195,7 @@
   --bubble-in-shadow: 0 1px 3px rgb(31 29 26 / 0.1);
   --bubble-out-shadow: 0 2px 6px rgb(31 29 26 / 0.14);
 }
-[data-bubble="candy"] {
+[data-chat-bubble="candy"] {
   --bubble-radius: 20px;
   --bubble-in: #ffffff;
   --bubble-out: #d93b72;
@@ -204,7 +204,7 @@
   --bubble-in-shadow: 0 2px 8px rgb(217 59 114 / 0.14);
   --bubble-out-shadow: 0 3px 10px rgb(217 59 114 / 0.3);
 }
-[data-bubble="forest"] {
+[data-chat-bubble="forest"] {
   --bubble-radius: 16px;
   --bubble-in: #e4f1e8;
   --bubble-out: #2f6b52;
