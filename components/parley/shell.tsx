@@ -466,7 +466,7 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
 
   return (
     <nav aria-label={t("chats.nav.label")} className="no-scrollbar hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
-      <Link href="/settings/account" aria-label={t("chats.nav.profile")} title={state.me.name} aria-current={meActive ? "page" : undefined} className={RAIL_ITEM}>
+      <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} title={state.me.name} aria-current={meActive ? "page" : undefined} className={RAIL_ITEM}>
         <span className={cn("relative rounded-full transition-[box-shadow] duration-base", meActive && "shadow-[0_0_0_2px_var(--sidebar),0_0_0_3.5px_var(--foreground)]")}>
           <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={28} />
         </span>
