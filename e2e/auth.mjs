@@ -100,9 +100,10 @@ try {
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
   await page.getByLabel("Password", { exact: true }).fill(ANA.pw);
   await page.locator("form button[type=submit]").click();
-  const code = page.locator("code").first();
-  await code.waitFor({ timeout: T });
-  const codeText = (await code.innerText()).trim();
+  // The code is drawn as four groups in a plate whose label is the code with spaces for its dashes.
+  const plate = page.locator('div[role="group"][dir="ltr"]').filter({ has: page.locator("li") }).first();
+  await plate.waitFor({ timeout: T });
+  const codeText = ((await plate.getAttribute("aria-label")) ?? "").trim().replace(/ /g, "-");
   await shot(page, "3-recovery-code.png");
   const download = page.waitForEvent("download", { timeout: T });
   await page.getByRole("button", { name: "Download", exact: true }).click();
@@ -114,14 +115,14 @@ try {
   // Going on is a hold: a click only drains the fill, a short press doesn't count, and holding it goes on to setup.
   const keep = page.getByRole("button", { name: "I’ve saved it", exact: true });
   await keep.click();
-  log(await code.isVisible(), "a click doesn't go on from the recovery code");
+  log(await plate.isVisible(), "a click doesn't go on from the recovery code");
   const at = await keep.boundingBox();
   const mid = { x: at.x + at.width / 2, y: at.y + at.height / 2 };
   await page.mouse.move(mid.x, mid.y);
   await page.mouse.down();
   await page.waitForTimeout(400);
   await page.mouse.up();
-  log(await code.isVisible(), "a short press doesn't go on either");
+  log(await plate.isVisible(), "a short press doesn't go on either");
   await page.mouse.move(mid.x, mid.y);
   await page.mouse.down();
   await check("holding it goes on to setup", page.waitForURL("**/setup", { timeout: T }));

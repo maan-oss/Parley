@@ -344,8 +344,8 @@ try {
 
   // ----- 7. Download my data -----
   await A.goto(`${BASE}/settings/account`);
-  // The row's click handler is attached when the page hydrates, so wait for that before clicking (a click before it does nothing).
-  const dataRow = A.getByText("Download my data", { exact: true });
+  // The row's own button starts the download (the row title has no handler). Wait for the handler before clicking.
+  const dataRow = A.getByRole("button", { name: "Download", exact: true });
   await dataRow.waitFor({ timeout: T });
   await dataRow.evaluate(async (el) => {
     for (let i = 0; i < 400 && !Object.keys(el).some((k) => k.startsWith("__reactProps")); i++) await new Promise((r) => setTimeout(r, 25));

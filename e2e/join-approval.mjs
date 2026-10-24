@@ -40,7 +40,7 @@ async function signUp(page, who) {
 
 const CHUNKS = path.join(process.env.PARLEY_DIR ?? process.cwd(), ".next/static/chunks");
 function actionId(name) {
-  for (const f of fs.readdirSync(CHUNKS)) {
+  for (const f of fs.readdirSync(CHUNKS).filter((n) => fs.statSync(path.join(CHUNKS, n)).isFile())) {
     const m = new RegExp(`"([0-9a-f]{40,42})",[\\w.]+,void 0,[\\w.]+,"${name}"\\)`).exec(fs.readFileSync(path.join(CHUNKS, f), "utf8"));
     if (m) return m[1];
   }

@@ -554,8 +554,8 @@ try {
   await A.goto(adaChat);
   await ready(A);
   await A.getByRole("button", { name: "More options", exact: true }).first().click();
-  await A.getByRole("menuitem", { name: "Chat theme", exact: true }).click();
-  const themes = A.getByRole("dialog", { name: "Chat theme" });
+  await A.getByRole("menuitem", { name: "Theme", exact: true }).click();
+  const themes = A.getByRole("dialog", { name: "Theme" });
   await check("the theme sheet offers Default, Doodles, eight colours and your own photo, with no washes left", (async () => {
     const ids = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
     if (ids.join() !== "default,doodles,sage,mint,sky,iris,lavender,blush,peach,butter,photo") throw new Error(ids.join());
@@ -576,7 +576,7 @@ try {
   await ready(A);
   await check("after a reload the chat still has Doodles", drawsDoodles());
   await A.goto(`${adaChat}/info`);
-  await check("Chat info names the theme Doodles", A.getByRole("button", { name: /^Chat theme\s*Doodles/ }).first().waitFor({ timeout: T }));
+  await check("Chat info names the theme Doodles", A.getByRole("button", { name: /^Theme\s*Doodles/ }).first().waitFor({ timeout: T }));
 } catch (err) {
   log(false, "stopped", String(err?.message ?? err).split("\n")[0]);
   await shot(A, "fail-a.png");

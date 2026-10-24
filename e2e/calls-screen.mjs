@@ -120,8 +120,9 @@ try {
   log(true, "minimise returns Ada to the app with the call bar showing");
   await shot(A, "9-a-minimised");
 
-  // Tapping the bar brings the call back.
-  await mini.click();
+  // Tapping the bar brings the call back. The bar's name button does the same job as its avatar,
+  // and the avatar sits under the dev error pill in dev mode, so tap the name button.
+  await A.locator("[data-call-mini] button").nth(1).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   log(true, "tapping the call bar returns Ada to the call");
   await shot(A, "10-a-returned");
