@@ -64,7 +64,8 @@ async function createAccount(page, who) {
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
-  await page.locator("code").first().waitFor({ timeout: T });
+  // The recovery code, drawn as its plate (auth-screen.tsx, RecoveryPlate).
+  await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   // Going on from the recovery code is a hold for a mouse; the keyboard confirms it at once.
   const saved = page.getByRole("button", { name: "I’ve saved it", exact: true });
   await saved.focus();
