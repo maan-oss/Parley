@@ -46,7 +46,6 @@ import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
 import { Avatar, Button, CopyButton, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
 import { ScrollPage } from "./shell";
-import { Tilt } from "@/components/marketing/motion-kit";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
@@ -99,6 +98,9 @@ const isolate = (text: string) => `⁨${text}⁩`;
 // A list of choices inside a sheet: a flat card on the sheet's glass, so no shadow is cut by the sheet's edge.
 export const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]";
 
+// Every text field in the account, privacy and security forms: one height, one radius, one size.
+const FIELD = "field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground";
+
 function Pad({ children }: { children: ReactNode }) {
   return <div className="px-4 pb-10 md:px-8">{children}</div>;
 }
@@ -146,7 +148,7 @@ function SettingsHome({ selected }: { selected?: string }) {
       <ScrollPage>
         {/* Who is signed in, at a glance. Account is its own row below; the QR code beside the name is your own code to
             share, and the camera to scan someone else's (as WhatsApp puts it). */}
-        <Tilt max={4} className="mx-4 md:mx-5">
+        <div className="mx-4 md:mx-5">
           <div className="glass flex items-center gap-4 rounded-[24px] p-4">
             <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={64} />
             <span className="min-w-0 flex-1">
@@ -156,7 +158,7 @@ function SettingsHome({ selected }: { selected?: string }) {
             </span>
             <IconButton label={t("settings.qr.open")} icon={QrCode} tone="ghost" className="-me-1 self-center" onClick={() => setQr(true)} />
           </div>
-        </Tilt>
+        </div>
         <QrCodeSheet open={qr} onClose={() => setQr(false)} />
 
         <div className="mt-6 flex flex-col px-4 md:px-5">
@@ -339,7 +341,7 @@ function SectionBody({ section }: { section: string }) {
 // ----- Account -----
 
 function AccountSection() {
-  const { state, toast } = useApp();
+  const { state } = useApp();
   const t = useT();
   return (
     <Pad>
@@ -357,7 +359,7 @@ function AccountSection() {
       <PasskeysPanel />
       <RecoveryPanel />
       <Group title={t("settings.section.storage")}>
-        <Row icon={Download} title={t("settings.data.download")} subtitle={t("settings.data.downloadSub")} chevron={false} onClick={() => downloadData(toast, t)} />
+        <DownloadDataRow />
         {/* Your chats' backup is your data too: the same page as Settings → Chats → Chat backup, where the backup file is. */}
         <ChatBackupRow />
       </Group>
@@ -408,7 +410,7 @@ function UsernameForm() {
     <Group title={t("settings.username.title")}>
       <form onSubmit={save} className="flex flex-col gap-3 p-4">
         {/* A username is written left to right in every language, so its field is too. */}
-        <label dir="ltr" className="field flex h-12 cursor-text items-center gap-1 rounded-2xl px-4">
+        <label dir="ltr" className={cn(FIELD, "flex cursor-text items-center gap-1")}>
           <span className="text-[15.5px] text-muted-foreground" aria-hidden>@</span>
           <input
             value={value}
@@ -471,7 +473,7 @@ function PhoneForm({ phone }: { phone: string }) {
           placeholder={t("settings.phone.placeholder")}
           maxLength={24}
           aria-label={t("settings.phone.title")}
-          className={cn("field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground", value && "rtl:text-end")}
+          className={cn(FIELD, value && "rtl:text-end")}
         />
         <p className="px-1 text-[13px] text-muted-foreground">{t("settings.phone.hint")}</p>
         <ErrorLine text={error && errorText(error)} />
@@ -508,12 +510,11 @@ function PasswordForm() {
     setConfirm("");
     toast(t("settings.password.changed"));
   };
-  const field = "field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground";
   return (
     <form onSubmit={save} className="flex flex-col gap-3 p-4">
-      <input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={field} />
-      <input type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} aria-label={t("settings.password.new")} className={field} />
-      <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.againPlaceholder")} aria-label={t("settings.password.confirm")} className={field} />
+      <input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={FIELD} />
+      <input type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} aria-label={t("settings.password.new")} className={FIELD} />
+      <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.againPlaceholder")} aria-label={t("settings.password.confirm")} className={FIELD} />
       {/* The line keeps its place when it appears, so the fields below do not jump while typing. */}
       <div className="min-h-5">
         <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : error && errorText(error)} />
@@ -712,7 +713,6 @@ function TwoStepPanel() {
   };
 
   const errorLine = <ErrorLine text={error && errorText(error)} />;
-
   return (
     <Group title={t("settings.twoStep.title")}>
       <div className="flex flex-col gap-3 p-4">
@@ -720,16 +720,16 @@ function TwoStepPanel() {
           <>
             <span className="sr-only">{t("settings.twoStep.checking")}</span>
             <div aria-hidden className="invisible flex flex-col gap-3">
-              <p className="text-[14px] text-muted-foreground">{t(rows.twoStep ? "settings.twoStep.onText" : "settings.twoStep.offText")}</p>
+              <p className="text-[13.5px] leading-relaxed text-muted-foreground">{t(rows.twoStep ? "settings.twoStep.onText" : "settings.twoStep.offText")}</p>
               <Button variant="glass" disabled>{t(rows.twoStep ? "settings.twoStep.turnOffButton" : "settings.twoStep.setUp")}</Button>
             </div>
           </>
         ) : on ? (
           <>
-            <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.onText")}</p>
+            <p className="text-[13.5px] leading-relaxed text-muted-foreground">{t("settings.twoStep.onText")}</p>
             {askPassword ? (
               <form onSubmit={turnOff} className="flex flex-col gap-3">
-                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.twoStep.passwordLabel")} className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground" />
+                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.twoStep.passwordLabel")} className={FIELD} />
                 {errorLine}
                 <div className="grid grid-cols-2 gap-2">
                   <Button variant="glass" onClick={() => setAskPassword(false)}>{t("common.cancel")}</Button>
@@ -742,20 +742,18 @@ function TwoStepPanel() {
           </>
         ) : setup ? (
           <form onSubmit={confirm} className="flex flex-col gap-3">
-            <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.setupText")}</p>
-            <div className="glass flex flex-col gap-3 rounded-2xl p-4">
-              <code dir="ltr" className="break-all text-start font-mono text-[14px] leading-relaxed tracking-wider">{setup.secret}</code>
-              <div className="flex justify-end">
-                <CopyButton size="sm" text={setup.secret} label={t("settings.twoStep.copyKey")} doneLabel={t("settings.twoStep.keyCopied")} onCopied={(ok) => { if (!ok) toast(t("common.copyFailed")); }} />
-              </div>
+            <p className="text-[13.5px] leading-relaxed text-muted-foreground">{t("settings.twoStep.setupText")}</p>
+            <code dir="ltr" className={cn(FIELD, "flex items-center truncate font-mono text-[14px] tracking-wider select-all")}>{setup.secret}</code>
+            <div className="flex justify-end">
+              <CopyKeyButton text={setup.secret} />
             </div>
-            <input inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={(e) => setCode(e.target.value.slice(0, 8))} placeholder={t("settings.twoStep.codePlaceholder")} aria-label={t("settings.twoStep.codeLabel")} className="field h-12 rounded-2xl px-4 text-center font-mono text-[18px] tracking-[0.3em] outline-none placeholder:tracking-normal placeholder:text-muted-foreground" />
+            <input inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={(e) => setCode(e.target.value.slice(0, 8))} placeholder={t("settings.twoStep.codePlaceholder")} aria-label={t("settings.twoStep.codeLabel")} className={cn(FIELD, "font-mono tracking-[0.2em] placeholder:tracking-normal")} />
             {errorLine}
-            <Button type="submit" disabled={code.replace(/\s/g, "").length < 6 || busy}>{t("settings.twoStep.turnOn")}</Button>
+            <Button type="submit" variant="glass" disabled={code.replace(/\s/g, "").length < 6 || busy}>{t("settings.twoStep.turnOn")}</Button>
           </form>
         ) : (
           <>
-            <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.offText")}</p>
+            <p className="text-[13.5px] leading-relaxed text-muted-foreground">{t("settings.twoStep.offText")}</p>
             {errorLine}
             <Button variant="glass" onClick={() => void start()} disabled={busy}>{t("settings.twoStep.setUp")}</Button>
           </>
@@ -785,8 +783,6 @@ function RecoveryPanel() {
   const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
   const [busy, setBusy] = useState(false);
   const { toast } = useApp();
-
-  const copyCode = (text: string) => void copyToClipboard(text).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed")));
 
   const regenerate = async (e: FormEvent) => {
     e.preventDefault();
@@ -827,7 +823,7 @@ function RecoveryPanel() {
           <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.recovery.sheetText")}</p>
           <p dir="ltr" className="glass rounded-2xl py-4 text-center font-mono text-[20px] tracking-[0.12em] select-all">{code}</p>
           <div className="grid grid-cols-2 gap-2.5">
-            <Button variant="glass" onClick={() => copyCode(code ?? "")}><Copy size={15} /> {t("common.copy")}</Button>
+            <TickButton idle={t("common.copy")} done={t("common.copied")} icon={Copy} className="min-w-0" run={() => copyWithToast(code ?? "", toast, t)} />
             <Button onClick={() => setCode(null)}><Check size={15} /> {t("settings.recovery.saved")}</Button>
           </div>
         </div>
@@ -854,14 +850,14 @@ async function inviteFriend(toast: (text: string) => void, t: Translate) {
 }
 
 // The server builds the ZIP and streams it as a download, so the page stays where it is.
-function downloadData(toast: (text: string) => void, t: Translate) {
+async function downloadData(): Promise<boolean> {
   const a = document.createElement("a");
   a.href = "/api/export";
   a.download = "";
   document.body.appendChild(a);
   a.click();
   a.remove();
-  toast(t("settings.data.preparing"));
+  return true;
 }
 
 function DeleteAccountRow() {
@@ -1070,7 +1066,7 @@ function MeetSection() {
   const save = (patch: Partial<MeetProfile>) => act({ type: "meet", patch });
   return (
     <Pad>
-      <MeetSettings value={state.meet} onChange={save} onDownload={() => downloadData(toast, t)} />
+      <MeetSettings value={state.meet} onChange={save} onDownload={() => { void downloadData(); toast(t("settings.data.preparing")); }} />
     </Pad>
   );
 }
@@ -1196,6 +1192,16 @@ function timerOptions(t: Translate): { value: Disappearing; label: string; sub: 
   ];
 }
 
+// Call history keeps calls for a while: its own option names, each with one line on what happens to the calls.
+function callLogOptions(t: Translate): { value: Disappearing; label: string; sub: string }[] {
+  return [
+    { value: "off", label: t("settings.chats.callLogKeep"), sub: t("settings.chats.callLogKeepSub") },
+    { value: "24h", label: t("settings.chats.callLogDay"), sub: t("settings.chats.callLogDaySub") },
+    { value: "7d", label: t("settings.chats.callLogWeek"), sub: t("settings.chats.callLogWeekSub") },
+    { value: "90d", label: t("settings.chats.callLogQuarter"), sub: t("settings.chats.callLogQuarterSub") },
+  ];
+}
+
 // A list of choices where exactly one is picked. Arrow keys aren't needed: each choice is its own button.
 export function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub: string }[]; onChange: (v: T) => void }) {
   return (
@@ -1234,6 +1240,7 @@ function ChatsSection() {
   const [callLog, setCallLog] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const timers = timerOptions(t);
+  const callLogs = callLogOptions(t);
   const current = wallpaperName(s.wallpaperDefault, t);
   const filters: { value: Settings["listFilter"]; label: string }[] = [
     { value: "all", label: t("chats.filter.all") },
@@ -1277,7 +1284,7 @@ function ChatsSection() {
         <Row
           icon={History}
           title={t("settings.chats.callLog")}
-          subtitle={timers.find((o) => o.value === s.callLogKeep)?.label ?? t("settings.timer.off")}
+          subtitle={callLogs.find((o) => o.value === s.callLogKeep)?.label ?? t("settings.chats.callLogKeep")}
           onClick={() => setCallLog(true)}
         />
       </Group>
@@ -1331,11 +1338,11 @@ function ChatsSection() {
           <Choices
             label={t("settings.chats.callLog")}
             value={s.callLogKeep}
-            options={timers}
+            options={callLogs}
             onChange={(v) => {
               set({ callLogKeep: v });
               setCallLog(false);
-              toast(v === "off" ? t("settings.chats.callLogOff") : t("settings.chats.callLogOn", { length: (timers.find((o) => o.value === v)?.label ?? "").toLocaleLowerCase(locale) }));
+              toast(v === "off" ? t("settings.chats.callLogOff") : t("settings.chats.callLogOn", { length: (callLogs.find((o) => o.value === v)?.label ?? "").toLocaleLowerCase(locale) }));
             }}
           />
         </div>
@@ -1634,7 +1641,7 @@ function PowerSaving() {
 // for calls, which media downloads by itself on mobile data and on Wi-Fi, the quality photos and videos go in, and what
 // the account keeps on the server.
 function StorageSection() {
-  const { state, toast } = useApp();
+  const { state } = useApp();
   const { s, set } = useSettings();
   const { t, format: f, locale } = useI18n();
   const usage = useSyncExternalStore(subscribeUsage, getUsage, getServerUsage);
@@ -1713,8 +1720,8 @@ function StorageSection() {
       <Group>
         <Row icon={FileUp} title={t("settings.import.row.title")} subtitle={t("settings.import.row.sub")} href="/imports" />
       </Group>
-      <Group note={t("settings.storage.zipNote")} className="mb-0">
-        <Row icon={Download} title={t("settings.data.download")} subtitle={t("settings.data.downloadSub")} chevron={false} onClick={() => downloadData(toast, t)} />
+      <Group className="mb-0">
+        <DownloadDataRow />
       </Group>
       <AutoDownloadSheet network={sheet === "mobile" || sheet === "wifi" ? sheet : null} onClose={() => setSheet(null)} />
       <PickerSheet open={sheet === "quality"} onClose={() => setSheet(null)} title={t("settings.quality.title")}>
@@ -1811,7 +1818,10 @@ function AppearanceSection() {
   return (
     <Pad>
       <Group title={t("common.language")} note={t("settings.appearance.languageHint")} className="mb-0">
-        <LanguageList />
+        {/* The search field is as tall as the other fields here (its own default is a smaller, rounder pill). */}
+        <div className="[&_input[type=search]]:h-12 [&_input[type=search]]:rounded-2xl">
+          <LanguageList />
+        </div>
       </Group>
     </Pad>
   );
@@ -1892,3 +1902,50 @@ function HelpSection() {
     </Pad>
   );
 }
+
+// A button that shows a tick and its other label for a moment once `run` has done its work (it resolves true), so the
+// action is seen. The setup key's copy, the recovery code's copy and the data download all use it.
+function TickButton({ idle, done, icon: Icon, run, className }: { idle: string; done: string; icon: LucideIcon; run: () => Promise<boolean>; className?: string }) {
+  const [ticked, setTicked] = useState(false);
+  useEffect(() => {
+    if (!ticked) return;
+    const id = window.setTimeout(() => setTicked(false), 1600);
+    return () => window.clearTimeout(id);
+  }, [ticked]);
+  return (
+    <Button variant="glass" size="sm" onClick={() => void run().then((ok) => ok && setTicked(true))} className={cn("min-w-[10.5rem] justify-center gap-2", className)}>
+      <motion.span key={ticked ? "done" : "idle"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="inline-flex">
+        {ticked ? <Check size={16} strokeWidth={2.2} aria-hidden /> : <Icon size={16} strokeWidth={1.9} aria-hidden />}
+      </motion.span>
+      <span>{ticked ? done : idle}</span>
+    </Button>
+  );
+}
+
+// Copies text. A refusal is said in a toast; a success shows on the button itself.
+async function copyWithToast(text: string, toast: (text: string) => void, t: Translate): Promise<boolean> {
+  const ok = await copyToClipboard(text);
+  if (!ok) toast(t("common.copyFailed"));
+  return ok;
+}
+
+function CopyKeyButton({ text }: { text: string }) {
+  const t = useT();
+  const { toast } = useApp();
+  return <TickButton idle={t("settings.twoStep.copyKey")} done={t("settings.twoStep.keyCopied")} icon={Copy} run={() => copyWithToast(text, toast, t)} />;
+}
+
+// Your data: the download starts at once (the server streams the ZIP), and the button ticks to say so.
+function DownloadDataRow() {
+  const t = useT();
+  return (
+    <Row
+      icon={Download}
+      title={t("settings.data.download")}
+      subtitle={t("settings.data.downloadSub")}
+      chevron={false}
+      trailing={<TickButton idle={t("settings.data.downloadAction")} done={t("settings.data.started")} icon={Download} run={downloadData} />}
+    />
+  );
+}
+

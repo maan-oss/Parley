@@ -65,7 +65,7 @@ export const zhTW: Translation<typeof en> = {
   "notify.testNone": "尚未設定任何裝置接收提醒。",
   "notify.testBody": "此裝置上的提醒功能正常。",
   "privacy.messagesQuestion": "誰可以傳訊給你",
-  "privacy.messagesNote": "無法傳訊給你的人，在嘗試開始聊天時會收到提示。你們已共用的聊天會保持開放。",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "沒有人可以與你開始聊天",
   "backup.sub": "將你的訊息保存在只有通關密語才能開啟的檔案中",
   "backup.saveTitle": "儲存備份",
@@ -184,7 +184,7 @@ export const zhTW: Translation<typeof en> = {
   "twoStep.passwordLabel": "關閉兩步驟驗證所需的密碼",
   "twoStep.turnOff": "關閉",
   "twoStep.turnOffButton": "關閉兩步驟驗證",
-  "twoStep.setupText": "將此金鑰新增到驗證器應用程式（如 Google Authenticator、1Password、Authy），然後輸入它顯示的六位數代碼。",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "複製設定金鑰",
   "twoStep.keyCopied": "已複製設定金鑰",
   "twoStep.codePlaceholder": "六位數代碼",
@@ -203,7 +203,6 @@ export const zhTW: Translation<typeof en> = {
   "recovery.saved": "我已儲存",
   "data.download": "下載我的資料",
   "data.downloadSub": "一個 ZIP 檔，包含你的聊天、通話、動態、設定和媒體",
-  "data.preparing": "正在準備下載",
   "deleteAccount.row": "刪除帳號",
   "deleteAccount.rowSub": "移除你的個人檔案、你發起的聊天和你的資料",
   "deleteAccount.title": "要刪除你的帳號嗎？",
@@ -217,17 +216,17 @@ export const zhTW: Translation<typeof en> = {
   "visibility.nobody": "無人",
   "privacy.lastSeen": "上次上線時間",
   "privacy.lastSeenQuestion": "誰可以看到你上次上線的時間",
-  "privacy.lastSeenNote": "若你選擇「無人」，你也將無法看到其他人的上次上線時間。",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "大頭貼",
   "privacy.photoQuestion": "誰可以看到你的大頭貼",
   "privacy.about": "自我介紹",
   "privacy.aboutQuestion": "誰可以看到你的自我介紹",
   "privacy.groups": "群組",
   "privacy.groupsQuestion": "誰可以將你加入群組",
-  "privacy.groupsNote": "無法將你加入群組的人會收到提示，並可改為傳送加入連結給你。",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "通話",
   "privacy.silenceCalls": "靜音未知來電",
-  "privacy.silenceCallsSub": "非你聯絡人的來電不會響鈴，會在「通話」中顯示為未接來電。",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "訊息",
   "privacy.readReceipts": "已讀回條",
   "privacy.readReceiptsSub": "你讀取訊息後顯示藍色勾勾",
@@ -270,7 +269,7 @@ export const zhTW: Translation<typeof en> = {
   "chats.timerOffSub": "已關閉。新聊天會保留其訊息",
   "chats.timerOn": "新聊天預設為 {length}",
   "chats.timerOff": "新聊天會保留其訊息",
-  "chats.timerNote": "適用於你清單中的新聊天。每個聊天仍可從其資訊畫面變更自己的計時設定。",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "封存",
   "chats.keepArchived": "保持聊天為封存狀態",
   "chats.keepArchivedOn": "新訊息不會將其取消封存",
@@ -282,8 +281,8 @@ export const zhTW: Translation<typeof en> = {
   "chats.voiceTranscripts": "語音訊息逐字稿",
   "chats.voiceTranscriptsOn": "語音訊息會附上文字版本一併傳送。",
   "chats.voiceTranscriptsOff": "語音訊息會在沒有文字版本的情況下傳送。",
-  "chats.voiceTranscriptsNote": "Chrome 和 Edge 會將音訊傳送到其語音服務以轉成文字，因此文字來自該服務。其他瀏覽器不會傳送文字。",
-  "chats.linkPreviewsNote": "傳送連結時，Parley 伺服器會擷取該網頁一次以製作卡片，因此網站看到的是伺服器，而非你。關閉此功能後，你傳送的連結將不會擷取任何內容。",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "紀錄",
   "chats.clearAll": "清除所有聊天",
   "chats.clearAllSub": "清空所有聊天。聊天仍會保留在你的清單中。",
@@ -363,8 +362,7 @@ export const zhTW: Translation<typeof en> = {
   "storage.statuses": "動態",
   "storage.statusesValue": "你的 {mine} 則 · 他人的 {others} 則",
   "storage.calls": "通話紀錄項目",
-  "storage.note": "你的聊天儲存在 Parley 伺服器上，因此會出現在你登入的每一台裝置中。動態會在 24 小時後消失。限時訊息則依各聊天的設定運作。",
-  "storage.zipNote": "ZIP 檔包含你帳號中所有內容的 JSON 檔，以及你可以看到的照片、影片、語音訊息和文件。若要移除所有內容，請從「帳號」刪除你的帳號。",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "動態效果與對比",
   "a11y.reduceMotion": "減少動態效果",
   "a11y.reduceMotionSub": "關閉大部分動畫",
@@ -399,14 +397,14 @@ export const zhTW: Translation<typeof en> = {
   "wallpaper.photoRemoved": "已移除照片",
   "wallpaper.remove": "移除照片",
   "privacy.seen": "其他人能看到的內容",
-  "privacy.seenNote": "「我的聯絡人」是指你曾與其聊天或通話的人。你封鎖的人看不到以上任何內容。",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley 上的所有人",
   "privacy.contactsSub": "你曾與其聊天或通話的人",
   "privacy.hiddenSub": "對所有人隱藏",
   "privacy.noAddSub": "沒有人可以將你加入",
   "privacy.photoNote": "無法看到你大頭貼的人會看到你的姓名縮寫。",
   "privacy.blockedTitle": "已封鎖",
-  "privacy.blockedNote": "被封鎖的人無法傳訊或撥打給你，也無法看到你的上次上線時間、大頭貼或自我介紹。",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "如要封鎖某人，請開啟其聊天資訊。",
   "privacy.unblock": "解除封鎖",
   "privacy.unblockName": "解除封鎖 {name}",
@@ -414,7 +412,7 @@ export const zhTW: Translation<typeof en> = {
   "notify.reactions": "回應",
   "notify.reactionsSub": "有人回應你的訊息時",
   "chats.callLog": "通話紀錄",
-  "chats.callLogNote": "超過此時間的通話紀錄會像限時訊息一樣被刪除。未接來電會一直顯示在其聊天中，直到訊息被刪除。",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "通話紀錄會保留，直到你將其刪除",
   "chats.callLogOn": "通話紀錄將在 {length} 後刪除",
   "chats.fullQuality": "以原始畫質傳送照片",
@@ -460,20 +458,20 @@ export const zhTW: Translation<typeof en> = {
   "storage.lessData": "通話少用流量",
   "storage.lessDataOn": "較低畫質，少用流量",
   "storage.lessDataOff": "原始畫質",
-  "storage.lessDataNote": "降低通話的畫面和聲音品質，減少行動數據用量。從下一通通話開始生效。",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "網路用量",
-  "storage.usageNote": "自 {date} 起，此瀏覽器傳送和接收的資料量。通話不計入，因為通話的聲音和畫面是直接在裝置之間傳輸。",
-  "storage.resetUsage": "重設計數",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "在通話中保護 IP 位址",
-  "privacy.protectIpSub": "你的通話會透過 Parley 的中繼伺服器轉送，因此你撥打的對象無法看到你的 IP 位址。通話品質可能會稍微降低。",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "允許相機特效",
-  "privacy.cameraEffectsSub": "在視訊通話中為你的相機套用濾鏡和背景。關閉後會隱藏特效按鈕。",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "陌生人來電",
-  "privacy.callFilteringNote": "陌生人是指不在你聯絡人中的人。來自聯絡人的來電一律會響鈴。",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "照常響鈴",
   "privacy.filterNeverSub": "任何可以撥打給你的人來電時都會照常響鈴。",
   "privacy.filterAsk": "詢問來電原因",
-  "privacy.filterAskSub": "對方會被要求說明自己是誰以及來電原因。響鈴時你會看到對方的話，並決定是否接聽。",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "你的名稱和照片、要匯入的聊天，以及通知",
   "help.a4": "開啟「通話」並點選「排程」，或在某人的資訊畫面中點選「排程」。選擇對象、日期和時間。Parley 會在五分鐘前提醒你，通話可從「即將到來」下方的卡片開始。",
   "help.a5": "在群組中點選通話按鈕。語音或視訊通話會撥給群組中所有有空的人；語音聊天不會撥給任何人，其他人可隨時加入。群組中的任何人都能從聊天頂端的橫幅加入進行中的通話。最多 16 人。",
@@ -500,7 +498,7 @@ export const zhTW: Translation<typeof en> = {
   "qr.reading": "正在讀取照片…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const zhTW: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const zhTW: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const zhTW: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const zhTW: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const zhTW: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "正在準備下載",
 };

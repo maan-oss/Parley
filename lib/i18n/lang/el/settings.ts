@@ -65,7 +65,7 @@ export const el: Translation<typeof en> = {
   "notify.testNone": "Δεν έχει ρυθμιστεί ακόμη καμία συσκευή για ειδοποιήσεις.",
   "notify.testBody": "Οι ειδοποιήσεις λειτουργούν σε αυτή τη συσκευή.",
   "privacy.messagesQuestion": "Ποιος μπορεί να σας στείλει μήνυμα",
-  "privacy.messagesNote": "Όποιος δεν μπορεί να σας στείλει μήνυμα ενημερώνεται όταν προσπαθήσει να ξεκινήσει συνομιλία. Μια συνομιλία που ήδη μοιράζεστε παραμένει ανοιχτή.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Κανείς δεν μπορεί να ξεκινήσει συνομιλία μαζί σας",
   "backup.sub": "Κρατήστε τα μηνύματά σας σε ένα αρχείο που ανοίγει μόνο με τη φράση πρόσβασής σας",
   "backup.saveTitle": "Αποθήκευση αντιγράφου ασφαλείας",
@@ -184,7 +184,7 @@ export const el: Translation<typeof en> = {
   "twoStep.passwordLabel": "Κωδικός πρόσβασης για απενεργοποίηση της επαλήθευσης σε δύο βήματα",
   "twoStep.turnOff": "Απενεργοποίηση",
   "twoStep.turnOffButton": "Απενεργοποίηση επαλήθευσης σε δύο βήματα",
-  "twoStep.setupText": "Προσθέστε αυτό το κλειδί σε μια εφαρμογή ταυτοποίησης (Google Authenticator, 1Password, Authy), και μετά πληκτρολογήστε τον εξαψήφιο κωδικό που εμφανίζει.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Αντιγραφή κλειδιού ρύθμισης",
   "twoStep.keyCopied": "Το κλειδί ρύθμισης αντιγράφηκε",
   "twoStep.codePlaceholder": "Εξαψήφιος κωδικός",
@@ -203,7 +203,6 @@ export const el: Translation<typeof en> = {
   "recovery.saved": "Τον αποθήκευσα",
   "data.download": "Λήψη των δεδομένων μου",
   "data.downloadSub": "Ένα ZIP με τις συνομιλίες, τις κλήσεις, τις ενημερώσεις, τις ρυθμίσεις και τα πολυμέσα σας",
-  "data.preparing": "Προετοιμασία της λήψης σας",
   "deleteAccount.row": "Διαγραφή λογαριασμού",
   "deleteAccount.rowSub": "Αφαιρεί το προφίλ σας, τις συνομιλίες που ξεκινήσατε και τα δεδομένα σας",
   "deleteAccount.title": "Διαγραφή του λογαριασμού σας;",
@@ -217,17 +216,17 @@ export const el: Translation<typeof en> = {
   "visibility.nobody": "Κανείς",
   "privacy.lastSeen": "Τελευταία εμφάνιση στο διαδίκτυο",
   "privacy.lastSeenQuestion": "Ποιος μπορεί να βλέπει πότε ήσασταν τελευταία φορά online",
-  "privacy.lastSeenNote": "Αν επιλέξετε Κανείς, δεν μπορείτε να βλέπετε ούτε τις τελευταίες εμφανίσεις των άλλων.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Φωτογραφία προφίλ",
   "privacy.photoQuestion": "Ποιος μπορεί να βλέπει τη φωτογραφία προφίλ σας",
   "privacy.about": "Σχετικά",
   "privacy.aboutQuestion": "Ποιος μπορεί να βλέπει τη γραμμή σας «σχετικά»",
   "privacy.groups": "Ομάδες",
   "privacy.groupsQuestion": "Ποιος μπορεί να σας προσθέσει σε ομάδες",
-  "privacy.groupsNote": "Όποιος δεν μπορεί να σας προσθέσει ενημερώνεται, και μπορεί να σας στείλει σύνδεσμο για να συμμετάσχετε.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Κλήσεις",
   "privacy.silenceCalls": "Σίγαση άγνωστων καλούντων",
-  "privacy.silenceCallsSub": "Οι κλήσεις από άτομα που δεν είναι στις επαφές σας δεν χτυπούν. Εμφανίζονται στις Κλήσεις ως αναπάντητες.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Μηνύματα",
   "privacy.readReceipts": "Αποδείξεις ανάγνωσης",
   "privacy.readReceiptsSub": "Μπλε σημάδια όταν έχετε διαβάσει ένα μήνυμα",
@@ -270,7 +269,7 @@ export const el: Translation<typeof en> = {
   "chats.timerOffSub": "Ανενεργό. Οι νέες συνομιλίες κρατούν τα μηνύματά τους",
   "chats.timerOn": "Οι νέες συνομιλίες ξεκινούν με {length}",
   "chats.timerOff": "Οι νέες συνομιλίες κρατούν τα μηνύματά τους",
-  "chats.timerNote": "Ισχύει για συνομιλίες που είναι καινούργιες στη λίστα σας. Κάθε συνομιλία μπορεί ακόμη να αλλάξει τον δικό της χρονοδιακόπτη από την οθόνη πληροφοριών της.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Αρχειοθέτηση",
   "chats.keepArchived": "Διατήρηση των συνομιλιών αρχειοθετημένων",
   "chats.keepArchivedOn": "Τα νέα μηνύματα δεν τις βγάζουν από το αρχείο",
@@ -282,8 +281,8 @@ export const el: Translation<typeof en> = {
   "chats.voiceTranscripts": "Μεταγραφές φωνητικών μηνυμάτων",
   "chats.voiceTranscriptsOn": "Τα φωνητικά μηνύματα αποστέλλονται με γραπτή εκδοχή.",
   "chats.voiceTranscriptsOff": "Τα φωνητικά μηνύματα αποστέλλονται χωρίς γραπτή εκδοχή.",
-  "chats.voiceTranscriptsNote": "Το Chrome και το Edge στέλνουν τον ήχο στην υπηρεσία ομιλίας τους για να τον γράψουν, οπότε το κείμενο προέρχεται από εκείνη την υπηρεσία. Άλλα προγράμματα περιήγησης δεν στέλνουν κείμενο.",
-  "chats.linkPreviewsNote": "Όταν στέλνετε σύνδεσμο, ο διακομιστής του Parley ανακτά τη σελίδα μία φορά για να φτιάξει την κάρτα της, οπότε ο ιστότοπος βλέπει τον διακομιστή και όχι εσάς. Αν το απενεργοποιήσετε, δεν ανακτάται τίποτα για συνδέσμους που στέλνετε.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Ιστορικό",
   "chats.clearAll": "Εκκαθάριση όλων των συνομιλιών",
   "chats.clearAllSub": "Αδειάζει κάθε συνομιλία. Οι συνομιλίες μένουν στη λίστα σας.",
@@ -363,8 +362,7 @@ export const el: Translation<typeof en> = {
   "storage.statuses": "Ενημερώσεις κατάστασης",
   "storage.statusesValue": "{mine} δικές σας · {others} από άλλους",
   "storage.calls": "Εγγραφές ιστορικού κλήσεων",
-  "storage.note": "Οι συνομιλίες σας βρίσκονται στον διακομιστή του Parley, οπότε εμφανίζονται σε κάθε συσκευή στην οποία συνδέεστε. Οι ενημερώσεις κατάστασης εξαφανίζονται μετά από 24 ώρες. Τα εξαφανιζόμενα μηνύματα ακολουθούν τη ρύθμιση κάθε συνομιλίας.",
-  "storage.zipNote": "Το ZIP περιέχει ένα αρχείο JSON με όλα όσα υπάρχουν στον λογαριασμό σας, και τις φωτογραφίες, τα βίντεο, τα φωνητικά μηνύματα και τα έγγραφα που βλέπετε. Διαγράψτε τον λογαριασμό σας από τον Λογαριασμό για να αφαιρεθούν όλα.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Κίνηση και αντίθεση",
   "a11y.reduceMotion": "Μείωση κίνησης",
   "a11y.reduceMotionSub": "Απενεργοποιεί τις περισσότερες κινούμενες εικόνες",
@@ -399,14 +397,14 @@ export const el: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Η φωτογραφία αφαιρέθηκε",
   "wallpaper.remove": "Αφαίρεση φωτογραφίας",
   "privacy.seen": "Τι βλέπουν οι άλλοι",
-  "privacy.seenNote": "Οι επαφές μου είναι άτομα με τα οποία έχετε συνομιλήσει ή μιλήσει. Όσοι έχετε αποκλείσει δεν βλέπουν τίποτα από αυτά.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Οποιοσδήποτε στο Parley",
   "privacy.contactsSub": "Άτομα με τα οποία έχετε συνομιλήσει ή μιλήσει",
   "privacy.hiddenSub": "Κρυφό από όλους",
   "privacy.noAddSub": "Κανείς δεν μπορεί να σας προσθέσει",
   "privacy.photoNote": "Όσοι δεν μπορούν να δουν τη φωτογραφία σας βλέπουν τα αρχικά σας.",
   "privacy.blockedTitle": "Αποκλεισμένοι",
-  "privacy.blockedNote": "Τα αποκλεισμένα άτομα δεν μπορούν να σας στείλουν μήνυμα ή να σας καλέσουν, και δεν βλέπουν την τελευταία εμφάνισή σας, τη φωτογραφία ή τα στοιχεία σας.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Για να αποκλείσετε κάποιον, ανοίξτε τις πληροφορίες της συνομιλίας του.",
   "privacy.unblock": "Άρση αποκλεισμού",
   "privacy.unblockName": "Άρση αποκλεισμού του/της {name}",
@@ -414,7 +412,7 @@ export const el: Translation<typeof en> = {
   "notify.reactions": "Αντιδράσεις",
   "notify.reactionsSub": "Όταν κάποιος αντιδρά στο μήνυμά σας",
   "chats.callLog": "Ιστορικό κλήσεων",
-  "chats.callLogNote": "Τα αρχεία κλήσεων παλαιότερα από αυτό διαγράφονται, όπως τα μηνύματα που εξαφανίζονται. Μια αναπάντητη κλήση εμφανίζεται στη συνομιλία έως ότου εξαφανιστούν τα μηνύματά της.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Το ιστορικό κλήσεων διατηρείται έως ότου διαγραφεί",
   "chats.callLogOn": "Τα αρχεία κλήσεων διαγράφονται μετά από {length}",
   "chats.fullQuality": "Αποστολή φωτογραφιών σε πλήρη ποιότητα",
@@ -460,20 +458,20 @@ export const el: Translation<typeof en> = {
   "storage.lessData": "Χρήση λιγότερων δεδομένων για κλήσεις",
   "storage.lessDataOn": "Χαμηλότερη ποιότητα, λιγότερα δεδομένα",
   "storage.lessDataOff": "Πλήρης ποιότητα",
-  "storage.lessDataNote": "Μειώνει την ποιότητα εικόνας και ήχου των κλήσεων, ώστε να χρησιμοποιούν λιγότερα δεδομένα κινητής. Ισχύει από την επόμενη κλήση.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Χρήση δικτύου",
-  "storage.usageNote": "Όσα έστειλε και έλαβε αυτό το πρόγραμμα περιήγησης από τις {date}. Οι κλήσεις δεν υπολογίζονται: ο ήχος και η εικόνα τους πηγαίνουν απευθείας μεταξύ των συσκευών.",
-  "storage.resetUsage": "Επαναφορά μετρητών",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Προστασία διεύθυνσης IP στις κλήσεις",
-  "privacy.protectIpSub": "Οι κλήσεις σας περνούν από τον διακομιστή αναμετάδοσης του Parley, ώστε όσοι καλείτε να μην μπορούν να δουν τη διεύθυνση IP σας. Η ποιότητα της κλήσης μπορεί να είναι λίγο χαμηλότερη.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Να επιτρέπονται τα εφέ κάμερας",
-  "privacy.cameraEffectsSub": "Φίλτρα και φόντα για την κάμερά σας στις βιντεοκλήσεις. Όταν είναι απενεργοποιημένο, το κουμπί εφέ αποκρύπτεται.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Κλήσεις από άγνωστα άτομα",
-  "privacy.callFilteringNote": "Άγνωστα άτομα είναι όσοι δεν είναι στις επαφές σας. Οι κλήσεις από τις επαφές σας χτυπούν πάντα.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Κανονικό κουδούνισμα",
   "privacy.filterNeverSub": "Οι κλήσεις από όποιον μπορεί να σας καλέσει χτυπούν κανονικά.",
   "privacy.filterAsk": "Ερώτηση για τον λόγο της κλήσης",
-  "privacy.filterAskSub": "Τους ζητείται να πουν ποιοι είναι και γιατί καλούν. Βλέπετε τα λόγια τους όταν χτυπάει το τηλέφωνο και αποφασίζετε αν θα απαντήσετε.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Το όνομα και η φωτογραφία σας, συνομιλίες για εισαγωγή και ειδοποιήσεις",
   "help.a4": "Ανοίξτε τις Κλήσεις και πατήστε Προγραμματισμός ή πατήστε Προγραμματισμός στις πληροφορίες κάποιου. Επιλέξτε ποιον, μια μέρα και μια ώρα. Το Parley σας υπενθυμίζει πέντε λεπτά πριν και η κλήση ξεκινά από την κάρτα της στις Επερχόμενες.",
   "help.a5": "Πατήστε το κουμπί κλήσης σε μια ομάδα. Μια φωνητική κλήση ή βιντεοκλήση καλεί όλους στην ομάδα που είναι διαθέσιμοι· μια φωνητική συνομιλία δεν καλεί κανέναν και οι άλλοι συμμετέχουν όποτε θέλουν. Οποιοσδήποτε στην ομάδα μπορεί να συμμετάσχει σε κλήση σε εξέλιξη από τη λωρίδα στο πάνω μέρος της συνομιλίας. Έως 16 άτομα.",
@@ -500,7 +498,7 @@ export const el: Translation<typeof en> = {
   "qr.reading": "Ανάγνωση φωτογραφίας…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const el: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const el: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const el: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const el: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const el: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Προετοιμασία της λήψης σας",
 };

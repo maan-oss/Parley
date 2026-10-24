@@ -68,7 +68,7 @@ export const ga: Translation<typeof en> = {
   "notify.testNone": "Níl aon gléas socraithe le haghaidh foláireamh go fóill.",
   "notify.testBody": "Tá na foláirimh ag obair ar an ngléas seo.",
   "privacy.messagesQuestion": "Cé is féidir teachtaireachtaí a sheoladh chugat",
-  "privacy.messagesNote": "Má tá duine nach féidir leis teachtaireachtaí a sheoladh chugat, insítear dóibh sin nuair a dhéanann siad iarracht comhrá a thosú. Fanann comhrá a roinneann tú cheana oscailte.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Ní féidir le duine ar bith comhrá a thosú leat",
   "backup.sub": "Coinnigh do theachtaireachtaí i gcomhad nach oscailtear ach lena bhfrása pasfhocail",
   "backup.saveTitle": "Sábháil cúltaca",
@@ -193,7 +193,7 @@ export const ga: Translation<typeof en> = {
   "twoStep.passwordLabel": "Pasfhocal chun dhá chéim a mhúchadh",
   "twoStep.turnOff": "Múch as",
   "twoStep.turnOffButton": "Múch as dhá chéim",
-  "twoStep.setupText": "Cuir an eochair seo le haip fíoraithe (Google Authenticator, 1Password, Authy), agus scríobh an cód sé uimhir a thaispeánann sí.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Cóipeáil eochair an tsocraithe",
   "twoStep.keyCopied": "Cóipeadh eochair an tsocraithe",
   "twoStep.codePlaceholder": "Cód 6 uimhir",
@@ -212,7 +212,6 @@ export const ga: Translation<typeof en> = {
   "recovery.saved": "Shábháil mé é",
   "data.download": "Íoslódáil mo chuid sonraí",
   "data.downloadSub": "ZIP de do chomhráite, do ghlaonna, do stádais, do shocruithe agus do mheáin",
-  "data.preparing": "Do íoslódáil á hullmhú",
   "deleteAccount.row": "Scrios an cuntas",
   "deleteAccount.rowSub": "Baintear do phróifíl, na comhráite a thosaigh tú agus do chuid sonraí",
   "deleteAccount.title": "An scriosfaidh tú do chuntas?",
@@ -226,17 +225,17 @@ export const ga: Translation<typeof en> = {
   "visibility.nobody": "Gan duine",
   "privacy.lastSeen": "Feicthe ar deireadh ar líne",
   "privacy.lastSeenQuestion": "Cé is féidir a fheiceann cathain a bhí tú ar líne go deireanach",
-  "privacy.lastSeenNote": "Má roghnaíonn tú Gan duine, ní fheiceann tú amanna feicthe ar deireadh daoine eile ach an oiread.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Grianghraf na próifíle",
   "privacy.photoQuestion": "Cé is féidir a fheiceann do ghrianghraf próifíle",
   "privacy.about": "Faoi",
   "privacy.aboutQuestion": "Cé is féidir a fheiceann do líne faoi",
   "privacy.groups": "Grúpaí",
   "privacy.groupsQuestion": "Cé is féidir leis tú a chur le grúpaí",
-  "privacy.groupsNote": "Insítear do dhuine ar bith nach féidir leo tú a chur leis, agus is féidir leo nasc a sheoladh chugat chun dul isteach ina ionad sin.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Glaonna",
   "privacy.silenceCalls": "Ciúnaigh glaonna ó dhaoine anaithnide",
-  "privacy.silenceCallsSub": "Ní bhuaileann glaonna ó dhaoine nach teagmhálacha duit iad. Taispeántar i nGlaonna mar chaillte iad.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Teachtaireachtaí",
   "privacy.readReceipts": "Admhálacha léite",
   "privacy.readReceiptsSub": "Ticí gorma nuair a léann tú teachtaireacht",
@@ -279,7 +278,7 @@ export const ga: Translation<typeof en> = {
   "chats.timerOffSub": "As. Coinníonn comhráite nua a dteachtaireachtaí",
   "chats.timerOn": "Tosaíonn comhráite nua le {length}",
   "chats.timerOff": "Coinníonn comhráite nua a dteachtaireachtaí",
-  "chats.timerNote": "Baineann sé le comhráite nua i do liosta. Is féidir le gach comhrá a amadóir féin a athrú óna scáileán eolais fós.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Cartlann",
   "chats.keepArchived": "Coinnigh comhráite cartlannaithe",
   "chats.keepArchivedOn": "Ní dhíchartlannaíonn teachtaireachtaí nua iad",
@@ -291,8 +290,8 @@ export const ga: Translation<typeof en> = {
   "chats.voiceTranscripts": "Tras-scríbhinní teachtaireachtaí gutha",
   "chats.voiceTranscriptsOn": "Faigheann teachtaireachtaí gutha leagan scríofa, seolta leo.",
   "chats.voiceTranscriptsOff": "Seoltar teachtaireachtaí gutha gan leagan scríofa.",
-  "chats.voiceTranscriptsNote": "Seolann Chrome agus Edge an fuaim chuig a seirbhís cainte chun é a scríobh síos, mar sin tagann an téacs ón tseirbhís sin. Ní sheolann brabhsálaithe eile aon téacs.",
-  "chats.linkPreviewsNote": "Nuair a sheolann tú nasc, lódálann freastalaí Parley an leathanach uair amháin chun a chárta a dhéanamh, mar sin feiceann an suíomh an freastalaí, ní tusa. Múch as é agus ní lódáiltear aon rud le haghaidh naisc a sheolann tú.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Stair",
   "chats.clearAll": "Glan na comhráite go léir",
   "chats.clearAllSub": "Folmhaíonn gach comhrá. Fanann na comhráite i do liosta.",
@@ -375,8 +374,7 @@ export const ga: Translation<typeof en> = {
   "storage.statuses": "Stádais",
   "storage.statusesValue": "{mine} duit · {others} ó dhaoine eile",
   "storage.calls": "Iontrálacha logála glaonna",
-  "storage.note": "Maireann do chomhráite ar fhreastalaí Parley, mar sin tá siad le feiceáil ar gach gléas a logálann tú isteach ann. Imíonn stádais tar éis 24 uair an chloig. Leanann teachtaireachtaí a imíonn socrú gach comhrá.",
-  "storage.zipNote": "Coinníonn an ZIP comhad JSON de gach rud i do chuntas, agus na grianghraif, físeáin, nótaí gutha agus doiciméid a fheiceann tú. Scrios do chuntas ó Chuntas chun gach rud a bhaint.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Gluaiseacht agus codarsnacht",
   "a11y.reduceMotion": "Laghdaigh gluaiseacht",
   "a11y.reduceMotionSub": "Cas as an gcuid is mó de na beochanna",
@@ -411,14 +409,14 @@ export const ga: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Baineadh an grianghraf",
   "wallpaper.remove": "Bain an grianghraf",
   "privacy.seen": "Cad a fheiceann daoine eile",
-  "privacy.seenNote": "Is iad mo theagmhálacha na daoine a ndearna tú comhrá nó glao leo. Ní fheiceann daoine a bhlocáil tú aon cheann de seo.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Duine ar bith ar Parley",
   "privacy.contactsSub": "Daoine a ndearna tú comhrá nó glao leo",
   "privacy.hiddenSub": "Folaithe ó gach duine",
   "privacy.noAddSub": "Ní féidir le duine ar bith tú a chur leis",
   "privacy.photoNote": "Feiceann daoine nach féidir leo do ghrianghraf do thionscnaimh.",
   "privacy.blockedTitle": "Blocáilte",
-  "privacy.blockedNote": "Ní féidir le daoine blocáilte teachtaireachtaí a sheoladh chugat ná glaoch ort, agus ní féidir leo do fheicthe ar deireadh, do ghrianghraf ná do líne faoi a fheiceáil.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Chun duine a bhlocáil, oscail a scáileán eolais comhrá.",
   "privacy.unblock": "Bain an bac de",
   "privacy.unblockName": "Bain an bac de {name}",
@@ -426,7 +424,7 @@ export const ga: Translation<typeof en> = {
   "notify.reactions": "Freagairtí",
   "notify.reactionsSub": "Nuair a fhreagraíonn duine do theachtaireacht",
   "chats.callLog": "Stair glaonna",
-  "chats.callLogNote": "Scriostar loganna glaonna atá níos sine ná seo, mar a scriostar teachtaireachtaí a imíonn. Mairfidh glao caillte sa chomhrá go dtí go n-imíonn a theachtaireachtaí.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Coinnítear stair na nglaonna go dtí go scriostar í",
   "chats.callLogOn": "Scriostar loganna glaonna tar éis {length}",
   "chats.fullQuality": "Seol grianghraif ar cháilíocht iomlán",
@@ -472,20 +470,20 @@ export const ga: Translation<typeof en> = {
   "storage.lessData": "Úsáid níos lú sonraí le haghaidh glaonna",
   "storage.lessDataOn": "Cáilíocht níos ísle, níos lú sonraí",
   "storage.lessDataOff": "Cáilíocht iomlán",
-  "storage.lessDataNote": "Laghdaíonn sé cáilíocht na híomhá agus an fhuaime sna glaonna, ionas go n-úsáidfidh siad níos lú sonraí soghluaiste. Feidhmíonn sé ón gcéad ghlao eile.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Úsáid líonra",
-  "storage.usageNote": "Cad a sheol agus a fuair an brabhsálaí seo ón {date} i leith. Ní chuntar glaonna: téann a bhfuaim agus a bhfíseán go díreach idir na gléasanna.",
-  "storage.resetUsage": "Athshocraigh na cuntais",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Cosain an seoladh IP i nglaonna",
-  "privacy.protectIpSub": "Téann do ghlaonna trí athsheachadán Parley, mar sin ní féidir leis na daoine a nglaonn tú orthu do sheoladh IP a fheiceáil. D’fhéadfadh cáilíocht an ghlao a bheith beagán níos ísle.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Ceadaigh éifeachtaí ceamara",
-  "privacy.cameraEffectsSub": "Scagairí agus cúlrianta do do cheamara i nglaonna físe. Nuair atá sé múchta, cuirtear cnaipe na n-éifeachtaí i bhfolach.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Glaonna ó dhaoine anaithnide",
-  "privacy.callFilteringNote": "Is iad daoine anaithnide na daoine nach bhfuil i do theagmhálacha. Buaileann glaonna ó do theagmhálacha i gcónaí.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Buail mar is gnách",
   "privacy.filterNeverSub": "Buaileann glaonna ó dhuine ar bith ar féidir leo glaoch ort.",
   "privacy.filterAsk": "Fiafraigh cén fáth a bhfuil siad ag glaoch",
-  "privacy.filterAskSub": "Iarrtar orthu a rá cé hiad féin agus cén fáth a bhfuil siad ag glaoch. Feiceann tú a gcuid focal nuair a bhuaileann an fón, agus cinneann tú an bhfreagróidh tú.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "D’ainm agus do ghrianghraf, comhráite le tabhairt isteach, agus fógraí",
   "help.a4": "Oscail Glaonna agus tapáil Sceidealaigh, nó tapáil Sceidealaigh in eolas duine. Roghnaigh cé, lá agus am. Cuireann Parley i gcuimhne duit cúig nóiméad roimh ré, agus tosaíonn an glao óna chárta faoi Le teacht.",
   "help.a5": "Tapáil an cnaipe glao i ngrúpa. Glaonn glao gutha nó físe ar gach duine sa ghrúpa atá saor; ní ghlaonn comhrá gutha ar aon duine agus téann daoine eile isteach nuair is mian leo. Is féidir le duine ar bith sa ghrúpa dul isteach i nglao atá ar siúl ón mbratach ag barr an chomhrá. Suas le 16 duine.",
@@ -512,7 +510,7 @@ export const ga: Translation<typeof en> = {
   "qr.reading": "Ag léamh an ghrianghraif…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -529,7 +527,7 @@ export const ga: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -543,7 +541,7 @@ export const ga: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -553,7 +551,7 @@ export const ga: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -610,7 +608,7 @@ export const ga: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -738,4 +736,15 @@ export const ga: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Do íoslódáil á hullmhú",
 };

@@ -65,7 +65,7 @@ export const sq: Translation<typeof en> = {
   "notify.testNone": "Asnjë pajisje nuk është konfiguruar ende për njoftimet.",
   "notify.testBody": "Njoftimet funksionojnë në këtë pajisje.",
   "privacy.messagesQuestion": "Kush mund t’ju shkruajë",
-  "privacy.messagesNote": "Dikush që nuk mund t’ju shkruajë njoftohet kur përpiqet të nisë një bisedë. Një bisedë që tashmë e ndani mbetet e hapur.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Askush nuk mund të nisë një bisedë me ju",
   "backup.sub": "Mbani mesazhet tuaja në një skedar që hapet vetëm me frazën tuaj të kalimit",
   "backup.saveTitle": "Ruaj një kopje rezervë",
@@ -184,7 +184,7 @@ export const sq: Translation<typeof en> = {
   "twoStep.passwordLabel": "Fjalëkalimi për të çaktivizuar verifikimin me dy hapa",
   "twoStep.turnOff": "Çaktivizo",
   "twoStep.turnOffButton": "Çaktivizo verifikimin me dy hapa",
-  "twoStep.setupText": "Shtoni këtë çelës në një aplikacion autentikimi (Google Authenticator, 1Password, Authy), pastaj shkruani kodin me gjashtë shifra që shfaq.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopjo çelësin e konfigurimit",
   "twoStep.keyCopied": "Çelësi i konfigurimit u kopjua",
   "twoStep.codePlaceholder": "Kodi me 6 shifra",
@@ -203,7 +203,6 @@ export const sq: Translation<typeof en> = {
   "recovery.saved": "E kam ruajtur",
   "data.download": "Shkarko të dhënat e mia",
   "data.downloadSub": "Një ZIP me bisedat, telefonatat, statuset, cilësimet dhe median tuaj",
-  "data.preparing": "Po përgatitet shkarkimi juaj",
   "deleteAccount.row": "Fshi llogarinë",
   "deleteAccount.rowSub": "Heq profilin tuaj, bisedat që keni nisur dhe të dhënat tuaja",
   "deleteAccount.title": "Të fshihet llogaria juaj?",
@@ -217,17 +216,17 @@ export const sq: Translation<typeof en> = {
   "visibility.nobody": "Askush",
   "privacy.lastSeen": "Hera e fundit online",
   "privacy.lastSeenQuestion": "Kush mund të shohë kur ishit online për herë të fundit",
-  "privacy.lastSeenNote": "Nëse zgjidhni Askush, nuk mund të shihni as kohët e fundit të personave të tjerë.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Foto e profilit",
   "privacy.photoQuestion": "Kush mund ta shohë foton tuaj të profilit",
   "privacy.about": "Rreth",
   "privacy.aboutQuestion": "Kush mund ta shohë rreshtin tuaj “rreth”",
   "privacy.groups": "Grupet",
   "privacy.groupsQuestion": "Kush mund t’ju shtojë në grupe",
-  "privacy.groupsNote": "Kushdo që nuk mund t’ju shtojë njoftohet për këtë, dhe mund t’ju dërgojë një link për t’u bashkuar.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Telefonatat",
   "privacy.silenceCalls": "Heshtni telefonuesit e panjohur",
-  "privacy.silenceCallsSub": "Telefonatat nga persona që nuk janë kontaktet tuaja nuk bien zilja. Shfaqen te Telefonatat si të humbura.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Mesazhet",
   "privacy.readReceipts": "Konfirmimet e leximit",
   "privacy.readReceiptsSub": "Shenja blu kur keni lexuar një mesazh",
@@ -270,7 +269,7 @@ export const sq: Translation<typeof en> = {
   "chats.timerOffSub": "Joaktiv. Bisedat e reja mbajnë mesazhet e tyre",
   "chats.timerOn": "Bisedat e reja fillojnë me {length}",
   "chats.timerOff": "Bisedat e reja mbajnë mesazhet e tyre",
-  "chats.timerNote": "Zbatohet për bisedat që janë të reja në listën tuaj. Çdo bisedë mund ta ndryshojë vetë kohëmatësin e saj nga ekrani i informacionit.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arkivi",
   "chats.keepArchived": "Mbaj bisedat e arkivuara",
   "chats.keepArchivedOn": "Mesazhet e reja nuk i nxjerrin nga arkivi",
@@ -282,8 +281,8 @@ export const sq: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transkriptet e mesazheve zanore",
   "chats.voiceTranscriptsOn": "Mesazhet zanore marrin një version të shkruar, të dërguar bashkë me to.",
   "chats.voiceTranscriptsOff": "Mesazhet zanore dërgohen pa një version të shkruar.",
-  "chats.voiceTranscriptsNote": "Chrome dhe Edge dërgojnë audion te shërbimi i tyre i njohjes së fjalës për ta shkruar, prandaj teksti vjen nga ai shërbim. Shfletuesit e tjerë nuk dërgojnë tekst.",
-  "chats.linkPreviewsNote": "Kur dërgoni një lidhje, serveri i Parley e merr faqen një herë për të bërë kartën e saj, kështu që faqja e sheh serverin, jo ju. Fikeni këtë dhe nuk merret asgjë për lidhjet që dërgoni.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Historiku",
   "chats.clearAll": "Pastro të gjitha bisedat",
   "chats.clearAllSub": "Zbraz çdo bisedë. Bisedat mbeten në listën tuaj.",
@@ -363,8 +362,7 @@ export const sq: Translation<typeof en> = {
   "storage.statuses": "Statuset",
   "storage.statusesValue": "{mine} tuajat · {others} nga të tjerët",
   "storage.calls": "Hyrjet e regjistrit të telefonatave",
-  "storage.note": "Bisedat tuaja jetojnë në serverin e Parley, kështu që shfaqen në çdo pajisje ku hyni. Statuset zhduken pas 24 orësh. Mesazhet që zhduken ndjekin cilësimin e secilës bisedë.",
-  "storage.zipNote": "ZIP-i përmban një skedar JSON me gjithçka në llogarinë tuaj, dhe fotot, videot, mesazhet zanore dhe dokumentet që mund të shihni. Fshini llogarinë nga Llogaria për të hequr gjithçka.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Lëvizja dhe kontrasti",
   "a11y.reduceMotion": "Zvogëlo lëvizjen",
   "a11y.reduceMotionSub": "Fik shumicën e animacioneve",
@@ -401,14 +399,14 @@ export const sq: Translation<typeof en> = {
   "wallpaper.remove": "Hiq fotonë",
   // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
   "privacy.seen": "Çfarë shohin të tjerët",
-  "privacy.seenNote": "Kontaktet e mia janë persona me të cilët keni biseduar ose telefonuar. Personat që bllokoni nuk shohin asnjë nga këto.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Kushdo në Parley",
   "privacy.contactsSub": "Persona me të cilët keni biseduar ose telefonuar",
   "privacy.hiddenSub": "Fshehur nga të gjithë",
   "privacy.noAddSub": "Askush nuk mund t’ju shtojë",
   "privacy.photoNote": "Personat që nuk mund ta shohin foton tuaj shohin inicialet tuaja.",
   "privacy.blockedTitle": "Të bllokuar",
-  "privacy.blockedNote": "Personat e bllokuar nuk mund t’ju shkruajnë ose telefonojnë, dhe nuk mund të shohin herën e fundit që ishit online, foton ose rrethin tuaj.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Për të bllokuar dikë, hapni informacionin e bisedës së tij.",
   "privacy.unblock": "Zhblloko",
   "privacy.unblockName": "Zhblloko {name}",
@@ -416,7 +414,7 @@ export const sq: Translation<typeof en> = {
   "notify.reactions": "Reagime",
   "notify.reactionsSub": "Kur dikush reagon ndaj mesazhit tuaj",
   "chats.callLog": "Historiku i telefonatave",
-  "chats.callLogNote": "Regjistrimet e telefonatave më të vjetra se kjo fshihen, ashtu si mesazhet që zhduken. Një telefonatë e humbur shfaqet në bisedën e saj derisa të zhduken mesazhet e saj.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Historiku i telefonatave ruhet derisa të fshihet",
   "chats.callLogOn": "Regjistrimet e telefonatave fshihen pas {length}",
   "chats.fullQuality": "Dërgo fotografitë në cilësi të plotë",
@@ -462,20 +460,20 @@ export const sq: Translation<typeof en> = {
   "storage.lessData": "Përdor më pak të dhëna për telefonata",
   "storage.lessDataOn": "Cilësi më e ulët, më pak të dhëna",
   "storage.lessDataOff": "Cilësi e plotë",
-  "storage.lessDataNote": "Ul cilësinë e imazhit dhe të zërit të telefonatave, që të përdorin më pak të dhëna celulare. Zbatohet që nga telefonata e radhës.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Përdorimi i rrjetit",
-  "storage.usageNote": "Çfarë ka dërguar dhe marrë ky shfletues që nga {date}. Telefonatat nuk numërohen: zëri dhe imazhi i tyre shkojnë direkt midis pajisjeve.",
-  "storage.resetUsage": "Rivendos numëruesit",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Mbro adresën IP në telefonata",
-  "privacy.protectIpSub": "Telefonatat tuaja kalojnë përmes serverit ndërmjetës të Parley, kështu që personat që telefononi nuk mund ta shohin adresën tuaj IP. Cilësia e telefonatës mund të jetë pak më e ulët.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Lejo efektet e kamerës",
-  "privacy.cameraEffectsSub": "Filtra dhe sfonde për kamerën tuaj në telefonatat video. Kur është i çaktivizuar, butoni i efekteve fshihet.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Telefonatat nga persona të panjohur",
-  "privacy.callFilteringNote": "Persona të panjohur janë ata që nuk janë në kontaktet tuaja. Telefonatat nga kontaktet tuaja bien gjithmonë zile.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Bie zilja si zakonisht",
   "privacy.filterNeverSub": "Telefonatat nga kushdo që mund t’ju telefonojë bien zile si zakonisht.",
   "privacy.filterAsk": "Pyet pse po telefonojnë",
-  "privacy.filterAskSub": "U kërkohet të thonë kush janë dhe pse po telefonojnë. Ju i shihni fjalët e tyre kur bie zilja dhe vendosni nëse do të përgjigjeni.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Emri dhe fotoja juaj, bisedat për t’i sjellë dhe njoftimet",
   "help.a4": "Hapni Telefonata dhe prekni Planifiko, ose prekni Planifiko te informacioni i dikujt. Zgjidhni kë, një ditë dhe një orë. Parley ju kujton pesë minuta përpara dhe telefonata nis nga karta e saj te Të ardhshme.",
   "help.a5": "Prekni butonin e telefonatës në një grup. Një telefonatë zanore ose me video u bie të gjithëve në grup që janë të lirë; një bisedë zanore nuk i bie askujt dhe të tjerët bashkohen kur të duan. Kushdo në grup mund të bashkohet me një telefonatë në vazhdim nga shiriti në krye të bisedës. Deri në 16 persona.",
@@ -502,7 +500,7 @@ export const sq: Translation<typeof en> = {
   "qr.reading": "Duke lexuar foton…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -519,7 +517,7 @@ export const sq: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -533,7 +531,7 @@ export const sq: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -543,7 +541,7 @@ export const sq: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -600,7 +598,7 @@ export const sq: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -728,4 +726,15 @@ export const sq: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Po përgatitet shkarkimi juaj",
 };

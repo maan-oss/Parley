@@ -65,7 +65,7 @@ export const hu: Translation<typeof en> = {
   "notify.testNone": "Még nincs értesítésekre beállított eszköz.",
   "notify.testBody": "Az értesítések működnek ezen az eszközön.",
   "privacy.messagesQuestion": "Ki üzenhet Önnek",
-  "privacy.messagesNote": "Aki nem üzenhet Önnek, azt erről értesítjük, amikor csevegést próbál indítani. A már megosztott csevegések nyitva maradnak.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Senki sem indíthat csevegést Önnel",
   "backup.sub": "Az üzeneteit olyan fájlban tartja, amelyet csak a jelmondata nyit meg",
   "backup.saveTitle": "Biztonsági mentés mentése",
@@ -184,7 +184,7 @@ export const hu: Translation<typeof en> = {
   "twoStep.passwordLabel": "Jelszó a kétlépcsős ellenőrzés kikapcsolásához",
   "twoStep.turnOff": "Kikapcsolás",
   "twoStep.turnOffButton": "Kétlépcsős ellenőrzés kikapcsolása",
-  "twoStep.setupText": "Adja hozzá ezt a kulcsot egy hitelesítő alkalmazáshoz (Google Authenticator, 1Password, Authy), majd írja be a megjelenített hatjegyű kódot.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Beállítókulcs másolása",
   "twoStep.keyCopied": "Beállítókulcs másolva",
   "twoStep.codePlaceholder": "6 számjegyű kód",
@@ -203,7 +203,6 @@ export const hu: Translation<typeof en> = {
   "recovery.saved": "Elmentettem",
   "data.download": "Saját adatok letöltése",
   "data.downloadSub": "ZIP-fájl a csevegéseiről, hívásairól, állapotairól, beállításairól és médiájáról",
-  "data.preparing": "Letöltés előkészítése",
   "deleteAccount.row": "Fiók törlése",
   "deleteAccount.rowSub": "Eltávolítja a profilját, az Ön által indított csevegéseket és az adatait",
   "deleteAccount.title": "Törli a fiókját?",
@@ -217,17 +216,17 @@ export const hu: Translation<typeof en> = {
   "visibility.nobody": "Senki",
   "privacy.lastSeen": "Utolsó online időpont",
   "privacy.lastSeenQuestion": "Ki láthatja, mikor volt utoljára online",
-  "privacy.lastSeenNote": "Ha a Senki lehetőséget választja, Ön sem láthatja mások utolsó online idejét.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profilfotó",
   "privacy.photoQuestion": "Ki láthatja a profilfotóját",
   "privacy.about": "Bemutatkozás",
   "privacy.aboutQuestion": "Ki láthatja a bemutatkozását",
   "privacy.groups": "Csoportok",
   "privacy.groupsQuestion": "Ki adhatja hozzá csoportokhoz",
-  "privacy.groupsNote": "Aki nem adhatja hozzá, azt erről értesítjük, és küldhet Önnek egy hivatkozást a csatlakozáshoz.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Hívások",
   "privacy.silenceCalls": "Ismeretlen hívók elnémítása",
-  "privacy.silenceCallsSub": "A nem névjegyei által indított hívások nem csengenek. A Hívások között nem fogadottként jelennek meg.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Üzenetek",
   "privacy.readReceipts": "Olvasási visszajelzés",
   "privacy.readReceiptsSub": "Kék pipák, ha elolvasott egy üzenetet",
@@ -270,7 +269,7 @@ export const hu: Translation<typeof en> = {
   "chats.timerOffSub": "Ki. Az új csevegések megtartják az üzeneteiket",
   "chats.timerOn": "Az új csevegések ezzel indulnak: {length}",
   "chats.timerOff": "Az új csevegések megtartják az üzeneteiket",
-  "chats.timerNote": "A listájában új csevegésekre vonatkozik. Minden csevegés az adatai képernyőjéről továbbra is módosíthatja a saját időzítőjét.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Archívum",
   "chats.keepArchived": "Archivált csevegések megtartása",
   "chats.keepArchivedOn": "Az új üzenetek nem veszik ki őket az archívumból",
@@ -282,8 +281,8 @@ export const hu: Translation<typeof en> = {
   "chats.voiceTranscripts": "Hangüzenetek átiratai",
   "chats.voiceTranscriptsOn": "A hangüzenetekhez írott változat is készül, és együtt küldjük el.",
   "chats.voiceTranscriptsOff": "A hangüzeneteket írott változat nélkül küldjük.",
-  "chats.voiceTranscriptsNote": "A Chrome és az Edge a hangot a beszédszolgáltatásához küldi az átíráshoz, így a szöveg onnan származik. Más böngészők nem küldenek szöveget.",
-  "chats.linkPreviewsNote": "Ha hivatkozást küld, a Parley szerver egyszer letölti az oldalt a kártyájához, így az oldal a szervert látja, nem Önt. Ha ezt kikapcsolja, az Ön által küldött hivatkozásokhoz semmi nem töltődik le.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Előzmények",
   "chats.clearAll": "Összes csevegés ürítése",
   "chats.clearAllSub": "Kiüríti az összes csevegést. A csevegések megmaradnak a listájában.",
@@ -363,8 +362,7 @@ export const hu: Translation<typeof en> = {
   "storage.statuses": "Állapotok",
   "storage.statusesValue": "{mine} az Öné · {others} másoktól",
   "storage.calls": "Hívásnapló-bejegyzések",
-  "storage.note": "A csevegései a Parley szerveren vannak, ezért minden olyan eszközön megjelennek, ahová bejelentkezik. Az állapotok 24 óra után eltűnnek. Az eltűnő üzenetek mindig a csevegés beállítását követik.",
-  "storage.zipNote": "A ZIP-fájl egy JSON-fájlt tartalmaz a fiókjában lévő összes adatról, valamint az Ön által látható fotókat, videókat, hangüzeneteket és dokumentumokat. Minden eltávolításához törölje a fiókját a Fiók menüből.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Mozgás és kontraszt",
   "a11y.reduceMotion": "Mozgás csökkentése",
   "a11y.reduceMotionSub": "A legtöbb animáció kikapcsolása",
@@ -399,14 +397,14 @@ export const hu: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Fotó eltávolítva",
   "wallpaper.remove": "Fotó eltávolítása",
   "privacy.seen": "Mit látnak mások",
-  "privacy.seenNote": "A névjegyeim azok, akikkel csevegett vagy akiket hívott. A letiltott személyek egyiket sem látják.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Bárki a Parleyon",
   "privacy.contactsSub": "Akikkel csevegett vagy akiket hívott",
   "privacy.hiddenSub": "Mindenki elől rejtve",
   "privacy.noAddSub": "Senki sem adhatja Önt hozzá",
   "privacy.photoNote": "Akik nem láthatják a fotóját, a kezdőbetűit látják.",
   "privacy.blockedTitle": "Letiltva",
-  "privacy.blockedNote": "A letiltott személyek nem üzenhetnek Önnek és nem hívhatják, és nem láthatják az utoljára látva, a fotó vagy a bemutatkozás adatait.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Valaki letiltásához nyissa meg a csevegése adatait.",
   "privacy.unblock": "Letiltás feloldása",
   "privacy.unblockName": "{name} letiltásának feloldása",
@@ -414,7 +412,7 @@ export const hu: Translation<typeof en> = {
   "notify.reactions": "Reakciók",
   "notify.reactionsSub": "Amikor valaki reagál az üzenetére",
   "chats.callLog": "Hívástörténet",
-  "chats.callLogNote": "Az ennél régebbi hívásnaplók törlődnek, ahogy az eltűnő üzenetek is. A nem fogadott hívás a csevegésben látszik, amíg az üzenetei el nem tűnnek.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "A hívástörténet törlésig megmarad",
   "chats.callLogOn": "A hívásnaplók {length} után törlődnek",
   "chats.fullQuality": "Fényképek küldése teljes minőségben",
@@ -460,20 +458,20 @@ export const hu: Translation<typeof en> = {
   "storage.lessData": "Kevesebb adat a hívásokhoz",
   "storage.lessDataOn": "Alacsonyabb minőség, kevesebb adat",
   "storage.lessDataOff": "Teljes minőség",
-  "storage.lessDataNote": "Csökkenti a hívások kép- és hangminőségét, hogy kevesebb mobiladatot használjanak. A következő hívástól érvényes.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Hálózathasználat",
-  "storage.usageNote": "Amit ez a böngésző {date} óta küldött és fogadott. A hívások nem számítanak bele: hangjuk és képük közvetlenül az eszközök között megy.",
-  "storage.resetUsage": "Számlálók nullázása",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "IP-cím védelme hívásokban",
-  "privacy.protectIpSub": "A hívásai a Parley továbbítószerverén keresztül haladnak, így akiket hív, nem látják az IP-címét. A hívás minősége kissé gyengébb lehet.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Kameraeffektusok engedélyezése",
-  "privacy.cameraEffectsSub": "Szűrők és háttérképek a kamerájához videóhívásokban. Kikapcsolva az effektusok gombja rejtve marad.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Ismeretlenek hívásai",
-  "privacy.callFilteringNote": "Ismeretlenek azok, akik nincsenek a névjegyei között. A névjegyeitől érkező hívások mindig csengenek.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Csengetés a szokásos módon",
   "privacy.filterNeverSub": "Mindenki hívása kicseng, aki felhívhatja Önt.",
   "privacy.filterAsk": "A hívás okának megkérdezése",
-  "privacy.filterAskSub": "Meg kell mondaniuk, kik ők, és miért hívnak. Csörgéskor látja a szavaikat, és eldönti, hogy fogadja-e a hívást.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "A neve és fényképe, az importálandó csevegések és az értesítések",
   "help.a4": "Nyissa meg a Hívások lapot, és koppintson az Ütemezés gombra, vagy koppintson az Ütemezés gombra valakinek az adatainál. Válassza ki, kivel, melyik napon és hánykor. A Parley öt perccel előtte emlékezteti, és a hívás a Közelgő alatt lévő kártyájáról indul.",
   "help.a5": "Koppintson a hívás gombra egy csoportban. A hang- vagy videóhívás a csoport minden ráérő tagját kicsengeti; a hangcsevegés senkit sem csenget ki, a többiek akkor csatlakoznak, amikor szeretnének. A csoport bármely tagja csatlakozhat egy folyamatban lévő híváshoz a csevegés tetején lévő sávról. Legfeljebb 16 fő.",
@@ -500,7 +498,7 @@ export const hu: Translation<typeof en> = {
   "qr.reading": "A fénykép beolvasása…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const hu: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const hu: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const hu: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const hu: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const hu: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Letöltés előkészítése",
 };

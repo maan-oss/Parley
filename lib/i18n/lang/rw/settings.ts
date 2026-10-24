@@ -65,7 +65,7 @@ export const rw: Translation<typeof en> = {
   "notify.testNone": "Nta gikoresho kiragenwa cyakira imenyesha.",
   "notify.testBody": "Imenyesha rirakora kuri iki gikoresho.",
   "privacy.messagesQuestion": "Ni nde ushobora kukwandikira",
-  "privacy.messagesNote": "Umuntu udashobora kukwandikira abimenyeshwa igihe agerageje gutangiza ikiganiro. Ikiganiro musanzwe musangiye kiguma gifunguye.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Ntawe ushobora gutangiza ikiganiro nawe",
   "backup.sub": "Bika ubutumwa bwawe mu dosiye ifungurwa n’interuro yawe y’ibanga gusa",
   "backup.saveTitle": "Bika kopi",
@@ -184,7 +184,7 @@ export const rw: Translation<typeof en> = {
   "twoStep.passwordLabel": "Ijambobanga ryo guhagarika kwemeza mu ntambwe ebyiri",
   "twoStep.turnOff": "Zimya",
   "twoStep.turnOffButton": "Zimya kwemeza mu ntambwe ebyiri",
-  "twoStep.setupText": "Ongeramo iyi kode ya setup muri porogaramu yo kwemeza (nka Google Authenticator, 1Password, Authy), hanyuma wandike kode y’imibare itandatu yerekana.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopi kode ya setup",
   "twoStep.keyCopied": "Kode ya setup yakopiwe",
   "twoStep.codePlaceholder": "Kode y’imibare 6",
@@ -203,7 +203,6 @@ export const rw: Translation<typeof en> = {
   "recovery.saved": "Narayibitse",
   "data.download": "Manura amakuru yanjye",
   "data.downloadSub": "Dosiye ya ZIP irimo ibiganiro byawe, amahamagarwa, status, igenamiterere, n’amafoto, video, amajwi n’inyandiko",
-  "data.preparing": "Birimo gutegurwa kumanura kwawe",
   "deleteAccount.row": "Siba konti",
   "deleteAccount.rowSub": "Ikuraho umwirondoro wawe, ibiganiro watangije n’amakuru yawe",
   "deleteAccount.title": "Usiba konti yawe?",
@@ -217,17 +216,17 @@ export const rw: Translation<typeof en> = {
   "visibility.nobody": "Ntawe",
   "privacy.lastSeen": "Igihe waherukiye kuri interineti",
   "privacy.lastSeenQuestion": "Ni nde ushobora kubona igihe waherukiyeho kuri interineti",
-  "privacy.lastSeenNote": "Niba uhisemo Ntawe, nawe ntiwashobora kubona igihe abandi baherukiyeho.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Ifoto y’umwirondoro",
   "privacy.photoQuestion": "Ni nde ushobora kubona ifoto y’umwirondoro wawe",
   "privacy.about": "Ibyerekeye",
   "privacy.aboutQuestion": "Ni nde ushobora kubona umurongo wawe wo kuri wowe",
   "privacy.groups": "Amatsinda",
   "privacy.groupsQuestion": "Ni nde ushobora kukongeza mu matsinda",
-  "privacy.groupsNote": "Umuntu udashobora kukongeraho abimenyeshwa, kandi ashobora kukohereza umurongo wo kwinjira.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Amahamagarwa",
   "privacy.silenceCalls": "Hagarika guhamagarwa n’abatazi",
-  "privacy.silenceCallsSub": "Amahamagarwa y’abantu batari abo muvugana ntazavuza. Azagaragara mu Mahamagarwa nk’ayabuze.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Ubutumwa",
   "privacy.readReceipts": "Kwemeza gusoma",
   "privacy.readReceiptsSub": "Ibimenyetso by’ubururu iyo usomye ubutumwa",
@@ -270,7 +269,7 @@ export const rw: Translation<typeof en> = {
   "chats.timerOffSub": "Zimye. Ibiganiro bishya bigumana ubutumwa bwabyo",
   "chats.timerOn": "Ibiganiro bishya bitangira na {length}",
   "chats.timerOff": "Ibiganiro bishya bigumana ubutumwa bwabyo",
-  "chats.timerNote": "Bireba ibiganiro bishya ku rutonde rwawe. Buri kiganiro gishobora guhindura igihe cyacyo mu rupapuro rw’amakuru yacyo.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Ububiko",
   "chats.keepArchived": "Komeza ibiganiro mu bubiko",
   "chats.keepArchivedOn": "Ubutumwa bushya ntibubukuramo",
@@ -282,8 +281,8 @@ export const rw: Translation<typeof en> = {
   "chats.voiceTranscripts": "Inyandiko z’ubutumwa bw’ijwi",
   "chats.voiceTranscriptsOn": "Ubutumwa bw’ijwi buhabwa inyandiko ibuherekeza, bukoherezwa hamwe.",
   "chats.voiceTranscriptsOff": "Ubutumwa bw’ijwi buroherezwa nta nyandiko ibuherekeza.",
-  "chats.voiceTranscriptsNote": "Chrome na Edge zohereza amajwi kuri serivisi yabo y’ijwi kugira ngo ayandike, ku buryo inyandiko ituruka kuri iyo serivisi. Izindi browser ntizohereza inyandiko.",
-  "chats.linkPreviewsNote": "Iyo wohereje umurongo, seriveri ya Parley isoma urupapuro rimwe kugira ngo ikore karita yawo, ku buryo urubuga rubona seriveri, atari wowe. Uyizimye, nta kintu kizakurwa ku mirongo wohereza.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Amateka",
   "chats.clearAll": "Siba ibiganiro byose",
   "chats.clearAllSub": "Isiba buri kiganiro cyose. Ibiganiro biguma ku rutonde rwawe.",
@@ -363,8 +362,7 @@ export const rw: Translation<typeof en> = {
   "storage.statuses": "Status",
   "storage.statusesValue": "{mine} ni izawe · {others} ziva ku bandi",
   "storage.calls": "Ibyanditswe mu mahamagarwa",
-  "storage.note": "Ibiganiro byawe biba ku seriveri ya Parley, ku buryo bigaragara ku gikoresho cyose winjiramo. Status zishira nyuma y’amasaha 24. Ubutumwa bushira bukurikiza igenamiterere ry’ikiganiro cyose.",
-  "storage.zipNote": "Dosiye ya ZIP irimo dosiye ya JSON y’ibiri muri konti yawe yose, n’amafoto, video, amajwi n’inyandiko ushobora kubona. Siba konti yawe uvuye muri Konti kugira ngo ikureho byose.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Imigendere n’itandukaniro ry’amabara",
   "a11y.reduceMotion": "Gabanya imigendere",
   "a11y.reduceMotionSub": "Zimya animasiyo nyinshi",
@@ -399,14 +397,14 @@ export const rw: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Ifoto yakuweho",
   "wallpaper.remove": "Kuraho ifoto",
   "privacy.seen": "Abandi babona iki",
-  "privacy.seenNote": "Abo muvugana ni abantu mwigeze kuvugana cyangwa guhamagarana. Abantu wahagaritse ntibabona na kimwe muri ibi.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Umuntu wese kuri Parley",
   "privacy.contactsSub": "Abantu mwigeze kuvugana cyangwa guhamagarana",
   "privacy.hiddenSub": "Bihishwe ku bantu bose",
   "privacy.noAddSub": "Ntawe ushobora kukongeraho",
   "privacy.photoNote": "Abatabona ifoto yawe babona inyuguti z’izina ryawe.",
   "privacy.blockedTitle": "Abahagaritswe",
-  "privacy.blockedNote": "Abahagaritswe ntibashobora kukwandikira cyangwa kukuhamagara, kandi ntibashobora kubona igihe waherukiye, ifoto yawe cyangwa ibyerekeye wowe.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Kugira ngo uhagarike umuntu, fungura urupapuro rw’amakuru y’ikiganiro cye.",
   "privacy.unblock": "Kuramo",
   "privacy.unblockName": "Kuramo {name}",
@@ -414,7 +412,7 @@ export const rw: Translation<typeof en> = {
   "notify.reactions": "Ibisubizo",
   "notify.reactionsSub": "Iyo umuntu asubije ubutumwa bwawe",
   "chats.callLog": "Amateka y’amahamagarwa",
-  "chats.callLogNote": "Amateka y’amahamagarwa ashaje kuruta ibi asibwa, nk’ubutumwa bushira. Guhamagara utitabiwe kugaragara mu kiganiro cyabyo kugeza ubutumwa bwabyo bushize.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Amateka y’amahamagarwa abikwa kugeza asibwe",
   "chats.callLogOn": "Amateka y’amahamagarwa asibwa nyuma ya {length}",
   "chats.fullQuality": "Ohereza amafoto ku bwiza bwuzuye",
@@ -460,20 +458,20 @@ export const rw: Translation<typeof en> = {
   "storage.lessData": "Koresha amakuru make mu guhamagara",
   "storage.lessDataOn": "Ubwiza buke, amakuru make",
   "storage.lessDataOff": "Ubwiza bwuzuye",
-  "storage.lessDataNote": "Igabanya ubwiza bw’ishusho n’ijwi ry’ihamagara kugira ngo rikoreshe amakuru make ya telefone. Bitangira guhera ku guhamagara gukurikira.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Ikoreshwa ry’umuyoboro",
-  "storage.usageNote": "Ibyoherejwe n’ibyakiriwe n’iyi browser kuva {date}. Guhamagara ntibibarwa: ijwi n’ishusho byabyo bijya hagati y’ibikoresho mu buryo butaziguye.",
-  "storage.resetUsage": "Subiza ibarura ku zeru",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Rinda aderesi ya IP mu mahamagarwa",
-  "privacy.protectIpSub": "Amahamagarwa yawe anyura kuri seriveri ya Parley iyahuza, ku buryo abo uhamagara batabona aderesi yawe ya IP. Ireme ry’ihamagarwa rishobora kugabanuka gato.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Emerera imitako ya kamera",
-  "privacy.cameraEffectsSub": "Uduyunguruzo n’amashusho y’inyuma bya kamera yawe mu mahamagarwa ya video. Iyo bizimye, buto y’imitako ihishwa.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Amahamagarwa y’abatazi",
-  "privacy.callFilteringNote": "Abatazi ni abantu batari mu bo muvugana. Amahamagarwa y’abo muvugana ahora avuza.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Vuza nk’ibisanzwe",
   "privacy.filterNeverSub": "Amahamagarwa y’umuntu wese ushobora kuguhamagara avuza nk’ibisanzwe.",
   "privacy.filterAsk": "Babaze impamvu bahamagaye",
-  "privacy.filterAskSub": "Basabwa kuvuga abo ari bo n’impamvu bahamagaye. Ubona amagambo yabo iyo telefone irira, ugahitamo kwitaba cyangwa kutitaba.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Izina ryawe n’ifoto, ibiganiro byo kuzana, n’amatangazo",
   "help.a4": "Fungura Amahamagarwa maze ukande Tegura, cyangwa ukande Tegura mu makuru y’umuntu. Hitamo uwo, umunsi n’igihe. Parley ikwibutsa iminota itanu mbere, kandi ihamagarwa ritangirira ku ikarita yaryo munsi ya Ateganyijwe.",
   "help.a5": "Kanda buto yo guhamagara mu itsinda. Ihamagarwa ry’amajwi cyangwa rya video rihamagara buri muntu wo muri iryo tsinda udahuze; ikiganiro cy’amajwi nta we gihamagara, kandi abandi binjira igihe bashakiye. Umuntu wese wo mu itsinda ashobora kwinjira mu ihamagarwa rikomeje akoresheje banneri iri hejuru y’ikiganiro. Abantu bagera kuri 16.",
@@ -500,7 +498,7 @@ export const rw: Translation<typeof en> = {
   "qr.reading": "Irimo gusoma ifoto…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const rw: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const rw: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const rw: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const rw: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const rw: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Birimo gutegurwa kumanura kwawe",
 };

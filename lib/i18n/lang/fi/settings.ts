@@ -65,7 +65,7 @@ export const fi: Translation<typeof en> = {
   "notify.testNone": "Yhtään laitetta ei ole vielä asetettu hälytyksille.",
   "notify.testBody": "Hälytykset toimivat tällä laitteella.",
   "privacy.messagesQuestion": "Kuka voi lähettää teille viestejä",
-  "privacy.messagesNote": "Henkilö, joka ei voi lähettää teille viestejä, saa tiedon siitä, kun hän yrittää aloittaa keskustelun. Keskustelu, jonka jaatte jo, pysyy auki.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Kukaan ei voi aloittaa keskustelua kanssanne",
   "backup.sub": "Säilytä viestinne tiedostossa, jonka vain salalauseenne avaa",
   "backup.saveTitle": "Tallenna varmuuskopio",
@@ -184,7 +184,7 @@ export const fi: Translation<typeof en> = {
   "twoStep.passwordLabel": "Salasana kaksivaiheisen vahvistuksen poistamiseen",
   "twoStep.turnOff": "Poista käytöstä",
   "twoStep.turnOffButton": "Poista kaksivaiheinen vahvistus käytöstä",
-  "twoStep.setupText": "Lisää tämä avain todennussovellukseen (esim. Google Authenticator, 1Password tai Authy) ja kirjoita sen näyttämä kuusinumeroinen koodi.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopioi asetusavain",
   "twoStep.keyCopied": "Asetusavain kopioitu",
   "twoStep.codePlaceholder": "6-numeroinen koodi",
@@ -203,7 +203,6 @@ export const fi: Translation<typeof en> = {
   "recovery.saved": "Olen tallentanut sen",
   "data.download": "Lataa tietoni",
   "data.downloadSub": "ZIP-tiedosto keskusteluistanne, puheluistanne, tiloistanne, asetuksistanne ja mediastanne",
-  "data.preparing": "Valmistellaan latausta",
   "deleteAccount.row": "Poista tili",
   "deleteAccount.rowSub": "Poistaa profiilinne, aloittamanne keskustelut ja tietonne",
   "deleteAccount.title": "Poistetaanko tilinne?",
@@ -217,17 +216,17 @@ export const fi: Translation<typeof en> = {
   "visibility.nobody": "Ei kukaan",
   "privacy.lastSeen": "Viimeksi verkossa",
   "privacy.lastSeenQuestion": "Kuka voi nähdä, milloin olitte viimeksi verkossa",
-  "privacy.lastSeenNote": "Jos valitsette Ei kukaan, ette myöskään näe muiden viimeksi nähtyä aikaa.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profiilikuva",
   "privacy.photoQuestion": "Kuka voi nähdä profiilikuvanne",
   "privacy.about": "Tietoja",
   "privacy.aboutQuestion": "Kuka voi nähdä tietoriviänne",
   "privacy.groups": "Ryhmät",
   "privacy.groupsQuestion": "Kuka voi lisätä teidät ryhmiin",
-  "privacy.groupsNote": "Jokainen, joka ei voi lisätä teitä, saa tiedon siitä ja voi lähettää teille liittymislinkin.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Puhelut",
   "privacy.silenceCalls": "Hiljennä tuntemattomat soittajat",
-  "privacy.silenceCallsSub": "Puhelut henkilöiltä, jotka eivät ole yhteystietojanne, eivät soi. Ne näkyvät Puheluissa vastaamatta jääneinä.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Viestit",
   "privacy.readReceipts": "Lukukuittaukset",
   "privacy.readReceiptsSub": "Siniset raksit, kun olette lukeneet viestin",
@@ -270,7 +269,7 @@ export const fi: Translation<typeof en> = {
   "chats.timerOffSub": "Pois. Uudet keskustelut säilyttävät viestinsä",
   "chats.timerOn": "Uudet keskustelut alkavat: {length}",
   "chats.timerOff": "Uudet keskustelut säilyttävät viestinsä",
-  "chats.timerNote": "Koskee keskusteluja, jotka ovat uusia listallanne. Jokainen keskustelu voi silti muuttaa omaa ajastustaan keskustelun tietonäkymästä.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arkisto",
   "chats.keepArchived": "Pidä keskustelut arkistoituina",
   "chats.keepArchivedOn": "Uudet viestit eivät palauta niitä",
@@ -282,8 +281,8 @@ export const fi: Translation<typeof en> = {
   "chats.voiceTranscripts": "Ääniviestien litteroinnit",
   "chats.voiceTranscriptsOn": "Ääniviesteihin lisätään kirjoitettu versio, joka lähetetään niiden mukana.",
   "chats.voiceTranscriptsOff": "Ääniviestit lähetetään ilman kirjoitettua versiota.",
-  "chats.voiceTranscriptsNote": "Chrome ja Edge lähettävät äänen puheentunnistuspalveluunsa sen kirjoittamiseksi, joten teksti tulee siltä palvelulta. Muut selaimet eivät lähetä tekstiä.",
-  "chats.linkPreviewsNote": "Kun lähetätte linkin, Parleyn palvelin hakee sivun kerran tehdäkseen sen kortin, joten sivusto näkee palvelimen, ei teitä. Jos kytkette tämän pois, lähettämillenne linkeille ei haeta mitään.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Historia",
   "chats.clearAll": "Tyhjennä kaikki keskustelut",
   "chats.clearAllSub": "Tyhjentää jokaisen keskustelun. Keskustelut pysyvät listallanne.",
@@ -363,8 +362,7 @@ export const fi: Translation<typeof en> = {
   "storage.statuses": "Tilat",
   "storage.statusesValue": "{mine} omia · {others} muilta",
   "storage.calls": "Puhelulokin merkinnät",
-  "storage.note": "Keskustelunne ovat Parleyn palvelimella, joten ne näkyvät jokaisessa laitteessa, johon kirjaudutte. Tilat katoavat 24 tunnin kuluttua. Katoavat viestit noudattavat kunkin keskustelun asetusta.",
-  "storage.zipNote": "ZIP-tiedosto sisältää JSON-tiedoston kaikesta tilillänne olevasta sekä kuvat, videot, ääniviestit ja asiakirjat, jotka näette. Poista kaikki tilin asetuksista poistamalla tili.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Liike ja kontrasti",
   "a11y.reduceMotion": "Vähennä liikettä",
   "a11y.reduceMotionSub": "Kytkee pois suurimman osan animaatioista",
@@ -401,14 +399,14 @@ export const fi: Translation<typeof en> = {
   "wallpaper.remove": "Poista kuva",
   // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
   "privacy.seen": "Mitä muut näkevät",
-  "privacy.seenNote": "Omat yhteystiedot ovat ihmisiä, joiden kanssa olette keskustelleet tai soittaneet. Estetyt henkilöt eivät näe mitään tästä.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Kuka tahansa Parleyssä",
   "privacy.contactsSub": "Ihmiset, joiden kanssa olette keskustelleet tai soittaneet",
   "privacy.hiddenSub": "Piilotettu kaikilta",
   "privacy.noAddSub": "Kukaan ei voi lisätä teitä",
   "privacy.photoNote": "Ihmiset, jotka eivät näe kuvaanne, näkevät nimenne alkukirjaimet.",
   "privacy.blockedTitle": "Estetyt",
-  "privacy.blockedNote": "Estetyt henkilöt eivät voi lähettää teille viestejä tai soittaa teille, eivätkä he näe viimeksi nähtyä aikaanne, kuvaanne tai tietojanne.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Estääksenne jonkun, avaa hänen keskustelunsa tietonäkymä.",
   "privacy.unblock": "Poista esto",
   "privacy.unblockName": "Poista henkilön {name} esto",
@@ -416,7 +414,7 @@ export const fi: Translation<typeof en> = {
   "notify.reactions": "Reaktiot",
   "notify.reactionsSub": "Kun joku reagoi viestiisi",
   "chats.callLog": "Puheluhistoria",
-  "chats.callLogNote": "Tätä vanhemmat puhelulokit poistetaan samalla tavalla kuin katoavat viestit. Vastaamaton puhelu näkyy keskustelussa, kunnes sen viestit katoavat.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Puheluhistoria säilytetään, kunnes se poistetaan",
   "chats.callLogOn": "Puhelulokit poistetaan {length} kuluttua",
   "chats.fullQuality": "Lähetä kuvat täydellä laadulla",
@@ -462,20 +460,20 @@ export const fi: Translation<typeof en> = {
   "storage.lessData": "Käytä puheluissa vähemmän dataa",
   "storage.lessDataOn": "Alhaisempi laatu, vähemmän dataa",
   "storage.lessDataOff": "Täysi laatu",
-  "storage.lessDataNote": "Pienentää puheluiden kuva- ja äänenlaatua, jotta ne kuluttavat vähemmän mobiilidataa. Koskee seuraavaa puhelua.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Verkon käyttö",
-  "storage.usageNote": "Mitä tämä selain on lähettänyt ja vastaanottanut {date} alkaen. Puheluja ei lasketa: niiden ääni ja kuva kulkevat suoraan laitteiden välillä.",
-  "storage.resetUsage": "Nollaa laskurit",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Suojaa IP-osoite puheluissa",
-  "privacy.protectIpSub": "Puhelunne kulkevat Parleyn välityspalvelimen kautta, joten henkilöt, joille soitatte, eivät näe IP-osoitettanne. Puhelun laatu voi olla hieman heikompi.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Salli kameratehosteet",
-  "privacy.cameraEffectsSub": "Suodattimet ja taustat kamerallenne videopuheluissa. Kun asetus on pois päältä, tehostepainike on piilotettu.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Puhelut tuntemattomilta",
-  "privacy.callFilteringNote": "Tuntemattomat ovat henkilöitä, jotka eivät ole yhteystiedoissanne. Puhelut yhteystiedoiltanne soivat aina.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Soi tavalliseen tapaan",
   "privacy.filterNeverSub": "Kaikkien, jotka voivat soittaa teille, puhelut soivat.",
   "privacy.filterAsk": "Kysy, miksi he soittavat",
-  "privacy.filterAskSub": "Heitä pyydetään kertomaan, keitä he ovat ja miksi he soittavat. Näette heidän sanansa, kun puhelin soi, ja päätätte, vastaatteko.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Nimenne ja kuvanne, tuotavat keskustelut ja ilmoitukset",
   "help.a4": "Avaa Puhelut ja napauta Ajasta tai napauta Ajasta jonkun tiedoissa. Valitse kenen kanssa, päivä ja aika. Parley muistuttaa teitä viisi minuuttia ennen, ja puhelu alkaa sen kortista kohdassa Tulevat.",
   "help.a5": "Napauta ryhmässä soittopainiketta. Ääni- tai videopuhelu soi kaikille ryhmän jäsenille, joilla on aikaa; äänikeskustelu ei soi kenellekään, ja muut liittyvät, kun haluavat. Kuka tahansa ryhmän jäsen voi liittyä käynnissä olevaan puheluun keskustelun yläreunan palkista. Enintään 16 henkilöä.",
@@ -502,7 +500,7 @@ export const fi: Translation<typeof en> = {
   "qr.reading": "Luetaan kuvaa…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -519,7 +517,7 @@ export const fi: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -533,7 +531,7 @@ export const fi: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -543,7 +541,7 @@ export const fi: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -600,7 +598,7 @@ export const fi: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -728,4 +726,15 @@ export const fi: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Valmistellaan latausta",
 };

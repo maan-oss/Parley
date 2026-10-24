@@ -70,7 +70,7 @@ export const cs: Translation<typeof en> = {
   "notify.testNone": "Zatím není nastaveno žádné zařízení pro upozornění.",
   "notify.testBody": "Upozornění na tomto zařízení fungují.",
   "privacy.messagesQuestion": "Kdo vám může psát",
-  "privacy.messagesNote": "Komu nemůžete psát, to se dozví, když se pokusí začít chat. Chat, který už spolu sdílíte, zůstává otevřený.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Nikdo nemůže začít chat s vámi",
   "backup.sub": "Uchovávejte své zprávy v souboru, který otevře jen vaše heslová fráze",
   "backup.saveTitle": "Uložit zálohu",
@@ -191,7 +191,7 @@ export const cs: Translation<typeof en> = {
   "twoStep.passwordLabel": "Heslo pro vypnutí dvoufázového ověření",
   "twoStep.turnOff": "Vypnout",
   "twoStep.turnOffButton": "Vypnout dvoufázové ověření",
-  "twoStep.setupText": "Přidejte tento klíč do aplikace pro ověřování (Google Authenticator, 1Password, Authy) a pak zadejte šestimístný kód, který zobrazí.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopírovat nastavovací klíč",
   "twoStep.keyCopied": "Nastavovací klíč zkopírován",
   "twoStep.codePlaceholder": "Šestimístný kód",
@@ -210,7 +210,6 @@ export const cs: Translation<typeof en> = {
   "recovery.saved": "Uloženo",
   "data.download": "Stáhnout moje data",
   "data.downloadSub": "ZIP vašich chatů, hovorů, stavů, nastavení a médií",
-  "data.preparing": "Příprava stahování",
   "deleteAccount.row": "Smazat účet",
   "deleteAccount.rowSub": "Odstraní váš profil, chaty, které jste založili, a vaše data",
   "deleteAccount.title": "Smazat váš účet?",
@@ -224,17 +223,17 @@ export const cs: Translation<typeof en> = {
   "visibility.nobody": "Nikdo",
   "privacy.lastSeen": "Naposledy online",
   "privacy.lastSeenQuestion": "Kdo může vidět, kdy jste byli naposledy online",
-  "privacy.lastSeenNote": "Pokud zvolíte Nikdo, neuvidíte ani časy naposledy online u ostatních.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profilová fotka",
   "privacy.photoQuestion": "Kdo může vidět vaši profilovou fotku",
   "privacy.about": "O mně",
   "privacy.aboutQuestion": "Kdo může vidět váš řádek O mně",
   "privacy.groups": "Skupiny",
   "privacy.groupsQuestion": "Kdo vás může přidat do skupin",
-  "privacy.groupsNote": "Kdo vás přidat nemůže, to se dozví, a může vám místo toho poslat odkaz na připojení.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Hovory",
   "privacy.silenceCalls": "Ztlumit neznámé volající",
-  "privacy.silenceCallsSub": "Hovory od lidí, kteří nejsou vaše kontakty, nezvoní. Zobrazí se v Hovorech jako zmeškané.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Zprávy",
   "privacy.readReceipts": "Potvrzení o přečtení",
   "privacy.readReceiptsSub": "Modré fajfky, když jste zprávu přečetli",
@@ -277,7 +276,7 @@ export const cs: Translation<typeof en> = {
   "chats.timerOffSub": "Vypnuto. Nové chaty si zachovají své zprávy",
   "chats.timerOn": "Nové chaty začínají s {length}",
   "chats.timerOff": "Nové chaty si zachovají své zprávy",
-  "chats.timerNote": "Platí pro chaty, které jsou ve vašem seznamu nové. Každý chat může svůj časovač změnit i ve své informační obrazovce.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Archiv",
   "chats.keepArchived": "Ponechat chaty v archivu",
   "chats.keepArchivedOn": "Nové zprávy je z archivu nevrátí",
@@ -289,8 +288,8 @@ export const cs: Translation<typeof en> = {
   "chats.voiceTranscripts": "Přepisy hlasových zpráv",
   "chats.voiceTranscriptsOn": "Hlasové zprávy se odešlou i s písemnou verzí.",
   "chats.voiceTranscriptsOff": "Hlasové zprávy se odesílají bez písemné verze.",
-  "chats.voiceTranscriptsNote": "Chrome a Edge posílají zvuk své službě rozpoznávání řeči, aby ho zapsaly, takže text pochází z této služby. Jiné prohlížeče žádný text neposílají.",
-  "chats.linkPreviewsNote": "Když odešlete odkaz, server Parley stránku jednou načte, aby vytvořil její kartu. Web tedy vidí server, ne vás. Vypněte to a pro odkazy, které odešlete, se nic nenačte.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Historie",
   "chats.clearAll": "Vymazat všechny chaty",
   "chats.clearAllSub": "Vyprázdní každý chat. Chaty zůstanou ve vašem seznamu.",
@@ -371,8 +370,7 @@ export const cs: Translation<typeof en> = {
   "storage.statuses": "Stavy",
   "storage.statusesValue": "{mine} vašich · {others} od ostatních",
   "storage.calls": "Záznamy v seznamu hovorů",
-  "storage.note": "Vaše chaty jsou uloženy na serveru Parley, takže se zobrazí na každém zařízení, na kterém se přihlásíte. Stavy zmizí po 24 hodinách. Mizející zprávy se řídí nastavením každého chatu.",
-  "storage.zipNote": "ZIP obsahuje soubor JSON se vším z vašeho účtu a fotky, videa, hlasové zprávy a dokumenty, které vidíte. Chcete-li vše odstranit, smažte účet v sekci Účet.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Pohyb a kontrast",
   "a11y.reduceMotion": "Omezit pohyb",
   "a11y.reduceMotionSub": "Vypne většinu animací",
@@ -409,14 +407,14 @@ export const cs: Translation<typeof en> = {
   "wallpaper.remove": "Odebrat fotku",
   // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
   "privacy.seen": "Co ostatní vidí",
-  "privacy.seenNote": "Moje kontakty jsou lidé, se kterými jste si psali nebo volali. Lidé, které blokujete, nevidí nic z toho.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Kdokoli na Parley",
   "privacy.contactsSub": "Lidé, se kterými jste si psali nebo volali",
   "privacy.hiddenSub": "Skryto před všemi",
   "privacy.noAddSub": "Nikdo vás nemůže přidat",
   "privacy.photoNote": "Lidé, kteří nemohou vidět vaši fotku, vidí vaše iniciály.",
   "privacy.blockedTitle": "Zablokované",
-  "privacy.blockedNote": "Zablokovaní lidé vám nemohou psát ani volat a nemohou vidět vaše naposledy online, fotku ani řádek O mně.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Chcete-li někoho zablokovat, otevřete informace o jeho chatu.",
   "privacy.unblock": "Odblokovat",
   "privacy.unblockName": "Odblokovat {name}",
@@ -424,7 +422,7 @@ export const cs: Translation<typeof en> = {
   "notify.reactions": "Reakce",
   "notify.reactionsSub": "Když někdo zareaguje na vaši zprávu",
   "chats.callLog": "Historie hovorů",
-  "chats.callLogNote": "Záznamy hovorů starší než tato doba se mažou, stejně jako mizící zprávy. Zmeškaný hovor se v chatu zobrazuje, dokud nezmizí jeho zprávy.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Historie hovorů se uchovává, dokud ji nesmažete",
   "chats.callLogOn": "Záznamy hovorů se mažou po {length}",
   "chats.fullQuality": "Odesílat fotky v plné kvalitě",
@@ -470,20 +468,20 @@ export const cs: Translation<typeof en> = {
   "storage.lessData": "Používat při hovorech méně dat",
   "storage.lessDataOn": "Nižší kvalita, méně dat",
   "storage.lessDataOff": "Plná kvalita",
-  "storage.lessDataNote": "Snižuje kvalitu obrazu a zvuku hovorů, aby spotřebovaly méně mobilních dat. Platí od dalšího hovoru.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Využití sítě",
-  "storage.usageNote": "Co tento prohlížeč odeslal a přijal od {date}. Hovory se nepočítají: jejich zvuk a obraz jdou přímo mezi zařízeními.",
-  "storage.resetUsage": "Vynulovat počítadla",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Chránit IP adresu při hovorech",
-  "privacy.protectIpSub": "Vaše hovory procházejí přenosovým serverem Parley, takže lidé, kterým voláte, nevidí vaši IP adresu. Kvalita hovoru může být o něco nižší.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Povolit efekty kamery",
-  "privacy.cameraEffectsSub": "Filtry a pozadí pro vaši kameru ve videohovorech. Když je vypnuto, tlačítko efektů se skryje.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Hovory od neznámých lidí",
-  "privacy.callFilteringNote": "Neznámí lidé jsou ti, kteří nejsou ve vašich kontaktech. Hovory od vašich kontaktů zvoní vždy.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Zvonit jako obvykle",
   "privacy.filterNeverSub": "Hovory od kohokoli, kdo vám může volat, zvoní normálně.",
   "privacy.filterAsk": "Zeptat se, proč volají",
-  "privacy.filterAskSub": "Budou požádáni, aby řekli, kdo jsou a proč volají. Když telefon zazvoní, uvidíte jejich slova a rozhodnete se, jestli hovor přijmete.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Vaše jméno a fotka, chaty k importu a upozornění",
   "help.a4": "Otevřete Hovory a klepněte na Naplánovat, nebo klepněte na Naplánovat v informacích o kontaktu. Vyberte, s kým, den a čas. Parley vám to pět minut předem připomene a hovor se spustí z jeho karty v sekci Nadcházející.",
   "help.a5": "Klepněte na tlačítko hovoru ve skupině. Hlasový hovor nebo videohovor zazvoní všem ve skupině, kdo jsou volní; hlasový chat nezvoní nikomu a ostatní se připojí, kdy chtějí. Kdokoli ve skupině se může k probíhajícímu hovoru připojit z pruhu nahoře v chatu. Až 16 lidí.",
@@ -510,7 +508,7 @@ export const cs: Translation<typeof en> = {
   "qr.reading": "Čtení fotky…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -527,7 +525,7 @@ export const cs: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -541,7 +539,7 @@ export const cs: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -551,7 +549,7 @@ export const cs: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -608,7 +606,7 @@ export const cs: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -736,4 +734,15 @@ export const cs: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Příprava stahování",
 };

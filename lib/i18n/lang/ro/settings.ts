@@ -70,7 +70,7 @@ export const ro: Translation<typeof en> = {
   "notify.testNone": "Niciun dispozitiv nu este configurat pentru alerte încă.",
   "notify.testBody": "Alertele funcționează pe acest dispozitiv.",
   "privacy.messagesQuestion": "Cine vă poate scrie",
-  "privacy.messagesNote": "Cine nu vă poate scrie este anunțat când încearcă să înceapă o conversație. O conversație pe care o aveți deja rămâne deschisă.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Nimeni nu poate începe o conversație cu dumneavoastră",
   "backup.sub": "Păstrați mesajele într-un fișier pe care îl deschide doar fraza de acces",
   "backup.saveTitle": "Salvați o copie de rezervă",
@@ -191,7 +191,7 @@ export const ro: Translation<typeof en> = {
   "twoStep.passwordLabel": "Parola pentru dezactivarea verificării în doi pași",
   "twoStep.turnOff": "Dezactivați",
   "twoStep.turnOffButton": "Dezactivați verificarea în doi pași",
-  "twoStep.setupText": "Adăugați această cheie într-o aplicație de autentificare (Google Authenticator, 1Password, Authy), apoi scrieți codul de șase cifre pe care îl afișează.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Copiați cheia de configurare",
   "twoStep.keyCopied": "Cheia de configurare a fost copiată",
   "twoStep.codePlaceholder": "Cod de 6 cifre",
@@ -210,7 +210,6 @@ export const ro: Translation<typeof en> = {
   "recovery.saved": "L-am salvat",
   "data.download": "Descărcați datele",
   "data.downloadSub": "Un fișier ZIP cu conversațiile, apelurile, stările, setările și fișierele media",
-  "data.preparing": "Se pregătește descărcarea",
   "deleteAccount.row": "Ștergeți contul",
   "deleteAccount.rowSub": "Elimină profilul, conversațiile începute și datele dumneavoastră",
   "deleteAccount.title": "Ștergeți contul?",
@@ -224,17 +223,17 @@ export const ro: Translation<typeof en> = {
   "visibility.nobody": "Nimeni",
   "privacy.lastSeen": "Ultima dată online",
   "privacy.lastSeenQuestion": "Cine poate vedea când ați fost online ultima dată",
-  "privacy.lastSeenNote": "Dacă alegeți Nimeni, nu puteți vedea nici orele ultimei conectări ale altora.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Fotografia de profil",
   "privacy.photoQuestion": "Cine vă poate vedea fotografia de profil",
   "privacy.about": "Despre",
   "privacy.aboutQuestion": "Cine vă poate vedea rubrica Despre",
   "privacy.groups": "Grupuri",
   "privacy.groupsQuestion": "Cine vă poate adăuga în grupuri",
-  "privacy.groupsNote": "Cei care nu vă pot adăuga sunt anunțați și pot trimite un link pentru a intra.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Apeluri",
   "privacy.silenceCalls": "Dezactivați sunetul apelurilor necunoscute",
-  "privacy.silenceCallsSub": "Apelurile de la persoane care nu sunt în contactele dumneavoastră nu sună. Apar în Apeluri ca pierdute.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Mesaje",
   "privacy.readReceipts": "Confirmări de citire",
   "privacy.readReceiptsSub": "Bife albastre când ați citit un mesaj",
@@ -277,7 +276,7 @@ export const ro: Translation<typeof en> = {
   "chats.timerOffSub": "Dezactivat. Conversațiile noi își păstrează mesajele",
   "chats.timerOn": "Conversațiile noi încep cu {length}",
   "chats.timerOff": "Conversațiile noi își păstrează mesajele",
-  "chats.timerNote": "Se aplică conversațiilor noi din listă. Fiecare conversație își poate schimba singură cronometrul din ecranul ei de informații.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arhivă",
   "chats.keepArchived": "Păstrați conversațiile arhivate",
   "chats.keepArchivedOn": "Mesajele noi nu le dezarhivează",
@@ -289,8 +288,8 @@ export const ro: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcrierile mesajelor vocale",
   "chats.voiceTranscriptsOn": "Mesajele vocale primesc o versiune scrisă, trimisă împreună cu ele.",
   "chats.voiceTranscriptsOff": "Mesajele vocale sunt trimise fără o versiune scrisă.",
-  "chats.voiceTranscriptsNote": "Chrome și Edge trimit sunetul serviciului lor de recunoaștere vocală ca să-l scrie, deci textul vine de la acel serviciu. Celelalte browsere nu trimit text.",
-  "chats.linkPreviewsNote": "Când trimiteți un link, serverul Parley preia pagina o singură dată ca să-i creeze cardul, așa că site-ul vede serverul, nu pe dumneavoastră. Dezactivați opțiunea și nu se preia nimic pentru linkurile pe care le trimiteți.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Istoric",
   "chats.clearAll": "Goliți toate conversațiile",
   "chats.clearAllSub": "Goliți fiecare conversație. Conversațiile rămân în lista dumneavoastră.",
@@ -371,8 +370,7 @@ export const ro: Translation<typeof en> = {
   "storage.statuses": "Stări",
   "storage.statusesValue": "{mine} ale dumneavoastră · {others} de la alții",
   "storage.calls": "Intrări în jurnalul de apeluri",
-  "storage.note": "Conversațiile dumneavoastră se află pe serverul Parley, așa că apar pe fiecare dispozitiv pe care vă conectați. Stările dispar după 24 de ore. Mesajele cu dispariție automată urmează setarea fiecărei conversații.",
-  "storage.zipNote": "Fișierul ZIP conține un fișier JSON cu tot ce este în contul dumneavoastră, plus fotografiile, videoclipurile, mesajele vocale și documentele pe care le puteți vedea. Ștergeți contul din secțiunea Cont ca să eliminați totul.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Animații și contrast",
   "a11y.reduceMotion": "Reduceți animațiile",
   "a11y.reduceMotionSub": "Dezactivează majoritatea animațiilor",
@@ -407,14 +405,14 @@ export const ro: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Fotografia a fost eliminată",
   "wallpaper.remove": "Eliminați fotografia",
   "privacy.seen": "Ce văd ceilalți",
-  "privacy.seenNote": "Contactele mele sunt persoanele cu care ați vorbit sau ați sunat. Persoanele pe care le blocați nu văd nimic din acestea.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Oricine este pe Parley",
   "privacy.contactsSub": "Persoane cu care ați vorbit sau ați sunat",
   "privacy.hiddenSub": "Ascuns pentru toată lumea",
   "privacy.noAddSub": "Nimeni nu vă poate adăuga",
   "privacy.photoNote": "Persoanele care nu vă pot vedea fotografia văd inițialele dumneavoastră.",
   "privacy.blockedTitle": "Blocate",
-  "privacy.blockedNote": "Persoanele blocate nu vă pot scrie sau suna și nu pot vedea ultima dată când ați fost online, fotografia sau rubrica Despre.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Pentru a bloca pe cineva, deschideți informațiile conversației cu acea persoană.",
   "privacy.unblock": "Deblocați",
   "privacy.unblockName": "Deblocați pe {name}",
@@ -422,7 +420,7 @@ export const ro: Translation<typeof en> = {
   "notify.reactions": "Reacții",
   "notify.reactionsSub": "Când cineva reacționează la mesajul dvs.",
   "chats.callLog": "Istoric apeluri",
-  "chats.callLogNote": "Jurnalele de apeluri mai vechi decât atât se șterg, la fel ca mesajele care dispar. Un apel pierdut rămâne afișat în conversație până când dispar mesajele lui.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Istoricul apelurilor se păstrează până când este șters",
   "chats.callLogOn": "Jurnalele de apeluri se șterg după {length}",
   "chats.fullQuality": "Trimite fotografiile în calitate maximă",
@@ -468,20 +466,20 @@ export const ro: Translation<typeof en> = {
   "storage.lessData": "Folosește mai puține date pentru apeluri",
   "storage.lessDataOn": "Calitate mai mică, mai puține date",
   "storage.lessDataOff": "Calitate maximă",
-  "storage.lessDataNote": "Reduce calitatea imaginii și a sunetului apelurilor, ca acestea să consume mai puține date mobile. Se aplică de la următorul apel.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Utilizarea rețelei",
-  "storage.usageNote": "Ce a trimis și a primit acest browser de la {date}. Apelurile nu se numără: sunetul și imaginea lor merg direct între dispozitive.",
-  "storage.resetUsage": "Resetează contoarele",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Protejați adresa IP în apeluri",
-  "privacy.protectIpSub": "Apelurile dumneavoastră trec prin serverul releu Parley, astfel încât persoanele pe care le sunați nu vă pot vedea adresa IP. Calitatea apelului poate fi puțin mai scăzută.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Permiteți efectele camerei",
-  "privacy.cameraEffectsSub": "Filtre și fundaluri pentru cameră în apelurile video. Dacă este dezactivat, butonul de efecte este ascuns.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Apeluri de la persoane necunoscute",
-  "privacy.callFilteringNote": "Persoanele necunoscute sunt cele care nu sunt în contactele dumneavoastră. Apelurile de la contacte sună întotdeauna.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Sună ca de obicei",
   "privacy.filterNeverSub": "Apelurile de la oricine vă poate suna sună normal.",
   "privacy.filterAsk": "Întrebați de ce sună",
-  "privacy.filterAskSub": "Li se cere să spună cine sunt și de ce sună. Le vedeți cuvintele când sună telefonul și decideți dacă răspundeți.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Numele și fotografia dumneavoastră, conversațiile de adus și notificările",
   "help.a4": "Deschideți Apeluri și atingeți Programați sau atingeți Programați în informațiile unei persoane. Alegeți cu cine, ziua și ora. Parley vă amintește cu cinci minute înainte, iar apelul începe de pe cardul lui din secțiunea Programate.",
   "help.a5": "Atingeți butonul de apel într-un grup. Un apel vocal sau video îi sună pe toți cei din grup care sunt disponibili; un chat vocal nu sună pe nimeni, iar ceilalți intră când doresc. Oricine din grup poate intra într-un apel în desfășurare din bannerul din partea de sus a conversației. Până la 16 persoane.",
@@ -508,7 +506,7 @@ export const ro: Translation<typeof en> = {
   "qr.reading": "Se citește fotografia…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -525,7 +523,7 @@ export const ro: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -539,7 +537,7 @@ export const ro: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -549,7 +547,7 @@ export const ro: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -606,7 +604,7 @@ export const ro: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -734,4 +732,15 @@ export const ro: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Se pregătește descărcarea",
 };

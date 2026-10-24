@@ -65,7 +65,7 @@ export const ta: Translation<typeof en> = {
   "notify.testNone": "அறிவிப்புகளுக்காக இதுவரை எந்த சாதனமும் அமைக்கப்படவில்லை.",
   "notify.testBody": "இந்தச் சாதனத்தில் அறிவிப்புகள் செயல்படுகின்றன.",
   "privacy.messagesQuestion": "உங்களுக்கு யார் செய்தி அனுப்பலாம்",
-  "privacy.messagesNote": "உங்களுக்குச் செய்தி அனுப்ப முடியாதவர் உரையாடலைத் தொடங்க முயலும்போது அதுவே அவர்களுக்குத் தெரிவிக்கப்படும். நீங்கள் ஏற்கனவே பகிரும் உரையாடல் திறந்தே இருக்கும்.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "யாரும் உங்களுடன் உரையாடலைத் தொடங்க முடியாது",
   "backup.sub": "உங்கள் செய்திகளை உங்கள் கடவுச்சொற்றொடர் மட்டுமே திறக்கும் கோப்பில் வையுங்கள்",
   "backup.saveTitle": "காப்புப் பிரதியைச் சேமி",
@@ -184,7 +184,7 @@ export const ta: Translation<typeof en> = {
   "twoStep.passwordLabel": "இரு-படியை நிறுத்த கடவுச்சொல்",
   "twoStep.turnOff": "நிறுத்து",
   "twoStep.turnOffButton": "இரு-படியை நிறுத்து",
-  "twoStep.setupText": "இந்த விசையை ஓர் ஆத்தென்டிகேட்டர் ஆப்பில் (Google Authenticator, 1Password, Authy) சேருங்கள், பிறகு அது காட்டும் ஆறு இலக்கக் குறியீட்டைத் தட்டச்சு செய்யுங்கள்.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "அமைப்பு விசையை நகலெடு",
   "twoStep.keyCopied": "அமைப்பு விசை நகலெடுக்கப்பட்டது",
   "twoStep.codePlaceholder": "6 இலக்கக் குறியீடு",
@@ -203,7 +203,6 @@ export const ta: Translation<typeof en> = {
   "recovery.saved": "சேமித்துவிட்டேன்",
   "data.download": "என் தரவைப் பதிவிறக்கு",
   "data.downloadSub": "உங்கள் உரையாடல்கள், அழைப்புகள், நிலைகள், அமைப்புகள் மற்றும் மீடியாவின் ZIP",
-  "data.preparing": "உங்கள் பதிவிறக்கத்தைத் தயார் செய்கிறது",
   "deleteAccount.row": "கணக்கை நீக்கு",
   "deleteAccount.rowSub": "உங்கள் சுயவிவரம், நீங்கள் தொடங்கிய உரையாடல்கள் மற்றும் உங்கள் தரவை நீக்கும்",
   "deleteAccount.title": "உங்கள் கணக்கை நீக்கவா?",
@@ -217,17 +216,17 @@ export const ta: Translation<typeof en> = {
   "visibility.nobody": "யாரும் இல்லை",
   "privacy.lastSeen": "ஆன்லைனில் கடைசியாக இருந்தது",
   "privacy.lastSeenQuestion": "நீங்கள் கடைசியாக ஆன்லைனில் இருந்ததை யார் பார்க்கலாம்",
-  "privacy.lastSeenNote": "யாரும் இல்லை என்பதைத் தேர்ந்தெடுத்தால், மற்றவர்களின் கடைசிப் பார்வை நேரத்தையும் நீங்கள் பார்க்க முடியாது.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "சுயவிவரப் படம்",
   "privacy.photoQuestion": "உங்கள் சுயவிவரப் படத்தை யார் பார்க்கலாம்",
   "privacy.about": "பற்றி",
   "privacy.aboutQuestion": "உங்கள் பற்றி வரியை யார் பார்க்கலாம்",
   "privacy.groups": "குழுக்கள்",
   "privacy.groupsQuestion": "உங்களைக் குழுக்களில் யார் சேர்க்கலாம்",
-  "privacy.groupsNote": "உங்களைச் சேர்க்க முடியாதவர்களுக்கு அது தெரிவிக்கப்படும், அதற்குப் பதிலாக சேர அவர்கள் உங்களுக்கு ஓர் இணைப்பை அனுப்பலாம்.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "அழைப்புகள்",
   "privacy.silenceCalls": "அறியாத அழைப்பாளர்களை அமைதிப்படுத்து",
-  "privacy.silenceCallsSub": "உங்கள் தொடர்புகள் இல்லாதவர்களின் அழைப்புகள் ஒலிக்காது. அவை அழைப்புகளில் தவறியவையாகக் காட்டப்படும்.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "செய்திகள்",
   "privacy.readReceipts": "படித்த உறுதி",
   "privacy.readReceiptsSub": "ஒரு செய்தியை நீங்கள் படித்ததும் நீல டிக்குகள்",
@@ -270,7 +269,7 @@ export const ta: Translation<typeof en> = {
   "chats.timerOffSub": "நிறுத்தப்பட்டுள்ளது. புதிய உரையாடல்கள் தங்கள் செய்திகளை வைத்திருக்கும்",
   "chats.timerOn": "புதிய உரையாடல்கள் {length} உடன் தொடங்கும்",
   "chats.timerOff": "புதிய உரையாடல்கள் தங்கள் செய்திகளை வைத்திருக்கும்",
-  "chats.timerNote": "உங்கள் பட்டியலுக்குப் புதியவையாக இருக்கும் உரையாடல்களுக்குப் பொருந்தும். ஒவ்வொரு உரையாடலும் அதன் தகவல் திரையிலிருந்து தனது டைமரை இன்னும் மாற்றலாம்.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "காப்பகம்",
   "chats.keepArchived": "உரையாடல்களைக் காப்பகத்தில் வைத்திரு",
   "chats.keepArchivedOn": "புதிய செய்திகள் அவற்றைக் காப்பகத்திலிருந்து எடுக்காது",
@@ -282,8 +281,8 @@ export const ta: Translation<typeof en> = {
   "chats.voiceTranscripts": "குரல் செய்தி எழுத்துப் பதிவுகள்",
   "chats.voiceTranscriptsOn": "குரல் செய்திகளுக்கு எழுத்து வடிவம் கிடைக்கும், அவற்றுடன் அனுப்பப்படும்.",
   "chats.voiceTranscriptsOff": "குரல் செய்திகள் எழுத்து வடிவம் இல்லாமல் அனுப்பப்படும்.",
-  "chats.voiceTranscriptsNote": "Chrome மற்றும் Edge அதை எழுதுவதற்காக ஒலியைத் தங்கள் பேச்சுச் சேவைக்கு அனுப்புகின்றன, அதனால் உரை அந்தச் சேவையிலிருந்து வருகிறது. பிற உலாவிகள் உரையை அனுப்புவதில்லை.",
-  "chats.linkPreviewsNote": "நீங்கள் ஓர் இணைப்பை அனுப்பும்போது, அதன் அட்டையை உருவாக்க Parley சேவையகம் பக்கத்தை ஒருமுறை பெறும், அதனால் அந்த இணையதளம் உங்களை அல்ல, சேவையகத்தையே பார்க்கும். இதை நிறுத்தினால், நீங்கள் அனுப்பும் இணைப்புகளுக்கு எதுவும் பெறப்படாது.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "வரலாறு",
   "chats.clearAll": "எல்லா உரையாடல்களையும் அழி",
   "chats.clearAllSub": "ஒவ்வொரு உரையாடலையும் காலியாக்கும். உரையாடல்கள் உங்கள் பட்டியலில் இருக்கும்.",
@@ -363,8 +362,7 @@ export const ta: Translation<typeof en> = {
   "storage.statuses": "நிலைகள்",
   "storage.statusesValue": "{mine} உங்களுடையவை · {others} மற்றவர்களிடமிருந்து",
   "storage.calls": "அழைப்புப் பதிவு உள்ளீடுகள்",
-  "storage.note": "உங்கள் உரையாடல்கள் Parley சேவையகத்தில் உள்ளன, அதனால் நீங்கள் உள்நுழையும் ஒவ்வொரு சாதனத்திலும் அவை தெரியும். நிலைகள் 24 மணி நேரத்திற்குப் பிறகு மறையும். மறையும் செய்திகள் ஒவ்வொரு உரையாடலின் அமைப்பையும் பின்பற்றும்.",
-  "storage.zipNote": "ZIP இல் உங்கள் கணக்கில் உள்ள அனைத்தின் JSON கோப்பும், நீங்கள் பார்க்கக்கூடிய படங்கள், வீடியோக்கள், குரல் குறிப்புகள் மற்றும் ஆவணங்களும் இருக்கும். எல்லாவற்றையும் நீக்க கணக்கிலிருந்து உங்கள் கணக்கை நீக்குங்கள்.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "இயக்கமும் மாறுபாடும்",
   "a11y.reduceMotion": "இயக்கத்தைக் குறை",
   "a11y.reduceMotionSub": "பெரும்பாலான அனிமேஷன்களை நிறுத்து",
@@ -399,14 +397,14 @@ export const ta: Translation<typeof en> = {
   "wallpaper.photoRemoved": "படம் நீக்கப்பட்டது",
   "wallpaper.remove": "படத்தை நீக்கு",
   "privacy.seen": "மற்றவர்கள் என்ன பார்க்கிறார்கள்",
-  "privacy.seenNote": "என் தொடர்புகள் என்பவர்கள் நீங்கள் உரையாடிய அல்லது அழைத்தவர்கள். நீங்கள் தடுத்தவர்கள் இவற்றில் எதையும் பார்க்க மாட்டார்கள்.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley இல் உள்ள எவரும்",
   "privacy.contactsSub": "நீங்கள் உரையாடிய அல்லது அழைத்த நபர்கள்",
   "privacy.hiddenSub": "அனைவரிடமிருந்தும் மறைக்கப்பட்டது",
   "privacy.noAddSub": "உங்களை யாரும் சேர்க்க முடியாது",
   "privacy.photoNote": "உங்கள் படத்தைப் பார்க்க முடியாதவர்கள் உங்கள் ஆரம்ப எழுத்துகளைப் பார்ப்பார்கள்.",
   "privacy.blockedTitle": "தடுக்கப்பட்டவை",
-  "privacy.blockedNote": "தடுக்கப்பட்டவர்கள் உங்களுக்குச் செய்தி அனுப்பவோ அழைக்கவோ முடியாது, உங்கள் கடைசிப் பார்வை, படம் அல்லது பற்றியையும் பார்க்க முடியாது.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "ஒருவரைத் தடுக்க, அவர்களின் உரையாடல் தகவலைத் திறங்கள்.",
   "privacy.unblock": "தடையை நீக்கு",
   "privacy.unblockName": "{name} இன் தடையை நீக்கு",
@@ -414,7 +412,7 @@ export const ta: Translation<typeof en> = {
   "notify.reactions": "எதிர்வினைகள்",
   "notify.reactionsSub": "யாராவது உங்கள் செய்திக்கு எதிர்வினையாற்றும்போது",
   "chats.callLog": "அழைப்பு வரலாறு",
-  "chats.callLogNote": "இதைவிடப் பழைய அழைப்புப் பதிவுகள் மறையும் செய்திகளைப் போலவே நீக்கப்படும். தவறிய அழைப்பு, அதன் செய்திகள் மறையும் வரை அரட்டையில் காட்டப்படும்.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "அழைப்பு வரலாறு நீக்கப்படும் வரை வைக்கப்படும்",
   "chats.callLogOn": "அழைப்புப் பதிவுகள் {length} க்குப் பிறகு நீக்கப்படும்",
   "chats.fullQuality": "முழு தரத்தில் படங்களை அனுப்பு",
@@ -460,20 +458,20 @@ export const ta: Translation<typeof en> = {
   "storage.lessData": "அழைப்புகளுக்கு குறைவான டேட்டாவைப் பயன்படுத்துங்கள்",
   "storage.lessDataOn": "குறைந்த தரம், குறைவான டேட்டா",
   "storage.lessDataOff": "முழு தரம்",
-  "storage.lessDataNote": "மொபைல் டேட்டாவைக் குறைவாகப் பயன்படுத்த அழைப்புகளின் படம் மற்றும் ஒலியின் தரத்தைக் குறைக்கிறது. அடுத்த அழைப்பிலிருந்து செயல்படும்.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "நெட்வொர்க் பயன்பாடு",
-  "storage.usageNote": "{date} முதல் இந்த உலாவி அனுப்பியதும் பெற்றதும். அழைப்புகள் கணக்கிடப்படுவதில்லை: அவற்றின் ஒலியும் படமும் சாதனங்களுக்கு இடையே நேரடியாகச் செல்கின்றன.",
-  "storage.resetUsage": "எண்ணிக்கைகளை மீட்டமை",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "அழைப்புகளில் IP முகவரியைப் பாதுகா",
-  "privacy.protectIpSub": "உங்கள் அழைப்புகள் Parley இன் ரிலே வழியாகச் செல்லும், எனவே நீங்கள் அழைப்பவர்களால் உங்கள் IP முகவரியைப் பார்க்க முடியாது. அழைப்பின் தரம் சற்றுக் குறையலாம்.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "கேமரா எஃபெக்ட்களை அனுமதி",
-  "privacy.cameraEffectsSub": "வீடியோ அழைப்புகளில் உங்கள் கேமராவுக்கான ஃபில்டர்களும் பின்னணிகளும். முடக்கினால் எஃபெக்ட்கள் பொத்தான் மறைக்கப்படும்.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "தெரியாதவர்களின் அழைப்புகள்",
-  "privacy.callFilteringNote": "தெரியாதவர்கள் என்பவர்கள் உங்கள் தொடர்புகளில் இல்லாதவர்கள். உங்கள் தொடர்புகளின் அழைப்புகள் எப்போதும் ஒலிக்கும்.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "வழக்கம்போல் ஒலிக்கட்டும்",
   "privacy.filterNeverSub": "உங்களை அழைக்கக்கூடிய எவரின் அழைப்பும் ஒலிக்கும்.",
   "privacy.filterAsk": "ஏன் அழைக்கிறார்கள் எனக் கேள்",
-  "privacy.filterAskSub": "அவர்கள் யார், ஏன் அழைக்கிறார்கள் என்று சொல்லும்படி கேட்கப்படுவார்கள். அழைப்பு ஒலிக்கும்போது அவர்களின் வார்த்தைகளைப் பார்த்து, பதிலளிப்பதா என நீங்கள் முடிவு செய்யலாம்.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "உங்கள் பெயர், படம், கொண்டுவர வேண்டிய உரையாடல்கள் மற்றும் அறிவிப்புகள்",
   "help.a4": "அழைப்புகளைத் திறந்து திட்டமிடு என்பதைத் தட்டுங்கள், அல்லது ஒருவரின் தகவலில் உள்ள திட்டமிடு என்பதைத் தட்டுங்கள். யார், எந்த நாள், எந்த நேரம் என்பதைத் தேர்ந்தெடுங்கள். Parley ஐந்து நிமிடங்களுக்கு முன் உங்களுக்கு நினைவூட்டும், வரவிருப்பவை என்பதன் கீழ் உள்ள அதன் கார்டிலிருந்து அழைப்பு தொடங்கும்.",
   "help.a5": "குழுவில் உள்ள அழைப்புப் பொத்தானைத் தட்டுங்கள். குரல் அல்லது வீடியோ அழைப்பு குழுவில் ஓய்வாக உள்ள அனைவருக்கும் ஒலிக்கும்; குரல் அரட்டை யாருக்கும் ஒலிக்காது, மற்றவர்கள் விரும்பும்போது சேர்வார்கள். நடந்துகொண்டிருக்கும் அழைப்பில் குழுவில் உள்ள எவரும் உரையாடலின் மேலே உள்ள பேனரிலிருந்து சேரலாம். அதிகபட்சம் 16 பேர்.",
@@ -500,7 +498,7 @@ export const ta: Translation<typeof en> = {
   "qr.reading": "படத்தைப் படிக்கிறது…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const ta: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const ta: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const ta: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const ta: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const ta: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "உங்கள் பதிவிறக்கத்தைத் தயார் செய்கிறது",
 };

@@ -70,7 +70,7 @@ export const lt: Translation<typeof en> = {
   "notify.testNone": "Nė vienas įrenginys dar nenustatytas pranešimams gauti.",
   "notify.testBody": "Pranešimai veikia šiame įrenginyje.",
   "privacy.messagesQuestion": "Kas gali jums rašyti",
-  "privacy.messagesNote": "Tas, kas negali jums rašyti, apie tai informuojamas, kai bando pradėti pokalbį. Pokalbis, kurį jau bendrinate, lieka atviras.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Niekas negali pradėti pokalbio su jumis",
   "backup.sub": "Laikykite žinutes faile, kurį atrakina tik jūsų slaptafrazė",
   "backup.saveTitle": "Išsaugoti atsarginę kopiją",
@@ -191,7 +191,7 @@ export const lt: Translation<typeof en> = {
   "twoStep.passwordLabel": "Slaptažodis dviejų žingsnių patvirtinimui išjungti",
   "twoStep.turnOff": "Išjungti",
   "twoStep.turnOffButton": "Išjungti dviejų žingsnių patvirtinimą",
-  "twoStep.setupText": "Įtraukite šį raktą į autentifikavimo programėlę (Google Authenticator, 1Password, Authy), tada įveskite jos rodomą šešiaženklį kodą.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopijuoti sąrankos raktą",
   "twoStep.keyCopied": "Sąrankos raktas nukopijuotas",
   "twoStep.codePlaceholder": "6 skaitmenų kodas",
@@ -210,7 +210,6 @@ export const lt: Translation<typeof en> = {
   "recovery.saved": "Išsaugojau",
   "data.download": "Atsisiųsti mano duomenis",
   "data.downloadSub": "ZIP failas su jūsų pokalbiais, skambučiais, būsenomis, nustatymais ir medija",
-  "data.preparing": "Ruošiama jūsų atsisiuntimo kopija",
   "deleteAccount.row": "Ištrinti paskyrą",
   "deleteAccount.rowSub": "Pašalina jūsų profilį, pokalbius, kuriuos pradėjote, ir jūsų duomenis",
   "deleteAccount.title": "Ištrinti savo paskyrą?",
@@ -224,17 +223,17 @@ export const lt: Translation<typeof en> = {
   "visibility.nobody": "Niekas",
   "privacy.lastSeen": "Paskutinis apsilankymas internete",
   "privacy.lastSeenQuestion": "Kas gali matyti, kada paskutinį kartą buvote prisijungę",
-  "privacy.lastSeenNote": "Jei pasirinksite „Niekas“, negalėsite matyti ir kitų žmonių paskutinio apsilankymo laiko.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profilio nuotrauka",
   "privacy.photoQuestion": "Kas gali matyti jūsų profilio nuotrauką",
   "privacy.about": "Apie",
   "privacy.aboutQuestion": "Kas gali matyti jūsų eilutę „Apie“",
   "privacy.groups": "Grupės",
   "privacy.groupsQuestion": "Kas gali pridėti jus į grupes",
-  "privacy.groupsNote": "Visi, kurie negali jūsų pridėti, apie tai informuojami ir gali atsiųsti nuorodą, kad prisijungtų.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Skambučiai",
   "privacy.silenceCalls": "Nutildyti nežinomus skambinančiuosius",
-  "privacy.silenceCallsSub": "Skambučiai iš žmonių, kurie nėra jūsų kontaktai, nesiskambina. Jie skambučių žurnale rodomi kaip praleisti.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Žinutės",
   "privacy.readReceipts": "Perskaitymo patvirtinimai",
   "privacy.readReceiptsSub": "Mėlynos varnelės, kai perskaitėte žinutę",
@@ -277,7 +276,7 @@ export const lt: Translation<typeof en> = {
   "chats.timerOffSub": "Išjungta. Naujuose pokalbiuose žinutės lieka",
   "chats.timerOn": "Naujuose pokalbiuose taikoma: {length}",
   "chats.timerOff": "Naujuose pokalbiuose žinutės lieka",
-  "chats.timerNote": "Taikoma pokalbiams, kurie naujai atsiranda jūsų sąraše. Kiekvienas pokalbis vis tiek gali keisti savo laikmatį iš informacijos ekrano.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Archyvas",
   "chats.keepArchived": "Palikti pokalbius archyvuotus",
   "chats.keepArchivedOn": "Naujos žinutės jų neišarchyvuoja",
@@ -289,8 +288,8 @@ export const lt: Translation<typeof en> = {
   "chats.voiceTranscripts": "Balso žinučių transkripcijos",
   "chats.voiceTranscriptsOn": "Balso žinutės gauna rašytinę versiją, siunčiamą kartu su jomis.",
   "chats.voiceTranscriptsOff": "Balso žinutės siunčiamos be rašytinės versijos.",
-  "chats.voiceTranscriptsNote": "„Chrome“ ir „Edge“ siunčia garsą savo kalbos atpažinimo paslaugai, kad ją užrašytų, todėl tekstas gaunamas iš tos paslaugos. Kitos naršyklės tekstų nesiunčia.",
-  "chats.linkPreviewsNote": "Kai siunčiate nuorodą, Parley serveris kartą atsisiunčia puslapį, kad sukurtų jo kortelę, todėl svetainė mato serverį, o ne jus. Išjungus šią funkciją, siunčiamoms nuorodoms nieko neatsisiunčiama.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Istorija",
   "chats.clearAll": "Išvalyti visus pokalbius",
   "chats.clearAllSub": "Išvalo kiekvieną pokalbį. Pokalbiai lieka jūsų sąraše.",
@@ -371,8 +370,7 @@ export const lt: Translation<typeof en> = {
   "storage.statuses": "Būsenos",
   "storage.statusesValue": "{mine} jūsų · {others} iš kitų",
   "storage.calls": "Skambučių žurnalo įrašai",
-  "storage.note": "Jūsų pokalbiai saugomi Parley serveryje, todėl jie matomi kiekviename įrenginyje, kuriame prisijungiate. Būsenos išnyksta po 24 valandų. Išnykstančios žinutės seka kiekvieno pokalbio nustatymą.",
-  "storage.zipNote": "ZIP faile yra JSON failas su viskuo iš jūsų paskyros ir nuotraukomis, vaizdo įrašais, balso žinutėmis bei dokumentais, kuriuos matote. Norėdami pašalinti viską, ištrinkite paskyrą skiltyje Paskyra.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Judesys ir kontrastas",
   "a11y.reduceMotion": "Mažinti judesį",
   "a11y.reduceMotionSub": "Išjungti daugumą animacijų",
@@ -407,14 +405,14 @@ export const lt: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Nuotrauka pašalinta",
   "wallpaper.remove": "Pašalinti nuotrauką",
   "privacy.seen": "Ką mato kiti",
-  "privacy.seenNote": "Mano kontaktai – tai žmonės, su kuriais esate kalbėję ar skambinę. Užblokuoti žmonės nemato nieko iš to.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Bet kas Parley",
   "privacy.contactsSub": "Žmonės, su kuriais esate kalbėję ar skambinę",
   "privacy.hiddenSub": "Paslėpta visiems",
   "privacy.noAddSub": "Niekas negali jūsų pridėti",
   "privacy.photoNote": "Žmonės, kurie negali matyti jūsų nuotraukos, mato jūsų inicialus.",
   "privacy.blockedTitle": "Užblokuoti",
-  "privacy.blockedNote": "Užblokuoti žmonės negali rašyti ar skambinti jums ir negali matyti jūsų paskutinio apsilankymo, nuotraukos ar apie.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Norėdami kam nors užblokuoti, atidarykite jo pokalbio informaciją.",
   "privacy.unblock": "Atblokuoti",
   "privacy.unblockName": "Atblokuoti {name}",
@@ -422,7 +420,7 @@ export const lt: Translation<typeof en> = {
   "notify.reactions": "Reakcijos",
   "notify.reactionsSub": "Kai kas nors reaguoja į jūsų žinutę",
   "chats.callLog": "Skambučių istorija",
-  "chats.callLogNote": "Skambučių įrašai, senesni už tai, ištrinami kaip išnykstančios žinutės. Praleistas skambutis pokalbyje rodomas tol, kol išnyksta jo žinutės.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Skambučių istorija saugoma, kol ji ištrinama",
   "chats.callLogOn": "Skambučių įrašai ištrinami po {length}",
   "chats.fullQuality": "Siųsti nuotraukas visa kokybe",
@@ -468,20 +466,20 @@ export const lt: Translation<typeof en> = {
   "storage.lessData": "Skambučiams naudoti mažiau duomenų",
   "storage.lessDataOn": "Žemesnė kokybė, mažiau duomenų",
   "storage.lessDataOff": "Visa kokybė",
-  "storage.lessDataNote": "Sumažina skambučių vaizdo ir garso kokybę, kad naudotų mažiau mobiliųjų duomenų. Galios nuo kito skambučio.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Tinklo naudojimas",
-  "storage.usageNote": "Ką ši naršyklė išsiuntė ir gavo nuo {date}. Skambučiai neskaičiuojami: jų garsas ir vaizdas perduodami tiesiogiai tarp įrenginių.",
-  "storage.resetUsage": "Atstatyti skaitiklius",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Apsaugoti IP adresą skambučiuose",
-  "privacy.protectIpSub": "Jūsų skambučiai perduodami per Parley perdavimo serverį, todėl žmonės, kuriems skambinate, nemato jūsų IP adreso. Skambučio kokybė gali būti šiek tiek prastesnė.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Leisti kameros efektus",
-  "privacy.cameraEffectsSub": "Filtrai ir fonai jūsų kamerai vaizdo skambučiuose. Išjungus efektų mygtukas paslepiamas.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Skambučiai iš nežinomų žmonių",
-  "privacy.callFilteringNote": "Nežinomi žmonės – tai žmonės, kurių nėra jūsų kontaktuose. Jūsų kontaktų skambučiai visada skamba.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Skambėti kaip įprasta",
   "privacy.filterNeverSub": "Visi, kurie gali jums skambinti, prisiskambina.",
   "privacy.filterAsk": "Klausti, kodėl skambina",
-  "privacy.filterAskSub": "Jų paprašoma pasakyti, kas jie ir kodėl skambina. Kai skamba, matote jų žodžius ir nusprendžiate, ar atsiliepti.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Jūsų vardas ir nuotrauka, pokalbiai, kuriuos norite perkelti, ir pranešimai",
   "help.a4": "Atidarykite Skambučius ir palieskite „Suplanuoti“ arba palieskite „Suplanuoti“ kieno nors informacijoje. Pasirinkite, su kuo, dieną ir laiką. Parley jums primins likus penkioms minutėms, o skambutis pradedamas iš jo kortelės skiltyje „Artėjantys“.",
   "help.a5": "Grupėje palieskite skambučio mygtuką. Balso ar vaizdo skambutis skambina visiems laisviems grupės nariams; balso pokalbis neskambina niekam, o kiti prisijungia, kada nori. Bet kuris grupės narys gali prisijungti prie vykstančio skambučio iš juostos pokalbio viršuje. Iki 16 žmonių.",
@@ -508,7 +506,7 @@ export const lt: Translation<typeof en> = {
   "qr.reading": "Skaitoma nuotrauka…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -525,7 +523,7 @@ export const lt: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -539,7 +537,7 @@ export const lt: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -549,7 +547,7 @@ export const lt: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -606,7 +604,7 @@ export const lt: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -734,4 +732,15 @@ export const lt: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Ruošiama jūsų atsisiuntimo kopija",
 };

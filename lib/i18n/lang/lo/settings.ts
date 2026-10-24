@@ -65,7 +65,7 @@ export const lo: Translation<typeof en> = {
   "notify.testNone": "ຍັງບໍ່ມີອຸປະກອນໃດຖືກຕັ້ງຄ່າສຳລັບການແຈ້ງເຕືອນ.",
   "notify.testBody": "ການແຈ້ງເຕືອນເຮັດວຽກຢູ່ອຸປະກອນນີ້.",
   "privacy.messagesQuestion": "ໃຜສາມາດສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້",
-  "privacy.messagesNote": "ຄົນທີ່ບໍ່ສາມາດສົ່ງຂໍ້ຄວາມຫາທ່ານໄດ້ຈະຖືກແຈ້ງເມື່ອເຂົາເຈົ້າພະຍາຍາມເລີ່ມແຊັດ. ແຊັດທີ່ທ່ານແບ່ງປັນຮ່ວມກັນຢູ່ແລ້ວຈະຍັງເປີດຢູ່.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "ບໍ່ມີໃຜສາມາດເລີ່ມແຊັດກັບທ່ານໄດ້",
   "backup.sub": "ເກັບຂໍ້ຄວາມຂອງທ່ານໄວ້ໃນໄຟລ໌ທີ່ມີແຕ່ລະຫັດຜ່ານຂອງທ່ານເທົ່ານັ້ນທີ່ເປີດໄດ້",
   "backup.saveTitle": "ບັນທຶກການສຳຮອງຂໍ້ມູນ",
@@ -184,7 +184,7 @@ export const lo: Translation<typeof en> = {
   "twoStep.passwordLabel": "ລະຫັດຜ່ານເພື່ອປິດການຢືນຢັນສອງຂັ້ນຕອນ",
   "twoStep.turnOff": "ປິດ",
   "twoStep.turnOffButton": "ປິດການຢືນຢັນສອງຂັ້ນຕອນ",
-  "twoStep.setupText": "ເພີ່ມກະແຈນີ້ໃສ່ແອບຢືນຢັນ (Google Authenticator, 1Password, Authy), ແລ້ວພິມລະຫັດ 6 ຕົວເລກທີ່ມັນສະແດງ.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "ຄັດລອກກະແຈຕັ້ງຄ່າ",
   "twoStep.keyCopied": "ຄັດລອກກະແຈຕັ້ງຄ່າແລ້ວ",
   "twoStep.codePlaceholder": "ລະຫັດ 6 ຕົວເລກ",
@@ -203,7 +203,6 @@ export const lo: Translation<typeof en> = {
   "recovery.saved": "ຂ້ອຍບັນທຶກແລ້ວ",
   "data.download": "ດາວໂຫຼດຂໍ້ມູນຂອງຂ້ອຍ",
   "data.downloadSub": "ໄຟລ໌ ZIP ຂອງແຊັດ, ການໂທ, ສະຖານະ, ການຕັ້ງຄ່າ ແລະ ສື່ຂອງທ່ານ",
-  "data.preparing": "ກຳລັງກຽມການດາວໂຫຼດຂອງທ່ານ",
   "deleteAccount.row": "ລຶບບັນຊີ",
   "deleteAccount.rowSub": "ລຶບໂປຣໄຟລ໌, ແຊັດທີ່ທ່ານເລີ່ມ ແລະ ຂໍ້ມູນຂອງທ່ານ",
   "deleteAccount.title": "ລຶບບັນຊີຂອງທ່ານບໍ?",
@@ -217,17 +216,17 @@ export const lo: Translation<typeof en> = {
   "visibility.nobody": "ບໍ່ມີໃຜ",
   "privacy.lastSeen": "ເຫັນອອນລາຍຄັ້ງສຸດທ້າຍ",
   "privacy.lastSeenQuestion": "ໃຜສາມາດເຫັນເວລາທີ່ທ່ານອອນລາຍຄັ້ງສຸດທ້າຍ",
-  "privacy.lastSeenNote": "ຖ້າທ່ານເລືອກ ບໍ່ມີໃຜ, ທ່ານຈະບໍ່ສາມາດເຫັນເວລາເຫັນຄັ້ງສຸດທ້າຍຂອງຄົນອື່ນໄດ້ເຊັ່ນກັນ.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "ຮູບໂປຣໄຟລ໌",
   "privacy.photoQuestion": "ໃຜສາມາດເຫັນຮູບໂປຣໄຟລ໌ຂອງທ່ານ",
   "privacy.about": "ກ່ຽວກັບ",
   "privacy.aboutQuestion": "ໃຜສາມາດເຫັນຂໍ້ຄວາມກ່ຽວກັບທ່ານ",
   "privacy.groups": "ກຸ່ມ",
   "privacy.groupsQuestion": "ໃຜສາມາດເພີ່ມທ່ານເຂົ້າກຸ່ມ",
-  "privacy.groupsNote": "ຄົນທີ່ບໍ່ສາມາດເພີ່ມທ່ານໄດ້ຈະຖືກແຈ້ງ, ແລະ ສາມາດສົ່ງລິ້ງໃຫ້ທ່ານເຂົ້າຮ່ວມແທນໄດ້.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "ການໂທ",
   "privacy.silenceCalls": "ປິດສຽງຜູ້ໂທທີ່ບໍ່ຮູ້ຈັກ",
-  "privacy.silenceCallsSub": "ການໂທຈາກຄົນທີ່ບໍ່ແມ່ນຜູ້ຕິດຕໍ່ຂອງທ່ານຈະບໍ່ດັງ. ມັນຈະສະແດງໃນການໂທເປັນສາຍທີ່ບໍ່ໄດ້ຮັບ.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "ຂໍ້ຄວາມ",
   "privacy.readReceipts": "ການຢືນຢັນການອ່ານ",
   "privacy.readReceiptsSub": "ເຄື່ອງໝາຍສີຟ້າເມື່ອທ່ານອ່ານຂໍ້ຄວາມແລ້ວ",
@@ -270,7 +269,7 @@ export const lo: Translation<typeof en> = {
   "chats.timerOffSub": "ປິດຢູ່. ແຊັດໃໝ່ຈະເກັບຂໍ້ຄວາມຂອງມັນໄວ້",
   "chats.timerOn": "ແຊັດໃໝ່ຈະເລີ່ມດ້ວຍ {length}",
   "chats.timerOff": "ແຊັດໃໝ່ຈະເກັບຂໍ້ຄວາມຂອງມັນໄວ້",
-  "chats.timerNote": "ໃຊ້ກັບແຊັດທີ່ໃໝ່ໃນລາຍຊື່ຂອງທ່ານ. ແຕ່ລະແຊັດຍັງສາມາດປ່ຽນໄທເມີຂອງມັນເອງຈາກໜ້າຂໍ້ມູນຂອງມັນ.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "ເກັບໄວ້",
   "chats.keepArchived": "ເກັບແຊັດໄວ້ຕໍ່ໄປ",
   "chats.keepArchivedOn": "ຂໍ້ຄວາມໃໝ່ຈະບໍ່ເອົາອອກຈາກທີ່ເກັບໄວ້",
@@ -282,8 +281,8 @@ export const lo: Translation<typeof en> = {
   "chats.voiceTranscripts": "ຂໍ້ຄວາມຖອດຈາກຂໍ້ຄວາມສຽງ",
   "chats.voiceTranscriptsOn": "ຂໍ້ຄວາມສຽງຈະມີສະບັບທີ່ເປັນຕົວໜັງສືສົ່ງໄປພ້ອມກັນ.",
   "chats.voiceTranscriptsOff": "ຂໍ້ຄວາມສຽງຈະຖືກສົ່ງໂດຍບໍ່ມີສະບັບທີ່ເປັນຕົວໜັງສື.",
-  "chats.voiceTranscriptsNote": "Chrome ແລະ Edge ສົ່ງສຽງໄປຫາບໍລິການແປງສຽງຂອງເຂົາເຈົ້າເພື່ອຖອດເປັນຂໍ້ຄວາມ, ດັ່ງນັ້ນຂໍ້ຄວາມມາຈາກບໍລິການນັ້ນ. ໂປຣແກຣມທ່ອງເວັບອື່ນບໍ່ສົ່ງຂໍ້ຄວາມ.",
-  "chats.linkPreviewsNote": "ເມື່ອທ່ານສົ່ງລິ້ງ, ເຊີບເວີ Parley ຈະດຶງໜ້າເວັບນັ້ນຄັ້ງດຽວເພື່ອສ້າງບັດຂອງມັນ, ດັ່ງນັ້ນເວັບໄຊເຫັນເຊີບເວີ, ບໍ່ແມ່ນທ່ານ. ປິດອັນນີ້ ແລ້ວຈະບໍ່ດຶງຂໍ້ມູນສຳລັບລິ້ງທີ່ທ່ານສົ່ງ.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "ປະຫວັດ",
   "chats.clearAll": "ລຶບແຊັດທັງໝົດ",
   "chats.clearAllSub": "ລ້າງທຸກແຊັດ. ແຊັດຈະຍັງຢູ່ໃນລາຍຊື່ຂອງທ່ານ.",
@@ -363,8 +362,7 @@ export const lo: Translation<typeof en> = {
   "storage.statuses": "ສະຖານະ",
   "storage.statusesValue": "{mine} ຂອງທ່ານ · {others} ຈາກຄົນອື່ນ",
   "storage.calls": "ລາຍການບັນທຶກການໂທ",
-  "storage.note": "ແຊັດຂອງທ່ານຢູ່ໃນເຊີບເວີ Parley, ດັ່ງນັ້ນມັນຈະປາກົດໃນທຸກອຸປະກອນທີ່ທ່ານເຂົ້າສູ່ລະບົບ. ສະຖານະຈະຫາຍໄປຫຼັງຈາກ 24 ຊົ່ວໂມງ. ຂໍ້ຄວາມທີ່ຫາຍໄປຈະເຮັດຕາມການຕັ້ງຄ່າຂອງແຕ່ລະແຊັດ.",
-  "storage.zipNote": "ໄຟລ໌ ZIP ມີໄຟລ໌ JSON ຂອງທຸກຢ່າງໃນບັນຊີຂອງທ່ານ, ພ້ອມຮູບ, ວິດີໂອ, ຂໍ້ຄວາມສຽງ ແລະ ເອກະສານທີ່ທ່ານສາມາດເຫັນໄດ້. ລຶບບັນຊີຈາກ ບັນຊີ ເພື່ອລຶບທຸກຢ່າງ.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "ການເຄື່ອນໄຫວ ແລະ ຄວາມຄົມຊັດ",
   "a11y.reduceMotion": "ຫຼຸດການເຄື່ອນໄຫວ",
   "a11y.reduceMotionSub": "ປິດອະນິເມຊັນສ່ວນໃຫຍ່",
@@ -401,14 +399,14 @@ export const lo: Translation<typeof en> = {
   "wallpaper.remove": "ລຶບຮູບ",
   // ການຕັ້ງຄ່າ → ຄວາມເປັນສ່ວນຕົວ: ໃຜເຫັນຫຍັງ (ແຕ່ລະແຖວເປີດທາງເລືອກຂອງມັນ), ແລະ ຄົນທີ່ທ່ານບລັອກ.
   "privacy.seen": "ຄົນອື່ນເຫັນຫຍັງ",
-  "privacy.seenNote": "ຜູ້ຕິດຕໍ່ຂອງຂ້ອຍແມ່ນຄົນທີ່ທ່ານໄດ້ສົນທະນາ ຫຼື ໂທຫາ. ຄົນທີ່ທ່ານບລັອກຈະບໍ່ເຫັນອັນໃດເລີຍ.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "ທຸກຄົນໃນ Parley",
   "privacy.contactsSub": "ຄົນທີ່ທ່ານໄດ້ສົນທະນາ ຫຼື ໂທຫາ",
   "privacy.hiddenSub": "ເຊື່ອງຈາກທຸກຄົນ",
   "privacy.noAddSub": "ບໍ່ມີໃຜສາມາດເພີ່ມທ່ານໄດ້",
   "privacy.photoNote": "ຄົນທີ່ບໍ່ສາມາດເຫັນຮູບຂອງທ່ານຈະເຫັນຕົວອັກສອນຊື່ຂອງທ່ານແທນ.",
   "privacy.blockedTitle": "ບລັອກແລ້ວ",
-  "privacy.blockedNote": "ຄົນທີ່ຖືກບລັອກບໍ່ສາມາດສົ່ງຂໍ້ຄວາມ ຫຼື ໂທຫາທ່ານ, ແລະ ບໍ່ສາມາດເຫັນເວລາເຫັນຄັ້ງສຸດທ້າຍ, ຮູບ ຫຼື ຂໍ້ຄວາມກ່ຽວກັບທ່ານ.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "ເພື່ອບລັອກໃຜຜູ້ໜຶ່ງ, ເປີດໜ້າຂໍ້ມູນແຊັດຂອງເຂົາເຈົ້າ.",
   "privacy.unblock": "ປົດບລັອກ",
   "privacy.unblockName": "ປົດບລັອກ {name}",
@@ -416,7 +414,7 @@ export const lo: Translation<typeof en> = {
   "notify.reactions": "ການຕອບສະໜອງ",
   "notify.reactionsSub": "ເມື່ອມີຄົນຕອບສະໜອງຂໍ້ຄວາມຂອງທ່ານ",
   "chats.callLog": "ປະຫວັດການໂທ",
-  "chats.callLogNote": "ບັນທຶກການໂທທີ່ເກົ່າກວ່ານີ້ຈະຖືກລຶບ ຄືກັບຂໍ້ຄວາມທີ່ຫາຍໄປ. ການໂທທີ່ຂາດຍັງສະແດງຢູ່ໃນແຊັດຈົນກວ່າຂໍ້ຄວາມຂອງມັນຈະຫາຍໄປ.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "ປະຫວັດການໂທຈະຖືກເກັບໄວ້ຈົນກວ່າຈະລຶບ",
   "chats.callLogOn": "ບັນທຶກການໂທຈະຖືກລຶບຫຼັງຈາກ {length}",
   "chats.fullQuality": "ສົ່ງຮູບໃນຄຸນນະພາບເຕັມ",
@@ -462,20 +460,20 @@ export const lo: Translation<typeof en> = {
   "storage.lessData": "ໃຊ້ຂໍ້ມູນໜ້ອຍລົງສຳລັບການໂທ",
   "storage.lessDataOn": "ຄຸນນະພາບຕ່ຳລົງ, ຂໍ້ມູນໜ້ອຍລົງ",
   "storage.lessDataOff": "ຄຸນນະພາບເຕັມ",
-  "storage.lessDataNote": "ຫຼຸດຄຸນນະພາບພາບ ແລະ ສຽງຂອງການໂທ ເພື່ອໃຊ້ຂໍ້ມູນມືຖືໜ້ອຍລົງ. ມີຜົນຕັ້ງແຕ່ການໂທຄັ້ງຕໍ່ໄປ.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "ການໃຊ້ເຄືອຂ່າຍ",
-  "storage.usageNote": "ສິ່ງທີ່ບຣາວເຊີນີ້ໄດ້ສົ່ງ ແລະ ຮັບນັບຕັ້ງແຕ່ {date}. ການໂທບໍ່ນັບລວມ: ສຽງ ແລະ ພາບຂອງມັນຜ່ານໄປລະຫວ່າງອຸປະກອນໂດຍກົງ.",
-  "storage.resetUsage": "ລີເຊັດຕົວນັບ",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "ປົກປ້ອງທີ່ຢູ່ IP ໃນການໂທ",
-  "privacy.protectIpSub": "ການໂທຂອງທ່ານຈະຜ່ານລີເລຂອງ Parley, ສະນັ້ນຄົນທີ່ທ່ານໂທຫາຈະບໍ່ເຫັນທີ່ຢູ່ IP ຂອງທ່ານ. ຄຸນນະພາບການໂທອາດຈະຫຼຸດລົງເລັກນ້ອຍ.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "ອະນຸຍາດເອັບເຟັກກ້ອງ",
-  "privacy.cameraEffectsSub": "ຟິວເຕີ ແລະ ພື້ນຫຼັງສຳລັບກ້ອງຂອງທ່ານໃນການໂທວິດີໂອ. ເມື່ອປິດ, ປຸ່ມເອັບເຟັກຈະຖືກເຊື່ອງ.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "ການໂທຈາກຄົນທີ່ບໍ່ຮູ້ຈັກ",
-  "privacy.callFilteringNote": "ຄົນທີ່ບໍ່ຮູ້ຈັກແມ່ນຄົນທີ່ບໍ່ຢູ່ໃນຜູ້ຕິດຕໍ່ຂອງທ່ານ. ການໂທຈາກຜູ້ຕິດຕໍ່ຂອງທ່ານຈະດັງສະເໝີ.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "ດັງຕາມປົກກະຕິ",
   "privacy.filterNeverSub": "ທຸກຄົນທີ່ສາມາດໂທຫາທ່ານໄດ້ຈະດັງຕາມປົກກະຕິ.",
   "privacy.filterAsk": "ຖາມວ່າເຂົາເຈົ້າໂທມາເພື່ອຫຍັງ",
-  "privacy.filterAskSub": "ເຂົາເຈົ້າຈະຖືກຂໍໃຫ້ບອກວ່າເຂົາເຈົ້າແມ່ນໃຜ ແລະ ໂທມາເພື່ອຫຍັງ. ທ່ານຈະເຫັນຄຳເວົ້າຂອງເຂົາເຈົ້າເມື່ອສາຍດັງ, ແລະ ຕັດສິນໃຈວ່າຈະຮັບສາຍຫຼືບໍ່.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "ຊື່ ແລະ ຮູບຂອງທ່ານ, ແຊັດທີ່ຈະນຳເຂົ້າ ແລະ ການແຈ້ງເຕືອນ",
   "help.a4": "ເປີດ ການໂທ ແລ້ວແຕະ “ນັດ”, ຫຼື ແຕະ “ນັດ” ໃນຂໍ້ມູນຂອງໃຜຜູ້ໜຶ່ງ. ເລືອກວ່າກັບໃຜ, ມື້ ແລະ ເວລາ. Parley ຈະເຕືອນທ່ານກ່ອນຫ້ານາທີ, ແລະ ການໂທຈະເລີ່ມຈາກບັດຂອງມັນຢູ່ໃຕ້ “ທີ່ຈະມາເຖິງ”.",
   "help.a5": "ແຕະປຸ່ມໂທໃນກຸ່ມ. ການໂທສຽງ ຫຼື ວິດີໂອຈະດັງຫາທຸກຄົນໃນກຸ່ມທີ່ຫວ່າງ; ແຊັດສຽງບໍ່ດັງຫາໃຜ ແລະ ຄົນອື່ນເຂົ້າຮ່ວມໄດ້ເມື່ອຕ້ອງການ. ທຸກຄົນໃນກຸ່ມສາມາດເຂົ້າຮ່ວມການໂທທີ່ກຳລັງດຳເນີນຢູ່ຈາກແບນເນີທາງເທິງຂອງແຊັດ. ສູງສຸດ 16 ຄົນ.",
@@ -502,7 +500,7 @@ export const lo: Translation<typeof en> = {
   "qr.reading": "ກຳລັງອ່ານຮູບ…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -519,7 +517,7 @@ export const lo: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -533,7 +531,7 @@ export const lo: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -543,7 +541,7 @@ export const lo: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -600,7 +598,7 @@ export const lo: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -728,4 +726,15 @@ export const lo: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "ກຳລັງກຽມການດາວໂຫຼດຂອງທ່ານ",
 };

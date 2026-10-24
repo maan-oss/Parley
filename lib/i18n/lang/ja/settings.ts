@@ -65,7 +65,7 @@ export const ja: Translation<typeof en> = {
   "notify.testNone": "通知を設定しているデバイスはまだありません。",
   "notify.testBody": "このデバイスで通知は正常に動作しています。",
   "privacy.messagesQuestion": "あなたにメッセージを送れる人",
-  "privacy.messagesNote": "あなたにメッセージを送れない人がチャットを始めようとすると、その旨が伝えられます。すでに共有しているチャットは、そのまま開いたままです。",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "あなたとチャットを始められる人はいません",
   "backup.sub": "パスフレーズでしか開けないファイルに、メッセージを保存します",
   "backup.saveTitle": "バックアップを保存",
@@ -184,7 +184,7 @@ export const ja: Translation<typeof en> = {
   "twoStep.passwordLabel": "2 段階認証をオフにするためのパスワード",
   "twoStep.turnOff": "オフにする",
   "twoStep.turnOffButton": "2 段階認証をオフにする",
-  "twoStep.setupText": "このキーを認証アプリ（Google Authenticator、1Password、Authy など）に追加し、表示される 6 桁のコードを入力してください。",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "設定キーをコピー",
   "twoStep.keyCopied": "設定キーをコピーしました",
   "twoStep.codePlaceholder": "6 桁のコード",
@@ -203,7 +203,6 @@ export const ja: Translation<typeof en> = {
   "recovery.saved": "保存しました",
   "data.download": "自分のデータをダウンロード",
   "data.downloadSub": "チャット、通話、ステータス、設定、メディアを含む ZIP ファイル",
-  "data.preparing": "ダウンロードを準備しています",
   "deleteAccount.row": "アカウントを削除",
   "deleteAccount.rowSub": "プロフィール、あなたが始めたチャット、データを削除します",
   "deleteAccount.title": "アカウントを削除しますか？",
@@ -217,17 +216,17 @@ export const ja: Translation<typeof en> = {
   "visibility.nobody": "誰にも公開しない",
   "privacy.lastSeen": "最後にオンラインだった時刻",
   "privacy.lastSeenQuestion": "最後にオンラインだった時刻を見られる人",
-  "privacy.lastSeenNote": "「誰にも公開しない」を選ぶと、他の人の最後にオンラインだった時刻も見られなくなります。",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "プロフィール写真",
   "privacy.photoQuestion": "プロフィール写真を見られる人",
   "privacy.about": "自己紹介",
   "privacy.aboutQuestion": "自己紹介を見られる人",
   "privacy.groups": "グループ",
   "privacy.groupsQuestion": "あなたをグループに追加できる人",
-  "privacy.groupsNote": "あなたを追加できない人には、その旨が伝えられます。代わりに、参加用のリンクを送ることができます。",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "通話",
   "privacy.silenceCalls": "不明な発信者を通知しない",
-  "privacy.silenceCallsSub": "連絡先ではない人からの通話は鳴りません。通話一覧に不在着信として表示されます。",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "メッセージ",
   "privacy.readReceipts": "既読通知",
   "privacy.readReceiptsSub": "メッセージを読んだときに、青いチェックが表示されます",
@@ -270,7 +269,7 @@ export const ja: Translation<typeof en> = {
   "chats.timerOffSub": "オフです。新しいチャットはメッセージを残します",
   "chats.timerOn": "新しいチャットは {length} で始まります",
   "chats.timerOff": "新しいチャットはメッセージを残します",
-  "chats.timerNote": "一覧に新しく追加されたチャットに適用されます。各チャットは、その情報画面から個別に変更できます。",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "アーカイブ",
   "chats.keepArchived": "アーカイブしたチャットを保持",
   "chats.keepArchivedOn": "新しいメッセージでは、アーカイブは解除されません",
@@ -282,8 +281,8 @@ export const ja: Translation<typeof en> = {
   "chats.voiceTranscripts": "ボイスメッセージの文字起こし",
   "chats.voiceTranscriptsOn": "ボイスメッセージには、文字に起こした版も一緒に送られます。",
   "chats.voiceTranscriptsOff": "ボイスメッセージは、文字に起こした版なしで送られます。",
-  "chats.voiceTranscriptsNote": "Chrome と Edge は、文字に起こすために音声を各社の音声認識サービスに送信します。そのため、文字はそのサービスから得られます。他のブラウザーでは、文字は送られません。",
-  "chats.linkPreviewsNote": "リンクを送ると、カードを作るために Parley サーバーがそのページを一度取得します。そのため、サイトから見えるのはあなたではなくサーバーです。オフにすると、送信するリンクの情報は一切取得されません。",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "履歴",
   "chats.clearAll": "すべてのチャットを消去",
   "chats.clearAllSub": "すべてのチャットを空にします。チャットは一覧に残ります。",
@@ -363,8 +362,7 @@ export const ja: Translation<typeof en> = {
   "storage.statuses": "ステータス",
   "storage.statusesValue": "自分 {mine} 件 · 他の人 {others} 件",
   "storage.calls": "通話履歴の項目",
-  "storage.note": "チャットは Parley サーバーに保存されるため、サインインしたすべての端末に表示されます。ステータスは 24 時間後に消えます。消えるメッセージは、各チャットの設定に従います。",
-  "storage.zipNote": "ZIP には、アカウント内のすべてのデータを含む JSON ファイルと、見ることができる写真、動画、ボイスメッセージ、ドキュメントが入っています。すべてを削除するには、アカウントの画面からアカウントを削除してください。",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "動きとコントラスト",
   "a11y.reduceMotion": "動きを減らす",
   "a11y.reduceMotionSub": "ほとんどのアニメーションをオフにします",
@@ -399,14 +397,14 @@ export const ja: Translation<typeof en> = {
   "wallpaper.photoRemoved": "写真を削除しました",
   "wallpaper.remove": "写真を削除",
   "privacy.seen": "ほかの人に見えるもの",
-  "privacy.seenNote": "自分の連絡先とは、チャットや通話をしたことがある人です。あなたがブロックした人には、これらのいずれも見えません。",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley のすべてのユーザー",
   "privacy.contactsSub": "チャットや通話をしたことがある人",
   "privacy.hiddenSub": "全員から非表示",
   "privacy.noAddSub": "誰もあなたを追加できません",
   "privacy.photoNote": "写真を見られない人には、イニシャルが表示されます。",
   "privacy.blockedTitle": "ブロック",
-  "privacy.blockedNote": "ブロックした人は、あなたにメッセージを送ったり通話したりできず、最終閲覧、写真、自己紹介も見られません。",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "誰かをブロックするには、その人のチャット情報を開いてください。",
   "privacy.unblock": "ブロック解除",
   "privacy.unblockName": "{name} のブロックを解除",
@@ -414,7 +412,7 @@ export const ja: Translation<typeof en> = {
   "notify.reactions": "リアクション",
   "notify.reactionsSub": "メッセージにリアクションされたとき",
   "chats.callLog": "通話履歴",
-  "chats.callLogNote": "これより古い通話ログは、消えるメッセージと同じように削除されます。不在着信は、そのメッセージが消えるまでチャットに表示されます。",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "通話履歴は削除するまで保存されます",
   "chats.callLogOn": "通話ログは {length} 後に削除されます",
   "chats.fullQuality": "写真をフル画質で送信",
@@ -460,20 +458,20 @@ export const ja: Translation<typeof en> = {
   "storage.lessData": "通話でのデータ使用量を抑える",
   "storage.lessDataOn": "低品質、データ節約",
   "storage.lessDataOff": "フル品質",
-  "storage.lessDataNote": "通話の映像と音声の品質を下げ、モバイルデータの使用量を抑えます。次の通話から適用されます。",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "ネットワーク使用量",
-  "storage.usageNote": "{date} 以降にこのブラウザで送受信したデータ量です。通話は含まれません。通話の音声と映像は端末同士で直接送られるためです。",
-  "storage.resetUsage": "カウントをリセット",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "通話で IP アドレスを保護",
-  "privacy.protectIpSub": "通話は Parley のリレーを経由するため、通話相手にあなたの IP アドレスは表示されません。通話品質が少し下がる場合があります。",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "カメラエフェクトを許可",
-  "privacy.cameraEffectsSub": "ビデオ通話でカメラにフィルターや背景を使えます。オフにするとエフェクトボタンが非表示になります。",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "不明な人からの通話",
-  "privacy.callFilteringNote": "不明な人とは、連絡先にない人のことです。連絡先からの通話は常に着信音が鳴ります。",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "通常どおり着信音を鳴らす",
   "privacy.filterNeverSub": "あなたに発信できる人からの通話は、すべて着信音が鳴ります。",
   "privacy.filterAsk": "通話の用件を尋ねる",
-  "privacy.filterAskSub": "相手に名前と通話の用件を伝えるよう求めます。着信時にその内容が表示されるので、応答するかどうかを決められます。",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "名前と写真、取り込むチャット、通知",
   "help.a4": "「通話」を開いて「予約」をタップするか、相手の情報画面で「予約」をタップします。相手、日付、時刻を選んでください。Parley が 5 分前にお知らせし、通話は「今後」にあるカードから始められます。",
   "help.a5": "グループで通話ボタンをタップします。音声通話やビデオ通話では、グループ内の応答できるメンバー全員を呼び出します。ボイスチャットでは誰も呼び出さず、ほかのメンバーは好きなときに参加できます。グループのメンバーなら誰でも、チャット上部のバナーから進行中の通話に参加できます。最大 16 人まで。",
@@ -500,7 +498,7 @@ export const ja: Translation<typeof en> = {
   "qr.reading": "写真を読み取っています…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const ja: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const ja: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const ja: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const ja: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const ja: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "ダウンロードを準備しています",
 };

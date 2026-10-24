@@ -65,7 +65,7 @@ export const mr: Translation<typeof en> = {
   "notify.testNone": "सूचनांसाठी अद्याप एकही डिव्हाइस सेट केलेले नाही.",
   "notify.testBody": "या डिव्हाइसवर सूचना काम करत आहेत.",
   "privacy.messagesQuestion": "तुम्हाला कोण संदेश पाठवू शकते",
-  "privacy.messagesNote": "जो तुम्हाला संदेश पाठवू शकत नाही, त्याने चॅट सुरू करण्याचा प्रयत्न केल्यावर त्याला तसे सांगितले जाते. तुम्ही आधीच शेअर करत असलेली चॅट उघडीच राहते.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "कोणीही तुमच्याशी चॅट सुरू करू शकत नाही",
   "backup.sub": "तुमचे संदेश अशा फाइलमध्ये ठेवा जी फक्त तुमचा पासफ्रेज उघडू शकतो",
   "backup.saveTitle": "बॅकअप सेव्ह करा",
@@ -184,7 +184,7 @@ export const mr: Translation<typeof en> = {
   "twoStep.passwordLabel": "टू-स्टेप बंद करण्यासाठी पासवर्ड",
   "twoStep.turnOff": "बंद करा",
   "twoStep.turnOffButton": "टू-स्टेप बंद करा",
-  "twoStep.setupText": "हा की एखाद्या ऑथेंटिकेटर ॲपमध्ये जोडा (Google Authenticator, 1Password, Authy), मग तो दाखवलेला सहा अंकी कोड टाका.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "सेटअप की कॉपी करा",
   "twoStep.keyCopied": "सेटअप की कॉपी झाली",
   "twoStep.codePlaceholder": "6 अंकी कोड",
@@ -203,7 +203,6 @@ export const mr: Translation<typeof en> = {
   "recovery.saved": "मी सेव्ह केला आहे",
   "data.download": "माझा डेटा डाउनलोड करा",
   "data.downloadSub": "तुमच्या चॅट, कॉल, स्टेटस, सेटिंग्ज आणि मीडियाची ZIP",
-  "data.preparing": "तुमचे डाउनलोड तयार होत आहे",
   "deleteAccount.row": "खाते हटवा",
   "deleteAccount.rowSub": "तुमची प्रोफाइल, तुम्ही सुरू केलेल्या चॅट आणि तुमचा डेटा काढला जातो",
   "deleteAccount.title": "तुमचे खाते हटवायचे?",
@@ -217,17 +216,17 @@ export const mr: Translation<typeof en> = {
   "visibility.nobody": "कोणीही नाही",
   "privacy.lastSeen": "शेवटचे ऑनलाइन पाहिले",
   "privacy.lastSeenQuestion": "तुम्ही शेवटचे ऑनलाइन कधी होता ते कोण पाहू शकते",
-  "privacy.lastSeenNote": "तुम्ही “कोणीही नाही” निवडले, तर तुम्हाला इतरांचे शेवटचे पाहिलेले वेळही दिसणार नाहीत.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "प्रोफाइल फोटो",
   "privacy.photoQuestion": "तुमचा प्रोफाइल फोटो कोण पाहू शकते",
   "privacy.about": "माहिती",
   "privacy.aboutQuestion": "तुमची माहितीची ओळ कोण पाहू शकते",
   "privacy.groups": "ग्रुप",
   "privacy.groupsQuestion": "तुम्हाला ग्रुपमध्ये कोण जोडू शकते",
-  "privacy.groupsNote": "ज्यांना तुम्हाला जोडता येत नाही त्यांना तसे सांगितले जाते, आणि ते त्याऐवजी सामील होण्यासाठी लिंक पाठवू शकतात.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "कॉल",
   "privacy.silenceCalls": "अनोळखी कॉलर शांत करा",
-  "privacy.silenceCallsSub": "तुमचे संपर्क नसलेल्या लोकांचे कॉल वाजत नाहीत. ते कॉलमध्ये चुकलेले म्हणून दिसतात.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "संदेश",
   "privacy.readReceipts": "वाचल्याच्या पावत्या",
   "privacy.readReceiptsSub": "तुम्ही संदेश वाचल्यावर निळी खूण",
@@ -270,7 +269,7 @@ export const mr: Translation<typeof en> = {
   "chats.timerOffSub": "बंद. नवीन चॅटमध्ये संदेश राहतात",
   "chats.timerOn": "नवीन चॅट {length} पासून सुरू होतात",
   "chats.timerOff": "नवीन चॅटमध्ये संदेश राहतात",
-  "chats.timerNote": "तुमच्या यादीत नवीन असलेल्या चॅटना लागू होते. प्रत्येक चॅट तिच्या माहिती स्क्रीनवरून स्वतःचा टाइमर बदलू शकते.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "आर्काइव्ह",
   "chats.keepArchived": "चॅट आर्काइव्हमध्ये ठेवा",
   "chats.keepArchivedOn": "नवीन संदेश त्या आर्काइव्हमधून काढत नाहीत",
@@ -282,8 +281,8 @@ export const mr: Translation<typeof en> = {
   "chats.voiceTranscripts": "व्हॉइस संदेशाचे मजकूर स्वरूप",
   "chats.voiceTranscriptsOn": "व्हॉइस संदेशांसोबत त्याचे लिखित स्वरूपही पाठवले जाते.",
   "chats.voiceTranscriptsOff": "व्हॉइस संदेश लिखित स्वरूपाशिवाय पाठवले जातात.",
-  "chats.voiceTranscriptsNote": "Chrome आणि Edge ते लिहून काढण्यासाठी ऑडिओ त्यांच्या स्पीच सेवेकडे पाठवतात, त्यामुळे मजकूर त्या सेवेकडून येतो. इतर ब्राउझर कोणताही मजकूर पाठवत नाहीत.",
-  "chats.linkPreviewsNote": "तुम्ही लिंक पाठवता तेव्हा, तिचे कार्ड बनवण्यासाठी Parley सर्व्हर पान एकदाच आणतो, त्यामुळे साइटला तुम्ही नाही तर सर्व्हर दिसतो. हे बंद केले तर तुम्ही पाठवलेल्या लिंकसाठी काहीही आणले जात नाही.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "इतिहास",
   "chats.clearAll": "सर्व चॅट साफ करा",
   "chats.clearAllSub": "प्रत्येक चॅट रिकामी करते. चॅट तुमच्या यादीतच राहतात.",
@@ -363,8 +362,7 @@ export const mr: Translation<typeof en> = {
   "storage.statuses": "स्टेटस",
   "storage.statusesValue": "{mine} तुमचे · {others} इतरांकडून",
   "storage.calls": "कॉल लॉगमधील नोंदी",
-  "storage.note": "तुमच्या चॅट Parley सर्व्हरवर राहतात, त्यामुळे तुम्ही साइन इन केलेल्या प्रत्येक डिव्हाइसवर त्या दिसतात. स्टेटस 24 तासांनी गायब होतात. गायब होणारे संदेश प्रत्येक चॅटच्या सेटिंगनुसार चालतात.",
-  "storage.zipNote": "ZIP मध्ये तुमच्या खात्यातील सर्व गोष्टींची JSON फाइल, आणि तुम्हाला दिसणारे फोटो, व्हिडिओ, व्हॉइस नोट्स आणि दस्तऐवज असतात. सर्वकाही काढण्यासाठी खात्यातून तुमचे खाते हटवा.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "हालचाल आणि कॉन्ट्रास्ट",
   "a11y.reduceMotion": "हालचाल कमी करा",
   "a11y.reduceMotionSub": "बहुतेक ॲनिमेशन बंद करा",
@@ -399,14 +397,14 @@ export const mr: Translation<typeof en> = {
   "wallpaper.photoRemoved": "फोटो काढला",
   "wallpaper.remove": "फोटो काढा",
   "privacy.seen": "इतरांना काय दिसते",
-  "privacy.seenNote": "माझे संपर्क म्हणजे ज्यांच्याशी तुम्ही चॅट किंवा कॉल केला आहे ते लोक. तुम्ही ब्लॉक केलेल्यांना यापैकी काहीही दिसत नाही.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley वरील कोणीही",
   "privacy.contactsSub": "ज्यांच्याशी तुम्ही चॅट किंवा कॉल केला आहे ते लोक",
   "privacy.hiddenSub": "सर्वांपासून लपवले",
   "privacy.noAddSub": "कोणीही तुम्हाला जोडू शकत नाही",
   "privacy.photoNote": "ज्यांना तुमचा फोटो दिसत नाही त्यांना तुमची आद्याक्षरे दिसतात.",
   "privacy.blockedTitle": "ब्लॉक केलेले",
-  "privacy.blockedNote": "ब्लॉक केलेले लोक तुम्हाला संदेश किंवा कॉल करू शकत नाहीत, आणि तुमचे शेवटचे पाहिलेले, फोटो किंवा माहिती पाहू शकत नाहीत.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "एखाद्याला ब्लॉक करण्यासाठी, त्याच्या चॅटची माहिती उघडा.",
   "privacy.unblock": "अनब्लॉक करा",
   "privacy.unblockName": "{name} ला अनब्लॉक करा",
@@ -414,7 +412,7 @@ export const mr: Translation<typeof en> = {
   "notify.reactions": "प्रतिक्रिया",
   "notify.reactionsSub": "कोणी तुमच्या मेसेजवर प्रतिक्रिया दिल्यावर",
   "chats.callLog": "कॉल इतिहास",
-  "chats.callLogNote": "यापेक्षा जुने कॉल लॉग गायब होणाऱ्या मेसेजसारखे हटवले जातात. मिस्ड कॉल त्याचे मेसेज गायब होईपर्यंत चॅटमध्ये दिसतो.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "कॉल इतिहास हटवेपर्यंत ठेवला जातो",
   "chats.callLogOn": "{length} नंतर कॉल लॉग हटवले जातील",
   "chats.fullQuality": "फोटो पूर्ण दर्जात पाठवा",
@@ -460,20 +458,20 @@ export const mr: Translation<typeof en> = {
   "storage.lessData": "कॉलसाठी कमी डेटा वापरा",
   "storage.lessDataOn": "कमी दर्जा, कमी डेटा",
   "storage.lessDataOff": "पूर्ण दर्जा",
-  "storage.lessDataNote": "कॉलचा चित्र आणि आवाजाचा दर्जा कमी करते, जेणेकरून कमी मोबाइल डेटा वापरला जाईल. पुढील कॉलपासून लागू होईल.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "नेटवर्क वापर",
-  "storage.usageNote": "{date} पासून या ब्राउझरने पाठवलेले आणि मिळवलेले. कॉल मोजले जात नाहीत: त्यांचा आवाज आणि चित्र थेट उपकरणांदरम्यान जातात.",
-  "storage.resetUsage": "मोजणी रीसेट करा",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "कॉलमध्ये IP पत्ता सुरक्षित ठेवा",
-  "privacy.protectIpSub": "तुमचे कॉल Parley च्या रिलेमधून जातात, त्यामुळे तुम्ही ज्यांना कॉल करता त्यांना तुमचा IP पत्ता दिसत नाही. कॉलची गुणवत्ता थोडी कमी असू शकते.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "कॅमेरा इफेक्टना परवानगी द्या",
-  "privacy.cameraEffectsSub": "व्हिडिओ कॉलमध्ये तुमच्या कॅमेऱ्यासाठी फिल्टर आणि पार्श्वभूमी. बंद केल्यास इफेक्ट बटण लपवले जाते.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "अनोळखी लोकांचे कॉल",
-  "privacy.callFilteringNote": "अनोळखी लोक म्हणजे जे तुमच्या संपर्कांमध्ये नाहीत. तुमच्या संपर्कांचे कॉल नेहमी वाजतात.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "नेहमीप्रमाणे वाजू द्या",
   "privacy.filterNeverSub": "तुम्हाला कॉल करू शकणाऱ्या प्रत्येकाचा कॉल वाजतो.",
   "privacy.filterAsk": "ते का कॉल करत आहेत ते विचारा",
-  "privacy.filterAskSub": "त्यांना ते कोण आहेत आणि का कॉल करत आहेत ते सांगायला सांगितले जाते. कॉल वाजताना तुम्हाला त्यांचे शब्द दिसतात आणि उत्तर द्यायचे की नाही ते तुम्ही ठरवता.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "तुमचे नाव आणि फोटो, आणायच्या चॅट आणि सूचना",
   "help.a4": "कॉल उघडा आणि शेड्यूल करा वर टॅप करा, किंवा एखाद्याच्या माहितीमध्ये शेड्यूल करा वर टॅप करा. कोणाला, दिवस आणि वेळ निवडा. Parley तुम्हाला पाच मिनिटे आधी आठवण करून देते, आणि कॉल येणारे खाली असलेल्या त्याच्या कार्डवरून सुरू होतो.",
   "help.a5": "ग्रुपमधील कॉल बटणावर टॅप करा. व्हॉइस किंवा व्हिडिओ कॉल ग्रुपमधील मोकळ्या असलेल्या प्रत्येकाला रिंग करतो; व्हॉइस चॅट कोणालाही रिंग करत नाही आणि इतर लोक हवे तेव्हा सामील होतात. ग्रुपमधील कोणीही चॅटच्या वरच्या बॅनरवरून सुरू असलेल्या कॉलमध्ये सामील होऊ शकतो. 16 लोकांपर्यंत.",
@@ -500,7 +498,7 @@ export const mr: Translation<typeof en> = {
   "qr.reading": "फोटो वाचत आहे…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const mr: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const mr: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const mr: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const mr: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const mr: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "तुमचे डाउनलोड तयार होत आहे",
 };

@@ -65,7 +65,7 @@ export const sw: Translation<typeof en> = {
   "notify.testNone": "Bado hakuna kifaa kilichowekwa kupokea arifa.",
   "notify.testBody": "Arifa zinafanya kazi kwenye kifaa hiki.",
   "privacy.messagesQuestion": "Nani anaweza kukutumia ujumbe",
-  "privacy.messagesNote": "Mtu asiyeweza kukutumia ujumbe anaambiwa hivyo anapojaribu kuanzisha mazungumzo. Mazungumzo unayoshiriki tayari yanabaki wazi.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Hakuna anayeweza kuanzisha mazungumzo nawe",
   "backup.sub": "Hifadhi ujumbe wako kwenye faili linalofunguliwa na nenosiri lako la siri pekee",
   "backup.saveTitle": "Hifadhi nakala rudufu",
@@ -184,7 +184,7 @@ export const sw: Translation<typeof en> = {
   "twoStep.passwordLabel": "Nenosiri la kuzima hatua mbili",
   "twoStep.turnOff": "Zima",
   "twoStep.turnOffButton": "Zima hatua mbili",
-  "twoStep.setupText": "Ongeza ufunguo huu kwenye programu ya uthibitishaji (Google Authenticator, 1Password, Authy), kisha uandike msimbo wa tarakimu sita unaoonyesha.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Nakili ufunguo wa usanidi",
   "twoStep.keyCopied": "Ufunguo wa usanidi umenakiliwa",
   "twoStep.codePlaceholder": "Msimbo wa tarakimu 6",
@@ -203,7 +203,6 @@ export const sw: Translation<typeof en> = {
   "recovery.saved": "Nimeuhifadhi",
   "data.download": "Pakua data yangu",
   "data.downloadSub": "Faili la ZIP lenye mazungumzo, simu, hali, mipangilio na midia yako",
-  "data.preparing": "Inaandaa upakuaji wako",
   "deleteAccount.row": "Futa akaunti",
   "deleteAccount.rowSub": "Inaondoa wasifu wako, mazungumzo uliyoanzisha na data yako",
   "deleteAccount.title": "Ufute akaunti yako?",
@@ -217,17 +216,17 @@ export const sw: Translation<typeof en> = {
   "visibility.nobody": "Hakuna mtu",
   "privacy.lastSeen": "Mara ya mwisho mtandaoni",
   "privacy.lastSeenQuestion": "Nani anaweza kuona ulipokuwa mtandaoni mara ya mwisho",
-  "privacy.lastSeenNote": "Ukichagua Hakuna mtu, pia hutaweza kuona nyakati za mwisho za watu wengine.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Picha ya wasifu",
   "privacy.photoQuestion": "Nani anaweza kuona picha yako ya wasifu",
   "privacy.about": "Kuhusu",
   "privacy.aboutQuestion": "Nani anaweza kuona mstari wako wa kuhusu",
   "privacy.groups": "Vikundi",
   "privacy.groupsQuestion": "Nani anaweza kukuongeza kwenye vikundi",
-  "privacy.groupsNote": "Anayeshindwa kukuongeza anaambiwa hivyo, na anaweza kukutumia kiungo cha kujiunga badala yake.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Simu",
   "privacy.silenceCalls": "Zima simu za watu wasiojulikana",
-  "privacy.silenceCallsSub": "Simu kutoka kwa watu ambao si anwani zako hazilii. Zinaonekana kwenye Simu kama zilizokosekana.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Ujumbe",
   "privacy.readReceipts": "Risiti za kusoma",
   "privacy.readReceiptsSub": "Alama za bluu unapokuwa umesoma ujumbe",
@@ -270,7 +269,7 @@ export const sw: Translation<typeof en> = {
   "chats.timerOffSub": "Imezimwa. Mazungumzo mapya yanabaki na ujumbe wake",
   "chats.timerOn": "Mazungumzo mapya yanaanza na {length}",
   "chats.timerOff": "Mazungumzo mapya yanabaki na ujumbe wake",
-  "chats.timerNote": "Inatumika kwa mazungumzo mapya kwenye orodha yako. Kila mazungumzo bado yanaweza kubadilisha kipima chake kutoka skrini yake ya taarifa.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Kumbukumbu",
   "chats.keepArchived": "Weka mazungumzo kwenye kumbukumbu",
   "chats.keepArchivedOn": "Ujumbe mpya haufunguli kumbukumbu",
@@ -282,8 +281,8 @@ export const sw: Translation<typeof en> = {
   "chats.voiceTranscripts": "Maandishi ya ujumbe wa sauti",
   "chats.voiceTranscriptsOn": "Ujumbe wa sauti unapata toleo la maandishi, linalotumwa nao.",
   "chats.voiceTranscriptsOff": "Ujumbe wa sauti unatumwa bila toleo la maandishi.",
-  "chats.voiceTranscriptsNote": "Chrome na Edge hutuma sauti kwenye huduma yao ya utambuzi wa sauti ili kuiandika, kwa hiyo maandishi yanatoka kwenye huduma hiyo. Vivinjari vingine havituma maandishi.",
-  "chats.linkPreviewsNote": "Unapotuma kiungo, seva ya Parley inapakua ukurasa mara moja ili kutengeneza kadi yake, kwa hiyo tovuti inaona seva, si wewe. Zima hili na hakuna kinachopakuliwa kwa viungo unavyotuma.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Historia",
   "chats.clearAll": "Futa mazungumzo yote",
   "chats.clearAllSub": "Inatoa ujumbe kwenye kila mazungumzo. Mazungumzo yanabaki kwenye orodha yako.",
@@ -363,8 +362,7 @@ export const sw: Translation<typeof en> = {
   "storage.statuses": "Hali",
   "storage.statusesValue": "{mine} zako · {others} kutoka kwa wengine",
   "storage.calls": "Vipengele vya kumbukumbu ya simu",
-  "storage.note": "Mazungumzo yako yanaishi kwenye seva ya Parley, kwa hiyo yanaonekana kwenye kila kifaa unachoingia. Hali zinatoweka baada ya saa 24. Ujumbe unaotoweka unafuata mpangilio wa kila mazungumzo.",
-  "storage.zipNote": "ZIP ina faili la JSON la kila kitu kwenye akaunti yako, pamoja na picha, video, ujumbe wa sauti na hati unazoweza kuona. Futa akaunti yako kutoka Akaunti ili uondoe kila kitu.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Mwendo na utofautishaji",
   "a11y.reduceMotion": "Punguza mwendo",
   "a11y.reduceMotionSub": "Zima uhuishaji mwingi",
@@ -399,14 +397,14 @@ export const sw: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Picha imeondolewa",
   "wallpaper.remove": "Ondoa picha",
   "privacy.seen": "Wengine wanaona nini",
-  "privacy.seenNote": "Anwani zangu ni watu ambao umezungumza au umepiga nao simu. Watu unaowazuia hawaoni chochote kati ya hivi.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Yeyote kwenye Parley",
   "privacy.contactsSub": "Watu ambao umezungumza au umepiga nao simu",
   "privacy.hiddenSub": "Imefichwa kwa kila mtu",
   "privacy.noAddSub": "Hakuna anayeweza kukuongeza",
   "privacy.photoNote": "Watu wasioweza kuona picha yako wanaona herufi zako za kwanza.",
   "privacy.blockedTitle": "Waliozuiwa",
-  "privacy.blockedNote": "Watu waliozuiwa hawawezi kukutumia ujumbe wala kukupigia simu, na hawawezi kuona ulipokuwa mtandaoni mara ya mwisho, picha yako au kuhusu.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Ili kumzuia mtu, fungua taarifa za mazungumzo yake.",
   "privacy.unblock": "Acha kuzuia",
   "privacy.unblockName": "Acha kumzuia {name}",
@@ -414,7 +412,7 @@ export const sw: Translation<typeof en> = {
   "notify.reactions": "Hisia",
   "notify.reactionsSub": "Mtu anapojibu ujumbe wako",
   "chats.callLog": "Historia ya simu",
-  "chats.callLogNote": "Kumbukumbu za simu zilizo za zamani kuliko hii hufutwa, kama ujumbe unaopotea. Simu uliyokosa huonekana kwenye mazungumzo hadi ujumbe wake upotee.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Historia ya simu huhifadhiwa hadi ifutwe",
   "chats.callLogOn": "Kumbukumbu za simu hufutwa baada ya {length}",
   "chats.fullQuality": "Tuma picha katika ubora kamili",
@@ -460,20 +458,20 @@ export const sw: Translation<typeof en> = {
   "storage.lessData": "Tumia data kidogo kwa simu",
   "storage.lessDataOn": "Ubora wa chini, data kidogo",
   "storage.lessDataOff": "Ubora kamili",
-  "storage.lessDataNote": "Hupunguza ubora wa picha na sauti wa simu ili zitumie data kidogo ya simu. Itaanza kutumika kwenye simu inayofuata.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Matumizi ya mtandao",
-  "storage.usageNote": "Kilichotumwa na kupokelewa na kivinjari hiki tangu {date}. Simu hazihesabiwi: sauti na picha zake hupita moja kwa moja kati ya vifaa.",
-  "storage.resetUsage": "Weka upya hesabu",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Linda anwani ya IP kwenye simu",
-  "privacy.protectIpSub": "Simu zako zinapitia seva ya kupitisha ya Parley, kwa hiyo watu unaowapigia hawawezi kuona anwani yako ya IP. Ubora wa simu unaweza kupungua kidogo.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Ruhusu madoido ya kamera",
-  "privacy.cameraEffectsSub": "Vichujio na mandhari ya nyuma kwa kamera yako kwenye simu za video. Ukizima, kitufe cha madoido kinafichwa.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Simu kutoka kwa watu wasiojulikana",
-  "privacy.callFilteringNote": "Watu wasiojulikana ni watu ambao si anwani zako. Simu kutoka kwa anwani zako zinalia kila wakati.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Zilie kama kawaida",
   "privacy.filterNeverSub": "Simu za yeyote anayeweza kukupigia zinalia kama kawaida.",
   "privacy.filterAsk": "Uliza kwa nini wanapiga simu",
-  "privacy.filterAskSub": "Wanaombwa waseme wao ni nani na kwa nini wanapiga simu. Unaona maneno yao simu ikilia, kisha unaamua kama ujibu.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Jina na picha yako, mazungumzo ya kuleta, na arifa",
   "help.a4": "Fungua Simu kisha uguse Panga, au uguse Panga kwenye taarifa za mtu. Chagua nani, siku na saa. Parley inakukumbusha dakika tano kabla, na simu inaanza kutoka kwenye kadi yake chini ya Zijazo.",
   "help.a5": "Gusa kitufe cha simu kwenye kikundi. Simu ya sauti au video inampigia kila mtu kwenye kikundi aliye huru; gumzo la sauti halimpigii mtu yeyote na wengine hujiunga wanapotaka. Mtu yeyote kwenye kikundi anaweza kujiunga na simu inayoendelea kupitia bango lililo juu ya mazungumzo. Hadi watu 16.",
@@ -500,7 +498,7 @@ export const sw: Translation<typeof en> = {
   "qr.reading": "Inasoma picha…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const sw: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const sw: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const sw: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const sw: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const sw: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Inaandaa upakuaji wako",
 };

@@ -65,7 +65,7 @@ export const da: Translation<typeof en> = {
   "notify.testNone": "Der er endnu ingen enhed, der er sat op til notifikationer.",
   "notify.testBody": "Notifikationer virker på denne enhed.",
   "privacy.messagesQuestion": "Hvem kan skrive til dig",
-  "privacy.messagesNote": "Nogen, der ikke kan skrive til dig, får besked om det, når de prøver at starte en chat. En chat, du allerede deler, forbliver åben.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Ingen kan starte en chat med dig",
   "backup.sub": "Gem dine beskeder i en fil, som kun din adgangssætning kan åbne",
   "backup.saveTitle": "Gem en backup",
@@ -184,7 +184,7 @@ export const da: Translation<typeof en> = {
   "twoStep.passwordLabel": "Adgangskode for at slå to-trinsbekræftelse fra",
   "twoStep.turnOff": "Slå fra",
   "twoStep.turnOffButton": "Slå to-trinsbekræftelse fra",
-  "twoStep.setupText": "Tilføj denne nøgle til en godkendelsesapp (Google Authenticator, 1Password, Authy), og skriv derefter den seks-cifrede kode, den viser.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopiér opsætningsnøgle",
   "twoStep.keyCopied": "Opsætningsnøgle kopieret",
   "twoStep.codePlaceholder": "6-cifret kode",
@@ -203,7 +203,6 @@ export const da: Translation<typeof en> = {
   "recovery.saved": "Jeg har gemt den",
   "data.download": "Hent mine data",
   "data.downloadSub": "En ZIP med dine chats, opkald, statusser, indstillinger og medier",
-  "data.preparing": "Forbereder din download",
   "deleteAccount.row": "Slet konto",
   "deleteAccount.rowSub": "Fjerner din profil, de chats du har startet, og dine data",
   "deleteAccount.title": "Slet din konto?",
@@ -217,17 +216,17 @@ export const da: Translation<typeof en> = {
   "visibility.nobody": "Ingen",
   "privacy.lastSeen": "Sidst set online",
   "privacy.lastSeenQuestion": "Hvem kan se, hvornår du sidst var online",
-  "privacy.lastSeenNote": "Hvis du vælger Ingen, kan du heller ikke se andres sidst-set-tidspunkter.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profilbillede",
   "privacy.photoQuestion": "Hvem kan se dit profilbillede",
   "privacy.about": "Om",
   "privacy.aboutQuestion": "Hvem kan se din om-linje",
   "privacy.groups": "Grupper",
   "privacy.groupsQuestion": "Hvem kan tilføje dig til grupper",
-  "privacy.groupsNote": "Alle, der ikke kan tilføje dig, får besked om det og kan i stedet sende dig et link, så du kan deltage.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Opkald",
   "privacy.silenceCalls": "Gør ukendte opkaldere lydløse",
-  "privacy.silenceCallsSub": "Opkald fra personer, der ikke er dine kontakter, ringer ikke. De vises i Opkald som ubesvarede.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Beskeder",
   "privacy.readReceipts": "Læsekvitteringer",
   "privacy.readReceiptsSub": "Blå flueben, når du har læst en besked",
@@ -270,7 +269,7 @@ export const da: Translation<typeof en> = {
   "chats.timerOffSub": "Fra. Nye chats beholder deres beskeder",
   "chats.timerOn": "Nye chats starter med {length}",
   "chats.timerOff": "Nye chats beholder deres beskeder",
-  "chats.timerNote": "Gælder for chats, der er nye på din liste. Hver chat kan stadig selv ændre sin timer fra sin infoskærm.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arkiv",
   "chats.keepArchived": "Behold chats i arkivet",
   "chats.keepArchivedOn": "Nye beskeder henter dem ikke ud af arkivet",
@@ -282,8 +281,8 @@ export const da: Translation<typeof en> = {
   "chats.voiceTranscripts": "Udskrifter af talebeskeder",
   "chats.voiceTranscriptsOn": "Talebeskeder får en skriftlig version, sendt sammen med dem.",
   "chats.voiceTranscriptsOff": "Talebeskeder sendes uden en skriftlig version.",
-  "chats.voiceTranscriptsNote": "Chrome og Edge sender lyden til deres talegenkendelsestjeneste for at skrive den ned, så teksten kommer fra den tjeneste. Andre browsere sender ingen tekst.",
-  "chats.linkPreviewsNote": "Når du sender et link, henter Parley-serveren siden én gang for at lave dens kort, så siden ser serveren, ikke dig. Slår du dette fra, hentes intet for links, du sender.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Historik",
   "chats.clearAll": "Ryd alle chats",
   "chats.clearAllSub": "Tømmer hver chat. Chatsene bliver på din liste.",
@@ -363,8 +362,7 @@ export const da: Translation<typeof en> = {
   "storage.statuses": "Statusser",
   "storage.statusesValue": "{mine} dine · {others} fra andre",
   "storage.calls": "Poster i opkaldsloggen",
-  "storage.note": "Dine chats ligger på Parley-serveren, så de vises på hver enhed, du logger ind på. Statusser forsvinder efter 24 timer. Forsvindende beskeder følger hver chats indstilling.",
-  "storage.zipNote": "ZIP-filen indeholder en JSON-fil med alt på din konto og de billeder, videoer, talebeskeder og dokumenter, du kan se. Slet din konto under Konto for at fjerne alt.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Bevægelse og kontrast",
   "a11y.reduceMotion": "Reducér bevægelse",
   "a11y.reduceMotionSub": "Slå de fleste animationer fra",
@@ -399,14 +397,14 @@ export const da: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Billede fjernet",
   "wallpaper.remove": "Fjern billede",
   "privacy.seen": "Hvad andre ser",
-  "privacy.seenNote": "Mine kontakter er personer, du har chattet eller ringet med. Personer, du blokerer, ser ingen af disse oplysninger.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Alle på Parley",
   "privacy.contactsSub": "Personer, du har chattet eller ringet med",
   "privacy.hiddenSub": "Skjult for alle",
   "privacy.noAddSub": "Ingen kan tilføje dig",
   "privacy.photoNote": "Personer, der ikke kan se dit billede, ser dine initialer.",
   "privacy.blockedTitle": "Blokeret",
-  "privacy.blockedNote": "Blokerede personer kan ikke skrive eller ringe til dig, og de kan ikke se din sidst-set-tid, dit billede eller din om-linje.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "For at blokere nogen skal du åbne deres chatinfo.",
   "privacy.unblock": "Fjern blokering",
   "privacy.unblockName": "Fjern blokering af {name}",
@@ -414,7 +412,7 @@ export const da: Translation<typeof en> = {
   "notify.reactions": "Reaktioner",
   "notify.reactionsSub": "Når nogen reagerer på din besked",
   "chats.callLog": "Opkaldshistorik",
-  "chats.callLogNote": "Opkaldslogs, der er ældre end dette, slettes på samme måde som forsvindende beskeder. Et ubesvaret opkald vises stadig i chatten, indtil dets beskeder forsvinder.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Opkaldshistorik gemmes, indtil den slettes",
   "chats.callLogOn": "Opkaldslogs slettes efter {length}",
   "chats.fullQuality": "Send billeder i fuld kvalitet",
@@ -460,20 +458,20 @@ export const da: Translation<typeof en> = {
   "storage.lessData": "Brug mindre data til opkald",
   "storage.lessDataOn": "Lavere kvalitet, mindre data",
   "storage.lessDataOff": "Fuld kvalitet",
-  "storage.lessDataNote": "Sænker billed- og lydkvaliteten i opkald, så de bruger mindre mobildata. Gælder fra dit næste opkald.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Netværksforbrug",
-  "storage.usageNote": "Hvad denne browser har sendt og modtaget siden {date}. Opkald tælles ikke med: deres lyd og billede går direkte mellem enhederne.",
-  "storage.resetUsage": "Nulstil tællerne",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Beskyt IP-adresse i opkald",
-  "privacy.protectIpSub": "Dine opkald går gennem Parleys relæserver, så de personer, du ringer til, ikke kan se din IP-adresse. Opkaldskvaliteten kan være lidt lavere.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Tillad kameraeffekter",
-  "privacy.cameraEffectsSub": "Filtre og baggrunde til dit kamera i videoopkald. Når det er slået fra, skjules effektknappen.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Opkald fra ukendte personer",
-  "privacy.callFilteringNote": "Ukendte personer er personer, der ikke er i dine kontakter. Opkald fra dine kontakter ringer altid.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Ring som normalt",
   "privacy.filterNeverSub": "Alle, der kan ringe til dig, kommer igennem.",
   "privacy.filterAsk": "Spørg, hvorfor de ringer",
-  "privacy.filterAskSub": "De bliver bedt om at sige, hvem de er, og hvorfor de ringer. Du ser deres ord, når det ringer, og beslutter, om du vil svare.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Dit navn og billede, chats, der skal importeres, og notifikationer",
   "help.a4": "Åbn Opkald, og tryk på Planlæg, eller tryk på Planlæg i en persons info. Vælg hvem, en dag og et tidspunkt. Parley minder dig om det fem minutter før, og opkaldet starter fra dets kort under Kommende.",
   "help.a5": "Tryk på opkaldsknappen i en gruppe. Et tale- eller videoopkald ringer til alle i gruppen, der har tid; en talechat ringer ikke til nogen, og andre deltager, når de har lyst. Alle i gruppen kan deltage i et igangværende opkald fra banneret øverst i chatten. Op til 16 personer.",
@@ -500,7 +498,7 @@ export const da: Translation<typeof en> = {
   "qr.reading": "Læser billedet…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const da: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const da: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const da: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const da: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const da: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Forbereder din download",
 };

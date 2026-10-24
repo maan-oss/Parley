@@ -65,7 +65,7 @@ export const ms: Translation<typeof en> = {
   "notify.testNone": "Belum ada peranti yang disediakan untuk amaran.",
   "notify.testBody": "Amaran berfungsi pada peranti ini.",
   "privacy.messagesQuestion": "Siapa boleh menghantar mesej kepada anda",
-  "privacy.messagesNote": "Seseorang yang tidak boleh menghantar mesej kepada anda akan diberitahu apabila mereka cuba memulakan sembang. Sembang yang telah anda kongsi kekal terbuka.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Tiada sesiapa boleh memulakan sembang dengan anda",
   "backup.sub": "Simpan mesej anda dalam fail yang hanya boleh dibuka dengan frasa laluan anda",
   "backup.saveTitle": "Simpan sandaran",
@@ -184,7 +184,7 @@ export const ms: Translation<typeof en> = {
   "twoStep.passwordLabel": "Kata laluan untuk mematikan pengesahan dua langkah",
   "twoStep.turnOff": "Matikan",
   "twoStep.turnOffButton": "Matikan pengesahan dua langkah",
-  "twoStep.setupText": "Tambahkan kunci ini pada aplikasi pengesahan (Google Authenticator, 1Password, Authy), kemudian taip kod enam digit yang dipaparkan.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Salin kunci persediaan",
   "twoStep.keyCopied": "Kunci persediaan disalin",
   "twoStep.codePlaceholder": "Kod 6 digit",
@@ -203,7 +203,6 @@ export const ms: Translation<typeof en> = {
   "recovery.saved": "Saya telah menyimpannya",
   "data.download": "Muat turun data saya",
   "data.downloadSub": "Fail ZIP sembang, panggilan, status, tetapan dan media anda",
-  "data.preparing": "Menyediakan muat turun anda",
   "deleteAccount.row": "Padam akaun",
   "deleteAccount.rowSub": "Mengalih keluar profil anda, sembang yang anda mulakan dan data anda",
   "deleteAccount.title": "Padam akaun anda?",
@@ -217,17 +216,17 @@ export const ms: Translation<typeof en> = {
   "visibility.nobody": "Tiada sesiapa",
   "privacy.lastSeen": "Kali terakhir dalam talian",
   "privacy.lastSeenQuestion": "Siapa boleh melihat bila anda kali terakhir dalam talian",
-  "privacy.lastSeenNote": "Jika anda memilih Tiada sesiapa, anda juga tidak boleh melihat masa kali terakhir dilihat orang lain.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Foto profil",
   "privacy.photoQuestion": "Siapa boleh melihat foto profil anda",
   "privacy.about": "Perihal",
   "privacy.aboutQuestion": "Siapa boleh melihat baris perihal anda",
   "privacy.groups": "Kumpulan",
   "privacy.groupsQuestion": "Siapa boleh menambah anda ke dalam kumpulan",
-  "privacy.groupsNote": "Sesiapa yang tidak boleh menambah anda akan diberitahu, dan boleh menghantar pautan kepada anda untuk menyertai sebaliknya.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Panggilan",
   "privacy.silenceCalls": "Senyapkan pemanggil tidak dikenali",
-  "privacy.silenceCallsSub": "Panggilan daripada orang yang bukan kenalan anda tidak berdering. Ia dipaparkan dalam Panggilan sebagai tidak dijawab.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Mesej",
   "privacy.readReceipts": "Resit baca",
   "privacy.readReceiptsSub": "Tanda biru apabila anda telah membaca mesej",
@@ -270,7 +269,7 @@ export const ms: Translation<typeof en> = {
   "chats.timerOffSub": "Mati. Sembang baharu mengekalkan mesejnya",
   "chats.timerOn": "Sembang baharu bermula dengan {length}",
   "chats.timerOff": "Sembang baharu mengekalkan mesej mereka",
-  "chats.timerNote": "Terpakai untuk sembang yang baharu dalam senarai anda. Setiap sembang tetap boleh menukar pemasanya sendiri daripada skrin maklumatnya.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arkib",
   "chats.keepArchived": "Kekalkan sembang diarkibkan",
   "chats.keepArchivedOn": "Mesej baharu tidak menyahkan arkibnya",
@@ -282,8 +281,8 @@ export const ms: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transkrip mesej suara",
   "chats.voiceTranscriptsOn": "Mesej suara mendapat versi bertulis, dihantar bersamanya.",
   "chats.voiceTranscriptsOff": "Mesej suara dihantar tanpa versi bertulis.",
-  "chats.voiceTranscriptsNote": "Chrome dan Edge menghantar audio ke perkhidmatan pertuturan mereka untuk menulisnya, jadi teks datang daripada perkhidmatan itu. Pelayar lain tidak menghantar teks.",
-  "chats.linkPreviewsNote": "Apabila anda menghantar pautan, pelayan Parley mengambil halaman itu sekali untuk membuat kadnya, jadi laman itu melihat pelayan, bukan anda. Matikan ini dan tiada apa-apa diambil untuk pautan yang anda hantar.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Sejarah",
   "chats.clearAll": "Kosongkan semua sembang",
   "chats.clearAllSub": "Mengosongkan setiap sembang. Sembang kekal dalam senarai anda.",
@@ -363,8 +362,7 @@ export const ms: Translation<typeof en> = {
   "storage.statuses": "Status",
   "storage.statusesValue": "{mine} milik anda · {others} daripada orang lain",
   "storage.calls": "Entri log panggilan",
-  "storage.note": "Sembang anda berada di pelayan Parley, jadi ia muncul pada setiap peranti yang anda log masuk. Status hilang selepas 24 jam. Mesej yang hilang sendiri mengikut tetapan setiap sembang.",
-  "storage.zipNote": "Fail ZIP mengandungi fail JSON bagi setiap perkara dalam akaun anda, serta foto, video, nota suara dan dokumen yang boleh anda lihat. Padam akaun anda daripada Akaun untuk mengalih keluar segalanya.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Pergerakan dan kontras",
   "a11y.reduceMotion": "Kurangkan pergerakan",
   "a11y.reduceMotionSub": "Matikan kebanyakan animasi",
@@ -399,14 +397,14 @@ export const ms: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Foto dialih keluar",
   "wallpaper.remove": "Alih keluar foto",
   "privacy.seen": "Apa yang dilihat orang lain",
-  "privacy.seenNote": "Kenalan saya ialah orang yang anda pernah bersembang atau memanggil. Orang yang anda sekat tidak melihat apa-apa daripada ini.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Sesiapa sahaja di Parley",
   "privacy.contactsSub": "Orang yang anda pernah bersembang atau memanggil",
   "privacy.hiddenSub": "Disembunyikan daripada semua orang",
   "privacy.noAddSub": "Tiada sesiapa boleh menambah anda",
   "privacy.photoNote": "Orang yang tidak dapat melihat foto anda akan melihat inisial anda.",
   "privacy.blockedTitle": "Disekat",
-  "privacy.blockedNote": "Orang yang disekat tidak boleh menghantar mesej atau memanggil anda, dan tidak dapat melihat kali terakhir dilihat, foto atau perihal anda.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Untuk menyekat seseorang, buka maklumat sembang mereka.",
   "privacy.unblock": "Nyahsekat",
   "privacy.unblockName": "Nyahsekat {name}",
@@ -414,7 +412,7 @@ export const ms: Translation<typeof en> = {
   "notify.reactions": "Reaksi",
   "notify.reactionsSub": "Apabila seseorang bertindak balas kepada mesej anda",
   "chats.callLog": "Sejarah panggilan",
-  "chats.callLogNote": "Log panggilan yang lebih lama daripada ini dipadam, sama seperti mesej yang hilang. Panggilan tidak dijawab masih ditunjukkan dalam sembangnya sehingga mesejnya hilang.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Sejarah panggilan disimpan sehingga dipadamkan",
   "chats.callLogOn": "Log panggilan dipadam selepas {length}",
   "chats.fullQuality": "Hantar foto dalam kualiti penuh",
@@ -460,20 +458,20 @@ export const ms: Translation<typeof en> = {
   "storage.lessData": "Gunakan data kurang untuk panggilan",
   "storage.lessDataOn": "Kualiti lebih rendah, data kurang",
   "storage.lessDataOff": "Kualiti penuh",
-  "storage.lessDataNote": "Mengurangkan kualiti gambar dan bunyi panggilan supaya menggunakan data mudah alih yang kurang. Berkuat kuasa dari panggilan seterusnya.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Penggunaan rangkaian",
-  "storage.usageNote": "Apa yang dihantar dan diterima oleh pelayar ini sejak {date}. Panggilan tidak dikira: bunyi dan gambarnya terus antara peranti.",
-  "storage.resetUsage": "Tetapkan semula kiraan",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Lindungi alamat IP dalam panggilan",
-  "privacy.protectIpSub": "Panggilan anda melalui geganti Parley, jadi orang yang anda panggil tidak dapat melihat alamat IP anda. Kualiti panggilan mungkin sedikit rendah.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Benarkan kesan kamera",
-  "privacy.cameraEffectsSub": "Penapis dan latar belakang untuk kamera anda dalam panggilan video. Jika dimatikan, butang kesan disembunyikan.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Panggilan daripada orang tidak dikenali",
-  "privacy.callFilteringNote": "Orang tidak dikenali ialah orang yang tiada dalam kenalan anda. Panggilan daripada kenalan anda sentiasa berdering.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Berdering seperti biasa",
   "privacy.filterNeverSub": "Panggilan daripada sesiapa yang boleh memanggil anda akan berdering.",
   "privacy.filterAsk": "Tanya sebab mereka memanggil",
-  "privacy.filterAskSub": "Mereka diminta menyatakan siapa mereka dan sebab mereka memanggil. Anda melihat kata-kata mereka semasa telefon berdering, dan memutuskan sama ada mahu menjawab.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Nama dan foto anda, sembang untuk dibawa masuk dan pemberitahuan",
   "help.a4": "Buka Panggilan dan ketik Jadualkan, atau ketik Jadualkan dalam maklumat seseorang. Pilih siapa, hari dan masa. Parley mengingatkan anda lima minit sebelumnya, dan panggilan bermula daripada kadnya di bawah Akan datang.",
   "help.a5": "Ketik butang panggilan dalam kumpulan. Panggilan suara atau video berdering kepada semua orang di dalamnya yang lapang; sembang suara tidak berdering kepada sesiapa dan orang lain menyertai bila-bila masa mereka mahu. Sesiapa dalam kumpulan boleh menyertai panggilan yang sedang berlangsung daripada sepanduk di bahagian atas sembang. Sehingga 16 orang.",
@@ -500,7 +498,7 @@ export const ms: Translation<typeof en> = {
   "qr.reading": "Sedang membaca foto…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const ms: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const ms: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const ms: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const ms: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const ms: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Menyediakan muat turun anda",
 };

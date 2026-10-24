@@ -65,7 +65,7 @@ export const ml: Translation<typeof en> = {
   "notify.testNone": "അലേർട്ടുകൾക്കായി ഇതുവരെ ഉപകരണമൊന്നും സജ്ജീകരിച്ചിട്ടില്ല.",
   "notify.testBody": "ഈ ഉപകരണത്തിൽ അലേർട്ടുകൾ പ്രവർത്തിക്കുന്നു.",
   "privacy.messagesQuestion": "ആർക്ക് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാം",
-  "privacy.messagesNote": "നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാൻ കഴിയാത്ത ഒരാൾ ചാറ്റ് തുടങ്ങാൻ ശ്രമിക്കുമ്പോൾ അത് അവരെ അറിയിക്കും. നിങ്ങൾ ഇതിനകം പങ്കിടുന്ന ചാറ്റ് തുറന്നുതന്നെയിരിക്കും.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "ആർക്കും നിങ്ങളുമായി ചാറ്റ് തുടങ്ങാനാകില്ല",
   "backup.sub": "നിങ്ങളുടെ പാസ്‌ഫ്രേസ് മാത്രം തുറക്കുന്ന ഒരു ഫയലിൽ സന്ദേശങ്ങൾ സൂക്ഷിക്കുക",
   "backup.saveTitle": "ബാക്കപ്പ് സേവ് ചെയ്യുക",
@@ -184,7 +184,7 @@ export const ml: Translation<typeof en> = {
   "twoStep.passwordLabel": "ടു-സ്റ്റെപ് ഓഫ് ചെയ്യാനുള്ള പാസ്‌വേഡ്",
   "twoStep.turnOff": "ഓഫ് ചെയ്യുക",
   "twoStep.turnOffButton": "ടു-സ്റ്റെപ് ഓഫ് ചെയ്യുക",
-  "twoStep.setupText": "ഈ കീ ഒരു ഓതന്റിക്കേറ്റർ ആപ്പിൽ (Google Authenticator, 1Password, Authy) ചേർക്കുക, തുടർന്ന് അത് കാണിക്കുന്ന ആറക്ക കോഡ് ടൈപ്പ് ചെയ്യുക.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "സെറ്റപ്പ് കീ കോപ്പി ചെയ്യുക",
   "twoStep.keyCopied": "സെറ്റപ്പ് കീ കോപ്പി ചെയ്തു",
   "twoStep.codePlaceholder": "6 അക്ക കോഡ്",
@@ -203,7 +203,6 @@ export const ml: Translation<typeof en> = {
   "recovery.saved": "ഞാൻ സേവ് ചെയ്തു",
   "data.download": "എന്റെ ഡാറ്റ ഡൗൺലോഡ് ചെയ്യുക",
   "data.downloadSub": "നിങ്ങളുടെ ചാറ്റുകൾ, കോളുകൾ, സ്റ്റാറ്റസുകൾ, സെറ്റിംഗ്സ്, മീഡിയ എന്നിവയുടെ ZIP",
-  "data.preparing": "നിങ്ങളുടെ ഡൗൺലോഡ് തയ്യാറാക്കുന്നു",
   "deleteAccount.row": "അക്കൗണ്ട് ഡിലീറ്റ് ചെയ്യുക",
   "deleteAccount.rowSub": "നിങ്ങളുടെ പ്രൊഫൈലും നിങ്ങൾ തുടങ്ങിയ ചാറ്റുകളും ഡാറ്റയും നീക്കം ചെയ്യും",
   "deleteAccount.title": "നിങ്ങളുടെ അക്കൗണ്ട് ഡിലീറ്റ് ചെയ്യണോ?",
@@ -217,17 +216,17 @@ export const ml: Translation<typeof en> = {
   "visibility.nobody": "ആരുമില്ല",
   "privacy.lastSeen": "അവസാനം ഓൺലൈനിൽ കണ്ടത്",
   "privacy.lastSeenQuestion": "നിങ്ങൾ അവസാനം ഓൺലൈനിൽ ഉണ്ടായിരുന്നത് ആർക്ക് കാണാം",
-  "privacy.lastSeenNote": "ആരുമില്ല എന്ന് തിരഞ്ഞെടുത്താൽ, മറ്റുള്ളവരുടെ അവസാനം കണ്ട സമയവും നിങ്ങൾക്ക് കാണാനാകില്ല.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "പ്രൊഫൈൽ ഫോട്ടോ",
   "privacy.photoQuestion": "നിങ്ങളുടെ പ്രൊഫൈൽ ഫോട്ടോ ആർക്ക് കാണാം",
   "privacy.about": "വിവരം",
   "privacy.aboutQuestion": "നിങ്ങളുടെ വിവര വരി ആർക്ക് കാണാം",
   "privacy.groups": "ഗ്രൂപ്പുകൾ",
   "privacy.groupsQuestion": "ആർക്ക് നിങ്ങളെ ഗ്രൂപ്പുകളിൽ ചേർക്കാം",
-  "privacy.groupsNote": "നിങ്ങളെ ചേർക്കാൻ കഴിയാത്ത ആരെയും അത് അറിയിക്കും, പകരം ചേരാനുള്ള ഒരു ലിങ്ക് അവർക്ക് അയയ്ക്കാം.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "കോളുകൾ",
   "privacy.silenceCalls": "അറിയാത്ത വിളിക്കുന്നവരെ നിശ്ശബ്ദമാക്കുക",
-  "privacy.silenceCallsSub": "നിങ്ങളുടെ കോൺടാക്റ്റുകളല്ലാത്തവരുടെ കോളുകൾ റിംഗ് ചെയ്യില്ല. അവ കോളുകളിൽ മിസ്സായതായി കാണിക്കും.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "സന്ദേശങ്ങൾ",
   "privacy.readReceipts": "റീഡ് റസീപ്റ്റുകൾ",
   "privacy.readReceiptsSub": "നിങ്ങൾ ഒരു സന്ദേശം വായിക്കുമ്പോൾ നീല ടിക്കുകൾ",
@@ -270,7 +269,7 @@ export const ml: Translation<typeof en> = {
   "chats.timerOffSub": "ഓഫ്. പുതിയ ചാറ്റുകൾ സന്ദേശങ്ങൾ സൂക്ഷിക്കും",
   "chats.timerOn": "പുതിയ ചാറ്റുകൾ {length} മുതൽ തുടങ്ങും",
   "chats.timerOff": "പുതിയ ചാറ്റുകൾ സന്ദേശങ്ങൾ സൂക്ഷിക്കും",
-  "chats.timerNote": "നിങ്ങളുടെ പട്ടികയിൽ പുതിയ ചാറ്റുകൾക്ക് ബാധകം. ഓരോ ചാറ്റിനും അതിന്റെ വിവര സ്ക്രീനിൽ നിന്ന് സ്വന്തം ടൈമർ ഇപ്പോഴും മാറ്റാം.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "ആർക്കൈവ്",
   "chats.keepArchived": "ചാറ്റുകൾ ആർക്കൈവിൽ തന്നെ സൂക്ഷിക്കുക",
   "chats.keepArchivedOn": "പുതിയ സന്ദേശങ്ങൾ അവയെ ആർക്കൈവിൽ നിന്ന് മാറ്റില്ല",
@@ -282,8 +281,8 @@ export const ml: Translation<typeof en> = {
   "chats.voiceTranscripts": "വോയ്സ് സന്ദേശങ്ങളുടെ ട്രാൻസ്ക്രിപ്റ്റുകൾ",
   "chats.voiceTranscriptsOn": "വോയ്സ് സന്ദേശങ്ങൾക്ക് എഴുതിയ പതിപ്പ് ലഭിക്കും, അവയോടൊപ്പം അയയ്ക്കും.",
   "chats.voiceTranscriptsOff": "വോയ്സ് സന്ദേശങ്ങൾ എഴുതിയ പതിപ്പില്ലാതെ അയയ്ക്കും.",
-  "chats.voiceTranscriptsNote": "Chrome, Edge എന്നിവ എഴുതിയെടുക്കാൻ ഓഡിയോ അവയുടെ സ്പീച്ച് സേവനത്തിലേക്ക് അയയ്ക്കുന്നു, അതിനാൽ ടെക്സ്റ്റ് ആ സേവനത്തിൽ നിന്നാണ് വരുന്നത്. മറ്റ് ബ്രൗസറുകൾ ടെക്സ്റ്റ് അയയ്ക്കില്ല.",
-  "chats.linkPreviewsNote": "നിങ്ങൾ ഒരു ലിങ്ക് അയയ്ക്കുമ്പോൾ, അതിന്റെ കാർഡ് ഉണ്ടാക്കാൻ Parley സെർവർ പേജ് ഒരു തവണ എടുക്കുന്നു, അതിനാൽ സൈറ്റ് കാണുന്നത് സെർവറിനെയാണ്, നിങ്ങളെയല്ല. ഇത് ഓഫാക്കിയാൽ നിങ്ങൾ അയയ്ക്കുന്ന ലിങ്കുകൾക്ക് ഒന്നും എടുക്കില്ല.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "ചരിത്രം",
   "chats.clearAll": "എല്ലാ ചാറ്റുകളും മായ്ക്കുക",
   "chats.clearAllSub": "എല്ലാ ചാറ്റുകളും ശൂന്യമാക്കും. ചാറ്റുകൾ നിങ്ങളുടെ പട്ടികയിൽ തന്നെയുണ്ടാകും.",
@@ -363,8 +362,7 @@ export const ml: Translation<typeof en> = {
   "storage.statuses": "സ്റ്റാറ്റസുകൾ",
   "storage.statusesValue": "{mine} നിങ്ങളുടേത് · {others} മറ്റുള്ളവരിൽ നിന്ന്",
   "storage.calls": "കോൾ ലോഗ് എൻട്രികൾ",
-  "storage.note": "നിങ്ങളുടെ ചാറ്റുകൾ Parley സെർവറിലാണ്, അതിനാൽ നിങ്ങൾ സൈൻ ഇൻ ചെയ്യുന്ന എല്ലാ ഉപകരണങ്ങളിലും അവ കാണാം. സ്റ്റാറ്റസുകൾ 24 മണിക്കൂറിന് ശേഷം മായും. മായുന്ന സന്ദേശങ്ങൾ ഓരോ ചാറ്റിന്റെയും സെറ്റിംഗ്സ് പാലിക്കും.",
-  "storage.zipNote": "ZIP-ൽ നിങ്ങളുടെ അക്കൗണ്ടിലെ എല്ലാത്തിന്റെയും ഒരു JSON ഫയലും, നിങ്ങൾക്ക് കാണാനാകുന്ന ഫോട്ടോകൾ, വീഡിയോകൾ, വോയ്സ് നോട്ടുകൾ, ഡോക്യുമെന്റുകൾ എന്നിവയും ഉണ്ടാകും. എല്ലാം നീക്കം ചെയ്യാൻ അക്കൗണ്ടിൽ നിന്ന് നിങ്ങളുടെ അക്കൗണ്ട് ഡിലീറ്റ് ചെയ്യുക.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "ചലനവും കോൺട്രാസ്റ്റും",
   "a11y.reduceMotion": "ചലനം കുറയ്ക്കുക",
   "a11y.reduceMotionSub": "മിക്ക ആനിമേഷനുകളും ഓഫാക്കുക",
@@ -399,14 +397,14 @@ export const ml: Translation<typeof en> = {
   "wallpaper.photoRemoved": "ഫോട്ടോ നീക്കം ചെയ്തു",
   "wallpaper.remove": "ഫോട്ടോ നീക്കം ചെയ്യുക",
   "privacy.seen": "മറ്റുള്ളവർ കാണുന്നത്",
-  "privacy.seenNote": "എന്റെ കോൺടാക്റ്റുകൾ എന്നാൽ നിങ്ങൾ ചാറ്റ് ചെയ്തതോ വിളിച്ചതോ ആയവരാണ്. നിങ്ങൾ ബ്ലോക്ക് ചെയ്യുന്നവർ ഇതൊന്നും കാണില്ല.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley-യിലുള്ള ആരും",
   "privacy.contactsSub": "നിങ്ങൾ ചാറ്റ് ചെയ്തതോ വിളിച്ചതോ ആയവർ",
   "privacy.hiddenSub": "എല്ലാവരിൽ നിന്നും മറച്ചിരിക്കുന്നു",
   "privacy.noAddSub": "ആർക്കും നിങ്ങളെ ചേർക്കാനാകില്ല",
   "privacy.photoNote": "നിങ്ങളുടെ ഫോട്ടോ കാണാൻ കഴിയാത്തവർ നിങ്ങളുടെ പേരിന്റെ ആദ്യ അക്ഷരങ്ങൾ കാണും.",
   "privacy.blockedTitle": "ബ്ലോക്ക് ചെയ്തവർ",
-  "privacy.blockedNote": "ബ്ലോക്ക് ചെയ്തവർക്ക് നിങ്ങൾക്ക് സന്ദേശം അയയ്ക്കാനോ വിളിക്കാനോ കഴിയില്ല, നിങ്ങളുടെ അവസാനം കണ്ടത്, ഫോട്ടോ, വിവരം എന്നിവ കാണാനും കഴിയില്ല.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "ഒരാളെ ബ്ലോക്ക് ചെയ്യാൻ, അവരുടെ ചാറ്റ് വിവരങ്ങൾ തുറക്കുക.",
   "privacy.unblock": "അൺബ്ലോക്ക് ചെയ്യുക",
   "privacy.unblockName": "{name} നെ അൺബ്ലോക്ക് ചെയ്യുക",
@@ -414,7 +412,7 @@ export const ml: Translation<typeof en> = {
   "notify.reactions": "പ്രതികരണങ്ങൾ",
   "notify.reactionsSub": "ആരെങ്കിലും നിങ്ങളുടെ സന്ദേശത്തോട് പ്രതികരിക്കുമ്പോൾ",
   "chats.callLog": "കോൾ ചരിത്രം",
-  "chats.callLogNote": "ഇതിനേക്കാൾ പഴയ കോൾ ലോഗുകൾ മായുന്ന സന്ദേശങ്ങളെപ്പോലെ ഇല്ലാതാകും. മിസ്ഡ് കോൾ അതിന്റെ സന്ദേശങ്ങൾ മായുന്നതുവരെ ചാറ്റിൽ കാണിക്കും.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "കോൾ ചരിത്രം ഇല്ലാതാക്കുന്നതുവരെ സൂക്ഷിക്കും",
   "chats.callLogOn": "{length} കഴിഞ്ഞാൽ കോൾ ലോഗുകൾ ഇല്ലാതാകും",
   "chats.fullQuality": "ഫോട്ടോകൾ പൂർണ നിലവാരത്തിൽ അയയ്ക്കുക",
@@ -460,20 +458,20 @@ export const ml: Translation<typeof en> = {
   "storage.lessData": "കോളുകൾക്ക് കുറഞ്ഞ ഡാറ്റ ഉപയോഗിക്കുക",
   "storage.lessDataOn": "കുറഞ്ഞ നിലവാരം, കുറഞ്ഞ ഡാറ്റ",
   "storage.lessDataOff": "പൂർണ്ണ നിലവാരം",
-  "storage.lessDataNote": "കുറഞ്ഞ മൊബൈൽ ഡാറ്റ ഉപയോഗിക്കാൻ കോളുകളുടെ ചിത്രത്തിന്റെയും ശബ്ദത്തിന്റെയും നിലവാരം കുറയ്ക്കുന്നു. അടുത്ത കോൾ മുതൽ ബാധകമാകും.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "നെറ്റ്‌വർക്ക് ഉപയോഗം",
-  "storage.usageNote": "{date} മുതൽ ഈ ബ്രൗസർ അയച്ചതും ലഭിച്ചതും. കോളുകൾ കണക്കാക്കില്ല: അവയുടെ ശബ്ദവും ചിത്രവും ഉപകരണങ്ങൾക്കിടയിൽ നേരിട്ടാണ് പോകുന്നത്.",
-  "storage.resetUsage": "എണ്ണം പുനഃസജ്ജമാക്കുക",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "കോളുകളിൽ IP വിലാസം സംരക്ഷിക്കുക",
-  "privacy.protectIpSub": "നിങ്ങളുടെ കോളുകൾ Parley-യുടെ റിലേ വഴി പോകുന്നതിനാൽ, നിങ്ങൾ വിളിക്കുന്നവർക്ക് നിങ്ങളുടെ IP വിലാസം കാണാനാകില്ല. കോൾ നിലവാരം അൽപ്പം കുറഞ്ഞേക്കാം.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "ക്യാമറ ഇഫക്റ്റുകൾ അനുവദിക്കുക",
-  "privacy.cameraEffectsSub": "വീഡിയോ കോളുകളിൽ നിങ്ങളുടെ ക്യാമറയ്ക്കുള്ള ഫിൽട്ടറുകളും പശ്ചാത്തലങ്ങളും. ഓഫാക്കിയാൽ ഇഫക്റ്റ് ബട്ടൺ മറയ്ക്കും.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "അറിയാത്തവരിൽ നിന്നുള്ള കോളുകൾ",
-  "privacy.callFilteringNote": "നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഇല്ലാത്തവരാണ് അറിയാത്തവർ. നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ നിന്നുള്ള കോളുകൾ എപ്പോഴും റിംഗ് ചെയ്യും.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "സാധാരണ പോലെ റിംഗ് ചെയ്യുക",
   "privacy.filterNeverSub": "നിങ്ങളെ വിളിക്കാൻ കഴിയുന്ന എല്ലാവരുടെയും കോളുകൾ റിംഗ് ചെയ്യും.",
   "privacy.filterAsk": "എന്തിനാണ് വിളിക്കുന്നതെന്ന് ചോദിക്കുക",
-  "privacy.filterAskSub": "അവർ ആരാണെന്നും എന്തിനാണ് വിളിക്കുന്നതെന്നും പറയാൻ അവരോട് ആവശ്യപ്പെടും. റിംഗ് ചെയ്യുമ്പോൾ നിങ്ങൾ അവരുടെ വാക്കുകൾ കാണും, കോൾ എടുക്കണോ എന്ന് തീരുമാനിക്കാം.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "നിങ്ങളുടെ പേരും ഫോട്ടോയും, കൊണ്ടുവരേണ്ട ചാറ്റുകൾ, അറിയിപ്പുകൾ",
   "help.a4": "കോളുകൾ തുറന്ന് ഷെഡ്യൂൾ ചെയ്യുക ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഒരാളുടെ വിവരങ്ങളിൽ ഷെഡ്യൂൾ ചെയ്യുക ടാപ്പ് ചെയ്യുക. ആരെ, ഏത് ദിവസം, ഏത് സമയം എന്ന് തിരഞ്ഞെടുക്കുക. അഞ്ച് മിനിറ്റ് മുമ്പ് Parley നിങ്ങളെ ഓർമ്മിപ്പിക്കും, വരാനിരിക്കുന്നവ എന്നതിന് താഴെയുള്ള അതിന്റെ കാർഡിൽ നിന്ന് കോൾ തുടങ്ങാം.",
   "help.a5": "ഒരു ഗ്രൂപ്പിലെ കോൾ ബട്ടൺ ടാപ്പ് ചെയ്യുക. വോയ്സ് അല്ലെങ്കിൽ വീഡിയോ കോൾ ഗ്രൂപ്പിൽ ഒഴിവുള്ള എല്ലാവരെയും റിംഗ് ചെയ്യും; വോയ്സ് ചാറ്റ് ആരെയും റിംഗ് ചെയ്യില്ല, മറ്റുള്ളവർക്ക് ഇഷ്ടമുള്ളപ്പോൾ ചേരാം. നടക്കുന്ന ഒരു കോളിൽ ഗ്രൂപ്പിലെ ആർക്കും ചാറ്റിന്റെ മുകളിലുള്ള ബാനറിൽ നിന്ന് ചേരാം. 16 പേർ വരെ.",
@@ -500,7 +498,7 @@ export const ml: Translation<typeof en> = {
   "qr.reading": "ഫോട്ടോ വായിക്കുന്നു…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const ml: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const ml: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const ml: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const ml: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const ml: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "നിങ്ങളുടെ ഡൗൺലോഡ് തയ്യാറാക്കുന്നു",
 };

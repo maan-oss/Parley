@@ -65,7 +65,7 @@ export const uz: Translation<typeof en> = {
   "notify.testNone": "Hali ogohlantirish uchun birorta qurilma sozlanmagan.",
   "notify.testBody": "Bu qurilmada ogohlantirishlar ishlamoqda.",
   "privacy.messagesQuestion": "Sizga kim xabar yozishi mumkin",
-  "privacy.messagesNote": "Sizga xabar yoza olmaydigan odam suhbat boshlashga uringanda buni bilib oladi. Siz allaqachon ulashgan suhbat ochiq qoladi.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Hech kim siz bilan suhbat boshlay olmaydi",
   "backup.sub": "Xabarlaringizni faqat parolingiz ochadigan faylda saqlang",
   "backup.saveTitle": "Zaxira nusxasini saqlash",
@@ -184,7 +184,7 @@ export const uz: Translation<typeof en> = {
   "twoStep.passwordLabel": "Ikki bosqichlini o‘chirish uchun parol",
   "twoStep.turnOff": "O‘chirish",
   "twoStep.turnOffButton": "Ikki bosqichlini o‘chirish",
-  "twoStep.setupText": "Bu kalitni autentifikator ilovasiga (Google Authenticator, 1Password, Authy) qo‘shing, so‘ng u ko‘rsatadigan olti xonali kodni kiriting.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Sozlash kalitini nusxalash",
   "twoStep.keyCopied": "Sozlash kaliti nusxalandi",
   "twoStep.codePlaceholder": "6 xonali kod",
@@ -203,7 +203,6 @@ export const uz: Translation<typeof en> = {
   "recovery.saved": "Saqladim",
   "data.download": "Ma’lumotlarimni yuklab olish",
   "data.downloadSub": "Suhbatlaringiz, qo‘ng‘iroqlaringiz, holatlaringiz, sozlamalaringiz va media fayllaringiz ZIP arxivi",
-  "data.preparing": "Yuklab olish tayyorlanmoqda",
   "deleteAccount.row": "Hisobni o‘chirish",
   "deleteAccount.rowSub": "Profilingiz, boshlagan suhbatlaringiz va ma’lumotlaringiz o‘chiriladi",
   "deleteAccount.title": "Hisobingiz o‘chirilsinmi?",
@@ -217,17 +216,17 @@ export const uz: Translation<typeof en> = {
   "visibility.nobody": "Hech kim",
   "privacy.lastSeen": "Oxirgi marta onlayn bo‘lgan vaqt",
   "privacy.lastSeenQuestion": "Oxirgi marta qachon onlayn bo‘lganingizni kim ko‘ra oladi",
-  "privacy.lastSeenNote": "“Hech kim” ni tanlasangiz, boshqa odamlarning oxirgi faollik vaqtini ham ko‘ra olmaysiz.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profil rasmi",
   "privacy.photoQuestion": "Profil rasmingizni kim ko‘ra oladi",
   "privacy.about": "Haqida",
   "privacy.aboutQuestion": "“Haqida” qatoringizni kim ko‘ra oladi",
   "privacy.groups": "Guruhlar",
   "privacy.groupsQuestion": "Sizni guruhlarga kim qo‘sha oladi",
-  "privacy.groupsNote": "Sizni qo‘sha olmaydigan odamga buni aytiladi va u buning o‘rniga qo‘shilish uchun havola yuborishi mumkin.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Qo‘ng‘iroqlar",
   "privacy.silenceCalls": "Noma’lum qo‘ng‘iroqlarni jim qilish",
-  "privacy.silenceCallsSub": "Kontaktlaringiz bo‘lmagan odamlardan kelgan qo‘ng‘iroqlar jiringlamaydi. Ular Qo‘ng‘iroqlarda o‘tkazib yuborilgan sifatida ko‘rinadi.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Xabarlar",
   "privacy.readReceipts": "O‘qilganlik belgilari",
   "privacy.readReceiptsSub": "Xabarni o‘qiganingizda ko‘k belgilar",
@@ -270,7 +269,7 @@ export const uz: Translation<typeof en> = {
   "chats.timerOffSub": "O‘chiq. Yangi suhbatlar xabarlarini saqlaydi",
   "chats.timerOn": "Yangi suhbatlar {length} bilan boshlanadi",
   "chats.timerOff": "Yangi suhbatlar xabarlarini saqlaydi",
-  "chats.timerNote": "Ro‘yxatingiz uchun yangi suhbatlarga tegishli. Har bir suhbat o‘z taymerini ma’lumot ekranidan hali ham o‘zgartira oladi.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arxiv",
   "chats.keepArchived": "Suhbatlarni arxivda saqlash",
   "chats.keepArchivedOn": "Yangi xabarlar ularni arxivdan chiqarmaydi",
@@ -282,8 +281,8 @@ export const uz: Translation<typeof en> = {
   "chats.voiceTranscripts": "Ovozli xabar matnlari",
   "chats.voiceTranscriptsOn": "Ovozli xabarlarga yozma nusxa qo‘shilib yuboriladi.",
   "chats.voiceTranscriptsOff": "Ovozli xabarlar yozma nusxasiz yuboriladi.",
-  "chats.voiceTranscriptsNote": "Chrome va Edge ovozni yozib olish uchun uni o‘z nutq xizmatiga yuboradi, shuning uchun matn o‘sha xizmatdan keladi. Boshqa brauzerlar matn yubormaydi.",
-  "chats.linkPreviewsNote": "Siz havola yuborganingizda, Parley serveri uning kartochkasini yasash uchun sahifani bir marta yuklaydi, shuning uchun sayt sizni emas, serverni ko‘radi. Buni o‘chirsangiz, siz yuborgan havolalar uchun hech narsa yuklanmaydi.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Tarix",
   "chats.clearAll": "Barcha suhbatlarni tozalash",
   "chats.clearAllSub": "Har bir suhbatni bo‘shatadi. Suhbatlar ro‘yxatingizda qoladi.",
@@ -363,8 +362,7 @@ export const uz: Translation<typeof en> = {
   "storage.statuses": "Holatlar",
   "storage.statusesValue": "{mine} ta sizniki · {others} ta boshqalardan",
   "storage.calls": "Qo‘ng‘iroqlar jurnali yozuvlari",
-  "storage.note": "Suhbatlaringiz Parley serverida saqlanadi, shuning uchun ular kirgan har bir qurilmada ko‘rinadi. Holatlar 24 soatdan keyin yo‘qoladi. Yo‘qoladigan xabarlar har bir suhbatning sozlamasiga amal qiladi.",
-  "storage.zipNote": "ZIP ichida hisobingizdagi hamma narsaning JSON fayli va siz ko‘ra oladigan rasmlar, videolar, ovozli xabarlar va hujjatlar bo‘ladi. Hammasini o‘chirish uchun Hisobdan hisobingizni o‘chiring.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Harakat va kontrast",
   "a11y.reduceMotion": "Harakatni kamaytirish",
   "a11y.reduceMotionSub": "Ko‘pchilik animatsiyalarni o‘chirish",
@@ -399,14 +397,14 @@ export const uz: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Rasm o‘chirildi",
   "wallpaper.remove": "Rasmni o‘chirish",
   "privacy.seen": "Boshqalar nimani ko‘radi",
-  "privacy.seenNote": "Kontaktlarim — siz bilan yozishgan yoki qo‘ng‘iroq qilgan odamlar. Sizni bloklagan odamlar bularning hech birini ko‘rmaydi.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley’dagi istalgan kishi",
   "privacy.contactsSub": "Siz bilan yozishgan yoki qo‘ng‘iroq qilgan odamlar",
   "privacy.hiddenSub": "Hamma uchun yashirin",
   "privacy.noAddSub": "Sizni hech kim qo‘sha olmaydi",
   "privacy.photoNote": "Rasmingizni ko‘ra olmaydigan odamlar o‘rniga bosh harflaringizni ko‘radi.",
   "privacy.blockedTitle": "Bloklangan",
-  "privacy.blockedNote": "Bloklangan odamlar sizga xabar yoza olmaydi yoki qo‘ng‘iroq qila olmaydi va oxirgi faollik, rasm yoki haqida ma’lumotlaringizni ko‘ra olmaydi.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Odamni bloklash uchun uning suhbat ma’lumotini oching.",
   "privacy.unblock": "Blokdan chiqarish",
   "privacy.unblockName": "{name} ni blokdan chiqarish",
@@ -414,7 +412,7 @@ export const uz: Translation<typeof en> = {
   "notify.reactions": "Reaksiyalar",
   "notify.reactionsSub": "Kimdir xabaringizga reaksiya bildirganda",
   "chats.callLog": "Qo‘ng‘iroqlar tarixi",
-  "chats.callLogNote": "Bundan eski qo‘ng‘iroq jurnallari yo‘qoladigan xabarlar kabi o‘chiriladi. O‘tkazib yuborilgan qo‘ng‘iroq xabarlari yo‘qolguncha suhbatda ko‘rinib turadi.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Qo‘ng‘iroqlar tarixi o‘chirilguncha saqlanadi",
   "chats.callLogOn": "Qo‘ng‘iroq jurnallari {length} dan keyin o‘chiriladi",
   "chats.fullQuality": "Rasmlarni to‘liq sifatda yuborish",
@@ -460,20 +458,20 @@ export const uz: Translation<typeof en> = {
   "storage.lessData": "Qo‘ng‘iroqlarda kamroq trafik ishlating",
   "storage.lessDataOn": "Past sifat, kam trafik",
   "storage.lessDataOff": "To‘liq sifat",
-  "storage.lessDataNote": "Qo‘ng‘iroqlarning tasvir va ovoz sifatini pasaytiradi, shunda kamroq mobil trafik sarflanadi. Keyingi qo‘ng‘iroqdan boshlab qo‘llanadi.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Tarmoq sarfi",
-  "storage.usageNote": "{date} dan beri bu brauzer yuborgan va qabul qilgan ma’lumotlar. Qo‘ng‘iroqlar hisobga olinmaydi: ularning ovozi va tasviri qurilmalar o‘rtasida to‘g‘ridan-to‘g‘ri uzatiladi.",
-  "storage.resetUsage": "Hisoblagichlarni qayta o‘rnatish",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Qo‘ng‘iroqlarda IP manzilni himoyalash",
-  "privacy.protectIpSub": "Qo‘ng‘iroqlaringiz Parley’ning relay serveri orqali o‘tadi, shuning uchun siz qo‘ng‘iroq qilgan odamlar IP manzilingizni ko‘ra olmaydi. Qo‘ng‘iroq sifati biroz pasayishi mumkin.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Kamera effektlariga ruxsat berish",
-  "privacy.cameraEffectsSub": "Video qo‘ng‘iroqlarda kamerangiz uchun filtrlar va fonlar. O‘chirilsa, effektlar tugmasi yashiriladi.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Notanish odamlardan qo‘ng‘iroqlar",
-  "privacy.callFilteringNote": "Notanish odamlar — kontaktlaringizda bo‘lmagan odamlar. Kontaktlaringizdan kelgan qo‘ng‘iroqlar doim jiringlaydi.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Odatdagidek jiringlasin",
   "privacy.filterNeverSub": "Sizga qo‘ng‘iroq qila oladigan har kimning qo‘ng‘irog‘i jiringlaydi.",
   "privacy.filterAsk": "Nega qo‘ng‘iroq qilayotganini so‘rash",
-  "privacy.filterAskSub": "Ulardan kimligini va nega qo‘ng‘iroq qilayotganini aytish so‘raladi. Qo‘ng‘iroq jiringlaganda ularning so‘zlarini ko‘rasiz va javob berish-bermaslikni hal qilasiz.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Ismingiz va rasmingiz, olib o‘tiladigan suhbatlar va bildirishnomalar",
   "help.a4": "Qo‘ng‘iroqlarni oching va Rejalashtirish tugmasini bosing yoki kimningdir ma’lumotlarida Rejalashtirish tugmasini bosing. Kimni, kun va vaqtni tanlang. Parley sizga besh daqiqa oldin eslatadi, qo‘ng‘iroq esa Kelgusi bo‘limidagi kartasidan boshlanadi.",
   "help.a5": "Guruhdagi qo‘ng‘iroq tugmasini bosing. Ovozli yoki video qo‘ng‘iroq guruhdagi bo‘sh bo‘lgan har bir kishiga jiringlaydi; ovozli chat hech kimga jiringlamaydi, boshqalar xohlagan paytda qo‘shiladi. Guruhdagi istalgan kishi davom etayotgan qo‘ng‘iroqqa suhbat yuqorisidagi bannerdan qo‘shilishi mumkin. 16 kishigacha.",
@@ -500,7 +498,7 @@ export const uz: Translation<typeof en> = {
   "qr.reading": "Rasm o‘qilmoqda…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const uz: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const uz: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const uz: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const uz: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const uz: Translation<typeof en> = {
   "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
   "import.source.telegram": "Pick the result.json you exported", // en
   "chatBackup.downloaded": "Downloaded", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Yuklab olish tayyorlanmoqda",
 };
