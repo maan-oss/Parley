@@ -38,7 +38,7 @@ export type Op =
   | { type: "liveStop"; messageId: Id; at: number }
   // Your own settings for one chat. `locked` is set by the server only, after the PIN is checked.
   | { type: "older"; chatId: Id; messages: Message[]; more: boolean }
-  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "disappearing" | "unread" | "autoTranslate" | "tone" | "vibrate">> }
+  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "bubble" | "disappearing" | "unread" | "autoTranslate" | "tone" | "vibrate">> }
   | { type: "read"; chatId: Id }
   | { type: "clear"; chatId: Id }
   | { type: "newChat"; chat: Chat; messages: Message[] }
@@ -367,7 +367,7 @@ export function reduce(state: State, op: Op): State {
         ...state,
         chats: state.chats.map((c) =>
           // The server's copy of the chat says whether it is still a request or on its safety card, so that is taken as it is.
-          c.id === op.chat.id ? { ...c, ...op.chat, pinned: c.pinned, archived: c.archived, mutedUntil: c.mutedUntil, locked: c.locked, draft: c.draft, wallpaper: c.wallpaper, disappearing: c.disappearing, unread: c.unread, exited: false, screen: op.chat.screen } : c,
+          c.id === op.chat.id ? { ...c, ...op.chat, pinned: c.pinned, archived: c.archived, mutedUntil: c.mutedUntil, locked: c.locked, draft: c.draft, wallpaper: c.wallpaper, bubble: c.bubble, disappearing: c.disappearing, unread: c.unread, exited: false, screen: op.chat.screen } : c,
         ),
         messages: extra.length ? { ...state.messages, [op.chat.id]: [...(state.messages[op.chat.id] ?? []), ...extra] } : state.messages,
       };

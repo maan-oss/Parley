@@ -297,6 +297,8 @@ export interface Chat {
   historyMore?: boolean;
   lastAt: number;
   wallpaper: string;
+  // The bubble style this chat wears (lib/bubbles.ts). Missing or "default" means the one in Settings.
+  bubble?: string;
   disappearing: Disappearing;
   // Translate incoming messages into this person's reading language, as they arrive. Their choice, for this chat only.
   autoTranslate?: boolean;
@@ -526,6 +528,10 @@ export interface Settings {
   // The language of menus and labels (lib/i18n/languages.ts). Messages are never translated.
   language: Lang;
   wallpaperDefault: string;
+  // The bubble style for chats without their own (lib/bubbles.ts).
+  bubbleDefault: string;
+  // The photos the person uploaded as chat themes, as wallpaper ids (photo:<media id>), in the order added.
+  wallpaperPhotos: string[];
   lastSeen: Visibility;
   photoVisibility: Visibility;
   aboutVisibility: Visibility;
