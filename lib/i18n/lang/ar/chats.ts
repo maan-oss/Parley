@@ -233,86 +233,86 @@ export const ar: Translation<typeof en> = {
   "contactLink.invalidTitle": "رمز QR هذا لم يعد صالحًا",
   "contactLink.invalidText": "ربما أُعيد تعيينه. اطلب من الشخص رمزه أو رابطه الحالي.",
   "contactLink.openParley": "فتح Parley",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shows under Favourites in Chats", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
+  "requests.title": "طلبات الرسائل",
+  "requests.row_one": "طلبات الرسائل، {count} في الانتظار",
+  "requests.row_other": "طلبات الرسائل، {count} في الانتظار",
+  "requests.note": "رسائل من أشخاص ليسوا في جهات اتصالك. لا تصدر صوتًا، ولن يعرف المرسل أنك قرأتها حتى تقبلها.",
+  "requests.search": "البحث في الطلبات",
+  "requests.empty": "لا توجد طلبات رسائل",
+  "requests.accept": "قبول",
+  "requests.delete": "حذف",
+  "requests.block": "حظر",
+  "requests.report": "إبلاغ",
+  "requests.accepted": "تم نقل {name} إلى الدردشات",
+  "requests.deleted": "تم حذف الطلب",
+  "requests.blocked": "تم حظر {name}",
+  "requests.blockTitle": "حظر {name}؟",
+  "requests.blockBody": "لن يتمكنوا من مراسلتك أو الاتصال بك، وسيتم حذف هذا الطلب.",
+  "requests.panel": "طلب رسالة",
+  "requests.notContact": "{name} ليس في جهات اتصالك",
+  "requests.noGroups": "لا توجد مجموعات مشتركة",
+  "requests.oneGroup": "أنتما الاثنان في {name}",
+  "requests.groups_one": "مجموعة مشتركة واحدة",
+  "requests.groups_other": "{count} مجموعات مشتركة",
+  "requests.explain": "لن يعرفوا أنك قرأت رسائلهم حتى تقبل. الرد يقبل الطلب أيضًا.",
+  "requests.scam": "احتمال احتيال",
+  "requests.addedBy": "أضافه {name} · اضغط للمراجعة",
+  "requests.reviewGroup": "في انتظار مراجعتك",
+  "filter.favorites": "المفضلة",
+  "favorites.title": "المفضلة",
+  "favorites.add": "إضافة إلى المفضلة",
+  "favorites.remove": "إزالة من المفضلة",
+  "favorites.added": "تمت إضافة {name} إلى المفضلة",
+  "favorites.removed": "تمت إزالة {name} من المفضلة",
+  "favorites.full": "المفضلة ممتلئة ({max}). أزل عنصرًا أولًا.",
+  "favorites.edit": "تعديل المفضلة",
+  "favorites.editNote": "الأشخاص والمجموعات التي تختارها، بالترتيب الذي تريده. تظهر تحت المفضلة في الدردشات، وفي أعلى قائمة المكالمات. اسحب أحدها من مقبضه لتحريكه.",
+  "favorites.none": "لا توجد مفضلات بعد",
+  "favorites.noneHint": "أضف الأشخاص والمجموعات الذين تتحدث معهم أكثر للوصول إليهم بضغطة واحدة.",
+  "favorites.emptyText": "أضف الدردشات التي تفتحها أكثر، وستبقى هنا بالترتيب الذي تريده.",
+  "favorites.emptyAction": "إضافة مفضلات",
+  "favorites.addTitle": "إضافة إلى المفضلة",
+  "favorites.addMore": "إضافة أشخاص أو مجموعات",
+  "favorites.addOne": "إضافة {name}",
+  "favorites.search": "البحث في الدردشات",
+  "favorites.noMatch": "لا توجد دردشات أخرى للإضافة",
+  "favorites.count": "{shown} من {max}",
+  "favorites.move": "نقل {name}",
+  "favorites.removeOne": "إزالة {name} من المفضلة",
+  "favorites.group": "مجموعة",
+  "favorites.person": "جهة اتصال",
+  "favorites.rowTitle": "مفضلة",
+  "favorites.rowHint": "يظهر تحت المفضلة في الدردشات",
+  "search.groupsInCommon": "مجموعات مشتركة",
+  "search.withNames": "مع {names}",
+  "reminder.alertTitle": "تذكير",
+  "reminder.alertBody": "طلبت أن يتم تذكيرك برسالة",
+  "reminder.menu": "ذكرني",
+  "reminder.menuSet": "تذكير · {when}",
+  "reminder.title": "ذكّرني بهذه الرسالة",
+  "reminder.inHour": "بعد ساعة",
+  "reminder.tonight": "الليلة",
+  "reminder.tomorrow": "صباح الغد",
+  "reminder.custom": "اختر يومًا ووقتًا",
+  "reminder.setAt": "ذكّرني {when}",
+  "reminder.setFor": "تم ضبط التذكير لـ {when}",
+  "reminder.tomorrowAt": "غدًا، {time}",
+  "reminder.dayAt": "{day}، {time}",
+  "reminder.remove": "إزالة التذكير",
+  "reminder.removed": "تمت إزالة التذكير",
+  "reminder.badTime": "اختر وقتًا من دقيقة من الآن حتى سنة قادمة.",
+  "reminder.note": "أنت وحدك ترى هذا التذكير. موضوعه محفوظ على أجهزتك فقط: خادم Parley يحتفظ فقط بوقت التذكير.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{name} في {chat}: {text}",
+  "reminder.from": "رسالة من {name}",
+  "reminder.fromIn": "رسالة من {name} في {chat}",
+  "reminder.open": "الانتقال إلى الرسالة",
+  "reminder.dismiss": "تجاهل التذكير",
+  "reminder.gone": "هذه الرسالة لم تعد في الدردشة",
+  "reminder.set": "تم ضبط التذكير",
+  "reminder.yours": "رسالتك",
+  "reminder.yoursIn": "رسالتك في {chat}",
+  "update.ready": "التحديث جاهز",
+  "update.restart": "إعادة التشغيل",
+  "update.later": "ليس الآن",
 };

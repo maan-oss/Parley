@@ -4,6 +4,7 @@ import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "events");
@@ -47,25 +48,29 @@ const thread = (p) => p.locator("section[aria-label^='Chat with']").first();
 
 // Opens the attach menu and picks an item, retrying while the page is still starting up.
 // Sends one raw operation through the server's commit action, the way the browser does, and returns the answer text.
+// The id of the server action `commit` (app/actions.ts) comes from the build's reference manifest, which both the
+// development and the production server write; the browser bundles are not searched.
+const COMMIT_ID = (() => {
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".next", "server");
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, "server-reference-manifest.json"), "utf8"));
+  const hit = Object.entries(manifest.node).find(([, v]) => v.filename === "app/actions.ts" && v.exportedName === "commit");
+  return hit ? hit[0] : null;
+})();
+
 async function rawCommit(page, op) {
-  return page.evaluate(async (op) => {
-    let id = null;
-    for (const s of document.querySelectorAll("script[src]")) {
-      const text = await (await fetch(s.src)).text();
-      const m = /"([0-9a-f]{40,})",\w+\.callServer,void 0,\w+\.findSourceMapURL,"commit"\)/.exec(text);
-      if (m) {
-        id = m[1];
-        break;
-      }
-    }
-    if (!id) return "no action id found";
-    const res = await fetch(location.href, {
-      method: "POST",
-      headers: { "Next-Action": id, Accept: "text/x-component", "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify([op, "e2e-raw"]),
-    });
-    return await res.text();
-  }, op);
+  if (!COMMIT_ID) return "no action id found";
+  const res = await page.evaluate(
+    async ({ id, op }) => {
+      const r = await fetch(location.href, {
+        method: "POST",
+        headers: { "Next-Action": id, Accept: "text/x-component", "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify([op, "e2e-raw"]),
+      });
+      return await r.text();
+    },
+    { id: COMMIT_ID, op },
+  );
+  return res;
 }
 
 async function attach(page, label) {

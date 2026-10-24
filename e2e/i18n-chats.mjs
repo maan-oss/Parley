@@ -86,6 +86,15 @@ async function englishLeft(scope, extra) {
 
 const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 }, permissions: [] });
 const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+// Next's development error pill sits in the bottom corner and covers the send button on a phone-sized screen; a
+// production build has no such overlay, so the test hides it.
+for (const c of [ctxA, ctxB]) await c.addInitScript(() => {
+  document.addEventListener("DOMContentLoaded", () => {
+    const s = document.createElement("style");
+    s.textContent = "nextjs-portal { display: none !important; }";
+    document.head.appendChild(s);
+  });
+});
 const A = track(await ctxA.newPage(), "asha");
 const B = track(await ctxB.newPage(), "omar");
 const ashaWords = [ASHA.name, OMAR.name, ASHA.handle, OMAR.handle].flatMap((s) => s.split(/[^A-Za-z]+/));

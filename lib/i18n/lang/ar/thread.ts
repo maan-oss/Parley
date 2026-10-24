@@ -638,7 +638,7 @@ export const ar: Translation<typeof en> = {
   "wallpaper.tabs": "Theme sections", // en
   "wallpaper.tabBackground": "Background", // en
   "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
+  "wallpaper.bubble.classic": "كلاسيكي",
   "wallpaper.bubble.soft": "Soft", // en
   "wallpaper.bubble.outline": "Outline", // en
   "wallpaper.bubble.glass": "Glass", // en
