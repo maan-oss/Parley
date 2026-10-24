@@ -132,7 +132,6 @@ export const rw: Translation<typeof en> = {
   "bump.listenTitle": "Kora telefoni zombi hamwe",
   "bump.timeout": "Nta telefoni yegereye bihagije",
   "bump.again": "Ongera ugerageze",
-  "bump.desktop": "Gukubita bikora hagati ya telefoni ebyiri, Parley ifunguye kuri buri imwe",
   "bump.noSound": "Iyi browser ntishobora gusangiza hakoreshejwe amajwi",
   "bump.micOff": "Emerera mikoro kugira ngo Parley ikubite",
   "bump.save": "Bika umuntu",
@@ -325,7 +324,7 @@ export const rw: Translation<typeof en> = {
   "notify.calls": "Amahamagarwa",
   "notify.callsSub": "Amahamagarwa y’amajwi n’aya video yinjira",
   "notify.previews": "Erekana incamake",
-  "notify.previewsSub": "Inyandiko y’ubutumwa mu itangazo",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Amajwi",
   "notify.soundsSub": "Ijwi kuri buri tangazo",
   "notify.permGranted": "Biri gukora mu gihe Parley iri gufungurwa mu kindi kibaho",

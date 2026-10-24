@@ -146,7 +146,6 @@ export const uk: Translation<typeof en> = {
   "bump.listenTitle": "Торкніться телефонами один одного",
   "bump.timeout": "Жоден телефон не був достатньо близько",
   "bump.again": "Спробувати знову",
-  "bump.desktop": "Зіткнення працює між двома телефонами, на кожному з яких відкрито Parley",
   "bump.noSound": "Цей браузер не може ділитися звуком",
   "bump.micOff": "Дозвольте доступ до мікрофона для Parley, щоб зіткнення працювало",
   "bump.save": "Зберегти контакт",
@@ -341,7 +340,7 @@ export const uk: Translation<typeof en> = {
   "notify.calls": "Дзвінки",
   "notify.callsSub": "Вхідні голосові та відеодзвінки",
   "notify.previews": "Показувати попередній перегляд",
-  "notify.previewsSub": "Текст повідомлення в сповіщенні",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Звуки",
   "notify.soundsSub": "Звук із кожним сповіщенням",
   "notify.permGranted": "Увімкнено, поки Parley відкрито в іншій вкладці",

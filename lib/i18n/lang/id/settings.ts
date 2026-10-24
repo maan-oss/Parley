@@ -132,7 +132,6 @@ export const id: Translation<typeof en> = {
   "bump.listenTitle": "Dekatkan ponsel satu sama lain",
   "bump.timeout": "Tidak ada ponsel yang cukup dekat",
   "bump.again": "Coba lagi",
-  "bump.desktop": "Bump hanya bisa dilakukan antara dua ponsel, dengan Parley terbuka di masing-masing",
   "bump.noSound": "Browser ini tidak bisa berbagi lewat suara",
   "bump.micOff": "Izinkan mikrofon untuk Parley agar bisa bump",
   "bump.save": "Simpan kontak",
@@ -325,7 +324,7 @@ export const id: Translation<typeof en> = {
   "notify.calls": "Panggilan",
   "notify.callsSub": "Panggilan suara dan video masuk",
   "notify.previews": "Tampilkan pratinjau",
-  "notify.previewsSub": "Teks pesan di notifikasi",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Suara",
   "notify.soundsSub": "Bunyi di setiap notifikasi",
   "notify.permGranted": "Aktif saat Parley terbuka di tab lain",

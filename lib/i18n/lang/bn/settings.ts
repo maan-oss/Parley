@@ -132,7 +132,6 @@ export const bn: Translation<typeof en> = {
   "bump.listenTitle": "ফোন দুটি একসঙ্গে ছোঁয়ান",
   "bump.timeout": "যথেষ্ট কাছে কোনো ফোন আসেনি",
   "bump.again": "আবার চেষ্টা করুন",
-  "bump.desktop": "বাম্প করা যায় দুটি ফোনের মধ্যে, প্রতিটিতে Parley খোলা থাকলে",
   "bump.noSound": "এই ব্রাউজার শব্দের মাধ্যমে শেয়ার করতে পারে না",
   "bump.micOff": "বাম্প করতে Parley-র জন্য মাইক্রোফোনের অনুমতি দিন",
   "bump.save": "কন্টাক্ট সেভ করুন",
@@ -325,7 +324,7 @@ export const bn: Translation<typeof en> = {
   "notify.calls": "কল",
   "notify.callsSub": "আসা ভয়েস ও ভিডিও কল",
   "notify.previews": "প্রিভিউ দেখান",
-  "notify.previewsSub": "সতর্কবার্তায় মেসেজের লেখা",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "শব্দ",
   "notify.soundsSub": "প্রতিটি সতর্কবার্তার সঙ্গে একটি শব্দ",
   "notify.permGranted": "Parley অন্য ট্যাবে খোলা থাকলে চালু",

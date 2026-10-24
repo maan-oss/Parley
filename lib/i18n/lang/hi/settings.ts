@@ -132,7 +132,6 @@ export const hi: Translation<typeof en> = {
   "bump.listenTitle": "फ़ोनों को एक-दूसरे से छुआएँ",
   "bump.timeout": "कोई फ़ोन पास नहीं आया",
   "bump.again": "फिर से कोशिश करें",
-  "bump.desktop": "बंप दो फ़ोन के बीच होता है, हर फ़ोन पर Parley खुला होना चाहिए",
   "bump.noSound": "यह ब्राउज़र आवाज़ से साझा नहीं कर सकता",
   "bump.micOff": "बंप के लिए Parley को माइक्रोफ़ोन की अनुमति दें",
   "bump.save": "कॉन्टैक्ट सेव करें",
@@ -325,7 +324,7 @@ export const hi: Translation<typeof en> = {
   "notify.calls": "कॉल",
   "notify.callsSub": "आने वाली वॉइस और वीडियो कॉल",
   "notify.previews": "प्रीव्यू दिखाएँ",
-  "notify.previewsSub": "नोटिफ़िकेशन में मैसेज का टेक्स्ट",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "आवाज़",
   "notify.soundsSub": "हर नोटिफ़िकेशन के साथ आवाज़",
   "notify.permGranted": "Parley दूसरे टैब में खुला हो, तब चालू",

@@ -132,7 +132,6 @@ export const et: Translation<typeof en> = {
   "bump.listenTitle": "Puudutage telefone kokku",
   "bump.timeout": "Ükski telefon ei tulnud piisavalt lähedale",
   "bump.again": "Proovi uuesti",
-  "bump.desktop": "Puudutamine töötab kahe telefoni vahel, kus mõlemas on Parley avatud",
   "bump.noSound": "See brauser ei saa heli kaudu jagada",
   "bump.micOff": "Lubage Parleyl puudutamiseks mikrofon",
   "bump.save": "Salvesta kontakt",
@@ -325,7 +324,7 @@ export const et: Translation<typeof en> = {
   "notify.calls": "Kõned",
   "notify.callsSub": "Sissetulevad häälkõned ja videokõned",
   "notify.previews": "Näita eelvaateid",
-  "notify.previewsSub": "Sõnumi tekst teavituses",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Helid",
   "notify.soundsSub": "Heli igal teavitusel",
   "notify.permGranted": "Sees, kui Parley on avatud teises vahekaardis",

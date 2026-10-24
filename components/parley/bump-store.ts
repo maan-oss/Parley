@@ -27,7 +27,7 @@ export type Phase =
   | { kind: "off" }
   | { kind: "listening"; until: number }
   | { kind: "timeout" }
-  | { kind: "error"; reason: "desktop" | "noSound" | "micOff" }
+  | { kind: "error"; reason: "noSound" | "micOff" }
   | { kind: "error"; reason: "failed"; code: ErrorCode | undefined }
   | { kind: "matched"; id: string; person: User }
   | { kind: "saved"; person: User };
@@ -145,10 +145,9 @@ function checkChannel(s: Session) {
 }
 
 // Starts listening. Called straight from a tap: browsers only let a page make sound, and iOS only lets it use the
-// microphone, after one.
-export async function startBump(desktop: boolean): Promise<void> {
+// microphone, after one. Only phones have bump: the button and the sheet are not shown on a computer (bump.tsx).
+export async function startBump(): Promise<void> {
   if (phase.kind === "listening" || phase.kind === "matched") return;
-  if (desktop) return set({ kind: "error", reason: "desktop" });
   if (!soundSupported()) return set({ kind: "error", reason: "noSound" });
   unlockSound();
   const mine = ++run;

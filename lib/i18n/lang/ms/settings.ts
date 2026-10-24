@@ -132,7 +132,6 @@ export const ms: Translation<typeof en> = {
   "bump.listenTitle": "Sentuhkan telefon bersama-sama",
   "bump.timeout": "Tiada telefon yang cukup dekat",
   "bump.again": "Cuba lagi",
-  "bump.desktop": "Hentakan berfungsi antara dua telefon, dengan Parley dibuka pada setiap satu",
   "bump.noSound": "Pelayar ini tidak boleh berkongsi melalui bunyi",
   "bump.micOff": "Benarkan mikrofon untuk Parley bagi membolehkan hentakan",
   "bump.save": "Simpan kenalan",
@@ -325,7 +324,7 @@ export const ms: Translation<typeof en> = {
   "notify.calls": "Panggilan",
   "notify.callsSub": "Panggilan suara dan video masuk",
   "notify.previews": "Tunjukkan pratonton",
-  "notify.previewsSub": "Teks mesej dalam makluman",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Bunyi",
   "notify.soundsSub": "Bunyi bersama setiap makluman",
   "notify.permGranted": "Dihidupkan semasa Parley dibuka dalam tab lain",

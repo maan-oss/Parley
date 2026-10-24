@@ -132,7 +132,6 @@ export const th: Translation<typeof en> = {
   "bump.listenTitle": "แตะโทรศัพท์เข้าด้วยกัน",
   "bump.timeout": "ไม่มีโทรศัพท์เครื่องใดเข้ามาใกล้พอ",
   "bump.again": "ลองอีกครั้ง",
-  "bump.desktop": "การแตะทำงานระหว่างโทรศัพท์สองเครื่องที่เปิด Parley ไว้ทั้งคู่",
   "bump.noSound": "เบราว์เซอร์นี้แชร์ด้วยเสียงไม่ได้",
   "bump.micOff": "อนุญาตให้ Parley ใช้ไมโครโฟนเพื่อการแตะ",
   "bump.save": "บันทึกผู้ติดต่อ",
@@ -325,7 +324,7 @@ export const th: Translation<typeof en> = {
   "notify.calls": "การโทร",
   "notify.callsSub": "สายโทรเสียงและวิดีโอที่เข้ามา",
   "notify.previews": "แสดงตัวอย่าง",
-  "notify.previewsSub": "ข้อความในการแจ้งเตือน",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "เสียง",
   "notify.soundsSub": "มีเสียงพร้อมการแจ้งเตือนแต่ละครั้ง",
   "notify.permGranted": "เปิดอยู่เมื่อ Parley เปิดในแท็บอื่น",

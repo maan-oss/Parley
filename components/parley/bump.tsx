@@ -37,25 +37,28 @@ const give: Transition = { type: "spring", stiffness: 700, damping: 24, mass: 0.
 const glide: Transition = { type: "spring", stiffness: 180, damping: 28, mass: 1 };
 const merge: Transition = { duration: 0.34, ease: EASE };
 
-// The button on the account page. The sheet opens over whatever screen is showing.
+// The button on the account page, on a phone only: bump to share is not offered on a computer. The sheet opens over whatever
+// screen is showing.
 export function BumpButton() {
   const { t } = useI18n();
   const desktop = useIsDesktop();
+  if (desktop) return null;
   return (
-    <Button variant="glass" className="w-full" onClick={() => void startBump(desktop)}>
+    <Button variant="glass" className="w-full" onClick={() => void startBump()}>
       {t("settings.bump.open")}
     </Button>
   );
 }
 
-// The sheet. Mounted once, so a match reaches the phone wherever it is.
+// The sheet. Mounted once, so a match reaches the phone wherever it is. Never shown on a computer.
 export function BumpSheet() {
   const p = usePhase();
   const { state } = useApp();
   const { t, errorText } = useI18n();
   const mounted = useMounted();
+  const desktop = useIsDesktop();
   const panel = useRef<HTMLDivElement>(null);
-  const open = p.kind !== "off";
+  const open = p.kind !== "off" && !desktop;
   const close = () => (p.kind === "matched" ? notNow() : cancelBump());
 
   useLayer(open, close, panel);
@@ -66,6 +69,11 @@ export function BumpSheet() {
     const id = window.setTimeout(() => set({ kind: "off" }), 1600);
     return () => window.clearTimeout(id);
   }, [p]);
+
+  // A window grown to a computer's width while a phone listens stops listening (the microphone and the tone with it).
+  useEffect(() => {
+    if (desktop && p.kind !== "off") cancelBump();
+  }, [desktop, p.kind]);
 
   if (!mounted) return null;
 
@@ -107,7 +115,7 @@ export function BumpSheet() {
                 {p.kind === "listening" && <Listening me={state.me} />}
                 {p.kind === "matched" && <Match me={state.me} them={p.person} onSave={() => void saveMatch()} onLater={notNow} />}
                 {p.kind === "saved" && <Saved person={p.person} />}
-                {p.kind === "timeout" && <Stopped line={t("settings.bump.timeout")} action={<Button onClick={() => void startBump(false)}>{t("settings.bump.again")}</Button>} />}
+                {p.kind === "timeout" && <Stopped line={t("settings.bump.timeout")} action={<Button onClick={() => void startBump()}>{t("settings.bump.again")}</Button>} />}
                 {p.kind === "error" && (
                   <Stopped
                     line={p.reason === "failed" ? errorText({ error: "", code: p.code }) : t(errorKey(p.reason))}
@@ -128,8 +136,7 @@ export function BumpSheet() {
   );
 }
 
-function errorKey(reason: "desktop" | "noSound" | "micOff"): Key {
-  if (reason === "desktop") return "settings.bump.desktop";
+function errorKey(reason: "noSound" | "micOff"): Key {
   if (reason === "noSound") return "settings.bump.noSound";
   return "settings.bump.micOff";
 }

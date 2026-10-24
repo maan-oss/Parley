@@ -133,7 +133,6 @@ export const gu: Translation<typeof en> = {
   "bump.listenTitle": "ફોનને એકબીજા સાથે અડાડો",
   "bump.timeout": "કોઈ ફોન પૂરતો નજીક આવ્યો નહીં",
   "bump.again": "ફરી પ્રયાસ કરો",
-  "bump.desktop": "બમ્પ ફક્ત બે ફોન વચ્ચે કામ કરે છે, દરેકમાં Parley ખુલ્લું હોય ત્યારે",
   "bump.noSound": "આ બ્રાઉઝર અવાજ દ્વારા શેર કરી શકતું નથી",
   "bump.micOff": "બમ્પ કરવા માટે Parley ને માઇક્રોફોનની મંજૂરી આપો",
   "bump.save": "સંપર્ક સેવ કરો",
@@ -326,7 +325,7 @@ export const gu: Translation<typeof en> = {
   "notify.calls": "કૉલ",
   "notify.callsSub": "આવતા વૉઇસ અને વીડિયો કૉલ",
   "notify.previews": "પ્રીવ્યૂ બતાવો",
-  "notify.previewsSub": "નોટિફિકેશનમાં મેસેજનું લખાણ",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "અવાજ",
   "notify.soundsSub": "દરેક નોટિફિકેશન સાથે અવાજ",
   "notify.permGranted": "Parley બીજા ટૅબમાં ખુલ્લું હોય ત્યારે ચાલુ",

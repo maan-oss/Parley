@@ -132,7 +132,6 @@ export const af: Translation<typeof en> = {
   "bump.listenTitle": "Raak die foonne teen mekaar",
   "bump.timeout": "Geen foon het naby genoeg gekom nie",
   "bump.again": "Probeer weer",
-  "bump.desktop": "Stamp werk tussen twee foonne, met Parley oop op elkeen",
   "bump.noSound": "Hierdie blaaier kan nie deur klank deel nie",
   "bump.micOff": "Laat die mikrofoon vir Parley toe om te stamp",
   "bump.save": "Stoor kontak",
@@ -325,7 +324,7 @@ export const af: Translation<typeof en> = {
   "notify.calls": "Oproepe",
   "notify.callsSub": "Inkomende stem- en video-oproepe",
   "notify.previews": "Wys voorskoue",
-  "notify.previewsSub": "Boodskapteks in die waarskuwing",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Klanke",
   "notify.soundsSub": "’n Klank by elke waarskuwing",
   "notify.permGranted": "Aan terwyl Parley in ’n ander blad oop is",

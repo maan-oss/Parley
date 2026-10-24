@@ -132,7 +132,6 @@ export const el: Translation<typeof en> = {
   "bump.listenTitle": "Ακουμπήστε τα τηλέφωνα μεταξύ τους",
   "bump.timeout": "Κανένα τηλέφωνο δεν ήρθε αρκετά κοντά",
   "bump.again": "Δοκιμάστε ξανά",
-  "bump.desktop": "Το bump λειτουργεί μεταξύ δύο τηλεφώνων, με το Parley ανοιχτό σε καθένα",
   "bump.noSound": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να κάνει κοινοποίηση μέσω ήχου",
   "bump.micOff": "Επιτρέψτε το μικρόφωνο για να κάνει το Parley bump",
   "bump.save": "Αποθήκευση επαφής",
@@ -325,7 +324,7 @@ export const el: Translation<typeof en> = {
   "notify.calls": "Κλήσεις",
   "notify.callsSub": "Εισερχόμενες φωνητικές και βιντεοκλήσεις",
   "notify.previews": "Εμφάνιση προεπισκοπήσεων",
-  "notify.previewsSub": "Κείμενο μηνύματος στην ειδοποίηση",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Ήχοι",
   "notify.soundsSub": "Ένας ήχος με κάθε ειδοποίηση",
   "notify.permGranted": "Ενεργό όσο το Parley είναι ανοιχτό σε άλλη καρτέλα",

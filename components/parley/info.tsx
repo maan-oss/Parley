@@ -358,7 +358,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   return (
     <section
       onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 6)}
-      className={cn("flex min-h-0 flex-col overflow-y-auto overscroll-contain bg-background/60 pb-[calc(env(safe-area-inset-bottom)+40px)] md:bg-transparent md:pb-10", className)}
+      className={cn("flex min-h-0 flex-col overflow-y-auto overscroll-contain bg-background/60 pb-[calc(env(safe-area-inset-bottom)+40px)] md:bg-transparent md:pb-10 [&_.group:active]:scale-100", className)}
       aria-label={isGroup ? t("info.groupInfo") : t("info.contactInfo")}
     >
       {/* Stays at the top while the page scrolls under it, frosting once something is beneath it. */}
@@ -436,7 +436,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
       <div className={cn("grid gap-2.5 px-4 pb-5 md:px-5", actions.length === 4 ? "grid-cols-4" : actions.length === 3 ? "grid-cols-3" : actions.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
         {actions.map((b) => (
-          <button key={b.key} onClick={b.run} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-[transform,background-color] duration-150 hover:bg-foreground/[0.04] active:scale-95">
+          <button key={b.key} onClick={b.run} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.08]">
             <b.icon size={20} strokeWidth={1.8} />
             <span className="max-w-full truncate">{b.label}</span>
           </button>
@@ -475,7 +475,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <Group className="mb-0">
           <div>
             <Row icon={Images} title={t("info.media.title")} value={mediaCount > 0 ? format.number(mediaCount) : undefined} onClick={() => setGallery("media")} />
-            <div className="flex gap-2 px-4 pb-3.5" role="group" aria-label={t("info.media.title")}>
+            <div className="flex gap-2 px-4 pt-1.5 pb-3.5" role="group" aria-label={t("info.media.title")}>
               {(
                 [
                   { tab: "media", label: t("info.media.tabMedia"), count: photos.length },
@@ -504,7 +504,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                     role="listitem"
                     onClick={() => setViewer({ items: photos, start: photos.findIndex((x) => x.key === p.key) })}
                     data-photo={gallery ? undefined : p.key}
-                    className="size-[76px] shrink-0 overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-transform duration-150 active:scale-95 md:size-[72px]"
+                    className="size-[76px] shrink-0 overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-[filter] duration-150 active:brightness-90 md:size-[72px]"
                     aria-label={t("media.openPhoto")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -985,9 +985,10 @@ function ShareContactBody({ user }: { user: User }) {
   const url = `${window.location.origin}/new/chat?q=${encodeURIComponent(user.handle)}`;
   const native = canShareNatively();
   const copy = (text: string, done: string) => void copyToClipboard(text).then((ok) => toast(ok ? done : t("common.copyFailed")));
+  // Every block is as wide as the sheet's body and no wider: nothing here is pulled past the padding, so no edge shows.
   return (
-    <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-      <div className="glass overflow-hidden rounded-[26px] pb-5">
+    <div className="flex min-w-0 flex-col gap-4 px-5 pt-0.5 pb-6">
+      <div className="glass w-full min-w-0 overflow-hidden rounded-[26px] pb-5">
         <div className="relative h-16 w-full" style={user.banner ? undefined : { background: bannerTone(user.hue) }}>
           {user.banner && (
             // eslint-disable-next-line @next/next/no-img-element

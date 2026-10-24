@@ -132,7 +132,6 @@ export const ja: Translation<typeof en> = {
   "bump.listenTitle": "スマートフォン同士を触れ合わせてください",
   "bump.timeout": "十分に近づいた端末がありませんでした",
   "bump.again": "もう一度試す",
-  "bump.desktop": "近づけて共有するには、それぞれの端末で Parley を開いた 2 台のスマートフォンが必要です",
   "bump.noSound": "このブラウザーでは、音で共有できません",
   "bump.micOff": "近づけて共有するには、Parley にマイクの使用を許可してください",
   "bump.save": "連絡先を保存",
@@ -325,7 +324,7 @@ export const ja: Translation<typeof en> = {
   "notify.calls": "通話",
   "notify.callsSub": "着信の音声通話とビデオ通話",
   "notify.previews": "プレビューを表示",
-  "notify.previewsSub": "通知にメッセージの文面を表示します",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "音",
   "notify.soundsSub": "通知ごとに音を鳴らします",
   "notify.permGranted": "Parley を別のタブで開いている間はオンです",

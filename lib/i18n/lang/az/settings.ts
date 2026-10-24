@@ -132,7 +132,6 @@ export const az: Translation<typeof en> = {
   "bump.listenTitle": "Telefonları bir-birinə toxundurun",
   "bump.timeout": "Heç bir telefon kifayət qədər yaxın gəlmədi",
   "bump.again": "Yenidən cəhd et",
-  "bump.desktop": "Toqquşdurma iki telefon arasında işləyir, hər birində Parley açıq olmalıdır",
   "bump.noSound": "Bu brauzer səs ilə paylaşa bilmir",
   "bump.micOff": "Parley-nin toqquşdurması üçün mikrofona icazə verin",
   "bump.save": "Kontaktı yadda saxla",
@@ -325,7 +324,7 @@ export const az: Translation<typeof en> = {
   "notify.calls": "Zənglər",
   "notify.callsSub": "Gələn səsli və video zənglər",
   "notify.previews": "Önizləmələri göstər",
-  "notify.previewsSub": "Xəbərdarlıqda mesajın mətni",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Səslər",
   "notify.soundsSub": "Hər xəbərdarlıqla səs",
   "notify.permGranted": "Parley başqa sekmədə açıq olanda aktivdir",

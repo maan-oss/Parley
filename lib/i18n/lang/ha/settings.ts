@@ -132,7 +132,6 @@ export const ha: Translation<typeof en> = {
   "bump.listenTitle": "Taɓa wayoyin tare",
   "bump.timeout": "Babu wayar da ta zo kusa sosai",
   "bump.again": "Sake gwadawa",
-  "bump.desktop": "Taɓa waya yana aiki tsakanin wayoyi biyu, tare da Parley a buɗe a kowannensu",
   "bump.noSound": "Wannan burauzan ba zai iya raba ta sauti ba",
   "bump.micOff": "Ba da izinin makirifo don Parley ya taɓa waya",
   "bump.save": "Ajiye abokin hulɗa",
@@ -325,7 +324,7 @@ export const ha: Translation<typeof en> = {
   "notify.calls": "Kira",
   "notify.callsSub": "Kiran murya da bidiyo masu shigowa",
   "notify.previews": "Nuna samfoti",
-  "notify.previewsSub": "Rubutun saƙo a cikin faɗakarwa",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sautuna",
   "notify.soundsSub": "Sauti tare da kowace faɗakarwa",
   "notify.permGranted": "Tana kunne yayin da Parley ke buɗe a wani shafi",

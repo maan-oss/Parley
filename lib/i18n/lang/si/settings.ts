@@ -132,7 +132,6 @@ export const si: Translation<typeof en> = {
   "bump.listenTitle": "දුරකථන එකට ස්පර්ශ කරන්න",
   "bump.timeout": "ප්‍රමාණවත් ලෙස ළඟ දුරකථනයක් නොවීය",
   "bump.again": "නැවත උත්සාහ කරන්න",
-  "bump.desktop": "ගැසීම දුරකථන දෙකක් අතර ක්‍රියා කරයි, දෙකෙහිම Parley විවෘතව තිබිය යුතුය",
   "bump.noSound": "මෙම බ්‍රව්සරයට ශබ්දය මගින් බෙදාගත නොහැක",
   "bump.micOff": "ගැසීම සඳහා Parley හට මයික්‍රොෆෝනයට ඉඩ දෙන්න",
   "bump.save": "සම්බන්ධතාව සුරකින්න",
@@ -325,7 +324,7 @@ export const si: Translation<typeof en> = {
   "notify.calls": "ඇමතුම්",
   "notify.callsSub": "එන හඬ සහ වීඩියෝ ඇමතුම්",
   "notify.previews": "පෙරදසුන් පෙන්වන්න",
-  "notify.previewsSub": "දැනුම්දීම තුළ පණිවිඩ පෙළ",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "ශබ්ද",
   "notify.soundsSub": "සෑම දැනුම්දීමක් සමඟම ශබ්දයක්",
   "notify.permGranted": "Parley වෙනත් ටැබ් එකක විවෘතව ඇති විට ක්‍රියාත්මකයි",

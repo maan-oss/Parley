@@ -132,7 +132,6 @@ export const sq: Translation<typeof en> = {
   "bump.listenTitle": "Prekni telefonat bashkë",
   "bump.timeout": "Asnjë telefon nuk u afrua mjaft",
   "bump.again": "Provo përsëri",
-  "bump.desktop": "Përplasja funksionon midis dy telefonave, me Parley të hapur në secilin",
   "bump.noSound": "Ky shfletues nuk mund të ndajë me zë",
   "bump.micOff": "Lejoni mikrofonin për Parley që të përplasë",
   "bump.save": "Ruaj kontaktin",
@@ -325,7 +324,7 @@ export const sq: Translation<typeof en> = {
   "notify.calls": "Telefonatat",
   "notify.callsSub": "Telefonata zanore dhe video hyrëse",
   "notify.previews": "Shfaq paraprakisht",
-  "notify.previewsSub": "Teksti i mesazhit në njoftim",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Tingujt",
   "notify.soundsSub": "Një tingull me çdo njoftim",
   "notify.permGranted": "Aktive ndërsa Parley është i hapur në një skedë tjetër",

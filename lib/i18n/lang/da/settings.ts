@@ -132,7 +132,6 @@ export const da: Translation<typeof en> = {
   "bump.listenTitle": "Stød telefonerne sammen",
   "bump.timeout": "Ingen telefon kom tæt nok på",
   "bump.again": "Prøv igen",
-  "bump.desktop": "Bump virker mellem to telefoner, med Parley åben på hver",
   "bump.noSound": "Denne browser kan ikke dele via lyd",
   "bump.micOff": "Tillad mikrofonen, så Parley kan bruge bump",
   "bump.save": "Gem kontakt",
@@ -325,7 +324,7 @@ export const da: Translation<typeof en> = {
   "notify.calls": "Opkald",
   "notify.callsSub": "Indgående tale- og videoopkald",
   "notify.previews": "Vis forhåndsvisninger",
-  "notify.previewsSub": "Beskedtekst i notifikationen",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Lyde",
   "notify.soundsSub": "En lyd med hver notifikation",
   "notify.permGranted": "Til, mens Parley er åben i en anden fane",

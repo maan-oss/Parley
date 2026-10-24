@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 import { isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, useOutbox } from "./provider";
 import { useFileInput } from "./pickers";
+import { DOC_KINDS } from "./messages";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { useI18n } from "./i18n";
 import { ActionMenu, Button, Empty, IconButton, Sheet, type MenuItem } from "./ui";
@@ -82,6 +83,17 @@ function Thumb({ m }: { m: Message }) {
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt="" className={cn("size-11 shrink-0 object-cover", isVideoNote(m) ? "rounded-full" : "rounded-[11px]")} loading="lazy" draggable={false} />;
+  }
+  if (m.kind === "document") {
+    // A document's tile takes its type's colour and extension, as its bubble in the chat does (DOC_KINDS in messages.tsx).
+    const ext = (/\.([a-z0-9]{1,5})$/i.exec(m.meta.name ?? "")?.[1] ?? "").toUpperCase();
+    const kind = DOC_KINDS[ext];
+    return (
+      <span className={cn("relative grid size-11 shrink-0 place-items-center rounded-[11px]", !kind && "metal")} style={kind ? { background: kind.color, color: "#fff" } : undefined}>
+        <FileText size={16} strokeWidth={1.8} aria-hidden className={ext ? "-mt-2.5" : undefined} />
+        {ext && <span className="absolute inset-x-0 bottom-[5px] text-center text-[8px] leading-none font-bold tracking-[0.04em]">{ext}</span>}
+      </span>
+    );
   }
   const Icon = m.kind === "voice" ? Mic : m.kind === "video" ? Video : FileText;
   return (

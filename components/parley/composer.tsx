@@ -1979,7 +1979,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
           <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
           <AnimatePresence initial={false}>
             {picked.length > 0 && (
-              <motion.div key="picked" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-5 overflow-hidden px-5">
+              <motion.div key="picked" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
                 <ul role="list" className="no-scrollbar -mx-1 flex gap-3 overflow-x-auto px-1 pt-3">
                   {picked.map((u) => (
                     <li key={u.id} className="shrink-0">

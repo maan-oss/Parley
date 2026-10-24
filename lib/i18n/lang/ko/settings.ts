@@ -132,7 +132,6 @@ export const ko: Translation<typeof en> = {
   "bump.listenTitle": "휴대폰끼리 맞대세요",
   "bump.timeout": "충분히 가까운 휴대폰이 없었어요",
   "bump.again": "다시 시도",
-  "bump.desktop": "부딪혀서 공유하기는 Parley가 열린 휴대폰 두 대 사이에서 작동해요",
   "bump.noSound": "이 브라우저는 소리로 공유할 수 없어요",
   "bump.micOff": "부딪혀서 공유하려면 Parley에 마이크 사용을 허용하세요",
   "bump.save": "연락처 저장",
@@ -325,7 +324,7 @@ export const ko: Translation<typeof en> = {
   "notify.calls": "통화",
   "notify.callsSub": "수신되는 음성 및 영상 통화",
   "notify.previews": "미리보기 표시",
-  "notify.previewsSub": "알림에 메시지 내용 표시",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "소리",
   "notify.soundsSub": "알림마다 소리 재생",
   "notify.permGranted": "Parley가 다른 탭에서 열려 있는 동안 켜짐",

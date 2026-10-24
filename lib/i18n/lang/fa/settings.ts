@@ -132,7 +132,6 @@ export const fa: Translation<typeof en> = {
   "bump.listenTitle": "گوشی‌ها را به هم بزنید",
   "bump.timeout": "هیچ گوشی به اندازه کافی نزدیک نشد",
   "bump.again": "تلاش دوباره",
-  "bump.desktop": "برخورد بین دو گوشی انجام می‌شود، با Parley روی هر دو باز",
   "bump.noSound": "این مرورگر نمی‌تواند با صدا به اشتراک بگذارد",
   "bump.micOff": "برای برخورد، دسترسی میکروفون را برای Parley مجاز کنید",
   "bump.save": "ذخیره مخاطب",
@@ -325,7 +324,7 @@ export const fa: Translation<typeof en> = {
   "notify.calls": "تماس‌ها",
   "notify.callsSub": "تماس‌های صوتی و تصویری ورودی",
   "notify.previews": "نمایش پیش‌نمایش",
-  "notify.previewsSub": "متن پیام در هشدار",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "صداها",
   "notify.soundsSub": "با هر هشدار یک صدا",
   "notify.permGranted": "وقتی Parley در برگهٔ دیگری باز است روشن است",

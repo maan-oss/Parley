@@ -135,7 +135,6 @@ export const lv: Translation<typeof en> = {
   "bump.listenTitle": "Savieniet tālruņus kopā",
   "bump.timeout": "Neviens tālrunis nenonāca pietiekami tuvu",
   "bump.again": "Mēģināt vēlreiz",
-  "bump.desktop": "Piesitiens darbojas starp diviem tālruņiem, katrā no tiem atverot Parley",
   "bump.noSound": "Šī pārlūkprogramma nevar kopīgot ar skaņas palīdzību",
   "bump.micOff": "Atļaujiet Parley piekļuvi mikrofonam, lai varētu piesist",
   "bump.save": "Saglabāt kontaktu",
@@ -329,7 +328,7 @@ export const lv: Translation<typeof en> = {
   "notify.calls": "Zvani",
   "notify.callsSub": "Ienākošie balss un video zvani",
   "notify.previews": "Rādīt priekšskatījumus",
-  "notify.previewsSub": "Ziņas teksts brīdinājumā",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Skaņas",
   "notify.soundsSub": "Skaņa katram brīdinājumam",
   "notify.permGranted": "Ieslēgts, kamēr Parley ir atvērts citā cilnē",

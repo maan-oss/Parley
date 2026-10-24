@@ -132,7 +132,6 @@ export const lo: Translation<typeof en> = {
   "bump.listenTitle": "ແຕະໂທລະສັບເຂົ້າກັນ",
   "bump.timeout": "ບໍ່ມີໂທລະສັບໃກ້ພໍ",
   "bump.again": "ລອງອີກຄັ້ງ",
-  "bump.desktop": "ການແຕະເຮັດວຽກລະຫວ່າງໂທລະສັບສອງເຄື່ອງ, ໂດຍມີ Parley ເປີດຢູ່ທັງສອງເຄື່ອງ",
   "bump.noSound": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດແບ່ງປັນດ້ວຍສຽງໄດ້",
   "bump.micOff": "ອະນຸຍາດໄມໂຄຣໂຟນໃຫ້ Parley ເພື່ອແຕະ",
   "bump.save": "ບັນທຶກຜູ້ຕິດຕໍ່",
@@ -325,7 +324,7 @@ export const lo: Translation<typeof en> = {
   "notify.calls": "ການໂທ",
   "notify.callsSub": "ການໂທສຽງ ແລະ ວິດີໂອທີ່ເຂົ້າມາ",
   "notify.previews": "ສະແດງຕົວຢ່າງ",
-  "notify.previewsSub": "ຂໍ້ຄວາມໃນການແຈ້ງເຕືອນ",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "ສຽງ",
   "notify.soundsSub": "ມີສຽງກັບທຸກການແຈ້ງເຕືອນ",
   "notify.permGranted": "ເປີດຢູ່ໃນຂະນະທີ່ Parley ເປີດຢູ່ໃນແທັບອື່ນ",

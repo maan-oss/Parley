@@ -132,7 +132,6 @@ export const ps: Translation<typeof en> = {
   "bump.listenTitle": "تلیفونونه یو بل ته ونیسئ",
   "bump.timeout": "هیڅ تلیفون دومره نږدې نه شو",
   "bump.again": "بیا هڅه وکړئ",
-  "bump.desktop": "ټکر یوازې د دوو تلیفونونو ترمنځ کار کوي، چې په هر یو کې Parley پرانیستی وي",
   "bump.noSound": "دا براوزر د غږ په مرسته شریکولی نشي",
   "bump.micOff": "د Parley لپاره مایکروفون ته اجازه ورکړئ ترڅو ټکر وکړي",
   "bump.save": "اړیکه خوندي کړئ",
@@ -325,7 +324,7 @@ export const ps: Translation<typeof en> = {
   "notify.calls": "زنګونه",
   "notify.callsSub": "راتلونکي غږیز او ویډیو زنګونه",
   "notify.previews": "مخکتنې وښایئ",
-  "notify.previewsSub": "په خبرتیا کې د پیغام متن",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "غږونه",
   "notify.soundsSub": "د هرې خبرتیا سره یو غږ",
   "notify.permGranted": "کله چې Parley په بل ټب کې خلاص وي پرانیستې",

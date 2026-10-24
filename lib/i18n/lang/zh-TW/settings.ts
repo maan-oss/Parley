@@ -132,7 +132,6 @@ export const zhTW: Translation<typeof en> = {
   "bump.listenTitle": "請將兩支手機碰在一起",
   "bump.timeout": "沒有手機靠得夠近",
   "bump.again": "再試一次",
-  "bump.desktop": "碰觸功能需要兩支手機，且兩邊都要開啟 Parley",
   "bump.noSound": "此瀏覽器無法以聲音分享",
   "bump.micOff": "請允許 Parley 使用麥克風以進行碰觸",
   "bump.save": "儲存聯絡人",
@@ -325,7 +324,7 @@ export const zhTW: Translation<typeof en> = {
   "notify.calls": "通話",
   "notify.callsSub": "來電的語音和視訊通話",
   "notify.previews": "顯示預覽",
-  "notify.previewsSub": "通知中顯示訊息內容",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "聲音",
   "notify.soundsSub": "每則通知都附帶聲音",
   "notify.permGranted": "在另一個分頁開啟 Parley 時會顯示",

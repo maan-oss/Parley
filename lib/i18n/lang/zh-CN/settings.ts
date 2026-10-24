@@ -132,7 +132,6 @@ export const zhCN: Translation<typeof en> = {
   "bump.listenTitle": "将两部手机碰在一起",
   "bump.timeout": "没有手机靠得足够近",
   "bump.again": "重试",
-  "bump.desktop": "碰一碰仅适用于两部手机，且每部手机都需打开 Parley",
   "bump.noSound": "此浏览器无法通过声音分享",
   "bump.micOff": "请允许 Parley 使用麦克风以进行碰一碰",
   "bump.save": "保存联系人",
@@ -325,7 +324,7 @@ export const zhCN: Translation<typeof en> = {
   "notify.calls": "通话",
   "notify.callsSub": "来电（语音和视频）",
   "notify.previews": "显示预览",
-  "notify.previewsSub": "在提醒中显示消息内容",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "声音",
   "notify.soundsSub": "每次提醒时发出声音",
   "notify.permGranted": "在 Parley 于其他标签页中打开时开启",

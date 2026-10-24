@@ -132,7 +132,6 @@ export const vi: Translation<typeof en> = {
   "bump.listenTitle": "Chạm hai điện thoại vào nhau",
   "bump.timeout": "Không có điện thoại nào ở đủ gần",
   "bump.again": "Thử lại",
-  "bump.desktop": "Chạm điện thoại chỉ hoạt động giữa hai điện thoại, với Parley mở trên cả hai",
   "bump.noSound": "Trình duyệt này không thể chia sẻ bằng âm thanh",
   "bump.micOff": "Hãy cho phép micro để Parley thực hiện chạm điện thoại",
   "bump.save": "Lưu liên hệ",
@@ -325,7 +324,7 @@ export const vi: Translation<typeof en> = {
   "notify.calls": "Cuộc gọi",
   "notify.callsSub": "Cuộc gọi thoại và video đến",
   "notify.previews": "Hiện nội dung xem trước",
-  "notify.previewsSub": "Nội dung tin nhắn trong thông báo",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Âm thanh",
   "notify.soundsSub": "Có âm thanh đi kèm mỗi thông báo",
   "notify.permGranted": "Đang bật khi Parley mở ở thẻ khác",

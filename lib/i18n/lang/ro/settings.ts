@@ -139,7 +139,6 @@ export const ro: Translation<typeof en> = {
   "bump.listenTitle": "Atingeți telefoanele unul de altul",
   "bump.timeout": "Niciun telefon nu s-a apropiat suficient",
   "bump.again": "Încercați din nou",
-  "bump.desktop": "Atingerea funcționează între două telefoane, cu Parley deschis pe fiecare",
   "bump.noSound": "Acest browser nu poate partaja prin sunet",
   "bump.micOff": "Permiteți accesul la microfon ca Parley să funcționeze la atingere",
   "bump.save": "Salvați contactul",
@@ -333,7 +332,7 @@ export const ro: Translation<typeof en> = {
   "notify.calls": "Apeluri",
   "notify.callsSub": "Apeluri vocale și video primite",
   "notify.previews": "Afișați previzualizările",
-  "notify.previewsSub": "Textul mesajului în alertă",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sunete",
   "notify.soundsSub": "Un sunet la fiecare alertă",
   "notify.permGranted": "Active cât timp Parley este deschis într-o altă filă",

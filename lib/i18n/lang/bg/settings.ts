@@ -132,7 +132,6 @@ export const bg: Translation<typeof en> = {
   "bump.listenTitle": "Допрете телефоните един в друг",
   "bump.timeout": "Нито един телефон не се доближи достатъчно",
   "bump.again": "Опитайте отново",
-  "bump.desktop": "Допирането работи между два телефона, с отворен Parley на всеки от тях",
   "bump.noSound": "Този браузър не може да споделя чрез звук",
   "bump.micOff": "Разрешете достъп до микрофона, за да може Parley да се допира",
   "bump.save": "Запази контакта",
@@ -325,7 +324,7 @@ export const bg: Translation<typeof en> = {
   "notify.calls": "Обаждания",
   "notify.callsSub": "Входящи гласови и видео обаждания",
   "notify.previews": "Показвай преглед",
-  "notify.previewsSub": "Текстът на съобщението в известието",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Звуци",
   "notify.soundsSub": "Звук при всяко известие",
   "notify.permGranted": "Включени, докато Parley е отворен в друг раздел",

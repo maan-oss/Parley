@@ -132,7 +132,6 @@ export const ta: Translation<typeof en> = {
   "bump.listenTitle": "தொலைபேசிகளை ஒன்றாகத் தொடுங்கள்",
   "bump.timeout": "போதுமான அருகில் எந்தத் தொலைபேசியும் வரவில்லை",
   "bump.again": "மீண்டும் முயற்சி செய்",
-  "bump.desktop": "பம்ப் செய்வது Parley திறந்திருக்கும் இரண்டு தொலைபேசிகளுக்கு இடையே வேலை செய்யும்",
   "bump.noSound": "இந்த உலாவியால் ஒலி மூலம் பகிர முடியாது",
   "bump.micOff": "பம்ப் செய்ய Parley க்கு மைக்ரோஃபோன் அனுமதியுங்கள்",
   "bump.save": "தொடர்பைச் சேமி",
@@ -325,7 +324,7 @@ export const ta: Translation<typeof en> = {
   "notify.calls": "அழைப்புகள்",
   "notify.callsSub": "வரும் குரல் மற்றும் வீடியோ அழைப்புகள்",
   "notify.previews": "முன்னோட்டங்களைக் காட்டு",
-  "notify.previewsSub": "எச்சரிக்கையில் செய்தி உரை",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "ஒலிகள்",
   "notify.soundsSub": "ஒவ்வொரு எச்சரிக்கையுடனும் ஒரு ஒலி",
   "notify.permGranted": "Parley மற்றொரு தாவலில் திறந்திருக்கும்போது இயக்கத்தில் உள்ளது",

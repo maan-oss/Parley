@@ -132,7 +132,6 @@ export const nl: Translation<typeof en> = {
   "bump.listenTitle": "Houd de telefoons tegen elkaar",
   "bump.timeout": "Er kwam geen telefoon dichtbij genoeg",
   "bump.again": "Opnieuw proberen",
-  "bump.desktop": "Bumpen werkt tussen twee telefoons, met Parley open op elke telefoon",
   "bump.noSound": "Deze browser kan niet via geluid delen",
   "bump.micOff": "Sta Parley toe de microfoon te gebruiken om te bumpen",
   "bump.save": "Contact opslaan",
@@ -325,7 +324,7 @@ export const nl: Translation<typeof en> = {
   "notify.calls": "Oproepen",
   "notify.callsSub": "Inkomende spraak- en videooproepen",
   "notify.previews": "Voorvertoningen tonen",
-  "notify.previewsSub": "Berichttekst in de melding",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Geluiden",
   "notify.soundsSub": "Een geluid bij elke melding",
   "notify.permGranted": "Aan terwijl Parley in een ander tabblad open is",

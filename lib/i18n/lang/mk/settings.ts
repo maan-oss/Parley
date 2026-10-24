@@ -132,7 +132,6 @@ export const mk: Translation<typeof en> = {
   "bump.listenTitle": "Допрете ги телефоните еден со друг",
   "bump.timeout": "Ниеден телефон не се приближи доволно",
   "bump.again": "Обиди се повторно",
-  "bump.desktop": "Ударањето работи меѓу два телефони, со Parley отворен на секој",
   "bump.noSound": "Овој прелистувач не може да споделува со звук",
   "bump.micOff": "Дозволете го микрофонот за Parley за да работи ударањето",
   "bump.save": "Зачувај контакт",
@@ -325,7 +324,7 @@ export const mk: Translation<typeof en> = {
   "notify.calls": "Повици",
   "notify.callsSub": "Дојдовни гласовни и видео повици",
   "notify.previews": "Прикажи преглед",
-  "notify.previewsSub": "Текст на пораката во известувањето",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Звуци",
   "notify.soundsSub": "Звук со секое известување",
   "notify.permGranted": "Вклучено додека Parley е отворен во друга картичка",

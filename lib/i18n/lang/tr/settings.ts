@@ -132,7 +132,6 @@ export const tr: Translation<typeof en> = {
   "bump.listenTitle": "Telefonları birbirine dokundurun",
   "bump.timeout": "Yeterince yakına gelen telefon olmadı",
   "bump.again": "Yeniden dene",
-  "bump.desktop": "Çarpıştırma, her birinde Parley açık iki telefon arasında çalışır",
   "bump.noSound": "Bu tarayıcı ses yoluyla paylaşamıyor",
   "bump.micOff": "Parley’in çarpıştırabilmesi için mikrofona izin verin",
   "bump.save": "Kişiyi kaydet",
@@ -325,7 +324,7 @@ export const tr: Translation<typeof en> = {
   "notify.calls": "Aramalar",
   "notify.callsSub": "Gelen sesli ve görüntülü aramalar",
   "notify.previews": "Önizlemeleri göster",
-  "notify.previewsSub": "Uyarıdaki mesaj metni",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Sesler",
   "notify.soundsSub": "Her uyarıyla bir ses",
   "notify.permGranted": "Parley başka bir sekmede açıkken açık",

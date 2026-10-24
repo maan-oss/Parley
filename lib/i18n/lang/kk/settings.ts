@@ -132,7 +132,6 @@ export const kk: Translation<typeof en> = {
   "bump.listenTitle": "Телефондарды бір-біріне тигізіңіз",
   "bump.timeout": "Ешбір телефон жеткілікті жақын келмеді",
   "bump.again": "Қайта көру",
-  "bump.desktop": "Соғу екі телефон арасында жұмыс істейді, әр телефонда Parley ашық болуы керек",
   "bump.noSound": "Бұл браузер дыбыс арқылы бөлісе алмайды",
   "bump.micOff": "Parley соғу үшін микрофонға рұқсат беріңіз",
   "bump.save": "Контактіні сақтау",
@@ -325,7 +324,7 @@ export const kk: Translation<typeof en> = {
   "notify.calls": "Қоңыраулар",
   "notify.callsSub": "Кіріс дауыстық және бейнеқоңыраулар",
   "notify.previews": "Алдын ала қарауды көрсету",
-  "notify.previewsSub": "Ескертудегі хабар мәтіні",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Дыбыстар",
   "notify.soundsSub": "Әр ескертумен бірге дыбыс",
   "notify.permGranted": "Parley басқа қойындада ашық тұрғанда қосулы",

@@ -146,7 +146,6 @@ export const be: Translation<typeof en> = {
   "bump.listenTitle": "Сутыкніце тэлефоны",
   "bump.timeout": "Ніводны тэлефон не апынуўся досыць блізка",
   "bump.again": "Паспрабаваць яшчэ раз",
-  "bump.desktop": "Стукаць можна паміж двума тэлефонамі, на кожным з якіх адкрыты Parley",
   "bump.noSound": "Гэты браўзер не можа дзяліцца гукам",
   "bump.micOff": "Дазвольце Parley доступ да мікрафона, каб стукаць",
   "bump.save": "Захаваць кантакт",
@@ -341,7 +340,7 @@ export const be: Translation<typeof en> = {
   "notify.calls": "Выклікі",
   "notify.callsSub": "Уваходныя галасавыя і відэавыклікі",
   "notify.previews": "Паказваць папярэдні прагляд",
-  "notify.previewsSub": "Тэкст паведамлення ў апавяшчэнні",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Гук",
   "notify.soundsSub": "Гук з кожным апавяшчэннем",
   "notify.permGranted": "Уключана, пакуль Parley адкрыты ў іншай укладцы",

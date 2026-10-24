@@ -132,7 +132,6 @@ export const pa: Translation<typeof en> = {
   "bump.listenTitle": "ਫ਼ੋਨਾਂ ਨੂੰ ਇੱਕ-ਦੂਜੇ ਨਾਲ ਛੂਹਾਓ",
   "bump.timeout": "ਕੋਈ ਫ਼ੋਨ ਕਾਫ਼ੀ ਨੇੜੇ ਨਹੀਂ ਆਇਆ",
   "bump.again": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
-  "bump.desktop": "ਬੰਪ ਕਰਨਾ ਦੋ ਫ਼ੋਨਾਂ ਵਿਚਕਾਰ ਕੰਮ ਕਰਦਾ ਹੈ, ਹਰ ਇੱਕ 'ਤੇ Parley ਖੁੱਲ੍ਹਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
   "bump.noSound": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਆਵਾਜ਼ ਰਾਹੀਂ ਸਾਂਝਾ ਨਹੀਂ ਕਰ ਸਕਦਾ",
   "bump.micOff": "ਬੰਪ ਲਈ Parley ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
   "bump.save": "ਸੰਪਰਕ ਸੇਵ ਕਰੋ",
@@ -325,7 +324,7 @@ export const pa: Translation<typeof en> = {
   "notify.calls": "ਕਾਲਾਂ",
   "notify.callsSub": "ਆ ਰਹੀਆਂ ਵੌਇਸ ਅਤੇ ਵੀਡੀਓ ਕਾਲਾਂ",
   "notify.previews": "ਝਲਕ ਦਿਖਾਓ",
-  "notify.previewsSub": "ਅਲਰਟ ਵਿੱਚ ਸੁਨੇਹੇ ਦਾ ਟੈਕਸਟ",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "ਆਵਾਜ਼ਾਂ",
   "notify.soundsSub": "ਹਰ ਅਲਰਟ ਨਾਲ ਇੱਕ ਆਵਾਜ਼",
   "notify.permGranted": "ਜਦੋਂ Parley ਕਿਸੇ ਹੋਰ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਾ ਹੋਵੇ ਤਾਂ ਚਾਲੂ",

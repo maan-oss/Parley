@@ -132,7 +132,6 @@ export const fi: Translation<typeof en> = {
   "bump.listenTitle": "Kosketa puhelimia toisiinsa",
   "bump.timeout": "Mikään puhelin ei tullut tarpeeksi lähelle",
   "bump.again": "Yritä uudelleen",
-  "bump.desktop": "Törmäytys toimii kahden puhelimen välillä, kun Parley on auki kummassakin",
   "bump.noSound": "Tämä selain ei voi jakaa äänen avulla",
   "bump.micOff": "Salli mikrofonin käyttö, jotta Parley voi käyttää törmäytystä",
   "bump.save": "Tallenna yhteystieto",
@@ -325,7 +324,7 @@ export const fi: Translation<typeof en> = {
   "notify.calls": "Puhelut",
   "notify.callsSub": "Saapuvat ääni- ja videopuhelut",
   "notify.previews": "Näytä esikatselut",
-  "notify.previewsSub": "Viestin teksti hälytyksessä",
+  "notify.previewsSub": "Show the text of new messages in the alert", // en
   "notify.sounds": "Äänet",
   "notify.soundsSub": "Ääni jokaisen hälytyksen kanssa",
   "notify.permGranted": "Päällä, kun Parley on auki toisessa välilehdessä",
