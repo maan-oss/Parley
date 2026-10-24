@@ -27,7 +27,7 @@ export const he: Translation<typeof en> = {
   "alerts.list": "יישלחו אליך התראות על:",
   "alerts.messages": "הודעות חדשות, בצ'אט אישי ובקבוצות",
   "alerts.calls": "שיחות נכנסות ושיחות שלא נענו",
-  "alerts.reminders": "תזכורות לשיחות שנקבעו",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "מפעיל…",
   "alerts.turnOn": "הפעל התראות",
   "alerts.notNow": "לא עכשיו",
@@ -47,4 +47,6 @@ export const he: Translation<typeof en> = {
   "alerts.deniedText": "כדי לקבל התראות, אפשר התראות לאתר הזה בהגדרות הדפדפן, ואז הפעל אותן בהגדרות ← התראות. Parley עובד גם בלעדיהן.",
   "alerts.unsupportedTitle": "הדפדפן הזה לא יכול להציג התראות",
   "alerts.unsupportedText": "Parley עובד בלעדיהן. ב-iPhone ו-iPad, הוסף את Parley למסך הבית, פתח אותו משם, והפעל התראות בהגדרות ← התראות.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

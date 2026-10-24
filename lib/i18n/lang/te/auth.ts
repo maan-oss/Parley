@@ -41,4 +41,6 @@ export const te: Translation<typeof en> = {
   "check.twoStep": "మీ ఆథెంటికేటర్ యాప్‌లోని కోడ్ నమోదు చేయండి.",
   "recover.title": "మీ పాస్‌వర్డ్ రీసెట్ చేయండి",
   "recover.text": "ఖాతా సృష్టించినప్పుడు సేవ్ చేసిన రికవరీ కోడ్ ఉపయోగించండి, ఆ తర్వాత కొత్త పాస్‌వర్డ్ ఎంచుకోండి.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

@@ -27,7 +27,7 @@ export const sl: Translation<typeof en> = {
   "alerts.list": "Obveščali vas bomo o",
   "alerts.messages": "Novih sporočilih, v pogovorih in skupinah",
   "alerts.calls": "Dohodnih in zgrešenih klicih",
-  "alerts.reminders": "Opominih za klice, ki ste jih načrtovali",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Vklapljam…",
   "alerts.turnOn": "Vklopi obvestila",
   "alerts.notNow": "Ne zdaj",
@@ -47,4 +47,6 @@ export const sl: Translation<typeof en> = {
   "alerts.deniedText": "Da jih dobite, v nastavitvah brskalnika dovolite obvestila za to spletno mesto, nato pa jih vklopite v Nastavitve → Obvestila. Parley deluje tudi brez njih.",
   "alerts.unsupportedTitle": "Ta brskalnik ne more prikazovati obvestil",
   "alerts.unsupportedText": "Parley deluje tudi brez njih. Na iPhonu in iPadu dodajte Parley na začetni zaslon, ga odprite od tam in vklopite obvestila v Nastavitve → Obvestila.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

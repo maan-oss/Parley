@@ -3,12 +3,12 @@
 import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowLeft, Bell, BellOff, CalendarClock, Check, CircleAlert, MessageCircle, Minus, Phone, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Settings } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { enablePush, pushState, pushSupported, type PushProblem } from "./push";
+import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
 import { Button, CharCount, fade, fadeFast, IconButton, nearLimit, popSpring, spring, usePrefersReducedMotion, useReduceMotion, useShake } from "./ui";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
@@ -75,8 +75,9 @@ export function Setup({ next }: { next: string | null }) {
   const imports = useChatImport();
   // While a file is being read or saved on the chats screen, Next and Skip wait for it.
   const importBusy = key === "chats" && (imports.phase === "reading" || imports.phase === "saving");
-  // On the alerts screen, until the browser has been asked, the main button asks it.
+  // On the alerts screen, until the browser has been asked, the main button asks it (when some alert is wanted).
   const asking = key === "alerts" && (alerts.status.kind === "checking" || alerts.status.kind === "ready" || alerts.status.kind === "busy");
+  const asksBrowser = asking && alerts.anyOn;
   const name = nameEdit ?? state.me.name;
   const nameMissing = !name.trim();
   const slide = reduce ? 0 : textDir === "rtl" ? -dir : dir;
@@ -119,6 +120,7 @@ export function Setup({ next }: { next: string | null }) {
       return;
     }
     save();
+    if (key === "alerts") alerts.saveChoice();
     if (last) void leave();
     else go(step + 1);
   };
@@ -136,15 +138,10 @@ export function Setup({ next }: { next: string | null }) {
     alerts: <AlertsStep focus={moved} alerts={alerts} />,
   };
 
-  const primary = asking ? (
+  const primary = asksBrowser ? (
     <Button onClick={() => void alerts.turnOn()} disabled={alerts.status.kind !== "ready" || leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
       <Bell size={17} strokeWidth={1.9} aria-hidden />
       {alerts.status.kind === "busy" ? t("setup.alerts.turningOn") : t("setup.alerts.turnOn")}
-    </Button>
-  ) : key === "chats" && imports.phase === "review" ? (
-    // The file's chats are chosen; this brings them in, and the footer's Next waits until then.
-    <Button onClick={() => void imports.save()} disabled={!imports.ready || leaving} className="w-full md:order-last md:w-auto md:min-w-[112px]">
-      {imports.chosen > 0 ? t("settings.import.review.import", { count: imports.chosen }) : t("settings.import.review.none")}
     </Button>
   ) : (
     <Button onClick={onNext} disabled={leaving || importBusy} className="w-full md:order-last md:w-auto md:min-w-[112px]">
@@ -401,19 +398,18 @@ function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus:
 
 // ----- 2. Chats (optional): bring in a WhatsApp or Telegram export -----
 
-// The heading follows the import's own step; the picker, the review and the progress are in ImportPanel. Skipping
+// The heading follows the import's own step; the source tiles, the progress and the result are in ImportPanel. Skipping
 // the screen keeps nothing from it.
 function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
   const t = useT();
-  const title =
-    flow.phase === "done" ? "settings.import.done.title" : flow.phase === "review" || flow.phase === "saving" ? "settings.import.review.title" : "setup.chats.title";
+  const title = flow.phase === "done" ? "settings.import.done.title" : flow.phase === "saving" ? "setup.chats.saving" : "setup.chats.title";
   const idle = flow.phase === "idle" || flow.phase === "reading";
   return (
     <>
       <StepHead title={t(title)} focus={focus}>
         {idle ? t("setup.chats.text") : undefined}
       </StepHead>
-      <ImportPanel flow={flow} inline={false} heading={false} />
+      <ImportPanel flow={flow} heading={false} />
     </>
   );
 }
@@ -432,19 +428,28 @@ type AlertStatus =
 async function readAlerts(n: Settings["notifications"]): Promise<AlertStatus> {
   if (!("Notification" in window)) return { kind: "unsupported" };
   if (Notification.permission === "denied") return { kind: "denied" };
-  if (Notification.permission !== "granted" || !(n.messages && n.groups && n.calls)) return { kind: "ready" };
+  if (Notification.permission !== "granted" || !(n.messages && n.groups && n.calls && n.reminders)) return { kind: "ready" };
   if (!pushSupported()) return { kind: "on", closed: "unsupported" };
   return { kind: "on", closed: (await pushState()) === "on" ? "on" : "off" };
 }
 
 type Alerts = ReturnType<typeof useAlerts>;
 
+const noAlertChoice = () => null;
+
 // Where alerts stand, read once the alerts screen is reached. It lives with the setup rather than the screen, so
-// the footer's Get alerts button can ask the browser, and Back and forth keeps the answer.
+// the footer's Get alerts button can ask the browser, and Back and forth keeps the answer. The choice of kinds is this
+// device's (kept on the device, see push.ts); the browser is asked only when one of them is wanted, and the account's
+// alert settings follow the choice once it's made.
 function useAlerts(active: boolean) {
   const { state, act } = useApp();
   const [status, setStatus] = useState<AlertStatus>({ kind: "checking" });
   const [initial] = useState(() => state.settings.notifications);
+  // This device's own choice, if it kept one; until the page is up (and on the server) the account's. Read through
+  // useSyncExternalStore, so the server's markup and the first browser render agree.
+  const stored = useSyncExternalStore(subscribeAlertChoice, readAlertChoiceRaw, noAlertChoice);
+  const choice = parseAlertChoice(stored, { messages: initial.messages && initial.groups, calls: initial.calls, reminders: initial.reminders });
+  const anyOn = choice.messages || choice.calls || choice.reminders;
   const checking = status.kind === "checking";
 
   useEffect(() => {
@@ -458,17 +463,27 @@ function useAlerts(active: boolean) {
     };
   }, [active, checking, initial]);
 
-  // Asks the browser, then turns on alerts for messages, groups and calls. Alerts while Parley is
-  // closed need Web Push; without it, alerts still show while Parley is open in another tab.
+  const set = (kind: AlertKind, on: boolean) => writeAlertChoice({ ...choice, [kind]: on });
+
+  // The account's alert settings take the choice: messages cover one-to-one and group chats, calls cover incoming calls.
+  const saveChoice = () => {
+    const n = state.settings.notifications;
+    const want = { messages: choice.messages, groups: choice.messages, calls: choice.calls, reminders: choice.reminders };
+    if (n.messages === want.messages && n.groups === want.groups && n.calls === want.calls && n.reminders === want.reminders) return;
+    act({ type: "settings", patch: { notifications: { ...n, ...want } } });
+  };
+
+  // Asks the browser, then turns on the kinds wanted. Alerts while Parley is closed need Web Push; without it, alerts
+  // still show while Parley is open in another tab.
   const turnOn = async () => {
+    if (!anyOn) return;
     setStatus({ kind: "busy" });
     let problem: PushProblem | null = null;
     if (pushSupported()) problem = await enablePush();
     else await Notification.requestPermission().catch(() => "default");
     const permission = Notification.permission;
     if (permission !== "granted") return setStatus({ kind: permission === "denied" ? "denied" : "dismissed" });
-    const n = state.settings.notifications;
-    if (!(n.messages && n.groups && n.calls)) act({ type: "settings", patch: { notifications: { ...n, messages: true, groups: true, calls: true } } });
+    saveChoice();
     setStatus({ kind: "on", closed: !pushSupported() ? "unsupported" : problem ? "failed" : "on", reason: problem ?? undefined });
   };
 
@@ -478,37 +493,36 @@ function useAlerts(active: boolean) {
     setStatus({ kind: "on", closed: problem ? "failed" : "on", reason: problem ?? undefined });
   };
 
-  return { status, turnOn, retryClosed };
+  return { status, choice, anyOn, set, saveChoice, turnOn, retryClosed };
 }
 
-// What alerts are for, then where they stand. The footer's main button asks the browser (Get alerts), and once
-// it has answered, finishes.
+// What alerts are for, then where they stand. Each kind is a switch the person can flip; the footer's main button asks
+// the browser for the kinds that are on (Get alerts), or finishes when none are.
 function AlertsStep({ focus, alerts }: { focus: boolean; alerts: Alerts }) {
   const t = useT();
-  const { status, turnOn, retryClosed } = alerts;
+  const { status, choice, anyOn, set, turnOn, retryClosed } = alerts;
   const asking = status.kind === "checking" || status.kind === "ready" || status.kind === "busy";
+  const rows: { kind: AlertKind; icon: LucideIcon; text: string }[] = [
+    { kind: "messages", icon: MessageCircle, text: t("setup.alerts.messages") },
+    { kind: "calls", icon: Phone, text: t("setup.alerts.calls") },
+    { kind: "reminders", icon: CalendarClock, text: t("setup.alerts.reminders") },
+  ];
   return (
     <>
       <StepHead title={t("setup.alerts.title")} focus={focus}>
         {t("setup.alerts.text")}
       </StepHead>
       <ul role="list" aria-label={t("setup.alerts.list")} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-        {[
-          { icon: MessageCircle, text: t("setup.alerts.messages") },
-          { icon: Phone, text: t("setup.alerts.calls") },
-          { icon: CalendarClock, text: t("setup.alerts.reminders") },
-        ].map((r) => (
-          <li key={r.text} className="flex items-center gap-3.5 px-4 py-3">
-            <r.icon size={22} strokeWidth={1.8} aria-hidden className="shrink-0 text-(--metal-mid)" />
-            <span className="text-[14.5px]">{r.text}</span>
-          </li>
+        {rows.map((r) => (
+          <AlertToggle key={r.kind} icon={r.icon} text={r.text} on={choice[r.kind]} onChange={(on) => set(r.kind, on)} />
         ))}
       </ul>
+      {!anyOn && <p className="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground">{t("setup.alerts.noneOn")}</p>}
 
       <div className="pt-5" role="status" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={asking ? "asking" : status.kind} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: fadeFast }} transition={fade}>
-            {asking && <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("setup.alerts.browserAsks")}</p>}
+            {asking && anyOn && <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("setup.alerts.browserAsks")}</p>}
             {status.kind === "on" && (
               <div className="glass rounded-[22px] p-4">
                 <p className="flex items-center gap-2.5 text-[15.5px] font-semibold">
@@ -558,6 +572,27 @@ function AlertsStep({ focus, alerts }: { focus: boolean; alerts: Alerts }) {
         </AnimatePresence>
       </div>
     </>
+  );
+}
+
+// One kind of alert as a row with a switch. The whole row is the switch, so a tap anywhere on it flips it.
+function AlertToggle({ icon: Icon, text, on, onChange }: { icon: LucideIcon; text: string; on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <li>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        onClick={() => onChange(!on)}
+        className="focus-inset flex w-full items-center gap-3.5 px-4 py-3.5 text-start transition-colors hover:bg-foreground/[0.03] active:bg-foreground/[0.05]"
+      >
+        <Icon size={22} strokeWidth={1.8} aria-hidden className={cn("shrink-0 transition-colors duration-base", on ? "text-(--metal-mid)" : "text-muted-foreground/60")} />
+        <span className={cn("min-w-0 flex-1 text-[14.5px] leading-snug transition-colors duration-base", !on && "text-muted-foreground")}>{text}</span>
+        <span aria-hidden className={cn("relative h-[30px] w-[50px] shrink-0 rounded-full transition-colors duration-slow", on ? "metal" : "bg-foreground/15 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]")}>
+          <span className={cn("absolute start-[3px] top-[3px] block h-6 w-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)] transition-transform duration-slow ease-[cubic-bezier(0.22,1,0.36,1)]", on && "translate-x-5 rtl:-translate-x-5")} />
+        </span>
+      </button>
+    </li>
   );
 }
 

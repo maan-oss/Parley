@@ -27,7 +27,7 @@ export const fa: Translation<typeof en> = {
   "alerts.list": "از این‌ها مطلع می‌شوید",
   "alerts.messages": "پیام‌های جدید، یک‌به‌یک و در گروه‌ها",
   "alerts.calls": "تماس‌های ورودی و بی‌پاسخ",
-  "alerts.reminders": "یادآورهای تماس‌های زمان‌بندی‌شده",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "در حال روشن کردن…",
   "alerts.turnOn": "دریافت هشدار",
   "alerts.notNow": "نه الان",
@@ -47,4 +47,6 @@ export const fa: Translation<typeof en> = {
   "alerts.deniedText": "برای دریافت آن‌ها، اعلان‌ها را برای این سایت در تنظیمات مرورگر مجاز کنید، سپس در تنظیمات ← اعلان‌ها روشنشان کنید. Parley بدون آن‌ها هم کار می‌کند.",
   "alerts.unsupportedTitle": "این مرورگر نمی‌تواند هشدار نشان دهد",
   "alerts.unsupportedText": "Parley بدون آن‌ها هم کار می‌کند. در iPhone و iPad، Parley را به صفحه اصلی اضافه کنید، از آنجا بازش کنید، و هشدارها را در تنظیمات ← اعلان‌ها روشن کنید.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

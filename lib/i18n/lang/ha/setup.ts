@@ -27,7 +27,7 @@ export const ha: Translation<typeof en> = {
   "alerts.list": "Za ku ji game da",
   "alerts.messages": "Sababbin saƙonni, na mutum da na rukuni",
   "alerts.calls": "Kiran shigowa da waɗanda aka rasa",
-  "alerts.reminders": "Tunatarwa ga kiran da kuka tsara",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Ana kunnawa…",
   "alerts.turnOn": "Samu sanarwa",
   "alerts.notNow": "Ba yanzu ba",
@@ -47,4 +47,6 @@ export const ha: Translation<typeof en> = {
   "alerts.deniedText": "Don samunsu, ba da izinin sanarwa ga wannan shafin a saitunan burauzarku, sannan ku kunna su a Saituna → Sanarwa. Parley yana aiki ba tare da su ba.",
   "alerts.unsupportedTitle": "Wannan burauza ba zai iya nuna sanarwa ba",
   "alerts.unsupportedText": "Parley yana aiki ba tare da su ba. A iPhone da iPad, ƙara Parley a Home Screen, buɗe shi daga can, sannan ku kunna sanarwa a Saituna → Sanarwa.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

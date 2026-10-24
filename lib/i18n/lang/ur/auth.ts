@@ -41,4 +41,6 @@ export const ur: Translation<typeof en> = {
   "check.twoStep": "اپنی تصدیقی ایپ کا کوڈ لکھیں۔",
   "recover.title": "اپنا پاس ورڈ ری سیٹ کریں",
   "recover.text": "اکاؤنٹ بناتے وقت محفوظ کیا ہوا ریکوری کوڈ استعمال کریں، پھر نیا پاس ورڈ منتخب کریں۔",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

@@ -27,7 +27,7 @@ export const cs: Translation<typeof en> = {
   "alerts.list": "Budete dostávat upozornění na",
   "alerts.messages": "Nové zprávy v soukromých chatech i ve skupinách",
   "alerts.calls": "Příchozí a zmeškané hovory",
-  "alerts.reminders": "Připomínky naplánovaných hovorů",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Zapínání…",
   "alerts.turnOn": "Zapnout upozornění",
   "alerts.notNow": "Teď ne",
@@ -47,4 +47,6 @@ export const cs: Translation<typeof en> = {
   "alerts.deniedText": "Chcete-li je dostávat, povolte oznámení pro tuto stránku v nastavení prohlížeče a pak je zapněte v Nastavení → Oznámení. Parley funguje i bez nich.",
   "alerts.unsupportedTitle": "Tento prohlížeč nedokáže zobrazit upozornění",
   "alerts.unsupportedText": "Parley funguje i bez nich. Na iPhonu a iPadu přidejte Parley na plochu, otevřete ho odtud a upozornění zapněte v Nastavení → Oznámení.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

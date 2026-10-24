@@ -41,4 +41,6 @@ export const si: Translation<typeof en> = {
   "check.twoStep": "ඔබේ සත්‍යාපන යෙදුමෙන් කේතය ඇතුළත් කරන්න.",
   "recover.title": "ඔබේ මුරපදය යළි සකසන්න",
   "recover.text": "ඔබ ගිණුම සාදන විට සුරැකූ ප්‍රතිසාධන කේතය භාවිත කර, ඉන්පසු නව මුරපදයක් තෝරන්න.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

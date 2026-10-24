@@ -41,4 +41,6 @@ export const lv: Translation<typeof en> = {
   "check.twoStep": "Ievadiet kodu no autentifikatora lietotnes.",
   "recover.title": "Atiestatiet paroli",
   "recover.text": "Izmantojiet atkopšanas kodu, ko saglabājāt, veidojot kontu, un pēc tam izvēlieties jaunu paroli.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

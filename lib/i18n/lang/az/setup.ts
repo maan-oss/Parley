@@ -27,7 +27,7 @@ export const az: Translation<typeof en> = {
   "alerts.list": "Bunlardan xəbər tutacaqsınız",
   "alerts.messages": "Yeni mesajlar, fərdi və qrup söhbətlərində",
   "alerts.calls": "Gələn və buraxılmış zənglər",
-  "alerts.reminders": "Planlaşdırdığınız zənglər üçün xatırlatmalar",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Açılır…",
   "alerts.turnOn": "Bildirişləri alın",
   "alerts.notNow": "İndi yox",
@@ -47,4 +47,6 @@ export const az: Translation<typeof en> = {
   "alerts.deniedText": "Bildiriş almaq üçün brauzerinizin parametrlərində bu sayt üçün icazə verin, sonra Parametrlər → Bildirişlər bölməsində açın. Parley bildirişsiz də işləyir.",
   "alerts.unsupportedTitle": "Bu brauzer bildiriş göstərə bilmir",
   "alerts.unsupportedText": "Parley bildirişsiz də işləyir. iPhone və iPad-də Parley-ni Ana ekrana əlavə edin, oradan açın və Parametrlər → Bildirişlər bölməsində bildirişləri açın.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

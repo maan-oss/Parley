@@ -41,4 +41,6 @@ export const hr: Translation<typeof en> = {
   "check.twoStep": "Unesite kod iz aplikacije za autentifikaciju.",
   "recover.title": "Resetirajte lozinku",
   "recover.text": "Upotrijebite kod za oporavak koji ste spremili kad ste stvarali račun, zatim odaberite novu lozinku.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

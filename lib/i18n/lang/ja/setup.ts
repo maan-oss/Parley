@@ -27,7 +27,7 @@ export const ja: Translation<typeof en> = {
   "alerts.list": "通知の対象",
   "alerts.messages": "新しいメッセージ（個人チャットとグループ）",
   "alerts.calls": "着信と不在着信",
-  "alerts.reminders": "予定した通話のリマインダー",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "オンにしています…",
   "alerts.turnOn": "通知をオンにする",
   "alerts.notNow": "今はしない",
@@ -47,4 +47,6 @@ export const ja: Translation<typeof en> = {
   "alerts.deniedText": "通知を受け取るには、ブラウザーの設定でこのサイトの通知を許可してから、設定 → 通知でオンにしてください。通知がなくてもParleyは使えます。",
   "alerts.unsupportedTitle": "このブラウザーでは通知を表示できません",
   "alerts.unsupportedText": "通知がなくてもParleyは使えます。iPhoneやiPadでは、Parleyをホーム画面に追加してそこから開き、設定 → 通知で通知をオンにしてください。",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

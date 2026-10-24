@@ -543,6 +543,8 @@ export interface Settings {
     sounds: boolean;
     // An alert when someone reacts to a message of mine. Separate from messages, so reactions can stay quiet.
     reactions: boolean;
+    // Reminders the person set on a message or a call (and the alert for a scheduled call). Off, none of them alert.
+    reminders: boolean;
   };
   listFilter: "all" | "unread" | "favorites" | "groups" | "personal";
   // The sound an incoming message plays while Parley is open, when Sounds is on.

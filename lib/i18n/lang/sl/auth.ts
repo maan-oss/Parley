@@ -41,4 +41,6 @@ export const sl: Translation<typeof en> = {
   "check.twoStep": "Vnesite kodo iz vaše aplikacije za preverjanje.",
   "recover.title": "Ponastavite geslo",
   "recover.text": "Uporabite obnovitveno kodo, ki ste jo shranili ob ustvarjanju računa, nato izberite novo geslo.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

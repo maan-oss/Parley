@@ -27,7 +27,7 @@ export const th: Translation<typeof en> = {
   "alerts.list": "คุณจะได้รับการแจ้งเตือนเกี่ยวกับ",
   "alerts.messages": "ข้อความใหม่ ทั้งแชทส่วนตัวและในกลุ่ม",
   "alerts.calls": "การโทรเข้าและสายที่ไม่ได้รับ",
-  "alerts.reminders": "การเตือนสำหรับการโทรที่คุณนัดไว้",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "กำลังเปิด…",
   "alerts.turnOn": "เปิดการแจ้งเตือน",
   "alerts.notNow": "ไว้ทีหลัง",
@@ -47,4 +47,6 @@ export const th: Translation<typeof en> = {
   "alerts.deniedText": "หากต้องการรับการแจ้งเตือน กรุณาอนุญาตการแจ้งเตือนสำหรับเว็บไซต์นี้ในการตั้งค่าเบราว์เซอร์ แล้วเปิดการแจ้งเตือนที่การตั้งค่า → การแจ้งเตือน Parley ใช้งานได้ตามปกติแม้ไม่มีการแจ้งเตือน",
   "alerts.unsupportedTitle": "เบราว์เซอร์นี้แสดงการแจ้งเตือนไม่ได้",
   "alerts.unsupportedText": "Parley ใช้งานได้ตามปกติ บน iPhone และ iPad ให้เพิ่ม Parley ไปที่หน้าจอโฮม เปิดจากตรงนั้น แล้วเปิดการแจ้งเตือนที่การตั้งค่า → การแจ้งเตือน",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

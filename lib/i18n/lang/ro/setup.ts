@@ -27,7 +27,7 @@ export const ro: Translation<typeof en> = {
   "alerts.list": "Veți primi notificări despre",
   "alerts.messages": "Mesaje noi, individuale și în grupuri",
   "alerts.calls": "Apeluri primite și apeluri pierdute",
-  "alerts.reminders": "Memento-uri pentru apelurile programate",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Se activează…",
   "alerts.turnOn": "Activați notificările",
   "alerts.notNow": "Nu acum",
@@ -47,4 +47,6 @@ export const ro: Translation<typeof en> = {
   "alerts.deniedText": "Ca să le primiți, permiteți notificările pentru acest site în setările browserului, apoi activați-le în Setări → Notificări. Parley funcționează și fără ele.",
   "alerts.unsupportedTitle": "Acest browser nu poate afișa notificări",
   "alerts.unsupportedText": "Parley funcționează și fără ele. Pe iPhone și iPad, adăugați Parley pe ecranul principal, deschideți-l de acolo și activați notificările în Setări → Notificări.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

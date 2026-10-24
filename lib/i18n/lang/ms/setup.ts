@@ -27,7 +27,7 @@ export const ms: Translation<typeof en> = {
   "alerts.list": "Anda akan diberitahu tentang",
   "alerts.messages": "Mesej baharu, secara peribadi dan dalam kumpulan",
   "alerts.calls": "Panggilan masuk dan panggilan tidak dijawab",
-  "alerts.reminders": "Peringatan untuk panggilan yang anda jadualkan",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Sedang dihidupkan…",
   "alerts.turnOn": "Dapatkan makluman",
   "alerts.notNow": "Bukan sekarang",
@@ -47,4 +47,6 @@ export const ms: Translation<typeof en> = {
   "alerts.deniedText": "Untuk mendapatkannya, benarkan pemberitahuan untuk laman ini dalam tetapan pelayar anda, kemudian hidupkannya dalam Tetapan → Pemberitahuan. Parley berfungsi tanpanya.",
   "alerts.unsupportedTitle": "Pelayar ini tidak boleh memaparkan makluman",
   "alerts.unsupportedText": "Parley berfungsi tanpanya. Pada iPhone dan iPad, tambahkan Parley ke Skrin Utama, buka dari situ, dan hidupkan makluman dalam Tetapan → Pemberitahuan.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

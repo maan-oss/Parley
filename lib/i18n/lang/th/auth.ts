@@ -41,4 +41,6 @@ export const th: Translation<typeof en> = {
   "check.twoStep": "กรุณากรอกรหัสจากแอปยืนยันตัวตนของคุณ",
   "recover.title": "รีเซ็ตรหัสผ่านของคุณ",
   "recover.text": "ใช้รหัสกู้คืนที่คุณบันทึกไว้ตอนสร้างบัญชี แล้วเลือกรหัสผ่านใหม่",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

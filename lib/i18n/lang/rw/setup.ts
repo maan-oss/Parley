@@ -27,7 +27,7 @@ export const rw: Translation<typeof en> = {
   "alerts.list": "Uzajya wumva ibijyanye na",
   "alerts.messages": "Ubutumwa bushya, ubw’umuntu umwe n’ubw’amatsinda",
   "alerts.calls": "Amahamagarwa yinjira n’ayabuze",
-  "alerts.reminders": "Ibyibutsa amahamagarwa wateganyije",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Birimo gufungurwa…",
   "alerts.turnOn": "Tangira amatangazo",
   "alerts.notNow": "Ntabwo ubu",
@@ -47,4 +47,6 @@ export const rw: Translation<typeof en> = {
   "alerts.deniedText": "Kugira ngo uyabone, emerera amamenyesha kuri uru rubuga mu igenamiterere rya browser yawe, hanyuma uyafungure mu Igenamiterere → Amatangazo. Parley ikomeza gukora utayafite.",
   "alerts.unsupportedTitle": "Iyi browser ntishobora kwerekana amatangazo",
   "alerts.unsupportedText": "Parley ikomeza gukora utayafite. Kuri iPhone na iPad, shyira Parley ku Home Screen yawe, uyifungure uhereyo, hanyuma ufungure amatangazo mu Igenamiterere → Amatangazo.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

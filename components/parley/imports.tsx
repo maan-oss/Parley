@@ -56,7 +56,7 @@ export function ImportsScreen() {
       sharedRef.current = next;
       if (next.name.toLowerCase().endsWith(".vcf")) setSharedContacts(next);
       // A file shared to Parley is imported straight away, all of its chats, and sent to the other devices.
-      else void pickRef.current(sharedFileOf(next), { save: true });
+      else void pickRef.current(sharedFileOf(next));
     };
     takeNext();
     const stop = onHandedOver(takeNext);
@@ -119,7 +119,7 @@ export function ImportsScreen() {
         )}
         <section className="px-4 pt-6 md:px-6" aria-label={t("settings.import.row.title")}>
           <div className="glass rounded-[22px] p-4">
-            <ImportPanel flow={flow} inline />
+            <ImportPanel flow={flow} />
           </div>
         </section>
         <section className="px-4 pt-6 pb-2 md:px-6" aria-label={t("settings.import.contacts.title")}>

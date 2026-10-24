@@ -44,7 +44,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { AUTO_BELOW, useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
+import { Avatar, Button, CopyButton, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
 import { ScrollPage } from "./shell";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -746,7 +746,7 @@ function TwoStepPanel() {
             <div className="glass flex flex-col gap-3 rounded-2xl p-4">
               <code dir="ltr" className="break-all text-start font-mono text-[14px] leading-relaxed tracking-wider">{setup.secret}</code>
               <div className="flex justify-end">
-                <CopyKeyButton text={setup.secret} onCopied={(ok) => toast(t(ok ? "settings.twoStep.keyCopied" : "common.copyFailed"))} />
+                <CopyButton size="sm" text={setup.secret} label={t("settings.twoStep.copyKey")} doneLabel={t("settings.twoStep.keyCopied")} onCopied={(ok) => { if (!ok) toast(t("common.copyFailed")); }} />
               </div>
             </div>
             <input inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={(e) => setCode(e.target.value.slice(0, 8))} placeholder={t("settings.twoStep.codePlaceholder")} aria-label={t("settings.twoStep.codeLabel")} className="field h-12 rounded-2xl px-4 text-center font-mono text-[18px] tracking-[0.3em] outline-none placeholder:tracking-normal placeholder:text-muted-foreground" />
@@ -1890,35 +1890,5 @@ function HelpSection() {
         ))}
       </Group>
     </Pad>
-  );
-}
-
-// The setup key's copy button: the icon turns into a tick and the label changes for a moment, so the copy is seen.
-function CopyKeyButton({ text, onCopied }: { text: string; onCopied: (ok: boolean) => void }) {
-  const t = useT();
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (!done) return;
-    const id = window.setTimeout(() => setDone(false), 1600);
-    return () => window.clearTimeout(id);
-  }, [done]);
-  return (
-    <Button
-      variant="glass"
-      size="sm"
-      onClick={() =>
-        void copyToClipboard(text).then((ok) => {
-          onCopied(ok);
-          if (ok) setDone(true);
-        })
-      }
-      aria-label={t("settings.twoStep.copyKey")}
-      className="min-w-[10.5rem] justify-center gap-2"
-    >
-      <motion.span key={done ? "done" : "copy"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="inline-flex">
-        {done ? <Check size={16} strokeWidth={2.2} aria-hidden /> : <Copy size={16} strokeWidth={1.9} aria-hidden />}
-      </motion.span>
-      <span>{done ? t("settings.twoStep.keyCopied") : t("settings.twoStep.copyKey")}</span>
-    </Button>
   );
 }

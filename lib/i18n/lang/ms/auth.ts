@@ -41,4 +41,6 @@ export const ms: Translation<typeof en> = {
   "check.twoStep": "Masukkan kod daripada aplikasi pengesahan anda.",
   "recover.title": "Tetapkan semula kata laluan anda",
   "recover.text": "Gunakan kod pemulihan yang anda simpan semasa membuat akaun, kemudian pilih kata laluan baharu.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

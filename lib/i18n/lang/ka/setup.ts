@@ -27,7 +27,7 @@ export const ka: Translation<typeof en> = {
   "alerts.list": "თქვენ შეიტყობთ",
   "alerts.messages": "ახალი შეტყობინებები, პირადი და ჯგუფური",
   "alerts.calls": "შემომავალი და გამოტოვებული ზარები",
-  "alerts.reminders": "შეხსენებები დაგეგმილი ზარებისთვის",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "ირთვება…",
   "alerts.turnOn": "შეტყობინებების ჩართვა",
   "alerts.notNow": "ახლა არა",
@@ -47,4 +47,6 @@ export const ka: Translation<typeof en> = {
   "alerts.deniedText": "მათ მისაღებად ბრაუზერის პარამეტრებში ამ საიტისთვის ნებართვა მიეცით, შემდეგ ჩართეთ პარამეტრებში → შეტყობინებები. Parley მათ გარეშეც მუშაობს.",
   "alerts.unsupportedTitle": "ეს ბრაუზერი შეტყობინებებს ვერ აჩვენებს",
   "alerts.unsupportedText": "Parley მათ გარეშეც მუშაობს. iPhone-სა და iPad-ზე დაამატეთ Parley მთავარ ეკრანზე, იქიდან გახსენით და შეტყობინებები ჩართეთ პარამეტრებში → შეტყობინებები.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

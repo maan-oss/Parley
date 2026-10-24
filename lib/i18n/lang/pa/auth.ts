@@ -41,4 +41,6 @@ export const pa: Translation<typeof en> = {
   "check.twoStep": "ਆਪਣੀ ਔਥੈਂਟੀਕੇਟਰ ਐਪ ਦਾ ਕੋਡ ਲਿਖੋ।",
   "recover.title": "ਆਪਣਾ ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਕਰੋ",
   "recover.text": "ਖਾਤਾ ਬਣਾਉਣ ਵੇਲੇ ਸੰਭਾਲਿਆ ਰਿਕਵਰੀ ਕੋਡ ਵਰਤੋ, ਫਿਰ ਨਵਾਂ ਪਾਸਵਰਡ ਚੁਣੋ।",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

@@ -27,7 +27,7 @@ export const uk: Translation<typeof en> = {
   "alerts.list": "Ви отримуватимете сповіщення про",
   "alerts.messages": "Нові повідомлення в особистих чатах і групах",
   "alerts.calls": "Вхідні та пропущені дзвінки",
-  "alerts.reminders": "Нагадування про заплановані дзвінки",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Вмикаємо…",
   "alerts.turnOn": "Увімкнути сповіщення",
   "alerts.notNow": "Не зараз",
@@ -47,4 +47,6 @@ export const uk: Translation<typeof en> = {
   "alerts.deniedText": "Щоб отримувати сповіщення, дозвольте їх для цього сайту в налаштуваннях браузера, а потім увімкніть у Налаштування → Сповіщення. Parley працює і без них.",
   "alerts.unsupportedTitle": "Цей браузер не може показувати сповіщення",
   "alerts.unsupportedText": "Parley працює і без них. На iPhone та iPad додайте Parley на початковий екран, відкрийте його звідти та увімкніть сповіщення в Налаштування → Сповіщення.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

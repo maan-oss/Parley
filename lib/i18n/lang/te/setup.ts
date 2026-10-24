@@ -27,7 +27,7 @@ export const te: Translation<typeof en> = {
   "alerts.list": "మీకు వచ్చేవి",
   "alerts.messages": "కొత్త మెసేజ్‌లు, ఒకరికొకరు మరియు గ్రూప్‌లలో",
   "alerts.calls": "వస్తున్న మరియు మిస్ అయిన కాల్స్",
-  "alerts.reminders": "మీరు షెడ్యూల్ చేసిన కాల్స్ కోసం రిమైండర్‌లు",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "ఆన్ చేస్తోంది…",
   "alerts.turnOn": "అలర్ట్‌లు పొందండి",
   "alerts.notNow": "ఇప్పుడు వద్దు",
@@ -47,4 +47,6 @@ export const te: Translation<typeof en> = {
   "alerts.deniedText": "అలర్ట్‌లు పొందడానికి, మీ బ్రౌజర్ సెట్టింగ్‌లలో ఈ సైట్ కోసం నోటిఫికేషన్‌లకు అనుమతి ఇవ్వండి, ఆ తర్వాత సెట్టింగ్‌లు → నోటిఫికేషన్‌లలో ఆన్ చేయండి. అవి లేకుండానే Parley పని చేస్తుంది.",
   "alerts.unsupportedTitle": "ఈ బ్రౌజర్ అలర్ట్‌లు చూపించలేదు",
   "alerts.unsupportedText": "అవి లేకుండానే Parley పని చేస్తుంది. iPhone మరియు iPadలో, Parleyని మీ హోమ్ స్క్రీన్‌కి జోడించి, అక్కడి నుండి తెరిచి, సెట్టింగ్‌లు → నోటిఫికేషన్‌లలో అలర్ట్‌లు ఆన్ చేయండి.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

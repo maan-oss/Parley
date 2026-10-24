@@ -27,7 +27,7 @@ export const ky: Translation<typeof en> = {
   "alerts.list": "Төмөнкүлөр тууралуу билдирме аласыз",
   "alerts.messages": "Жаңы билдирүүлөр, жекеде жана топтордо",
   "alerts.calls": "Кирүүчү жана өткөрүп жиберилген чалуулар",
-  "alerts.reminders": "Сиз пландаштырган чалуулардын эскертмелери",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Күйгүзүлүүдө…",
   "alerts.turnOn": "Билдирмелерди алуу",
   "alerts.notNow": "Азыр эмес",
@@ -47,4 +47,6 @@ export const ky: Translation<typeof en> = {
   "alerts.deniedText": "Аларды алуу үчүн браузериңиздин жөндөөлөрүндө бул сайт үчүн билдирмелерге уруксат бериңиз, андан кийин Жөндөөлөр → Билдирмелерде күйгүзүңүз. Parley алар жок да иштейт.",
   "alerts.unsupportedTitle": "Бул браузер билдирмелерди көрсөтө албайт",
   "alerts.unsupportedText": "Parley алар жок да иштейт. iPhone жана iPad'де Parley'ди Башкы экранга кошуп, ошол жерден ачып, Жөндөөлөр → Билдирмелерде күйгүзүңүз.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

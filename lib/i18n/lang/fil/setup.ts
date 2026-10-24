@@ -27,7 +27,7 @@ export const fil: Translation<typeof en> = {
   "alerts.list": "Makakatanggap ka ng alerto tungkol sa",
   "alerts.messages": "Mga bagong mensahe, sa isa-sa at sa mga grupo",
   "alerts.calls": "Papasok at di-nasagot na tawag",
-  "alerts.reminders": "Mga paalala para sa mga tawag na naka-iskedyul",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Ino-on…",
   "alerts.turnOn": "Kumuha ng alerto",
   "alerts.notNow": "Hindi muna",
@@ -47,4 +47,6 @@ export const fil: Translation<typeof en> = {
   "alerts.deniedText": "Para makuha ang mga ito, payagan ang notification para sa site na ito sa settings ng browser, saka i-on ang mga ito sa Settings → Notifications. Gumagana ang Parley kahit wala ang mga ito.",
   "alerts.unsupportedTitle": "Hindi kayang magpakita ng alerto ng browser na ito",
   "alerts.unsupportedText": "Gumagana ang Parley kahit wala ang mga ito. Sa iPhone at iPad, idagdag ang Parley sa Home Screen, buksan ito mula roon, at i-on ang mga alerto sa Settings → Notifications.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

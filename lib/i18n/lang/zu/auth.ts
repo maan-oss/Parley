@@ -41,4 +41,6 @@ export const zu: Translation<typeof en> = {
   "check.twoStep": "Faka ikhodi evela ku-app yakho ye-authenticator.",
   "recover.title": "Setha kabusha iphasiwedi yakho",
   "recover.text": "Sebenzisa ikhodi yokubuyisa oyigcinile lapho udala i-akhawunti yakho, bese ukhetha iphasiwedi entsha.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

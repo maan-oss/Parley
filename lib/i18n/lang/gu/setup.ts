@@ -29,7 +29,7 @@ export const gu: Translation<typeof en> = {
   "alerts.list": "તમને આની જાણ થશે",
   "alerts.messages": "નવા મેસેજ, એક-એક સાથે અને ગ્રુપમાં",
   "alerts.calls": "આવતા અને ન ઉપાડેલા કૉલ",
-  "alerts.reminders": "તમે શેડ્યૂલ કરેલા કૉલ માટે રિમાઇન્ડર",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "ચાલુ કરી રહ્યા છીએ…",
   "alerts.turnOn": "નોટિફિકેશન ચાલુ કરો",
   "alerts.notNow": "અત્યારે નહીં",
@@ -49,4 +49,6 @@ export const gu: Translation<typeof en> = {
   "alerts.deniedText": "તે મેળવવા માટે, તમારા બ્રાઉઝરની સેટિંગ્સમાં આ સાઇટ માટે નોટિફિકેશનની મંજૂરી આપો, પછી સેટિંગ્સ → નોટિફિકેશનમાં તે ચાલુ કરો. નોટિફિકેશન વિના પણ Parley કામ કરે છે.",
   "alerts.unsupportedTitle": "આ બ્રાઉઝર નોટિફિકેશન બતાવી શકતું નથી",
   "alerts.unsupportedText": "નોટિફિકેશન વિના પણ Parley કામ કરે છે. iPhone અને iPad પર, Parley ને તમારી હોમ સ્ક્રીન પર ઉમેરો, ત્યાંથી ખોલો, અને સેટિંગ્સ → નોટિફિકેશનમાં નોટિફિકેશન ચાલુ કરો.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

@@ -41,4 +41,6 @@ export const ko: Translation<typeof en> = {
   "check.twoStep": "인증 앱의 코드를 입력해 주세요.",
   "recover.title": "비밀번호 재설정",
   "recover.text": "계정을 만들 때 저장해 둔 복구 코드를 사용한 뒤 새 비밀번호를 정해 주세요.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

@@ -41,4 +41,6 @@ export const sw: Translation<typeof en> = {
   "check.twoStep": "Weka msimbo kutoka kwenye programu yako ya uthibitishaji.",
   "recover.title": "Weka upya nenosiri lako",
   "recover.text": "Tumia msimbo wa urejeshaji uliouhifadhi ulipotengeneza akaunti yako, kisha chagua nenosiri jipya.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

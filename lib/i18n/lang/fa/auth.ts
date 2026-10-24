@@ -41,4 +41,6 @@ export const fa: Translation<typeof en> = {
   "check.twoStep": "کد برنامه احراز هویت خود را وارد کنید.",
   "recover.title": "رمز عبور خود را بازنشانی کنید",
   "recover.text": "کد بازیابی‌ای را که هنگام ساخت حساب ذخیره کردید وارد کنید، سپس یک رمز عبور جدید انتخاب کنید.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

@@ -27,7 +27,7 @@ export const bn: Translation<typeof en> = {
   "alerts.list": "যা নিয়ে আপনি বিজ্ঞপ্তি পাবেন",
   "alerts.messages": "নতুন মেসেজ, একের সাথে এক ও গ্রুপে",
   "alerts.calls": "আসা ও মিস করা কল",
-  "alerts.reminders": "আপনার নির্ধারিত কলের রিমাইন্ডার",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "চালু করা হচ্ছে…",
   "alerts.turnOn": "বিজ্ঞপ্তি চালু করুন",
   "alerts.notNow": "এখন নয়",
@@ -47,4 +47,6 @@ export const bn: Translation<typeof en> = {
   "alerts.deniedText": "এগুলো পেতে, আপনার ব্রাউজারের সেটিংসে এই সাইটের জন্য বিজ্ঞপ্তির অনুমতি দিন, তারপর সেটিংস → বিজ্ঞপ্তি থেকে চালু করুন। এগুলো ছাড়াও Parley কাজ করে।",
   "alerts.unsupportedTitle": "এই ব্রাউজার বিজ্ঞপ্তি দেখাতে পারে না",
   "alerts.unsupportedText": "এগুলো ছাড়াও Parley কাজ করে। iPhone ও iPad-এ Parley-কে হোম স্ক্রিনে যোগ করুন, সেখান থেকে খুলুন, এবং সেটিংস → বিজ্ঞপ্তি থেকে বিজ্ঞপ্তি চালু করুন।",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

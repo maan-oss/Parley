@@ -29,7 +29,7 @@ export const en = {
   "alerts.list": "You’ll hear about",
   "alerts.messages": "New messages, one-to-one and in groups",
   "alerts.calls": "Incoming and missed calls",
-  "alerts.reminders": "Reminders for calls you’ve scheduled",
+  "alerts.reminders": "Reminders you set on messages and calls",
   "alerts.turningOn": "Turning on…",
   "alerts.turnOn": "Get alerts",
   "alerts.notNow": "Not now",
@@ -49,4 +49,6 @@ export const en = {
   "alerts.deniedText": "To get them, allow notifications for this site in your browser’s settings, then turn them on in Settings → Notifications. Parley works without them.",
   "alerts.unsupportedTitle": "This browser can’t show alerts",
   "alerts.unsupportedText": "Parley works without them. On iPhone and iPad, add Parley to your Home Screen, open it from there, and turn alerts on in Settings → Notifications.",
+  "chats.saving": "Bringing in your chats…",
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.",
 } satisfies Messages;

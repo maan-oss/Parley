@@ -43,4 +43,6 @@ export const en = {
   "check.twoStep": "Enter the code from your authenticator app.",
   "recover.title": "Reset your password",
   "recover.text": "Use the recovery code you saved when you made your account, then choose a new password.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.",
+  "recovery.downloaded": "Downloaded",
 } satisfies Messages;

@@ -41,4 +41,6 @@ export const ky: Translation<typeof en> = {
   "check.twoStep": "Аутентификатор колдонмодогу кодду жазыңыз.",
   "recover.title": "Сырсөздү калыбына келтирүү",
   "recover.text": "Аккаунт түзгөндө сактаган калыбына келтирүү кодун колдонуңуз, андан кийин жаңы сырсөз тандаңыз.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

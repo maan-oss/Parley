@@ -27,7 +27,7 @@ export const vi: Translation<typeof en> = {
   "alerts.list": "Bạn sẽ được thông báo về",
   "alerts.messages": "Tin nhắn mới, trong trò chuyện riêng và trong nhóm",
   "alerts.calls": "Cuộc gọi đến và cuộc gọi nhỡ",
-  "alerts.reminders": "Lời nhắc cho các cuộc gọi bạn đã lên lịch",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Đang bật…",
   "alerts.turnOn": "Bật thông báo",
   "alerts.notNow": "Để sau",
@@ -47,4 +47,6 @@ export const vi: Translation<typeof en> = {
   "alerts.deniedText": "Để nhận thông báo, hãy cho phép thông báo cho trang này trong cài đặt trình duyệt, rồi bật trong Cài đặt → Thông báo. Parley vẫn hoạt động mà không cần thông báo.",
   "alerts.unsupportedTitle": "Trình duyệt này không hiển thị được thông báo",
   "alerts.unsupportedText": "Parley vẫn hoạt động mà không cần thông báo. Trên iPhone và iPad, hãy thêm Parley vào Màn hình chính, mở từ đó, rồi bật thông báo trong Cài đặt → Thông báo.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

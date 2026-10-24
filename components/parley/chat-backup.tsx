@@ -6,10 +6,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ArchiveRestore, Check, Clock, CloudOff, CloudUpload, Copy, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Video, Wifi, type LucideIcon } from "lucide-react";
+import { ArchiveRestore, Check, Clock, CloudOff, CloudUpload, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Video, Wifi, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Failure } from "@/lib/i18n/errors";
-import { copyToClipboard } from "@/lib/clipboard";
 import { digitsIn, recoveryGroups, RECOVERY_DIGITS } from "@/lib/e2e/cloud-backup-crypto";
 import {
   CloudBackupError,
@@ -41,7 +40,7 @@ import {
 import { passkeysList } from "@/app/actions";
 import { BACKUP_EVENT, useApp } from "./provider";
 import { useI18n, useT } from "./i18n";
-import { Button, ConfirmSheet, Group, Loading, Row, Sheet, Switch, Tick } from "./ui";
+import { ActionButton, Button, ConfirmSheet, CopyButton, Group, Loading, Row, Sheet, Switch, Tick } from "./ui";
 import { ScrollPage } from "./shell";
 import { Choices, SHEET_CARD, SubHeader } from "./settings";
 import { PickerSheet } from "./pickers";
@@ -625,10 +624,10 @@ function ProtectSheet({ state, support, onClose, onProtected }: { state: null | 
     }
   };
 
-  const copy = async () => {
-    if (await copyToClipboard(recoveryGroups(key).join(" "))) toast(t("settings.chatBackup.copied"));
-  };
+  // Copies the key as groups, and says what happened on the button and in a toast.
+  const copyKey = (ok: boolean) => toast(t(ok ? "settings.chatBackup.copied" : "common.copyFailed"));
 
+  // Downloads the key as a text file. Returns whether the download started.
   const save = () => {
     const text = `${t("settings.chatBackup.keyFileTitle", { handle: app.me.handle })}\n\n${recoveryGroups(key)
       .reduce<string[]>((rows, g, i) => (i % 4 === 0 ? [...rows, g] : [...rows.slice(0, -1), `${rows[rows.length - 1]} ${g}`]), [])
@@ -641,6 +640,7 @@ function ProtectSheet({ state, support, onClose, onProtected }: { state: null | 
     a.click();
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    return true;
   };
 
   const title =
@@ -684,12 +684,8 @@ function ProtectSheet({ state, support, onClose, onProtected }: { state: null | 
             <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.chatBackup.keyBody")}</p>
             {key ? <KeyPlate value={key} /> : <div className="metal grid h-[208px] place-items-center rounded-[22px]" aria-hidden />}
             <div className="grid grid-cols-2 gap-2.5">
-              <Button variant="glass" onClick={() => void copy()} disabled={!key}>
-                <Copy size={16} aria-hidden /> {t("settings.chatBackup.copy")}
-              </Button>
-              <Button variant="glass" onClick={save} disabled={!key}>
-                <Download size={16} aria-hidden /> {t("settings.chatBackup.download")}
-              </Button>
+              <CopyButton text={recoveryGroups(key).join(" ")} label={t("settings.chatBackup.copy")} doneLabel={t("common.copied")} onCopied={copyKey} disabled={!key} className="w-full" />
+              <ActionButton icon={Download} label={t("settings.chatBackup.download")} doneLabel={t("settings.chatBackup.downloaded")} onRun={save} disabled={!key} className="w-full" />
             </div>
             <Button className="w-full" disabled={!key} onClick={() => setStep("confirm")}>
               {t("settings.chatBackup.saved")}

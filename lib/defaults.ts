@@ -21,7 +21,7 @@ export function defaultSettings(): Settings {
     reduceMotion: false,
     highContrast: false,
     // Alerts show "New message", not the words, until someone turns previews on. Reactions alert only when asked for.
-    notifications: { messages: true, groups: true, calls: true, previews: false, sounds: true, reactions: false },
+    notifications: { messages: true, groups: true, calls: true, previews: false, sounds: true, reactions: false, reminders: true },
     listFilter: "all",
     tone: "glass",
     defaultDisappearing: "7d",

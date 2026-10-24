@@ -27,7 +27,7 @@ export const ps: Translation<typeof en> = {
   "alerts.list": "تاسو به ترلاسه کړئ",
   "alerts.messages": "نوي پیغامونه، یو په یو او په ډلو کې",
   "alerts.calls": "راتلونکي او ځواب نشوي زنګونه",
-  "alerts.reminders": "د پلان شویو زنګونو یادونې",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "پرانیستل کېږي…",
   "alerts.turnOn": "خبرتیاوې ترلاسه کړئ",
   "alerts.notNow": "اوس نه",
@@ -47,4 +47,6 @@ export const ps: Translation<typeof en> = {
   "alerts.deniedText": "د ترلاسه کولو لپاره، د براوزر په تنظیماتو کې د دې سایټ لپاره خبرتیاوو ته اجازه ورکړئ، بیا یې په تنظیماتو ← خبرتیاوو کې پرانیزئ. Parley پرته له دې هم کار کوي.",
   "alerts.unsupportedTitle": "دا براوزر خبرتیاوې نشي ښودلی",
   "alerts.unsupportedText": "Parley پرته له دې هم کار کوي. په iPhone او iPad کې، Parley د خپل کور سکرین ته اضافه کړئ، له هلته یې پرانیزئ، او په تنظیماتو ← خبرتیاوو کې یې پرانیزئ.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

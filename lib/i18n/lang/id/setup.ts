@@ -27,7 +27,7 @@ export const id: Translation<typeof en> = {
   "alerts.list": "Anda akan diberi tahu tentang",
   "alerts.messages": "Pesan baru, pribadi maupun di grup",
   "alerts.calls": "Panggilan masuk dan tidak terjawab",
-  "alerts.reminders": "Pengingat untuk panggilan yang sudah Anda jadwalkan",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Mengaktifkan…",
   "alerts.turnOn": "Aktifkan notifikasi",
   "alerts.notNow": "Nanti saja",
@@ -47,4 +47,6 @@ export const id: Translation<typeof en> = {
   "alerts.deniedText": "Untuk menerimanya, izinkan notifikasi untuk situs ini di pengaturan browser Anda, lalu aktifkan di Pengaturan → Notifikasi. Parley tetap bisa dipakai tanpa notifikasi.",
   "alerts.unsupportedTitle": "Browser ini tidak bisa menampilkan notifikasi",
   "alerts.unsupportedText": "Parley tetap bisa dipakai tanpa notifikasi. Di iPhone dan iPad, tambahkan Parley ke Layar Utama, buka dari sana, lalu aktifkan notifikasi di Pengaturan → Notifikasi.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };
