@@ -17,6 +17,14 @@ const log = [];
 const pageErrors = [];
 const T = 20_000;
 
+// The recovery code is drawn as a plate of four groups (components/parley/auth-screen.tsx, RecoveryPlate), labelled with the
+// code, spaces for its dashes. This reads the code back as it was given.
+async function recoveryCodeOf(page) {
+  const plate = page.locator("[role=group]:has(> ol)").first();
+  await plate.waitFor({ timeout: T });
+  return ((await plate.getAttribute("aria-label")) ?? "").trim().replace(/ /g, "-");
+}
+
 function ok(label) {
   log.push(`PASS ${label}`);
   console.log(`PASS ${label}`);
@@ -69,7 +77,7 @@ async function signUp(page, who) {
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
-  const code = (await page.locator("code").first().innerText()).trim();
+  const code = await recoveryCodeOf(page);
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -326,7 +334,7 @@ try {
   await E.getByLabel("Recovery code", { exact: true }).fill(adaCode);
   await E.getByLabel("New password", { exact: true }).fill(ADA.pw3);
   await E.locator("form button[type=submit]").click();
-  const newCode = (await E.locator("code").first().innerText()).trim();
+  const newCode = await recoveryCodeOf(E);
   if (newCode.length < 10) throw new Error("no new recovery code after reset");
   await E.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await E.waitForURL("**/chats", { timeout: T });
