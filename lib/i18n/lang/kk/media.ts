@@ -130,6 +130,12 @@ export const kk: Translation<typeof en> = {
   "editor.addText": "Мәтін қосу",
   "editor.draw": "Сурет салу",
   "editor.penSize": "Қалам өлшемі",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Мәтін өлшемі",
   "editor.colour": "Түс",
   "editor.color.white": "Ақ",

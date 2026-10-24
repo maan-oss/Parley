@@ -134,6 +134,12 @@ export const lv: Translation<typeof en> = {
   "editor.addText": "Pievienot tekstu",
   "editor.draw": "Zīmēt",
   "editor.penSize": "Pildspalvas izmērs",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Teksta izmērs",
   "editor.colour": "Krāsa",
   "editor.color.white": "Balts",

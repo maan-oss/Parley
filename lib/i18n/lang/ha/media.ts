@@ -130,6 +130,12 @@ export const ha: Translation<typeof en> = {
   "editor.addText": "Saka rubutu",
   "editor.draw": "Zana",
   "editor.penSize": "Girman alƙalami",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Girman rubutu",
   "editor.colour": "Launi",
   "editor.color.white": "Fari",

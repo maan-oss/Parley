@@ -130,6 +130,12 @@ export const bg: Translation<typeof en> = {
   "editor.addText": "Добави текст",
   "editor.draw": "Рисуване",
   "editor.penSize": "Размер на писалката",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Размер на текста",
   "editor.colour": "Цвят",
   "editor.color.white": "Бял",

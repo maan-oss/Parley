@@ -130,6 +130,12 @@ export const sq: Translation<typeof en> = {
   "editor.addText": "Shto tekst",
   "editor.draw": "Vizato",
   "editor.penSize": "Madhësia e lapsit",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Madhësia e tekstit",
   "editor.colour": "Ngjyra",
   "editor.color.white": "E bardhë",

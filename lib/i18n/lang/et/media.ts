@@ -130,6 +130,12 @@ export const et: Translation<typeof en> = {
   "editor.addText": "Lisa tekst",
   "editor.draw": "Joonista",
   "editor.penSize": "Pliiatsi suurus",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Teksti suurus",
   "editor.colour": "Värv",
   "editor.color.white": "Valge",

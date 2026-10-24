@@ -129,6 +129,12 @@ export const kn: Translation<typeof en> = {
   "editor.addText": "ಪಠ್ಯ ಸೇರಿಸಿ",
   "editor.draw": "ಚಿತ್ರಿಸಿ",
   "editor.penSize": "ಪೆನ್ ಗಾತ್ರ",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "ಪಠ್ಯ ಗಾತ್ರ",
   "editor.colour": "ಬಣ್ಣ",
   "editor.color.white": "ಬಿಳಿ",

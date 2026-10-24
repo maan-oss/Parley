@@ -132,6 +132,12 @@ export const ru: Translation<typeof en> = {
   "editor.addText": "Добавить текст",
   "editor.draw": "Рисовать",
   "editor.penSize": "Толщина кисти",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Размер текста",
   "editor.colour": "Цвет",
   "editor.color.white": "Белый",

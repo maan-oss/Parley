@@ -130,6 +130,12 @@ export const tr: Translation<typeof en> = {
   "editor.addText": "Metin ekle",
   "editor.draw": "Çiz",
   "editor.penSize": "Kalem boyutu",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Metin boyutu",
   "editor.colour": "Renk",
   "editor.color.white": "Beyaz",

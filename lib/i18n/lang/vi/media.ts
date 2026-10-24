@@ -130,6 +130,12 @@ export const vi: Translation<typeof en> = {
   "editor.addText": "Thêm chữ",
   "editor.draw": "Vẽ",
   "editor.penSize": "Cỡ bút",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Cỡ chữ",
   "editor.colour": "Màu",
   "editor.color.white": "Trắng",

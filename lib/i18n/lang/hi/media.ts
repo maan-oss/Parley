@@ -130,6 +130,12 @@ export const hi: Translation<typeof en> = {
   "editor.addText": "टेक्स्ट जोड़ें",
   "editor.draw": "ड्रॉ करें",
   "editor.penSize": "पेन का साइज़",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "टेक्स्ट का साइज़",
   "editor.colour": "रंग",
   "editor.color.white": "सफ़ेद",

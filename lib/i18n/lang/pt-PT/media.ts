@@ -130,6 +130,12 @@ export const ptPT: Translation<typeof en> = {
   "editor.addText": "Adicionar texto",
   "editor.draw": "Desenhar",
   "editor.penSize": "Tamanho da caneta",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Tamanho do texto",
   "editor.colour": "Cor",
   "editor.color.white": "Branco",

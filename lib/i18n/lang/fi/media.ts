@@ -130,6 +130,12 @@ export const fi: Translation<typeof en> = {
   "editor.addText": "Lisää tekstiä",
   "editor.draw": "Piirrä",
   "editor.penSize": "Kynän koko",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Tekstin koko",
   "editor.colour": "Väri",
   "editor.color.white": "Valkoinen",

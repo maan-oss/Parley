@@ -130,6 +130,12 @@ export const rw: Translation<typeof en> = {
   "editor.addText": "Ongeraho inyandiko",
   "editor.draw": "Shushanya",
   "editor.penSize": "Ingano y’ikaramu",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Ingano y’inyandiko",
   "editor.colour": "Ibara",
   "editor.color.white": "Umweru",
