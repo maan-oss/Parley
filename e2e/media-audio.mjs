@@ -107,6 +107,8 @@ try {
   // Ann's info page: the chip counts the note, and the Audio tab lists it with her name.
   await A.goto(`${BASE}/chats/${chatId}/info`);
   const chip = mediaGroup(A).getByRole("button", { name: /Audio$/ }).first();
+  // The count waits for the note's file to be stored on the device (its src), so read it once it shows the note.
+  await chip.filter({ hasText: /1\s*Audio/ }).waitFor({ timeout: T }).catch(() => {});
   await chip.waitFor({ timeout: T });
   const chipText = (await chip.textContent()) ?? "";
   // The count sits above the label, so the chip reads "1 Audio".
