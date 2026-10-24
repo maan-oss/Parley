@@ -44,7 +44,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { AUTO_BELOW, useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, CopyButton, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
+import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
 import { ScrollPage } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
