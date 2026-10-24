@@ -96,10 +96,10 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
           return (
             <motion.article
               key={s.id}
-              initial={firstShow ? { opacity: 0, y: 12, rotate: -1.5 } : false}
-              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              initial={firstShow ? { opacity: 0, y: 8 } : false}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ ...spring, delay: stagger(i, 0.05) }}
-              className="group relative w-[276px] shrink-0 snap-start overflow-visible rounded-[28px] shadow-[0_24px_40px_-26px_rgb(0_0_0/0.55)] transition-transform duration-300 hover:-translate-y-1 md:w-auto"
+              className="group relative w-[276px] shrink-0 snap-start overflow-visible rounded-[28px] shadow-[0_24px_40px_-26px_rgb(0_0_0/0.55)] transition-shadow duration-300 md:w-auto"
             >
               <div className="relative overflow-hidden rounded-t-[28px]" style={{ background: hueGradient(u.hue) }}>
                 <div aria-hidden className="pointer-events-none absolute -end-10 -top-16 size-44 rounded-full bg-white/15 blur-2xl" />

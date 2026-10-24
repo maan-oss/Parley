@@ -514,7 +514,10 @@ function PasswordForm() {
       <input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={field} />
       <input type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} aria-label={t("settings.password.new")} className={field} />
       <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.againPlaceholder")} aria-label={t("settings.password.confirm")} className={field} />
-      <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : error && errorText(error)} />
+      {/* The line keeps its place when it appears, so the fields below do not jump while typing. */}
+      <div className="min-h-5">
+        <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : error && errorText(error)} />
+      </div>
       <Button type="submit" variant="glass" disabled={!valid || busy}>
         {busy ? t("settings.password.changing") : t("settings.password.change")}
       </Button>

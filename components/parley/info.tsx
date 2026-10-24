@@ -603,7 +603,14 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           <Group title={t("info.share.section")} className="mb-0">
             {shareUser && <Row icon={QrCode} title={t("info.share.contact")} subtitle={<OneLine>{selfChat ? t("info.share.selfHint") : t("info.share.contactHint", { name: first })}</OneLine>} onClick={() => setSharing(true)} />}
             {canInvite && <Row icon={Link2} title={t("groups.invite.title")} subtitle={<OneLine>{t("groups.invite.subtitle")}</OneLine>} onClick={() => void openInvite()} />}
-            {canExport && <Row icon={Download} title={t("info.export")} subtitle={<OneLine>{t("info.export.hint")}</OneLine>} onClick={() => decisions.exportChat(chat)} />}
+            {/* Eases in and out, so the rows below move smoothly when it appears or goes. */}
+            <AnimatePresence initial={false}>
+              {canExport && (
+                <motion.div key="export" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
+                  <Row icon={Download} title={t("info.export")} subtitle={<OneLine>{t("info.export.hint")}</OneLine>} onClick={() => decisions.exportChat(chat)} />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </Group>
         )}
 

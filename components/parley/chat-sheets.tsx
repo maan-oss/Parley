@@ -840,13 +840,18 @@ export function ExportSheet({ chat, thenClear, onClose }: { chat: Chat | null; t
   );
 }
 
+type ExportPart = "text" | "events" | "media";
+
 function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boolean; onClose: () => void }) {
   const { state, act, toast } = useApp();
   const { t, lang, locale, format } = useI18n();
-  const messages = state.messages[chat.id] ?? [];
+  // Choose what goes in the file: the words, the events (joins, renames), or the media's names and times.
+  const [parts, setParts] = useState<Record<ExportPart, boolean>>({ text: true, events: true, media: true });
+  const messages = (state.messages[chat.id] ?? []).filter((m) => parts[m.kind === "text" ? "text" : m.kind === "system" ? "events" : "media"]);
   const lines = chatLog(messages, state, t, locale, lang);
   const first = messages[0];
   const last = messages.at(-1);
+  const toggle = (k: ExportPart) => setParts((p) => ({ ...p, [k]: !p[k] }));
   const shown = lines.slice(-PREVIEW_LINES);
   const hidden = lines.length - shown.length;
   const save = () => {
@@ -898,20 +903,36 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
         )}
       </section>
 
-      <ul role="list" className="flex flex-col gap-2 px-1 text-[13px] leading-snug text-muted-foreground">
-        {(["info.export.incText", "info.export.incEvents", "info.export.incMedia", "info.export.incPrivate"] as const).map((k) => (
-          <li key={k} className="flex items-start gap-2.5">
-            <Check size={14} strokeWidth={2.4} className="mt-[2px] shrink-0 text-foreground/70" aria-hidden />
-            {t(k)}
-          </li>
+      <div role="group" aria-label={t("info.export")} className="flex flex-col gap-1.5">
+        {(
+          [
+            { k: "text", label: t("info.export.incText") },
+            { k: "events", label: t("info.export.incEvents") },
+            { k: "media", label: t("info.export.incMedia") },
+          ] as { k: ExportPart; label: string }[]
+        ).map((o) => (
+          <button
+            key={o.k}
+            type="button"
+            role="checkbox"
+            aria-checked={parts[o.k]}
+            onClick={() => toggle(o.k)}
+            className="glass focus-inset flex min-h-[48px] w-full items-center gap-3 rounded-[16px] px-4 text-start text-[14.5px] font-medium transition-transform duration-base active:scale-[0.985]"
+          >
+            <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors duration-200", parts[o.k] ? "metal border-transparent" : "border-foreground/25")}>
+              <Tick on={parts[o.k]} size={14} strokeWidth={2.4} />
+            </span>
+            <span className="min-w-0 flex-1">{o.label}</span>
+          </button>
         ))}
-      </ul>
+        <p className="px-1 pt-1 text-[12.5px] leading-snug text-muted-foreground">{t("info.export.incPrivate")}</p>
+      </div>
 
       <SheetFoot>
         <Button variant="glass" onClick={onClose}>
           {t("common.cancel")}
         </Button>
-        <Button variant={thenClear ? "destructive" : "metal"} disabled={lines.length === 0} onClick={save}>
+        <Button variant={thenClear ? "destructive" : "metal"} disabled={lines.length === 0 || !Object.values(parts).some(Boolean)} onClick={save}>
           <Download size={16} aria-hidden /> {thenClear ? t("info.clear.exportAction") : t("info.export")}
         </Button>
       </SheetFoot>

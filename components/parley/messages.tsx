@@ -2812,13 +2812,13 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
     </>
   ) : (
     <>
-      <span
-        className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-200",
-          live ? "metal group-hover/once:scale-105 group-active/once:scale-95" : mine ? "bg-white/14" : "bg-foreground/[0.07] text-muted-foreground",
-        )}
-      >
-        {busy ? <Loader2 size={18} className="animate-spin" /> : <ViewOnceIcon size={20} opened={opened && !mine} />}
+      {/* Photos not opened yet lie in a stack; opening one spreads it flat, so it reads as a single photo. */}
+      <span className="relative grid h-11 w-11 shrink-0 place-items-center transition-transform duration-200 group-hover/once:scale-105 group-active/once:scale-95">
+        <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-white/10" : "bg-foreground/[0.06]", opened ? "translate-x-0 rotate-0" : "-translate-x-1.5 -rotate-[9deg]")} />
+        <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-white/15" : "bg-foreground/[0.09]", opened ? "translate-x-0 rotate-0" : "translate-x-1.5 rotate-[7deg]")} />
+        <span className={cn("relative grid size-11 place-items-center rounded-[12px] transition-colors duration-300", live ? "metal" : mine ? "bg-white/20" : "bg-background shadow-sm text-muted-foreground")}>
+          {busy ? <Loader2 size={18} className="animate-spin" /> : <ViewOnceIcon size={20} opened={opened && !mine} />}
+        </span>
       </span>
       <span className="min-w-0 flex-1 text-start">
         <span className={cn("block text-[14.5px] leading-snug font-medium", !mine && opened && "text-muted-foreground")}>{title}</span>
