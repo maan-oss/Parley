@@ -299,7 +299,8 @@ await check("the chat opens with WhatsApp's notice: messages and calls are end-t
   const notice = A.locator("[data-chat-intro]");
   await notice.waitFor({ timeout: T });
   const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
-  const want = "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them. Learn more";
+  // A new chat takes the 7-day default timer, so the notice also says so (thread.tsx, intro.disappearing).
+  const want = "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to or share them. · Disappearing after 7 days Learn more";
   if (words !== want) throw new Error(words);
   if (/server/i.test(words)) throw new Error("still talks about the server");
 })());

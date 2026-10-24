@@ -228,7 +228,7 @@ try {
     const notice = B.locator("[data-chat-intro]");
     await notice.waitFor({ timeout: T });
     const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
-    if (words !== "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them. Learn more") throw new Error(words);
+    if (words !== "Messages and calls are end-to-end encrypted. Only people in this group can read, listen to or share them. · Disappearing after 7 days Learn more") throw new Error(words);
   })());
   await check("tapping it explains what is encrypted in a group and what isn't yet", (async () => {
     await B.locator("[data-chat-intro]").click();
