@@ -27,7 +27,7 @@ export const mk: Translation<typeof en> = {
   "alerts.list": "Ќе дознавате за",
   "alerts.messages": "Нови пораки, во разговори меѓу двајца и во групи",
   "alerts.calls": "Дојдовни и пропуштени повици",
-  "alerts.reminders": "Потсетници за повиците што сте ги закажале",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Се вклучува…",
   "alerts.turnOn": "Примај известувања",
   "alerts.notNow": "Не сега",
@@ -47,4 +47,6 @@ export const mk: Translation<typeof en> = {
   "alerts.deniedText": "За да ги добивате, дозволете известувања за овој сајт во поставките на прелистувачот, па вклучете ги во Поставки → Известувања. Parley работи и без нив.",
   "alerts.unsupportedTitle": "Овој прелистувач не може да прикажува известувања",
   "alerts.unsupportedText": "Parley работи и без нив. На iPhone и iPad, додајте го Parley на почетниот екран, отворете го оттаму и вклучете ги известувањата во Поставки → Известувања.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

@@ -41,4 +41,6 @@ export const ga: Translation<typeof en> = {
   "check.twoStep": "Scríobh an cód ó d’aip fíoraithe.",
   "recover.title": "Athshocraigh do phasfhocal",
   "recover.text": "Úsáid an cód athshlánaithe a shábháil tú nuair a chruthaigh tú do chuntas, agus roghnaigh pasfhocal nua ansin.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

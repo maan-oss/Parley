@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Download, Upload } from "lucide-react";
+import { CircleAlert, Download, FileUp, Upload, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
 import { Button, Sheet } from "./ui";
 import { useI18n } from "./i18n";
@@ -61,11 +62,10 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
 
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.chatBackup.fileRow")}>
-      <div className="flex flex-col gap-7 px-5 pb-6">
+      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
         <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.backup.sub")}</p>
-        <form onSubmit={save} className="flex flex-col gap-3">
-          <h3 className="text-[15px] font-semibold">{t("settings.backup.saveTitle")}</h3>
-          <p className="text-[13.5px] leading-relaxed text-muted-foreground">{t("settings.backup.saveBody")}</p>
+        <form onSubmit={save} className="glass flex flex-col gap-3 rounded-[22px] p-4">
+          <BackupHead icon={Download} title={t("settings.backup.saveTitle")} text={t("settings.backup.saveBody")} />
           <input
             type="password"
             autoComplete="new-password"
@@ -73,7 +73,7 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
             onChange={(e) => setPass(e.target.value)}
             placeholder={t("settings.backup.passphrase")}
             aria-label={t("settings.backup.passphrase")}
-            className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground"
+            className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground"
           />
           <input
             type="password"
@@ -82,18 +82,17 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
             onChange={(e) => setAgain(e.target.value)}
             placeholder={t("settings.backup.again")}
             aria-label={t("settings.backup.again")}
-            className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground"
+            className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground"
           />
-          <Button type="submit" disabled={!pass || !again || busy !== null}>
-            <Download size={16} /> {busy === "save" ? t("settings.backup.saving") : t("settings.backup.save")}
+          <Button type="submit" disabled={!pass || !again || busy !== null} className="w-full">
+            <Download size={16} aria-hidden /> {busy === "save" ? t("settings.backup.saving") : t("settings.backup.save")}
           </Button>
         </form>
-        <form onSubmit={restore} className="flex flex-col gap-3">
-          <h3 className="text-[15px] font-semibold">{t("settings.backup.restoreTitle")}</h3>
-          <p className="text-[13.5px] leading-relaxed text-muted-foreground">{t("settings.backup.restoreBody")}</p>
-          <label className="glass flex h-12 cursor-pointer items-center gap-2.5 rounded-2xl px-4 text-[15px]">
-            <Upload size={16} className="shrink-0" />
-            <span className="min-w-0 flex-1 truncate">{file ? file.name : t("settings.backup.file")}</span>
+        <form onSubmit={restore} className="glass flex flex-col gap-3 rounded-[22px] p-4">
+          <BackupHead icon={Upload} title={t("settings.backup.restoreTitle")} text={t("settings.backup.restoreBody")} />
+          <label className="field flex h-14 cursor-pointer items-center gap-2.5 rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.03]">
+            <FileUp size={16} className="shrink-0 text-muted-foreground" aria-hidden />
+            <span className={cn("min-w-0 flex-1 truncate", !file && "text-muted-foreground")}>{file ? file.name : t("settings.backup.file")}</span>
             <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </label>
           <input
@@ -103,19 +102,35 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
             onChange={(e) => setRestorePass(e.target.value)}
             placeholder={t("settings.backup.passphrase")}
             aria-label={t("settings.backup.passphrase")}
-            className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground"
+            className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground"
           />
-          <Button type="submit" variant="glass" disabled={!file || !restorePass || busy !== null}>
+          <Button type="submit" variant="glass" disabled={!file || !restorePass || busy !== null} className="w-full">
             {busy === "restore" ? t("settings.backup.restoring") : t("settings.backup.restore")}
           </Button>
         </form>
         {refusal && (
-          <p role="alert" className="text-[13.5px] leading-relaxed text-(--danger)">
+          <p role="alert" className="flex items-start gap-2 rounded-2xl bg-(--danger)/10 px-4 py-3 text-[13.5px] leading-relaxed text-(--danger)">
+            <CircleAlert size={16} className="mt-px shrink-0" aria-hidden />
             {errorText({ error: "", code: refusal.code, vars: refusal.vars })}
           </p>
         )}
       </div>
     </Sheet>
+  );
+}
+
+// A section's heading in the backup sheet: its icon on a metal tile, its title, and what it does.
+function BackupHead({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
+  return (
+    <div className="flex items-start gap-3.5">
+      <span className="metal grid size-10 shrink-0 place-items-center rounded-[13px]">
+        <Icon size={18} strokeWidth={1.9} aria-hidden />
+      </span>
+      <div className="min-w-0 flex-1 pt-0.5">
+        <h3 className="text-[15.5px] leading-snug font-semibold">{title}</h3>
+        <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted-foreground">{text}</p>
+      </div>
+    </div>
   );
 }
 

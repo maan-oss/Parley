@@ -27,7 +27,7 @@ export const ga: Translation<typeof en> = {
   "alerts.list": "Cloisfidh tú faoi",
   "alerts.messages": "Teachtaireachtaí nua, duine le duine agus i ngrúpaí",
   "alerts.calls": "Glaonna isteach agus glaonna caillte",
-  "alerts.reminders": "Meabhrúcháin do ghlaonna sceidealaithe",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Ag cur air…",
   "alerts.turnOn": "Faigh fógraí",
   "alerts.notNow": "Ní anois",
@@ -47,4 +47,6 @@ export const ga: Translation<typeof en> = {
   "alerts.deniedText": "Chun iad a fháil, ceadaigh fógraí don suíomh seo i socruithe do bhrabhsálaí, agus cas air iad sna Socruithe → Fógraí. Oibríonn Parley gan iad.",
   "alerts.unsupportedTitle": "Ní féidir leis an mbrabhsálaí seo fógraí a thaispeáint",
   "alerts.unsupportedText": "Oibríonn Parley gan iad. Ar iPhone agus iPad, cuir Parley le do Scáileán Baile, oscail as sin é, agus cas fógraí air sna Socruithe → Fógraí.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

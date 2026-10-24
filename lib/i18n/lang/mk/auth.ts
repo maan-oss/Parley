@@ -41,4 +41,6 @@ export const mk: Translation<typeof en> = {
   "check.twoStep": "Внесете го кодот од вашата апликација за автентикација.",
   "recover.title": "Ресетирајте ја лозинката",
   "recover.text": "Користете го кодот за обнова што го зачувавте при создавањето на сметката, па изберете нова лозинка.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

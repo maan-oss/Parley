@@ -41,4 +41,6 @@ export const ka: Translation<typeof en> = {
   "check.twoStep": "შეიყვანეთ კოდი ავთენტიფიკატორის აპიდან.",
   "recover.title": "პაროლის გადაყენება",
   "recover.text": "გამოიყენეთ აღდგენის კოდი, რომელიც ანგარიშის შექმნისას შეინახეთ, შემდეგ აირჩიეთ ახალი პაროლი.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

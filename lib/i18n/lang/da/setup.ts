@@ -27,7 +27,7 @@ export const da: Translation<typeof en> = {
   "alerts.list": "Du får besked om",
   "alerts.messages": "Nye beskeder, enkeltvis og i grupper",
   "alerts.calls": "Indgående og ubesvarede opkald",
-  "alerts.reminders": "Påmindelser om opkald, du har planlagt",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Slår til…",
   "alerts.turnOn": "Få notifikationer",
   "alerts.notNow": "Ikke nu",
@@ -47,4 +47,6 @@ export const da: Translation<typeof en> = {
   "alerts.deniedText": "For at få dem skal du tillade notifikationer for denne side i din browsers indstillinger og derefter slå dem til under Indstillinger → Notifikationer. Parley virker uden dem.",
   "alerts.unsupportedTitle": "Denne browser kan ikke vise notifikationer",
   "alerts.unsupportedText": "Parley virker uden dem. På iPhone og iPad skal du føje Parley til din startskærm, åbne den derfra og slå notifikationer til under Indstillinger → Notifikationer.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

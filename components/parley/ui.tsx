@@ -4,11 +4,12 @@ import Link from "next/link";
 import { AnimatePresence, useDragControls, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
-import { Check, CheckCheck, ChevronRight, Clock, X, type LucideIcon } from "lucide-react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { Check, CheckCheck, ChevronRight, Clock, Copy, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
 import { initials } from "@/lib/format";
+import { copyToClipboard } from "@/lib/clipboard";
 import { useApp, useToastList } from "./provider";
 import { useI18n } from "./i18n";
 import type { Ticks } from "@/lib/types";
@@ -423,6 +424,72 @@ export function Button({
     >
       {children}
     </button>
+  );
+}
+
+// A press that does something with a result to show (copy a code, download a key). Its icon turns to a tick and its label
+// changes for a moment (1.6 s), with a short pop on the icon, so the press is seen. `onRun` says whether it worked; a failed
+// press shows nothing, and the caller says why.
+export function ActionButton({
+  icon: Icon,
+  label,
+  doneLabel,
+  onRun,
+  variant = "glass",
+  size = "md",
+  disabled,
+  className,
+}: {
+  icon: LucideIcon;
+  label: string;
+  doneLabel: string;
+  onRun: () => boolean | Promise<boolean>;
+  variant?: "metal" | "glass" | "ghost";
+  size?: "sm" | "md";
+  disabled?: boolean;
+  className?: string;
+}) {
+  const reduce = useReduceMotion();
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const id = window.setTimeout(() => setDone(false), 1600);
+    return () => window.clearTimeout(id);
+  }, [done]);
+  return (
+    <Button variant={variant} size={size} disabled={disabled} onClick={() => void Promise.resolve(onRun()).then((ok) => ok && setDone(true))} className={cn("min-w-[10.5rem] gap-2", className)}>
+      <motion.span
+        key={done ? "done" : "idle"}
+        aria-hidden
+        initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={reduce ? { duration: 0 } : popSpring}
+        className="inline-flex"
+      >
+        {done ? <Check size={16} strokeWidth={2.4} /> : <Icon size={16} strokeWidth={1.9} />}
+      </motion.span>
+      <motion.span key={done ? "doneLabel" : "label"} initial={reduce ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={reduce ? { duration: 0 } : fadeFast}>
+        {done ? doneLabel : label}
+      </motion.span>
+    </Button>
+  );
+}
+
+// Copies a text (a code, a recovery key) and says so on the button: see ActionButton. `onCopied` hears whether it worked.
+export function CopyButton({ text, label, doneLabel, onCopied, ...rest }: Omit<ComponentProps<typeof ActionButton>, "icon" | "onRun" | "label" | "doneLabel"> & { text: string; label?: string; doneLabel?: string; onCopied?: (ok: boolean) => void }) {
+  const { t } = useI18n();
+  return (
+    <ActionButton
+      {...rest}
+      icon={Copy}
+      label={label ?? t("common.copy")}
+      doneLabel={doneLabel ?? t("common.copied")}
+      onRun={async () => {
+        const ok = await copyToClipboard(text);
+        onCopied?.(ok);
+        return ok;
+      }}
+    />
   );
 }
 

@@ -27,7 +27,7 @@ export const sq: Translation<typeof en> = {
   "alerts.list": "Do të njoftoheni për",
   "alerts.messages": "Mesazhe të reja, një për një dhe në grupe",
   "alerts.calls": "Telefonata në hyrje dhe të humbura",
-  "alerts.reminders": "Kujtesa për telefonatat që keni planifikuar",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Duke i aktivizuar…",
   "alerts.turnOn": "Merr njoftime",
   "alerts.notNow": "Jo tani",
@@ -47,4 +47,6 @@ export const sq: Translation<typeof en> = {
   "alerts.deniedText": "Për t’i marrë, lejoni njoftimet për këtë sit te cilësimet e shfletuesit tuaj, pastaj aktivizojini te Cilësimet → Njoftimet. Parley funksionon edhe pa to.",
   "alerts.unsupportedTitle": "Ky shfletues nuk mund të shfaqë njoftime",
   "alerts.unsupportedText": "Parley funksionon edhe pa to. Në iPhone dhe iPad, shtoni Parley në ekranin bazë, hapeni prej aty, dhe aktivizoni njoftimet te Cilësimet → Njoftimet.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

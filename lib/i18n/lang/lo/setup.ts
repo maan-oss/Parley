@@ -28,7 +28,7 @@ export const lo: Translation<typeof en> = {
   "alerts.list": "ທ່ານຈະໄດ້ຮັບແຈ້ງເຕືອນກ່ຽວກັບ",
   "alerts.messages": "ຂໍ້ຄວາມໃໝ່, ທັງແບບສ່ວນຕົວ ແລະ ໃນກຸ່ມ",
   "alerts.calls": "ການໂທເຂົ້າ ແລະ ສາຍທີ່ບໍ່ໄດ້ຮັບ",
-  "alerts.reminders": "ການເຕືອນສຳລັບການໂທທີ່ທ່ານນັດໄວ້",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "ກຳລັງເປີດ…",
   "alerts.turnOn": "ເປີດການແຈ້ງເຕືອນ",
   "alerts.notNow": "ບໍ່ແມ່ນດຽວນີ້",
@@ -48,4 +48,6 @@ export const lo: Translation<typeof en> = {
   "alerts.deniedText": "ເພື່ອຮັບການແຈ້ງເຕືອນ, ກະລຸນາອະນຸຍາດການແຈ້ງເຕືອນສຳລັບເວັບໄຊນີ້ໃນການຕັ້ງຄ່າຂອງໂປຣແກຣມທ່ອງເວັບ ແລ້ວເປີດໃນ ການຕັ້ງຄ່າ → ການແຈ້ງເຕືອນ. Parley ໃຊ້ໄດ້ໂດຍບໍ່ມີການແຈ້ງເຕືອນ.",
   "alerts.unsupportedTitle": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດສະແດງການແຈ້ງເຕືອນໄດ້",
   "alerts.unsupportedText": "Parley ໃຊ້ໄດ້ໂດຍບໍ່ມີການແຈ້ງເຕືອນ. ຢູ່ iPhone ແລະ iPad, ໃຫ້ເພີ່ມ Parley ໄປໜ້າຈໍຫຼັກ, ເປີດຈາກບ່ອນນັ້ນ, ແລ້ວເປີດການແຈ້ງເຕືອນໃນ ການຕັ້ງຄ່າ → ການແຈ້ງເຕືອນ.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

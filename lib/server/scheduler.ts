@@ -52,6 +52,7 @@ async function tick() {
     // lib/types.ts), so the push carries them sealed, with a plain "Reminder" for a device that can't open them. The service
     // worker opens them on the device (public/sw.js).
     for (const r of doc.reminders ?? []) {
+      if (doc.settings.notifications.reminders === false) break;
       if (r.at > now || r.at < now - 10 * 60_000) continue;
       const first = await one<{ key: string }>("INSERT INTO call_reminders (key, sent_at) VALUES (?, ?) ON CONFLICT (key) DO NOTHING RETURNING key", [`rem:${row.user_id}:${r.id}`, now]);
       if (!first) continue;
@@ -64,7 +65,7 @@ async function tick() {
         sealed: r.cipher,
       });
     }
-    if (!doc.settings.notifications.calls) continue;
+    if (!doc.settings.notifications.calls || doc.settings.notifications.reminders === false) continue;
     for (const call of doc.scheduled) {
       const key = `${row.user_id}:${call.id}`;
       const minutes = (call.at - now) / 60_000;

@@ -41,4 +41,6 @@ export const bg: Translation<typeof en> = {
   "check.twoStep": "Въведете кода от приложението си за удостоверяване.",
   "recover.title": "Нулиране на паролата",
   "recover.text": "Използвайте кода за възстановяване, който запазихте при създаването на акаунта, и после изберете нова парола.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

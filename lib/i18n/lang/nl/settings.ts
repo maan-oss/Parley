@@ -722,4 +722,8 @@ export const nl: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
+  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
+  "import.source.telegram": "Pick the result.json you exported", // en
+  "chatBackup.downloaded": "Downloaded", // en
 };

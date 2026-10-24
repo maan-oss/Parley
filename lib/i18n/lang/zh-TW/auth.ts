@@ -41,4 +41,6 @@ export const zhTW: Translation<typeof en> = {
   "check.twoStep": "請輸入驗證器應用程式中的代碼。",
   "recover.title": "重設你的密碼",
   "recover.text": "請使用你建立帳號時儲存的復原碼，然後設定新密碼。",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

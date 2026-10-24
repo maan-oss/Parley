@@ -27,7 +27,7 @@ export const zhCN: Translation<typeof en> = {
   "alerts.list": "你将收到以下提醒",
   "alerts.messages": "新消息（一对一和群组）",
   "alerts.calls": "来电和未接通话",
-  "alerts.reminders": "已安排通话的提醒",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "正在开启…",
   "alerts.turnOn": "开启提醒",
   "alerts.notNow": "暂不",
@@ -47,4 +47,6 @@ export const zhCN: Translation<typeof en> = {
   "alerts.deniedText": "要接收提醒，请先在浏览器设置中允许此网站发送通知，然后在“设置 → 通知”中开启。不开启提醒，Parley 也可以正常使用。",
   "alerts.unsupportedTitle": "此浏览器无法显示提醒",
   "alerts.unsupportedText": "不开启提醒，Parley 也可以正常使用。在 iPhone 和 iPad 上，请先将 Parley 添加到主屏幕，从主屏幕打开，然后在“设置 → 通知”中开启提醒。",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

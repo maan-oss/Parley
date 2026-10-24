@@ -1,41 +1,47 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import { CircleAlert, FileUp, Check } from "lucide-react";
+import { useRef, useState } from "react";
+import { AnimatePresence, MotionConfig } from "motion/react";
+import * as motion from "motion/react-m";
+import { CircleAlert, Check } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { planFile, saveImport, type ImportPlan, type PlanChat, type SaveResult } from "@/lib/import/plan";
+import { planFile, saveImport, type ImportPlan, type SaveResult } from "@/lib/import/plan";
 import { syncVault } from "@/lib/import/vault";
-import { useApp } from "./provider";
-import { Button, Loading, Tick } from "./ui";
+import { useApp, useCalmMotion } from "./provider";
+import { Button, Spinner, spring, popSpring, fade, fadeFast, useReduceMotion } from "./ui";
 import { PartLabel } from "./meet-editors";
 import { useI18n, useT } from "./i18n";
 
-// Bringing chats in from a WhatsApp or Telegram export, kept on this device. One hook holds the whole flow, so the
-// first-run setup's footer and the Imported chats page drive the same steps: pick a file, read it, choose what to
-// bring in and whose name is theirs, then save with a progress count.
+// Bringing chats in from a WhatsApp or Telegram export, kept on this device. One tap picks the source, then the file, and the
+// app does the rest: every chat in the file is read, the person's own name is found in each, and all of them are stored
+// (and sent to the account's other devices). The panel shows each step as it happens.
 
 // Files a person can pick: WhatsApp's own .zip (with its chat and media), a bare .txt, or Telegram's result.json.
 export const IMPORT_ACCEPT = ".zip,.txt,.json,application/zip,text/plain,application/json";
 
-export type ImportPhase = "idle" | "reading" | "review" | "saving" | "done";
+export type ImportSource = "whatsapp" | "telegram";
+export type ImportPhase = "idle" | "reading" | "saving" | "done" | "failed";
 export type ImportProblem = "notExport" | "read";
 
 export function useChatImport() {
   const { state } = useApp();
   const [phase, setPhase] = useState<ImportPhase>("idle");
+  const [source, setSource] = useState<ImportSource | null>(null);
   const [plan, setPlan] = useState<ImportPlan | null>(null);
   const [problem, setProblem] = useState<ImportProblem | null>(null);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [result, setResult] = useState<SaveResult | null>(null);
   const running = useRef(false);
+  // The chats already stored from this file, so trying again after a failure never stores one twice.
+  const stored = useRef(new Set<number>());
 
-  const chosen = plan ? plan.chats.filter((c) => c.include).length : 0;
-
-  // Opens a file and reads its chats. With `save`, the chats are stored straight away, all of them (the one-tap route for a
-  // file shared to Parley); otherwise the person reviews them first.
-  const pick = async (file: Blob & { name: string }, options: { save?: boolean } = {}) => {
+  // Reads the file and brings all of its chats in, with no question asked. Shared files (handed to Parley) come in this way too.
+  const pick = async (file: Blob & { name: string }, from: ImportSource | null = null) => {
+    if (running.current) return;
+    setSource(from);
     setPhase("reading");
     setProblem(null);
+    setResult(null);
     let next: ImportPlan;
     try {
       next = await planFile(file, state.me.name);
@@ -47,67 +53,110 @@ export function useChatImport() {
       return;
     }
     setPlan(next);
-    if (options.save) await storeChats(next);
-    else setPhase("review");
+    await storeChats(next);
   };
 
-  const edit = (key: number, patch: Partial<Pick<PlanChat, "include" | "me">>) =>
-    setPlan((p) => (p ? { ...p, chats: p.chats.map((c) => (c.key === key ? { ...c, ...patch } : c)) } : p));
-
-  // Stores the chosen chats on this device, then starts sending them to the account's other devices (lib/import/vault.ts).
   const storeChats = async (target: ImportPlan) => {
-    if (running.current || target.chats.filter((c) => c.include).length === 0) return;
+    if (running.current) return;
+    const todo: ImportPlan = { ...target, chats: target.chats.map((c) => ({ ...c, include: c.include && !stored.current.has(c.key) })) };
+    if (todo.chats.every((c) => !c.include)) {
+      setPhase("done");
+      return;
+    }
     running.current = true;
     setPhase("saving");
     setProblem(null);
     setProgress({ done: 0, total: 0 });
     try {
       const res = await saveImport(
-        target,
+        todo,
         (done, total) => setProgress({ done, total }),
-        // A chat that's stored is unticked, so trying again after a failure doesn't store it twice.
-        (key) => edit(key, { include: false }),
+        (key) => stored.current.add(key),
       );
       setResult(res);
-      setPlan(null);
       setPhase("done");
       void syncVault().catch(() => undefined);
     } catch {
       setProblem("read");
-      setPhase("review");
+      setPhase("failed");
     } finally {
       running.current = false;
     }
   };
 
-  const save = () => (plan ? storeChats(plan) : Promise.resolve());
+  // Tries the stored-and-failed file again, from the chats not yet stored.
+  const retry = () => (plan ? storeChats(plan) : Promise.resolve());
 
   const reset = () => {
     if (running.current) return;
     setPlan(null);
     setProblem(null);
     setResult(null);
+    setSource(null);
+    stored.current = new Set();
     setPhase("idle");
   };
 
-  return { phase, plan, problem, progress, result, chosen, ready: phase === "review" && chosen > 0, pick, edit, save, reset };
+  return { phase, source, problem, progress, result, pick, retry, reset };
 }
 
 export type ChatImport = ReturnType<typeof useChatImport>;
 
-// The file picker and each step's body. `inline` puts the import button under the list (the Imported chats page);
-// without it, the setup's footer carries that button instead.
-export function ImportPanel({ flow, inline, heading = true }: { flow: ChatImport; inline: boolean; heading?: boolean }) {
+// The three sources' tiles: an original letter mark on a coloured rounded tile, not a company's logo.
+const SOURCES: Record<ImportSource, { letter: string; name: string; tile: string }> = {
+  whatsapp: { letter: "W", name: "WhatsApp", tile: "bg-[linear-gradient(160deg,#4fd083,#17894b)]" },
+  telegram: { letter: "T", name: "Telegram", tile: "bg-[linear-gradient(160deg,#5cc6f2,#1d78b8)]" },
+};
+
+// A source's mark: the letter in its tile. It enters with a small turn and settles, and grows a touch when the tile is pressed.
+function SourceMark({ source, size = "md", pulse = false }: { source: ImportSource; size?: "md" | "lg"; pulse?: boolean }) {
+  const reduce = useReduceMotion();
+  const s = SOURCES[source];
+  return (
+    <span className="relative grid shrink-0 place-items-center">
+      {pulse && (
+        <motion.span
+          aria-hidden
+          className={cn("absolute inset-0 rounded-[20px]", s.tile)}
+          animate={reduce ? undefined : { scale: [1, 1.22], opacity: [0.45, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+        />
+      )}
+      <motion.span
+        initial={reduce ? false : { scale: 0.5, rotate: -10 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={reduce ? { duration: 0 } : popSpring}
+        className={cn("relative grid place-items-center rounded-[20px] text-white shadow-[0_14px_26px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.35)]", s.tile, size === "lg" ? "size-20" : "size-14")}
+      >
+        <span className={cn("font-semibold tracking-[-0.02em]", size === "lg" ? "text-[38px] leading-none" : "text-[27px] leading-none")} aria-hidden>
+          {s.letter}
+        </span>
+      </motion.span>
+    </span>
+  );
+}
+
+// The file picker and each step's body. The picker is always here, so a source's tile can open it from the idle step, and
+// "Choose another file" from the others. `heading` puts the section's label above (on the Imported chats page).
+export function ImportPanel({ flow, heading = true }: { flow: ChatImport; heading?: boolean }) {
   const t = useT();
   const { format: f } = useI18n();
   const input = useRef<HTMLInputElement>(null);
-  const { phase, plan, problem, progress, result } = flow;
+  const calm = useCalmMotion();
+  const reduce = useReduceMotion() || calm;
+  const [picked, setPicked] = useState<ImportSource | null>(null);
+  const { phase, source, problem, progress, result } = flow;
+  const from = source ?? picked;
   const pct = progress.total > 0 ? Math.min(100, Math.round((progress.done / progress.total) * 100)) : 0;
-  const choose = () => input.current?.click();
+  const open = (which: ImportSource | null) => {
+    setPicked(which);
+    input.current?.click();
+  };
+  const tiles: ImportSource[] = ["whatsapp", "telegram"];
 
   return (
     <div className="flex flex-col">
-      {/* The picker is always here, so "Choose another file" can open it from any step. */}
+      {/* The picker is always here, so a tile or "Choose another file" can open it from any step. */}
       <input
         ref={input}
         type="file"
@@ -118,145 +167,124 @@ export function ImportPanel({ flow, inline, heading = true }: { flow: ChatImport
         onChange={(e) => {
           const file = e.target.files?.[0];
           e.target.value = "";
-          if (file) void flow.pick(file);
+          if (file) void flow.pick(file, picked);
         }}
       />
 
       {heading && <PartLabel>{t("settings.import.row.title")}</PartLabel>}
 
-      {(phase === "idle" || phase === "reading") && (
-        <>
-          {phase === "reading" ? (
-            <Loading label={t("settings.import.reading")} className="py-8" />
-          ) : (
-            <>
-              <section aria-labelledby="import-how" className={cn(heading ? "pt-4" : "pt-1")}>
-                <PartLabel id="import-how">{t("settings.import.how.title")}</PartLabel>
-                <ul role="list" className="glass mt-3 divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-                  <li className="px-4 py-3 text-[14.5px] leading-relaxed">{t("settings.import.how.whatsapp")}</li>
-                  <li className="px-4 py-3 text-[14.5px] leading-relaxed">{t("settings.import.how.telegram")}</li>
+      <MotionConfig reducedMotion={calm ? "always" : "user"}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={phase === "reading" || phase === "saving" ? "work" : phase}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4, transition: fadeFast }}
+            transition={fade}
+            className={cn("flex flex-col", heading ? "pt-4" : "pt-1")}
+          >
+            {phase === "idle" && (
+              <>
+                <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.auto")}</p>
+                <ul role="list" className="mt-4 grid grid-cols-2 gap-3">
+                  {tiles.map((which, i) => (
+                    <li key={which}>
+                      <motion.button
+                        type="button"
+                        onClick={() => open(which)}
+                        initial={reduce ? false : { opacity: 0, y: 14, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={reduce ? { duration: 0 } : { ...spring, delay: 0.08 + i * 0.07 }}
+                        whileHover={reduce ? undefined : { y: -3 }}
+                        whileTap={reduce ? undefined : { scale: 0.97 }}
+                        aria-label={`${SOURCES[which].name}. ${t(`settings.import.source.${which}`)}`}
+                        className="glass flex h-full w-full flex-col items-start gap-3 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.04]"
+                      >
+                        <SourceMark source={which} />
+                        <span className="min-w-0">
+                          <span className="block text-[15.5px] font-semibold">{SOURCES[which].name}</span>
+                          <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{t(`settings.import.source.${which}`)}</span>
+                        </span>
+                      </motion.button>
+                    </li>
+                  ))}
                 </ul>
-              </section>
-              <div className="pt-5">
-                <Button variant="glass" onClick={choose} className="w-full md:w-auto">
-                  <FileUp size={17} strokeWidth={1.9} aria-hidden />
-                  {t("settings.import.choose")}
+                <details className="mt-4">
+                  <summary className="cursor-pointer list-none text-[13px] font-medium text-muted-foreground hover:text-foreground">{t("settings.import.how.title")}</summary>
+                  <ul role="list" className="glass mt-3 divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
+                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.whatsapp")}</li>
+                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.telegram")}</li>
+                  </ul>
+                </details>
+                {problem && <ProblemLine text={t(problem === "notExport" ? "settings.import.error.notExport" : "settings.import.error.read")} />}
+              </>
+            )}
+
+            {(phase === "reading" || phase === "saving") && (
+              <div className="glass flex flex-col gap-4 rounded-[22px] p-5">
+                <div className="flex items-center gap-4">
+                  {from ? <SourceMark source={from} pulse /> : <span className="grid size-14 place-items-center text-muted-foreground"><Spinner size={24} /></span>}
+                  <div className="min-w-0 flex-1">
+                    {phase === "reading" ? (
+                      <p role="status" className="text-[15px] font-semibold">{t("settings.import.reading")}</p>
+                    ) : (
+                      <p role="status" className="text-[15px] font-semibold tabular-nums">
+                        {t("settings.import.saving", { done: f.number(progress.done), total: f.number(progress.total) })}
+                      </p>
+                    )}
+                    <p className="mt-0.5 text-[13px] text-muted-foreground">{from ? SOURCES[from].name : null}</p>
+                  </div>
+                </div>
+                <div className="h-1.5 overflow-hidden rounded-full bg-foreground/[0.08]" aria-hidden>
+                  <motion.div
+                    className="metal h-full rounded-full"
+                    initial={false}
+                    animate={{ width: phase === "reading" ? "35%" : `${pct}%` }}
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 180, damping: 26, mass: 0.6 }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {phase === "done" && result && (
+              <div className="glass flex gap-4 rounded-[22px] p-5">
+                <motion.span initial={reduce ? false : { scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={popSpring} className="metal grid size-12 shrink-0 place-items-center rounded-full">
+                  <Check size={21} strokeWidth={2.4} aria-hidden />
+                </motion.span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[15px] font-semibold">{t("settings.import.done.title")}</p>
+                  <p className="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.done.text")}</p>
+                  <p className="mt-2 text-[13px] text-muted-foreground tabular-nums">
+                    {[t("settings.import.count", { count: result.messages }), result.media > 0 ? t("settings.import.files", { count: result.media }) : null].filter(Boolean).join(" · ")}
+                  </p>
+                  {result.missing > 0 && <p className="mt-1.5 text-[13px] text-muted-foreground">{t("settings.import.missing", { count: result.missing })}</p>}
+                </div>
+              </div>
+            )}
+
+            {phase === "failed" && (
+              <div className="flex flex-col gap-3">
+                <ProblemLine text={t("settings.import.error.read")} />
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Button variant="glass" onClick={() => open(from)}>
+                    {t("settings.import.another")}
+                  </Button>
+                  <Button onClick={() => void flow.retry()}>{t("common.tryAgain")}</Button>
+                </div>
+              </div>
+            )}
+
+            {(phase === "done" || phase === "failed") && (
+              <div className="mt-4 flex">
+                <Button variant="ghost" size="sm" onClick={() => { flow.reset(); }} className="-ms-3">
+                  {phase === "done" ? t("settings.import.another") : t("common.cancel")}
                 </Button>
               </div>
-            </>
-          )}
-          {problem && <ProblemLine text={t(problem === "notExport" ? "settings.import.error.notExport" : "settings.import.error.read")} />}
-        </>
-      )}
-
-      {phase === "review" && plan && (
-        <>
-          <p className={cn("text-[14.5px] leading-relaxed text-muted-foreground", heading ? "pt-4" : "pt-1")}>{t("settings.import.review.text")}</p>
-          <ul role="list" className="mt-4 flex flex-col gap-3">
-            {plan.chats.map((c) => (
-              <ReviewChat key={c.key} chat={c} onEdit={(patch) => flow.edit(c.key, patch)} />
-            ))}
-          </ul>
-          {problem && <ProblemLine text={t("settings.import.error.read")} />}
-          <div className={cn("mt-5 flex flex-col gap-2", inline && "md:flex-row md:justify-end")}>
-            {inline && (
-              <Button onClick={() => void flow.save()} disabled={!flow.ready} className="w-full md:w-auto">
-                {flow.chosen > 0 ? t("settings.import.review.import", { count: flow.chosen }) : t("settings.import.review.none")}
-              </Button>
             )}
-            <Button variant="ghost" onClick={() => { flow.reset(); choose(); }} className="self-start md:self-auto">
-              {t("settings.import.another")}
-            </Button>
-          </div>
-        </>
-      )}
-
-      {phase === "saving" && (
-        <div className={cn("flex flex-col gap-3", heading ? "pt-4" : "pt-1")}>
-          <p role="status" className="text-[15px] font-medium tabular-nums">
-            {t("settings.import.saving", { done: f.number(progress.done), total: f.number(progress.total) })}
-          </p>
-          <div className="h-1.5 overflow-hidden rounded-full bg-foreground/[0.08]" aria-hidden>
-            <div className="metal h-full rounded-full transition-[width] duration-base" style={{ width: `${pct}%` }} />
-          </div>
-        </div>
-      )}
-
-      {phase === "done" && result && (
-        <div className={cn("flex flex-col gap-4", heading ? "pt-4" : "pt-1")}>
-          <div className="glass flex gap-3.5 rounded-[22px] p-4">
-            <span className="metal grid size-9 shrink-0 place-items-center rounded-full">
-              <Check size={17} strokeWidth={2.2} aria-hidden />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-[14.5px] leading-relaxed">{t("settings.import.done.text")}</p>
-              <p className="mt-1.5 text-[13px] text-muted-foreground">
-                {[t("settings.import.count", { count: result.messages }), result.media > 0 ? t("settings.import.files", { count: result.media }) : null].filter(Boolean).join(" · ")}
-              </p>
-              {result.missing > 0 && <p className="mt-1.5 text-[13px] text-muted-foreground">{t("settings.import.missing", { count: result.missing })}</p>}
-            </div>
-          </div>
-          {inline && (
-            <Button variant="glass" onClick={flow.reset} className="self-start">
-              {t("settings.import.another")}
-            </Button>
-          )}
-        </div>
-      )}
+          </motion.div>
+        </AnimatePresence>
+      </MotionConfig>
     </div>
-  );
-}
-
-// One chat in the review: whether to bring it in, and which name in it is the person's own.
-function ReviewChat({ chat, onEdit }: { chat: PlanChat; onEdit: (patch: Partial<Pick<PlanChat, "include" | "me">>) => void }) {
-  const t = useT();
-  const id = useId();
-  const files = new Set(chat.messages.flatMap((m) => (m.media ? [m.media] : []))).size;
-  const counts = [t("settings.import.count", { count: chat.messages.length }), files > 0 ? t("settings.import.files", { count: files }) : null];
-  return (
-    <li className={cn("glass rounded-[22px] p-4 transition-opacity duration-base", !chat.include && "opacity-60")}>
-      <div className="flex items-center gap-3.5">
-        <button
-          type="button"
-          role="checkbox"
-          aria-checked={chat.include}
-          aria-label={chat.title}
-          onClick={() => onEdit({ include: !chat.include })}
-          className="hit-area grid shrink-0 place-items-center"
-        >
-          <span className={cn("grid size-6 place-items-center rounded-full transition-colors duration-base", chat.include ? "metal" : "bg-foreground/[0.08]")}>
-            <Tick on={chat.include} size={13} strokeWidth={2.6} />
-          </span>
-        </button>
-        <div className="min-w-0 flex-1">
-          <p dir="auto" className="truncate text-[15px] font-semibold">
-            {chat.title}
-          </p>
-          <p className="text-[13px] text-muted-foreground tabular-nums">{counts.filter(Boolean).join(" · ")}</p>
-        </div>
-      </div>
-      {chat.include && chat.senders.length > 0 && (
-        <div className="mt-3.5">
-          <label htmlFor={`${id}-me`} className="text-[12px] font-medium text-muted-foreground">
-            {t("settings.import.review.me")}
-          </label>
-          <select
-            id={`${id}-me`}
-            value={chat.me}
-            onChange={(e) => onEdit({ me: e.target.value })}
-            dir="auto"
-            className="field mt-1 h-11 w-full rounded-[14px] px-3 text-[15px] outline-none"
-          >
-            <option value="">{t("settings.import.review.notSure")}</option>
-            {chat.senders.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-    </li>
   );
 }
 

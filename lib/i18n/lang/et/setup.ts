@@ -27,7 +27,7 @@ export const et: Translation<typeof en> = {
   "alerts.list": "Teile teatatakse",
   "alerts.messages": "Uutest sõnumitest, nii isiklikest kui gruppides",
   "alerts.calls": "Sissetulevatest ja vastamata kõnedest",
-  "alerts.reminders": "Teie ajastatud kõnede meeldetuletustest",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Sisselülitamine…",
   "alerts.turnOn": "Lülita teavitused sisse",
   "alerts.notNow": "Mitte praegu",
@@ -47,4 +47,6 @@ export const et: Translation<typeof en> = {
   "alerts.deniedText": "Teavituste saamiseks lubage selle saidi teavitused oma brauseri seadetes ja lülitage need seejärel seadetes jaotises Teavitused sisse. Parley töötab ka ilma nendeta.",
   "alerts.unsupportedTitle": "See brauser ei saa teavitusi kuvada",
   "alerts.unsupportedText": "Parley töötab ka ilma nendeta. iPhone’is ja iPadis lisage Parley avakuvale, avage see sealt ja lülitage teavitused seadetes jaotises Teavitused sisse.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

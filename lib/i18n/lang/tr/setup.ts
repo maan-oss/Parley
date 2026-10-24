@@ -27,7 +27,7 @@ export const tr: Translation<typeof en> = {
   "alerts.list": "Şunlardan haberdar olacaksınız",
   "alerts.messages": "Birebir ve gruplardaki yeni mesajlar",
   "alerts.calls": "Gelen ve cevapsız aramalar",
-  "alerts.reminders": "Planladığınız aramalar için hatırlatıcılar",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Açılıyor…",
   "alerts.turnOn": "Bildirimleri aç",
   "alerts.notNow": "Şimdi değil",
@@ -47,4 +47,6 @@ export const tr: Translation<typeof en> = {
   "alerts.deniedText": "Bildirimleri almak için tarayıcınızın ayarlarında bu site için bildirimlere izin verin, ardından Ayarlar → Bildirimler bölümünden açın. Parley bildirimler olmadan da çalışır.",
   "alerts.unsupportedTitle": "Bu tarayıcı bildirim gösteremiyor",
   "alerts.unsupportedText": "Parley bildirimler olmadan da çalışır. iPhone ve iPad’de Parley’i Ana Ekran’a ekleyin, oradan açın ve Ayarlar → Bildirimler bölümünden bildirimleri açın.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

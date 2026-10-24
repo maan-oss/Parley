@@ -41,4 +41,6 @@ export const kn: Translation<typeof en> = {
   "check.twoStep": "ನಿಮ್ಮ ಆಥೆಂಟಿಕೇಟರ್ ಆ್ಯಪ್‌ನ ಕೋಡ್ ನಮೂದಿಸಿ.",
   "recover.title": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ",
   "recover.text": "ಖಾತೆ ರಚಿಸುವಾಗ ನೀವು ಉಳಿಸಿದ ಮರುಪಡೆಯುವಿಕೆ ಕೋಡ್ ಬಳಸಿ, ನಂತರ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

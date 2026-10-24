@@ -27,7 +27,7 @@ export const fi: Translation<typeof en> = {
   "alerts.list": "Saatte tiedon",
   "alerts.messages": "Uusista viesteistä, kahdenkeskisistä ja ryhmäviesteistä",
   "alerts.calls": "Saapuvista ja vastaamattomista puheluista",
-  "alerts.reminders": "Muistutuksista puheluihin, jotka olette ajastaneet",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Otetaan käyttöön…",
   "alerts.turnOn": "Ota ilmoitukset käyttöön",
   "alerts.notNow": "Ei nyt",
@@ -47,4 +47,6 @@ export const fi: Translation<typeof en> = {
   "alerts.deniedText": "Salli ilmoitukset tälle sivustolle selaimenne asetuksista ja ota ne sitten käyttöön kohdassa Asetukset → Ilmoitukset. Parley toimii ilman niitä.",
   "alerts.unsupportedTitle": "Tämä selain ei voi näyttää ilmoituksia",
   "alerts.unsupportedText": "Parley toimii ilman niitä. iPhonessa ja iPadissa lisää Parley aloitusnäyttöön, avaa se sieltä ja ota ilmoitukset käyttöön kohdassa Asetukset → Ilmoitukset.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

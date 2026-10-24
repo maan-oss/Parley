@@ -27,7 +27,7 @@ export const pl: Translation<typeof en> = {
   "alerts.list": "Będziesz otrzymywać powiadomienia o",
   "alerts.messages": "Nowych wiadomościach, indywidualnych i grupowych",
   "alerts.calls": "Przychodzących i nieodebranych połączeniach",
-  "alerts.reminders": "Przypomnieniach o zaplanowanych połączeniach",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Włączanie…",
   "alerts.turnOn": "Włącz powiadomienia",
   "alerts.notNow": "Nie teraz",
@@ -47,4 +47,6 @@ export const pl: Translation<typeof en> = {
   "alerts.deniedText": "Aby je otrzymywać, zezwól na powiadomienia dla tej strony w ustawieniach przeglądarki, a następnie włącz je w Ustawieniach → Powiadomienia. Parley działa również bez nich.",
   "alerts.unsupportedTitle": "Ta przeglądarka nie może wyświetlać powiadomień",
   "alerts.unsupportedText": "Parley działa również bez nich. Na iPhonie i iPadzie dodaj Parley do ekranu początkowego, otwórz go stamtąd i włącz powiadomienia w Ustawieniach → Powiadomienia.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

@@ -41,4 +41,6 @@ export const kk: Translation<typeof en> = {
   "check.twoStep": "Аутентификатор қолданбаңыздағы кодты жазыңыз.",
   "recover.title": "Құпия сөзді қалпына келтіру",
   "recover.text": "Аккаунт ашқан кезде сақтаған қалпына келтіру кодын пайдаланыңыз, содан кейін жаңа құпия сөз таңдаңыз.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

@@ -41,4 +41,6 @@ export const ml: Translation<typeof en> = {
   "check.twoStep": "നിങ്ങളുടെ ഓതന്റിക്കേറ്റർ ആപ്പിലെ കോഡ് നൽകുക.",
   "recover.title": "നിങ്ങളുടെ പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക",
   "recover.text": "അക്കൗണ്ട് ഉണ്ടാക്കിയപ്പോൾ സേവ് ചെയ്ത റിക്കവറി കോഡ് ഉപയോഗിക്കുക, തുടർന്ന് ഒരു പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

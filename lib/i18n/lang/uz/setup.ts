@@ -27,7 +27,7 @@ export const uz: Translation<typeof en> = {
   "alerts.list": "Quyidagilar haqida xabar olasiz",
   "alerts.messages": "Yangi xabarlar — shaxsiy va guruhlardagi",
   "alerts.calls": "Kiruvchi va o‘tkazib yuborilgan qo‘ng‘iroqlar",
-  "alerts.reminders": "Rejalashtirilgan qo‘ng‘iroqlar haqida eslatmalar",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Yoqilmoqda…",
   "alerts.turnOn": "Bildirishnomalarni olish",
   "alerts.notNow": "Hozir emas",
@@ -47,4 +47,6 @@ export const uz: Translation<typeof en> = {
   "alerts.deniedText": "Ularni olish uchun brauzer sozlamalarida bu sayt uchun bildirishnomalarga ruxsat bering, so‘ng Sozlamalar → Bildirishnomalar bo‘limida yoqing. Parley ularsiz ham ishlaydi.",
   "alerts.unsupportedTitle": "Bu brauzer bildirishnomalarni ko‘rsata olmaydi",
   "alerts.unsupportedText": "Parley ularsiz ham ishlaydi. iPhone va iPad’da Parley’ni Bosh ekranga qo‘shing, u yerdan oching va Sozlamalar → Bildirishnomalar bo‘limida yoqing.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

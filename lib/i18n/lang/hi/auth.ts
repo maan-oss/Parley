@@ -41,4 +41,6 @@ export const hi: Translation<typeof en> = {
   "check.twoStep": "अपने ऑथेंटिकेटर ऐप का कोड लिखें।",
   "recover.title": "अपना पासवर्ड रीसेट करें",
   "recover.text": "खाता बनाते समय सेव किया गया रिकवरी कोड डालें, फिर नया पासवर्ड चुनें।",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

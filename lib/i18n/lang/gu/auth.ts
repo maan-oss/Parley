@@ -42,4 +42,6 @@ export const gu: Translation<typeof en> = {
   "check.twoStep": "તમારી ઓથેન્ટિકેટર ઍપનો કોડ લખો.",
   "recover.title": "તમારો પાસવર્ડ રીસેટ કરો",
   "recover.text": "ખાતું બનાવતી વખતે તમે સેવ કરેલો રિકવરી કોડ વાપરો, પછી નવો પાસવર્ડ પસંદ કરો.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

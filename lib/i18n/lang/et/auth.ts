@@ -41,4 +41,6 @@ export const et: Translation<typeof en> = {
   "check.twoStep": "Sisestage kood oma autentimisrakendusest.",
   "recover.title": "Lähtestage oma parool",
   "recover.text": "Kasutage konto loomisel salvestatud taastamiskoodi ja valige seejärel uus parool.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

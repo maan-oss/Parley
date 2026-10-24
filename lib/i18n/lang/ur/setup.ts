@@ -27,7 +27,7 @@ export const ur: Translation<typeof en> = {
   "alerts.list": "آپ کو ان کی اطلاع ملے گی",
   "alerts.messages": "نئے پیغامات، انفرادی اور گروپ میں",
   "alerts.calls": "آنے والی اور چھوٹی ہوئی کالز",
-  "alerts.reminders": "شیڈول کی گئی کالز کی یاد دہانیاں",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "آن کیا جا رہا ہے…",
   "alerts.turnOn": "الرٹس حاصل کریں",
   "alerts.notNow": "ابھی نہیں",
@@ -47,4 +47,6 @@ export const ur: Translation<typeof en> = {
   "alerts.deniedText": "یہ حاصل کرنے کے لیے، اپنے براؤزر کی ترتیبات میں اس سائٹ کے لیے اطلاعات کی اجازت دیں، پھر ترتیبات → اطلاعات میں انہیں آن کریں۔ Parley ان کے بغیر بھی کام کرتا ہے۔",
   "alerts.unsupportedTitle": "یہ براؤزر الرٹس نہیں دکھا سکتا",
   "alerts.unsupportedText": "Parley ان کے بغیر بھی کام کرتا ہے۔ iPhone اور iPad پر، Parley کو ہوم اسکرین پر شامل کریں، وہاں سے کھولیں، اور ترتیبات → اطلاعات میں الرٹس آن کریں۔",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

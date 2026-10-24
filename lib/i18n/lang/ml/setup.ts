@@ -27,7 +27,7 @@ export const ml: Translation<typeof en> = {
   "alerts.list": "ഇവയെക്കുറിച്ച് നിങ്ങൾ അറിയും",
   "alerts.messages": "പുതിയ സന്ദേശങ്ങൾ, വ്യക്തിഗതവും ഗ്രൂപ്പിലും",
   "alerts.calls": "വരുന്നതും മിസ്ഡ് ആയതുമായ കോളുകൾ",
-  "alerts.reminders": "നിങ്ങൾ ഷെഡ്യൂൾ ചെയ്ത കോളുകളുടെ ഓർമ്മപ്പെടുത്തലുകൾ",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "ഓൺ ചെയ്യുന്നു…",
   "alerts.turnOn": "അറിയിപ്പുകൾ ലഭിക്കുക",
   "alerts.notNow": "ഇപ്പോൾ വേണ്ട",
@@ -47,4 +47,6 @@ export const ml: Translation<typeof en> = {
   "alerts.deniedText": "ഇവ ലഭിക്കാൻ, ബ്രൗസറിന്റെ സെറ്റിംഗ്സിൽ ഈ സൈറ്റിന് അറിയിപ്പുകൾ അനുവദിക്കുക, തുടർന്ന് സെറ്റിംഗ്സ് → അറിയിപ്പുകളിൽ ഓൺ ചെയ്യുക. ഇവ ഇല്ലാതെയും Parley പ്രവർത്തിക്കും.",
   "alerts.unsupportedTitle": "ഈ ബ്രൗസറിന് അറിയിപ്പുകൾ കാണിക്കാനാകില്ല",
   "alerts.unsupportedText": "ഇവ ഇല്ലാതെയും Parley പ്രവർത്തിക്കും. iPhone, iPad എന്നിവയിൽ, Parley നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ ചേർത്ത് അവിടെനിന്ന് തുറക്കുക, തുടർന്ന് സെറ്റിംഗ്സ് → അറിയിപ്പുകളിൽ അറിയിപ്പുകൾ ഓൺ ചെയ്യുക.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

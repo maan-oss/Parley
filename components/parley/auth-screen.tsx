@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
-import { Copy, Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
+import { Check, CircleAlert, Download, Eye, EyeOff, KeyRound } from "lucide-react";
 import { recoverAccount, signIn, signUp, accountStatus, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { cn } from "@/lib/cn";
@@ -12,9 +12,8 @@ import { browserRegion } from "@/lib/region";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import type { Failure } from "@/lib/i18n/errors";
-import { CharCount, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
+import { ActionButton, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, popSpring, Reveal, Segmented, Spinner, useShake } from "./ui";
 import { LinkWithCode } from "./link-with-code";
-import { copyToClipboard } from "@/lib/clipboard";
 import { clearDeviceCopy } from "@/lib/device-store";
 import { forgetKeptScreens } from "@/lib/sw-client";
 import { useI18n } from "./i18n";
@@ -64,7 +63,6 @@ const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "cod
 
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 hover:brightness-110 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
-const pill = "inline-flex h-11 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium transition-[transform,background-color] duration-200 active:scale-[0.97]";
 const textLink = "rounded-full px-3 py-1.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
 
 // The field a refusal from the server is about, so it shows under that field rather than at the bottom.
@@ -161,7 +159,6 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
   // Set when the code on screen belongs to an account made just now, rather than a reset.
   const [created, setCreated] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
   const [handle, setHandle] = useState("");
@@ -365,6 +362,7 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
       a.download = "parley-recovery-code.txt";
       a.click();
       URL.revokeObjectURL(url);
+      return true;
     };
     return (
       <Shell>
@@ -377,26 +375,17 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
             <p className="mx-auto mt-2 max-w-[36ch] text-[15px] leading-relaxed text-muted-foreground">{t("auth.recovery.body")}</p>
           </div>
         </div>
-        <div className="glass rounded-[22px] p-4">
-          <code dir="ltr" className="block text-center font-mono text-[18px] font-medium tracking-[0.08em] break-all select-all">
-            {recoveryCode}
-          </code>
-          <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={async () => {
-                if (await copyToClipboard(recoveryCode)) setCopied(true);
-                else refuse({ error: t("common.copyFailed") });
-              }}
-              className={cn(pill, copied ? "metal" : "glass hover:bg-foreground/[0.05]")}
-            >
-              {copied ? <Check size={14} strokeWidth={2.4} /> : <Copy size={14} />} {copied ? t("common.copied") : t("common.copy")}
-            </button>
-            <button type="button" onClick={download} className={cn(pill, "glass hover:bg-foreground/[0.05]")}>
-              <Download size={14} /> {t("auth.recovery.download")}
-            </button>
-          </div>
+        <RecoveryPlate code={recoveryCode} />
+        <div className="grid grid-cols-2 gap-2.5">
+          <CopyButton text={recoveryCode} onCopied={(ok) => { if (!ok) refuse({ error: t("common.copyFailed") }); }} className="w-full" />
+          <ActionButton icon={Download} label={t("auth.recovery.download")} doneLabel={t("auth.recovery.downloaded")} onRun={download} className="w-full" />
         </div>
+        {problems.form && (
+          <p role="alert" className="-mt-2 flex items-start gap-2 rounded-2xl bg-destructive/10 px-4 py-3 text-[14px] leading-snug text-destructive">
+            <CircleAlert size={16} className="mt-px shrink-0" />
+            {words(problems.form)}
+          </p>
+        )}
         {/* Held, not clicked: the code is the only way back in, so going on takes a deliberate press. */}
         <div className="flex flex-col gap-2.5">
           <HoldButton onConfirm={done} className={submit}>
@@ -409,6 +398,8 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
   }
 
   const passwordLabel = mode === "recover" ? t("auth.field.newPassword") : t("auth.field.password");
+  // A recovery code belongs to one username, so the code can't be pasted or sent until the username is typed.
+  const needsName = mode === "recover" && !handle.trim();
   // The username and password each say how far they are from their rule, and get a check once they pass it.
   const handleOk = mode === "up" && HANDLE_RULE.test(handle);
   const handleHint =
@@ -505,6 +496,8 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
                 onBlur={left("recovery")}
                 autoCapitalize="characters"
                 spellCheck={false}
+                disabled={needsName}
+                hint={needsName ? t("auth.recover.nameFirst") : undefined}
                 inputClassName={recovery ? "font-mono tracking-[0.06em]" : undefined}
                 error={words(problems.recovery)}
                 shake={tries.recovery}
@@ -580,7 +573,7 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
         </AnimatePresence>
 
         {botKey && <div ref={botBox} className="mt-3 flex justify-center" />}
-        <button type="submit" disabled={busy} aria-busy={busy || undefined} className={`${submit} mt-1 mb-2`}>
+        <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} className={`${submit} mt-1 mb-2`}>
           {busy && <Spinner size={17} />}
           {busy
             ? t("common.working")
@@ -623,6 +616,22 @@ export function AuthScreen({ linkToken = null, create = false }: { linkToken?: s
   );
 }
 
+// The recovery code as a plate: four groups of four, the same plate as the chat backup's key, so the two read alike.
+function RecoveryPlate({ code }: { code: string }) {
+  const groups = code.split("-");
+  return (
+    <div role="group" aria-label={code.replace(/-/g, " ")} className="metal rounded-[22px] px-4 pt-4 pb-4 select-text" dir="ltr">
+      <ol className="grid grid-cols-2 gap-2.5">
+        {groups.map((g, i) => (
+          <li key={i} className="flex items-center justify-center rounded-[14px] bg-white/[0.07] py-3">
+            <span className="font-mono text-[19px] leading-none font-semibold tracking-[0.12em]">{g}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 // A text field whose label sits inside it and moves up out of the way once there's something typed, so the
 // field keeps its name when filled. Under it sits its problem, or a hint, and on the right how much of its limit is
 // used once that's near. A field that passes its check shows a tick. A refused field shakes.
@@ -637,6 +646,7 @@ function TextField({
   limit,
   ok = false,
   shake,
+  disabled,
   ...input
 }: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
   id: string;
@@ -651,6 +661,7 @@ function TextField({
   ok?: boolean;
   // Goes up each time the field is refused on sending.
   shake?: number;
+  disabled?: boolean;
 }) {
   const shaker = useShake<HTMLDivElement>(shake);
   const value = String(input.value ?? "");
@@ -662,18 +673,20 @@ function TextField({
   const showRow = !!error || !!hint || counted;
   return (
     <div className="pb-3">
-      <div ref={shaker} className="field relative flex h-14 items-center rounded-2xl" data-invalid={error ? "true" : undefined}>
+      {/* The field clips what is painted inside it, so a browser's own fill (autofill) keeps the rounded corners. */}
+      <div ref={shaker} className={cn("field relative flex h-14 items-center overflow-hidden rounded-2xl", disabled && "opacity-60")} data-invalid={error ? "true" : undefined}>
         <input
           id={id}
           aria-label={label}
           aria-invalid={error ? true : undefined}
           aria-describedby={note}
           onChange={(e) => onChange(e.target.value)}
+          disabled={disabled}
           {...input}
           // The label does the placeholder's job; the placeholder (kept for screen readers' hints) stays unseen,
           // and is what tells the label whether the field is empty.
           placeholder={input.placeholder || " "}
-          className={cn("peer h-full min-w-0 flex-1 bg-transparent ps-4 pe-4 pt-[19px] pb-[5px] text-start text-[16px] outline-none placeholder:text-transparent", inputClassName)}
+          className={cn("peer h-full min-w-0 flex-1 rounded-none bg-transparent ps-4 pe-4 pt-[19px] pb-[5px] text-start text-[16px] outline-none placeholder:text-transparent disabled:cursor-not-allowed", inputClassName)}
         />
         <label
           htmlFor={id}
@@ -730,8 +743,9 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     // Motion here follows the device's reduced-motion setting; there's no account setting to read yet.
     <MotionConfig reducedMotion="user">
-      <main className="app-canvas flex min-h-0 flex-1 overflow-y-auto px-4 py-10">
-        <div className="enter-stagger m-auto flex w-full max-w-[400px] flex-col gap-5">{children}</div>
+      <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-10">
+        {/* Centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. */}
+        <div className="enter-stagger m-auto flex w-full max-w-[400px] shrink-0 flex-col gap-5">{children}</div>
       </main>
     </MotionConfig>
   );

@@ -41,4 +41,6 @@ export const lt: Translation<typeof en> = {
   "check.twoStep": "Įveskite kodą iš jūsų autentifikavimo programėlės.",
   "recover.title": "Atkurkite slaptažodį",
   "recover.text": "Naudokite atkūrimo kodą, kurį išsaugojote kurdami paskyrą, tada pasirinkite naują slaptažodį.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

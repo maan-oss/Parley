@@ -73,3 +73,58 @@ export async function disablePush(): Promise<void> {
   await removePushSubscription(sub.endpoint);
   await sub.unsubscribe();
 }
+
+// The kinds of alert, and which of them this device wants. Set on the Alerts step of the first-run setup, kept on this device
+// (localStorage, so it survives a reload), and sent to the account's settings when the person turns alerts on. A kind that is off
+// is neither asked for nor sent: with none on, the browser isn't asked at all.
+export type AlertKind = "messages" | "calls" | "reminders";
+export type AlertChoice = Record<AlertKind, boolean>;
+
+const CHOICE_KEY = "parley.alerts";
+
+// Who is listening for changes to this device's choice (see subscribeAlertChoice).
+const listeners = new Set<() => void>();
+
+// What this device kept, as stored, or null when it kept nothing (or storage is blocked).
+export function readAlertChoiceRaw(): string | null {
+  try {
+    return window.localStorage.getItem(CHOICE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+// Calls `onChange` when this device's choice changes, here or in another tab on this device.
+export function subscribeAlertChoice(onChange: () => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === CHOICE_KEY) onChange();
+  };
+  listeners.add(onChange);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+// The choice a stored value says, or the account's (`fallback`) for any kind it doesn't name.
+export function parseAlertChoice(raw: string | null, fallback: AlertChoice): AlertChoice {
+  if (!raw) return fallback;
+  try {
+    const kept = JSON.parse(raw) as Partial<Record<AlertKind, unknown>>;
+    const pick = (k: AlertKind) => (typeof kept[k] === "boolean" ? (kept[k] as boolean) : fallback[k]);
+    return { messages: pick("messages"), calls: pick("calls"), reminders: pick("reminders") };
+  } catch {
+    return fallback;
+  }
+}
+
+// Keeps this device's choice. Blocked storage means it's simply not remembered for the next visit.
+export function writeAlertChoice(choice: AlertChoice): void {
+  try {
+    window.localStorage.setItem(CHOICE_KEY, JSON.stringify(choice));
+  } catch {
+    // Nothing kept: the choice still applies for this visit.
+  }
+  listeners.forEach((notify) => notify());
+}

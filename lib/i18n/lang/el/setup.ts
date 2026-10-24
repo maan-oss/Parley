@@ -27,7 +27,7 @@ export const el: Translation<typeof en> = {
   "alerts.list": "Θα ενημερώνεστε για",
   "alerts.messages": "Νέα μηνύματα, σε ατομικές συνομιλίες και σε ομάδες",
   "alerts.calls": "Εισερχόμενες και αναπάντητες κλήσεις",
-  "alerts.reminders": "Υπενθυμίσεις για κλήσεις που έχετε προγραμματίσει",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Ενεργοποίηση…",
   "alerts.turnOn": "Ενεργοποίηση ειδοποιήσεων",
   "alerts.notNow": "Όχι τώρα",
@@ -47,4 +47,6 @@ export const el: Translation<typeof en> = {
   "alerts.deniedText": "Για να τις λαμβάνετε, επιτρέψτε τις ειδοποιήσεις για αυτόν τον ιστότοπο στις ρυθμίσεις του προγράμματος περιήγησης και μετά ενεργοποιήστε τις στις Ρυθμίσεις → Ειδοποιήσεις. Το Parley λειτουργεί και χωρίς αυτές.",
   "alerts.unsupportedTitle": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να εμφανίσει ειδοποιήσεις",
   "alerts.unsupportedText": "Το Parley λειτουργεί και χωρίς αυτές. Σε iPhone και iPad, προσθέστε το Parley στην αρχική οθόνη, ανοίξτε το από εκεί και ενεργοποιήστε τις ειδοποιήσεις στις Ρυθμίσεις → Ειδοποιήσεις.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

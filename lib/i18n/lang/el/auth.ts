@@ -41,4 +41,6 @@ export const el: Translation<typeof en> = {
   "check.twoStep": "Εισάγετε τον κωδικό από την εφαρμογή ελέγχου ταυτότητας.",
   "recover.title": "Επαναφορά του κωδικού πρόσβασης",
   "recover.text": "Χρησιμοποιήστε τον κωδικό ανάκτησης που αποθηκεύσατε όταν δημιουργήσατε τον λογαριασμό σας, και μετά επιλέξτε νέο κωδικό πρόσβασης.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

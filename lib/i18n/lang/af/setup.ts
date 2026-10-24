@@ -27,7 +27,7 @@ export const af: Translation<typeof en> = {
   "alerts.list": "U sal hoor van",
   "alerts.messages": "Nuwe boodskappe, een-tot-een en in groepe",
   "alerts.calls": "Inkomende en gemiste oproepe",
-  "alerts.reminders": "Herinneringe vir oproepe wat u beplan het",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Skakel aan…",
   "alerts.turnOn": "Kry waarskuwings",
   "alerts.notNow": "Nie nou nie",
@@ -47,4 +47,6 @@ export const af: Translation<typeof en> = {
   "alerts.deniedText": "Om dit te kry, staan kennisgewings vir hierdie webwerf toe in u blaaier se instellings, en skakel hulle dan aan in Instellings → Kennisgewings. Parley werk ook sonder hulle.",
   "alerts.unsupportedTitle": "Hierdie blaaier kan nie waarskuwings wys nie",
   "alerts.unsupportedText": "Parley werk sonder hulle. Op iPhone en iPad, voeg Parley by u Tuisskerm, maak dit daar oop, en skakel waarskuwings aan in Instellings → Kennisgewings.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

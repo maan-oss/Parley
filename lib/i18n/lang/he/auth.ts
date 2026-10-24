@@ -41,4 +41,6 @@ export const he: Translation<typeof en> = {
   "check.twoStep": "הזן את הקוד מאפליקציית האימות שלך.",
   "recover.title": "איפוס הסיסמה שלך",
   "recover.text": "השתמש בקוד השחזור ששמרת כשיצרת את החשבון, ואז בחר סיסמה חדשה.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

@@ -730,4 +730,8 @@ export const en = {
   "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.",
   "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.",
   "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.",
+  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.",
+  "import.source.whatsapp": "Pick the .zip or .txt you exported",
+  "import.source.telegram": "Pick the result.json you exported",
+  "chatBackup.downloaded": "Downloaded",
 } satisfies Messages;

@@ -41,4 +41,6 @@ export const fil: Translation<typeof en> = {
   "check.twoStep": "Ilagay ang code mula sa iyong authenticator app.",
   "recover.title": "I-reset ang iyong password",
   "recover.text": "Gamitin ang recovery code na na-save noong ginawa ang account, saka pumili ng bagong password.",
+  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
+  "recovery.downloaded": "Downloaded", // en
 };

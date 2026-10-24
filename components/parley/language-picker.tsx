@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { LANGUAGES, languageInfo, type Lang } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { SectionLabel, Sheet, Tick } from "./ui";
+import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 
 // Every language is shown written in itself, so someone can find theirs without reading the one on screen.
@@ -97,32 +98,39 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
   });
   const top = q ? [] : suggested.map((c) => shown.find((l) => l.code === c)).filter((l): l is (typeof shown)[number] => Boolean(l));
   const rest = shown.filter((l) => !top.includes(l));
+  // A row keeps its place while the search runs: rows that come or go fade, and the list eases to its new height,
+  // so typing never snaps the list open or shut.
   const row = (l: (typeof shown)[number]) => (
-    <LanguageRow
-      key={l.code}
-      code={l.code}
-      native={l.native}
-      here={t(`common.languageName.${l.code}`)}
-      locale={l.locale}
-      on={l.code === value}
-      onPick={onPick}
-    />
+    <motion.div key={l.code} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}>
+      <LanguageRow code={l.code} native={l.native} here={t(`common.languageName.${l.code}`)} locale={l.locale} on={l.code === value} onPick={onPick} />
+    </motion.div>
   );
 
   if (shown.length === 0) {
     return <p className="px-5 py-8 text-center text-[14px] text-muted-foreground">{t("common.languageNone", { query: query.trim() })}</p>;
   }
-  // The list eases in as the search changes, rather than snapping to the new matches.
   return (
-    <motion.div key={query.trim()} role="radiogroup" aria-label={t("common.language")} className="pb-2" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}>
-      {top.length > 0 && (
-        <>
-          <SectionLabel className="px-4 pb-1 pt-2">{t("common.languageSuggested")}</SectionLabel>
-          <div className="divide-y divide-foreground/[0.07]">{top.map(row)}</div>
-          {rest.length > 0 && <SectionLabel className="px-4 pb-1 pt-4">{t("common.languageAll")}</SectionLabel>}
-        </>
-      )}
-      <div className="divide-y divide-foreground/[0.07]">{rest.map(row)}</div>
+    <motion.div layout role="radiogroup" aria-label={t("common.language")} className="pb-2" transition={{ layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}>
+      <AnimatePresence initial={false}>
+        {top.length > 0 && (
+          <motion.div key="suggested" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
+            <SectionLabel className="px-4 pb-1 pt-2">{t("common.languageSuggested")}</SectionLabel>
+            <div className="divide-y divide-foreground/[0.07]">
+              <AnimatePresence initial={false}>{top.map(row)}</AnimatePresence>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
+        {top.length > 0 && rest.length > 0 && (
+          <motion.div key="all" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
+            <SectionLabel className="px-4 pb-1 pt-4">{t("common.languageAll")}</SectionLabel>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <div className="divide-y divide-foreground/[0.07]">
+        <AnimatePresence initial={false}>{rest.map(row)}</AnimatePresence>
+      </div>
     </motion.div>
   );
 }

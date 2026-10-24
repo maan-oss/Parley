@@ -27,7 +27,7 @@ export const lt: Translation<typeof en> = {
   "alerts.list": "Apie ką gausite pranešimus",
   "alerts.messages": "Naujos žinutės asmeniniuose pokalbiuose ir grupėse",
   "alerts.calls": "Gaunami ir praleisti skambučiai",
-  "alerts.reminders": "Priminimai apie suplanuotus skambučius",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "Įjungiama…",
   "alerts.turnOn": "Gauti pranešimus",
   "alerts.notNow": "Ne dabar",
@@ -47,4 +47,6 @@ export const lt: Translation<typeof en> = {
   "alerts.deniedText": "Kad gautumėte pranešimus, naršyklės nustatymuose leiskite šiai svetainei rodyti pranešimus, tada juos įjunkite: Nustatymai → Pranešimai. Parley veikia ir be jų.",
   "alerts.unsupportedTitle": "Ši naršyklė negali rodyti pranešimų",
   "alerts.unsupportedText": "Parley veikia ir be jų. „iPhone“ ir „iPad“ įrenginiuose pridėkite Parley prie pradinio ekrano, atidarykite jį iš ten ir įjunkite pranešimus: Nustatymai → Pranešimai.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };

@@ -27,7 +27,7 @@ export const si: Translation<typeof en> = {
   "alerts.list": "ඔබට දැනගන්නට ලැබෙන්නේ",
   "alerts.messages": "නව පණිවිඩ, එක් එක් පුද්ගලයා සමඟ සහ ග්‍රූප් වල",
   "alerts.calls": "එන සහ මග හැරුණු ඇමතුම්",
-  "alerts.reminders": "ඔබ කාලසටහන් කළ ඇමතුම් සඳහා මතක් කිරීම්",
+  "alerts.reminders": "Reminders you set on messages and calls", // en
   "alerts.turningOn": "ක්‍රියාත්මක කරමින්…",
   "alerts.turnOn": "දැනුම්දීම් ලබා ගන්න",
   "alerts.notNow": "දැන් නොවේ",
@@ -47,4 +47,6 @@ export const si: Translation<typeof en> = {
   "alerts.deniedText": "ඒවා ලබා ගැනීමට, බ්‍රව්සරයේ සැකසීම් වලින් මෙම අඩවියට දැනුම්දීම් වලට ඉඩ දී, ඉන්පසු සැකසීම් → දැනුම්දීම් වලින් ක්‍රියාත්මක කරන්න. දැනුම්දීම් නොමැතිවද Parley ක්‍රියා කරයි.",
   "alerts.unsupportedTitle": "මෙම බ්‍රව්සරයට දැනුම්දීම් පෙන්විය නොහැක",
   "alerts.unsupportedText": "දැනුම්දීම් නොමැතිවද Parley ක්‍රියා කරයි. iPhone සහ iPad හි, Parley ඔබේ මුල් තිරයට එකතු කර, එතැනින් විවෘත කර, සැකසීම් → දැනුම්දීම් වලින් දැනුම්දීම් ක්‍රියාත්මක කරන්න.",
+  "chats.saving": "Bringing in your chats…", // en
+  "alerts.noneOn": "All three are off, so Parley won’t ask for alerts on this device.", // en
 };
