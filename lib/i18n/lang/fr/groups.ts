@@ -138,50 +138,50 @@ export const fr: Translation<typeof en> = {
   "invite.scan": "Scannez-le avec l’appareil photo d’un téléphone pour rejoindre {name}.",
   "invite.sendTitle": "Envoyer l’invitation à…",
   "invite.sent": "Invitation envoyée à {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "Une personne qui ne figure pas dans vos contacts vous a ajouté(e) à ce groupe",
+  "safety.about": "À propos de ce groupe",
+  "safety.addedBy": "{name} vous a ajouté(e)",
+  "safety.notContact": "Absent(e) de vos contacts",
+  "safety.members_one": "{count} membre",
+  "safety.members_other": "{count} membres",
+  "safety.contactsIn_one": "{names} de vos contacts en fait partie",
+  "safety.contactsIn_other": "{count} de vos contacts en font partie, dont {names}",
+  "safety.noContacts": "Aucun de vos contacts n’en fait partie",
+  "safety.made": "Créé {when}",
+  "safety.madeOn": "Créé le {date}",
+  "safety.community": "Fait partie de la communauté {name}",
+  "safety.warning": "Des escrocs ajoutent des personnes à des groupes pour partager de fausses offres d’emploi, des conseils d’investissement et des liens. Si vous ne savez pas qui vous a ajouté(e), quittez le groupe sans l’ouvrir.",
+  "safety.exit": "Quitter le groupe",
+  "safety.stay": "Rester",
+  "safety.quiet": "Ses messages restent masqués et il ne fait aucun bruit tant que vous ne décidez pas autrement.",
+  "safety.left": "Vous avez quitté le groupe",
+  "admin.tags": "Définir les étiquettes des membres",
+  "admin.tagsText": "Tout le monde : chaque membre définit sa propre étiquette, et les admins peuvent définir celle de n’importe qui. Admins seulement : seuls les admins définissent les étiquettes.",
+  "tags.yours": "Votre étiquette de membre",
+  "tags.addHint": "Un court libellé à côté de votre nom, par exemple « Trésorier »",
+  "tags.label": "Étiquette de membre",
+  "tags.hint": "Tous les membres du groupe la voient à côté du nom, sur les messages et dans la liste des membres. Elle est chiffrée avec la clé du groupe, comme le nom du groupe. Laissez le champ vide pour la supprimer.",
+  "tags.forName": "Étiquette de membre de {name}",
+  "tags.set": "Définir l’étiquette de membre",
+  "tags.edit": "Modifier l’étiquette de membre",
+  "tags.clear": "Supprimer l’étiquette de membre",
+  "tags.saved": "Étiquette de membre enregistrée",
+  "tags.cleared": "Étiquette de membre supprimée",
+  "tags.noKey": "Cet appareil ne peut pas encore lire la clé de ce groupe. Vous ne pouvez donc pas définir d’étiquette depuis ici.",
+  "share.title": "Ajouter {name} ?",
+  "share.lead": "{name} sera ajouté(e) à {group}.",
+  "share.history": "Partager les messages récents",
+  "share.none": "Ne rien partager",
+  "share.day": "Dernières 24 heures",
+  "share.week": "7 derniers jours",
+  "share.hundred": "100 derniers messages",
+  "share.messages_one": "{count} message",
+  "share.messages_other": "{count} messages",
+  "share.countNone": "Aucun",
+  "share.note": "Ils sont partagés depuis cet appareil et chiffrés uniquement pour les appareils de {name} : le serveur de Parley ne peut pas les lire. Le groupe voit que vous avez partagé des messages récents.",
+  "share.add": "Ajouter",
+  "share.addShare": "Ajouter et partager",
+  "share.done_one": "{name} a été ajouté(e) et {count} message récent a été partagé",
+  "share.done_other": "{name} a été ajouté(e) et {count} messages récents ont été partagés",
+  "share.failed": "{name} a été ajouté(e), mais les messages récents n’ont pas pu être partagés.",
 };

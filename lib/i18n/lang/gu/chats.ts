@@ -209,86 +209,86 @@ export const gu: Translation<typeof en> = {
   "contactLink.invalidTitle": "આ QR કોડ હવે માન્ય નથી",
   "contactLink.invalidText": "કદાચ તે રીસેટ થયો હશે. તે વ્યક્તિ પાસેથી તેમનો હાલનો કોડ કે લિંક માગો.",
   "contactLink.openParley": "Parley ખોલો",
-  "requests.title": "Message requests", // en
-  "requests.row_one": "Message requests, {count} waiting", // en
-  "requests.row_other": "Message requests, {count} waiting", // en
-  "requests.note": "Messages from people who aren’t in your contacts. They make no sound, and the sender won’t know you’ve read them until you accept.", // en
-  "requests.search": "Search requests", // en
-  "requests.empty": "No message requests", // en
-  "requests.accept": "Accept", // en
-  "requests.delete": "Delete", // en
-  "requests.block": "Block", // en
-  "requests.report": "Report", // en
-  "requests.accepted": "{name} moved to Chats", // en
-  "requests.deleted": "Request deleted", // en
-  "requests.blocked": "{name} blocked", // en
-  "requests.blockTitle": "Block {name}?", // en
-  "requests.blockBody": "They won’t be able to message or call you, and this request is deleted.", // en
-  "requests.panel": "Message request", // en
-  "requests.notContact": "{name} isn’t in your contacts", // en
-  "requests.noGroups": "No groups in common", // en
-  "requests.oneGroup": "You’re both in {name}", // en
-  "requests.groups_one": "{count} group in common", // en
-  "requests.groups_other": "{count} groups in common", // en
-  "requests.explain": "They won’t know you’ve read their messages until you accept. Replying accepts too.", // en
-  "requests.scam": "Possible scam", // en
-  "requests.addedBy": "Added by {name} · Tap to review", // en
-  "requests.reviewGroup": "Waiting for you to review", // en
-  "filter.favorites": "Favourites", // en
-  "favorites.title": "Favourites", // en
-  "favorites.add": "Add to Favourites", // en
-  "favorites.remove": "Remove from Favourites", // en
-  "favorites.added": "{name} added to Favourites", // en
-  "favorites.removed": "{name} removed from Favourites", // en
-  "favorites.full": "Favourites are full ({max}). Remove one first.", // en
-  "favorites.edit": "Edit Favourites", // en
-  "favorites.editNote": "The people and groups you pick, in your order. They show under Favourites in Chats, and the people at the top of Calls. Drag one by its handle to move it.", // en
-  "favorites.none": "No favourites yet", // en
-  "favorites.noneHint": "Add the people and groups you talk to most, to reach them in one tap.", // en
-  "favorites.emptyText": "Add the chats you open most, and they wait here in your order.", // en
-  "favorites.emptyAction": "Add favourites", // en
-  "favorites.addTitle": "Add to Favourites", // en
-  "favorites.addMore": "Add people or groups", // en
-  "favorites.addOne": "Add {name}", // en
-  "favorites.search": "Search chats", // en
-  "favorites.noMatch": "No more chats to add", // en
-  "favorites.count": "{shown} of {max}", // en
-  "favorites.move": "Move {name}", // en
-  "favorites.removeOne": "Remove {name} from Favourites", // en
-  "favorites.group": "Group", // en
-  "favorites.person": "Contact", // en
-  "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shows under Favourites in Chats", // en
-  "search.groupsInCommon": "Groups in common", // en
-  "search.withNames": "With {names}", // en
-  "reminder.alertTitle": "Reminder", // en
-  "reminder.alertBody": "You asked to be reminded about a message", // en
-  "reminder.menu": "Remind me", // en
-  "reminder.menuSet": "Reminder · {when}", // en
-  "reminder.title": "Remind me about this message", // en
-  "reminder.inHour": "In 1 hour", // en
-  "reminder.tonight": "Tonight", // en
-  "reminder.tomorrow": "Tomorrow morning", // en
-  "reminder.custom": "Pick a day and time", // en
-  "reminder.setAt": "Remind me {when}", // en
-  "reminder.setFor": "Reminder set for {when}", // en
-  "reminder.tomorrowAt": "Tomorrow, {time}", // en
-  "reminder.dayAt": "{day}, {time}", // en
-  "reminder.remove": "Remove reminder", // en
-  "reminder.removed": "Reminder removed", // en
-  "reminder.badTime": "Pick a time from a minute from now to a year ahead.", // en
-  "reminder.note": "Only you see this reminder. What it’s about is sealed on your devices: Parley’s server keeps only when to remind you.", // en
-  "reminder.body": "{name}: {text}", // en
-  "reminder.bodyIn": "{name} in {chat}: {text}", // en
-  "reminder.from": "A message from {name}", // en
-  "reminder.fromIn": "A message from {name} in {chat}", // en
-  "reminder.open": "Go to message", // en
-  "reminder.dismiss": "Dismiss reminder", // en
-  "reminder.gone": "This message is no longer in the chat", // en
-  "reminder.set": "Reminder set", // en
-  "reminder.yours": "Your message", // en
-  "reminder.yoursIn": "Your message in {chat}", // en
-  "update.ready": "Update ready", // en
-  "update.restart": "Restart", // en
-  "update.later": "Not now", // en
+  "requests.title": "મેસેજ વિનંતીઓ",
+  "requests.row_one": "મેસેજ વિનંતીઓ, {count} રાહ જોઈ રહી છે",
+  "requests.row_other": "મેસેજ વિનંતીઓ, {count} રાહ જોઈ રહી છે",
+  "requests.note": "તમારા સંપર્કોમાં ન હોય તેવા લોકોના મેસેજ. તેનાથી કોઈ અવાજ નથી થતો, અને તમે સ્વીકારો નહીં ત્યાં સુધી મોકલનારને ખબર નહીં પડે કે તમે તે વાંચ્યા છે.",
+  "requests.search": "વિનંતીઓ શોધો",
+  "requests.empty": "કોઈ મેસેજ વિનંતી નથી",
+  "requests.accept": "સ્વીકારો",
+  "requests.delete": "ડિલીટ કરો",
+  "requests.block": "બ્લૉક કરો",
+  "requests.report": "રિપોર્ટ કરો",
+  "requests.accepted": "{name} ને ચૅટમાં ખસેડ્યા",
+  "requests.deleted": "વિનંતી ડિલીટ કરી",
+  "requests.blocked": "{name} ને બ્લૉક કર્યા",
+  "requests.blockTitle": "{name} ને બ્લૉક કરીએ?",
+  "requests.blockBody": "તેઓ તમને મેસેજ કે કૉલ નહીં કરી શકે, અને આ વિનંતી ડિલીટ થઈ જશે.",
+  "requests.panel": "મેસેજ વિનંતી",
+  "requests.notContact": "{name} તમારા સંપર્કોમાં નથી",
+  "requests.noGroups": "કોઈ સામાન્ય ગ્રુપ નથી",
+  "requests.oneGroup": "તમે બંને {name} માં છો",
+  "requests.groups_one": "{count} સામાન્ય ગ્રુપ",
+  "requests.groups_other": "{count} સામાન્ય ગ્રુપ",
+  "requests.explain": "તમે સ્વીકારો ત્યાં સુધી તેઓ જાણશે નહીં કે તમે તેમના મેસેજ વાંચ્યા છે. જવાબ આપવાથી પણ વિનંતી સ્વીકારાઈ જાય છે.",
+  "requests.scam": "સંભવિત સ્કૅમ",
+  "requests.addedBy": "{name} એ ઉમેર્યા · સમીક્ષા માટે ટૅપ કરો",
+  "requests.reviewGroup": "તમારી સમીક્ષાની રાહ જોવાઈ રહી છે",
+  "filter.favorites": "મનપસંદ",
+  "favorites.title": "મનપસંદ",
+  "favorites.add": "મનપસંદમાં ઉમેરો",
+  "favorites.remove": "મનપસંદમાંથી કાઢો",
+  "favorites.added": "{name} મનપસંદમાં ઉમેરાયા",
+  "favorites.removed": "{name} મનપસંદમાંથી કાઢ્યા",
+  "favorites.full": "મનપસંદ ભરાઈ ગયા છે ({max}). પહેલાં એક કાઢો.",
+  "favorites.edit": "મનપસંદ એડિટ કરો",
+  "favorites.editNote": "તમે પસંદ કરેલા લોકો અને ગ્રુપ, તમારા ક્રમ પ્રમાણે. તેઓ ચૅટમાં મનપસંદ હેઠળ દેખાય છે, અને કૉલમાં ટોચ પર રહેલા લોકો તરીકે. ખસેડવા માટે તેને તેના હેન્ડલથી ખેંચો.",
+  "favorites.none": "હજી કોઈ મનપસંદ નથી",
+  "favorites.noneHint": "જેમની સાથે તમે સૌથી વધુ વાત કરો છો તે લોકો અને ગ્રુપ ઉમેરો, જેથી એક ટૅપમાં તેમના સુધી પહોંચી શકાય.",
+  "favorites.emptyText": "જે ચૅટ તમે સૌથી વધુ ખોલો છો તે ઉમેરો, અને તે તમારા ક્રમ પ્રમાણે અહીં રહેશે.",
+  "favorites.emptyAction": "મનપસંદ ઉમેરો",
+  "favorites.addTitle": "મનપસંદમાં ઉમેરો",
+  "favorites.addMore": "લોકો કે ગ્રુપ ઉમેરો",
+  "favorites.addOne": "{name} ઉમેરો",
+  "favorites.search": "ચૅટ શોધો",
+  "favorites.noMatch": "ઉમેરવા માટે હવે વધુ ચૅટ નથી",
+  "favorites.count": "{max} માંથી {shown}",
+  "favorites.move": "{name} ને ખસેડો",
+  "favorites.removeOne": "{name} ને મનપસંદમાંથી કાઢો",
+  "favorites.group": "ગ્રુપ",
+  "favorites.person": "સંપર્ક",
+  "favorites.rowTitle": "મનપસંદ",
+  "favorites.rowHint": "ચૅટમાં મનપસંદ હેઠળ દેખાય છે",
+  "search.groupsInCommon": "સામાન્ય ગ્રુપ",
+  "search.withNames": "{names} સાથે",
+  "reminder.alertTitle": "રિમાઇન્ડર",
+  "reminder.alertBody": "તમે કોઈ મેસેજ વિશે રિમાઇન્ડર માગ્યું હતું",
+  "reminder.menu": "મને યાદ અપાવો",
+  "reminder.menuSet": "રિમાઇન્ડર · {when}",
+  "reminder.title": "આ મેસેજ વિશે મને યાદ અપાવો",
+  "reminder.inHour": "1 કલાકમાં",
+  "reminder.tonight": "આજ રાતે",
+  "reminder.tomorrow": "કાલે સવારે",
+  "reminder.custom": "દિવસ અને સમય પસંદ કરો",
+  "reminder.setAt": "{when} મને યાદ અપાવો",
+  "reminder.setFor": "રિમાઇન્ડર {when} માટે સેટ થયું",
+  "reminder.tomorrowAt": "કાલે, {time}",
+  "reminder.dayAt": "{day}, {time}",
+  "reminder.remove": "રિમાઇન્ડર કાઢો",
+  "reminder.removed": "રિમાઇન્ડર કાઢી નાખ્યું",
+  "reminder.badTime": "એક મિનિટથી લઈને એક વર્ષ આગળ સુધીનો સમય પસંદ કરો.",
+  "reminder.note": "આ રિમાઇન્ડર ફક્ત તમને જ દેખાય છે. તે શેના વિશે છે તે તમારા ડિવાઇસ પર એન્ક્રિપ્ટેડ રહે છે: Parley નો સર્વર ફક્ત એ રાખે છે કે ક્યારે યાદ અપાવવું.",
+  "reminder.body": "{name}: {text}",
+  "reminder.bodyIn": "{chat} માં {name}: {text}",
+  "reminder.from": "{name} નો એક મેસેજ",
+  "reminder.fromIn": "{chat} માં {name} નો એક મેસેજ",
+  "reminder.open": "મેસેજ પર જાઓ",
+  "reminder.dismiss": "રિમાઇન્ડર બંધ કરો",
+  "reminder.gone": "આ મેસેજ હવે ચૅટમાં નથી",
+  "reminder.set": "રિમાઇન્ડર સેટ થયું",
+  "reminder.yours": "તમારો મેસેજ",
+  "reminder.yoursIn": "{chat} માં તમારો મેસેજ",
+  "update.ready": "અપડેટ તૈયાર છે",
+  "update.restart": "ફરી શરૂ કરો",
+  "update.later": "અત્યારે નહીં",
 };

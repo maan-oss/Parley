@@ -311,29 +311,29 @@ export const gu: Translation<typeof en> = {
   "encryption.groupCalls": "વૉઇસ અને વિડિયો કૉલ",
   "encryption.groupName": "ગ્રુપનું નામ અને વર્ણન",
   "encryption.groupNotYet": "હજી એન્ક્રિપ્ટેડ નથી: ગ્રુપનો ફોટો, ગ્રુપમાં કોણ છે અને તેના એડમિન કોણ છે, ઇવેન્ટ, રિએક્શન અને પિન કરેલા મેસેજ.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "સૂચનાઓ",
+  "notify.tone": "મેસેજનો ટોન",
+  "notify.default": "ડિફોલ્ટ ({name})",
+  "notify.silent": "સાયલન્ટ",
+  "notify.silentHint": "કોઈ અવાજ કે વાઇબ્રેશન નહીં; એલર્ટ શાંતિથી આવે છે",
+  "notify.play": "{name} વગાડો",
+  "notify.vibrate": "વાઇબ્રેશન",
+  "notify.vibrateDefault": "ડિફોલ્ટ",
+  "notify.vibrateOff": "બંધ",
+  "notify.vibrateShort": "ટૂંકું",
+  "notify.vibrateLong": "લાંબું",
+  "notify.vibrateNone": "આ ડિવાઇસ Parley માટે વાઇબ્રેટ થતું નથી. આ પસંદગી છતાં તમારા ફોન પર તે લાગુ રહે છે.",
+  "notify.vibrateHint": "Parley ખુલ્લું હોય ત્યારે આ ચૅટનો મેસેજ આ રીતે વાઇબ્રેટ થાય છે, અને ફોન મંજૂરી આપે ત્યાં તેના એલર્ટ પણ.",
+  "notify.summary": "{tone} · {vibration} વાઇબ્રેશન",
+  "notify.note": "ફક્ત આ ચૅટ માટે, તમારા બધા ડિવાઇસ પર. Parley બંધ હોય ત્યારે એલર્ટ ફોનનો પોતાનો અવાજ વાપરે છે, અને ચૅટ સાયલન્ટ પર સેટ હોય ત્યારે તે શાંતિથી આવે છે.",
+  "common.title_one": "{count} સામાન્ય ગ્રુપ",
+  "common.title_other": "{count} સામાન્ય ગ્રુપ",
+  "common.none": "કોઈ સામાન્ય ગ્રુપ નથી",
+  "common.create": "{name} સાથે ગ્રુપ બનાવો",
+  "common.all_one": "બધા {count} જુઓ",
+  "common.all_other": "બધા {count} જુઓ",
+  "common.less": "ઓછા બતાવો",
+  "common.justYou": "તમે અને {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
 };

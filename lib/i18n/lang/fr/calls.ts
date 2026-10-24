@@ -527,15 +527,15 @@ export const fr: Translation<typeof en> = {
   "effects.bg.library": "Bibliothèque",
   "effects.bg.garden": "Jardin",
   "effects.bg.loft": "Loft",
-  "screenShare.title": "Share your screen?", // en
-  "screenShare.titleOne": "Share your screen with {name}?", // en
-  "screenShare.bodyOne": "{name} isn’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyMany": "{names} aren’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.", // en
-  "screenShare.share": "Share screen", // en
-  "status.onHold": "On hold", // en
-  "native.ongoingVoice": "Ongoing voice call", // en
-  "native.ongoingVideo": "Ongoing video call", // en
-  "native.channel": "Ongoing calls", // en
+  "screenShare.title": "Partager votre écran ?",
+  "screenShare.titleOne": "Partager votre écran avec {name} ?",
+  "screenShare.bodyOne": "{name} ne figure pas dans vos contacts. Cette personne verra tout ce qui apparaît sur votre écran, y compris les messages et les notifications.",
+  "screenShare.bodyMany": "{names} ne figurent pas dans vos contacts. Ces personnes verront tout ce qui apparaît sur votre écran, y compris les messages et les notifications.",
+  "screenShare.bodyUnknown": "Une personne de cet appel ne figure peut-être pas dans vos contacts. Elle verra tout ce qui apparaît sur votre écran, y compris les messages et les notifications.",
+  "screenShare.tip": "Des escrocs demandent aux gens de partager leur écran pour lire des codes à usage unique (OTP), des applis bancaires et des mots de passe. Ne partagez votre écran qu’avec une personne que vous connaissez.",
+  "screenShare.share": "Partager l’écran",
+  "status.onHold": "En pause",
+  "native.ongoingVoice": "Appel vocal en cours",
+  "native.ongoingVideo": "Appel vidéo en cours",
+  "native.channel": "Appels en cours",
 };

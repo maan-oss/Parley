@@ -130,12 +130,12 @@ export const fr: Translation<typeof en> = {
   "editor.addText": "Ajouter du texte",
   "editor.draw": "Dessiner",
   "editor.penSize": "Taille du crayon",
-  "editor.font": "Font", // en
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
-  "editor.font.rounded": "Rounded", // en
-  "editor.font.mono": "Monospace", // en
-  "editor.penWidth": "Pen width {n}", // en
+  "editor.font": "Police",
+  "editor.font.sans": "Sans empattement",
+  "editor.font.serif": "Avec empattement",
+  "editor.font.rounded": "Arrondie",
+  "editor.font.mono": "Chasse fixe",
+  "editor.penWidth": "Épaisseur du crayon : {n}",
   "editor.textSize": "Taille du texte",
   "editor.colour": "Couleur",
   "editor.color.white": "Blanc",
@@ -274,19 +274,19 @@ export const fr: Translation<typeof en> = {
   "sticker.name.deal": "Marché conclu",
   "sticker.name.thumbsDown": "Pouce en bas",
   "sticker.name.crown": "Couronne",
-  "hd.label": "HD quality", // en
-  "hd.on": "Sending in HD quality", // en
-  "hd.off": "Send in HD quality", // en
-  "hd.hintOnTitle": "HD quality", // en
-  "hd.hintOn": "sharper, takes more data", // en
-  "hd.hintOffTitle": "Standard quality", // en
-  "hd.hintOff": "smaller, quicker to send", // en
-  "preparingVideo": "Preparing", // en
-  "photosSize_one": "{count} photo · {size}", // en
-  "photosSize_other": "{count} photos · {size}", // en
-  "tapToLoadSize": "Tap to load · {size}", // en
-  "videoSend.sizeTitle": "About how big it goes", // en
-  "videoSend.about": "about {size}", // en
-  "downloading": "Downloading, {percent}", // en
-  "stopDownload": "Stop download", // en
+  "hd.label": "Qualité HD",
+  "hd.on": "Envoi en qualité HD",
+  "hd.off": "Envoyer en qualité HD",
+  "hd.hintOnTitle": "Qualité HD",
+  "hd.hintOn": "plus nette, mais consomme plus de données",
+  "hd.hintOffTitle": "Qualité standard",
+  "hd.hintOff": "plus légère, envoi plus rapide",
+  "preparingVideo": "Préparation de la vidéo…",
+  "photosSize_one": "{count} photo · {size}",
+  "photosSize_other": "{count} photos · {size}",
+  "tapToLoadSize": "Touchez pour charger · {size}",
+  "videoSend.sizeTitle": "Taille approximative de l’envoi",
+  "videoSend.about": "environ {size}",
+  "downloading": "Téléchargement, {percent}",
+  "stopDownload": "Arrêter le téléchargement",
 };

@@ -153,80 +153,80 @@ export const fr: Translation<typeof en> = {
   "bg.slate": "Ardoise",
   "bg.midnight": "Bleu nuit",
   "bg.cream": "Crème",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "Collage de {count} photo de {name}",
+  "story.collageFrom_other": "Collage de {count} photos de {name}",
+  "tile.voice": "statut vocal",
+  "tile.collage": "statut collage",
+  "compose.removeLink": "Retirer l’aperçu du lien",
+  "compose.videoSmaller": "Environ {size} après réduction",
+  "mention.list": "Personnes à mentionner",
+  "mention.add": "Mentionner quelqu’un",
+  "mention.you": "Vous a mentionné",
+  "mention.alert": "{name} vous a mentionné dans son statut",
+  "mention.alertBody": "Statut",
+  "reshare.from": "Repartagé depuis {name}",
+  "reshare.button": "Repartager",
+  "reshare.failed": "Ce statut n’a pas pu être ouvert pour être repartagé.",
+  "reshare.gone": "Ce statut n’est plus disponible.",
+  "sticker.add": "Ajouter une question ou un sondage",
+  "sticker.title": "Ajouter un autocollant",
+  "sticker.editTitle": "Modifier l’autocollant",
+  "sticker.remove": "Retirer l’autocollant",
+  "sticker.kind": "Autocollant",
+  "sticker.question": "Question",
+  "sticker.poll": "Sondage",
+  "sticker.questionDefault": "Posez-moi une question",
+  "sticker.questionLabel": "Votre question",
+  "sticker.questionNote": "Les réponses vous arrivent en réponses privées dans vos discussions. Personne d’autre ne les voit.",
+  "sticker.pollQuestion": "Posez une question",
+  "sticker.pollNote": "Vous seul voyez les résultats et qui a voté pour quoi. Les votes sont chiffrés de bout en bout.",
+  "sticker.answerPlaceholder": "Écrivez quelque chose…",
+  "sticker.answerLabel": "Répondre à la question de {name}",
+  "sticker.answerSend": "Envoyer la réponse",
+  "sticker.answerSent": "Envoyé à {name}",
+  "sticker.answersToChats": "Les réponses arrivent dans vos discussions",
+  "sticker.votes_one": "{count} vote",
+  "sticker.votes_other": "{count} votes",
+  "sticker.votesFor_one": "{count} vote",
+  "sticker.votesFor_other": "{count} votes",
+  "sticker.noVotes": "Pas encore de votes",
+  "sticker.onlyOwner": "Les résultats ne sont visibles que par {name}",
+  "sticker.results": "Résultats du sondage",
+  "sticker.votersFor": "Qui a voté pour {option}",
+  "sticker.voted": "Vous avez voté pour {option}",
+  "voice.title": "Nouveau statut vocal",
+  "voice.record": "Enregistrer un statut vocal",
+  "voice.prompt": "Dites quelque chose",
+  "voice.hint": "Jusqu’à {max} secondes",
+  "voice.start": "Commencer l’enregistrement",
+  "voice.stop": "Arrêter l’enregistrement",
+  "voice.recording": "Enregistrement…",
+  "voice.ready": "Réécoutez, puis partagez",
+  "voice.again": "Réenregistrer",
+  "voice.play": "Lire",
+  "voice.pause": "Pause",
+  "voice.share": "Partager le statut vocal",
+  "collage.open": "Créer un collage",
+  "collage.title": "Nouveau collage",
+  "collage.layouts": "Mises en page",
+  "collage.layout.2-cols": "Côte à côte",
+  "collage.layout.2-rows": "L’un au-dessus de l’autre",
+  "collage.layout.3-top": "Une grande, deux en dessous",
+  "collage.layout.3-rows": "Trois rangées",
+  "collage.layout.3-side": "Une haute, deux à côté",
+  "collage.layout.4-grid": "Grille de quatre",
+  "collage.layout.4-top": "Une grande, trois en dessous",
+  "collage.layout.4-rows": "Quatre rangées",
+  "collage.layout.5-split": "Deux au-dessus, trois en dessous",
+  "collage.layout.5-top": "Une grande, quatre en dessous",
+  "collage.layout.6-grid": "Deux en largeur, trois en hauteur",
+  "collage.layout.6-tall": "Trois en largeur, deux en hauteur",
+  "collage.photo": "Photo {n} sur {count}",
+  "collage.swap": "Échanger avec la photo suivante",
+  "collage.remove": "Retirer cette photo",
+  "collage.add": "Ajouter des photos",
+  "collage.share": "Partager le collage",
+  "collage.tooMany": "Un collage peut comporter jusqu’à {max} photos.",
+  "collage.needTwo": "Choisissez entre {min} et {max} photos pour un collage.",
+  "sticker.onlyYou": "Vous seul verrez les résultats",
 };

@@ -323,38 +323,38 @@ export const gu: Translation<typeof en> = {
   "qr.noCode": "એ ફોટામાં કોઈ QR કોડ મળ્યો નથી. એવો ફોટો અજમાવો જેમાં કોડ સ્પષ્ટ હોય અને ચિત્રનો વધુ ભાગ રોકતો હોય.",
   "qr.photoUnreadable": "એ ફોટો ખોલી શકાતો નથી.",
   "qr.cameraUnavailable": "કૅમેરા ઉપલબ્ધ નથી. તેના બદલે ફોટામાંથી સ્કૅન કરો.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
+  "message.notPayment": "એ પેમેન્ટ કાર્ડ નથી.",
+  "chats.favoritesUnavailable": "મનપસંદ સેવ થઈ શક્યા નહીં.",
+  "chats.reminderUnavailable": "એ રિમાઇન્ડર સેટ થઈ શક્યું નહીં.",
+  "chats.reminderTime": "એવો સમય પસંદ કરો જે હજી વીત્યો નથી.",
+  "chats.remindersFull": "તમારા {max} રિમાઇન્ડર બાકી છે. પહેલાં એક કાઢો.",
+  "chats.reminderLocked": "આ ડિવાઇસ હજી રિમાઇન્ડર સેટ કરી શકતું નથી. પહેલાં Parley ને તમારા બીજા કોઈ ડિવાઇસ પર ખોલો, જેથી તે આ ડિવાઇસને તેની ચાવી મોકલી શકે.",
+  "message.eventChatsOnly": "ઇવેન્ટ ફક્ત ગ્રુપ અને એક-એક ચૅટમાં બનાવી શકાય છે.",
+  "groups.tagsUnavailable": "આ ગ્રુપમાં સભ્ય ટૅગ ઉપલબ્ધ નથી.",
+  "groups.tagNotMember": "એ વ્યક્તિ હવે આ ગ્રુપમાં નથી.",
+  "groups.tagAdminsOnly": "આ ગ્રુપમાં ફક્ત એડમિન સભ્ય ટૅગ સેટ કરી શકે છે.",
+  "groups.shareUnavailable": "એ મેસેજ શેર થઈ શક્યા નહીં.",
+  "groups.shareTooLate": "લોકો ઉમેરાય ત્યારે જ તાજેતરના મેસેજ શેર કરી શકાય છે.",
+  "e2e.groupDevices": "આ ગ્રુપના કોઈ સભ્ય પાસે નવું ડિવાઇસ છે, તેથી મેસેજ મોકલાયો નથી. ફરી મોકલવાનો પ્રયાસ કરો.",
+  "e2e.groupRotate": "મેસેજ રસ્તામાં હતો ત્યારે આ ગ્રુપ બદલાઈ ગયું, તેથી તે મોકલાયો નથી. ફરી મોકલવાનો પ્રયાસ કરો.",
+  "e2e.groupTooMany": "છેલ્લા એક કલાકમાં ઘણી બધી નવી એન્ક્રિપ્શન ચાવીઓ બની ગઈ છે. થોડી વાર પછી ફરી પ્રયાસ કરો.",
+  "status.voteOwn": "તમે તમારા પોતાના પોલમાં વોટ નથી આપી શકતા.",
+  "status.videoTooBig": "એ વીડિયો નાનો કર્યા પછી પણ શેર કરવા માટે ઘણો મોટો છે. વીડિયો અપડેટ {mb} MB સુધીના હોઈ શકે છે.",
+  "cloudBackup.keyShort": "રિકવરી કી 64 અંકની હોય છે. ચેક કરો કે તમે તે આખી લખી છે.",
+  "cloudBackup.keyLong": "એ 64 અંકથી વધારે છે. કીમાં વધારાના અંક છે કે નહીં તે તપાસો.",
+  "cloudBackup.keyTypo": "એક અંક ખોટો છે. કીને એક-એક ભાગ કરીને ચેક કરો.",
+  "cloudBackup.keyLetters": "રિકવરી કી ફક્ત અંકોની હોય છે. તમે જે લખ્યું છે તે ચેક કરો.",
+  "cloudBackup.wrongKey": "એ કી આ બેકઅપ ખોલી શકતી નથી. કદાચ તે બદલાયા પહેલાંની કી હોઈ શકે.",
+  "cloudBackup.wrongPasskey": "એ પાસકી આ બેકઅપ ખોલી શકતી નથી. જે પાસકી વડે તમે તેને લૉક કર્યો હતો તે વાપરો.",
+  "cloudBackup.damaged": "આ બેકઅપ ખરાબ થઈ ગયો છે અને તેને પાછો લાવી શકાતો નથી. તમારી ચૅટ ધરાવતા ડિવાઇસ પરથી નવો બનાવો.",
+  "cloudBackup.newer": "આ બેકઅપ Parley ના નવા વર્ઝનથી બનાવાયો છે. Parley અપડેટ કરો, પછી ફરી પ્રયાસ કરો.",
+  "cloudBackup.tooOld": "આ બેકઅપ આ વર્ઝનના Parley માં પાછો લાવવા માટે ઘણો જૂનો છે.",
+  "cloudBackup.none": "આ એકાઉન્ટ માટે કોઈ બેકઅપ નથી.",
+  "cloudBackup.noKey": "આ ડિવાઇસ હજી બેકઅપ ખોલી શકતું નથી. તમારી રિકવરી કી દાખલ કરો અથવા તમારી પાસકી વાપરો.",
+  "cloudBackup.tooLarge": "તમારો બેકઅપ Parley રાખી શકે તેના કરતાં મોટો છે.",
+  "cloudBackup.tooMany": "આ કલાકમાં તમે ઘણી વાર બેકઅપ લીધો છે. થોડી વાર પછી ફરી પ્રયાસ કરો.",
+  "cloudBackup.network": "Parley સુધી પહોંચી શકાયું નહીં. તમારું કનેક્શન ચેક કરો અને ફરી પ્રયાસ કરો.",
+  "cloudBackup.passkeyCancelled": "પાસકી વાપરવામાં આવી નથી. જ્યારે તૈયાર હો ત્યારે ફરી પ્રયાસ કરો.",
+  "cloudBackup.passkeyUnsupported": "આ પાસકી કે બ્રાઉઝર બેકઅપ લૉક કરી શકતું નથી. તેના બદલે રિકવરી કી વાપરો.",
+  "cloudBackup.failed": "બેકઅપમાં કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.",
 };

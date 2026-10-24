@@ -140,8 +140,8 @@ export const fr: Translation<typeof en> = {
 
   "sayHi.title": "Dire bonjour à {name}",
   "sayHi.text": "Ajoute un petit mot si tu veux. {name} peut accepter ou refuser. En cas de refus, personne d’autre n’est prévenu, et tu peux redemander dans {days} jours.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "Cette personne peut accepter ou refuser. Un refus s’arrête là, et tu peux redemander dans {days} jours.",
+  "sayHi.noteLabel": "Ajoute un petit mot si tu veux",
   "sayHi.note": "Ton mot",
   "sayHi.notePlaceholder": "De quoi aimerais-tu parler ?",
   "sayHi.count": "{count} / {max}",

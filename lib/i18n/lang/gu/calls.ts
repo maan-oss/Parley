@@ -527,15 +527,15 @@ export const gu: Translation<typeof en> = {
   "effects.bg.library": "લાઇબ્રેરી",
   "effects.bg.garden": "બગીચો",
   "effects.bg.loft": "લૉફ્ટ",
-  "screenShare.title": "Share your screen?", // en
-  "screenShare.titleOne": "Share your screen with {name}?", // en
-  "screenShare.bodyOne": "{name} isn’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyMany": "{names} aren’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.", // en
-  "screenShare.share": "Share screen", // en
-  "status.onHold": "On hold", // en
-  "native.ongoingVoice": "Ongoing voice call", // en
-  "native.ongoingVideo": "Ongoing video call", // en
-  "native.channel": "Ongoing calls", // en
+  "screenShare.title": "તમારી સ્ક્રીન શેર કરીએ?",
+  "screenShare.titleOne": "{name} સાથે તમારી સ્ક્રીન શેર કરીએ?",
+  "screenShare.bodyOne": "{name} તમારા સંપર્કોમાં નથી. તમારી સ્ક્રીન પરનું બધું તેઓ જોઈ શકશે, જેમાં મેસેજ અને નોટિફિકેશન પણ સામેલ છે.",
+  "screenShare.bodyMany": "{names} તમારા સંપર્કોમાં નથી. તમારી સ્ક્રીન પરનું બધું તેઓ જોઈ શકશે, જેમાં મેસેજ અને નોટિફિકેશન પણ સામેલ છે.",
+  "screenShare.bodyUnknown": "આ કૉલમાંના કોઈ વ્યક્તિ તમારા સંપર્કોમાં ન પણ હોય. તમારી સ્ક્રીન પરનું બધું તેઓ જોઈ શકશે, જેમાં મેસેજ અને નોટિફિકેશન પણ સામેલ છે.",
+  "screenShare.tip": "સ્કૅમર લોકોને સ્ક્રીન શેર કરવાનું કહે છે, જેથી તેઓ વન-ટાઇમ કોડ (OTP), બેંકિંગ ઍપ અને પાસવર્ડ વાંચી શકે. ફક્ત જે વ્યક્તિને તમે જાણતા હો તેની સાથે જ શેર કરો.",
+  "screenShare.share": "સ્ક્રીન શેર કરો",
+  "status.onHold": "હોલ્ડ પર",
+  "native.ongoingVoice": "ચાલુ વૉઇસ કૉલ",
+  "native.ongoingVideo": "ચાલુ વીડિયો કૉલ",
+  "native.channel": "ચાલુ કૉલ",
 };

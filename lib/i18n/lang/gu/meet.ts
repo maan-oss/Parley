@@ -153,8 +153,8 @@ export const gu: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "{name}ને હાય કહો",
   "sayHi.text": "ઇચ્છો તો એક ટૂંકી નોટ ઉમેરો. {name} સ્વીકારી કે નકારી શકે છે. જો તેઓ ના કહે, તો બીજા કોઈને જાણ થતી નથી, અને {days} દિવસ પછી તમે ફરી પૂછી શકો છો.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "તેઓ સ્વીકારી કે નકારી શકે છે. ના કહેવાય તો વાત ત્યાં જ અટકી જાય છે, અને {days} દિવસ પછી તમે ફરી પૂછી શકો છો.",
+  "sayHi.noteLabel": "જો ઇચ્છો તો ટૂંકી નોંધ ઉમેરો",
   "sayHi.note": "તમારી નોટ",
   "sayHi.notePlaceholder": "તમે શેના વિશે વાત કરવા માંગો છો?",
   "sayHi.count": "{max}માંથી {count}",

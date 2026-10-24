@@ -66,8 +66,8 @@ export const fr: Translation<typeof en> = {
   "intro.disappearing": "Disparaissent au bout de {length}",
   "export.deleted": "(supprimé)",
   "forward.title": "Transférer à",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "Voir plus",
+  "text.less": "Voir moins",
   "forward.done_one": "Transféré",
   "forward.done_other": "{count} messages transférés",
   "forward.partial_one": "{count} transféré. Les messages à vue unique et les positions en direct ne peuvent pas être transférés.",
@@ -376,229 +376,229 @@ export const fr: Translation<typeof en> = {
   "stickerMaker.outline": "Contour blanc",
   "stickerMaker.send": "Envoyer l’autocollant",
   "sticker.sendPicture": "Envoyer cet autocollant",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
-  "wallpaper.bubble.classic": "Classic", // en
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
+  "forwardedMany": "Transféré plusieurs fois",
+  "forward.search": "Rechercher des discussions",
+  "forward.picked": "Discussions choisies",
+  "forward.chats": "Discussions",
+  "forward.unpick": "Retirer {name}",
+  "forward.send": "Envoyer",
+  "forward.count": "{n} sur {max}",
+  "forward.pickOne": "Choisissez une discussion",
+  "forward.pickUpTo": "Choisissez jusqu’à {count} discussions",
+  "forward.forwardedNote": "Ce message a déjà été transféré, il ne peut donc être envoyé qu’à un groupe à la fois.",
+  "forward.manyNote": "Transféré plusieurs fois. Pour ralentir les rumeurs, il ne peut être envoyé qu’à une discussion à la fois.",
+  "forward.limitChats": "Vous pouvez transférer à {count} discussions maximum à la fois",
+  "forward.limitGroups": "Un message transféré ne peut être envoyé qu’à un groupe à la fois",
+  "forward.noMatch": "Aucune discussion ne correspond à « {query} »",
+  "forward.noChats": "Pas encore de discussion où transférer",
+  "forward.doneChats_one": "Transféré à {count} discussion",
+  "forward.doneChats_other": "Transféré à {count} discussions",
+  "searchWeb.action": "Rechercher sur le web",
+  "searchWeb.title": "Rechercher sur le web ?",
+  "searchWeb.body": "Les mots de ce message sont envoyés à Google dans un nouvel onglet, hors de Parley, pour que vous puissiez vérifier s’ils sont exacts. Rien d’autre de la discussion n’est envoyé avec eux.",
+  "searchWeb.go": "Rechercher",
+  "preview.payment": "Paiement",
+  "preview.paymentRequest": "Demande de paiement",
+  "pay.preview.request": "Demande de {amount}",
+  "pay.preview.send": "Paiement de {amount}",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "Paiement",
+  "pay.copyId": "Copier l’identifiant UPI",
+  "pay.note.unverified": "Parley ne transfère pas d’argent et ne voit pas les paiements. « Payé » et « Reçu » sont ce que les personnes touchent ici : vérifiez votre appli UPI ou votre banque avant de vous y fier.",
+  "pay.note.appRefuses": "Si votre appli UPI n’ouvre pas ce paiement, payez {id} depuis l’appli vous-même, ou scannez le code QR.",
+  "pay.chooser": "Payer avec",
+  "pay.payShare": "Payer {amount}",
+  "pay.payWithUpi": "Payer avec UPI",
+  "pay.iPaid": "J’ai payé",
+  "pay.shareId": "Partager mon identifiant UPI",
+  "pay.shared": "Votre identifiant UPI figure sur la carte",
+  "pay.received": "Reçu",
+  "pay.notReceived": "Non reçu",
+  "pay.label.send": "Paiement",
+  "pay.label.split_one": "Addition partagée · {count} personne",
+  "pay.label.split_other": "Addition partagée · {count} personnes",
+  "pay.label.request": "Demande de paiement",
+  "pay.stranger.title": "{name} n’est pas dans vos contacts.",
+  "pay.stranger.body": "Ne payez que les personnes que vous connaissez.",
+  "pay.stranger.bodySend": "Vous n’avez jamais besoin d’un PIN ni d’un code pour recevoir de l’argent.",
+  "pay.details": "Détails",
+  "pay.detailsTitle": "Détails du paiement",
+  "pay.qr.title": "Payer avec UPI",
+  "pay.qr.noApp": "Aucune appli UPI ne s’ouvre sur ce téléphone. Scannez ce code depuis un téléphone qui en a une.",
+  "pay.qr.to": "à {name}",
+  "pay.qr.toFor": "à {name} · {note}",
+  "pay.qr.label": "Code QR UPI pour payer {amount} à {name}",
+  "pay.qr.scan": "Scannez avec n’importe quelle appli UPI",
+  "pay.qr.scanShare": "Scannez pour payer {amount} depuis un autre téléphone",
+  "pay.upiId": "Identifiant UPI",
+  "pay.strangerSheet.title": "Payer une personne que vous ne connaissez pas ?",
+  "pay.strangerSheet.body": "{name} n’est pas dans vos contacts. Les escrocs envoient de fausses demandes de paiement qui ont l’air réelles : ne payez que si vous savez qui c’est et à quoi ça sert.",
+  "pay.strangerSheet.tip1": "Votre appli UPI affiche le nom du compte que vous payez. Vérifiez ce nom avant de saisir votre PIN.",
+  "pay.strangerSheet.tip2": "Vous ne saisissez jamais votre PIN UPI pour recevoir de l’argent.",
+  "pay.strangerSheet.payAnyway": "Payer quand même",
+  "pay.cancel.title": "Annuler cette demande ?",
+  "pay.cancel.body": "La carte indiquera qu’elle a été annulée, et personne ne pourra plus la payer depuis Parley.",
+  "pay.cancel.action": "Annuler la demande",
+  "pay.cancel.sendTitle": "Annuler ce paiement ?",
+  "pay.cancel.sendBody": "La carte indiquera qu’il a été annulé. Si vous avez déjà payé dans votre appli UPI, cela ne l’annule pas.",
+  "pay.cancel.sendAction": "Annuler le paiement",
+  "pay.status.due": "Pas encore payé",
+  "pay.status.dueYou": "Pas encore payé",
+  "pay.status.waiting": "En attente du paiement de {name}",
+  "pay.status.paid": "Payé · en attente de la confirmation de {name}",
+  "pay.status.paidYou": "Payé · en attente de votre confirmation",
+  "pay.status.received": "Reçu · confirmé par {name}",
+  "pay.status.receivedYou": "Reçu · vous avez confirmé",
+  "pay.status.missing": "{name} indique que le paiement n’est pas arrivé",
+  "pay.status.missingYou": "Vous avez indiqué que le paiement n’est pas arrivé",
+  "pay.status.declined": "{name} a refusé",
+  "pay.status.declinedYou": "Vous avez refusé",
+  "pay.status.askedId": "{name} veut vous payer. Partagez votre identifiant UPI pour le recevoir.",
+  "pay.status.waitingId": "En attente de l’identifiant UPI de {name}",
+  "pay.status.cancelled": "{name} a annulé cette demande",
+  "pay.status.cancelledYou": "Vous avez annulé cette demande",
+  "pay.status.cancelledSend": "{name} a annulé ce paiement",
+  "pay.status.cancelledSendYou": "Vous avez annulé ce paiement",
+  "pay.status.cancelledSplit": "Annulé",
+  "pay.tally": "{received} sur {total} reçus",
+  "pay.confirmShort": "Confirmer",
+  "pay.chip.due": "Non payé",
+  "pay.chip.paid": "Payé",
+  "pay.chip.received": "Reçu",
+  "pay.chip.missing": "Non reçu",
+  "pay.chip.declined": "Refusé",
+  "pay.paid.title": "Marquer comme payé",
+  "pay.paid.body": "Informez {name} que vous avez payé {amount}. Une confirmation de réception lui sera demandée.",
+  "pay.paid.utr": "Identifiant de transaction UPI (facultatif)",
+  "pay.paid.utrHint": "L’UTR à 12 chiffres ou l’identifiant de transaction affiché par votre appli UPI après le paiement.",
+  "pay.paid.notYet": "Pas encore",
+  "pay.confirm.title": "Paiement de {name}",
+  "pay.confirm.said": "{name} indique vous avoir payé {amount}. Le paiement est-il arrivé sur votre compte ?",
+  "pay.confirm.notSaid": "{name} n’a pas encore indiqué avoir payé {amount}. Marquez-le comme reçu s’il vous est parvenu autrement.",
+  "pay.confirm.check": "Vérifiez d’abord votre appli UPI ou votre banque : Parley ne voit pas les paiements.",
+  "pay.utr": "Identifiant de transaction",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "Payé · {time}",
+  "pay.detail.received": "Reçu · {time}",
+  "pay.detail.missing": "Non reçu · {time}",
+  "pay.payTo": "Payer à",
+  "pay.noIdYet": "Aucun identifiant UPI partagé pour l’instant",
+  "pay.from": "De",
+  "pay.who": "Qui paie",
+  "pay.markReceived": "Marquer comme reçu",
+  "pay.unpaid": "Je n’ai pas encore payé",
+  "pay.decline": "Refuser la demande",
+  "pay.declineSend": "Refuser le paiement",
+  "pay.sheetTitle": "Paiement",
+  "pay.form.request": "Demander de l’argent",
+  "pay.form.send": "Envoyer de l’argent",
+  "pay.form.payWho": "Payer qui ?",
+  "pay.form.total": "Total",
+  "pay.form.amount": "Montant",
+  "pay.form.limit": "Jusqu’à {max} par paiement",
+  "pay.form.each_one": "{each} de 1 personne",
+  "pay.form.each_other": "{each} chacun, de {count} personnes",
+  "pay.form.eachWithYou_one": "{each} chacun, réparti en {count} part avec vous",
+  "pay.form.eachWithYou_other": "{each} chacun, réparti en {count} parts avec vous",
+  "pay.form.notePlaceholder": "C’est pour quoi ? (facultatif)",
+  "pay.form.note": "Note",
+  "pay.form.splitWith": "Partager avec",
+  "pay.form.all": "Tous",
+  "pay.form.none": "Aucun",
+  "pay.form.equally": "À parts égales",
+  "pay.form.custom": "Montants personnalisés",
+  "pay.form.withMe": "Compter ma part",
+  "pay.form.withMeSub": "Vous avez payé l’addition et gardez votre part",
+  "pay.form.shareOf": "Part de {name}",
+  "pay.form.paidTo": "Payé sur votre identifiant UPI",
+  "pay.form.change": "Modifier",
+  "pay.form.savedForNext": "Enregistré dans Paramètres → Paiements pour la prochaine fois. Les personnes ne le voient que sur les cartes que vous leur envoyez.",
+  "pay.form.idFromCard": "D’après une carte de paiement envoyée par {name}",
+  "pay.form.noIdKnown": "{name} n’a pas encore partagé d’identifiant UPI avec vous. Parley le demandera sur la carte, et vous pourrez payer dès qu’il sera partagé.",
+  "pay.form.footnote": "Vous payez et recevez de l’argent dans votre propre appli UPI. Parley ne voit jamais vos coordonnées bancaires ni votre PIN.",
+  "pay.form.pickSomeone": "Choisissez au moins une personne.",
+  "pay.form.pickPayee": "Choisissez la personne à payer.",
+  "pay.form.enterAmount": "Saisissez un montant.",
+  "pay.form.range": "Saisissez un montant entre {min} et {max}.",
+  "pay.form.shareRange": "La part de chaque personne doit être comprise entre {min} et {max}.",
+  "pay.form.requestAmount": "Demander {amount}",
+  "pay.form.requestAction": "Demander de l’argent",
+  "pay.form.payAmount": "Payer {amount}",
+  "pay.form.payAction": "Payer",
+  "pay.form.askId": "Demander à {name} son identifiant UPI",
+  "pay.noAppToast": "Aucune appli UPI sur ce téléphone. Les Détails de la carte contiennent le code QR, à scanner depuis un autre téléphone.",
+  "statusAnswer": "{name} · Question",
+  "statusMention.label": "Mention dans un statut",
+  "statusMention.theirs": "{name} vous a mentionné dans son statut",
+  "statusMention.mine": "Vous les avez mentionnés dans votre statut",
+  "statusMention.view": "Voir",
+  "statusMention.gone": "Ce statut a expiré.",
+  "preview.statusMention": "Mention dans un statut",
+  "search.byDate": "Rechercher par date",
+  "search.byDateTitle": "Aller à une date",
+  "search.byDateEmpty": "Pas encore de messages ici.",
+  "search.byDateNote": "Choisissez un jour avec des messages, depuis {from}, pour aller à son premier message.",
+  "search.filters": "Filtres de recherche",
+  "event.remind.title": "Me rappeler",
+  "event.remind.atTime": "À l’heure dite",
+  "event.remind.min15": "15 minutes avant",
+  "event.remind.hour1": "1 heure avant",
+  "event.remind.day1": "1 jour avant",
+  "event.remind.none": "Ne pas me rappeler",
+  "event.remind.on": "Rappel · {when}",
+  "event.remind.off": "Me rappeler",
+  "event.remind.done": "Vous recevrez un rappel {when}",
+  "event.remind.alertTitle": "Rappel d’événement",
+  "event.remind.startsNow": "Commence maintenant · {time}",
+  "event.remind.startsAt": "Commence à {time}",
+  "event.remind.startsTomorrow": "Commence demain à {time}",
+  "event.remind.open": "Ouvrir l’événement",
+  "event.remind.form": "Rappeler les personnes qui viennent",
+  "event.remind.formHint": "Tous ceux qui répondent « Je viens » reçoivent un rappel à ce moment-là. Chacun peut modifier le sien.",
+  "event.calendar.action": "Ajouter à l’agenda",
+  "event.calendar.title": "Ajouter à l’agenda",
+  "event.calendar.google": "Google Agenda",
+  "event.calendar.googleHint": "Ouvre Google Agenda avec l’événement déjà rempli",
+  "event.calendar.file": "Fichier d’agenda (.ics)",
+  "event.calendar.fileHint": "Pour Calendrier (Apple), Outlook et la plupart des applis d’agenda",
+  "event.calendar.note": "Le nom, l’heure et le lieu de l’événement quittent Parley pour l’agenda que vous choisissez.",
+  "event.calendar.saved": "Fichier d’agenda enregistré",
+  "event.calendar.from": "Depuis une discussion Parley",
+  "event.past.card": "Cet événement est passé",
+  "location.openGoogle": "Ouvrir dans Google Maps",
+  "location.modes": "Que partager",
+  "location.mode.current": "Actuelle",
+  "location.mode.live": "En direct",
+  "location.mode.search": "Recherche",
+  "location.mode.pin": "Épingler un lieu",
+  "location.searchPlaceholder": "Rechercher un lieu",
+  "location.searchTitle": "Rechercher un lieu",
+  "location.searchHint": "Saisissez un lieu ou une adresse. Les résultats apparaissent au fil de la saisie.",
+  "location.searchEmpty": "Aucun résultat pour « {query} ».",
+  "location.searchFailed": "La recherche de lieux n’est pas disponible pour le moment. Réessayez dans un instant.",
+  "location.sendPlace": "Envoyer ce lieu",
+  "location.pinHint": "Déplacez la carte jusqu’à ce que le repère soit sur l’endroit à envoyer.",
+  "location.sendSpot": "Envoyer cet endroit",
+  "location.pinned": "Lieu épinglé",
+  "wallpaper.tabs": "Sections du thème",
+  "wallpaper.tabBackground": "Fond",
+  "wallpaper.tabChat": "Discussion",
+  "wallpaper.bubble.classic": "Classique",
+  "wallpaper.bubble.soft": "Doux",
+  "wallpaper.bubble.outline": "Contour",
+  "wallpaper.bubble.glass": "Verre",
+  "wallpaper.bubble.sharp": "Anguleux",
+  "wallpaper.bubble.pill": "Pilule",
+  "wallpaper.bubble.candy": "Bonbon",
+  "wallpaper.bubble.forest": "Forêt",
+  "wallpaper.bubbleApplied": "Bulles {name} appliquées",
+  "wallpaper.bubbleGroup": "Styles de bulles",
+  "wallpaper.bubbleHint": "Vos messages et ceux que vous recevez adoptent ce style.",
+  "wallpaper.select": "Sélectionner",
+  "wallpaper.cancel": "Annuler",
+  "wallpaper.selected": "{n} sélectionné(s)",
+  "wallpaper.deleteSelected": "Supprimer ({n})",
+  "wallpaper.photosDeleted": "Photos supprimées",
+  "wallpaper.photoN": "Photo {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
 };

@@ -138,50 +138,50 @@ export const gu: Translation<typeof en> = {
   "invite.scan": "{name} માં જોડાવા માટે ફોનના કૅમેરાથી સ્કૅન કરો.",
   "invite.sendTitle": "આમંત્રણ મોકલો…",
   "invite.sent": "આમંત્રણ {chat} ને મોકલવામાં આવ્યું",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "તમારા સંપર્કો સિવાયના કોઈએ તમને આ ગ્રુપમાં ઉમેર્યા",
+  "safety.about": "આ ગ્રુપ વિશે",
+  "safety.addedBy": "{name} એ તમને ઉમેર્યા",
+  "safety.notContact": "તમારા સંપર્કોમાં નથી",
+  "safety.members_one": "{count} સભ્ય",
+  "safety.members_other": "{count} સભ્યો",
+  "safety.contactsIn_one": "તમારા સંપર્કોમાંથી {names} તેમાં છે",
+  "safety.contactsIn_other": "તમારા {count} સંપર્કો તેમાં છે, જેમાં {names} પણ છે",
+  "safety.noContacts": "તમારા સંપર્કોમાંથી કોઈ તેમાં નથી",
+  "safety.made": "{when} બનાવ્યું",
+  "safety.madeOn": "{date} ના રોજ બનાવ્યું",
+  "safety.community": "{name} કમ્યુનિટીનો ભાગ",
+  "safety.warning": "સ્કૅમર લોકોને ગ્રુપમાં ઉમેરે છે અને નકલી નોકરીની ઑફર, રોકાણની ટિપ્સ અને લિંક શેર કરે છે. જો તમને ખબર ન હોય કે તમને કોણે ઉમેર્યા, તો તેને ખોલ્યા વિના છોડી દો.",
+  "safety.exit": "ગ્રુપ છોડો",
+  "safety.stay": "રહો",
+  "safety.quiet": "તમે પસંદ ન કરો ત્યાં સુધી તેના મેસેજ છુપાયેલા રહે છે અને તેમાંથી કોઈ અવાજ નથી થતો.",
+  "safety.left": "તમે ગ્રુપ છોડ્યું",
+  "admin.tags": "સભ્ય ટૅગ સેટ કરો",
+  "admin.tagsText": "બધા: દરેક સભ્ય પોતાનો ટૅગ સેટ કરે છે, અને એડમિન કોઈનો પણ સેટ કરી શકે છે. ફક્ત એડમિન: ફક્ત એડમિન ટૅગ સેટ કરે છે.",
+  "tags.yours": "તમારો સભ્ય ટૅગ",
+  "tags.addHint": "અહીં તમારા નામની બાજુમાં એક ટૂંકું લેબલ, જેમ કે “ખજાનચી”",
+  "tags.label": "સભ્ય ટૅગ",
+  "tags.hint": "ગ્રુપના દરેક સભ્ય તેને મેસેજ અને સભ્યોની યાદીમાં નામની બાજુમાં જુએ છે. ગ્રુપના નામની જેમ, તે ગ્રુપની ચાવી વડે એન્ક્રિપ્ટેડ છે. તેને કાઢવા માટે ખાલી છોડો.",
+  "tags.forName": "{name} નો સભ્ય ટૅગ",
+  "tags.set": "સભ્ય ટૅગ સેટ કરો",
+  "tags.edit": "સભ્ય ટૅગ એડિટ કરો",
+  "tags.clear": "સભ્ય ટૅગ કાઢો",
+  "tags.saved": "સભ્ય ટૅગ સેવ થયો",
+  "tags.cleared": "સભ્ય ટૅગ કાઢ્યો",
+  "tags.noKey": "આ ડિવાઇસ હજી આ ગ્રુપની ચાવી વાંચી શકતું નથી, તેથી અહીંથી ટૅગ સેટ કરી શકાતા નથી.",
+  "share.title": "{name} ને ઉમેરીએ?",
+  "share.lead": "{name} ને {group} માં ઉમેરવામાં આવશે.",
+  "share.history": "તાજેતરના મેસેજ શેર કરો",
+  "share.none": "શેર ન કરો",
+  "share.day": "છેલ્લા 24 કલાક",
+  "share.week": "છેલ્લા 7 દિવસ",
+  "share.hundred": "છેલ્લા 100 મેસેજ",
+  "share.messages_one": "{count} મેસેજ",
+  "share.messages_other": "{count} મેસેજ",
+  "share.countNone": "કોઈ નહીં",
+  "share.note": "આ ડિવાઇસ પરથી તે શેર થાય છે અને ફક્ત {name} ના ડિવાઇસ માટે એન્ક્રિપ્ટ થાય છે: Parley નો સર્વર તેમને વાંચી શકતો નથી. ગ્રુપને ફક્ત એટલું દેખાય છે કે તમે તાજેતરના મેસેજ શેર કર્યા છે.",
+  "share.add": "ઉમેરો",
+  "share.addShare": "ઉમેરો અને શેર કરો",
+  "share.done_one": "{name} ને ઉમેર્યા અને {count} તાજેતરનો મેસેજ શેર કર્યો",
+  "share.done_other": "{name} ને ઉમેર્યા અને {count} તાજેતરના મેસેજ શેર કર્યા",
+  "share.failed": "{name} ઉમેરાયા, પણ તાજેતરના મેસેજ શેર ન થઈ શક્યા.",
 };

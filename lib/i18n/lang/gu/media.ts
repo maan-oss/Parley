@@ -130,12 +130,12 @@ export const gu: Translation<typeof en> = {
   "editor.addText": "ટેક્સ્ટ ઉમેરો",
   "editor.draw": "દોરો",
   "editor.penSize": "પેનનું કદ",
-  "editor.font": "Font", // en
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
-  "editor.font.rounded": "Rounded", // en
-  "editor.font.mono": "Monospace", // en
-  "editor.penWidth": "Pen width {n}", // en
+  "editor.font": "ફૉન્ટ",
+  "editor.font.sans": "સાન્સ-સેરિફ",
+  "editor.font.serif": "સેરિફ",
+  "editor.font.rounded": "ગોળ",
+  "editor.font.mono": "મોનોસ્પેસ",
+  "editor.penWidth": "પેનની જાડાઈ {n}",
   "editor.textSize": "ટેક્સ્ટનું કદ",
   "editor.colour": "રંગ",
   "editor.color.white": "સફેદ",
@@ -274,19 +274,19 @@ export const gu: Translation<typeof en> = {
   "sticker.name.deal": "ડીલ પાકી",
   "sticker.name.thumbsDown": "થમ્સ ડાઉન",
   "sticker.name.crown": "તાજ",
-  "hd.label": "HD quality", // en
-  "hd.on": "Sending in HD quality", // en
-  "hd.off": "Send in HD quality", // en
-  "hd.hintOnTitle": "HD quality", // en
-  "hd.hintOn": "sharper, takes more data", // en
-  "hd.hintOffTitle": "Standard quality", // en
-  "hd.hintOff": "smaller, quicker to send", // en
-  "preparingVideo": "Preparing", // en
-  "photosSize_one": "{count} photo · {size}", // en
-  "photosSize_other": "{count} photos · {size}", // en
-  "tapToLoadSize": "Tap to load · {size}", // en
-  "videoSend.sizeTitle": "About how big it goes", // en
-  "videoSend.about": "about {size}", // en
-  "downloading": "Downloading, {percent}", // en
-  "stopDownload": "Stop download", // en
+  "hd.label": "HD ક્વૉલિટી",
+  "hd.on": "HD ક્વૉલિટીમાં મોકલી રહ્યા છીએ",
+  "hd.off": "HD ક્વૉલિટીમાં મોકલો",
+  "hd.hintOnTitle": "HD ક્વૉલિટી",
+  "hd.hintOn": "વધુ સ્પષ્ટ, વધુ ડેટા લે છે",
+  "hd.hintOffTitle": "સ્ટાન્ડર્ડ ક્વૉલિટી",
+  "hd.hintOff": "નાનું, ઝડપથી મોકલાય છે",
+  "preparingVideo": "તૈયાર કરી રહ્યા છીએ",
+  "photosSize_one": "{count} ફોટો · {size}",
+  "photosSize_other": "{count} ફોટા · {size}",
+  "tapToLoadSize": "લોડ કરવા ટૅપ કરો · {size}",
+  "videoSend.sizeTitle": "લગભગ કેટલું મોટું થશે",
+  "videoSend.about": "લગભગ {size}",
+  "downloading": "ડાઉનલોડ થઈ રહ્યું છે, {percent}",
+  "stopDownload": "ડાઉનલોડ બંધ કરો",
 };

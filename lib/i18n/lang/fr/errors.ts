@@ -323,38 +323,38 @@ export const fr: Translation<typeof en> = {
   "qr.noCode": "Aucun code QR n’a été trouvé sur cette photo. Essayez-en une où le code est net et occupe une plus grande partie de l’image.",
   "qr.photoUnreadable": "Impossible d’ouvrir cette photo.",
   "qr.cameraUnavailable": "La caméra n’est pas disponible. Scannez plutôt depuis une photo.",
-  "message.notPayment": "That isn’t a payment card.", // en
-  "chats.favoritesUnavailable": "Favourites couldn't be saved.", // en
-  "chats.reminderUnavailable": "That reminder couldn't be set.", // en
-  "chats.reminderTime": "Pick a time that hasn't passed yet.", // en
-  "chats.remindersFull": "You have {max} reminders waiting. Remove one first.", // en
-  "chats.reminderLocked": "This device can't set reminders yet. Open Parley on another of your devices first, so it can send this one its key.", // en
-  "message.eventChatsOnly": "Events can be made in groups and one-to-one chats.", // en
-  "groups.tagsUnavailable": "Member tags aren't available in this group.", // en
-  "groups.tagNotMember": "That person isn't in this group any more.", // en
-  "groups.tagAdminsOnly": "Only admins can set member tags in this group.", // en
-  "groups.shareUnavailable": "Those messages couldn't be shared.", // en
-  "groups.shareTooLate": "Recent messages can only be shared as people are added.", // en
-  "e2e.groupDevices": "Someone in this group has a new device, so the message wasn't sent. Try sending it again.", // en
-  "e2e.groupRotate": "This group changed while the message was on its way, so it wasn't sent. Try sending it again.", // en
-  "e2e.groupTooMany": "Too many new encryption keys in the last hour. Try again later.", // en
-  "status.voteOwn": "You can’t vote on your own poll.", // en
-  "status.videoTooBig": "That video is too big to share, even made smaller. Video updates can be up to {mb} MB.", // en
-  "cloudBackup.keyShort": "A recovery key is 64 digits. Check that you’ve typed all of it.", // en
-  "cloudBackup.keyLong": "That’s more than 64 digits. Check the key for extra digits.", // en
-  "cloudBackup.keyTypo": "One of the digits is wrong. Check the key group by group.", // en
-  "cloudBackup.keyLetters": "A recovery key is only digits. Check what you typed.", // en
-  "cloudBackup.wrongKey": "That key doesn’t open this backup. It may be a key from before it was changed.", // en
-  "cloudBackup.wrongPasskey": "That passkey doesn’t open this backup. Use the one you locked it with.", // en
-  "cloudBackup.damaged": "This backup is damaged and can’t be restored. Make a new one from a device that has your chats.", // en
-  "cloudBackup.newer": "This backup was made by a newer version of Parley. Update Parley, then try again.", // en
-  "cloudBackup.tooOld": "This backup is too old for this version of Parley to restore.", // en
-  "cloudBackup.none": "There’s no backup for this account.", // en
-  "cloudBackup.noKey": "This device can’t open the backup yet. Enter your recovery key or use your passkey.", // en
-  "cloudBackup.tooLarge": "Your backup is larger than Parley can keep.", // en
-  "cloudBackup.tooMany": "You’ve backed up many times this hour. Try again later.", // en
-  "cloudBackup.network": "Couldn’t reach Parley. Check your connection and try again.", // en
-  "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
-  "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
-  "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
+  "message.notPayment": "Ce n’est pas une carte bancaire.",
+  "chats.favoritesUnavailable": "Les favoris n’ont pas pu être enregistrés.",
+  "chats.reminderUnavailable": "Ce rappel n’a pas pu être programmé.",
+  "chats.reminderTime": "Choisissez une heure qui n’est pas encore passée.",
+  "chats.remindersFull": "Vous avez déjà {max} rappels en attente. Supprimez-en un d’abord.",
+  "chats.reminderLocked": "Cet appareil ne peut pas encore programmer de rappels. Ouvrez d’abord Parley sur un autre de vos appareils, pour qu’il envoie sa clé à celui-ci.",
+  "message.eventChatsOnly": "Les événements ne peuvent être créés que dans les groupes et les discussions individuelles.",
+  "groups.tagsUnavailable": "Les étiquettes de membre ne sont pas disponibles dans ce groupe.",
+  "groups.tagNotMember": "Cette personne ne fait plus partie de ce groupe.",
+  "groups.tagAdminsOnly": "Seuls les admins peuvent définir les étiquettes de membre dans ce groupe.",
+  "groups.shareUnavailable": "Ces messages n’ont pas pu être partagés.",
+  "groups.shareTooLate": "Les messages récents ne peuvent être partagés qu’au moment où des personnes sont ajoutées.",
+  "e2e.groupDevices": "Une personne de ce groupe a un nouvel appareil, le message n’a donc pas été envoyé. Réessayez l’envoi.",
+  "e2e.groupRotate": "Le groupe a changé pendant l’envoi du message, qui n’a donc pas été envoyé. Réessayez.",
+  "e2e.groupTooMany": "Trop de nouvelles clés de chiffrement au cours de la dernière heure. Réessayez plus tard.",
+  "status.voteOwn": "Vous ne pouvez pas voter sur votre propre sondage.",
+  "status.videoTooBig": "Cette vidéo est trop lourde pour être partagée, même réduite. Les mises à jour vidéo peuvent aller jusqu’à {mb}\u00a0Mo.",
+  "cloudBackup.keyShort": "Une clé de récupération comporte 64 chiffres. Vérifiez que vous les avez tous saisis.",
+  "cloudBackup.keyLong": "Il y a plus de 64 chiffres. Vérifiez qu’il n’y en a pas de trop dans la clé.",
+  "cloudBackup.keyTypo": "Un des chiffres est incorrect. Vérifiez la clé groupe par groupe.",
+  "cloudBackup.keyLetters": "Une clé de récupération ne comporte que des chiffres. Vérifiez ce que vous avez saisi.",
+  "cloudBackup.wrongKey": "Cette clé n’ouvre pas cette sauvegarde. Il s’agit peut-être d’une ancienne clé, d’avant sa modification.",
+  "cloudBackup.wrongPasskey": "Cette clé d’accès n’ouvre pas cette sauvegarde. Utilisez celle avec laquelle vous l’avez verrouillée.",
+  "cloudBackup.damaged": "Cette sauvegarde est endommagée et ne peut pas être restaurée. Créez-en une nouvelle depuis un appareil qui contient vos discussions.",
+  "cloudBackup.newer": "Cette sauvegarde a été créée par une version plus récente de Parley. Mettez Parley à jour, puis réessayez.",
+  "cloudBackup.tooOld": "Cette sauvegarde est trop ancienne pour être restaurée par cette version de Parley.",
+  "cloudBackup.none": "Il n’existe aucune sauvegarde pour ce compte.",
+  "cloudBackup.noKey": "Cet appareil ne peut pas encore ouvrir la sauvegarde. Saisissez votre clé de récupération ou utilisez votre clé d’accès.",
+  "cloudBackup.tooLarge": "Votre sauvegarde est trop volumineuse pour que Parley puisse la conserver.",
+  "cloudBackup.tooMany": "Vous avez fait beaucoup de sauvegardes au cours de cette heure. Réessayez plus tard.",
+  "cloudBackup.network": "Impossible de joindre Parley. Vérifiez votre connexion et réessayez.",
+  "cloudBackup.passkeyCancelled": "La clé d’accès n’a pas été utilisée. Réessayez quand vous êtes prêt.",
+  "cloudBackup.passkeyUnsupported": "Cette clé d’accès ou ce navigateur ne peut pas verrouiller une sauvegarde. Utilisez plutôt une clé de récupération.",
+  "cloudBackup.failed": "Un problème est survenu avec la sauvegarde. Réessayez.",
 };

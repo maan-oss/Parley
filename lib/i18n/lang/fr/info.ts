@@ -311,29 +311,29 @@ export const fr: Translation<typeof en> = {
   "encryption.groupCalls": "Appels vocaux et vidéo",
   "encryption.groupName": "Le nom et la description du groupe",
   "encryption.groupNotYet": "Pas encore chiffrés : la photo du groupe, qui fait partie du groupe et qui en sont les admins, les événements, les réactions et les messages épinglés.",
-  "notify.title": "Notifications", // en
-  "notify.tone": "Message tone", // en
-  "notify.default": "Default ({name})", // en
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
-  "notify.vibrateDefault": "Default", // en
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
-  "common.title_other": "{count} groups in common", // en
-  "common.none": "No groups in common", // en
-  "common.create": "Create group with {name}", // en
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "notify.title": "Notifications",
+  "notify.tone": "Son des messages",
+  "notify.default": "Par défaut ({name})",
+  "notify.silent": "Silencieux",
+  "notify.silentHint": "Aucun son ni vibration : les alertes arrivent discrètement",
+  "notify.play": "Écouter {name}",
+  "notify.vibrate": "Vibreur",
+  "notify.vibrateDefault": "Par défaut",
+  "notify.vibrateOff": "Désactivé",
+  "notify.vibrateShort": "Court",
+  "notify.vibrateLong": "Long",
+  "notify.vibrateNone": "Cet appareil ne fait pas vibrer Parley. Ce choix reste valable sur votre téléphone.",
+  "notify.vibrateHint": "Un message de cette discussion vibre ainsi quand Parley est ouvert, et ses alertes vibrent aussi lorsque le téléphone le permet.",
+  "notify.summary": "{tone} · vibreur : {vibration}",
+  "notify.note": "Réglage propre à cette discussion, sur tous vos appareils. Les alertes reçues quand Parley est fermé utilisent le son du téléphone, et arrivent discrètement si la discussion est réglée sur « Silencieux ».",
+  "common.title_one": "{count} groupe en commun",
+  "common.title_other": "{count} groupes en commun",
+  "common.none": "Aucun groupe en commun",
+  "common.create": "Créer un groupe avec {name}",
+  "common.all_one": "Voir tout ({count})",
+  "common.all_other": "Voir tout ({count})",
+  "common.less": "En voir moins",
+  "common.justYou": "Vous et {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
 };

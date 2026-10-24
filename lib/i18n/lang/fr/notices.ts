@@ -48,11 +48,11 @@ export const fr: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "Vous avez modifié les paramètres du groupe\u00a0: seuls les admins peuvent désormais ajouter des personnes",
   "rule.addMembersAll": "{who} a modifié les paramètres du groupe\u00a0: tous les membres peuvent désormais ajouter des personnes",
   "rule.addMembersAllYou": "Vous avez modifié les paramètres du groupe\u00a0: tous les membres peuvent désormais ajouter des personnes",
-  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
-  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
-  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
-  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
-  "historyShared": "{who} shared recent messages with {names}", // en
-  "historySharedYou": "You shared recent messages with {names}", // en
-  "historySharedWithYou": "{who} shared recent messages with you", // en
+  "rule.tagsAdmins": "{who} a modifié les paramètres du groupe\u00a0: seuls les admins peuvent désormais définir les étiquettes des membres",
+  "rule.tagsAdminsYou": "Vous avez modifié les paramètres du groupe\u00a0: seuls les admins peuvent désormais définir les étiquettes des membres",
+  "rule.tagsAll": "{who} a modifié les paramètres du groupe\u00a0: tous les membres peuvent désormais définir leur propre étiquette",
+  "rule.tagsAllYou": "Vous avez modifié les paramètres du groupe\u00a0: tous les membres peuvent désormais définir leur propre étiquette",
+  "historyShared": "{who} a partagé des messages récents avec {names}",
+  "historySharedYou": "Vous avez partagé des messages récents avec {names}",
+  "historySharedWithYou": "{who} a partagé des messages récents avec vous",
 };

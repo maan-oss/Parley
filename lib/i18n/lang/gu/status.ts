@@ -153,80 +153,80 @@ export const gu: Translation<typeof en> = {
   "bg.slate": "સ્લેટી",
   "bg.midnight": "ઘેરો વાદળી",
   "bg.cream": "ક્રીમ",
-  "story.collageFrom_one": "Collage of {count} photo from {name}", // en
-  "story.collageFrom_other": "Collage of {count} photos from {name}", // en
-  "tile.voice": "voice update", // en
-  "tile.collage": "collage update", // en
-  "compose.removeLink": "Remove the link’s preview", // en
-  "compose.videoSmaller": "About {size} once made smaller", // en
-  "mention.list": "People to mention", // en
-  "mention.add": "Mention someone", // en
-  "mention.you": "Mentioned you", // en
-  "mention.alert": "{name} mentioned you in their status", // en
-  "mention.alertBody": "Status update", // en
-  "reshare.from": "Reshared from {name}", // en
-  "reshare.button": "Reshare", // en
-  "reshare.failed": "That update couldn’t be opened to reshare.", // en
-  "reshare.gone": "That update isn’t available any more.", // en
-  "sticker.add": "Add a question or poll", // en
-  "sticker.title": "Add a sticker", // en
-  "sticker.editTitle": "Change the sticker", // en
-  "sticker.remove": "Remove the sticker", // en
-  "sticker.kind": "Sticker", // en
-  "sticker.question": "Question", // en
-  "sticker.poll": "Poll", // en
-  "sticker.questionDefault": "Ask me anything", // en
-  "sticker.questionLabel": "Your question", // en
-  "sticker.questionNote": "Answers come to you as private replies in your chats. Nobody else sees them.", // en
-  "sticker.pollQuestion": "Ask a question", // en
-  "sticker.pollNote": "Only you see the results and who voted for what. Votes are end-to-end encrypted.", // en
-  "sticker.answerPlaceholder": "Type something…", // en
-  "sticker.answerLabel": "Answer {name}’s question", // en
-  "sticker.answerSend": "Send answer", // en
-  "sticker.answerSent": "Sent to {name}", // en
-  "sticker.answersToChats": "Answers come to your chats", // en
-  "sticker.votes_one": "{count} vote", // en
-  "sticker.votes_other": "{count} votes", // en
-  "sticker.votesFor_one": "{count} vote", // en
-  "sticker.votesFor_other": "{count} votes", // en
-  "sticker.noVotes": "No votes yet", // en
-  "sticker.onlyOwner": "Only {name} sees the results", // en
-  "sticker.results": "Poll results", // en
-  "sticker.votersFor": "Who voted for {option}", // en
-  "sticker.voted": "You voted for {option}", // en
-  "voice.title": "New voice update", // en
-  "voice.record": "Record a voice update", // en
-  "voice.prompt": "Say something", // en
-  "voice.hint": "Up to {max} seconds", // en
-  "voice.start": "Start recording", // en
-  "voice.stop": "Stop recording", // en
-  "voice.recording": "Recording…", // en
-  "voice.ready": "Listen back, then share", // en
-  "voice.again": "Record again", // en
-  "voice.play": "Play", // en
-  "voice.pause": "Pause", // en
-  "voice.share": "Share voice update", // en
-  "collage.open": "Make a collage", // en
-  "collage.title": "New collage", // en
-  "collage.layouts": "Layouts", // en
-  "collage.layout.2-cols": "Side by side", // en
-  "collage.layout.2-rows": "One above the other", // en
-  "collage.layout.3-top": "One big, two below", // en
-  "collage.layout.3-rows": "Three rows", // en
-  "collage.layout.3-side": "One tall, two beside it", // en
-  "collage.layout.4-grid": "Grid of four", // en
-  "collage.layout.4-top": "One big, three below", // en
-  "collage.layout.4-rows": "Four rows", // en
-  "collage.layout.5-split": "Two above, three below", // en
-  "collage.layout.5-top": "One big, four below", // en
-  "collage.layout.6-grid": "Two across, three down", // en
-  "collage.layout.6-tall": "Three across, two down", // en
-  "collage.photo": "Photo {n} of {count}", // en
-  "collage.swap": "Swap with the next photo", // en
-  "collage.remove": "Take this photo out", // en
-  "collage.add": "Add photos", // en
-  "collage.share": "Share collage", // en
-  "collage.tooMany": "A collage can have up to {max} photos.", // en
-  "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
-  "sticker.onlyYou": "Only you will see the results", // en
+  "story.collageFrom_one": "{name}નો {count} ફોટો ધરાવતો કૉલાજ",
+  "story.collageFrom_other": "{name}ના {count} ફોટા ધરાવતો કૉલાજ",
+  "tile.voice": "વૉઇસ અપડેટ",
+  "tile.collage": "કૉલાજ અપડેટ",
+  "compose.removeLink": "લિંકનો પ્રીવ્યૂ દૂર કરો",
+  "compose.videoSmaller": "નાનો કર્યા પછી લગભગ {size}",
+  "mention.list": "મેન્શન કરવા માટેના લોકો",
+  "mention.add": "કોઈને મેન્શન કરો",
+  "mention.you": "તમને મેન્શન કર્યા",
+  "mention.alert": "{name}એ તેમના સ્ટેટસમાં તમને મેન્શન કર્યા",
+  "mention.alertBody": "સ્ટેટસ અપડેટ",
+  "reshare.from": "{name} પાસેથી ફરી શેર કરેલું",
+  "reshare.button": "ફરી શેર કરો",
+  "reshare.failed": "ફરી શેર કરવા માટે તે અપડેટ ખોલી શકાયું નહીં.",
+  "reshare.gone": "તે અપડેટ હવે ઉપલબ્ધ નથી.",
+  "sticker.add": "સવાલ કે પોલ ઉમેરો",
+  "sticker.title": "સ્ટિકર ઉમેરો",
+  "sticker.editTitle": "સ્ટિકર બદલો",
+  "sticker.remove": "સ્ટિકર દૂર કરો",
+  "sticker.kind": "સ્ટિકર",
+  "sticker.question": "સવાલ",
+  "sticker.poll": "પોલ",
+  "sticker.questionDefault": "મને કંઈપણ પૂછો",
+  "sticker.questionLabel": "તમારો સવાલ",
+  "sticker.questionNote": "જવાબ તમારી ચૅટમાં ખાનગી મેસેજ તરીકે તમને મળશે. બીજું કોઈ તે જોઈ શકતું નથી.",
+  "sticker.pollQuestion": "સવાલ પૂછો",
+  "sticker.pollNote": "પરિણામ અને કોણે કોને મત આપ્યો તે ફક્ત તમે જ જુઓ છો. મત એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ છે.",
+  "sticker.answerPlaceholder": "કંઈક લખો…",
+  "sticker.answerLabel": "{name}ના સવાલનો જવાબ આપો",
+  "sticker.answerSend": "જવાબ મોકલો",
+  "sticker.answerSent": "{name}ને મોકલ્યો",
+  "sticker.answersToChats": "જવાબ તમારી ચૅટમાં આવશે",
+  "sticker.votes_one": "{count} મત",
+  "sticker.votes_other": "{count} મત",
+  "sticker.votesFor_one": "{count} મત",
+  "sticker.votesFor_other": "{count} મત",
+  "sticker.noVotes": "હજી સુધી કોઈ મત નથી",
+  "sticker.onlyOwner": "પરિણામ ફક્ત {name} જુએ છે",
+  "sticker.results": "પોલનાં પરિણામ",
+  "sticker.votersFor": "{option} માટે કોણે મત આપ્યો",
+  "sticker.voted": "તમે {option} માટે મત આપ્યો",
+  "voice.title": "નવું વૉઇસ અપડેટ",
+  "voice.record": "વૉઇસ અપડેટ રેકોર્ડ કરો",
+  "voice.prompt": "કંઈક બોલો",
+  "voice.hint": "વધુમાં વધુ {max} સેકંડ",
+  "voice.start": "રેકોર્ડિંગ શરૂ કરો",
+  "voice.stop": "રેકોર્ડિંગ બંધ કરો",
+  "voice.recording": "રેકોર્ડ થઈ રહ્યું છે…",
+  "voice.ready": "સાંભળો, પછી શેર કરો",
+  "voice.again": "ફરી રેકોર્ડ કરો",
+  "voice.play": "ચલાવો",
+  "voice.pause": "થોભાવો",
+  "voice.share": "વૉઇસ અપડેટ શેર કરો",
+  "collage.open": "કૉલાજ બનાવો",
+  "collage.title": "નવો કૉલાજ",
+  "collage.layouts": "લેઆઉટ",
+  "collage.layout.2-cols": "બાજુબાજુમાં",
+  "collage.layout.2-rows": "એક ઉપર બીજો",
+  "collage.layout.3-top": "એક મોટો, નીચે બે",
+  "collage.layout.3-rows": "ત્રણ હરોળ",
+  "collage.layout.3-side": "એક ઊંચો, તેની બાજુમાં બે",
+  "collage.layout.4-grid": "ચાર ફોટાની ગ્રિડ",
+  "collage.layout.4-top": "એક મોટો, નીચે ત્રણ",
+  "collage.layout.4-rows": "ચાર હરોળ",
+  "collage.layout.5-split": "ઉપર બે, નીચે ત્રણ",
+  "collage.layout.5-top": "એક મોટો, નીચે ચાર",
+  "collage.layout.6-grid": "બે કૉલમ, ત્રણ હરોળ",
+  "collage.layout.6-tall": "ત્રણ કૉલમ, બે હરોળ",
+  "collage.photo": "{count} માંથી {n} નંબરનો ફોટો",
+  "collage.swap": "આગલા ફોટા સાથે અદલાબદલી કરો",
+  "collage.remove": "આ ફોટો દૂર કરો",
+  "collage.add": "ફોટા ઉમેરો",
+  "collage.share": "કૉલાજ શેર કરો",
+  "collage.tooMany": "કૉલાજમાં વધુમાં વધુ {max} ફોટા હોઈ શકે છે.",
+  "collage.needTwo": "કૉલાજ માટે {min} થી {max} ફોટા પસંદ કરો.",
+  "sticker.onlyYou": "પરિણામ ફક્ત તમે જ જોશો",
 };
