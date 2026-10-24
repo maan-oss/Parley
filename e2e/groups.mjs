@@ -203,6 +203,7 @@ try {
   await send(A, `Admins only ${R}`);
   await check("an admin still sends, and Cy gets it", thread(C).getByText(`Admins only ${R}`).waitFor({ timeout: T }));
   await B.goto(groupUrl);
+  await composer(B).waitFor({ timeout: T }).catch(() => {});
   log((await composer(B).count()) === 1, "Ben, an admin, still has the message box");
   await C.reload();
   await check("after a reload Cy still can't write", C.getByText("Only admins can send messages", { exact: true }).waitFor({ timeout: T }));
@@ -213,6 +214,8 @@ try {
   await check("Ben is no longer labelled an admin", A.getByRole("button", { name: BEN.name, exact: true }).waitFor({ timeout: T }));
   await B.goto(`${groupUrl}/info`);
   await member(B, ADA).waitFor({ timeout: T });
+  // The rename control goes when the device takes the dismissal from the server, so wait for it to leave.
+  await B.getByRole("button", { name: "Edit group name" }).waitFor({ state: "detached", timeout: T }).catch(() => {});
   log((await B.getByRole("button", { name: "Edit group name" }).count()) === 0, "dismissed, Ben loses the rename control");
 
   // 7. A broadcast list to Ben and Cy. Each gets it in a separate one-to-one chat with Ada.
@@ -411,6 +414,8 @@ try {
   await A.waitForURL("**/chats", { timeout: T });
   await A.reload();
   await A.locator("aside").getByText(second, { exact: true }).first().waitFor({ timeout: T });
+  // The sidebar can still show the list from the device's copy until the server's state reaches it, so wait for it to leave.
+  await A.locator("aside").getByText(LIST, { exact: true }).first().waitFor({ state: "detached", timeout: T }).catch(() => {});
   log((await A.locator("aside").getByText(LIST, { exact: true }).count()) === 0, "a deleted broadcast list is gone after a reload");
   log((await A.locator(`aside a[href="/chats/${adaDm}"]`).count()) === 1, "the one-to-one chats it made stay");
 } catch (err) {
