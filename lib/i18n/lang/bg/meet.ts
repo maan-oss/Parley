@@ -131,6 +131,8 @@ export const bg: Translation<typeof en> = {
   "reason.mutual_other": "{count} общи приятели",
   "sayHi.title": "Поздравете {name}",
   "sayHi.text": "Добавете кратка бележка, ако искате. {name} може да приеме или да откаже. Ако откаже, никой друг не се уведомява и можете да питате отново след {days} дни.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Вашата бележка",
   "sayHi.notePlaceholder": "За какво бихте искали да поговорите?",
   "sayHi.count": "{count} от {max}",

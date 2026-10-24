@@ -155,6 +155,8 @@ export const sk: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "Pozdraviť {name}",
   "sayHi.text": "Ak chcete, pridajte krátku správu. {name} môže žiadosť prijať alebo odmietnuť. Ak odmietne, nikto iný sa to nedozvie a môžete sa znova opýtať po {days} dňoch.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Vaša správa",
   "sayHi.notePlaceholder": "O čom by ste sa chceli rozprávať?",
   "sayHi.count": "{count} z {max}",

@@ -2,13 +2,16 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, type Transition } from "motion/react";
+import * as motion from "motion/react-m";
 import { Clock, Heart, Hand, Languages, MapPin, UserRoundPlus, Users } from "lucide-react";
 import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackAsk, type Result } from "@/app/actions";
 import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
 import type { Lang, Translate } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { Avatar, Button, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, useDragScroll, useNow } from "./ui";
+import { Avatar, Button, EASE, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useNow } from "./ui";
 import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
@@ -20,6 +23,9 @@ import { answered } from "@/lib/i18n/errors";
 
 type Filter = "all" | "nearby" | "languages" | "interests";
 type Tab = "for-you" | "requests";
+
+// A card that is not wanted leaves in a quarter of a second.
+const LEAVE: Transition = { duration: 0.25, ease: EASE };
 
 const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
   all: "all",
@@ -33,7 +39,7 @@ export function PeopleScreen() {
   const interestScroll = useDragScroll<HTMLDivElement>();
   const { state, toast, refresh, refreshRequests } = useApp();
   const requests = useRequests();
-  const { t, errorText, lang } = useI18n();
+  const { t, errorText, lang, dir } = useI18n();
   const f = useFormat();
   const router = useRouter();
   const now = useNow(30_000);
@@ -41,7 +47,8 @@ export function PeopleScreen() {
   const [filter, setFilter] = useState<Filter>("all");
   const [interest, setInterest] = useState<Interest | null>(null);
   const [reload, setReload] = useState(0);
-  const [suggested, setSuggested] = useState<{ key: string; cards: PersonCard[] } | { key: string; failed: true } | null>(null);
+  // `filterKey` is the filter the cards were asked for, so a new filter's cards fade in over the last ones.
+  const [suggested, setSuggested] = useState<{ key: string; filterKey: string; cards: PersonCard[] } | { key: string; filterKey: string; failed: true } | null>(null);
   const [lists, setLists] = useState<{ key: number; incoming: PersonCard[]; outgoing: PersonCard[] } | { key: number; failed: true } | null>(null);
   const [sayHi, setSayHi] = useState<PersonCard | null>(null);
   const [blocking, setBlocking] = useState<PersonCard | null>(null);
@@ -52,6 +59,7 @@ export function PeopleScreen() {
   const hasProfile = !!meet.area || meet.languages.length > 0 || meet.interests.length > 0;
   const pickingInterest = filter === "interests" && !interest;
   const key = `${filter}|${interest ?? ""}|${reload}|${JSON.stringify(meet)}`;
+  const filterKey = `${filter}|${interest ?? ""}`;
 
   // Someone asked, answered or took back a request: the lists are read again.
   useEffect(() => {
@@ -65,10 +73,10 @@ export function PeopleScreen() {
     let live = true;
     meetPeople(SCOPE[filter], filter === "interests" ? (interest ?? undefined) : undefined).then(
       (cards) => {
-        if (live) setSuggested({ key, cards });
+        if (live) setSuggested({ key, filterKey, cards });
       },
       () => {
-        if (live) setSuggested({ key, failed: true });
+        if (live) setSuggested({ key, filterKey, failed: true });
       },
     );
     return () => {
@@ -93,14 +101,20 @@ export function PeopleScreen() {
     };
   }, [reload]);
 
-  const cards = suggested && suggested.key === key && "cards" in suggested ? suggested.cards : null;
+  // The last cards that came back stay on screen while the next filter's are fetched, so the list isn't blanked between
+  // two filters; the new cards then fade in over them.
+  const cards = suggested && "cards" in suggested ? suggested.cards : null;
   const suggestFailed = !!suggested && suggested.key === key && "failed" in suggested;
+  // While nothing is loaded yet the key says so, so the first cards fade in over the spinner as a filter's do.
+  const listKey = pickingInterest ? filterKey : suggested && cards ? suggested.filterKey : `${filterKey}|waiting`;
   const listed = lists && lists.key === reload && !("failed" in lists) ? lists : null;
   const listFailed = !!lists && lists.key === reload && "failed" in lists;
 
   const bump = () => setReload((n) => n + 1);
   const drop = (id: string) => setSuggested((s) => (s && "cards" in s ? { ...s, cards: s.cards.filter((c) => c.id !== id) } : s));
   const first = (name: string) => name.split(" ")[0] || name;
+  // Off to the end of the line: right in a left-to-right page, left in a right-to-left one.
+  const leaveX = dir === "rtl" ? "-110%" : "110%";
 
   const notNow = async (card: PersonCard) => {
     drop(card.id);
@@ -244,39 +258,46 @@ export function PeopleScreen() {
               )}
             </div>
 
-            <div className="mt-4">
-              {pickingInterest ? (
-                <Empty icon={Heart} title={t("meet.people.interestPick")} />
-              ) : suggestFailed ? (
-                <Empty icon={Users} title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
-              ) : cards === null ? (
-                <Loading label={t("meet.people.loading")} className="py-16" />
-              ) : cards.length === 0 ? (
-                !hasProfile ? null : <Empty
-                  icon={UserRoundPlus}
-                  title={t("meet.people.emptyTitle")}
-                  text={t("meet.people.emptyText")}
-                  action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
-                />
-              ) : (
-                <ul className="flex flex-col gap-3 px-4 md:px-5">
-                  {cards.map((card) => (
-                    <li key={card.id}>
-                      <PersonView card={card} now={now} lang={lang} t={t} f={f}>
-                        <div className="mt-4 flex gap-2">
-                          <Button variant="metal" size="sm" className="flex-1" onClick={() => setSayHi(card)}>
-                            <Hand size={16} strokeWidth={1.9} aria-hidden />
-                            {t("meet.card.sayHi")}
-                          </Button>
-                          <Button variant="glass" size="sm" onClick={() => void notNow(card)}>
-                            {t("meet.card.notNow")}
-                          </Button>
-                        </div>
-                      </PersonView>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            <div className="relative mt-4">
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.div key={listKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
+                  {pickingInterest ? (
+                    <Empty icon={Heart} title={t("meet.people.interestPick")} />
+                  ) : suggestFailed ? (
+                    <Empty icon={Users} title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+                  ) : cards === null ? (
+                    <Loading label={t("meet.people.loading")} className="py-16" />
+                  ) : cards.length === 0 ? (
+                    !hasProfile ? null : <Empty
+                      icon={UserRoundPlus}
+                      title={t("meet.people.emptyTitle")}
+                      text={t("meet.people.emptyText")}
+                      action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
+                    />
+                  ) : (
+                    <ul className="flex flex-col gap-3 px-4 md:px-5">
+                      <AnimatePresence initial={false} mode="popLayout">
+                        {cards.map((card) => (
+                          // A card that is not wanted slides off to the side; the ones under it move up to close the gap.
+                          <motion.li key={card.id} layout="position" transition={spring} exit={{ x: leaveX, opacity: 0, transition: LEAVE }}>
+                            <PersonView card={card} now={now} lang={lang} t={t} f={f}>
+                              <div className="mt-4 flex gap-2">
+                                <Button variant="metal" size="sm" className="flex-1" onClick={() => setSayHi(card)}>
+                                  <Hand size={16} strokeWidth={1.9} aria-hidden />
+                                  {t("meet.card.sayHi")}
+                                </Button>
+                                <Button variant="glass" size="sm" onClick={() => void notNow(card)}>
+                                  {t("meet.card.notNow")}
+                                </Button>
+                              </div>
+                            </PersonView>
+                          </motion.li>
+                        ))}
+                      </AnimatePresence>
+                    </ul>
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         ) : (
@@ -416,9 +437,10 @@ function PersonView({
           <ul className="flex flex-wrap gap-1.5">
             {card.reasons.map((reason, i) => {
               const Icon = reasonIcon(reason);
+              const tint = REASON_TINT[reason.kind];
               return (
-                <li key={i} className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] px-2.5 py-1 text-[12.5px] font-medium">
-                  <Icon size={13} strokeWidth={1.9} aria-hidden className="shrink-0 text-(--metal-text)" />
+                <li key={i} className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium", tint.chip)}>
+                  <Icon size={15} strokeWidth={2} aria-hidden className={cn("shrink-0", tint.icon)} />
                   <span dir="auto" className="truncate">
                     {reasonText(reason, t, lang)}
                   </span>
@@ -458,6 +480,14 @@ function reasonIcon(reason: Reason) {
   }
 }
 
+// A soft tint per kind of reason, so each icon stands out from the glass behind it.
+const REASON_TINT: Record<Reason["kind"], { chip: string; icon: string }> = {
+  nearby: { chip: "bg-sky-500/15", icon: "text-sky-700 dark:text-sky-300" },
+  language: { chip: "bg-emerald-500/15", icon: "text-emerald-700 dark:text-emerald-300" },
+  interest: { chip: "bg-rose-500/15", icon: "text-rose-700 dark:text-rose-300" },
+  mutual: { chip: "bg-amber-500/20", icon: "text-amber-700 dark:text-amber-300" },
+};
+
 // What a reason says, in the reader's language. The server gives the facts; this words them.
 function reasonText(reason: Reason, t: Translate, lang: Lang): string {
   switch (reason.kind) {
@@ -493,7 +523,7 @@ function useHeldCard(card: PersonCard | null): PersonCard | null {
 }
 
 function SayHiSheet({ open, card, onClose, onSent }: { open: boolean; card: PersonCard; onClose: () => void; onSent: (card: PersonCard) => void }) {
-  const { t, errorText, lang } = useI18n();
+  const { t, errorText } = useI18n();
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -516,22 +546,10 @@ function SayHiSheet({ open, card, onClose, onSent }: { open: boolean; card: Pers
   return (
     <Sheet open={open} onClose={onClose} title={t("meet.sayHi.title", { name })}>
       <form onSubmit={send} className="space-y-4 px-5 pt-0.5 pb-6">
-        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("meet.sayHi.text", { name, days: HIDE_DAYS })}</p>
-        <div>
-          <p className="mb-2 px-0.5 text-[12px] font-medium text-muted-foreground">{t("meet.card.why", { name })}</p>
-          <ul className="flex flex-wrap gap-1.5">
-            {card.reasons.map((reason, i) => (
-              <li key={i} className="inline-flex max-w-full items-center rounded-full bg-foreground/[0.06] px-2.5 py-1 text-[12.5px] font-medium">
-                <span dir="auto" className="truncate">
-                  {reasonText(reason, t, lang)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("meet.sayHi.explain", { days: HIDE_DAYS })}</p>
         <div>
           <label htmlFor="meet-note" className="mb-2 block px-0.5 text-[13px] font-medium">
-            {t("meet.sayHi.note")}
+            {t("meet.sayHi.noteLabel")}
           </label>
           <textarea
             id="meet-note"

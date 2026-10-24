@@ -139,6 +139,8 @@ export const sq: Translation<typeof en> = {
 
   "sayHi.title": "Thuaj përshëndetje {name}",
   "sayHi.text": "Shtoni një shënim të shkurtër nëse dëshironi. {name} mund ta pranojë ose refuzojë. Nëse thotë jo, askush tjetër nuk njoftohet, dhe mund të pyesni përsëri pas {days} ditësh.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Shënimi juaj",
   "sayHi.notePlaceholder": "Për çfarë do të dëshironit të flisnit?",
   "sayHi.count": "{count} nga {max}",

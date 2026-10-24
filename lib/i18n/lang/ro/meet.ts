@@ -133,6 +133,8 @@ export const ro: Translation<typeof en> = {
   "reason.mutual_other": "{count} de prieteni comuni",
   "sayHi.title": "Trimiteți un salut către {name}",
   "sayHi.text": "Adăugați un mesaj scurt dacă doriți. {name} poate accepta sau refuza. Dacă refuză, nimeni altcineva nu este anunțat, iar puteți cere din nou după {days} zile.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Mesajul dumneavoastră",
   "sayHi.notePlaceholder": "Despre ce ați dori să discutați?",
   "sayHi.count": "{count} din {max}",

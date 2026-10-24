@@ -131,6 +131,8 @@ export const ca: Translation<typeof en> = {
   "reason.mutual_other": "{count} amics en comú",
   "sayHi.title": "Saludar {name}",
   "sayHi.text": "Afegeixi una nota curta si vol. {name} pot acceptar o refusar. Si diu que no, ningú més no ho sabrà, i podrà tornar a demanar-ho d’aquí a {days} dies.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "La seva nota",
   "sayHi.notePlaceholder": "De què li agradaria parlar?",
   "sayHi.count": "{count} de {max}",

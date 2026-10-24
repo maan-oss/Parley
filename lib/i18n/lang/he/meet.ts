@@ -131,6 +131,8 @@ export const he: Translation<typeof en> = {
   "reason.mutual_other": "{count} חברים משותפים",
   "sayHi.title": "שלח ברכה ל-{name}",
   "sayHi.text": "אפשר להוסיף הערה קצרה אם תרצה. ל-{name} יש אפשרות לאשר או לדחות. אם הבקשה תידחה, איש אחר לא יקבל על כך הודעה, ואפשר לשאול שוב אחרי {days} ימים.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "ההערה שלך",
   "sayHi.notePlaceholder": "על מה תרצה לדבר?",
   "sayHi.count": "{count} מתוך {max}",

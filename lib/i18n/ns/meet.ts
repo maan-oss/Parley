@@ -157,6 +157,8 @@ export const en = {
   // Saying hi.
   "sayHi.title": "Say hi to {name}",
   "sayHi.text": "Add a short note if you like. {name} can accept or decline. If they say no, nobody else is told, and you can ask again after {days} days.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.",
+  "sayHi.noteLabel": "Add a short note if you like",
   "sayHi.note": "Your note",
   "sayHi.notePlaceholder": "What would you like to talk about?",
   "sayHi.count": "{count} of {max}",

@@ -153,6 +153,8 @@ export const ha: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "Ce sannu ga {name}",
   "sayHi.text": "Ƙara ɗan gajeren bayani idan kuna so. {name} na iya karɓa ko ƙi. Idan sun ƙi, babu wanda aka faɗa wa, kuma za ku iya sake tambaya bayan kwanaki {days}.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Bayaninku",
   "sayHi.notePlaceholder": "Me kuke so ku tattauna?",
   "sayHi.count": "{count} daga {max}",

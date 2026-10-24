@@ -139,6 +139,8 @@ export const de: Translation<typeof en> = {
 
   "sayHi.title": "Hallo an {name} sagen",
   "sayHi.text": "Fügen Sie gern eine kurze Notiz hinzu. {name} kann annehmen oder ablehnen. Bei einer Absage erfährt niemand sonst davon, und Sie können nach {days} Tagen erneut fragen.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Ihre Notiz",
   "sayHi.notePlaceholder": "Worüber möchten Sie sprechen?",
   "sayHi.count": "{count} von {max}",

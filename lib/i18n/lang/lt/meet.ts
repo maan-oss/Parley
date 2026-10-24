@@ -155,6 +155,8 @@ export const lt: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "Pasisveikinkite su {name}",
   "sayHi.text": "Jei norite, pridėkite trumpą žinutę. {name} gali sutikti arba atsisakyti. Jei atsisakys, niekas kitas apie tai nesužinos, o vėl prašyti galėsite po {days} dienų.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Jūsų žinutė",
   "sayHi.notePlaceholder": "Apie ką norėtumėte pakalbėti?",
   "sayHi.count": "{count} iš {max}",

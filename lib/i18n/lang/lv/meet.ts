@@ -133,6 +133,8 @@ export const lv: Translation<typeof en> = {
   "reason.mutual_other": "{count} kopīgi draugi",
   "sayHi.title": "Sveicināt: {name}",
   "sayHi.text": "Ja vēlaties, pievienojiet īsu piezīmi. {name} var pieņemt vai noraidīt. Ja atbilde ir nē, neviens cits netiek informēts, un jūs varēsit jautāt vēlreiz pēc {days} dienām.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Jūsu piezīme",
   "sayHi.notePlaceholder": "Par ko vēlaties runāt?",
   "sayHi.count": "{count} no {max}",

@@ -139,6 +139,8 @@ export const da: Translation<typeof en> = {
 
   "sayHi.title": "Sig hej til {name}",
   "sayHi.text": "Tilføj gerne en kort note. {name} kan acceptere eller afslå. Hvis de siger nej, får ingen andre besked, og du kan spørge igen efter {days} dage.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Din note",
   "sayHi.notePlaceholder": "Hvad vil du gerne snakke om?",
   "sayHi.count": "{count} af {max}",

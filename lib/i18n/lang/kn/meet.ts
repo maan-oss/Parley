@@ -131,6 +131,8 @@ export const kn: Translation<typeof en> = {
   "reason.mutual_other": "{count} ಸಾಮಾನ್ಯ ಸ್ನೇಹಿತರು",
   "sayHi.title": "{name} ಅವರಿಗೆ ಹಾಯ್ ಹೇಳಿ",
   "sayHi.text": "ಬಯಸಿದರೆ ಒಂದು ಸಣ್ಣ ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ. {name} ಒಪ್ಪಬಹುದು ಅಥವಾ ತಿರಸ್ಕರಿಸಬಹುದು. ಅವರು ಬೇಡ ಎಂದರೆ ಬೇರೆ ಯಾರಿಗೂ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ, ಮತ್ತು {days} ದಿನಗಳ ನಂತರ ನೀವು ಮತ್ತೆ ಕೇಳಬಹುದು.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "ನಿಮ್ಮ ಟಿಪ್ಪಣಿ",
   "sayHi.notePlaceholder": "ನೀವು ಏನು ಮಾತನಾಡಲು ಬಯಸುತ್ತೀರಿ?",
   "sayHi.count": "{max} ರಲ್ಲಿ {count}",

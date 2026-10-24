@@ -133,6 +133,8 @@ export const hr: Translation<typeof en> = {
   "reason.mutual_other": "{count} zajedničkih prijatelja",
   "sayHi.title": "Pozdravite {name}",
   "sayHi.text": "Dodajte kratku poruku ako želite. {name} može prihvatiti ili odbiti. Ako odbije, nitko drugi nije obaviješten, a možete ponovo pitati nakon {days} dana.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Vaša poruka",
   "sayHi.notePlaceholder": "O čemu biste voljeli razgovarati?",
   "sayHi.count": "{count} od {max}",

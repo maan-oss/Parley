@@ -140,6 +140,8 @@ export const pt: Translation<typeof en> = {
 
   "sayHi.title": "Dê oi para {name}",
   "sayHi.text": "Se quiser, escreva um recado curto. {name} pode aceitar ou recusar. Se recusar, ninguém mais é avisado, e você pode pedir de novo daqui a {days} dias.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Seu recado",
   "sayHi.notePlaceholder": "Sobre o que você gostaria de conversar?",
   "sayHi.count": "{count} de {max}",

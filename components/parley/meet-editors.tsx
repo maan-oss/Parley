@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ButtonHTMLAttributes, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Download, Eye, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
@@ -21,7 +21,7 @@ import {
 } from "@/lib/meet";
 import type { Visibility } from "@/lib/types";
 import { findPlace, placeAtSpot } from "@/app/actions";
-import { Button, Group, Row, Sheet, fadeFast, popSpring, spring, stagger } from "./ui";
+import { Button, Group, Row, Sheet, Spinner, fadeFast, popSpring, spring, stagger } from "./ui";
 import { useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
 
@@ -285,7 +285,8 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
   const { t, errorText, dir } = useI18n();
   const sign = dir === "rtl" ? -1 : 1;
   const [query, setQuery] = useState("");
-  const [busy, setBusy] = useState<"search" | "locate" | null>(null);
+  const [busy, setBusy] = useState<"locate" | null>(null);
+  const [searching, setSearching] = useState(false);
   const [places, setPlaces] = useState<Place[] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
@@ -306,6 +307,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
     setWant(null);
     setPlaces(null);
     setQuery("");
+    setSearching(false);
     setNotice(null);
     setEditing(false);
   };
@@ -322,21 +324,42 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
     else setWant(next);
   };
 
-  const search = async (e: FormEvent) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (q.length < 2 || busy) return;
-    setBusy("search");
-    setNotice(null);
-    setPlaces(null);
-    const res = await answered(() => findPlace(q));
-    setBusy(null);
-    if (!res.ok) {
-      setNotice(errorText(res));
-      return;
+  // Places appear as the person types, like a search box's suggestions: a short pause after the last key, then one
+  // lookup. The last results stay up until the new ones land, so the list changes in place instead of blinking out.
+  const q = query.trim();
+  useEffect(() => {
+    if (q.length < 2) return;
+    let live = true;
+    const timer = window.setTimeout(() => {
+      setSearching(true);
+      void answered(() => findPlace(q)).then((res) => {
+        if (!live) return;
+        setSearching(false);
+        if (!res.ok) {
+          setPlaces(null);
+          setNotice(errorText(res));
+          return;
+        }
+        setNotice(res.places.length === 0 ? t("meet.nearby.noResults", { query: q }) : null);
+        setPlaces(res.places.length > 0 ? res.places : null);
+      });
+    }, 150);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+    // Runs when the query changes; the translator and error text are read as each lookup lands.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
+
+  // Typing changes the query; a query too short to search clears what it was showing. The lookup itself is the effect above.
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    if (value.trim().length < 2) {
+      setSearching(false);
+      setPlaces(null);
+      setNotice(null);
     }
-    if (res.places.length === 0) setNotice(t("meet.nearby.noResults", { query: q }));
-    else setPlaces(res.places);
   };
 
   const locate = () => {
@@ -375,6 +398,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
     setEditing(false);
     setPlaces(null);
     setNotice(null);
+    setSearching(false);
     setQuery("");
   };
 
@@ -409,15 +433,19 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
             <LocateFixed size={17} strokeWidth={1.9} aria-hidden />
             {busy === "locate" ? t("meet.nearby.locating") : t("meet.nearby.useLocation")}
           </Button>
-          <form role="search" onSubmit={search}>
+          {/* Enter has nothing to submit: the places are already showing. */}
+          <form role="search" onSubmit={(e) => e.preventDefault()}>
             <SearchBox
               value={query}
-              onChange={setQuery}
+              onChange={changeQuery}
               placeholder={t("meet.nearby.placeholder")}
               trailing={
-                <Button type="submit" size="sm" disabled={!!busy || query.trim().length < 2} className="h-10 shrink-0">
-                  {busy === "search" ? t("meet.nearby.searching") : t("meet.nearby.search")}
-                </Button>
+                searching ? (
+                  <span role="status" className="grid size-9 shrink-0 place-items-center text-muted-foreground">
+                    <Spinner size={16} />
+                    <span className="sr-only">{t("meet.nearby.searching")}</span>
+                  </span>
+                ) : undefined
               }
             />
           </form>

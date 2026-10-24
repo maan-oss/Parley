@@ -140,6 +140,8 @@ export const es: Translation<typeof en> = {
 
   "sayHi.title": "Saluda a {name}",
   "sayHi.text": "Añade una nota corta si quieres. {name} puede aceptar o rechazar. Si dice que no, nadie más se entera, y puedes volver a pedirlo dentro de {days} días.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Tu nota",
   "sayHi.notePlaceholder": "¿De qué te gustaría hablar?",
   "sayHi.count": "{count} de {max}",

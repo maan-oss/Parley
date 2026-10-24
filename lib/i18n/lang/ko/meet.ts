@@ -153,6 +153,8 @@ export const ko: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "{name}님에게 인사하기",
   "sayHi.text": "원하면 짧은 메모를 남겨 주세요. {name}님이 수락하거나 거절할 수 있어요. 거절하면 다른 사람에게는 알려지지 않고, {days}일 뒤에 다시 요청할 수 있어요.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "메모",
   "sayHi.notePlaceholder": "어떤 이야기를 나누고 싶으신가요?",
   "sayHi.count": "{count}/{max}",

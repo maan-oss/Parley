@@ -139,6 +139,8 @@ export const id: Translation<typeof en> = {
 
   "sayHi.title": "Sapa {name}",
   "sayHi.text": "Tambahkan catatan singkat jika mau. {name} bisa menerima atau menolak. Jika mereka menolak, tidak ada yang lain yang diberi tahu, dan Anda bisa bertanya lagi setelah {days} hari.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Catatan Anda",
   "sayHi.notePlaceholder": "Apa yang ingin Anda bicarakan?",
   "sayHi.count": "{count} dari {max}",

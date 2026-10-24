@@ -141,6 +141,8 @@ export const cs: Translation<typeof en> = {
 
   "sayHi.title": "Pozdrav: {name}",
   "sayHi.text": "Přidejte krátkou zprávu, pokud chcete. {name} může přijmout nebo odmítnout. Pokud odmítne, nikdo jiný se to nedozví a znovu se můžete zeptat po {days} dnech.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Vaše zpráva",
   "sayHi.notePlaceholder": "O čem byste si chtěli popovídat?",
   "sayHi.count": "{count} z {max}",

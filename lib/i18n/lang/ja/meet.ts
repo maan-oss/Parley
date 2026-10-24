@@ -131,6 +131,8 @@ export const ja: Translation<typeof en> = {
   "reason.mutual_other": "共通の友だち {count}人",
   "sayHi.title": "{name}にあいさつする",
   "sayHi.text": "よければ短いメモを添えてください。{name}は承諾することも断ることもできます。断られた場合、他の人には知らされず、{days}日後に再度送れます。",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "メモ",
   "sayHi.notePlaceholder": "どんな話をしたいですか？",
   "sayHi.count": "{count} / {max}",

@@ -131,6 +131,8 @@ export const fi: Translation<typeof en> = {
   "reason.mutual_other": "{count} yhteistä tuttua",
   "sayHi.title": "Sano hei: {name}",
   "sayHi.text": "Lisää halutessanne lyhyt viesti. {name} voi hyväksyä tai hylätä pyynnön. Jos vastaus on ei, muille ei kerrota mitään, ja voitte pyytää uudelleen {days} päivän kuluttua.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Viestinne",
   "sayHi.notePlaceholder": "Mistä haluaisitte jutella?",
   "sayHi.count": "{count}/{max}",

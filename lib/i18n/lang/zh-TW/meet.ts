@@ -131,6 +131,8 @@ export const zhTW: Translation<typeof en> = {
   "reason.mutual_other": "{count} 位共同朋友",
   "sayHi.title": "向 {name} 打招呼",
   "sayHi.text": "如果你想，可以附上簡短的留言。{name} 可以接受或婉拒。如果對方婉拒，不會通知其他人，你也可以在 {days} 天後再次提出要求。",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "你的留言",
   "sayHi.notePlaceholder": "你想聊些什麼？",
   "sayHi.count": "{count}/{max}",

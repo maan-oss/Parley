@@ -131,6 +131,8 @@ export const sw: Translation<typeof en> = {
   "reason.mutual_other": "Marafiki {count} wa pamoja",
   "sayHi.title": "Msalimie {name}",
   "sayHi.text": "Ongeza ujumbe mfupi kama unapenda. {name} anaweza kukubali au kukataa. Akikataa, hakuna mwingine atakayeambiwa, na unaweza kuomba tena baada ya siku {days}.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Ujumbe wako",
   "sayHi.notePlaceholder": "Ungependa kuzungumzia nini?",
   "sayHi.count": "{count} kati ya {max}",

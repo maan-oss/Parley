@@ -131,6 +131,8 @@ export const ta: Translation<typeof en> = {
   "reason.mutual_other": "{count} பொதுவான நண்பர்கள்",
   "sayHi.title": "{name} க்கு வணக்கம் சொல்",
   "sayHi.text": "விரும்பினால் ஒரு சிறிய குறிப்பைச் சேருங்கள். {name} ஏற்கலாம் அல்லது மறுக்கலாம். மறுத்தால் வேறு யாருக்கும் தெரிவிக்கப்படாது, {days} நாட்களுக்குப் பிறகு மீண்டும் கேட்கலாம்.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "உங்கள் குறிப்பு",
   "sayHi.notePlaceholder": "எதைப் பற்றிப் பேச விரும்புகிறீர்கள்?",
   "sayHi.count": "{max} இல் {count}",

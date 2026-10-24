@@ -131,6 +131,8 @@ export const fa: Translation<typeof en> = {
   "reason.mutual_other": "{count} دوست مشترک",
   "sayHi.title": "به {name} سلام کنید",
   "sayHi.text": "اگر بخواهید یک یادداشت کوتاه اضافه کنید. {name} می‌تواند بپذیرد یا رد کند. اگر نه بگوید، به کسی دیگری گفته نمی‌شود و می‌توانید بعد از {days} روز دوباره درخواست دهید.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "یادداشت شما",
   "sayHi.notePlaceholder": "می‌خواهید درباره چه چیزی صحبت کنید؟",
   "sayHi.count": "{count} از {max}",

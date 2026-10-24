@@ -133,6 +133,8 @@ export const ru: Translation<typeof en> = {
   "reason.mutual_other": "{count} общих знакомых",
   "sayHi.title": "Написать: {name}",
   "sayHi.text": "Добавьте короткую записку, если хотите. {name} может принять или отклонить запрос. Если откажет, никто другой об этом не узнает, а повторить запрос можно будет через {days} дн.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Ваша записка",
   "sayHi.notePlaceholder": "О чём бы вам хотелось поговорить?",
   "sayHi.count": "{count} из {max}",

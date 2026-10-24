@@ -153,6 +153,8 @@ export const nb: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "Si hei til {name}",
   "sayHi.text": "Legg til et kort notat hvis du vil. {name} kan godta eller avslå. Hvis de sier nei, får ingen andre vite det, og du kan spørre igjen etter {days} dager.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Notatet ditt",
   "sayHi.notePlaceholder": "Hva vil du snakke om?",
   "sayHi.count": "{count} av {max}",
