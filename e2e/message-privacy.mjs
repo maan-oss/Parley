@@ -124,7 +124,10 @@ try {
   await chooseMessages(B, "Nobody");
   log(await storedSetting(benId, "messagesFrom", "nobody"), "Ben's choice is saved: nobody");
   await B.goto(`${BASE}/settings/privacy`);
-  log((await B.getByRole("button", { name: /Who can message you/ }).filter({ hasText: /Nobody/ }).count()) > 0, "the privacy row shows Nobody");
+  // The row reads the saved choice once the page has loaded it, so wait for it before reading the row.
+  const row = B.getByRole("button", { name: /Who can message you/ }).filter({ hasText: /Nobody/ });
+  await row.first().waitFor({ timeout: T }).catch(() => {});
+  log((await row.count()) > 0, "the privacy row shows Nobody");
   await shot(B, "1-ben-nobody.png");
 
   // Ann, who shares no chat with Ben, is refused by name. A search still finds him, and she stays on New chat.
