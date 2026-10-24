@@ -116,10 +116,12 @@ function FavoritesEditor() {
           ))}
         </Reorder.Group>
       ) : (
-        <div className="glass flex flex-col items-center gap-2 rounded-[22px] px-6 py-8 text-center">
-          <Heart size={24} strokeWidth={1.6} className="text-muted-foreground" aria-hidden />
-          <p className="text-[14.5px] font-medium">{t("chats.favorites.none")}</p>
-          <p className="max-w-[32ch] text-[13px] leading-snug text-muted-foreground">{t("chats.favorites.noneHint")}</p>
+        <div className="flex flex-col items-center gap-3 px-6 py-8 text-center">
+          <span aria-hidden className="grid size-16 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
+            <Heart size={26} strokeWidth={1.6} />
+          </span>
+          <p className="text-[16px] font-semibold tracking-tight">{t("chats.favorites.none")}</p>
+          <p className="max-w-[32ch] text-[14px] leading-snug text-muted-foreground">{t("chats.favorites.emptyText")}</p>
         </div>
       )}
 
