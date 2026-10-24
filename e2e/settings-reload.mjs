@@ -40,7 +40,8 @@ await page.getByRole("button", { name: "Skip setup", exact: true }).click();
 await page.waitForURL("**/chats", { timeout: T });
 
 await page.goto(`${BASE}/settings/appearance`);
-await check("Settings → Appearance opens", page.getByRole("heading", { name: "Appearance", exact: true }).waitFor({ timeout: T }));
+// The section is named for what it holds now: Languages (settings.section.appearance in the English namespace).
+await check("Settings → Languages opens", page.getByRole("heading", { name: "Languages", exact: true }).waitFor({ timeout: T }));
 
 // The save now takes well over a second, so the reload comes while it is still on its way.
 const cdp = await ctx.newCDPSession(page);
