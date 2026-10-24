@@ -189,9 +189,9 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
               aria-label={collapsed ? t("chats.showList") : t("chats.hideList")}
               aria-expanded={!collapsed}
               title={collapsed ? t("chats.showList") : t("chats.hideList")}
-              className="focus-inset pointer-events-auto absolute left-[11px] top-[40px] grid size-10 place-items-center rounded-full text-foreground transition-colors duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
+              className="focus-inset pointer-events-auto absolute left-[7px] top-[44px] grid size-8 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
             >
-              {collapsed ? <PanelLeftOpen size={24} strokeWidth={1.8} aria-hidden /> : <PanelLeftClose size={24} strokeWidth={1.8} aria-hidden />}
+              {collapsed ? <PanelLeftOpen size={26} strokeWidth={1.8} aria-hidden /> : <PanelLeftClose size={26} strokeWidth={1.8} aria-hidden />}
             </button>
           </div>
         </motion.div>

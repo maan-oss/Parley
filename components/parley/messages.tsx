@@ -3016,11 +3016,9 @@ export function PinMark({ waiting = false }: { waiting?: boolean }) {
   return (
     <>
       <span aria-hidden className="absolute top-1/2 left-1/2 h-[7px] w-4 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-black/30 blur-[1.5px]" />
-      {/* A square with one sharp corner, turned 45°: its sharp corner, 48 px below its top, is the point. */}
-      <span aria-hidden className={cn("absolute left-1/2 -translate-x-1/2 transition-opacity duration-300", waiting && "opacity-55")} style={{ top: "calc(50% - 48px)" }}>
-        <span className="metal grid size-10 rotate-45 place-items-center rounded-full shadow-[0_10px_18px_-8px_rgb(0_0_0/0.6)]" style={{ borderBottomRightRadius: 0 }}>
-          <MapPin size={18} strokeWidth={1.8} className="-rotate-45" />
-        </span>
+      {/* One ordinary map pin, its point on the spot. */}
+      <span aria-hidden className={cn("absolute left-1/2 -translate-x-1/2 transition-opacity duration-300", waiting && "opacity-55")} style={{ top: "calc(50% - 40px)" }}>
+        <MapPin size={40} strokeWidth={1.9} className="fill-background text-foreground drop-shadow-[0_8px_10px_rgb(0_0_0/0.35)]" />
       </span>
     </>
   );

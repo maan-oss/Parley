@@ -382,7 +382,9 @@ function PersonView({
 }) {
   const name = card.name;
   const away = card.km === null ? null : card.km < 1 ? t("meet.card.nearAway") : t("meet.card.away", { km: card.km });
-  const where = [card.areaLabel, away].filter(Boolean).join(" · ");
+  // Right beside you the place name adds nothing, so the card says how near they are and no more.
+  const near = card.km !== null && card.km < 1;
+  const where = [near ? null : card.areaLabel, away].filter(Boolean).join(" · ");
   return (
     <article className="glass scroll-rise rounded-[24px] p-4 md:p-[18px]">
       <div className="flex items-start gap-3.5">

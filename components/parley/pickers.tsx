@@ -15,6 +15,9 @@ import { LIVE_DURATIONS } from "@/lib/message-meta";
 import { roundCoord } from "@/lib/meet";
 import { useApp } from "./provider";
 import { Avatar, Button, ForwardedManyIcon, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
+
+// The emoji tab and category highlights glide in a fraction of a second, so switching tabs never feels slow.
+const quick = { type: "tween", duration: 0.16, ease: [0.22, 1, 0.36, 1] } as const;
 import { MapArt, PinMark, mapSeed } from "./messages";
 import { nameList } from "./activity";
 import { StickerPanel, type StickerPick } from "./sticker-panel";
@@ -195,7 +198,7 @@ export function EmojiPanel({
               onClick={() => setTab(k)}
               className={cn("relative h-8 flex-1 rounded-full text-[13px] font-medium transition-colors", tab === k ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
             >
-              {tab === k && <motion.span layoutId="picker-tab" className="metal absolute inset-0 rounded-full" transition={spring} />}
+              {tab === k && <motion.span layoutId="picker-tab" className="metal absolute inset-0 rounded-full" transition={quick} />}
               <span className="relative">{k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers")}</span>
             </button>
           ))}
@@ -259,19 +262,26 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     if (!list || !el) return;
     rememberCategory(c);
     setActive(c);
-    list.scrollTo({ top: offsetIn(list, el), behavior: "smooth" });
+    // Jump at once: a smooth scroll through a long grid of emoji reads as lag, and the highlight still glides over.
+    list.scrollTo({ top: offsetIn(list, el), behavior: "auto" });
   };
+  // Scroll events arrive far faster than the highlight needs them, so the check runs at most once a frame.
+  const scrollFrame = useRef(0);
   const onScroll = () => {
-    const list = listRef.current;
-    if (!list) return;
-    let current = sections[0];
-    for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
-      if (offsetIn(list, el) <= list.scrollTop + 12) current = el.dataset.section as EmojiCategory | "recent";
-    }
-    if (current !== active) {
-      rememberCategory(current);
-      setActive(current);
-    }
+    if (scrollFrame.current) return;
+    scrollFrame.current = requestAnimationFrame(() => {
+      scrollFrame.current = 0;
+      const list = listRef.current;
+      if (!list) return;
+      let current = sections[0];
+      for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
+        if (offsetIn(list, el) <= list.scrollTop + 12) current = el.dataset.section as EmojiCategory | "recent";
+      }
+      if (current !== active) {
+        rememberCategory(current);
+        setActive(current);
+      }
+    });
   };
   const keep = (e: { preventDefault: () => void }) => e.preventDefault();
   const cell = (e: string, key: string) => (
@@ -363,7 +373,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
                 title={t(CATEGORY_NAMES[c])}
                 className={cn("relative grid h-8 min-w-0 flex-1 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
               >
-                {on && <motion.span layoutId="emoji-category" className="absolute inset-0 rounded-full bg-foreground/[0.08]" transition={spring} />}
+                {on && <motion.span layoutId="emoji-category" className="absolute inset-0 rounded-full bg-foreground/[0.08]" transition={quick} />}
                 <Icon size={17} strokeWidth={1.9} className="relative" />
               </button>
             );
@@ -815,7 +825,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
     >
       <div className="flex flex-col gap-3">
         {/* The note, the search and the chosen chats stay in view while the list scrolls under them. */}
-        <div className="sticky top-0 z-10 -mx-5 flex flex-col gap-3 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] px-5 pb-1 backdrop-blur-xl">
+        <div className="sticky top-0 z-10 flex flex-col gap-3 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] px-5 pb-1 backdrop-blur-xl">
         {limit.reason && (
           <p data-forward-limit={limit.reason} className="flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
             {limit.reason === "many" ? <ForwardedManyIcon size={15} className="mt-0.5 shrink-0 rtl:-scale-x-100" /> : <Forward size={15} aria-hidden className="mt-0.5 shrink-0 rtl:-scale-x-100" />}

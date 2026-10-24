@@ -691,6 +691,9 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true }: { ite
   const dragX = useMotionValue(0);
   const dragY = useMotionValue(0);
   const ground = useTransform(dragY, [0, 320], [1, 0.25]);
+  // The black behind the photo also clears while the photo flies back to its tile, so the chat shows through at once.
+  const dim = useMotionValue(1);
+  const backdrop = useTransform([ground, dim], ([g, d]: number[]) => g * d);
   const barsFade = useTransform(dragY, [0, 140], [1, 0]);
   const shrink = useTransform(dragY, [0, 600], [1, 0.82]);
 
@@ -720,11 +723,12 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true }: { ite
     const from = img.getBoundingClientRect();
     setFlying(true);
     const opts = { duration: 0.34, ease: [0.32, 0.72, 0, 1] as const };
+    void animate(dim, 0, { duration: 0.22, ease: "easeOut" });
     animate(fx, to.left + to.width / 2 - (from.left + from.width / 2), opts);
     animate(fy, to.top + to.height / 2 - (from.top + from.height / 2), opts);
     animate(fsx, to.width / from.width, opts);
     void animate(fsy, to.height / from.height, opts).then(onClose);
-  }, [flying, index, start, item.key, video, onClose, fx, fy, fsx, fsy, zoom.s]);
+  }, [flying, index, start, item.key, video, onClose, fx, fy, fsx, fsy, zoom.s, dim]);
 
   // Escape closes the viewer (and only the viewer, when it was opened over a sheet). Tab stays inside it.
   useLayer(true, close, rootRef);
@@ -790,7 +794,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true }: { ite
       exit={{ opacity: 0 }}
       transition={fade}
     >
-      <motion.div aria-hidden className="absolute inset-0 bg-black" style={{ opacity: ground }} />
+      <motion.div aria-hidden className="absolute inset-0 bg-black" style={{ opacity: backdrop }} />
 
       <div
         ref={stageRef}

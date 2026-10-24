@@ -162,7 +162,13 @@ export function Setup({ next }: { next: string | null }) {
         >
           <header className="flex min-h-[calc(env(safe-area-inset-top)+48px)] items-center gap-3 px-5 pt-[calc(env(safe-area-inset-top)+14px)] md:min-h-0 md:px-9 md:pt-8">
             <Stepper step={step} onGo={go} />
-            {!firstRun && <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5 ms-auto" onClick={() => router.push("/settings/help")} />}
+            {step === 0 && !asking ? (
+              <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 ms-auto md:me-0">
+                {t("setup.skipSetup")}
+              </Button>
+            ) : (
+              !firstRun && <IconButton label={t("setup.close")} icon={X} tone="ghost" size="sm" className="-me-1.5 ms-auto" onClick={() => router.push("/settings/help")} />
+            )}
           </header>
 
           {/* The screen scrolls between the steps and the buttons, fading out at both edges. Its side padding leaves
@@ -189,7 +195,7 @@ export function Setup({ next }: { next: string | null }) {
                 </Button>
               )}
               <span className="flex-1" />
-              {(!last || asking) && (
+              {(!last || asking) && (step !== 0 || asking) && (
                 <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 md:me-0">
                   {step === 0 ? t("setup.skipSetup") : asking ? t("setup.alerts.notNow") : t("common.skip")}
                 </Button>

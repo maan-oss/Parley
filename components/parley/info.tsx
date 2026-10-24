@@ -486,7 +486,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                   key={c.tab}
                   type="button"
                   onClick={() => setGallery(c.tab)}
-                  className="hit-area relative flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[16px] bg-foreground/[0.06] px-1 py-2 transition-[background-color,transform] duration-fast hover:bg-foreground/[0.09] active:scale-[0.97]"
+                  className="focus-inset relative flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[16px] bg-foreground/[0.06] px-1 py-2 transition-colors duration-fast hover:bg-foreground/[0.09] active:bg-foreground/[0.12]"
                 >
                   <span className="text-[16px] leading-none font-semibold tabular-nums">{format.number(c.count)}</span>
                   <span className="max-w-full truncate text-[12px] leading-none font-medium text-muted-foreground">{c.label}</span>

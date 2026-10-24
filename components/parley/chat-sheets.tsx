@@ -505,7 +505,6 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
           }}
           className="flex flex-col gap-4 px-5 pt-0.5 pb-6"
         >
-          <p className="px-1 text-[14px] leading-relaxed text-muted-foreground">{t("chats.feedback.intro")}</p>
           <textarea
             ref={fieldRef}
             autoFocus
@@ -528,6 +527,7 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
             }}
             className="field min-h-[152px] w-full resize-none rounded-[20px] px-4 py-3 text-[15.5px] leading-relaxed outline-none"
           />
+          <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("chats.feedback.intro")}</p>
           {problem && (
             <p role="alert" className="-mt-2 px-1 text-[13px] leading-snug text-(--danger)">
               {t(problem)}

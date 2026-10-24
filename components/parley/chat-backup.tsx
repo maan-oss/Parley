@@ -5,6 +5,7 @@
 // 64-digit recovery key or a passkey, never by Parley, and restores on a new phone with no other device online.
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { ArchiveRestore, Check, Clock, CloudOff, CloudUpload, Copy, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Video, Wifi, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Failure } from "@/lib/i18n/errors";
@@ -181,6 +182,7 @@ function ErrorText({ refusal }: { refusal: Refusal | null }) {
 // ----- The page -----
 
 export function ChatBackupPage() {
+  const router = useRouter();
   const { state, toast, sync } = useApp();
   const t = useT();
   const { format: f } = useI18n();
@@ -265,7 +267,7 @@ export function ChatBackupPage() {
 
   return (
     <>
-      <SubHeader title={t("settings.section.chatBackup")} back="/settings/chats" />
+      <SubHeader title={t("settings.section.chatBackup")} back="/settings/chats" onBack={() => (window.history.length > 1 ? router.back() : router.push("/settings/chats"))} />
       <ScrollPage>
         <div className="px-4 pb-10 md:px-8">
           {status === null ? (

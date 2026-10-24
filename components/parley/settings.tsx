@@ -295,12 +295,12 @@ export function SettingsSection({ section }: { section: string }) {
 
 // A section's header. `back` is where its back button goes: the settings list (on a phone only, since on a computer the
 // list is beside the section), or a page inside a section (Manage storage), which shows it on a computer too.
-export function SubHeader({ title, back, backLabel, trailing }: { title: string; back?: string; backLabel?: string; trailing?: ReactNode }) {
+export function SubHeader({ title, back, backLabel, trailing, onBack }: { title: string; back?: string; backLabel?: string; trailing?: ReactNode; onBack?: () => void }) {
   const router = useRouter();
   const t = useT();
   return (
     <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:px-8 md:pt-6 md:pb-4">
-      <IconButton label={backLabel ?? t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className={back ? undefined : "split:hidden"} onClick={() => router.push(back ?? "/settings")} />
+      <IconButton label={backLabel ?? t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className={back ? undefined : "split:hidden"} onClick={onBack ?? (() => router.push(back ?? "/settings"))} />
       <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[22px]">{title}</h1>
       {trailing}
     </header>
@@ -346,7 +346,7 @@ function AccountSection() {
       {/* The profile card: tap the banner, the photo, the name or the line to change it. The same card is shared by a bump. */}
       <div className="scroll-recede mb-8 flex flex-col gap-6">
         <ProfileCard person={state.me} editable />
-        <BumpButton />
+        <div className="md:hidden"><BumpButton /></div>
       </div>
       <UsernameForm />
       <PhoneForm phone={state.me.phone} />
@@ -740,9 +740,11 @@ function TwoStepPanel() {
         ) : setup ? (
           <form onSubmit={confirm} className="flex flex-col gap-3">
             <p className="text-[14px] text-muted-foreground">{t("settings.twoStep.setupText")}</p>
-            <div className="glass flex items-center gap-2 rounded-2xl py-2 ps-4 pe-2">
-              <code dir="ltr" className="min-w-0 flex-1 truncate text-start font-mono text-[14px] tracking-wider">{setup.secret}</code>
-              <IconButton label={t("settings.twoStep.copyKey")} icon={Copy} size="sm" tone="metal" onClick={() => void copyToClipboard(setup.secret).then((ok) => toast(t(ok ? "settings.twoStep.keyCopied" : "common.copyFailed")))} />
+            <div className="glass flex flex-col gap-3 rounded-2xl p-4">
+              <code dir="ltr" className="break-all text-start font-mono text-[14px] leading-relaxed tracking-wider">{setup.secret}</code>
+              <div className="flex justify-end">
+                <CopyKeyButton text={setup.secret} onCopied={(ok) => toast(t(ok ? "settings.twoStep.keyCopied" : "common.copyFailed"))} />
+              </div>
             </div>
             <input inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={(e) => setCode(e.target.value.slice(0, 8))} placeholder={t("settings.twoStep.codePlaceholder")} aria-label={t("settings.twoStep.codeLabel")} className="field h-12 rounded-2xl px-4 text-center font-mono text-[18px] tracking-[0.3em] outline-none placeholder:tracking-normal placeholder:text-muted-foreground" />
             {errorLine}
@@ -1871,7 +1873,7 @@ function HelpSection() {
         <Row icon={FileText} title={t("settings.help.privacy")} subtitle={t("settings.help.privacySub")} href="/privacy" />
       </Group>
       <FeedbackSheet open={feedback} onClose={() => setFeedback(false)} />
-      <Group title={t("settings.help.questions")} note={t("settings.help.version", { version: "1.0" })} className="mb-0">
+      <Group title={t("settings.help.questions")} className="mb-0">
         {FAQS.map(([q, a], i) => (
           <div key={q}>
             <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]">
@@ -1885,5 +1887,35 @@ function HelpSection() {
         ))}
       </Group>
     </Pad>
+  );
+}
+
+// The setup key's copy button: the icon turns into a tick and the label changes for a moment, so the copy is seen.
+function CopyKeyButton({ text, onCopied }: { text: string; onCopied: (ok: boolean) => void }) {
+  const t = useT();
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const id = window.setTimeout(() => setDone(false), 1600);
+    return () => window.clearTimeout(id);
+  }, [done]);
+  return (
+    <Button
+      variant="glass"
+      size="sm"
+      onClick={() =>
+        void copyToClipboard(text).then((ok) => {
+          onCopied(ok);
+          if (ok) setDone(true);
+        })
+      }
+      aria-label={t("settings.twoStep.copyKey")}
+      className="min-w-[10.5rem] justify-center gap-2"
+    >
+      <motion.span key={done ? "done" : "copy"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="inline-flex">
+        {done ? <Check size={16} strokeWidth={2.2} aria-hidden /> : <Copy size={16} strokeWidth={1.9} aria-hidden />}
+      </motion.span>
+      <span>{done ? t("settings.twoStep.keyCopied") : t("settings.twoStep.copyKey")}</span>
+    </Button>
   );
 }
