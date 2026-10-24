@@ -35,7 +35,7 @@ export const hi: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
-  "size.gigabytes": "{n} GB", // en
+  "size.gigabytes": "{n} GB",
   "languageName.en": "अंग्रेज़ी",
   "languageName.hi": "हिन्दी",
   "languageName.es": "स्पेनिश",

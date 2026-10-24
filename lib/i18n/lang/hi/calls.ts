@@ -527,15 +527,15 @@ export const hi: Translation<typeof en> = {
   "effects.bg.library": "लाइब्रेरी",
   "effects.bg.garden": "बगीचा",
   "effects.bg.loft": "लॉफ़्ट",
-  "screenShare.title": "Share your screen?", // en
-  "screenShare.titleOne": "Share your screen with {name}?", // en
-  "screenShare.bodyOne": "{name} isn’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyMany": "{names} aren’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.", // en
-  "screenShare.share": "Share screen", // en
-  "status.onHold": "On hold", // en
-  "native.ongoingVoice": "Ongoing voice call", // en
-  "native.ongoingVideo": "Ongoing video call", // en
-  "native.channel": "Ongoing calls", // en
+  "screenShare.title": "अपनी स्क्रीन शेयर करें?",
+  "screenShare.titleOne": "{name} के साथ अपनी स्क्रीन शेयर करें?",
+  "screenShare.bodyOne": "{name} आपके कॉन्टैक्ट में नहीं है। उन्हें आपकी स्क्रीन पर दिखने वाली हर चीज़ दिखेगी, जिसमें मैसेज और नोटिफ़िकेशन भी शामिल हैं।",
+  "screenShare.bodyMany": "{names} आपके कॉन्टैक्ट में नहीं हैं। उन्हें आपकी स्क्रीन पर दिखने वाली हर चीज़ दिखेगी, जिसमें मैसेज और नोटिफ़िकेशन भी शामिल हैं।",
+  "screenShare.bodyUnknown": "इस कॉल में मौजूद कोई व्यक्ति शायद आपके कॉन्टैक्ट में न हो। उन्हें आपकी स्क्रीन पर दिखने वाली हर चीज़ दिखेगी, जिसमें मैसेज और नोटिफ़िकेशन भी शामिल हैं।",
+  "screenShare.tip": "स्कैमर लोगों से स्क्रीन शेयर करने को कहते हैं, ताकि वे वन-टाइम कोड (OTP), बैंकिंग ऐप और पासवर्ड पढ़ सकें। स्क्रीन सिर्फ़ उसी व्यक्ति के साथ शेयर करें जिसे आप जानते हैं।",
+  "screenShare.share": "स्क्रीन शेयर करें",
+  "status.onHold": "होल्ड पर",
+  "native.ongoingVoice": "चल रही वॉइस कॉल",
+  "native.ongoingVideo": "चल रही वीडियो कॉल",
+  "native.channel": "चल रही कॉल",
 };

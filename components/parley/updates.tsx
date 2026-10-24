@@ -584,7 +584,7 @@ function MyStatusRow({
         title={t("status.mine.addMore")}
         onClick={onText}
         whileTap={{ scale: 0.86 }}
-        className="metal hit-area absolute start-[56px] bottom-[11px] grid size-[22px] place-items-center rounded-full ring-[2.5px] ring-background md:start-[52px]"
+        className="metal hit-area absolute start-[62px] bottom-[5px] grid size-[22px] place-items-center rounded-full ring-[2.5px] ring-background md:start-[58px]"
       >
         <Plus size={13} strokeWidth={2.6} />
       </motion.button>

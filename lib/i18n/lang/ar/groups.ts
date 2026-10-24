@@ -159,50 +159,50 @@ export const ar: Translation<typeof en> = {
   "invite.scan": "امسحه بكاميرا الهاتف للانضمام إلى {name}.",
   "invite.sendTitle": "إرسال الدعوة إلى…",
   "invite.sent": "تم إرسال الدعوة إلى {chat}",
-  "safety.subtitle": "Someone outside your contacts added you to this group", // en
-  "safety.about": "About this group", // en
-  "safety.addedBy": "{name} added you", // en
-  "safety.notContact": "Not in your contacts", // en
-  "safety.members_one": "{count} member", // en
-  "safety.members_other": "{count} members", // en
-  "safety.contactsIn_one": "{names} from your contacts is in it", // en
-  "safety.contactsIn_other": "{count} of your contacts are in it, including {names}", // en
-  "safety.noContacts": "None of your contacts are in it", // en
-  "safety.made": "Made {when}", // en
-  "safety.madeOn": "Made on {date}", // en
-  "safety.community": "Part of the {name} community", // en
-  "safety.warning": "Scammers add people to groups to share fake job offers, investment tips and links. If you don’t know who added you, leave without opening it.", // en
-  "safety.exit": "Exit group", // en
-  "safety.stay": "Stay", // en
-  "safety.quiet": "Its messages stay hidden and it makes no sound until you choose.", // en
-  "safety.left": "You left the group", // en
-  "admin.tags": "Set member tags", // en
-  "admin.tagsText": "Everyone: each member sets their own tag, and admins can set anyone’s. Only admins: only admins set tags.", // en
-  "tags.yours": "Your member tag", // en
-  "tags.addHint": "A short label beside your name here, like “Treasurer”", // en
-  "tags.label": "Member tag", // en
-  "tags.hint": "Everyone in the group sees it beside the name, on messages and in the member list. It’s sealed with the group’s key, as the group’s name is. Leave it empty to remove it.", // en
-  "tags.forName": "{name}’s member tag", // en
-  "tags.set": "Set member tag", // en
-  "tags.edit": "Edit member tag", // en
-  "tags.clear": "Remove member tag", // en
-  "tags.saved": "Member tag saved", // en
-  "tags.cleared": "Member tag removed", // en
-  "tags.noKey": "This device can’t read this group’s key yet, so tags can’t be set from here.", // en
-  "share.title": "Add {name}?", // en
-  "share.lead": "{name} will be added to {group}.", // en
-  "share.history": "Share recent messages", // en
-  "share.none": "Don’t share", // en
-  "share.day": "Last 24 hours", // en
-  "share.week": "Last 7 days", // en
-  "share.hundred": "Last 100 messages", // en
-  "share.messages_one": "{count} message", // en
-  "share.messages_other": "{count} messages", // en
-  "share.countNone": "None", // en
-  "share.note": "They’re shared from this device and sealed for {name}’s devices only: Parley’s server can’t read them. The group sees that you shared recent messages.", // en
-  "share.add": "Add", // en
-  "share.addShare": "Add and share", // en
-  "share.done_one": "Added {name} and shared {count} recent message", // en
-  "share.done_other": "Added {name} and shared {count} recent messages", // en
-  "share.failed": "{name} was added, but the recent messages couldn’t be shared.", // en
+  "safety.subtitle": "أضافك إلى هذه المجموعة شخص ليس في جهات اتصالك",
+  "safety.about": "عن هذه المجموعة",
+  "safety.addedBy": "أضافك {name}",
+  "safety.notContact": "ليس في جهات اتصالك",
+  "safety.members_one": "عضو واحد",
+  "safety.members_other": "{count} أعضاء",
+  "safety.contactsIn_one": "{names} من جهات اتصالك موجود في المجموعة",
+  "safety.contactsIn_other": "{count} من جهات اتصالك في المجموعة، من بينهم {names}",
+  "safety.noContacts": "لا يوجد أي شخص من جهات اتصالك في المجموعة",
+  "safety.made": "أُنشئت {when}",
+  "safety.madeOn": "أُنشئت في {date}",
+  "safety.community": "جزء من مجتمع {name}",
+  "safety.warning": "يضيف المحتالون الأشخاص إلى المجموعات لنشر عروض عمل وهمية ونصائح استثمار وروابط مزيفة. إذا لم تكن تعرف من أضافك، فاخرج من المجموعة دون أن تفتحها.",
+  "safety.exit": "مغادرة المجموعة",
+  "safety.stay": "البقاء",
+  "safety.quiet": "تبقى رسائلها مخفية ولا تُصدر أي صوت حتى تختار غير ذلك.",
+  "safety.left": "غادرت المجموعة",
+  "admin.tags": "تحديد ألقاب الأعضاء",
+  "admin.tagsText": "الجميع: يحدّد كل عضو لقبه، ويستطيع المشرفون تحديد لقب أي عضو. المشرفون فقط: لا يحدّد الألقاب إلا المشرفون.",
+  "tags.yours": "لقبك في المجموعة",
+  "tags.addHint": "لقب قصير يظهر بجوار اسمك هنا، مثل «أمين الصندوق»",
+  "tags.label": "لقب العضو",
+  "tags.hint": "يراه جميع أعضاء المجموعة بجوار الاسم، في الرسائل وفي قائمة الأعضاء. وهو مشفّر بمفتاح المجموعة، كما هو اسم المجموعة. اتركه فارغًا لإزالته.",
+  "tags.forName": "لقب {name} في المجموعة",
+  "tags.set": "تعيين لقب العضو",
+  "tags.edit": "تعديل لقب العضو",
+  "tags.clear": "إزالة لقب العضو",
+  "tags.saved": "تم حفظ لقب العضو",
+  "tags.cleared": "تمت إزالة لقب العضو",
+  "tags.noKey": "لا يستطيع هذا الجهاز قراءة مفتاح هذه المجموعة بعد، لذلك لا يمكن تعيين الألقاب من هنا.",
+  "share.title": "هل تريد إضافة {name}؟",
+  "share.lead": "سيُضاف {name} إلى {group}.",
+  "share.history": "مشاركة الرسائل الأخيرة",
+  "share.none": "عدم المشاركة",
+  "share.day": "آخر 24 ساعة",
+  "share.week": "آخر 7 أيام",
+  "share.hundred": "آخر 100 رسالة",
+  "share.messages_one": "{count} رسالة",
+  "share.messages_other": "{count} رسائل",
+  "share.countNone": "لا شيء",
+  "share.note": "تُشارَك من هذا الجهاز، ومشفّرة لأجهزة {name} وحدها: لا يستطيع خادم Parley قراءتها. ترى المجموعة أنك شاركت رسائل حديثة.",
+  "share.add": "إضافة",
+  "share.addShare": "إضافة ومشاركة",
+  "share.done_one": "تمت إضافة {name} ومشاركة {count} رسالة حديثة",
+  "share.done_other": "تمت إضافة {name} ومشاركة {count} رسائل حديثة",
+  "share.failed": "تمت إضافة {name}، لكن تعذّرت مشاركة الرسائل الحديثة.",
 };

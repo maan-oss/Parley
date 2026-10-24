@@ -162,7 +162,8 @@ try {
   await bubble(B, "Keep this private").waitFor({ timeout: T });
   await bubble(B, "Keep this private").click({ button: "right" });
   await B.getByRole("menu").waitFor({ timeout: T });
-  log((await B.getByRole("menuitem", { name: "Forward", exact: true }).count()) === 1, "turned off, Forward is back");
+  const forwardBack = await B.getByRole("menuitem", { name: "Forward", exact: true }).waitFor({ timeout: T }).then(() => true, () => false);
+  log(forwardBack, "turned off, Forward is back");
   {
     const { ok, chat: exported } = await exportedChat(chatA);
     log(ok && !exported?.advancedPrivacy && exported.messagesLeftOut === undefined && exported.messages?.length > 0, "turned off, Download my data includes the chat's messages again", exported ? `${exported.messages?.length} messages` : "chat missing");

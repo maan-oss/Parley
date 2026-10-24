@@ -35,7 +35,7 @@ export const ar: Translation<typeof en> = {
   "size.bytes": "{n} بايت",
   "size.kilobytes": "{n} كيلوبايت",
   "size.megabytes": "{n} ميغابايت",
-  "size.gigabytes": "{n} GB", // en
+  "size.gigabytes": "{n} جيجابايت",
   "languageName.en": "الإنجليزية",
   "languageName.hi": "الهندية",
   "languageName.es": "الإسبانية",

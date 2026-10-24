@@ -312,28 +312,28 @@ export const hi: Translation<typeof en> = {
   "encryption.groupName": "ग्रुप का नाम और विवरण",
   "encryption.groupNotYet": "अभी एन्क्रिप्ट नहीं: ग्रुप फ़ोटो, ग्रुप में कौन है और उसके एडमिन कौन हैं, इवेंट, रिएक्शन और पिन किए गए मैसेज।",
   "notify.title": "सूचनाएँ",
-  "notify.tone": "Message tone", // en
+  "notify.tone": "मैसेज की आवाज़",
   "notify.default": "डिफ़ॉल्ट ({name})",
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
+  "notify.silent": "साइलेंट",
+  "notify.silentHint": "कोई आवाज़ या वाइब्रेशन नहीं; अलर्ट चुपचाप आते हैं",
+  "notify.play": "{name} बजाएँ",
+  "notify.vibrate": "वाइब्रेशन",
   "notify.vibrateDefault": "डिफ़ॉल्ट",
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
+  "notify.vibrateOff": "बंद",
+  "notify.vibrateShort": "छोटा",
+  "notify.vibrateLong": "लंबा",
+  "notify.vibrateNone": "यह डिवाइस Parley के लिए वाइब्रेट नहीं करता। फिर भी यह चुनाव आपके फ़ोन पर लागू होता है।",
+  "notify.vibrateHint": "Parley खुला होने पर इस चैट का मैसेज इसी तरह वाइब्रेट करता है, और जहाँ फ़ोन अनुमति दे, वहाँ इसके अलर्ट भी ऐसा करते हैं।",
+  "notify.summary": "{tone} · {vibration} वाइब्रेशन",
+  "notify.note": "सिर्फ़ इस चैट के लिए, आपके सभी डिवाइस पर। Parley बंद होने पर अलर्ट फ़ोन की अपनी आवाज़ से आते हैं, और चैट साइलेंट पर हो तो चुपचाप आते हैं।",
+  "common.title_one": "{count} समूह साझा",
   "common.title_other": "{count} समूह साझा",
   "common.none": "कोई समूह साझा नहीं",
   "common.create": "{name} के साथ समूह बनाएँ",
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "common.all_one": "सभी {count} देखें",
+  "common.all_other": "सभी {count} देखें",
+  "common.less": "कम दिखाएँ",
+  "common.justYou": "आप और {name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
 };

@@ -146,8 +146,8 @@ export const ar: Translation<typeof en> = {
 
   "sayHi.title": "أرسل تحية إلى {name}",
   "sayHi.text": "أضف ملاحظة قصيرة إن أردت. يمكن لـ{name} أن يقبل أو يرفض. إن رفض، فلن يعلم أحد غيره، ويمكنك أن تطلب مرة أخرى بعد {days} يومًا.",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "يمكنه القبول أو الرفض. الرفض يوقف الطلب عند هذا الحد، ويمكنك أن تطلب مرة أخرى بعد {days} يومًا.",
+  "sayHi.noteLabel": "أضف ملاحظة قصيرة إن أردت",
   "sayHi.note": "ملاحظتك",
   "sayHi.notePlaceholder": "عمّ تود التحدث؟",
   "sayHi.count": "{count} من {max}",

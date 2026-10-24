@@ -48,11 +48,11 @@ export const hi: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "आपने ग्रुप की सेटिंग बदली: अब सिर्फ़ एडमिन इस ग्रुप में लोगों को जोड़ सकते हैं",
   "rule.addMembersAll": "{who} ने ग्रुप की सेटिंग बदली: अब सभी सदस्य इस ग्रुप में लोगों को जोड़ सकते हैं",
   "rule.addMembersAllYou": "आपने ग्रुप की सेटिंग बदली: अब सभी सदस्य इस ग्रुप में लोगों को जोड़ सकते हैं",
-  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
-  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
-  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
-  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
-  "historyShared": "{who} shared recent messages with {names}", // en
-  "historySharedYou": "You shared recent messages with {names}", // en
-  "historySharedWithYou": "{who} shared recent messages with you", // en
+  "rule.tagsAdmins": "{who} ने ग्रुप की सेटिंग बदली: अब सिर्फ़ एडमिन सदस्य टैग सेट कर सकते हैं",
+  "rule.tagsAdminsYou": "आपने ग्रुप की सेटिंग बदली: अब सिर्फ़ एडमिन सदस्य टैग सेट कर सकते हैं",
+  "rule.tagsAll": "{who} ने ग्रुप की सेटिंग बदली: अब सभी सदस्य अपना सदस्य टैग खुद सेट कर सकते हैं",
+  "rule.tagsAllYou": "आपने ग्रुप की सेटिंग बदली: अब सभी सदस्य अपना सदस्य टैग खुद सेट कर सकते हैं",
+  "historyShared": "{who} ने {names} के साथ हाल के मैसेज शेयर किए",
+  "historySharedYou": "आपने {names} के साथ हाल के मैसेज शेयर किए",
+  "historySharedWithYou": "{who} ने आपके साथ हाल के मैसेज शेयर किए",
 };

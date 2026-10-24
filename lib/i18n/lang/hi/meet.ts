@@ -140,8 +140,8 @@ export const hi: Translation<typeof en> = {
 
   "sayHi.title": "{name} को हाय कहें",
   "sayHi.text": "चाहें तो एक छोटा नोट जोड़ें। {name} स्वीकार या अस्वीकार कर सकते हैं। अगर वे मना करें, तो किसी और को पता नहीं चलता, और {days} दिन बाद आप फिर पूछ सकते हैं।",
-  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
-  "sayHi.noteLabel": "Add a short note if you like", // en
+  "sayHi.explain": "वे स्वीकार या अस्वीकार कर सकते हैं। मना करने पर बात आगे नहीं बढ़ती, और {days} दिन बाद आप फिर पूछ सकते हैं।",
+  "sayHi.noteLabel": "चाहें तो एक छोटा नोट जोड़ें",
   "sayHi.note": "आपका नोट",
   "sayHi.notePlaceholder": "आप किस बारे में बात करना चाहेंगे?",
   "sayHi.count": "{count} / {max}",

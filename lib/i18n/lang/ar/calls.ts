@@ -569,15 +569,15 @@ export const ar: Translation<typeof en> = {
   "effects.bg.library": "مكتبة",
   "effects.bg.garden": "حديقة",
   "effects.bg.loft": "لوفت",
-  "screenShare.title": "Share your screen?", // en
-  "screenShare.titleOne": "Share your screen with {name}?", // en
-  "screenShare.bodyOne": "{name} isn’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyMany": "{names} aren’t in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.bodyUnknown": "Someone in this call may not be in your contacts. They’ll see everything on your screen, including messages and notifications.", // en
-  "screenShare.tip": "Scammers ask people to share their screen so they can read one-time codes (OTPs), banking apps and passwords. Only share with someone you know.", // en
-  "screenShare.share": "Share screen", // en
-  "status.onHold": "On hold", // en
-  "native.ongoingVoice": "Ongoing voice call", // en
-  "native.ongoingVideo": "Ongoing video call", // en
-  "native.channel": "Ongoing calls", // en
+  "screenShare.title": "هل تريد مشاركة شاشتك؟",
+  "screenShare.titleOne": "هل تريد مشاركة شاشتك مع {name}؟",
+  "screenShare.bodyOne": "{name} ليس في جهات اتصالك. سيرى كل ما على شاشتك، بما في ذلك الرسائل والإشعارات.",
+  "screenShare.bodyMany": "{names} ليسوا في جهات اتصالك. سيرون كل ما على شاشتك، بما في ذلك الرسائل والإشعارات.",
+  "screenShare.bodyUnknown": "قد لا يكون بعض من في هذه المكالمة في جهات اتصالك. سيرون كل ما على شاشتك، بما في ذلك الرسائل والإشعارات.",
+  "screenShare.tip": "يطلب المحتالون من الناس مشاركة شاشاتهم ليتمكنوا من قراءة رموز التحقق لمرة واحدة (OTP) وتطبيقات البنوك وكلمات المرور. شارك شاشتك مع من تعرفه فقط.",
+  "screenShare.share": "مشاركة الشاشة",
+  "status.onHold": "على الانتظار",
+  "native.ongoingVoice": "مكالمة صوتية جارية",
+  "native.ongoingVideo": "مكالمة فيديو جارية",
+  "native.channel": "المكالمات الجارية",
 };

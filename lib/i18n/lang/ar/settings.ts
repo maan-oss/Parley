@@ -80,7 +80,7 @@ export const ar: Translation<typeof en> = {
   "notify.testNone": "لم يتم إعداد أي جهاز لاستقبال التنبيهات بعد.",
   "notify.testBody": "التنبيهات تعمل على هذا الجهاز.",
   "privacy.messagesQuestion": "من يمكنه مراسلتك",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "من لا يستطيع مراسلتك يُبلَّغ بذلك عندما يحاول بدء دردشة.",
   "privacy.noMessagesSub": "لا يستطيع أحد بدء محادثة معك",
   "backup.sub": "احفظ رسائلك في ملف لا يفتحه إلا كلمة المرور الخاصة بالنسخة",
   "backup.saveTitle": "حفظ نسخة احتياطية",
@@ -202,7 +202,7 @@ export const ar: Translation<typeof en> = {
   "twoStep.passwordLabel": "كلمة المرور لإيقاف التحقق بخطوتين",
   "twoStep.turnOff": "إيقاف",
   "twoStep.turnOffButton": "إيقاف التحقق بخطوتين",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "أضف هذا المفتاح إلى تطبيق المصادقة، ثم أدخل الرمز المكوّن من ستة أرقام الذي يعرضه.",
   "twoStep.copyKey": "نسخ مفتاح الإعداد",
   "twoStep.keyCopied": "تم نسخ مفتاح الإعداد",
   "twoStep.codePlaceholder": "رمز من 6 أرقام",
@@ -234,17 +234,17 @@ export const ar: Translation<typeof en> = {
   "visibility.nobody": "لا أحد",
   "privacy.lastSeen": "آخر ظهور على الإنترنت",
   "privacy.lastSeenQuestion": "من يمكنه رؤية آخر مرة كنت فيها متصلًا",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "اختيار «لا أحد» يُخفي أيضًا أوقات آخر ظهور للآخرين عنك.",
   "privacy.photo": "صورة الملف الشخصي",
   "privacy.photoQuestion": "من يمكنه رؤية صورة ملفك الشخصي",
   "privacy.about": "النبذة",
   "privacy.aboutQuestion": "من يمكنه رؤية نبذتك",
   "privacy.groups": "المجموعات",
   "privacy.groupsQuestion": "من يمكنه إضافتك إلى المجموعات",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "من لا يستطيع إضافتك يمكنه أن يرسل إليك رابطًا للانضمام بدلًا من ذلك.",
   "privacy.calls": "المكالمات",
   "privacy.silenceCalls": "كتم المكالمات من غير المعروفين",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "لا ترنّ هذه المكالمات، وتظهر كمكالمات فائتة.",
   "privacy.messages": "الرسائل",
   "privacy.readReceipts": "إيصالات القراءة",
   "privacy.readReceiptsSub": "علامتا صح زرقاوان عندما تقرأ رسالة",
@@ -287,7 +287,7 @@ export const ar: Translation<typeof en> = {
   "chats.timerOffSub": "متوقفة. تحتفظ الدردشات الجديدة برسائلها",
   "chats.timerOn": "الدردشات الجديدة: {length}",
   "chats.timerOff": "تحتفظ الدردشات الجديدة برسائلها",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "يمكن لكل دردشة تغيير مؤقتها الخاص من شاشة معلوماتها.",
   "chats.archive": "الأرشيف",
   "chats.keepArchived": "إبقاء الدردشات مؤرشفة",
   "chats.keepArchivedOn": "الرسائل الجديدة لا تُخرجها من الأرشيف",
@@ -299,8 +299,8 @@ export const ar: Translation<typeof en> = {
   "chats.voiceTranscripts": "نصوص الرسائل الصوتية",
   "chats.voiceTranscriptsOn": "تُرسل الرسائل الصوتية مع نسخة مكتوبة منها.",
   "chats.voiceTranscriptsOff": "تُرسل الرسائل الصوتية دون نسخة مكتوبة.",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "يرسل Chrome وEdge الصوت إلى خدمة التعرّف على الكلام الخاصة بهما. لا ترسل المتصفحات الأخرى أي نص.",
+  "chats.linkPreviewsNote": "يجلب خادم Parley كل رابط مرة واحدة لإنشاء بطاقته.",
   "chats.history": "السجل",
   "chats.clearAll": "مسح كل الدردشات",
   "chats.clearAllSub": "يفرغ كل دردشة، وتبقى الدردشات في قائمتك.",
@@ -346,7 +346,7 @@ export const ar: Translation<typeof en> = {
   "notify.calls": "المكالمات",
   "notify.callsSub": "المكالمات الصوتية ومكالمات الفيديو الواردة",
   "notify.previews": "إظهار المعاينة",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
+  "notify.previewsSub": "إظهار نص الرسائل الجديدة في التنبيه",
   "notify.sounds": "الأصوات",
   "notify.soundsSub": "صوت مع كل تنبيه",
   "notify.permGranted": "مفعّلة عندما يكون Parley مفتوحًا في علامة تبويب أخرى",
@@ -371,8 +371,8 @@ export const ar: Translation<typeof en> = {
   "tone.chimeHint": "ثلاث نغمات صاعدة",
   "tone.drop": "قطرة",
   "tone.dropHint": "قطرة ماء تسقط",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
+  "tone.silent": "صامت",
+  "tone.silentHint": "بلا صوت",
   "storage.saved": "محفوظ في حسابك",
   "storage.chats": "الدردشات",
   "storage.texts": "الرسائل النصية",
@@ -383,7 +383,7 @@ export const ar: Translation<typeof en> = {
   "storage.statuses": "الحالات",
   "storage.statusesValue": "{mine} لك · {others} من الآخرين",
   "storage.calls": "إدخالات سجل المكالمات",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
+  "storage.note": "تُحفظ الدردشات على خادم Parley، لذلك تعرضها كل الأجهزة التي تسجّل الدخول إليها.",
   "a11y.motion": "الحركة والتباين",
   "a11y.reduceMotion": "تقليل الحركة",
   "a11y.reduceMotionSub": "إيقاف معظم الحركات",
@@ -418,14 +418,14 @@ export const ar: Translation<typeof en> = {
   "wallpaper.photoRemoved": "أُزيلت الصورة",
   "wallpaper.remove": "إزالة الصورة",
   "privacy.seen": "ما يراه الآخرون",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
+  "privacy.seenNote": "جهات اتصالي هم الأشخاص الذين دردشت معهم أو اتصلت بهم.",
   "privacy.everyoneSub": "أي شخص على Parley",
   "privacy.contactsSub": "من دردشت معهم أو اتصلت بهم",
   "privacy.hiddenSub": "مخفي عن الجميع",
   "privacy.noAddSub": "لا يمكن لأحد إضافتك",
   "privacy.photoNote": "من لا يستطيع رؤية صورتك يرى الأحرف الأولى من اسمك.",
   "privacy.blockedTitle": "المحظورون",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
+  "privacy.blockedNote": "لا يستطيع الأشخاص المحظورون مراسلتك أو الاتصال بك أو رؤية ملفك الشخصي.",
   "privacy.howToBlock": "لحظر شخص، افتح معلومات دردشته.",
   "privacy.unblock": "إلغاء الحظر",
   "privacy.unblockName": "إلغاء حظر {name}",
@@ -433,7 +433,7 @@ export const ar: Translation<typeof en> = {
   "notify.reactions": "التفاعلات",
   "notify.reactionsSub": "عندما يتفاعل أحد مع رسالتك",
   "chats.callLog": "سجل المكالمات",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
+  "chats.callLogNote": "تُحذف المكالمات القديمة تلقائيًا.",
   "chats.callLogOff": "يُحفظ سجل المكالمات حتى يُحذف",
   "chats.callLogOn": "تُحذف سجلات المكالمات بعد {length}",
   "chats.fullQuality": "إرسال الصور بجودة كاملة",
@@ -479,20 +479,20 @@ export const ar: Translation<typeof en> = {
   "storage.lessData": "استخدام بيانات أقل للمكالمات",
   "storage.lessDataOn": "جودة أقل، بيانات أقل",
   "storage.lessDataOff": "الجودة الكاملة",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "يخفّض جودة المكالمات، فتستهلك بيانات الهاتف المحمول أقل.",
   "storage.usage": "استخدام الشبكة",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
+  "storage.usageNote": "تُحتسب منذ {date}. المكالمات غير مشمولة.",
+  "storage.resetUsage": "إعادة ضبط الإحصائيات",
   "privacy.protectIp": "حماية عنوان IP في المكالمات",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
+  "privacy.protectIpSub": "تمرّ المكالمات عبر خادم Parley الوسيط، فيبقى عنوان IP الخاص بك مخفيًا.",
   "privacy.cameraEffects": "السماح بتأثيرات الكاميرا",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
+  "privacy.cameraEffectsSub": "الفلاتر والخلفيات في مكالمات الفيديو.",
   "privacy.callFiltering": "المكالمات من أشخاص غير معروفين",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
+  "privacy.callFilteringNote": "ترنّ المكالمات من جهات اتصالك دائمًا.",
   "privacy.filterNever": "الرنين كالمعتاد",
   "privacy.filterNeverSub": "ترنّ مكالمات أي شخص يمكنه الاتصال بك.",
   "privacy.filterAsk": "السؤال عن سبب الاتصال",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "privacy.filterAskSub": "يذكر المتصل اسمه وسبب اتصاله قبل أن يرنّ الهاتف.",
   "help.setupSub": "اسمك وصورتك، والدردشات التي تريد استيرادها، والتنبيهات",
   "help.a4": "افتح «المكالمات» وانقر على «جدولة»، أو انقر على «جدولة» في معلومات شخص ما. اختر الشخص واليوم والوقت. يذكّرك Parley قبل الموعد بخمس دقائق، وتبدأ المكالمة من بطاقتها ضمن «القادمة».",
   "help.a5": "انقر على زر الاتصال في مجموعة. ترنّ المكالمة الصوتية أو مكالمة الفيديو لدى كل من هو متاح في المجموعة؛ أما الدردشة الصوتية فلا ترنّ لدى أحد، وينضم الآخرون إليها متى شاؤوا. يمكن لأي شخص في المجموعة الانضمام إلى مكالمة جارية من الشريط في أعلى الدردشة. حتى 16 شخصًا.",
@@ -517,243 +517,243 @@ export const ar: Translation<typeof en> = {
   "qr.fromPhoto": "المسح من صورة",
   "qr.scanAgain": "المسح مرة أخرى",
   "qr.reading": "جارٍ قراءة الصورة…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "section.manageStorage": "إدارة التخزين",
+  "home.storageMediaSub": "التخزين على هذا الجهاز، واستخدام الشبكة، والتنزيل التلقائي",
+  "chats.fullQualityHdNote": "متوقف: تُصغَّر الصور قبل إرسالها.",
+  "storage.device": "على هذا الجهاز",
+  "storage.manage": "إدارة التخزين",
+  "storage.manageSub": "{size} من الوسائط على هذا الجهاز",
+  "storage.manageSubNone": "لا توجد وسائط محفوظة على هذا الجهاز بعد",
+  "storage.network": "الشبكة",
+  "autoDownload.title": "التنزيل التلقائي للوسائط",
+  "autoDownload.mobile": "عند استخدام بيانات الهاتف المحمول",
+  "autoDownload.wifi": "عند الاتصال بشبكة Wi-Fi",
+  "autoDownload.none": "بلا وسائط",
+  "autoDownload.all": "كل الوسائط",
+  "autoDownload.photos": "الصور",
+  "autoDownload.audio": "الصوت",
+  "autoDownload.videos": "مقاطع الفيديو",
+  "autoDownload.documents": "المستندات",
+  "autoDownload.audioSub": "الرسائل الصوتية وملفات الصوت",
+  "autoDownload.documentsSub": "تُحفظ على هذا الجهاز، فتُفتح فورًا",
+  "autoDownload.note": "تظهر وسائطك الخاصة دائمًا. وتُعدّ أجهزة الكمبيوتر دائمًا من شبكات Wi-Fi.",
+  "autoDownload.sheetNote": "ما تحدده يُنزَّل تلقائيًا على هذه الشبكة. وأي شيء آخر ينتظر نقرة منك.",
+  "quality.title": "جودة رفع الوسائط",
+  "quality.row": "الصور ومقاطع الفيديو",
+  "quality.standard": "الجودة العادية",
+  "quality.standardSub": "أصغر وأسرع في الإرسال، والأفضل مع بيانات الهاتف المحمول",
+  "quality.hd": "جودة HD",
+  "quality.hdSub": "أوضح، وأكبر بنحو أربع مرات",
+  "quality.note": "يمكنك أيضًا تغيير الجودة لكل صورة ومقطع فيديو على حدة: اضغط HD قبل إرساله.",
+  "manage.onDevice": "الوسائط على هذا الجهاز",
+  "manage.legendMedia": "الوسائط",
+  "manage.legendOther": "بيانات أخرى",
+  "manage.legendFree": "مساحة حرة",
+  "manage.barLabel": "المساحة التي يمنحها هذا المتصفح لـ Parley: {media} من الوسائط، و{other} من بيانات أخرى، و{free} حرة",
+  "manage.honest": "الحذف هنا يُفرغ المساحة على هذا الجهاز فقط. تُنزَّل الملفات من جديد عند فتحها.",
+  "manage.review": "مراجعة العناصر وحذفها",
+  "manage.large": "أكبر من 5 ميغابايت",
+  "manage.chats": "الدردشات",
+  "manage.statuses": "تحديثات الحالة",
+  "manage.other": "ملفات أخرى",
+  "manage.otherSub": "من دردشات لم يفتحها هذا المتصفح مؤخرًا",
+  "manage.count_one": "{count} ملف · {size}",
+  "manage.count_other": "{count} من الملفات · {size}",
+  "manage.emptyTitle": "لا يوجد شيء محفوظ هنا بعد",
+  "manage.emptyText": "تُحفظ الوسائط التي تفتحها على هذا الجهاز، فلا تُنزَّل مرتين أبدًا.",
+  "manage.sort": "ترتيب",
+  "manage.largest": "الأكبر",
+  "manage.newest": "الأحدث",
+  "manage.selectAll": "تحديد الكل",
+  "manage.selectNone": "إلغاء تحديد الكل",
+  "manage.selected_one": "{count} ملف محدّد · {size}",
+  "manage.selected_other": "{count} من الملفات المحدّدة · {size}",
+  "manage.delete": "حذف من هذا الجهاز",
+  "manage.deleteTitle_one": "هل تريد حذف {count} ملف من هذا الجهاز؟",
+  "manage.deleteTitle_other": "هل تريد حذف {count} من الملفات من هذا الجهاز؟",
+  "manage.deleteBody": "تبقى في الدردشة، وتُنزَّل من جديد من خادم Parley عند فتحها.",
+  "manage.freeUp": "توفير المساحة",
+  "manage.freeUpTitle": "هل تريد توفير {size}؟",
+  "manage.freeUpBody": "تبقى الرسائل. تُزال صور هذه الدردشة ومقاطع الفيديو والرسائل الصوتية والمستندات من هذا الجهاز، وتُنزَّل من جديد عند فتحها.",
+  "manage.freed": "تم توفير {size}",
+  "manage.pick": "تحديد {name}",
+  "manage.chatEmpty": "لا يوجد شيء من هذه الدردشة على هذا الجهاز",
+  "manage.back": "العودة إلى إدارة التخزين",
+  "manage.file": "ملف",
+  "manage.files_one": "{count} ملف",
+  "manage.files_other": "{count} من الملفات",
+  "section.payments": "المدفوعات",
+  "home.paymentsSub": "معرّف UPI الخاص بك لطلبات الدفع",
+  "payments.yourId": "معرّف UPI الخاص بك",
+  "payments.idLabel": "معرّف UPI",
+  "payments.idPlaceholder": "yourname@bank",
+  "payments.idInvalid": "أدخل معرّف UPI مثل name@bank.",
+  "payments.nameLabel": "الاسم الذي يراه الدافعون",
+  "payments.sealedNote": "مختوم لأجهزتك الخاصة فقط. لا يراه الآخرون إلا على بطاقات الدفع التي ترسلها إليهم.",
+  "payments.saved": "تم حفظ معرّف UPI",
+  "payments.cantSave": "لا يستطيع هذا الجهاز حفظه بعد. افتح Parley على أحد أجهزتك الأخرى، ثم حاول مرة أخرى.",
+  "payments.emptyTitle": "أضف معرّف UPI الخاص بك",
+  "payments.emptyBody": "ليتمكن الناس من الدفع لك من طلب دفع، في تطبيق UPI الخاص بهم. هو مختوم لأجهزتك؛ ولا يراه الآخرون إلا على البطاقات التي ترسلها إليهم.",
+  "payments.add": "إضافة معرّف UPI",
+  "payments.change": "تغيير معرّف UPI",
+  "payments.shownAs": "يظهر باسم {name}",
+  "payments.idNote": "تحمل طلبات الدفع التي ترسلها هذا المعرّف، مختومًا داخل البطاقة.",
+  "payments.showQr": "عرض رمز UPI QR الخاص بي",
+  "payments.showQrSub": "رمز يمكن لأي شخص مسحه للدفع لك",
+  "payments.qrLabel": "رمز UPI QR للدفع إلى {name}",
+  "payments.qrScan": "امسح بأي تطبيق UPI للدفع",
+  "payments.remove": "إزالة معرّف UPI",
+  "payments.removeTitle": "هل تريد إزالة معرّف UPI الخاص بك؟",
+  "payments.removeBody": "تتم إزالته من كل أجهزتك. تحتفظ البطاقات التي أرسلتها بالمعرّف الذي تحمله.",
+  "payments.lockedTitle": "محفوظ على أجهزتك الأخرى",
+  "payments.lockedSub": "مختوم بحيث لا تستطيع قراءته إلا أجهزتك",
+  "payments.lockedNote": "سيظهر هنا بعد أن يرسل أحد أجهزتك الأخرى التي يكون Parley مفتوحًا عليها المفتاح إلى هذا الجهاز.",
+  "payments.lockedForm": "معرّف UPI المحفوظ مختوم لأجهزتك الأخرى، ولا يمكن قراءته هنا بعد. افتح Parley على أحدها، أو اكتبه هنا.",
+  "payments.howTitle": "كيف تعمل المدفوعات",
+  "payments.how1": "من «إرفاق» ← «دفع» في الدردشة، يمكنك أن تطلب من شخص الدفع لك، أو تقسيم فاتورة في مجموعة، أو الدفع لشخص ما. يفتح زر «ادفع عبر UPI» تطبيق UPI الخاص بالدافع مع تعبئة المبلغ؛ وعلى الكمبيوتر يعرض رمز UPI QR لمسحه.",
+  "payments.how2": "«دفعت» و«مُستلَم» هما ما ينقر عليه الناس في البطاقة، لذا تحقّق من تطبيق UPI أو من بنكك للتأكد. لا ينقل Parley الأموال ولا يستطيع رؤية المدفوعات.",
+  "payments.how3": "البطاقات مشفّرة من الطرف إلى الطرف: لا يرى الخادم المبلغ ولا الملاحظة ولا معرّف UPI لأي شخص أبدًا.",
+  "storage.power": "توفير الطاقة",
+  "storage.powerOff": "متوقف",
+  "storage.powerOn": "مفعّل",
+  "storage.powerAuto": "تلقائي",
+  "storage.powerNote": "يوقف معظم الحركات والصور حتى يستهلك Parley بطارية أقل.",
+  "storage.powerAutoNote": "يُفعَّل تلقائيًا عندما تكون البطارية أقل من {percent} ولا تكون قيد الشحن.",
+  "storage.powerAutoNow": "مفعّل الآن: البطارية عند {percent}.",
+  "storage.powerAutoUnknown": "لا يعرض هذا المتصفح مستوى شحن البطارية، لذلك يبقى «تلقائي» متوقفًا هنا.",
+  "section.chatBackup": "النسخ الاحتياطي للدردشات",
+  "chatBackup.row": "النسخ الاحتياطي للدردشات",
+  "chatBackup.rowOff": "متوقف",
+  "chatBackup.rowLast": "آخر نسخة احتياطية: {when}",
+  "chatBackup.rowNone": "مفعّل، ولم تكتمل النسخة الاحتياطية الأولى بعد",
+  "chatBackup.offTitle": "انسخ دردشاتك احتياطيًا",
+  "chatBackup.offBody": "استعد رسائلك إذا فقدت هاتفك أو غيّرته، دون الحاجة إلى جهاز آخر. لا يفتح النسخة الاحتياطية سوى مفتاح الاسترداد أو مفتاح المرور الخاص بك. ولا يستطيع Parley فتحها.",
+  "chatBackup.turnOn": "تفعيل النسخ الاحتياطي",
+  "chatBackup.onTitle": "دردشاتك محفوظة احتياطيًا",
+  "chatBackup.noneYetTitle": "النسخ الاحتياطي مفعّل",
+  "chatBackup.noneYet": "لم تكتمل النسخة الاحتياطية الأولى بعد.",
+  "chatBackup.lastBackup": "آخر نسخة احتياطية",
+  "chatBackup.size": "الحجم",
+  "chatBackup.when": "{day}، {time}",
+  "chatBackup.madeHere": "أُنشئت على هذا الجهاز",
+  "chatBackup.madeOn": "أُنشئت على {device}",
+  "chatBackup.otherDevice": "يُنشئ {device} نسخك الاحتياطية. انسخ الآن لتُنشأ على هذا الجهاز بدلًا من ذلك.",
+  "chatBackup.deviceGone": "سجّل الجهاز الذي أنشأ نسخك الاحتياطية الخروج. انسخ الآن لمواصلة العمل من هذا الجهاز.",
+  "chatBackup.olderOnServer": "يعرض خادم Parley نسخة احتياطية أقدم من آخر نسخة أنشأها هذا الجهاز، لذا يجب إنشاء نسخة جديدة الآن.",
+  "chatBackup.backUpNow": "انسخ الآن",
+  "chatBackup.preparing": "جارٍ ختم رسائلك…",
+  "chatBackup.backingUp": "جارٍ النسخ الاحتياطي… {percent}",
+  "chatBackup.sent": "أُرسل {size}، مشفّر من الطرف إلى الطرف",
+  "chatBackup.finishing": "جارٍ الإنهاء…",
+  "chatBackup.doneToast": "تم النسخ الاحتياطي لدردشاتك.",
+  "chatBackup.settings": "نسخ احتياطي",
+  "chatBackup.frequency": "النسخ الاحتياطي تلقائيًا",
+  "chatBackup.daily": "يوميًا",
+  "chatBackup.dailySub": "مرة واحدة يوميًا، أثناء فتح Parley",
+  "chatBackup.weekly": "أسبوعيًا",
+  "chatBackup.weeklySub": "مرة واحدة أسبوعيًا، أثناء فتح Parley",
+  "chatBackup.monthly": "شهريًا",
+  "chatBackup.monthlySub": "مرة واحدة شهريًا، أثناء فتح Parley",
+  "chatBackup.off": "متوقف",
+  "chatBackup.offSub": "فقط عندما تضغط «انسخ الآن»",
+  "chatBackup.videos": "تضمين مقاطع الفيديو",
+  "chatBackup.videosOn": "تُشغَّل مقاطع الفيديو على هاتف جديد",
+  "chatBackup.videosOff": "تبقى مقاطع الفيديو مقفلة على هاتف جديد",
+  "chatBackup.wifi": "النسخ الاحتياطي عبر Wi-Fi فقط",
+  "chatBackup.wifiOn": "تنتظر النسخ التلقائية حتى الاتصال بشبكة Wi-Fi",
+  "chatBackup.wifiOff": "تستخدم النسخ التلقائية بيانات الهاتف المحمول أيضًا",
+  "chatBackup.settingsNote": "تحتوي النسخة الاحتياطية على نص رسائلك ومفاتيح صورك ومقاطع الفيديو والمستندات. أما الملفات نفسها فتبقى مختومة على خادم Parley، لتبقى النسخة صغيرة.",
+  "chatBackup.protection": "التشفير من الطرف إلى الطرف",
+  "chatBackup.byKey": "محمية بمفتاح استرداد",
+  "chatBackup.byKeySub": "يفتحها مفتاحك المكوّن من 64 رقمًا",
+  "chatBackup.byPasskey": "محمية بمفتاح مرور",
+  "chatBackup.byPasskeySub": "تفتحها بصمة إصبعك أو وجهك أو قفل شاشتك",
+  "chatBackup.protectionNote": "لا يستطيع Parley فتح نسختك الاحتياطية أو إعادة ضبط مفتاحها. وبدون مفتاحك أو مفتاح المرور الخاص بك، لا يمكن استعادة النسخة.",
+  "chatBackup.changeTitle": "تغيير الحماية",
+  "chatBackup.changeKey": "تغيير مفتاح الاسترداد",
+  "chatBackup.changeKeySub": "احصل على مفتاح جديد. سيتوقف القديم عن العمل.",
+  "chatBackup.usePasskey": "استخدم مفتاح مرور بدلًا من ذلك",
+  "chatBackup.usePasskeySub": "افتحها ببصمة إصبعك أو وجهك أو قفل الشاشة",
+  "chatBackup.useKey": "استخدم مفتاح استرداد بدلًا من ذلك",
+  "chatBackup.useKeySub": "مفتاح من 64 رقمًا يعمل على أي هاتف",
+  "chatBackup.changeNote": "تُختَم نسختك الاحتياطية من جديد فورًا. تتوقف الحماية القديمة عن العمل بعد اكتمال ذلك.",
+  "chatBackup.restoreRow": "الاستعادة من نسخة احتياطية",
+  "chatBackup.restoreRowSub": "استعادة الرسائل من نسختك الاحتياطية على هذا الجهاز",
+  "chatBackup.fileGroup": "ملف النسخة الاحتياطية",
+  "chatBackup.fileRow": "ملف النسخة الاحتياطية",
+  "chatBackup.turnOff": "إيقاف النسخ الاحتياطي",
+  "chatBackup.turnOffSub": "يحذف نسختك الاحتياطية من خادم Parley",
+  "chatBackup.turnOffTitle": "هل تريد إيقاف النسخ الاحتياطي للدردشات؟",
+  "chatBackup.turnOffBody": "تُحذف نسختك الاحتياطية من خادم Parley الآن. تبقى الرسائل على أجهزتك.",
+  "chatBackup.turnOffAction": "إيقاف",
+  "chatBackup.turnedOff": "تم إيقاف النسخ الاحتياطي للدردشات، وحُذفت نسختك الاحتياطية.",
+  "chatBackup.protectTitle": "احمِ نسختك الاحتياطية",
+  "chatBackup.protectBody": "اختر ما يفتح نسختك الاحتياطية. لا يستطيع Parley فتحها، ولا يستطيع إعادة ضبطها نيابةً عنك.",
+  "chatBackup.passkeyOption": "مفتاح المرور",
+  "chatBackup.passkeyOptionSub": "بصمة إصبعك أو وجهك أو قفل شاشتك. الأفضل عندما تنتقل مفاتيح المرور معك إلى هاتف جديد.",
+  "chatBackup.passkeyNo": "لا يستطيع هذا المتصفح قفل نسخة احتياطية بمفتاح مرور.",
+  "chatBackup.keyOption": "مفتاح استرداد من 64 رقمًا",
+  "chatBackup.keyOptionSub": "اكتبه أو احفظه في مدير كلمات المرور. يعمل على أي هاتف.",
+  "chatBackup.recommended": "موصى به",
+  "chatBackup.continue": "متابعة",
+  "chatBackup.keyTitle": "مفتاح الاسترداد الخاص بك",
+  "chatBackup.keyBody": "اكتبه أو احفظه في مكان آمن، بعيدًا عن هذا الهاتف. ستحتاج إليه لاستعادة دردشاتك، ولا يستطيع Parley عرضه مرة أخرى.",
+  "chatBackup.keyAria": "مفتاح الاسترداد، 16 مجموعة من 4 أرقام",
+  "chatBackup.copy": "نسخ",
+  "chatBackup.copied": "تم نسخ المفتاح. الصقه في مكان آمن.",
+  "chatBackup.download": "حفظ كملف",
+  "chatBackup.saved": "لقد حفظته",
+  "chatBackup.group": "المجموعة {n}",
+  "chatBackup.groupDigits": "المجموعة {n}: {digits}",
+  "chatBackup.confirmTitle": "أكّد مفتاحك",
+  "chatBackup.confirmBody": "اكتب المجموعتين {a} و{b} من مفتاح الاسترداد، لتتأكد أنه بحوزتك.",
+  "chatBackup.confirmWrong": "هذا لا يطابق مفتاحك. تحقّق من المجموعتين وحاول مرة أخرى.",
+  "chatBackup.showAgain": "عرض المفتاح",
+  "chatBackup.confirm": "تفعيل النسخ الاحتياطي",
+  "chatBackup.confirmChange": "استخدم المفتاح الجديد",
+  "chatBackup.passkeyWaiting": "استخدم مفتاح المرور لقفل النسخة الاحتياطية…",
+  "chatBackup.passkeyName": "النسخ الاحتياطي للدردشات",
+  "chatBackup.keyFileTitle": "النسخ الاحتياطي لدردشات Parley: مفتاح الاسترداد لـ @{handle}",
+  "chatBackup.keyFileNote": "احتفظ به في مكان آمن، بعيدًا عن هاتفك. يفتح نسخة دردشاتك الاحتياطية، ولا يستطيع Parley إعادة ضبطه.",
+  "chatBackup.restoreTitle": "استعادة دردشاتك",
+  "chatBackup.restoreFrom": "نسخة احتياطية من {when}",
+  "chatBackup.restoreSize": "{size}، أُنشئت على {device}",
+  "chatBackup.restoreBody": "أدخل مفتاح الاسترداد الذي حفظته عند تفعيل النسخ الاحتياطي.",
+  "chatBackup.restorePasskeyBody": "هذه النسخة الاحتياطية مقفلة بمفتاح مرور. استخدمه لاستعادة دردشاتك.",
+  "chatBackup.keyLabel": "مفتاح الاسترداد",
+  "chatBackup.keyPlaceholder": "64 رقمًا",
+  "chatBackup.keyCount": "{count} من 64 رقمًا",
+  "chatBackup.restore": "استعادة",
+  "chatBackup.restorePasskey": "الاستعادة بمفتاح المرور",
+  "chatBackup.notNow": "ليس الآن",
+  "chatBackup.checking": "جارٍ التحقق من مفتاحك…",
+  "chatBackup.downloading": "{got} من {total}",
+  "chatBackup.restoring": "جارٍ الاستعادة… {percent}",
+  "chatBackup.restoredTitle": "تمت استعادة الدردشات",
+  "chatBackup.restored_one": "عادت {count} رسالة من نسختك الاحتياطية.",
+  "chatBackup.restored_other": "تمت استعادة {count} من رسائل نسختك الاحتياطية.",
+  "chatBackup.restoredNone": "كل ما في نسختك الاحتياطية موجود على هذا الجهاز بالفعل.",
+  "chatBackup.restoredNote": "تظهر الرسالة التي وصلت بعد {when} عبارة «في انتظار هذه الرسالة» حتى تضغط «اطلب مرة أخرى»، فيُرسلها هاتف المُرسِل من جديد.",
+  "chatBackup.close": "تم",
+  "chatBackup.unlockTitle": "النسخ الاحتياطي من هذا الجهاز",
+  "chatBackup.unlockBody": "أدخل مفتاح الاسترداد مرة واحدة، ليتمكن هذا الجهاز من إنشاء نسخك الاحتياطية.",
+  "chatBackup.unlockPasskeyBody": "استخدم مفتاح المرور مرة واحدة، ليتمكن هذا الجهاز من إنشاء نسخك الاحتياطية.",
+  "chatBackup.unlock": "متابعة",
+  "chatBackup.unlockPasskey": "استخدم مفتاح المرور",
+  "chatBackup.offerOther": "يمكنك أيضًا الموافقة على هذا الجهاز من هاتف أو كمبيوتر سجّلت الدخول إليه.",
+  "import.auto": "تُستورد كل دردشة في الملف دفعة واحدة. يجد Parley اسمك في كل منها.",
+  "import.source.whatsapp": "اختر ملف .zip أو .txt الذي صدّرته",
+  "import.source.telegram": "اختر ملف result.json الذي صدّرته",
+  "chatBackup.downloaded": "تم التنزيل",
+  "chats.callLogKeep": "الاحتفاظ حتى الحذف",
+  "chats.callLogKeepSub": "تبقى المكالمات حتى تحذفها.",
+  "chats.callLogDay": "يوم واحد",
+  "chats.callLogDaySub": "تُحذف المكالمات بعد يوم.",
+  "chats.callLogWeek": "أسبوع واحد",
+  "chats.callLogWeekSub": "تُحذف المكالمات بعد أسبوع.",
+  "chats.callLogQuarter": "3 أشهر",
+  "chats.callLogQuarterSub": "تُحذف المكالمات بعد ثلاثة أشهر.",
+  "data.downloadAction": "تنزيل",
+  "data.started": "بدأ التنزيل",
   "data.preparing": "جارٍ تجهيز التنزيل",
 };

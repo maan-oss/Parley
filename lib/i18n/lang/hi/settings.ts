@@ -65,7 +65,7 @@ export const hi: Translation<typeof en> = {
   "notify.testNone": "अभी तक सूचनाओं के लिए कोई डिवाइस सेट नहीं है।",
   "notify.testBody": "इस डिवाइस पर सूचनाएं काम कर रही हैं।",
   "privacy.messagesQuestion": "आपको संदेश कौन भेज सकता है",
-  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
+  "privacy.messagesNote": "जो आपको मैसेज नहीं कर सकता, उसे चैट शुरू करने की कोशिश करने पर बता दिया जाता है।",
   "privacy.noMessagesSub": "आपसे कोई नई चैट शुरू नहीं कर सकता",
   "backup.sub": "अपने संदेश ऐसी फ़ाइल में रखें जिसे सिर्फ़ आपका पासफ़्रेज़ खोल सके",
   "backup.saveTitle": "बैकअप सेव करें",
@@ -183,7 +183,7 @@ export const hi: Translation<typeof en> = {
   "twoStep.passwordLabel": "दो-चरण वेरिफ़िकेशन बंद करने के लिए पासवर्ड",
   "twoStep.turnOff": "बंद करें",
   "twoStep.turnOffButton": "दो-चरण वेरिफ़िकेशन बंद करें",
-  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
+  "twoStep.setupText": "यह कुंजी किसी ऑथेंटिकेटर ऐप में जोड़ें, फिर वह जो छह अंकों का कोड दिखाए उसे नीचे डालें।",
   "twoStep.copyKey": "सेटअप की कॉपी करें",
   "twoStep.keyCopied": "सेटअप की कॉपी हो गई",
   "twoStep.codePlaceholder": "6 अंकों का कोड",
@@ -215,17 +215,17 @@ export const hi: Translation<typeof en> = {
   "visibility.nobody": "कोई नहीं",
   "privacy.lastSeen": "आख़िरी बार ऑनलाइन",
   "privacy.lastSeenQuestion": "आप आख़िरी बार कब ऑनलाइन थे, यह कौन देख सकता है",
-  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
+  "privacy.lastSeenNote": "“कोई नहीं” चुनने पर आपको भी दूसरों का आख़िरी बार देखा गया समय दिखना बंद हो जाता है।",
   "privacy.photo": "प्रोफ़ाइल फ़ोटो",
   "privacy.photoQuestion": "आपकी प्रोफ़ाइल फ़ोटो कौन देख सकता है",
   "privacy.about": "परिचय",
   "privacy.aboutQuestion": "आपका परिचय कौन देख सकता है",
   "privacy.groups": "ग्रुप",
   "privacy.groupsQuestion": "आपको ग्रुप में कौन जोड़ सकता है",
-  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
+  "privacy.groupsNote": "जो आपको ग्रुप में नहीं जोड़ सकता, वह इसकी जगह आपको शामिल होने का लिंक भेज सकता है।",
   "privacy.calls": "कॉल",
   "privacy.silenceCalls": "अनजान लोगों की कॉल चुप रखें",
-  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
+  "privacy.silenceCallsSub": "इनकी घंटी नहीं बजती, और ये मिस्ड कॉल के रूप में दिखती हैं।",
   "privacy.messages": "मैसेज",
   "privacy.readReceipts": "पढ़ने की रसीद",
   "privacy.readReceiptsSub": "मैसेज पढ़ लेने पर नीले टिक",
@@ -268,7 +268,7 @@ export const hi: Translation<typeof en> = {
   "chats.timerOffSub": "बंद। नई चैट में मैसेज बने रहते हैं",
   "chats.timerOn": "नई चैट में टाइमर: {length}",
   "chats.timerOff": "नई चैट में मैसेज बने रहेंगे",
-  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
+  "chats.timerNote": "हर चैट अपनी जानकारी वाली स्क्रीन से अपना टाइमर बदल सकती है।",
   "chats.archive": "आर्काइव",
   "chats.keepArchived": "चैट आर्काइव में ही रखें",
   "chats.keepArchivedOn": "नए मैसेज आने पर भी वे आर्काइव में रहती हैं",
@@ -280,8 +280,8 @@ export const hi: Translation<typeof en> = {
   "chats.voiceTranscripts": "वॉइस मैसेज का लिखा हुआ रूप",
   "chats.voiceTranscriptsOn": "वॉइस मैसेज के साथ उसका लिखा हुआ रूप भी जाएगा।",
   "chats.voiceTranscriptsOff": "वॉइस मैसेज बिना लिखे हुए रूप के जाएँगे।",
-  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
-  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
+  "chats.voiceTranscriptsNote": "Chrome और Edge ऑडियो को अपनी स्पीच सर्विस पर भेजते हैं। दूसरे ब्राउज़र कोई टेक्स्ट नहीं भेजते।",
+  "chats.linkPreviewsNote": "कार्ड बनाने के लिए Parley का सर्वर हर लिंक एक बार खोलता है।",
   "chats.history": "हिस्ट्री",
   "chats.clearAll": "सभी चैट खाली करें",
   "chats.clearAllSub": "हर चैट खाली कर देता है। चैट आपकी सूची में बनी रहती हैं।",
@@ -324,7 +324,7 @@ export const hi: Translation<typeof en> = {
   "notify.calls": "कॉल",
   "notify.callsSub": "आने वाली वॉइस और वीडियो कॉल",
   "notify.previews": "प्रीव्यू दिखाएँ",
-  "notify.previewsSub": "Show the text of new messages in the alert", // en
+  "notify.previewsSub": "अलर्ट में नए मैसेज का टेक्स्ट दिखाएँ",
   "notify.sounds": "आवाज़",
   "notify.soundsSub": "हर नोटिफ़िकेशन के साथ आवाज़",
   "notify.permGranted": "Parley दूसरे टैब में खुला हो, तब चालू",
@@ -349,8 +349,8 @@ export const hi: Translation<typeof en> = {
   "tone.chimeHint": "तीन चढ़ते सुर",
   "tone.drop": "बूँद",
   "tone.dropHint": "गिरती पानी की बूँद",
-  "tone.silent": "Silent", // en
-  "tone.silentHint": "No sound", // en
+  "tone.silent": "साइलेंट",
+  "tone.silentHint": "कोई आवाज़ नहीं",
   "storage.saved": "आपके खाते में सेव",
   "storage.chats": "चैट",
   "storage.texts": "टेक्स्ट मैसेज",
@@ -361,7 +361,7 @@ export const hi: Translation<typeof en> = {
   "storage.statuses": "स्टेटस",
   "storage.statusesValue": "आपके {mine} · दूसरों के {others}",
   "storage.calls": "कॉल लॉग की एंट्री",
-  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
+  "storage.note": "चैट Parley के सर्वर पर रहती हैं, इसलिए आप जिस भी डिवाइस पर साइन इन करते हैं, वहाँ ये दिखती हैं।",
   "a11y.motion": "एनिमेशन और कंट्रास्ट",
   "a11y.reduceMotion": "एनिमेशन कम करें",
   "a11y.reduceMotionSub": "ज़्यादातर एनिमेशन बंद करें",
@@ -396,14 +396,14 @@ export const hi: Translation<typeof en> = {
   "wallpaper.photoRemoved": "फ़ोटो हटा दी गई",
   "wallpaper.remove": "फ़ोटो हटाएँ",
   "privacy.seen": "दूसरों को क्या दिखता है",
-  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
+  "privacy.seenNote": "मेरे कॉन्टैक्ट वे लोग हैं जिनसे आपने चैट या कॉल की है।",
   "privacy.everyoneSub": "Parley पर कोई भी",
   "privacy.contactsSub": "जिनसे आपने चैट या कॉल की है",
   "privacy.hiddenSub": "किसी को नहीं दिखता",
   "privacy.noAddSub": "कोई आपको नहीं जोड़ सकता",
   "privacy.photoNote": "जिन्हें आपकी फ़ोटो नहीं दिखती, उन्हें आपके नाम के पहले अक्षर दिखते हैं।",
   "privacy.blockedTitle": "ब्लॉक किए गए",
-  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
+  "privacy.blockedNote": "ब्लॉक किए गए लोग न मैसेज कर सकते हैं, न कॉल कर सकते हैं, न आपकी प्रोफ़ाइल देख सकते हैं।",
   "privacy.howToBlock": "किसी को ब्लॉक करने के लिए उसकी चैट की जानकारी खोलें।",
   "privacy.unblock": "अनब्लॉक करें",
   "privacy.unblockName": "{name} को अनब्लॉक करें",
@@ -411,7 +411,7 @@ export const hi: Translation<typeof en> = {
   "notify.reactions": "रिएक्शन",
   "notify.reactionsSub": "जब कोई आपके मैसेज पर रिएक्ट करे",
   "chats.callLog": "कॉल हिस्ट्री",
-  "chats.callLogNote": "Older calls are deleted automatically.", // en
+  "chats.callLogNote": "पुरानी कॉल अपने-आप डिलीट हो जाती हैं।",
   "chats.callLogOff": "कॉल हिस्ट्री तब तक रखी जाती है जब तक उसे डिलीट न किया जाए",
   "chats.callLogOn": "कॉल लॉग {length} बाद डिलीट हो जाएँगे",
   "chats.fullQuality": "फ़ोटो फ़ुल क्वालिटी में भेजें",
@@ -457,20 +457,20 @@ export const hi: Translation<typeof en> = {
   "storage.lessData": "कॉल में कम डेटा इस्तेमाल करें",
   "storage.lessDataOn": "कम क्वालिटी, कम डेटा",
   "storage.lessDataOff": "पूरी क्वालिटी",
-  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
+  "storage.lessDataNote": "कॉल की क्वालिटी कम करता है, ताकि कॉल में कम मोबाइल डेटा लगे।",
   "storage.usage": "नेटवर्क उपयोग",
-  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
-  "storage.resetUsage": "Reset statistics", // en
+  "storage.usageNote": "{date} से गिना जा रहा है। कॉल इसमें शामिल नहीं हैं।",
+  "storage.resetUsage": "आँकड़े रीसेट करें",
   "privacy.protectIp": "कॉल में IP पता सुरक्षित रखें",
-  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
+  "privacy.protectIpSub": "कॉल Parley के रिले से होकर जाती हैं, इसलिए आपका IP पता छिपा रहता है।",
   "privacy.cameraEffects": "कैमरा इफ़ेक्ट की अनुमति दें",
-  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
+  "privacy.cameraEffectsSub": "वीडियो कॉल में फ़िल्टर और बैकग्राउंड।",
   "privacy.callFiltering": "अनजान लोगों की कॉल",
-  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
+  "privacy.callFilteringNote": "आपके कॉन्टैक्ट की कॉल हमेशा बजती हैं।",
   "privacy.filterNever": "हमेशा की तरह बजे",
   "privacy.filterNeverSub": "जो भी आपको कॉल कर सकता है, उसकी कॉल बजेगी।",
   "privacy.filterAsk": "पूछें कि वे क्यों कॉल कर रहे हैं",
-  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
+  "privacy.filterAskSub": "घंटी बजने से पहले वे बताते हैं कि वे कौन हैं और क्यों कॉल कर रहे हैं।",
   "help.setupSub": "आपका नाम और फ़ोटो, इंपोर्ट करने के लिए चैट, और नोटिफ़िकेशन",
   "help.a4": "“कॉल” खोलें और “शेड्यूल करें” पर टैप करें, या किसी की जानकारी में “शेड्यूल करें” पर टैप करें। किसके साथ, कौन सा दिन और समय, चुनें। Parley आपको पाँच मिनट पहले याद दिलाता है, और कॉल “आने वाली” में उसके कार्ड से शुरू होती है।",
   "help.a5": "किसी ग्रुप में कॉल बटन पर टैप करें। वॉइस या वीडियो कॉल ग्रुप के हर उस व्यक्ति को रिंग करती है जो खाली है; वॉइस चैट किसी को रिंग नहीं करती और लोग जब चाहें शामिल हो जाते हैं। ग्रुप का कोई भी व्यक्ति चैट के ऊपर दिख रहे बैनर से चल रही कॉल में शामिल हो सकता है। ज़्यादा से ज़्यादा 16 लोग।",
@@ -495,243 +495,243 @@ export const hi: Translation<typeof en> = {
   "qr.fromPhoto": "फ़ोटो से स्कैन करें",
   "qr.scanAgain": "फिर से स्कैन करें",
   "qr.reading": "फ़ोटो पढ़ी जा रही है…",
-  "section.manageStorage": "Manage storage", // en
-  "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
-  "storage.device": "On this device", // en
-  "storage.manage": "Manage storage", // en
-  "storage.manageSub": "{size} of media on this device", // en
-  "storage.manageSubNone": "No media kept on this device yet", // en
-  "storage.network": "Network", // en
-  "autoDownload.title": "Media auto-download", // en
-  "autoDownload.mobile": "When using mobile data", // en
-  "autoDownload.wifi": "When connected on Wi-Fi", // en
-  "autoDownload.none": "No media", // en
-  "autoDownload.all": "All media", // en
-  "autoDownload.photos": "Photos", // en
-  "autoDownload.audio": "Audio", // en
-  "autoDownload.videos": "Videos", // en
-  "autoDownload.documents": "Documents", // en
-  "autoDownload.audioSub": "Voice messages and audio files", // en
-  "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
-  "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
-  "quality.title": "Media upload quality", // en
-  "quality.row": "Photos and videos", // en
-  "quality.standard": "Standard quality", // en
-  "quality.standardSub": "Smaller and quicker to send, best on mobile data", // en
-  "quality.hd": "HD quality", // en
-  "quality.hdSub": "Sharper, and about four times larger", // en
-  "quality.note": "Each photo and video can still go the other way: tap HD before you send it.", // en
-  "manage.onDevice": "Media on this device", // en
-  "manage.legendMedia": "Media", // en
-  "manage.legendOther": "Other Parley data", // en
-  "manage.legendFree": "Free for Parley", // en
-  "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
-  "manage.review": "Review and delete items", // en
-  "manage.large": "Larger than 5 MB", // en
-  "manage.chats": "Chats", // en
-  "manage.statuses": "Status updates", // en
-  "manage.other": "Other media", // en
-  "manage.otherSub": "From chats this browser hasn’t opened lately", // en
-  "manage.count_one": "{count} file · {size}", // en
-  "manage.count_other": "{count} files · {size}", // en
-  "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
-  "manage.sort": "Sort", // en
-  "manage.largest": "Largest", // en
-  "manage.newest": "Newest", // en
-  "manage.selectAll": "Select all", // en
-  "manage.selectNone": "Select none", // en
-  "manage.selected_one": "{count} selected · {size}", // en
-  "manage.selected_other": "{count} selected · {size}", // en
-  "manage.delete": "Delete from this device", // en
-  "manage.deleteTitle_one": "Delete {count} file from this device?", // en
-  "manage.deleteTitle_other": "Delete {count} files from this device?", // en
-  "manage.deleteBody": "They stay in the chat. They download again from Parley’s server when you open them.", // en
-  "manage.freeUp": "Free up space", // en
-  "manage.freeUpTitle": "Free up {size}?", // en
-  "manage.freeUpBody": "The messages stay. This chat’s photos, videos, voice messages and documents leave this device, and download again when you open them.", // en
-  "manage.freed": "Freed {size}", // en
-  "manage.pick": "Select {name}", // en
-  "manage.chatEmpty": "Nothing from this chat is on this device", // en
-  "manage.back": "Back to Manage storage", // en
-  "manage.file": "File", // en
-  "manage.files_one": "{count} file", // en
-  "manage.files_other": "{count} files", // en
-  "section.payments": "Payments", // en
-  "home.paymentsSub": "Your UPI ID for payment requests", // en
-  "payments.yourId": "Your UPI ID", // en
-  "payments.idLabel": "UPI ID", // en
-  "payments.idPlaceholder": "yourname@bank", // en
-  "payments.idInvalid": "Enter a UPI ID like name@bank.", // en
-  "payments.nameLabel": "Name shown to payers", // en
-  "payments.sealedNote": "Sealed for your own devices. Others see it only on payment cards you send them.", // en
-  "payments.saved": "UPI ID saved", // en
-  "payments.cantSave": "This device can’t save it yet. Open Parley on one of your other devices, then try again.", // en
-  "payments.emptyTitle": "Add your UPI ID", // en
-  "payments.emptyBody": "So people can pay you from a payment request, in their own UPI app. It’s sealed for your devices; others see it only on the cards you send them.", // en
-  "payments.add": "Add UPI ID", // en
-  "payments.change": "Change UPI ID", // en
-  "payments.shownAs": "Shown as {name}", // en
-  "payments.idNote": "Payment requests you send carry this UPI ID, sealed in the card.", // en
-  "payments.showQr": "Show my UPI QR", // en
-  "payments.showQrSub": "A code anyone can scan to pay you", // en
-  "payments.qrLabel": "UPI QR code to pay {name}", // en
-  "payments.qrScan": "Scan with any UPI app to pay", // en
-  "payments.remove": "Remove UPI ID", // en
-  "payments.removeTitle": "Remove your UPI ID?", // en
-  "payments.removeBody": "It’s removed from all your devices. Cards you’ve already sent keep the UPI ID they carry.", // en
-  "payments.lockedTitle": "Saved on your other devices", // en
-  "payments.lockedSub": "Sealed so only your devices can read it", // en
-  "payments.lockedNote": "It shows here once one of your other devices with Parley open has sent this one the key.", // en
-  "payments.lockedForm": "Your saved UPI ID is sealed for your other devices and can’t be read here yet. Open Parley on one of them, or type it here.", // en
-  "payments.howTitle": "How payments work", // en
-  "payments.how1": "Attach → Payment in a chat asks someone to pay you, splits a bill in a group, or pays someone. Pay with UPI opens the payer’s own UPI app with the amount filled in; on a computer it shows a UPI QR code to scan.", // en
-  "payments.how2": "Parley doesn’t move money and can’t see payments. “I’ve paid” and “Received” are what people tap on the card, so check your UPI app or bank to be sure.", // en
-  "payments.how3": "Cards are end-to-end encrypted: the server never sees the amount, the note or anyone’s UPI ID.", // en
-  "storage.power": "Power saving", // en
-  "storage.powerOff": "Off", // en
-  "storage.powerOn": "On", // en
-  "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
-  "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
-  "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
-  "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
-  "section.chatBackup": "Chat backup", // en
-  "chatBackup.row": "Chat backup", // en
-  "chatBackup.rowOff": "Off", // en
-  "chatBackup.rowLast": "Last backup: {when}", // en
-  "chatBackup.rowNone": "On, the first backup hasn’t finished", // en
-  "chatBackup.offTitle": "Back up your chats", // en
-  "chatBackup.offBody": "Get your messages back if you lose or change your phone, with no other device needed. Only your recovery key or passkey can open the backup. Parley can’t.", // en
-  "chatBackup.turnOn": "Turn on backup", // en
-  "chatBackup.onTitle": "Your chats are backed up", // en
-  "chatBackup.noneYetTitle": "Backup is on", // en
-  "chatBackup.noneYet": "The first backup hasn’t finished yet.", // en
-  "chatBackup.lastBackup": "Last backup", // en
-  "chatBackup.size": "Size", // en
-  "chatBackup.when": "{day}, {time}", // en
-  "chatBackup.madeHere": "Made on this device", // en
-  "chatBackup.madeOn": "Made on {device}", // en
-  "chatBackup.otherDevice": "{device} makes your backups. Back up now to make them on this device instead.", // en
-  "chatBackup.deviceGone": "The device that made your backups has signed out. Back up now to carry on from this device.", // en
-  "chatBackup.olderOnServer": "Parley’s server lists an older backup than the last one this device made, so a new one is due now.", // en
-  "chatBackup.backUpNow": "Back up now", // en
-  "chatBackup.preparing": "Sealing your messages…", // en
-  "chatBackup.backingUp": "Backing up… {percent}", // en
-  "chatBackup.sent": "{size} sent, end-to-end encrypted", // en
-  "chatBackup.finishing": "Finishing…", // en
-  "chatBackup.doneToast": "Your chats are backed up.", // en
-  "chatBackup.settings": "Back up", // en
-  "chatBackup.frequency": "Back up automatically", // en
-  "chatBackup.daily": "Daily", // en
-  "chatBackup.dailySub": "Once a day, while Parley is open", // en
-  "chatBackup.weekly": "Weekly", // en
-  "chatBackup.weeklySub": "Once a week, while Parley is open", // en
-  "chatBackup.monthly": "Monthly", // en
-  "chatBackup.monthlySub": "Once a month, while Parley is open", // en
-  "chatBackup.off": "Off", // en
-  "chatBackup.offSub": "Only when you tap Back up now", // en
-  "chatBackup.videos": "Include videos", // en
-  "chatBackup.videosOn": "Videos play on a new phone", // en
-  "chatBackup.videosOff": "Videos stay locked on a new phone", // en
-  "chatBackup.wifi": "Back up on Wi-Fi only", // en
-  "chatBackup.wifiOn": "Automatic backups wait for Wi-Fi", // en
-  "chatBackup.wifiOff": "Automatic backups use mobile data too", // en
-  "chatBackup.settingsNote": "A backup holds your messages’ text and the keys to your photos, videos and documents. The files themselves stay on Parley’s server, sealed, so a backup stays small.", // en
-  "chatBackup.protection": "End-to-end encryption", // en
-  "chatBackup.byKey": "Protected with a recovery key", // en
-  "chatBackup.byKeySub": "Your 64-digit key opens it", // en
-  "chatBackup.byPasskey": "Protected with a passkey", // en
-  "chatBackup.byPasskeySub": "Your fingerprint, face or screen lock opens it", // en
-  "chatBackup.protectionNote": "Parley can’t open your backup or reset its key. Without your key or passkey, the backup can’t be restored.", // en
-  "chatBackup.changeTitle": "Change protection", // en
-  "chatBackup.changeKey": "Change recovery key", // en
-  "chatBackup.changeKeySub": "Get a new key. The old one stops working.", // en
-  "chatBackup.usePasskey": "Use a passkey instead", // en
-  "chatBackup.usePasskeySub": "Unlock it with your fingerprint, face or screen lock", // en
-  "chatBackup.useKey": "Use a recovery key instead", // en
-  "chatBackup.useKeySub": "A 64-digit key that works on any phone", // en
-  "chatBackup.changeNote": "Your backup is sealed again right away. The old protection stops working once that’s done.", // en
-  "chatBackup.restoreRow": "Restore from backup", // en
-  "chatBackup.restoreRowSub": "Bring back messages from your backup on this device", // en
-  "chatBackup.fileGroup": "Backup file", // en
-  "chatBackup.fileRow": "Backup file", // en
-  "chatBackup.turnOff": "Turn off backup", // en
-  "chatBackup.turnOffSub": "Deletes your backup from Parley’s server", // en
-  "chatBackup.turnOffTitle": "Turn off chat backup?", // en
-  "chatBackup.turnOffBody": "Your backup is deleted from Parley’s server now. The messages on your devices stay.", // en
-  "chatBackup.turnOffAction": "Turn off", // en
-  "chatBackup.turnedOff": "Chat backup is off. Your backup was deleted.", // en
-  "chatBackup.protectTitle": "Protect your backup", // en
-  "chatBackup.protectBody": "Choose what opens your backup. Parley can’t open it, and can’t reset it for you.", // en
-  "chatBackup.passkeyOption": "Passkey", // en
-  "chatBackup.passkeyOptionSub": "Your fingerprint, face or screen lock. Best when your passkeys move with you to a new phone.", // en
-  "chatBackup.passkeyNo": "This browser can’t lock a backup with a passkey.", // en
-  "chatBackup.keyOption": "64-digit recovery key", // en
-  "chatBackup.keyOptionSub": "Write it down or keep it in a password manager. Works on any phone.", // en
-  "chatBackup.recommended": "Recommended", // en
-  "chatBackup.continue": "Continue", // en
-  "chatBackup.keyTitle": "Your recovery key", // en
-  "chatBackup.keyBody": "Write it down or save it somewhere safe, away from this phone. You’ll need it to restore your chats, and Parley can’t show it again.", // en
-  "chatBackup.keyAria": "Recovery key, 16 groups of 4 digits", // en
-  "chatBackup.copy": "Copy", // en
-  "chatBackup.copied": "Key copied. Paste it somewhere safe.", // en
-  "chatBackup.download": "Save as file", // en
-  "chatBackup.saved": "I’ve saved it", // en
-  "chatBackup.group": "Group {n}", // en
-  "chatBackup.groupDigits": "Group {n}: {digits}", // en
-  "chatBackup.confirmTitle": "Confirm your key", // en
-  "chatBackup.confirmBody": "Type groups {a} and {b} of your recovery key, so you know you have it.", // en
-  "chatBackup.confirmWrong": "That doesn’t match your key. Check those two groups and try again.", // en
-  "chatBackup.showAgain": "Show key", // en
-  "chatBackup.confirm": "Turn on backup", // en
-  "chatBackup.confirmChange": "Use the new key", // en
-  "chatBackup.passkeyWaiting": "Use your passkey to lock the backup…", // en
-  "chatBackup.passkeyName": "Chat backup", // en
-  "chatBackup.keyFileTitle": "Parley chat backup: recovery key for @{handle}", // en
-  "chatBackup.keyFileNote": "Keep this somewhere safe, away from your phone. It opens your chat backup, and Parley can’t reset it.", // en
-  "chatBackup.restoreTitle": "Restore your chats", // en
-  "chatBackup.restoreFrom": "Backup from {when}", // en
-  "chatBackup.restoreSize": "{size}, made on {device}", // en
-  "chatBackup.restoreBody": "Enter the recovery key you saved when you turned on backup.", // en
-  "chatBackup.restorePasskeyBody": "This backup is locked with a passkey. Use it to restore your chats.", // en
-  "chatBackup.keyLabel": "Recovery key", // en
-  "chatBackup.keyPlaceholder": "64 digits", // en
-  "chatBackup.keyCount": "{count} of 64 digits", // en
-  "chatBackup.restore": "Restore", // en
-  "chatBackup.restorePasskey": "Restore with passkey", // en
-  "chatBackup.notNow": "Not now", // en
-  "chatBackup.checking": "Checking your key…", // en
-  "chatBackup.downloading": "{got} of {total}", // en
-  "chatBackup.restoring": "Restoring… {percent}", // en
-  "chatBackup.restoredTitle": "Chats restored", // en
-  "chatBackup.restored_one": "{count} message came back from your backup.", // en
-  "chatBackup.restored_other": "{count} messages came back from your backup.", // en
-  "chatBackup.restoredNone": "Everything in your backup was already on this device.", // en
-  "chatBackup.restoredNote": "A message that arrived after {when} shows “Waiting for this message” until you tap Ask again, so the sender’s phone sends it again.", // en
-  "chatBackup.close": "Done", // en
-  "chatBackup.unlockTitle": "Back up from this device", // en
-  "chatBackup.unlockBody": "Enter your recovery key once, so this device can make your backups.", // en
-  "chatBackup.unlockPasskeyBody": "Use your passkey once, so this device can make your backups.", // en
-  "chatBackup.unlock": "Continue", // en
-  "chatBackup.unlockPasskey": "Use passkey", // en
-  "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
-  "import.auto": "Each chat in the file comes in at once. Parley finds your name in each one.", // en
-  "import.source.whatsapp": "Pick the .zip or .txt you exported", // en
-  "import.source.telegram": "Pick the result.json you exported", // en
-  "chatBackup.downloaded": "Downloaded", // en
-  "chats.callLogKeep": "Keep until deleted", // en
-  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
-  "chats.callLogDay": "1 day", // en
-  "chats.callLogDaySub": "Calls are deleted after a day.", // en
-  "chats.callLogWeek": "1 week", // en
-  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
-  "chats.callLogQuarter": "3 months", // en
-  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
-  "data.downloadAction": "Download", // en
-  "data.started": "Download started", // en
+  "section.manageStorage": "स्टोरेज मैनेज करें",
+  "home.storageMediaSub": "इस डिवाइस का स्टोरेज, नेटवर्क उपयोग, अपने-आप डाउनलोड",
+  "chats.fullQualityHdNote": "बंद होने पर, फ़ोटो भेजने से पहले छोटी कर दी जाती हैं।",
+  "storage.device": "इस डिवाइस पर",
+  "storage.manage": "स्टोरेज मैनेज करें",
+  "storage.manageSub": "इस डिवाइस पर {size} मीडिया",
+  "storage.manageSubNone": "इस डिवाइस पर अभी कोई मीडिया नहीं रखा गया है",
+  "storage.network": "नेटवर्क",
+  "autoDownload.title": "मीडिया अपने-आप डाउनलोड",
+  "autoDownload.mobile": "मोबाइल डेटा इस्तेमाल करते समय",
+  "autoDownload.wifi": "वाई-फ़ाई से कनेक्ट होने पर",
+  "autoDownload.none": "कोई मीडिया नहीं",
+  "autoDownload.all": "सारा मीडिया",
+  "autoDownload.photos": "फ़ोटो",
+  "autoDownload.audio": "ऑडियो",
+  "autoDownload.videos": "वीडियो",
+  "autoDownload.documents": "डॉक्यूमेंट",
+  "autoDownload.audioSub": "वॉइस मैसेज और ऑडियो फ़ाइलें",
+  "autoDownload.documentsSub": "इस डिवाइस पर रखे जाते हैं, ताकि तुरंत खुल जाएँ",
+  "autoDownload.note": "आपका अपना मीडिया हमेशा दिखता है। कंप्यूटर हमेशा वाई-फ़ाई माने जाते हैं।",
+  "autoDownload.sheetNote": "जो चीज़ें टिक की गई हैं, वे इस नेटवर्क पर अपने-आप डाउनलोड होती हैं। बाकी सबके लिए टैप का इंतज़ार होता है।",
+  "quality.title": "मीडिया अपलोड की क्वालिटी",
+  "quality.row": "फ़ोटो और वीडियो",
+  "quality.standard": "स्टैंडर्ड क्वालिटी",
+  "quality.standardSub": "छोटा और जल्दी भेजा जाने वाला, मोबाइल डेटा के लिए सबसे अच्छा",
+  "quality.hd": "HD क्वालिटी",
+  "quality.hdSub": "ज़्यादा साफ़, और लगभग चार गुना बड़ा",
+  "quality.note": "फिर भी हर फ़ोटो और वीडियो को अलग से बदला जा सकता है: भेजने से पहले HD पर टैप करें।",
+  "manage.onDevice": "इस डिवाइस पर मीडिया",
+  "manage.legendMedia": "मीडिया",
+  "manage.legendOther": "बाकी डेटा",
+  "manage.legendFree": "खाली जगह",
+  "manage.barLabel": "यह ब्राउज़र Parley को जो स्टोरेज देता है: {media} मीडिया, {other} बाकी डेटा, {free} खाली",
+  "manage.honest": "यहाँ हटाने से सिर्फ़ इस डिवाइस पर जगह खाली होती है। फ़ाइलें खोलने पर फिर से डाउनलोड हो जाती हैं।",
+  "manage.review": "चीज़ें देखें और हटाएँ",
+  "manage.large": "5 MB से बड़ी",
+  "manage.chats": "चैट",
+  "manage.statuses": "स्टेटस अपडेट",
+  "manage.other": "बाकी फ़ाइलें",
+  "manage.otherSub": "उन चैट की जो इस ब्राउज़र ने हाल में नहीं खोलीं",
+  "manage.count_one": "{count} फ़ाइल · {size}",
+  "manage.count_other": "{count} फ़ाइलें · {size}",
+  "manage.emptyTitle": "यहाँ अभी कुछ नहीं रखा है",
+  "manage.emptyText": "आप जो मीडिया खोलते हैं वह इस डिवाइस पर रखा जाता है, इसलिए वह दो बार डाउनलोड नहीं होता।",
+  "manage.sort": "क्रम से लगाएँ",
+  "manage.largest": "सबसे बड़ी",
+  "manage.newest": "सबसे नई",
+  "manage.selectAll": "सभी चुनें",
+  "manage.selectNone": "कोई नहीं चुनें",
+  "manage.selected_one": "{count} चुना गया · {size}",
+  "manage.selected_other": "{count} चुने गए · {size}",
+  "manage.delete": "इस डिवाइस से हटाएँ",
+  "manage.deleteTitle_one": "इस डिवाइस से {count} फ़ाइल हटाएँ?",
+  "manage.deleteTitle_other": "इस डिवाइस से {count} फ़ाइलें हटाएँ?",
+  "manage.deleteBody": "ये चैट में बनी रहेंगी। खोलने पर ये Parley के सर्वर से फिर डाउनलोड हो जाएँगी।",
+  "manage.freeUp": "जगह खाली करें",
+  "manage.freeUpTitle": "{size} जगह खाली करें?",
+  "manage.freeUpBody": "मैसेज बने रहेंगे। इस चैट की फ़ोटो, वीडियो, वॉइस मैसेज और डॉक्यूमेंट इस डिवाइस से हट जाएँगे, और खोलने पर फिर से डाउनलोड हो जाएँगे।",
+  "manage.freed": "{size} जगह खाली हुई",
+  "manage.pick": "{name} को चुनें",
+  "manage.chatEmpty": "इस चैट का कुछ भी इस डिवाइस पर नहीं है",
+  "manage.back": "स्टोरेज मैनेज करने पर वापस जाएँ",
+  "manage.file": "फ़ाइल",
+  "manage.files_one": "{count} फ़ाइल",
+  "manage.files_other": "{count} फ़ाइलें",
+  "section.payments": "पेमेंट",
+  "home.paymentsSub": "पेमेंट के अनुरोधों के लिए आपकी UPI ID",
+  "payments.yourId": "आपकी UPI ID",
+  "payments.idLabel": "UPI ID",
+  "payments.idPlaceholder": "yourname@bank",
+  "payments.idInvalid": "name@bank जैसी UPI ID डालें।",
+  "payments.nameLabel": "पैसे भेजने वालों को दिखने वाला नाम",
+  "payments.sealedNote": "आपके अपने डिवाइस के लिए सील किया गया। बाकी लोग इसे सिर्फ़ उन पेमेंट कार्ड पर देखते हैं जो आप उन्हें भेजते हैं।",
+  "payments.saved": "UPI ID सेव हो गई",
+  "payments.cantSave": "यह डिवाइस इसे अभी सेव नहीं कर सकता। अपने किसी दूसरे डिवाइस पर Parley खोलें, फिर से कोशिश करें।",
+  "payments.emptyTitle": "अपनी UPI ID जोड़ें",
+  "payments.emptyBody": "ताकि लोग पेमेंट के अनुरोध से अपने UPI ऐप में आपको पैसे भेज सकें। यह आपके डिवाइस के लिए सील है; बाकी लोग इसे सिर्फ़ उन कार्ड पर देखते हैं जो आप भेजते हैं।",
+  "payments.add": "UPI ID जोड़ें",
+  "payments.change": "UPI ID बदलें",
+  "payments.shownAs": "{name} के नाम से दिखेगा",
+  "payments.idNote": "आप जो पेमेंट अनुरोध भेजते हैं, उनमें यही UPI ID कार्ड में सील होकर जाती है।",
+  "payments.showQr": "मेरा UPI QR दिखाएँ",
+  "payments.showQrSub": "एक कोड जिसे कोई भी स्कैन करके आपको पैसे भेज सकता है",
+  "payments.qrLabel": "{name} को पैसे भेजने के लिए UPI QR कोड",
+  "payments.qrScan": "पैसे भेजने के लिए किसी भी UPI ऐप से स्कैन करें",
+  "payments.remove": "UPI ID हटाएँ",
+  "payments.removeTitle": "अपनी UPI ID हटाएँ?",
+  "payments.removeBody": "यह आपके सभी डिवाइस से हट जाएगी। जो कार्ड आप पहले भेज चुके हैं, उनमें वही UPI ID रहेगी जो उनमें थी।",
+  "payments.lockedTitle": "आपके बाकी डिवाइस पर सेव है",
+  "payments.lockedSub": "सील किया गया, ताकि इसे सिर्फ़ आपके डिवाइस पढ़ सकें",
+  "payments.lockedNote": "यह यहाँ तब दिखेगा जब Parley खुला हुआ आपका कोई दूसरा डिवाइस इस डिवाइस को कुंजी भेज देगा।",
+  "payments.lockedForm": "आपकी सेव की गई UPI ID आपके बाकी डिवाइस के लिए सील है और अभी यहाँ पढ़ी नहीं जा सकती। उनमें से किसी पर Parley खोलें, या इसे यहाँ टाइप करें।",
+  "payments.howTitle": "पेमेंट कैसे काम करते हैं",
+  "payments.how1": "चैट में अटैच → पेमेंट से आप किसी से अपने लिए पैसे माँग सकते हैं, ग्रुप में बिल बाँट सकते हैं, या किसी को पैसे भेज सकते हैं। “UPI से पेमेंट करें” भेजने वाले के अपने UPI ऐप को रकम भरकर खोलता है; कंप्यूटर पर यह स्कैन करने के लिए UPI QR कोड दिखाता है।",
+  "payments.how2": "Parley पैसे नहीं भेजता और पेमेंट नहीं देख सकता। “मैंने पेमेंट कर दिया” और “मिल गया” वे बटन हैं जिन्हें लोग कार्ड पर टैप करते हैं, इसलिए पक्का करने के लिए अपना UPI ऐप या बैंक देखें।",
+  "payments.how3": "कार्ड एंड-टू-एंड एन्क्रिप्टेड हैं: सर्वर कभी रकम, नोट या किसी की UPI ID नहीं देखता।",
+  "storage.power": "पावर सेविंग",
+  "storage.powerOff": "बंद",
+  "storage.powerOn": "चालू",
+  "storage.powerAuto": "अपने-आप",
+  "storage.powerNote": "ज़्यादातर मूवमेंट और इमेज रोकता है, ताकि Parley कम बैटरी इस्तेमाल करे।",
+  "storage.powerAutoNote": "जब बैटरी {percent} से कम हो और चार्ज न हो रही हो, तब यह अपने-आप चालू हो जाता है।",
+  "storage.powerAutoNow": "अभी चालू है: बैटरी {percent} पर है।",
+  "storage.powerAutoUnknown": "यह ब्राउज़र नहीं बताता कि बैटरी कितनी चार्ज है, इसलिए यहाँ अपने-आप वाला विकल्प बंद रहता है।",
+  "section.chatBackup": "चैट बैकअप",
+  "chatBackup.row": "चैट बैकअप",
+  "chatBackup.rowOff": "बंद",
+  "chatBackup.rowLast": "आखिरी बैकअप: {when}",
+  "chatBackup.rowNone": "चालू है, पहला बैकअप अभी पूरा नहीं हुआ",
+  "chatBackup.offTitle": "अपनी चैट का बैकअप लें",
+  "chatBackup.offBody": "फ़ोन खो जाने या बदलने पर अपने मैसेज वापस पाएँ, किसी और डिवाइस की ज़रूरत के बिना। बैकअप सिर्फ़ आपकी रिकवरी कोड या पासकी से खुल सकता है। Parley इसे नहीं खोल सकता।",
+  "chatBackup.turnOn": "बैकअप चालू करें",
+  "chatBackup.onTitle": "आपकी चैट का बैकअप ले लिया गया है",
+  "chatBackup.noneYetTitle": "बैकअप चालू है",
+  "chatBackup.noneYet": "पहला बैकअप अभी पूरा नहीं हुआ है।",
+  "chatBackup.lastBackup": "आखिरी बैकअप",
+  "chatBackup.size": "साइज़",
+  "chatBackup.when": "{day}, {time}",
+  "chatBackup.madeHere": "इस डिवाइस पर बनाया गया",
+  "chatBackup.madeOn": "{device} पर बनाया गया",
+  "chatBackup.otherDevice": "आपके बैकअप {device} बनाता है। इस डिवाइस पर बनाने के लिए अभी बैकअप लें।",
+  "chatBackup.deviceGone": "जिस डिवाइस ने आपके बैकअप बनाए थे, वह साइन आउट हो चुका है। इस डिवाइस से जारी रखने के लिए अभी बैकअप लें।",
+  "chatBackup.olderOnServer": "Parley के सर्वर पर इस डिवाइस के आखिरी बैकअप से पुराना बैकअप दर्ज है, इसलिए अब नया बैकअप ज़रूरी है।",
+  "chatBackup.backUpNow": "अभी बैकअप लें",
+  "chatBackup.preparing": "आपके मैसेज सील किए जा रहे हैं…",
+  "chatBackup.backingUp": "बैकअप हो रहा है… {percent}",
+  "chatBackup.sent": "{size} भेजा गया, एंड-टू-एंड एन्क्रिप्टेड",
+  "chatBackup.finishing": "पूरा किया जा रहा है…",
+  "chatBackup.doneToast": "आपकी चैट का बैकअप ले लिया गया है।",
+  "chatBackup.settings": "बैकअप",
+  "chatBackup.frequency": "अपने-आप बैकअप लें",
+  "chatBackup.daily": "रोज़",
+  "chatBackup.dailySub": "दिन में एक बार, जब Parley खुला हो",
+  "chatBackup.weekly": "हर हफ़्ते",
+  "chatBackup.weeklySub": "हफ़्ते में एक बार, जब Parley खुला हो",
+  "chatBackup.monthly": "हर महीने",
+  "chatBackup.monthlySub": "महीने में एक बार, जब Parley खुला हो",
+  "chatBackup.off": "बंद",
+  "chatBackup.offSub": "सिर्फ़ तब जब आप “अभी बैकअप लें” पर टैप करें",
+  "chatBackup.videos": "वीडियो शामिल करें",
+  "chatBackup.videosOn": "नए फ़ोन पर वीडियो चलेंगे",
+  "chatBackup.videosOff": "नए फ़ोन पर वीडियो लॉक रहेंगे",
+  "chatBackup.wifi": "सिर्फ़ वाई-फ़ाई पर बैकअप लें",
+  "chatBackup.wifiOn": "अपने-आप होने वाले बैकअप वाई-फ़ाई का इंतज़ार करते हैं",
+  "chatBackup.wifiOff": "अपने-आप होने वाले बैकअप मोबाइल डेटा का भी इस्तेमाल करते हैं",
+  "chatBackup.settingsNote": "बैकअप में आपके मैसेज का टेक्स्ट और आपकी फ़ोटो, वीडियो और डॉक्यूमेंट की कुंजियाँ होती हैं। फ़ाइलें खुद Parley के सर्वर पर सील होकर रहती हैं, इसलिए बैकअप छोटा रहता है।",
+  "chatBackup.protection": "एंड-टू-एंड एन्क्रिप्शन",
+  "chatBackup.byKey": "रिकवरी कोड से सुरक्षित",
+  "chatBackup.byKeySub": "आपका 64 अंकों वाला कोड इसे खोलता है",
+  "chatBackup.byPasskey": "पासकी से सुरक्षित",
+  "chatBackup.byPasskeySub": "आपका फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक इसे खोलता है",
+  "chatBackup.protectionNote": "Parley आपका बैकअप नहीं खोल सकता, न उसकी कुंजी रीसेट कर सकता है। आपके कोड या पासकी के बिना बैकअप वापस नहीं लाया जा सकता।",
+  "chatBackup.changeTitle": "सुरक्षा बदलें",
+  "chatBackup.changeKey": "रिकवरी कोड बदलें",
+  "chatBackup.changeKeySub": "नया कोड लें। पुराना काम करना बंद कर देगा।",
+  "chatBackup.usePasskey": "इसकी जगह पासकी इस्तेमाल करें",
+  "chatBackup.usePasskeySub": "अपने फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से इसे अनलॉक करें",
+  "chatBackup.useKey": "इसकी जगह रिकवरी कोड इस्तेमाल करें",
+  "chatBackup.useKeySub": "64 अंकों का कोड जो किसी भी फ़ोन पर काम करता है",
+  "chatBackup.changeNote": "आपका बैकअप तुरंत फिर से सील हो जाता है। ऐसा होते ही पुरानी सुरक्षा काम करना बंद कर देती है।",
+  "chatBackup.restoreRow": "बैकअप से वापस लाएँ",
+  "chatBackup.restoreRowSub": "इस डिवाइस पर अपने बैकअप से मैसेज वापस लाएँ",
+  "chatBackup.fileGroup": "बैकअप फ़ाइल",
+  "chatBackup.fileRow": "बैकअप फ़ाइल",
+  "chatBackup.turnOff": "बैकअप बंद करें",
+  "chatBackup.turnOffSub": "Parley के सर्वर से आपका बैकअप डिलीट करता है",
+  "chatBackup.turnOffTitle": "चैट बैकअप बंद करें?",
+  "chatBackup.turnOffBody": "आपका बैकअप अभी Parley के सर्वर से डिलीट हो जाएगा। आपके डिवाइस पर मौजूद मैसेज बने रहेंगे।",
+  "chatBackup.turnOffAction": "बंद करें",
+  "chatBackup.turnedOff": "चैट बैकअप बंद है। आपका बैकअप डिलीट कर दिया गया।",
+  "chatBackup.protectTitle": "अपने बैकअप को सुरक्षित करें",
+  "chatBackup.protectBody": "चुनें कि आपका बैकअप कैसे खुले। Parley इसे न खोल सकता है, न आपके लिए रीसेट कर सकता है।",
+  "chatBackup.passkeyOption": "पासकी",
+  "chatBackup.passkeyOptionSub": "आपका फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक। सबसे अच्छा तब जब आपकी पासकी आपके साथ नए फ़ोन पर जाती हों।",
+  "chatBackup.passkeyNo": "यह ब्राउज़र पासकी से बैकअप लॉक नहीं कर सकता।",
+  "chatBackup.keyOption": "64 अंकों वाला रिकवरी कोड",
+  "chatBackup.keyOptionSub": "इसे लिख लें या पासवर्ड मैनेजर में रखें। किसी भी फ़ोन पर काम करता है।",
+  "chatBackup.recommended": "सुझाया गया",
+  "chatBackup.continue": "जारी रखें",
+  "chatBackup.keyTitle": "आपका रिकवरी कोड",
+  "chatBackup.keyBody": "इसे लिख लें या किसी सुरक्षित जगह सेव करें, इस फ़ोन से दूर। चैट वापस लाने के लिए इसकी ज़रूरत होगी, और Parley इसे दोबारा नहीं दिखा सकता।",
+  "chatBackup.keyAria": "रिकवरी कोड, 4-4 अंकों के 16 समूह",
+  "chatBackup.copy": "कॉपी करें",
+  "chatBackup.copied": "कोड कॉपी हो गया। इसे किसी सुरक्षित जगह पेस्ट करें।",
+  "chatBackup.download": "फ़ाइल के रूप में सेव करें",
+  "chatBackup.saved": "मैंने सेव कर लिया",
+  "chatBackup.group": "समूह {n}",
+  "chatBackup.groupDigits": "समूह {n}: {digits}",
+  "chatBackup.confirmTitle": "अपना कोड पक्का करें",
+  "chatBackup.confirmBody": "अपने रिकवरी कोड के समूह {a} और {b} टाइप करें, ताकि पक्का हो कि आपके पास यह है।",
+  "chatBackup.confirmWrong": "यह आपके कोड से मेल नहीं खाता। उन दोनों समूहों को देखें और फिर से कोशिश करें।",
+  "chatBackup.showAgain": "कोड दिखाएँ",
+  "chatBackup.confirm": "बैकअप चालू करें",
+  "chatBackup.confirmChange": "नया कोड इस्तेमाल करें",
+  "chatBackup.passkeyWaiting": "बैकअप लॉक करने के लिए अपनी पासकी इस्तेमाल करें…",
+  "chatBackup.passkeyName": "चैट बैकअप",
+  "chatBackup.keyFileTitle": "Parley चैट बैकअप: @{handle} का रिकवरी कोड",
+  "chatBackup.keyFileNote": "इसे अपने फ़ोन से दूर किसी सुरक्षित जगह रखें। यह आपका चैट बैकअप खोलता है, और Parley इसे रीसेट नहीं कर सकता।",
+  "chatBackup.restoreTitle": "अपनी चैट वापस लाएँ",
+  "chatBackup.restoreFrom": "{when} का बैकअप",
+  "chatBackup.restoreSize": "{size}, {device} पर बनाया गया",
+  "chatBackup.restoreBody": "बैकअप चालू करते समय आपने जो रिकवरी कोड सेव किया था, उसे डालें।",
+  "chatBackup.restorePasskeyBody": "यह बैकअप पासकी से लॉक है। चैट वापस लाने के लिए इसे इस्तेमाल करें।",
+  "chatBackup.keyLabel": "रिकवरी कोड",
+  "chatBackup.keyPlaceholder": "64 अंक",
+  "chatBackup.keyCount": "64 में से {count} अंक",
+  "chatBackup.restore": "वापस लाएँ",
+  "chatBackup.restorePasskey": "पासकी से वापस लाएँ",
+  "chatBackup.notNow": "अभी नहीं",
+  "chatBackup.checking": "आपका कोड जाँचा जा रहा है…",
+  "chatBackup.downloading": "{total} में से {got}",
+  "chatBackup.restoring": "वापस लाया जा रहा है… {percent}",
+  "chatBackup.restoredTitle": "चैट वापस आ गईं",
+  "chatBackup.restored_one": "आपके बैकअप से {count} मैसेज वापस आया।",
+  "chatBackup.restored_other": "आपके बैकअप से {count} मैसेज वापस आए।",
+  "chatBackup.restoredNone": "आपके बैकअप में जो कुछ था, वह पहले से इस डिवाइस पर था।",
+  "chatBackup.restoredNote": "{when} के बाद आया कोई मैसेज तब तक “इस मैसेज का इंतज़ार” दिखाता है जब तक आप “फिर से माँगें” पर टैप न करें, ताकि भेजने वाले का फ़ोन उसे फिर से भेज दे।",
+  "chatBackup.close": "हो गया",
+  "chatBackup.unlockTitle": "इस डिवाइस से बैकअप लें",
+  "chatBackup.unlockBody": "अपना रिकवरी कोड एक बार डालें, ताकि यह डिवाइस आपके बैकअप बना सके।",
+  "chatBackup.unlockPasskeyBody": "अपनी पासकी एक बार इस्तेमाल करें, ताकि यह डिवाइस आपके बैकअप बना सके।",
+  "chatBackup.unlock": "जारी रखें",
+  "chatBackup.unlockPasskey": "पासकी इस्तेमाल करें",
+  "chatBackup.offerOther": "आप साइन इन किए हुए किसी फ़ोन या कंप्यूटर से इस डिवाइस को मंज़ूरी भी दे सकते हैं।",
+  "import.auto": "फ़ाइल की हर चैट एक साथ आ जाती है। Parley हर चैट में आपका नाम खोज लेता है।",
+  "import.source.whatsapp": "निर्यात की गई .zip या .txt फ़ाइल चुनें",
+  "import.source.telegram": "निर्यात की गई result.json फ़ाइल चुनें",
+  "chatBackup.downloaded": "डाउनलोड हो गया",
+  "chats.callLogKeep": "डिलीट करने तक रखें",
+  "chats.callLogKeepSub": "कॉल तब तक रहेंगी जब तक आप उन्हें डिलीट न करें।",
+  "chats.callLogDay": "1 दिन",
+  "chats.callLogDaySub": "कॉल एक दिन बाद डिलीट हो जाती हैं।",
+  "chats.callLogWeek": "1 हफ़्ता",
+  "chats.callLogWeekSub": "कॉल एक हफ़्ते बाद डिलीट हो जाती हैं।",
+  "chats.callLogQuarter": "3 महीने",
+  "chats.callLogQuarterSub": "कॉल तीन महीने बाद डिलीट हो जाती हैं।",
+  "data.downloadAction": "डाउनलोड करें",
+  "data.started": "डाउनलोड शुरू हुआ",
   "data.preparing": "आपका डाउनलोड तैयार हो रहा है",
 };

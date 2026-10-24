@@ -66,8 +66,8 @@ export const hi: Translation<typeof en> = {
   "intro.disappearing": "{length} बाद गायब हो जाते हैं",
   "export.deleted": "(डिलीट किया गया)",
   "forward.title": "इसे फ़ॉरवर्ड करें",
-  "text.more": "Show more", // en
-  "text.less": "Show less", // en
+  "text.more": "और दिखाएँ",
+  "text.less": "कम दिखाएँ",
   "forward.done_one": "फ़ॉरवर्ड किया गया",
   "forward.done_other": "{count} मैसेज फ़ॉरवर्ड किए गए",
   "forward.partial_one": "{count} फ़ॉरवर्ड किया गया। एक बार देखे जाने वाले मैसेज और लाइव लोकेशन फ़ॉरवर्ड नहीं किए जा सकते।",
@@ -376,229 +376,229 @@ export const hi: Translation<typeof en> = {
   "stickerMaker.outline": "सफ़ेद आउटलाइन",
   "stickerMaker.send": "स्टिकर भेजें",
   "sticker.sendPicture": "यह स्टिकर भेजें",
-  "forwardedMany": "Forwarded many times", // en
-  "forward.search": "Search chats", // en
-  "forward.picked": "Chosen chats", // en
-  "forward.chats": "Chats", // en
-  "forward.unpick": "Remove {name}", // en
-  "forward.send": "Send", // en
-  "forward.count": "{n} of {max}", // en
-  "forward.pickOne": "Pick one chat", // en
-  "forward.pickUpTo": "Pick up to {count} chats", // en
-  "forward.forwardedNote": "This was forwarded before, so it can go to one group at a time.", // en
-  "forward.manyNote": "Forwarded many times. To slow down rumours, it can go to one chat at a time.", // en
-  "forward.limitChats": "You can forward to up to {count} chats at a time", // en
-  "forward.limitGroups": "A forwarded message can go to one group at a time", // en
-  "forward.noMatch": "No chats match “{query}”", // en
-  "forward.noChats": "No chats to forward to yet", // en
-  "forward.doneChats_one": "Forwarded to {count} chat", // en
-  "forward.doneChats_other": "Forwarded to {count} chats", // en
-  "searchWeb.action": "Search the web", // en
-  "searchWeb.title": "Search the web?", // en
-  "searchWeb.body": "The words of this message go to Google in a new tab, outside Parley, so you can check whether they’re true. Nothing else from the chat goes with them.", // en
-  "searchWeb.go": "Search", // en
-  "preview.payment": "Payment", // en
-  "preview.paymentRequest": "Payment request", // en
-  "pay.preview.request": "{amount} request", // en
-  "pay.preview.send": "{amount} payment", // en
-  "pay.preview.withNote": "{line} · {note}", // en
-  "pay.attach": "Payment", // en
-  "pay.copyId": "Copy UPI ID", // en
-  "pay.note.unverified": "Parley doesn’t move money and can’t see payments. “Paid” and “Received” are what people tap here, so check your UPI app or bank before you count on them.", // en
-  "pay.note.appRefuses": "If your UPI app won’t open this payment, pay {id} from the app yourself, or scan the QR code.", // en
-  "pay.chooser": "Pay with", // en
-  "pay.payShare": "Pay {amount}", // en
-  "pay.payWithUpi": "Pay with UPI", // en
-  "pay.iPaid": "I’ve paid", // en
-  "pay.shareId": "Share my UPI ID", // en
-  "pay.shared": "Your UPI ID is on the card", // en
-  "pay.received": "Received", // en
-  "pay.notReceived": "Not received", // en
-  "pay.label.send": "Payment", // en
-  "pay.label.split_one": "Split bill · {count} person", // en
-  "pay.label.split_other": "Split bill · {count} people", // en
-  "pay.label.request": "Payment request", // en
-  "pay.stranger.title": "{name} isn’t in your contacts.", // en
-  "pay.stranger.body": "Only pay people you know.", // en
-  "pay.stranger.bodySend": "You never need a PIN or a code to receive money.", // en
-  "pay.details": "Details", // en
-  "pay.detailsTitle": "Payment details", // en
-  "pay.qr.title": "Pay with UPI", // en
-  "pay.qr.noApp": "No UPI app opened on this phone. Scan this code from a phone that has one.", // en
-  "pay.qr.to": "to {name}", // en
-  "pay.qr.toFor": "to {name} · {note}", // en
-  "pay.qr.label": "UPI QR code to pay {amount} to {name}", // en
-  "pay.qr.scan": "Scan with any UPI app", // en
-  "pay.qr.scanShare": "Scan to pay {amount} from another phone", // en
-  "pay.upiId": "UPI ID", // en
-  "pay.strangerSheet.title": "Pay someone you don’t know?", // en
-  "pay.strangerSheet.body": "{name} isn’t in your contacts. Scammers send payment requests that look real: only pay if you know who this is and what it’s for.", // en
-  "pay.strangerSheet.tip1": "Your UPI app shows whose account you’re paying. Check the name before you enter your PIN.", // en
-  "pay.strangerSheet.tip2": "You never enter your UPI PIN to receive money.", // en
-  "pay.strangerSheet.payAnyway": "Pay anyway", // en
-  "pay.cancel.title": "Cancel this request?", // en
-  "pay.cancel.body": "The card will say it was cancelled, and nobody can pay it from Parley any more.", // en
-  "pay.cancel.action": "Cancel request", // en
-  "pay.cancel.sendTitle": "Cancel this payment?", // en
-  "pay.cancel.sendBody": "The card will say it was cancelled. If you’ve already paid in your UPI app, this doesn’t undo it.", // en
-  "pay.cancel.sendAction": "Cancel payment", // en
-  "pay.status.due": "Not paid yet", // en
-  "pay.status.dueYou": "Not paid yet", // en
-  "pay.status.waiting": "Waiting for {name} to pay", // en
-  "pay.status.paid": "Paid · waiting for {name} to confirm", // en
-  "pay.status.paidYou": "Paid · waiting for you to confirm", // en
-  "pay.status.received": "Received · confirmed by {name}", // en
-  "pay.status.receivedYou": "Received · you confirmed it", // en
-  "pay.status.missing": "{name} says it hasn’t arrived", // en
-  "pay.status.missingYou": "You said it hasn’t arrived", // en
-  "pay.status.declined": "{name} declined", // en
-  "pay.status.declinedYou": "You declined", // en
-  "pay.status.askedId": "{name} wants to pay you. Share your UPI ID to get it.", // en
-  "pay.status.waitingId": "Waiting for {name}’s UPI ID", // en
-  "pay.status.cancelled": "{name} cancelled this request", // en
-  "pay.status.cancelledYou": "You cancelled this request", // en
-  "pay.status.cancelledSend": "{name} cancelled this payment", // en
-  "pay.status.cancelledSendYou": "You cancelled this payment", // en
-  "pay.status.cancelledSplit": "Cancelled", // en
-  "pay.tally": "{received} of {total} received", // en
-  "pay.confirmShort": "Confirm", // en
-  "pay.chip.due": "Not paid", // en
-  "pay.chip.paid": "Paid", // en
-  "pay.chip.received": "Received", // en
-  "pay.chip.missing": "Not received", // en
-  "pay.chip.declined": "Declined", // en
-  "pay.paid.title": "Mark as paid", // en
-  "pay.paid.body": "Let {name} know you’ve paid {amount}. They’ll be asked to confirm it arrived.", // en
-  "pay.paid.utr": "UPI transaction ID (optional)", // en
-  "pay.paid.utrHint": "The 12-digit UTR or transaction ID your UPI app shows after paying.", // en
-  "pay.paid.notYet": "Not yet", // en
-  "pay.confirm.title": "Payment from {name}", // en
-  "pay.confirm.said": "{name} says they’ve paid you {amount}. Did it reach your account?", // en
-  "pay.confirm.notSaid": "{name} hasn’t said they’ve paid {amount} yet. Mark it received if it reached you another way.", // en
-  "pay.confirm.check": "Check your UPI app or bank first: Parley can’t see payments.", // en
-  "pay.utr": "Transaction ID", // en
-  "pay.utrShort": "UTR {utr}", // en
-  "pay.detail.paid": "Paid · {time}", // en
-  "pay.detail.received": "Received · {time}", // en
-  "pay.detail.missing": "Not received · {time}", // en
-  "pay.payTo": "Pay to", // en
-  "pay.noIdYet": "No UPI ID shared yet", // en
-  "pay.from": "From", // en
-  "pay.who": "Who pays", // en
-  "pay.markReceived": "Mark received", // en
-  "pay.unpaid": "I haven’t paid yet", // en
-  "pay.decline": "Decline request", // en
-  "pay.declineSend": "Decline payment", // en
-  "pay.sheetTitle": "Payment", // en
-  "pay.form.request": "Request money", // en
-  "pay.form.send": "Send money", // en
-  "pay.form.payWho": "Pay who?", // en
-  "pay.form.total": "Total", // en
-  "pay.form.amount": "Amount", // en
-  "pay.form.limit": "Up to {max} per payment", // en
-  "pay.form.each_one": "{each} from 1 person", // en
-  "pay.form.each_other": "{each} each from {count} people", // en
-  "pay.form.eachWithYou_one": "{each} each, split {count} way with you", // en
-  "pay.form.eachWithYou_other": "{each} each, split {count} ways with you", // en
-  "pay.form.notePlaceholder": "What’s it for? (optional)", // en
-  "pay.form.note": "Note", // en
-  "pay.form.splitWith": "Split with", // en
-  "pay.form.all": "All", // en
-  "pay.form.none": "None", // en
-  "pay.form.equally": "Equally", // en
-  "pay.form.custom": "Custom amounts", // en
-  "pay.form.withMe": "Count my share", // en
-  "pay.form.withMeSub": "You paid the bill and keep your own part", // en
-  "pay.form.shareOf": "{name}’s share", // en
-  "pay.form.paidTo": "Paid to your UPI ID", // en
-  "pay.form.change": "Change", // en
-  "pay.form.savedForNext": "Saved in Settings → Payments for next time. People see it only on cards you send them.", // en
-  "pay.form.idFromCard": "From a payment card {name} sent", // en
-  "pay.form.noIdKnown": "{name} hasn’t shared a UPI ID with you yet. Parley will ask for it on the card, and you can pay once they share it.", // en
-  "pay.form.footnote": "You pay and get paid in your own UPI app. Parley never sees your bank details or your PIN.", // en
-  "pay.form.pickSomeone": "Pick at least one person.", // en
-  "pay.form.pickPayee": "Pick who you’re paying.", // en
-  "pay.form.enterAmount": "Enter an amount.", // en
-  "pay.form.range": "Enter an amount between {min} and {max}.", // en
-  "pay.form.shareRange": "Each person’s share must be between {min} and {max}.", // en
-  "pay.form.requestAmount": "Request {amount}", // en
-  "pay.form.requestAction": "Request money", // en
-  "pay.form.payAmount": "Pay {amount}", // en
-  "pay.form.payAction": "Pay", // en
-  "pay.form.askId": "Ask {name} for their UPI ID", // en
-  "pay.noAppToast": "No UPI app on this phone. The card’s Details has its QR code, to scan from another phone.", // en
-  "statusAnswer": "{name} · Question", // en
-  "statusMention.label": "Status mention", // en
-  "statusMention.theirs": "{name} mentioned you in their status", // en
-  "statusMention.mine": "You mentioned them in your status", // en
-  "statusMention.view": "View", // en
-  "statusMention.gone": "This status update has ended.", // en
-  "preview.statusMention": "Status mention", // en
-  "search.byDate": "Search by date", // en
-  "search.byDateTitle": "Go to date", // en
-  "search.byDateEmpty": "No messages here yet.", // en
-  "search.byDateNote": "Pick a day with messages, back to {from}, to go to its first message.", // en
-  "search.filters": "Search filters", // en
-  "event.remind.title": "Remind me", // en
-  "event.remind.atTime": "At the time", // en
-  "event.remind.min15": "15 minutes before", // en
-  "event.remind.hour1": "1 hour before", // en
-  "event.remind.day1": "1 day before", // en
-  "event.remind.none": "Don’t remind me", // en
-  "event.remind.on": "Reminder · {when}", // en
-  "event.remind.off": "Remind me", // en
-  "event.remind.done": "You’ll be reminded {when}", // en
-  "event.remind.alertTitle": "Event reminder", // en
-  "event.remind.startsNow": "Starting now · {time}", // en
-  "event.remind.startsAt": "Starts at {time}", // en
-  "event.remind.startsTomorrow": "Starts tomorrow at {time}", // en
-  "event.remind.open": "Open event", // en
-  "event.remind.form": "Remind people who are going", // en
-  "event.remind.formHint": "Everyone who answers Going is reminded then. Each person can change their own.", // en
-  "event.calendar.action": "Add to calendar", // en
-  "event.calendar.title": "Add to calendar", // en
-  "event.calendar.google": "Google Calendar", // en
-  "event.calendar.googleHint": "Opens Google Calendar with the event filled in", // en
-  "event.calendar.file": "Calendar file (.ics)", // en
-  "event.calendar.fileHint": "For Apple Calendar, Outlook and most calendar apps", // en
-  "event.calendar.note": "The event’s name, time and place leave Parley for the calendar you pick.", // en
-  "event.calendar.saved": "Calendar file saved", // en
-  "event.calendar.from": "From a Parley chat", // en
-  "event.past.card": "This event has passed", // en
-  "location.openGoogle": "Open in Google Maps", // en
-  "location.modes": "What to share", // en
-  "location.mode.current": "Current", // en
-  "location.mode.live": "Live", // en
-  "location.mode.search": "Search", // en
-  "location.mode.pin": "Pin a spot", // en
-  "location.searchPlaceholder": "Search for a place", // en
-  "location.searchTitle": "Search for a place", // en
-  "location.searchHint": "Type a place or an address. Results appear as you type.", // en
-  "location.searchEmpty": "Nothing matches “{query}”.", // en
-  "location.searchFailed": "Place search isn’t available right now. Try again in a moment.", // en
-  "location.sendPlace": "Send this place", // en
-  "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
-  "location.sendSpot": "Send this spot", // en
-  "location.pinned": "Pinned spot", // en
-  "wallpaper.tabs": "Theme sections", // en
-  "wallpaper.tabBackground": "Background", // en
-  "wallpaper.tabChat": "Chat", // en
+  "forwardedMany": "कई बार फ़ॉरवर्ड किया गया",
+  "forward.search": "चैट खोजें",
+  "forward.picked": "चुनी गई चैट",
+  "forward.chats": "चैट",
+  "forward.unpick": "{name} को हटाएँ",
+  "forward.send": "भेजें",
+  "forward.count": "{max} में से {n}",
+  "forward.pickOne": "एक चैट चुनें",
+  "forward.pickUpTo": "ज़्यादा से ज़्यादा {count} चैट चुनें",
+  "forward.forwardedNote": "यह पहले फ़ॉरवर्ड किया जा चुका है, इसलिए यह एक बार में सिर्फ़ एक ग्रुप में जा सकता है।",
+  "forward.manyNote": "कई बार फ़ॉरवर्ड किया गया। अफ़वाहों की रफ़्तार धीमी करने के लिए, यह एक बार में सिर्फ़ एक चैट में जा सकता है।",
+  "forward.limitChats": "आप एक बार में ज़्यादा से ज़्यादा {count} चैट में फ़ॉरवर्ड कर सकते हैं",
+  "forward.limitGroups": "फ़ॉरवर्ड किया गया मैसेज एक बार में सिर्फ़ एक ग्रुप में जा सकता है",
+  "forward.noMatch": "“{query}” से कोई चैट मेल नहीं खाती",
+  "forward.noChats": "फ़ॉरवर्ड करने के लिए अभी कोई चैट नहीं है",
+  "forward.doneChats_one": "{count} चैट में फ़ॉरवर्ड किया गया",
+  "forward.doneChats_other": "{count} चैट में फ़ॉरवर्ड किया गया",
+  "searchWeb.action": "वेब पर खोजें",
+  "searchWeb.title": "वेब पर खोजें?",
+  "searchWeb.body": "इस मैसेज के शब्द Parley के बाहर, एक नए टैब में Google पर जाएँगे, ताकि आप जाँच सकें कि वे सच हैं या नहीं। चैट की कोई और जानकारी इनके साथ नहीं जाएगी।",
+  "searchWeb.go": "खोजें",
+  "preview.payment": "पेमेंट",
+  "preview.paymentRequest": "पेमेंट का अनुरोध",
+  "pay.preview.request": "{amount} का अनुरोध",
+  "pay.preview.send": "{amount} का पेमेंट",
+  "pay.preview.withNote": "{line} · {note}",
+  "pay.attach": "पेमेंट",
+  "pay.copyId": "UPI ID कॉपी करें",
+  "pay.note.unverified": "Parley पैसे ट्रांसफ़र नहीं करता और पेमेंट नहीं देख सकता। यहाँ “पेड” और “मिल गया” लोग खुद टैप करते हैं, इसलिए इन पर भरोसा करने से पहले अपना UPI ऐप या बैंक ज़रूर देखें।",
+  "pay.note.appRefuses": "अगर आपका UPI ऐप यह पेमेंट नहीं खोलता, तो ऐप से खुद {id} पर पेमेंट करें, या QR कोड स्कैन करें।",
+  "pay.chooser": "इससे पेमेंट करें",
+  "pay.payShare": "{amount} पेमेंट करें",
+  "pay.payWithUpi": "UPI से पेमेंट करें",
+  "pay.iPaid": "मैंने पेमेंट कर दिया",
+  "pay.shareId": "मेरी UPI ID शेयर करें",
+  "pay.shared": "आपकी UPI ID कार्ड पर है",
+  "pay.received": "मिल गया",
+  "pay.notReceived": "नहीं मिला",
+  "pay.label.send": "पेमेंट",
+  "pay.label.split_one": "बिल बँटा · {count} व्यक्ति",
+  "pay.label.split_other": "बिल बँटा · {count} लोग",
+  "pay.label.request": "पेमेंट का अनुरोध",
+  "pay.stranger.title": "{name} आपके कॉन्टैक्ट में नहीं हैं।",
+  "pay.stranger.body": "सिर्फ़ उन्हीं लोगों को पेमेंट करें जिन्हें आप जानते हैं।",
+  "pay.stranger.bodySend": "पैसे पाने के लिए आपको कभी PIN या कोड की ज़रूरत नहीं होती।",
+  "pay.details": "विवरण",
+  "pay.detailsTitle": "पेमेंट का विवरण",
+  "pay.qr.title": "UPI से पेमेंट करें",
+  "pay.qr.noApp": "इस फ़ोन पर कोई UPI ऐप नहीं खुला। यह कोड ऐसे फ़ोन से स्कैन करें जिसमें UPI ऐप हो।",
+  "pay.qr.to": "{name} को",
+  "pay.qr.toFor": "{name} को · {note}",
+  "pay.qr.label": "{name} को {amount} पेमेंट करने के लिए UPI QR कोड",
+  "pay.qr.scan": "किसी भी UPI ऐप से स्कैन करें",
+  "pay.qr.scanShare": "किसी दूसरे फ़ोन से {amount} पेमेंट करने के लिए स्कैन करें",
+  "pay.upiId": "UPI ID",
+  "pay.strangerSheet.title": "क्या आप उस व्यक्ति को पेमेंट करेंगे जिसे आप नहीं जानते?",
+  "pay.strangerSheet.body": "{name} आपके कॉन्टैक्ट में नहीं हैं। स्कैमर असली जैसे दिखने वाले पेमेंट अनुरोध भेजते हैं, इसलिए तभी पेमेंट करें जब आप जानते हों कि यह कौन है और पैसा किसलिए है।",
+  "pay.strangerSheet.tip1": "आपका UPI ऐप दिखाता है कि आप किसके खाते में पैसे भेज रहे हैं। PIN डालने से पहले नाम जाँच लें।",
+  "pay.strangerSheet.tip2": "पैसे पाने के लिए आप कभी अपना UPI PIN नहीं डालते।",
+  "pay.strangerSheet.payAnyway": "फिर भी पेमेंट करें",
+  "pay.cancel.title": "यह अनुरोध रद्द करें?",
+  "pay.cancel.body": "कार्ड पर लिखा होगा कि यह रद्द हो गया है, और अब कोई इसे Parley से पेमेंट नहीं कर पाएगा।",
+  "pay.cancel.action": "अनुरोध रद्द करें",
+  "pay.cancel.sendTitle": "यह पेमेंट रद्द करें?",
+  "pay.cancel.sendBody": "कार्ड पर लिखा होगा कि यह रद्द हो गया है। अगर आप अपने UPI ऐप से पहले ही पेमेंट कर चुके हैं, तो इससे वह पेमेंट वापस नहीं होगा।",
+  "pay.cancel.sendAction": "पेमेंट रद्द करें",
+  "pay.status.due": "अभी पेमेंट नहीं हुआ",
+  "pay.status.dueYou": "अभी पेमेंट नहीं हुआ",
+  "pay.status.waiting": "{name} के पेमेंट का इंतज़ार है",
+  "pay.status.paid": "पेमेंट हो गया · {name} की पुष्टि का इंतज़ार है",
+  "pay.status.paidYou": "पेमेंट हो गया · आपकी पुष्टि का इंतज़ार है",
+  "pay.status.received": "मिल गया · {name} ने पुष्टि की",
+  "pay.status.receivedYou": "मिल गया · आपने पुष्टि की",
+  "pay.status.missing": "{name} कहते हैं कि यह नहीं पहुँचा",
+  "pay.status.missingYou": "आपने कहा कि यह नहीं पहुँचा",
+  "pay.status.declined": "{name} ने मना कर दिया",
+  "pay.status.declinedYou": "आपने मना कर दिया",
+  "pay.status.askedId": "{name} आपको पेमेंट करना चाहते हैं। पेमेंट पाने के लिए अपनी UPI ID शेयर करें।",
+  "pay.status.waitingId": "{name} की UPI ID का इंतज़ार है",
+  "pay.status.cancelled": "{name} ने यह अनुरोध रद्द कर दिया",
+  "pay.status.cancelledYou": "आपने यह अनुरोध रद्द कर दिया",
+  "pay.status.cancelledSend": "{name} ने यह पेमेंट रद्द कर दिया",
+  "pay.status.cancelledSendYou": "आपने यह पेमेंट रद्द कर दिया",
+  "pay.status.cancelledSplit": "रद्द किया गया",
+  "pay.tally": "{total} में से {received} मिल गए",
+  "pay.confirmShort": "पुष्टि करें",
+  "pay.chip.due": "पेमेंट बाकी",
+  "pay.chip.paid": "पेड",
+  "pay.chip.received": "मिल गया",
+  "pay.chip.missing": "नहीं मिला",
+  "pay.chip.declined": "मना किया",
+  "pay.paid.title": "पेड के रूप में चिह्नित करें",
+  "pay.paid.body": "{name} को बताएँ कि आपने {amount} पेमेंट कर दिया है। उनसे पुष्टि करने को कहा जाएगा कि यह पहुँच गया।",
+  "pay.paid.utr": "UPI ट्रांज़ैक्शन ID (वैकल्पिक)",
+  "pay.paid.utrHint": "पेमेंट के बाद आपके UPI ऐप में दिखने वाला 12 अंकों का UTR या ट्रांज़ैक्शन ID।",
+  "pay.paid.notYet": "अभी नहीं",
+  "pay.confirm.title": "{name} की तरफ़ से पेमेंट",
+  "pay.confirm.said": "{name} कहते हैं कि उन्होंने आपको {amount} पेमेंट कर दिया है। क्या यह आपके खाते में पहुँचा?",
+  "pay.confirm.notSaid": "{name} ने अभी तक नहीं कहा कि उन्होंने {amount} पेमेंट किया है। अगर पैसा किसी और तरीके से आपको मिल गया है, तो इसे मिला हुआ चिह्नित करें।",
+  "pay.confirm.check": "पहले अपना UPI ऐप या बैंक जाँचें: Parley पेमेंट नहीं देख सकता।",
+  "pay.utr": "ट्रांज़ैक्शन ID",
+  "pay.utrShort": "UTR {utr}",
+  "pay.detail.paid": "पेड · {time}",
+  "pay.detail.received": "मिल गया · {time}",
+  "pay.detail.missing": "नहीं मिला · {time}",
+  "pay.payTo": "पेमेंट किसे",
+  "pay.noIdYet": "अभी तक कोई UPI ID शेयर नहीं हुई",
+  "pay.from": "किससे",
+  "pay.who": "पेमेंट कौन करेगा",
+  "pay.markReceived": "मिल गया चिह्नित करें",
+  "pay.unpaid": "मैंने अभी पेमेंट नहीं किया",
+  "pay.decline": "अनुरोध ठुकराएँ",
+  "pay.declineSend": "पेमेंट ठुकराएँ",
+  "pay.sheetTitle": "पेमेंट",
+  "pay.form.request": "पैसे माँगें",
+  "pay.form.send": "पैसे भेजें",
+  "pay.form.payWho": "किसे पेमेंट करें?",
+  "pay.form.total": "कुल",
+  "pay.form.amount": "रकम",
+  "pay.form.limit": "एक पेमेंट में ज़्यादा से ज़्यादा {max}",
+  "pay.form.each_one": "1 व्यक्ति से {each}",
+  "pay.form.each_other": "{count} लोगों से हर एक का {each}",
+  "pay.form.eachWithYou_one": "हर एक का {each}, आपके साथ {count} हिस्से में बँटा",
+  "pay.form.eachWithYou_other": "हर एक का {each}, आपके साथ {count} हिस्सों में बँटा",
+  "pay.form.notePlaceholder": "किसलिए है? (वैकल्पिक)",
+  "pay.form.note": "नोट",
+  "pay.form.splitWith": "किसके साथ बाँटें",
+  "pay.form.all": "सभी",
+  "pay.form.none": "कोई नहीं",
+  "pay.form.equally": "बराबर-बराबर",
+  "pay.form.custom": "अलग-अलग रकम",
+  "pay.form.withMe": "मेरा हिस्सा भी गिनें",
+  "pay.form.withMeSub": "बिल आपने चुकाया और अपना हिस्सा अपने पास रखा",
+  "pay.form.shareOf": "{name} का हिस्सा",
+  "pay.form.paidTo": "आपकी UPI ID पर पेड",
+  "pay.form.change": "बदलें",
+  "pay.form.savedForNext": "अगली बार के लिए सेटिंग → पेमेंट में सेव हो गया। लोग इसे सिर्फ़ उन कार्ड पर देखते हैं जो आप उन्हें भेजते हैं।",
+  "pay.form.idFromCard": "{name} के भेजे पेमेंट कार्ड से",
+  "pay.form.noIdKnown": "{name} ने अभी तक आपके साथ UPI ID शेयर नहीं की है। Parley कार्ड पर इसे माँगेगा, और उनके शेयर करने के बाद आप पेमेंट कर सकेंगे।",
+  "pay.form.footnote": "पेमेंट भेजना और पाना आपके अपने UPI ऐप से होता है। Parley कभी आपके बैंक का विवरण या PIN नहीं देखता।",
+  "pay.form.pickSomeone": "कम से कम एक व्यक्ति चुनें।",
+  "pay.form.pickPayee": "चुनें कि आप किसे पेमेंट कर रहे हैं।",
+  "pay.form.enterAmount": "रकम डालें।",
+  "pay.form.range": "{min} और {max} के बीच की रकम डालें।",
+  "pay.form.shareRange": "हर व्यक्ति का हिस्सा {min} और {max} के बीच होना चाहिए।",
+  "pay.form.requestAmount": "{amount} माँगें",
+  "pay.form.requestAction": "पैसे माँगें",
+  "pay.form.payAmount": "{amount} पेमेंट करें",
+  "pay.form.payAction": "पेमेंट करें",
+  "pay.form.askId": "{name} से उनकी UPI ID माँगें",
+  "pay.noAppToast": "इस फ़ोन पर कोई UPI ऐप नहीं है। कार्ड के विवरण में QR कोड है, जिसे किसी दूसरे फ़ोन से स्कैन करें।",
+  "statusAnswer": "{name} · सवाल",
+  "statusMention.label": "स्टेटस में ज़िक्र",
+  "statusMention.theirs": "{name} ने अपने स्टेटस में आपका ज़िक्र किया",
+  "statusMention.mine": "आपने अपने स्टेटस में उनका ज़िक्र किया",
+  "statusMention.view": "देखें",
+  "statusMention.gone": "यह स्टेटस अपडेट खत्म हो चुका है।",
+  "preview.statusMention": "स्टेटस में ज़िक्र",
+  "search.byDate": "तारीख से खोजें",
+  "search.byDateTitle": "तारीख पर जाएँ",
+  "search.byDateEmpty": "यहाँ अभी कोई मैसेज नहीं है।",
+  "search.byDateNote": "{from} तक के दिनों में से कोई ऐसा दिन चुनें जिसमें मैसेज हों, ताकि उसके पहले मैसेज पर जा सकें।",
+  "search.filters": "खोज के फ़िल्टर",
+  "event.remind.title": "मुझे याद दिलाएँ",
+  "event.remind.atTime": "ठीक समय पर",
+  "event.remind.min15": "15 मिनट पहले",
+  "event.remind.hour1": "1 घंटा पहले",
+  "event.remind.day1": "1 दिन पहले",
+  "event.remind.none": "याद न दिलाएँ",
+  "event.remind.on": "याद दिलाना · {when}",
+  "event.remind.off": "मुझे याद दिलाएँ",
+  "event.remind.done": "आपको {when} याद दिलाया जाएगा",
+  "event.remind.alertTitle": "इवेंट की याद",
+  "event.remind.startsNow": "अभी शुरू हो रहा है · {time}",
+  "event.remind.startsAt": "{time} पर शुरू होगा",
+  "event.remind.startsTomorrow": "कल {time} पर शुरू होगा",
+  "event.remind.open": "इवेंट खोलें",
+  "event.remind.form": "जो लोग आ रहे हैं, उन्हें याद दिलाएँ",
+  "event.remind.formHint": "जो भी “शामिल” का जवाब देगा, उसे तब याद दिलाया जाएगा। हर व्यक्ति अपनी याद खुद बदल सकता है।",
+  "event.calendar.action": "कैलेंडर में जोड़ें",
+  "event.calendar.title": "कैलेंडर में जोड़ें",
+  "event.calendar.google": "Google Calendar",
+  "event.calendar.googleHint": "इवेंट की जानकारी भरे हुए Google Calendar को खोलता है",
+  "event.calendar.file": "कैलेंडर फ़ाइल (.ics)",
+  "event.calendar.fileHint": "Apple Calendar, Outlook और ज़्यादातर कैलेंडर ऐप के लिए",
+  "event.calendar.note": "आप जो कैलेंडर चुनेंगे, उसमें इवेंट का नाम, समय और जगह Parley से बाहर जाएँगे।",
+  "event.calendar.saved": "कैलेंडर फ़ाइल सेव हो गई",
+  "event.calendar.from": "Parley चैट से",
+  "event.past.card": "यह इवेंट बीत चुका है",
+  "location.openGoogle": "Google Maps में खोलें",
+  "location.modes": "क्या शेयर करें",
+  "location.mode.current": "मौजूदा",
+  "location.mode.live": "लाइव",
+  "location.mode.search": "खोजें",
+  "location.mode.pin": "कोई जगह पिन करें",
+  "location.searchPlaceholder": "कोई जगह खोजें",
+  "location.searchTitle": "कोई जगह खोजें",
+  "location.searchHint": "कोई जगह या पता टाइप करें। टाइप करते समय नतीजे दिखेंगे।",
+  "location.searchEmpty": "“{query}” से कुछ मेल नहीं खाता।",
+  "location.searchFailed": "जगह खोजना अभी उपलब्ध नहीं है। थोड़ी देर बाद फिर से कोशिश करें।",
+  "location.sendPlace": "यह जगह भेजें",
+  "location.pinHint": "मैप को तब तक खिसकाएँ जब तक पिन उस जगह पर न आ जाए जो आप भेजना चाहते हैं।",
+  "location.sendSpot": "यह जगह भेजें",
+  "location.pinned": "पिन की गई जगह",
+  "wallpaper.tabs": "थीम के हिस्से",
+  "wallpaper.tabBackground": "बैकग्राउंड",
+  "wallpaper.tabChat": "चैट",
   "wallpaper.bubble.classic": "क्लासिक",
-  "wallpaper.bubble.soft": "Soft", // en
-  "wallpaper.bubble.outline": "Outline", // en
-  "wallpaper.bubble.glass": "Glass", // en
-  "wallpaper.bubble.sharp": "Sharp", // en
-  "wallpaper.bubble.pill": "Pill", // en
-  "wallpaper.bubble.candy": "Candy", // en
-  "wallpaper.bubble.forest": "Forest", // en
-  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
-  "wallpaper.bubbleGroup": "Bubble styles", // en
-  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
-  "wallpaper.select": "Select", // en
-  "wallpaper.cancel": "Cancel", // en
-  "wallpaper.selected": "{n} selected", // en
-  "wallpaper.deleteSelected": "Delete ({n})", // en
-  "wallpaper.photosDeleted": "Photos deleted", // en
-  "wallpaper.photoN": "Photo {n}", // en
-  "wallpaper.summary": "{wall} · {bubble}", // en
+  "wallpaper.bubble.soft": "सॉफ़्ट",
+  "wallpaper.bubble.outline": "आउटलाइन",
+  "wallpaper.bubble.glass": "ग्लास",
+  "wallpaper.bubble.sharp": "शार्प",
+  "wallpaper.bubble.pill": "पिल",
+  "wallpaper.bubble.candy": "कैंडी",
+  "wallpaper.bubble.forest": "फ़ॉरेस्ट",
+  "wallpaper.bubbleApplied": "{name} बबल लागू किए गए",
+  "wallpaper.bubbleGroup": "बबल स्टाइल",
+  "wallpaper.bubbleHint": "आपके भेजे और मिले मैसेज इसी स्टाइल में दिखेंगे।",
+  "wallpaper.select": "चुनें",
+  "wallpaper.cancel": "रद्द करें",
+  "wallpaper.selected": "{n} चुने गए",
+  "wallpaper.deleteSelected": "डिलीट करें ({n})",
+  "wallpaper.photosDeleted": "फ़ोटो डिलीट की गईं",
+  "wallpaper.photoN": "फ़ोटो {n}",
+  "wallpaper.summary": "{wall} · {bubble}",
 };

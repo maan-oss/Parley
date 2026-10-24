@@ -48,11 +48,11 @@ export const ar: Translation<typeof en> = {
   "rule.addMembersAdminsYou": "غيّرت إعدادات المجموعة: أصبحت إضافة الأشخاص للمشرفين فقط",
   "rule.addMembersAll": "غيّر {who} إعدادات المجموعة: أصبح بإمكان جميع الأعضاء إضافة أشخاص",
   "rule.addMembersAllYou": "غيّرت إعدادات المجموعة: أصبح بإمكان جميع الأعضاء إضافة أشخاص",
-  "rule.tagsAdmins": "{who} changed this group's settings to allow only admins to set member tags", // en
-  "rule.tagsAdminsYou": "You changed this group's settings to allow only admins to set member tags", // en
-  "rule.tagsAll": "{who} changed this group's settings to allow all members to set their own member tag", // en
-  "rule.tagsAllYou": "You changed this group's settings to allow all members to set their own member tag", // en
-  "historyShared": "{who} shared recent messages with {names}", // en
-  "historySharedYou": "You shared recent messages with {names}", // en
-  "historySharedWithYou": "{who} shared recent messages with you", // en
+  "rule.tagsAdmins": "غيّر {who} إعدادات المجموعة: أصبح تعيين ألقاب الأعضاء للمشرفين فقط",
+  "rule.tagsAdminsYou": "غيّرت إعدادات المجموعة: أصبح تعيين ألقاب الأعضاء للمشرفين فقط",
+  "rule.tagsAll": "غيّر {who} إعدادات المجموعة: أصبح بإمكان كل عضو تعيين لقبه الخاص في المجموعة",
+  "rule.tagsAllYou": "غيّرت إعدادات المجموعة: أصبح بإمكان كل عضو تعيين لقبه الخاص في المجموعة",
+  "historyShared": "شارك {who} رسائل حديثة مع {names}",
+  "historySharedYou": "شاركت رسائل حديثة مع {names}",
+  "historySharedWithYou": "شارك {who} معك رسائل حديثة",
 };

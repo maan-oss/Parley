@@ -130,12 +130,12 @@ export const hi: Translation<typeof en> = {
   "editor.addText": "टेक्स्ट जोड़ें",
   "editor.draw": "ड्रॉ करें",
   "editor.penSize": "पेन का साइज़",
-  "editor.font": "Font", // en
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
-  "editor.font.rounded": "Rounded", // en
-  "editor.font.mono": "Monospace", // en
-  "editor.penWidth": "Pen width {n}", // en
+  "editor.font": "फ़ॉन्ट",
+  "editor.font.sans": "सैन्स सेरिफ़",
+  "editor.font.serif": "सेरिफ़",
+  "editor.font.rounded": "गोल किनारों वाला",
+  "editor.font.mono": "मोनोस्पेस",
+  "editor.penWidth": "पेन का साइज़ {n}",
   "editor.textSize": "टेक्स्ट का साइज़",
   "editor.colour": "रंग",
   "editor.color.white": "सफ़ेद",
@@ -274,19 +274,19 @@ export const hi: Translation<typeof en> = {
   "sticker.name.deal": "डील पक्की",
   "sticker.name.thumbsDown": "थम्स डाउन",
   "sticker.name.crown": "ताज",
-  "hd.label": "HD quality", // en
-  "hd.on": "Sending in HD quality", // en
-  "hd.off": "Send in HD quality", // en
-  "hd.hintOnTitle": "HD quality", // en
-  "hd.hintOn": "sharper, takes more data", // en
-  "hd.hintOffTitle": "Standard quality", // en
-  "hd.hintOff": "smaller, quicker to send", // en
-  "preparingVideo": "Preparing", // en
-  "photosSize_one": "{count} photo · {size}", // en
-  "photosSize_other": "{count} photos · {size}", // en
-  "tapToLoadSize": "Tap to load · {size}", // en
-  "videoSend.sizeTitle": "About how big it goes", // en
-  "videoSend.about": "about {size}", // en
-  "downloading": "Downloading, {percent}", // en
-  "stopDownload": "Stop download", // en
+  "hd.label": "HD क्वालिटी",
+  "hd.on": "HD क्वालिटी में भेजा जा रहा है",
+  "hd.off": "HD क्वालिटी में भेजें",
+  "hd.hintOnTitle": "HD क्वालिटी",
+  "hd.hintOn": "ज़्यादा साफ़, ज़्यादा डेटा लगता है",
+  "hd.hintOffTitle": "स्टैंडर्ड क्वालिटी",
+  "hd.hintOff": "छोटा, जल्दी भेजा जाता है",
+  "preparingVideo": "तैयारी हो रही है",
+  "photosSize_one": "{count} फ़ोटो · {size}",
+  "photosSize_other": "{count} फ़ोटो · {size}",
+  "tapToLoadSize": "लोड करने के लिए टैप करें · {size}",
+  "videoSend.sizeTitle": "लगभग कितना साइज़ होगा",
+  "videoSend.about": "लगभग {size}",
+  "downloading": "डाउनलोड हो रहा है, {percent}",
+  "stopDownload": "डाउनलोड रोकें",
 };

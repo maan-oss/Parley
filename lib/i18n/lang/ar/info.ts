@@ -337,28 +337,28 @@ export const ar: Translation<typeof en> = {
   "encryption.groupName": "اسم المجموعة ووصفها",
   "encryption.groupNotYet": "غير مشفّر بعد: صورة المجموعة، ومن في المجموعة ومن مشرفوها، والأحداث، والتفاعلات، والرسائل المثبّتة.",
   "notify.title": "الإشعارات",
-  "notify.tone": "Message tone", // en
+  "notify.tone": "نغمة الرسائل",
   "notify.default": "افتراضي ({name})",
-  "notify.silent": "Silent", // en
-  "notify.silentHint": "No sound or vibration; alerts arrive quietly", // en
-  "notify.play": "Play {name}", // en
-  "notify.vibrate": "Vibration", // en
+  "notify.silent": "صامت",
+  "notify.silentHint": "بلا صوت ولا اهتزاز؛ تصل التنبيهات بهدوء",
+  "notify.play": "تشغيل {name}",
+  "notify.vibrate": "الاهتزاز",
   "notify.vibrateDefault": "افتراضي",
-  "notify.vibrateOff": "Off", // en
-  "notify.vibrateShort": "Short", // en
-  "notify.vibrateLong": "Long", // en
-  "notify.vibrateNone": "This device doesn’t vibrate for Parley. The choice still applies on your phone.", // en
-  "notify.vibrateHint": "A message in this chat buzzes like this while Parley is open, and its alerts do where the phone allows.", // en
-  "notify.summary": "{tone} · {vibration} vibration", // en
-  "notify.note": "Just for this chat, on all your devices. Alerts while Parley is closed use the phone’s own sound, and arrive quietly when the chat is set to Silent.", // en
-  "common.title_one": "{count} group in common", // en
+  "notify.vibrateOff": "إيقاف",
+  "notify.vibrateShort": "قصير",
+  "notify.vibrateLong": "طويل",
+  "notify.vibrateNone": "لا يهتز هذا الجهاز مع Parley. ويظل الخيار ساريًا على هاتفك.",
+  "notify.vibrateHint": "تهتز الرسالة في هذه الدردشة بهذا النمط أثناء فتح Parley، وتهتز تنبيهاتها حيثما يسمح الهاتف بذلك.",
+  "notify.summary": "{tone} · الاهتزاز: {vibration}",
+  "notify.note": "لهذه الدردشة وحدها، على كل أجهزتك. تستخدم التنبيهات أثناء إغلاق Parley صوت الهاتف نفسه، وتصل بهدوء عندما تكون الدردشة على «صامت».",
+  "common.title_one": "{count} مجموعة مشتركة",
   "common.title_other": "{count} مجموعات مشتركة",
   "common.none": "لا توجد مجموعات مشتركة",
   "common.create": "إنشاء مجموعة مع {name}",
-  "common.all_one": "See all {count}", // en
-  "common.all_other": "See all {count}", // en
-  "common.less": "Show fewer", // en
-  "common.justYou": "You and {name}", // en
-  "common.withMore_one": "{names} +{count}", // en
-  "common.withMore_other": "{names} +{count}", // en
+  "common.all_one": "عرض الكل ({count})",
+  "common.all_other": "عرض الكل ({count})",
+  "common.less": "عرض أقل",
+  "common.justYou": "أنت و{name}",
+  "common.withMore_one": "{names} +{count}",
+  "common.withMore_other": "{names} +{count}",
 };

@@ -142,12 +142,12 @@ export const ar: Translation<typeof en> = {
   "editor.addText": "إضافة نص",
   "editor.draw": "رسم",
   "editor.penSize": "حجم القلم",
-  "editor.font": "Font", // en
-  "editor.font.sans": "Sans serif", // en
-  "editor.font.serif": "Serif", // en
-  "editor.font.rounded": "Rounded", // en
-  "editor.font.mono": "Monospace", // en
-  "editor.penWidth": "Pen width {n}", // en
+  "editor.font": "الخط",
+  "editor.font.sans": "بدون زوائد",
+  "editor.font.serif": "بزوائد",
+  "editor.font.rounded": "مستدير",
+  "editor.font.mono": "أحادي المسافة",
+  "editor.penWidth": "عرض القلم {n}",
   "editor.textSize": "حجم النص",
   "editor.colour": "اللون",
   "editor.color.white": "أبيض",
@@ -286,19 +286,19 @@ export const ar: Translation<typeof en> = {
   "sticker.name.deal": "اتفقنا",
   "sticker.name.thumbsDown": "إبهام لأسفل",
   "sticker.name.crown": "تاج",
-  "hd.label": "HD quality", // en
-  "hd.on": "Sending in HD quality", // en
-  "hd.off": "Send in HD quality", // en
-  "hd.hintOnTitle": "HD quality", // en
-  "hd.hintOn": "sharper, takes more data", // en
-  "hd.hintOffTitle": "Standard quality", // en
-  "hd.hintOff": "smaller, quicker to send", // en
-  "preparingVideo": "Preparing", // en
-  "photosSize_one": "{count} photo · {size}", // en
-  "photosSize_other": "{count} photos · {size}", // en
-  "tapToLoadSize": "Tap to load · {size}", // en
-  "videoSend.sizeTitle": "About how big it goes", // en
-  "videoSend.about": "about {size}", // en
-  "downloading": "Downloading, {percent}", // en
-  "stopDownload": "Stop download", // en
+  "hd.label": "جودة HD",
+  "hd.on": "يُرسل بجودة HD",
+  "hd.off": "أرسل بجودة HD",
+  "hd.hintOnTitle": "جودة HD",
+  "hd.hintOn": "أوضح، ويستهلك بيانات أكثر",
+  "hd.hintOffTitle": "الجودة العادية",
+  "hd.hintOff": "أصغر، وأسرع في الإرسال",
+  "preparingVideo": "جارٍ التحضير",
+  "photosSize_one": "{count} صورة · {size}",
+  "photosSize_other": "{count} من الصور · {size}",
+  "tapToLoadSize": "اضغط للتحميل · {size}",
+  "videoSend.sizeTitle": "الحجم التقريبي",
+  "videoSend.about": "حوالي {size}",
+  "downloading": "جارٍ التنزيل، {percent}",
+  "stopDownload": "إيقاف التنزيل",
 };

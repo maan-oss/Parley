@@ -41,6 +41,6 @@ export const ar: Translation<typeof en> = {
   "check.twoStep": "اكتب الرمز من تطبيق المصادقة.",
   "recover.title": "إعادة تعيين كلمة المرور",
   "recover.text": "استخدم رمز الاسترداد الذي حفظته عند إنشاء حسابك، ثم اختر كلمة مرور جديدة.",
-  "recover.nameFirst": "Type your username first. A recovery code only works with the username it belongs to.", // en
-  "recovery.downloaded": "Downloaded", // en
+  "recover.nameFirst": "اكتب اسم المستخدم أولًا. رمز الاسترداد يعمل فقط مع اسم المستخدم الذي يخصّه.",
+  "recovery.downloaded": "تم التنزيل",
 };
