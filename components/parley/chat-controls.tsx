@@ -15,6 +15,7 @@ import { useI18n } from "./i18n";
 import type { Key } from "@/lib/i18n";
 import { useLatch, whenIdle } from "./lazy";
 import type * as Sheets from "./chat-sheets";
+import { clearChatWithDissolve } from "./clear-chat";
 
 // What else can happen with a report: the person blocks someone, leaves a group, or deletes or clears the chat.
 export type ReportThen = "block" | "exit" | "delete" | "clear";
@@ -181,10 +182,12 @@ export function useChatDecisions({ onGone }: { onGone?: (chat: Chat) => void } =
             text: t("info.clear.allText"),
             action: t("info.clear.action"),
             danger: true,
-            run: () => {
-              act({ type: "clear", chatId: chat.id });
-              toast(t("info.clear.done"));
-            },
+            // The messages dissolve on the open chat first (clear-chat.ts), then the chat is cleared.
+            run: () =>
+              clearChatWithDissolve(chat.id, () => {
+                act({ type: "clear", chatId: chat.id });
+                toast(t("info.clear.done"));
+              }),
           },
           ...(!chat.advancedPrivacy && hasMessages
             ? [{ key: "export", icon: Download, title: t("info.clear.exportFirst"), text: t("info.clear.exportFirstText"), action: t("info.decide.continue"), run: () => setExporting({ chatId: chat.id, thenClear: true }) }]

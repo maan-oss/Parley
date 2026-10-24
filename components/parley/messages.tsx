@@ -124,6 +124,8 @@ function emojiCount(m: Message): number {
   const bare = body.replace(/\s+/g, "");
   return graphemes ? [...graphemes.segment(bare)].length : Array.from(bare).length;
 }
+// A message going out rises and fades in quickly: short, with the same soft landing as the rest of the app.
+const SEND_RISE = { duration: 0.22, ease: [0.22, 1, 0.36, 1] } as const;
 const JUMBO: Record<number, string> = { 1: "text-[3.25rem]", 2: "text-[2.75rem]", 3: "text-[2.25rem]" };
 
 interface MessageRowProps {
@@ -250,6 +252,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const mine = m.senderId === state.me.id;
   const sender = state.users[m.senderId];
   const x = useMotionValue(0);
+  const sending = !!outgoing && !outgoing.error;
   const replyHint = useTransform(x, [0, 56 * sign], [0, 1]);
   const replyScale = useTransform(x, [0, 56 * sign], [0.6, 1]);
   const bubbleRef = useRef<HTMLDivElement>(null);
@@ -384,10 +387,11 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           e.preventDefault();
           onFocus(e.clientX, e.clientY, true, bubbleRef.current);
         }}
-        // A new message rises in from the bottom with a quick spring.
-        initial={fresh ? { opacity: 0, y: 14, scale: 0.94 } : false}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={spring}
+        // A new message rises in from the bottom with a quick spring. One still going out rises and fades in briefly, sits a
+        // little faded while it goes, and settles to full strength once it has gone.
+        initial={fresh || outgoing ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 14, scale: 0.94 }) : false}
+        animate={{ opacity: sending ? 0.72 : 1, y: 0, scale: 1 }}
+        transition={sending ? SEND_RISE : spring}
         layout="position"
         className={cn(
           "relative flex min-w-0 max-w-[84%] flex-col md:max-w-[min(64%,480px)]",

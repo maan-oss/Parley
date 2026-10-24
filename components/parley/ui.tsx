@@ -933,10 +933,11 @@ export function ActionMenu({
             className={cn(
               "glass-strong absolute right-0 bottom-0 left-0 overflow-hidden rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5",
             )}
-            initial={desktop ? { opacity: 0, scale: 0.94 } : { y: "100%" }}
+            // On a computer it opens where it was asked for in a quick fade and scale, not a spring.
+            initial={desktop ? { opacity: 0, scale: 0.96 } : { y: "100%" }}
             animate={desktop ? { opacity: 1, scale: 1 } : { y: 0 }}
-            exit={desktop ? { opacity: 0, scale: 0.96, transition: fadeFast } : { y: "100%" }}
-            transition={spring}
+            exit={desktop ? { opacity: 0, scale: 0.97, transition: fadeFast } : { y: "100%" }}
+            transition={desktop ? { duration: 0.14, ease: EASE } : spring}
           >
             {!desktop && (
               <div className="flex justify-center pt-2.5 pb-1">

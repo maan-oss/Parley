@@ -45,6 +45,9 @@ function clock(sec: number, number: (n: number) => string) {
 
 type Mode = "loop" | "playing" | "paused";
 
+// The speeds a note plays at, cycled by the button over it (as a voice message's are).
+const SPEEDS = [1, 1.5, 2];
+
 // A note that grows to play shouldn't grow under the composer: the chat scrolls just enough to show all of it.
 function keepInView(el: HTMLElement, height: number) {
   let scroller = el.parentElement;
@@ -67,6 +70,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
   const videoRef = useRef<HTMLVideoElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>("loop");
+  const [rate, setRate] = useState(1);
   const [inView, setInView] = useState(false);
   const [at, setAt] = useState(0);
   // The length the note was sent with. A copy whose details are still being opened (lib/e2e/flow.ts) has none yet, so it
@@ -105,10 +109,12 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
       share.set(0);
       setAt(0);
       setMode("loop");
+      setRate(1);
       if (!v) return;
       v.pause();
       v.muted = true;
       v.loop = true;
+      v.playbackRate = 1;
       try {
         v.currentTime = 0;
       } catch {
@@ -186,12 +192,20 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
     }
     share.set(0);
     setAt(0);
+    v.playbackRate = rate;
     setMode("playing");
     growing.current = true;
     void v.play().catch(() => {
       // Refused (no sound allowed yet, or the file isn't there): back to how it was.
       stopRef.current();
     });
+  };
+
+  // The speed: 1×, 1.5× or 2×, from the button over the note. Shown while it plays or is paused, not while it loops.
+  const cycleRate = () => {
+    const next = SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length];
+    setRate(next);
+    if (videoRef.current) videoRef.current.playbackRate = next;
   };
 
   const name = mine ? t("thread.videoNote.yours") : t("thread.videoNote.theirs");
@@ -343,6 +357,29 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
           {mode === "loop" && gate.show && !still ? `. ${t("thread.videoNote.muted")}` : ""}
         </span>
         {!gate.show && <span className="pointer-events-none absolute bottom-[9%] left-1/2 -translate-x-1/2">{stamp}</span>}
+        {/* The speed sits over the note, beside it rather than inside its button (so nothing is nested). */}
+        <AnimatePresence initial={false}>
+          {gate.show && mode !== "loop" && (
+            <motion.div
+              key="speed"
+              className="pointer-events-none absolute inset-x-0 top-[6%] z-[1] flex justify-center"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4, transition: fadeFast }}
+              transition={spring}
+            >
+              <button
+                type="button"
+                onClick={cycleRate}
+                aria-label={t("thread.voice.speed", { speed: `${format.number(rate)}×` })}
+                data-note-speed
+                className="pointer-events-auto grid h-6 min-w-[42px] place-items-center rounded-full bg-black/45 px-2 text-[12px] leading-none font-semibold text-white tabular-nums shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/20 backdrop-blur-md transition-colors duration-150 hover:bg-black/60 active:scale-95"
+              >
+                <bdi dir="ltr">{format.number(rate)}×</bdi>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
     </div>
   );
