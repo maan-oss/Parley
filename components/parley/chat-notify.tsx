@@ -50,7 +50,8 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
   // The tone choices: the app's default (Settings → Notifications), each tone, and Silent.
   const choices: { value: NonNullable<Chat["tone"]>; label: string; hint?: string; tone?: ToneName }[] = [
     { value: "default", label: t("info.notify.default", { name: toneName(state.settings.tone, t) }), tone: state.settings.tone },
-    ...TONES.map((x) => ({ value: x.id, label: t(x.label), hint: t(x.hint), tone: x.id })),
+    // Silent is listed once, below, with the chat's own wording (TONES has a Silent entry for the app's sound list too).
+    ...TONES.filter((x) => x.id !== "silent").map((x) => ({ value: x.id, label: t(x.label), hint: t(x.hint), tone: x.id })),
     { value: "silent", label: t("info.notify.silent"), hint: t("info.notify.silentHint") },
   ];
   const current = chatTone(chat);
