@@ -139,6 +139,8 @@ export const ps: Translation<typeof en> = {
 
   "sayHi.title": "{name} ته سلام ووایئ",
   "sayHi.text": "که وغواړئ یو لنډ یادښت اضافه کړئ. {name} کولی شي ومني یا رد کړي. که ونه وایي، هیچا ته نه ښودل کېږي، او تاسو کولی شئ د {days} ورځو وروسته بیا وپوښتئ.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "ستاسو یادښت",
   "sayHi.notePlaceholder": "تاسو غواړئ د څه په اړه خبرې وکړئ؟",
   "sayHi.count": "{count} له {max}",

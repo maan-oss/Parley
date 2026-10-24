@@ -131,6 +131,8 @@ export const el: Translation<typeof en> = {
   "reason.mutual_other": "{count} κοινοί φίλοι",
   "sayHi.title": "Πείτε γεια στον/στην {name}",
   "sayHi.text": "Προσθέστε μια σύντομη σημείωση, αν θέλετε. {name} μπορεί να δεχτεί ή να απορρίψει. Αν πει όχι, κανείς άλλος δεν ενημερώνεται, και μπορείτε να ξαναρωτήσετε μετά από {days} ημέρες.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Η σημείωσή σας",
   "sayHi.notePlaceholder": "Τι θα θέλατε να συζητήσετε;",
   "sayHi.count": "{count} από {max}",

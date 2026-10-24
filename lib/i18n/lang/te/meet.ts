@@ -153,6 +153,8 @@ export const te: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "{name}కి హాయ్ చెప్పండి",
   "sayHi.text": "మీకు ఇష్టమైతే చిన్న నోట్ జోడించండి. {name} అంగీకరించవచ్చు లేదా తిరస్కరించవచ్చు. వారు వద్దంటే ఎవరికీ తెలియదు, మీరు {days} రోజుల తర్వాత మళ్ళీ అడగవచ్చు.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "మీ నోట్",
   "sayHi.notePlaceholder": "మీరు దేని గురించి మాట్లాడాలనుకుంటున్నారు?",
   "sayHi.count": "{max}లో {count}",

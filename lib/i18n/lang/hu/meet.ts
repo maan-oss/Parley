@@ -139,6 +139,8 @@ export const hu: Translation<typeof en> = {
 
   "sayHi.title": "Köszönjön {name} személynek",
   "sayHi.text": "Ha szeretné, írjon egy rövid üzenetet. {name} elfogadhatja vagy elutasíthatja a kérést. Ha nemet mond, senki más nem értesül róla, és {days} nap múlva ismét kérhet.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Üzenete",
   "sayHi.notePlaceholder": "Miről szeretne beszélgetni?",
   "sayHi.count": "{count} / {max}",

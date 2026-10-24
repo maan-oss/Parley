@@ -143,6 +143,8 @@ export const uk: Translation<typeof en> = {
 
   "sayHi.title": "Привітатися з {name}",
   "sayHi.text": "За бажання додайте коротку нотатку. {name} може прийняти запит або відхилити його. Якщо відмовить, ніхто інший про це не дізнається, а спробувати знову можна буде через {days} днів.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Ваша нотатка",
   "sayHi.notePlaceholder": "Про що б ви хотіли поговорити?",
   "sayHi.count": "{count} з {max}",

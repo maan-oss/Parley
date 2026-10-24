@@ -153,6 +153,8 @@ export const ptPT: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "Diga olá a {name}",
   "sayHi.text": "Se quiser, acrescente uma nota curta. {name} pode aceitar ou recusar. Se disser que não, ninguém mais é informado, e pode voltar a pedir depois de {days} dias.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "A sua nota",
   "sayHi.notePlaceholder": "Sobre o que gostaria de conversar?",
   "sayHi.count": "{count} de {max}",

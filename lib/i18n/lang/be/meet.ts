@@ -162,6 +162,8 @@ export const be: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "Павітацца: {name}",
   "sayHi.text": "Можна дадаць кароткую нататку. {name} можа прыняць або адмовіцца. Калі адмовіць, больш ніхто не даведаецца, і вы зможаце спытаць яшчэ раз праз {days} дзён.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Ваша нататка",
   "sayHi.notePlaceholder": "Пра што б вы хацелі пагутарыць?",
   "sayHi.count": "{count} з {max}",

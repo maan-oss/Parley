@@ -131,6 +131,8 @@ export const ky: Translation<typeof en> = {
   "reason.mutual_other": "{count} жалпы дос",
   "sayHi.title": "{name} адамга салам айтуу",
   "sayHi.text": "Кааласаңыз, кыска эскертме кошуңуз. {name} кабыл ала же четке кага алат. Четке какса, эч кимге айтылбайт, ал эми {days} күндөн кийин кайра суроо жөнөтсөңүз болот.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Сиздин эскертмеңиз",
   "sayHi.notePlaceholder": "Эмне жөнүндө сүйлөшкүңүз келет?",
   "sayHi.count": "{max} ичинен {count}",

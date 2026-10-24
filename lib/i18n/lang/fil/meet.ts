@@ -131,6 +131,8 @@ export const fil: Translation<typeof en> = {
   "reason.mutual_other": "{count} kaibigang pareho",
   "sayHi.title": "Bumati kay {name}",
   "sayHi.text": "Magdagdag ng maikling note kung gusto mo. Maaaring tanggapin o tanggihan ni {name}. Kapag tumanggi sila, walang ibang makakaalam, at maaari kang magtanong muli pagkalipas ng {days} na araw.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Iyong note",
   "sayHi.notePlaceholder": "Ano ang gusto mong pag-usapan?",
   "sayHi.count": "{count} sa {max}",

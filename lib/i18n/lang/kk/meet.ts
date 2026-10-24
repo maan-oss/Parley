@@ -153,6 +153,8 @@ export const kk: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "{name} адамына сәлем айту",
   "sayHi.text": "Қаласаңыз, қысқа жазба қосыңыз. {name} қабылдай да, бас тарта да алады. Бас тартса, басқа ешкімге хабар берілмейді, ал {days} күннен кейін қайта сұрай аласыз.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Сіздің жазбаңыз",
   "sayHi.notePlaceholder": "Немен сөйлескіңіз келеді?",
   "sayHi.count": "{max} ішінен {count}",

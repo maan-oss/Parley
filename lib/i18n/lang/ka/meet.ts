@@ -131,6 +131,8 @@ export const ka: Translation<typeof en> = {
   "reason.mutual_other": "{count} საერთო მეგობარი",
   "sayHi.title": "მისალმება: {name}",
   "sayHi.text": "საჭიროების შემთხვევაში დაამატეთ მოკლე შენიშვნა. {name} შეძლებს მიიღოს ან უარი თქვას. თუ უარს იტყვის, სხვას არავის ეტყვიან, და {days} დღის შემდეგ ისევ შეძლებთ მოთხოვნის გაგზავნას.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "თქვენი შენიშვნა",
   "sayHi.notePlaceholder": "რაზე გნებავთ საუბარი?",
   "sayHi.count": "{count} {max}-დან",

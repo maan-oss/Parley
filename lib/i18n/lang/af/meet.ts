@@ -131,6 +131,8 @@ export const af: Translation<typeof en> = {
   "reason.mutual_other": "{count} vriende in gemeen",
   "sayHi.title": "Sê haai vir {name}",
   "sayHi.text": "Voeg ’n kort boodskap by as u wil. {name} kan aanvaar of weier. As hulle nee sê, word niemand anders ingelig nie, en u kan weer vra na {days} dae.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "U boodskap",
   "sayHi.notePlaceholder": "Waaroor wil u praat?",
   "sayHi.count": "{count} van {max}",

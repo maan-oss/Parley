@@ -137,6 +137,8 @@ export const ga: Translation<typeof en> = {
   "reason.mutual_other": "{count} cara coiteann",
   "sayHi.title": "Abair dia duit le {name}",
   "sayHi.text": "Cuir nóta ghearr leis más maith leat. Is féidir le {name} glacadh leis nó diúltú. Mura ndeir siad go bhfuil, ní insítear do dhuine ar bith eile é, agus is féidir leat arís a iarraidh tar éis {days} lá.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Do nóta",
   "sayHi.notePlaceholder": "Cad ba mhaith leat a phlé?",
   "sayHi.count": "{count} as {max}",

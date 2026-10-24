@@ -139,6 +139,8 @@ export const zhCN: Translation<typeof en> = {
 
   "sayHi.title": "向 {name} 打招呼",
   "sayHi.text": "如果愿意，可以附上一段简短留言。{name} 可以接受或拒绝。如果对方拒绝，不会告知其他人，你可以在 {days} 天后再次发送请求。",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "你的留言",
   "sayHi.notePlaceholder": "你想聊些什么？",
   "sayHi.count": "{count}/{max}",

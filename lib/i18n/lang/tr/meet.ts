@@ -139,6 +139,8 @@ export const tr: Translation<typeof en> = {
 
   "sayHi.title": "{name} kişisine selam verin",
   "sayHi.text": "İsterseniz kısa bir not ekleyin. {name} kabul edebilir ya da reddedebilir. Reddederse kimseye bildirilmez ve {days} gün sonra yeniden isteyebilirsiniz.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Notunuz",
   "sayHi.notePlaceholder": "Ne hakkında konuşmak istersiniz?",
   "sayHi.count": "{max} içinden {count}",

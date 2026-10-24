@@ -131,6 +131,8 @@ export const vi: Translation<typeof en> = {
   "reason.mutual_other": "{count} bạn chung",
   "sayHi.title": "Gửi lời chào đến {name}",
   "sayHi.text": "Thêm một lời nhắn ngắn nếu bạn muốn. {name} có thể chấp nhận hoặc từ chối. Nếu họ từ chối, không ai khác được thông báo, và bạn có thể hỏi lại sau {days} ngày.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Lời nhắn của bạn",
   "sayHi.notePlaceholder": "Bạn muốn nói về điều gì?",
   "sayHi.count": "{count} trên {max}",

@@ -139,6 +139,8 @@ export const rw: Translation<typeof en> = {
 
   "sayHi.title": "Vuga muraho {name}",
   "sayHi.text": "Ongeraho ubutumwa buto niba ubishaka. {name} ashobora kwemera cyangwa kwanga. Niba avuze oya, ntawundi umenya, kandi ushobora kongera gusaba nyuma y’iminsi {days}.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Ubutumwa bwawe",
   "sayHi.notePlaceholder": "Wifuza kuvugaho iki?",
   "sayHi.count": "{count} muri {max}",

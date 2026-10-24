@@ -131,6 +131,8 @@ export const ms: Translation<typeof en> = {
   "reason.mutual_other": "{count} kawan bersama",
   "sayHi.title": "Tegur {name}",
   "sayHi.text": "Tambahkan nota ringkas jika mahu. {name} boleh menerima atau menolak. Jika mereka menolak, tiada sesiapa lain diberitahu, dan anda boleh meminta lagi selepas {days} hari.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Nota anda",
   "sayHi.notePlaceholder": "Apa yang anda mahu bualkan?",
   "sayHi.count": "{count} daripada {max}",

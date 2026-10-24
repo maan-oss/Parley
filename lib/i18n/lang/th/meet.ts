@@ -139,6 +139,8 @@ export const th: Translation<typeof en> = {
 
   "sayHi.title": "ทักทาย {name}",
   "sayHi.text": "เพิ่มข้อความสั้นๆ ได้หากต้องการ {name} จะตอบรับหรือปฏิเสธก็ได้ หากเขาปฏิเสธ จะไม่มีใครได้รับแจ้ง และคุณขอใหม่ได้หลังจาก {days} วัน",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "ข้อความของคุณ",
   "sayHi.notePlaceholder": "อยากคุยเรื่องอะไร",
   "sayHi.count": "{count} จาก {max}",

@@ -139,6 +139,8 @@ export const ur: Translation<typeof en> = {
 
   "sayHi.title": "{name} کو سلام کہیں",
   "sayHi.text": "اگر چاہیں تو ایک مختصر نوٹ شامل کریں۔ {name} قبول یا مسترد کر سکتے ہیں۔ اگر وہ انکار کریں تو کسی اور کو نہیں بتایا جاتا، اور آپ {days} دن بعد دوبارہ درخواست کر سکتے ہیں۔",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "آپ کا نوٹ",
   "sayHi.notePlaceholder": "آپ کس بارے میں بات کرنا چاہیں گے؟",
   "sayHi.count": "{max} میں سے {count}",

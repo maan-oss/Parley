@@ -131,6 +131,8 @@ export const zu: Translation<typeof en> = {
   "reason.mutual_other": "Abangane aba-{count} abafanayo",
   "sayHi.title": "Sawubona no-{name}",
   "sayHi.text": "Engeza inothi elifushane uma uthanda. U-{name} angavuma noma enqabe. Uma ethi cha, akekho omunye oyoxwayiswa, futhi ungacela futhi ngemva kwezinsuku ezingu-{days}.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Inothi lakho",
   "sayHi.notePlaceholder": "Ufuna ukuxoxa ngani?",
   "sayHi.count": "{count} kwabangu-{max}",

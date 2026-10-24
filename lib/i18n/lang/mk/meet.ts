@@ -153,6 +153,8 @@ export const mk: Translation<typeof en> = {
   // Saying hi.
   "sayHi.title": "Поздравете го {name}",
   "sayHi.text": "Додајте кратка белешка ако сакате. {name} може да прифати или да одбие. Ако каже не, никој друг не се известува, а можете повторно да побарате по {days} дена.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Вашата белешка",
   "sayHi.notePlaceholder": "За што би сакале да разговарате?",
   "sayHi.count": "{count} од {max}",

@@ -131,6 +131,8 @@ export const uz: Translation<typeof en> = {
   "reason.mutual_other": "{count} ta umumiy do‘st",
   "sayHi.title": "{name} ga salom yuborish",
   "sayHi.text": "Xohlasangiz, qisqa izoh qo‘shing. {name} qabul qilishi yoki rad etishi mumkin. Rad etsa, boshqa hech kimga xabar berilmaydi va {days} kundan keyin yana so‘rashingiz mumkin.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "Izohingiz",
   "sayHi.notePlaceholder": "Nima haqida gaplashmoqchisiz?",
   "sayHi.count": "{max} tadan {count}",

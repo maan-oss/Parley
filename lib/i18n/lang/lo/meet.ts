@@ -152,6 +152,8 @@ export const lo: Translation<typeof en> = {
   // ທັກທາຍ.
   "sayHi.title": "ທັກທາຍ {name}",
   "sayHi.text": "ເພີ່ມຂໍ້ຄວາມສັ້ນໆໄດ້ຖ້າຕ້ອງການ. {name} ສາມາດຕອບຮັບ ຫຼື ປະຕິເສດໄດ້. ຖ້າເຂົາເຈົ້າປະຕິເສດ ຈະບໍ່ມີໃຜຮູ້, ແລະ ທ່ານສາມາດຂໍອີກຄັ້ງຫຼັງຈາກ {days} ວັນ.",
+  "sayHi.explain": "They can accept or decline. A no goes no further, and you can ask again after {days} days.", // en
+  "sayHi.noteLabel": "Add a short note if you like", // en
   "sayHi.note": "ຂໍ້ຄວາມຂອງທ່ານ",
   "sayHi.notePlaceholder": "ທ່ານຢາກລົມເລື່ອງຫຍັງ?",
   "sayHi.count": "{count} ຈາກ {max}",
