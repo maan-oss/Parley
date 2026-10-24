@@ -80,10 +80,13 @@ async function storedMessage(messageId, change) {
     for (const row of await db.all("SELECT user_id, json FROM messages WHERE id = ?", messageId)) {
       const m = JSON.parse(row.json);
       change(m);
-      await db.run("UPDATE messages SET json = ? WHERE user_id = ? AND id = ?", JSON.stringify(m), row.user_id, messageId);
-      // The server keeps a copy of each person's messages in memory and notices outside changes through their docs row
-      // (lib/server/docs.ts). A hand edit of a message must touch that row too, as any repair made by hand has to.
-      await db.run("UPDATE docs SET json = json WHERE user_id = ?", row.user_id);
+      // A device syncs message rows by their rev (lib/sync.ts), so the edit takes the next rev, as the server's own writes do
+      // (lib/server/docs.ts upsertMessage). Without it a device keeps the message it already holds.
+      const bumped = Number((await db.one("SELECT nextval('message_rev') AS n")).n);
+      await db.run("UPDATE messages SET json = ?, rev = ? WHERE user_id = ? AND id = ?", JSON.stringify(m), bumped, row.user_id, messageId);
+      // The saved copy's rev moves up to it as well, and the copy in memory is read again (lib/server/docs.ts). The sync sends
+      // only what is at or below the copy's rev (lib/server/sync.ts), so a row left above it is never sent.
+      await db.run("UPDATE docs SET json = json, rev = GREATEST(rev, ?) WHERE user_id = ?", bumped, row.user_id);
     }
   });
 }
