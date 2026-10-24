@@ -97,7 +97,7 @@ export const ka: Translation<typeof en> = {
   "section.devices": "დაკავშირებული მოწყობილობები",
   "section.chats": "ჩატები",
   "section.notifications": "გაფრთხილებები",
-  "section.appearance": "გარეგნობა",
+  "section.appearance": "ენები",
   "section.accessibility": "ხელმისაწვდომობა",
   "section.storage": "თქვენი მონაცემები",
   "section.help": "დახმარება და ინფორმაცია",

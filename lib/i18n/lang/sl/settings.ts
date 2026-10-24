@@ -111,7 +111,7 @@ export const sl: Translation<typeof en> = {
   "section.devices": "Povezane naprave",
   "section.chats": "Klepeti",
   "section.notifications": "Obvestila",
-  "section.appearance": "Videz",
+  "section.appearance": "Jeziki",
   "section.accessibility": "Dostopnost",
   "section.storage": "Vaši podatki",
   "section.help": "Pomoč in o aplikaciji",

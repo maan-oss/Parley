@@ -90,7 +90,7 @@ export const pa: Translation<typeof en> = {
   "section.devices": "ਜੁੜੀਆਂ ਡਿਵਾਈਸਾਂ",
   "section.chats": "ਚੈਟਾਂ",
   "section.notifications": "ਸੂਚਨਾਵਾਂ",
-  "section.appearance": "ਦਿੱਖ",
+  "section.appearance": "ਭਾਸ਼ਾਵਾਂ",
   "section.accessibility": "ਪਹੁੰਚਯੋਗਤਾ",
   "section.storage": "ਤੁਹਾਡਾ ਡਾਟਾ",
   "section.help": "ਮਦਦ ਅਤੇ ਬਾਰੇ",

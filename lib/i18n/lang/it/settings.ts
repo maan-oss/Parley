@@ -90,7 +90,7 @@ export const it: Translation<typeof en> = {
   "section.devices": "Dispositivi collegati",
   "section.chats": "Chat",
   "section.notifications": "Notifiche",
-  "section.appearance": "Aspetto",
+  "section.appearance": "Lingue",
   "section.accessibility": "Accessibilità",
   "section.storage": "I Suoi dati",
   "section.help": "Aiuto e informazioni",

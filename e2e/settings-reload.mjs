@@ -52,11 +52,11 @@ await slow();await page.getByRole("radiogroup", { name: "Language", exact: true 
 await page.reload({ waitUntil: "load" });
 await fast();
 
-await check("after the reload the page turns to Hindi", page.getByRole("heading", { name: "रूप-रंग" }).waitFor({ timeout: T }));
+await check("after the reload the page turns to Hindi", page.getByRole("heading", { name: "भाषाएँ" }).waitFor({ timeout: T }));
 // Let the save land, then visit the page fresh: the server itself now draws Hindi, with nothing left to replay.
 await page.waitForTimeout(3000);
 await page.goto(`${BASE}/settings/appearance`);
-await check("a fresh visit is drawn in Hindi, so the server kept it", page.getByRole("heading", { name: "रूप-रंग" }).waitFor({ timeout: T }));
+await check("a fresh visit is drawn in Hindi, so the server kept it", page.getByRole("heading", { name: "भाषाएँ" }).waitFor({ timeout: T }));
 const lang = await page.evaluate(() => document.documentElement.lang);
 log(lang === "hi", "the document is Hindi", `lang=${lang}`);
 log(errors.length === 0, "no page errors", errors.slice(0, 2).join(" | "));

@@ -90,7 +90,7 @@ export const hi: Translation<typeof en> = {
   "section.devices": "लिंक किए गए डिवाइस",
   "section.chats": "चैट",
   "section.notifications": "नोटिफ़िकेशन",
-  "section.appearance": "रूप-रंग",
+  "section.appearance": "भाषाएँ",
   "section.accessibility": "सुलभता",
   "section.storage": "आपका डेटा",
   "section.help": "मदद और जानकारी",

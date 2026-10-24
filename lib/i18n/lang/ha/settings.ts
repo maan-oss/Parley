@@ -90,7 +90,7 @@ export const ha: Translation<typeof en> = {
   "section.devices": "Na'urorin da aka haɗa",
   "section.chats": "Hirarraki",
   "section.notifications": "Sanarwa",
-  "section.appearance": "Kamanni",
+  "section.appearance": "Harsuna",
   "section.accessibility": "Samun sauƙi",
   "section.storage": "Bayananku",
   "section.help": "Taimako da game da",

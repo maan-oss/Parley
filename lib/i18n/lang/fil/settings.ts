@@ -90,7 +90,7 @@ export const fil: Translation<typeof en> = {
   "section.devices": "Mga naka-link na device",
   "section.chats": "Mga chat",
   "section.notifications": "Mga notification",
-  "section.appearance": "Itsura",
+  "section.appearance": "Mga wika",
   "section.accessibility": "Accessibility",
   "section.storage": "Iyong data",
   "section.help": "Tulong at tungkol",

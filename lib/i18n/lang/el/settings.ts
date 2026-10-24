@@ -90,7 +90,7 @@ export const el: Translation<typeof en> = {
   "section.devices": "Συνδεδεμένες συσκευές",
   "section.chats": "Συνομιλίες",
   "section.notifications": "Ειδοποιήσεις",
-  "section.appearance": "Εμφάνιση",
+  "section.appearance": "Γλώσσες",
   "section.accessibility": "Προσβασιμότητα",
   "section.storage": "Τα δεδομένα σας",
   "section.help": "Βοήθεια και πληροφορίες",

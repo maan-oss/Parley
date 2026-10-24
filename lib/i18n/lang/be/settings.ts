@@ -104,7 +104,7 @@ export const be: Translation<typeof en> = {
   "section.devices": "Звязаныя прылады",
   "section.chats": "Чаты",
   "section.notifications": "Апавяшчэнні",
-  "section.appearance": "Выгляд",
+  "section.appearance": "Мовы",
   "section.accessibility": "Даступнасць",
   "section.storage": "Вашы дадзеныя",
   "section.help": "Даведка і пра праграму",

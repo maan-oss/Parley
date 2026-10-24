@@ -90,7 +90,7 @@ export const fa: Translation<typeof en> = {
   "section.devices": "دستگاه‌های پیوندشده",
   "section.chats": "گفتگوها",
   "section.notifications": "اعلان‌ها",
-  "section.appearance": "ظاهر",
+  "section.appearance": "زبان‌ها",
   "section.accessibility": "دسترس‌پذیری",
   "section.storage": "داده‌های شما",
   "section.help": "راهنما و درباره",

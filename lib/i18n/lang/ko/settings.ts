@@ -90,7 +90,7 @@ export const ko: Translation<typeof en> = {
   "section.devices": "연결된 기기",
   "section.chats": "채팅",
   "section.notifications": "알림",
-  "section.appearance": "화면",
+  "section.appearance": "언어",
   "section.accessibility": "접근성",
   "section.storage": "내 데이터",
   "section.help": "도움말 및 정보",

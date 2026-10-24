@@ -90,7 +90,7 @@ export const ms: Translation<typeof en> = {
   "section.devices": "Peranti dipautkan",
   "section.chats": "Sembang",
   "section.notifications": "Pemberitahuan",
-  "section.appearance": "Penampilan",
+  "section.appearance": "Bahasa",
   "section.accessibility": "Kebolehcapaian",
   "section.storage": "Data anda",
   "section.help": "Bantuan dan perihal",

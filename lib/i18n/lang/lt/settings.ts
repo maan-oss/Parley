@@ -97,7 +97,7 @@ export const lt: Translation<typeof en> = {
   "section.devices": "Susieti įrenginiai",
   "section.chats": "Pokalbiai",
   "section.notifications": "Pranešimai",
-  "section.appearance": "Išvaizda",
+  "section.appearance": "Kalbos",
   "section.accessibility": "Prieinamumas",
   "section.storage": "Jūsų duomenys",
   "section.help": "Pagalba ir apie",

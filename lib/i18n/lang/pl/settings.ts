@@ -104,7 +104,7 @@ export const pl: Translation<typeof en> = {
   "section.devices": "Połączone urządzenia",
   "section.chats": "Czaty",
   "section.notifications": "Powiadomienia",
-  "section.appearance": "Wygląd",
+  "section.appearance": "Języki",
   "section.accessibility": "Dostępność",
   "section.storage": "Twoje dane",
   "section.help": "Pomoc i informacje",

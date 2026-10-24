@@ -90,7 +90,7 @@ export const af: Translation<typeof en> = {
   "section.devices": "Gekoppelde toestelle",
   "section.chats": "Kletse",
   "section.notifications": "Kennisgewings",
-  "section.appearance": "Voorkoms",
+  "section.appearance": "Tale",
   "section.accessibility": "Toeganklikheid",
   "section.storage": "U data",
   "section.help": "Hulp en oor",

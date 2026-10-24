@@ -90,7 +90,7 @@ export const ml: Translation<typeof en> = {
   "section.devices": "ലിങ്ക് ചെയ്ത ഉപകരണങ്ങൾ",
   "section.chats": "ചാറ്റുകൾ",
   "section.notifications": "അറിയിപ്പുകൾ",
-  "section.appearance": "രൂപഭാവം",
+  "section.appearance": "ഭാഷകൾ",
   "section.accessibility": "പ്രവേശനക്ഷമത",
   "section.storage": "നിങ്ങളുടെ ഡാറ്റ",
   "section.help": "സഹായവും വിവരങ്ങളും",

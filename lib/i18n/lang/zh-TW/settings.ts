@@ -90,7 +90,7 @@ export const zhTW: Translation<typeof en> = {
   "section.devices": "已連結的裝置",
   "section.chats": "聊天",
   "section.notifications": "通知",
-  "section.appearance": "外觀",
+  "section.appearance": "語言",
   "section.accessibility": "無障礙",
   "section.storage": "你的資料",
   "section.help": "說明與關於",

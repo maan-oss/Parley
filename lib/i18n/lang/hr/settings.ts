@@ -103,7 +103,7 @@ export const hr: Translation<typeof en> = {
   "section.devices": "Povezani uređaji",
   "section.chats": "Razgovori",
   "section.notifications": "Obavijesti",
-  "section.appearance": "Izgled",
+  "section.appearance": "Jezici",
   "section.accessibility": "Pristupačnost",
   "section.storage": "Vaši podaci",
   "section.help": "Pomoć i o aplikaciji",

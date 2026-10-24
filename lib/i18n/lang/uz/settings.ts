@@ -90,7 +90,7 @@ export const uz: Translation<typeof en> = {
   "section.devices": "Ulangan qurilmalar",
   "section.chats": "Suhbatlar",
   "section.notifications": "Bildirishnomalar",
-  "section.appearance": "Ko‘rinish",
+  "section.appearance": "Tillar",
   "section.accessibility": "Qulayliklar",
   "section.storage": "Ma’lumotlaringiz",
   "section.help": "Yordam va ma’lumot",

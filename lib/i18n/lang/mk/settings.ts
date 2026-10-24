@@ -90,7 +90,7 @@ export const mk: Translation<typeof en> = {
   "section.devices": "Поврзани уреди",
   "section.chats": "Разговори",
   "section.notifications": "Известувања",
-  "section.appearance": "Изглед",
+  "section.appearance": "Јазици",
   "section.accessibility": "Пристапност",
   "section.storage": "Вашите податоци",
   "section.help": "Помош и за апликацијата",

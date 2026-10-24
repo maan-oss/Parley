@@ -90,7 +90,7 @@ export const kk: Translation<typeof en> = {
   "section.devices": "Байланысқан құрылғылар",
   "section.chats": "Чаттар",
   "section.notifications": "Хабарландырулар",
-  "section.appearance": "Сыртқы көрініс",
+  "section.appearance": "Тілдер",
   "section.accessibility": "Қолжетімділік",
   "section.storage": "Деректеріңіз",
   "section.help": "Анықтама және туралы",

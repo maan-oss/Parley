@@ -97,7 +97,7 @@ export const cs: Translation<typeof en> = {
   "section.devices": "Propojená zařízení",
   "section.chats": "Chaty",
   "section.notifications": "Oznámení",
-  "section.appearance": "Vzhled",
+  "section.appearance": "Jazyky",
   "section.accessibility": "Přístupnost",
   "section.storage": "Vaše data",
   "section.help": "Nápověda a o aplikaci",
