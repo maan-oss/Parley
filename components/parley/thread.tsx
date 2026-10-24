@@ -25,6 +25,7 @@ import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
 import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
+import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
 import { cn } from "@/lib/cn";
 import { EMOJI_QUICK, findWallpaper } from "@/lib/look";
 import { sameDay } from "@/lib/format";
@@ -179,6 +180,17 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [away, setAway] = useState<Id | null>(null);
   const [reachedEnd, setReachedEnd] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Clearing this chat (from its info, or the chat list) dissolves the messages on screen before they go.
+  useEffect(() => {
+    const onClear = (e: Event) => {
+      const req = (e as CustomEvent<ClearChatRequest>).detail;
+      if (req.chatId !== chatId) return;
+      req.claimed = true;
+      dissolveMessages(scrollRef.current, req.done);
+    };
+    window.addEventListener(CLEAR_CHAT_EVENT, onClear);
+    return () => window.removeEventListener(CLEAR_CHAT_EVENT, onClear);
+  }, [chatId]);
   const stageRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   // Whether the newest message is in view (within 80px of the end).
@@ -1420,6 +1432,48 @@ function scheduledLine(at: number, now: number, t: Translate, locale: string, cl
   return t("thread.scheduled.on", { day: new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }).format(at), time });
 }
 
+// Clearing a chat: the messages on screen break apart and fade, a few at a time, in about 0.6 s; then `done` runs and the
+// chat is cleared. Only what is in view moves (a long chat's older messages are not drawn), and the motion is skipped under
+// reduced motion. The animations are cancelled once `done` has run, so a row that stays (if the clear didn't go through)
+// comes back.
+function dissolveMessages(root: HTMLElement | null, done: () => void) {
+  const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bubbles: HTMLElement[] = [];
+  if (root && !reduce && typeof Element.prototype.animate === "function") {
+    const box = root.getBoundingClientRect();
+    for (const el of root.querySelectorAll<HTMLElement>("[data-bubble]")) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > box.top && r.top < box.bottom) bubbles.push(el);
+    }
+  }
+  if (!bubbles.length) {
+    done();
+    return;
+  }
+  const anims: Animation[] = [];
+  bubbles.forEach((el, i) => {
+    // A fixed scatter per message (no randomness between two clears of the same screen): a sine hash of its place.
+    const a = Math.abs(Math.sin((i + 1) * 12.9898) * 43758.5453) % 1;
+    const b = Math.abs(Math.sin((i + 1) * 78.233) * 24634.6345) % 1;
+    const dx = (a - 0.5) * 44;
+    const dy = -(6 + b * 16);
+    const rot = (b - 0.5) * 18;
+    anims.push(
+      el.animate(
+        [
+          { opacity: 1, transform: "translate(0px, 0px) rotate(0deg) scale(1)", filter: "blur(0px)" },
+          { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(0.9)`, filter: "blur(3px)" },
+        ],
+        { duration: 380, delay: Math.round(a * 220), easing: "cubic-bezier(0.4, 0, 0.9, 0.6)", fill: "forwards" },
+      ),
+    );
+  });
+  window.setTimeout(() => {
+    done();
+    window.setTimeout(() => anims.forEach((x) => x.cancel()), 500);
+  }, 620);
+}
+
 // The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding).
 const BAR_W = 7 * 40 + 6 * 2 + 12;
 const BAR_H = 52;
@@ -1470,7 +1524,9 @@ function FocusLayer({
   const { t, dir } = useI18n();
   const copyRef = useRef<HTMLDivElement>(null);
   const mine = focus?.message.senderId === state.me.id;
-  const mineReaction = focus ? Object.entries(focus.message.reactions).find(([, users]) => users.includes(state.me.id))?.[0] : undefined;
+  // The message as it is now: a reaction changes it while the row stays open, so the highlight and the lifted copy follow it.
+  const live = focus ? ((state.messages[focus.message.chatId] ?? []).find((m) => m.id === focus.message.id) ?? focus.message) : null;
+  const mineReaction = live ? Object.entries(live.reactions).find(([, users]) => users.includes(state.me.id))?.[0] : undefined;
   // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
   const menuH = 30 + items.length * 51 + items.filter((i) => i.divider).length * 13;
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
@@ -1489,7 +1545,7 @@ function FocusLayer({
     copy.style.maxWidth = "none";
     copy.style.width = `${place?.r.width ?? bubble.offsetWidth}px`;
     host.replaceChildren(copy);
-  }, [focus, lifted, place?.r.width]);
+  }, [focus, live, lifted, place?.r.width]);
 
   // Escape closes the reaction row on its own too (the menu handles its own).
   useEffect(() => {
@@ -1550,10 +1606,8 @@ function FocusLayer({
                     initial={{ opacity: 0, y: 8, scale: 0.6 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ ...spring, delay: 0.02 + i * 0.025 }}
-                    onClick={() => {
-                      onReact(e);
-                      onClose();
-                    }}
+                    // The row stays open after a tap, so a reaction can be taken back at once (the highlight follows it).
+                    onClick={() => onReact(e)}
                     className={cn(
                       "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.05] active:scale-90",
                       mineReaction === e && "bg-foreground/10 hover:bg-foreground/15",

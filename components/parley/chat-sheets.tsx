@@ -31,6 +31,7 @@ import { systemText } from "@/lib/notices";
 import type { Chat, Message, State } from "@/lib/types";
 import { openLockedChats, type PinResult } from "@/app/actions";
 import { sendFeedback, sendReportReason, type ReportReason } from "./feedback";
+import { clearChatWithDissolve } from "./clear-chat";
 import { useApp } from "./provider";
 import { partnerIn, type Choice, type ReportThen } from "./chat-controls";
 import { Avatar, Button, CharCount, Kbd, SectionLabel, Sheet, Spinner, Switch, fadeFast, popSpring, spring, useNow, useShake, Tick } from "./ui";
@@ -858,8 +859,10 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
     downloadLog(chat, lines, t);
     toast(t("info.exported"));
     if (thenClear) {
-      act({ type: "clear", chatId: chat.id });
-      toast(t("info.clear.done"));
+      clearChatWithDissolve(chat.id, () => {
+        act({ type: "clear", chatId: chat.id });
+        toast(t("info.clear.done"));
+      });
     }
     onClose();
   };

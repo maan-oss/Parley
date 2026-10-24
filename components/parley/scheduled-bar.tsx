@@ -83,7 +83,8 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
 
   return (
     // It floats over the chat with the composer, under the composer's own layer: a menu opened from the composer covers it.
-    <section aria-label={t("thread.schedule.barTitle")} className="glass-strong relative z-0 mb-2 flex flex-col gap-2 rounded-[20px] px-3.5 py-2.5 shadow-[0_18px_44px_-24px_rgb(0_0_0/0.45)]" data-scheduled-bar>
+    // It starts where the message box starts (past the + button and its gap: 48px and 8px) and ends where the box ends.
+    <section aria-label={t("thread.schedule.barTitle")} className="glass-strong relative z-0 mb-2 ms-14 flex flex-col gap-2 rounded-[20px] px-3.5 py-2.5 shadow-[0_18px_44px_-24px_rgb(0_0_0/0.45)]" data-scheduled-bar>
       <h3 className="flex items-center gap-2 text-[12.5px] font-medium text-muted-foreground">
         <Clock3 size={14} strokeWidth={2} aria-hidden /> {t("thread.schedule.barTitle")}
       </h3>

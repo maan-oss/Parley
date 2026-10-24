@@ -9,7 +9,7 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { startTransition, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff } from "lucide-react";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";
 import { paymentLine } from "@/lib/pay-text";
@@ -40,6 +40,27 @@ import { useLatch, whenIdle } from "./lazy";
 import { SIDEBAR_ITEMS } from "./shell";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
+
+// The icons of a chat's menu, each drawn at one size and weight, so a line reads the same whichever of a pair (Pin or Unpin,
+// Eye or EyeOff) it shows. The menu passes its own size; these keep to theirs.
+function menuIcon(Icon: LucideIcon): LucideIcon {
+  const Sized = (props: LucideProps) => <Icon {...props} size={18} strokeWidth={1.8} />;
+  return Sized as unknown as LucideIcon;
+}
+const MENU = {
+  shortcut: menuIcon(Zap),
+  favorite: menuIcon(Heart),
+  unfavorite: menuIcon(HeartOff),
+  pin: menuIcon(Pin),
+  unpin: menuIcon(PinOff),
+  mute: menuIcon(BellOff),
+  unmute: menuIcon(Bell),
+  read: menuIcon(Eye),
+  unread: menuIcon(EyeOff),
+  archive: menuIcon(Archive),
+  unarchive: menuIcon(ArchiveRestore),
+  delete: menuIcon(Trash2),
+};
 
 const ENGLISH = translator("en");
 
@@ -336,13 +357,13 @@ export function ChatList({ className, selectedId }: { className?: string; select
     const a = actionsFor(chat);
     const fav = isFavorite(state, chat);
     return [
-      { key: "shortcut", label: state.shortcuts.includes(chat.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: Zap, onSelect: () => toggleShortcut(chat.id) },
-      ...(canFavorite(state, chat) ? [{ key: "favorite", label: fav ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: fav ? HeartOff : Heart, onSelect: () => toggleFavorite(chat) }] : []),
-      { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, onSelect: a.pin },
-      { key: "mute", label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"), icon: isMuted(chat) ? Bell : BellOff, onSelect: a.mute },
-      { key: "read", label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"), icon: chat.unread ? Eye : EyeOff, onSelect: a.read },
-      ...(chat.locked ? [] : [{ key: "archive", label: chat.archived ? t("chats.row.unarchive") : t("chats.row.archive"), icon: chat.archived ? ArchiveRestore : Archive, divider: true, onSelect: a.archive }]),
-      { key: "delete", label: t("chats.row.delete"), icon: Trash2, danger: true, onSelect: a.remove },
+      { key: "shortcut", label: state.shortcuts.includes(chat.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: MENU.shortcut, onSelect: () => toggleShortcut(chat.id) },
+      ...(canFavorite(state, chat) ? [{ key: "favorite", label: fav ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: fav ? MENU.unfavorite : MENU.favorite, onSelect: () => toggleFavorite(chat) }] : []),
+      { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? MENU.unpin : MENU.pin, onSelect: a.pin },
+      { key: "mute", label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"), icon: isMuted(chat) ? MENU.unmute : MENU.mute, onSelect: a.mute },
+      { key: "read", label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"), icon: chat.unread ? MENU.read : MENU.unread, onSelect: a.read },
+      ...(chat.locked ? [] : [{ key: "archive", label: chat.archived ? t("chats.row.unarchive") : t("chats.row.archive"), icon: chat.archived ? MENU.unarchive : MENU.archive, divider: true, onSelect: a.archive }]),
+      { key: "delete", label: t("chats.row.delete"), icon: MENU.delete, danger: true, onSelect: a.remove },
     ];
   };
 
@@ -1247,7 +1268,8 @@ function ChatRow({
                 </span>
               )}
             </span>
-            <span className="mt-0.5 flex items-center gap-1.5 transition-[padding] duration-150 md:group-hover:pe-7 md:group-focus-within:pe-7">
+            {/* Nothing here changes on hover: the pin and the unread count keep their places (the options button sits above this line). */}
+            <span className="mt-0.5 flex items-center gap-1.5">
               <AnimatePresence initial={false} mode="popLayout">
                 {safety ? (
                   <motion.span key="safety" initial={false} className="flex min-w-0 flex-1 items-center gap-1.5">

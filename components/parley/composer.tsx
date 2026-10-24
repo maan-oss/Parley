@@ -176,6 +176,8 @@ const CANCEL_AT = 110;
 const LOCK_AT = 80;
 // How long a finger rests on the camera button before the camera turns on: longer than a tap, too short to notice.
 const NOTE_HOLD_DELAY = 180;
+// The emoji panel: a quick scale and fade from its corner, not a spring (which reads as slow over a panel this size).
+const PANEL_FADE = { duration: 0.14, ease: [0.22, 1, 0.36, 1] } as const;
 
 export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
@@ -1256,11 +1258,13 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               // On a phone the panel stands where the keyboard would, so the chat doesn't show through between it and the
               // message box: a surface of the page's own colour fills in behind both, down to the foot of the screen
               // (under the box, which sits a layer above), as the keyboard's own tray would.
-              className="absolute inset-x-0 bottom-full z-10 mb-2 origin-bottom md:end-auto md:z-30 md:w-[420px] md:origin-bottom-left rtl:md:origin-bottom-right"
-              initial={{ opacity: 0, y: 14, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.97, transition: fadeFast }}
-              transition={spring}
+              // It opens from the emoji button, to its right: its start edge sits where the button's does (past the + and its gap),
+              // and it grows from that corner in a quick scale and fade.
+              className="absolute start-14 end-0 bottom-full z-10 mb-2 origin-bottom-left rtl:origin-bottom-right md:end-auto md:z-30 md:w-[420px]"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96, transition: PANEL_FADE }}
+              transition={PANEL_FADE}
             >
               {!desktop && <span aria-hidden data-panel-tray className="absolute -inset-x-3 -top-5 -bottom-[480px] -z-10 bg-[linear-gradient(to_bottom,transparent,var(--background)_18px)]" />}
               <EmojiPanel
@@ -1378,7 +1382,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 transition={spring}
                 className="glass-strong hit-area relative grid size-12 shrink-0 place-items-center rounded-full text-foreground shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)] transition-transform duration-150 active:scale-90"
               >
-                <Plus size={24} strokeWidth={1.9} className={cn("transition-transform duration-300 ease-out", panel === "attach" && "rotate-45")} />
+                <Plus size={24} strokeWidth={1.9} className={cn("transition-transform duration-150 ease-out", panel === "attach" && "rotate-45")} />
               </motion.button>
             )}
           </AnimatePresence>

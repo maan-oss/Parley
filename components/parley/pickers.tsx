@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, Clock3, Forward, Hand, Heart, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, type StatusBackground } from "@/lib/look";
@@ -17,7 +17,7 @@ import { useApp } from "./provider";
 import { Avatar, Button, ForwardedManyIcon, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
 
 // The emoji tab and category highlights glide in a fraction of a second, so switching tabs never feels slow.
-const quick = { type: "tween", duration: 0.16, ease: [0.22, 1, 0.36, 1] } as const;
+const quick = { type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] } as const;
 import { MapArt, PinMark, mapSeed } from "./messages";
 import { nameList } from "./activity";
 import { StickerPanel, type StickerPick } from "./sticker-panel";
@@ -182,10 +182,10 @@ export function EmojiPanel({
     rememberTab(next);
     setTabState(next);
   };
-  const keep = (e: { preventDefault: () => void }) => e.preventDefault();
   return (
     // Nearly solid, so a bright photo behind it doesn't tint the emoji.
-    <div className="glass-strong flex flex-col overflow-hidden rounded-[22px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]" data-emoji-panel>
+    // The blur is off: the surface is nearly solid already, and a blurred panel is what made it slow to open.
+    <div className="glass-strong flex flex-col overflow-hidden rounded-[22px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]" data-emoji-panel>
       {tabs.length > 1 && (
         <div role="tablist" aria-label={t("thread.composer.emoji")} className="flex gap-1 border-b border-foreground/[0.07] p-1.5">
           {tabs.map((k) => (
@@ -218,9 +218,16 @@ export function EmojiPanel({
   );
 }
 
+const keep = (e: { preventDefault: () => void }) => e.preventDefault();
+
 function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   const { t, dir } = useI18n();
   const [q, setQ] = useState("");
+  // The latest onPick, read at the moment of a pick, so the grid doesn't need to be drawn again when it changes.
+  const onPickRef = useRef(onPick);
+  useLayoutEffect(() => {
+    onPickRef.current = onPick;
+  });
   const [recent, setRecent] = useState<string[]>(() => {
     try {
       const list = JSON.parse(readStore(RECENT_KEY) ?? "[]");
@@ -231,10 +238,10 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   });
   const [tone, setToneState] = useState(() => Math.min(5, Math.max(0, Number(readStore(TONE_KEY)) || 0)));
   const [toneOpen, setToneOpen] = useState(false);
-  const sections: (EmojiCategory | "recent")[] = [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES];
+  const sections = useMemo<(EmojiCategory | "recent")[]>(() => [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES], [recent.length]);
   const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
   const listRef = useRef<HTMLDivElement>(null);
-  const results = q.trim() ? searchEmoji(q) : null;
+  const results = useMemo(() => (q.trim() ? searchEmoji(q) : null), [q]);
 
   // Back where it was last time: the section the bar shows as current.
   useLayoutEffect(() => {
@@ -243,14 +250,14 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     if (list && el) list.scrollTop = offsetIn(list, el);
   }, []);
 
-  const pick = (e: string) => {
-    onPick(e);
+  const pick = useCallback((e: string) => {
+    onPickRef.current(e);
     setRecent((r) => {
       const next = [e, ...r.filter((x) => x !== e)].slice(0, 24);
       writeStore(RECENT_KEY, JSON.stringify(next));
       return next;
     });
-  };
+  }, []);
   const setTone = (n: number) => {
     setToneState(n);
     writeStore(TONE_KEY, String(n));
@@ -283,20 +290,44 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       }
     });
   };
-  const keep = (e: { preventDefault: () => void }) => e.preventDefault();
-  const cell = (e: string, key: string) => (
-    <button
-      key={key}
-      type="button"
-      onMouseDown={keep}
-      onClick={() => pick(e)}
-      className="grid aspect-square place-items-center rounded-xl text-[24px] leading-none transition-transform duration-100 hover:bg-foreground/[0.07] active:scale-[0.82]"
-      aria-label={t("thread.emoji.insert", { emoji: e })}
-    >
-      {e}
-    </button>
-  );
   const tonedHand = withTone({ char: "👋", words: "", tone: true }, tone);
+  // The emoji themselves. Drawn once per change of search, skin tone or recent list, not per tab highlight: switching
+  // the category re-renders only the bar above, never every emoji.
+  const grid = useMemo(() => {
+    const cell = (e: string, key: string) => (
+      <button
+        key={key}
+        type="button"
+        onMouseDown={keep}
+        onClick={() => pick(e)}
+        className="grid aspect-square place-items-center rounded-xl text-[24px] leading-none transition-transform duration-100 hover:bg-foreground/[0.07] active:scale-[0.82]"
+        aria-label={t("thread.emoji.insert", { emoji: e })}
+      >
+        {e}
+      </button>
+    );
+    if (results) {
+      return results.length ? (
+        <div className="grid grid-cols-8 gap-0.5 pt-2 md:grid-cols-9">{results.map((e) => cell(withTone(e, tone), e.char))}</div>
+      ) : (
+        <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
+          <p className="text-[14px] font-medium">{t("thread.emoji.noResults", { query: q.trim() })}</p>
+          <p className="text-[12.5px] text-muted-foreground">{t("thread.emoji.searchNote")}</p>
+        </div>
+      );
+    }
+    return sections.map((c) => (
+      // Only the sections on screen are laid out and painted (content-visibility), so opening the panel is quick.
+      <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className="[content-visibility:auto] [contain-intrinsic-size:auto_240px]">
+        <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase backdrop-blur-sm">
+          {t(CATEGORY_NAMES[c])}
+        </h4>
+        <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">
+          {c === "recent" ? recent.map((e, i) => cell(e, `r-${i}-${e}`)) : EMOJI[c].map((e) => cell(withTone(e, tone), e.char))}
+        </div>
+      </section>
+    ));
+  }, [results, sections, recent, tone, pick, q, t]);
 
   return (
     <div className="flex h-full flex-col">
@@ -381,27 +412,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
         </div>
       )}
       <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir}>
-        {results ? (
-          results.length ? (
-            <div className="grid grid-cols-8 gap-0.5 pt-2 md:grid-cols-9">{results.map((e) => cell(withTone(e, tone), e.char))}</div>
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
-              <p className="text-[14px] font-medium">{t("thread.emoji.noResults", { query: q.trim() })}</p>
-              <p className="text-[12.5px] text-muted-foreground">{t("thread.emoji.searchNote")}</p>
-            </div>
-          )
-        ) : (
-          sections.map((c) => (
-            <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])}>
-              <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase backdrop-blur-sm">
-                {t(CATEGORY_NAMES[c])}
-              </h4>
-              <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">
-                {c === "recent" ? recent.map((e, i) => cell(e, `r-${i}-${e}`)) : EMOJI[c].map((e) => cell(withTone(e, tone), e.char))}
-              </div>
-            </section>
-          ))
-        )}
+        {grid}
       </div>
     </div>
   );
