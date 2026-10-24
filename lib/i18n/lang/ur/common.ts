@@ -35,6 +35,7 @@ export const ur: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "انگریزی",
   "languageName.hi": "ہندی",
   "languageName.es": "ہسپانوی",

@@ -35,6 +35,7 @@ export const ps: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "انګلیسي",
   "languageName.hi": "هندي",
   "languageName.es": "هسپانوي",

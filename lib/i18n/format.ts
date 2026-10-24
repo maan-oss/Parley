@@ -103,7 +103,8 @@ function build(lang: Lang, timeZone?: string): Formatters {
     bytes(n) {
       if (n < 1024) return t(lang, "common.size.bytes", { n: whole.format(n) });
       if (n < 1024 * 1024) return t(lang, "common.size.kilobytes", { n: whole.format(n / 1024) });
-      return t(lang, "common.size.megabytes", { n: tenths.format(n / 1024 / 1024) });
+      if (n < 1024 * 1024 * 1024) return t(lang, "common.size.megabytes", { n: tenths.format(n / 1024 / 1024) });
+      return t(lang, "common.size.gigabytes", { n: tenths.format(n / 1024 / 1024 / 1024) });
     },
     date: (ts) => fullDate.format(ts),
     number: (n) => count.format(n),

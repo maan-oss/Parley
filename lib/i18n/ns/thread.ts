@@ -337,7 +337,7 @@ export const en = {
   "stickerMaker.cutFailed": "Cut out isn’t available on this device, so it stays rounded.",
   "stickerMaker.outline": "White outline",
   "stickerMaker.send": "Send sticker",
-  "wallpaper.title": "Chat theme",
+  "wallpaper.title": "Theme",
   "wallpaper.applied": "{name} applied",
   "wallpaper.chatOnly": "Chat themes apply to this chat only.",
   "wallpaper.defaultHint": "Used for chats without their own theme.",

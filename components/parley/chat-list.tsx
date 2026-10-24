@@ -743,7 +743,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       {decisions.sheets}
       <FeedbackSheet open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
 
-      <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} title={t("chats.title")} />
+      <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? chatItems(menu.chat) : []} anchor={menu ? { x: menu.x, y: menu.y } : null} title={menu?.chat.name} />
     </aside>
   );

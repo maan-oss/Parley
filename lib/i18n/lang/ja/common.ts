@@ -35,6 +35,7 @@ export const ja: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "英語",
   "languageName.hi": "ヒンディー語",
   "languageName.es": "スペイン語",

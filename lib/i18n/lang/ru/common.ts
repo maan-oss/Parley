@@ -35,6 +35,7 @@ export const ru: Translation<typeof en> = {
   "size.bytes": "{n} Б",
   "size.kilobytes": "{n} КБ",
   "size.megabytes": "{n} МБ",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "Английский",
   "languageName.hi": "Хинди",
   "languageName.es": "Испанский",

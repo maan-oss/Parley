@@ -35,6 +35,7 @@ export const uz: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "Ingliz tili",
   "languageName.hi": "Hind tili",
   "languageName.es": "Ispan tili",

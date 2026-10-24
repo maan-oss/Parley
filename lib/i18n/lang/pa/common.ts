@@ -35,6 +35,7 @@ export const pa: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "ਅੰਗਰੇਜ਼ੀ",
   "languageName.hi": "ਹਿੰਦੀ",
   "languageName.es": "ਸਪੇਨੀ",

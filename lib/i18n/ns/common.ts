@@ -37,6 +37,7 @@ export const en = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB",
   "languageName.en": "English",
   "languageName.hi": "Hindi",
   "languageName.es": "Spanish",

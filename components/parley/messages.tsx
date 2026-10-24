@@ -2043,6 +2043,26 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
   );
 }
 
+const DOC_KINDS: Record<string, { color: string }> = {
+  PDF: { color: "#E5484D" },
+  DOC: { color: "#2F6FEB" },
+  DOCX: { color: "#2F6FEB" },
+  ODT: { color: "#2F6FEB" },
+  RTF: { color: "#2F6FEB" },
+  XLS: { color: "#1F9D55" },
+  XLSX: { color: "#1F9D55" },
+  CSV: { color: "#1F9D55" },
+  ODS: { color: "#1F9D55" },
+  PPT: { color: "#E8590C" },
+  PPTX: { color: "#E8590C" },
+  ODP: { color: "#E8590C" },
+  TXT: { color: "#6B6F76" },
+  MD: { color: "#6B6F76" },
+  ZIP: { color: "#8E6BD8" },
+  RAR: { color: "#8E6BD8" },
+  "7Z": { color: "#8E6BD8" },
+};
+
 // A document: its type and name in a panel that opens it, a button to save it, then the size and the time.
 function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: boolean; className?: string; restricted: boolean }) {
   const { t, format } = useI18n();
@@ -2056,9 +2076,14 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
   const name = m.meta.name ?? t("thread.preview.document");
   const ext = (/\.([a-z0-9]{1,5})$/i.exec(m.meta.name ?? "")?.[1] ?? "").toUpperCase();
   const details = [m.meta.pages ? t("thread.doc.pages", { count: m.meta.pages }) : null, ext || null, m.meta.size ? format.bytes(m.meta.size) : null].filter(Boolean).join(" · ");
+  // Each kind of file has its own colour, so a PDF, a sheet and a text file read apart at a glance.
+  const kind = DOC_KINDS[ext];
   const face = (
     <>
-      <span className={cn("relative grid h-[46px] w-[38px] shrink-0 place-items-center rounded-[9px]", mine ? "bg-white/15" : "metal")}>
+      <span
+        className={cn("group-hover/doc:-translate-y-0.5 relative grid h-[46px] w-[38px] shrink-0 place-items-center rounded-[9px] transition-transform duration-base", !kind && (mine ? "bg-white/15" : "metal"))}
+        style={kind ? { background: kind.color, color: "#fff" } : undefined}
+      >
         <FileText size={19} strokeWidth={1.7} className={ext ? "-mt-3" : undefined} />
         {ext && <span className="absolute inset-x-0 bottom-[6px] text-center text-[8.5px] leading-none font-bold tracking-[0.04em]">{ext}</span>}
       </span>
@@ -2066,7 +2091,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
     </>
   );
   return (
-    <div ref={nearRef} className="flex w-[272px] max-w-full flex-col">
+    <div ref={nearRef} className="group/doc flex w-[272px] max-w-full flex-col">
       <div className={cn("flex items-center gap-1 rounded-[15px] p-1", mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", className)}>
         {m.meta.src && !out ? (
           <a

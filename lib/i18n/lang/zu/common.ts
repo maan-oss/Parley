@@ -35,6 +35,7 @@ export const zu: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "isiNgisi",
   "languageName.hi": "isiHindi",
   "languageName.es": "isiSpanish",

@@ -35,6 +35,7 @@ export const zhCN: Translation<typeof en> = {
   "size.bytes": "{n} B",
   "size.kilobytes": "{n} KB",
   "size.megabytes": "{n} MB",
+  "size.gigabytes": "{n} GB", // en
   "languageName.en": "英语",
   "languageName.hi": "印地语",
   "languageName.es": "西班牙语",
