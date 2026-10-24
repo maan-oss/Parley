@@ -27,7 +27,7 @@ export type CallResult = "answered" | "missed" | "declined";
 export type ThemeMode = "light";
 export type Disappearing = "off" | "24h" | "7d" | "90d";
 // The short sounds an incoming message can play. Each is made with the Web Audio API (components/parley/tones.ts).
-export type ToneName = "glass" | "pop" | "chime" | "drop";
+export type ToneName = "glass" | "pop" | "chime" | "drop" | "silent";
 // When media from other people loads by itself, kind by kind: on mobile data and on Wi-Fi ("cellular", the name it had
 // before the two lists), on Wi-Fi only, on mobile data only, or only when tapped (lib/auto-download.ts reads them).
 export type AutoDownload = "cellular" | "wifi" | "mobileOnly" | "never";

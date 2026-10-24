@@ -351,6 +351,8 @@ export const ps: Translation<typeof en> = {
   "tone.chimeHint": "درې پورته غږونه",
   "tone.drop": "څاڅکی",
   "tone.dropHint": "د اوبو یو ښکته څاڅکی",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "ستاسو حساب لپاره خوندي شوي",
   "storage.chats": "چټونه",
   "storage.texts": "متنی پیغامونه",

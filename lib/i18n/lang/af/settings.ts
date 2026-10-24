@@ -351,6 +351,8 @@ export const af: Translation<typeof en> = {
   "tone.chimeHint": "Drie opstygende note",
   "tone.drop": "Druppel",
   "tone.dropHint": "’n Vallende waterdruppel",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Gestoor vir u rekening",
   "storage.chats": "Kletse",
   "storage.texts": "Teksboodskappe",

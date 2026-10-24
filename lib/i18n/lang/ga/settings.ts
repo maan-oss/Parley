@@ -363,6 +363,8 @@ export const ga: Translation<typeof en> = {
   "tone.chimeHint": "Trí nóta ag ardú",
   "tone.drop": "Braon",
   "tone.dropHint": "Braon uisce ag titim",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Sábháilte ar do chuntas",
   "storage.chats": "Comhráite",
   "storage.texts": "Teachtaireachtaí téacs",

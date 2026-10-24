@@ -351,6 +351,8 @@ export const hu: Translation<typeof en> = {
   "tone.chimeHint": "Három emelkedő hang",
   "tone.drop": "Csepp",
   "tone.dropHint": "Lehulló vízcsepp hangja",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Az Ön fiókjában mentve",
   "storage.chats": "Csevegések",
   "storage.texts": "Szöveges üzenetek",

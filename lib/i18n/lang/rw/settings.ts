@@ -351,6 +351,8 @@ export const rw: Translation<typeof en> = {
   "tone.chimeHint": "Amanota atatu azamuka",
   "tone.drop": "Drop",
   "tone.dropHint": "Igitonyanga cy’amazi kigwa",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Bibitswe ku konti yawe",
   "storage.chats": "Ibiganiro",
   "storage.texts": "Ubutumwa bwanditse",

@@ -359,6 +359,8 @@ export const sr: Translation<typeof en> = {
   "tone.chimeHint": "Tri tona koja rastu",
   "tone.drop": "Kap",
   "tone.dropHint": "Padajuća kap vode",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Sačuvano za vaš nalog",
   "storage.chats": "Razgovori",
   "storage.texts": "Tekstualne poruke",

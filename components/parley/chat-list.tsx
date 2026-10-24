@@ -481,7 +481,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
 
       {view === "chats" && hasChats ? (
         <div
-          className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-3 md:px-5"
+          className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-3 pb-5 md:px-5"
           role="tablist"
           aria-label={t("chats.filter.label")}
           // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
@@ -906,7 +906,8 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
               </span>
             )}
           </span>
-          <span className="mt-0.5 flex items-center gap-1.5 md:group-hover:pe-7 md:group-focus-within:pe-7">
+          {/* The room for the row's options button is always kept on desktop, so hovering moves nothing. */}
+          <span className="mt-0.5 flex items-center gap-1.5 md:pe-7">
             {scam && (
               <span data-scam-tag className="inline-flex shrink-0 items-center gap-1 rounded-full bg-(--danger)/10 px-1.5 py-px text-[11px] leading-[16px] font-semibold text-(--danger)">
                 <ShieldAlert size={11} strokeWidth={2.2} aria-hidden />

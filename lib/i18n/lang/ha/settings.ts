@@ -351,6 +351,8 @@ export const ha: Translation<typeof en> = {
   "tone.chimeHint": "Bayanai uku masu hawa",
   "tone.drop": "Digo",
   "tone.dropHint": "Digon ruwa mai faɗuwa",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "An adana don asusunku",
   "storage.chats": "Hirarraki",
   "storage.texts": "Saƙonnin rubutu",

@@ -355,6 +355,8 @@ export const lv: Translation<typeof en> = {
   "tone.chimeHint": "Trīs augošas notis",
   "tone.drop": "Piles",
   "tone.dropHint": "Krītoša ūdens piles",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Saglabāts jūsu kontam",
   "storage.chats": "Tērzēšanas",
   "storage.texts": "Teksta ziņas",

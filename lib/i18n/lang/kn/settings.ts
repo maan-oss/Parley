@@ -351,6 +351,8 @@ export const kn: Translation<typeof en> = {
   "tone.chimeHint": "ಮೂರು ಏರುವ ಸ್ವರಗಳು",
   "tone.drop": "ಡ್ರಾಪ್",
   "tone.dropHint": "ಇಳಿಯುವ ನೀರಿನ ಹನಿ",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "ನಿಮ್ಮ ಖಾತೆಗಾಗಿ ಉಳಿಸಲಾಗಿದೆ",
   "storage.chats": "ಚಾಟ್‌ಗಳು",
   "storage.texts": "ಪಠ್ಯ ಸಂದೇಶಗಳು",

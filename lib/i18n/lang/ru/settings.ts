@@ -367,6 +367,8 @@ export const ru: Translation<typeof en> = {
   "tone.chimeHint": "Три восходящие ноты",
   "tone.drop": "Капля",
   "tone.dropHint": "Падающая капля воды",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Сохранено для вашего аккаунта",
   "storage.chats": "Чаты",
   "storage.texts": "Текстовые сообщения",

@@ -351,6 +351,8 @@ export const mk: Translation<typeof en> = {
   "tone.chimeHint": "Три растечки тонови",
   "tone.drop": "Капка",
   "tone.dropHint": "Паѓачка капка вода",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Зачувано за вашата сметка",
   "storage.chats": "Разговори",
   "storage.texts": "Текстуални пораки",

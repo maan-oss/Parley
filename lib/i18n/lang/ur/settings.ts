@@ -351,6 +351,8 @@ export const ur: Translation<typeof en> = {
   "tone.chimeHint": "تین بڑھتے ہوئے سُر",
   "tone.drop": "ڈراپ",
   "tone.dropHint": "پانی کی گرتی ہوئی بوند",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "آپ کے اکاؤنٹ کے لیے محفوظ",
   "storage.chats": "چیٹس",
   "storage.texts": "متنی پیغامات",

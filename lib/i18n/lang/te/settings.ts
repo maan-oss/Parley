@@ -351,6 +351,8 @@ export const te: Translation<typeof en> = {
   "tone.chimeHint": "మూడు పైకి లేచే స్వరాలు",
   "tone.drop": "డ్రాప్",
   "tone.dropHint": "కిందకు పడే నీటి బొట్టు",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "మీ ఖాతాకు సేవ్ చేయబడింది",
   "storage.chats": "చాట్‌లు",
   "storage.texts": "టెక్స్ట్ మెసేజ్‌లు",

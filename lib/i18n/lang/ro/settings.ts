@@ -359,6 +359,8 @@ export const ro: Translation<typeof en> = {
   "tone.chimeHint": "Trei note ascendente",
   "tone.drop": "Picătură",
   "tone.dropHint": "O picătură de apă care cade",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Salvat pentru contul dumneavoastră",
   "storage.chats": "Conversații",
   "storage.texts": "Mesaje text",

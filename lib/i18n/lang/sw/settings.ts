@@ -351,6 +351,8 @@ export const sw: Translation<typeof en> = {
   "tone.chimeHint": "Noti tatu zinazopanda",
   "tone.drop": "Tone",
   "tone.dropHint": "Tone la maji linaloanguka",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Imehifadhiwa kwa akaunti yako",
   "storage.chats": "Mazungumzo",
   "storage.texts": "Ujumbe wa maandishi",

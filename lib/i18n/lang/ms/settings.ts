@@ -351,6 +351,8 @@ export const ms: Translation<typeof en> = {
   "tone.chimeHint": "Tiga nota naik",
   "tone.drop": "Titisan",
   "tone.dropHint": "Titisan air jatuh",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Disimpan untuk akaun anda",
   "storage.chats": "Sembang",
   "storage.texts": "Mesej teks",

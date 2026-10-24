@@ -351,6 +351,8 @@ export const kk: Translation<typeof en> = {
   "tone.chimeHint": "Үш көтерілетін нота",
   "tone.drop": "Тамшы",
   "tone.dropHint": "Құлап түсетін су тамшысы",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Аккаунтыңызда сақталған",
   "storage.chats": "Чаттар",
   "storage.texts": "Мәтіндік хабарлар",

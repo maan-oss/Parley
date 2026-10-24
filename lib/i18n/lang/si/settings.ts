@@ -351,6 +351,8 @@ export const si: Translation<typeof en> = {
   "tone.chimeHint": "නැගෙන නෝට් තුනක්",
   "tone.drop": "බිංදුව",
   "tone.dropHint": "වැටෙන ජල බිංදුවක්",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "ඔබේ ගිණුම සඳහා සුරකින ලදී",
   "storage.chats": "චැට්",
   "storage.texts": "පෙළ පණිවිඩ",

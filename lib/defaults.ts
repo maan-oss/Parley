@@ -24,7 +24,7 @@ export function defaultSettings(): Settings {
     notifications: { messages: true, groups: true, calls: true, previews: false, sounds: true, reactions: false },
     listFilter: "all",
     tone: "glass",
-    defaultDisappearing: "off",
+    defaultDisappearing: "7d",
     callLogKeep: "off",
     fullQualityPhotos: false,
     keepArchived: true,

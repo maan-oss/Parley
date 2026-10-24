@@ -351,6 +351,8 @@ export const et: Translation<typeof en> = {
   "tone.chimeHint": "Kolm tõusvat nooti",
   "tone.drop": "Tilk",
   "tone.dropHint": "Langev veepiisk",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Salvestatud teie kontole",
   "storage.chats": "Vestlused",
   "storage.texts": "Tekstisõnumid",

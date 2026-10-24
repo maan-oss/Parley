@@ -10,6 +10,7 @@ export const TONES: { id: ToneName; label: Key; hint: Key }[] = [
   { id: "pop", label: "settings.tone.pop", hint: "settings.tone.popHint" },
   { id: "chime", label: "settings.tone.chime", hint: "settings.tone.chimeHint" },
   { id: "drop", label: "settings.tone.drop", hint: "settings.tone.dropHint" },
+  { id: "silent", label: "settings.tone.silent", hint: "settings.tone.silentHint" },
 ];
 
 let ctx: AudioContext | null = null;
@@ -69,6 +70,9 @@ function schedule(c: AudioContext, name: ToneName) {
       break;
     case "drop":
       note(c, out, t, { type: "sine", from: 1250, to: 380, glide: 0.16, peak: 0.3, length: 0.24 });
+      break;
+    case "silent":
+      // No sound: the message still arrives and is shown.
       break;
   }
 }

@@ -351,6 +351,8 @@ export const zhTW: Translation<typeof en> = {
   "tone.chimeHint": "三個上揚的音符",
   "tone.drop": "水滴",
   "tone.dropHint": "一滴下墜的水滴聲",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "已儲存於你的帳號",
   "storage.chats": "聊天",
   "storage.texts": "文字訊息",

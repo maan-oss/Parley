@@ -367,6 +367,8 @@ export const uk: Translation<typeof en> = {
   "tone.chimeHint": "Три висхідні ноти",
   "tone.drop": "Крапля",
   "tone.dropHint": "Звук падаючої водяної краплі",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Збережено для вашого облікового запису",
   "storage.chats": "Чати",
   "storage.texts": "Текстові повідомлення",

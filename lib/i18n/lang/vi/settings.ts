@@ -351,6 +351,8 @@ export const vi: Translation<typeof en> = {
   "tone.chimeHint": "Ba nốt đi lên",
   "tone.drop": "Giọt nước",
   "tone.dropHint": "Một giọt nước rơi xuống",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Được lưu cho tài khoản của bạn",
   "storage.chats": "Trò chuyện",
   "storage.texts": "Tin nhắn văn bản",

@@ -351,6 +351,8 @@ export const uz: Translation<typeof en> = {
   "tone.chimeHint": "Uchta ko‘tariluvchi nota",
   "tone.drop": "Tomchi",
   "tone.dropHint": "Pastga tushayotgan suv tomchisi",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Hisobingiz uchun saqlangan",
   "storage.chats": "Suhbatlar",
   "storage.texts": "Matnli xabarlar",

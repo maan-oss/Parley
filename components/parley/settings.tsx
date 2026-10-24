@@ -6,7 +6,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, Video, ImageUp, IndianRupee, type LucideIcon,
+  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, Video, ImageUp, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
@@ -169,7 +169,6 @@ function SettingsHome({ selected }: { selected?: string }) {
             {row("chats", MessageCircle, t("settings.home.chatsSub"))}
             {row("notifications", Bell, t("settings.home.notificationsSub"))}
             {row("storage", Database, t("settings.home.storageMediaSub"))}
-            {row("payments", IndianRupee, t("settings.home.paymentsSub"))}
           </Group>
           <Group>
             {row("accessibility", Accessibility, t("settings.home.accessibilitySub"))}

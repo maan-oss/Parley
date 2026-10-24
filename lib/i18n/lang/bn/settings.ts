@@ -351,6 +351,8 @@ export const bn: Translation<typeof en> = {
   "tone.chimeHint": "তিনটি ওঠা সুর",
   "tone.drop": "ড্রপ",
   "tone.dropHint": "পড়ে যাওয়া জলের ফোঁটা",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "আপনার অ্যাকাউন্টের জন্য সংরক্ষিত",
   "storage.chats": "চ্যাট",
   "storage.texts": "টেক্সট মেসেজ",

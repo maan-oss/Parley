@@ -352,6 +352,8 @@ export const gu: Translation<typeof en> = {
   "tone.chimeHint": "ત્રણ ઊંચે જતા સૂર",
   "tone.drop": "ડ્રૉપ",
   "tone.dropHint": "નીચે પડતા પાણીનું ટીપું",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "તમારા ખાતા માટે સેવ થયેલું",
   "storage.chats": "ચૅટ",
   "storage.texts": "લખાણવાળા મેસેજ",

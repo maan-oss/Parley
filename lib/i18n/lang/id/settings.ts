@@ -351,6 +351,8 @@ export const id: Translation<typeof en> = {
   "tone.chimeHint": "Tiga nada naik",
   "tone.drop": "Tetes",
   "tone.dropHint": "Bunyi tetesan air yang turun",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Tersimpan untuk akun Anda",
   "storage.chats": "Chat",
   "storage.texts": "Pesan teks",

@@ -351,6 +351,8 @@ export const pa: Translation<typeof en> = {
   "tone.chimeHint": "ਤਿੰਨ ਉੱਪਰ ਜਾਂਦੇ ਸੁਰ",
   "tone.drop": "ਡ੍ਰਾਪ",
   "tone.dropHint": "ਪਾਣੀ ਦੀ ਬੂੰਦ ਡਿੱਗਣ ਵਰਗੀ",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "ਤੁਹਾਡੇ ਖਾਤੇ ਲਈ ਸੇਵ ਹੈ",
   "storage.chats": "ਚੈਟਾਂ",
   "storage.texts": "ਟੈਕਸਟ ਸੁਨੇਹੇ",

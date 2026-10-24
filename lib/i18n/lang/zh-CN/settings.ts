@@ -351,6 +351,8 @@ export const zhCN: Translation<typeof en> = {
   "tone.chimeHint": "三个上扬的音符",
   "tone.drop": "水滴",
   "tone.dropHint": "一滴下落的水滴声",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "已保存到你的账户",
   "storage.chats": "聊天",
   "storage.texts": "文字消息",

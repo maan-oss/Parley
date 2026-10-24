@@ -351,6 +351,8 @@ export const el: Translation<typeof en> = {
   "tone.chimeHint": "Τρεις ανερχόμενες νότες",
   "tone.drop": "Σταγόνα",
   "tone.dropHint": "Μια πέφτουσα σταγόνα νερού",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Αποθηκευμένα για τον λογαριασμό σας",
   "storage.chats": "Συνομιλίες",
   "storage.texts": "Μηνύματα κειμένου",

@@ -351,6 +351,8 @@ export const da: Translation<typeof en> = {
   "tone.chimeHint": "Tre stigende toner",
   "tone.drop": "Dråbe",
   "tone.dropHint": "En faldende vanddråbe",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Gemt for din konto",
   "storage.chats": "Chats",
   "storage.texts": "Tekstbeskeder",

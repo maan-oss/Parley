@@ -351,6 +351,8 @@ export const bg: Translation<typeof en> = {
   "tone.chimeHint": "Три изкачващи се тона",
   "tone.drop": "Капка",
   "tone.dropHint": "Падаща водна капка",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Запазено за вашия акаунт",
   "storage.chats": "Чатове",
   "storage.texts": "Текстови съобщения",

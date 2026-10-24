@@ -351,6 +351,8 @@ export const fa: Translation<typeof en> = {
   "tone.chimeHint": "سه نت صعودی",
   "tone.drop": "قطره",
   "tone.dropHint": "صدای افتادن قطره آب",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "ذخیره‌شده برای حساب شما",
   "storage.chats": "گفتگوها",
   "storage.texts": "پیام‌های متنی",

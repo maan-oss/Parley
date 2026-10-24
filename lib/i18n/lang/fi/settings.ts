@@ -351,6 +351,8 @@ export const fi: Translation<typeof en> = {
   "tone.chimeHint": "Kolme nousevaa säveltä",
   "tone.drop": "Pisara",
   "tone.dropHint": "Putoava vesipisara",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Tallennettu tilillenne",
   "storage.chats": "Keskustelut",
   "storage.texts": "Tekstiviestit",

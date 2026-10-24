@@ -351,6 +351,8 @@ export const ky: Translation<typeof en> = {
   "tone.chimeHint": "Үч көтөрүлгөн нота",
   "tone.drop": "Тамчы",
   "tone.dropHint": "Төмөн түшкөн суу тамчысы",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Аккаунтуңуз үчүн сакталган",
   "storage.chats": "Чаттар",
   "storage.texts": "Текст билдирүүлөр",

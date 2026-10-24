@@ -351,6 +351,8 @@ export const ja: Translation<typeof en> = {
   "tone.chimeHint": "上がる 3 つの音",
   "tone.drop": "ドロップ",
   "tone.dropHint": "落ちる水滴の音",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "アカウントに保存されています",
   "storage.chats": "チャット",
   "storage.texts": "テキストメッセージ",

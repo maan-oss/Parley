@@ -351,6 +351,8 @@ export const fil: Translation<typeof en> = {
   "tone.chimeHint": "Tatlong tumataas na nota",
   "tone.drop": "Drop",
   "tone.dropHint": "Bumababang patak ng tubig",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Naka-save para sa iyong account",
   "storage.chats": "Mga chat",
   "storage.texts": "Mga text message",

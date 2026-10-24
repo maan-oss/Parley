@@ -351,6 +351,8 @@ export const he: Translation<typeof en> = {
   "tone.chimeHint": "שלושה צלילים עולים",
   "tone.drop": "טיפה",
   "tone.dropHint": "טיפת מים שנופלת",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "שמור לחשבון שלך",
   "storage.chats": "צ'אטים",
   "storage.texts": "הודעות טקסט",

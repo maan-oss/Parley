@@ -351,6 +351,8 @@ export const zu: Translation<typeof en> = {
   "tone.chimeHint": "Amanothi amathathu akhuphukayo",
   "tone.drop": "Iconsi",
   "tone.dropHint": "Iconsi lamanzi elehlayo",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Kugcinelwe i-akhawunti yakho",
   "storage.chats": "Izingxoxo",
   "storage.texts": "Imilayezo yombhalo",

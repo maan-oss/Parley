@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type KeyboardEvent } from "react";
-import { Check, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
 import type { ChatFolder, Id } from "@/lib/types";
@@ -50,19 +50,28 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
 
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-      <label className="field flex flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
-        <span className="text-[12.5px] font-medium text-muted-foreground">{t("chats.folders.name")}</span>
+      <div className="field relative flex h-14 items-center rounded-2xl">
         <input
+          id="folder-name"
           autoFocus
           value={name}
           onChange={(e) => setName(e.target.value.slice(0, FOLDER_NAME_MAX))}
           onKeyDown={onKey}
           maxLength={FOLDER_NAME_MAX}
-          aria-label={t("chats.folders.name")}
           dir="auto"
-          className="w-full bg-transparent text-[16px] leading-snug outline-none placeholder:text-muted-foreground"
+          placeholder=" "
+          className="peer h-full min-w-0 flex-1 bg-transparent ps-4 pe-4 pt-[19px] pb-[5px] text-[16px] outline-none placeholder:text-transparent"
         />
-      </label>
+        <label
+          htmlFor="folder-name"
+          className={cn(
+            "pointer-events-none absolute start-4 top-1/2 max-w-[calc(100%-2rem)] origin-[0_50%] -translate-y-1/2 truncate text-[16px] text-muted-foreground transition-[top,scale,color] duration-150 ease-out rtl:origin-[100%_50%]",
+            name ? "top-[17px] scale-[0.74]" : "peer-focus:top-[17px] peer-focus:scale-[0.74]",
+          )}
+        >
+          {t("chats.folders.name")}
+        </label>
+      </div>
 
       <div className="flex flex-col gap-2">
         <SectionLabel>{t("chats.folders.chats")}</SectionLabel>
@@ -108,7 +117,7 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
           {t("common.cancel")}
         </Button>
         <Button disabled={!valid} onClick={save}>
-          <Check size={16} strokeWidth={2.2} aria-hidden /> {t("common.save")}
+          {t("common.save")}
         </Button>
       </div>
       {folder && (

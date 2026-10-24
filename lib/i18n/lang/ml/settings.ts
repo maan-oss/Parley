@@ -351,6 +351,8 @@ export const ml: Translation<typeof en> = {
   "tone.chimeHint": "ഉയരുന്ന മൂന്ന് നോട്ടുകൾ",
   "tone.drop": "ഡ്രോപ്പ്",
   "tone.dropHint": "താഴേക്ക് വീഴുന്ന ഒരു വെള്ളത്തുള്ളി",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "നിങ്ങളുടെ അക്കൗണ്ടിനായി സേവ് ചെയ്തത്",
   "storage.chats": "ചാറ്റുകൾ",
   "storage.texts": "ടെക്സ്റ്റ് സന്ദേശങ്ങൾ",

@@ -351,6 +351,8 @@ export const sq: Translation<typeof en> = {
   "tone.chimeHint": "Tre nota në rritje",
   "tone.drop": "Pikë",
   "tone.dropHint": "Një pikë uji që bie",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Ruajtur për llogarinë tuaj",
   "storage.chats": "Bisedat",
   "storage.texts": "Mesazhet me tekst",

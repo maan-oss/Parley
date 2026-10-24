@@ -351,6 +351,8 @@ export const ta: Translation<typeof en> = {
   "tone.chimeHint": "மூன்று மேலெழும் சுரங்கள்",
   "tone.drop": "சொட்டு",
   "tone.dropHint": "விழும் நீர்த்துளி ஒலி",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "உங்கள் கணக்கிற்காகச் சேமிக்கப்பட்டது",
   "storage.chats": "உரையாடல்கள்",
   "storage.texts": "உரைச் செய்திகள்",

@@ -351,6 +351,8 @@ export const tr: Translation<typeof en> = {
   "tone.chimeHint": "Üç yükselen nota",
   "tone.drop": "Damla",
   "tone.dropHint": "Düşen bir su damlası",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Hesabınız için saklanıyor",
   "storage.chats": "Sohbetler",
   "storage.texts": "Metin mesajları",

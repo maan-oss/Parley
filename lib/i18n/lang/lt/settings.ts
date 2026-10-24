@@ -359,6 +359,8 @@ export const lt: Translation<typeof en> = {
   "tone.chimeHint": "Trys kylantys garsai",
   "tone.drop": "Lašas",
   "tone.dropHint": "Krintantis vandens lašas",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Išsaugota jūsų paskyrai",
   "storage.chats": "Pokalbiai",
   "storage.texts": "Tekstinės žinutės",

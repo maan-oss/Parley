@@ -351,6 +351,8 @@ export const th: Translation<typeof en> = {
   "tone.chimeHint": "โน้ตสามตัวที่ไล่ขึ้น",
   "tone.drop": "หยดน้ำ",
   "tone.dropHint": "เสียงหยดน้ำที่ตกลง",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "บันทึกไว้สำหรับบัญชีของคุณ",
   "storage.chats": "แชท",
   "storage.texts": "ข้อความตัวอักษร",

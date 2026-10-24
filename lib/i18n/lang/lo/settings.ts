@@ -351,6 +351,8 @@ export const lo: Translation<typeof en> = {
   "tone.chimeHint": "ສາມໂນດທີ່ສູງຂຶ້ນ",
   "tone.drop": "ຢອດ",
   "tone.dropHint": "ສຽງຢອດນ້ຳທີ່ຕົກລົງ",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "ເກັບໄວ້ສຳລັບບັນຊີຂອງທ່ານ",
   "storage.chats": "ແຊັດ",
   "storage.texts": "ຂໍ້ຄວາມຕົວໜັງສື",

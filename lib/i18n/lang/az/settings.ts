@@ -351,6 +351,8 @@ export const az: Translation<typeof en> = {
   "tone.chimeHint": "Üç yüksələn not",
   "tone.drop": "Damla",
   "tone.dropHint": "Düşən su damlası",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Hesabınız üçün saxlanılır",
   "storage.chats": "Söhbətlər",
   "storage.texts": "Mətn mesajları",

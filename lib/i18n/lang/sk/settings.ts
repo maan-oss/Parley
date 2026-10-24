@@ -359,6 +359,8 @@ export const sk: Translation<typeof en> = {
   "tone.chimeHint": "Tri stúpajúce tóny",
   "tone.drop": "Kvapka",
   "tone.dropHint": "Padajúca vodná kvapka",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Uložené pre váš účet",
   "storage.chats": "Konverzácie",
   "storage.texts": "Textové správy",

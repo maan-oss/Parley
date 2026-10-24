@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  ArrowLeft,
+  X,
   AtSign,
   CalendarClock,
   Zap,
@@ -365,7 +365,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           scrolled ? "bg-[color-mix(in_oklab,var(--background)_92%,transparent)] shadow-[0_1px_0_var(--glass-line)] backdrop-blur-xl" : "bg-transparent",
         )}
       >
-        <IconButton label={t("info.backToChat")} icon={ArrowLeft} mirror tone="ghost" onClick={() => router.push(`/chats/${chat.id}`)} />
+        <IconButton label={t("info.backToChat")} icon={X} tone="ghost" onClick={() => router.push(`/chats/${chat.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{title}</h1>
         <IconButton label={t("common.more")} icon={EllipsisVertical} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>

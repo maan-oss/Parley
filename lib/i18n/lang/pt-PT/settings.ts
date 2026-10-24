@@ -351,6 +351,8 @@ export const ptPT: Translation<typeof en> = {
   "tone.chimeHint": "Três notas ascendentes",
   "tone.drop": "Gota",
   "tone.dropHint": "Uma gota de água a cair",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Guardado na sua conta",
   "storage.chats": "Conversas",
   "storage.texts": "Mensagens de texto",

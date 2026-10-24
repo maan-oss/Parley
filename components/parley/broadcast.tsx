@@ -157,7 +157,7 @@ export function NewBroadcast() {
   const [name, setName] = useState("");
   const { people } = useCandidates([]);
   const back = (
-    <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : router.push("/new/chat"))} />
+    <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : router.push("/chats"))} />
   );
   const header = (sub: string) => (
     <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">

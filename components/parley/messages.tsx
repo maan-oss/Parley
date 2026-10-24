@@ -825,7 +825,7 @@ function MediaFrame({ m, mine, tail, header, media, veil }: { m: Message; mine: 
         {!caption && <Stamp m={m} mine={mine} onMedia />}
       </div>
       {caption ? (
-        <p dir="auto" className="min-w-full px-2 pt-1.5 pb-1 text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+        <p dir="auto" className="select-text min-w-full px-2 pt-1.5 pb-1 text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
           {linkify(caption)}
           <Stamp m={m} mine={mine} inline />
         </p>
@@ -2511,7 +2511,7 @@ function TextBody({ m, state, mine, onOpenContact }: { m: Message; state: State;
   const parts = splitCodeBlocks(m.body);
   if (!parts.some((p) => p.code)) {
     return (
-      <p dir="auto" className="text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+      <p dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
         <RichText m={m} text={m.body} state={state} mine={mine} onOpenContact={onOpenContact} />
         <Stamp m={m} mine={mine} inline />
       </p>
@@ -2524,7 +2524,7 @@ function TextBody({ m, state, mine, onOpenContact }: { m: Message; state: State;
         part.code ? (
           <CodeBlock key={i} code={part.text} lang={part.lang} mine={mine} />
         ) : (
-          <p key={i} dir="auto" className="text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+          <p key={i} dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
             <RichText m={m} text={part.text} state={state} mine={mine} onOpenContact={onOpenContact} />
             {i === last && <Stamp m={m} mine={mine} inline />}
           </p>

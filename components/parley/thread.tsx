@@ -1032,7 +1032,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           // message never slides off and back while the list scrolls under it.
           layoutScroll
           onScroll={(e) => onScroll(e.currentTarget)}
-          className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
+          className="relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
           style={{ maskImage: DOCK_FADE, WebkitMaskImage: DOCK_FADE } as CSSProperties}

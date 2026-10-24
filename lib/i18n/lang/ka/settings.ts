@@ -358,6 +358,8 @@ export const ka: Translation<typeof en> = {
   "tone.chimeHint": "სამი ამაღლებული ნოტა",
   "tone.drop": "წვეთი",
   "tone.dropHint": "ჩამოვარდნილი წყლის წვეთის ხმა",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "შენახულია თქვენი ანგარიშისთვის",
   "storage.chats": "ჩატები",
   "storage.texts": "ტექსტური შეტყობინებები",

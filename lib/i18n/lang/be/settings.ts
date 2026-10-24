@@ -367,6 +367,8 @@ export const be: Translation<typeof en> = {
   "tone.chimeHint": "Тры ўзыходзячыя ноты",
   "tone.drop": "Кропля",
   "tone.dropHint": "Падаючая кропля вады",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Захавана для вашага ўліковага запісу",
   "storage.chats": "Чаты",
   "storage.texts": "Тэкставыя паведамленні",

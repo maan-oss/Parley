@@ -351,6 +351,8 @@ export const fr: Translation<typeof en> = {
   "tone.chimeHint": "Trois notes ascendantes",
   "tone.drop": "Goutte",
   "tone.dropHint": "Une goutte d’eau qui tombe",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "Enregistré pour votre compte",
   "storage.chats": "Discussions",
   "storage.texts": "Messages texte",

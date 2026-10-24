@@ -351,6 +351,8 @@ export const mr: Translation<typeof en> = {
   "tone.chimeHint": "तीन वर जाणाऱ्या स्वरांचे",
   "tone.drop": "ड्रॉप",
   "tone.dropHint": "खाली पडणाऱ्या पाण्याच्या थेंबाचा",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "तुमच्या खात्यासाठी सेव्ह केलेले",
   "storage.chats": "चॅट",
   "storage.texts": "मजकूर संदेश",

@@ -1000,7 +1000,7 @@ export async function broadcastPresence(userId: string) {
 
 const VISIBILITY: Visibility[] = ["everyone", "contacts", "nobody"];
 const DISAPPEARING: Disappearing[] = ["off", "24h", "7d", "90d"];
-const TONES: ToneName[] = ["glass", "pop", "chime", "drop"];
+const TONES: ToneName[] = ["glass", "pop", "chime", "drop", "silent"];
 const LIST_FILTERS: Settings["listFilter"][] = ["all", "unread", "favorites", "groups", "personal"];
 const AUTO_DOWNLOAD: readonly AutoDownload[] = AUTO_DOWNLOAD_CHOICES;
 const AUTO_KINDS: readonly string[] = AUTO_MEDIA_KINDS;

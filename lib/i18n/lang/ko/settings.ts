@@ -351,6 +351,8 @@ export const ko: Translation<typeof en> = {
   "tone.chimeHint": "세 음이 올라가는 소리",
   "tone.drop": "드롭",
   "tone.dropHint": "떨어지는 물방울 소리",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "내 계정에 저장됨",
   "storage.chats": "채팅",
   "storage.texts": "텍스트 메시지",

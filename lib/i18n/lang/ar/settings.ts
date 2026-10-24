@@ -373,6 +373,8 @@ export const ar: Translation<typeof en> = {
   "tone.chimeHint": "ثلاث نغمات صاعدة",
   "tone.drop": "قطرة",
   "tone.dropHint": "قطرة ماء تسقط",
+  "tone.silent": "Silent", // en
+  "tone.silentHint": "No sound", // en
   "storage.saved": "محفوظ في حسابك",
   "storage.chats": "الدردشات",
   "storage.texts": "الرسائل النصية",

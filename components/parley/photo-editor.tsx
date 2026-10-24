@@ -16,7 +16,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { ALargeSmall, Check, Crop, Maximize2, Pencil, RotateCw, Send, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ALargeSmall, Crop, Maximize2, Pencil, RotateCw, Send, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { buzz } from "@/lib/buzz";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -1337,7 +1337,7 @@ export function PhotoEditor({
               preview={<span className="block rounded-full shadow-[0_0_0_1px_rgb(255_255_255/0.35)]" style={{ width: Math.max(4, Math.min(30, pen.size)), height: Math.max(4, Math.min(30, pen.size)), background: pen.color }} />}
             />
             <button type="button" data-editor-tool="done" onClick={finishDraw} className={doneButton}>
-              <Check size={17} strokeWidth={2.4} /> {t("common.done")}
+              {t("common.done")}
             </button>
           </>
         ) : (
@@ -1499,7 +1499,7 @@ export function PhotoEditor({
                 <ZoomIn size={20} strokeWidth={1.8} />
               </button>
               <button type="button" onClick={finishCrop} className={cn(doneButton, "ms-2")}>
-                <Check size={17} strokeWidth={2.4} /> {t("common.done")}
+                {t("common.done")}
               </button>
             </div>
           ) : drawing ? (
@@ -1645,7 +1645,7 @@ export function PhotoEditor({
               preview={<ALargeSmall size={22} strokeWidth={1.8} className="text-white/80" />}
             />
             <button type="button" onClick={finishText} className={doneButton}>
-              <Check size={17} strokeWidth={2.4} /> {t("common.done")}
+              {t("common.done")}
             </button>
           </div>
           <div data-typing-space className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6">

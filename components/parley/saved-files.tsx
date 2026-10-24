@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 import { isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, useOutbox } from "./provider";
 import { useFileInput } from "./pickers";
+import { PhotoViewer, type ViewerItem } from "./viewer";
 import { useI18n } from "./i18n";
 import { ActionMenu, Button, Empty, IconButton, Sheet, type MenuItem } from "./ui";
 import { MAX_UPLOAD_BYTES, mediaIdFor, uploadBlob } from "./upload";
@@ -258,8 +259,20 @@ function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) =>
     a.download = m.meta.name ?? "";
     a.click();
   };
+  // A photo opens in the app's own viewer, the way it does in the chat; other files open on their own.
+  const [viewer, setViewer] = useState<ViewerItem | null>(null);
   const menuItems = (m: Message): MenuItem[] => [
-    { key: "open", label: t("thread.doc.open", { name: titleOf(m) }), onSelect: () => window.open(hrefOf(m), "_blank", "noopener,noreferrer") },
+    {
+      key: "open",
+      label: t("thread.doc.open", { name: titleOf(m) }),
+      onSelect: () => {
+        if (m.kind === "image" && m.meta.src) {
+          setViewer({ key: `${m.id}-0`, src: hrefOf(m), w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined });
+          return;
+        }
+        window.open(hrefOf(m), "_blank", "noopener,noreferrer");
+      },
+    },
     ...(m.kind === "document" ? [{ key: "download", label: t("thread.doc.download"), icon: Download, onSelect: () => download(m) }] : []),
     { key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: () => onDelete(m) },
   ];
@@ -267,6 +280,7 @@ function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) =>
   const empty = saved.length === 0 && pending.length === 0;
   return (
     <div className="flex flex-col px-3 pb-6">
+      {viewer && <PhotoViewer key={viewer.key} items={[viewer]} start={0} onClose={() => setViewer(null)} />}
       {files.input}
       <div className="flex items-center justify-between gap-3 px-2 pt-0.5 pb-3">
         <p className="min-w-0 truncate text-[13.5px] text-muted-foreground tabular-nums">
