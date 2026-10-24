@@ -8,7 +8,7 @@ import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type R
 import type { Lang, Translate } from "@/lib/i18n";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { Avatar, Button, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, useNow } from "./ui";
+import { Avatar, Button, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, useDragScroll, useNow } from "./ui";
 import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
@@ -29,6 +29,8 @@ const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
 };
 
 export function PeopleScreen() {
+  const chipScroll = useDragScroll<HTMLDivElement>();
+  const interestScroll = useDragScroll<HTMLDivElement>();
   const { state, toast, refresh, refreshRequests } = useApp();
   const requests = useRequests();
   const { t, errorText, lang } = useI18n();
@@ -184,7 +186,7 @@ export function PeopleScreen() {
         {tab === "for-you" ? (
           <div className="mt-4">
             {/* The bottom padding is room for the chips' shadows, which the scroll row would otherwise cut off; the margin takes it back. */}
-            <div role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex gap-2 overflow-x-auto px-4 pt-2 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+            <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-2 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
               {filters.map((f) => (
                 <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
                   {f.label}
@@ -193,7 +195,7 @@ export function PeopleScreen() {
             </div>
 
             {filter === "interests" && (
-              <div role="group" aria-label={t("meet.people.interestPick")} className="mt-3 -mb-5 flex gap-2 overflow-x-auto px-4 pt-1 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+              <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="mt-3 -mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-1 pb-7 [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
                 {INTEREST_ORDER.map((k) => (
                   <Chip key={k} selected={interest === k} onClick={() => setInterest(interest === k ? null : (k as Interest))} className="ps-3">
                     <span aria-hidden className="text-[15px] leading-none">

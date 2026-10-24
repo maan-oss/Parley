@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, useDragControls, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
 import { Check, CheckCheck, ChevronRight, Clock, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
@@ -955,6 +955,7 @@ export function Row({
     </>
   );
   // A control at the end (a switch, a count). It is never inside the row's own button, so controls are not nested.
+  const sideRef = useRef<HTMLDivElement>(null);
   const side = trailing ? (
     <span className="flex shrink-0 items-center" onClick={(e) => e.stopPropagation()}>
       {trailing}
@@ -994,6 +995,24 @@ export function Row({
       </button>
     );
   }
+  if (trailing) {
+    // A row with a switch: tapping anywhere on the words flips the switch, as the whole row reads as one control.
+    return (
+      <div ref={sideRef} className={cn(base, "cursor-pointer")}>
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          onClick={() => sideRef.current?.querySelector<HTMLElement>('[role="switch"]:not([aria-disabled="true"])')?.click()}
+          className="flex min-w-0 flex-1 items-center gap-3.5 text-start"
+        >
+          {main}
+        </button>
+        {side}
+        {chevronEnd}
+      </div>
+    );
+  }
   return (
     <div className={base}>
       {main}
@@ -1001,6 +1020,52 @@ export function Row({
       {chevronEnd}
     </div>
   );
+}
+
+// A row of chips that scrolls sideways: a mouse can drag it (a click after a drag does nothing), and the wheel moves it.
+export function useDragScroll<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, []);
+  return {
+    ref,
+    onPointerDown: (e: ReactPointerEvent<T>) => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !ref.current) return;
+      drag.current = { x: e.clientX, left: ref.current.scrollLeft, moved: false };
+    },
+    onPointerMove: (e: ReactPointerEvent<T>) => {
+      const d = drag.current;
+      const el = ref.current;
+      if (!d || !el) return;
+      const dx = e.clientX - d.x;
+      if (!d.moved && Math.abs(dx) < 5) return;
+      d.moved = true;
+      el.scrollLeft = d.left - dx;
+    },
+    onPointerUp: () => {
+      if (drag.current?.moved) window.setTimeout(() => (drag.current = null), 0);
+      else drag.current = null;
+    },
+    onPointerLeave: () => {
+      if (!drag.current?.moved) drag.current = null;
+    },
+    onClickCapture: (e: ReactMouseEvent<T>) => {
+      if (drag.current?.moved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+  };
 }
 
 // The heading over a group of rows, or over a control that stands alone (a segmented choice).

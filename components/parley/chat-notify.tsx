@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { BellOff, Play, Vibrate, VibrateOff } from "lucide-react";
+import { BellOff, Play, VibrateOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { VIBRATION_PATTERNS, chatTone } from "@/lib/chat-sound";
 import { buzz } from "@/lib/buzz";
@@ -124,17 +124,10 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
           </div>
           {!canVibrate && (
             <p className="mt-2 flex items-center gap-1.5 px-1 text-[12.5px] text-muted-foreground">
-              <VibrateOff size={13} aria-hidden /> {t("info.notify.vibrateNone")}
-            </p>
-          )}
-          {canVibrate && (
-            <p className="mt-2 flex items-center gap-1.5 px-1 text-[12.5px] text-muted-foreground">
-              <Vibrate size={13} aria-hidden /> {t("info.notify.vibrateHint")}
+              <VibrateOff size={18} aria-hidden /> {t("info.notify.vibrateNone")}
             </p>
           )}
         </section>
-
-        <p className="px-1 text-[12.5px] leading-relaxed text-muted-foreground">{t("info.notify.note")}</p>
       </div>
     </Sheet>
   );
