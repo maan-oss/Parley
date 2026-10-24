@@ -129,6 +129,12 @@ export const uz: Translation<typeof en> = {
   "editor.addText": "Matn qo‘shish",
   "editor.draw": "Chizish",
   "editor.penSize": "Qalam o‘lchami",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Matn o‘lchami",
   "editor.colour": "Rang",
   "editor.color.white": "Oq",

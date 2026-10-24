@@ -130,6 +130,12 @@ export const lo: Translation<typeof en> = {
   "editor.addText": "ເພີ່ມຂໍ້ຄວາມ",
   "editor.draw": "ແຕ້ມ",
   "editor.penSize": "ຂະໜາດປາກກາ",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "ຂະໜາດຕົວໜັງສື",
   "editor.colour": "ສີ",
   "editor.color.white": "ສີຂາວ",

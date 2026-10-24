@@ -134,6 +134,12 @@ export const hr: Translation<typeof en> = {
   "editor.addText": "Dodaj tekst",
   "editor.draw": "Crtaj",
   "editor.penSize": "Veličina olovke",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Veličina teksta",
   "editor.colour": "Boja",
   "editor.color.white": "Bijela",

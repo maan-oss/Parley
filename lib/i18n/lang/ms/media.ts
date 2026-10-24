@@ -130,6 +130,12 @@ export const ms: Translation<typeof en> = {
   "editor.addText": "Tambah teks",
   "editor.draw": "Lukis",
   "editor.penSize": "Saiz pen",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Saiz teks",
   "editor.colour": "Warna",
   "editor.color.white": "Putih",

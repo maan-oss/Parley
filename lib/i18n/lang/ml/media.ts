@@ -130,6 +130,12 @@ export const ml: Translation<typeof en> = {
   "editor.addText": "ടെക്സ്റ്റ് ചേർക്കുക",
   "editor.draw": "വരയ്ക്കുക",
   "editor.penSize": "പേനയുടെ വലുപ്പം",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "ടെക്സ്റ്റിന്റെ വലുപ്പം",
   "editor.colour": "നിറം",
   "editor.color.white": "വെള്ള",

@@ -130,6 +130,12 @@ export const zhCN: Translation<typeof en> = {
   "editor.addText": "添加文字",
   "editor.draw": "画笔",
   "editor.penSize": "画笔粗细",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "文字大小",
   "editor.colour": "颜色",
   "editor.color.white": "白色",

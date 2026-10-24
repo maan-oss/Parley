@@ -130,6 +130,12 @@ export const el: Translation<typeof en> = {
   "editor.addText": "Προσθήκη κειμένου",
   "editor.draw": "Σχεδίαση",
   "editor.penSize": "Μέγεθος πένας",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Μέγεθος κειμένου",
   "editor.colour": "Χρώμα",
   "editor.color.white": "Λευκό",

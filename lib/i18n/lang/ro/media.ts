@@ -134,6 +134,12 @@ export const ro: Translation<typeof en> = {
   "editor.addText": "Adăugați text",
   "editor.draw": "Desenați",
   "editor.penSize": "Grosimea creionului",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Mărimea textului",
   "editor.colour": "Culoare",
   "editor.color.white": "Alb",

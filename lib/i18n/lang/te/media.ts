@@ -130,6 +130,12 @@ export const te: Translation<typeof en> = {
   "editor.addText": "టెక్స్ట్ జోడించండి",
   "editor.draw": "గీయండి",
   "editor.penSize": "పెన్ సైజ్",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "టెక్స్ట్ సైజ్",
   "editor.colour": "రంగు",
   "editor.color.white": "తెలుపు",

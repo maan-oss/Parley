@@ -130,6 +130,12 @@ export const he: Translation<typeof en> = {
   "editor.addText": "הוסף טקסט",
   "editor.draw": "ציור",
   "editor.penSize": "גודל העט",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "גודל טקסט",
   "editor.colour": "צבע",
   "editor.color.white": "לבן",

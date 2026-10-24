@@ -142,6 +142,12 @@ export const ga: Translation<typeof en> = {
   "editor.addText": "Cuir téacs leis",
   "editor.draw": "Tarraing",
   "editor.penSize": "Méid an phinn",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Méid téacs",
   "editor.colour": "Dath",
   "editor.color.white": "Bán",

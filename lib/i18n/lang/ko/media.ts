@@ -130,6 +130,12 @@ export const ko: Translation<typeof en> = {
   "editor.addText": "텍스트 추가",
   "editor.draw": "그리기",
   "editor.penSize": "펜 굵기",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "글자 크기",
   "editor.colour": "색상",
   "editor.color.white": "흰색",

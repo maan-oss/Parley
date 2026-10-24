@@ -130,6 +130,12 @@ export const es: Translation<typeof en> = {
   "editor.addText": "Añadir texto",
   "editor.draw": "Dibujar",
   "editor.penSize": "Tamaño del lápiz",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Tamaño del texto",
   "editor.colour": "Color",
   "editor.color.white": "Blanco",

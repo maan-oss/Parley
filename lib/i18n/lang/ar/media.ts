@@ -142,6 +142,12 @@ export const ar: Translation<typeof en> = {
   "editor.addText": "إضافة نص",
   "editor.draw": "رسم",
   "editor.penSize": "حجم القلم",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "حجم النص",
   "editor.colour": "اللون",
   "editor.color.white": "أبيض",

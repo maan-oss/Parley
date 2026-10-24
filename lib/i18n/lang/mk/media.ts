@@ -130,6 +130,12 @@ export const mk: Translation<typeof en> = {
   "editor.addText": "Додај текст",
   "editor.draw": "Цртај",
   "editor.penSize": "Големина на пенкалото",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Големина на текстот",
   "editor.colour": "Боја",
   "editor.color.white": "Бела",

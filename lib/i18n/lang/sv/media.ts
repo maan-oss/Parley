@@ -130,6 +130,12 @@ export const sv: Translation<typeof en> = {
   "editor.addText": "Lägg till text",
   "editor.draw": "Rita",
   "editor.penSize": "Pennstorlek",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Textstorlek",
   "editor.colour": "Färg",
   "editor.color.white": "Vit",

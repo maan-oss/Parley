@@ -134,6 +134,12 @@ export const cs: Translation<typeof en> = {
   "editor.addText": "Přidat text",
   "editor.draw": "Kreslit",
   "editor.penSize": "Velikost pera",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Velikost textu",
   "editor.colour": "Barva",
   "editor.color.white": "Bílá",

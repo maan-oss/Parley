@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { MediaQuality } from "@/lib/types";
 import { useI18n } from "./i18n";
-import { HdIcon, fadeFast, spring, useReduceMotion } from "./ui";
+import { HdIcon, fade } from "./ui";
 
 // The HD button of the photo editor, the photo tray and the video send screen, on their dark stage, as in WhatsApp: off,
 // photos and videos go in standard quality (smaller, quicker on mobile data); on, in HD. Each tap shows for a moment what
@@ -44,20 +44,20 @@ export function useQualityHint(): [MediaQuality | null, (q: MediaQuality) => voi
   return [hint?.q ?? null, (q) => setHint({ q, at: Date.now() })];
 }
 
+// One note at a time, crossfading in the same place: the outgoing and incoming notes share one grid cell, so nothing slides.
 export function QualityHint({ quality, className }: { quality: MediaQuality | null; className?: string }) {
   const { t } = useI18n();
-  const reduce = useReduceMotion();
   return (
-    <div aria-live="polite" className={cn("pointer-events-none flex justify-center px-4", className)}>
+    <div aria-live="polite" className={cn("pointer-events-none grid justify-items-center px-4", className)}>
       <AnimatePresence initial={false}>
         {quality && (
           <motion.p
             key={quality}
-            className="glass-dark flex max-w-full items-center gap-2 rounded-full py-2 ps-3 pe-4 text-[13px] leading-snug text-white"
-            initial={{ opacity: 0, y: reduce ? 0 : -6, scale: reduce ? 1 : 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, transition: fadeFast }}
-            transition={spring}
+            className="glass-dark flex max-w-full items-center gap-2 rounded-full py-2 ps-3 pe-4 text-[13px] leading-snug text-white [grid-area:1/1]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={fade}
           >
             <HdIcon size={18} strokeWidth={1.8} className={quality === "hd" ? "text-white" : "text-white/55"} />
             <span>

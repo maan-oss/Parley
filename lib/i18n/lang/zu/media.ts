@@ -130,6 +130,12 @@ export const zu: Translation<typeof en> = {
   "editor.addText": "Engeza umbhalo",
   "editor.draw": "Dweba",
   "editor.penSize": "Usayizi wepeni",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "Usayizi wombhalo",
   "editor.colour": "Umbala",
   "editor.color.white": "Mhlophe",

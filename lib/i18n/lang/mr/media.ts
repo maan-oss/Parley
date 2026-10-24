@@ -130,6 +130,12 @@ export const mr: Translation<typeof en> = {
   "editor.addText": "मजकूर जोडा",
   "editor.draw": "रेखाटा",
   "editor.penSize": "पेनचा आकार",
+  "editor.font": "Font", // en
+  "editor.font.sans": "Sans serif", // en
+  "editor.font.serif": "Serif", // en
+  "editor.font.rounded": "Rounded", // en
+  "editor.font.mono": "Monospace", // en
+  "editor.penWidth": "Pen width {n}", // en
   "editor.textSize": "मजकुराचा आकार",
   "editor.colour": "रंग",
   "editor.color.white": "पांढरा",
