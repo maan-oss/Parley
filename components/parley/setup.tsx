@@ -499,9 +499,7 @@ function AlertsStep({ focus, alerts }: { focus: boolean; alerts: Alerts }) {
           { icon: CalendarClock, text: t("setup.alerts.reminders") },
         ].map((r) => (
           <li key={r.text} className="flex items-center gap-3.5 px-4 py-3">
-            <span className="metal grid size-9 shrink-0 place-items-center rounded-[11px]">
-              <r.icon size={18} strokeWidth={1.8} />
-            </span>
+            <r.icon size={22} strokeWidth={1.8} aria-hidden className="shrink-0 text-(--metal-mid)" />
             <span className="text-[14.5px]">{r.text}</span>
           </li>
         ))}

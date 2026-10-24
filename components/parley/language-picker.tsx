@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { LANGUAGES, languageInfo, type Lang } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { SectionLabel, Sheet, Tick } from "./ui";
+import * as motion from "motion/react-m";
 
 // Every language is shown written in itself, so someone can find theirs without reading the one on screen.
 // <bdi> keeps a right-to-left name from pulling a left-to-right row around it, and the other way round.
@@ -111,8 +112,9 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
   if (shown.length === 0) {
     return <p className="px-5 py-8 text-center text-[14px] text-muted-foreground">{t("common.languageNone", { query: query.trim() })}</p>;
   }
+  // The list eases in as the search changes, rather than snapping to the new matches.
   return (
-    <div role="radiogroup" aria-label={t("common.language")} className="pb-2">
+    <motion.div key={query.trim()} role="radiogroup" aria-label={t("common.language")} className="pb-2" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}>
       {top.length > 0 && (
         <>
           <SectionLabel className="px-4 pb-1 pt-2">{t("common.languageSuggested")}</SectionLabel>
@@ -121,7 +123,7 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
         </>
       )}
       <div className="divide-y divide-foreground/[0.07]">{rest.map(row)}</div>
-    </div>
+    </motion.div>
   );
 }
 

@@ -943,8 +943,8 @@ export function Row({
   const main = (
     <>
       {Icon && (
-        <span className={cn("grid size-9 shrink-0 place-items-center rounded-[11px]", danger ? "danger-tile" : "bg-foreground/[0.07] text-foreground")}>
-          <Icon size={18} strokeWidth={1.8} />
+        <span className={cn("grid size-9 shrink-0 place-items-center", danger ? "text-(--danger)" : "text-foreground")}>
+          <Icon size={22} strokeWidth={1.8} />
         </span>
       )}
       <span className="min-w-0 flex-1">
