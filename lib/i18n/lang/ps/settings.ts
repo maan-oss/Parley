@@ -65,7 +65,7 @@ export const ps: Translation<typeof en> = {
   "notify.testNone": "تر اوسه د خبرداریو لپاره هیڅ وسیله تنظیم شوې نه ده.",
   "notify.testBody": "خبرداري پدې وسیله کې کار کوي.",
   "privacy.messagesQuestion": "څوک تاسو ته پیغام لیږلی شي",
-  "privacy.messagesNote": "هغه څوک چې تاسو ته پیغام نشي لیږلی، کله چې چټ پیلوي، ورته ویل کېږي. هغه چټ چې دمخه شریک شوی، پرانیستی پاتې کېږي.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "هیچا نشي کولی له تاسو سره چټ پیل کړي",
   "backup.sub": "خپل پیغامونه داسې فایل کې وساتئ چې یوازې ستاسو پټه جمله یې پرانیزي",
   "backup.saveTitle": "احتیاطي کاپي خوندي کړئ",
@@ -184,7 +184,7 @@ export const ps: Translation<typeof en> = {
   "twoStep.passwordLabel": "د دوه پړاوه بندولو لپاره پټنوم",
   "twoStep.turnOff": "بند کړئ",
   "twoStep.turnOffButton": "دوه پړاوه بند کړئ",
-  "twoStep.setupText": "دا کیلي د تایید اپلیکیشن ته اضافه کړئ (Google Authenticator، 1Password، Authy)، بیا هغه شپږ عددي کوډ ولیکئ چې ښيي.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "د ترتیب کیلي کاپي کړئ",
   "twoStep.keyCopied": "د ترتیب کیلي کاپي شوه",
   "twoStep.codePlaceholder": "۶ عددي کوډ",
@@ -203,7 +203,6 @@ export const ps: Translation<typeof en> = {
   "recovery.saved": "ما خوندي کړ",
   "data.download": "زما معلومات ډاونلوډ کړئ",
   "data.downloadSub": "د خپلو چټونو، زنګونو، حالتونو، تنظیماتو او رسنیو ZIP",
-  "data.preparing": "ستاسو ډاونلوډ چمتو کېږي",
   "deleteAccount.row": "حساب حذف کړئ",
   "deleteAccount.rowSub": "ستاسو پروفایل، هغه چټونه چې پیل مو کړي او معلومات لرې کوي",
   "deleteAccount.title": "ایا خپل حساب حذف کړئ؟",
@@ -217,17 +216,17 @@ export const ps: Translation<typeof en> = {
   "visibility.nobody": "هیڅوک",
   "privacy.lastSeen": "وروستی آنلاین لیدل",
   "privacy.lastSeenQuestion": "څوک کولی شي وګوري چې تاسو کله وروستی آنلاین وی",
-  "privacy.lastSeenNote": "که هیڅوک وټاکئ، تاسو هم د نورو وروستي لیدل نشئ لیدلی.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "د پروفایل عکس",
   "privacy.photoQuestion": "څوک کولی شي ستاسو د پروفایل عکس وګوري",
   "privacy.about": "په اړه",
   "privacy.aboutQuestion": "څوک کولی شي ستاسو د په اړه کرښه وګوري",
   "privacy.groups": "ډلې",
   "privacy.groupsQuestion": "څوک کولی شي تاسو ډلو ته اضافه کړي",
-  "privacy.groupsNote": "هر هغه څوک چې نشي کولی تاسو اضافه کړي، ورته ویل کېږي، او کولی شي ستاسو ته د ګډون لینک ولیږي.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "زنګونه",
   "privacy.silenceCalls": "ناپیژندل شوي زنګ وهونکي خاموش کړئ",
-  "privacy.silenceCallsSub": "له هغو خلکو زنګونه چې اړیکې نه دي، نه زنګېږي. دوی په زنګونو کې د ځواب نشوو په توګه ښکاري.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "پیغامونه",
   "privacy.readReceipts": "د لوستلو نښې",
   "privacy.readReceiptsSub": "کله چې پیغام لوستی وي، آبي نښې",
@@ -270,7 +269,7 @@ export const ps: Translation<typeof en> = {
   "chats.timerOffSub": "بند. نوې چټونه خپل پیغامونه ساتي",
   "chats.timerOn": "نوې چټونه د {length} سره پیلېږي",
   "chats.timerOff": "نوې چټونه خپل پیغامونه ساتي",
-  "chats.timerNote": "د هغو چټونو لپاره کاریږي چې ستاسو په لیست کې نوي دي. هر چټ لا هم کولی شي خپل وخت د خپل معلوماتو له پاڼې بدل کړي.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "ارشیف",
   "chats.keepArchived": "چټونه ارشیف پاتې کړئ",
   "chats.keepArchivedOn": "نوي پیغامونه یې له ارشیف نه باسي",
@@ -282,8 +281,8 @@ export const ps: Translation<typeof en> = {
   "chats.voiceTranscripts": "د غږیز پیغام متن",
   "chats.voiceTranscriptsOn": "غږیز پیغامونه د لیکلي نسخې سره لیږل کېږي.",
   "chats.voiceTranscriptsOff": "غږیز پیغامونه پرته له لیکلې نسخې لیږل کېږي.",
-  "chats.voiceTranscriptsNote": "Chrome او Edge غږ د خبرو ټاکنې خدمت ته لیږي ترڅو یې ولیکي، نو متن له هغه خدمت راځي. نور براوزرونه هېڅ متن نه لیږي.",
-  "chats.linkPreviewsNote": "کله چې تاسو لینک لیږئ، د Parley سرور یوځل پاڼه راوړي ترڅو کارت جوړ کړي، نو سایټ سرور وینی، نه تاسو. دا بند کړئ او ستاسو د لیږل شوو لینکونو لپاره هیڅ نه ترلاسه کېږي.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "تاریخچه",
   "chats.clearAll": "ټول چټونه پاکه کړئ",
   "chats.clearAllSub": "هر چټ پاکوي. چټونه ستاسو په لیست کې پاتې کېږي.",
@@ -363,8 +362,7 @@ export const ps: Translation<typeof en> = {
   "storage.statuses": "حالتونه",
   "storage.statusesValue": "{mine} ستاسو · {others} نورو څخه",
   "storage.calls": "د زنګونو تاریخچې ریکارډونه",
-  "storage.note": "ستاسو چټونه د Parley په سرور کې ژوند کوي، نو هر وسیله کې چې ننوځئ ښکاري. حالتونه ۲۴ ساعته وروسته ناڅرګندېږي. له منځه تلونکي پیغامونه د هر چټ تنظیم تعقیبوي.",
-  "storage.zipNote": "ZIP یو JSON فایل لري د ټولو هغو شیانو سره چې ستاسو په حساب کې دي، او عکسونه، ویډیوګانې، غږیز یادښتونه او اسناد چې لیدلی شئ. د ټولو لرې کولو لپاره له حساب څخه خپل حساب حذف کړئ.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "حرکت او کنټراست",
   "a11y.reduceMotion": "حرکت کم کړئ",
   "a11y.reduceMotionSub": "ډیری انیمیشنونه بند کړئ",
@@ -399,14 +397,14 @@ export const ps: Translation<typeof en> = {
   "wallpaper.photoRemoved": "عکس لرې شو",
   "wallpaper.remove": "عکس لرې کړئ",
   "privacy.seen": "نور څه وینی",
-  "privacy.seenNote": "زما اړیکې هغه کسان دي چې سره مو چټ کړی یا زنګ مو وهلی. هغه کسان چې تاسو یې بلاک کړي، هیڅ نه وینی.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "هر څوک په Parley کې",
   "privacy.contactsSub": "هغه کسان چې سره مو چټ کړی یا زنګ مو وهلی",
   "privacy.hiddenSub": "له هرچا پټ",
   "privacy.noAddSub": "هیچا نشي کولی تاسو اضافه کړي",
   "privacy.photoNote": "هغه کسان چې ستاسو عکس نشي لیدلی، ستاسو لومړي توري وینی.",
   "privacy.blockedTitle": "بلاک شوي",
-  "privacy.blockedNote": "بلاک شوي کسان نشي کولی تاسو ته پیغام ولیږي یا زنګ وهي، او نشي کولی ستاسو وروستی لیدل، عکس یا په اړه ووینی.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "د بلاک کولو لپاره د هغه کس د چټ معلومات پرانیزئ.",
   "privacy.unblock": "بلاک لرې کړئ",
   "privacy.unblockName": "{name} بلاک لرې کړئ",
@@ -414,7 +412,7 @@ export const ps: Translation<typeof en> = {
   "notify.reactions": "غبرګونونه",
   "notify.reactionsSub": "کله چې څوک ستاسو پیغام ته غبرګون وښيي",
   "chats.callLog": "د زنګونو تاریخچه",
-  "chats.callLogNote": "له دې څخه زاړه د زنګونو ثبتونه د له منځه تلونکو پیغامونو په څیر ړنګیږي. له لاسه ورکړل شوی زنګ په چټ کې ښکاري تر هغه چې د هغې پیغامونه له منځه لاړ شي.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "د زنګونو تاریخچه تر هغه وخته ساتل کیږي څو چې ړنګه نه شي",
   "chats.callLogOn": "د زنګونو ثبتونه له {length} وروسته ړنګیږي",
   "chats.fullQuality": "عکسونه په بشپړ کیفیت کې لیږل",
@@ -460,20 +458,20 @@ export const ps: Translation<typeof en> = {
   "storage.lessData": "د اړیکو لپاره لږ ډاټا وکاروئ",
   "storage.lessDataOn": "ټیټ کیفیت، لږ ډاټا",
   "storage.lessDataOff": "بشپړ کیفیت",
-  "storage.lessDataNote": "د اړیکو د انځور او غږ کیفیت ټیټوي، ترڅو لږ د ګرځنده ډاټا مصرف کړي. د راتلونکې اړیکې څخه پلي کیږي.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "د شبکې کارونه",
-  "storage.usageNote": "دا براوزر د {date} راهیسې څه لیږلي او ترلاسه کړي. اړیکې نه شمیرل کیږي: د دوی غږ او انځور په مستقیم ډول د وسیلو ترمنځ تیریږي.",
-  "storage.resetUsage": "شمیرونه بیا تنظیم کړئ",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "په زنګونو کې IP پته خوندي کړئ",
-  "privacy.protectIpSub": "ستاسو زنګونه د Parley د ریلې له لارې تېرېږي، نو هغه کسان چې تاسو ورته زنګ وهئ ستاسو IP پته نشي لیدلی. د زنګ کیفیت ممکن یو څه ټیټ وي.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "د کامرې اغېزو ته اجازه ورکړئ",
-  "privacy.cameraEffectsSub": "په ویډیو زنګونو کې ستاسو د کامرې لپاره فلټرونه او شالیدونه. که بند وي، د اغېزو تڼۍ پټېږي.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "د ناپیژندل شویو خلکو زنګونه",
-  "privacy.callFilteringNote": "ناپیژندل شوي خلک هغه دي چې ستاسو په اړیکو کې نه دي. ستاسو د اړیکو زنګونه تل زنګېږي.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "د معمول په څېر زنګ",
   "privacy.filterNeverSub": "هر هغه څوک چې تاسو ته زنګ وهلی شي، زنګ یې رسېږي.",
   "privacy.filterAsk": "وپوښتئ چې ولې زنګ وهي",
-  "privacy.filterAskSub": "له هغوی غوښتل کېږي چې ووایي څوک دي او ولې زنګ وهي. کله چې زنګ وهل کېږي، تاسو د هغوی خبرې وینئ او پرېکړه کوئ چې ځواب ورکړئ که نه.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "ستاسو نوم او عکس، هغه چټونه چې راوړل یې غواړئ، او خبرتیاوې",
   "help.a4": "زنګونه پرانیزئ او «پلان کړئ» ټک کړئ، یا د یو چا په معلوماتو کې «پلان کړئ» ټک کړئ. څوک، ورځ او وخت وټاکئ. Parley تاسو ته پنځه دقیقې مخکې یادونه کوي، او زنګ د «راتلونکي» لاندې د هغه له کارت څخه پیلېږي.",
   "help.a5": "په ډله کې د زنګ تڼۍ ټک کړئ. غږیز یا ویډیويي زنګ په ډله کې هر هغه چا ته زنګ وهي چې وزګار وي؛ غږیز چټ هیچا ته زنګ نه وهي او نور چې کله وغواړي ګډون کوي. په ډله کې هر څوک کولی شي د چټ په سر کې له بینر څخه روان زنګ ته ګډون وکړي. تر ۱۶ کسانو پورې.",
@@ -500,7 +498,7 @@ export const ps: Translation<typeof en> = {
   "qr.reading": "عکس لوستل کېږي…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const ps: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const ps: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const ps: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const ps: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const ps: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "ستاسو ډاونلوډ چمتو کېږي",
 };

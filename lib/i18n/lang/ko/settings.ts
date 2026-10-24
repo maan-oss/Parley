@@ -65,7 +65,7 @@ export const ko: Translation<typeof en> = {
   "notify.testNone": "아직 알림이 설정된 기기가 없습니다.",
   "notify.testBody": "이 기기에서 알림이 작동하고 있습니다.",
   "privacy.messagesQuestion": "나에게 메시지를 보낼 수 있는 사람",
-  "privacy.messagesNote": "나에게 메시지를 보낼 수 없는 사람이 채팅을 시작하려고 하면 그 사실이 알려져요. 이미 함께 쓰는 채팅은 계속 열려 있어요.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "아무도 나와 채팅을 시작할 수 없어요",
   "backup.sub": "암호 구문으로만 열리는 파일에 메시지를 보관하세요",
   "backup.saveTitle": "백업 저장",
@@ -184,7 +184,7 @@ export const ko: Translation<typeof en> = {
   "twoStep.passwordLabel": "2단계 인증을 끄려면 비밀번호를 입력하세요",
   "twoStep.turnOff": "끄기",
   "twoStep.turnOffButton": "2단계 인증 끄기",
-  "twoStep.setupText": "이 키를 인증 앱(Google Authenticator, 1Password, Authy 등)에 추가한 뒤, 앱에 표시되는 6자리 코드를 입력하세요.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "설정 키 복사",
   "twoStep.keyCopied": "설정 키를 복사했어요",
   "twoStep.codePlaceholder": "6자리 코드",
@@ -203,7 +203,6 @@ export const ko: Translation<typeof en> = {
   "recovery.saved": "저장했어요",
   "data.download": "내 데이터 다운로드",
   "data.downloadSub": "채팅, 통화, 상태, 설정, 미디어가 담긴 ZIP 파일",
-  "data.preparing": "다운로드 파일을 준비하는 중",
   "deleteAccount.row": "계정 삭제",
   "deleteAccount.rowSub": "프로필, 내가 시작한 채팅, 내 데이터를 삭제해요",
   "deleteAccount.title": "계정을 삭제할까요?",
@@ -217,17 +216,17 @@ export const ko: Translation<typeof en> = {
   "visibility.nobody": "아무도",
   "privacy.lastSeen": "마지막 접속 시간",
   "privacy.lastSeenQuestion": "내 마지막 접속 시간을 볼 수 있는 사람",
-  "privacy.lastSeenNote": "아무도를 선택하면 다른 사람의 마지막 접속 시간도 볼 수 없어요.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "프로필 사진",
   "privacy.photoQuestion": "내 프로필 사진을 볼 수 있는 사람",
   "privacy.about": "소개",
   "privacy.aboutQuestion": "내 소개 글을 볼 수 있는 사람",
   "privacy.groups": "그룹",
   "privacy.groupsQuestion": "나를 그룹에 추가할 수 있는 사람",
-  "privacy.groupsNote": "나를 추가할 수 없는 사람에게는 그 사실이 알려지고, 대신 그룹 참여 링크를 보낼 수 있어요.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "통화",
   "privacy.silenceCalls": "모르는 발신자 알림 끄기",
-  "privacy.silenceCallsSub": "연락처에 없는 사람의 통화는 울리지 않아요. 통화 탭에 부재중으로 표시돼요.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "메시지",
   "privacy.readReceipts": "읽음 표시",
   "privacy.readReceiptsSub": "메시지를 읽으면 파란색 체크 표시가 보여요",
@@ -270,7 +269,7 @@ export const ko: Translation<typeof en> = {
   "chats.timerOffSub": "꺼짐. 새 채팅은 메시지를 유지해요",
   "chats.timerOn": "새 채팅은 {length}로 시작해요",
   "chats.timerOff": "새 채팅은 메시지를 유지해요",
-  "chats.timerNote": "내 목록에 새로 추가되는 채팅에 적용돼요. 각 채팅은 채팅 정보 화면에서 자체 타이머를 바꿀 수 있어요.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "보관함",
   "chats.keepArchived": "보관한 채팅 유지",
   "chats.keepArchivedOn": "새 메시지가 와도 보관이 해제되지 않아요",
@@ -282,8 +281,8 @@ export const ko: Translation<typeof en> = {
   "chats.voiceTranscripts": "음성 메시지 텍스트 변환",
   "chats.voiceTranscriptsOn": "음성 메시지에 글로 된 버전이 함께 전송돼요.",
   "chats.voiceTranscriptsOff": "음성 메시지는 글로 된 버전 없이 전송돼요.",
-  "chats.voiceTranscriptsNote": "Chrome과 Edge는 글을 만들기 위해 음성을 해당 브라우저의 음성 인식 서비스로 보내므로, 텍스트는 그 서비스에서 만들어져요. 다른 브라우저는 텍스트를 보내지 않아요.",
-  "chats.linkPreviewsNote": "링크를 보내면 Parley 서버가 카드를 만들기 위해 페이지를 한 번 가져와요. 그래서 사이트는 나 대신 서버를 보게 돼요. 이 기능을 끄면 내가 보낸 링크는 아무것도 가져오지 않아요.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "기록",
   "chats.clearAll": "모든 채팅 지우기",
   "chats.clearAllSub": "모든 채팅을 비워요. 채팅은 목록에 남아요.",
@@ -363,8 +362,7 @@ export const ko: Translation<typeof en> = {
   "storage.statuses": "상태",
   "storage.statusesValue": "내 상태 {mine} · 다른 사람 상태 {others}",
   "storage.calls": "통화 기록 항목",
-  "storage.note": "채팅은 Parley 서버에 저장되므로 로그인한 모든 기기에 나타나요. 상태는 24시간 뒤에 사라져요. 자동 삭제 메시지는 각 채팅의 설정을 따라요.",
-  "storage.zipNote": "ZIP 파일에는 내 계정의 모든 내용이 담긴 JSON 파일과, 내가 볼 수 있는 사진, 동영상, 음성 메모, 문서가 들어 있어요. 계정에서 계정 삭제를 하면 모든 내용이 지워져요.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "움직임과 대비",
   "a11y.reduceMotion": "움직임 줄이기",
   "a11y.reduceMotionSub": "대부분의 애니메이션 끄기",
@@ -399,14 +397,14 @@ export const ko: Translation<typeof en> = {
   "wallpaper.photoRemoved": "사진을 삭제했어요",
   "wallpaper.remove": "사진 삭제",
   "privacy.seen": "다른 사람이 보는 항목",
-  "privacy.seenNote": "내 연락처는 내가 채팅하거나 통화한 사람이에요. 나를 차단한 사람은 이 항목을 아무것도 볼 수 없어요.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley의 모든 사람",
   "privacy.contactsSub": "내가 채팅하거나 통화한 사람",
   "privacy.hiddenSub": "모든 사람에게 숨김",
   "privacy.noAddSub": "아무도 나를 추가할 수 없어요",
   "privacy.photoNote": "내 사진을 볼 수 없는 사람에게는 이니셜이 보여요.",
   "privacy.blockedTitle": "차단한 사람",
-  "privacy.blockedNote": "차단한 사람은 나에게 메시지를 보내거나 전화할 수 없고, 나의 마지막 접속, 사진, 소개를 볼 수 없어요.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "사람을 차단하려면 그 사람의 채팅 정보를 여세요.",
   "privacy.unblock": "차단 해제",
   "privacy.unblockName": "{name}님 차단 해제",
@@ -414,7 +412,7 @@ export const ko: Translation<typeof en> = {
   "notify.reactions": "반응",
   "notify.reactionsSub": "누군가 내 메시지에 반응했을 때",
   "chats.callLog": "통화 기록",
-  "chats.callLogNote": "이보다 오래된 통화 기록은 사라지는 메시지처럼 삭제돼요. 부재중 통화는 메시지가 사라질 때까지 채팅에 남아 있어요.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "통화 기록은 삭제할 때까지 보관돼요",
   "chats.callLogOn": "{length} 후에 통화 기록이 삭제돼요",
   "chats.fullQuality": "사진을 원본 화질로 보내기",
@@ -460,20 +458,20 @@ export const ko: Translation<typeof en> = {
   "storage.lessData": "통화에서 데이터 적게 사용",
   "storage.lessDataOn": "낮은 화질, 적은 데이터",
   "storage.lessDataOff": "원본 화질",
-  "storage.lessDataNote": "통화의 화면과 음성 화질을 낮춰 모바일 데이터를 적게 씁니다. 다음 통화부터 적용됩니다.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "네트워크 사용량",
-  "storage.usageNote": "{date} 이후 이 브라우저가 보내고 받은 양입니다. 통화는 포함되지 않습니다. 통화의 음성과 화면은 기기끼리 직접 전달되기 때문입니다.",
-  "storage.resetUsage": "카운트 초기화",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "통화 시 IP 주소 보호",
-  "privacy.protectIpSub": "통화가 Parley 릴레이를 거쳐 연결되므로 통화 상대가 내 IP 주소를 볼 수 없어요. 통화 품질이 조금 낮아질 수 있어요.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "카메라 효과 허용",
-  "privacy.cameraEffectsSub": "영상 통화에서 카메라에 필터와 배경을 사용할 수 있어요. 끄면 효과 버튼이 숨겨져요.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "모르는 사람의 통화",
-  "privacy.callFilteringNote": "모르는 사람은 연락처에 없는 사람이에요. 연락처에 있는 사람의 통화는 항상 울려요.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "평소처럼 울리기",
   "privacy.filterNeverSub": "나에게 전화할 수 있는 모든 사람의 통화가 울려요.",
   "privacy.filterAsk": "전화한 이유 묻기",
-  "privacy.filterAskSub": "상대방에게 누구인지, 왜 전화했는지 말해 달라고 요청해요. 전화가 울릴 때 내용을 보고 받을지 결정할 수 있어요.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "이름과 사진, 가져올 채팅, 알림",
   "help.a4": "통화를 열고 “예약”을 탭하거나, 상대방 정보에서 “예약”을 탭하세요. 상대, 날짜, 시간을 고르세요. Parley가 5분 전에 알려 주고, 통화는 “예정” 아래에 있는 카드에서 시작돼요.",
   "help.a5": "그룹에서 통화 버튼을 탭하세요. 음성 또는 영상 통화는 그룹에서 받을 수 있는 모든 사람에게 전화가 가요. 음성 채팅은 아무에게도 전화가 가지 않고, 다른 사람이 원할 때 참여해요. 그룹에 있는 누구나 채팅 상단의 배너에서 진행 중인 통화에 참여할 수 있어요. 최대 16명.",
@@ -500,7 +498,7 @@ export const ko: Translation<typeof en> = {
   "qr.reading": "사진을 읽는 중…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const ko: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const ko: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const ko: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const ko: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const ko: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "다운로드 파일을 준비하는 중",
 };

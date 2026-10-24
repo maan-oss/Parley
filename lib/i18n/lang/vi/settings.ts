@@ -65,7 +65,7 @@ export const vi: Translation<typeof en> = {
   "notify.testNone": "Chưa có thiết bị nào được thiết lập để nhận thông báo.",
   "notify.testBody": "Thông báo đang hoạt động trên thiết bị này.",
   "privacy.messagesQuestion": "Ai có thể nhắn tin cho bạn",
-  "privacy.messagesNote": "Người không thể nhắn tin cho bạn sẽ được thông báo khi họ thử bắt đầu trò chuyện. Trò chuyện bạn đã chia sẻ với họ vẫn mở.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Không ai có thể bắt đầu trò chuyện với bạn",
   "backup.sub": "Giữ tin nhắn trong một tệp chỉ mở được bằng cụm mật khẩu của bạn",
   "backup.saveTitle": "Lưu bản sao lưu",
@@ -184,7 +184,7 @@ export const vi: Translation<typeof en> = {
   "twoStep.passwordLabel": "Mật khẩu để tắt xác minh hai bước",
   "twoStep.turnOff": "Tắt",
   "twoStep.turnOffButton": "Tắt xác minh hai bước",
-  "twoStep.setupText": "Thêm khóa này vào một ứng dụng xác thực (Google Authenticator, 1Password, Authy), rồi nhập mã sáu chữ số mà ứng dụng hiển thị.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Sao chép khóa thiết lập",
   "twoStep.keyCopied": "Đã sao chép khóa thiết lập",
   "twoStep.codePlaceholder": "Mã 6 chữ số",
@@ -203,7 +203,6 @@ export const vi: Translation<typeof en> = {
   "recovery.saved": "Tôi đã lưu",
   "data.download": "Tải dữ liệu của tôi",
   "data.downloadSub": "Tệp ZIP gồm trò chuyện, cuộc gọi, trạng thái, cài đặt và phương tiện của bạn",
-  "data.preparing": "Đang chuẩn bị tệp tải xuống của bạn",
   "deleteAccount.row": "Xóa tài khoản",
   "deleteAccount.rowSub": "Xóa hồ sơ, các trò chuyện bạn đã bắt đầu và dữ liệu của bạn",
   "deleteAccount.title": "Xóa tài khoản của bạn?",
@@ -217,17 +216,17 @@ export const vi: Translation<typeof en> = {
   "visibility.nobody": "Không ai",
   "privacy.lastSeen": "Lần truy cập gần nhất trực tuyến",
   "privacy.lastSeenQuestion": "Ai có thể thấy lần cuối bạn trực tuyến",
-  "privacy.lastSeenNote": "Nếu bạn chọn Không ai, bạn cũng sẽ không thể xem thời gian truy cập gần nhất của người khác.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Ảnh hồ sơ",
   "privacy.photoQuestion": "Ai có thể thấy ảnh hồ sơ của bạn",
   "privacy.about": "Giới thiệu",
   "privacy.aboutQuestion": "Ai có thể thấy dòng giới thiệu của bạn",
   "privacy.groups": "Nhóm",
   "privacy.groupsQuestion": "Ai có thể thêm bạn vào nhóm",
-  "privacy.groupsNote": "Những người không thể thêm bạn sẽ được thông báo, và có thể gửi cho bạn một liên kết để tham gia thay thế.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Cuộc gọi",
   "privacy.silenceCalls": "Tắt chuông cuộc gọi từ người lạ",
-  "privacy.silenceCallsSub": "Cuộc gọi từ những người không có trong danh bạ của bạn sẽ không đổ chuông. Chúng sẽ hiện trong Cuộc gọi dưới dạng nhỡ.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Tin nhắn",
   "privacy.readReceipts": "Xác nhận đã đọc",
   "privacy.readReceiptsSub": "Dấu tích xanh khi bạn đã đọc tin nhắn",
@@ -270,7 +269,7 @@ export const vi: Translation<typeof en> = {
   "chats.timerOffSub": "Tắt. Trò chuyện mới sẽ giữ lại tin nhắn",
   "chats.timerOn": "Trò chuyện mới bắt đầu với {length}",
   "chats.timerOff": "Trò chuyện mới sẽ giữ lại tin nhắn",
-  "chats.timerNote": "Áp dụng cho các trò chuyện mới trong danh sách của bạn. Mỗi trò chuyện vẫn có thể đổi bộ hẹn giờ riêng từ màn hình thông tin của nó.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Lưu trữ",
   "chats.keepArchived": "Giữ trò chuyện ở mục lưu trữ",
   "chats.keepArchivedOn": "Tin nhắn mới sẽ không đưa chúng ra khỏi mục lưu trữ",
@@ -282,8 +281,8 @@ export const vi: Translation<typeof en> = {
   "chats.voiceTranscripts": "Bản chép lời tin nhắn thoại",
   "chats.voiceTranscriptsOn": "Tin nhắn thoại sẽ đi kèm một bản văn bản.",
   "chats.voiceTranscriptsOff": "Tin nhắn thoại được gửi mà không có bản văn bản.",
-  "chats.voiceTranscriptsNote": "Chrome và Edge gửi âm thanh đến dịch vụ nhận dạng giọng nói của họ để chép thành văn bản, nên nội dung văn bản đến từ dịch vụ đó. Các trình duyệt khác không gửi văn bản nào.",
-  "chats.linkPreviewsNote": "Khi bạn gửi một liên kết, máy chủ Parley sẽ tải trang đó một lần để tạo thẻ của nó, nên trang web chỉ thấy máy chủ, không thấy bạn. Tắt tính năng này và sẽ không có gì được tải cho các liên kết bạn gửi.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Lịch sử",
   "chats.clearAll": "Xóa tất cả trò chuyện",
   "chats.clearAllSub": "Làm trống mọi trò chuyện. Các trò chuyện vẫn nằm trong danh sách của bạn.",
@@ -363,8 +362,7 @@ export const vi: Translation<typeof en> = {
   "storage.statuses": "Trạng thái",
   "storage.statusesValue": "{mine} của bạn · {others} từ người khác",
   "storage.calls": "Mục nhật ký cuộc gọi",
-  "storage.note": "Trò chuyện của bạn được lưu trên máy chủ Parley, nên chúng xuất hiện trên mọi thiết bị bạn đăng nhập. Trạng thái biến mất sau 24 giờ. Tin nhắn tự biến mất theo cài đặt của từng trò chuyện.",
-  "storage.zipNote": "Tệp ZIP chứa một tệp JSON gồm mọi thứ trong tài khoản của bạn, cùng ảnh, video, tin nhắn thoại và tài liệu bạn có thể xem. Hãy xóa tài khoản trong mục Tài khoản để xóa mọi thứ.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Chuyển động và độ tương phản",
   "a11y.reduceMotion": "Giảm chuyển động",
   "a11y.reduceMotionSub": "Tắt phần lớn hiệu ứng động",
@@ -399,14 +397,14 @@ export const vi: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Đã xóa ảnh",
   "wallpaper.remove": "Xóa ảnh",
   "privacy.seen": "Người khác thấy gì",
-  "privacy.seenNote": "Danh bạ của tôi là những người bạn đã trò chuyện hoặc gọi. Những người bạn chặn sẽ không thấy gì trong số này.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Bất kỳ ai trên Parley",
   "privacy.contactsSub": "Những người bạn đã trò chuyện hoặc gọi",
   "privacy.hiddenSub": "Ẩn với mọi người",
   "privacy.noAddSub": "Không ai có thể thêm bạn",
   "privacy.photoNote": "Những người không xem được ảnh của bạn sẽ thấy chữ cái đầu tên bạn.",
   "privacy.blockedTitle": "Đã chặn",
-  "privacy.blockedNote": "Người bị chặn không thể nhắn tin hoặc gọi cho bạn, và không thể thấy lần truy cập gần nhất, ảnh hoặc giới thiệu của bạn.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Để chặn ai đó, hãy mở thông tin trò chuyện của họ.",
   "privacy.unblock": "Bỏ chặn",
   "privacy.unblockName": "Bỏ chặn {name}",
@@ -414,7 +412,7 @@ export const vi: Translation<typeof en> = {
   "notify.reactions": "Biểu cảm",
   "notify.reactionsSub": "Khi ai đó bày tỏ cảm xúc với tin nhắn của bạn",
   "chats.callLog": "Lịch sử cuộc gọi",
-  "chats.callLogNote": "Nhật ký cuộc gọi cũ hơn mức này sẽ bị xóa, giống như tin nhắn tự biến mất. Cuộc gọi nhỡ vẫn hiện trong trò chuyện cho đến khi các tin nhắn của nó biến mất.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Lịch sử cuộc gọi được giữ cho đến khi bạn xóa",
   "chats.callLogOn": "Nhật ký cuộc gọi sẽ bị xóa sau {length}",
   "chats.fullQuality": "Gửi ảnh ở chất lượng gốc",
@@ -460,20 +458,20 @@ export const vi: Translation<typeof en> = {
   "storage.lessData": "Dùng ít dữ liệu hơn cho cuộc gọi",
   "storage.lessDataOn": "Chất lượng thấp hơn, ít dữ liệu hơn",
   "storage.lessDataOff": "Chất lượng đầy đủ",
-  "storage.lessDataNote": "Giảm chất lượng hình ảnh và âm thanh của cuộc gọi để dùng ít dữ liệu di động hơn. Áp dụng từ cuộc gọi tiếp theo.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Mức sử dụng mạng",
-  "storage.usageNote": "Những gì trình duyệt này đã gửi và nhận từ {date}. Cuộc gọi không được tính: âm thanh và hình ảnh của chúng đi trực tiếp giữa các thiết bị.",
-  "storage.resetUsage": "Đặt lại số đếm",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Bảo vệ địa chỉ IP trong cuộc gọi",
-  "privacy.protectIpSub": "Cuộc gọi của bạn đi qua máy chủ chuyển tiếp của Parley, nên người bạn gọi không thể thấy địa chỉ IP của bạn. Chất lượng cuộc gọi có thể giảm đôi chút.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Cho phép hiệu ứng camera",
-  "privacy.cameraEffectsSub": "Bộ lọc và nền cho camera của bạn trong cuộc gọi video. Khi tắt, nút hiệu ứng sẽ bị ẩn.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Cuộc gọi từ người lạ",
-  "privacy.callFilteringNote": "Người lạ là những người không có trong danh bạ của bạn. Cuộc gọi từ danh bạ của bạn luôn đổ chuông.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Đổ chuông như bình thường",
   "privacy.filterNeverSub": "Cuộc gọi từ bất kỳ ai có thể gọi cho bạn đều đổ chuông.",
   "privacy.filterAsk": "Hỏi lý do họ gọi",
-  "privacy.filterAskSub": "Họ sẽ được yêu cầu cho biết họ là ai và vì sao họ gọi. Bạn sẽ thấy lời họ nói khi cuộc gọi đổ chuông và quyết định có trả lời hay không.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Tên và ảnh của bạn, trò chuyện cần chuyển sang và thông báo",
   "help.a4": "Mở Cuộc gọi và chạm vào Lên lịch, hoặc chạm vào Lên lịch trong thông tin của một người. Chọn người, ngày và giờ. Parley sẽ nhắc bạn trước năm phút, và cuộc gọi bắt đầu từ thẻ của nó trong mục Sắp tới.",
   "help.a5": "Chạm vào nút gọi trong một nhóm. Cuộc gọi thoại hoặc video sẽ đổ chuông cho mọi người đang rảnh trong nhóm; trò chuyện thoại không đổ chuông cho ai và mọi người tham gia khi muốn. Bất kỳ ai trong nhóm đều có thể tham gia cuộc gọi đang diễn ra từ biểu ngữ ở đầu trò chuyện. Tối đa 16 người.",
@@ -500,7 +498,7 @@ export const vi: Translation<typeof en> = {
   "qr.reading": "Đang đọc ảnh…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const vi: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const vi: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const vi: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const vi: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const vi: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Đang chuẩn bị tệp tải xuống của bạn",
 };

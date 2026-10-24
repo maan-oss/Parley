@@ -65,7 +65,7 @@ export const he: Translation<typeof en> = {
   "notify.testNone": "אין עדיין מכשיר שמוגדר לקבלת התראות.",
   "notify.testBody": "ההתראות פועלות במכשיר הזה.",
   "privacy.messagesQuestion": "מי יכול לשלוח לך הודעות",
-  "privacy.messagesNote": "מי שלא יכול לשלוח לך הודעות מקבל הודעה על כך כשהוא מנסה להתחיל צ'אט. צ'אט שכבר משותף איתך נשאר פתוח.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "אף אחד לא יכול להתחיל צ'אט איתך",
   "backup.sub": "שמור את ההודעות שלך בקובץ שרק המשפט הסודי שלך פותח",
   "backup.saveTitle": "שמור גיבוי",
@@ -184,7 +184,7 @@ export const he: Translation<typeof en> = {
   "twoStep.passwordLabel": "סיסמה לכיבוי אימות דו-שלבי",
   "twoStep.turnOff": "כבה",
   "twoStep.turnOffButton": "כבה אימות דו-שלבי",
-  "twoStep.setupText": "הוסף את המפתח הזה לאפליקציית אימות (Google Authenticator, 1Password, Authy), ואז הקלד את הקוד בן שש הספרות שהיא מציגה.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "העתק מפתח הגדרה",
   "twoStep.keyCopied": "מפתח ההגדרה הועתק",
   "twoStep.codePlaceholder": "קוד בן 6 ספרות",
@@ -203,7 +203,6 @@ export const he: Translation<typeof en> = {
   "recovery.saved": "שמרתי אותו",
   "data.download": "הורד את הנתונים שלי",
   "data.downloadSub": "קובץ ZIP עם הצ'אטים, השיחות, הסטטוסים, ההגדרות והמדיה שלך",
-  "data.preparing": "מכין את ההורדה שלך",
   "deleteAccount.row": "מחק חשבון",
   "deleteAccount.rowSub": "מוחק את הפרופיל שלך, צ'אטים שפתחת והנתונים שלך",
   "deleteAccount.title": "למחוק את החשבון שלך?",
@@ -217,17 +216,17 @@ export const he: Translation<typeof en> = {
   "visibility.nobody": "אף אחד",
   "privacy.lastSeen": "נראה לאחרונה באונליין",
   "privacy.lastSeenQuestion": "מי יכול לראות מתי היית מחובר לאחרונה",
-  "privacy.lastSeenNote": "אם תבחר אף אחד, גם אתה לא תוכל לראות את הזמנים שבהם אנשים אחרים היו מחוברים לאחרונה.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "תמונת פרופיל",
   "privacy.photoQuestion": "מי יכול לראות את תמונת הפרופיל שלך",
   "privacy.about": "אודות",
   "privacy.aboutQuestion": "מי יכול לראות את שורת האודות שלך",
   "privacy.groups": "קבוצות",
   "privacy.groupsQuestion": "מי יכול להוסיף אותך לקבוצות",
-  "privacy.groupsNote": "מי שלא יכול להוסיף אותך מקבל הודעה על כך, ויכול לשלוח לך קישור להצטרפות במקום.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "שיחות",
   "privacy.silenceCalls": "השתק שיחות ממתקשרים לא מוכרים",
-  "privacy.silenceCallsSub": "שיחות מאנשים שאינם אנשי הקשר שלך לא מצלצלות. הן מופיעות בשיחות כלא נענו.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "הודעות",
   "privacy.readReceipts": "אישורי קריאה",
   "privacy.readReceiptsSub": "וי כחול כשקראת הודעה",
@@ -270,7 +269,7 @@ export const he: Translation<typeof en> = {
   "chats.timerOffSub": "כבוי. צ'אטים חדשים שומרים את ההודעות שלהם",
   "chats.timerOn": "צ'אטים חדשים מתחילים עם {length}",
   "chats.timerOff": "צ'אטים חדשים שומרים את ההודעות שלהם",
-  "chats.timerNote": "חל על צ'אטים שחדשים ברשימה שלך. כל צ'אט יכול עדיין לשנות את הטיימר שלו ממסך המידע שלו.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "ארכיון",
   "chats.keepArchived": "השאר צ'אטים בארכיון",
   "chats.keepArchivedOn": "הודעות חדשות לא מוציאות אותם מהארכיון",
@@ -282,8 +281,8 @@ export const he: Translation<typeof en> = {
   "chats.voiceTranscripts": "תמלול הודעות קוליות",
   "chats.voiceTranscriptsOn": "להודעות קוליות מצורפת גרסה כתובה.",
   "chats.voiceTranscriptsOff": "הודעות קוליות נשלחות בלי גרסה כתובה.",
-  "chats.voiceTranscriptsNote": "Chrome ו-Edge שולחים את האודיו לשירות הדיבור שלהם כדי לכתוב אותו, ולכן הטקסט מגיע מאותו שירות. דפדפנים אחרים לא שולחים טקסט.",
-  "chats.linkPreviewsNote": "כשאתה שולח קישור, שרת Parley טוען את העמוד פעם אחת כדי ליצור את הכרטיס שלו, כך שהאתר רואה את השרת ולא אותך. אם תכבה את זה, לא ייטען שום דבר עבור קישורים שאתה שולח.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "היסטוריה",
   "chats.clearAll": "נקה את כל הצ'אטים",
   "chats.clearAllSub": "מרוקן כל צ'אט. הצ'אטים נשארים ברשימה שלך.",
@@ -363,8 +362,7 @@ export const he: Translation<typeof en> = {
   "storage.statuses": "סטטוסים",
   "storage.statusesValue": "{mine} שלך · {others} מאחרים",
   "storage.calls": "רשומות ביומן השיחות",
-  "storage.note": "הצ'אטים שלך נמצאים בשרת Parley, לכן הם מופיעים בכל מכשיר שאליו אתה מתחבר. סטטוסים נעלמים אחרי 24 שעות. הודעות שנעלמות פועלות לפי ההגדרה של כל צ'אט.",
-  "storage.zipNote": "קובץ ה-ZIP מכיל קובץ JSON עם כל מה שיש בחשבון שלך, וכן התמונות, הסרטונים, ההודעות הקוליות והמסמכים שאתה רואה. כדי להסיר הכול, מחק את החשבון שלך מתוך חשבון.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "תנועה וניגודיות",
   "a11y.reduceMotion": "הפחת תנועה",
   "a11y.reduceMotionSub": "כבה את רוב האנימציות",
@@ -399,14 +397,14 @@ export const he: Translation<typeof en> = {
   "wallpaper.photoRemoved": "התמונה הוסרה",
   "wallpaper.remove": "הסר תמונה",
   "privacy.seen": "מה אחרים רואים",
-  "privacy.seenNote": "אנשי הקשר שלי הם אנשים שצ'טת איתם או התקשרת אליהם. מי שאתה חוסם לא רואה שום דבר מכל זה.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "כל מי שב-Parley",
   "privacy.contactsSub": "אנשים שצ'טת איתם או התקשרת אליהם",
   "privacy.hiddenSub": "מוסתר מכולם",
   "privacy.noAddSub": "אף אחד לא יכול להוסיף אותך",
   "privacy.photoNote": "מי שלא יכול לראות את התמונה שלך רואה את ראשי התיבות שלך.",
   "privacy.blockedTitle": "חסומים",
-  "privacy.blockedNote": "אנשים חסומים לא יכולים לשלוח לך הודעות או להתקשר אליך, ולא יכולים לראות את הנראה לאחרונה, התמונה או האודות שלך.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "כדי לחסום מישהו, פתח את מסך המידע של הצ'אט שלו.",
   "privacy.unblock": "בטל חסימה",
   "privacy.unblockName": "בטל חסימה של {name}",
@@ -414,7 +412,7 @@ export const he: Translation<typeof en> = {
   "notify.reactions": "תגובות",
   "notify.reactionsSub": "כשמישהו מגיב להודעה שלך",
   "chats.callLog": "היסטוריית שיחות",
-  "chats.callLogNote": "יומני שיחות ישנים מהזמן הזה נמחקים, בדומה להודעות שנעלמות. שיחה שלא נענתה מופיעה בצ'אט שלה עד שההודעות בו נעלמות.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "היסטוריית השיחות נשמרת עד שתימחק",
   "chats.callLogOn": "יומני השיחות נמחקים אחרי {length}",
   "chats.fullQuality": "שליחת תמונות באיכות מלאה",
@@ -460,20 +458,20 @@ export const he: Translation<typeof en> = {
   "storage.lessData": "שימוש בפחות נתונים לשיחות",
   "storage.lessDataOn": "איכות נמוכה יותר, פחות נתונים",
   "storage.lessDataOff": "איכות מלאה",
-  "storage.lessDataNote": "מפחית את איכות הווידאו והשמע בשיחות, כדי שיצרכו פחות נתונים ניידים. החל מהשיחה הבאה.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "שימוש ברשת",
-  "storage.usageNote": "מה שהדפדפן הזה שלח וקיבל מאז {date}. שיחות אינן נספרות: הקול והתמונה שלהן עוברים ישירות בין המכשירים.",
-  "storage.resetUsage": "איפוס הספירות",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "הגנה על כתובת ה-IP בשיחות",
-  "privacy.protectIpSub": "השיחות שלך עוברות דרך שרת הממסר של Parley, כך שהאנשים שאתה מתקשר אליהם לא יכולים לראות את כתובת ה-IP שלך. איכות השיחה עשויה להיות מעט נמוכה יותר.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "אפשר אפקטים למצלמה",
-  "privacy.cameraEffectsSub": "פילטרים ורקעים למצלמה שלך בשיחות וידאו. כשההגדרה כבויה, כפתור האפקטים מוסתר.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "שיחות מאנשים לא מוכרים",
-  "privacy.callFilteringNote": "אנשים לא מוכרים הם אנשים שאינם באנשי הקשר שלך. שיחות מאנשי הקשר שלך תמיד מצלצלות.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "צלצול כרגיל",
   "privacy.filterNeverSub": "שיחות מכל מי שיכול להתקשר אליך מצלצלות.",
   "privacy.filterAsk": "שאל למה הם מתקשרים",
-  "privacy.filterAskSub": "הם יתבקשו לומר מי הם ולמה הם מתקשרים. תראה את המילים שלהם כשהטלפון מצלצל, ותחליט אם לענות.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "השם והתמונה שלך, צ'אטים לייבוא והתראות",
   "help.a4": "פתח את 'שיחות' והקש על 'תזמן', או הקש על 'תזמן' בפרטים של מישהו. בחר עם מי, יום ושעה. Parley מזכיר לך חמש דקות לפני, והשיחה מתחילה מהכרטיס שלה תחת 'עתידיות'.",
   "help.a5": "הקש על לחצן השיחה בקבוצה. שיחה קולית או שיחת וידאו מצלצלת לכל מי שפנוי בקבוצה; צ'אט קולי לא מצלצל לאף אחד, והאחרים מצטרפים מתי שהם רוצים. כל אחד בקבוצה יכול להצטרף לשיחה פעילה מהבאנר שבראש הצ'אט. עד 16 משתתפים.",
@@ -500,7 +498,7 @@ export const he: Translation<typeof en> = {
   "qr.reading": "קורא את התמונה…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const he: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const he: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const he: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const he: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const he: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "מכין את ההורדה שלך",
 };

@@ -65,7 +65,7 @@ export const zu: Translation<typeof en> = {
   "notify.testNone": "Asikho idivayisi esethelwe izexwayiso okwamanje.",
   "notify.testBody": "Izexwayiso ziyasebenza kule divayisi.",
   "privacy.messagesQuestion": "Ubani ongakuthumelela imilayezo",
-  "privacy.messagesNote": "Umuntu ongakwazi ukukuthumelela imilayezo uyatshelwa lokho lapho ezama ukuqala ingxoxo. Ingxoxo osevele niyabelana ngayo ihlala ivulekile.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Akekho ongaqala ingxoxo nawe",
   "backup.sub": "Gcina imilayezo yakho kwifayela elivulwa iphasiphrezi yakho kuphela",
   "backup.saveTitle": "Gcina ikhophi yokugcina",
@@ -184,7 +184,7 @@ export const zu: Translation<typeof en> = {
   "twoStep.passwordLabel": "Iphasiwedi ukuvala ukuqinisekisa ngezinyathelo ezimbili",
   "twoStep.turnOff": "Vala",
   "twoStep.turnOffButton": "Vala ukuqinisekisa ngezinyathelo ezimbili",
-  "twoStep.setupText": "Engeza lesi khiye ku-app ye-authenticator (Google Authenticator, 1Password, Authy), bese uthayipha ikhodi yamadijithi ayisithupha ezobonisa.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopisha ukhiye wokusetha",
   "twoStep.keyCopied": "Ukhiye wokusetha ukopishiwe",
   "twoStep.codePlaceholder": "Ikhodi yamadijithi ayisithupha",
@@ -203,7 +203,6 @@ export const zu: Translation<typeof en> = {
   "recovery.saved": "Sekuyigcinile",
   "data.download": "Landa idatha yami",
   "data.downloadSub": "I-ZIP yezingxoxo zakho, amakholi, izimo, izilungiselelo nemidiya",
-  "data.preparing": "Silungiselela ukulanda kwakho",
   "deleteAccount.row": "Susa i-akhawunti",
   "deleteAccount.rowSub": "Isusa iphrofayili yakho, izingxoxo oqale zona nedatha yakho",
   "deleteAccount.title": "Susa i-akhawunti yakho?",
@@ -217,17 +216,17 @@ export const zu: Translation<typeof en> = {
   "visibility.nobody": "Akekho",
   "privacy.lastSeen": "Ukubonwa ku-inthanethi ekugcineni",
   "privacy.lastSeenQuestion": "Ubani ongabona ukuthi ubonwe nini ku-inthanethi ekugcineni",
-  "privacy.lastSeenNote": "Uma ukhetha Akekho, awukwazi nokubona ukuthi abanye babonwe nini ekugcineni.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Isithombe sephrofayili",
   "privacy.photoQuestion": "Ubani ongabona isithombe sephrofayili yakho",
   "privacy.about": "Mayelana",
   "privacy.aboutQuestion": "Ubani ongabona umugqa wakho wemayelana",
   "privacy.groups": "Amaqembu",
   "privacy.groupsQuestion": "Ubani ongakwengeza emaqenjini",
-  "privacy.groupsNote": "Noma ubani ongakwengezi uyatshelwa lokho, futhi angakuthumelela ixhumanisi lokujoyina kunalokho.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Amakholi",
   "privacy.silenceCalls": "Thulisa abashayeli abangaziwa",
-  "privacy.silenceCallsSub": "Amakholi avela kubantu abangesona oxhumana nabo awaklingi. Avela kumakholi njengaphuthiwe.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Imilayezo",
   "privacy.readReceipts": "Izinkomba zokufunda",
   "privacy.readReceiptsSub": "Amatiki aluhlaza lapho ufundile umlayezo",
@@ -270,7 +269,7 @@ export const zu: Translation<typeof en> = {
   "chats.timerOffSub": "Kuvaliwe. Izingxoxo ezintsha zigcina imilayezo yazo",
   "chats.timerOn": "Izingxoxo ezintsha ziqala ngo-{length}",
   "chats.timerOff": "Izingxoxo ezintsha zigcina imilayezo yazo",
-  "chats.timerNote": "Isebenza kwizingxoxo ezintsha kuhlu lwakho. Ingxoxo ngayinye ingashintsha isikhathi sayo kusukela kuskrini solwazi lwayo.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Ukugcina",
   "chats.keepArchived": "Gcina izingxoxo zigciniwe",
   "chats.keepArchivedOn": "Imilayezo emisha ayiziveli",
@@ -282,8 +281,8 @@ export const zu: Translation<typeof en> = {
   "chats.voiceTranscripts": "Imibhalo yemilayezo yezwi",
   "chats.voiceTranscriptsOn": "Imilayezo yezwi ithola inguqulo ebhaliwe, ithunyelwa nayo.",
   "chats.voiceTranscriptsOff": "Imilayezo yezwi ithunyelwa ngaphandle kwenguqulo ebhaliwe.",
-  "chats.voiceTranscriptsNote": "I-Chrome ne-Edge zithumela umsindo enkonzweni yazo yokukhuluma ukuze uwubhale phansi, ngakho umbhalo uvela kuleyo nkonzo. Ezinye izisekeli azithumeli umbhalo.",
-  "chats.linkPreviewsNote": "Uma uthumela ixhumanisi, iseva ye-Parley ilanda ikhasi kanye ukuze yenze ikhadi lalo, ngakho iwebhu libona iseva, hhayi wena. Vala lokhu futhi akukho okulandwa kumaxhumanisi othumela.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Umlando",
   "chats.clearAll": "Sula zonke izingxoxo",
   "chats.clearAllSub": "Ihlanza zonke izingxoxo. Izingxoxo zihlala ohlwini lwakho.",
@@ -363,8 +362,7 @@ export const zu: Translation<typeof en> = {
   "storage.statuses": "Izimo",
   "storage.statusesValue": "{mine} zakho · {others} zabanye",
   "storage.calls": "Okungeniswe kulogu yamakholi",
-  "storage.note": "Izingxoxo zakho zihlala eseva ye-Parley, ngakho zivela kuyo yonke idivayisi ongena kuyo. Izimo ziyanyamalala ngemva kwamahora angu-24. Imilayezo enyamalalayo ilandela izilungiselelo zengxoxo ngayinye.",
-  "storage.zipNote": "I-ZIP inefayela le-JSON lakho konke okusemgodini wakho, nezithombe, amavidiyo, amanothi ezwi namadokhumenti oyababona. Susa i-akhawunti yakho kwi-Akhawunti ukuze ususe konke.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Ukunyakaza nokuqhathanisa",
   "a11y.reduceMotion": "Nciphisa ukunyakaza",
   "a11y.reduceMotionSub": "Vala izithombe eziningi ezinyakazayo",
@@ -399,14 +397,14 @@ export const zu: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Isithombe sisusiwe",
   "wallpaper.remove": "Susa isithombe",
   "privacy.seen": "Okubonwa abanye",
-  "privacy.seenNote": "Oxhumana nabo ngabantu osoxoxe nabo noma obashayele. Abantu obavinjile abababoni lutho kwalokhu.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Noma ngubani ku-Parley",
   "privacy.contactsSub": "Abantu osoxoxe nabo noma obashayele",
   "privacy.hiddenSub": "Kufihliwe kwabawonke",
   "privacy.noAddSub": "Akekho ongakwengeza",
   "privacy.photoNote": "Abantu abangakwazi ukubona isithombe sakho babona izinhlamvu zakho zokuqala.",
   "privacy.blockedTitle": "Ovinjiwe",
-  "privacy.blockedNote": "Abantu abavinjiwe abakwazi ukukuthumelela imilayezo noma ukushayela, futhi abakwazi ukubona ukubonwa kwakho ekugcineni, isithombe noma okuthi mayelana.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Ukuze uvinjele umuntu, vula ulwazi lwengxoxo yakhe.",
   "privacy.unblock": "Susa ukuvinjelwa",
   "privacy.unblockName": "Susa ukuvinjelwa kuka-{name}",
@@ -414,7 +412,7 @@ export const zu: Translation<typeof en> = {
   "notify.reactions": "Izimpendulo",
   "notify.reactionsSub": "Lapho umuntu esabela emlayezweni wakho",
   "chats.callLog": "Umlando wamakholi",
-  "chats.callLogNote": "Amarekhodi amakholi amadala kunalokhu ayasuswa, njengemilayezo enyamalalayo. Ikholi engaphendulwanga isakhombisa engxoxweni yayo kuze kube yilapho imilayezo yayo inyamalala.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Umlando wamakholi ugcinwa kuze kususwe",
   "chats.callLogOn": "Amarekhodi amakholi asuswa ngemva kwe-{length}",
   "chats.fullQuality": "Thumela izithombe ngekhwalithi ephelele",
@@ -460,20 +458,20 @@ export const zu: Translation<typeof en> = {
   "storage.lessData": "Sebenzisa idatha encane ocingweni",
   "storage.lessDataOn": "Ikhwalithi ephansi, idatha encane",
   "storage.lessDataOff": "Ikhwalithi ephelele",
-  "storage.lessDataNote": "Yehlisa ikhwalithi yesithombe nomsindo wocingo ukuze basebenzise idatha encane yeselula. Iqala ocingweni olulandelayo.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Ukusetshenziswa kwenethiwekhi",
-  "storage.usageNote": "Okuthunyelwe futhi okwamukelwe yile brawzi kusukela ngo-{date}. Amakholi awabalwa: umsindo nesithombe sawo kudlula ngqo phakathi kwamadivayisi.",
-  "storage.resetUsage": "Setha kabusha izibalo",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Vikela ikheli le-IP kumakholi",
-  "privacy.protectIpSub": "Amakholi akho adlula ku-relay ye-Parley, ngakho abantu obashayelayo abakwazi ukubona ikheli lakho le-IP. Ikhwalithi yekholi ingehla kancane.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Vumela imiphumela yekhamera",
-  "privacy.cameraEffectsSub": "Izihlungi nezingemuva zekhamera yakho kumakholi evidiyo. Uma kuvaliwe, inkinobho yemiphumela iyafihlwa.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Amakholi avela kubantu abangaziwa",
-  "privacy.callFilteringNote": "Abantu abangaziwa ngabantu abangekho koxhumana nabo. Amakholi avela koxhumana nabo ahlale eklinga.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Klinga njengokujwayelekile",
   "privacy.filterNeverSub": "Noma ubani ongakushayela, ikholi yakhe iyaklinga.",
   "privacy.filterAsk": "Buza ukuthi kungani beshayela",
-  "privacy.filterAskSub": "Bayacelwa ukuthi basho ukuthi bangobani nokuthi kungani beshayela. Ubona amazwi abo lapho ikholi iklinga, bese unquma ukuthi uyaphendula yini.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Igama nesithombe sakho, izingxoxo ozozingenisa, nezaziso",
   "help.a4": "Vula Amakholi bese uthepha Hlela, noma uthephe Hlela olwazini lomuntu. Khetha ubani, usuku nesikhathi. I-Parley izokukhumbuza imizuzu emihlanu ngaphambili, futhi ikholi iqala ekhadini layo ngaphansi kokuthi Azayo.",
   "help.a5": "Thepha inkinobho yekholi eqenjini. Ikholi yezwi noma yevidiyo ikhalela wonke umuntu oseqenjini ongaxakekile; ingxoxo yezwi ayikhaleli muntu futhi abanye bajoyina uma befuna. Noma ubani oseqenjini angajoyina ikholi eqhubekayo esuka kusibhengezo esiphezulu sengxoxo. Kufika kubantu abangu-16.",
@@ -500,7 +498,7 @@ export const zu: Translation<typeof en> = {
   "qr.reading": "Kufundwa isithombe…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const zu: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const zu: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const zu: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const zu: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const zu: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Silungiselela ukulanda kwakho",
 };

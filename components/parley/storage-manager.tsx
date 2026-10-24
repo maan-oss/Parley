@@ -345,9 +345,8 @@ function FileGrid({ items, freeUp }: { items: Item[] | null; freeUp: boolean }) 
         </span>
         {freeUp && (
           <Button
-            variant="glass"
+            variant="danger"
             size="sm"
-            className="text-(--danger)"
             onClick={() =>
               setConfirm({
                 title: t("settings.manage.freeUpTitle", { size: f.bytes(total) }),
@@ -409,12 +408,13 @@ function FileGrid({ items, freeUp }: { items: Item[] | null; freeUp: boolean }) 
             exit={{ opacity: 0, y: reduce ? 0 : 12, transition: fadeFast }}
             transition={spring}
           >
-            <div className="glass-strong flex items-center gap-3 rounded-full py-2 ps-5 pe-2 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.45)]">
+            <div className="glass-strong flex items-center gap-3 rounded-full py-2 ps-5 pe-2">
               <span className="min-w-0 flex-1 truncate text-[14px] font-semibold tabular-nums" aria-live="polite">
                 {t("settings.manage.selected", { count: chosen.length, size: f.bytes(chosenBytes) })}
               </span>
+              {/* Plain red words, as Apple's delete: no filled button. */}
               <Button
-                variant="destructive"
+                variant="danger"
                 size="sm"
                 onClick={() =>
                   setConfirm({

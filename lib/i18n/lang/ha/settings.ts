@@ -65,7 +65,7 @@ export const ha: Translation<typeof en> = {
   "notify.testNone": "Babu wata na'ura da aka saita don sanarwoyi tukuna.",
   "notify.testBody": "Sanarwoyi suna aiki a wannan na'ura.",
   "privacy.messagesQuestion": "Wa zai iya aika muku saƙo",
-  "privacy.messagesNote": "Wanda ba zai iya aika muku saƙo ba, ana sanar da shi haka idan ya yi ƙoƙarin fara hira. Hirar da kuka riga kuke rabawa tana ci gaba da kasancewa a buɗe.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Babu wanda zai iya fara hira da ku",
   "backup.sub": "Ajiye saƙonninku a fayil ɗin da jimlar sirrinku kaɗai ke buɗewa",
   "backup.saveTitle": "Ajiye ajiya",
@@ -184,7 +184,7 @@ export const ha: Translation<typeof en> = {
   "twoStep.passwordLabel": "Kalmar sirri don kashe tabbatarwar matakai biyu",
   "twoStep.turnOff": "Kashe",
   "twoStep.turnOffButton": "Kashe tabbatarwar matakai biyu",
-  "twoStep.setupText": "Ƙara wannan maɓalli a manhajar tabbatarwa (Google Authenticator, 1Password, Authy), sannan ku rubuta lambobi shida da take nunawa.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kwafi maɓallin saiti",
   "twoStep.keyCopied": "An kwafi maɓallin saiti",
   "twoStep.codePlaceholder": "Lambar lambobi 6",
@@ -203,7 +203,6 @@ export const ha: Translation<typeof en> = {
   "recovery.saved": "Na riga na adana shi",
   "data.download": "Sauke bayanana",
   "data.downloadSub": "ZIP na hirarrakinku, kira, matsayi, saituna da kafofin watsa labarai",
-  "data.preparing": "Ana shirya saukar da bayananku",
   "deleteAccount.row": "Goge asusu",
   "deleteAccount.rowSub": "Yana cire bayanin martabarku, hirarrakin da kuka fara, da bayananku",
   "deleteAccount.title": "Goge asusunku?",
@@ -217,17 +216,17 @@ export const ha: Translation<typeof en> = {
   "visibility.nobody": "Babu kowa",
   "privacy.lastSeen": "Lokacin da aka gan ni a kan layi a ƙarshe",
   "privacy.lastSeenQuestion": "Wa zai iya ganin lokacin da kuka kasance a kan layi a ƙarshe",
-  "privacy.lastSeenNote": "Idan kun zaɓi Babu kowa, ba za ku iya ganin lokutan da wasu suka kasance a kan layi a ƙarshe ba.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Hoton bayanin martaba",
   "privacy.photoQuestion": "Wa zai iya ganin hoton bayanin martabarku",
   "privacy.about": "Game da",
   "privacy.aboutQuestion": "Wa zai iya ganin layinku na game da ku",
   "privacy.groups": "Rukunoni",
   "privacy.groupsQuestion": "Wa zai iya ƙara ku cikin rukunoni",
-  "privacy.groupsNote": "Duk wanda ba zai iya ƙara ku ba, ana sanar da shi haka, kuma yana iya aiko muku da hanyar haɗi don shiga.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Kira",
   "privacy.silenceCalls": "Yi shiru ga masu kira da ba a sani ba",
-  "privacy.silenceCallsSub": "Kiran daga mutanen da ba abokan hulɗarku ba ba sa ringi. Suna bayyana a Kira a matsayin waɗanda aka rasa.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Saƙonni",
   "privacy.readReceipts": "Tabbatar karanta saƙo",
   "privacy.readReceiptsSub": "Alamomin shuɗi idan kun karanta saƙo",
@@ -270,7 +269,7 @@ export const ha: Translation<typeof en> = {
   "chats.timerOffSub": "A kashe. Sababbin hirarraki suna riƙe saƙonninsu",
   "chats.timerOn": "Sababbin hirarraki suna farawa da {length}",
   "chats.timerOff": "Sababbin hirarraki suna riƙe saƙonninsu",
-  "chats.timerNote": "Yana shafar hirarrakin da suka zama sababbi a jerinku. Kowace hira na iya canza nata mai ƙidayar lokaci daga allon bayaninta.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Ajiye a ɓoye",
   "chats.keepArchived": "Ci gaba da ajiye hirarraki a ɓoye",
   "chats.keepArchivedOn": "Sababbin saƙonni ba sa cire su daga ɓoye",
@@ -282,8 +281,8 @@ export const ha: Translation<typeof en> = {
   "chats.voiceTranscripts": "Rubutun saƙonnin murya",
   "chats.voiceTranscriptsOn": "Saƙonnin murya suna samun sigar rubutu, wadda ake aikawa tare da su.",
   "chats.voiceTranscriptsOff": "Ana aika saƙonnin murya ba tare da sigar rubutu ba.",
-  "chats.voiceTranscriptsNote": "Chrome da Edge suna aika sauti zuwa sabis ɗin maganganunsu don rubuta shi, don haka rubutun yana fitowa daga wannan sabis. Sauran burauzoshi ba sa aika rubutu.",
-  "chats.linkPreviewsNote": "Idan kun aika hanyar haɗi, sabar Parley tana ɗaukar shafin sau ɗaya don yin katinsa, don haka shafin yana ganin sabar, ba ku ba. Kashe wannan kuma ba a ɗauko komai don hanyoyin haɗin da kuke aikawa ba.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Tarihi",
   "chats.clearAll": "Share dukkan hirarraki",
   "chats.clearAllSub": "Yana share kowace hira. Hirarrakin suna nan a jerinku.",
@@ -363,8 +362,7 @@ export const ha: Translation<typeof en> = {
   "storage.statuses": "Matsayi",
   "storage.statusesValue": "{mine} naku · {others} daga wasu",
   "storage.calls": "Shigarwar tarihin kira",
-  "storage.note": "Hirarrakinku suna zaune a sabar Parley, don haka suna bayyana a kowace na'urar da kuka shiga. Matsayi yana ɓacewa bayan awa 24. Saƙonnin da ke ɓacewa suna bin saitin kowace hira.",
-  "storage.zipNote": "ZIP ɗin yana ɗauke da fayil na JSON na duk abin da ke cikin asusunku, da hotuna, bidiyo, saƙonnin murya da takardun da kuke gani. Ku goge asusunku daga Asusu don cire komai.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Motsi da bambanci",
   "a11y.reduceMotion": "Rage motsi",
   "a11y.reduceMotionSub": "Kashe mafi yawan raye-raye",
@@ -399,14 +397,14 @@ export const ha: Translation<typeof en> = {
   "wallpaper.photoRemoved": "An cire hoto",
   "wallpaper.remove": "Cire hoto",
   "privacy.seen": "Abin da wasu suke gani",
-  "privacy.seenNote": "Abokan hulɗata mutane ne da kuka yi hira ko kira da su. Mutanen da kuka toshe ba sa ganin komai daga cikin wannan.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Duk wanda ke Parley",
   "privacy.contactsSub": "Mutanen da kuka yi hira ko kira da su",
   "privacy.hiddenSub": "A ɓoye daga kowa",
   "privacy.noAddSub": "Babu wanda zai iya ƙara ku",
   "privacy.photoNote": "Mutanen da ba za su iya ganin hotonku ba suna ganin harufan sunanku.",
   "privacy.blockedTitle": "An toshe",
-  "privacy.blockedNote": "Mutanen da aka toshe ba za su iya aika muku saƙo ko kiran ku ba, kuma ba za su iya ganin lokacin da kuka kasance a kan layi a ƙarshe ba, hotonku, ko game da ku.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Don toshe wani, ku buɗe allon bayanin hirarsa.",
   "privacy.unblock": "Cire toshewa",
   "privacy.unblockName": "Cire toshewar {name}",
@@ -414,7 +412,7 @@ export const ha: Translation<typeof en> = {
   "notify.reactions": "Martani",
   "notify.reactionsSub": "Idan wani ya mayar da martani ga saƙonka",
   "chats.callLog": "Tarihin kira",
-  "chats.callLogNote": "Ana goge rikodin kiran da ya fi wannan tsufa, kamar yadda ake goge saƙonnin da ke ɓacewa. Kiran da aka rasa yana nunawa a hirarsa har sai saƙonninsa sun ɓace.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Ana adana tarihin kira har sai an goge shi",
   "chats.callLogOn": "Ana goge rikodin kira bayan {length}",
   "chats.fullQuality": "Aika hotuna cikin cikakken inganci",
@@ -460,20 +458,20 @@ export const ha: Translation<typeof en> = {
   "storage.lessData": "Yi amfani da ƙarancin data don kira",
   "storage.lessDataOn": "Ƙaramin inganci, ƙarancin data",
   "storage.lessDataOff": "Cikakken inganci",
-  "storage.lessDataNote": "Yana rage ingancin hoto da sauti na kira don su yi amfani da ƙarancin datar wayar hannu. Zai fara aiki daga kira na gaba.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Amfanin hanyar sadarwa",
-  "storage.usageNote": "Abin da wannan burauza ta aika kuma ta karɓa tun {date}. Ba a ƙidaya kira: sautinsu da hotonsu suna tafiya kai tsaye tsakanin na'urori.",
-  "storage.resetUsage": "Sake saita ƙidaya",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Kare adireshin IP a kira",
-  "privacy.protectIpSub": "Kiraye-kirayenku suna wucewa ta sabar isarwa ta Parley, don haka mutanen da kuke kira ba za su iya ganin adireshin IP ɗinku ba. Ingancin kira na iya raguwa kaɗan.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Ba da izinin tasirin kyamara",
-  "privacy.cameraEffectsSub": "Matatu da bayanan baya don kyamararku a kiran bidiyo. Idan a kashe yake, za a ɓoye maɓallin tasirai.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Kira daga mutanen da ba a sani ba",
-  "privacy.callFilteringNote": "Mutanen da ba a sani ba su ne waɗanda ba sa cikin abokan hulɗarku. Kira daga abokan hulɗarku koyaushe suna ringi.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Yi ringi kamar yadda aka saba",
   "privacy.filterNeverSub": "Duk wanda zai iya kiran ku, kiransa zai yi ringi.",
   "privacy.filterAsk": "Tambayi dalilin kiransu",
-  "privacy.filterAskSub": "Ana tambayar su su faɗi ko su wanene da kuma dalilin kiransu. Kuna ganin kalmominsu idan wayar ta yi ringi, kuma ku yanke shawarar ko za ku amsa.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Sunanku da hotonku, hirarrakin da za a shigo da su, da sanarwa",
   "help.a4": "Ku buɗe Kira ku taɓa Tsara, ko ku taɓa Tsara a bayanin wani. Ku zaɓi wa, rana da lokaci. Parley zai tunatar da ku minti biyar kafin lokaci, kuma kiran yana farawa daga katinsa a ƙarƙashin Masu zuwa.",
   "help.a5": "Ku taɓa maɓallin kira a cikin rukuni. Kiran murya ko na bidiyo yana kiran duk wanda ke cikinsa kuma ba shi da aiki; hirar murya ba ta kiran kowa, wasu kuma suna shiga lokacin da suka so. Kowa a rukunin zai iya shiga kiran da ke gudana daga tutar da ke saman hirar. Har zuwa mutum 16.",
@@ -500,7 +498,7 @@ export const ha: Translation<typeof en> = {
   "qr.reading": "Ana karanta hoton…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const ha: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const ha: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const ha: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const ha: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const ha: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Ana shirya saukar da bayananku",
 };

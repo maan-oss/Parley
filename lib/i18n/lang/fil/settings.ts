@@ -65,7 +65,7 @@ export const fil: Translation<typeof en> = {
   "notify.testNone": "Wala pang device na naka-set up para sa mga alerto.",
   "notify.testBody": "Gumagana ang mga alerto sa device na ito.",
   "privacy.messagesQuestion": "Sino ang maaaring mag-message sa iyo",
-  "privacy.messagesNote": "Malalaman ng sinumang hindi ka maaaring i-message kapag sumubok siyang magsimula ng chat. Mananatiling bukas ang chat na ibinabahagi na ninyo.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Walang makakapagsimula ng chat sa iyo",
   "backup.sub": "Itago ang iyong mga mensahe sa file na ang passphrase mo lang ang makakabukas",
   "backup.saveTitle": "I-save ang backup",
@@ -184,7 +184,7 @@ export const fil: Translation<typeof en> = {
   "twoStep.passwordLabel": "Password para i-off ang two-step",
   "twoStep.turnOff": "I-off",
   "twoStep.turnOffButton": "I-off ang two-step",
-  "twoStep.setupText": "Idagdag ang key na ito sa authenticator app (Google Authenticator, 1Password, Authy), saka i-type ang anim na digit na code na lalabas.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopyahin ang setup key",
   "twoStep.keyCopied": "Nakopya na ang setup key",
   "twoStep.codePlaceholder": "6-digit na code",
@@ -203,7 +203,6 @@ export const fil: Translation<typeof en> = {
   "recovery.saved": "Na-save ko na",
   "data.download": "I-download ang aking data",
   "data.downloadSub": "ZIP ng iyong mga chat, tawag, status, setting at media",
-  "data.preparing": "Inihahanda ang iyong download",
   "deleteAccount.row": "Burahin ang account",
   "deleteAccount.rowSub": "Aalisin ang iyong profile, mga chat na sinimulan mo, at ang iyong data",
   "deleteAccount.title": "Burahin ang iyong account?",
@@ -217,17 +216,17 @@ export const fil: Translation<typeof en> = {
   "visibility.nobody": "Walang sinuman",
   "privacy.lastSeen": "Huling online",
   "privacy.lastSeenQuestion": "Sino ang makakakita kung kailan ka huling online",
-  "privacy.lastSeenNote": "Kapag pinili ninyo ang Walang sinuman, hindi rin ninyo makikita ang huling online ng ibang tao.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Larawan sa profile",
   "privacy.photoQuestion": "Sino ang makakakita ng iyong larawan sa profile",
   "privacy.about": "Tungkol",
   "privacy.aboutQuestion": "Sino ang makakakita ng iyong linyang tungkol",
   "privacy.groups": "Mga grupo",
   "privacy.groupsQuestion": "Sino ang makakapagdagdag sa iyo sa mga grupo",
-  "privacy.groupsNote": "Malalaman ng sinumang hindi ka maaaring idagdag, at maaari silang magpadala ng link para makasali.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Mga tawag",
   "privacy.silenceCalls": "Patahimikin ang hindi kilalang tumatawag",
-  "privacy.silenceCallsSub": "Hindi tutunog ang mga tawag mula sa mga taong wala sa iyong contact. Lalabas sila sa Mga Tawag bilang hindi nasagot.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Mga mensahe",
   "privacy.readReceipts": "Read receipt",
   "privacy.readReceiptsSub": "Asul na tsek kapag nabasa mo na ang mensahe",
@@ -270,7 +269,7 @@ export const fil: Translation<typeof en> = {
   "chats.timerOffSub": "Naka-off. Pinananatili ng mga bagong chat ang kanilang mga mensahe",
   "chats.timerOn": "Nagsisimula ang mga bagong chat sa {length}",
   "chats.timerOff": "Pinananatili ng mga bagong chat ang kanilang mga mensahe",
-  "chats.timerNote": "Nalalapat sa mga chat na bago sa iyong listahan. Maaari pa ring baguhin ng bawat chat ang sarili nitong timer mula sa screen ng impormasyon nito.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Archive",
   "chats.keepArchived": "Panatilihing naka-archive ang mga chat",
   "chats.keepArchivedOn": "Hindi sila ibinabalik ng mga bagong mensahe",
@@ -282,8 +281,8 @@ export const fil: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcript ng voice message",
   "chats.voiceTranscriptsOn": "Makakakuha ng nakasulat na bersyon ang mga voice message, kasama nila itong ipapadala.",
   "chats.voiceTranscriptsOff": "Ipinapadala ang mga voice message nang walang nakasulat na bersyon.",
-  "chats.voiceTranscriptsNote": "Ipinapadala ng Chrome at Edge ang audio sa kanilang speech service para isulat ito, kaya galing sa serbisyong iyon ang teksto. Walang ipinapadalang teksto ang ibang browser.",
-  "chats.linkPreviewsNote": "Kapag nagpadala kayo ng link, kinukuha ng server ng Parley ang pahina nang isang beses para gawin ang card nito, kaya ang server ang nakikita ng site, hindi kayo. I-off ito at walang kukunin para sa mga link na ipinapadala ninyo.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Kasaysayan",
   "chats.clearAll": "Burahin ang lahat ng chat",
   "chats.clearAllSub": "Walang lamang ang bawat chat. Mananatili ang mga chat sa iyong listahan.",
@@ -363,8 +362,7 @@ export const fil: Translation<typeof en> = {
   "storage.statuses": "Mga status",
   "storage.statusesValue": "{mine} sa iyo · {others} mula sa iba",
   "storage.calls": "Mga entry sa talaan ng tawag",
-  "storage.note": "Nasa server ng Parley ang iyong mga chat, kaya lumalabas ang mga ito sa bawat device na pinapasukan mo. Nawawala ang mga status pagkalipas ng 24 na oras. Sumusunod ang mga mensaheng nawawala sa setting ng bawat chat.",
-  "storage.zipNote": "Ang ZIP ay naglalaman ng JSON file ng lahat ng nasa iyong account, at ang mga larawan, video, voice note at dokumentong nakikita mo. Burahin ang iyong account mula sa Account para alisin ang lahat.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Galaw at contrast",
   "a11y.reduceMotion": "Bawasan ang galaw",
   "a11y.reduceMotionSub": "I-off ang karamihan ng animation",
@@ -399,14 +397,14 @@ export const fil: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Inalis ang larawan",
   "wallpaper.remove": "Alisin ang larawan",
   "privacy.seen": "Ano ang nakikita ng iba",
-  "privacy.seenNote": "Ang aking mga contact ay mga taong nakausap o natawagan ninyo. Walang makakakita nito ang mga taong na-block ninyo.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Sinuman sa Parley",
   "privacy.contactsSub": "Mga taong nakausap o natawagan ninyo",
   "privacy.hiddenSub": "Nakatago sa lahat",
   "privacy.noAddSub": "Walang makakapagdagdag sa inyo",
   "privacy.photoNote": "Ang mga hindi makakakita ng inyong larawan ay makikita ang inyong inisyal.",
   "privacy.blockedTitle": "Naka-block",
-  "privacy.blockedNote": "Hindi maaaring i-message o tawagan ninyo ng mga na-block na tao, at hindi nila makikita ang inyong huling online, larawan o tungkol.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Para i-block ang isang tao, buksan ang impormasyon ng kanilang chat.",
   "privacy.unblock": "I-unblock",
   "privacy.unblockName": "I-unblock si {name}",
@@ -414,7 +412,7 @@ export const fil: Translation<typeof en> = {
   "notify.reactions": "Mga reaksyon",
   "notify.reactionsSub": "Kapag may nag-react sa mensahe mo",
   "chats.callLog": "Kasaysayan ng tawag",
-  "chats.callLogNote": "Nabubura ang mga log ng tawag na mas luma pa rito, gaya ng mga nawawalang mensahe. Nananatili ang missed call sa chat hanggang mawala ang mga mensahe nito.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Itinatago ang kasaysayan ng tawag hanggang burahin ito",
   "chats.callLogOn": "Nabubura ang mga log ng tawag pagkalipas ng {length}",
   "chats.fullQuality": "Magpadala ng mga larawan sa buong kalidad",
@@ -460,20 +458,20 @@ export const fil: Translation<typeof en> = {
   "storage.lessData": "Gumamit ng mas kaunting data sa mga tawag",
   "storage.lessDataOn": "Mas mababang kalidad, mas kaunting data",
   "storage.lessDataOff": "Buong kalidad",
-  "storage.lessDataNote": "Binabawasan ang kalidad ng larawan at tunog ng mga tawag para gumamit ng mas kaunting mobile data. Magsisimula sa susunod mong tawag.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Paggamit ng network",
-  "storage.usageNote": "Ang naipadala at natanggap ng browser na ito mula {date}. Hindi kasama sa bilang ang mga tawag: direktang dumadaan sa pagitan ng mga device ang tunog at larawan nito.",
-  "storage.resetUsage": "I-reset ang bilang",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Protektahan ang IP address sa mga tawag",
-  "privacy.protectIpSub": "Dumadaan ang iyong mga tawag sa relay ng Parley, kaya hindi makikita ng mga tinatawagan mo ang iyong IP address. Maaaring bahagyang bumaba ang kalidad ng tawag.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Payagan ang mga effect ng camera",
-  "privacy.cameraEffectsSub": "Mga filter at background para sa iyong camera sa mga video call. Kapag naka-off, nakatago ang button ng mga effect.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Mga tawag mula sa hindi kilalang tao",
-  "privacy.callFilteringNote": "Ang hindi kilalang tao ay mga taong wala sa iyong mga contact. Laging tumutunog ang mga tawag mula sa iyong mga contact.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Mag-ring gaya ng dati",
   "privacy.filterNeverSub": "Tutunog ang tawag ng sinumang maaaring tumawag sa iyo.",
   "privacy.filterAsk": "Itanong kung bakit sila tumatawag",
-  "privacy.filterAskSub": "Hihilingin sa kanilang sabihin kung sino sila at bakit sila tumatawag. Makikita mo ang kanilang mga salita habang nagri-ring, at ikaw ang magpapasya kung sasagutin.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Ang iyong pangalan at larawan, mga chat na ii-import, at mga alerto",
   "help.a4": "Buksan ang Mga Tawag at i-tap ang Mag-iskedyul, o i-tap ang Mag-iskedyul sa impormasyon ng isang tao. Pumili kung sino, araw at oras. Ipapaalala ito sa iyo ng Parley limang minuto bago, at magsisimula ang tawag mula sa card nito sa ilalim ng Paparating.",
   "help.a5": "I-tap ang call button sa isang grupo. Nagri-ring ang voice o video call sa lahat ng nasa grupo na libre; walang nire-ring ang voice chat at sasali ang iba kung kailan nila gusto. Puwedeng sumali ang sinuman sa grupo sa kasalukuyang tawag mula sa banner sa itaas ng chat. Hanggang 16 na tao.",
@@ -500,7 +498,7 @@ export const fil: Translation<typeof en> = {
   "qr.reading": "Binabasa ang larawan…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const fil: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const fil: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const fil: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const fil: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const fil: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Inihahanda ang iyong download",
 };

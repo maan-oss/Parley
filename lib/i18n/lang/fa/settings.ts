@@ -65,7 +65,7 @@ export const fa: Translation<typeof en> = {
   "notify.testNone": "هنوز هیچ دستگاهی برای دریافت هشدار تنظیم نشده است.",
   "notify.testBody": "هشدارها در این دستگاه کار می‌کنند.",
   "privacy.messagesQuestion": "چه کسی می‌تواند به شما پیام بدهد",
-  "privacy.messagesNote": "کسی که نمی‌تواند به شما پیام بدهد، وقتی سعی کند گفتگو شروع کند، از این موضوع آگاه می‌شود. گفتگویی که از قبل مشترک دارید باز می‌ماند.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "هیچ‌کس نمی‌تواند با شما گفتگو شروع کند",
   "backup.sub": "پیام‌های خود را در فایلی نگه دارید که فقط عبارت عبور شما آن را باز می‌کند",
   "backup.saveTitle": "ذخیره پشتیبان",
@@ -184,7 +184,7 @@ export const fa: Translation<typeof en> = {
   "twoStep.passwordLabel": "رمز عبور برای خاموش کردن تأیید دو مرحله‌ای",
   "twoStep.turnOff": "خاموش کردن",
   "twoStep.turnOffButton": "خاموش کردن تأیید دو مرحله‌ای",
-  "twoStep.setupText": "این کلید را به یک برنامه احراز هویت (مثل Google Authenticator، 1Password یا Authy) اضافه کنید، سپس کد شش رقمی‌ای را که نشان می‌دهد تایپ کنید.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "کپی کلید راه‌اندازی",
   "twoStep.keyCopied": "کلید راه‌اندازی کپی شد",
   "twoStep.codePlaceholder": "کد ۶ رقمی",
@@ -203,7 +203,6 @@ export const fa: Translation<typeof en> = {
   "recovery.saved": "ذخیره کردم",
   "data.download": "دانلود داده‌های من",
   "data.downloadSub": "یک فایل ZIP از گفتگوها، تماس‌ها، وضعیت‌ها، تنظیمات و رسانه‌های شما",
-  "data.preparing": "در حال آماده‌سازی دانلود شما",
   "deleteAccount.row": "حذف حساب",
   "deleteAccount.rowSub": "نمایه، گفتگوهایی که شروع کرده‌اید و داده‌های شما را حذف می‌کند",
   "deleteAccount.title": "حساب شما حذف شود؟",
@@ -217,17 +216,17 @@ export const fa: Translation<typeof en> = {
   "visibility.nobody": "هیچ‌کس",
   "privacy.lastSeen": "آخرین بازدید آنلاین",
   "privacy.lastSeenQuestion": "چه کسی می‌تواند ببیند آخرین بار کی آنلاین بوده‌اید",
-  "privacy.lastSeenNote": "اگر «هیچ‌کس» را انتخاب کنید، آخرین بازدید دیگران را هم نمی‌توانید ببینید.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "عکس پروفایل",
   "privacy.photoQuestion": "چه کسی می‌تواند عکس پروفایل شما را ببیند",
   "privacy.about": "درباره",
   "privacy.aboutQuestion": "چه کسی می‌تواند خط درباره شما را ببیند",
   "privacy.groups": "گروه‌ها",
   "privacy.groupsQuestion": "چه کسی می‌تواند شما را به گروه‌ها اضافه کند",
-  "privacy.groupsNote": "کسی که نتواند شما را اضافه کند، از این موضوع آگاه می‌شود و می‌تواند به جای آن پیوندی برای پیوستن بفرستد.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "تماس‌ها",
   "privacy.silenceCalls": "بی‌صدا کردن تماس‌های ناشناس",
-  "privacy.silenceCallsSub": "تماس‌های افرادی که مخاطب شما نیستند زنگ نمی‌زنند. در تماس‌ها به‌صورت بی‌پاسخ نشان داده می‌شوند.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "پیام‌ها",
   "privacy.readReceipts": "تأیید خوانده‌شدن",
   "privacy.readReceiptsSub": "وقتی پیامی را خوانده‌اید، تیک آبی",
@@ -270,7 +269,7 @@ export const fa: Translation<typeof en> = {
   "chats.timerOffSub": "خاموش. گفتگوهای جدید پیام‌هایشان را نگه می‌دارند",
   "chats.timerOn": "گفتگوهای جدید با {length} شروع می‌شوند",
   "chats.timerOff": "گفتگوهای جدید پیام‌هایشان را نگه می‌دارند",
-  "chats.timerNote": "برای گفتگوهایی که در فهرست شما جدید هستند اعمال می‌شود. هر گفتگو هنوز می‌تواند تایمر خودش را از صفحه اطلاعاتش تغییر دهد.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "بایگانی",
   "chats.keepArchived": "گفتگوها در بایگانی بمانند",
   "chats.keepArchivedOn": "پیام‌های جدید آن‌ها را از بایگانی خارج نمی‌کنند",
@@ -282,8 +281,8 @@ export const fa: Translation<typeof en> = {
   "chats.voiceTranscripts": "متن پیام‌های صوتی",
   "chats.voiceTranscriptsOn": "پیام‌های صوتی یک نسخه نوشته‌شده همراه با خود دارند.",
   "chats.voiceTranscriptsOff": "پیام‌های صوتی بدون نسخه نوشته‌شده ارسال می‌شوند.",
-  "chats.voiceTranscriptsNote": "Chrome و Edge صدا را برای نوشتن به سرویس گفتار خود می‌فرستند، پس متن از آن سرویس می‌آید. مرورگرهای دیگر متنی نمی‌فرستند.",
-  "chats.linkPreviewsNote": "وقتی پیوندی می‌فرستید، سرور Parley صفحه را یک بار واکشی می‌کند تا کارتش را بسازد، پس سایت، سرور را می‌بیند نه شما. اگر این را خاموش کنید، برای پیوندهایی که می‌فرستید چیزی واکشی نمی‌شود.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "تاریخچه",
   "chats.clearAll": "پاک کردن همه گفتگوها",
   "chats.clearAllSub": "همه گفتگوها را خالی می‌کند. گفتگوها در فهرست شما می‌مانند.",
@@ -363,8 +362,7 @@ export const fa: Translation<typeof en> = {
   "storage.statuses": "وضعیت‌ها",
   "storage.statusesValue": "{mine} از شما · {others} از دیگران",
   "storage.calls": "ورودی‌های تاریخچه تماس",
-  "storage.note": "گفتگوهای شما روی سرور Parley هستند، پس روی هر دستگاهی که وارد می‌شوید دیده می‌شوند. وضعیت‌ها بعد از ۲۴ ساعت ناپدید می‌شوند. پیام‌های موقت از تنظیم هر گفتگو پیروی می‌کنند.",
-  "storage.zipNote": "فایل ZIP شامل یک فایل JSON از همه چیز در حساب شماست، و عکس‌ها، ویدیوها، یادداشت‌های صوتی و اسنادی که می‌بینید. برای حذف همه چیز، حساب خود را از بخش حساب پاک کنید.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "حرکت و کنتراست",
   "a11y.reduceMotion": "کاهش حرکت",
   "a11y.reduceMotionSub": "بیشتر انیمیشن‌ها خاموش می‌شوند",
@@ -399,14 +397,14 @@ export const fa: Translation<typeof en> = {
   "wallpaper.photoRemoved": "عکس حذف شد",
   "wallpaper.remove": "حذف عکس",
   "privacy.seen": "چه کسانی می‌بینند",
-  "privacy.seenNote": "مخاطبین من کسانی هستند که با آن‌ها گفتگو کرده یا تماس گرفته‌اید. افرادی که شما را مسدود کرده‌اید هیچ‌کدام از این‌ها را نمی‌بینند.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "هر کسی در Parley",
   "privacy.contactsSub": "افرادی که با آن‌ها گفتگو کرده یا تماس گرفته‌اید",
   "privacy.hiddenSub": "از همه پنهان است",
   "privacy.noAddSub": "هیچ‌کس نمی‌تواند شما را اضافه کند",
   "privacy.photoNote": "کسانی که نمی‌توانند عکس شما را ببینند، حروف اول نام شما را می‌بینند.",
   "privacy.blockedTitle": "مسدودشده",
-  "privacy.blockedNote": "افراد مسدودشده نمی‌توانند به شما پیام بدهند یا با شما تماس بگیرند، و نمی‌توانند آخرین بازدید، عکس یا درباره شما را ببینند.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "برای مسدود کردن کسی، صفحه اطلاعات گفتگوی او را باز کنید.",
   "privacy.unblock": "رفع انسداد",
   "privacy.unblockName": "رفع انسداد {name}",
@@ -414,7 +412,7 @@ export const fa: Translation<typeof en> = {
   "notify.reactions": "واکنش‌ها",
   "notify.reactionsSub": "وقتی کسی به پیامتان واکنش نشان می‌دهد",
   "chats.callLog": "تاریخچه تماس‌ها",
-  "chats.callLogNote": "گزارش تماس‌های قدیمی‌تر از این، مانند پیام‌های ناپدیدشونده حذف می‌شوند. تماس از دست‌رفته تا وقتی پیام‌هایش ناپدید نشوند، در گفتگوی آن نمایش داده می‌شود.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "تاریخچه تماس‌ها تا زمانی که حذف شود نگه داشته می‌شود",
   "chats.callLogOn": "گزارش تماس‌ها بعد از {length} حذف می‌شوند",
   "chats.fullQuality": "ارسال عکس‌ها با کیفیت کامل",
@@ -460,20 +458,20 @@ export const fa: Translation<typeof en> = {
   "storage.lessData": "مصرف داده کمتر برای تماس",
   "storage.lessDataOn": "کیفیت پایین‌تر، داده کمتر",
   "storage.lessDataOff": "کیفیت کامل",
-  "storage.lessDataNote": "کیفیت تصویر و صدای تماس را کم می‌کند تا داده موبایل کمتری مصرف کنند. از تماس بعدی اعمال می‌شود.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "مصرف شبکه",
-  "storage.usageNote": "آنچه این مرورگر از {date} فرستاده و دریافت کرده است. تماس‌ها شمرده نمی‌شوند: صدا و تصویرشان مستقیم بین دستگاه‌ها رد و بدل می‌شود.",
-  "storage.resetUsage": "بازنشانی شمارنده‌ها",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "محافظت از نشانی IP در تماس‌ها",
-  "privacy.protectIpSub": "تماس‌های شما از طریق سرور واسط Parley برقرار می‌شوند، پس کسانی که با آن‌ها تماس می‌گیرید نمی‌توانند نشانی IP شما را ببینند. ممکن است کیفیت تماس کمی پایین‌تر باشد.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "اجازه دادن به جلوه‌های دوربین",
-  "privacy.cameraEffectsSub": "فیلترها و پس‌زمینه‌ها برای دوربین شما در تماس‌های تصویری. اگر خاموش باشد، دکمه جلوه‌ها پنهان می‌شود.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "تماس‌های افراد ناشناس",
-  "privacy.callFilteringNote": "افراد ناشناس کسانی هستند که در مخاطبین شما نیستند. تماس‌های مخاطبین شما همیشه زنگ می‌زنند.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "زنگ خوردن مثل همیشه",
   "privacy.filterNeverSub": "تماس هر کسی که بتواند با شما تماس بگیرد زنگ می‌زند.",
   "privacy.filterAsk": "پرسیدن دلیل تماس",
-  "privacy.filterAskSub": "از آن‌ها خواسته می‌شود بگویند چه کسی هستند و چرا تماس می‌گیرند. هنگام زنگ خوردن حرف‌هایشان را می‌بینید و تصمیم می‌گیرید پاسخ بدهید یا نه.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "نام و عکس شما، گفتگوهایی که می‌خواهید وارد کنید، و هشدارها",
   "help.a4": "بخش تماس‌ها را باز کنید و روی «زمان‌بندی» ضربه بزنید، یا در اطلاعات کسی روی «زمان‌بندی» ضربه بزنید. شخص، روز و ساعت را انتخاب کنید. Parley پنج دقیقه قبل به شما یادآوری می‌کند و تماس از کارت آن در «پیش‌رو» شروع می‌شود.",
   "help.a5": "در گروه روی دکمه تماس ضربه بزنید. تماس صوتی یا تصویری برای همه اعضای گروه که آزادند زنگ می‌زند؛ گفتگوی صوتی برای کسی زنگ نمی‌زند و دیگران هر وقت بخواهند می‌پیوندند. هر کسی در گروه می‌تواند از نوار بالای گفتگو به تماسی که در جریان است بپیوندد. تا ۱۶ نفر.",
@@ -500,7 +498,7 @@ export const fa: Translation<typeof en> = {
   "qr.reading": "در حال خواندن عکس…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const fa: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const fa: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const fa: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const fa: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const fa: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "در حال آماده‌سازی دانلود شما",
 };

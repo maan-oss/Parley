@@ -65,7 +65,7 @@ export const nl: Translation<typeof en> = {
   "notify.testNone": "Er is nog geen apparaat ingesteld voor meldingen.",
   "notify.testBody": "Meldingen werken op dit apparaat.",
   "privacy.messagesQuestion": "Wie u berichten kan sturen",
-  "privacy.messagesNote": "Wie u geen berichten kan sturen, krijgt dat te horen als hij een chat probeert te starten. Een chat die u al deelt, blijft open.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Niemand kan een chat met u starten",
   "backup.sub": "Bewaar uw berichten in een bestand dat alleen met uw wachtzin kan worden geopend",
   "backup.saveTitle": "Een back-up opslaan",
@@ -184,7 +184,7 @@ export const nl: Translation<typeof en> = {
   "twoStep.passwordLabel": "Wachtwoord om tweestapsverificatie uit te zetten",
   "twoStep.turnOff": "Uitzetten",
   "twoStep.turnOffButton": "Tweestapsverificatie uitzetten",
-  "twoStep.setupText": "Voeg deze sleutel toe aan een authenticator-app (zoals Google Authenticator, 1Password of Authy) en typ daarna de zescijferige code die die app toont.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Installatiesleutel kopiëren",
   "twoStep.keyCopied": "Installatiesleutel gekopieerd",
   "twoStep.codePlaceholder": "Zescijferige code",
@@ -203,7 +203,6 @@ export const nl: Translation<typeof en> = {
   "recovery.saved": "Ik heb hem opgeslagen",
   "data.download": "Mijn gegevens downloaden",
   "data.downloadSub": "Een ZIP met uw chats, oproepen, statussen, instellingen en media",
-  "data.preparing": "Uw download wordt voorbereid",
   "deleteAccount.row": "Account verwijderen",
   "deleteAccount.rowSub": "Verwijdert uw profiel, de chats die u bent begonnen en uw gegevens",
   "deleteAccount.title": "Uw account verwijderen?",
@@ -217,17 +216,17 @@ export const nl: Translation<typeof en> = {
   "visibility.nobody": "Niemand",
   "privacy.lastSeen": "Laatst online",
   "privacy.lastSeenQuestion": "Wie kan zien wanneer u voor het laatst online was",
-  "privacy.lastSeenNote": "Als u “Niemand” kiest, kunt u ook niet zien wanneer anderen voor het laatst online waren.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profielfoto",
   "privacy.photoQuestion": "Wie kan uw profielfoto zien",
   "privacy.about": "Info",
   "privacy.aboutQuestion": "Wie kan uw info-regel zien",
   "privacy.groups": "Groepen",
   "privacy.groupsQuestion": "Wie kan u aan groepen toevoegen",
-  "privacy.groupsNote": "Wie u niet kan toevoegen, krijgt dat te horen en kan u in plaats daarvan een link sturen om deel te nemen.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Oproepen",
   "privacy.silenceCalls": "Onbekende bellers stilzetten",
-  "privacy.silenceCallsSub": "Oproepen van mensen die niet in uw contacten staan, gaan niet over. Ze worden in Oproepen als gemist getoond.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Berichten",
   "privacy.readReceipts": "Leesbevestigingen",
   "privacy.readReceiptsSub": "Blauwe vinkjes wanneer u een bericht hebt gelezen",
@@ -270,7 +269,7 @@ export const nl: Translation<typeof en> = {
   "chats.timerOffSub": "Uit. Nieuwe chats houden hun berichten",
   "chats.timerOn": "Nieuwe chats beginnen met {length}",
   "chats.timerOff": "Nieuwe chats houden hun berichten",
-  "chats.timerNote": "Dit geldt voor chats die nieuw zijn in uw lijst. Elke chat kan zijn eigen timer nog wijzigen via het infoscherm.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Archief",
   "chats.keepArchived": "Chats in het archief houden",
   "chats.keepArchivedOn": "Nieuwe berichten halen ze niet uit het archief",
@@ -282,8 +281,8 @@ export const nl: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcripties van spraakberichten",
   "chats.voiceTranscriptsOn": "Spraakberichten krijgen een geschreven versie, die met het bericht wordt verstuurd.",
   "chats.voiceTranscriptsOff": "Spraakberichten worden zonder geschreven versie verstuurd.",
-  "chats.voiceTranscriptsNote": "Chrome en Edge sturen het geluid naar hun spraakdienst om het op te schrijven, dus de tekst komt van die dienst. Andere browsers sturen geen tekst.",
-  "chats.linkPreviewsNote": "Wanneer u een link verstuurt, haalt de Parley-server de pagina één keer op om het kaartje te maken, dus de site ziet de server, niet u. Zet dit uit, en er wordt niets opgehaald voor links die u verstuurt.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Geschiedenis",
   "chats.clearAll": "Alle chats wissen",
   "chats.clearAllSub": "Leegt elke chat. De chats blijven in uw lijst staan.",
@@ -363,8 +362,7 @@ export const nl: Translation<typeof en> = {
   "storage.statuses": "Statussen",
   "storage.statusesValue": "{mine} van u · {others} van anderen",
   "storage.calls": "Items in de oproepgeschiedenis",
-  "storage.note": "Uw chats staan op de Parley-server, dus ze verschijnen op elk apparaat waarop u inlogt. Statussen verdwijnen na 24 uur. Verdwijnende berichten volgen de instelling van elke chat.",
-  "storage.zipNote": "De ZIP bevat een JSON-bestand met alles in uw account, en de foto’s, video’s, spraakberichten en documenten die u kunt zien. Verwijder uw account via Account om alles te verwijderen.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Beweging en contrast",
   "a11y.reduceMotion": "Beweging verminderen",
   "a11y.reduceMotionSub": "Zet de meeste animaties uit",
@@ -399,14 +397,14 @@ export const nl: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Foto verwijderd",
   "wallpaper.remove": "Foto verwijderen",
   "privacy.seen": "Wat anderen zien",
-  "privacy.seenNote": "Mijn contacten zijn mensen met wie u heeft gechat of gebeld. Mensen die u blokkeert, zien hier niets van.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Iedereen op Parley",
   "privacy.contactsSub": "Mensen met wie u heeft gechat of gebeld",
   "privacy.hiddenSub": "Voor iedereen verborgen",
   "privacy.noAddSub": "Niemand kan u toevoegen",
   "privacy.photoNote": "Wie uw foto niet kan zien, ziet uw initialen.",
   "privacy.blockedTitle": "Geblokkeerd",
-  "privacy.blockedNote": "Geblokkeerde personen kunnen u geen berichten of oproepen sturen, en kunnen uw laatst-online-tijd, foto of info niet zien.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Om iemand te blokkeren, opent u diens chatinfo.",
   "privacy.unblock": "Deblokkeren",
   "privacy.unblockName": "{name} deblokkeren",
@@ -414,7 +412,7 @@ export const nl: Translation<typeof en> = {
   "notify.reactions": "Reacties",
   "notify.reactionsSub": "Wanneer iemand op uw bericht reageert",
   "chats.callLog": "Oproepgeschiedenis",
-  "chats.callLogNote": "Oproeplogs die ouder zijn dan dit, worden verwijderd, net als verdwijnende berichten. Een gemiste oproep blijft in de chat staan tot de berichten erin verdwijnen.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Oproepgeschiedenis wordt bewaard tot ze wordt verwijderd",
   "chats.callLogOn": "Oproeplogs worden verwijderd na {length}",
   "chats.fullQuality": "Foto’s in volledige kwaliteit verzenden",
@@ -460,20 +458,20 @@ export const nl: Translation<typeof en> = {
   "storage.lessData": "Minder data gebruiken voor gesprekken",
   "storage.lessDataOn": "Lagere kwaliteit, minder data",
   "storage.lessDataOff": "Volledige kwaliteit",
-  "storage.lessDataNote": "Verlaagt de beeld- en geluidskwaliteit van gesprekken, zodat ze minder mobiele data gebruiken. Geldt vanaf je volgende gesprek.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Netwerkgebruik",
-  "storage.usageNote": "Wat deze browser sinds {date} heeft verzonden en ontvangen. Gesprekken tellen niet mee: hun geluid en beeld gaan rechtstreeks tussen apparaten.",
-  "storage.resetUsage": "Tellers opnieuw instellen",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "IP-adres beschermen in oproepen",
-  "privacy.protectIpSub": "Uw oproepen lopen via de relayserver van Parley, zodat de mensen die u belt uw IP-adres niet kunnen zien. De gesprekskwaliteit kan iets lager zijn.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Camera-effecten toestaan",
-  "privacy.cameraEffectsSub": "Filters en achtergronden voor uw camera in videooproepen. Als dit uit staat, is de effectenknop verborgen.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Oproepen van onbekenden",
-  "privacy.callFilteringNote": "Onbekenden zijn mensen die niet in uw contacten staan. Oproepen van uw contacten gaan altijd over.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Normaal laten overgaan",
   "privacy.filterNeverSub": "Iedereen die u kan bellen, komt gewoon door.",
   "privacy.filterAsk": "Vragen waarom ze bellen",
-  "privacy.filterAskSub": "Ze worden gevraagd te zeggen wie ze zijn en waarom ze bellen. U ziet hun woorden als de telefoon overgaat en beslist of u opneemt.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Uw naam en foto, chats om mee te nemen en meldingen",
   "help.a4": "Open Oproepen en tik op Inplannen, of tik op Inplannen in iemands info. Kies wie, een dag en een tijd. Parley herinnert u er vijf minuten van tevoren aan, en de oproep start vanaf de kaart onder Aankomend.",
   "help.a5": "Tik in een groep op de belknop. Een spraak- of video-oproep belt iedereen in de groep die beschikbaar is; een spraakchat belt niemand en anderen doen mee wanneer ze willen. Iedereen in de groep kan via de banner boven in de chat deelnemen aan een lopende oproep. Maximaal 16 mensen.",
@@ -500,7 +498,7 @@ export const nl: Translation<typeof en> = {
   "qr.reading": "Foto lezen…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const nl: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const nl: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const nl: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const nl: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const nl: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Uw download wordt voorbereid",
 };

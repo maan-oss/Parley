@@ -72,7 +72,7 @@ export const ka: Translation<typeof en> = {
   "notify.testNone": "ჯერ არცერთი მოწყობილობა არ არის შეტყობინებებისთვის დაყენებული.",
   "notify.testBody": "შეტყობინებები ამ მოწყობილობაზე მუშაობს.",
   "privacy.messagesQuestion": "ვის შეუძლია თქვენთვის მიწერა",
-  "privacy.messagesNote": "ვინც ვერ მოგწერთ, ჩატის დაწყებისას ამის შესახებ ეცნობება. უკვე გაზიარებული ჩატი ღია რჩება.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "ვერავინ დაიწყებს თქვენთან ჩატს",
   "backup.sub": "შეინახეთ თქვენი შეტყობინებები ფაილში, რომელსაც მხოლოდ თქვენი საიდუმლო ფრაზა გახსნის",
   "backup.saveTitle": "სარეზერვო ასლის შენახვა",
@@ -191,7 +191,7 @@ export const ka: Translation<typeof en> = {
   "twoStep.passwordLabel": "პაროლი ორსაფეხურიანი დადასტურების გამოსართავად",
   "twoStep.turnOff": "გამორთვა",
   "twoStep.turnOffButton": "ორსაფეხურიანი დადასტურების გამორთვა",
-  "twoStep.setupText": "დაამატეთ ეს გასაღები ავთენტიფიკატორის აპში (Google Authenticator, 1Password, Authy), შემდეგ ჩაწერეთ მის მიერ ნაჩვენები ექვსნიშნა კოდი.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "დაყენების გასაღების კოპირება",
   "twoStep.keyCopied": "დაყენების გასაღები კოპირებულია",
   "twoStep.codePlaceholder": "6-ნიშნა კოდი",
@@ -210,7 +210,6 @@ export const ka: Translation<typeof en> = {
   "recovery.saved": "შევინახე",
   "data.download": "ჩემი მონაცემების ჩამოტვირთვა",
   "data.downloadSub": "ZIP ფაილი თქვენი ჩატებისთვის, ზარებისთვის, სტატუსებისთვის, პარამეტრებისა და მედიისთვის",
-  "data.preparing": "თქვენი ჩამოტვირთვა მზადდება",
   "deleteAccount.row": "ანგარიშის წაშლა",
   "deleteAccount.rowSub": "შლის თქვენს პროფილს, თქვენს მიერ დაწყებულ ჩატებსა და მონაცემებს",
   "deleteAccount.title": "წავშალოთ თქვენი ანგარიში?",
@@ -224,17 +223,17 @@ export const ka: Translation<typeof en> = {
   "visibility.nobody": "არავინ",
   "privacy.lastSeen": "ბოლო ნახვა ონლაინ",
   "privacy.lastSeenQuestion": "ვინ ხედავს, როდის იყავით ბოლოს ონლაინ",
-  "privacy.lastSeenNote": "თუ აირჩევთ „არავინ“, სხვა ადამიანების ბოლო ნახვის დროსაც ვერ ნახავთ.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "პროფილის ფოტო",
   "privacy.photoQuestion": "ვინ ხედავს თქვენს პროფილის ფოტოს",
   "privacy.about": "ინფორმაცია",
   "privacy.aboutQuestion": "ვინ ხედავს თქვენს ინფორმაციას",
   "privacy.groups": "ჯგუფები",
   "privacy.groupsQuestion": "ვის შეუძლია თქვენი ჯგუფებში დამატება",
-  "privacy.groupsNote": "ვინც ვერ დაგამატებთ, ამის შესახებ ეცნობება და შეუძლია ჯგუფში შემოსაერთებლად ბმული გამოგიგზავნოთ.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "ზარები",
   "privacy.silenceCalls": "უცნობი დამრეკავების დადუმება",
-  "privacy.silenceCallsSub": "არაკონტაქტი ადამიანების ზარები არ რეკავს. ისინი ზარებში გამოტოვებულად გამოჩნდება.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "შეტყობინებები",
   "privacy.readReceipts": "წაკითხვის ნიშნები",
   "privacy.readReceiptsSub": "ლურჯი ნიშნები, როცა შეტყობინებას წაიკითხავთ",
@@ -277,7 +276,7 @@ export const ka: Translation<typeof en> = {
   "chats.timerOffSub": "გამორთულია. ახალი ჩატები თავის შეტყობინებებს ინახავს",
   "chats.timerOn": "ახალი ჩატები იწყება {length}-იანი ტაიმერით",
   "chats.timerOff": "ახალი ჩატები თავის შეტყობინებებს ინახავს",
-  "chats.timerNote": "ეხება ჩატებს, რომლებიც თქვენს სიაში ახალია. ყველა ჩატს თავისი ტაიმერი მაინც შეუძლია შეცვალოს თავისი ინფორმაციის ეკრანიდან.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "არქივი",
   "chats.keepArchived": "ჩატების არქივში შენახვა",
   "chats.keepArchivedOn": "ახალი შეტყობინებები მათ არქივიდან არ ამოიღებს",
@@ -289,8 +288,8 @@ export const ka: Translation<typeof en> = {
   "chats.voiceTranscripts": "ხმოვანი შეტყობინებების ტექსტები",
   "chats.voiceTranscriptsOn": "ხმოვან შეტყობინებებს მათთან ერთად იგზავნება დაწერილი ვერსია.",
   "chats.voiceTranscriptsOff": "ხმოვანი შეტყობინებები იგზავნება დაწერილი ვერსიის გარეშე.",
-  "chats.voiceTranscriptsNote": "Chrome და Edge აუდიოს თავიანთ სამეტყველო სერვისს უგზავნიან მის დასაწერად, ამიტომ ტექსტი ამ სერვისიდან მოდის. სხვა ბრაუზერები ტექსტს არ აგზავნიან.",
-  "chats.linkPreviewsNote": "ბმულის გაგზავნისას Parley-ის სერვერი ერთხელ იღებს გვერდს მისი ბარათის შესაქმნელად, ამიტომ საიტი ხედავს სერვერს და არა თქვენ. გამორთეთ ეს და თქვენს მიერ გაგზავნილი ბმულებისთვის არაფერი იტვირთება.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "ისტორია",
   "chats.clearAll": "ყველა ჩატის გასუფთავება",
   "chats.clearAllSub": "ცარიელდება ყველა ჩატი. ჩატები თქვენს სიაში რჩება.",
@@ -370,8 +369,7 @@ export const ka: Translation<typeof en> = {
   "storage.statuses": "სტატუსები",
   "storage.statusesValue": "{mine} თქვენი · {others} სხვისი",
   "storage.calls": "ზარების ჟურნალის ჩანაწერები",
-  "storage.note": "თქვენი ჩატები Parley-ის სერვერზე ინახება, ამიტომ ისინი ყველა მოწყობილობაზე ჩანს, სადაც შესული ხართ. სტატუსები 24 საათის შემდეგ ქრება. მიმქრალი შეტყობინებები თითო ჩატის პარამეტრს მიჰყვება.",
-  "storage.zipNote": "ZIP შეიცავს JSON ფაილს თქვენი ანგარიშის ყველაფრით, და ყველა ფოტოს, ვიდეოს, ხმოვან შეტყობინებასა და დოკუმენტს, რომლებიც ხილულია. ყველაფრის წასაშლელად წაშალეთ ანგარიში ანგარიშის განყოფილებიდან.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "მოძრაობა და კონტრასტი",
   "a11y.reduceMotion": "მოძრაობის შემცირება",
   "a11y.reduceMotionSub": "ანიმაციების უმეტესობის გამორთვა",
@@ -406,14 +404,14 @@ export const ka: Translation<typeof en> = {
   "wallpaper.photoRemoved": "ფოტო წაიშალა",
   "wallpaper.remove": "ფოტოს წაშლა",
   "privacy.seen": "რას ხედავენ სხვები",
-  "privacy.seenNote": "ჩემი კონტაქტები ის ადამიანებია, ვისთანაც ჩატი ან ზარი გქონდათ. დაბლოკილი ადამიანები ამას ვერაფერს ხედავენ.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "ნებისმიერი Parley-ის მომხმარებელი",
   "privacy.contactsSub": "ადამიანები, ვისთანაც ჩატი ან ზარი გქონდათ",
   "privacy.hiddenSub": "ყველასთვის დამალული",
   "privacy.noAddSub": "ვერავინ დაგამატებთ",
   "privacy.photoNote": "ვინც თქვენს ფოტოს ვერ ხედავს, იმას თქვენი ინიციალები ეჩვენება.",
   "privacy.blockedTitle": "დაბლოკილი",
-  "privacy.blockedNote": "დაბლოკილი ადამიანები ვერ მოგწერენ ან დაგირეკავენ და ვერ ნახავენ თქვენს ბოლო ნახვას, ფოტოს ან ინფორმაციას.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "ადამიანის დასაბლოკად გახსენით მისი ჩატის ინფორმაცია.",
   "privacy.unblock": "განბლოკვა",
   "privacy.unblockName": "{name}-ის განბლოკვა",
@@ -421,7 +419,7 @@ export const ka: Translation<typeof en> = {
   "notify.reactions": "რეაქციები",
   "notify.reactionsSub": "როდესაც ვინმე თქვენს შეტყობინებაზე რეაგირებს",
   "chats.callLog": "ზარების ისტორია",
-  "chats.callLogNote": "ამაზე უფრო ძველი ზარების ჟურნალები იშლება, ისევე როგორც გამქრალი შეტყობინებები. გამოტოვებული ზარი ჩატში რჩება, სანამ მისი შეტყობინებები არ გაქრება.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "ზარების ისტორია ინახება, სანამ არ წაიშლება",
   "chats.callLogOn": "ზარების ჟურნალები იშლება {length}-ის შემდეგ",
   "chats.fullQuality": "ფოტოების გაგზავნა სრული ხარისხით",
@@ -467,20 +465,20 @@ export const ka: Translation<typeof en> = {
   "storage.lessData": "ზარებში ნაკლები მონაცემის გამოყენება",
   "storage.lessDataOn": "დაბალი ხარისხი, ნაკლები მონაცემი",
   "storage.lessDataOff": "სრული ხარისხი",
-  "storage.lessDataNote": "ამცირებს ზარების სურათისა და ხმის ხარისხს, რათა ნაკლები მობილური ინტერნეტი მოიხმაროს. ძალაში შედის შემდეგი ზარიდან.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "ქსელის გამოყენება",
-  "storage.usageNote": "რას გაგზავნიდა და იღებდა ეს ბრაუზერი {date} დღიდან. ზარები არ ითვლება: მათი ხმა და გამოსახულება პირდაპირ მოწყობილობებს შორის გადაიცემა.",
-  "storage.resetUsage": "მრიცხველების განულება",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "IP მისამართის დაცვა ზარებში",
-  "privacy.protectIpSub": "თქვენი ზარები Parley-ის რეტრანსლატორით გადის, ამიტომ ვისაც ურეკავთ, ვერ დაინახავს თქვენს IP მისამართს. ზარის ხარისხი შეიძლება ოდნავ დაბალი იყოს.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "კამერის ეფექტების დაშვება",
-  "privacy.cameraEffectsSub": "ფილტრები და ფონები თქვენი კამერისთვის ვიდეოზარებში. გამორთვისას ეფექტების ღილაკი დაიმალება.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "ზარები უცნობი ადამიანებისგან",
-  "privacy.callFilteringNote": "უცნობი ადამიანები ის ადამიანებია, ვინც თქვენს კონტაქტებში არ არის. თქვენი კონტაქტების ზარები ყოველთვის რეკავს.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "ჩვეულებრივად დარეკვა",
   "privacy.filterNeverSub": "ყველა, ვისაც შეუძლია დაგირეკოთ, ჩვეულებრივად დაგირეკავთ.",
   "privacy.filterAsk": "ზარის მიზეზის კითხვა",
-  "privacy.filterAskSub": "მათ სთხოვენ, თქვან, ვინ არიან და რატომ რეკავენ. როცა დარეკავს, მათ სიტყვებს ხედავთ და წყვეტთ, უპასუხოთ თუ არა.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "თქვენი სახელი და ფოტო, შემოსატანი ჩატები და შეტყობინებები",
   "help.a4": "გახსენით „ზარები“ და შეეხეთ ღილაკს „დაგეგმვა“, ან შეეხეთ „დაგეგმვას“ ვინმეს ინფორმაციაში. აირჩიეთ ვისთან, დღე და დრო. Parley ხუთი წუთით ადრე შეგახსენებთ, ზარი კი მისი ბარათიდან იწყება განყოფილებაში „მომავალი“.",
   "help.a5": "შეეხეთ ზარის ღილაკს ჯგუფში. ხმოვანი ან ვიდეოზარი ურეკავს ჯგუფის ყველა თავისუფალ წევრს; ხმოვანი ჩატი არავის ურეკავს და სხვები შემოუერთდებიან, როცა მოისურვებენ. ჯგუფის ნებისმიერ წევრს შეუძლია მიმდინარე ზარს შემოუერთდეს ჩატის ზედა ნაწილში არსებული ბანერიდან. მაქსიმუმ 16 ადამიანი.",
@@ -507,7 +505,7 @@ export const ka: Translation<typeof en> = {
   "qr.reading": "ფოტო იკითხება…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -524,7 +522,7 @@ export const ka: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -538,7 +536,7 @@ export const ka: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -548,7 +546,7 @@ export const ka: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -605,7 +603,7 @@ export const ka: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -729,4 +727,15 @@ export const ka: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "თქვენი ჩამოტვირთვა მზადდება",
 };

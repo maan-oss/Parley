@@ -65,7 +65,7 @@ export const sv: Translation<typeof en> = {
   "notify.testNone": "Ingen enhet är konfigurerad för aviseringar ännu.",
   "notify.testBody": "Aviseringar fungerar på den här enheten.",
   "privacy.messagesQuestion": "Vem kan skicka meddelanden till er",
-  "privacy.messagesNote": "Den som inte kan skicka meddelanden till er får veta det när den försöker starta en chatt. En chatt som ni redan delar förblir öppen.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Ingen kan starta en chatt med er",
   "backup.sub": "Behåll era meddelanden i en fil som bara er lösenfras kan öppna",
   "backup.saveTitle": "Spara en säkerhetskopia",
@@ -184,7 +184,7 @@ export const sv: Translation<typeof en> = {
   "twoStep.passwordLabel": "Lösenord för att stänga av tvåstegsverifieringen",
   "twoStep.turnOff": "Stäng av",
   "twoStep.turnOffButton": "Stäng av tvåstegsverifiering",
-  "twoStep.setupText": "Lägg till den här nyckeln i en autentiseringsapp (Google Authenticator, 1Password, Authy), och skriv sedan in den sexsiffriga koden som appen visar.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopiera installationsnyckeln",
   "twoStep.keyCopied": "Installationsnyckeln kopierades",
   "twoStep.codePlaceholder": "Sexsiffrig kod",
@@ -203,7 +203,6 @@ export const sv: Translation<typeof en> = {
   "recovery.saved": "Jag har sparat den",
   "data.download": "Ladda ner mina uppgifter",
   "data.downloadSub": "En ZIP-fil med era chattar, samtal, statusar, inställningar och media",
-  "data.preparing": "Förbereder er nedladdning",
   "deleteAccount.row": "Ta bort kontot",
   "deleteAccount.rowSub": "Tar bort er profil, de chattar ni startade och era uppgifter",
   "deleteAccount.title": "Vill ni ta bort ert konto?",
@@ -217,17 +216,17 @@ export const sv: Translation<typeof en> = {
   "visibility.nobody": "Ingen",
   "privacy.lastSeen": "Senast online",
   "privacy.lastSeenQuestion": "Vem kan se när ni senast var online",
-  "privacy.lastSeenNote": "Om ni väljer Ingen kan ni inte heller se andras senast-sedd-tider.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profilfoto",
   "privacy.photoQuestion": "Vem kan se ert profilfoto",
   "privacy.about": "Presentation",
   "privacy.aboutQuestion": "Vem kan se er presentationsrad",
   "privacy.groups": "Grupper",
   "privacy.groupsQuestion": "Vem kan lägga till er i grupper",
-  "privacy.groupsNote": "Den som inte kan lägga till er får veta det, och kan i stället skicka en länk för att gå med.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Samtal",
   "privacy.silenceCalls": "Tysta okända samtalare",
-  "privacy.silenceCallsSub": "Samtal från personer som inte är era kontakter ringer inte. De visas i Samtal som missade.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Meddelanden",
   "privacy.readReceipts": "Läskvitton",
   "privacy.readReceiptsSub": "Blå bockar när ni har läst ett meddelande",
@@ -270,7 +269,7 @@ export const sv: Translation<typeof en> = {
   "chats.timerOffSub": "Av. Nya chattar behåller sina meddelanden",
   "chats.timerOn": "Nya chattar börjar med {length}",
   "chats.timerOff": "Nya chattar behåller sina meddelanden",
-  "chats.timerNote": "Gäller för chattar som är nya i er lista. Varje chatt kan fortfarande ändra sin egen timer från dess informationsskärm.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arkiv",
   "chats.keepArchived": "Behåll chattar i arkivet",
   "chats.keepArchivedOn": "Nya meddelanden tar inte ut dem ur arkivet",
@@ -282,8 +281,8 @@ export const sv: Translation<typeof en> = {
   "chats.voiceTranscripts": "Textning av röstmeddelanden",
   "chats.voiceTranscriptsOn": "Röstmeddelanden får en skriftlig version som skickas med dem.",
   "chats.voiceTranscriptsOff": "Röstmeddelanden skickas utan en skriftlig version.",
-  "chats.voiceTranscriptsNote": "Chrome och Edge skickar ljudet till sin taltjänst för att skriva ner det, så texten kommer från den tjänsten. Andra webbläsare skickar ingen text.",
-  "chats.linkPreviewsNote": "När ni skickar en länk hämtar Parley-servern sidan en gång för att skapa dess kort, så webbplatsen ser servern, inte er. Stäng av det, så hämtas ingenting för länkar ni skickar.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Historik",
   "chats.clearAll": "Rensa alla chattar",
   "chats.clearAllSub": "Töms alla chattar. Chattarna finns kvar i er lista.",
@@ -363,8 +362,7 @@ export const sv: Translation<typeof en> = {
   "storage.statuses": "Statusar",
   "storage.statusesValue": "{mine} era · {others} från andra",
   "storage.calls": "Poster i samtalsloggen",
-  "storage.note": "Era chattar finns på Parley-servern, så de visas på varje enhet ni loggar in på. Statusar försvinner efter 24 timmar. Försvinnande meddelanden följer varje chatts inställning.",
-  "storage.zipNote": "ZIP-filen innehåller en JSON-fil med allt i ert konto, och de foton, videor, röstmeddelanden och dokument ni kan se. Ta bort ert konto under Konto för att radera allt.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Rörelse och kontrast",
   "a11y.reduceMotion": "Minska rörelse",
   "a11y.reduceMotionSub": "Stäng av de flesta animeringar",
@@ -401,14 +399,14 @@ export const sv: Translation<typeof en> = {
   "wallpaper.remove": "Ta bort foto",
   // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
   "privacy.seen": "Vad andra ser",
-  "privacy.seenNote": "Mina kontakter är personer som ni har chattat eller ringt med. Personer som ni blockerar ser ingenting av det här.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Vem som helst på Parley",
   "privacy.contactsSub": "Personer som ni har chattat eller ringt med",
   "privacy.hiddenSub": "Dold för alla",
   "privacy.noAddSub": "Ingen kan lägga till er",
   "privacy.photoNote": "Personer som inte kan se ert foto ser era initialer.",
   "privacy.blockedTitle": "Blockerade",
-  "privacy.blockedNote": "Blockerade personer kan inte skicka meddelanden eller ringa till er, och kan inte se er senast sedd, ert foto eller er presentation.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "För att blockera någon, öppna den personens chattinfo.",
   "privacy.unblock": "Avblockera",
   "privacy.unblockName": "Avblockera {name}",
@@ -416,7 +414,7 @@ export const sv: Translation<typeof en> = {
   "notify.reactions": "Reaktioner",
   "notify.reactionsSub": "När någon reagerar på ditt meddelande",
   "chats.callLog": "Samtalshistorik",
-  "chats.callLogNote": "Samtalsloggar som är äldre än detta raderas, på samma sätt som försvinnande meddelanden. Ett missat samtal visas i chatten tills dess meddelanden försvinner.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Samtalshistoriken sparas tills den raderas",
   "chats.callLogOn": "Samtalsloggar raderas efter {length}",
   "chats.fullQuality": "Skicka foton i full kvalitet",
@@ -462,20 +460,20 @@ export const sv: Translation<typeof en> = {
   "storage.lessData": "Använd mindre data för samtal",
   "storage.lessDataOn": "Lägre kvalitet, mindre data",
   "storage.lessDataOff": "Full kvalitet",
-  "storage.lessDataNote": "Sänker bild- och ljudkvaliteten i samtal så att de använder mindre mobildata. Gäller från nästa samtal.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Nätverksanvändning",
-  "storage.usageNote": "Vad den här webbläsaren har skickat och tagit emot sedan {date}. Samtal räknas inte: deras ljud och bild går direkt mellan enheterna.",
-  "storage.resetUsage": "Nollställ räknarna",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Skydda IP-adress i samtal",
-  "privacy.protectIpSub": "Era samtal går via Parleys relä, så de ni ringer kan inte se er IP-adress. Samtalskvaliteten kan bli något sämre.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Tillåt kameraeffekter",
-  "privacy.cameraEffectsSub": "Filter och bakgrunder för er kamera i videosamtal. När det är av döljs effektknappen.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Samtal från okända personer",
-  "privacy.callFilteringNote": "Okända personer är personer som inte finns bland era kontakter. Samtal från era kontakter ringer alltid.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Ring som vanligt",
   "privacy.filterNeverSub": "Alla som kan ringa er kommer fram som vanligt.",
   "privacy.filterAsk": "Fråga varför de ringer",
-  "privacy.filterAskSub": "De ombeds berätta vem de är och varför de ringer. Ni ser deras ord när det ringer och bestämmer om ni ska svara.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Ert namn och foto, chattar att ta med och aviseringar",
   "help.a4": "Öppna Samtal och tryck på Schemalägg, eller tryck på Schemalägg i någons info. Välj vem, en dag och en tid. Parley påminner er fem minuter innan, och samtalet startar från dess kort under Kommande.",
   "help.a5": "Tryck på samtalsknappen i en grupp. Ett röst- eller videosamtal ringer till alla i gruppen som är lediga; en röstchatt ringer ingen, och andra går med när de vill. Alla i gruppen kan gå med i ett pågående samtal från bannern högst upp i chatten. Upp till 16 personer.",
@@ -502,7 +500,7 @@ export const sv: Translation<typeof en> = {
   "qr.reading": "Läser fotot…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -519,7 +517,7 @@ export const sv: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -533,7 +531,7 @@ export const sv: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -543,7 +541,7 @@ export const sv: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -600,7 +598,7 @@ export const sv: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -724,4 +722,15 @@ export const sv: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Förbereder er nedladdning",
 };

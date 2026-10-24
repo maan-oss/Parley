@@ -65,7 +65,7 @@ export const kk: Translation<typeof en> = {
   "notify.testNone": "Ескертулер үшін әлі бірде-бір құрылғы орнатылмаған.",
   "notify.testBody": "Ескертулер осы құрылғыда жұмыс істеп тұр.",
   "privacy.messagesQuestion": "Сізге кім хабар жаза алады",
-  "privacy.messagesNote": "Сізге хабар жаза алмайтын адам чат бастауға әрекет жасағанда осы туралы хабар алады. Сіз бұрыннан бөлісіп жүрген чат ашық қалады.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Сізбен ешкім чат бастай алмайды",
   "backup.sub": "Хабарларыңызды тек құпия фразаңыз ашатын файлда сақтаңыз",
   "backup.saveTitle": "Резервтік көшірмені сақтау",
@@ -184,7 +184,7 @@ export const kk: Translation<typeof en> = {
   "twoStep.passwordLabel": "Екі қадамды растауды өшіру үшін құпия сөз",
   "twoStep.turnOff": "Өшіру",
   "twoStep.turnOffButton": "Екі қадамды растауды өшіру",
-  "twoStep.setupText": "Осы кілтті аутентификатор қолданбасына қосыңыз (Google Authenticator, 1Password, Authy), содан кейін ол көрсеткен алты таңбалы кодты теріңіз.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Орнату кілтін көшіру",
   "twoStep.keyCopied": "Орнату кілті көшірілді",
   "twoStep.codePlaceholder": "6 таңбалы код",
@@ -203,7 +203,6 @@ export const kk: Translation<typeof en> = {
   "recovery.saved": "Сақтадым",
   "data.download": "Деректерімді жүктеу",
   "data.downloadSub": "Чаттарыңыздың, қоңыраулар, жаңалықтар, баптаулар және медиаңыздың ZIP файлы",
-  "data.preparing": "Жүктеуіңіз дайындалуда",
   "deleteAccount.row": "Аккаунтты жою",
   "deleteAccount.rowSub": "Профиліңізді, сіз бастаған чаттарды және деректеріңізді жояды",
   "deleteAccount.title": "Аккаунтыңызды жою керек пе?",
@@ -217,17 +216,17 @@ export const kk: Translation<typeof en> = {
   "visibility.nobody": "Ешкім",
   "privacy.lastSeen": "Соңғы рет желіде болуы",
   "privacy.lastSeenQuestion": "Соңғы рет желіде болғаныңызды кім көре алады",
-  "privacy.lastSeenNote": "Ешкім таңдасаңыз, басқа адамдардың соңғы рет көрінуін де көре алмайсыз.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Профиль суреті",
   "privacy.photoQuestion": "Профиль суретіңізді кім көре алады",
   "privacy.about": "Өзі туралы",
   "privacy.aboutQuestion": "Өзі туралы жолыңызды кім көре алады",
   "privacy.groups": "Топтар",
   "privacy.groupsQuestion": "Сізді топтарға кім қоса алады",
-  "privacy.groupsNote": "Сізді қоса алмайтын адамға бұл туралы хабар беріледі, және ол сізге қосылу үшін сілтеме жібере алады.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Қоңыраулар",
   "privacy.silenceCalls": "Белгісіз қоңырау шалушыларды дыбыссыз ету",
-  "privacy.silenceCallsSub": "Контактілеріңіз емес адамдардың қоңыраулары шалынбайды. Олар Қоңыраулар бөлімінде өткізіп алынған болып көрінеді.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Хабарлар",
   "privacy.readReceipts": "Оқылғанын белгілеу",
   "privacy.readReceiptsSub": "Хабарды оқығанда көк белгі көрінеді",
@@ -270,7 +269,7 @@ export const kk: Translation<typeof en> = {
   "chats.timerOffSub": "Өшірулі. Жаңа чаттар хабарларын сақтайды",
   "chats.timerOn": "Жаңа чаттар {length} басталады",
   "chats.timerOff": "Жаңа чаттар хабарларын сақтайды",
-  "chats.timerNote": "Тізімде жаңа чаттарға қолданылады. Әр чат өз таймерін ақпарат экранынан өзгерте алады.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Мұрағат",
   "chats.keepArchived": "Чаттарды мұрағатта ұстау",
   "chats.keepArchivedOn": "Жаңа хабарлар оларды мұрағаттан шығармайды",
@@ -282,8 +281,8 @@ export const kk: Translation<typeof en> = {
   "chats.voiceTranscripts": "Дауыстық хабарлардың мәтіндік жазбасы",
   "chats.voiceTranscriptsOn": "Дауыстық хабарлар оларға жіберілетін жазба нұсқасын алады.",
   "chats.voiceTranscriptsOff": "Дауыстық хабарлар жазба нұсқасынсыз жіберіледі.",
-  "chats.voiceTranscriptsNote": "Chrome және Edge оны жазу үшін дыбысты өз сөйлеу қызметіне жібереді, сондықтан мәтін сол қызметтен келеді. Басқа браузерлер мәтін жібермейді.",
-  "chats.linkPreviewsNote": "Сіз сілтеме жібергенде, Parley сервері оның карточкасын жасау үшін бетті бір рет жүктейді, сондықтан сайт сізді емес, серверді көреді. Бұны өшіріңіз, сонда сіз жіберген сілтемелер үшін ешнәрсе жүктелмейді.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Тарих",
   "chats.clearAll": "Барлық чаттарды тазарту",
   "chats.clearAllSub": "Әр чатты бос етеді. Чаттар тізімде қалады.",
@@ -363,8 +362,7 @@ export const kk: Translation<typeof en> = {
   "storage.statuses": "Жаңалықтар",
   "storage.statusesValue": "{mine} сіздікі · {others} басқалардан",
   "storage.calls": "Қоңыраулар журналының жазбалары",
-  "storage.note": "Чаттарыңыз Parley серверінде сақталады, сондықтан сіз кірген әр құрылғыда пайда болады. Жаңалықтар 24 сағаттан кейін жоғалады. Жоғалатын хабарлар әр чаттың баптауына бағынады.",
-  "storage.zipNote": "ZIP файлында аккаунтыңыздағы барлық нәрсенің JSON файлы, сондай-ақ көре алатын фото, бейне, дауыстық жазба және құжаттар болады. Бәрін жою үшін Аккаунттан аккаунтыңызды жойыңыз.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Қозғалыс және контраст",
   "a11y.reduceMotion": "Қозғалысты азайту",
   "a11y.reduceMotionSub": "Анимацияның көпшілігін өшіру",
@@ -399,14 +397,14 @@ export const kk: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Фото жойылды",
   "wallpaper.remove": "Фотоны жою",
   "privacy.seen": "Басқалар нені көреді",
-  "privacy.seenNote": "Контактілерім деген — сіз чаттасқан немесе қоңырау шалған адамдар. Сіз бөгеген адамдар мұның бәрін көрмейді.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley-дегі кез келген адам",
   "privacy.contactsSub": "Сіз чаттасқан немесе қоңырау шалған адамдар",
   "privacy.hiddenSub": "Барлығынан жасырылған",
   "privacy.noAddSub": "Сізді ешкім қоса алмайды",
   "privacy.photoNote": "Фотоңызды көре алмайтын адамдар бас әріптеріңізді көреді.",
   "privacy.blockedTitle": "Бөгелген",
-  "privacy.blockedNote": "Бөгелген адамдар сізге хабар жібере немесе қоңырау шала алмайды, ал соңғы рет көрінуіңізді, фото немесе өзіңіз туралы жолыңызды көре алмайды.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Адамды бөгеу үшін оның чат ақпаратын ашыңыз.",
   "privacy.unblock": "Бөгеуден шығару",
   "privacy.unblockName": "{name} адамын бөгеуден шығару",
@@ -414,7 +412,7 @@ export const kk: Translation<typeof en> = {
   "notify.reactions": "Реакциялар",
   "notify.reactionsSub": "Біреу хабарламаңызға реакция білдірсе",
   "chats.callLog": "Қоңыраулар тарихы",
-  "chats.callLogNote": "Бұдан ескі қоңырау журналдары жоғалатын хабарлар сияқты жойылады. Жауапсыз қоңырау хабарлары жойылғанша чатта көрсетіледі.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Қоңыраулар тарихы жойылғанға дейін сақталады",
   "chats.callLogOn": "Қоңырау журналдары {length} кейін жойылады",
   "chats.fullQuality": "Фотоларды толық сапада жіберу",
@@ -460,20 +458,20 @@ export const kk: Translation<typeof en> = {
   "storage.lessData": "Қоңыраулар үшін аз дерек пайдалану",
   "storage.lessDataOn": "Төмен сапа, аз дерек",
   "storage.lessDataOff": "Толық сапа",
-  "storage.lessDataNote": "Қоңыраудың бейне мен дыбыс сапасын төмендетеді, сонда мобильдік дерек аз жұмсалады. Келесі қоңыраудан бастап қолданылады.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Желі қолданысы",
-  "storage.usageNote": "{date} бастап осы браузер жіберген және алған деректер. Қоңыраулар есептелмейді: олардың дыбысы мен бейнесі құрылғылар арасында тікелей өтеді.",
-  "storage.resetUsage": "Санауышты қайта орнату",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Қоңырауларда IP мекенжайын қорғау",
-  "privacy.protectIpSub": "Қоңырауларыңыз Parley релесі арқылы өтеді, сондықтан сіз қоңырау шалатын адамдар IP мекенжайыңызды көре алмайды. Қоңырау сапасы сәл төмендеуі мүмкін.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Камера әсерлеріне рұқсат беру",
-  "privacy.cameraEffectsSub": "Бейнеқоңырауларда камераңызға арналған сүзгілер мен фондар. Өшірулі болса, әсерлер түймесі жасырылады.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Белгісіз адамдардан келетін қоңыраулар",
-  "privacy.callFilteringNote": "Белгісіз адамдар — контактілеріңізде жоқ адамдар. Контактілеріңізден келетін қоңыраулар әрқашан шалынады.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Әдеттегідей шалыну",
   "privacy.filterNeverSub": "Сізге қоңырау шала алатын кез келген адамның қоңырауы шалынады.",
   "privacy.filterAsk": "Неге қоңырау шалып жатқанын сұрау",
-  "privacy.filterAskSub": "Олардан кім екенін және неге қоңырау шалып жатқанын айту сұралады. Қоңырау соғылғанда олардың сөздерін көріп, жауап беру-бермеуді шешесіз.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Атыңыз бен суретіңіз, импортталатын чаттар және хабарландырулар",
   "help.a4": "Қоңырауларды ашып, “Жоспарлау” түймесін түртіңіз немесе біреудің ақпаратында “Жоспарлау” түймесін түртіңіз. Кіммен, қай күні және қай уақытта екенін таңдаңыз. Parley бес минут бұрын еске салады, ал қоңырау “Алдағы” бөліміндегі картасынан басталады.",
   "help.a5": "Топтағы қоңырау түймесін түртіңіз. Дауыстық немесе бейнеқоңырау топтағы бос адамдардың бәріне шалынады; дауыстық чат ешкімге шалынбайды, басқалар қалаған кезде қосылады. Топтағы кез келген адам чаттың жоғарғы жағындағы баннерден жүріп жатқан қоңырауға қосыла алады. 16 адамға дейін.",
@@ -500,7 +498,7 @@ export const kk: Translation<typeof en> = {
   "qr.reading": "Сурет оқылуда…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const kk: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const kk: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const kk: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const kk: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const kk: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Жүктеуіңіз дайындалуда",
 };

@@ -65,7 +65,7 @@ export const et: Translation<typeof en> = {
   "notify.testNone": "Ühtegi seadet pole teavituste jaoks veel seadistatud.",
   "notify.testBody": "Teavitused töötavad selles seadmes.",
   "privacy.messagesQuestion": "Kes võib teile sõnumeid saata",
-  "privacy.messagesNote": "Kui keegi ei saa teile sõnumeid saata, teatatakse sellest talle vestluse alustamisel. Juba jagatud vestlus jääb avatuks.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Keegi ei saa teiega vestlust alustada",
   "backup.sub": "Hoidke oma sõnumeid failis, mida avab ainult teie paroolifraas",
   "backup.saveTitle": "Salvesta varukoopia",
@@ -184,7 +184,7 @@ export const et: Translation<typeof en> = {
   "twoStep.passwordLabel": "Parool kaheastmelise kinnituse väljalülitamiseks",
   "twoStep.turnOff": "Lülita välja",
   "twoStep.turnOffButton": "Lülita kaheastmeline kinnitamine välja",
-  "twoStep.setupText": "Lisage see võti autentimisrakendusse (Google Authenticator, 1Password, Authy) ja sisestage seejärel rakenduse kuvatav kuuekohaline kood.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopeeri seadistamise võti",
   "twoStep.keyCopied": "Seadistamise võti kopeeriti",
   "twoStep.codePlaceholder": "6-kohaline kood",
@@ -203,7 +203,6 @@ export const et: Translation<typeof en> = {
   "recovery.saved": "Olen salvestanud",
   "data.download": "Laadi alla minu andmed",
   "data.downloadSub": "ZIP teie vestluste, kõnede, olekute, seadete ja meediaga",
-  "data.preparing": "Valmistan teie allalaadimist ette",
   "deleteAccount.row": "Kustuta konto",
   "deleteAccount.rowSub": "Eemaldab teie profiili, teie alustatud vestlused ja teie andmed",
   "deleteAccount.title": "Kas kustutada teie konto?",
@@ -217,17 +216,17 @@ export const et: Translation<typeof en> = {
   "visibility.nobody": "Keegi",
   "privacy.lastSeen": "Viimati võrgus",
   "privacy.lastSeenQuestion": "Kes näeb, millal olite viimati võrgus",
-  "privacy.lastSeenNote": "Kui valite Keegi, ei näe te ka teiste viimase võrgus oleku aegu.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profiilifoto",
   "privacy.photoQuestion": "Kes näeb teie profiilifotot",
   "privacy.about": "Kirjeldus",
   "privacy.aboutQuestion": "Kes näeb teie kirjeldust",
   "privacy.groups": "Grupid",
   "privacy.groupsQuestion": "Kes võib teid gruppidesse lisada",
-  "privacy.groupsNote": "Igaüks, kes ei saa teid lisada, teatatakse sellest ja ta saab selle asemel saata teile liitumislingi.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Kõned",
   "privacy.silenceCalls": "Vaigista tundmatud helistajad",
-  "privacy.silenceCallsSub": "Inimeste kõned, kes ei ole teie kontaktid, ei heli. Need kuvatakse kõnedes vastamata kõnedena.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Sõnumid",
   "privacy.readReceipts": "Lugemiskviitungid",
   "privacy.readReceiptsSub": "Sinised linnukesed, kui olete sõnumi lugenud",
@@ -270,7 +269,7 @@ export const et: Translation<typeof en> = {
   "chats.timerOffSub": "Väljas. Uued vestlused hoiavad oma sõnumeid",
   "chats.timerOn": "Uued vestlused algavad {length}",
   "chats.timerOff": "Uued vestlused hoiavad oma sõnumeid",
-  "chats.timerNote": "Kehtib vestlustele, mis on teie nimekirjas uued. Iga vestlus saab oma taimerit ikka muuta teabeekraanilt.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arhiiv",
   "chats.keepArchived": "Hoia vestlused arhiveerituna",
   "chats.keepArchivedOn": "Uued sõnumid neid arhiivist ei too",
@@ -282,8 +281,8 @@ export const et: Translation<typeof en> = {
   "chats.voiceTranscripts": "Häälsõnumite tekstiversioonid",
   "chats.voiceTranscriptsOn": "Häälsõnumitele lisatakse tekstiversioon, mis saadetakse koos nendega.",
   "chats.voiceTranscriptsOff": "Häälsõnumid saadetakse ilma tekstiversioonita.",
-  "chats.voiceTranscriptsNote": "Chrome ja Edge saadavad heli oma kõnetuvastusteenusesse, et see kirja panna, seega tuleb tekst sellelt teenuselt. Teised brauserid tekste ei saada.",
-  "chats.linkPreviewsNote": "Kui saadate lingi, laadib Parley server lehe üks kord, et teha sellest kaart, seega näeb sait serverit, mitte teid. Kui see välja lülitada, ei laadita teie saadetud linkide kohta midagi.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Ajalugu",
   "chats.clearAll": "Tühjenda kõik vestlused",
   "chats.clearAllSub": "Tühjendab kõik vestlused. Vestlused jäävad nimekirja.",
@@ -363,8 +362,7 @@ export const et: Translation<typeof en> = {
   "storage.statuses": "Olekud",
   "storage.statusesValue": "{mine} teie · {others} teistelt",
   "storage.calls": "Kõnelogi kirjed",
-  "storage.note": "Teie vestlused asuvad Parley serveris, seega ilmuvad need igas seadmes, kuhu sisse logite. Olekud kaovad 24 tunni pärast. Kaduvad sõnumid järgivad iga vestluse seadet.",
-  "storage.zipNote": "ZIP sisaldab JSON-faili kõigest teie kontol ning fotodest, videotest, häälsõnumitest ja dokumentidest, mida näete. Kõige eemaldamiseks kustutage konto jaotisest Konto.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Liikumine ja kontrast",
   "a11y.reduceMotion": "Vähenda liikumist",
   "a11y.reduceMotionSub": "Lülita välja enamik animatsioone",
@@ -399,14 +397,14 @@ export const et: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Foto eemaldati",
   "wallpaper.remove": "Eemalda foto",
   "privacy.seen": "Mida teised näevad",
-  "privacy.seenNote": "Minu kontaktid on inimesed, kellega olete vestelnud või helistanud. Inimesed, keda blokeerite, ei näe sellest midagi.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Igaüks Parleys",
   "privacy.contactsSub": "Inimesed, kellega olete vestelnud või helistanud",
   "privacy.hiddenSub": "Kõigi eest peidetud",
   "privacy.noAddSub": "Keegi ei saa teid lisada",
   "privacy.photoNote": "Inimesed, kes ei saa teie fotot näha, näevad teie initsiaale.",
   "privacy.blockedTitle": "Blokeeritud",
-  "privacy.blockedNote": "Blokeeritud inimesed ei saa teile sõnumeid saata ega helistada ning ei näe teie viimast võrgus olekut, fotot ega kirjeldust.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Inimese blokeerimiseks avage tema vestluse teave.",
   "privacy.unblock": "Eemalda blokeering",
   "privacy.unblockName": "Eemalda {name} blokeering",
@@ -414,7 +412,7 @@ export const et: Translation<typeof en> = {
   "notify.reactions": "Reaktsioonid",
   "notify.reactionsSub": "Kui keegi reageerib teie sõnumile",
   "chats.callLog": "Kõnede ajalugu",
-  "chats.callLogNote": "Sellest vanemad kõnelogid kustutatakse nagu kaduvad sõnumid. Vastamata kõne on vestluses nähtav seni, kuni selle sõnumid kaovad.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Kõnede ajalugu säilib, kuni see kustutatakse",
   "chats.callLogOn": "Kõnelogid kustutatakse pärast {length}",
   "chats.fullQuality": "Saada fotod täiskvaliteedis",
@@ -460,20 +458,20 @@ export const et: Translation<typeof en> = {
   "storage.lessData": "Kõnedes kasuta vähem andmeid",
   "storage.lessDataOn": "Madalam kvaliteet, vähem andmeid",
   "storage.lessDataOff": "Täis kvaliteet",
-  "storage.lessDataNote": "Vähendab kõnede pildi- ja helikvaliteeti, et need kasutaksid vähem mobiilset andmesidet. Rakendub järgmisest kõnest.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Võrgukasutus",
-  "storage.usageNote": "Mida see brauser on alates {date} saatnud ja vastu võtnud. Kõnesid ei arvestata: nende heli ja pilt liiguvad otse seadmete vahel.",
-  "storage.resetUsage": "Lähtesta loendurid",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Kaitse kõnedes IP-aadressi",
-  "privacy.protectIpSub": "Teie kõned liiguvad läbi Parley releeserveri, nii et inimesed, kellele helistate, ei näe teie IP-aadressi. Kõne kvaliteet võib olla veidi madalam.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Luba kaameraefektid",
-  "privacy.cameraEffectsSub": "Filtrid ja taustad teie kaamerale videokõnedes. Kui see on väljas, on efektide nupp peidetud.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Kõned tundmatutelt inimestelt",
-  "privacy.callFilteringNote": "Tundmatud inimesed on need, kes ei ole teie kontaktides. Teie kontaktide kõned helisevad alati.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Helise nagu tavaliselt",
   "privacy.filterNeverSub": "Kõigi kõned, kes saavad teile helistada, helisevad.",
   "privacy.filterAsk": "Küsi, miks nad helistavad",
-  "privacy.filterAskSub": "Neil palutakse öelda, kes nad on ja miks nad helistavad. Näete nende sõnu, kui telefon heliseb, ja otsustate, kas vastata.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Teie nimi ja foto, imporditavad vestlused ja teavitused",
   "help.a4": "Avage Kõned ja puudutage nuppu Plaani või puudutage kellegi teabes nuppu Plaani. Valige, kellega, päev ja kellaaeg. Parley tuletab teile viis minutit varem meelde ja kõne algab selle kaardilt jaotises Tulevased.",
   "help.a5": "Puudutage grupis kõnenuppu. Hääl- või videokõne heliseb kõigil grupiliikmetel, kes on vabad; häälvestlus ei helise kellelgi ja teised liituvad, millal soovivad. Iga grupiliige saab käimasoleva kõnega liituda vestluse ülaosas olevalt ribalt. Kuni 16 inimest.",
@@ -500,7 +498,7 @@ export const et: Translation<typeof en> = {
   "qr.reading": "Foto lugemine…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const et: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const et: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const et: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const et: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const et: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Valmistan teie allalaadimist ette",
 };

@@ -65,7 +65,7 @@ export const te: Translation<typeof en> = {
   "notify.testNone": "నోటిఫికేషన్ల కోసం ఇంకా ఏ పరికరమూ సెట్ చేయలేదు.",
   "notify.testBody": "ఈ పరికరంలో నోటిఫికేషన్లు పనిచేస్తున్నాయి.",
   "privacy.messagesQuestion": "మీకు ఎవరు మెసేజ్ చేయగలరు",
-  "privacy.messagesNote": "మీకు మెసేజ్ చేయలేని వ్యక్తి చాట్ ప్రారంభించడానికి ప్రయత్నించినప్పుడు వారికి అలా చెప్పబడుతుంది. మీరు ఇప్పటికే పంచుకుంటున్న చాట్ తెరిచే ఉంటుంది.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "ఎవరూ మీతో చాట్ ప్రారంభించలేరు",
   "backup.sub": "మీ మెసేజ్‌లను మీ పాస్‌ఫ్రేజ్ మాత్రమే తెరిచే ఫైల్‌లో ఉంచండి",
   "backup.saveTitle": "బ్యాకప్ సేవ్ చేయండి",
@@ -184,7 +184,7 @@ export const te: Translation<typeof en> = {
   "twoStep.passwordLabel": "టూ-స్టెప్ ఆఫ్ చేయడానికి పాస్‌వర్డ్",
   "twoStep.turnOff": "ఆఫ్ చేయండి",
   "twoStep.turnOffButton": "టూ-స్టెప్ ఆఫ్ చేయండి",
-  "twoStep.setupText": "ఈ కీని ఆథెంటికేటర్ యాప్‌కు జోడించండి (Google Authenticator, 1Password, Authy), ఆ తర్వాత అది చూపే ఆరు అంకెల కోడ్ టైప్ చేయండి.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "సెటప్ కీ కాపీ చేయండి",
   "twoStep.keyCopied": "సెటప్ కీ కాపీ అయింది",
   "twoStep.codePlaceholder": "ఆరు అంకెల కోడ్",
@@ -203,7 +203,6 @@ export const te: Translation<typeof en> = {
   "recovery.saved": "సేవ్ చేసేశాను",
   "data.download": "నా డేటా డౌన్‌లోడ్ చేయండి",
   "data.downloadSub": "మీ చాట్‌లు, కాల్స్, స్టేటస్‌లు, సెట్టింగ్‌లు మరియు మీడియా ZIP",
-  "data.preparing": "మీ డౌన్‌లోడ్ సిద్ధం చేస్తోంది",
   "deleteAccount.row": "ఖాతా తొలగించండి",
   "deleteAccount.rowSub": "మీ ప్రొఫైల్, మీరు ప్రారంభించిన చాట్‌లు మరియు మీ డేటా తీసేయబడతాయి",
   "deleteAccount.title": "మీ ఖాతాను తొలగించాలా?",
@@ -217,17 +216,17 @@ export const te: Translation<typeof en> = {
   "visibility.nobody": "ఎవరూ కాదు",
   "privacy.lastSeen": "ఆన్‌లైన్‌లో చివరిసారి",
   "privacy.lastSeenQuestion": "మీరు చివరిసారి ఆన్‌లైన్‌లో ఎప్పుడు ఉన్నారో ఎవరు చూడగలరు",
-  "privacy.lastSeenNote": "మీరు ఎవరూ కాదు ఎంచుకుంటే, ఇతరుల చివరిసారి సమయాలు కూడా మీరు చూడలేరు.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "ప్రొఫైల్ ఫోటో",
   "privacy.photoQuestion": "మీ ప్రొఫైల్ ఫోటో ఎవరు చూడగలరు",
   "privacy.about": "గురించి",
   "privacy.aboutQuestion": "మీ గురించి లైన్ ఎవరు చూడగలరు",
   "privacy.groups": "గ్రూప్‌లు",
   "privacy.groupsQuestion": "మిమ్మల్ని గ్రూప్‌లకు ఎవరు జోడించగలరు",
-  "privacy.groupsNote": "మిమ్మల్ని జోడించలేని వారికి అలా చెప్పబడుతుంది, మరియు వారు బదులుగా చేరడానికి లింక్ పంపవచ్చు.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "కాల్స్",
   "privacy.silenceCalls": "తెలియని కాలర్లను సైలెన్స్ చేయండి",
-  "privacy.silenceCallsSub": "మీ కాంటాక్ట్‌లు కాని వారి నుండి కాల్స్ మోగవు. అవి కాల్స్‌లో మిస్ అయినవిగా కనిపిస్తాయి.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "మెసేజ్‌లు",
   "privacy.readReceipts": "రీడ్ రసీదులు",
   "privacy.readReceiptsSub": "మీరు మెసేజ్ చదివినప్పుడు నీలి టిక్‌లు",
@@ -270,7 +269,7 @@ export const te: Translation<typeof en> = {
   "chats.timerOffSub": "ఆఫ్. కొత్త చాట్‌లు తమ మెసేజ్‌లను ఉంచుతాయి",
   "chats.timerOn": "కొత్త చాట్‌లు {length}తో మొదలవుతాయి",
   "chats.timerOff": "కొత్త చాట్‌లు తమ మెసేజ్‌లను ఉంచుతాయి",
-  "chats.timerNote": "మీ జాబితాలో కొత్తగా ఉన్న చాట్‌లకు వర్తిస్తుంది. ప్రతి చాట్ ఇంకా దాని సమాచార స్క్రీన్ నుండి దాని స్వంత టైమర్ మార్చుకోవచ్చు.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "ఆర్కైవ్",
   "chats.keepArchived": "చాట్‌లను ఆర్కైవ్‌లో ఉంచండి",
   "chats.keepArchivedOn": "కొత్త మెసేజ్‌లు వాటిని ఆర్కైవ్ నుండి తీయవు",
@@ -282,8 +281,8 @@ export const te: Translation<typeof en> = {
   "chats.voiceTranscripts": "వాయిస్ మెసేజ్ ట్రాన్స్‌క్రిప్ట్‌లు",
   "chats.voiceTranscriptsOn": "వాయిస్ మెసేజ్‌లకు రాతపూర్వక వెర్షన్ వస్తుంది, వాటితోపాటు పంపబడుతుంది.",
   "chats.voiceTranscriptsOff": "వాయిస్ మెసేజ్‌లు రాతపూర్వక వెర్షన్ లేకుండా పంపబడతాయి.",
-  "chats.voiceTranscriptsNote": "Chrome మరియు Edge ఆడియోను రాయడానికి వారి స్పీచ్ సేవకు పంపుతాయి, కాబట్టి టెక్స్ట్ ఆ సేవ నుండి వస్తుంది. ఇతర బ్రౌజర్‌లు ఎలాంటి టెక్స్ట్ పంపవు.",
-  "chats.linkPreviewsNote": "మీరు లింక్ పంపినప్పుడు, దాని కార్డు తయారు చేయడానికి Parley సర్వర్ పేజీని ఒకసారి తీసుకువస్తుంది, కాబట్టి సైట్ మిమ్మల్ని కాదు సర్వర్‌ను చూస్తుంది. దీన్ని ఆఫ్ చేస్తే, మీరు పంపే లింక్‌ల కోసం ఏదీ తీసుకురాబడదు.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "చరిత్ర",
   "chats.clearAll": "అన్ని చాట్‌లు క్లియర్ చేయండి",
   "chats.clearAllSub": "ప్రతి చాట్‌ను ఖాళీ చేస్తుంది. చాట్‌లు మీ జాబితాలోనే ఉంటాయి.",
@@ -363,8 +362,7 @@ export const te: Translation<typeof en> = {
   "storage.statuses": "స్టేటస్‌లు",
   "storage.statusesValue": "{mine} మీవి · {others} ఇతరులవి",
   "storage.calls": "కాల్ లాగ్ ఎంట్రీలు",
-  "storage.note": "మీ చాట్‌లు Parley సర్వర్‌లో ఉంటాయి, కాబట్టి మీరు సైన్ ఇన్ అయిన ప్రతి పరికరంలో అవి కనిపిస్తాయి. స్టేటస్‌లు 24 గంటల తర్వాత అదృశ్యమవుతాయి. అదృశ్యమయ్యే మెసేజ్‌లు ప్రతి చాట్ సెట్టింగ్‌ను అనుసరిస్తాయి.",
-  "storage.zipNote": "ZIPలో మీ ఖాతాలోని ప్రతిదాని JSON ఫైల్, మరియు మీరు చూడగల ఫోటోలు, వీడియోలు, వాయిస్ నోట్‌లు మరియు డాక్యుమెంట్‌లు ఉంటాయి. ప్రతిదీ తీసేయడానికి ఖాతా నుండి మీ ఖాతాను తొలగించండి.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "మోషన్ మరియు కాంట్రాస్ట్",
   "a11y.reduceMotion": "మోషన్ తగ్గించండి",
   "a11y.reduceMotionSub": "చాలా యానిమేషన్‌లు ఆఫ్ చేయండి",
@@ -399,14 +397,14 @@ export const te: Translation<typeof en> = {
   "wallpaper.photoRemoved": "ఫోటో తీసేయబడింది",
   "wallpaper.remove": "ఫోటో తీసేయండి",
   "privacy.seen": "ఇతరులు ఏమి చూస్తారు",
-  "privacy.seenNote": "నా కాంటాక్ట్‌లు అంటే మీరు చాట్ లేదా కాల్ చేసిన వ్యక్తులు. మీరు బ్లాక్ చేసిన వారు వీటిలో ఏదీ చూడరు.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parleyలో ఎవరైనా",
   "privacy.contactsSub": "మీరు చాట్ లేదా కాల్ చేసిన వ్యక్తులు",
   "privacy.hiddenSub": "అందరి నుండి దాచబడింది",
   "privacy.noAddSub": "ఎవరూ మిమ్మల్ని జోడించలేరు",
   "privacy.photoNote": "మీ ఫోటో చూడలేని వారు మీ ఇనీషియల్స్ చూస్తారు.",
   "privacy.blockedTitle": "బ్లాక్ చేసినవి",
-  "privacy.blockedNote": "బ్లాక్ చేసిన వ్యక్తులు మీకు మెసేజ్ లేదా కాల్ చేయలేరు, మరియు మీ చివరిసారి చూసినది, ఫోటో లేదా గురించి చూడలేరు.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "ఒకరిని బ్లాక్ చేయడానికి, వారి చాట్ సమాచారం తెరవండి.",
   "privacy.unblock": "అన్‌బ్లాక్ చేయండి",
   "privacy.unblockName": "{name}ని అన్‌బ్లాక్ చేయండి",
@@ -414,7 +412,7 @@ export const te: Translation<typeof en> = {
   "notify.reactions": "ప్రతిస్పందనలు",
   "notify.reactionsSub": "ఎవరైనా మీ మెసేజ్‌కు ప్రతిస్పందించినప్పుడు",
   "chats.callLog": "కాల్ చరిత్ర",
-  "chats.callLogNote": "దీనికంటే పాత కాల్ లాగ్‌లు అదృశ్యమయ్యే మెసేజ్‌ల లాగే తొలగించబడతాయి. మిస్డ్ కాల్ దాని మెసేజ్‌లు పోయే వరకు చాట్‌లో కనిపిస్తుంది.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "కాల్ చరిత్ర తొలగించే వరకు ఉంచబడుతుంది",
   "chats.callLogOn": "కాల్ లాగ్‌లు {length} తర్వాత తొలగించబడతాయి",
   "chats.fullQuality": "పూర్తి నాణ్యతలో ఫోటోలు పంపండి",
@@ -460,20 +458,20 @@ export const te: Translation<typeof en> = {
   "storage.lessData": "కాల్స్‌కు తక్కువ డేటా ఉపయోగించండి",
   "storage.lessDataOn": "తక్కువ నాణ్యత, తక్కువ డేటా",
   "storage.lessDataOff": "పూర్తి నాణ్యత",
-  "storage.lessDataNote": "మొబైల్ డేటా తక్కువగా ఖర్చయ్యేలా కాల్స్ చిత్రం, శబ్దం నాణ్యతను తగ్గిస్తుంది. తదుపరి కాల్ నుండి వర్తిస్తుంది.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "నెట్‌వర్క్ వినియోగం",
-  "storage.usageNote": "{date} నుండి ఈ బ్రౌజర్ పంపినవి, అందుకున్నవి. కాల్స్ లెక్కించబడవు: వాటి శబ్దం, చిత్రం పరికరాల మధ్య నేరుగా వెళ్తాయి.",
-  "storage.resetUsage": "లెక్కలను రీసెట్ చేయండి",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "కాల్స్‌లో IP అడ్రస్‌ను రక్షించండి",
-  "privacy.protectIpSub": "మీ కాల్స్ Parley రిలే ద్వారా వెళ్తాయి, కాబట్టి మీరు కాల్ చేసే వారు మీ IP అడ్రస్‌ను చూడలేరు. కాల్ నాణ్యత కొంచెం తగ్గవచ్చు.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "కెమెరా ఎఫెక్ట్‌లను అనుమతించండి",
-  "privacy.cameraEffectsSub": "వీడియో కాల్స్‌లో మీ కెమెరా కోసం ఫిల్టర్‌లు, బ్యాక్‌గ్రౌండ్‌లు. ఆఫ్ చేస్తే ఎఫెక్ట్‌ల బటన్ కనిపించదు.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "తెలియని వ్యక్తుల నుండి కాల్స్",
-  "privacy.callFilteringNote": "తెలియని వ్యక్తులు అంటే మీ కాంటాక్ట్‌లలో లేని వారు. మీ కాంటాక్ట్‌ల నుండి వచ్చే కాల్స్ ఎప్పుడూ మోగుతాయి.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "ఎప్పటిలాగే రింగ్ అవనివ్వండి",
   "privacy.filterNeverSub": "మీకు కాల్ చేయగల ఎవరి కాల్ అయినా రింగ్ అవుతుంది.",
   "privacy.filterAsk": "ఎందుకు కాల్ చేస్తున్నారో అడగండి",
-  "privacy.filterAskSub": "వారు ఎవరో, ఎందుకు కాల్ చేస్తున్నారో చెప్పమని Parley వారిని అడుగుతుంది. రింగ్ అయినప్పుడు మీరు వారి మాటలు చూసి, జవాబివ్వాలో లేదో నిర్ణయిస్తారు.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "మీ పేరు, ఫోటో, తీసుకురావాల్సిన చాట్‌లు మరియు అలర్ట్‌లు",
   "help.a4": "కాల్స్ తెరిచి షెడ్యూల్ నొక్కండి, లేదా ఎవరిదైనా సమాచారంలో షెడ్యూల్ నొక్కండి. ఎవరు, ఏ రోజు, ఏ సమయం అనేది ఎంచుకోండి. Parley ఐదు నిమిషాల ముందు మీకు గుర్తుచేస్తుంది, రాబోయేవి కింద ఉన్న దాని కార్డ్ నుండి కాల్ మొదలవుతుంది.",
   "help.a5": "గ్రూప్‌లో కాల్ బటన్ నొక్కండి. వాయిస్ లేదా వీడియో కాల్ గ్రూప్‌లో ఖాళీగా ఉన్న అందరికీ రింగ్ అవుతుంది; వాయిస్ చాట్ ఎవరికీ రింగ్ కాదు, ఇతరులు తమకు నచ్చినప్పుడు చేరతారు. జరుగుతున్న కాల్‌లో గ్రూప్‌లోని ఎవరైనా చాట్ పైభాగంలోని బ్యానర్ నుండి చేరవచ్చు. గరిష్ఠంగా 16 మంది.",
@@ -500,7 +498,7 @@ export const te: Translation<typeof en> = {
   "qr.reading": "ఫోటోను చదువుతోంది…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const te: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const te: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const te: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const te: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const te: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "మీ డౌన్‌లోడ్ సిద్ధం చేస్తోంది",
 };

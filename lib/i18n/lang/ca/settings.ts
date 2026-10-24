@@ -65,7 +65,7 @@ export const ca: Translation<typeof en> = {
   "notify.testNone": "Encara no hi ha cap dispositiu configurat per a les alertes.",
   "notify.testBody": "Les alertes funcionen en aquest dispositiu.",
   "privacy.messagesQuestion": "Qui pot enviar-li missatges",
-  "privacy.messagesNote": "Qui no pot enviar-li missatges rep un avís quan intenta començar un xat. Un xat que ja comparteixen continua obert.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Ningú no pot començar un xat amb vostè",
   "backup.sub": "Guardi els missatges en un fitxer que només obre la seva contrasenya",
   "backup.saveTitle": "Desa una còpia de seguretat",
@@ -184,7 +184,7 @@ export const ca: Translation<typeof en> = {
   "twoStep.passwordLabel": "Contrasenya per desactivar la verificació en dos passos",
   "twoStep.turnOff": "Desactiva",
   "twoStep.turnOffButton": "Desactiva la verificació en dos passos",
-  "twoStep.setupText": "Afegeixi aquesta clau a una aplicació d’autenticació (Google Authenticator, 1Password, Authy), i després escrigui el codi de sis dígits que mostra.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Copia la clau de configuració",
   "twoStep.keyCopied": "Clau de configuració copiada",
   "twoStep.codePlaceholder": "Codi de 6 dígits",
@@ -203,7 +203,6 @@ export const ca: Translation<typeof en> = {
   "recovery.saved": "Ja l’he desat",
   "data.download": "Descarrega les meves dades",
   "data.downloadSub": "Un ZIP amb els seus xats, trucades, estats, configuració i fitxers multimèdia",
-  "data.preparing": "Preparant la seva descàrrega",
   "deleteAccount.row": "Elimina el compte",
   "deleteAccount.rowSub": "Elimina el seu perfil, els xats que ha començat i les seves dades",
   "deleteAccount.title": "Vol eliminar el seu compte?",
@@ -217,17 +216,17 @@ export const ca: Translation<typeof en> = {
   "visibility.nobody": "Ningú",
   "privacy.lastSeen": "Última connexió",
   "privacy.lastSeenQuestion": "Qui pot veure quan va estar en línia per última vegada",
-  "privacy.lastSeenNote": "Si tria Ningú, tampoc podrà veure l’última connexió de les altres persones.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Foto de perfil",
   "privacy.photoQuestion": "Qui pot veure la seva foto de perfil",
   "privacy.about": "Informació",
   "privacy.aboutQuestion": "Qui pot veure la seva línia d’informació",
   "privacy.groups": "Grups",
   "privacy.groupsQuestion": "Qui pot afegir-lo a grups",
-  "privacy.groupsNote": "Qui no pugui afegir-lo rebrà un avís, i pot enviar-li un enllaç per unir-se.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Trucades",
   "privacy.silenceCalls": "Silencia les trucades de desconeguts",
-  "privacy.silenceCallsSub": "Les trucades de persones que no són contactes seus no sonen. Apareixen a Trucades com a perdudes.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Missatges",
   "privacy.readReceipts": "Confirmacions de lectura",
   "privacy.readReceiptsSub": "Marques blaves quan ha llegit un missatge",
@@ -270,7 +269,7 @@ export const ca: Translation<typeof en> = {
   "chats.timerOffSub": "Desactivat. Els xats nous conserven els seus missatges",
   "chats.timerOn": "Els xats nous comencen amb {length}",
   "chats.timerOff": "Els xats nous conserven els seus missatges",
-  "chats.timerNote": "S’aplica als xats que són nous a la seva llista. Cada xat encara pot canviar el seu propi temporitzador des de la pantalla d’informació.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arxiu",
   "chats.keepArchived": "Mantén els xats arxivats",
   "chats.keepArchivedOn": "Els missatges nous no els desarxiven",
@@ -282,8 +281,8 @@ export const ca: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcripcions de missatges de veu",
   "chats.voiceTranscriptsOn": "Els missatges de veu tenen una versió escrita, que s’envia amb ells.",
   "chats.voiceTranscriptsOff": "Els missatges de veu s’envien sense versió escrita.",
-  "chats.voiceTranscriptsNote": "Chrome i Edge envien l’àudio al seu servei de reconeixement de veu per escriure’l, així que el text ve d’aquell servei. Els altres navegadors no envien text.",
-  "chats.linkPreviewsNote": "Quan envia un enllaç, el servidor de Parley recupera la pàgina una vegada per fer-ne la targeta, així que el lloc web veu el servidor, no vostè. Si ho desactiva, no es recupera res dels enllaços que envia.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Historial",
   "chats.clearAll": "Buida tots els xats",
   "chats.clearAllSub": "Buida tots els xats. Els xats es queden a la seva llista.",
@@ -363,8 +362,7 @@ export const ca: Translation<typeof en> = {
   "storage.statuses": "Estats",
   "storage.statusesValue": "{mine} seus · {others} d’altres",
   "storage.calls": "Entrades del registre de trucades",
-  "storage.note": "Els seus xats són al servidor de Parley, així que apareixen a cada dispositiu on inicia sessió. Els estats desapareixen després de 24 hores. Els missatges que desapareixen segueixen la configuració de cada xat.",
-  "storage.zipNote": "El ZIP conté un fitxer JSON amb tot el que hi ha al seu compte, i les fotos, els vídeos, les notes de veu i els documents que pot veure. Per eliminar-ho tot, elimini el seu compte des de Compte.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Moviment i contrast",
   "a11y.reduceMotion": "Redueix el moviment",
   "a11y.reduceMotionSub": "Desactiva la majoria d’animacions",
@@ -401,14 +399,14 @@ export const ca: Translation<typeof en> = {
   "wallpaper.remove": "Elimina la foto",
   // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
   "privacy.seen": "Què veuen els altres",
-  "privacy.seenNote": "Els meus contactes són les persones amb qui ha xatejat o trucat. Les persones que bloqueja no veuen res d’això.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Qualsevol persona de Parley",
   "privacy.contactsSub": "Persones amb qui ha xatejat o trucat",
   "privacy.hiddenSub": "Amagat de tothom",
   "privacy.noAddSub": "Ningú no pot afegir-lo",
   "privacy.photoNote": "Les persones que no poden veure la seva foto veuen les seves inicials.",
   "privacy.blockedTitle": "Bloquejats",
-  "privacy.blockedNote": "Les persones bloquejades no poden enviar-li missatges ni trucar-lo, i no poden veure la seva última connexió, foto o informació.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Per bloquejar algú, obri la informació del seu xat.",
   "privacy.unblock": "Desbloqueja",
   "privacy.unblockName": "Desbloqueja {name}",
@@ -416,7 +414,7 @@ export const ca: Translation<typeof en> = {
   "notify.reactions": "Reaccions",
   "notify.reactionsSub": "Quan algú reacciona al vostre missatge",
   "chats.callLog": "Historial de trucades",
-  "chats.callLogNote": "Els registres de trucades més antics que això se suprimeixen, igual que els missatges temporals. Una trucada perduda continua apareixent al xat fins que se suprimeixin els seus missatges.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "L’historial de trucades es conserva fins que se suprimeixi",
   "chats.callLogOn": "Els registres de trucades se suprimeixen després de {length}",
   "chats.fullQuality": "Envia les fotos en qualitat completa",
@@ -462,20 +460,20 @@ export const ca: Translation<typeof en> = {
   "storage.lessData": "Usa menys dades per a les trucades",
   "storage.lessDataOn": "Qualitat més baixa, menys dades",
   "storage.lessDataOff": "Qualitat completa",
-  "storage.lessDataNote": "Redueix la qualitat de la imatge i del so de les trucades perquè gastin menys dades mòbils. S'aplica a partir de la propera trucada.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Ús de la xarxa",
-  "storage.usageNote": "Què ha enviat i rebut aquest navegador des del {date}. Les trucades no es comptin: el so i la imatge van directament entre dispositius.",
-  "storage.resetUsage": "Reinicia els comptadors",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Protegeix l’adreça IP a les trucades",
-  "privacy.protectIpSub": "Les seves trucades passen pel servidor de retransmissió de Parley, de manera que les persones a qui truca no poden veure la seva adreça IP. La qualitat de la trucada pot ser una mica més baixa.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Permet els efectes de càmera",
-  "privacy.cameraEffectsSub": "Filtres i fons per a la seva càmera a les videotrucades. Si està desactivat, s’amaga el botó d’efectes.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Trucades de persones desconegudes",
-  "privacy.callFilteringNote": "Les persones desconegudes són les que no són als seus contactes. Les trucades dels seus contactes sempre sonen.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Sona com sempre",
   "privacy.filterNeverSub": "Les trucades de qualsevol persona que pugui trucar-lo sonen normalment.",
   "privacy.filterAsk": "Pregunta per què truquen",
-  "privacy.filterAskSub": "Se’ls demana que diguin qui són i per què truquen. Veurà les seves paraules quan soni el telèfon i decidirà si respon.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "El seu nom i foto, els xats per importar i els avisos",
   "help.a4": "Obri Trucades i toqui Programa, o toqui Programa a la informació d’algú. Triï qui, un dia i una hora. Parley l’avisa cinc minuts abans, i la trucada comença des de la seva targeta a Pròximes.",
   "help.a5": "Toqui el botó de trucada en un grup. Una trucada de veu o una videotrucada fa sonar tothom del grup que estigui disponible; un xat de veu no fa sonar ningú i els altres s’hi uneixen quan volen. Qualsevol persona del grup es pot unir a una trucada en curs des del bàner de la part superior del xat. Fins a 16 persones.",
@@ -502,7 +500,7 @@ export const ca: Translation<typeof en> = {
   "qr.reading": "Llegint la foto…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -519,7 +517,7 @@ export const ca: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -533,7 +531,7 @@ export const ca: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -543,7 +541,7 @@ export const ca: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -600,7 +598,7 @@ export const ca: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -724,4 +722,15 @@ export const ca: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Preparant la seva descàrrega",
 };

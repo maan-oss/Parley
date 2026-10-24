@@ -65,7 +65,7 @@ export const mk: Translation<typeof en> = {
   "notify.testNone": "Сè уште нема уред поставен за известувања.",
   "notify.testBody": "Известувањата работат на овој уред.",
   "privacy.messagesQuestion": "Кој може да ви пишува",
-  "privacy.messagesNote": "Некој што не може да ви пишува добива известување кога ќе се обиде да започне разговор. Разговор што веќе го делите останува отворен.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Никој не може да започне разговор со вас",
   "backup.sub": "Чувајте ги вашите пораки во датотека што ја отвора само вашата лозинка",
   "backup.saveTitle": "Зачувај резервна копија",
@@ -184,7 +184,7 @@ export const mk: Translation<typeof en> = {
   "twoStep.passwordLabel": "Лозинка за исклучување на двостепена потврда",
   "twoStep.turnOff": "Исклучи",
   "twoStep.turnOffButton": "Исклучи двостепена потврда",
-  "twoStep.setupText": "Додајте го овој клуч во апликација за автентикација (Google Authenticator, 1Password, Authy), па внесете го шестцифрениот код што го прикажува.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Копирај клуч за поставување",
   "twoStep.keyCopied": "Клучот за поставување е копиран",
   "twoStep.codePlaceholder": "Шестцифрен код",
@@ -203,7 +203,6 @@ export const mk: Translation<typeof en> = {
   "recovery.saved": "Го зачував",
   "data.download": "Преземи ги моите податоци",
   "data.downloadSub": "ZIP со вашите разговори, повици, новости, поставки и медиуми",
-  "data.preparing": "Се подготвува вашето преземање",
   "deleteAccount.row": "Избриши сметка",
   "deleteAccount.rowSub": "Го отстранува вашиот профил, разговорите што ги започнавте и вашите податоци",
   "deleteAccount.title": "Да ја избришете вашата сметка?",
@@ -217,17 +216,17 @@ export const mk: Translation<typeof en> = {
   "visibility.nobody": "Никој",
   "privacy.lastSeen": "Последно на линија",
   "privacy.lastSeenQuestion": "Кој може да види кога последен пат сте биле на линија",
-  "privacy.lastSeenNote": "Ако изберете Никој, не можете да ги видите ни последните времиња на другите луѓе.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Профилна фотографија",
   "privacy.photoQuestion": "Кој може да ја види вашата профилна фотографија",
   "privacy.about": "За мене",
   "privacy.aboutQuestion": "Кој може да го види вашиот ред „За мене“",
   "privacy.groups": "Групи",
   "privacy.groupsQuestion": "Кој може да ве додаде во групи",
-  "privacy.groupsNote": "Секој што не може да ве додаде се известува за тоа и може да ви испрати врска за да се придружите наместо тоа.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Повици",
   "privacy.silenceCalls": "Утишај непознати повикувачи",
-  "privacy.silenceCallsSub": "Повиците од луѓе што не се вашите контакти не ѕвонат. Се прикажуваат во Повици како пропуштени.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Пораки",
   "privacy.readReceipts": "Потврди за прочитано",
   "privacy.readReceiptsSub": "Сини ознаки кога ќе прочитате порака",
@@ -270,7 +269,7 @@ export const mk: Translation<typeof en> = {
   "chats.timerOffSub": "Исклучено. Новите разговори ги задржуваат своите пораки",
   "chats.timerOn": "Новите разговори започнуваат со {length}",
   "chats.timerOff": "Новите разговори ги задржуваат своите пораки",
-  "chats.timerNote": "Важи за разговори што се нови во вашата листа. Секој разговор сè уште може да го промени својот тајмер од екранот со информации.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Архива",
   "chats.keepArchived": "Задржувај разговори во архива",
   "chats.keepArchivedOn": "Новите пораки не ги отархивираат",
@@ -282,8 +281,8 @@ export const mk: Translation<typeof en> = {
   "chats.voiceTranscripts": "Транскрипти на гласовни пораки",
   "chats.voiceTranscriptsOn": "Гласовните пораки добиваат напишана верзија, испратена со нив.",
   "chats.voiceTranscriptsOff": "Гласовните пораки се испраќаат без напишана верзија.",
-  "chats.voiceTranscriptsNote": "Chrome и Edge го испраќаат аудиото до нивната услуга за препознавање говор за да го запишат, затоа текстот доаѓа од таа услуга. Другите прелистувачи не испраќаат текст.",
-  "chats.linkPreviewsNote": "Кога испраќате врска, серверот на Parley ја вчитува страницата еднаш за да ја направи нејзината картичка, затоа сајтот го гледа серверот, а не вас. Исклучете го и ништо не се вчитува за врските што ги испраќате.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Историја",
   "chats.clearAll": "Исчисти ги сите разговори",
   "chats.clearAllSub": "Ги празни сите разговори. Разговорите остануваат во вашата листа.",
@@ -363,8 +362,7 @@ export const mk: Translation<typeof en> = {
   "storage.statuses": "Новости",
   "storage.statusesValue": "{mine} ваши · {others} од други",
   "storage.calls": "Записи во дневникот на повици",
-  "storage.note": "Вашите разговори се на серверот на Parley, затоа се појавуваат на секој уред на кој се најавувате. Новостите исчезнуваат по 24 часа. Исчезнувачките пораки ја следат поставката на секој разговор.",
-  "storage.zipNote": "ZIP-от содржи JSON датотека со сè во вашата сметка, и фотографиите, видеата, гласовните белешки и документите што ги гледате. За да отстраните сè, избришете ја вашата сметка од Сметка.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Движење и контраст",
   "a11y.reduceMotion": "Намали го движењето",
   "a11y.reduceMotionSub": "Исклучи најголем дел од анимациите",
@@ -401,14 +399,14 @@ export const mk: Translation<typeof en> = {
   "wallpaper.remove": "Отстрани фотографија",
   // Settings → Privacy: who sees what (each row opens its choices), and the people you’ve blocked.
   "privacy.seen": "Што гледаат другите",
-  "privacy.seenNote": "Моите контакти се луѓе со кои сте разговарале или сте повикувале. Луѓето што ги блокирате не гледаат ништо од ова.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Секој на Parley",
   "privacy.contactsSub": "Луѓе со кои сте разговарале или сте повикувале",
   "privacy.hiddenSub": "Скриено од сите",
   "privacy.noAddSub": "Никој не може да ве додаде",
   "privacy.photoNote": "Луѓето што не можат да ја видат вашата фотографија ги гледаат вашите иницијали.",
   "privacy.blockedTitle": "Блокирани",
-  "privacy.blockedNote": "Блокираните луѓе не може да ви пишуваат или да ви се јават, и не можат да го видат вашиот последен пат на линија, фотографија или ред „За мене“.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "За да блокирате некого, отворете ги информациите за неговиот разговор.",
   "privacy.unblock": "Одблокирај",
   "privacy.unblockName": "Одблокирај {name}",
@@ -416,7 +414,7 @@ export const mk: Translation<typeof en> = {
   "notify.reactions": "Реакции",
   "notify.reactionsSub": "Кога некој ќе реагира на вашата порака",
   "chats.callLog": "Историја на повици",
-  "chats.callLogNote": "Евиденциите за повици постари од ова се бришат, исто како исчезнувачките пораки. Пропуштен повик се покажува во разговорот додека не исчезнат неговите пораки.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Историјата на повици се чува додека не се избрише",
   "chats.callLogOn": "Евиденциите за повици се бришат по {length}",
   "chats.fullQuality": "Испраќај фотографии во полн квалитет",
@@ -462,20 +460,20 @@ export const mk: Translation<typeof en> = {
   "storage.lessData": "Користи помалку податоци за повици",
   "storage.lessDataOn": "Понизок квалитет, помалку податоци",
   "storage.lessDataOff": "Целосен квалитет",
-  "storage.lessDataNote": "Го намалува квалитетот на сликата и звукот на повиците за да трошат помалку мобилни податоци. Важи од следниот повик.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Користење на мрежата",
-  "storage.usageNote": "Што го испратил и примил овој прелистувач од {date}. Повиците не се броји: нивниот звук и слика одат директно меѓу уредите.",
-  "storage.resetUsage": "Ресетирај ги броењата",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Заштити ја IP-адресата во повиците",
-  "privacy.protectIpSub": "Вашите повици минуваат преку релеј на Parley, па луѓето што ги повикувате не можат да ја видат вашата IP-адреса. Квалитетот на повикот може да биде малку послаб.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Дозволи ефекти на камерата",
-  "privacy.cameraEffectsSub": "Филтри и позадини за вашата камера во видео повици. Кога е исклучено, копчето за ефекти е скриено.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Повици од непознати луѓе",
-  "privacy.callFilteringNote": "Непознати луѓе се луѓе што не се во вашите контакти. Повиците од вашите контакти секогаш ѕвонат.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Ѕвони како обично",
   "privacy.filterNeverSub": "Ѕвонат повиците од сите што можат да ве повикаат.",
   "privacy.filterAsk": "Прашај зошто се јавуваат",
-  "privacy.filterAskSub": "Од нив се бара да кажат кои се и зошто се јавуваат. Кога ѕвони, ги гледате нивните зборови и одлучувате дали да одговорите.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Вашето име и фотографија, разговори за пренесување и известувања",
   "help.a4": "Отворете Повици и допрете Закажи или допрете Закажи во информациите за некого. Изберете кого, ден и време. Parley ве потсетува пет минути порано, а повикот почнува од неговата картичка под Претстоечки.",
   "help.a5": "Допрете го копчето за повик во група. Гласовен или видео повик ги повикува сите во неа што се слободни; гласовниот разговор не повикува никого, а другите се придружуваат кога сакаат. Секој во групата може да се придружи на повик во тек од банерот на врвот на разговорот. До 16 луѓе.",
@@ -502,7 +500,7 @@ export const mk: Translation<typeof en> = {
   "qr.reading": "Се чита фотографијата…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -519,7 +517,7 @@ export const mk: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -533,7 +531,7 @@ export const mk: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -543,7 +541,7 @@ export const mk: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -600,7 +598,7 @@ export const mk: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -724,4 +722,15 @@ export const mk: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Се подготвува вашето преземање",
 };

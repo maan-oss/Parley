@@ -65,7 +65,7 @@ export const az: Translation<typeof en> = {
   "notify.testNone": "Hələ heç bir cihaz bildirişlər üçün quraşdırılmayıb.",
   "notify.testBody": "Bu cihazda bildirişlər işləyir.",
   "privacy.messagesQuestion": "Sizə kim mesaj yaza bilər",
-  "privacy.messagesNote": "Sizə mesaj yaza bilməyən şəxs söhbət başlatmağa çalışanda bu barədə məlumat alır. Artıq paylaşdığınız söhbət açıq qalır.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Heç kim sizinlə söhbət başlada bilməz",
   "backup.sub": "Mesajlarınızı yalnız şifrə ifadəniz açılan faylda saxlayın",
   "backup.saveTitle": "Ehtiyat nüsxə yadda saxlansın",
@@ -184,7 +184,7 @@ export const az: Translation<typeof en> = {
   "twoStep.passwordLabel": "İki addımı söndürmək üçün parol",
   "twoStep.turnOff": "Söndür",
   "twoStep.turnOffButton": "İki addımlı doğrulamanı söndür",
-  "twoStep.setupText": "Bu açarı autentifikator tətbiqinə (Google Authenticator, 1Password, Authy) əlavə edin, sonra onun göstərdiyi altı rəqəmli kodu yazın.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Quraşdırma açarını kopyala",
   "twoStep.keyCopied": "Quraşdırma açarı kopyalandı",
   "twoStep.codePlaceholder": "6 rəqəmli kod",
@@ -203,7 +203,6 @@ export const az: Translation<typeof en> = {
   "recovery.saved": "Yadda saxladım",
   "data.download": "Məlumatlarımı yüklə",
   "data.downloadSub": "Söhbətləriniz, zənglər, statuslar, parametrlər və media ZIP faylı",
-  "data.preparing": "Yükləmə hazırlanır",
   "deleteAccount.row": "Hesabı sil",
   "deleteAccount.rowSub": "Profilinizi, başladığınız söhbətləri və məlumatlarınızı silir",
   "deleteAccount.title": "Hesabınız silinsin?",
@@ -217,17 +216,17 @@ export const az: Translation<typeof en> = {
   "visibility.nobody": "Heç kim",
   "privacy.lastSeen": "Son onlayn görünmə",
   "privacy.lastSeenQuestion": "Sonuncu dəfə onlayn olduğunuzu kim görə bilər",
-  "privacy.lastSeenNote": "Heç kim seçsəniz, başqalarının son görünmə vaxtını da görə bilməyəcəksiniz.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profil fotoşəkili",
   "privacy.photoQuestion": "Profil fotoşəkilinizi kim görə bilər",
   "privacy.about": "Haqqında",
   "privacy.aboutQuestion": "Haqqında sətrinizi kim görə bilər",
   "privacy.groups": "Qruplar",
   "privacy.groupsQuestion": "Sizi qruplara kim əlavə edə bilər",
-  "privacy.groupsNote": "Sizi əlavə edə bilməyən hər kəs bu barədə məlumat alır və əvəzinə qoşulmaq üçün keçid göndərə bilər.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Zənglər",
   "privacy.silenceCalls": "Naməlum zəng edənləri səssiz et",
-  "privacy.silenceCallsSub": "Kontaktınız olmayan şəxslərin zəngləri çalmır. Zənglərdə buraxılmış kimi görünür.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Mesajlar",
   "privacy.readReceipts": "Oxunma bildirişləri",
   "privacy.readReceiptsSub": "Mesajı oxuduğunuzda mavi işarələr",
@@ -270,7 +269,7 @@ export const az: Translation<typeof en> = {
   "chats.timerOffSub": "Söndürülüb. Yeni söhbətlər mesajlarını saxlayır",
   "chats.timerOn": "Yeni söhbətlər {length} rejimi ilə başlayır",
   "chats.timerOff": "Yeni söhbətlər mesajlarını saxlayır",
-  "chats.timerNote": "Siyahınıza yeni əlavə olunan söhbətlərə tətbiq olunur. Hər söhbət öz taymerini məlumat ekranından yenə də dəyişə bilər.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arxiv",
   "chats.keepArchived": "Söhbətləri arxivdə saxla",
   "chats.keepArchivedOn": "Yeni mesajlar onları arxivdən çıxarmır",
@@ -282,8 +281,8 @@ export const az: Translation<typeof en> = {
   "chats.voiceTranscripts": "Səsli mesajların transkriptləri",
   "chats.voiceTranscriptsOn": "Səsli mesajlar onlarla birlikdə göndərilən yazılı versiya alır.",
   "chats.voiceTranscriptsOff": "Səsli mesajlar yazılı versiya olmadan göndərilir.",
-  "chats.voiceTranscriptsNote": "Chrome və Edge səsi yazmaq üçün öz nitq xidmətlərinə göndərir, ona görə mətn həmin xidmətdən gəlir. Digər brauzerlər mətn göndərmir.",
-  "chats.linkPreviewsNote": "Keçid göndərdiyiniz zaman Parley serveri kartını yaratmaq üçün səhifəni bir dəfə yükləyir, ona görə sayt sizi yox, serveri görür. Bunu söndürsəniz, göndərdiyiniz keçidlər üçün heç nə yüklənmir.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Tarixçə",
   "chats.clearAll": "Bütün söhbətləri təmizlə",
   "chats.clearAllSub": "Hər söhbəti boşaldır. Söhbətlər siyahınızda qalır.",
@@ -363,8 +362,7 @@ export const az: Translation<typeof en> = {
   "storage.statuses": "Statuslar",
   "storage.statusesValue": "{mine} sizin · {others} digərlərindən",
   "storage.calls": "Zəng jurnalı qeydləri",
-  "storage.note": "Söhbətləriniz Parley serverində saxlanılır, ona görə daxil olduğunuz hər cihazda görünür. Statuslar 24 saatdan sonra yox olur. Yox olan mesajlar hər söhbətin parametrinə uyğun işləyir.",
-  "storage.zipNote": "ZIP faylında hesabınızdakı hər şeyin JSON faylı, həmçinin gördüyünüz fotoşəkillər, videolar, səsli qeydlər və sənədlər var. Hər şeyi silmək üçün Hesabdan hesabınızı silin.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Hərəkət və kontrast",
   "a11y.reduceMotion": "Hərəkəti azalt",
   "a11y.reduceMotionSub": "Animasiyaların çoxunu söndür",
@@ -399,14 +397,14 @@ export const az: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Fotoşəkil silindi",
   "wallpaper.remove": "Fotoşəkili sil",
   "privacy.seen": "Başqaları nəyi görür",
-  "privacy.seenNote": "Kontaktlarım sizinlə söhbət etdiyiniz və ya zəng etdiyiniz şəxslərdir. Bloklamış şəxslər bunların heç birini görmür.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Parley-dəki hər kəs",
   "privacy.contactsSub": "Sizinlə söhbət etmiş və ya zəng etmiş şəxslər",
   "privacy.hiddenSub": "Hamıdan gizlidir",
   "privacy.noAddSub": "Heç kim sizi əlavə edə bilməz",
   "privacy.photoNote": "Fotoşəkilinizi görə bilməyənlər əvəzinə baş hərflərinizi görür.",
   "privacy.blockedTitle": "Bloklanmış",
-  "privacy.blockedNote": "Bloklanmış şəxslər sizə mesaj yaza və ya zəng edə bilməz, son görünməni, fotoşəkli və haqqında məlumatı görə bilməz.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Kimisə bloklamaq üçün onun söhbət məlumatını açın.",
   "privacy.unblock": "Blokdan çıxar",
   "privacy.unblockName": "{name} blokdan çıxarılsın",
@@ -414,7 +412,7 @@ export const az: Translation<typeof en> = {
   "notify.reactions": "Reaksiyalar",
   "notify.reactionsSub": "Kimsə mesajınıza reaksiya verdikdə",
   "chats.callLog": "Zəng tarixçəsi",
-  "chats.callLogNote": "Bundan köhnə zəng qeydləri mesajların itməsi kimi silinir. Buraxılmış zəng, mesajları silinənə qədər söhbətdə görünür.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Zəng tarixçəsi silinənə qədər saxlanılır",
   "chats.callLogOn": "Zəng qeydləri {length} sonra silinir",
   "chats.fullQuality": "Şəkilləri tam keyfiyyətdə göndər",
@@ -460,20 +458,20 @@ export const az: Translation<typeof en> = {
   "storage.lessData": "Zənglərdə az data istifadə et",
   "storage.lessDataOn": "Aşağı keyfiyyət, az data",
   "storage.lessDataOff": "Tam keyfiyyət",
-  "storage.lessDataNote": "Zənglərin görüntü və səs keyfiyyətini azaldır ki, mobil data az sərf olunsun. Növbəti zəngdən tətbiq olunur.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Şəbəkə istifadəsi",
-  "storage.usageNote": "{date} tarixindən bu brauzerin göndərdiyi və aldığı məlumat. Zənglər sayılmır: onların səsi və görüntüsü cihazlar arasında birbaşa ötürülür.",
-  "storage.resetUsage": "Sayğacları sıfırla",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Zənglərdə IP ünvanını qoru",
-  "privacy.protectIpSub": "Zəngləriniz Parley-in ötürmə serveri vasitəsilə keçir, ona görə zəng etdiyiniz şəxslər IP ünvanınızı görə bilmir. Zəng keyfiyyəti bir qədər aşağı ola bilər.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Kamera effektlərinə icazə ver",
-  "privacy.cameraEffectsSub": "Video zənglərdə kameranız üçün filtrlər və fonlar. Söndürüldükdə effektlər düyməsi gizlənir.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Naməlum şəxslərdən gələn zənglər",
-  "privacy.callFilteringNote": "Naməlum şəxslər kontaktlarınızda olmayan şəxslərdir. Kontaktlarınızdan gələn zənglər həmişə çalır.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Həmişəki kimi çalsın",
   "privacy.filterNeverSub": "Sizə zəng edə bilən hər kəsin zəngi çalır.",
   "privacy.filterAsk": "Niyə zəng etdiklərini soruş",
-  "privacy.filterAskSub": "Onlardan kim olduqlarını və niyə zəng etdiklərini demələri xahiş olunur. Zəng çalanda onların sözlərini görür və cavab verib-verməyəcəyinizə qərar verirsiniz.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Adınız və şəkliniz, idxal ediləcək söhbətlər və bildirişlər",
   "help.a4": "Zənglər bölməsini açıb Planla düyməsinə toxunun və ya kiminsə məlumatında Planla düyməsinə toxunun. Kimi, günü və vaxtı seçin. Parley beş dəqiqə əvvəl sizə xatırladır və zəng Yaxınlaşan bölməsindəki kartından başlayır.",
   "help.a5": "Qrupda zəng düyməsinə toxunun. Səsli və ya video zəng qrupda boş olan hər kəsə zəng çalır; səsli söhbət heç kimə zəng çalmır və digərləri istədikləri vaxt qoşulur. Qrupdakı hər kəs davam edən zəngə söhbətin yuxarısındakı bannerdən qoşula bilər. 16 nəfərə qədər.",
@@ -500,7 +498,7 @@ export const az: Translation<typeof en> = {
   "qr.reading": "Fotoşəkil oxunur…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const az: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const az: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const az: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const az: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const az: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Yükləmə hazırlanır",
 };

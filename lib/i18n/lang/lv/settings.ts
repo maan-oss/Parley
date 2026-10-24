@@ -68,7 +68,7 @@ export const lv: Translation<typeof en> = {
   "notify.testNone": "Vēl nav iestatīta neviena ierīce paziņojumiem.",
   "notify.testBody": "Paziņojumi šajā ierīcē darbojas.",
   "privacy.messagesQuestion": "Kas var jums rakstīt",
-  "privacy.messagesNote": "Ja kāds, kas nevar jums rakstīt, mēģina sākt tērzēšanu, viņam par to tiek paziņots. Tērzēšana, ko jau kopīgojat, paliek atvērta.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Neviens nevar sākt tērzēšanu ar jums",
   "backup.sub": "Glabājiet savas ziņas failā, ko var atvērt tikai ar jūsu paroles frāzi",
   "backup.saveTitle": "Saglabāt dublējumu",
@@ -187,7 +187,7 @@ export const lv: Translation<typeof en> = {
   "twoStep.passwordLabel": "Parole divpakāpju verifikācijas izslēgšanai",
   "twoStep.turnOff": "Izslēgt",
   "twoStep.turnOffButton": "Izslēgt divpakāpju verifikāciju",
-  "twoStep.setupText": "Pievienojiet šo atslēgu autentifikācijas lietotnei (Google Authenticator, 1Password, Authy), pēc tam ierakstiet sešciparu kodu, ko tā parāda.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Kopēt iestatīšanas atslēgu",
   "twoStep.keyCopied": "Iestatīšanas atslēga nokopēta",
   "twoStep.codePlaceholder": "6 ciparu kods",
@@ -206,7 +206,6 @@ export const lv: Translation<typeof en> = {
   "recovery.saved": "Tas ir saglabāts",
   "data.download": "Lejupielādēt manus datus",
   "data.downloadSub": "ZIP fails ar jūsu tērzēšanām, zvaniem, statusiem, iestatījumiem un multividi",
-  "data.preparing": "Sagatavo jūsu lejupielādi",
   "deleteAccount.row": "Dzēst kontu",
   "deleteAccount.rowSub": "Noņem jūsu profilu, sāktās tērzēšanas un jūsu datus",
   "deleteAccount.title": "Dzēst savu kontu?",
@@ -220,17 +219,17 @@ export const lv: Translation<typeof en> = {
   "visibility.nobody": "Neviens",
   "privacy.lastSeen": "Pēdējo reizi tiešsaistē",
   "privacy.lastSeenQuestion": "Kas var redzēt, kad jūs pēdējo reizi bijāt tiešsaistē",
-  "privacy.lastSeenNote": "Ja izvēlaties „Neviens”, arī jūs nevarēsiet redzēt citu cilvēku pēdējo reizi tiešsaistē.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Profila fotoattēls",
   "privacy.photoQuestion": "Kas var redzēt jūsu profila fotoattēlu",
   "privacy.about": "Apraksts",
   "privacy.aboutQuestion": "Kas var redzēt jūsu aprakstu",
   "privacy.groups": "Grupas",
   "privacy.groupsQuestion": "Kas var jūs pievienot grupām",
-  "privacy.groupsNote": "Ikviens, kas nevar jūs pievienot, par to tiek informēts, un var nosūtīt jums saiti, lai pievienotos.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Zvani",
   "privacy.silenceCalls": "Klusēt nepazīstamu zvanītāju zvanus",
-  "privacy.silenceCallsSub": "Zvani no cilvēkiem, kas nav jūsu kontakti, nezvana. Tie tiek rādīti zvanos kā neatbildēti.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Ziņas",
   "privacy.readReceipts": "Lasīšanas apliecinājumi",
   "privacy.readReceiptsSub": "Zilas atzīmes, kad esat izlasījis ziņu",
@@ -273,7 +272,7 @@ export const lv: Translation<typeof en> = {
   "chats.timerOffSub": "Izslēgts. Jaunās tērzēšanas saglabā savas ziņas",
   "chats.timerOn": "Jaunās tērzēšanas sākas ar {length}",
   "chats.timerOff": "Jaunās tērzēšanas saglabā savas ziņas",
-  "chats.timerNote": "Attiecas uz tērzēšanām, kas ir jaunas jūsu sarakstā. Katra tērzēšana joprojām var mainīt savu taimeri no sava informācijas ekrāna.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arhīvs",
   "chats.keepArchived": "Turēt tērzēšanas arhivētas",
   "chats.keepArchivedOn": "Jaunas ziņas tās neizņem no arhīva",
@@ -285,8 +284,8 @@ export const lv: Translation<typeof en> = {
   "chats.voiceTranscripts": "Balss ziņu transkripti",
   "chats.voiceTranscriptsOn": "Balss ziņas tiek nosūtītas ar rakstisku versiju.",
   "chats.voiceTranscriptsOff": "Balss ziņas tiek nosūtītas bez rakstiskas versijas.",
-  "chats.voiceTranscriptsNote": "Chrome un Edge nosūta audio savam runas pakalpojumam, lai to pierakstītu, tāpēc teksts nāk no šā pakalpojuma. Citas pārlūkprogrammas tekstu nesūta.",
-  "chats.linkPreviewsNote": "Kad nosūtāt saiti, Parley serveris vienreiz ielādē lapu, lai izveidotu tās kartīti, tāpēc vietne redz serveri, nevis jūs. Ja to izslēdzat, saitēm, ko sūtāt, nekas netiek ielādēts.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Vēsture",
   "chats.clearAll": "Notīrīt visas tērzēšanas",
   "chats.clearAllSub": "Iztukšo katru tērzēšanu. Tērzēšanas paliek jūsu sarakstā.",
@@ -367,8 +366,7 @@ export const lv: Translation<typeof en> = {
   "storage.statuses": "Statusi",
   "storage.statusesValue": "{mine} jūsu · {others} no citiem",
   "storage.calls": "Zvanu žurnāla ieraksti",
-  "storage.note": "Jūsu tērzēšanas atrodas Parley serverī, tāpēc tās parādās katrā ierīcē, kurā pierakstāties. Statusi pazūd pēc 24 stundām. Pazūdošās ziņas seko katras tērzēšanas iestatījumam.",
-  "storage.zipNote": "ZIP failā ir JSON fails ar visu jūsu konta saturu, kā arī fotoattēli, video, balss ieraksti un dokumenti, ko varat redzēt. Lai noņemtu visu, dzēsiet savu kontu sadaļā Konts.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Kustība un kontrasts",
   "a11y.reduceMotion": "Samazināt kustību",
   "a11y.reduceMotionSub": "Izslēgt vairumu animāciju",
@@ -403,14 +401,14 @@ export const lv: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Fotoattēls noņemts",
   "wallpaper.remove": "Noņemt fotoattēlu",
   "privacy.seen": "Ko redz citi",
-  "privacy.seenNote": "Mani kontakti ir cilvēki, ar kuriem esat tērzējis vai zvanījis. Cilvēki, kurus bloķējat, neredz nekā no tā.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Ikviens Parley",
   "privacy.contactsSub": "Cilvēki, ar kuriem esat tērzējis vai zvanījis",
   "privacy.hiddenSub": "Paslēpts no visiem",
   "privacy.noAddSub": "Neviens nevar jūs pievienot",
   "privacy.photoNote": "Cilvēki, kas nevar redzēt jūsu fotoattēlu, redz jūsu iniciāļus.",
   "privacy.blockedTitle": "Bloķētie",
-  "privacy.blockedNote": "Bloķētie cilvēki nevar jums rakstīt vai zvanīt un nevar redzēt jūsu pēdējo reizi tiešsaistē, fotoattēlu vai aprakstu.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Lai bloķētu kādu, atveriet viņa tērzēšanas informāciju.",
   "privacy.unblock": "Atbloķēt",
   "privacy.unblockName": "Atbloķēt {name}",
@@ -418,7 +416,7 @@ export const lv: Translation<typeof en> = {
   "notify.reactions": "Reakcijas",
   "notify.reactionsSub": "Kad kāds reaģē uz jūsu ziņu",
   "chats.callLog": "Zvanu vēsture",
-  "chats.callLogNote": "Zvanu žurnāli, kas vecāki par šo, tiek dzēsti tāpat kā izzūdošās ziņas. Neatbildēts zvans sarunā paliek redzams, līdz pazūd tā ziņas.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Zvanu vēsture tiek glabāta, līdz to dzēš",
   "chats.callLogOn": "Zvanu žurnāli tiek dzēsti pēc {length}",
   "chats.fullQuality": "Sūtīt fotoattēlus pilnā kvalitātē",
@@ -464,20 +462,20 @@ export const lv: Translation<typeof en> = {
   "storage.lessData": "Zvanos izmantot mazāk datu",
   "storage.lessDataOn": "Zemāka kvalitāte, mazāk datu",
   "storage.lessDataOff": "Pilna kvalitāte",
-  "storage.lessDataNote": "Samazina zvanu attēla un skaņas kvalitāti, lai tie patērētu mazāk mobilo datu. Stāsies spēkā nākamajā zvanā.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Tīkla lietojums",
-  "storage.usageNote": "Ko šis pārlūks ir nosūtījis un saņēmis kopš {date}. Zvani netiek skaitīti: to skaņa un attēls tiek pārraidīti tieši starp ierīcēm.",
-  "storage.resetUsage": "Atiestatīt skaitītājus",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Aizsargāt IP adresi zvanos",
-  "privacy.protectIpSub": "Jūsu zvani tiek novirzīti caur Parley retranslācijas serveri, tāpēc cilvēki, kuriem zvanāt, nevar redzēt jūsu IP adresi. Zvana kvalitāte var būt nedaudz zemāka.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Atļaut kameras efektus",
-  "privacy.cameraEffectsSub": "Filtri un foni jūsu kamerai video zvanos. Ja izslēgts, efektu poga tiek paslēpta.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Zvani no nepazīstamiem cilvēkiem",
-  "privacy.callFilteringNote": "Nepazīstami cilvēki ir cilvēki, kuri nav jūsu kontaktos. Zvani no jūsu kontaktiem vienmēr zvana.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Zvanīt kā parasti",
   "privacy.filterNeverSub": "Zvana visi, kas var jums zvanīt.",
   "privacy.filterAsk": "Jautāt, kāpēc zvana",
-  "privacy.filterAskSub": "Viņiem lūdz pateikt, kas viņi ir un kāpēc zvana. Kad zvana, jūs redzat viņu vārdus un izlemjat, vai atbildēt.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Jūsu vārds un fotoattēls, tērzēšanas, ko pārnest, un brīdinājumi",
   "help.a4": "Atveriet sadaļu Zvani un pieskarieties „Ieplānot“ vai pieskarieties „Ieplānot“ kādas personas informācijā. Izvēlieties, kam zvanīt, dienu un laiku. Parley jums atgādinās piecas minūtes iepriekš, un zvans sākas no tā kartītes sadaļā „Gaidāmie“.",
   "help.a5": "Grupā pieskarieties zvana pogai. Balss vai video zvans zvana visiem grupas dalībniekiem, kuri ir brīvi; balss tērzēšana nezvana nevienam, un citi pievienojas, kad vēlas. Ikviens grupas dalībnieks var pievienoties notiekošam zvanam no banera tērzēšanas augšdaļā. Līdz 16 cilvēkiem.",
@@ -504,7 +502,7 @@ export const lv: Translation<typeof en> = {
   "qr.reading": "Nolasa fotoattēlu…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -521,7 +519,7 @@ export const lv: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -535,7 +533,7 @@ export const lv: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -545,7 +543,7 @@ export const lv: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -602,7 +600,7 @@ export const lv: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -726,4 +724,15 @@ export const lv: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Sagatavo jūsu lejupielādi",
 };

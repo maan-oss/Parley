@@ -75,7 +75,7 @@ export const be: Translation<typeof en> = {
   "notify.testNone": "Ні адна прылада яшчэ не настроена для апавяшчэнняў.",
   "notify.testBody": "Апавяшчэнні працуюць на гэтай прыладзе.",
   "privacy.messagesQuestion": "Хто можа пісаць вам",
-  "privacy.messagesNote": "Той, хто не можа пісаць вам, пра гэта паведамляецца, калі паспрабуе пачаць чат. Чат, якім вы ўжо дзеліцеся, застаецца адкрытым.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Ніхто не можа пачаць з вамі чат",
   "backup.sub": "Захоўвайце паведамленні ў файле, які адкрывае толькі ваша парольная фраза",
   "backup.saveTitle": "Захаваць рэзервовую копію",
@@ -198,7 +198,7 @@ export const be: Translation<typeof en> = {
   "twoStep.passwordLabel": "Пароль для выключэння двухэтапнай праверкі",
   "twoStep.turnOff": "Выключыць",
   "twoStep.turnOffButton": "Выключыць двухэтапную праверку",
-  "twoStep.setupText": "Дадайце гэты ключ у праграму-аўтэнтыфікатар (Google Authenticator, 1Password, Authy), затым увядзіце шасцізначны код, які яна пакажа.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Скапіяваць ключ наладкі",
   "twoStep.keyCopied": "Ключ наладкі скапіяваны",
   "twoStep.codePlaceholder": "Шасцізначны код",
@@ -217,7 +217,6 @@ export const be: Translation<typeof en> = {
   "recovery.saved": "Я захаваў",
   "data.download": "Спампаваць мае дадзеныя",
   "data.downloadSub": "ZIP з вашымі чатамі, выклікамі, статусамі, наладамі і медыя",
-  "data.preparing": "Падрыхтоўка спампоўкі",
   "deleteAccount.row": "Выдаліць уліковы запіс",
   "deleteAccount.rowSub": "Выдаляе ваш профіль, чаты, якія вы пачалі, і вашы дадзеныя",
   "deleteAccount.title": "Выдаліць ваш уліковы запіс?",
@@ -231,17 +230,17 @@ export const be: Translation<typeof en> = {
   "visibility.nobody": "Ніхто",
   "privacy.lastSeen": "Апошні раз у сетцы",
   "privacy.lastSeenQuestion": "Хто можа бачыць, калі вы былі ў сетцы апошні раз",
-  "privacy.lastSeenNote": "Калі вы абраеце «Ніхто», вы таксама не зможаце бачыць час апошняй актыўнасці іншых людзей.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Фота профілю",
   "privacy.photoQuestion": "Хто можа бачыць ваша фота профілю",
   "privacy.about": "Пра сябе",
   "privacy.aboutQuestion": "Хто можа бачыць ваш радок пра сябе",
   "privacy.groups": "Групы",
   "privacy.groupsQuestion": "Хто можа дадаваць вас у групы",
-  "privacy.groupsNote": "Той, хто не можа дадаць вас, пра гэта паведамляецца і можа прыслаць вам спасылку, каб далучыцца.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Выклікі",
   "privacy.silenceCalls": "Ігнараваць невядомых абанентаў",
-  "privacy.silenceCallsSub": "Выклікі ад людзей, якіх няма ў вашых кантактах, не званяць. Яны паказваюцца ў «Выкліках» як прапушчаныя.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Паведамленні",
   "privacy.readReceipts": "Адзнакі прачытання",
   "privacy.readReceiptsSub": "Сінія галачкі, калі вы прачыталі паведамленне",
@@ -284,7 +283,7 @@ export const be: Translation<typeof en> = {
   "chats.timerOffSub": "Выключана. Новыя чаты захоўваюць свае паведамленні",
   "chats.timerOn": "Новыя чаты пачынаюцца з {length}",
   "chats.timerOff": "Новыя чаты захоўваюць паведамленні",
-  "chats.timerNote": "Адносіцца да чатаў, якіх яшчэ няма ў вашым спісе. Кожны чат можа мяняць свой таймер на экране інфармацыі.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Архіў",
   "chats.keepArchived": "Захоўваць чаты ў архіве",
   "chats.keepArchivedOn": "Новыя паведамленні не вынімаюць іх з архіва",
@@ -296,8 +295,8 @@ export const be: Translation<typeof en> = {
   "chats.voiceTranscripts": "Расшыфроўкі галасавых паведамленняў",
   "chats.voiceTranscriptsOn": "Галасавыя паведамленні адпраўляюцца з тэкставай версіяй.",
   "chats.voiceTranscriptsOff": "Галасавыя паведамленні адпраўляюцца без тэкставай версіі.",
-  "chats.voiceTranscriptsNote": "Chrome і Edge адпраўляюць аўдыё сваёй службе распазнавання маўлення, каб запісаць тэкст, таму тэкст ідзе ад гэтай службы. Іншыя браўзеры тэкст не адпраўляюць.",
-  "chats.linkPreviewsNote": "Калі вы адпраўляеце спасылку, сервер Parley адзін раз загружае старонку, каб зрабіць яе картку, таму сайт бачыць сервер, а не вас. Калі выключыць гэта, для адпраўленых спасылак нічога не загружаецца.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Гісторыя",
   "chats.clearAll": "Ачысціць усе чаты",
   "chats.clearAllSub": "Ачышчае кожны чат. Чаты застаюцца ў вашым спісе.",
@@ -379,8 +378,7 @@ export const be: Translation<typeof en> = {
   "storage.statuses": "Статусы",
   "storage.statusesValue": "{mine} вашых · {others} ад іншых",
   "storage.calls": "Запісы ў журнале выклікаў",
-  "storage.note": "Вашы чаты знаходзяцца на серверы Parley, таму яны з'яўляюцца на кожнай прыладзе, на якой вы ўваходзіце. Статусы знікаюць праз 24 гадзіны. Знікальныя паведамленні прытрымліваюцца налады кожнага чата.",
-  "storage.zipNote": "ZIP змяшчае JSON-файл з усім вашым уліковым запісам, а таксама фота, відэа, галасавыя паведамленні і дакументы, якія вы бачыце. Каб выдаліць усё, выдаліце ўліковы запіс у раздзеле «Уліковы запіс».",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Рух і кантраст",
   "a11y.reduceMotion": "Паменшыць рух",
   "a11y.reduceMotionSub": "Выключыць большасць анімацый",
@@ -415,14 +413,14 @@ export const be: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Фота выдалена",
   "wallpaper.remove": "Выдаліць фота",
   "privacy.seen": "Што бачаць іншыя",
-  "privacy.seenNote": "Мае кантакты — гэта людзі, з якімі вы пісалі або тэлефанавалі. Заблакаваныя вамі людзі не бачаць нічога з гэтага.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Кожны ў Parley",
   "privacy.contactsSub": "Людзі, з якімі вы пісалі або тэлефанавалі",
   "privacy.hiddenSub": "Схавана ад усіх",
   "privacy.noAddSub": "Ніхто не можа дадаць вас",
   "privacy.photoNote": "Людзі, якія не бачаць вашага фота, бачаць вашыя ініцыялы.",
   "privacy.blockedTitle": "Заблакаваныя",
-  "privacy.blockedNote": "Заблакаваныя людзі не могуць пісаць вам або тэлефанаваць і не бачаць вашага апошняга разу ў сетцы, фота і радка пра сябе.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Каб заблакаваць чалавека, адкрыйце інфармацыю пра яго чат.",
   "privacy.unblock": "Разблакаваць",
   "privacy.unblockName": "Разблакаваць {name}",
@@ -430,7 +428,7 @@ export const be: Translation<typeof en> = {
   "notify.reactions": "Рэакцыі",
   "notify.reactionsSub": "Калі хтосьці рэагуе на ваша паведамленне",
   "chats.callLog": "Гісторыя выклікаў",
-  "chats.callLogNote": "Запісы выклікаў, старэйшыя за гэты тэрмін, выдаляюцца, як і знікаючыя паведамленні. Прапушчаны выклік застаецца ў чаце, пакуль не знікнуць яго паведамленні.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "Гісторыя выклікаў захоўваецца, пакуль яе не выдаляць",
   "chats.callLogOn": "Запісы выклікаў выдаляюцца праз {length}",
   "chats.fullQuality": "Адпраўляць фота ў поўнай якасці",
@@ -476,20 +474,20 @@ export const be: Translation<typeof en> = {
   "storage.lessData": "Выкарыстоўваць менш трафіку для выклікаў",
   "storage.lessDataOn": "Ніжэйшая якасць, менш трафіку",
   "storage.lessDataOff": "Поўная якасць",
-  "storage.lessDataNote": "Памяншае якасць выявы і гуку ў выклікаў, каб яны выкарыстоўвалі менш мабільнага трафіку. Дзейнічае з наступнага выкліку.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Выкарыстанне сеткі",
-  "storage.usageNote": "Што гэты браўзер адправіў і атрымаў з {date}. Выклікі не ўлічваюцца: іх гук і выява перадаюцца непасрэдна паміж прыладамі.",
-  "storage.resetUsage": "Скінуць лічыльнікі",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Абараняць IP-адрас у выкліках",
-  "privacy.protectIpSub": "Вашы выклікі ідуць праз рэтранслятар Parley, таму людзі, якім вы тэлефануеце, не бачаць ваш IP-адрас. Якасць выкліку можа быць крыху ніжэйшай.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Дазволіць эфекты камеры",
-  "privacy.cameraEffectsSub": "Фільтры і фоны для вашай камеры ў відэавыкліках. Калі выключана, кнопка эфектаў схавана.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Выклікі ад невядомых людзей",
-  "privacy.callFilteringNote": "Невядомыя людзі — гэта людзі, якіх няма ў вашых кантактах. Выклікі ад вашых кантактаў заўсёды званяць.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Званіць як звычайна",
   "privacy.filterNeverSub": "Кожны, хто можа вам тэлефанаваць, дазвоніцца.",
   "privacy.filterAsk": "Пытацца, чаму тэлефануюць",
-  "privacy.filterAskSub": "Іх просяць сказаць, хто яны і чаму тэлефануюць. Вы бачыце іх словы падчас званка і вырашаеце, ці адказваць.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Ваша імя і фота, чаты для імпарту і апавяшчэнні",
   "help.a4": "Адкрыйце «Выклікі» і націсніце «Запланаваць» або націсніце «Запланаваць» у інфармацыі пра чалавека. Выберыце, з кім, дзень і час. Parley нагадае вам за пяць хвілін, а выклік пачынаецца з яго карткі ў раздзеле «Найбліжэйшыя».",
   "help.a5": "Націсніце кнопку выкліку ў групе. Галасавы або відэавыклік тэлефануе ўсім вольным удзельнікам групы; галасавы чат нікому не тэлефануе, і іншыя далучаюцца, калі захочуць. Любы ўдзельнік групы можа далучыцца да выкліку, які ідзе, праз банер уверсе чата. Да 16 чалавек.",
@@ -516,7 +514,7 @@ export const be: Translation<typeof en> = {
   "qr.reading": "Чытаем фота…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -533,7 +531,7 @@ export const be: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -547,7 +545,7 @@ export const be: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -557,7 +555,7 @@ export const be: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -614,7 +612,7 @@ export const be: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -738,4 +736,15 @@ export const be: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Падрыхтоўка спампоўкі",
 };

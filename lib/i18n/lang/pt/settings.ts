@@ -65,7 +65,7 @@ export const pt: Translation<typeof en> = {
   "notify.testNone": "Nenhum dispositivo está configurado para alertas ainda.",
   "notify.testBody": "Os alertas estão funcionando neste dispositivo.",
   "privacy.messagesQuestion": "Quem pode enviar mensagens para você",
-  "privacy.messagesNote": "Quem não pode enviar mensagens para você é avisado ao tentar começar uma conversa. Uma conversa que vocês já compartilham continua aberta.",
+  "privacy.messagesNote": "Someone who can’t message you is told when they try to start a chat.", // en
   "privacy.noMessagesSub": "Ninguém pode começar uma conversa com você",
   "backup.sub": "Guarde suas mensagens em um arquivo que só a sua senha de backup abre",
   "backup.saveTitle": "Salvar um backup",
@@ -184,7 +184,7 @@ export const pt: Translation<typeof en> = {
   "twoStep.passwordLabel": "Senha para desativar a verificação em duas etapas",
   "twoStep.turnOff": "Desativar",
   "twoStep.turnOffButton": "Desativar a verificação em duas etapas",
-  "twoStep.setupText": "Adicione esta chave a um app autenticador (Google Authenticator, 1Password, Authy) e digite o código de seis dígitos que ele mostrar.",
+  "twoStep.setupText": "Add this key to an authenticator app, then enter the six-digit code it shows.", // en
   "twoStep.copyKey": "Copiar chave de configuração",
   "twoStep.keyCopied": "Chave de configuração copiada",
   "twoStep.codePlaceholder": "Código de 6 dígitos",
@@ -203,7 +203,6 @@ export const pt: Translation<typeof en> = {
   "recovery.saved": "Já guardei",
   "data.download": "Baixar meus dados",
   "data.downloadSub": "Um ZIP com suas conversas, ligações, status, configurações e mídia",
-  "data.preparing": "Preparando seu download",
   "deleteAccount.row": "Apagar conta",
   "deleteAccount.rowSub": "Remove seu perfil, as conversas que você começou e seus dados",
   "deleteAccount.title": "Apagar sua conta?",
@@ -217,17 +216,17 @@ export const pt: Translation<typeof en> = {
   "visibility.nobody": "Ninguém",
   "privacy.lastSeen": "Visto por último online",
   "privacy.lastSeenQuestion": "Quem pode ver quando você esteve online pela última vez",
-  "privacy.lastSeenNote": "Se você escolher Ninguém, também não vai ver quando os outros estiveram online.",
+  "privacy.lastSeenNote": "Choosing Nobody also hides other people’s last-seen times from you.", // en
   "privacy.photo": "Foto do perfil",
   "privacy.photoQuestion": "Quem pode ver sua foto do perfil",
   "privacy.about": "Recado",
   "privacy.aboutQuestion": "Quem pode ver seu recado",
   "privacy.groups": "Grupos",
   "privacy.groupsQuestion": "Quem pode adicionar você a grupos",
-  "privacy.groupsNote": "Quem não puder adicionar você fica sabendo, e pode enviar um link para você entrar.",
+  "privacy.groupsNote": "Anyone who can’t add you can send you a link to join instead.", // en
   "privacy.calls": "Chamadas",
   "privacy.silenceCalls": "Silenciar chamadas desconhecidas",
-  "privacy.silenceCallsSub": "Chamadas de pessoas que não são seus contatos não tocam. Aparecem como perdidas em Chamadas.",
+  "privacy.silenceCallsSub": "They don’t ring and show as missed calls.", // en
   "privacy.messages": "Mensagens",
   "privacy.readReceipts": "Confirmações de leitura",
   "privacy.readReceiptsSub": "Tiques azuis quando você lê uma mensagem",
@@ -270,7 +269,7 @@ export const pt: Translation<typeof en> = {
   "chats.timerOffSub": "Desativadas. As novas conversas mantêm as mensagens",
   "chats.timerOn": "Novas conversas: {length}",
   "chats.timerOff": "As novas conversas mantêm as mensagens",
-  "chats.timerNote": "Vale para as conversas que chegam à sua lista. Cada conversa ainda pode mudar o próprio temporizador na tela de dados.",
+  "chats.timerNote": "Each chat can change its own timer from its info screen.", // en
   "chats.archive": "Arquivo",
   "chats.keepArchived": "Manter conversas arquivadas",
   "chats.keepArchivedOn": "Novas mensagens não desarquivam",
@@ -282,8 +281,8 @@ export const pt: Translation<typeof en> = {
   "chats.voiceTranscripts": "Transcrições de mensagens de voz",
   "chats.voiceTranscriptsOn": "As mensagens de voz são enviadas com uma versão escrita.",
   "chats.voiceTranscriptsOff": "As mensagens de voz são enviadas sem versão escrita.",
-  "chats.voiceTranscriptsNote": "Chrome e Edge enviam o áudio ao seu serviço de voz para escrevê-lo, então o texto vem desse serviço. Outros navegadores não enviam texto.",
-  "chats.linkPreviewsNote": "Quando você envia um link, o servidor do Parley abre a página uma vez para montar o cartão, então o site vê o servidor, não você. Desative e nada é buscado para os links que você envia.",
+  "chats.voiceTranscriptsNote": "Chrome and Edge send the audio to their speech service. Other browsers send no text.", // en
+  "chats.linkPreviewsNote": "Parley’s server fetches each link once to make its card.", // en
   "chats.history": "Histórico",
   "chats.clearAll": "Limpar todas as conversas",
   "chats.clearAllSub": "Esvazia todas as conversas. Elas continuam na sua lista.",
@@ -363,8 +362,7 @@ export const pt: Translation<typeof en> = {
   "storage.statuses": "Status",
   "storage.statusesValue": "{mine} seus · {others} de outros",
   "storage.calls": "Registros de ligações",
-  "storage.note": "Suas conversas ficam no servidor do Parley, então aparecem em todos os aparelhos em que você entra. Os status somem depois de 24 horas. As mensagens temporárias seguem a configuração de cada conversa.",
-  "storage.zipNote": "O ZIP tem um arquivo JSON com tudo da sua conta, além das fotos, vídeos, mensagens de voz e documentos que você pode ver. Para remover tudo, apague sua conta em Conta.",
+  "storage.note": "Chats live on Parley’s server, so every device you sign in to shows them.", // en
   "a11y.motion": "Animações e contraste",
   "a11y.reduceMotion": "Reduzir animações",
   "a11y.reduceMotionSub": "Desativa a maioria das animações",
@@ -399,14 +397,14 @@ export const pt: Translation<typeof en> = {
   "wallpaper.photoRemoved": "Foto removida",
   "wallpaper.remove": "Remover foto",
   "privacy.seen": "O que os outros veem",
-  "privacy.seenNote": "Meus contatos são as pessoas com quem você conversou ou para quem ligou. Quem você bloqueia não vê nada disso.",
+  "privacy.seenNote": "My contacts are people you’ve chatted or called with.", // en
   "privacy.everyoneSub": "Qualquer pessoa no Parley",
   "privacy.contactsSub": "Pessoas com quem você conversou ou para quem ligou",
   "privacy.hiddenSub": "Oculto para todos",
   "privacy.noAddSub": "Ninguém pode adicionar você",
   "privacy.photoNote": "Quem não pode ver sua foto vê suas iniciais.",
   "privacy.blockedTitle": "Bloqueados",
-  "privacy.blockedNote": "Pessoas bloqueadas não podem mandar mensagens nem ligar para você, nem ver quando você esteve online, sua foto ou seu recado.",
+  "privacy.blockedNote": "Blocked people can’t message, call or see your profile.", // en
   "privacy.howToBlock": "Para bloquear alguém, abra os dados da conversa.",
   "privacy.unblock": "Desbloquear",
   "privacy.unblockName": "Desbloquear {name}",
@@ -414,7 +412,7 @@ export const pt: Translation<typeof en> = {
   "notify.reactions": "Reações",
   "notify.reactionsSub": "Quando alguém reage à sua mensagem",
   "chats.callLog": "Histórico de ligações",
-  "chats.callLogNote": "Os registros de ligações mais antigos que isso são apagados, como as mensagens temporárias. Uma ligação perdida continua aparecendo na conversa até que as mensagens dela sumam.",
+  "chats.callLogNote": "Older calls are deleted automatically.", // en
   "chats.callLogOff": "O histórico de ligações fica guardado até ser apagado",
   "chats.callLogOn": "Os registros de ligações são apagados depois de {length}",
   "chats.fullQuality": "Enviar fotos em qualidade original",
@@ -460,20 +458,20 @@ export const pt: Translation<typeof en> = {
   "storage.lessData": "Usar menos dados nas chamadas",
   "storage.lessDataOn": "Qualidade menor, menos dados",
   "storage.lessDataOff": "Qualidade total",
-  "storage.lessDataNote": "Reduz a qualidade de imagem e som das chamadas para usarem menos dados móveis. Vale a partir da sua próxima chamada.",
+  "storage.lessDataNote": "Lowers call quality so calls use less mobile data.", // en
   "storage.usage": "Uso de rede",
-  "storage.usageNote": "O que este navegador enviou e recebeu desde {date}. As chamadas não são contadas: o som e a imagem delas vão direto entre os dispositivos.",
-  "storage.resetUsage": "Zerar contadores",
+  "storage.usageNote": "Counted since {date}. Calls aren’t included.", // en
+  "storage.resetUsage": "Reset statistics", // en
   "privacy.protectIp": "Proteger endereço IP nas ligações",
-  "privacy.protectIpSub": "Suas ligações passam pelo servidor de retransmissão do Parley, então as pessoas para quem você liga não conseguem ver seu endereço IP. A qualidade das ligações pode ficar um pouco menor.",
+  "privacy.protectIpSub": "Calls go through Parley’s relay, so your IP address stays hidden.", // en
   "privacy.cameraEffects": "Permitir efeitos de câmera",
-  "privacy.cameraEffectsSub": "Filtros e planos de fundo para sua câmera em chamadas de vídeo. Se desativado, o botão de efeitos fica oculto.",
+  "privacy.cameraEffectsSub": "Filters and backgrounds in video calls.", // en
   "privacy.callFiltering": "Chamadas de pessoas desconhecidas",
-  "privacy.callFilteringNote": "Pessoas desconhecidas são as que não estão nos seus contatos. Chamadas dos seus contatos sempre tocam.",
+  "privacy.callFilteringNote": "Calls from your contacts always ring.", // en
   "privacy.filterNever": "Tocar normalmente",
   "privacy.filterNeverSub": "As chamadas de qualquer pessoa que pode ligar para você tocam.",
   "privacy.filterAsk": "Perguntar por que estão ligando",
-  "privacy.filterAskSub": "A pessoa precisa dizer quem é e por que está ligando. Você vê as palavras dela quando tocar e decide se vai atender.",
+  "privacy.filterAskSub": "They say who they are and why they’re calling before it rings.", // en
   "help.setupSub": "Seu nome e foto, conversas para trazer e notificações",
   "help.a4": "Abra Ligações e toque em Agendar, ou toque em Agendar nos dados de alguém. Escolha quem, o dia e o horário. O Parley lembra você cinco minutos antes, e a ligação começa pelo cartão dela em Próximas.",
   "help.a5": "Toque no botão de ligação em um grupo. Uma ligação de voz ou vídeo chama todo mundo do grupo que estiver livre; uma conversa por voz não chama ninguém, e os outros entram quando quiserem. Qualquer pessoa do grupo pode entrar em uma ligação em andamento pelo banner no topo da conversa. Até 16 pessoas.",
@@ -500,7 +498,7 @@ export const pt: Translation<typeof en> = {
   "qr.reading": "Lendo a foto…",
   "section.manageStorage": "Manage storage", // en
   "home.storageMediaSub": "Storage on this device, network usage, auto-download", // en
-  "chats.fullQualityHdNote": "Off, photos are made smaller before they go: standard or HD, as Your data → Media upload quality says. On, they go up as they were taken, which takes more data. Documents always go up as they are.", // en
+  "chats.fullQualityHdNote": "Off, photos are made smaller before they’re sent.", // en
   "storage.device": "On this device", // en
   "storage.manage": "Manage storage", // en
   "storage.manageSub": "{size} of media on this device", // en
@@ -517,7 +515,7 @@ export const pt: Translation<typeof en> = {
   "autoDownload.documents": "Documents", // en
   "autoDownload.audioSub": "Voice messages and audio files", // en
   "autoDownload.documentsSub": "Kept on this device, so they open at once", // en
-  "autoDownload.note": "Your own media always shows. Media that waits shows a small blurred picture and its size; tap it to download. Most computers don’t tell the browser which network they’re on, so Parley counts them as Wi-Fi, and no browser can tell when a phone is roaming.", // en
+  "autoDownload.note": "Your own media always shows. Computers always count as Wi-Fi.", // en
   "autoDownload.sheetNote": "What’s ticked downloads by itself on this network. Anything else waits for a tap.", // en
   "quality.title": "Media upload quality", // en
   "quality.row": "Photos and videos", // en
@@ -531,7 +529,7 @@ export const pt: Translation<typeof en> = {
   "manage.legendOther": "Other Parley data", // en
   "manage.legendFree": "Free for Parley", // en
   "manage.barLabel": "Storage this browser gives Parley: {media} of media, {other} of other data, {free} free", // en
-  "manage.honest": "Your chats and their files stay on Parley’s server, sealed so only the people in each chat can open them. Deleting here frees space on this device only: a file downloads again when you open it.", // en
+  "manage.honest": "Deleting here frees space on this device only. Files download again when you open them.", // en
   "manage.review": "Review and delete items", // en
   "manage.large": "Larger than 5 MB", // en
   "manage.chats": "Chats", // en
@@ -541,7 +539,7 @@ export const pt: Translation<typeof en> = {
   "manage.count_one": "{count} file · {size}", // en
   "manage.count_other": "{count} files · {size}", // en
   "manage.emptyTitle": "Nothing kept here yet", // en
-  "manage.emptyText": "Photos, videos, voice messages and documents you open are kept on this device, so they never download twice.", // en
+  "manage.emptyText": "Media you open is kept on this device, so it never downloads twice.", // en
   "manage.sort": "Sort", // en
   "manage.largest": "Largest", // en
   "manage.newest": "Newest", // en
@@ -598,7 +596,7 @@ export const pt: Translation<typeof en> = {
   "storage.powerOff": "Off", // en
   "storage.powerOn": "On", // en
   "storage.powerAuto": "Automatic", // en
-  "storage.powerNote": "Stickers and GIFs show a still picture, video messages don’t play by themselves, most motion stops and surfaces are drawn solid instead of blurred, so Parley uses less battery.", // en
+  "storage.powerNote": "Stops most motion and images so Parley uses less battery.", // en
   "storage.powerAutoNote": "Turns on by itself while the battery is below {percent} and not charging.", // en
   "storage.powerAutoNow": "On now: the battery is at {percent}.", // en
   "storage.powerAutoUnknown": "This browser doesn’t say how charged the battery is, so Automatic stays off here.", // en
@@ -722,4 +720,15 @@ export const pt: Translation<typeof en> = {
   "chatBackup.unlock": "Continue", // en
   "chatBackup.unlockPasskey": "Use passkey", // en
   "chatBackup.offerOther": "You can also approve this device on a phone or computer that’s signed in.", // en
+  "chats.callLogKeep": "Keep until deleted", // en
+  "chats.callLogKeepSub": "Calls stay until you delete them.", // en
+  "chats.callLogDay": "1 day", // en
+  "chats.callLogDaySub": "Calls are deleted after a day.", // en
+  "chats.callLogWeek": "1 week", // en
+  "chats.callLogWeekSub": "Calls are deleted after a week.", // en
+  "chats.callLogQuarter": "3 months", // en
+  "chats.callLogQuarterSub": "Calls are deleted after three months.", // en
+  "data.downloadAction": "Download", // en
+  "data.started": "Download started", // en
+  "data.preparing": "Preparando seu download",
 };

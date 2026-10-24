@@ -963,7 +963,9 @@ export function Row({
   ) : null;
   const chevronEnd = chevron && (href || onClick) && !trailing ? <ChevronRight size={18} aria-hidden className="-me-1 shrink-0 text-muted-foreground/60 rtl:-scale-x-100" /> : null;
   const base = cn(
-    "group focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-[background-color,transform] duration-fast hover:bg-foreground/[0.04] active:scale-[0.99] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5",
+    "group focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-[background-color,transform] duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5",
+    // A row that flips a switch does not shrink when pressed: only the switch changes, as on iOS.
+    !trailing && "active:scale-[0.99]",
     active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]",
     className,
   );
@@ -996,18 +998,15 @@ export function Row({
     );
   }
   if (trailing) {
-    // A row with a switch: tapping anywhere on the words flips the switch, as the whole row reads as one control.
+    // A row with a switch: tapping anywhere on the row, its padding included, flips the switch. The switch's own
+    // taps stop at its wrapper (side), so one tap is one flip.
     return (
-      <div ref={sideRef} className={cn(base, "cursor-pointer")}>
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          onClick={() => sideRef.current?.querySelector<HTMLElement>('[role="switch"]:not([aria-disabled="true"])')?.click()}
-          className="flex min-w-0 flex-1 items-center gap-3.5 text-start"
-        >
-          {main}
-        </button>
+      <div
+        ref={sideRef}
+        onClick={() => sideRef.current?.querySelector<HTMLElement>('[role="switch"]:not([aria-disabled="true"])')?.click()}
+        className={cn(base, "cursor-pointer")}
+      >
+        <span className="flex min-w-0 flex-1 items-center gap-3.5 text-start">{main}</span>
         {side}
         {chevronEnd}
       </div>
