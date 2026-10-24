@@ -159,7 +159,7 @@ export function Setup({ next }: { next: string | null }) {
         >
           <header className="flex min-h-[calc(env(safe-area-inset-top)+48px)] items-center gap-3 px-5 pt-[calc(env(safe-area-inset-top)+14px)] md:min-h-0 md:px-9 md:pt-8">
             <Stepper step={step} onGo={go} />
-            {step === 0 && !asking ? (
+            {step === 0 && !asking && firstRun ? (
               <Button variant="ghost" onClick={onSkip} disabled={leaving || importBusy} className="-me-2 ms-auto md:me-0">
                 {t("setup.skipSetup")}
               </Button>
