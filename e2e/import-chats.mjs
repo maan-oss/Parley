@@ -1,7 +1,8 @@
 // Importing chats from a WhatsApp export. A zip with _chat.txt and one picture is made here, then picked on the setup's
-// chats screen: the chat is read, the sender that matches the person's name is picked, the chat is imported, and it reads
-// as it was (its picture loads, a file missing from the export says so). It survives a reload, can be removed, can be
-// imported again from the Imported chats page, and is cleared when the person signs out. Needs PARLEY_URL only.
+// chats screen: the file is read and all of its chats are imported at once (there is no review step, so the sender that
+// matches the person's name is picked for them). The chat reads as it was (its picture loads, a file missing from the export
+// says so). It survives a reload, can be removed, can be imported again from the Imported chats page, and is cleared when
+// the person signs out. Needs PARLEY_URL only.
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -127,20 +128,8 @@ try {
   await A.getByRole("button", { name: "Next", exact: true }).click();
   await check("the setup has a chats screen", A.getByRole("heading", { name: "Bring in your chats?", exact: true }).waitFor({ timeout: T }));
 
-  // Pick the export. The chat is read and the person's own name is picked for them.
+  // Pick the export. Its chats are read and imported at once, and the done screen says so.
   await picker(A).setInputFiles(fixture);
-  const ben = A.getByRole("checkbox", { name: "Ben Test", exact: true });
-  await check("the export's chat is listed for import", ben.waitFor({ timeout: T }));
-  await check("the chat says how many messages and files it has", A.getByText("6 messages · 2 files", { exact: true }).waitFor({ timeout: T }));
-  const me = A.getByLabel("Which name is you?", { exact: true });
-  await check("the person's own name is picked", me.waitFor({ timeout: T }).then(async () => {
-    const value = await me.inputValue();
-    if (value !== ANA.name) throw new Error(`picked "${value}"`);
-  }));
-
-  // Import it, and see the done screen.
-  await check("the import button says how many chats", A.getByRole("button", { name: "Import 1 chat", exact: true }).waitFor({ timeout: T }));
-  await A.getByRole("button", { name: "Import 1 chat", exact: true }).click();
   await check("the chat is imported", A.getByRole("heading", { name: "Chats imported", exact: true }).waitFor({ timeout: T }));
   await check("a file missing from the export is said so", A.getByText(/wasn.t in the export/).waitFor({ timeout: T }));
 
@@ -199,8 +188,6 @@ try {
 
   // Import again, from the Imported chats page this time.
   await picker(A).setInputFiles(fixture);
-  await check("the page offers the same chat again", A.getByRole("checkbox", { name: "Ben Test", exact: true }).waitFor({ timeout: T }));
-  await A.getByRole("button", { name: "Import 1 chat", exact: true }).click();
   await check("the page says the chat is imported", A.getByText("They're here now, and they reach your other devices as they sync.", { exact: false }).waitFor({ timeout: T }));
   await check("the list shows the chat again", A.getByRole("link", { name: /Ben Test/ }).waitFor({ timeout: T }));
 
