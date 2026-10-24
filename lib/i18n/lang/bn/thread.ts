@@ -66,6 +66,8 @@ export const bn: Translation<typeof en> = {
   "intro.disappearing": "{length} পরে মুছে যাবে",
   "export.deleted": "(মুছে ফেলা হয়েছে)",
   "forward.title": "ফরওয়ার্ড করুন",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ফরওয়ার্ড করা হয়েছে",
   "forward.done_other": "{count} টি মেসেজ ফরওয়ার্ড করা হয়েছে",
   "forward.partial_one": "{count} টি ফরওয়ার্ড করা হয়েছে। একবার দেখার মেসেজ এবং লাইভ লোকেশন ফরওয়ার্ড করা যায় না।",

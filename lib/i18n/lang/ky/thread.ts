@@ -66,6 +66,8 @@ export const ky: Translation<typeof en> = {
   "intro.disappearing": "{length} кийин жоголот",
   "export.deleted": "(өчүрүлгөн)",
   "forward.title": "Кимге жөнөтүү",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Жөнөтүлдү",
   "forward.done_other": "{count} билдирүү жөнөтүлдү",
   "forward.partial_one": "{count} жөнөтүлдү. Бир жолу көрүлүүчү билдирүүлөр жана түз жайлар жөнөтүлбөйт.",

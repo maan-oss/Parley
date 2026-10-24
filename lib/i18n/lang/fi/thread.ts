@@ -66,6 +66,8 @@ export const fi: Translation<typeof en> = {
   "intro.disappearing": "Katoaa {length} jälkeen",
   "export.deleted": "(poistettu)",
   "forward.title": "Lähetä eteenpäin",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Lähetetty eteenpäin",
   "forward.done_other": "Lähetetty eteenpäin: {count} viestiä",
   "forward.partial_one": "Lähetetty eteenpäin: {count}. Kerran katsottavia viestejä ja reaaliaikaisia sijainteja ei voi lähettää eteenpäin.",

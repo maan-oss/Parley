@@ -66,6 +66,8 @@ export const uz: Translation<typeof en> = {
   "intro.disappearing": "{length} dan keyin yo‘qoladi",
   "export.deleted": "(o‘chirilgan)",
   "forward.title": "Yuborish",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Yo‘naltirildi",
   "forward.done_other": "{count} ta xabar yo‘naltirildi",
   "forward.partial_one": "{count} ta yo‘naltirildi. Bir marta ko‘riladigan xabarlar va jonli joylashuvni yo‘naltirib bo‘lmaydi.",

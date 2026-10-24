@@ -70,6 +70,8 @@ export const ka: Translation<typeof en> = {
   "intro.disappearing": "გაქრება {length}-ის შემდეგ",
   "export.deleted": "(წაშლილი)",
   "forward.title": "გადაგზავნა",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "გადაგზავნილია",
   "forward.done_other": "გადაგზავნილია {count} შეტყობინება",
   "forward.partial_one": "გადაგზავნილია {count}. ერთჯერადი ნახვის შეტყობინებებისა და ცოცხალი მდებარეობების გადაგზავნა შეუძლებელია.",

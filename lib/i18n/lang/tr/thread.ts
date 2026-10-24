@@ -66,6 +66,8 @@ export const tr: Translation<typeof en> = {
   "intro.disappearing": "{length} sonra kaybolur",
   "export.deleted": "(silindi)",
   "forward.title": "Şuraya ilet",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "İletildi",
   "forward.done_other": "{count} mesaj iletildi",
   "forward.partial_one": "{count} iletildi. Tek seferlik mesajlar ve canlı konumlar iletilemez.",

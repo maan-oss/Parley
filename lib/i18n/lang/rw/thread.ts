@@ -66,6 +66,8 @@ export const rw: Translation<typeof en> = {
   "intro.disappearing": "Bishira nyuma ya {length}",
   "export.deleted": "(yasibwe)",
   "forward.title": "Ohereza kuri",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Byoherejwe ukundi",
   "forward.done_other": "Ubutumwa {count} bwoherejwe ukundi",
   "forward.partial_one": "Ubutumwa {count} bwoherejwe ukundi. Ubutumwa bwo kureberwa rimwe n’aho uherereye mu buryo bwa nyabwo ntibushobora koherezwa ukundi.",

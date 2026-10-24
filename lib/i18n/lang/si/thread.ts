@@ -66,6 +66,8 @@ export const si: Translation<typeof en> = {
   "intro.disappearing": "{length} කට පසු අතුරුදහන් වේ",
   "export.deleted": "(මකා දමන ලදී)",
   "forward.title": "ඉදිරියට යවන්න",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ඉදිරියට යැව්වා",
   "forward.done_other": "පණිවිඩ {count} ක් ඉදිරියට යැව්වා",
   "forward.partial_one": "{count} ක් ඉදිරියට යැව්වා. එක් වරක් බැලිය හැකි පණිවිඩ සහ සජීවී ස්ථාන ඉදිරියට යැවිය නොහැක.",

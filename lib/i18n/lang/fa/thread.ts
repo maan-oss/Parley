@@ -66,6 +66,8 @@ export const fa: Translation<typeof en> = {
   "intro.disappearing": "ناپدید شدن بعد از {length}",
   "export.deleted": "(حذف شده)",
   "forward.title": "هدایت به",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "هدایت شد",
   "forward.done_other": "{count} پیام هدایت شد",
   "forward.partial_one": "{count} هدایت شد. پیام‌های یک‌بار‌مشاهده و مکان‌های زنده را نمی‌توان هدایت کرد.",

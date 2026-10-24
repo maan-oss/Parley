@@ -66,6 +66,8 @@ export const sq: Translation<typeof en> = {
   "intro.disappearing": "Zhduket pas {length}",
   "export.deleted": "(fshirë)",
   "forward.title": "Përcille te",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "U përcoll",
   "forward.done_other": "U përcollën {count} mesazhe",
   "forward.partial_one": "U përcoll {count}. Mesazhet me shikim të vetëm dhe vendndodhjet e drejtpërdrejta nuk mund të përcillen.",

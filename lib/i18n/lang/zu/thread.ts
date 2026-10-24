@@ -66,6 +66,8 @@ export const zu: Translation<typeof en> = {
   "intro.disappearing": "Inyamalala ngemva kwe-{length}",
   "export.deleted": "(isusiwe)",
   "forward.title": "Dlulisela ku",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Kudluliselwe",
   "forward.done_other": "Kudluliselwe imilayezo engu-{count}",
   "forward.partial_one": "Kudluliselwe {count}. Imilayezo ebukwa kanye nezindawo ezibonakalayo azikwazi ukudluliselwa.",

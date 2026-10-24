@@ -66,6 +66,8 @@ export const ps: Translation<typeof en> = {
   "intro.disappearing": "له {length} وروسته له منځه ځي",
   "export.deleted": "(حذف شوی)",
   "forward.title": "بل ته واستوئ",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "واستول شو",
   "forward.done_other": "{count} پیغامونه واستول شول",
   "forward.partial_one": "{count} واستول شو. یو ځل لیدونکي پیغامونه او ژوندي موقعیتونه نشي لېږدول کېدای.",

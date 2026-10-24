@@ -66,6 +66,8 @@ export const ms: Translation<typeof en> = {
   "intro.disappearing": "Hilang selepas {length}",
   "export.deleted": "(dipadamkan)",
   "forward.title": "Majukan kepada",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Dimajukan",
   "forward.done_other": "{count} mesej dimajukan",
   "forward.partial_one": "{count} dimajukan. Mesej lihat sekali dan lokasi langsung tidak boleh dimajukan.",

@@ -85,6 +85,8 @@ export const en = {
   "intro.disappearing": "Disappearing after {length}",
   "export.deleted": "(deleted)",
   "forward.title": "Forward to",
+  "text.more": "Show more",
+  "text.less": "Show less",
   "forward.done_one": "Forwarded",
   "forward.done_other": "Forwarded {count} messages",
   "forward.partial_one": "Forwarded {count}. View once messages and live locations can’t be forwarded.",

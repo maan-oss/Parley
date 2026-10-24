@@ -301,7 +301,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         "scroll-rise group relative flex items-end gap-2",
         mine ? "justify-end" : "justify-start",
         groupPrev ? "pt-[3px]" : "pt-3",
-        reactions.length > 0 && "pb-[18px]",
+        reactions.length > 0 && "pb-[30px]",
         picking && !m.deleted && "cursor-pointer select-none",
       )}
     >
@@ -470,7 +470,7 @@ function ReactionChip({ reactions, meId, onOpen, disabled, atEnd }: { reactions:
       exit={{ opacity: 0, scale: 0.5 }}
       transition={spring}
       className={cn(
-        "glass-strong absolute -bottom-[18px] z-[1] flex h-[26px] origin-top items-center gap-px rounded-full ps-1.5 pe-1.5 text-[14px] leading-none shadow-[0_6px_16px_-8px_rgb(0_0_0/0.45)] transition-transform duration-150 active:scale-95",
+        "absolute -bottom-[30px] z-[1] flex h-[26px] origin-top items-center gap-px rounded-full bg-background ring-1 ring-foreground/10 ps-1.5 pe-1.5 text-[14px] leading-none shadow-[0_4px_12px_-6px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-95",
         atEnd ? "end-2.5" : "start-2.5",
         mineToo && "ring-1 ring-foreground/15",
       )}
@@ -2507,12 +2507,28 @@ function RichText({ m, text, state, mine, onOpenContact }: { m: Message; text: s
 
 // The words of a text message. Without a code block it is the paragraph it always was. With one, the words and the blocks
 // stack in the order they were written, and the time sits after the last words, or under a block that ends the message.
+// A long message shows its first part, and "Show more" opens the rest. The cut is at a space, so no word is split.
+const LONG_TEXT = 600;
 function TextBody({ m, state, mine, onOpenContact }: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
   const parts = splitCodeBlocks(m.body);
   if (!parts.some((p) => p.code)) {
+    const long = m.body.length > LONG_TEXT;
+    const cut = long && !open ? Math.max(0, m.body.lastIndexOf(" ", 480)) || 480 : m.body.length;
+    const text = long && !open ? `${m.body.slice(0, cut).trimEnd()}…` : m.body;
     return (
       <p dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
-        <RichText m={m} text={m.body} state={state} mine={mine} onOpenContact={onOpenContact} />
+        <RichText m={m} text={text} state={state} mine={mine} onOpenContact={onOpenContact} />
+        {long && (
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="ms-1 inline font-semibold opacity-80 hover:underline"
+          >
+            {open ? t("thread.text.less") : t("thread.text.more")}
+          </button>
+        )}
         <Stamp m={m} mine={mine} inline />
       </p>
     );

@@ -73,6 +73,8 @@ export const lv: Translation<typeof en> = {
   "intro.disappearing": "Pazūd pēc {length}",
   "export.deleted": "(dzēsts)",
   "forward.title": "Pārsūtīt uz",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Pārsūtīts",
   "forward.done_other": "Pārsūtītas ziņas: {count}",
   "forward.partial_one": "Pārsūtīts: {count}. Vienreiz skatāmas ziņas un tiešraides atrašanās vietas nevar pārsūtīt.",

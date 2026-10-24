@@ -66,6 +66,8 @@ export const vi: Translation<typeof en> = {
   "intro.disappearing": "Tự biến mất sau {length}",
   "export.deleted": "(đã xóa)",
   "forward.title": "Chuyển tiếp đến",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Đã chuyển tiếp",
   "forward.done_other": "Đã chuyển tiếp {count} tin nhắn",
   "forward.partial_one": "Đã chuyển tiếp {count}. Tin nhắn xem một lần và vị trí trực tiếp không thể chuyển tiếp.",

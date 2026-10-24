@@ -8,7 +8,6 @@ import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type R
 import type { Lang, Translate } from "@/lib/i18n";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { Tilt } from "@/components/marketing/motion-kit";
 import { Avatar, Button, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, useNow } from "./ui";
 import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
@@ -209,7 +208,7 @@ export function PeopleScreen() {
             <div className="mt-4 px-4 md:px-5">
               {!hasProfile && (
                 <Reveal>
-                  <Tilt max={3}>
+                  <div>
                     <div className="glass rounded-[24px] p-5">
                       {/* The same stack as an empty state: a metal tile on two glass plates that drift behind it. */}
                       <span aria-hidden className="relative grid size-14 place-items-center">
@@ -238,7 +237,7 @@ export function PeopleScreen() {
                         {t("meet.people.setupButton")}
                       </Button>
                     </div>
-                  </Tilt>
+                  </div>
                 </Reveal>
               )}
             </div>

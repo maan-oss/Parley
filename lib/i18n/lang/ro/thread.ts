@@ -73,6 +73,8 @@ export const ro: Translation<typeof en> = {
   "intro.disappearing": "Dispar după {length}",
   "export.deleted": "(șters)",
   "forward.title": "Redirecționați către",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Redirecționat",
   "forward.done_few": "Redirecționate {count} mesaje",
   "forward.done_other": "Redirecționate {count} de mesaje",

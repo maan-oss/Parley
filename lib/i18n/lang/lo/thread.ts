@@ -66,6 +66,8 @@ export const lo: Translation<typeof en> = {
   "intro.disappearing": "ຈະຫາຍໄປຫຼັງຈາກ {length}",
   "export.deleted": "(ຖືກລຶບແລ້ວ)",
   "forward.title": "ສົ່ງຕໍ່ໄປຫາ",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ສົ່ງຕໍ່ແລ້ວ",
   "forward.done_other": "ສົ່ງຕໍ່ {count} ຂໍ້ຄວາມແລ້ວ",
   "forward.partial_one": "ສົ່ງຕໍ່ແລ້ວ {count}. ຂໍ້ຄວາມແບບເບິ່ງຄັ້ງດຽວ ແລະ ຕຳແໜ່ງສົດບໍ່ສາມາດສົ່ງຕໍ່ໄດ້.",

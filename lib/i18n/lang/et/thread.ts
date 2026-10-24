@@ -66,6 +66,8 @@ export const et: Translation<typeof en> = {
   "intro.disappearing": "Kaob pärast {length}",
   "export.deleted": "(kustutatud)",
   "forward.title": "Edasta",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Edastatud",
   "forward.done_other": "Edastatud {count} sõnumit",
   "forward.partial_one": "Edastatud {count}. Ühekordselt vaadatavaid sõnumeid ja reaalajas asukohti ei saa edastada.",

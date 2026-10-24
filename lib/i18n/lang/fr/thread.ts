@@ -66,6 +66,8 @@ export const fr: Translation<typeof en> = {
   "intro.disappearing": "Disparaissent au bout de {length}",
   "export.deleted": "(supprimé)",
   "forward.title": "Transférer à",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Transféré",
   "forward.done_other": "{count} messages transférés",
   "forward.partial_one": "{count} transféré. Les messages à vue unique et les positions en direct ne peuvent pas être transférés.",

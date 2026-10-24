@@ -88,6 +88,8 @@ export const ar: Translation<typeof en> = {
   "intro.disappearing": "تختفي بعد {length}",
   "export.deleted": "(محذوفة)",
   "forward.title": "إعادة التوجيه إلى",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "تمت إعادة التوجيه",
   "forward.done_two": "تمت إعادة توجيه رسالتين",
   "forward.done_few": "تمت إعادة توجيه {count} رسائل",

@@ -66,6 +66,8 @@ export const hi: Translation<typeof en> = {
   "intro.disappearing": "{length} बाद गायब हो जाते हैं",
   "export.deleted": "(डिलीट किया गया)",
   "forward.title": "इसे फ़ॉरवर्ड करें",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "फ़ॉरवर्ड किया गया",
   "forward.done_other": "{count} मैसेज फ़ॉरवर्ड किए गए",
   "forward.partial_one": "{count} फ़ॉरवर्ड किया गया। एक बार देखे जाने वाले मैसेज और लाइव लोकेशन फ़ॉरवर्ड नहीं किए जा सकते।",

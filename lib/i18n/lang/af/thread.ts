@@ -66,6 +66,8 @@ export const af: Translation<typeof en> = {
   "intro.disappearing": "Verdwyn na {length}",
   "export.deleted": "(uitgevee)",
   "forward.title": "Stuur aan",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Aangestuur",
   "forward.done_other": "{count} boodskappe is aangestuur",
   "forward.partial_one": "{count} is aangestuur. Eenmalige boodskappe en lewendige liggings kan nie aangestuur word nie.",

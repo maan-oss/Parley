@@ -66,6 +66,8 @@ export const pa: Translation<typeof en> = {
   "intro.disappearing": "{length} ਬਾਅਦ ਗਾਇਬ ਹੋ ਜਾਣਗੇ",
   "export.deleted": "(ਮਿਟਾਇਆ ਗਿਆ)",
   "forward.title": "ਇਸ ਨੂੰ ਅੱਗੇ ਭੇਜੋ",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ਅੱਗੇ ਭੇਜਿਆ ਗਿਆ",
   "forward.done_other": "{count} ਸੁਨੇਹੇ ਅੱਗੇ ਭੇਜੇ ਗਏ",
   "forward.partial_one": "{count} ਅੱਗੇ ਭੇਜਿਆ ਗਿਆ। ਇੱਕ ਵਾਰ ਦੇਖਣ ਵਾਲੇ ਸੁਨੇਹੇ ਅਤੇ ਲਾਈਵ ਥਾਵਾਂ ਅੱਗੇ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾ ਸਕਦੀਆਂ।",

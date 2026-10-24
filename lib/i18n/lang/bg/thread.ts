@@ -66,6 +66,8 @@ export const bg: Translation<typeof en> = {
   "intro.disappearing": "Изчезват след {length}",
   "export.deleted": "(изтрито)",
   "forward.title": "Препрати на",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Препратено",
   "forward.done_other": "Препратени са {count} съобщения",
   "forward.partial_one": "Препратени: {count}. Съобщенията за еднократно гледане и живите локации не могат да се препращат.",

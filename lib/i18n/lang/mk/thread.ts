@@ -66,6 +66,8 @@ export const mk: Translation<typeof en> = {
   "intro.disappearing": "Исчезнува по {length}",
   "export.deleted": "(избришано)",
   "forward.title": "Проследи до",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Проследено",
   "forward.done_other": "Проследени {count} пораки",
   "forward.partial_one": "Проследено {count}. Пораките за еднократен преглед и живите локации не можат да се проследуваат.",

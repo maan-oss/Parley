@@ -66,6 +66,8 @@ export const sv: Translation<typeof en> = {
   "intro.disappearing": "Försvinner efter {length}",
   "export.deleted": "(borttagen)",
   "forward.title": "Vidarebefordra till",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Vidarebefordrat",
   "forward.done_other": "Vidarebefordrade {count} meddelanden",
   "forward.partial_one": "Vidarebefordrade {count}. Foton och videor som visas en gång samt live-platser kan inte vidarebefordras.",

@@ -66,6 +66,8 @@ export const ptPT: Translation<typeof en> = {
   "intro.disappearing": "Desaparecem após {length}",
   "export.deleted": "(eliminada)",
   "forward.title": "Reencaminhar para",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Reencaminhada",
   "forward.done_other": "Reencaminhadas {count} mensagens",
   "forward.partial_one": "Reencaminhada {count}. As mensagens de visualização única e as localizações em tempo real não podem ser reencaminhadas.",

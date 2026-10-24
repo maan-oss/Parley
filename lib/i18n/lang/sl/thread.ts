@@ -84,6 +84,8 @@ export const sl: Translation<typeof en> = {
   "intro.disappearing": "Izginejo po {length}",
   "export.deleted": "(izbrisano)",
   "forward.title": "Posreduj v",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Posredovano",
   "forward.done_two": "Posredovali ste {count} sporočili.",
   "forward.done_few": "Posredovali ste {count} sporočila.",

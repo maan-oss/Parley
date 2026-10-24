@@ -66,6 +66,8 @@ export const de: Translation<typeof en> = {
   "intro.disappearing": "Verschwindet nach {length}",
   "export.deleted": "(gelöscht)",
   "forward.title": "Weiterleiten an",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Weitergeleitet",
   "forward.done_other": "{count} Nachrichten weitergeleitet",
   "forward.partial_one": "{count} weitergeleitet. Nachrichten zum einmaligen Ansehen und Live-Standorte können nicht weitergeleitet werden.",

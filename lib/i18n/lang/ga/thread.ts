@@ -78,6 +78,8 @@ export const ga: Translation<typeof en> = {
   "intro.disappearing": "Imíonn sé i ndiaidh {length}",
   "export.deleted": "(scriosta)",
   "forward.title": "Seol ar aghaidh chuig",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Seoladh ar aghaidh",
   "forward.done_two": "Seoladh {count} theachtaireacht ar aghaidh",
   "forward.done_few": "Seoladh {count} theachtaireacht ar aghaidh",

@@ -80,6 +80,8 @@ export const ru: Translation<typeof en> = {
   "intro.disappearing": "Исчезнет через {length}",
   "export.deleted": "(удалено)",
   "forward.title": "Переслать в",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Переслано",
   "forward.done_few": "Переслано сообщений: {count}",
   "forward.done_many": "Переслано сообщений: {count}",

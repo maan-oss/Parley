@@ -66,6 +66,8 @@ export const th: Translation<typeof en> = {
   "intro.disappearing": "จะหายไปหลังจาก {length}",
   "export.deleted": "(ถูกลบ)",
   "forward.title": "ส่งต่อไปยัง",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ส่งต่อแล้ว",
   "forward.done_other": "ส่งต่อข้อความ {count} ข้อความแล้ว",
   "forward.partial_one": "ส่งต่อ {count} ข้อความแล้ว ไม่สามารถส่งต่อข้อความแบบดูครั้งเดียวและตำแหน่งสดได้",

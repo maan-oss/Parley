@@ -66,6 +66,8 @@ export const mr: Translation<typeof en> = {
   "intro.disappearing": "{length} नंतर गायब होतील",
   "export.deleted": "(हटवलेला)",
   "forward.title": "यांना फॉरवर्ड करा",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "फॉरवर्ड केला",
   "forward.done_other": "{count} संदेश फॉरवर्ड केले",
   "forward.partial_one": "{count} फॉरवर्ड केला. एकदाच पाहता येणारे संदेश आणि लाइव्ह लोकेशन फॉरवर्ड करता येत नाहीत.",

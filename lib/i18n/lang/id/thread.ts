@@ -66,6 +66,8 @@ export const id: Translation<typeof en> = {
   "intro.disappearing": "Hilang setelah {length}",
   "export.deleted": "(dihapus)",
   "forward.title": "Teruskan ke",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Diteruskan",
   "forward.done_other": "{count} pesan diteruskan",
   "forward.partial_one": "{count} diteruskan. Pesan sekali lihat dan lokasi langsung tidak dapat diteruskan.",

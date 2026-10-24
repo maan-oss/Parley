@@ -66,6 +66,8 @@ export const el: Translation<typeof en> = {
   "intro.disappearing": "Εξαφανίζεται μετά από {length}",
   "export.deleted": "(διαγράφηκε)",
   "forward.title": "Προώθηση σε",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Προωθήθηκε",
   "forward.done_other": "Προωθήθηκαν {count} μηνύματα",
   "forward.partial_one": "Προωθήθηκε το {count}. Τα μηνύματα προβολής μία φοράς και οι ζωντανές τοποθεσίες δεν μπορούν να προωθηθούν.",

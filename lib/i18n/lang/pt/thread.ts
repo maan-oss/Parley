@@ -66,6 +66,8 @@ export const pt: Translation<typeof en> = {
   "intro.disappearing": "Somem depois de {length}",
   "export.deleted": "(apagada)",
   "forward.title": "Encaminhar para",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Encaminhada",
   "forward.done_other": "{count} mensagens encaminhadas",
   "forward.partial_one": "{count} encaminhada. Mensagens de visualização única e localizações em tempo real não podem ser encaminhadas.",

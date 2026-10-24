@@ -66,6 +66,8 @@ export const ta: Translation<typeof en> = {
   "intro.disappearing": "{length} க்குப் பிறகு மறையும்",
   "export.deleted": "(நீக்கப்பட்டது)",
   "forward.title": "இவர்களுக்கு அனுப்பு",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "அனுப்பப்பட்டது",
   "forward.done_other": "{count} செய்திகள் அனுப்பப்பட்டன",
   "forward.partial_one": "{count} அனுப்பப்பட்டது. ஒருமுறை பார்க்கும் செய்திகளையும் நேரடி இருப்பிடங்களையும் அனுப்ப முடியாது.",

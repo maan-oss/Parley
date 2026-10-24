@@ -66,6 +66,8 @@ export const zhCN: Translation<typeof en> = {
   "intro.disappearing": "{length} 后消失",
   "export.deleted": "（已删除）",
   "forward.title": "转发给",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "已转发",
   "forward.done_other": "已转发 {count} 条消息",
   "forward.partial_one": "已转发 {count} 条。阅后即焚的消息和实时位置无法转发。",

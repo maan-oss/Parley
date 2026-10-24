@@ -70,6 +70,8 @@ export const lt: Translation<typeof en> = {
   "intro.disappearing": "Išnyks po {length}",
   "export.deleted": "(ištrinta)",
   "forward.title": "Persiųsti",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Persiųsta",
   "forward.done_few": "Persiųsta {count} žinutes",
   "forward.done_other": "Persiųsta {count} žinučių",

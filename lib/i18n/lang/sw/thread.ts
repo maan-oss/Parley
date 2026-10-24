@@ -66,6 +66,8 @@ export const sw: Translation<typeof en> = {
   "intro.disappearing": "Unatoweka baada ya {length}",
   "export.deleted": "(imefutwa)",
   "forward.title": "Sambaza kwa",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Imesambazwa",
   "forward.done_other": "Ujumbe {count} umesambazwa",
   "forward.partial_one": "Imesambazwa {count}. Ujumbe wa kuona mara moja na mahali pa moja kwa moja haviwezi kusambazwa.",

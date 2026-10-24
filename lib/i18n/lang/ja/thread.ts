@@ -66,6 +66,8 @@ export const ja: Translation<typeof en> = {
   "intro.disappearing": "{length} 後に消えます",
   "export.deleted": "（削除済み）",
   "forward.title": "転送先",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "転送しました",
   "forward.done_other": "{count} 件のメッセージを転送しました",
   "forward.partial_one": "{count} 件を転送しました。「一度だけ表示」のメッセージとリアルタイムの位置情報は転送できません。",

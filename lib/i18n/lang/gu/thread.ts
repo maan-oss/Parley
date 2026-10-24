@@ -66,6 +66,8 @@ export const gu: Translation<typeof en> = {
   "intro.disappearing": "{length} પછી ગાયબ થઈ જાય છે",
   "export.deleted": "(ડિલીટ કરેલું)",
   "forward.title": "અહીં ફૉરવર્ડ કરો",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ફૉરવર્ડ થયો",
   "forward.done_other": "{count} મેસેજ ફૉરવર્ડ થયા",
   "forward.partial_one": "{count} ફૉરવર્ડ થયો. એક વાર જોવાના મેસેજ અને લાઇવ લોકેશન ફૉરવર્ડ થઈ શકતા નથી.",

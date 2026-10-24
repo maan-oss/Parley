@@ -74,6 +74,8 @@ export const be: Translation<typeof en> = {
   "intro.disappearing": "Знікаюць праз {length}",
   "export.deleted": "(выдалена)",
   "forward.title": "Перасылаць у",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Пераслана",
   "forward.done_other": "Перасланых паведамленняў: {count}",
   "forward.partial_one": "Перасланых: {count}. Паведамленні для аднаразовага прагляду і жывыя месцазнаходжанні не перасылаюцца.",

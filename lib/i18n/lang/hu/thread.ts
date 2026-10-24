@@ -66,6 +66,8 @@ export const hu: Translation<typeof en> = {
   "intro.disappearing": "{length} után eltűnik",
   "export.deleted": "(törölve)",
   "forward.title": "Továbbítás ide",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Továbbítva",
   "forward.done_other": "{count} üzenet továbbítva",
   "forward.partial_one": "{count} továbbítva. Az egyszeri megtekintésű üzenetek és az élő helyzetek nem továbbíthatók.",

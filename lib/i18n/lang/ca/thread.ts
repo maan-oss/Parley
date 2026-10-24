@@ -66,6 +66,8 @@ export const ca: Translation<typeof en> = {
   "intro.disappearing": "Desapareix després de {length}",
   "export.deleted": "(eliminat)",
   "forward.title": "Reenvia a",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Reenviat",
   "forward.done_other": "{count} missatges reenviats",
   "forward.partial_one": "S’ha reenviat {count}. Els missatges de visualització única i les ubicacions en directe no es poden reenviar.",

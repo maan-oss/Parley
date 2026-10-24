@@ -66,6 +66,8 @@ export const az: Translation<typeof en> = {
   "intro.disappearing": "{length} sonra yox olur",
   "export.deleted": "(silinib)",
   "forward.title": "Yönləndir",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Yönləndirildi",
   "forward.done_other": "{count} mesaj yönləndirildi",
   "forward.partial_one": "{count} yönləndirildi. Bir dəfəlik mesajlar və canlı məkanlar yönləndirilə bilməz.",

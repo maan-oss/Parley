@@ -66,6 +66,8 @@ export const kn: Translation<typeof en> = {
   "intro.disappearing": "{length} ನಂತರ ಮಾಯವಾಗುತ್ತದೆ",
   "export.deleted": "(ಅಳಿಸಲಾಗಿದೆ)",
   "forward.title": "ಇದಕ್ಕೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
   "forward.done_other": "{count} ಸಂದೇಶಗಳನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ",
   "forward.partial_one": "{count} ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗಿದೆ. ಒಮ್ಮೆ ನೋಡುವ ಸಂದೇಶಗಳು ಮತ್ತು ನೇರ ಸ್ಥಳಗಳನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.",

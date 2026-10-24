@@ -66,6 +66,8 @@ export const nb: Translation<typeof en> = {
   "intro.disappearing": "Forsvinner etter {length}",
   "export.deleted": "(slettet)",
   "forward.title": "Videresend til",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Videresendt",
   "forward.done_other": "Videresendte {count} meldinger",
   "forward.partial_one": "Videresendte {count}. Meldinger som vises én gang, og live-posisjoner kan ikke videresendes.",

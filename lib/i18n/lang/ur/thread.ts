@@ -66,6 +66,8 @@ export const ur: Translation<typeof en> = {
   "intro.disappearing": "{length} کے بعد غائب ہو جائیں گے",
   "export.deleted": "(حذف شدہ)",
   "forward.title": "فارورڈ کریں",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "فارورڈ ہو گیا",
   "forward.done_other": "{count} پیغامات فارورڈ ہو گئے",
   "forward.partial_one": "{count} فارورڈ ہو گیا۔ ایک بار دیکھنے والے پیغامات اور لائیو لوکیشنز فارورڈ نہیں ہو سکتیں۔",

@@ -66,6 +66,8 @@ export const nl: Translation<typeof en> = {
   "intro.disappearing": "Verdwijnt na {length}",
   "export.deleted": "(verwijderd)",
   "forward.title": "Doorsturen naar",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Doorgestuurd",
   "forward.done_other": "{count} berichten doorgestuurd",
   "forward.partial_one": "{count} doorgestuurd. Eenmalig te bekijken berichten en live-locaties kunnen niet worden doorgestuurd.",

@@ -73,6 +73,8 @@ export const cs: Translation<typeof en> = {
   "intro.disappearing": "Zmizí po {length}",
   "export.deleted": "(smazáno)",
   "forward.title": "Přeposlat do",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Přeposláno",
   "forward.done_few": "Přeposláno {count} zprávy",
   "forward.done_other": "Přeposláno {count} zpráv",

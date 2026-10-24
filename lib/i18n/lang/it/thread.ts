@@ -66,6 +66,8 @@ export const it: Translation<typeof en> = {
   "intro.disappearing": "Scompaiono dopo {length}",
   "export.deleted": "(eliminato)",
   "forward.title": "Inoltra a",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Inoltrato",
   "forward.done_other": "Inoltrati {count} messaggi",
   "forward.partial_one": "Inoltrato {count}. I messaggi a visualizzazione unica e le posizioni in tempo reale non possono essere inoltrati.",

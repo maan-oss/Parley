@@ -71,6 +71,8 @@ export const sk: Translation<typeof en> = {
   "intro.disappearing": "Miznú po {length}",
   "export.deleted": "(vymazané)",
   "forward.title": "Preposlať",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Preposlaná",
   "forward.done_few": "Preposlané {count} správy",
   "forward.done_other": "Preposlaných {count} správ",

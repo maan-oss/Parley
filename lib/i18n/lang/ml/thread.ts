@@ -66,6 +66,8 @@ export const ml: Translation<typeof en> = {
   "intro.disappearing": "{length} ന് ശേഷം മായും",
   "export.deleted": "(ഡിലീറ്റ് ചെയ്തത്)",
   "forward.title": "ഇതിലേക്ക് ഫോർവേഡ് ചെയ്യുക",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ഫോർവേഡ് ചെയ്തു",
   "forward.done_other": "{count} സന്ദേശങ്ങൾ ഫോർവേഡ് ചെയ്തു",
   "forward.partial_one": "{count} ഫോർവേഡ് ചെയ്തു. ഒറ്റത്തവണ കാണാവുന്ന സന്ദേശങ്ങളും ലൈവ് ലൊക്കേഷനുകളും ഫോർവേഡ് ചെയ്യാനാകില്ല.",

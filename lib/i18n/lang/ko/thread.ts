@@ -66,6 +66,8 @@ export const ko: Translation<typeof en> = {
   "intro.disappearing": "{length} 후 사라짐",
   "export.deleted": "(삭제됨)",
   "forward.title": "전달할 곳",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "전달했어요",
   "forward.done_other": "메시지 {count}개를 전달했어요",
   "forward.partial_one": "{count}개를 전달했어요. 한 번 보기 메시지와 실시간 위치는 전달할 수 없어요.",

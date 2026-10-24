@@ -66,6 +66,8 @@ export const fil: Translation<typeof en> = {
   "intro.disappearing": "Mawawala pagkatapos ng {length}",
   "export.deleted": "(binura)",
   "forward.title": "I-forward sa",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Na-forward",
   "forward.done_other": "Na-forward ang {count} mensahe",
   "forward.partial_one": "Na-forward ang {count}. Hindi maaaring i-forward ang view once na mensahe at live location.",

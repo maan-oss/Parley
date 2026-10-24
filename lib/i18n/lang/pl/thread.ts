@@ -80,6 +80,8 @@ export const pl: Translation<typeof en> = {
   "intro.disappearing": "Znikną po {length}",
   "export.deleted": "(usunięto)",
   "forward.title": "Przekaż do",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Przekazano",
   "forward.done_few": "Przekazano {count} wiadomości",
   "forward.done_many": "Przekazano {count} wiadomości",

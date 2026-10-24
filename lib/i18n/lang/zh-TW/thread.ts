@@ -66,6 +66,8 @@ export const zhTW: Translation<typeof en> = {
   "intro.disappearing": "{length}後消失",
   "export.deleted": "（已刪除）",
   "forward.title": "轉寄給",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "已轉寄",
   "forward.done_other": "已轉寄 {count} 則訊息",
   "forward.partial_one": "已轉寄 {count} 則。「僅限查看一次」的訊息和即時位置無法轉寄。",

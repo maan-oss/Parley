@@ -66,6 +66,8 @@ export const te: Translation<typeof en> = {
   "intro.disappearing": "{length} తర్వాత అదృశ్యం",
   "export.deleted": "(తొలగించబడింది)",
   "forward.title": "ఫార్వర్డ్ చేయండి",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "ఫార్వర్డ్ అయింది",
   "forward.done_other": "{count} మెసేజ్‌లు ఫార్వర్డ్ అయ్యాయి",
   "forward.partial_one": "{count} ఫార్వర్డ్ అయింది. ఒకసారి చూసే మెసేజ్‌లు మరియు లైవ్ లొకేషన్‌లు ఫార్వర్డ్ చేయలేము.",

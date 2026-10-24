@@ -66,6 +66,8 @@ export const es: Translation<typeof en> = {
   "intro.disappearing": "Desaparecen después de {length}",
   "export.deleted": "(eliminado)",
   "forward.title": "Reenviar a",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Reenviado",
   "forward.done_other": "{count} mensajes reenviados",
   "forward.partial_one": "{count} reenviado. Los mensajes de ver una vez y las ubicaciones en tiempo real no se pueden reenviar.",

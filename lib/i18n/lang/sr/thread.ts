@@ -73,6 +73,8 @@ export const sr: Translation<typeof en> = {
   "intro.disappearing": "Nestaje posle {length}",
   "export.deleted": "(obrisano)",
   "forward.title": "Prosledi za",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "Prosleđeno",
   "forward.done_few": "Prosleđeno je {count} poruke",
   "forward.done_other": "Prosleđeno je {count} poruka",

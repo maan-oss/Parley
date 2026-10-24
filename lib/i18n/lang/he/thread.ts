@@ -66,6 +66,8 @@ export const he: Translation<typeof en> = {
   "intro.disappearing": "נעלמות אחרי {length}",
   "export.deleted": "(נמחקה)",
   "forward.title": "העבר אל",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "הועברה",
   "forward.done_other": "הועברו {count} הודעות",
   "forward.partial_one": "הועברה {count}. הודעות לצפייה חד-פעמית ומיקומים חיים אי אפשר להעביר הלאה.",

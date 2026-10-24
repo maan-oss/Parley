@@ -66,6 +66,8 @@ export const ha: Translation<typeof en> = {
   "intro.disappearing": "Yana ɓacewa bayan {length}",
   "export.deleted": "(an goge)",
   "forward.title": "Tura zuwa",
+  "text.more": "Show more", // en
+  "text.less": "Show less", // en
   "forward.done_one": "An tura",
   "forward.done_other": "An tura saƙonni {count}",
   "forward.partial_one": "An tura {count}. Ba za a iya tura saƙonnin sau ɗaya ko wuraren kai tsaye ba.",
