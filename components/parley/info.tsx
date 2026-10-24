@@ -77,6 +77,8 @@ import { useApp } from "./provider";
 import { Avatar, ActionMenu, Button, Empty, Group, IconButton, Row, Segmented, SectionLabel, Sheet, Switch, spring, useNow, type MenuItem, Tick, ConfirmSheet } from "./ui";
 import { SafetyNumberSheet } from "./safety-number";
 import { ContactSheet, ForwardSheet, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
+import { bubbleName } from "./theme-bubbles";
+import { chatBubble } from "@/lib/bubbles";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
 import { VoiceNote, mediaItems } from "./messages";
@@ -187,6 +189,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     .sort((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name));
   const wallId = chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper;
   const wallLabel = wallpaperName(wallId, t);
+  const bubbleLabel = bubbleName(chatBubble(chat.bubble, state.settings.bubbleDefault), t);
   const community = chat.communityId ? state.communities.find((c) => c.id === chat.communityId) : undefined;
   const isShortcut = state.shortcuts.includes(chat.id);
   // What this person may do here, by the group's rules. The server checks the same rules.
@@ -563,7 +566,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               onClick={() => setTranslating(true)}
             />
           )}
-          <Row icon={Wallpaper} title={t("thread.wallpaper.title")} subtitle={<OneLine>{wallLabel}</OneLine>} onClick={() => setWall(true)} />
+          <Row icon={Wallpaper} title={t("thread.wallpaper.title")} subtitle={<OneLine>{t("thread.wallpaper.summary", { wall: wallLabel, bubble: bubbleLabel })}</OneLine>} onClick={() => setWall(true)} />
         </Group>
 
         <Group title={t("info.section.privacy")} className="mb-0">

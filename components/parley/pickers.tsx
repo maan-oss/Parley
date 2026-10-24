@@ -6,16 +6,17 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Check, Clock3, ExternalLink, Forward, Hand, Heart, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, type StatusBackground } from "@/lib/look";
+import { BUBBLE_STYLES, chatBubble } from "@/lib/bubbles";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
-import type { Chat, Id, Message, Meta, State, User } from "@/lib/types";
+import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { findPeople, placeAtSpot, saveGif, searchGifs, type GifResult } from "@/app/actions";
 import { LIVE_DURATIONS } from "@/lib/message-meta";
 import { roundCoord } from "@/lib/meet";
 import { mapsEnabled, mapsLink, placeCoords, suggestPlaces, type LatLng, type PlaceOption } from "@/lib/google-maps";
 import { useApp } from "./provider";
-import { Avatar, Button, ForwardedManyIcon, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
+import { Avatar, Button, ForwardedManyIcon, Segmented, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
 
 // The emoji tab and category highlights glide in a fraction of a second, so switching tabs never feels slow.
 const quick = { type: "tween", duration: 0.16, ease: [0.22, 1, 0.36, 1] } as const;
@@ -28,7 +29,9 @@ import type { Key, Translate } from "@/lib/i18n";
 import { LocateFixed } from "lucide-react";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Trash2 } from "lucide-react";
-import { findWallpaper, photoWallpaperId, wallpaperPhoto } from "@/lib/look";
+import { findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
+import { BubbleSample, MiniChat, bubbleName } from "./theme-bubbles";
+import { changeLook } from "./theme-motion";
 import { uid } from "./provider";
 import { canvasToJpeg, uploadBlob } from "./upload";
 import { DateTimeCard } from "./schedule";
@@ -911,17 +914,47 @@ export function WallpaperSheet({
 }) {
   const { state, act, toast } = useApp();
   const { t, format, errorText } = useI18n();
+  const reduce = useReduceMotion();
+  const [tab, setTab] = useState<"background" | "chat">("background");
   const [busy, setBusy] = useState(false);
-  const active = current ?? chat?.wallpaper ?? "default";
-  const photo = wallpaperPhoto(active);
+  const [selecting, setSelecting] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
 
-  const apply = (id: string, message: string) => {
+  // What is saved for this chat (or, in Settings, the default), and what is drawn: a chat on "Default" draws the one in Settings.
+  const active = current ?? chat?.wallpaper ?? "default";
+  const drawnWall = chat && active === "default" ? state.settings.wallpaperDefault : active;
+  const bubbleActive = chat ? (chat.bubble ?? "default") : state.settings.bubbleDefault;
+  const bubbleDrawn = chatBubble(chat?.bubble, state.settings.bubbleDefault);
+  // The person's photos, in the order added. A photo a chat or the default uses is listed too, so none goes missing.
+  const photos = photoWallpapers(state.settings.wallpaperPhotos, [state.settings.wallpaperDefault, ...state.chats.map((c) => c.wallpaper)]);
+
+  const setWall = (id: string) => {
     if (onPick) onPick(id);
     else if (chat) act({ type: "chat", chatId: chat.id, patch: { wallpaper: id } });
-    toast(message);
+    else act({ type: "settings", patch: { wallpaperDefault: id } });
+  };
+  // Changing the look: the new one wipes in from the top, or a photo being left for a plain look is drawn away.
+  const pickWall = (id: string, message: string) => {
+    const next = chat && id === "default" ? state.settings.wallpaperDefault : id;
+    const kind = !wallpaperPhoto(next) && wallpaperPhoto(drawnWall) ? "clear" : "reveal";
+    changeLook(() => {
+      setWall(id);
+      toast(message);
+    }, kind, reduce);
+  };
+  const pickBubble = (id: string) => {
+    changeLook(
+      () => {
+        if (chat) act({ type: "chat", chatId: chat.id, patch: { bubble: id } });
+        else act({ type: "settings", patch: { bubbleDefault: id } });
+        toast(t("thread.wallpaper.bubbleApplied", { name: id === "default" ? t("thread.wallpaper.default") : bubbleName(id, t) }));
+      },
+      "reveal",
+      reduce,
+    );
   };
 
-  // The photo is turned upright, scaled down and sent as a JPEG, as a profile photo is, then becomes the theme.
+  // The photo is turned upright, scaled down and sent as a JPEG, as a profile photo is. It joins the list, then becomes the theme.
   const addPhoto = async (file: File | undefined) => {
     if (!file || busy) return;
     if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
@@ -930,15 +963,41 @@ export function WallpaperSheet({
     try {
       const blob = await wallpaperJpeg(file);
       if (!blob) return toast(t("errors.media.photoUnreadableTry"));
-      const id = uid();
-      const res = await uploadBlob(id, blob);
+      const media = uid();
+      const res = await uploadBlob(media, blob);
       if (!res.ok) return toast(errorText(res));
-      apply(photoWallpaperId(id), t("settings.wallpaper.photoSet"));
+      const id = photoWallpaperId(media);
+      act({ type: "settings", patch: { wallpaperPhotos: [...photos.filter((p) => p !== id), id] } });
+      pickWall(id, t("settings.wallpaper.photoSet"));
     } finally {
       setBusy(false);
     }
   };
   const picker = useFileInput("image/*", false, (files) => void addPhoto(files[0]));
+
+  // Removing photos: they leave the list, and anything that drew one (Settings, or a chat) goes back to plain.
+  const removePicked = () => {
+    const gone = new Set(picked);
+    if (gone.size === 0) return;
+    changeLook(
+      () => {
+        const patch: SettingsPatch = { wallpaperPhotos: photos.filter((id) => !gone.has(id)) };
+        if (gone.has(state.settings.wallpaperDefault)) patch.wallpaperDefault = "default";
+        act({ type: "settings", patch });
+        for (const c of state.chats) if (gone.has(c.wallpaper)) act({ type: "chat", chatId: c.id, patch: { wallpaper: "default" } });
+        toast(t("thread.wallpaper.photosDeleted"));
+      },
+      gone.has(drawnWall) ? "clear" : "reveal",
+      reduce,
+    );
+    setPicked([]);
+    setSelecting(false);
+  };
+  const stopSelecting = () => {
+    setSelecting(false);
+    setPicked([]);
+  };
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   // In a chat, the first theme means "the one in Settings", and its picture shows that one. In Settings it is plain.
   const look = (id: string) => {
@@ -946,13 +1005,34 @@ export function WallpaperSheet({
     return w && w.css !== "none" ? `${w.preview ?? w.css}, var(--background)` : "var(--background)";
   };
   const label = (id: string) => (id === "default" && chat ? t("thread.wallpaper.default") : wallpaperName(id, t));
+  const grid = "grid grid-cols-3 gap-x-2.5 gap-y-3.5 pt-1.5 min-[360px]:grid-cols-4 md:gap-x-3";
 
-  // WhatsApp's choices, in its order: the plain background, the doodles, a solid colour, then a photo of your own.
-  return (
-    <PickerSheet open={open} onClose={onClose} title={t("thread.wallpaper.title")}>
-      {picker.input}
+  // WhatsApp's choices, in its order: the plain background, the doodles, a solid colour, then the photos of your own.
+  const background = (
+    <>
+      <div className="mb-2 flex min-h-9 items-center gap-2">
+        {selecting ? (
+          <>
+            <span className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">
+              {t("thread.wallpaper.selected", { n: format.number(picked.length) })}
+            </span>
+            <Button variant="ghost" size="sm" onClick={stopSelecting}>
+              {t("thread.wallpaper.cancel")}
+            </Button>
+            <Button variant="danger" size="sm" disabled={picked.length === 0 || busy} onClick={removePicked}>
+              <Trash2 size={15} strokeWidth={1.9} /> {t("thread.wallpaper.deleteSelected", { n: format.number(picked.length) })}
+            </Button>
+          </>
+        ) : (
+          photos.length > 0 && (
+            <Button variant="glass" size="sm" className="ms-auto" onClick={() => setSelecting(true)}>
+              {t("thread.wallpaper.select")}
+            </Button>
+          )
+        )}
+      </div>
       {/* A little room above the first row, so a picked tile's ring and the focus ring are never cut by the sheet's edge. */}
-      <div role="group" aria-label={t("thread.wallpaper.title")} className="grid grid-cols-3 gap-x-2.5 gap-y-3.5 pt-1.5 min-[360px]:grid-cols-4 md:gap-x-3">
+      <div role="group" aria-label={t("thread.wallpaper.title")} data-bubble={bubbleDrawn} className={grid}>
         {WALLPAPERS.map((w) => (
           <ThemeTile
             key={w.id}
@@ -960,43 +1040,114 @@ export function WallpaperSheet({
             on={active === w.id}
             background={look(w.id)}
             data={w.id}
-            onClick={() => apply(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
+            disabled={selecting}
+            onClick={() => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
           >
             <MiniChat />
           </ThemeTile>
         ))}
-        <ThemeTile
-          label={photo ? t("settings.wallpaper.photo") : t("settings.wallpaper.upload")}
-          ariaLabel={photo ? t("settings.wallpaper.change") : t("settings.wallpaper.upload")}
-          on={!!photo}
-          dashed={!photo}
-          background={photo ? `url("${photo}") center / cover no-repeat, var(--background)` : undefined}
-          data="photo"
-          onClick={() => !busy && picker.open()}
-        >
-          {busy ? (
-            <span className="absolute inset-0 grid place-items-center bg-background/40 backdrop-blur-[2px]">
-              <Spinner size={20} />
-              <span className="sr-only">{t("settings.wallpaper.uploading")}</span>
-            </span>
-          ) : photo ? (
-            <MiniChat />
-          ) : (
-            <span className="absolute inset-0 grid place-items-center text-foreground/80">
-              <span className="grid size-9 place-items-center rounded-full bg-foreground/[0.08] transition-colors duration-base group-hover:bg-foreground/[0.12]">
-                <ImagePlus size={18} strokeWidth={1.8} />
+        <AnimatePresence initial={false}>
+          {photos.map((id, i) => {
+            const src = wallpaperPhoto(id) ?? "";
+            return (
+              <motion.div
+                key={id}
+                layout
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.6 }}
+                transition={spring}
+                className="min-w-0"
+              >
+                <ThemeTile
+                  label={t("settings.wallpaper.photo")}
+                  ariaLabel={t("thread.wallpaper.photoN", { n: format.number(i + 1) })}
+                  on={active === id}
+                  data={id}
+                  picked={selecting ? picked.includes(id) : undefined}
+                  background={`url("${src}") center / cover no-repeat, var(--background)`}
+                  onClick={() => (selecting ? toggle(id) : pickWall(id, t("settings.wallpaper.photoSet")))}
+                >
+                  <MiniChat />
+                </ThemeTile>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+        <motion.div layout className="min-w-0">
+          <ThemeTile
+            label={t("settings.wallpaper.upload")}
+            ariaLabel={t("settings.wallpaper.upload")}
+            on={false}
+            dashed
+            data="photo"
+            disabled={selecting || busy}
+            onClick={() => !busy && picker.open()}
+          >
+            {busy ? (
+              <span className="absolute inset-0 grid place-items-center bg-background/40 backdrop-blur-[2px]">
+                <Spinner size={20} />
+                <span className="sr-only">{t("settings.wallpaper.uploading")}</span>
               </span>
-            </span>
-          )}
-        </ThemeTile>
+            ) : (
+              <span className="absolute inset-0 grid place-items-center text-foreground/80">
+                <span className="grid size-9 place-items-center rounded-full bg-foreground/[0.08] transition-colors duration-base group-hover:bg-foreground/[0.12]">
+                  <ImagePlus size={18} strokeWidth={1.8} />
+                </span>
+              </span>
+            )}
+          </ThemeTile>
+        </motion.div>
       </div>
-      {photo && (
-        <div className="mt-4 flex justify-center">
-          <Button variant="danger" size="sm" disabled={busy} onClick={() => apply("default", t("settings.wallpaper.photoRemoved"))}>
-            <Trash2 size={15} strokeWidth={1.9} /> {t("settings.wallpaper.remove")}
-          </Button>
-        </div>
-      )}
+    </>
+  );
+
+  // The bubble styles: each one previewed in its own colours and shape, on the theme that is drawn now.
+  const bubbles = (
+    <>
+      <p className="mb-1 text-[12.5px] leading-relaxed text-muted-foreground">{t("thread.wallpaper.bubbleHint")}</p>
+      <div role="group" aria-label={t("thread.wallpaper.bubbleGroup")} className={grid}>
+        {chat && (
+          <ThemeTile bubble label={t("thread.wallpaper.default")} on={bubbleActive === "default"} background={look(drawnWall)} data="default" onClick={() => pickBubble("default")}>
+            <BubbleSample id={chatBubble(undefined, state.settings.bubbleDefault)} />
+          </ThemeTile>
+        )}
+        {BUBBLE_STYLES.map((id) => (
+          <ThemeTile key={id} bubble label={bubbleName(id, t)} on={bubbleActive === id} background={look(drawnWall)} data={id} onClick={() => pickBubble(id)}>
+            <BubbleSample id={id} />
+          </ThemeTile>
+        ))}
+      </div>
+    </>
+  );
+
+  return (
+    <PickerSheet
+      open={open}
+      onClose={() => {
+        stopSelecting();
+        onClose();
+      }}
+      title={t("thread.wallpaper.title")}
+    >
+      {picker.input}
+      <div className="mb-4">
+        <Segmented
+          id="theme-tab"
+          label={t("thread.wallpaper.tabs")}
+          value={tab}
+          onChange={setTab}
+          options={[
+            { value: "background", label: t("thread.wallpaper.tabBackground") },
+            { value: "chat", label: t("thread.wallpaper.tabChat") },
+          ]}
+        />
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={tab} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -4 }} transition={{ duration: 0.16 }}>
+          {tab === "background" ? background : bubbles}
+        </motion.div>
+      </AnimatePresence>
       <p className="mt-4 text-center text-[12.5px] leading-relaxed text-muted-foreground">{chat ? t("thread.wallpaper.chatOnly") : t("thread.wallpaper.defaultHint")}</p>
     </PickerSheet>
   );
@@ -1029,7 +1180,7 @@ async function wallpaperJpeg(file: File): Promise<Blob | null> {
 }
 
 // One theme in the chat-theme sheet: its picture and its name. The picked one is ringed inside its own edge (so nothing
-// is cut by the sheet) and carries a tick.
+// is cut by the sheet) and carries a tick. While several are being chosen (`picked` is set), it carries a check circle instead.
 function ThemeTile({
   label,
   ariaLabel,
@@ -1037,6 +1188,9 @@ function ThemeTile({
   dashed = false,
   background,
   data,
+  bubble = false,
+  disabled = false,
+  picked,
   onClick,
   children,
 }: {
@@ -1045,13 +1199,26 @@ function ThemeTile({
   on: boolean;
   dashed?: boolean;
   background?: string;
-  // The theme's id, on the button (data-theme-tile), for tests.
+  // The theme's id, on the button (data-theme-tile, or data-bubble-tile for a bubble style), for tests.
   data?: string;
+  bubble?: boolean;
+  disabled?: boolean;
+  picked?: boolean;
   onClick: () => void;
   children?: ReactNode;
 }) {
+  const selecting = picked !== undefined;
   return (
-    <button type="button" aria-pressed={dashed ? undefined : on} aria-label={ariaLabel} data-theme-tile={data} onClick={onClick} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px]">
+    <button
+      type="button"
+      aria-pressed={selecting ? picked : dashed ? undefined : on}
+      aria-label={ariaLabel}
+      disabled={disabled}
+      data-theme-tile={bubble ? undefined : data}
+      data-bubble-tile={bubble ? data : undefined}
+      onClick={onClick}
+      className={cn("group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px] disabled:cursor-default", disabled && "opacity-45")}
+    >
       <span
         className={cn(
           "relative block aspect-[3/4] w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.96]",
@@ -1060,7 +1227,7 @@ function ThemeTile({
         style={background ? { background } : undefined}
       >
         {children}
-        {on && (
+        {on && !selecting && (
           <>
             <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]" />
             <motion.span
@@ -1074,20 +1241,20 @@ function ThemeTile({
             </motion.span>
           </>
         )}
+        {selecting && (
+          <>
+            {picked && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]" />}
+            <span
+              aria-hidden
+              className={cn("absolute end-2 top-2 grid size-5 place-items-center rounded-full border-2 transition-colors duration-base", picked ? "metal border-transparent text-(--metal-text)" : "border-white bg-black/25")}
+            >
+              {picked && <Check size={12} strokeWidth={2.8} />}
+            </span>
+          </>
+        )}
       </span>
       <span className={cn("line-clamp-2 w-full text-center text-[12.5px] leading-tight", on ? "font-medium text-foreground" : "text-muted-foreground")}>{label}</span>
     </button>
-  );
-}
-
-// A chat in miniature on a theme: two messages in, one out, in the bubbles' own colours.
-function MiniChat() {
-  return (
-    <span aria-hidden className="absolute inset-x-2 bottom-2.5 flex flex-col gap-1.5">
-      <span className="h-3 w-[66%] rounded-[6px] rounded-es-[2px] bg-(--bubble-in) shadow-[0_1px_1px_rgb(0_0_0/0.06)]" />
-      <span className="ms-auto h-3 w-[54%] rounded-[6px] rounded-ee-[2px] bg-(--bubble-out)" />
-      <span className="h-3 w-[42%] rounded-[6px] rounded-es-[2px] bg-(--bubble-in) shadow-[0_1px_1px_rgb(0_0_0/0.06)]" />
-    </span>
   );
 }
 

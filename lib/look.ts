@@ -396,6 +396,18 @@ export function wallpaperPhoto(id: string | undefined): string | null {
   return m ? `/media/${m[1]}` : null;
 }
 
+export function isPhotoWallpaper(id: unknown): id is string {
+  return typeof id === "string" && PHOTO_WALLPAPER.test(id);
+}
+
+// The person's photos as chat themes, in the order they were added: the saved list, then any photo a chat or Settings
+// already uses (a photo from before the list existed), so none is lost.
+export function photoWallpapers(saved: string[] | undefined, used: (string | undefined)[]): string[] {
+  const out: string[] = [];
+  for (const id of [...(saved ?? []), ...used]) if (isPhotoWallpaper(id) && !out.includes(id)) out.push(id);
+  return out;
+}
+
 // The theme a chat should draw: built-in, one from before, or the person's own photo. A photo is softened toward the
 // page's background a little, so messages stay easy to read on any picture, and dimmed in the dark theme
 // (--wp-photo-dim, app/globals.css), as WhatsApp dims a wallpaper at night.

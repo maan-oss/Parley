@@ -580,4 +580,25 @@ export const sq: Translation<typeof en> = {
   "location.pinHint": "Drag the map until the pin is on the spot you want to send.", // en
   "location.sendSpot": "Send this spot", // en
   "location.pinned": "Pinned spot", // en
+  "wallpaper.tabs": "Theme sections", // en
+  "wallpaper.tabBackground": "Background", // en
+  "wallpaper.tabChat": "Chat", // en
+  "wallpaper.bubble.classic": "Classic", // en
+  "wallpaper.bubble.soft": "Soft", // en
+  "wallpaper.bubble.outline": "Outline", // en
+  "wallpaper.bubble.glass": "Glass", // en
+  "wallpaper.bubble.sharp": "Sharp", // en
+  "wallpaper.bubble.pill": "Pill", // en
+  "wallpaper.bubble.candy": "Candy", // en
+  "wallpaper.bubble.forest": "Forest", // en
+  "wallpaper.bubbleApplied": "{name} bubbles applied", // en
+  "wallpaper.bubbleGroup": "Bubble styles", // en
+  "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
+  "wallpaper.select": "Select", // en
+  "wallpaper.cancel": "Cancel", // en
+  "wallpaper.selected": "{n} selected", // en
+  "wallpaper.deleteSelected": "Delete ({n})", // en
+  "wallpaper.photosDeleted": "Photos deleted", // en
+  "wallpaper.photoN": "Photo {n}", // en
+  "wallpaper.summary": "{wall} · {bubble}", // en
 };

@@ -696,13 +696,12 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
   return (
     <div
       className={cn(
-        "relative min-w-0 rounded-[18px]",
-        // Depth: the outgoing bubble has a lit top edge, like the metal buttons; the incoming one a hairline edge.
-        mine
-          ? "bg-(--bubble-out) text-(--bubble-out-text) shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_2px_6px_rgb(31_29_26/0.1)]"
-          : "bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05),0_1px_2px_rgb(31_29_26/0.07)]",
-        // The tail's corner is square, so the tail runs straight out of it. Logical, so it mirrors in Arabic.
-        tail && (mine ? "rounded-se-none" : "rounded-ss-none"),
+        // The shape and the depth come from the chat's bubble style (lib/bubbles.ts, app/globals.css). Classic: the outgoing
+        // bubble has a lit top edge, like the metal buttons; the incoming one a hairline edge.
+        "relative min-w-0 rounded-(--bubble-radius) [backdrop-filter:var(--bubble-backdrop)]",
+        mine ? "bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]" : "bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]",
+        // The tail's corner is square (--bubble-corner), so the tail runs straight out of it. Logical, so it mirrors in Arabic.
+        tail && (mine ? "rounded-se-(--bubble-corner)" : "rounded-ss-(--bubble-corner)"),
         className,
       )}
     >
@@ -726,7 +725,7 @@ export function Tail({ mine }: { mine: boolean }) {
       data-tail
       viewBox="0 0 10 14"
       className={cn(
-        "pointer-events-none absolute top-0 h-3.5 w-2.5",
+        "pointer-events-none absolute top-0 h-3.5 w-2.5 [display:var(--bubble-tail)]",
         mine ? "-end-[9px] scale-x-[-1] rtl:scale-x-100 fill-(--bubble-out)" : "-start-[9px] rtl:scale-x-[-1] fill-(--bubble-in)",
       )}
     >
