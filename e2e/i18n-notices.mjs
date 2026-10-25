@@ -1,12 +1,12 @@
 // The lines Parley writes into chats, and the server's refusals, in each reader's own language. Ada uses
-// Parley in Hindi and Ben in Spanish. Ada makes a group with Cy, renames it and adds Ben; each line reads in
-// Hindi for her ("You…" lines for what she did) and in Spanish for Ben. Ada lets everyone edit the group's
+// Parley in Hindi and Ben in French. Ada makes a group with Cy, renames it and adds Ben; each line reads in
+// Hindi for her ("You…" lines for what she did) and in French for Ben. Ada lets everyone edit the group's
 // info, Ben opens the rename sheet, Ada takes it back, and Ben's save is refused: the refusal shows in
-// Spanish. Ben leaves; both see that in their own language, in the chat and in the chat list. A line saved
+// French. Ben leaves; both see that in their own language, in the chat and in the chat list. A line saved
 // before notices existed (words only) and one with a key this version doesn't know still show their words.
-// Switching Ada to Spanish turns the saved lines into Spanish, in the chat and in Download my data (whose field
+// Switching Ada to French turns the saved lines into French, in the chat and in Download my data (whose field
 // names stay English: they're data). Last, Ben links a new browser (in Hindi): the device's name reads
-// "Chrome en Linux" for him and "Linux पर Chrome" there. Editing old lines needs the test server's database:
+// "Chrome sur Linux" for him and "Linux पर Chrome" there. Editing old lines needs the test server's database:
 // set DATABASE_URL. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import { DB_URL, withDb } from "./support/db.mjs";
@@ -73,7 +73,7 @@ async function chooseLanguage(page, native, lang) {
 const lines = (page) => page.locator("[data-system-line]");
 const line = (page, text) => lines(page).filter({ hasText: text }).first();
 const lineTexts = async (page) => (await lines(page).allInnerTexts()).map((s) => s.trim());
-// English left behind. In Hindi any Latin word that isn't a name is; Spanish shares the alphabet, so there
+// English left behind. In Hindi any Latin word that isn't a name is; French shares the alphabet, so there
 // it's the English words of the lines themselves.
 const NAMES = new Set(["ada", "ben", "kitab", "club", "pathak"]);
 const latinIn = (texts) => [...new Set(texts.flatMap((s) => s.replaceAll(R, "").match(/[A-Za-z]{3,}/g) ?? []).filter((w) => !NAMES.has(w.toLowerCase())))];
@@ -124,8 +124,8 @@ try {
   await signUp(C, CY);
   await C.close();
   await chooseLanguage(A, "हिन्दी", "hi");
-  await chooseLanguage(B, "Español", "es");
-  log(true, "Ada uses Parley in Hindi, Ben in Spanish");
+  await chooseLanguage(B, "Français", "fr");
+  log(true, "Ada uses Parley in Hindi, Ben in French");
 
   // ----- 1. Ada makes a group with Cy, in Hindi -----
   await A.goto(`${BASE}/new/group`);
@@ -154,7 +154,11 @@ try {
   await addSheet.getByRole("textbox").fill(BEN.handle);
   // The sheet closes once the person is added. Leaving the page before that would lose the add.
   await addSheet.getByRole("button", { name: new RegExp(BEN.name) }).first().click();
+  // A group asks first, with Share recent messages (left at None here).
+  await A.getByRole("dialog", { name: `${benFirst} को जोड़ें?` }).getByRole("button", { name: "जोड़ें", exact: true }).click();
   await addSheet.waitFor({ state: "detached", timeout: T });
+  // The sheet closes before the add reaches the server, and leaving the page then loses it: wait for the toast that says it went.
+  await A.getByText(new RegExp(`आपने ${benFirst} को .+ में जोड़ा`)).first().waitFor({ timeout: T });
   await A.goto(groupUrl);
   await check("Ada's line: आपने ग्रुप का नाम बदला (you renamed)", line(A, "आपने ग्रुप का नाम बदला").waitFor({ timeout: T }));
   await check("Ada's line: आपने Ben को जोड़ा (you added Ben)", line(A, `आपने ${benFirst} को जोड़ा`).waitFor({ timeout: T }));
@@ -162,7 +166,7 @@ try {
   // Ada isn't Ben's contact, so the group opens on its safety card for him until he chooses Stay (its last button, after
   // Exit group).
   await B.locator("[data-safety-card]").getByRole("button").last().click();
-  await check("Ben's line: Ada te añadió (Ada added you)", line(B, `${adaFirst} te añadió`).waitFor({ timeout: T }));
+  await check("Ben's line: Ada vous a ajouté(e) (Ada added you)", line(B, `${adaFirst} vous a ajouté(e)`).waitFor({ timeout: T }));
 
   // ----- 4. A refusal, in Ben's language -----
   // Ada lets everyone edit the group's info; Ben opens the rename sheet; Ada takes it back; Ben saves.
@@ -177,36 +181,36 @@ try {
   };
   await rulesFor("सभी");
   await check(
-    "Ben's line: Ada cambió los ajustes del grupo: ahora todos los miembros pueden editar la info del grupo",
-    line(B, `${adaFirst} cambió los ajustes del grupo: ahora todos los miembros pueden editar la info del grupo`).waitFor({ timeout: T }),
+    "Ben's line: Ada a modifié les paramètres du groupe\u00a0: tous les membres peuvent désormais modifier les infos du groupe",
+    line(B, `${adaFirst} a modifié les paramètres du groupe\u00a0: tous les membres peuvent désormais modifier les infos du groupe`).waitFor({ timeout: T }),
   );
   await B.goto(`${groupUrl}/info`);
-  await B.getByRole("button", { name: "Editar el nombre del grupo", exact: true }).click();
-  const benSheet = B.getByRole("dialog", { name: "Nombre del grupo" });
+  await B.getByRole("button", { name: "Modifier le nom du groupe", exact: true }).click();
+  const benSheet = B.getByRole("dialog", { name: "Nom du groupe" });
   await benSheet.waitFor({ timeout: T });
   await rulesFor("सिर्फ़ एडमिन");
   // Ben's screen hears of the change (the rename control behind the sheet goes) before he saves.
-  await B.locator('button[aria-label="Editar el nombre del grupo"]').waitFor({ state: "detached", timeout: T });
-  await benSheet.getByLabel("Nombre del grupo").fill(`Hijack ${R}`);
-  await benSheet.getByRole("button", { name: "Guardar", exact: true }).click();
-  await check("the server refuses Ben's rename, and he reads why in Spanish", B.getByText("Solo los admins pueden editar la info de este grupo.", { exact: true }).waitFor({ timeout: T }));
-  await shot(B, "1-ben-refusal-es.png");
+  await B.locator('button[aria-label="Modifier le nom du groupe"]').waitFor({ state: "detached", timeout: T });
+  await benSheet.getByLabel("Nom du groupe").fill(`Hijack ${R}`);
+  await benSheet.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await check("the server refuses Ben's rename, and he reads why in French", B.getByText("Seuls les admins peuvent modifier les infos de ce groupe.", { exact: true }).waitFor({ timeout: T }));
+  await shot(B, "1-ben-refusal-fr.png");
   log((await B.getByText("Only admins can edit this group's info.", { exact: false }).count()) === 0, "no English in Ben's refusal");
   await B.goto(groupUrl);
   await check(
-    "Ben's line: … ahora solo los admins pueden editar la info del grupo",
-    line(B, `${adaFirst} cambió los ajustes del grupo: ahora solo los admins pueden editar la info del grupo`).waitFor({ timeout: T }),
+    "Ben's line: … seuls les admins peuvent désormais modifier les infos du groupe",
+    line(B, `${adaFirst} a modifié les paramètres du groupe\u00a0: seuls les admins peuvent désormais modifier les infos du groupe`).waitFor({ timeout: T }),
   );
   log((await lines(B).filter({ hasText: `Hijack ${R}` }).count()) === 0, "the refused name never reaches the group");
 
   // ----- 5. Ben leaves -----
   await B.goto(`${groupUrl}/info`);
-  await B.getByText("Salir del grupo", { exact: true }).click();
-  const exitSheet = B.getByRole("dialog", { name: "¿Salir de este grupo?" });
-  await exitSheet.getByRole("button", { name: "Salir del grupo", exact: true }).click();
+  await B.getByText("Quitter le groupe", { exact: true }).click();
+  const exitSheet = B.getByRole("dialog", { name: "Quitter ce groupe\u00a0?" });
+  await exitSheet.getByRole("button", { name: "Quitter le groupe", exact: true }).click();
   await B.goto(groupUrl);
-  await check("Ben's line: Saliste del grupo (you left)", line(B, "Saliste del grupo").waitFor({ timeout: T }));
-  log((await lines(B).filter({ hasText: "Saliste del grupo" }).count()) === 1, "Ben's copy has one line for his leaving, not two");
+  await check("Ben's line: Vous avez quitté le groupe (you left)", line(B, "Vous avez quitté le groupe").waitFor({ timeout: T }));
+  log((await lines(B).filter({ hasText: "Vous avez quitté le groupe" }).count()) === 1, "Ben's copy has one line for his leaving, not two");
   await A.goto(groupUrl);
   await check("Ada's line: Ben ने ग्रुप छोड़ दिया (Ben left)", line(A, `${benFirst} ने ग्रुप छोड़ दिया`).waitFor({ timeout: T }));
   await check(
@@ -215,7 +219,7 @@ try {
   );
   await check("Ada's own rule changes read “आपने ग्रुप की सेटिंग बदली…”", line(A, "आपने ग्रुप की सेटिंग बदली: अब सभी सदस्य इस ग्रुप की जानकारी बदल सकते हैं").waitFor({ timeout: T }));
   await shot(A, "2-ada-lines-hi.png");
-  await shot(B, "3-ben-lines-es.png");
+  await shot(B, "3-ben-lines-fr.png");
 
   const adaLines = await lineTexts(A);
   const benLines = await lineTexts(B);
@@ -243,13 +247,13 @@ try {
   }
 
   // ----- 7. The same saved lines follow a change of language -----
-  await chooseLanguage(A, "Español", "es");
+  await chooseLanguage(A, "Français", "fr");
   // The choice is saved in the background, and a full page load cancels a save still on its way. Wait for the server to
   // keep it before the page reloads, so the reload reads what was chosen.
-  await waitForLanguageStored(ADA.handle, "es");
+  await waitForLanguageStored(ADA.handle, "fr");
   await A.goto(groupUrl);
-  await check("switched to Spanish, Ada's rename line reads “Cambiaste el nombre del grupo”", line(A, "Cambiaste el nombre del grupo").waitFor({ timeout: T }));
-  await check("and Ben's leaving reads “Ben salió del grupo”", line(A, `${benFirst} salió del grupo`).waitFor({ timeout: T }));
+  await check("switched to French, Ada's rename line reads “Vous avez renommé le groupe”", line(A, "Vous avez renommé le groupe").waitFor({ timeout: T }));
+  await check("and Ben's leaving reads “Ben a quitté le groupe”", line(A, `${benFirst} a quitté le groupe`).waitFor({ timeout: T }));
 
   // ----- 8. Download my data: field names stay English (they're data), the lines are in Ada's language -----
   const zip = Buffer.from(await (await A.request.get(`${BASE}/api/export`)).body());
@@ -259,7 +263,7 @@ try {
   const data = JSON.parse(zip.subarray(start, start + zip.readUInt32LE(18)).toString("utf8"));
   const exported = (data.chats ?? []).find((c) => c.id === groupId)?.messages ?? [];
   const renamedLine = exported.find((m) => m.kind === "system" && m.notice?.key === "notices.renamedSecretYou");
-  log(renamedLine?.text === "Cambiaste el nombre del grupo", "the export writes the rename line in Ada's language (Spanish now)", renamedLine?.text ?? "missing");
+  log(renamedLine?.text === "Vous avez renommé le groupe", "the export writes the rename line in Ada's language (French now)", renamedLine?.text ?? "missing");
   // The new name is sealed, so the export carries the notice without the name in the clear.
   log(renamedLine !== undefined && !JSON.stringify(renamedLine.notice ?? {}).includes(RENAMED), "the export keeps the rename notice's key, and the sealed name stays out of it");
   if (DB_URL) log(exported.some((m) => m.text === `${benFirst} changed the group description (old line ${R})`), "an old line keeps its saved words in the export");
@@ -269,8 +273,8 @@ try {
 
   // ----- 9. Linking a new browser: the device's name in each language -----
   await B.goto(`${BASE}/settings/devices`);
-  await B.getByRole("button", { name: "Vincular un dispositivo nuevo", exact: true }).click();
-  const linkSheet = B.getByRole("dialog", { name: "Vincular un dispositivo nuevo" });
+  await B.getByRole("button", { name: "Associer un nouvel appareil", exact: true }).click();
+  const linkSheet = B.getByRole("dialog", { name: "Associer un nouvel appareil" });
   const holder = linkSheet.locator("[data-link-code]");
   await holder.waitFor({ timeout: T });
   const code = await holder.getAttribute("data-link-code");
@@ -286,10 +290,10 @@ try {
   const ask = B.getByRole("alertdialog");
   await ask.waitFor({ timeout: T });
   const askText = await ask.innerText();
-  log(askText.includes("Chrome en Linux") && !askText.includes("Chrome on Linux"), "Ben is asked about “Chrome en Linux”", askText.replace(/\s+/g, " ").slice(0, 140));
-  await ask.getByRole("button", { name: "No permitir", exact: true }).click();
-  await check("Ben's sheet says “Chrome en Linux no inició sesión.”", linkSheet.getByText("Chrome en Linux no inició sesión.", { exact: true }).waitFor({ timeout: T }));
-  await shot(B, "5-ben-device-es.png");
+  log(askText.includes("Chrome sur Linux") && !askText.includes("Chrome on Linux"), "Ben is asked about “Chrome sur Linux”", askText.replace(/\s+/g, " ").slice(0, 140));
+  await ask.getByRole("button", { name: "Ne pas autoriser", exact: true }).click();
+  await check("Ben's sheet says “Chrome sur Linux n’est pas connecté.”", linkSheet.getByText("Chrome sur Linux n’est pas connecté.", { exact: true }).waitFor({ timeout: T }));
+  await shot(B, "5-ben-device-fr.png");
   await ctxD.close();
 } catch (e) {
   log(false, "the run stopped early", e.message.split("\n")[0]);

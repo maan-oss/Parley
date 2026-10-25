@@ -193,7 +193,7 @@ function FavoriteRow({ entry, first, last, onMove, onRemove, onDragStart, onDrag
         aria-keyshortcuts="ArrowUp ArrowDown"
         onPointerDown={(e) => controls.start(e)}
         onKeyDown={onKey}
-        className="hit-area grid size-10 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] active:cursor-grabbing"
+        className="hit-area relative grid size-10 shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] active:cursor-grabbing"
       >
         <GripVertical size={18} aria-hidden />
       </button>
@@ -206,7 +206,7 @@ function FavoriteRow({ entry, first, last, onMove, onRemove, onDragStart, onDrag
         type="button"
         onClick={onRemove}
         aria-label={t("chats.favorites.removeOne", { name: entry.name })}
-        className={cn("hit-area grid size-8 shrink-0 place-items-center rounded-full bg-(--danger)/10 text-(--danger) transition-colors hover:bg-(--danger)/15")}
+        className={cn("hit-area relative grid size-8 shrink-0 place-items-center rounded-full bg-(--danger)/10 text-(--danger) transition-colors hover:bg-(--danger)/15")}
       >
         <Minus size={16} strokeWidth={2.4} aria-hidden />
       </button>

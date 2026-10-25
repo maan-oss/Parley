@@ -5,7 +5,7 @@
 // layout mirrors (checked by position, and in screenshots). He signs up, Settings → Languages is Arabic and
 // mirrored, a reload keeps it, and choosing English turns everything back. Signing in on Omar's phone as
 // Asha, with no language picked, uses her account's Hindi. Asha then picks Español on the sign-in screen
-// and signs in: that becomes her account's language, and her other open device turns Spanish live.
+// and signs in: that becomes her account's language, and her other open device turns French live.
 // Finally English is chosen from Settings and sticks. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -114,9 +114,9 @@ try {
   log(true, "signed up, the app is still Hindi (lang hi, dir ltr)");
 
   await A.goto(`${BASE}/settings/appearance`);
-  await check("Settings → Languages is in Hindi", A.getByRole("heading", { name: "भाषाएँ" }).waitFor({ timeout: T }));  const hiRow = A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio", { name: /हिन्दी/ });
+  await check("Settings → Languages is in Hindi", A.getByRole("heading", { name: "भाषाएँ", exact: true }).waitFor({ timeout: T }));  const hiRow = A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio", { name: /हिन्दी/ });
   log((await hiRow.getAttribute("aria-checked")) === "true", "the new account's language is Hindi, checked in the list");
-  log((await A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio").count()) === 68, "the list has all 68 languages");
+  log((await A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio").count()) === 5, "the list has the five shipped languages");
   const attrsA = await htmlAttrs(A);
   log(attrsA.lang === "hi" && attrsA.dir === "ltr", "the document has lang hi and dir ltr", JSON.stringify(attrsA));
   const devanagari = await A.evaluate(async () => {
@@ -171,9 +171,9 @@ try {
   log(true, "signed up, the app stays right to left");
 
   await B.goto(`${BASE}/settings/appearance`);
-  await check("Settings → Languages is in Arabic", B.getByRole("heading", { name: "اللغات" }).waitFor({ timeout: T }));
+  await check("Settings → Languages is in Arabic", B.getByRole("heading", { name: "اللغات", exact: true }).waitFor({ timeout: T }));
   const back = await box(B.getByRole("button", { name: "العودة إلى الإعدادات" }));
-  const title = await box(B.getByRole("heading", { name: "اللغات" }));
+  const title = await box(B.getByRole("heading", { name: "اللغات", exact: true }));
   log(back.x > title.x, "the back button sits on the right, before the title, as Arabic reads", `back x=${Math.round(back.x)}, title x=${Math.round(title.x)}`);
   const arRow = B.getByRole("radiogroup", { name: "اللغة" }).getByRole("radio", { name: /العربية/ });
   log((await arRow.getAttribute("aria-checked")) === "true", "Arabic is the checked language");
@@ -194,19 +194,19 @@ try {
   // A reload keeps the language: the account setting, drawn by the server.
   const servedSettings = await (await B.goto(`${BASE}/settings/appearance`)).text();
   log(/<html[^>]*\bdir="rtl"/.test(servedSettings) && servedSettings.includes("اللغات"), "a reload of Settings is served in Arabic, right to left");
-  await check("and shows Arabic after it loads", B.getByRole("heading", { name: "اللغات" }).waitFor({ timeout: T }));
+  await check("and shows Arabic after it loads", B.getByRole("heading", { name: "اللغات", exact: true }).waitFor({ timeout: T }));
 
   // Back to English.
   await B.getByRole("radiogroup", { name: "اللغة" }).getByRole("radio", { name: /English/ }).click();
-  await check("choosing English turns the screen back at once", B.getByRole("heading", { name: "Languages" }).waitFor({ timeout: T }));
+  await check("choosing English turns the screen back at once", B.getByRole("heading", { name: "Languages", exact: true }).waitFor({ timeout: T }));
   await expectHtml(B, "en-AU", "ltr");
   log(true, "the document is English, left to right, again");
   await B.waitForTimeout(500);
   await B.reload();
-  await check("and English survives a reload", B.getByRole("heading", { name: "Languages" }).waitFor({ timeout: T }));
+  await check("and English survives a reload", B.getByRole("heading", { name: "Languages", exact: true }).waitFor({ timeout: T }));
   log((await langCookie(ctxB)) === "en", "the cookie follows the account setting", await langCookie(ctxB));
   const backEn = await box(B.getByRole("button", { name: "Back to settings" }));
-  const titleEn = await box(B.getByRole("heading", { name: "Languages" }));
+  const titleEn = await box(B.getByRole("heading", { name: "Languages", exact: true }));
   log(backEn.x < titleEn.x, "and the header reads left to right again");
   await shot(B, "10-english-again.png");
 
@@ -225,29 +225,29 @@ try {
   await expectHtml(B, "hi", "ltr");
   log(true, "signing in as Asha with no language picked uses her account's Hindi");
   await B.goto(`${BASE}/settings/appearance`);
-  await check("her settings open in Hindi on this phone too", B.getByRole("heading", { name: "भाषाएँ" }).waitFor({ timeout: T }));
+  await check("her settings open in Hindi on this phone too", B.getByRole("heading", { name: "भाषाएँ", exact: true }).waitFor({ timeout: T }));
   log((await langCookie(ctxB)) === "hi", "and this browser's cookie now says Hindi");
 
   // A language picked on the sign-in screen becomes the account's, and reaches her other device live.
-  await pickWelcomeLanguage(A, "Español");
-  await check("Asha's sign-in screen turns Spanish", A.getByRole("button", { name: "Iniciar sesión", exact: true }).waitFor({ timeout: T }));
-  await A.getByLabel("Nombre de usuario", { exact: true }).fill(ASHA.handle);
-  await A.getByLabel("Contraseña", { exact: true }).fill(ASHA.pw);
+  await pickWelcomeLanguage(A, "Français");
+  await check("Asha's sign-in screen turns French", A.getByRole("button", { name: "Se connecter", exact: true }).waitFor({ timeout: T }));
+  await A.getByLabel("Nom d’utilisateur", { exact: true }).fill(ASHA.handle);
+  await A.getByLabel("Mot de passe", { exact: true }).fill(ASHA.pw);
   await A.locator("form button[type=submit]").click();
   await A.waitForURL("**/chats", { timeout: T });
   await A.goto(`${BASE}/settings/appearance`);
-  await check("signed in, her account is now Spanish", A.getByRole("heading", { name: "Idiomas" }).waitFor({ timeout: T }));
-  await check("and her phone, open on Settings, turned Spanish without a reload", B.getByRole("heading", { name: "Idiomas" }).waitFor({ timeout: T }));
+  await check("signed in, her account is now French", A.getByRole("heading", { name: "Langues", exact: true }).waitFor({ timeout: T }));
+  await check("and her phone, open on Settings, turned French without a reload", B.getByRole("heading", { name: "Langues", exact: true }).waitFor({ timeout: T }));
   const attrsB = await htmlAttrs(B);
-  log(attrsB.lang === "es" && attrsB.dir === "ltr", "with the document's lang following", JSON.stringify(attrsB));
+  log(attrsB.lang === "fr" && attrsB.dir === "ltr", "with the document's lang following", JSON.stringify(attrsB));
 
   // ----- 5. English from Settings -----
-  await A.getByRole("radiogroup", { name: "Idioma" }).getByRole("radio", { name: /English/ }).click();
-  await check("choosing English in Settings changes the app at once", A.getByRole("heading", { name: "Languages" }).waitFor({ timeout: T }));
-  await check("on both of her devices", B.getByRole("heading", { name: "Languages" }).waitFor({ timeout: T }));
+  await A.getByRole("radiogroup", { name: "Langue" }).getByRole("radio", { name: /English/ }).click();
+  await check("choosing English in Settings changes the app at once", A.getByRole("heading", { name: "Languages", exact: true }).waitFor({ timeout: T }));
+  await check("on both of her devices", B.getByRole("heading", { name: "Languages", exact: true }).waitFor({ timeout: T }));
   await A.waitForTimeout(500);
   await A.reload();
-  await check("and stays English after a reload", A.getByRole("heading", { name: "Languages" }).waitFor({ timeout: T }));
+  await check("and stays English after a reload", A.getByRole("heading", { name: "Languages", exact: true }).waitFor({ timeout: T }));
   const finalA = await htmlAttrs(A);
   log(finalA.lang === "en-AU" && finalA.dir === "ltr", "the document is back to lang en-AU, dir ltr", JSON.stringify(finalA));
 } catch (err) {

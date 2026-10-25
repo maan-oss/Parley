@@ -119,7 +119,7 @@ const L = {
     notifications: { title: "Notifications", desktop: "Alertes sur ordinateur", closed: "Alertes quand Parley est fermé", sounds: "Sons", tone: "Son des messages", glass: /^Cristal/, play: "Écouter Cristal" },
     appearance: { title: "Langues", theme: "Thème" },
     accessibility: { title: "Accessibilité", motion: "Réduire les animations", size: "Taille du texte", larger: "Grande" },
-    storage: { title: "Vos données", saved: "Enregistré pour votre compte", texts: "Messages texte", download: /^Télécharger mes données/ },
+    storage: { title: "Vos données", saved: "Enregistré pour votre compte", texts: "Messages texte", download: /^Télécharger mes données/, action: "Télécharger" },
     help: { title: "Aide et informations", again: /^Configurer Parley à nouveau/, faq: /^Comment trouver quelqu’un/, questions: "Questions fréquentes", keys: /^Raccourcis clavier/ },
     updates: { title: "Actualités", add: "Ajouter à mon statut", text: "Texte du statut", share: "Partager le statut", one: "1 statut ·", mine: "Mon statut, 1 statut", viewer: `Statut de ${FLEUR.name}`, noViews: "Pas encore de vues", close: "Fermer les statuts", theirs: new RegExp(`^${RAVI.name}\\s: `), status: "Bonjour de Paris" },
     broadcast: { title: "Nouvelle liste de diffusion", zero: "0 sur 256 sélectionnés", one: "1 sur 256 sélectionnés", next: "Suivant", name: "Nom de la liste", create: "Créer la liste de diffusion", empty: "Rien d’envoyé pour l’instant", info: "Infos de la liste de diffusion", subtitle: "Liste de diffusion · 1 destinataire", list: "Famille" },
@@ -137,7 +137,7 @@ const L = {
     notifications: { title: "नोटिफ़िकेशन", desktop: "डेस्कटॉप नोटिफ़िकेशन", closed: "Parley बंद होने पर नोटिफ़िकेशन", sounds: "आवाज़", tone: "मैसेज टोन", glass: /^ग्लास/, play: "ग्लास चलाएँ" },
     appearance: { title: "भाषाएँ", theme: "थीम" },
     accessibility: { title: "सुलभता", motion: "एनिमेशन कम करें", size: "टेक्स्ट का साइज़", larger: "बड़ा" },
-    storage: { title: "आपका डेटा", saved: "आपके खाते में सेव", texts: "टेक्स्ट मैसेज", download: /^मेरा डेटा डाउनलोड करें/ },
+    storage: { title: "आपका डेटा", saved: "आपके खाते में सेव", texts: "टेक्स्ट मैसेज", download: /^मेरा डेटा डाउनलोड करें/, action: "डाउनलोड करें" },
     help: { title: "मदद और जानकारी", again: /^Parley फिर से सेट अप करें/, faq: /^मैं किसी को कैसे ढूँढूँ/, questions: "आम सवाल", keys: /^कीबोर्ड शॉर्टकट/ },
     updates: { title: "अपडेट", add: "मेरे स्टेटस में जोड़ें", text: "स्टेटस का टेक्स्ट", share: "अपडेट शेयर करें", one: "1 अपडेट ·", mine: "मेरा स्टेटस, 1 अपडेट", viewer: `${RAVI.name} का अपडेट`, noViews: "अभी किसी ने नहीं देखा", close: "अपडेट बंद करें", theirs: new RegExp(`^${FLEUR.name}: `), status: "दिल्ली से नमस्ते" },
     broadcast: { title: "नई ब्रॉडकास्ट लिस्ट", zero: "256 में से 0 चुने गए", one: "256 में से 1 चुने गए", next: "आगे", name: "लिस्ट का नाम", create: "ब्रॉडकास्ट लिस्ट बनाएँ", empty: "अभी कुछ नहीं भेजा गया", info: "ब्रॉडकास्ट लिस्ट की जानकारी", subtitle: "ब्रॉडकास्ट लिस्ट · 1 प्राप्तकर्ता", list: "परिवार" },
@@ -272,7 +272,8 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: Your data heading`, sectionHeading(s.storage.title).waitFor({ timeout: T }));
   await check(`${lang}: saved-for-your-account group`, page.getByRole("heading", { name: s.storage.saved, exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: text messages row`, page.getByText(s.storage.texts, { exact: true }).waitFor({ timeout: T }));
-  await check(`${lang}: download button`, page.getByRole("button", { name: s.storage.download }).waitFor({ timeout: T }));
+  await check(`${lang}: download row`, page.getByText(s.storage.download).first().waitFor({ timeout: T }));
+  await check(`${lang}: download button`, page.getByRole("button", { name: s.storage.action, exact: true }).waitFor({ timeout: T }));
   await noEnglish(page, lang, "Your data");
 
   // Help

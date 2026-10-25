@@ -142,10 +142,9 @@ async function inSheet(page, row, fn) {
 
 // Picks an area by typing it and choosing the first place found. The area is saved when the place is picked.
 async function setArea(page, query, label) {
+  // The places come as the text is typed (there is no Search button to press).
   await typeText(page.getByPlaceholder("Town, area or city"), query);
-  await press(page, page.getByRole("button", { name: "Search", exact: true }), () =>
-    page.getByRole("button", { name: label }).waitFor({ timeout: 8000 }),
-  );
+  await page.getByRole("button", { name: label }).waitFor({ timeout: 8000 });
   await press(
     page,
     page.getByRole("button", { name: label }),

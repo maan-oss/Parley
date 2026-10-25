@@ -1610,7 +1610,7 @@ export function PhotoEditor({
                       aria-label={t("media.editor.penWidth", { n: i + 1 })}
                       title={t("media.editor.penWidth", { n: i + 1 })}
                       onClick={() => setPen((p) => ({ ...p, size: w }))}
-                      className={cn("hit-area grid size-10 shrink-0 place-items-center rounded-full transition-colors focus-light", on ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
+                      className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-colors focus-light", on ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
                     >
                       <span aria-hidden className="block rounded-full bg-current" style={{ width: w, height: w }} />
                     </button>
@@ -1804,7 +1804,7 @@ export function PhotoEditor({
                 title={t("media.editor.textBox")}
                 aria-pressed={typing.style === "box"}
                 onClick={() => setTyping((ty) => (ty ? { ...ty, style: ty.style === "box" ? "plain" : "box" } : ty))}
-                className={cn("hit-area grid h-10 min-w-10 shrink-0 place-items-center rounded-full px-2.5 transition-colors focus-light", typing.style === "box" ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
+                className={cn("hit-area relative grid h-10 min-w-10 shrink-0 place-items-center rounded-full px-2.5 transition-colors focus-light", typing.style === "box" ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
               >
                 <Type size={17} strokeWidth={2.1} />
               </button>
@@ -1818,7 +1818,7 @@ export function PhotoEditor({
                     aria-label={t(`media.editor.font.${f.key}`)}
                     title={t(`media.editor.font.${f.key}`)}
                     onClick={() => setTyping((ty) => (ty ? { ...ty, font: f.key } : ty))}
-                    className={cn("hit-area grid h-10 min-w-10 shrink-0 place-items-center rounded-full px-2.5 text-[18px] leading-none transition-colors focus-light", on ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
+                    className={cn("hit-area relative grid h-10 min-w-10 shrink-0 place-items-center rounded-full px-2.5 text-[18px] leading-none transition-colors focus-light", on ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
                     style={{ fontFamily: fontFamilyOf(f.key, family), fontWeight: 700 }}
                   >
                     Aa

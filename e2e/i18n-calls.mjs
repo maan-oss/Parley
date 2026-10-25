@@ -1,4 +1,4 @@
-// Calls in other languages, across two browsers. Sofia (a computer) uses Parley in Spanish and Layla (a phone)
+// Calls in other languages, across two browsers. Sofia (a computer) uses Parley in French and Layla (a phone)
 // in Arabic. Sofia rings Layla with a voice call from the Calls tab; Layla answers on the Arabic ring screen.
 // Then Layla rings Sofia back with a video call from her call log's menu, and Sofia answers. Each books a
 // scheduled call, and each opens the call log. Along the way the main labels are found by role in each
@@ -88,7 +88,7 @@ async function englishLeft(scope, names) {
   return [...words];
 }
 
-// Spanish is written in Latin letters too, so there the check is for the English words these screens used
+// French is written in Latin letters too, so there the check is for the English words these screens used
 // (not role names such as "link" or "log", which the snapshot prints).
 const ENGLISH = ["Call", "Calls", "call", "Recent", "Incoming", "Outgoing", "Missed", "missed", "Schedule", "scheduled", "Upcoming", "Keypad", "New", "Join", "Share", "Link", "Voice", "Favorites", "Filter", "All", "options", "Today", "Tomorrow", "Done", "Mute", "camera", "screen", "Ringing", "ended", "Delete"];
 async function englishWords(scope) {
@@ -107,35 +107,35 @@ const names = [SOFIA.name, LAYLA.name, SOFIA.handle, LAYLA.handle];
 try {
   await signUp(A, SOFIA);
   await signUp(B, LAYLA);
-  await chooseLanguage(A, "Español", "es", "ltr");
-  log(true, "Sofia's Parley is in Spanish");
+  await chooseLanguage(A, "Français", "fr", "ltr");
+  log(true, "Sofia's Parley is in French");
   await chooseLanguage(B, "العربية", "ar", "rtl");
   log(true, "Layla's Parley is in Arabic (dir rtl)");
 
   // They become contacts: Sofia starts a chat with Layla.
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Nombre, usuario o teléfono").fill(LAYLA.handle);
+  await A.getByPlaceholder("Nom, nom d’utilisateur ou téléphone").fill(LAYLA.handle);
   await A.locator(`button:has-text("${LAYLA.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
 
   // ----- 1. A voice call: Sofia rings Layla from the Calls tab -----
   await A.goto(`${BASE}/calls`);
-  await check("Sofia's Calls tab is titled Llamadas", A.getByRole("heading", { name: "Llamadas", exact: true }).waitFor({ timeout: T }));
-  for (const name of ["Nueva llamada", "Opciones del registro de llamadas"]) {
+  await check("Sofia's Calls tab is titled Appels", A.getByRole("heading", { name: "Appels", exact: true }).waitFor({ timeout: T }));
+  for (const name of ["Nouvel appel", "Options du journal d’appels"]) {
     await check(`Calls header button “${name}”`, A.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   }
   // Scheduling and the keypad live in the options menu.
-  await A.getByRole("button", { name: "Opciones del registro de llamadas", exact: true }).click();
-  await check("the options menu offers Programar una llamada and Abrir teclado", A.getByRole("menuitem", { name: "Programar una llamada", exact: true }).waitFor({ timeout: T }));
-  await check("with Abrir teclado", A.getByRole("menuitem", { name: "Abrir teclado", exact: true }).waitFor({ timeout: T }));
+  await A.getByRole("button", { name: "Options du journal d’appels", exact: true }).click();
+  await check("the options menu offers Programmer un appel and Ouvrir le clavier", A.getByRole("menuitem", { name: "Programmer un appel", exact: true }).waitFor({ timeout: T }));
+  await check("with Ouvrir le clavier", A.getByRole("menuitem", { name: "Ouvrir le clavier", exact: true }).waitFor({ timeout: T }));
   await A.keyboard.press("Escape");
-  await check("the call filter is in Spanish", A.getByRole("tablist", { name: "Filtrar llamadas" }).getByRole("tab", { name: "Perdidas" }).waitFor({ timeout: T }));
-  await A.getByRole("button", { name: "Nueva llamada", exact: true }).click();
-  await check("the picker is titled Llamar a alguien", A.getByRole("dialog", { name: "Llamar a alguien" }).waitFor({ timeout: T }));
+  await check("the call filter is in French", A.getByRole("tablist", { name: "Filtrer les appels" }).getByRole("tab", { name: "Manqués" }).waitFor({ timeout: T }));
+  await A.getByRole("button", { name: "Nouvel appel", exact: true }).click();
+  await check("the picker is titled Appeler quelqu’un", A.getByRole("dialog", { name: "Appeler quelqu’un" }).waitFor({ timeout: T }));
   await A.locator(`button:has-text("${LAYLA.name}")`).last().click();
   await A.waitForURL(/\/call\//, { timeout: T });
-  await check("Sofia's call screen says Sonando…", A.getByRole("status").filter({ hasText: "Sonando…" }).first().waitFor({ timeout: T }));
-  for (const name of ["Silenciar", "Activar cámara", "Compartir pantalla", "Cancelar llamada", "Minimizar llamada"]) {
+  await check("Sofia's call screen says Sonnerie…", A.getByRole("status").filter({ hasText: "Sonnerie…" }).first().waitFor({ timeout: T }));
+  for (const name of ["Couper le micro", "Activer la caméra", "Partager l’écran", "Annuler l’appel", "Réduire l’appel"]) {
     await check(`call control “${name}”`, A.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   }
 
@@ -149,8 +149,8 @@ try {
   await ring.getByRole("button", { name: "قبول", exact: true }).click();
   await B.waitForURL(/\/call\//, { timeout: T });
 
-  const endA = A.getByRole("button", { name: "Finalizar llamada", exact: true });
-  await check("once connected, Sofia can Finalizar llamada", endA.waitFor({ timeout: T }));
+  const endA = A.getByRole("button", { name: "Raccrocher", exact: true });
+  await check("once connected, Sofia can Raccrocher", endA.waitFor({ timeout: T }));
   await A.waitForFunction(() => [...document.querySelectorAll('[role="status"]')].some((e) => /^\d+:\d\d$/.test(e.textContent.trim())), null, { timeout: T }).then(
     () => log(true, "Sofia's call time ticks (0:0x)"),
     () => log(false, "Sofia's call time ticks (0:0x)"),
@@ -184,9 +184,9 @@ try {
   log(left.length === 0, "no English on Layla's call screen", left.join(", "));
 
   await endA.click();
-  await check("Sofia sees Llamada finalizada", A.getByRole("status").filter({ hasText: "Llamada finalizada" }).first().waitFor({ timeout: T }));
+  await check("Sofia sees Appel terminé", A.getByRole("status").filter({ hasText: "Appel terminé" }).first().waitFor({ timeout: T }));
   await check("Layla sees انتهت المكالمة", B.getByRole("status").filter({ hasText: "انتهت المكالمة" }).first().waitFor({ timeout: T }));
-  await A.getByRole("button", { name: "Listo", exact: true }).click();
+  await A.getByRole("button", { name: "Terminé", exact: true }).click();
   await A.waitForURL("**/calls", { timeout: T });
   await B.getByRole("button", { name: "تم", exact: true }).click();
   await B.waitForURL("**/calls", { timeout: T });
@@ -202,12 +202,12 @@ try {
   await check("the call log menu is in Arabic", menuB.getByRole("menuitem", { name: "حذف من سجل المكالمات" }).waitFor({ timeout: T }));
   await menuB.getByRole("menuitem", { name: "مكالمة فيديو", exact: true }).click();
   await B.waitForURL(/\/call\/.*media=video/, { timeout: T });
-  const ringA = A.getByRole("dialog", { name: "Llamada entrante" });
-  await check("Sofia's ring says Videollamada entrante", ringA.getByText("Videollamada entrante", { exact: true }).waitFor({ timeout: T }));
-  await ringA.getByRole("button", { name: "Aceptar", exact: true }).click();
+  const ringA = A.getByRole("dialog", { name: "Appel entrant" });
+  await check("Sofia's ring says Appel vidéo entrant", ringA.getByText("Appel vidéo entrant", { exact: true }).waitFor({ timeout: T }));
+  await ringA.getByRole("button", { name: "Accepter", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   await check("on video, Layla's camera button says إيقاف الكاميرا", B.getByRole("button", { name: "إيقاف الكاميرا", exact: true }).waitFor({ timeout: T }));
-  await check("and Sofia's says Desactivar cámara", A.getByRole("button", { name: "Desactivar cámara", exact: true }).waitFor({ timeout: T }));
+  await check("and Sofia's says Désactiver la caméra", A.getByRole("button", { name: "Désactiver la caméra", exact: true }).waitFor({ timeout: T }));
   await check("Layla sees her own video, labelled in Arabic", B.getByLabel("الفيديو الخاص بك", { exact: true }).waitFor({ timeout: T }));
   const selfBox = await box(B.getByLabel("الفيديو الخاص بك", { exact: true }));
   log(selfBox.x < 195, "Layla's own video floats at the left (the end side)", `x=${Math.round(selfBox.x)}`);
@@ -215,30 +215,30 @@ try {
   await shot(B, "04-arabic-video-call.png");
   await shot(A, "05-spanish-video-call.png");
   await B.getByRole("button", { name: "إنهاء المكالمة", exact: true }).click();
-  await check("the video call ends for Sofia", A.getByRole("status").filter({ hasText: "Llamada finalizada" }).first().waitFor({ timeout: T }));
-  await A.getByRole("button", { name: "Listo", exact: true }).click();
+  await check("the video call ends for Sofia", A.getByRole("status").filter({ hasText: "Appel terminé" }).first().waitFor({ timeout: T }));
+  await A.getByRole("button", { name: "Terminé", exact: true }).click();
   await B.getByRole("button", { name: "تم", exact: true }).click();
 
   // ----- 3. A scheduled call, booked in each language -----
   await A.waitForURL("**/calls", { timeout: T });
-  await A.getByRole("button", { name: "Opciones del registro de llamadas", exact: true }).click();
-  await A.getByRole("menuitem", { name: "Programar una llamada", exact: true }).click();
-  const sheetA = A.getByRole("dialog", { name: "Programar una llamada" });
-  await check("Sofia's schedule sheet is in Spanish", sheetA.waitFor({ timeout: T }));
+  await A.getByRole("button", { name: "Options du journal d’appels", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Programmer un appel", exact: true }).click();
+  const sheetA = A.getByRole("dialog", { name: "Programmer un appel" });
+  await check("Sofia's schedule sheet is in French", sheetA.waitFor({ timeout: T }));
   // The Calls tab's sheet (calls.tsx) has a person, the call type, a month calendar and the time. Its call type has no heading
   // of its own: the choice is labelled by the tab list below.
-  for (const label of ["Con", "Día", "Hora"]) {
+  for (const label of ["Avec", "Jour", "Heure"]) {
     await check(`schedule label “${label}”`, sheetA.getByRole("heading", { name: label, exact: true }).waitFor({ timeout: T }));
   }
-  await check("the call type reads Voz / Video", sheetA.getByRole("tablist", { name: "Tipo de llamada" }).getByRole("tab", { name: "Voz" }).waitFor({ timeout: T }));
+  await check("the call type reads Voz / Video", sheetA.getByRole("tablist", { name: "Type d’appel" }).getByRole("tab", { name: "Vocal" }).waitFor({ timeout: T }));
   // Days are named by their weekday and long date in the language (calls.tsx longDay): today's cell on the month calendar.
-  const todayEs = await A.evaluate(() => new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long" }).format(new Date()));
-  await check("today's day is named in Spanish on the calendar", sheetA.getByRole("button", { name: new RegExp(`^${todayEs}`) }).first().waitFor({ timeout: T }));
+  const todayFr = await A.evaluate(() => new Intl.DateTimeFormat("fr", { weekday: "long", day: "numeric", month: "long" }).format(new Date()));
+  await check("today's day is named in French on the calendar", sheetA.getByRole("button", { name: new RegExp(`^${todayFr}`) }).first().waitFor({ timeout: T }));
   await shot(A, "06-spanish-schedule.png");
-  await sheetA.getByRole("button", { name: "Programar llamada", exact: true }).click();
-  const upcomingA = A.getByRole("region", { name: "Próximas llamadas" });
-  await check("the booked call shows under Próximas llamadas", upcomingA.waitFor({ timeout: T }));
-  await check("counted as 1 programada", upcomingA.getByText("1 programada", { exact: true }).waitFor({ timeout: T }));
+  await sheetA.getByRole("button", { name: "Programmer l’appel", exact: true }).click();
+  const upcomingA = A.getByRole("region", { name: "Appels à venir" });
+  await check("the booked call shows under Appels à venir", upcomingA.waitFor({ timeout: T }));
+  await check("counted as 1 programmé", upcomingA.getByText("1 programmé", { exact: true }).waitFor({ timeout: T }));
 
   await B.waitForURL("**/calls", { timeout: T });
   await B.getByRole("button", { name: "خيارات سجل المكالمات", exact: true }).click();
@@ -268,17 +268,17 @@ try {
 
   // ----- 4. The call log in each language -----
   await A.goto(`${BASE}/calls`);
-  await check("Sofia's log has its Recientes heading", A.getByRole("heading", { name: "Recientes", exact: true }).waitFor({ timeout: T }));
+  await check("Sofia's log has its Récents heading", A.getByRole("heading", { name: "Récents", exact: true }).waitFor({ timeout: T }));
   const rowsA = A.locator("li").filter({ hasText: LAYLA.name });
-  await check("her outgoing voice call reads Saliente", rowsA.filter({ hasText: "Saliente" }).first().waitFor({ timeout: T }));
-  await check("her incoming video call reads Entrante", rowsA.filter({ hasText: "Entrante" }).first().waitFor({ timeout: T }));
-  await check("the row's button says Videollamada a Layla Hassan", A.getByRole("button", { name: `Videollamada a ${LAYLA.name}`, exact: true }).first().waitFor({ timeout: T }));
+  await check("her outgoing voice call reads Sortant", rowsA.filter({ hasText: "Sortant" }).first().waitFor({ timeout: T }));
+  await check("her incoming video call reads Entrant", rowsA.filter({ hasText: "Entrant" }).first().waitFor({ timeout: T }));
+  await check("the row's button says Appeler Layla Hassan en vidéo", A.getByRole("button", { name: `Appeler ${LAYLA.name} en vidéo`, exact: true }).first().waitFor({ timeout: T }));
   await A.waitForTimeout(400);
   left = await englishWords(A.locator("body"));
   log(left.length === 0, "no English on Sofia's Calls tab", left.join(", "));
   await shot(A, "08-spanish-calls-tab.png");
-  await A.getByRole("button", { name: "Opciones del registro de llamadas", exact: true }).click();
-  await check("the log menu is in Spanish", A.getByRole("menu").getByRole("menuitem", { name: "Borrar registro de llamadas" }).waitFor({ timeout: T }));
+  await A.getByRole("button", { name: "Options du journal d’appels", exact: true }).click();
+  await check("the log menu is in French", A.getByRole("menu").getByRole("menuitem", { name: "Effacer le journal d’appels" }).waitFor({ timeout: T }));
   await A.keyboard.press("Escape");
 
   await B.goto(`${BASE}/calls`);

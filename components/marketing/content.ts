@@ -14,7 +14,7 @@ export const STATS = [
   { value: "100", label: "photos in one album" },
   { value: "100 MB", label: "for a video, sent in parts" },
   { value: "60 h", label: "to delete a message for everyone" },
-  { value: "68", label: "languages, five of them written right to left" },
+  { value: "5", label: "languages, one of them written right to left" },
 ];
 
 // The topic of each question in FAQ, in the same order.
@@ -91,7 +91,7 @@ export const PROOF = [
   "Passkeys and two-step sign-in",
   "Any modern browser, on a phone or a computer",
   "Installs to your home screen",
-  "68 languages, from Afrikaans to Zulu",
+  "Five languages, Arabic written right to left",
 ] as const;
 
 export interface FeatureCard {
@@ -226,7 +226,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Which languages are there?",
-    a: "68, from Afrikaans to Zulu. Arabic, Hebrew, Persian, Pashto and Urdu run right to left, with the layout mirrored. The translations are machine-assisted, so check anything important.",
+    a: "Five: English, Hindi, Gujarati, French and Arabic. Arabic runs right to left, with the layout mirrored. The translations are machine-assisted, so check anything important.",
   },
 ];
 
@@ -276,7 +276,7 @@ export function searchEntries(): SearchEntry[] {
     { href: "/features", label: "Every part of Parley", group: "Page", keywords: "features chats calls photos privacy controls" },
     { href: "/how-it-works", label: "How a message travels", group: "Page", keywords: "encryption sealed server devices" },
     { href: "/get", label: "Get Parley on your devices", group: "Page", keywords: "iphone android computer home screen install" },
-    { href: "/languages", label: "68 languages", group: "Page", keywords: "english hindi spanish french portuguese arabic hebrew german chinese japanese translation" },
+    { href: "/languages", label: "Five languages", group: "Page", keywords: "english hindi gujarati french arabic translation" },
     { href: "/faq", label: "All questions, by topic", group: "Page" },
     { href: "/privacy", label: "Privacy details and cookies", group: "Page" },
     { href: "/contact", label: "Contact and help", group: "Page", keywords: "support report a bug feedback" },

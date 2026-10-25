@@ -712,6 +712,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         const before = changes.current;
         const answer = await fetchDelta(cursorRef.current, haveOf(stateRef.current));
         if (answer.kind === "signed-out") {
+          // A guest's sync is always refused (app/api/sync/route.ts): the guest's session is still good, so it isn't over.
+          if (stateRef.current.me.guest) return;
           // The session is over: what this device keeps for it goes, as at sign-out.
           if (signingOut()) return;
           await clearDeviceCopy().catch(() => undefined);

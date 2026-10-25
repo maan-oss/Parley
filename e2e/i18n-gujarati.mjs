@@ -116,7 +116,8 @@ try {
   await A.reload();
   await A.getByRole("heading", { name: "સેટિંગ્સ", exact: true }).first().waitFor({ timeout: T }).catch(() => {});
   await A.goto(`${BASE}/settings`);
-  log((await A.getByRole("heading", { name: "સેટિંગ્સ", exact: true }).count()) > 0, "after a reload, the screens are still in Gujarati");
+  // Waits for the page to draw: a count taken straight after the navigation can run before the heading is there.
+  log(await A.getByRole("heading", { name: "સેટિંગ્સ", exact: true }).first().waitFor({ timeout: T }).then(() => true, () => false), "after a reload, the screens are still in Gujarati");
 
   // English words left on the settings and chat screens.
   await A.goto(`${BASE}/settings`);

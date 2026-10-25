@@ -89,7 +89,7 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
                       type="button"
                       onClick={() => void previewTone(c.tone!)}
                       aria-label={t("info.notify.play", { name: c.label })}
-                      className="hit-area me-2.5 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground"
+                      className="hit-area relative me-2.5 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground"
                     >
                       <Play size={15} className="fill-current" aria-hidden />
                     </button>

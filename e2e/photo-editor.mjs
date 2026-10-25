@@ -340,6 +340,8 @@ try {
     const setLanguage = (lang) => withDb((db) => db.run("UPDATE docs SET json = jsonb_set(json::jsonb, '{settings,language}', to_jsonb(?::text))::text WHERE user_id = ?", lang, adaId));
     await setLanguage("ar");
     await A.goto(adaChat);
+    // The browser takes the saved language from the server's copy when it syncs, a moment after the page first draws.
+    await A.waitForFunction(() => document.documentElement.dir === "rtl", null, { timeout: T }).catch(() => {});
     log((await A.evaluate(() => document.documentElement.dir)) === "rtl", "the page is right to left in Arabic");
     await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey-rtl.png"));
     const rtlEditor = A.locator("[role=dialog]:has([data-editor-stage])");

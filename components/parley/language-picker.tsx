@@ -16,28 +16,14 @@ import * as motion from "motion/react-m";
 // page takes over from the server's copy.
 const BY_NAME = [...LANGUAGES].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
-// Browser tags that don't match a Parley code by their first part: Chinese by region, Tagalog, Norwegian variants.
-const TAG_ALIASES: Record<string, Lang> = {
-  "zh-hk": "zh-TW",
-  "zh-mo": "zh-TW",
-  "zh-sg": "zh-CN",
-  "pt-br": "pt",
-  "pt-pt": "pt-PT",
-  zh: "zh-CN",
-  tl: "fil",
-  no: "nb",
-  nn: "nb",
-};
-
-// The Parley languages a browser asks for, in the order it asks: "pt-BR" → pt, "en-GB" → en, "zh-HK" → zh-TW.
+// The Parley languages a browser asks for, in the order it asks: "fr-CA" → fr, "en-GB" → en, "ar-EG" → ar.
 export function suggestedLanguages(tags: readonly string[]): Lang[] {
   const out: Lang[] = [];
   for (const tag of tags) {
     const t = tag.toLowerCase();
     const exact = LANGUAGES.find((l) => l.code.toLowerCase() === t);
-    const alias = TAG_ALIASES[t] ?? TAG_ALIASES[t.split("-")[0]];
     const base = LANGUAGES.find((l) => l.code.toLowerCase() === t.split("-")[0]);
-    const code = (exact ?? (alias ? { code: alias } : undefined) ?? base)?.code as Lang | undefined;
+    const code = (exact ?? base)?.code as Lang | undefined;
     if (code && !out.includes(code)) out.push(code);
   }
   return out;
@@ -128,9 +114,10 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="divide-y divide-foreground/[0.07]">
-        <AnimatePresence initial={false}>{rest.map(row)}</AnimatePresence>
-      </div>
+      {/* The full list leaves out the suggested rows. Settings draws the list before the browser's languages are known,
+          so English moves from here to the suggested list after the page loads. Under AnimatePresence that row stayed on
+          screen (English showed twice on a first visit), so this list isn't wrapped in it: a row leaving it goes at once. */}
+      <div className="divide-y divide-foreground/[0.07]">{rest.map(row)}</div>
     </motion.div>
   );
 }

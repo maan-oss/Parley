@@ -46,7 +46,7 @@ async function signUp(page, who) {
 // The "..." in the chats list's top bar, opened. Returns its menu once the items are up.
 async function openMenu(page) {
   await page.locator('aside[aria-label="Chats"]').getByRole("button", { name: "More", exact: true }).click();
-  const menu = page.getByRole("menu", { name: "Chats", exact: true });
+  const menu = page.getByRole("menu", { name: "Menu", exact: true });
   await menu.getByRole("menuitem").first().waitFor({ timeout: T });
   return menu;
 }
