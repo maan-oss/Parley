@@ -45,6 +45,7 @@ export const mr: Translation<typeof en> = {
   "viewer.label": "फोटो {index} / {count}",
   "viewer.position": "{index} / {count}",
   "viewer.close": "फोटो बंद करा",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "फोटो सेव्ह करा",
   "viewer.photo": "फोटो {index}",
   "viewer.previous": "मागील फोटो",
@@ -129,13 +130,24 @@ export const mr: Translation<typeof en> = {
   "editor.originalNoEdits": "“ओरिजिनल पाठवा” फोटो तुमच्या बदलांशिवाय, जसा घेतला तसाच पाठवते.",
   "editor.addText": "मजकूर जोडा",
   "editor.draw": "रेखाटा",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "पेनचा आकार",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "मजकुराचा आकार",
   "editor.colour": "रंग",
   "editor.color.white": "पांढरा",
@@ -147,6 +159,9 @@ export const mr: Translation<typeof en> = {
   "editor.color.blue": "निळा",
   "editor.color.purple": "जांभळा",
   "editor.textBox": "रंगीत चौकटीवर मजकूर",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "मजकूर",
   "editor.textPlaceholder": "काहीतरी टाइप करा",
   "editor.textItem": "मजकूर: {text}",

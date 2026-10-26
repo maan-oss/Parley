@@ -2,11 +2,12 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
+import { createPortal } from "react-dom";
 import { Check, Clock3, ExternalLink, Forward, Hand, Heart, Leaf, Lightbulb, MapPin, MapPinOff, Pizza, Plane, Search, Plus, Minus, Radio, Send, Smile, Timer, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, type StatusBackground } from "@/lib/look";
-import { BUBBLE_STYLES, chatBubble } from "@/lib/bubbles";
+import { ARTWORK_WALLPAPERS, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, customParts, type StatusBackground, type Wallpaper } from "@/lib/look";
+import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
@@ -16,7 +17,7 @@ import { LIVE_DURATIONS } from "@/lib/message-meta";
 import { roundCoord } from "@/lib/meet";
 import { mapsEnabled, mapsLink, placeCoords, suggestPlaces, type LatLng, type PlaceOption } from "@/lib/google-maps";
 import { useApp } from "./provider";
-import { Avatar, Button, ForwardedManyIcon, Segmented, Sheet, Spinner, Switch, spring, useReduceMotion, Tick } from "./ui";
+import { Avatar, Button, ForwardedManyIcon, Segmented, Sheet, Spinner, Switch, spring, useLayer, useReduceMotion, Tick } from "./ui";
 
 // The emoji tab and category highlights glide in a fraction of a second, so switching tabs never feels slow.
 const quick = { type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] } as const;
@@ -30,8 +31,7 @@ import { LocateFixed } from "lucide-react";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Trash2 } from "lucide-react";
 import { findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
-import { BubbleSample, MiniChat, bubbleName } from "./theme-bubbles";
-import { changeLook } from "./theme-motion";
+import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
 import { canvasToJpeg, uploadBlob } from "./upload";
 import { DateTimeCard } from "./schedule";
@@ -44,10 +44,65 @@ export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, 
   return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: display }).format(n);
 }
 
-// The themes' names. The last five are the washes offered before (lib/look.ts keeps drawing them), named for a chat
-// still set to one.
+// The themes' names. The artwork and the live pictures are offered; doodles and the colours offered before are still named
+// for a chat set to one (lib/look.ts keeps drawing them).
 const WALLPAPER_NAMES: Record<string, Key> = {
+  "sleepy-otter": "thread.wallpaper.sleepyOtter",
+  "paper-boats": "thread.wallpaper.paperBoats",
+  "moss-hillside": "thread.wallpaper.mossHillside",
+  "tangerine-dunes": "thread.wallpaper.tangerineDunes",
+  "blue-tiles": "thread.wallpaper.blueTiles",
+  "cherry-blossom": "thread.wallpaper.cherryBlossom",
+  "night-harbour": "thread.wallpaper.nightHarbour",
+  "lavender-clouds": "thread.wallpaper.lavenderClouds",
+  "misty-pines": "thread.wallpaper.mistyPines",
+  "open-ocean": "thread.wallpaper.openOcean",
+  "cream-marble": "thread.wallpaper.creamMarble",
+  "linen-paper": "thread.wallpaper.linenPaper",
+  "rainy-night": "thread.wallpaper.rainyNight",
+  "desert-dunes": "thread.wallpaper.desertDunes",
+  "ink-mountains": "thread.wallpaper.inkMountains",
+  "plum-silk": "thread.wallpaper.plumSilk",
+  "watercolour-wash": "thread.wallpaper.watercolourWash",
+  "milky-way-lake": "thread.wallpaper.milkyWayLake",
+  "northern-lights": "thread.wallpaper.northernLights",
+  "autumn-birches": "thread.wallpaper.autumnBirches",
+  "pastel-terrazzo": "thread.wallpaper.pastelTerrazzo",
+  "monstera-shadow": "thread.wallpaper.monsteraShadow",
+  leaves: "thread.wallpaper.leaves",
+  fern: "thread.wallpaper.fern",
+  olive: "thread.wallpaper.olive",
+  sunset: "thread.wallpaper.dusk",
+  tide: "thread.wallpaper.tide",
+  bands: "thread.wallpaper.bands",
+  arches: "thread.wallpaper.arches",
+  blocks: "thread.wallpaper.blocks",
+  monstera: "thread.wallpaper.monstera",
+  garden: "thread.wallpaper.garden",
+  scribbles: "thread.wallpaper.scribbles",
+  bars: "thread.wallpaper.bars",
+  moon: "thread.wallpaper.moon",
+  orbit: "thread.wallpaper.orbit",
+  poppy: "thread.wallpaper.poppy",
+  reeds: "thread.wallpaper.reeds",
+  wheat: "thread.wallpaper.wheat",
+  dots: "thread.wallpaper.dots",
+  grid: "thread.wallpaper.grid",
+  waves: "thread.wallpaper.waves",
+  rings: "thread.wallpaper.rings",
+  circles: "thread.wallpaper.circles",
+  triangles: "thread.wallpaper.triangles",
+  diamonds: "thread.wallpaper.diamonds",
+  cream: "thread.wallpaper.cream",
+  stone: "thread.wallpaper.stone",
+  coral: "thread.wallpaper.coral",
+  teal: "thread.wallpaper.teal",
+  rose: "thread.wallpaper.rose",
+  fog: "thread.wallpaper.fog",
+  sand: "thread.wallpaper.sand",
+  pearl: "thread.wallpaper.pearl",
   doodles: "thread.wallpaper.doodles",
+  aurora: "thread.wallpaper.aurora",
   sage: "thread.wallpaper.sage",
   mint: "thread.wallpaper.mint",
   sky: "thread.wallpaper.sky",
@@ -63,10 +118,12 @@ const WALLPAPER_NAMES: Record<string, Key> = {
   moss: "thread.wallpaper.moss",
 };
 
+
 // A chat theme's name, as a row's value (Settings → Chats, a chat's info). The built-in "default" theme is called Plain
 // there, so the row doesn't read "Chat theme: Default"; a photo is "Your photo". One not listed reads as Plain.
 export function wallpaperName(id: string, t: Translate): string {
   if (wallpaperPhoto(id)) return t("settings.wallpaper.photo");
+  if (customParts(id)) return t("thread.wallpaper.custom");
   const key = WALLPAPER_NAMES[id];
   return key ? t(key) : t("settings.wallpaper.plain");
 }
@@ -183,9 +240,13 @@ export function EmojiPanel({
     const saved = (memory.tab ?? readStore(PICKER_TAB)) as PickerTab | null;
     return saved && tabs.includes(saved) ? saved : "emoji";
   });
+  // The tabs opened so far. Each stays mounted once opened, and is only hidden while another shows, so switching is at once:
+  // the emoji grid is not laid out again, and a sticker pack or a GIF search keeps what it had.
+  const [opened, setOpened] = useState<ReadonlySet<PickerTab>>(() => new Set([tab]));
   const setTab = (next: PickerTab) => {
     rememberTab(next);
     setTabState(next);
+    setOpened((o) => (o.has(next) ? o : new Set(o).add(next)));
   };
   return (
     // Nearly solid, so a bright photo behind it doesn't tint the emoji.
@@ -211,12 +272,16 @@ export function EmojiPanel({
       )}
       {/* A little taller where stickers can be picked, so a pack shows more than two rows. */}
       <div className={onSticker ? "h-[320px] md:h-[340px]" : "h-[296px] md:h-[312px]"}>
-        {tab === "gif" && onGif ? (
-          <GifPanel onPick={onGif} />
-        ) : tab === "stickers" && onSticker ? (
-          <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} />
-        ) : (
-          <EmojiGrid onPick={onPick} />
+        {opened.has("emoji") && <div hidden={tab !== "emoji"} className="h-full"><EmojiGrid onPick={onPick} /></div>}
+        {onGif && opened.has("gif") && (
+          <div hidden={tab !== "gif"} className="h-full">
+            <GifPanel onPick={onGif} />
+          </div>
+        )}
+        {onSticker && opened.has("stickers") && (
+          <div hidden={tab !== "stickers"} className="h-full">
+            <StickerPanel onPick={onSticker} onCreate={() => onCreateSticker?.()} />
+          </div>
         )}
       </div>
     </div>
@@ -423,12 +488,18 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   );
 }
 
+// The GIF results already fetched, by search, for this page: opening the tab again shows the last ones at once.
+const gifsFetched = new Map<string, { configured: boolean; gifs: GifResult[] }>();
+
 // Search GIPHY. The tab is there only when the server has a GIPHY_API_KEY (components/parley/features.tsx).
 function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const [q, setQ] = useState("");
-  const [found, setFound] = useState<{ key: string; configured: boolean; gifs: GifResult[] } | null>(null);
+  const [found, setFound] = useState<{ key: string; configured: boolean; gifs: GifResult[] } | null>(() => {
+    const last = gifsFetched.get("");
+    return last ? { key: "", ...last } : null;
+  });
   const [sending, setSending] = useState<string | null>(null);
   const query = q.trim();
 
@@ -436,6 +507,8 @@ function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
     let alive = true;
     const timer = window.setTimeout(() => {
       void searchGifs(query).then((r) => {
+        if (gifsFetched.size > 30) gifsFetched.clear();
+        gifsFetched.set(query, r);
         if (alive) setFound({ key: query, ...r });
       });
     }, query ? 300 : 0);
@@ -460,11 +533,10 @@ function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
         <Search size={15} className="shrink-0 text-muted-foreground" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("thread.gif.search")} aria-label={t("thread.gif.search")} className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground" />
       </label>
+      {/* While the results come, the area is simply empty: no placeholder pulses on open. */}
       {!current ? (
-        <div className="grid flex-1 grid-cols-3 gap-1.5 md:grid-cols-4" aria-busy="true" aria-label={t("common.loading")}>
-          {Array.from({ length: 9 }, (_, i) => (
-            <span key={i} className="animate-pulse rounded-[12px] bg-foreground/[0.06]" />
-          ))}
+        <div className="flex-1" aria-busy="true">
+          <span className="sr-only">{t("common.loading")}</span>
         </div>
       ) : current.gifs.length === 0 ? (
         <p className="grid flex-1 place-items-center px-2 text-center text-[13.5px] text-muted-foreground">{t("thread.gif.none")}</p>
@@ -910,6 +982,241 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
   );
 }
 
+// The line of colours in the Chat tab, after the default: the rainbow at its end opens a square for any other colour.
+// Twenty-two colours, each a different tone (not a basic hue): the line is three rows of eight, the default first and the
+// rainbow last, which opens the colour square for any other colour.
+const SET_COLOURS: readonly string[] = [
+  "#1d2a44", "#3d5a80", "#0f4c5c", "#1b7078", "#5f8f7a", "#6b8f71", "#4a5d3a", "#6b6a2e",
+  "#8f9e5d", "#c9a77c", "#b08a6a", "#b5573a", "#5c1a2a", "#8a2f5b", "#6b2d5c", "#d6a0a0",
+  "#8e7cc3", "#3b3f8f", "#3d2a1e", "#4a4f57", "#262626", "#4b2360",
+];
+const RAINBOW = "conic-gradient(from 90deg, #ff5f6d, #ffb347, #f7f35b, #5be39a, #4fc3f7, #8f7cff, #f06ac8, #ff5f6d)";
+// The selection ring: one element, shared by layout id, so it glides from the colour picked before to this one.
+const COLOUR_RING = "pointer-events-none absolute -inset-[4px] rounded-[calc(var(--bubble-radius)+4px)] border-[1.5px] border-foreground";
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+// One colour, drawn as a single bubble in it: ringed and ticked when it is the one picked.
+function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: string; on: boolean; name: string; onPick: () => void }) {
+  const reduce = useReduceMotion();
+  return (
+    <button
+      type="button"
+      aria-label={name}
+      aria-pressed={on}
+      data-bubble-colour={id}
+      onClick={onPick}
+      className="group flex min-w-0 justify-center rounded-2xl focus-visible:outline-none"
+    >
+      <span
+        style={bubbleColourStyle(`${DEFAULT_BUBBLE}@${hex}`)}
+        className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) bg-(--bubble-out) text-(--bubble-out-text) transition-transform duration-base group-active:scale-[0.94]"
+      >
+        {on && (
+          <>
+            <motion.span layoutId="colour-ring" transition={spring} aria-hidden className={COLOUR_RING} />
+            <motion.span initial={reduce ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={spring} aria-hidden className="relative grid place-items-center">
+              <Check size={14} strokeWidth={2.8} />
+            </motion.span>
+          </>
+        )}
+      </span>
+    </button>
+  );
+}
+
+// The colour square is this big, in CSS pixels, and keeps this far from the screen's edges and from its tile.
+const SQUARE_W = 248;
+const SQUARE_H = 304;
+const EDGE = 8;
+
+// Where the square opens from its tile. It grows from the tile's right corner: upward on a phone, where the sheet sits at
+// the bottom of the screen, and downward on a computer. Either way it takes the side that has room when the first is short.
+function squareSpot(r: DOMRect): { left: number; top: number; origin: string } {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const roomAbove = r.top - EDGE;
+  const roomBelow = vh - r.bottom - EDGE;
+  const up = vw < 640 ? roomAbove >= SQUARE_H || roomAbove >= roomBelow : roomBelow < SQUARE_H && roomAbove > roomBelow;
+  const top = up ? r.top - EDGE - SQUARE_H : r.bottom + EDGE;
+  return {
+    left: Math.min(Math.max(r.right - SQUARE_W, EDGE), vw - SQUARE_W - EDGE),
+    top: Math.min(Math.max(top, EDGE), vh - SQUARE_H - EDGE),
+    origin: up ? "100% 100%" : "100% 0%",
+  };
+}
+
+// The rainbow tile. A press opens the colour square out of it, and the square stays until it is pressed again, pressed
+// outside, or Escape is pressed. The colour is saved when the press on the square ends, not on every move.
+function CustomColourTile({ hex, on, name, onPick }: { hex: string; on: boolean; name: string; onPick: (hex: string) => void }) {
+  const reduce = useReduceMotion();
+  const tile = useRef<HTMLButtonElement>(null);
+  const square = useRef<HTMLDivElement>(null);
+  const [spot, setSpot] = useState<ReturnType<typeof squareSpot> | null>(null);
+  const close = useCallback(() => setSpot(null), []);
+  useLayer(spot !== null, close);
+
+  useEffect(() => {
+    if (!spot) return;
+    const outside = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (tile.current?.contains(target) || square.current?.contains(target)) return;
+      close();
+    };
+    document.addEventListener("pointerdown", outside);
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", close, true);
+    };
+  }, [spot, close]);
+
+  const toggle = () => {
+    if (spot) return close();
+    const r = tile.current?.getBoundingClientRect();
+    if (r) setSpot(squareSpot(r));
+  };
+
+  return (
+    <>
+      <button
+        ref={tile}
+        type="button"
+        aria-label={name}
+        aria-haspopup="dialog"
+        aria-expanded={spot !== null}
+        data-bubble-colour="custom"
+        onClick={toggle}
+        className="group flex min-w-0 justify-center rounded-2xl focus-visible:outline-none"
+      >
+        <span style={{ background: RAINBOW }} className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) transition-transform duration-base group-active:scale-[0.94]">
+          {on && (
+            <>
+              <motion.span layoutId="colour-ring" transition={spring} aria-hidden className={COLOUR_RING} />
+              <motion.span initial={reduce ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={spring} aria-hidden className="relative grid place-items-center text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]">
+                <Check size={14} strokeWidth={2.8} />
+              </motion.span>
+            </>
+          )}
+        </span>
+      </button>
+      <AnimatePresence>{spot && <ColourSquarePopover key="square" ref={square} spot={spot} name={name} hex={hex} reduce={reduce} onPick={onPick} />}</AnimatePresence>
+    </>
+  );
+}
+
+// The square as a layer over the page. It grows out of its tile when it opens and shrinks back into it when it closes.
+function ColourSquarePopover({
+  ref,
+  spot,
+  name,
+  hex,
+  reduce,
+  onPick,
+}: {
+  ref: Ref<HTMLDivElement>;
+  spot: ReturnType<typeof squareSpot>;
+  name: string;
+  hex: string;
+  reduce: boolean;
+  onPick: (hex: string) => void;
+}) {
+  return createPortal(
+    <motion.div
+      ref={ref}
+      role="dialog"
+      aria-label={name}
+      initial={reduce ? false : { opacity: 0, scale: 0.35 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={reduce ? undefined : { opacity: 0, scale: 0.35, transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } }}
+      transition={spring}
+      style={{ position: "fixed", left: spot.left, top: spot.top, width: SQUARE_W, height: SQUARE_H, transformOrigin: spot.origin, zIndex: 60 }}
+      className="rounded-[22px] bg-background p-3 shadow-[0_10px_24px_-10px_rgb(31_29_26/0.35)] ring-1 ring-foreground/10"
+    >
+      <ColourSquare hex={hex} onCommit={onPick} />
+    </motion.div>,
+    document.body,
+  );
+}
+
+// The square and the hue strip under it. A drag in the square sets saturation and brightness; the strip sets hue. The
+// colour is saved when the press ends, so a drag does not save a colour on every move.
+function ColourSquare({ hex, onCommit }: { hex: string; onCommit: (hex: string) => void }) {
+  const { t } = useI18n();
+  const pad = useRef<HTMLDivElement>(null);
+  const [hsv, setHsv] = useState(() => hexToHsv(hex));
+  const current = hsvToHex(hsv.h, hsv.s, hsv.v);
+
+  const reach = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const r = pad.current?.getBoundingClientRect();
+    if (!r) return;
+    const s = clamp01((e.clientX - r.left) / r.width);
+    const v = clamp01(1 - (e.clientY - r.top) / r.height);
+    setHsv((p) => ({ ...p, s, v }));
+  };
+
+  return (
+    <div className="flex flex-col gap-2.5">
+      <div
+        ref={pad}
+        role="application"
+        aria-label={t("thread.wallpaper.shade")}
+        tabIndex={0}
+        className="relative aspect-square w-full cursor-crosshair touch-none rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))` }}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          reach(e);
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) reach(e);
+        }}
+        onPointerUp={(e) => {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+          onCommit(current);
+        }}
+        // A cancelled press (the system took the pointer) still keeps the colour it reached.
+        onPointerCancel={() => onCommit(current)}
+        // The arrow keys move through the square from the keyboard, a step at a time (a larger one with Shift).
+        onKeyDown={(e) => {
+          const step = e.shiftKey ? 0.1 : 0.02;
+          const move: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+          const m = move[e.key];
+          if (!m) return;
+          e.preventDefault();
+          setHsv((p) => ({ ...p, s: clamp01(p.s + m[0]), v: clamp01(p.v + m[1]) }));
+        }}
+        onKeyUp={(e) => {
+          if (e.key.startsWith("Arrow")) onCommit(current);
+        }}
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_2px_6px_rgb(0_0_0/0.35)]"
+          style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: current }}
+        />
+      </div>
+      <input
+        type="range"
+        min={0}
+        max={359}
+        step={1}
+        value={Math.round(hsv.h)}
+        aria-label={t("thread.wallpaper.hue")}
+        onChange={(e) => setHsv((p) => ({ ...p, h: Number(e.target.value) }))}
+        onPointerUp={() => onCommit(current)}
+        onKeyUp={() => onCommit(current)}
+        className="h-3.5 w-full cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:-mt-[3px] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-transparent [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_1px_4px_rgb(0_0_0/0.3)]"
+      />
+      <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
+        <span aria-hidden className="size-4 rounded-full ring-1 ring-foreground/15" style={{ background: current }} />
+        <span className="tabular-nums">{current}</span>
+      </div>
+    </div>
+  );
+}
+
 export function WallpaperSheet({
   open,
   onClose,
@@ -930,39 +1237,40 @@ export function WallpaperSheet({
   const [busy, setBusy] = useState(false);
   const [selecting, setSelecting] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
+  // What the last pick did, in one reserved line under the tabs: it takes no room over the tiles, and it clears itself.
+  const [note, setNote] = useState<{ id: number; text: string } | null>(null);
+  const noteTimer = useRef(0);
+  // Each line the picker says gets its own number, so a repeated line still animates in again.
+  const noteSeq = useRef(0);
+  const say = (text: string) => {
+    window.clearTimeout(noteTimer.current);
+    noteSeq.current += 1;
+    setNote({ id: noteSeq.current, text });
+    noteTimer.current = window.setTimeout(() => setNote(null), 1800);
+  };
 
-  // What is saved for this chat (or, in Settings, the default), and what is drawn: a chat on "Default" draws the one in Settings.
+  // What is saved for this chat (or, in Settings, the default).
   const active = current ?? chat?.wallpaper ?? "default";
-  const drawnWall = chat && active === "default" ? state.settings.wallpaperDefault : active;
   const bubbleActive = chat ? (chat.bubble ?? "default") : state.settings.bubbleDefault;
-  const bubbleDrawn = chatBubble(chat?.bubble, state.settings.bubbleDefault);
   // The person's photos, in the order added. A photo a chat or the default uses is listed too, so none goes missing.
   const photos = photoWallpapers(state.settings.wallpaperPhotos, [state.settings.wallpaperDefault, ...state.chats.map((c) => c.wallpaper)]);
 
+  // Picking a background changes only the background; the bubble is the person's own colour.
   const setWall = (id: string) => {
     if (onPick) onPick(id);
     else if (chat) act({ type: "chat", chatId: chat.id, patch: { wallpaper: id } });
     else act({ type: "settings", patch: { wallpaperDefault: id } });
   };
-  // Changing the look: the new one wipes in from the top, or a photo being left for a plain look is drawn away.
+  // A picked look takes effect at once. The chat's picture fades into the new one where it is drawn (StageWallpaper,
+  // thread.tsx), and the bubble colour blends (lib/bubbles.ts, app/globals.css), so no page-wide transition is needed.
   const pickWall = (id: string, message: string) => {
-    const next = chat && id === "default" ? state.settings.wallpaperDefault : id;
-    const kind = !wallpaperPhoto(next) && wallpaperPhoto(drawnWall) ? "clear" : "reveal";
-    changeLook(() => {
-      setWall(id);
-      toast(message);
-    }, kind, reduce);
+    setWall(id);
+    if (message) say(message);
   };
   const pickBubble = (id: string) => {
-    changeLook(
-      () => {
-        if (chat) act({ type: "chat", chatId: chat.id, patch: { bubble: id } });
-        else act({ type: "settings", patch: { bubbleDefault: id } });
-        toast(t("thread.wallpaper.bubbleApplied", { name: id === "default" ? t("thread.wallpaper.default") : bubbleName(id, t) }));
-      },
-      "reveal",
-      reduce,
-    );
+    if (chat) act({ type: "chat", chatId: chat.id, patch: { bubble: id } });
+    else act({ type: "settings", patch: { bubbleDefault: id } });
+    say(t("thread.wallpaper.bubbleApplied", { name: id === "default" ? t("thread.wallpaper.default") : (bubbleColour(id) ?? bubbleName(id, t)) }));
   };
 
   // The photo is turned upright, scaled down and sent as a JPEG, as a profile photo is. It joins the list, then becomes the theme.
@@ -990,17 +1298,11 @@ export function WallpaperSheet({
   const removePicked = () => {
     const gone = new Set(picked);
     if (gone.size === 0) return;
-    changeLook(
-      () => {
-        const patch: SettingsPatch = { wallpaperPhotos: photos.filter((id) => !gone.has(id)) };
-        if (gone.has(state.settings.wallpaperDefault)) patch.wallpaperDefault = "default";
-        act({ type: "settings", patch });
-        for (const c of state.chats) if (gone.has(c.wallpaper)) act({ type: "chat", chatId: c.id, patch: { wallpaper: "default" } });
-        toast(t("thread.wallpaper.photosDeleted"));
-      },
-      gone.has(drawnWall) ? "clear" : "reveal",
-      reduce,
-    );
+    const patch: SettingsPatch = { wallpaperPhotos: photos.filter((id) => !gone.has(id)) };
+    if (gone.has(state.settings.wallpaperDefault)) patch.wallpaperDefault = "default";
+    act({ type: "settings", patch });
+    for (const c of state.chats) if (gone.has(c.wallpaper)) act({ type: "chat", chatId: c.id, patch: { wallpaper: "default" } });
+    toast(t("thread.wallpaper.photosDeleted"));
     setPicked([]);
     setSelecting(false);
   };
@@ -1016,60 +1318,43 @@ export function WallpaperSheet({
     return w && w.css !== "none" ? `${w.preview ?? w.css}, var(--background)` : "var(--background)";
   };
   const label = (id: string) => (id === "default" && chat ? t("thread.wallpaper.default") : wallpaperName(id, t));
-  const grid = "grid grid-cols-3 gap-x-2.5 gap-y-3.5 pt-1.5 min-[360px]:grid-cols-4 md:gap-x-3";
-
-  // WhatsApp's choices, in its order: the plain background, the doodles, a solid colour, then the photos of your own.
+  // The background tab is one continuous grid: your photos, then the tile that uploads one, then the plain background and
+  // the generated pictures. The select and delete controls for the photos sit on the line above the grid.
+  const gridItem = "min-w-0";
+  const wallTile = (w: Wallpaper) => (
+    <div key={w.id} className={gridItem}>
+      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} data={w.id} disabled={selecting} onClick={() => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}>
+      </ThemeTile>
+    </div>
+  );
+  const photosHead = selecting ? (
+    <>
+      <span className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">
+        {t("thread.wallpaper.selected", { n: format.number(picked.length) })}
+      </span>
+      <Button variant="ghost" size="sm" onClick={stopSelecting}>
+        {t("thread.wallpaper.cancel")}
+      </Button>
+      <Button variant="danger" size="sm" disabled={picked.length === 0 || busy} onClick={removePicked}>
+        <Trash2 size={15} strokeWidth={1.9} /> {t("thread.wallpaper.deleteSelected", { n: format.number(picked.length) })}
+      </Button>
+    </>
+  ) : (
+    photos.length > 0 && (
+      <Button variant="glass" size="sm" className="ms-auto" onClick={() => setSelecting(true)}>
+        {t("thread.wallpaper.select")}
+      </Button>
+    )
+  );
   const background = (
     <>
-      <div className="mb-2 flex min-h-9 items-center gap-2">
-        {selecting ? (
-          <>
-            <span className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">
-              {t("thread.wallpaper.selected", { n: format.number(picked.length) })}
-            </span>
-            <Button variant="ghost" size="sm" onClick={stopSelecting}>
-              {t("thread.wallpaper.cancel")}
-            </Button>
-            <Button variant="danger" size="sm" disabled={picked.length === 0 || busy} onClick={removePicked}>
-              <Trash2 size={15} strokeWidth={1.9} /> {t("thread.wallpaper.deleteSelected", { n: format.number(picked.length) })}
-            </Button>
-          </>
-        ) : (
-          photos.length > 0 && (
-            <Button variant="glass" size="sm" className="ms-auto" onClick={() => setSelecting(true)}>
-              {t("thread.wallpaper.select")}
-            </Button>
-          )
-        )}
-      </div>
-      {/* A little room above the first row, so a picked tile's ring and the focus ring are never cut by the sheet's edge. */}
-      <div role="group" aria-label={t("thread.wallpaper.title")} data-chat-bubble={bubbleDrawn} className={grid}>
-        {WALLPAPERS.map((w) => (
-          <ThemeTile
-            key={w.id}
-            label={label(w.id)}
-            on={active === w.id}
-            background={look(w.id)}
-            data={w.id}
-            disabled={selecting}
-            onClick={() => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
-          >
-            <MiniChat />
-          </ThemeTile>
-        ))}
+      {(selecting || photos.length > 0) && <div className="mb-2 flex min-h-8 items-center gap-2">{photosHead}</div>}
+      <div role="group" aria-label={t("thread.wallpaper.tabBackground")} className="grid grid-cols-3 gap-x-3 gap-y-4 pt-1">
         <AnimatePresence initial={false}>
           {photos.map((id, i) => {
             const src = wallpaperPhoto(id) ?? "";
             return (
-              <motion.div
-                key={id}
-                layout
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.6 }}
-                transition={spring}
-                className="min-w-0"
-              >
+              <motion.div key={id} layout initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className={gridItem}>
                 <ThemeTile
                   label={t("settings.wallpaper.photo")}
                   ariaLabel={t("thread.wallpaper.photoN", { n: format.number(i + 1) })}
@@ -1078,16 +1363,14 @@ export function WallpaperSheet({
                   picked={selecting ? picked.includes(id) : undefined}
                   background={`url("${src}") center / cover no-repeat, var(--background)`}
                   onClick={() => (selecting ? toggle(id) : pickWall(id, t("settings.wallpaper.photoSet")))}
-                >
-                  <MiniChat />
-                </ThemeTile>
+                />
               </motion.div>
             );
           })}
         </AnimatePresence>
-        <motion.div layout className="min-w-0">
+        <motion.div layout className={gridItem}>
           <ThemeTile
-            label={t("settings.wallpaper.upload")}
+            label={t("thread.wallpaper.uploadTile")}
             ariaLabel={t("settings.wallpaper.upload")}
             on={false}
             dashed
@@ -1109,27 +1392,30 @@ export function WallpaperSheet({
             )}
           </ThemeTile>
         </motion.div>
+        {ARTWORK_WALLPAPERS.map(wallTile)}
       </div>
     </>
   );
 
-  // The bubble styles: each one previewed in its own colours and shape, on the theme that is drawn now.
+  // The chat's bubble is one plain bubble in a colour the person picks, as WhatsApp's are. "Default" is the plain colour: in a
+  // chat it is the one in Settings, and in Settings it is the app's own.
+  const bubbleEffective = bubbleActive === "default" ? chatBubble(undefined, state.settings.bubbleDefault) : bubbleActive;
+  const bubbleHex = bubbleColour(bubbleEffective);
+  const defaultOn = (chat ? bubbleActive === "default" : bubbleActive === DEFAULT_BUBBLE) || bubbleHex === DEFAULT_BUBBLE_COLOUR;
+  // One line: the default, a set of colours, then the rainbow, which opens a square for any colour at all.
   const bubbles = (
-    <>
-      <p className="mb-1 text-[12.5px] leading-relaxed text-muted-foreground">{t("thread.wallpaper.bubbleHint")}</p>
-      <div role="group" aria-label={t("thread.wallpaper.bubbleGroup")} className={grid}>
-        {chat && (
-          <ThemeTile bubble label={t("thread.wallpaper.default")} on={bubbleActive === "default"} background={look(drawnWall)} data="default" onClick={() => pickBubble("default")}>
-            <BubbleSample id={chatBubble(undefined, state.settings.bubbleDefault)} />
-          </ThemeTile>
-        )}
-        {BUBBLE_STYLES.map((id) => (
-          <ThemeTile key={id} bubble label={bubbleName(id, t)} on={bubbleActive === id} background={look(drawnWall)} data={id} onClick={() => pickBubble(id)}>
-            <BubbleSample id={id} />
-          </ThemeTile>
-        ))}
-      </div>
-    </>
+    <div role="group" aria-label={t("thread.wallpaper.bubbleColours")} className="grid grid-cols-8 gap-1.5 pt-1.5">
+      <BubbleColourTile id="default" hex={DEFAULT_BUBBLE_COLOUR} on={defaultOn} name={t("thread.wallpaper.default")} onPick={() => pickBubble(chat ? "default" : DEFAULT_BUBBLE)} />
+      {SET_COLOURS.map((hex) => (
+        <BubbleColourTile key={hex} id={hex} hex={hex} on={bubbleHex === hex} name={hex} onPick={() => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)} />
+      ))}
+      <CustomColourTile
+        hex={bubbleHex ?? DEFAULT_BUBBLE_COLOUR}
+        on={bubbleHex !== undefined && bubbleHex !== DEFAULT_BUBBLE_COLOUR && !SET_COLOURS.includes(bubbleHex)}
+        name={t("thread.wallpaper.customColour")}
+        onPick={(hex) => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)}
+      />
+    </div>
   );
 
   return (
@@ -1142,7 +1428,7 @@ export function WallpaperSheet({
       title={t("thread.wallpaper.title")}
     >
       {picker.input}
-      <div className="mb-4">
+      <div className="mb-2">
         <Segmented
           id="theme-tab"
           label={t("thread.wallpaper.tabs")}
@@ -1153,6 +1439,23 @@ export function WallpaperSheet({
             { value: "chat", label: t("thread.wallpaper.tabChat") },
           ]}
         />
+      </div>
+      <div role="status" aria-live="polite" className="relative mb-1 h-5">
+        <AnimatePresence initial={false}>
+          {note && (
+            <motion.p
+              key={note.id}
+              initial={reduce ? false : { opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -5 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-0 top-0 flex items-center justify-center gap-1.5 text-center text-[12.5px] font-medium text-muted-foreground"
+            >
+              <Check size={13} strokeWidth={2.6} aria-hidden />
+              {note.text}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -4 }} transition={{ duration: 0.16 }}>
@@ -1192,6 +1495,7 @@ async function wallpaperJpeg(file: File): Promise<Blob | null> {
 
 // One theme in the chat-theme sheet: its picture and its name. The picked one is ringed inside its own edge (so nothing
 // is cut by the sheet) and carries a tick. While several are being chosen (`picked` is set), it carries a check circle instead.
+// The mark on an animated theme's tile (WhatsApp's Live icon).
 function ThemeTile({
   label,
   ariaLabel,
@@ -1228,11 +1532,12 @@ function ThemeTile({
       data-theme-tile={bubble ? undefined : data}
       data-bubble-tile={bubble ? data : undefined}
       onClick={onClick}
-      className={cn("group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px] disabled:cursor-default", disabled && "opacity-45")}
+      className={cn("group flex w-full min-w-0 flex-col items-center gap-2 rounded-[18px] disabled:cursor-default", disabled && "opacity-45")}
     >
       <span
         className={cn(
-          "relative block aspect-[3/4] w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.96]",
+          "relative block w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.94]",
+          bubble ? "aspect-square" : "aspect-[3/4]",
           dashed ? "border-dashed border-foreground/25 bg-foreground/[0.025]" : "border-foreground/10",
         )}
         style={background ? { background } : undefined}
@@ -1240,7 +1545,13 @@ function ThemeTile({
         {children}
         {on && !selecting && (
           <>
-            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]" />
+            {/* The ring is shared by layout id, so it glides from the tile picked before to this one. */}
+            <motion.span
+              layoutId={bubble ? "bubble-ring" : "theme-ring"}
+              transition={spring}
+              aria-hidden
+              className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]"
+            />
             <motion.span
               aria-hidden
               initial={{ scale: 0.4, opacity: 0 }}

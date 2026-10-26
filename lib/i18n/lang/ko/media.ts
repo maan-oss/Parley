@@ -45,6 +45,7 @@ export const ko: Translation<typeof en> = {
   "viewer.label": "사진 {count}장 중 {index}번째",
   "viewer.position": "{index}/{count}",
   "viewer.close": "사진 닫기",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "사진 저장",
   "viewer.photo": "사진 {index}",
   "viewer.previous": "이전 사진",
@@ -129,13 +130,24 @@ export const ko: Translation<typeof en> = {
   "editor.originalNoEdits": "“원본 보내기”를 켜면 편집 내용 없이 찍은 그대로 사진을 보내요.",
   "editor.addText": "텍스트 추가",
   "editor.draw": "그리기",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "펜 굵기",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "글자 크기",
   "editor.colour": "색상",
   "editor.color.white": "흰색",
@@ -147,6 +159,9 @@ export const ko: Translation<typeof en> = {
   "editor.color.blue": "파란색",
   "editor.color.purple": "보라색",
   "editor.textBox": "텍스트에 배경색 넣기",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "텍스트",
   "editor.textPlaceholder": "내용을 입력하세요",
   "editor.textItem": "텍스트: {text}",

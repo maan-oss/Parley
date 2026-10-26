@@ -45,6 +45,7 @@ export const es: Translation<typeof en> = {
   "viewer.label": "Foto {index} de {count}",
   "viewer.position": "{index} de {count}",
   "viewer.close": "Cerrar foto",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Guardar foto",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Foto anterior",
@@ -129,13 +130,24 @@ export const es: Translation<typeof en> = {
   "editor.originalNoEdits": "Enviar original envía la foto tal como se tomó, sin tus ediciones.",
   "editor.addText": "Añadir texto",
   "editor.draw": "Dibujar",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Tamaño del lápiz",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Tamaño del texto",
   "editor.colour": "Color",
   "editor.color.white": "Blanco",
@@ -147,6 +159,9 @@ export const es: Translation<typeof en> = {
   "editor.color.blue": "Azul",
   "editor.color.purple": "Morado",
   "editor.textBox": "Texto sobre un recuadro de color",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Texto",
   "editor.textPlaceholder": "Escribe algo",
   "editor.textItem": "Texto: {text}",

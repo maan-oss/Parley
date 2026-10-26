@@ -45,6 +45,7 @@ export const he: Translation<typeof en> = {
   "viewer.label": "תמונה {index} מתוך {count}",
   "viewer.position": "{index} מתוך {count}",
   "viewer.close": "סגור תמונה",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "שמור תמונה",
   "viewer.photo": "תמונה {index}",
   "viewer.previous": "התמונה הקודמת",
@@ -129,13 +130,24 @@ export const he: Translation<typeof en> = {
   "editor.originalNoEdits": "'שלח את המקור' שולח את התמונה כפי שצולמה, בלי העריכות שלך.",
   "editor.addText": "הוסף טקסט",
   "editor.draw": "ציור",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "גודל העט",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "גודל טקסט",
   "editor.colour": "צבע",
   "editor.color.white": "לבן",
@@ -147,6 +159,9 @@ export const he: Translation<typeof en> = {
   "editor.color.blue": "כחול",
   "editor.color.purple": "סגול",
   "editor.textBox": "טקסט על רקע צבעוני",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "טקסט",
   "editor.textPlaceholder": "הקלד משהו",
   "editor.textItem": "טקסט: {text}",

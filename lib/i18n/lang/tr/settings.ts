@@ -90,7 +90,7 @@ export const tr: Translation<typeof en> = {
   "section.devices": "Bağlı cihazlar",
   "section.chats": "Sohbetler",
   "section.notifications": "Bildirimler",
-  "section.appearance": "Diller",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Erişilebilirlik",
   "section.storage": "Verileriniz",
   "section.help": "Yardım ve hakkında",

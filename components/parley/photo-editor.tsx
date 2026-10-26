@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -16,7 +17,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { ALargeSmall, Crop, Maximize2, Pencil, RotateCw, Send, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Crop, Maximize2, Pencil, RotateCw, Send, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { buzz } from "@/lib/buzz";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -77,17 +78,26 @@ interface Point {
   y: number;
 }
 
-// One pen stroke: its points in the photo's pixels, and its width in the same pixels.
+// The kinds of ink: a pen, a marker (broader), a highlighter (broad and see-through) and a ruler (one straight line).
+type InkTool = "pen" | "marker" | "highlighter" | "ruler";
+// Every tool in the draw kit: the inks, an eraser that takes whole strokes, and a lasso that picks strokes to move or delete.
+type DrawTool = InkTool | "eraser" | "lasso";
+
+// One stroke: its points in the photo's pixels, and its width in the same pixels. `tool` is its kind of ink (a pen when
+// left out, as strokes made before the kit had more than one).
 interface Stroke {
   id: string;
   color: string;
   width: number;
   points: Point[];
+  tool?: InkTool;
 }
 
-type TextStyle = "plain" | "box";
-// The looks text is set in: the page's own font, a serif, a rounded one and a monospace one.
-type TextFont = "sans" | "serif" | "rounded" | "mono";
+// Plain letters, letters on a box of colour, or letters outlined in a colour that shows on the photo.
+type TextStyle = "plain" | "box" | "outline";
+// The looks text is set in: the page's own font, a serif, a rounded one, a monospace one, a tall condensed one and a
+// handwritten one.
+type TextFont = "sans" | "serif" | "rounded" | "mono" | "impact" | "hand";
 
 // A piece of text on the photo. (x, y) is its middle and `size` its letters' size, both in the photo's pixels; `angle`
 // turns it (radians), and `wrap` is the widest a line gets, in units of its size, so it keeps its lines when resized.
@@ -175,6 +185,39 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 // The time an edit was made, for grouping a burst of them into one step of Undo. Only read in event handlers.
 const clock = () => Date.now();
 const mid = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+// Whether a kind of ink is drawn again whole while it is made, rather than piece by piece: a ruler changes shape as the
+// finger moves, and a highlighter is see-through, so pieces drawn one by one would show where they overlap.
+const redrawsWhole = (t?: InkTool) => t === "ruler" || t === "highlighter";
+
+// How far a point of the photo is from one piece of a line (a segment between two points).
+function segmentDistance(p: Point, a: Point, b: Point): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = dx * dx + dy * dy;
+  const t = len ? clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / len, 0, 1) : 0;
+  return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+}
+
+// How far a point of the photo is from a stroke: from its nearest piece of line.
+function distanceTo(s: Stroke, p: Point): number {
+  const pts = s.points;
+  if (pts.length === 1) return Math.hypot(p.x - pts[0].x, p.y - pts[0].y);
+  let best = Infinity;
+  for (let i = 1; i < pts.length; i++) best = Math.min(best, segmentDistance(p, pts[i - 1], pts[i]));
+  return best;
+}
+
+// Whether a point of the photo is inside the loop the lasso drew (even–odd rule).
+function insidePolygon(p: Point, loop: Point[]): boolean {
+  let inside = false;
+  for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
+    const a = loop[i];
+    const b = loop[j];
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
 
 function rotatedSize(bmp: ImageBitmap, rotation: Rotation) {
   return rotation % 180 ? { rw: bmp.height, rh: bmp.width } : { rw: bmp.width, rh: bmp.height };
@@ -274,6 +317,8 @@ function place(ctx: CanvasRenderingContext2D, w: number, h: number, bmp: ImageBi
 function strokeStyle(ctx: CanvasRenderingContext2D, s: Stroke) {
   ctx.strokeStyle = s.color;
   ctx.fillStyle = s.color;
+  // Set on every stroke, so a highlighter's see-through never leaks into the next thing drawn.
+  ctx.globalAlpha = s.tool === "highlighter" ? HIGHLIGHT_ALPHA : 1;
   ctx.lineWidth = s.width;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -333,8 +378,10 @@ function paintPiece(ctx: CanvasRenderingContext2D, s: Stroke, k: number, end = f
 
 const fontOf = (size: number, family: string) => `${TEXT_WEIGHT} ${size}px ${family || "sans-serif"}`;
 
-// The pen's widths to pick from, in pixels on screen (the slider takes any width in between).
-const PEN_WIDTHS = [4, 9, 16, 28] as const;
+// How much wider each kind of ink is than the pen at the same size, and how see-through the highlighter is.
+const INK_WIDTH: Record<InkTool, number> = { pen: 1, marker: 2.2, highlighter: 3.2, ruler: 1 };
+const HIGHLIGHT_ALPHA = 0.45;
+const DRAW_TOOLS: DrawTool[] = ["pen", "marker", "highlighter", "ruler", "eraser", "lasso"];
 
 // The looks text is set in, each with its stack of faces. Sans is the page's own font.
 const TEXT_FONTS: { key: TextFont; stack: string }[] = [
@@ -342,7 +389,14 @@ const TEXT_FONTS: { key: TextFont; stack: string }[] = [
   { key: "serif", stack: 'Georgia, "Times New Roman", Times, serif' },
   { key: "rounded", stack: 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif' },
   { key: "mono", stack: 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' },
+  { key: "impact", stack: 'Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif' },
+  { key: "hand", stack: '"Brush Script MT", "Segoe Script", "Comic Sans MS", cursive' },
 ];
+const TEXT_STYLES: TextStyle[] = ["plain", "box", "outline"];
+// The outline's full width, in letters' sizes: half of it shows outside the letters, so the letters keep their size.
+const OUTLINE_EM = 0.16;
+// The look of a button in the tool rows: round, and a metal-white fill when it is the one in use.
+const CHOICE = "hit-area relative grid h-11 w-full place-items-center rounded-[14px] transition-[background-color,color] focus-light";
 const fontFamilyOf = (font: TextFont | undefined, page: string) => TEXT_FONTS.find((f) => f.key === (font ?? "sans"))?.stack || page || "sans-serif";
 
 // Canvas text: no hinting, so its edges stay smooth at any size where the browser supports it, and the picture is
@@ -408,13 +462,15 @@ function layoutText(m: TextMark, family: string): TextLayout {
   return { lines, lineH, w, h, outerW: w + pad.x * 2 * m.size, outerH: h + pad.y * 2 * m.size };
 }
 
-// The colour of the words: their own colour, or on a box, white (dark on a light box).
-const inkOf = (m: Pick<TextMark, "style" | "color">) => (m.style === "box" ? (LIGHT.has(m.color) ? INK : "#ffffff") : m.color);
+// A colour that shows on the given one: dark on a light colour, white on a dark one.
+const contrastOf = (c: string) => (LIGHT.has(c) ? INK : "#ffffff");
+// The colour of the words: their own colour, or on a box, a colour that shows on the box.
+const inkOf = (m: Pick<TextMark, "style" | "color">) => (m.style === "box" ? contrastOf(m.color) : m.color);
 
 function paintText(ctx: CanvasRenderingContext2D, m: TextMark, family: string, faded: boolean) {
   const L = layoutText(m, family);
   ctx.save();
-  if (faded) ctx.globalAlpha = 0.4;
+  ctx.globalAlpha = faded ? 0.4 : 1;
   ctx.translate(m.x, m.y);
   ctx.rotate(m.angle);
   // A shadow is set in canvas pixels, whatever the drawing's scale, so it is sized from that scale.
@@ -425,7 +481,7 @@ function paintText(ctx: CanvasRenderingContext2D, m: TextMark, family: string, f
     ctx.beginPath();
     ctx.roundRect(-L.outerW / 2, -L.outerH / 2, L.outerW, L.outerH, BOX_PAD.radius * m.size);
     ctx.fill();
-  } else if (m.color !== INK) {
+  } else if (m.style === "plain" && m.color !== INK) {
     ctx.shadowColor = "rgb(0 0 0 / 0.35)";
     ctx.shadowBlur = m.size * 0.18 * k;
     ctx.shadowOffsetY = m.size * 0.03 * k;
@@ -435,7 +491,15 @@ function paintText(ctx: CanvasRenderingContext2D, m: TextMark, family: string, f
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.direction = RTL_TEXT.test(m.text) ? "rtl" : "ltr";
-  L.lines.forEach((line, i) => ctx.fillText(line, 0, -L.h / 2 + (i + 0.5) * L.lineH));
+  const at = (i: number) => -L.h / 2 + (i + 0.5) * L.lineH;
+  if (m.style === "outline") {
+    // The outline goes under the letters, so it frames them without eating into them.
+    ctx.strokeStyle = contrastOf(m.color);
+    ctx.lineWidth = m.size * OUTLINE_EM;
+    ctx.lineJoin = "round";
+    L.lines.forEach((line, i) => ctx.strokeText(line, 0, at(i)));
+  }
+  L.lines.forEach((line, i) => ctx.fillText(line, 0, at(i)));
   ctx.restore();
 }
 
@@ -584,6 +648,10 @@ export function PhotoEditor({
   const [drawing, setDrawing] = useState(false);
   const [stroking, setStroking] = useState(false);
   const [pen, setPen] = useState<{ color: string; size: number }>({ color: SWATCHES[4].value, size: 8 });
+  // The tool in hand, the strokes the lasso picked, and the lasso's loop while it is drawn.
+  const [brush, setBrush] = useState<DrawTool>("pen");
+  const [selection, setSelection] = useState<string[]>([]);
+  const [lasso, setLasso] = useState<Point[] | null>(null);
   const [typing, setTyping] = useState<Typing | null>(null);
   const [typingKey, setTypingKey] = useState(0);
   // The look the next new text starts with: the last one chosen.
@@ -605,16 +673,15 @@ export function PhotoEditor({
   const textButtonRef = useRef<HTMLButtonElement>(null);
   const swatchesRef = useRef<HTMLDivElement>(null);
   const before = useRef<{ rotation: Rotation; frame: Frame } | null>(null);
-  // Set by the changes that should glide (a turn, a reset, Done, Undo, the zoom buttons) and read once the picture is
-  // laid out again; a drag, a pinch or the zoom slider never sets it.
-  const glide = useRef(false);
-  const ghostRef = useRef<HTMLCanvasElement>(null);
-  const geometry = useRef<{ w: number; h: number; turn: Rotation } | null>(null);
   const drag = useRef<{ kind: DragKind; start: Frame; px: number; py: number } | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ start: Frame; dist: number; mid: { x: number; y: number }; px: number; py: number } | null>(null);
   // The stroke being drawn now, outside React's state so each move only adds its piece to the canvas.
   const live = useRef<{ pointerId: number; stroke: Stroke } | null>(null);
+  // The eraser's drag (what it has taken so far, for one step of Undo), a strokes move, and a lasso's loop being drawn.
+  const eraseRun = useRef<{ pointerId: number; before: Snapshot; changed: boolean } | null>(null);
+  const selectMove = useRef<{ pointerId: number; start: Point; originals: Map<string, Point[]>; before: Snapshot; moved: boolean } | null>(null);
+  const lassoRun = useRef<{ pointerId: number; points: Point[] } | null>(null);
   // A finger or two on a piece of text: moving it, or pinching it larger, smaller and round.
   const gesture = useRef<{
     id: string;
@@ -709,33 +776,6 @@ export function PhotoEditor({
     draw(canvas, bmp, rotation, region, box.width * dpr, box.height * dpr, marks, family, hidden, faded);
   }, [bmp, rotation, region, box.width, box.height, marks, family, hidden, faded, fontTick]);
 
-  // A turn, a reset, Done or an Undo changes what the picture shows all at once. The picture as it was is copied onto a
-  // ghost layer over the new one, turned and scaled from its old place into the new, and fades out in a short ease, so
-  // the change reads as one motion. Runs after the layout and before the repaint, so the copy is still the old picture.
-  useLayoutEffect(() => {
-    const prev = geometry.current;
-    const now = { w: box.width, h: box.height, turn: rotation };
-    geometry.current = now;
-    const wanted = glide.current;
-    glide.current = false;
-    const main = canvasRef.current;
-    const ghost = ghostRef.current;
-    if (!wanted || reduce || !prev || !main || !ghost || !prev.w || !prev.h || !now.w || !now.h || !main.width || !main.height) return;
-    if (prev.w === now.w && prev.h === now.h && prev.turn === now.turn) return;
-    ghost.getAnimations().forEach((a) => a.cancel());
-    ghost.width = main.width;
-    ghost.height = main.height;
-    ghost.getContext("2d")?.drawImage(main, 0, 0);
-    // The turn from the old picture to the new, the short way round (a quarter turn clockwise is 90, and back is -90).
-    const delta = (((rotation - prev.turn) % 360) + 360) % 360;
-    const turn = delta > 180 ? delta - 360 : delta;
-    const quarter = turn === 90 || turn === -90;
-    // The old picture starts at its old size, upright; it ends turned by the same amount, at the new size.
-    const from = `rotate(0deg) scale(${prev.w / now.w}, ${prev.h / now.h})`;
-    const to = quarter ? `rotate(${turn}deg) scale(${now.h / now.w}, ${now.w / now.h})` : `rotate(${turn}deg) scale(1, 1)`;
-    ghost.animate([{ transform: from, opacity: 1 }, { transform: to, opacity: 0 }], { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-  });
-
   // A text just written or moved by keyboard keeps the focus, on its own handle.
   useEffect(() => {
     const id = focusNext.current;
@@ -760,7 +800,6 @@ export function PhotoEditor({
     const last = past[past.length - 1];
     if (!last) return;
     burst.current = null;
-    glide.current = true;
     setPast((p) => p.slice(0, -1));
     setRotation(last.rotation);
     setFrame(last.frame);
@@ -770,21 +809,19 @@ export function PhotoEditor({
 
   // ----- Turn and crop -----
 
+  // A turn is an instant 90-degree snap: no ghost copy glides into place, so nothing spins.
   const rotate = () => {
-    glide.current = true;
     if (!cropping) remember(snapshot("transform"));
     setRotation((r) => ((r + 90) % 360) as Rotation);
     setFrame((f) => ({ crop: rotateRect(f.crop), view: rotateRect(f.view) }));
   };
 
   const startCrop = () => {
-    glide.current = true;
     before.current = { rotation, frame };
     setCropping(true);
     requestAnimationFrame(() => cropBoxRef.current?.focus());
   };
   const finishCrop = () => {
-    glide.current = true;
     const was = before.current;
     if (was && (was.rotation !== rotation || was.frame !== frame)) remember({ ...was, marks, kind: "transform" });
     before.current = null;
@@ -792,7 +829,6 @@ export function PhotoEditor({
     requestAnimationFrame(() => captionRef.current?.focus());
   };
   const cancelCrop = useCallback(() => {
-    glide.current = true;
     if (before.current) {
       setRotation(before.current.rotation);
       setFrame(before.current.frame);
@@ -802,7 +838,6 @@ export function PhotoEditor({
   }, []);
   // Reset, while cropping: the whole picture, upright, again. Cancel still goes back to how it was before.
   const resetCrop = () => {
-    glide.current = true;
     setRotation(0);
     setFrame(START);
   };
@@ -813,11 +848,7 @@ export function PhotoEditor({
     (next: number) => setFrame((f) => zoomAbout(f, next, f.crop.x + f.crop.w / 2, f.crop.y + f.crop.h / 2, minShare)),
     [minShare.w, minShare.h], // eslint-disable-line react-hooks/exhaustive-deps
   );
-  // A zoom step from the buttons and the keys glides; the slider follows the finger and doesn't.
-  const zoomStep = (next: number) => {
-    glide.current = true;
-    zoomTo(next);
-  };
+  const zoomStep = (next: number) => zoomTo(next);
 
   // The point of the picture under a spot on screen.
   const pictureAt = (f: Frame, clientX: number, clientY: number) => {
@@ -902,15 +933,53 @@ export function PhotoEditor({
   // ----- Draw -----
 
   const startDraw = () => {
+    setSelection([]);
+    setLasso(null);
     setDrawing(true);
     requestAnimationFrame(() => swatchesRef.current?.querySelector<HTMLElement>("[aria-checked=true]")?.focus());
   };
   const finishDraw = useCallback(() => {
     setDrawing(false);
+    setSelection([]);
+    setLasso(null);
     requestAnimationFrame(() => drawButtonRef.current?.focus());
   }, []);
   const undoStroke = () => {
     if (lastKind === "draw") undo();
+  };
+  // Another tool drops whatever the lasso had picked.
+  const chooseBrush = (next: DrawTool) => {
+    setBrush(next);
+    setSelection([]);
+    setLasso(null);
+  };
+
+  // The strokes the lasso picked, with their box in the photo's pixels (null when nothing is picked).
+  const picked = useMemo(() => {
+    const ids = new Set(selection);
+    const strokes = marks.strokes.filter((s) => ids.has(s.id));
+    if (!strokes.length) return null;
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const s of strokes) {
+      const pad = s.width / 2 + 6 / scale;
+      for (const p of s.points) {
+        x0 = Math.min(x0, p.x - pad);
+        y0 = Math.min(y0, p.y - pad);
+        x1 = Math.max(x1, p.x + pad);
+        y1 = Math.max(y1, p.y + pad);
+      }
+    }
+    return { strokes, box: { x0, y0, x1, y1 } };
+  }, [marks.strokes, selection, scale]);
+  const deleteSelection = () => {
+    if (!picked) return;
+    remember(snapshot("draw"));
+    const dead = new Set(picked.strokes.map((s) => s.id));
+    setMarks((m) => ({ ...m, strokes: m.strokes.filter((s) => !dead.has(s.id)) }));
+    setSelection([]);
   };
 
   // Paints on the canvas on screen in the photo's pixels, outside React's repaint.
@@ -924,16 +993,24 @@ export function PhotoEditor({
     ctx.restore();
   };
 
-  const startStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
+  // The canvas on screen, drawn whole again with a stroke still being made on top of the others.
+  const paintLive = (s: Stroke) => {
+    const c = canvasRef.current;
+    if (!c || !bmp) return;
+    draw(c, bmp, rotation, region, c.width, c.height, { strokes: [...marks.strokes, s], texts: marks.texts }, family, hidden, faded);
+  };
+
+  // Ink: a pen, marker, highlighter or ruler starts a stroke where the finger lands.
+  const startStroke = (e: ReactPointerEvent<HTMLDivElement>, ink: InkTool) => {
     if (live.current || !bmp || !box.width) return;
-    if (e.pointerType === "mouse" && e.button !== 0) return;
     const p = toPhoto(e.clientX, e.clientY);
     if (!p) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    const stroke: Stroke = { id: `s${(nextId.current += 1)}`, color: pen.color, width: pen.size / scale, points: [p] };
+    const stroke: Stroke = { id: `s${(nextId.current += 1)}`, color: pen.color, width: (pen.size * INK_WIDTH[ink]) / scale, points: [p], tool: ink };
     live.current = { pointerId: e.pointerId, stroke };
-    paint((ctx) => paintPiece(ctx, stroke, 0));
+    if (redrawsWhole(ink)) paintLive(stroke);
+    else paint((ctx) => paintPiece(ctx, stroke, 0));
     setStroking(true);
   };
   const moveStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -942,27 +1019,139 @@ export function PhotoEditor({
     // Every point the device saw since the last frame, so a quick line stays round instead of turning into corners.
     const seen = typeof e.nativeEvent.getCoalescedEvents === "function" ? e.nativeEvent.getCoalescedEvents() : [];
     const events = seen.length ? seen : [e.nativeEvent];
+    const s = l.stroke;
+    if (s.tool === "ruler") {
+      // A ruler is one straight line, from where it began to where the finger is now.
+      const last = events[events.length - 1];
+      const p = toPhoto(last.clientX, last.clientY);
+      if (!p) return;
+      s.points = [s.points[0], p];
+      paintLive(s);
+      return;
+    }
     const gap = 1.2 / scale;
-    const pts = l.stroke.points;
+    const pts = s.points;
+    let added = false;
     for (const ev of events) {
       const p = toPhoto(ev.clientX, ev.clientY);
       if (!p) continue;
       const last = pts[pts.length - 1];
       if (Math.hypot(p.x - last.x, p.y - last.y) < gap) continue;
       pts.push(p);
-      const k = pts.length - 1;
-      paint((ctx) => paintPiece(ctx, l.stroke, k));
+      added = true;
+      if (!redrawsWhole(s.tool)) {
+        const k = pts.length - 1;
+        paint((ctx) => paintPiece(ctx, s, k));
+      }
     }
+    if (added && redrawsWhole(s.tool)) paintLive(s);
   };
   const endStroke = (e: ReactPointerEvent<HTMLDivElement>) => {
     const l = live.current;
     if (!l || l.pointerId !== e.pointerId) return;
     live.current = null;
     const s = l.stroke;
-    if (s.points.length > 1) paint((ctx) => paintPiece(ctx, s, s.points.length - 1, true));
+    if (!redrawsWhole(s.tool) && s.points.length > 1) paint((ctx) => paintPiece(ctx, s, s.points.length - 1, true));
     setStroking(false);
     remember(snapshot("draw"));
     setMarks((m) => ({ ...m, strokes: [...m.strokes, s] }));
+  };
+
+  // The eraser takes whole strokes: each one its edge reaches goes as it is touched. One drag is one step of Undo.
+  const eraseAt = (clientX: number, clientY: number) => {
+    const run = eraseRun.current;
+    const p = toPhoto(clientX, clientY);
+    if (!run || !p) return;
+    const reach = Math.max(10, pen.size * 1.6) / scale;
+    const dead = new Set(marksRef.current.strokes.filter((s) => distanceTo(s, p) <= reach + s.width / 2).map((s) => s.id));
+    if (!dead.size) return;
+    run.changed = true;
+    setMarks((m) => ({ ...m, strokes: m.strokes.filter((s) => !dead.has(s.id)) }));
+  };
+  const startErase = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (eraseRun.current) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    eraseRun.current = { pointerId: e.pointerId, before: snapshot("draw"), changed: false };
+    eraseAt(e.clientX, e.clientY);
+  };
+  const endErase = (pointerId: number) => {
+    const run = eraseRun.current;
+    if (!run || run.pointerId !== pointerId) return;
+    eraseRun.current = null;
+    if (run.changed) remember(run.before);
+  };
+
+  // The lasso draws a loop; the strokes it mostly encloses are picked. A press on the picked ones moves them together.
+  const startLasso = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const p = toPhoto(e.clientX, e.clientY);
+    if (!p) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const b = picked?.box;
+    if (picked && b && p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1) {
+      const originals = new Map<string, Point[]>(picked.strokes.map((s): [string, Point[]] => [s.id, s.points.map((q) => ({ ...q }))]));
+      selectMove.current = { pointerId: e.pointerId, start: p, originals, before: snapshot("draw"), moved: false };
+      return;
+    }
+    setSelection([]);
+    lassoRun.current = { pointerId: e.pointerId, points: [p] };
+    setLasso([p]);
+  };
+  const moveLasso = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const sm = selectMove.current;
+    if (sm && sm.pointerId === e.pointerId) {
+      const p = toPhoto(e.clientX, e.clientY);
+      if (!p) return;
+      const dx = p.x - sm.start.x;
+      const dy = p.y - sm.start.y;
+      if (dx || dy) sm.moved = true;
+      setMarks((m) => ({
+        ...m,
+        strokes: m.strokes.map((s) => {
+          const at = sm.originals.get(s.id);
+          return at ? { ...s, points: at.map((q) => ({ x: q.x + dx, y: q.y + dy })) } : s;
+        }),
+      }));
+      return;
+    }
+    const run = lassoRun.current;
+    if (!run || run.pointerId !== e.pointerId) return;
+    const p = toPhoto(e.clientX, e.clientY);
+    if (!p) return;
+    const last = run.points[run.points.length - 1];
+    if (Math.hypot(p.x - last.x, p.y - last.y) < 1.5 / scale) return;
+    run.points.push(p);
+    setLasso([...run.points]);
+  };
+  const endLasso = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const sm = selectMove.current;
+    if (sm && sm.pointerId === e.pointerId) {
+      selectMove.current = null;
+      if (sm.moved) remember(sm.before);
+      return;
+    }
+    const run = lassoRun.current;
+    if (!run || run.pointerId !== e.pointerId) return;
+    lassoRun.current = null;
+    setLasso(null);
+    const loop = run.points;
+    if (loop.length < 3) return;
+    const ids = marks.strokes.filter((s) => s.points.filter((q) => insidePolygon(q, loop)).length * 2 >= s.points.length).map((s) => s.id);
+    setSelection(ids);
+  };
+
+  // What a press does while drawing: the eraser, the lasso, or a stroke of the chosen ink.
+  const drawDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (brush === "eraser") return startErase(e);
+    if (brush === "lasso") return startLasso(e);
+    return startStroke(e, brush);
+  };
+  const drawMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (eraseRun.current?.pointerId === e.pointerId) return eraseAt(e.clientX, e.clientY);
+    if (lassoRun.current?.pointerId === e.pointerId || selectMove.current?.pointerId === e.pointerId) return moveLasso(e);
+    return moveStroke(e);
   };
 
   // ----- Text: writing -----
@@ -1192,7 +1381,7 @@ export function PhotoEditor({
 
   // A finger or the mouse on the picture outside the frame moves the picture under it.
   const onStagePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (drawing) return startStroke(e);
+    if (drawing) return drawDown(e);
     if (!cropping) return textPointerDown(e);
     if (pointers.current.size > 1) return;
     e.preventDefault();
@@ -1210,7 +1399,7 @@ export function PhotoEditor({
   };
 
   const onStagePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (drawing) return moveStroke(e);
+    if (drawing) return drawMove(e);
     if (!cropping) return textPointerMove(e);
     if (!box.width) return;
     if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1257,7 +1446,12 @@ export function PhotoEditor({
   };
 
   const onStagePointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (drawing) return endStroke(e);
+    if (drawing) {
+      endErase(e.pointerId);
+      endLasso(e);
+      endStroke(e);
+      return;
+    }
     if (!cropping) return textPointerUp(e);
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinch.current = null;
@@ -1367,7 +1561,17 @@ export function PhotoEditor({
   // The bars step aside while a stroke is drawn, a text is moved or written, as WhatsApp's do.
   const quiet = stroking || !!dragging || !!typing;
   const bars = cn("transition-opacity duration-200", quiet && "pointer-events-none opacity-0");
+  // The bars take the picture's width, so their edges line up with the picture's.
+  const barWidth = bmp && box.width > 0 ? { width: box.width, maxWidth: "100%" } : undefined;
   const showHandles = !cropping && !drawing && !typing;
+
+  // The picked strokes' box, on screen (its corners, in the box's own pixels).
+  const pickedRect = (() => {
+    if (!picked || !box.width) return null;
+    const a = inBox({ x: picked.box.x0, y: picked.box.y0 });
+    const b = inBox({ x: picked.box.x1, y: picked.box.y1 });
+    return { left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
+  })();
 
   return createPortal(
     <motion.div
@@ -1382,7 +1586,7 @@ export function PhotoEditor({
       exit={{ opacity: 0 }}
       transition={fade}
     >
-      <div className={cn("flex min-h-[60px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2", bars)}>
+      <div style={barWidth} className={cn("mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2", bars)}>
         {cropping ? (
           <>
             <button type="button" onClick={cancelCrop} className="h-10 rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
@@ -1405,15 +1609,18 @@ export function PhotoEditor({
             <button type="button" aria-label={t("media.editor.undoStep")} title={t("media.editor.undoStep")} onClick={undoStroke} disabled={lastKind !== "draw"} className={tool}>
               <Undo2 size={20} strokeWidth={1.8} />
             </button>
-            <SizeSlider
-              label={t("media.editor.penSize")}
-              value={pen.size}
-              min={PEN_MIN}
-              max={PEN_MAX}
-              rtl={rtl}
-              onChange={(size) => setPen((p) => ({ ...p, size }))}
-              preview={<span className="block rounded-full shadow-[0_0_0_1px_rgb(255_255_255/0.35)]" style={{ width: Math.max(4, Math.min(30, pen.size)), height: Math.max(4, Math.min(30, pen.size)), background: pen.color }} />}
-            />
+            {brush === "lasso" ? (
+              <>
+                <span className="min-w-0 flex-1" />
+                {picked && (
+                  <button type="button" aria-label={t("media.editor.deleteSelection")} title={t("media.editor.deleteSelection")} onClick={deleteSelection} className={tool}>
+                    <Trash2 size={20} strokeWidth={1.8} />
+                  </button>
+                )}
+              </>
+            ) : (
+              <span className="min-w-0 flex-1" />
+            )}
             <button type="button" data-editor-tool="done" onClick={finishDraw} className={doneButton}>
               {t("common.done")}
             </button>
@@ -1475,8 +1682,6 @@ export function PhotoEditor({
         {bmp && box.width > 0 && (
           <div ref={boxRef} data-editor-box className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: box.width, height: box.height }}>
             <canvas ref={canvasRef} aria-hidden data-editor-canvas className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
-            {/* The picture as it was before a glide (see the layout effect above); invisible until one starts. */}
-            <canvas ref={ghostRef} aria-hidden className={cn("pointer-events-none absolute inset-0 size-full opacity-0", !cropping && "rounded-[4px]")} />
             {cropping && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div
@@ -1535,6 +1740,26 @@ export function PhotoEditor({
                   </span>
                 );
               })}
+            {/* The lasso's loop as it is drawn, and the box round the strokes it picked (they move and go together). */}
+            {drawing && brush === "lasso" && lasso && lasso.length > 1 && (
+              <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${box.width} ${box.height}`}>
+                <polygon
+                  points={lasso
+                    .map((p) => {
+                      const b = inBox(p);
+                      return `${b.x},${b.y}`;
+                    })
+                    .join(" ")}
+                  fill="rgb(255 255 255 / 0.08)"
+                  stroke="#ffffff"
+                  strokeWidth={1.5}
+                  strokeDasharray="5 4"
+                />
+              </svg>
+            )}
+            {drawing && pickedRect && (
+              <div aria-hidden className="pointer-events-none absolute rounded-[6px] border border-dashed border-white/85" style={{ left: pickedRect.left, top: pickedRect.top, width: pickedRect.width, height: pickedRect.height }} />
+            )}
             {/* Each text has a handle over where it's drawn: drag it, pinch it, tap it to write in it again, or use the keys. */}
             {showHandles && handles.length > 0 && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[4px]">
@@ -1571,7 +1796,7 @@ export function PhotoEditor({
       </div>
 
       <div className={cn("px-4 pt-2 pb-[max(14px,env(safe-area-inset-bottom))] md:px-6", bars)}>
-        <div className="mx-auto w-full max-w-[640px]">
+        <div style={barWidth} className="mx-auto w-full max-w-[640px]">
           {cropping ? (
             <div className="flex items-center gap-2">
               <button type="button" aria-label={t("media.photo.zoomOut")} title={t("media.photo.zoomOut")} onClick={() => zoomStep(zoom - ZOOM_STEP)} disabled={zoom <= 1.001} className={tool}>
@@ -1597,28 +1822,44 @@ export function PhotoEditor({
               </button>
             </div>
           ) : drawing ? (
-            <div className="flex flex-col items-center gap-1.5 pb-1">
-              <div role="radiogroup" aria-label={t("media.editor.penSize")} className="flex items-center justify-center gap-1.5">
-                {PEN_WIDTHS.map((w, i) => {
-                  const on = w === nearestPenWidth(pen.size);
+            <Dock>
+              {/* The tools, as the objects they are on a shelf: the one in hand rises, and the rest sit where they are. */}
+              <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex w-full items-end justify-center gap-1 border-b border-white/25 md:gap-2">
+                {DRAW_TOOLS.map((id) => {
+                  const on = brush === id;
                   return (
                     <button
-                      key={w}
+                      key={id}
                       type="button"
                       role="radio"
                       aria-checked={on}
-                      aria-label={t("media.editor.penWidth", { n: i + 1 })}
-                      title={t("media.editor.penWidth", { n: i + 1 })}
-                      onClick={() => setPen((p) => ({ ...p, size: w }))}
-                      className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-colors focus-light", on ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
+                      aria-label={t(`media.editor.tool.${id}`)}
+                      title={t(`media.editor.tool.${id}`)}
+                      onClick={() => chooseBrush(id)}
+                      className="focus-light grid h-[88px] w-[46px] shrink-0 place-items-end rounded-[16px] transition-colors hover:bg-white/[0.06] md:h-[116px] md:w-[68px]"
                     >
-                      <span aria-hidden className="block rounded-full bg-current" style={{ width: w, height: w }} />
+                      <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-2.5" : "translate-y-0")}>
+                        <ToolArt kind={id} ink={pen.color} />
+                      </span>
                     </button>
                   );
                 })}
               </div>
-              <Swatches ref={swatchesRef} label={t("media.editor.colour")} value={pen.color} rtl={rtl} onChange={(color) => setPen((p) => ({ ...p, color }))} />
-            </div>
+              {brush !== "lasso" && (
+                <SizeSlider
+                  label={t(brush === "eraser" ? "media.editor.eraserSize" : "media.editor.penSize")}
+                  value={pen.size}
+                  min={PEN_MIN}
+                  max={PEN_MAX}
+                  rtl={rtl}
+                  onChange={(size) => setPen((p) => ({ ...p, size }))}
+                  ends={[<span key="thin" className="block size-1.5 rounded-full bg-current" />, <span key="thick" className="block size-4 rounded-full bg-current" />]}
+                />
+              )}
+              {brush !== "eraser" && brush !== "lasso" && (
+                <Swatches ref={swatchesRef} label={t("media.editor.colour")} value={pen.color} rtl={rtl} onChange={(color) => setPen((p) => ({ ...p, color }))} />
+              )}
+            </Dock>
           ) : (
             <>
               {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
@@ -1664,9 +1905,13 @@ export function PhotoEditor({
                       aria-pressed={viewOnce}
                       title={viewOnce ? t("media.editor.viewOnceOn") : t("media.viewOnce.title")}
                       onClick={() => setViewOnce((v) => !v)}
-                      className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-colors", viewOnce ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
+                      className={cn(
+                        "hit-area relative flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full transition-[background-color,color,padding] duration-200 focus-light",
+                        viewOnce ? "metal-bright px-3 text-[13px] font-semibold" : "size-9 text-white/75 hover:bg-white/10 hover:text-white",
+                      )}
                     >
                       <ViewOnceIcon size={20} strokeWidth={viewOnce ? 2.1 : 1.8} />
+                      {viewOnce && <span className="leading-none">{t("media.viewOnce.title")}</span>}
                     </button>
                   )}
                 </label>
@@ -1735,16 +1980,8 @@ export function PhotoEditor({
             }
           }}
         >
-          <div className="flex min-h-[60px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2">
-            <SizeSlider
-              label={t("media.editor.textSize")}
-              value={typing.px}
-              min={TEXT_MIN}
-              max={TEXT_MAX}
-              rtl={rtl}
-              onChange={(px) => setTyping((ty) => (ty ? { ...ty, px } : ty))}
-              preview={<ALargeSmall size={22} strokeWidth={1.8} className="text-white/80" />}
-            />
+          <div style={barWidth} className="mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2">
+            <span className="min-w-0 flex-1" />
             <button type="button" onClick={finishText} className={doneButton}>
               {t("common.done")}
             </button>
@@ -1761,6 +1998,7 @@ export function PhotoEditor({
                 borderRadius: `${BOX_PAD.radius}em`,
                 fontFamily: fontFamilyOf(typing.font, family),
                 textShadow: typing.style === "plain" && typing.color !== INK ? "0 0.03em 0.18em rgb(0 0 0 / 0.35)" : undefined,
+                ...(typing.style === "outline" ? { WebkitTextStroke: `${typing.px * OUTLINE_EM}px ${contrastOf(typing.color)}`, paintOrder: "stroke fill" } : {}),
               }}
             >
               <div className="grid text-center">
@@ -1795,19 +2033,39 @@ export function PhotoEditor({
               </div>
             </div>
           </div>
-          <div className="flex shrink-0 flex-col items-center gap-1.5 px-4 pt-1 pb-[max(10px,env(safe-area-inset-bottom))]">
-            {/* The look row: plain or on a box, then the four fonts, the chosen one highlighted. */}
-            <div role="group" aria-label={t("media.editor.font")} className="flex items-center justify-center gap-1.5">
-              <button
-                type="button"
-                aria-label={t("media.editor.textBox")}
-                title={t("media.editor.textBox")}
-                aria-pressed={typing.style === "box"}
-                onClick={() => setTyping((ty) => (ty ? { ...ty, style: ty.style === "box" ? "plain" : "box" } : ty))}
-                className={cn("hit-area relative grid h-10 min-w-10 shrink-0 place-items-center rounded-full px-2.5 transition-colors focus-light", typing.style === "box" ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
-              >
-                <Type size={17} strokeWidth={2.1} />
-              </button>
+          <div className="flex shrink-0 justify-center bg-linear-to-t from-black/85 to-transparent px-4 pt-8 pb-[max(10px,env(safe-area-inset-bottom))]">
+          <Dock>
+            <SizeSlider
+              label={t("media.editor.textSize")}
+              value={typing.px}
+              min={TEXT_MIN}
+              max={TEXT_MAX}
+              rtl={rtl}
+              onChange={(px) => setTyping((ty) => (ty ? { ...ty, px } : ty))}
+              ends={[<span key="small" className="text-[12px] leading-none font-bold">A</span>, <span key="large" className="text-[21px] leading-none font-bold">A</span>]}
+            />
+            {/* The look and the font, in one panel: the plain, box or outline look on top, then the fonts, the chosen one of each highlighted. */}
+            <div role="group" aria-label={t("media.editor.look")} className="flex w-full flex-col gap-2">
+              <div className="grid grid-cols-3 gap-1.5">
+              {TEXT_STYLES.map((s) => {
+                const on = typing.style === s;
+                const label = t(s === "box" ? "media.editor.textBox" : s === "outline" ? "media.editor.textOutline" : "media.editor.textPlain");
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={label}
+                    title={label}
+                    onClick={() => setTyping((ty) => (ty ? { ...ty, style: s } : ty))}
+                    className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
+                  >
+                    <StyleGlyph style={s} />
+                  </button>
+                );
+              })}
+              </div>
+              <div className="grid grid-cols-6 gap-1.5">
               {TEXT_FONTS.map((f) => {
                 const on = typing.font === f.key;
                 return (
@@ -1818,13 +2076,13 @@ export function PhotoEditor({
                     aria-label={t(`media.editor.font.${f.key}`)}
                     title={t(`media.editor.font.${f.key}`)}
                     onClick={() => setTyping((ty) => (ty ? { ...ty, font: f.key } : ty))}
-                    className={cn("hit-area relative grid h-10 min-w-10 shrink-0 place-items-center rounded-full px-2.5 text-[18px] leading-none transition-colors focus-light", on ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12")}
-                    style={{ fontFamily: fontFamilyOf(f.key, family), fontWeight: 700 }}
+                    className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
                   >
-                    Aa
+                    <FontGlyph stack={fontFamilyOf(f.key, family)} />
                   </button>
                 );
               })}
+              </div>
             </div>
             <Swatches
               label={t("media.editor.colour")}
@@ -1835,6 +2093,7 @@ export function PhotoEditor({
                 textRef.current?.focus({ preventScroll: true });
               }}
             />
+          </Dock>
           </div>
         </motion.div>
       )}
@@ -1850,13 +2109,22 @@ const RANGE = cn(
   "[&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)]",
 );
 
-// A size, from a slider, with a picture of it beside it (the pen's dot, or letters).
-function SizeSlider({ label, value, min, max, rtl, onChange, preview }: { label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; preview: ReactNode }) {
+// The panel the drawing and the text tools sit in, at the bottom: the same on a phone and on a wide screen.
+function Dock({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto flex w-full max-w-[480px] flex-col items-center gap-3.5 rounded-[26px] bg-[rgb(22_22_20/0.8)] px-4 pt-4 pb-3.5 shadow-[0_20px_44px_-22px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.08)] ring-1 ring-inset ring-white/[0.09] backdrop-blur-xl">
+      {children}
+    </div>
+  );
+}
+
+// A size, as a slide: the small and the large end drawn either side of the track, and the thumb where the size is.
+function SizeSlider({ label, value, min, max, rtl, onChange, ends }: { label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; ends: [ReactNode, ReactNode] }) {
   const pct = ((value - min) / (max - min)) * 100;
   return (
-    <div className="mx-1 flex min-w-0 flex-1 items-center justify-center gap-2.5">
-      <span aria-hidden className="grid size-8 shrink-0 place-items-center">
-        {preview}
+    <div className="flex w-full items-center gap-3 text-white">
+      <span aria-hidden className="grid size-7 shrink-0 place-items-center text-white/60">
+        {ends[0]}
       </span>
       <input
         type="range"
@@ -1866,15 +2134,148 @@ function SizeSlider({ label, value, min, max, rtl, onChange, preview }: { label:
         value={value}
         aria-label={label}
         onChange={(e) => onChange(Number(e.target.value))}
-        className={cn(RANGE, "w-full max-w-[260px] flex-1")}
+        className={cn(RANGE, "flex-1")}
         style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${pct}%, rgb(255 255 255 / 0.2) ${pct}%)` }}
       />
+      <span aria-hidden className="grid size-8 shrink-0 place-items-center text-white/85">
+        {ends[1]}
+      </span>
     </div>
   );
 }
 
-// The pen width preset nearest to a width (the slider can set any one), so one of the row is always highlighted.
-const nearestPenWidth = (size: number) => PEN_WIDTHS.reduce((best, w) => (Math.abs(w - size) < Math.abs(best - size) ? w : best), PEN_WIDTHS[0]);
+// A font's own letters ("Aa"), as a vector picture: crisp at any size, in the colour of its button.
+function FontGlyph({ stack }: { stack: string }) {
+  return (
+    <svg viewBox="0 0 28 22" width={34} height={26} aria-hidden fill="currentColor">
+      <text x="14" y="16.5" textAnchor="middle" fontSize="17" fontWeight="700" style={{ fontFamily: stack }}>
+        Aa
+      </text>
+    </svg>
+  );
+}
+
+// A letter A as plain, on a box or outlined: the three looks text can have, as vector pictures.
+function StyleGlyph({ style }: { style: TextStyle }) {
+  // The box's knockout is a mask, which needs an id of its own; React's ids have characters an id reference can't use.
+  const mask = `box-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  if (style === "box") {
+    return (
+      <svg viewBox="0 0 28 22" width={34} height={26} aria-hidden fill="currentColor">
+        <mask id={mask}>
+          <rect width="28" height="22" fill="#ffffff" />
+          <text x="14" y="16" textAnchor="middle" fontSize="16" fontWeight="700" fill="#000000">
+            A
+          </text>
+        </mask>
+        <rect x="2" y="2" width="24" height="18" rx="6" mask={`url(#${mask})`} />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 28 22" width={34} height={26} aria-hidden>
+      <text
+        x="14"
+        y="16.5"
+        textAnchor="middle"
+        fontSize="17"
+        fontWeight="700"
+        fill={style === "plain" ? "currentColor" : "none"}
+        stroke={style === "outline" ? "currentColor" : "none"}
+        strokeWidth={1.1}
+        strokeLinejoin="round"
+      >
+        A
+      </text>
+    </svg>
+  );
+}
+
+// The drawing tools as the objects Markup shows: a tapered nib on a body, and a band in the ink's colour. The size lives in
+// the slider above, not on the tool. Drawn as vectors, so they stay sharp at any size.
+function ToolArt({ kind, ink }: { kind: DrawTool; ink: string }) {
+  const g = `tool-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const graphite = `${g}-graphite`;
+  const cap = `${g}-cap`;
+  const body = `${g}-body`;
+  const ruler = `${g}-ruler`;
+  const ticks = Array.from({ length: 11 }, (_, i) => 15 + i * 4.6);
+  return (
+    <svg viewBox="0 0 44 72" aria-hidden className="block h-[72px] w-[44px] overflow-visible drop-shadow-[0_3px_3px_rgb(0_0_0/0.45)] md:h-[92px] md:w-[56px]">
+      <defs>
+        <linearGradient id={graphite} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#6c6c72" />
+          <stop offset="0.35" stopColor="#3a3a40" />
+          <stop offset="0.75" stopColor="#222226" />
+          <stop offset="1" stopColor="#141416" />
+        </linearGradient>
+        <linearGradient id={cap} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#ffc7c7" />
+          <stop offset="0.5" stopColor="#ec8289" />
+          <stop offset="1" stopColor="#c45c65" />
+        </linearGradient>
+        <linearGradient id={body} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#f4f4f7" />
+          <stop offset="0.5" stopColor="#c6c6cd" />
+          <stop offset="1" stopColor="#9a9aa3" />
+        </linearGradient>
+        <linearGradient id={ruler} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#84848b" />
+          <stop offset="0.45" stopColor="#505057" />
+          <stop offset="1" stopColor="#2c2c31" />
+        </linearGradient>
+      </defs>
+      {kind === "pen" && (
+        <>
+          <path d="M22 3 C23.2 10 26.6 17 26.6 26 L17.4 26 C17.4 17 20.8 10 22 3 Z" fill={`url(#${graphite})`} />
+          <rect x="17.4" y="26" width="9.2" height="46" fill={`url(#${graphite})`} />
+          <rect x="18.8" y="26" width="1.2" height="46" fill="#ffffff" opacity="0.2" />
+          <rect x="17.4" y="46" width="9.2" height="4.5" fill={ink} />        </>
+      )}
+      {kind === "marker" && (
+        <>
+          <path d="M14 31 C14 21 17.5 12 22 8.5 C26.5 12 30 21 30 31 Z" fill={ink} />
+          <rect x="14" y="31" width="16" height="41" rx="2.4" fill={`url(#${graphite})`} />
+          <rect x="15.6" y="31" width="1.3" height="41" fill="#ffffff" opacity="0.2" />
+          <rect x="14" y="44" width="16" height="5" fill={ink} />        </>
+      )}
+      {kind === "highlighter" && (
+        <>
+          <path d="M13 31 L13 22 C13 17 15.5 14.4 20.5 13.2 L28.5 11 C30.4 10.5 31 11.6 31 13.4 L31 31 Z" fill={ink} />
+          <rect x="13" y="31" width="18" height="41" rx="2.4" fill={`url(#${graphite})`} />
+          <rect x="14.8" y="31" width="1.3" height="41" fill="#ffffff" opacity="0.2" />
+          <rect x="13" y="44" width="18" height="5" fill={ink} />        </>
+      )}
+      {kind === "eraser" && (
+        <>
+          <rect x="14" y="36" width="16" height="36" rx="2.2" fill={`url(#${body})`} />
+          <path d="M14 36 L14 19 C14 13.5 17.5 10.5 22 10.5 C26.5 10.5 30 13.5 30 19 L30 36 Z" fill={`url(#${cap})`} />
+        </>
+      )}
+      {kind === "ruler" && (
+        <>
+          <rect x="13" y="8" width="18" height="64" rx="1.8" fill={`url(#${ruler})`} />
+          {ticks.map((y, i) => (
+            <line key={i} x1="13" x2={i % 5 === 0 ? 20 : 17} y1={y} y2={y} stroke="rgb(255 255 255 / 0.55)" strokeWidth="0.8" />
+          ))}
+        </>
+      )}
+      {kind === "lasso" && (
+        <>
+          <path
+            d="M23 12 C33 9 40 16 38.5 25 C37 34 27 37 19.5 35 C11 33 8.5 25 12 18.5 C14.5 13.5 19 11.8 23 12 Z"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeDasharray="2.4 2.2"
+          />
+          <path d="M21 35 C21.5 42 24 47 22 54" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 // The colours to pick from, one tap each. Arrow keys move along them, following the reading direction.
 function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string) => void; ref?: Ref<HTMLDivElement> }) {
@@ -1889,7 +2290,7 @@ function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: 
     e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]")[to]?.focus();
   };
   return (
-    <div ref={ref} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="flex items-center justify-center gap-[clamp(5px,2.2vw,12px)]">
+    <div ref={ref} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="flex items-center justify-center gap-[clamp(2px,1.5vw,12px)]">
       {SWATCHES.map((s) => {
         const on = s.value === value;
         return (
@@ -1903,10 +2304,10 @@ function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: 
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(s.value)}
             data-swatch={s.key}
-            className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-transform duration-150 focus-light", on ? "scale-110" : "hover:scale-105 active:scale-95")}
+            className={cn("hit-area relative grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-150 focus-light md:size-9", on ? "scale-110" : "hover:scale-105 active:scale-95")}
           >
             <span
-              className="block size-[26px] rounded-full"
+              className="block size-[24px] rounded-full md:size-[26px]"
               style={{ background: s.value, boxShadow: on ? "0 0 0 2.5px #0d0d0c, 0 0 0 4.5px #ffffff" : "inset 0 0 0 1.5px rgb(255 255 255 / 0.4)" }}
             />
           </button>

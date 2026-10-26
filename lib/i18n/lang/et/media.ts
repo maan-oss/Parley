@@ -45,6 +45,7 @@ export const et: Translation<typeof en> = {
   "viewer.label": "Foto {index} / {count}",
   "viewer.position": "{index} / {count}",
   "viewer.close": "Sulge foto",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Salvesta foto",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Eelmine foto",
@@ -129,13 +130,24 @@ export const et: Translation<typeof en> = {
   "editor.originalNoEdits": "Saada originaal saadab foto nii, nagu see tehti, ilma teie muudatusteta.",
   "editor.addText": "Lisa tekst",
   "editor.draw": "Joonista",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Pliiatsi suurus",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Teksti suurus",
   "editor.colour": "Värv",
   "editor.color.white": "Valge",
@@ -147,6 +159,9 @@ export const et: Translation<typeof en> = {
   "editor.color.blue": "Sinine",
   "editor.color.purple": "Lilla",
   "editor.textBox": "Tekst värvilisel taustal",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Tekst",
   "editor.textPlaceholder": "Kirjutage midagi",
   "editor.textItem": "Tekst: {text}",

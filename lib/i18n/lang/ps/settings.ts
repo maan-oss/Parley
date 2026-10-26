@@ -90,7 +90,7 @@ export const ps: Translation<typeof en> = {
   "section.devices": "نښلېدلې وسیلې",
   "section.chats": "چټونه",
   "section.notifications": "خبرتیاوې",
-  "section.appearance": "ژبې",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "د لاسرسي وړتیا",
   "section.storage": "ستاسو معلومات",
   "section.help": "مرسته او په اړه",

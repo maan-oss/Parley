@@ -52,7 +52,7 @@ import { MAX_SIGNAL_CHARS, type ServerEvent, type TypingKind } from "../protocol
 import { storeShare } from "./member-share";
 import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
-import { isBubbleStyle } from "../bubbles";
+import { isBubbleChoice } from "../bubbles";
 import { isPhotoWallpaper } from "../look";
 
 // ----- Chat and membership lookups (the authoritative copy lives in Postgres) -----
@@ -1027,7 +1027,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.powerSaving !== undefined && !["off", "on", "auto"].includes(patch.powerSaving)) return "settings.unavailable";
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
-  if (patch.bubbleDefault !== undefined && !isBubbleStyle(patch.bubbleDefault)) return "settings.unavailable";
+  if (patch.bubbleDefault !== undefined && !isBubbleChoice(patch.bubbleDefault)) return "settings.unavailable";
   // The chat-theme photos: at most a few hundred, each a photo wallpaper id.
   if (patch.wallpaperPhotos !== undefined && (!Array.isArray(patch.wallpaperPhotos) || patch.wallpaperPhotos.length > 500 || !patch.wallpaperPhotos.every((id) => isPhotoWallpaper(id)))) {
     return "settings.unavailable";
@@ -1643,7 +1643,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       // say (lib/server/screening.ts), and the chat's members, name and keys come from the chat itself.
       for (const key of Object.keys(patch)) if (!CHAT_PATCH_KEYS.has(key)) delete (patch as Record<string, unknown>)[key];
       // A bubble style is one of the presets (lib/bubbles.ts), or "default" for the one in Settings.
-      if (patch.bubble !== undefined && patch.bubble !== "default" && !isBubbleStyle(patch.bubble)) delete patch.bubble;
+      if (patch.bubble !== undefined && patch.bubble !== "default" && !isBubbleChoice(patch.bubble)) delete patch.bubble;
       await send(actor, [{ ...op, patch }], clientId);
       return { ok: true };
     }

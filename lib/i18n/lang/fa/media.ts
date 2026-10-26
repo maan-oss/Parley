@@ -45,6 +45,7 @@ export const fa: Translation<typeof en> = {
   "viewer.label": "عکس {index} از {count}",
   "viewer.position": "{index} از {count}",
   "viewer.close": "بستن عکس",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "ذخیره عکس",
   "viewer.photo": "عکس {index}",
   "viewer.previous": "عکس قبلی",
@@ -129,13 +130,24 @@ export const fa: Translation<typeof en> = {
   "editor.originalNoEdits": "«ارسال اصل» عکس را همان‌طور که گرفته شده، بدون ویرایش‌های شما ارسال می‌کند.",
   "editor.addText": "افزودن متن",
   "editor.draw": "نقاشی",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "اندازه قلم",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "اندازه متن",
   "editor.colour": "رنگ",
   "editor.color.white": "سفید",
@@ -147,6 +159,9 @@ export const fa: Translation<typeof en> = {
   "editor.color.blue": "آبی",
   "editor.color.purple": "بنفش",
   "editor.textBox": "متن روی کادر رنگی",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "متن",
   "editor.textPlaceholder": "چیزی بنویسید",
   "editor.textItem": "متن: {text}",

@@ -45,6 +45,7 @@ export const id: Translation<typeof en> = {
   "viewer.label": "Foto {index} dari {count}",
   "viewer.position": "{index} dari {count}",
   "viewer.close": "Tutup foto",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Simpan foto",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Foto sebelumnya",
@@ -129,13 +130,24 @@ export const id: Translation<typeof en> = {
   "editor.originalNoEdits": "Kirim asli mengirim foto seperti saat diambil, tanpa hasil edit Anda.",
   "editor.addText": "Tambahkan teks",
   "editor.draw": "Gambar",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Ukuran pena",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Ukuran teks",
   "editor.colour": "Warna",
   "editor.color.white": "Putih",
@@ -147,6 +159,9 @@ export const id: Translation<typeof en> = {
   "editor.color.blue": "Biru",
   "editor.color.purple": "Ungu",
   "editor.textBox": "Teks di kotak berwarna",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Teks",
   "editor.textPlaceholder": "Ketik sesuatu",
   "editor.textItem": "Teks: {text}",

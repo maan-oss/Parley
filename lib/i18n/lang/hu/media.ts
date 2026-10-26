@@ -45,6 +45,7 @@ export const hu: Translation<typeof en> = {
   "viewer.label": "Fénykép: {index} / {count}",
   "viewer.position": "{index} / {count}",
   "viewer.close": "Fénykép bezárása",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Fénykép mentése",
   "viewer.photo": "{index}. fénykép",
   "viewer.previous": "Előző fénykép",
@@ -129,13 +130,24 @@ export const hu: Translation<typeof en> = {
   "editor.originalNoEdits": "Az Eredeti küldése a fényképet úgy küldi el, ahogy készült, a szerkesztései nélkül.",
   "editor.addText": "Szöveg hozzáadása",
   "editor.draw": "Rajzolás",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Tollméret",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Szövegméret",
   "editor.colour": "Szín",
   "editor.color.white": "Fehér",
@@ -147,6 +159,9 @@ export const hu: Translation<typeof en> = {
   "editor.color.blue": "Kék",
   "editor.color.purple": "Lila",
   "editor.textBox": "Szöveg színes dobozban",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Szöveg",
   "editor.textPlaceholder": "Írjon valamit",
   "editor.textItem": "Szöveg: {text}",

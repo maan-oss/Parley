@@ -90,7 +90,7 @@ export const si: Translation<typeof en> = {
   "section.devices": "සම්බන්ධ කළ උපාංග",
   "section.chats": "චැට්",
   "section.notifications": "දැනුම්දීම්",
-  "section.appearance": "භාෂා",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "ප්‍රවේශ්‍යතාව",
   "section.storage": "ඔබේ දත්ත",
   "section.help": "උදවු සහ පිළිබඳ",

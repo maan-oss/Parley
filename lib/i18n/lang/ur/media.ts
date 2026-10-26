@@ -45,6 +45,7 @@ export const ur: Translation<typeof en> = {
   "viewer.label": "تصویر {index} از {count}",
   "viewer.position": "{index} از {count}",
   "viewer.close": "تصویر بند کریں",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "تصویر محفوظ کریں",
   "viewer.photo": "تصویر {index}",
   "viewer.previous": "پچھلی تصویر",
@@ -129,13 +130,24 @@ export const ur: Translation<typeof en> = {
   "editor.originalNoEdits": "“اصل بھیجیں” تصویر کو آپ کی ترامیم کے بغیر، ویسے ہی بھیجتا ہے جیسے وہ لی گئی تھی۔",
   "editor.addText": "متن شامل کریں",
   "editor.draw": "ڈرا کریں",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "قلم کا سائز",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "متن کا سائز",
   "editor.colour": "رنگ",
   "editor.color.white": "سفید",
@@ -147,6 +159,9 @@ export const ur: Translation<typeof en> = {
   "editor.color.blue": "نیلا",
   "editor.color.purple": "جامنی",
   "editor.textBox": "رنگین باکس پر متن",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "متن",
   "editor.textPlaceholder": "کچھ لکھیں",
   "editor.textItem": "متن: {text}",

@@ -90,7 +90,7 @@ export const sw: Translation<typeof en> = {
   "section.devices": "Vifaa vilivyounganishwa",
   "section.chats": "Mazungumzo",
   "section.notifications": "Arifa",
-  "section.appearance": "Lugha",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Upatikanaji",
   "section.storage": "Data yako",
   "section.help": "Msaada na kuhusu",

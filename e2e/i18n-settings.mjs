@@ -110,14 +110,14 @@ async function englishWords(scope) {
 const L = {
   fr: {
     settings: "Paramètres",
-    rows: ["Compte", "Confidentialité", "Appareils connectés", "Discussions", "Notifications", "Langues", "Accessibilité", "Vos données", "Aide et informations"],
+    rows: ["Compte", "Confidentialité", "Appareils connectés", "Discussions", "Notifications", "Préférences d’apparence", "Vos données", "Aide et informations"],
     signOut: "Se déconnecter",
     account: { title: "Compte", buttons: ["Modifier le nom", "Changer de nom d’utilisateur", "Enregistrer le numéro", "Changer de mot de passe", "Configurer", "Créer un nouveau code de récupération"], username: "Nom d’utilisateur", current: "Mot de passe actuel", del: /^Supprimer le compte/, delSheet: `Supprimer votre compte${NB}?`, keep: "Garder le compte" },
     privacy: { title: "Confidentialité", photo: "Photo de profil", everyone: "Tout le monde", status: "Statut", except: "Mes contacts sauf…", contacts: "Mes contacts", hideSheet: "Masquer mon statut pour…", none: "Tous vos contacts verront vos statuts", one: "1 personne ne verra pas vos statuts", done: "Terminé", receipts: "Confirmations de lecture", blocked: "Bloqués", blockedTitle: "Bloqués", noneBlocked: "Personne n’est bloqué" },
     devices: { title: "Appareils connectés", lead: "Utiliser Parley dans un autre navigateur", signedIn: "Connectés", row: /Chrome sur Linux · cet appareil/, active: /^Actif maintenant · depuis /, link: "Associer un nouvel appareil" },
     chats: { title: "Discussions", display: "Affichage", enter: "Entrée pour envoyer", opensOn: "La liste des discussions s’ouvre sur", unread: "Non lues", download: "Téléchargement auto des médias", wifi: "Wi-Fi uniquement", timer: /^Messages éphémères par défaut/, timerSheet: "Messages éphémères par défaut", h24: /^24 heures/, timerOn: `Nouvelles discussions${NB}: 24 heures`, lockedShow: "Afficher les discussions verrouillées dans la liste", clearAll: /^Vider toutes les discussions/, clearSheet: `Vider toutes les discussions${NB}?`, cancel: "Annuler" },
     notifications: { title: "Notifications", desktop: "Alertes sur ordinateur", closed: "Alertes quand Parley est fermé", sounds: "Sons", tone: "Son des messages", glass: /^Cristal/, play: "Écouter Cristal" },
-    appearance: { title: "Langues", theme: "Thème" },
+    appearance: { title: "Préférences d’apparence", theme: "Thème" },
     accessibility: { title: "Accessibilité", motion: "Réduire les animations", size: "Taille du texte", larger: "Grande" },
     storage: { title: "Vos données", saved: "Enregistré pour votre compte", texts: "Messages texte", download: /^Télécharger mes données/, action: "Télécharger" },
     help: { title: "Aide et informations", again: /^Configurer Parley à nouveau/, faq: /^Comment trouver quelqu’un/, questions: "Questions fréquentes", keys: /^Raccourcis clavier/ },
@@ -128,14 +128,14 @@ const L = {
   },
   hi: {
     settings: "सेटिंग्स",
-    rows: ["खाता", "प्राइवेसी", "लिंक किए गए डिवाइस", "चैट", "नोटिफ़िकेशन", "भाषाएँ", "सुलभता", "आपका डेटा", "मदद और जानकारी"],
+    rows: ["खाता", "प्राइवेसी", "लिंक किए गए डिवाइस", "चैट", "नोटिफ़िकेशन", "दिखावट की पसंद", "आपका डेटा", "मदद और जानकारी"],
     signOut: "साइन आउट करें",
     account: { title: "खाता", buttons: ["नाम बदलें", "यूज़रनेम बदलें", "नंबर सेव करें", "पासवर्ड बदलें", "सेट अप करें", "नया रिकवरी कोड बनाएँ"], username: "यूज़रनेम", current: "मौजूदा पासवर्ड", del: /^खाता डिलीट करें/, delSheet: "अपना खाता डिलीट करें?", keep: "खाता रखें" },
     privacy: { title: "प्राइवेसी", photo: "प्रोफ़ाइल फ़ोटो", everyone: "सभी", status: "स्टेटस", except: "मेरे कॉन्टैक्ट, इनको छोड़कर…", contacts: "मेरे कॉन्टैक्ट", hideSheet: "स्टेटस इनसे छिपाएँ…", none: "आपके सभी कॉन्टैक्ट आपके अपडेट देखेंगे", one: "1 व्यक्ति आपके अपडेट नहीं देखेगा", done: "हो गया", receipts: "पढ़ने की रसीद", blocked: "ब्लॉक किए गए", blockedTitle: "ब्लॉक किए गए", noneBlocked: "किसी को ब्लॉक नहीं किया गया है" },
     devices: { title: "लिंक किए गए डिवाइस", lead: "किसी दूसरे ब्राउज़र पर Parley इस्तेमाल करें", signedIn: "साइन इन", row: /Linux पर Chrome · यह डिवाइस/, active: /^अभी सक्रिय · .+ से$/, link: "नया डिवाइस लिंक करें" },
     chats: { title: "चैट", display: "डिस्प्ले", enter: "Enter से भेजें", opensOn: "चैट सूची इस पर खुले", unread: "अपठित", download: "मीडिया अपने-आप डाउनलोड", wifi: "सिर्फ़ Wi-Fi", timer: /^डिफ़ॉल्ट गायब होने वाले मैसेज/, timerSheet: "डिफ़ॉल्ट गायब होने वाले मैसेज", h24: /^24 घंटे/, timerOn: "नई चैट में टाइमर: 24 घंटे", lockedShow: "लॉक की गई चैट को चैट सूची में दिखाएँ", clearAll: /^सभी चैट खाली करें/, clearSheet: "सभी चैट खाली करें?", cancel: "रद्द करें" },
     notifications: { title: "नोटिफ़िकेशन", desktop: "डेस्कटॉप नोटिफ़िकेशन", closed: "Parley बंद होने पर नोटिफ़िकेशन", sounds: "आवाज़", tone: "मैसेज टोन", glass: /^ग्लास/, play: "ग्लास चलाएँ" },
-    appearance: { title: "भाषाएँ", theme: "थीम" },
+    appearance: { title: "दिखावट की पसंद", theme: "थीम" },
     accessibility: { title: "सुलभता", motion: "एनिमेशन कम करें", size: "टेक्स्ट का साइज़", larger: "बड़ा" },
     storage: { title: "आपका डेटा", saved: "आपके खाते में सेव", texts: "टेक्स्ट मैसेज", download: /^मेरा डेटा डाउनलोड करें/, action: "डाउनलोड करें" },
     help: { title: "मदद और जानकारी", again: /^Parley फिर से सेट अप करें/, faq: /^मैं किसी को कैसे ढूँढूँ/, questions: "आम सवाल", keys: /^कीबोर्ड शॉर्टकट/ },
@@ -260,12 +260,11 @@ async function settingsTour(page, lang, prefix) {
   // Appearance (its language list names each language in itself, so no word check here)
   await page.goto(`${BASE}/settings/appearance`);
   await check(`${lang}: Appearance heading`, sectionHeading(s.appearance.title).waitFor({ timeout: T }));
-  // Accessibility
+  // Accessibility is part of Appearance preferences now: the old link lands on the same page.
   await page.goto(`${BASE}/settings/accessibility`);
-  await check(`${lang}: Accessibility heading`, sectionHeading(s.accessibility.title).waitFor({ timeout: T }));
+  await check(`${lang}: old Accessibility link shows Appearance preferences`, sectionHeading(s.appearance.title).waitFor({ timeout: T }));
   await check(`${lang}: reduce motion switch`, page.getByRole("switch", { name: s.accessibility.motion }).waitFor({ timeout: T }));
   await check(`${lang}: text sizes`, page.getByRole("tablist", { name: s.accessibility.size }).getByRole("tab", { name: s.accessibility.larger, exact: true }).waitFor({ timeout: T }));
-  await noEnglish(page, lang, "Accessibility");
 
   // Your data
   await page.goto(`${BASE}/settings/storage`);

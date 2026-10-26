@@ -39,6 +39,7 @@ import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
 import { useLatch, whenIdle } from "./lazy";
 import { SIDEBAR_ITEMS } from "./shell";
+import { useChipRow } from "./chip-row";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
 
@@ -288,6 +289,13 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const shortcutChats = state.shortcuts
     .map((id) => state.chats.find((c) => c.id === id))
     .filter((c): c is Chat => !!c && !c.exited && !c.archived && !c.locked);
+  // The filter row and the shortcut row scroll sideways: a mouse wheel and a mouse drag both move them.
+  const filterRowRef = useRef<HTMLDivElement>(null);
+  const shortcutRowRef = useRef<HTMLDivElement>(null);
+  const filtersShown = view === "chats" && hasChats;
+  const shortcutsShown = shortcutChats.length > 0 && view === "chats" && !searching;
+  useChipRow(filterRowRef, filtersShown);
+  useChipRow(shortcutRowRef, shortcutsShown);
 
   const actionsFor = (chat: Chat): RowActions => ({
     pin: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }),
@@ -508,7 +516,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
 
       {view === "chats" && hasChats ? (
         <div
-          className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-3 pb-5 md:px-5"
+          ref={filterRowRef}
+          className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-3 pb-5 md:cursor-grab md:px-5"
           role="tablist"
           aria-label={t("chats.filter.label")}
           // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
@@ -557,7 +566,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       )}
 
       {shortcutChats.length > 0 && view === "chats" && !searching && (
-        <div className="no-scrollbar flex gap-4 overflow-x-auto px-5 pt-1 pb-3 md:px-5" aria-label={t("chats.shortcut.list")}>
+        <div ref={shortcutRowRef} className="no-scrollbar flex gap-4 overflow-x-auto px-5 pt-1 pb-3 md:cursor-grab md:px-5" aria-label={t("chats.shortcut.list")}>
           {shortcutChats.map((c, i) => (
             <motion.button
               key={c.id}

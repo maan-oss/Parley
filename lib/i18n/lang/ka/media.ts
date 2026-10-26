@@ -45,6 +45,7 @@ export const ka: Translation<typeof en> = {
   "viewer.label": "ფოტო {index} {count}-დან",
   "viewer.position": "{index} {count}-დან",
   "viewer.close": "ფოტოს დახურვა",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "ფოტოს შენახვა",
   "viewer.photo": "ფოტო {index}",
   "viewer.previous": "წინა ფოტო",
@@ -129,13 +130,24 @@ export const ka: Translation<typeof en> = {
   "editor.originalNoEdits": "„ორიგინალის გაგზავნა“ ფოტოს ისე აგზავნის, როგორც გადაღებულია, თქვენი ცვლილებების გარეშე.",
   "editor.addText": "ტექსტის დამატება",
   "editor.draw": "ხატვა",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "კალმის ზომა",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "ტექსტის ზომა",
   "editor.colour": "ფერი",
   "editor.color.white": "თეთრი",
@@ -147,6 +159,9 @@ export const ka: Translation<typeof en> = {
   "editor.color.blue": "ლურჯი",
   "editor.color.purple": "იისფერი",
   "editor.textBox": "ტექსტი ფერად ფონზე",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "ტექსტი",
   "editor.textPlaceholder": "დაწერეთ რამე",
   "editor.textItem": "ტექსტი: {text}",

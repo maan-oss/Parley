@@ -90,7 +90,7 @@ export const rw: Translation<typeof en> = {
   "section.devices": "Ibikoresho bihujwe",
   "section.chats": "Ibiganiro",
   "section.notifications": "Amatangazo",
-  "section.appearance": "Indimi",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Koroshya gukoresha",
   "section.storage": "Amakuru yawe",
   "section.help": "Ubufasha n’ibyerekeye",

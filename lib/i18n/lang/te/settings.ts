@@ -90,7 +90,7 @@ export const te: Translation<typeof en> = {
   "section.devices": "లింక్ చేసిన పరికరాలు",
   "section.chats": "చాట్‌లు",
   "section.notifications": "నోటిఫికేషన్‌లు",
-  "section.appearance": "భాషలు",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "యాక్సెసిబిలిటీ",
   "section.storage": "మీ డేటా",
   "section.help": "సహాయం మరియు గురించి",

@@ -198,7 +198,7 @@ export const en = {
   "section.devices": "Linked devices",
   "section.chats": "Chats",
   "section.notifications": "Notifications",
-  "section.appearance": "Languages",
+  "section.appearance": "Appearance preferences",
   "section.accessibility": "Accessibility",
   "section.storage": "Your data",
   "section.help": "Help and about",

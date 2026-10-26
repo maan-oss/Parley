@@ -45,6 +45,7 @@ export const bg: Translation<typeof en> = {
   "viewer.label": "Снимка {index} от {count}",
   "viewer.position": "{index} от {count}",
   "viewer.close": "Затвори снимката",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Запази снимката",
   "viewer.photo": "Снимка {index}",
   "viewer.previous": "Предишна снимка",
@@ -129,13 +130,24 @@ export const bg: Translation<typeof en> = {
   "editor.originalNoEdits": "„Изпрати оригинала“ изпраща снимката такава, каквато е заснета, без вашите редакции.",
   "editor.addText": "Добави текст",
   "editor.draw": "Рисуване",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Размер на писалката",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Размер на текста",
   "editor.colour": "Цвят",
   "editor.color.white": "Бял",
@@ -147,6 +159,9 @@ export const bg: Translation<typeof en> = {
   "editor.color.blue": "Син",
   "editor.color.purple": "Лилав",
   "editor.textBox": "Текст в цветно поле",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Текст",
   "editor.textPlaceholder": "Напишете нещо",
   "editor.textItem": "Текст: {text}",

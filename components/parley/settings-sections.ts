@@ -9,7 +9,8 @@ export const SECTION_TITLES: Record<string, Key> = {
   chats: "settings.section.chats",
   notifications: "settings.section.notifications",
   appearance: "settings.section.appearance",
-  accessibility: "settings.section.accessibility",
+  // The old Accessibility page: it is Appearance preferences now, so it shows that title (SECTION_PARENTS lights its row).
+  accessibility: "settings.section.appearance",
   storage: "settings.section.storage",
   payments: "settings.section.payments",
   // Opened from Your data, never from the list itself (SECTION_PARENTS).
@@ -23,4 +24,5 @@ export const SECTION_TITLES: Record<string, Key> = {
 export const SECTION_PARENTS: Record<string, string> = {
   "manage-storage": "storage",
   "chat-backup": "chats",
+  accessibility: "appearance",
 };

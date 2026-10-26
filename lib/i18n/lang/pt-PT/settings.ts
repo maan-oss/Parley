@@ -90,7 +90,7 @@ export const ptPT: Translation<typeof en> = {
   "section.devices": "Dispositivos associados",
   "section.chats": "Conversas",
   "section.notifications": "Notificações",
-  "section.appearance": "Idiomas",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Acessibilidade",
   "section.storage": "Os seus dados",
   "section.help": "Ajuda e informações",

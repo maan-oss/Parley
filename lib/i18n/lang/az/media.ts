@@ -45,6 +45,7 @@ export const az: Translation<typeof en> = {
   "viewer.label": "Şəkil {index} / {count}",
   "viewer.position": "{index} / {count}",
   "viewer.close": "Şəkli bağlayın",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Şəkli yadda saxlayın",
   "viewer.photo": "Şəkil {index}",
   "viewer.previous": "Əvvəlki şəkil",
@@ -129,13 +130,24 @@ export const az: Translation<typeof en> = {
   "editor.originalNoEdits": "“Orijinalı göndər” şəkli düzəlişləriniz olmadan, çəkildiyi kimi göndərir.",
   "editor.addText": "Mətn əlavə edin",
   "editor.draw": "Çəkin",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Qələm ölçüsü",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Mətn ölçüsü",
   "editor.colour": "Rəng",
   "editor.color.white": "Ağ",
@@ -147,6 +159,9 @@ export const az: Translation<typeof en> = {
   "editor.color.blue": "Mavi",
   "editor.color.purple": "Bənövşəyi",
   "editor.textBox": "Rəngli fonda mətn",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Mətn",
   "editor.textPlaceholder": "Nəsə yazın",
   "editor.textItem": "Mətn: {text}",

@@ -3,7 +3,7 @@
 import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { ChevronLeft, ChevronRight, Download, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -25,6 +25,8 @@ export interface ViewerItem {
   // Who sent it and when, for the top of the viewer. When left out, they come from the message the key names.
   senderId?: Id;
   at?: number;
+  // The message this came from, so the viewer can take you to it in the chat.
+  messageId?: Id;
 }
 
 const MAX_ZOOM = 4;
@@ -644,7 +646,7 @@ function Chrome({ shown, fadeOut, edge, children }: { shown: boolean; fadeOut: M
 // to its tile when the tile is still on screen. Pinch, double-tap, the wheel or + and − zoom; a drag looks around.
 // Right to left, the next item is to the left: the arrows, the swipe and the slide all follow reading order.
 // canSave is off in a chat with advanced chat privacy on: the viewer then has no way to save the photo or video.
-export function PhotoViewer({ items, start = 0, onClose, canSave = true }: { items: ViewerItem[]; start?: number; onClose: () => void; canSave?: boolean }) {
+export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowInChat }: { items: ViewerItem[]; start?: number; onClose: () => void; canSave?: boolean; onShowInChat?: (messageId: Id, index: number) => void }) {
   const { t, dir: textDir } = useI18n();
   const sign = textDir === "rtl" ? -1 : 1;
   const [index, setIndex] = useState(start);
@@ -858,6 +860,11 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true }: { ite
 
       <Chrome shown={chrome} fadeOut={barsFade} edge="top">
         <ViewerTop ref={closeRef} closeLabel={t("media.viewer.close")} onClose={close} by={by} title={by ? undefined : count > 1 ? t("media.viewer.position", { index: index + 1, count }) : undefined} sub={by ? undefined : item.sub}>
+          {onShowInChat && item.messageId && (
+            <ViewerButton label={t("chats.reminder.open")} onClick={() => onShowInChat(item.messageId!, index)}>
+              <MessageSquareShare {...ICON} />
+            </ViewerButton>
+          )}
           {full.can && (
             <ViewerButton label={full.on ? t("media.viewer.exitFullscreen") : t("media.viewer.fullscreen")} pressed={full.on} onClick={full.toggle}>
               {full.on ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}

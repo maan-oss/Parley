@@ -45,6 +45,7 @@ export const zu: Translation<typeof en> = {
   "viewer.label": "Isithombe {index} kwangu-{count}",
   "viewer.position": "{index} kwangu-{count}",
   "viewer.close": "Vala isithombe",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Gcina isithombe",
   "viewer.photo": "Isithombe {index}",
   "viewer.previous": "Isithombe esedlule",
@@ -129,13 +130,24 @@ export const zu: Translation<typeof en> = {
   "editor.originalNoEdits": "“Thumela okwasekuqaleni” ithumela isithombe njengoba sathathwa, ngaphandle kokuhlela kwakho.",
   "editor.addText": "Engeza umbhalo",
   "editor.draw": "Dweba",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Usayizi wepeni",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Usayizi wombhalo",
   "editor.colour": "Umbala",
   "editor.color.white": "Mhlophe",
@@ -147,6 +159,9 @@ export const zu: Translation<typeof en> = {
   "editor.color.blue": "Okwesibhakabhaka",
   "editor.color.purple": "Phephuli",
   "editor.textBox": "Umbhalo ebhokisini elinombala",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Umbhalo",
   "editor.textPlaceholder": "Thayipha okuthile",
   "editor.textItem": "Umbhalo: {text}",

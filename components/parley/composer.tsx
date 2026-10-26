@@ -1266,7 +1266,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               exit={{ opacity: 0, scale: 0.96, transition: PANEL_FADE }}
               transition={PANEL_FADE}
             >
-              {!desktop && <span aria-hidden data-panel-tray className="absolute -inset-x-3 -top-5 -bottom-[480px] -z-10 bg-[linear-gradient(to_bottom,transparent,var(--background)_18px)]" />}
+              {/* The tray is exactly the panel's width: a wider one showed as a hard-edged band beside the panel over a chat's own colour. */}
+              {!desktop && <span aria-hidden data-panel-tray className="absolute inset-x-0 -top-5 -bottom-[480px] -z-10 bg-[linear-gradient(to_bottom,transparent,var(--background)_18px)]" />}
               <EmojiPanel
                 onPick={insertEmoji}
                 onSticker={broadcast ? undefined : sendSticker}
@@ -1380,7 +1381,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={spring}
-                className="glass-strong hit-area relative grid size-12 shrink-0 place-items-center rounded-full text-foreground shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)] transition-transform duration-150 active:scale-90"
+                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-white text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-90"
               >
                 <Plus size={24} strokeWidth={1.9} className={cn("transition-transform duration-150 ease-out", panel === "attach" && "rotate-45")} />
               </motion.button>
@@ -1388,7 +1389,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
           </AnimatePresence>
 
           <div
-            className={cn("glass-strong relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] p-1 shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]", voiceBusy ? "items-center" : "items-end")}
+            className={cn("relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] bg-white p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]", voiceBusy ? "items-center" : "items-end")}
           >
             {holding ? (
               <HoldBar elapsed={noteOn ? note.elapsed : voice.elapsed} dragX={dragX} starting={noteOn ? noteState.phase === "starting" : recState.phase === "starting"} />

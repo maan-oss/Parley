@@ -45,6 +45,7 @@ export const de: Translation<typeof en> = {
   "viewer.label": "Foto {index} von {count}",
   "viewer.position": "{index} von {count}",
   "viewer.close": "Foto schließen",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Foto speichern",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Vorheriges Foto",
@@ -129,13 +130,24 @@ export const de: Translation<typeof en> = {
   "editor.originalNoEdits": "„Original senden“ sendet das Foto so, wie es aufgenommen wurde, ohne Ihre Bearbeitungen.",
   "editor.addText": "Text hinzufügen",
   "editor.draw": "Zeichnen",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Stiftgröße",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Textgröße",
   "editor.colour": "Farbe",
   "editor.color.white": "Weiß",
@@ -147,6 +159,9 @@ export const de: Translation<typeof en> = {
   "editor.color.blue": "Blau",
   "editor.color.purple": "Lila",
   "editor.textBox": "Text auf farbigem Hintergrund",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Text",
   "editor.textPlaceholder": "Etwas eingeben",
   "editor.textItem": "Text: {text}",

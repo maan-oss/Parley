@@ -45,6 +45,7 @@ export const el: Translation<typeof en> = {
   "viewer.label": "Φωτογραφία {index} από {count}",
   "viewer.position": "{index} από {count}",
   "viewer.close": "Κλείσιμο φωτογραφίας",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Αποθήκευση φωτογραφίας",
   "viewer.photo": "Φωτογραφία {index}",
   "viewer.previous": "Προηγούμενη φωτογραφία",
@@ -129,13 +130,24 @@ export const el: Translation<typeof en> = {
   "editor.originalNoEdits": "Η Αποστολή πρωτοτύπου στέλνει τη φωτογραφία όπως τραβήχτηκε, χωρίς τις επεξεργασίες σας.",
   "editor.addText": "Προσθήκη κειμένου",
   "editor.draw": "Σχεδίαση",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Μέγεθος πένας",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Μέγεθος κειμένου",
   "editor.colour": "Χρώμα",
   "editor.color.white": "Λευκό",
@@ -147,6 +159,9 @@ export const el: Translation<typeof en> = {
   "editor.color.blue": "Μπλε",
   "editor.color.purple": "Μωβ",
   "editor.textBox": "Κείμενο σε χρωματιστό πλαίσιο",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Κείμενο",
   "editor.textPlaceholder": "Γράψτε κάτι",
   "editor.textItem": "Κείμενο: {text}",

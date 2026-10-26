@@ -45,6 +45,7 @@ export const ja: Translation<typeof en> = {
   "viewer.label": "写真 {index} / {count}",
   "viewer.position": "{index} / {count}",
   "viewer.close": "写真を閉じる",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "写真を保存",
   "viewer.photo": "写真 {index}",
   "viewer.previous": "前の写真",
@@ -129,13 +130,24 @@ export const ja: Translation<typeof en> = {
   "editor.originalNoEdits": "「オリジナルを送信」では、編集を反映せずに撮影したままの写真を送信します。",
   "editor.addText": "テキストを追加",
   "editor.draw": "描画",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "ペンの太さ",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "文字サイズ",
   "editor.colour": "色",
   "editor.color.white": "白",
@@ -147,6 +159,9 @@ export const ja: Translation<typeof en> = {
   "editor.color.blue": "青",
   "editor.color.purple": "紫",
   "editor.textBox": "色付きの背景にテキスト",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "テキスト",
   "editor.textPlaceholder": "テキストを入力",
   "editor.textItem": "テキスト：{text}",

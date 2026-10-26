@@ -91,7 +91,7 @@ export const gu: Translation<typeof en> = {
   "section.devices": "લિંક કરેલાં ડિવાઇસ",
   "section.chats": "ચૅટ્સ",
   "section.notifications": "નોટિફિકેશન",
-  "section.appearance": "ભાષાઓ",
+  "section.appearance": "દેખાવની પસંદગીઓ",
   "section.accessibility": "ઍક્સેસિબિલિટી",
   "section.storage": "તમારો ડેટા",
   "section.help": "મદદ અને વિશે",

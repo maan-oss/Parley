@@ -7,6 +7,7 @@ import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { takeChatSearch } from "./chat-search";
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Video, Wallpaper,
@@ -27,8 +28,8 @@ import { systemText } from "@/lib/notices";
 import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
 import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
 import { cn } from "@/lib/cn";
-import { EMOJI_QUICK, findWallpaper } from "@/lib/look";
-import { chatBubble } from "@/lib/bubbles";
+import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
+import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State } from "@/lib/types";
@@ -161,7 +162,20 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const [reactionsOf, setReactionsOf] = useState<Id | null>(null);
   const [moreFor, setMoreFor] = useState<Id | null>(null);
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
+  // The viewer, and the chat's scroll, from when the viewer took you to a message: a chip brings you back to the same spot.
+  const [returnTo, setReturnTo] = useState<{ chatId: Id; items: ViewerItem[]; start: number; scrollTop: number } | null>(null);
+  const backToMedia = () => {
+    if (!returnTo) return;
+    if (scrollRef.current) scrollRef.current.scrollTop = returnTo.scrollTop;
+    setViewer({ items: returnTo.items, start: returnTo.start });
+    setReturnTo(null);
+  };
   const [search, setSearch] = useState<string | null>(null);
+  // Search asked for from the chat's info (chat-search.ts) opens here, once, on mount.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (takeChatSearch(chatId)) setSearch("");
+  }, [chatId]);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [wallOpen, setWallOpen] = useState(false);
   // The chat's encryption, opened from the notice at its top: the safety number (one-to-one) or what a group seals.
@@ -586,6 +600,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   };
   const wallpaperId = chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper;
   const wall = findWallpaper(wallpaperId);
+  const bubbleChoice = chatBubble(chat.bubble, state.settings.bubbleDefault);
 
   // The messages a day at a time, as indexes into `visible`.
   const days: { key: string; at: number; items: number[] }[] = [];
@@ -877,7 +892,16 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
   return (
     <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("thread.label", { name: chat.name })}>
-      <div ref={stageRef} data-chat-bubble={chatBubble(chat.bubble, state.settings.bubbleDefault)} className="relative flex min-h-0 flex-1 flex-col" style={{ background: wall && wall.id !== "default" ? `${wall.css}, transparent` : undefined }}>
+      <div
+        ref={stageRef}
+        data-chat-bubble={bubbleShape(bubbleChoice)}
+        className="relative flex min-h-0 flex-1 flex-col"
+        style={{
+          // "Match theme": the outgoing bubbles take the theme's tint. A picked colour sets them instead.
+          ...(bubbleChoice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(bubbleChoice)),
+        }}
+      >
+        <StageWallpaper id={wall?.id ?? "default"} css={wall && wall.id !== "default" ? `${wall.css}, transparent` : "none"} reduce={reduceMotion} />
         <div ref={headRef} className="absolute inset-x-0 top-0 z-20">
           <AnimatePresence initial={false} mode="popLayout">
             {picked ? (
@@ -901,9 +925,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-1 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_98%,transparent)]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-3 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_64%,transparent)]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
               >
-                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" className="split:hidden" onClick={() => router.push("/chats")} />
+                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="sm" className="split:hidden" onClick={() => router.push("/chats")} />
                 <button
                   data-chat-header
                   onClick={() => !safety && router.push(`/chats/${chat.id}/info`)}
@@ -935,21 +959,22 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                     </span>
                   </span>
                 </button>
-                <div className="flex shrink-0 items-center gap-0.5 md:gap-1">
+                <div className="flex shrink-0 items-center gap-0 md:gap-0.5">
                   {canCall && partner && (
                     <>
-                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" size="sm" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="sm" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
-                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" onClick={() => setFilesOpen(true)} />}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" size="sm" onClick={() => setFilesOpen(true)} />}
                   {/* On a group's safety card the card's own choices are the only ones: nothing of the group is shown yet. */}
                   {desktop && !safety && (
                     <IconButton
                       label={t("thread.search.inChat")}
                       icon={Search}
                       tone="ghost"
+                      size="sm"
                       onClick={() => {
                         setSearch(search === null ? "" : null);
                         setSearchKind("all");
@@ -961,6 +986,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                       label={t("thread.moreOptions")}
                       icon={EllipsisVertical}
                       tone="ghost"
+                      size="sm"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
                         setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
@@ -1095,8 +1121,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                   : chat.kind === "announcement"
                     ? t("thread.intro.channel")
                     : chat.kind === "group"
-                      ? t("thread.intro.encryptedGroup")
-                      : t("thread.intro.encrypted");
+                      ? t("thread.intro.sealedGroup")
+                      : t("thread.intro.sealed");
                 const inner = (
                   <>
                     <span aria-hidden className="grid h-[18px] w-[14px] shrink-0 place-items-center text-foreground/70">
@@ -1104,18 +1130,20 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                     </span>
                     <span className="min-w-0">
                       {words}
-                      {chat.disappearing !== "off" && <> · {t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</>}
-                      {sealed && <span className="font-medium text-foreground"> {t("thread.intro.learnMore")}</span>}
+                      {chat.disappearing !== "off" && (
+                        <span className="mt-0.5 block text-[12px] text-muted-foreground/80">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
+                      )}
                     </span>
                   </>
                 );
-                const look = "glass flex max-w-[340px] items-start gap-2 rounded-[18px] py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground";
+                // Full width up to a comfortable measure, so the first line carries the whole sentence where there is room.
+                const look = "flex w-full max-w-[460px] items-start gap-2 rounded-[18px] bg-white py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground shadow-[0_4px_14px_-10px_rgb(0_0_0/0.3)]";
                 return sealed ? (
                   <button
                     type="button"
                     data-chat-intro
                     onClick={() => setCryptoOpen(true)}
-                    className={cn(look, "transition-[background-color,transform] duration-150 hover:bg-[color-mix(in_oklab,var(--glass)_70%,var(--foreground)_4%)] active:scale-[0.98]")}
+                    className={cn(look, "transition-transform duration-150 active:scale-[0.98]")}
                   >
                     {inner}
                   </button>
@@ -1131,7 +1159,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
               // One section a day, so the day's label floats at the top while you scroll through that day.
               <div key={day.key} className="flex flex-col">
                 <div className="sticky top-[calc(var(--head-h,64px)+8px)] z-[5] my-3 flex justify-center" data-day>
-                  <span suppressHydrationWarning className="glass-strong rounded-full px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
+                  <span suppressHydrationWarning className="rounded-full bg-white px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
                     {format.dayLabel(day.at)}
                   </span>
                 </div>
@@ -1222,7 +1250,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.6, y: 12 }}
               transition={spring}
-              className="glass-strong absolute end-3.5 bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.55)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
+              className="absolute end-3.5 bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-white text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
             >
               <ChevronDown size={22} strokeWidth={1.9} />
               <AnimatePresence>
@@ -1373,7 +1401,21 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       )}
       <DisappearingSheet open={disOpen} onClose={() => setDisOpen(false)} chat={chat} />
       <AnimatePresence>
-        {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} />}
+        {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} onShowInChat={(messageId, index) => {
+          setReturnTo({ chatId, items: viewer?.items ?? [], start: index, scrollTop: scrollRef.current?.scrollTop ?? 0 });
+          setViewer(null);
+          requestAnimationFrame(() => requestAnimationFrame(() => jumpTo(messageId)));
+        }} />}
+        {returnTo && !viewer && returnTo.chatId === chatId && (
+          <button
+            type="button"
+            onClick={backToMedia}
+            className="glass fixed bottom-[calc(env(safe-area-inset-bottom)+112px)] start-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium focus-light rtl:translate-x-1/2"
+          >
+            <ArrowLeft size={16} strokeWidth={2} className="rtl:-scale-x-100" aria-hidden />
+            {t("media.viewer.backToMedia")}
+          </button>
+        )}
       </AnimatePresence>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       {decisions.sheets}
@@ -1385,6 +1427,25 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
 
 // A message that can be sent on: not view once, not a live location, not a status mention note, readable on this device, and not deleted. A payment card
 // isn't either: passed on, it would ask other people to pay someone they never dealt with.
+// The chat's picture, drawn behind the messages. A new picture fades in over the old one, which fades out underneath, so
+// a change is a soft blend rather than a jump.
+function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: boolean }) {
+  return (
+    <AnimatePresence initial={false}>
+      <motion.div
+        key={id}
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: css }}
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.36, ease: [0.22, 0.7, 0.2, 1] }}
+      />
+    </AnimatePresence>
+  );
+}
+
 function forwardable(m: Message): boolean {
   return !m.deleted && !m.meta.viewOnce && !m.meta.live && !m.meta.undecryptable && !m.meta.statusMention && m.kind !== "system" && m.kind !== "payment";
 }
@@ -1595,7 +1656,8 @@ function FocusLayer({
                 aria-label={t("thread.react.bar")}
                 initial={{ opacity: 0, scale: 0.7, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.85 }}
+                // Closing is a quick fade and shrink, not the slow spring it opens with, so it is gone as the choice is made.
+                exit={{ opacity: 0, scale: 0.9, transition: fadeFast }}
                 transition={spring}
                 className="glass-strong fixed z-[58] flex items-center gap-0.5 rounded-full p-1.5 shadow-[0_18px_40px_-14px_rgb(0_0_0/0.5)]"
                 style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}

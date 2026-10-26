@@ -99,7 +99,7 @@ export const ga: Translation<typeof en> = {
   "section.devices": "Gléasanna nasctha",
   "section.chats": "Comhráite",
   "section.notifications": "Fógraí",
-  "section.appearance": "Teangacha",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Inrochtaineacht",
   "section.storage": "Do chuid sonraí",
   "section.help": "Cabhair agus faoi",

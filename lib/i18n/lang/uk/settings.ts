@@ -104,7 +104,7 @@ export const uk: Translation<typeof en> = {
   "section.devices": "Під’єднані пристрої",
   "section.chats": "Чати",
   "section.notifications": "Сповіщення",
-  "section.appearance": "Мови",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Доступність",
   "section.storage": "Ваші дані",
   "section.help": "Довідка та про застосунок",

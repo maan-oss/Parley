@@ -51,6 +51,7 @@ export const uk: Translation<typeof en> = {
   "viewer.label": "Фото {index} з {count}",
   "viewer.position": "{index} з {count}",
   "viewer.close": "Закрити фото",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Зберегти фото",
   "viewer.photo": "Фото {index}",
   "viewer.previous": "Попереднє фото",
@@ -137,13 +138,24 @@ export const uk: Translation<typeof en> = {
   "editor.originalNoEdits": "«Надсилати оригінал» надсилає фото таким, яким його зроблено, без ваших змін.",
   "editor.addText": "Додати текст",
   "editor.draw": "Малювати",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Товщина пензля",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Розмір тексту",
   "editor.colour": "Колір",
   "editor.color.white": "Білий",
@@ -155,6 +167,9 @@ export const uk: Translation<typeof en> = {
   "editor.color.blue": "Синій",
   "editor.color.purple": "Фіолетовий",
   "editor.textBox": "Текст на кольоровому тлі",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Текст",
   "editor.textPlaceholder": "Напишіть щось",
   "editor.textItem": "Текст: {text}",

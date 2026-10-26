@@ -90,7 +90,7 @@ export const ur: Translation<typeof en> = {
   "section.devices": "منسلک ڈیوائسز",
   "section.chats": "چیٹس",
   "section.notifications": "اطلاعات",
-  "section.appearance": "زبانیں",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "رسائی",
   "section.storage": "آپ کا ڈیٹا",
   "section.help": "مدد اور تعارف",

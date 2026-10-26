@@ -90,7 +90,7 @@ export const bg: Translation<typeof en> = {
   "section.devices": "Свързани устройства",
   "section.chats": "Чатове",
   "section.notifications": "Известия",
-  "section.appearance": "Езици",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Достъпност",
   "section.storage": "Вашите данни",
   "section.help": "Помощ и информация",

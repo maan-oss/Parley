@@ -47,6 +47,7 @@ export const lt: Translation<typeof en> = {
   "viewer.label": "Nuotrauka {index} iš {count}",
   "viewer.position": "{index} iš {count}",
   "viewer.close": "Uždaryti nuotrauką",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Išsaugoti nuotrauką",
   "viewer.photo": "Nuotrauka {index}",
   "viewer.previous": "Ankstesnė nuotrauka",
@@ -132,13 +133,24 @@ export const lt: Translation<typeof en> = {
   "editor.originalNoEdits": "„Siųsti originalą“ išsiunčia nuotrauką tokią, kokia buvo nufotografuota, be jūsų pakeitimų.",
   "editor.addText": "Pridėti tekstą",
   "editor.draw": "Piešti",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Rašiklio dydis",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Teksto dydis",
   "editor.colour": "Spalva",
   "editor.color.white": "Balta",
@@ -150,6 +162,9 @@ export const lt: Translation<typeof en> = {
   "editor.color.blue": "Mėlyna",
   "editor.color.purple": "Violetinė",
   "editor.textBox": "Tekstas spalvotame fone",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Tekstas",
   "editor.textPlaceholder": "Įveskite ką nors",
   "editor.textItem": "Tekstas: {text}",

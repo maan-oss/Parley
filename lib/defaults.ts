@@ -2,7 +2,7 @@ import { isLang } from "./i18n/languages";
 import type { AutoDownload, Chat, MediaAutoDownload, Settings, State, User } from "./types";
 import { EMPTY_MEET } from "./meet";
 import { readMediaAutoDownload } from "./settings-merge";
-import { DEFAULT_BUBBLE, isBubbleStyle } from "./bubbles";
+import { DEFAULT_BUBBLE, isBubbleChoice } from "./bubbles";
 import { isPhotoWallpaper } from "./look";
 
 const MIN = 60_000;
@@ -60,7 +60,7 @@ export function normaliseState(s: State): State {
   const settings: Settings = { ...base, ...s.settings, notifications: { ...base.notifications, ...s.settings?.notifications } };
   if (!isLang(settings.language)) settings.language = base.language;
   // Bubble styles and chat-theme photos came later: a copy without them, or with one this build does not know, takes the defaults.
-  if (!isBubbleStyle(settings.bubbleDefault)) settings.bubbleDefault = base.bubbleDefault;
+  if (!isBubbleChoice(settings.bubbleDefault)) settings.bubbleDefault = base.bubbleDefault;
   settings.wallpaperPhotos = Array.isArray(settings.wallpaperPhotos) ? settings.wallpaperPhotos.filter((id): id is string => isPhotoWallpaper(id)) : base.wallpaperPhotos;
   const saved = s.settings?.mediaAutoDownload as AutoDownload | Partial<MediaAutoDownload> | undefined;
   settings.mediaAutoDownload = readMediaAutoDownload(saved, base.mediaAutoDownload);

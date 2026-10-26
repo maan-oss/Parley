@@ -180,7 +180,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-export type ScreenMove = "forward" | "back" | "fade" | "swap";
+export type ScreenMove = "forward" | "back" | "fade" | "swap" | "tab-forward" | "tab-back";
 
 // One screen taking over from another, on the app's curve (motion.ts). Forward slides the new screen in from the
 // end of the line while it fades up; back brings the earlier one in from the start, a shorter way; a tab change
@@ -200,8 +200,12 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
         ? [{ transform: `translate3d(${s * -44}px,0,0)`, opacity: 0.3 }, { transform: "none", opacity: 1 }]
         : move === "swap"
           ? [{ opacity: 0.4 }, { opacity: 1 }]
-          : [{ transform: "translate3d(0,8px,0)", opacity: 0.2 }, { transform: "none", opacity: 1 }];
-  const ms = move === "forward" ? 380 : move === "back" ? 340 : move === "swap" ? DUR.base * 1000 : 260;
+          : move === "tab-forward"
+            ? [{ transform: `translate3d(${s * 56}px,0,0)`, opacity: 0.3 }, { transform: "none", opacity: 1 }]
+            : move === "tab-back"
+              ? [{ transform: `translate3d(${s * -56}px,0,0)`, opacity: 0.3 }, { transform: "none", opacity: 1 }]
+              : [{ transform: "translate3d(0,8px,0)", opacity: 0.2 }, { transform: "none", opacity: 1 }];
+  const ms = move === "forward" ? 380 : move === "back" ? 340 : move === "swap" ? DUR.base * 1000 : move.startsWith("tab") ? 320 : 260;
   el.animate(frames, { duration: ms, easing: EASE_CSS });
 }
 
@@ -232,7 +236,9 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
       if (area(prev) !== area(pathname)) screenEnter(mainRef.current, "fade", dir === "rtl", reduce);
       return;
     }
-    const direction = tabs ? "fade" : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";
+    // Tabs slide towards the one opened, as they sit in the bar: a later tab comes in from the end of the line.
+    const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
+    const direction: ScreenMove = tabs ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";
     screenEnter(mainRef.current, direction, dir === "rtl", reduce);
   }, [pathname, split, reduce, dir, mainRef]);
 }

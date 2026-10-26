@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
-  Trash2, Type, User, Wallpaper, Zap, KeyRound, Accessibility, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
+  Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
   Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, Video, ImageUp, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -173,7 +173,6 @@ function SettingsHome({ selected }: { selected?: string }) {
             {row("storage", Database, t("settings.home.storageMediaSub"))}
           </Group>
           <Group>
-            {row("accessibility", Accessibility, t("settings.home.accessibilitySub"))}
             {row("appearance", Palette, <bdi>{languageInfo(state.settings.language).native}</bdi>)}
           </Group>
           <Group>
@@ -324,9 +323,8 @@ function SectionBody({ section }: { section: string }) {
     case "notifications":
       return <NotificationsSection />;
     case "appearance":
-      return <AppearanceSection />;
     case "accessibility":
-      return <AccessibilitySection />;
+      return <AppearanceSection />;
     case "storage":
       return <StorageSection />;
     case "payments":
@@ -1215,7 +1213,7 @@ export function Choices<T extends string>({ label, value, options, onChange }: {
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+            className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
           >
             <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
               <Tick on={on} size={13} strokeWidth={2.6} />
@@ -1235,13 +1233,11 @@ function ChatsSection() {
   const { state, act, toast } = useApp();
   const { s, set } = useSettings();
   const { t, locale } = useI18n();
-  const [wall, setWall] = useState(false);
   const [timer, setTimer] = useState(false);
   const [callLog, setCallLog] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const timers = timerOptions(t);
   const callLogs = callLogOptions(t);
-  const current = wallpaperName(s.wallpaperDefault, t);
   const filters: { value: Settings["listFilter"]; label: string }[] = [
     { value: "all", label: t("chats.filter.all") },
     { value: "unread", label: t("chats.filter.unread") },
@@ -1253,7 +1249,6 @@ function ChatsSection() {
   return (
     <Pad>
       <Group title={t("settings.chats.display")}>
-        <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={current} onClick={() => setWall(true)} />
         <Row icon={Type} title={t("settings.chats.enterSends")} subtitle={t("settings.chats.enterSendsSub")} chevron={false} trailing={<Switch checked={s.enterToSend} onChange={(v) => set({ enterToSend: v })} label={t("settings.chats.enterSends")} />} />
       </Group>
       <Group title={t("settings.chats.listOpensOn")} plain>
@@ -1332,7 +1327,6 @@ function ChatsSection() {
           }
         />
       </Group>
-      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
       <PickerSheet open={callLog} onClose={() => setCallLog(false)} title={t("settings.chats.callLog")}>
         <div className={SHEET_CARD}>
           <Choices
@@ -1790,7 +1784,7 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
                 const wifi = net === "wifi" ? !on : downloadsOn(choice, "wifi");
                 set({ mediaAutoDownload: { [kind]: choiceFor(mobile, wifi) } });
               }}
-              className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+              className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
             >
               <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07] text-foreground">
                 <Icon size={18} strokeWidth={1.8} />
@@ -1811,41 +1805,21 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
   );
 }
 
-// ----- Appearance and accessibility -----
+// ----- Appearance preferences -----
 
+// Everything about how the app looks and reads, in one place: the chat theme (its background and its bubble style), the text
+// size, motion and contrast, and the language. Settings → Accessibility is this same page, for links that still name it.
 function AppearanceSection() {
-  const t = useT();
-  return (
-    <Pad>
-      <Group title={t("common.language")} note={t("settings.appearance.languageHint")} className="mb-0">
-        {/* The search field is as tall as the other fields here (its own default is a smaller, rounder pill). */}
-        <div className="[&_input[type=search]]:h-12 [&_input[type=search]]:rounded-2xl">
-          <LanguageList />
-        </div>
-      </Group>
-    </Pad>
-  );
-}
-
-// The text sizes Settings → Accessibility offers. The setup's Look step has the same three.
-function textSizeOptions(t: Translate): { value: string; label: string }[] {
-  return [
-    { value: "1", label: t("settings.a11y.sizeDefault") },
-    { value: "1.12", label: t("settings.a11y.sizeLarger") },
-    { value: "1.25", label: t("settings.a11y.sizeLargest") },
-  ];
-}
-
-function AccessibilitySection() {
   const { s, set } = useSettings();
   const t = useT();
+  const [wall, setWall] = useState(false);
   return (
     <Pad>
-      <Group title={t("settings.a11y.motion")}>
-        <Row icon={Zap} title={t("settings.a11y.reduceMotion")} subtitle={t("settings.a11y.reduceMotionSub")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
-        <Row icon={Contrast} title={t("settings.a11y.highContrast")} subtitle={t("settings.a11y.highContrastSub")} chevron={false} trailing={<Switch checked={s.highContrast} onChange={(v) => set({ highContrast: v })} label={t("settings.a11y.highContrast")} />} />
+      <Group>
+        <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
       </Group>
-      <Group title={t("settings.a11y.textSize")} note={t("settings.a11y.textNote")} plain className="mb-0">
+      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
+      <Group title={t("settings.a11y.textSize")} note={t("settings.a11y.textNote")} plain>
         <Segmented
           id="text-scale"
           label={t("settings.a11y.textSize")}
@@ -1854,8 +1828,27 @@ function AccessibilitySection() {
           onChange={(v) => set({ textScale: Number(v) as Settings["textScale"] })}
         />
       </Group>
+      <Group title={t("settings.a11y.motion")}>
+        <Row icon={Zap} title={t("settings.a11y.reduceMotion")} subtitle={t("settings.a11y.reduceMotionSub")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
+        <Row icon={Contrast} title={t("settings.a11y.highContrast")} subtitle={t("settings.a11y.highContrastSub")} chevron={false} trailing={<Switch checked={s.highContrast} onChange={(v) => set({ highContrast: v })} label={t("settings.a11y.highContrast")} />} />
+      </Group>
+      <Group title={t("common.language")} note={t("settings.appearance.languageHint")} className="mb-0">
+        {/* The search field fills the group's width, as the list under it does. */}
+        <div className="[&_input[type=search]]:h-12 [&_input[type=search]]:rounded-2xl [&_input[type=search]]:w-full">
+          <LanguageList />
+        </div>
+      </Group>
     </Pad>
   );
+}
+
+// The text sizes Appearance preferences offers. The setup's Look step has the same three.
+function textSizeOptions(t: Translate): { value: string; label: string }[] {
+  return [
+    { value: "1", label: t("settings.a11y.sizeDefault") },
+    { value: "1.12", label: t("settings.a11y.sizeLarger") },
+    { value: "1.25", label: t("settings.a11y.sizeLargest") },
+  ];
 }
 
 // ----- Help -----
@@ -1889,7 +1882,7 @@ function HelpSection() {
       <Group title={t("settings.help.questions")} className="mb-0">
         {FAQS.map(([q, a], i) => (
           <div key={q}>
-            <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]">
+            <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05]">
               <span className="flex-1 text-[15px] leading-snug font-medium">{t(q)}</span>
               <ChevronRight size={18} aria-hidden className={cn("shrink-0 text-muted-foreground/60 transition-transform duration-200", open === i ? "rotate-90" : "rtl:-scale-x-100")} />
             </button>

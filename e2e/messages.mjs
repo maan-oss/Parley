@@ -549,35 +549,36 @@ try {
   await B2.waitForTimeout(500);
   await shot(B2, "18-b2-phone-thread.png");
 
-  // ===== 6. Chat themes: Doodles =====
-  // The theme sheet offers what people pick in WhatsApp: Default, Doodles, eight solid colours and a photo of your own.
-  // Doodles draws its line-art tile behind the messages, is kept after a reload, and is named in Chat info.
+  // ===== 6. Chat themes: Misty pines =====
+  // The Background tab is one grid: the upload tile, then Default and the pictures, in that order.
+  // Misty pines draws its picture behind the messages, is kept after a reload, and is named in Chat info.
   await A.goto(adaChat);
   await ready(A);
   await A.getByRole("button", { name: "More options", exact: true }).first().click();
   await A.getByRole("menuitem", { name: "Theme", exact: true }).click();
   const themes = A.getByRole("dialog", { name: "Theme" });
-  await check("the theme sheet offers Default, Doodles, eight colours and your own photo, with no washes left", (async () => {
+  await check("the background grid is the upload tile, then Default and the pictures, in order", (async () => {
     const ids = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
-    if (ids.join() !== "default,doodles,sage,mint,sky,iris,lavender,blush,peach,butter,photo") throw new Error(ids.join());
+    const want = "photo,default,misty-pines,open-ocean,cream-marble,linen-paper,rainy-night,desert-dunes,ink-mountains,plum-silk,watercolour-wash,milky-way-lake,northern-lights,autumn-birches,pastel-terrazzo,monstera-shadow,sleepy-otter,paper-boats,moss-hillside,tangerine-dunes,blue-tiles,cherry-blossom,night-harbour,lavender-clouds";
+    if (ids.join() !== want) throw new Error(ids.join());
   })());
-  await themes.locator('[data-theme-tile="doodles"]').click();
-  await check("picking Doodles marks it and says so", (async () => {
-    await themes.locator('[data-theme-tile="doodles"][aria-pressed="true"]').waitFor({ timeout: T });
-    await A.getByText("Doodles applied", { exact: true }).waitFor({ timeout: T });
+  await themes.locator('[data-theme-tile="misty-pines"]').click();
+  await check("picking Misty pines marks it and says so", (async () => {
+    await themes.locator('[data-theme-tile="misty-pines"][aria-pressed="true"]').waitFor({ timeout: T });
+    await A.getByText("Misty pines applied", { exact: true }).waitFor({ timeout: T });
   })());
   await A.keyboard.press("Escape");
   await themes.waitFor({ state: "detached", timeout: T });
-  const drawsDoodles = () =>
-    A.waitForFunction(() => [...document.querySelectorAll("div")].some((el) => el.style.background.includes("data:image/svg+xml") && el.style.background.includes("384px 384px") && el.getBoundingClientRect().height > 300), null, { timeout: T });
-  await check("the chat draws the doodle tile behind its messages", drawsDoodles());
+  const drawsPicture = () =>
+    A.waitForFunction(() => [...document.querySelectorAll("div")].some((el) => getComputedStyle(el).backgroundImage.includes("misty-pines.jpg") && el.getBoundingClientRect().height > 300), null, { timeout: T });
+  await check("the chat draws the picture behind its messages", drawsPicture());
   await A.waitForTimeout(400);
-  await shot(A, "19-a-doodles.png");
+  await shot(A, "19-a-misty-pines.png");
   await A.reload();
   await ready(A);
-  await check("after a reload the chat still has Doodles", drawsDoodles());
+  await check("after a reload the chat still has the picture", drawsPicture());
   await A.goto(`${adaChat}/info`);
-  await check("Chat info names the theme Doodles", A.getByRole("button", { name: /^Theme\s*Doodles/ }).first().waitFor({ timeout: T }));
+  await check("Chat info names the theme Misty pines", A.getByRole("button", { name: /^Theme\s*Misty pines/ }).first().waitFor({ timeout: T }));
 } catch (err) {
   log(false, "stopped", String(err?.message ?? err).split("\n")[0]);
   await shot(A, "fail-a.png");

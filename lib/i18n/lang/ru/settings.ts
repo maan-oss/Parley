@@ -104,7 +104,7 @@ export const ru: Translation<typeof en> = {
   "section.devices": "Подключённые устройства",
   "section.chats": "Чаты",
   "section.notifications": "Уведомления",
-  "section.appearance": "Языки",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Специальные возможности",
   "section.storage": "Ваши данные",
   "section.help": "Помощь и о приложении",

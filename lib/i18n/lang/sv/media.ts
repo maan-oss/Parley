@@ -45,6 +45,7 @@ export const sv: Translation<typeof en> = {
   "viewer.label": "Foto {index} av {count}",
   "viewer.position": "{index} av {count}",
   "viewer.close": "Stäng foto",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Spara foto",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Föregående foto",
@@ -129,13 +130,24 @@ export const sv: Translation<typeof en> = {
   "editor.originalNoEdits": "”Skicka original” skickar fotot så som det togs, utan era ändringar.",
   "editor.addText": "Lägg till text",
   "editor.draw": "Rita",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Pennstorlek",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Textstorlek",
   "editor.colour": "Färg",
   "editor.color.white": "Vit",
@@ -147,6 +159,9 @@ export const sv: Translation<typeof en> = {
   "editor.color.blue": "Blå",
   "editor.color.purple": "Lila",
   "editor.textBox": "Text på färgad ruta",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Text",
   "editor.textPlaceholder": "Skriv något",
   "editor.textItem": "Text: {text}",

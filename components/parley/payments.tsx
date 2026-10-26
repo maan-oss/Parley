@@ -198,7 +198,7 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
   if (!card) {
     return (
       <div className={cn("flex w-[288px] max-w-full flex-col")}>
-        <div className={cn("flex items-center gap-2 rounded-[15px] px-3.5 py-3", mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", panelClassName)}>
+        <div className={cn("flex items-center gap-2 rounded-(--bubble-inner-radius) px-3.5 py-3",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", panelClassName)}>
           <IndianRupee size={16} aria-hidden className="opacity-60" />
           <span className="text-[14px] opacity-75">{t("thread.preview.payment")}</span>
         </div>
@@ -344,7 +344,7 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
       className="flex w-[292px] max-w-full flex-col"
     >
       {stranger && (
-        <div role="note" data-pay-warning className={cn("mb-[3px] flex items-start gap-2 rounded-[15px] bg-(--danger)/[0.09] px-3 py-2.5 text-[12.5px] leading-snug text-(--danger)", panelClassName)}>
+        <div role="note" data-pay-warning className={cn("mb-[3px] flex items-start gap-2 rounded-(--bubble-inner-radius) bg-(--danger)/[0.09] px-3 py-2.5 text-[12.5px] leading-snug text-(--danger)", panelClassName)}>
           <ShieldAlert size={15} strokeWidth={2} className="mt-px shrink-0" aria-hidden />
           <span>
             <span className="font-semibold">{t("thread.pay.stranger.title", { name: name(m.senderId) })}</span>{" "}
@@ -352,7 +352,7 @@ export function PaymentCard({ m, mine, state, stamp, panelClassName }: { m: Mess
           </span>
         </div>
       )}
-      <div className={cn("rounded-[15px] px-3.5 pt-3 pb-3.5", panel, !stranger && panelClassName)}>
+      <div className={cn("rounded-(--bubble-inner-radius) px-3.5 pt-3 pb-3.5", panel,!stranger && panelClassName)}>
         <div className="flex items-center gap-2">
           <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full", mine ? "bg-white/[0.14]" : "bg-foreground/[0.08]")}>
             <IndianRupee size={12.5} strokeWidth={2.4} />

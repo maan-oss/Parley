@@ -90,7 +90,7 @@ export const vi: Translation<typeof en> = {
   "section.devices": "Thiết bị đã liên kết",
   "section.chats": "Trò chuyện",
   "section.notifications": "Thông báo",
-  "section.appearance": "Ngôn ngữ",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Trợ năng",
   "section.storage": "Dữ liệu của bạn",
   "section.help": "Trợ giúp và thông tin",

@@ -91,6 +91,7 @@ import { LockGate } from "./chat-sheets";
 import { GroupPermissionsSheet, GroupTextSheet, RefusedSheet, permissionsSummary, type RefusedResult } from "./group-admin";
 import { useI18n } from "./i18n";
 import { QrPlate } from "./qr-plate";
+import { requestChatSearch } from "./chat-search";
 
 const SHORTCUT_LIMIT = 6;
 
@@ -347,7 +348,15 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         ]
       : []),
     ...(canAddPeople ? [{ key: "add", label: t("info.action.addPeople"), icon: Plus, run: () => setAddOpen(true) }] : []),
-    { key: "search", label: t("common.search"), icon: Search, run: () => router.push(`/chats/${chat.id}`) },
+    {
+      key: "search",
+      label: t("common.search"),
+      icon: Search,
+      run: () => {
+        requestChatSearch(chat.id);
+        router.push(`/chats/${chat.id}`);
+      },
+    },
   ];
   const title = isGroup ? (chat.kind === "announcement" ? t("info.channelInfo") : t("info.groupInfo")) : t("info.contactInfo");
 

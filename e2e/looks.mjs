@@ -1,8 +1,14 @@
 // Unit checks for the shared looks (lib/look.ts): the status colours (twelve bold ones that carry white words at 4.5:1 or
 // better, and one light one for dark words), the backgrounds updates were shared on before (still drawn), and the chat
-// themes (Default, Doodles, eight solid colours, a photo, and the old washes still drawn). No server needed:
+// themes (the background grid, the shapes and solid colours still drawn, a photo, and the old washes still drawn). No
+// server needed:
 //   node --experimental-strip-types e2e/looks.mjs
-import { DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, findWallpaper, isLightStatus, photoWallpaperId, statusBackground } from "../lib/look.ts";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ARTWORK_WALLPAPERS, DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, findWallpaper, isLightStatus, photoWallpaperId, statusBackground } from "../lib/look.ts";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let failed = 0;
 const check = (ok, label, extra = "") => {
@@ -51,7 +57,12 @@ check(statusBackground("nonsense") === STATUS_BACKGROUNDS.teal && statusBackgrou
 
 // ----- Chat themes -----
 const ids = WALLPAPERS.map((w) => w.id);
-check(ids.join() === "default,doodles,sage,mint,sky,iris,lavender,blush,peach,butter", "the themes: Default, Doodles and eight solid colours", ids.join());
+// The background grid: Default, then the pictures in the order they are shown.
+const grid = ARTWORK_WALLPAPERS.map((w) => w.id);
+check(grid.join() === "default,misty-pines,open-ocean,cream-marble,linen-paper,rainy-night,desert-dunes,ink-mountains,plum-silk,watercolour-wash,milky-way-lake,northern-lights,autumn-birches,pastel-terrazzo,monstera-shadow,sleepy-otter,paper-boats,moss-hillside,tangerine-dunes,blue-tiles,cherry-blossom,night-harbour,lavender-clouds", "the background grid: Default, then the pictures", grid.join());
+check(new Set(ids).size === ids.length && grid.every((id) => ids.includes(id)), "every picture in the grid is a theme, and no theme is listed twice");
+const missing = ARTWORK_WALLPAPERS.flatMap((w) => [...w.css.matchAll(/\/wallpapers\/([\w-]+)\.jpg/g)].map((m) => m[1])).filter((f) => !fs.existsSync(path.join(root, "public/wallpapers", `${f}.jpg`)));
+check(missing.length === 0, "every picture in the grid has its file in public/wallpapers", missing.join());
 const doodles = findWallpaper("doodles");
 check(!!doodles && doodles.css.startsWith('url("data:image/svg+xml,') && doodles.css.includes("384px 384px"), "Doodles is a repeating line-art tile");
 const svg = decodeURIComponent((doodles?.css ?? "").slice('url("data:image/svg+xml,'.length).split('")')[0]);

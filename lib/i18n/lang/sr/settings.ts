@@ -97,7 +97,7 @@ export const sr: Translation<typeof en> = {
   "section.devices": "Povezani uređaji",
   "section.chats": "Razgovori",
   "section.notifications": "Obaveštenja",
-  "section.appearance": "Jezici",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Pristupačnost",
   "section.storage": "Vaši podaci",
   "section.help": "Pomoć i o aplikaciji",

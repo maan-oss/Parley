@@ -1,7 +1,6 @@
-// Bubble tails and sender photos, as WhatsApp draws them: the first bubble of a run from one person carries the tail
-// at its top corner, and in a group the sender's photo sits beside that same bubble, level with its top, with their
-// name. The bubbles after it in the run have neither. Your own run has the tail on the other side and no photo.
-// Checked on a computer and on a phone.
+// Sender photos in a group, and the bubble shape. The plain bubble has no tail (no "claws"), so no bubble shows one. In a
+// group the sender's photo sits beside the first bubble of a run from one person, level with its top, with their name.
+// The bubbles after it in the run have no photo, and none of your own bubbles has one. Checked on a computer and on a phone.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -49,7 +48,7 @@ async function send(page, text) {
   await page.locator("[data-message]").filter({ hasText: text }).last().waitFor({ timeout: T });
 }
 
-// For each text, where its bubble, its tail and any sender photo in its row sit.
+// For each text, where its bubble, its tail and any sender photo in its row sit. A hidden tail measures as nothing.
 const layout = (page, texts) =>
   page.evaluate((texts) => {
     const box = (el) => (el ? (({ top, left, right, bottom }) => ({ top, left, right, bottom }))(el.getBoundingClientRect()) : null);
@@ -62,17 +61,15 @@ const layout = (page, texts) =>
   }, texts);
 
 function checkRuns(where, theirs, mine) {
+  const shown = [...theirs, ...mine].filter((r) => r.tail && r.tail.right - r.tail.left > 0);
+  log(shown.length === 0, `${where}: no bubble shows a tail`, shown.map((r) => r.text).join(", "));
   const [first, ...rest] = theirs;
-  log(!!first.tail, `${where}: the first bubble of someone's run has a tail`);
-  log(rest.every((r) => !r.tail), `${where}: the bubbles after it in the run have none`);
   log(!!first.photo && rest.every((r) => !r.photo), `${where}: the sender's photo is beside the first bubble of the run only`);
-  if (first.photo && first.tail) {
-    log(Math.abs(first.photo.top - first.tail.top) <= 3, `${where}: the photo is level with the tailed top of the bubble`, `photo top ${Math.round(first.photo.top)}, tail top ${Math.round(first.tail.top)}`);
-    log(first.photo.right <= first.tail.right + 1 && first.tail.left < first.bubble.left, `${where}: the tail points out towards the photo`, `photo right ${Math.round(first.photo.right)}, tail ${Math.round(first.tail.left)}–${Math.round(first.tail.right)}, bubble left ${Math.round(first.bubble.left)}`);
+  if (first.photo) {
+    log(Math.abs(first.photo.top - first.bubble.top) <= 3, `${where}: the photo is level with the top of the bubble`, `photo top ${Math.round(first.photo.top)}, bubble top ${Math.round(first.bubble.top)}`);
+    log(first.photo.right <= first.bubble.left + 1, `${where}: the photo sits outside the bubble, to its left`, `photo right ${Math.round(first.photo.right)}, bubble left ${Math.round(first.bubble.left)}`);
   }
-  const [mineFirst, ...mineRest] = mine;
-  log(!!mineFirst.tail && mineFirst.tail.right > mineFirst.bubble.right - 1, `${where}: your own run's tail is on the first bubble, on the other side`);
-  log(mineRest.every((r) => !r.tail) && mine.every((r) => !r.photo), `${where}: your later bubbles have no tail, and none of yours has a photo`);
+  log(mine.every((r) => !r.photo), `${where}: none of your bubbles has a photo`);
 }
 
 try {

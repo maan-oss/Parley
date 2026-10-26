@@ -93,7 +93,7 @@ export const lv: Translation<typeof en> = {
   "section.devices": "Saistītās ierīces",
   "section.chats": "Tērzēšanas",
   "section.notifications": "Paziņojumi",
-  "section.appearance": "Valodas",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Pieejamība",
   "section.storage": "Jūsu dati",
   "section.help": "Palīdzība un par",

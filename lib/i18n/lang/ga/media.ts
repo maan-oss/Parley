@@ -54,6 +54,7 @@ export const ga: Translation<typeof en> = {
   "viewer.label": "Grianghraf {index} de {count}",
   "viewer.position": "{index} de {count}",
   "viewer.close": "Dún an grianghraf",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Sábháil an grianghraf",
   "viewer.photo": "Grianghraf {index}",
   "viewer.previous": "An grianghraf roimhe",
@@ -141,13 +142,24 @@ export const ga: Translation<typeof en> = {
   "editor.originalNoEdits": "Seolann “Seol an bunchóip” an grianghraf mar a glacadh é, gan d’athruithe.",
   "editor.addText": "Cuir téacs leis",
   "editor.draw": "Tarraing",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Méid an phinn",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Méid téacs",
   "editor.colour": "Dath",
   "editor.color.white": "Bán",
@@ -159,6 +171,9 @@ export const ga: Translation<typeof en> = {
   "editor.color.blue": "Gorm",
   "editor.color.purple": "Corcra",
   "editor.textBox": "Téacs ar bhosca daite",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Téacs",
   "editor.textPlaceholder": "Scríobh rud éigin",
   "editor.textItem": "Téacs: {text}",

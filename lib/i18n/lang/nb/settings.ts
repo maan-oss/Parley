@@ -90,7 +90,7 @@ export const nb: Translation<typeof en> = {
   "section.devices": "Koblede enheter",
   "section.chats": "Chatter",
   "section.notifications": "Varsler",
-  "section.appearance": "Språk",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Tilgjengelighet",
   "section.storage": "Dine data",
   "section.help": "Hjelp og om",

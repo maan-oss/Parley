@@ -45,6 +45,7 @@ export const fi: Translation<typeof en> = {
   "viewer.label": "Kuva {index}/{count}",
   "viewer.position": "{index}/{count}",
   "viewer.close": "Sulje kuva",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Tallenna kuva",
   "viewer.photo": "Kuva {index}",
   "viewer.previous": "Edellinen kuva",
@@ -129,13 +130,24 @@ export const fi: Translation<typeof en> = {
   "editor.originalNoEdits": "Lähetä alkuperäinen lähettää kuvan sellaisena kuin se otettiin, ilman muokkauksianne.",
   "editor.addText": "Lisää tekstiä",
   "editor.draw": "Piirrä",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Kynän koko",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Tekstin koko",
   "editor.colour": "Väri",
   "editor.color.white": "Valkoinen",
@@ -147,6 +159,9 @@ export const fi: Translation<typeof en> = {
   "editor.color.blue": "Sininen",
   "editor.color.purple": "Purppura",
   "editor.textBox": "Teksti värillisellä pohjalla",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Teksti",
   "editor.textPlaceholder": "Kirjoita jotain",
   "editor.textItem": "Teksti: {text}",

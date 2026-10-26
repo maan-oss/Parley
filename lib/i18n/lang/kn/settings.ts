@@ -90,7 +90,7 @@ export const kn: Translation<typeof en> = {
   "section.devices": "ಲಿಂಕ್ ಆಗಿರುವ ಸಾಧನಗಳು",
   "section.chats": "ಚಾಟ್‌ಗಳು",
   "section.notifications": "ಅಧಿಸೂಚನೆಗಳು",
-  "section.appearance": "ಭಾಷೆಗಳು",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "ಪ್ರವೇಶಸಾಧ್ಯತೆ",
   "section.storage": "ನಿಮ್ಮ ಡೇಟಾ",
   "section.help": "ಸಹಾಯ ಮತ್ತು ಕುರಿತು",

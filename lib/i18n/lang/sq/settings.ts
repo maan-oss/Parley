@@ -90,7 +90,7 @@ export const sq: Translation<typeof en> = {
   "section.devices": "Pajisjet e lidhura",
   "section.chats": "Bisedat",
   "section.notifications": "Njoftimet",
-  "section.appearance": "Gjuhët",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Qasshmëria",
   "section.storage": "Të dhënat tuaja",
   "section.help": "Ndihma dhe rreth",

@@ -90,7 +90,7 @@ export const ca: Translation<typeof en> = {
   "section.devices": "Dispositius enllaçats",
   "section.chats": "Xats",
   "section.notifications": "Notificacions",
-  "section.appearance": "Idiomes",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Accessibilitat",
   "section.storage": "Les seves dades",
   "section.help": "Ajuda i informació",

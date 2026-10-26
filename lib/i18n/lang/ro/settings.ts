@@ -97,7 +97,7 @@ export const ro: Translation<typeof en> = {
   "section.devices": "Dispozitive conectate",
   "section.chats": "Conversații",
   "section.notifications": "Notificări",
-  "section.appearance": "Limbi",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Accesibilitate",
   "section.storage": "Datele dumneavoastră",
   "section.help": "Ajutor și despre",

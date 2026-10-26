@@ -103,13 +103,13 @@ export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): V
   if (m.meta.viewOnce) return [];
   const sub = `${senderName} · ${clock(m.createdAt, lang)}`;
   if (m.kind === "album") {
-    return (m.meta.items ?? []).map((it, i) => ({ key: `${m.id}-${i}`, src: it.src, w: it.w, h: it.h, caption: i === 0 ? m.meta.caption || undefined : undefined, sub }));
+    return (m.meta.items ?? []).map((it, i) => ({ key: `${m.id}-${i}`, messageId: m.id, src: it.src, w: it.w, h: it.h, caption: i === 0 ? m.meta.caption || undefined : undefined, sub }));
   }
   if (m.kind === "video" && m.meta.src) {
-    return [{ key: `${m.id}-0`, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub }];
+    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub }];
   }
   if (m.kind === "image" && m.meta.src) {
-    return [{ key: `${m.id}-0`, src: m.meta.src, w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined, sub }];
+    return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 4, h: m.meta.h ?? 3, caption: m.meta.caption || m.body || undefined, sub }];
   }
   return [];
 }
@@ -700,10 +700,13 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
   return (
     <div
       className={cn(
-        // The shape and the depth come from the chat's bubble style (lib/bubbles.ts, app/globals.css). Classic: the outgoing
-        // bubble has a lit top edge, like the metal buttons; the incoming one a hairline edge.
-        "relative min-w-0 rounded-(--bubble-radius) [backdrop-filter:var(--bubble-backdrop)]",
-        mine ? "bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]" : "bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]",
+        // The shape and the depth come from the chat's bubble style (lib/bubbles.ts, app/globals.css): the sent colour is the
+        // chat's own, set on the stage.
+        // flow-root: the bubble holds its floated time, so a time that drops to its own line stays inside the bubble.
+        "relative flow-root min-w-0 rounded-(--bubble-radius) [backdrop-filter:var(--bubble-backdrop)]",
+        mine
+          ? "bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]"
+          : "bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]",
         // The tail's corner is square (--bubble-corner), so the tail runs straight out of it. Logical, so it mirrors in Arabic.
         tail && (mine ? "rounded-se-(--bubble-corner)" : "rounded-ss-(--bubble-corner)"),
         className,
@@ -717,23 +720,25 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
 
 // The corner of something that fills a bubble's top edge (a photo, a document panel), matching the tail.
 function tailCorner(mine: boolean, tail: boolean) {
-  return tail ? (mine ? "rounded-se-[3px]" : "rounded-ss-[3px]") : "";
+  return tail ? (mine ? "rounded-se-(--bubble-inner-corner)" : "rounded-ss-(--bubble-inner-corner)") : "";
 }
 
 // The point at the top corner of the first bubble in a run: flush with the bubble's top edge, curving back
-// into its side. It overlaps the bubble by a pixel so no seam shows.
+// into its side. It overlaps the bubble by two pixels, so the bubble's own edge ring (its inset shadow) sits under the
+// tail's fill wherever the tail meets it. A one-pixel overlap let that ring show through as a thin line at fractional
+// positions, so the fill now runs well into the bubble, which is the same colour and hides it.
 export function Tail({ mine }: { mine: boolean }) {
   return (
     <svg
       aria-hidden
       data-tail
-      viewBox="0 0 10 14"
+      viewBox="0 0 11 14"
       className={cn(
-        "pointer-events-none absolute top-0 h-3.5 w-2.5 [display:var(--bubble-tail)]",
+        "pointer-events-none absolute top-0 h-3.5 w-[11px] [display:var(--bubble-tail)]",
         mine ? "-end-[9px] scale-x-[-1] rtl:scale-x-100 fill-(--bubble-out)" : "-start-[9px] rtl:scale-x-[-1] fill-(--bubble-in)",
       )}
     >
-      <path d="M10 0H1.9C.45 0-.25 1.5.85 2.5 3.9 5.3 7.6 9 10 14Z" />
+      <path d="M11 0H1.9C.45 0-.25 1.5.85 2.5 3.9 5.3 7.6 9 10 14H11Z" />
     </svg>
   );
 }
@@ -767,7 +772,11 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
         {pinned && <Pin size={10} strokeWidth={2.2} aria-label={t("thread.pinned.one")} className="rotate-45 fill-current opacity-80" />}
         {m.starred && <Star size={10} className="fill-current opacity-80" />}
         {reminded && <AlarmClock data-reminded size={10.5} strokeWidth={2.4} aria-label={t("chats.reminder.set")} className="opacity-80" />}
-        {m.edited && !m.deleted && <span data-edited>{t("thread.edited")}</span>}
+        {m.edited && !m.deleted && (
+          <motion.span data-edited initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: "easeOut" }}>
+            {t("thread.edited")}
+          </motion.span>
+        )}
         {/* The time is always left-to-right, so "10:49 pm" never reorders inside an Arabic or Hebrew line. */}
         <time dir="ltr" dateTime={new Date(m.createdAt).toISOString()} suppressHydrationWarning className="tabular-nums">
           {format.clock(m.createdAt)}
@@ -822,9 +831,10 @@ function MediaFrame({ m, mine, tail, header, media, veil }: { m: Message; mine: 
   const caption = captionOf(m);
   return (
     // As wide as the photo or video, so a long caption wraps under it instead of widening the bubble past it.
-    <Bubble mine={mine} tail={tail} className="w-min p-[3px]">
+    // Flush with the bubble: the bubble clips the picture to its own corners, so nothing shows as a notch around it.
+    <Bubble mine={mine} tail={tail} className="w-min overflow-hidden p-0">
       {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-      <div className={cn("relative overflow-hidden rounded-[15px]", !header && tailCorner(mine, tail))}>
+      <div className="relative overflow-hidden">
         {media}
         {veil}
         {!caption && <Stamp m={m} mine={mine} onMedia />}
@@ -871,13 +881,13 @@ function Content({
   if (m.deleted) {
     return (
       <Bubble mine={mine} tail={tail} className="px-3 pt-1.5 pb-1.5">
-        <p className="text-[0.9375rem] leading-[1.42] italic">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25, ease: "easeOut" }} className="text-[0.9375rem] leading-[1.42] italic">
           <span data-deleted className={cn("me-0.5 inline-flex items-center gap-1.5 align-[-1px]", mine ? "opacity-65" : "text-muted-foreground")}>
             <CircleSlash size={14} className="shrink-0" />
             {mine ? t("thread.preview.deletedYou") : t("thread.preview.deleted")}
           </span>
           <Stamp m={m} mine={mine} inline />
-        </p>
+        </motion.p>
       </Bubble>
     );
   }
@@ -1488,7 +1498,7 @@ function StatusMentionCard({ quote, mine, state }: { quote: StatusQuote; mine: b
   const owner = state.users[quote.ownerId]?.name.split(" ")[0] ?? t("thread.someone");
   const line = quote.text || (quote.kind === "video" ? t("thread.preview.video") : quote.kind === "photo" ? t("thread.preview.photo") : quote.kind === "voice" ? t("status.tile.voice") : "");
   return (
-    <div data-status-mention-card className={cn("overflow-hidden rounded-[15px]", mine ? "bg-white/[0.09]" : "bg-foreground/[0.05]")}>
+    <div data-status-mention-card className={cn("overflow-hidden rounded-(--bubble-inner-radius)",mine ? "bg-white/[0.09]" : "bg-foreground/[0.05]")}>
       <div className="flex items-center gap-3 p-2">
         <StatusQuoteThumb quote={quote} className="h-[64px] w-[44px] rounded-[10px]" />
         <span className="min-w-0 flex-1">
@@ -1617,7 +1627,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
     return (
       <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full p-[3px]">
         {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-        <div aria-busy className={cn("flex items-center gap-3 rounded-[15px] p-2.5", mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine, tail))}>
+        <div aria-busy className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine, tail))}>
           <span className="size-12 shrink-0 animate-pulse rounded-full bg-current/10" />
           <span className="flex min-w-0 flex-1 flex-col gap-2">
             <span className="h-3 w-3/5 animate-pulse rounded-full bg-current/10" />
@@ -1648,9 +1658,10 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
     mine ? "hover:bg-white/[0.06] active:bg-white/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
   );
   return (
-    <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full p-[3px] pb-0">
+    // The action row runs to the bubble's bottom edge, so the bubble clips its corners rather than the row having its own.
+    <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full overflow-hidden p-[3px] pb-0">
       {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-      <div data-contact-card className={cn("flex items-center gap-3 rounded-[15px] p-2.5", mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine, tail))}>
+      <div data-contact-card className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine, tail))}>
         <Avatar name={c.name} hue={c.hue} photo={c.photo} size={48} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15.5px] leading-tight font-semibold">{c.name}</span>
@@ -1662,7 +1673,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
       <div className="flex justify-end px-2 pt-[5px] pb-1.5"><Stamp m={m} mine={mine} /></div>
       <div className={cn("-mx-[3px] grid border-t border-current/[0.12]", self ? "grid-cols-1" : "grid-cols-2")}>
         {!self && (
-          <button type="button" onClick={() => onMessage(c.id)} className={cn(action, "rounded-es-[18px]")}>
+          <button type="button" onClick={() => onMessage(c.id)} className={action}>
             <MessageCircle size={16} strokeWidth={1.9} aria-hidden />
             {t("thread.contact.message")}
           </button>
@@ -1671,7 +1682,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
           type="button"
           onClick={() => saveContactCard(c)}
           aria-label={t("thread.contact.saveName", { name: c.name })}
-          className={cn(action, self ? "rounded-b-[18px]" : "rounded-ee-[18px] border-s border-current/[0.12]")}
+          className={cn(action, !self && "border-s border-current/[0.12]")}
         >
           <UserPlus size={16} strokeWidth={1.9} aria-hidden />
           {t("common.save")}
@@ -2096,8 +2107,8 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
     </>
   );
   return (
-    <div ref={nearRef} className="group/doc flex w-[272px] max-w-full flex-col">
-      <div className={cn("flex items-center gap-1 rounded-[15px] p-1", mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", className)}>
+    <div ref={nearRef} className="group/doc flex w-full max-w-[272px] min-w-0 flex-col">
+      <div className={cn("flex items-center gap-1 rounded-(--bubble-inner-radius) p-1",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", className)}>
         {m.meta.src && !out ? (
           <a
             href={m.meta.src}
@@ -2731,7 +2742,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
       rel="noopener noreferrer"
       data-link-preview
       className={cn(
-        "flex w-full flex-col overflow-hidden rounded-[15px] text-start transition-colors",
+        "flex w-full flex-col overflow-hidden rounded-(--bubble-inner-radius) text-start transition-colors",
         mine ? "bg-white/[0.09] hover:bg-white/[0.14]" : "bg-foreground/[0.05] hover:bg-foreground/[0.08]",
         className,
       )}
@@ -3092,19 +3103,19 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
 
   if (!live) {
     return (
-      <Bubble mine={mine} tail={tail} className="p-1">
-        {header && <div className="px-2 pt-1">{header}</div>}
-        <div className="flex w-[262px] max-w-full flex-col">
-          <a href={maps} target="_blank" rel="noreferrer" aria-label={t("thread.location.openGoogle")} className={cn("block overflow-hidden rounded-[14px]", !header && tailCorner(mine, tail))}>
+      <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
+        {header && <div className="px-3 pt-2">{header}</div>}
+        <div className="flex w-full min-w-0 flex-col">
+          <a href={maps} target="_blank" rel="noreferrer" aria-label={t("thread.location.openGoogle")} className="block overflow-hidden">
             {mapsEnabled && point ? (
-              <GoogleMap center={point} className="h-[132px] w-full" />
+              <GoogleMap center={point} className="h-[132px] w-full rounded-none" />
             ) : (
-              <MapArt id={m.id} seed={point ? mapSeed(point.lat, point.lng) : undefined}>
+              <MapArt id={m.id} seed={point ? mapSeed(point.lat, point.lng) : undefined} className="rounded-none">
                 <PinMark />
               </MapArt>
             )}
           </a>
-          <div className="flex items-end justify-between gap-2 px-2 pt-2 pb-1">
+          <div className="flex items-end justify-between gap-2 px-3 pt-2.5 pb-2.5">
             <span className="min-w-0">
               <span dir="auto" className="block truncate text-start text-[14.5px] font-medium">{shownPlace(m.meta.place, named, t)}</span>
               <a href={maps} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
@@ -3126,13 +3137,13 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
 
   // A live share moves, so its map is drawn from the message rather than from where the person is right now.
   return (
-    <Bubble mine={mine} tail={tail} className="p-1">
-      {header && <div className="px-2 pt-1">{header}</div>}
-      <div className="flex w-[262px] max-w-full flex-col" data-live-location={m.id} data-live-state={status ?? "none"} data-live-point={point ? `${point.lat.toFixed(4)},${point.lng.toFixed(4)}` : undefined}>
+    <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
+      {header && <div className="px-3 pt-2">{header}</div>}
+      <div className="flex w-full min-w-0 flex-col" data-live-location={m.id} data-live-state={status ?? "none"} data-live-point={point ? `${point.lat.toFixed(4)},${point.lng.toFixed(4)}` : undefined}>
         {mapsEnabled && point ? (
-          <GoogleMap center={point} dim={!running} className="h-[132px] w-full" />
+          <GoogleMap center={point} dim={!running} className="h-[132px] w-full rounded-none" />
         ) : (
-          <MapArt id={m.id} dim={!running}>
+          <MapArt id={m.id} dim={!running} className="rounded-none">
             <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
               {running && !still && (
                 <>
@@ -3146,7 +3157,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
             </span>
           </MapArt>
         )}
-        <div className="px-2 pt-2 pb-1">
+        <div className="px-3 pt-2.5 pb-2.5">
           <p className="flex items-center gap-1.5 text-[14.5px] font-medium">
             {running && <span aria-hidden className="size-2 shrink-0 rounded-full bg-(--fresh) shadow-[0_0_0_3px_rgb(52_199_123/0.22)]" />}
             <span suppressHydrationWarning>{running ? t("thread.location.liveUntil", { time: format.clock(live.until) }) : t("thread.preview.liveEnded")}</span>

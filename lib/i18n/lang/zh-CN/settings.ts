@@ -90,7 +90,7 @@ export const zhCN: Translation<typeof en> = {
   "section.devices": "已关联设备",
   "section.chats": "聊天",
   "section.notifications": "通知",
-  "section.appearance": "语言",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "无障碍",
   "section.storage": "你的数据",
   "section.help": "帮助与关于",

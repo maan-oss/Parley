@@ -90,7 +90,7 @@ export const th: Translation<typeof en> = {
   "section.devices": "อุปกรณ์ที่เชื่อมต่อ",
   "section.chats": "แชท",
   "section.notifications": "การแจ้งเตือน",
-  "section.appearance": "ภาษา",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "การเข้าถึง",
   "section.storage": "ข้อมูลของคุณ",
   "section.help": "ความช่วยเหลือและเกี่ยวกับ",

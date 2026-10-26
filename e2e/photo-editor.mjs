@@ -114,6 +114,18 @@ async function mouseLine(page, from, to, steps = 18) {
   await page.mouse.up();
 }
 
+// A drag through several spots of the picture, in order (a loop, or a line with corners).
+async function mousePath(page, points, steps = 12) {
+  const first = await spot(page, ...points[0]);
+  await page.mouse.move(first.x, first.y);
+  await page.mouse.down();
+  for (const p of points.slice(1)) {
+    const s = await spot(page, ...p);
+    await page.mouse.move(s.x, s.y, { steps });
+  }
+  await page.mouse.up();
+}
+
 const textMarks = (page) => page.locator("[data-text-mark]");
 
 // The received photo's pixels at spots given as shares of its size.
@@ -178,6 +190,49 @@ try {
   await editor.getByRole("button", { name: "Undo", exact: true }).click();
   await A.waitForTimeout(200);
   log(near(await previewAt(A, 0.5, 0.3), RED), "Undo turns it back, with the line where it was");
+
+  // ===== 1b. The rest of the draw kit: eraser, marker, highlighter, ruler and lasso =====
+  await editor.getByRole("button", { name: "Draw", exact: true }).click();
+  const kit = editor.getByRole("radiogroup", { name: "Drawing tools" });
+  await kit.waitFor({ timeout: T });
+  const pick = (name) => kit.getByRole("radio", { name, exact: true }).click();
+  log((await kit.getByRole("radio").count()) === 6, "six drawing tools: pen, marker, highlighter, ruler, eraser, lasso");
+
+  await pick("Eraser");
+  log((await colours.count()) === 0, "the eraser has no colours to pick");
+  await mouseLine(A, [0.5, 0.2], [0.5, 0.4]);
+  log(near(await previewAt(A, 0.5, 0.3), GREY), "the eraser takes the red line it crosses");
+  await editor.getByRole("button", { name: "Undo", exact: true }).click();
+  log(near(await previewAt(A, 0.5, 0.3), RED), "and Undo gives the line back");
+
+  await pick("Marker");
+  await colours.getByRole("radio", { name: "Blue", exact: true }).click();
+  await mouseLine(A, [0.2, 0.5], [0.8, 0.5]);
+  log(near(await previewAt(A, 0.5, 0.5), BLUE), "a marker draws a solid line");
+
+  await pick("Highlighter");
+  await colours.getByRole("radio", { name: "Yellow", exact: true }).click();
+  await mouseLine(A, [0.2, 0.62], [0.8, 0.62]);
+  const [hlR, hlG, hlB] = await previewAt(A, 0.5, 0.62);
+  log(hlR > 150 && hlR - hlB > 60, "a highlighter lays a see-through yellow over the picture", JSON.stringify([hlR, hlG, hlB]));
+
+  await pick("Ruler (straight line)");
+  await colours.getByRole("radio", { name: "Green", exact: true }).click();
+  await mouseLine(A, [0.2, 0.1], [0.8, 0.4]);
+  log(near(await previewAt(A, 0.35, 0.175), GREEN), "a ruler draws one straight line from where it starts to where it ends", JSON.stringify(await previewAt(A, 0.35, 0.175)));
+
+  await pick("Lasso: select and move strokes");
+  const del = editor.getByRole("button", { name: "Delete selected strokes", exact: true });
+  await mousePath(A, [[0.1, 0.42], [0.9, 0.42], [0.9, 0.58], [0.1, 0.58], [0.1, 0.42]]);
+  log((await del.count()) === 1, "the lasso picks the marker line it goes round, and offers to delete it");
+  await mousePath(A, [[0.5, 0.5], [0.5, 0.8]], 14);
+  log(near(await previewAt(A, 0.5, 0.8), BLUE) && near(await previewAt(A, 0.5, 0.5), GREY), "a press on the picked line moves it with the finger");
+  await del.click();
+  log(near(await previewAt(A, 0.5, 0.8), GREY), "Delete takes the picked line away");
+  await editor.getByRole("button", { name: "Undo", exact: true }).click();
+  log(near(await previewAt(A, 0.5, 0.8), BLUE), "and Undo brings it back where it was moved to");
+  await A.keyboard.press("Escape");
+  await editor.getByRole("button", { name: "Draw", exact: true }).waitFor({ timeout: T });
 
   // ===== 2. Text =====
   await editor.getByRole("button", { name: "Add text", exact: true }).click();
@@ -346,11 +401,13 @@ try {
     await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey-rtl.png"));
     const rtlEditor = A.locator("[role=dialog]:has([data-editor-stage])");
     await rtlEditor.waitFor({ timeout: T });
+    // The bars sit in one centred column on a wide screen, so compare each button with the middle of the page.
+    const middle = (await A.evaluate(() => window.innerWidth)) / 2;
     const closeBox = await rtlEditor.locator("[data-editor-tool=close]").boundingBox();
-    log(closeBox.x > 1000, "the close button is on the right", JSON.stringify(closeBox));
+    log(closeBox.x + closeBox.width / 2 > middle, "the close button is on the right", JSON.stringify(closeBox));
     await rtlEditor.locator("[data-editor-tool=draw]").click();
     const done = await rtlEditor.locator("[data-editor-tool=done]").boundingBox();
-    log(done.x < 200, "in Draw, Done is on the left", JSON.stringify(done));
+    log(done.x + done.width / 2 < middle, "in Draw, Done is on the left", JSON.stringify(done));
     const fill = await rtlEditor.locator("input[type=range]").evaluate((el) => el.style.background);
     log(fill.includes("270deg"), "the pen size fills from the right", fill);
     await A.waitForTimeout(250);

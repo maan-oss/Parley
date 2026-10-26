@@ -90,7 +90,7 @@ export const id: Translation<typeof en> = {
   "section.devices": "Perangkat tertaut",
   "section.chats": "Chat",
   "section.notifications": "Notifikasi",
-  "section.appearance": "Bahasa",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Aksesibilitas",
   "section.storage": "Data Anda",
   "section.help": "Bantuan dan tentang",

@@ -90,7 +90,7 @@ export const lo: Translation<typeof en> = {
   "section.devices": "ອຸປະກອນທີ່ເຊື່ອມຕໍ່",
   "section.chats": "ແຊັດ",
   "section.notifications": "ການແຈ້ງເຕືອນ",
-  "section.appearance": "ພາສາ",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "ການເຂົ້າເຖິງ",
   "section.storage": "ຂໍ້ມູນຂອງທ່ານ",
   "section.help": "ຊ່ວຍເຫຼືອ ແລະ ກ່ຽວກັບ",

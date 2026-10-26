@@ -90,7 +90,7 @@ export const sv: Translation<typeof en> = {
   "section.devices": "Länkade enheter",
   "section.chats": "Chattar",
   "section.notifications": "Aviseringar",
-  "section.appearance": "Språk",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Tillgänglighet",
   "section.storage": "Era uppgifter",
   "section.help": "Hjälp och om",

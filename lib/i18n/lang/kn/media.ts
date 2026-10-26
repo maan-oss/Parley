@@ -44,6 +44,7 @@ export const kn: Translation<typeof en> = {
   "viewer.label": "{count} ರಲ್ಲಿ {index} ನೇ ಫೋಟೋ",
   "viewer.position": "{count} ರಲ್ಲಿ {index}",
   "viewer.close": "ಫೋಟೋ ಮುಚ್ಚಿ",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "ಫೋಟೋ ಉಳಿಸಿ",
   "viewer.photo": "ಫೋಟೋ {index}",
   "viewer.previous": "ಹಿಂದಿನ ಫೋಟೋ",
@@ -128,13 +129,24 @@ export const kn: Translation<typeof en> = {
   "editor.originalNoEdits": "“ಮೂಲ ಕಳುಹಿಸಿ” ಫೋಟೋವನ್ನು ನಿಮ್ಮ ಬದಲಾವಣೆಗಳಿಲ್ಲದೆ, ತೆಗೆದಂತೆಯೇ ಕಳುಹಿಸುತ್ತದೆ.",
   "editor.addText": "ಪಠ್ಯ ಸೇರಿಸಿ",
   "editor.draw": "ಚಿತ್ರಿಸಿ",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "ಪೆನ್ ಗಾತ್ರ",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "ಪಠ್ಯ ಗಾತ್ರ",
   "editor.colour": "ಬಣ್ಣ",
   "editor.color.white": "ಬಿಳಿ",
@@ -146,6 +158,9 @@ export const kn: Translation<typeof en> = {
   "editor.color.blue": "ನೀಲಿ",
   "editor.color.purple": "ನೇರಳೆ",
   "editor.textBox": "ಬಣ್ಣದ ಬಾಕ್ಸ್ ಮೇಲೆ ಪಠ್ಯ",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "ಪಠ್ಯ",
   "editor.textPlaceholder": "ಏನಾದರೂ ಟೈಪ್ ಮಾಡಿ",
   "editor.textItem": "ಪಠ್ಯ: {text}",

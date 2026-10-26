@@ -90,7 +90,7 @@ export const ta: Translation<typeof en> = {
   "section.devices": "இணைக்கப்பட்ட சாதனங்கள்",
   "section.chats": "உரையாடல்கள்",
   "section.notifications": "அறிவிப்புகள்",
-  "section.appearance": "மொழிகள்",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "அணுகல்தன்மை",
   "section.storage": "உங்கள் தரவு",
   "section.help": "உதவி மற்றும் பற்றி",

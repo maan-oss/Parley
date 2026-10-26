@@ -45,6 +45,7 @@ export const da: Translation<typeof en> = {
   "viewer.label": "Foto {index} af {count}",
   "viewer.position": "{index} af {count}",
   "viewer.close": "Luk foto",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Gem foto",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Forrige foto",
@@ -129,13 +130,24 @@ export const da: Translation<typeof en> = {
   "editor.originalNoEdits": "»Send originalen« sender fotoet, som det blev taget, uden dine redigeringer.",
   "editor.addText": "Tilføj tekst",
   "editor.draw": "Tegn",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Penstørrelse",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Tekststørrelse",
   "editor.colour": "Farve",
   "editor.color.white": "Hvid",
@@ -147,6 +159,9 @@ export const da: Translation<typeof en> = {
   "editor.color.blue": "Blå",
   "editor.color.purple": "Lilla",
   "editor.textBox": "Tekst i farvet boks",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Tekst",
   "editor.textPlaceholder": "Skriv noget",
   "editor.textItem": "Tekst: {text}",

@@ -90,7 +90,7 @@ export const fi: Translation<typeof en> = {
   "section.devices": "Linkitetyt laitteet",
   "section.chats": "Keskustelut",
   "section.notifications": "Ilmoitukset",
-  "section.appearance": "Kielet",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Saavutettavuus",
   "section.storage": "Tietonne",
   "section.help": "Ohje ja tietoja",

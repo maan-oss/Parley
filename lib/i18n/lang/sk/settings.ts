@@ -97,7 +97,7 @@ export const sk: Translation<typeof en> = {
   "section.devices": "Prepojené zariadenia",
   "section.chats": "Konverzácie",
   "section.notifications": "Upozornenia",
-  "section.appearance": "Jazyky",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Prístupnosť",
   "section.storage": "Vaše údaje",
   "section.help": "Pomoc a informácie",

@@ -45,6 +45,7 @@ export const pa: Translation<typeof en> = {
   "viewer.label": "ਫ਼ੋਟੋ {index} ਵਿੱਚੋਂ {count}",
   "viewer.position": "{count} ਵਿੱਚੋਂ {index}",
   "viewer.close": "ਫ਼ੋਟੋ ਬੰਦ ਕਰੋ",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "ਫ਼ੋਟੋ ਸੇਵ ਕਰੋ",
   "viewer.photo": "ਫ਼ੋਟੋ {index}",
   "viewer.previous": "ਪਿਛਲੀ ਫ਼ੋਟੋ",
@@ -129,13 +130,24 @@ export const pa: Translation<typeof en> = {
   "editor.originalNoEdits": "“ਅਸਲੀ ਭੇਜੋ” ਫ਼ੋਟੋ ਨੂੰ ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਤੋਂ ਬਿਨਾਂ, ਜਿਵੇਂ ਲਈ ਗਈ ਸੀ ਉਸੇ ਤਰ੍ਹਾਂ ਭੇਜਦਾ ਹੈ।",
   "editor.addText": "ਟੈਕਸਟ ਜੋੜੋ",
   "editor.draw": "ਡਰਾਅ ਕਰੋ",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "ਪੈੱਨ ਦਾ ਆਕਾਰ",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "ਟੈਕਸਟ ਦਾ ਆਕਾਰ",
   "editor.colour": "ਰੰਗ",
   "editor.color.white": "ਚਿੱਟਾ",
@@ -147,6 +159,9 @@ export const pa: Translation<typeof en> = {
   "editor.color.blue": "ਨੀਲਾ",
   "editor.color.purple": "ਜਾਮਨੀ",
   "editor.textBox": "ਰੰਗਦਾਰ ਡੱਬੇ 'ਤੇ ਟੈਕਸਟ",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "ਟੈਕਸਟ",
   "editor.textPlaceholder": "ਕੁਝ ਲਿਖੋ",
   "editor.textItem": "ਟੈਕਸਟ: {text}",

@@ -45,6 +45,7 @@ export const zhTW: Translation<typeof en> = {
   "viewer.label": "第 {index} 張照片，共 {count} 張",
   "viewer.position": "{index}/{count}",
   "viewer.close": "關閉照片",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "儲存照片",
   "viewer.photo": "照片 {index}",
   "viewer.previous": "上一張照片",
@@ -129,13 +130,24 @@ export const zhTW: Translation<typeof en> = {
   "editor.originalNoEdits": "「傳送原始檔案」會依拍攝時的樣子傳送照片，不包含你的編輯。",
   "editor.addText": "新增文字",
   "editor.draw": "畫筆",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "畫筆粗細",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "文字大小",
   "editor.colour": "顏色",
   "editor.color.white": "白色",
@@ -147,6 +159,9 @@ export const zhTW: Translation<typeof en> = {
   "editor.color.blue": "藍色",
   "editor.color.purple": "紫色",
   "editor.textBox": "彩色底框文字",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "文字",
   "editor.textPlaceholder": "輸入內容",
   "editor.textItem": "文字：{text}",

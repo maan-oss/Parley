@@ -90,7 +90,7 @@ export const hu: Translation<typeof en> = {
   "section.devices": "Összekapcsolt eszközök",
   "section.chats": "Csevegések",
   "section.notifications": "Értesítések",
-  "section.appearance": "Nyelvek",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Akadálymentesítés",
   "section.storage": "Saját adatok",
   "section.help": "Súgó és információk",

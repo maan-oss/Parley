@@ -44,6 +44,7 @@ export const uz: Translation<typeof en> = {
   "viewer.label": "{count} tadan {index}-rasm",
   "viewer.position": "{count} tadan {index}",
   "viewer.close": "Rasmni yopish",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Rasmni saqlash",
   "viewer.photo": "{index}-rasm",
   "viewer.previous": "Oldingi rasm",
@@ -128,13 +129,24 @@ export const uz: Translation<typeof en> = {
   "editor.originalNoEdits": "“Asl nusxani yuborish” rasmni o‘zgartirishlaringizsiz, olingani kabi yuboradi.",
   "editor.addText": "Matn qo‘shish",
   "editor.draw": "Chizish",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Qalam o‘lchami",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Matn o‘lchami",
   "editor.colour": "Rang",
   "editor.color.white": "Oq",
@@ -146,6 +158,9 @@ export const uz: Translation<typeof en> = {
   "editor.color.blue": "Ko‘k",
   "editor.color.purple": "Binafsha",
   "editor.textBox": "Rangli quti ustida matn",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Matn",
   "editor.textPlaceholder": "Biror narsa yozing",
   "editor.textItem": "Matn: {text}",

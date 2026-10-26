@@ -48,6 +48,7 @@ export const hr: Translation<typeof en> = {
   "viewer.label": "Fotografija {index} od {count}",
   "viewer.position": "{index} od {count}",
   "viewer.close": "Zatvori fotografiju",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Spremi fotografiju",
   "viewer.photo": "Fotografija {index}",
   "viewer.previous": "Prethodna fotografija",
@@ -133,13 +134,24 @@ export const hr: Translation<typeof en> = {
   "editor.originalNoEdits": "„Pošalji original” šalje fotografiju onakvu kakva je snimljena, bez vaših izmjena.",
   "editor.addText": "Dodaj tekst",
   "editor.draw": "Crtaj",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Veličina olovke",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Veličina teksta",
   "editor.colour": "Boja",
   "editor.color.white": "Bijela",
@@ -151,6 +163,9 @@ export const hr: Translation<typeof en> = {
   "editor.color.blue": "Plava",
   "editor.color.purple": "Ljubičasta",
   "editor.textBox": "Tekst u obojenom okviru",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Tekst",
   "editor.textPlaceholder": "Upišite nešto",
   "editor.textItem": "Tekst: {text}",

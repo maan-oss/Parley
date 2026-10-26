@@ -90,7 +90,7 @@ export const he: Translation<typeof en> = {
   "section.devices": "מכשירים מקושרים",
   "section.chats": "צ'אטים",
   "section.notifications": "התראות",
-  "section.appearance": "שפות",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "נגישות",
   "section.storage": "הנתונים שלך",
   "section.help": "עזרה ואודות",

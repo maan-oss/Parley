@@ -4,6 +4,8 @@
 // A text update sits on one bold colour, as in WhatsApp: flat, with the gentlest light-to-deep wash so it doesn't look
 // printed. Every colour but the last carries white words at 4.5:1 or better (the lightest point of its wash
 // included); the last is light, for dark words. The order is the row of swatches in the composer.
+import type { CSSProperties } from "react";
+
 const STATUS_COLORS = {
   teal: "#0b7a70",
   green: "#147d46",
@@ -185,6 +187,8 @@ export interface Wallpaper {
   css: string;
   // How a small tile in the theme sheet draws it, when that differs from `css` (a pattern, drawn smaller there).
   preview?: string;
+  // The colour of the outgoing bubbles when the chat's bubbles match its theme (bubbleAccentStyle). Absent: the classic colours.
+  accent?: string;
 }
 
 // ----- Doodles -----
@@ -298,16 +302,72 @@ function doodleTile(shown = DOODLE_TILE): string {
 }
 
 // ----- Solid colours -----
-// Eight quiet colours, each a token with a light shade and a dark one (app/globals.css: --wp-<id>), so a chat in either
+// Sixteen quiet colours, each a token with a light shade and a dark one (app/globals.css: --wp-<id>), so a chat in either
 // theme keeps its bubbles easy to read.
-const WALLPAPER_COLORS = ["sage", "mint", "sky", "iris", "lavender", "blush", "peach", "butter"] as const;
+export const WALLPAPER_COLOR_IDS = ["sage", "mint", "sky", "iris", "lavender", "blush", "peach", "butter", "cream", "stone", "coral", "teal", "rose", "fog", "sand", "pearl"] as const;
+const COLOUR_HUE: Record<(typeof WALLPAPER_COLOR_IDS)[number], number> = {
+  sage: 135, mint: 170, sky: 235, iris: 275, lavender: 305, blush: 15, peach: 55, butter: 95,
+  cream: 80, stone: 85, coral: 35, teal: 185, rose: 355, fog: 225, sand: 70, pearl: 265,
+};
 const solid = (id: string) => `linear-gradient(var(--wp-${id}), var(--wp-${id}))`;
+// A light tint of a hue, with dark text on it: the outgoing bubble that matches a pale theme, as WhatsApp's pale green does.
+const tint = (hue: number) => `oklch(0.9 0.06 ${hue})`;
 
-export const WALLPAPERS: Wallpaper[] = [
+// ----- Artwork -----
+// Real illustrations and pictures, shipped in public/wallpapers. Each is drawn under a veil of the page's background, so the
+// messages read on it whatever the picture is (as a photo of the person's own is veiled, findWallpaper).
+const ART_VEIL = "color-mix(in oklab, var(--background) 34%, transparent)";
+const artwork = (file: string) => `linear-gradient(${ART_VEIL}, ${ART_VEIL}), url("/wallpapers/${file}.jpg") center / cover no-repeat`;
+
+// The artwork: the pictures made for the chat backgrounds, each one scene (public/wallpapers). Default is the plain page.
+// Each picture sets the tint its outgoing bubbles take when they match the theme. The pictures offered before these are in
+// LEGACY_WALLPAPERS, still drawn for a chat set to one of them.
+export const ARTWORK_WALLPAPERS: Wallpaper[] = [
   { id: "default", label: "Default", css: "none" },
-  // In the sheet's small tiles the pattern is drawn at about half size, so a tile shows the pattern rather than two shapes.
-  { id: "doodles", label: "Doodles", css: doodleTile(), preview: doodleTile(176) },
-  ...WALLPAPER_COLORS.map((id) => ({ id, label: id, css: solid(id) })),
+  // The newest pictures, the best of the set, first.
+  { id: "misty-pines", label: "Misty pines", css: artwork("misty-pines"), accent: tint(145) },
+  { id: "open-ocean", label: "Open ocean", css: artwork("open-ocean"), accent: tint(205) },
+  { id: "cream-marble", label: "Cream marble", css: artwork("cream-marble"), accent: tint(90) },
+  { id: "linen-paper", label: "Linen paper", css: artwork("linen-paper"), accent: tint(80) },
+  { id: "rainy-night", label: "Rainy night", css: artwork("rainy-night"), accent: tint(240) },
+  { id: "desert-dunes", label: "Desert dunes", css: artwork("desert-dunes"), accent: tint(50) },
+  { id: "ink-mountains", label: "Ink mountains", css: artwork("ink-mountains"), accent: tint(95) },
+  { id: "plum-silk", label: "Plum silk", css: artwork("plum-silk"), accent: tint(330) },
+  { id: "watercolour-wash", label: "Watercolour wash", css: artwork("watercolour-wash"), accent: tint(150) },
+  { id: "milky-way-lake", label: "Milky Way lake", css: artwork("milky-way-lake"), accent: tint(265) },
+  { id: "northern-lights", label: "Northern lights", css: artwork("northern-lights"), accent: tint(160) },
+  { id: "autumn-birches", label: "Autumn birches", css: artwork("autumn-birches"), accent: tint(70) },
+  { id: "pastel-terrazzo", label: "Pastel terrazzo", css: artwork("pastel-terrazzo"), accent: tint(35) },
+  { id: "monstera-shadow", label: "Monstera shadow", css: artwork("monstera-shadow"), accent: tint(120) },
+  { id: "sleepy-otter", label: "Sleepy otter", css: artwork("sleepy-otter"), accent: tint(45) },
+  { id: "paper-boats", label: "Paper boats", css: artwork("paper-boats"), accent: tint(235) },
+  { id: "moss-hillside", label: "Moss hillside", css: artwork("moss-hillside"), accent: tint(140) },
+  { id: "tangerine-dunes", label: "Tangerine dunes", css: artwork("tangerine-dunes"), accent: tint(50) },
+  { id: "blue-tiles", label: "Blue tiles", css: artwork("blue-tiles"), accent: tint(250) },
+  { id: "cherry-blossom", label: "Cherry blossom", css: artwork("cherry-blossom"), accent: tint(10) },
+  { id: "night-harbour", label: "Night harbour", css: artwork("night-harbour"), accent: tint(80) },
+  { id: "lavender-clouds", label: "Lavender clouds", css: artwork("lavender-clouds"), accent: tint(295) },
+];
+// Simple patterns: a fine repeat in one or two inks, for a chat that should stay quiet.
+export const BASIC_WALLPAPERS: Wallpaper[] = [
+  { id: "dots", label: "Dots", css: artwork("dots") },
+  { id: "grid", label: "Grid", css: artwork("grid") },
+  { id: "waves", label: "Waves", css: artwork("waves") },
+  { id: "rings", label: "Rings", css: artwork("rings") },
+];
+export const SHAPE_WALLPAPERS: Wallpaper[] = [
+  { id: "bands", label: "Bands", css: artwork("bands"), accent: tint(60) },
+  { id: "arches", label: "Arches", css: artwork("arches"), accent: tint(25) },
+  { id: "blocks", label: "Blocks", css: artwork("blocks") },
+  { id: "circles", label: "Circles", css: artwork("circles"), accent: tint(30) },
+  { id: "triangles", label: "Triangles", css: artwork("triangles"), accent: tint(200) },
+  { id: "diamonds", label: "Diamonds", css: artwork("diamonds"), accent: tint(55) },
+];
+export const WALLPAPERS: Wallpaper[] = [
+  ...ARTWORK_WALLPAPERS,
+  ...BASIC_WALLPAPERS,
+  ...SHAPE_WALLPAPERS,
+  ...WALLPAPER_COLOR_IDS.map((id) => ({ id, label: id, css: solid(id), accent: tint(COLOUR_HUE[id]) })),
 ];
 
 // A fine, even grain: grey noise at a low alpha, so it shows on cream and on charcoal. One small tile, repeated.
@@ -318,9 +378,52 @@ function grain(alpha: number, size = 180) {
 
 const layers = (...parts: string[]) => parts.join(", ");
 
+// ----- Custom colour -----
+// Any of twelve hues at a brightness the person sets: custom:<hue>:<light>, with light as a percentage. The background is
+// a pale wash of it, and the bubbles take a tint of the same hue.
+export const CUSTOM_HUES = [0, 30, 55, 95, 135, 170, 200, 235, 265, 295, 325, 350] as const;
+export const CUSTOM_LIGHT = { min: 84, max: 98, default: 93 } as const;
+const CUSTOM_WALLPAPER = /^custom:(\d{1,3}):(\d{2,3})$/;
+
+export function customWallpaperId(hue: number, light: number): string {
+  return `custom:${hue}:${light}`;
+}
+
+export function customParts(id: string | undefined): { hue: number; light: number } | null {
+  const m = id ? CUSTOM_WALLPAPER.exec(id) : null;
+  if (!m) return null;
+  const hue = Number(m[1]);
+  const light = Number(m[2]);
+  if (hue > 359 || light < CUSTOM_LIGHT.min || light > CUSTOM_LIGHT.max) return null;
+  return { hue, light };
+}
+
+function customWallpaper(id: string, hue: number, light: number): Wallpaper {
+  const wash = `oklch(${light}% 0.045 ${hue})`;
+  return { id, label: "Custom", css: `linear-gradient(${wash}, ${wash})`, accent: tint(hue) };
+}
+
 // The washes chats could be given before (Paper, Dusk, Ocean, Ember, Moss): no longer offered, still drawn, so a chat
 // set to one looks as it did.
 const LEGACY_WALLPAPERS: Wallpaper[] = [
+  // The artwork offered before the pictures above: still drawn for a chat set to one of them. The line drawings (Leaves,
+  // Fern, Olive) and the layered scenes (Dusk, Tide). "sunset" is the paper-cut hills (the name "dusk" is a gradient from
+  // before, kept for chats that still use it).
+  { id: "leaves", label: "Leaves", css: artwork("leaves"), accent: tint(140) },
+  { id: "fern", label: "Fern", css: artwork("fern"), accent: tint(150) },
+  { id: "olive", label: "Olive", css: artwork("olive"), accent: tint(120) },
+  { id: "sunset", label: "Dusk", css: artwork("dusk"), accent: tint(45) },
+  { id: "tide", label: "Tide", css: artwork("tide"), accent: tint(200) },
+  { id: "poppy", label: "Poppy", css: artwork("poppy"), accent: tint(25) },
+  { id: "reeds", label: "Reeds", css: artwork("reeds"), accent: tint(110) },
+  { id: "wheat", label: "Wheat", css: artwork("wheat"), accent: tint(80) },
+  { id: "monstera", label: "Monstera", css: artwork("monstera"), accent: tint(150) },
+  { id: "garden", label: "Garden", css: artwork("garden") },
+  { id: "bars", label: "Bars", css: artwork("bars"), accent: tint(300) },
+  { id: "scribbles", label: "Sketch", css: artwork("scribbles") },
+  // The doodle pattern, offered before the artwork: still drawn for a chat set to it. In the sheet's small tiles the pattern
+  // is drawn at about half size, so a tile shows the pattern rather than two shapes.
+  { id: "doodles", label: "Doodles", css: doodleTile(), preview: doodleTile(176) },
   {
     // Warm laid paper: a fine dot screen, daylight from the top and a slightly deeper tone at the foot.
     id: "paper",
@@ -417,7 +520,17 @@ export function findWallpaper(id: string | undefined): Wallpaper | undefined {
     const veil = "color-mix(in oklab, var(--background) 24%, transparent)";
     return { id, label: "Photo", css: `linear-gradient(var(--wp-photo-dim), var(--wp-photo-dim)), linear-gradient(${veil}, ${veil}), url("${src}") center / cover no-repeat` };
   }
+  const custom = customParts(id);
+  if (custom && id) return customWallpaper(id, custom.hue, custom.light);
   return WALLPAPERS.find((w) => w.id === id) ?? LEGACY_WALLPAPERS.find((w) => w.id === id);
+}
+
+// The bubble variables a chat's bubbles take when they match its theme: outgoing in the theme's tint, with dark text on it.
+// Undefined when the theme has no tint (the plain background, Doodles, a photo), so the classic colours stay.
+export function bubbleAccentStyle(wall: Wallpaper | undefined): CSSProperties | undefined {
+  if (!wall?.accent) return undefined;
+  // Read ticks are drawn in a deep blue on the pale tint (the soft and outline styles do the same).
+  return { "--bubble-out": wall.accent, "--bubble-out-text": "var(--foreground)", "--read-on-out": "#2f5fb3" } as CSSProperties;
 }
 
 export const EMOJI_QUICK = ["👍", "❤️", "😂", "😮", "😢", "🙏"];

@@ -90,7 +90,7 @@ export const mr: Translation<typeof en> = {
   "section.devices": "लिंक केलेली डिव्हाइस",
   "section.chats": "चॅट",
   "section.notifications": "सूचना",
-  "section.appearance": "भाषा",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "सुलभता",
   "section.storage": "तुमचा डेटा",
   "section.help": "मदत आणि माहिती",

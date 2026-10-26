@@ -45,6 +45,7 @@ export const ha: Translation<typeof en> = {
   "viewer.label": "Hoto {index} daga {count}",
   "viewer.position": "{index} daga {count}",
   "viewer.close": "Rufe hoto",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Ajiye hoto",
   "viewer.photo": "Hoto {index}",
   "viewer.previous": "Hoton da ya gabata",
@@ -129,13 +130,24 @@ export const ha: Translation<typeof en> = {
   "editor.originalNoEdits": "“Aika ainihin fayil” yana aika hoton kamar yadda aka ɗauka, ba tare da gyare-gyarenku ba.",
   "editor.addText": "Saka rubutu",
   "editor.draw": "Zana",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Girman alƙalami",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Girman rubutu",
   "editor.colour": "Launi",
   "editor.color.white": "Fari",
@@ -147,6 +159,9 @@ export const ha: Translation<typeof en> = {
   "editor.color.blue": "Shuɗi",
   "editor.color.purple": "Shunayya",
   "editor.textBox": "Rubutu a kan akwati mai launi",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Rubutu",
   "editor.textPlaceholder": "Rubuta wani abu",
   "editor.textItem": "Rubutu: {text}",

@@ -45,6 +45,7 @@ export const ml: Translation<typeof en> = {
   "viewer.label": "ഫോട്ടോ {index} / {count}",
   "viewer.position": "{index} / {count}",
   "viewer.close": "ഫോട്ടോ അടയ്ക്കുക",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "ഫോട്ടോ സേവ് ചെയ്യുക",
   "viewer.photo": "ഫോട്ടോ {index}",
   "viewer.previous": "മുമ്പത്തെ ഫോട്ടോ",
@@ -129,13 +130,24 @@ export const ml: Translation<typeof en> = {
   "editor.originalNoEdits": "“ഒറിജിനൽ അയയ്ക്കുക” നിങ്ങളുടെ എഡിറ്റുകൾ ഇല്ലാതെ, എടുത്തപ്പോഴുള്ളതുപോലെ ഫോട്ടോ അയയ്ക്കും.",
   "editor.addText": "ടെക്സ്റ്റ് ചേർക്കുക",
   "editor.draw": "വരയ്ക്കുക",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "പേനയുടെ വലുപ്പം",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "ടെക്സ്റ്റിന്റെ വലുപ്പം",
   "editor.colour": "നിറം",
   "editor.color.white": "വെള്ള",
@@ -147,6 +159,9 @@ export const ml: Translation<typeof en> = {
   "editor.color.blue": "നീല",
   "editor.color.purple": "പർപ്പിൾ",
   "editor.textBox": "നിറമുള്ള ബോക്സിൽ ടെക്സ്റ്റ്",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "ടെക്സ്റ്റ്",
   "editor.textPlaceholder": "എന്തെങ്കിലും ടൈപ്പ് ചെയ്യുക",
   "editor.textItem": "ടെക്സ്റ്റ്: {text}",

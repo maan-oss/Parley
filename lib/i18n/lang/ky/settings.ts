@@ -90,7 +90,7 @@ export const ky: Translation<typeof en> = {
   "section.devices": "Байланышкан түзмөктөр",
   "section.chats": "Чаттар",
   "section.notifications": "Билдирмелер",
-  "section.appearance": "Тилдер",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Жеткиликтүүлүк",
   "section.storage": "Сиздин маалыматтар",
   "section.help": "Жардам жана маалымат",

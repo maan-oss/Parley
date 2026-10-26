@@ -45,6 +45,7 @@ export const lo: Translation<typeof en> = {
   "viewer.label": "ຮູບທີ {index} ຈາກ {count}",
   "viewer.position": "{index} ຈາກ {count}",
   "viewer.close": "ປິດຮູບ",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "ບັນທຶກຮູບ",
   "viewer.photo": "ຮູບທີ {index}",
   "viewer.previous": "ຮູບກ່ອນໜ້າ",
@@ -129,13 +130,24 @@ export const lo: Translation<typeof en> = {
   "editor.originalNoEdits": "“ສົ່ງຕົ້ນສະບັບ” ຈະສົ່ງຮູບຕາມທີ່ຖ່າຍມາ, ໂດຍບໍ່ມີການແກ້ໄຂຂອງທ່ານ.",
   "editor.addText": "ເພີ່ມຂໍ້ຄວາມ",
   "editor.draw": "ແຕ້ມ",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "ຂະໜາດປາກກາ",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "ຂະໜາດຕົວໜັງສື",
   "editor.colour": "ສີ",
   "editor.color.white": "ສີຂາວ",
@@ -147,6 +159,9 @@ export const lo: Translation<typeof en> = {
   "editor.color.blue": "ສີຟ້າ",
   "editor.color.purple": "ສີມ່ວງ",
   "editor.textBox": "ຂໍ້ຄວາມເທິງກ່ອງສີ",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "ຂໍ້ຄວາມ",
   "editor.textPlaceholder": "ພິມບາງຢ່າງ",
   "editor.textItem": "ຂໍ້ຄວາມ: {text}",

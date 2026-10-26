@@ -45,6 +45,7 @@ export const ps: Translation<typeof en> = {
   "viewer.label": "عکس {index} له {count} څخه",
   "viewer.position": "{index} له {count} څخه",
   "viewer.close": "عکس بند کړئ",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "عکس خوندي کړئ",
   "viewer.photo": "عکس {index}",
   "viewer.previous": "پخوانی عکس",
@@ -129,13 +130,24 @@ export const ps: Translation<typeof en> = {
   "editor.originalNoEdits": "«اصلي واستوئ» عکس لکه څنګه چې اخیستل شوی، ستاسو له سمونونو پرته لېږي.",
   "editor.addText": "متن اضافه کړئ",
   "editor.draw": "رسم کړئ",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "د قلم اندازه",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "د متن اندازه",
   "editor.colour": "رنګ",
   "editor.color.white": "سپین",
@@ -147,6 +159,9 @@ export const ps: Translation<typeof en> = {
   "editor.color.blue": "آبي",
   "editor.color.purple": "بنفش",
   "editor.textBox": "متن په رنګین بکس کې",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "متن",
   "editor.textPlaceholder": "یو څه ولیکئ",
   "editor.textItem": "متن: {text}",

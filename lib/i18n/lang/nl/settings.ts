@@ -90,7 +90,7 @@ export const nl: Translation<typeof en> = {
   "section.devices": "Gekoppelde apparaten",
   "section.chats": "Chats",
   "section.notifications": "Meldingen",
-  "section.appearance": "Talen",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Toegankelijkheid",
   "section.storage": "Uw gegevens",
   "section.help": "Hulp en info",

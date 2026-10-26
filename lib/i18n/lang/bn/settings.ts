@@ -90,7 +90,7 @@ export const bn: Translation<typeof en> = {
   "section.devices": "লিংক করা ডিভাইস",
   "section.chats": "চ্যাট",
   "section.notifications": "বিজ্ঞপ্তি",
-  "section.appearance": "ভাষা",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "অ্যাক্সেসিবিলিটি",
   "section.storage": "আপনার ডেটা",
   "section.help": "সাহায্য ও তথ্য",

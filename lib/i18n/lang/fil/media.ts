@@ -45,6 +45,7 @@ export const fil: Translation<typeof en> = {
   "viewer.label": "Larawan {index} sa {count}",
   "viewer.position": "{index} sa {count}",
   "viewer.close": "Isara ang larawan",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "I-save ang larawan",
   "viewer.photo": "Larawan {index}",
   "viewer.previous": "Nakaraang larawan",
@@ -129,13 +130,24 @@ export const fil: Translation<typeof en> = {
   "editor.originalNoEdits": "Ipinapadala ng “Ipadala ang orihinal” ang larawan gaya ng pagkakakuha nito, nang wala ang iyong mga edit.",
   "editor.addText": "Magdagdag ng teksto",
   "editor.draw": "Gumuhit",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Laki ng pen",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Laki ng teksto",
   "editor.colour": "Kulay",
   "editor.color.white": "Puti",
@@ -147,6 +159,9 @@ export const fil: Translation<typeof en> = {
   "editor.color.blue": "Asul",
   "editor.color.purple": "Lila",
   "editor.textBox": "Teksto sa may kulay na kahon",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Teksto",
   "editor.textPlaceholder": "Mag-type ng kahit ano",
   "editor.textItem": "Teksto: {text}",

@@ -48,6 +48,7 @@ export const cs: Translation<typeof en> = {
   "viewer.label": "Fotografie {index} z {count}",
   "viewer.position": "{index} z {count}",
   "viewer.close": "Zavřít fotografii",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Uložit fotografii",
   "viewer.photo": "Fotografie {index}",
   "viewer.previous": "Předchozí fotografie",
@@ -133,13 +134,24 @@ export const cs: Translation<typeof en> = {
   "editor.originalNoEdits": "Odeslat originál pošle fotografii tak, jak byla pořízena, bez vašich úprav.",
   "editor.addText": "Přidat text",
   "editor.draw": "Kreslit",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Velikost pera",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Velikost textu",
   "editor.colour": "Barva",
   "editor.color.white": "Bílá",
@@ -151,6 +163,9 @@ export const cs: Translation<typeof en> = {
   "editor.color.blue": "Modrá",
   "editor.color.purple": "Fialová",
   "editor.textBox": "Text v barevném rámečku",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Text",
   "editor.textPlaceholder": "Napište něco",
   "editor.textItem": "Text: {text}",

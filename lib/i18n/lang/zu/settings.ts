@@ -90,7 +90,7 @@ export const zu: Translation<typeof en> = {
   "section.devices": "Amadivayisi axhunyiwe",
   "section.chats": "Izingxoxo",
   "section.notifications": "Izaziso",
-  "section.appearance": "Izilimi",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Ukufinyeleleka",
   "section.storage": "Idatha yakho",
   "section.help": "Usizo nolwazi",

@@ -90,7 +90,7 @@ export const ja: Translation<typeof en> = {
   "section.devices": "リンクされた端末",
   "section.chats": "チャット",
   "section.notifications": "通知",
-  "section.appearance": "言語",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "ユーザー補助",
   "section.storage": "あなたのデータ",
   "section.help": "ヘルプと情報",

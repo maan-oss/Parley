@@ -45,6 +45,7 @@ export const nl: Translation<typeof en> = {
   "viewer.label": "Foto {index} van {count}",
   "viewer.position": "{index} van {count}",
   "viewer.close": "Foto sluiten",
+  "viewer.backToMedia": "Back to photo", // en
   "viewer.save": "Foto opslaan",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Vorige foto",
@@ -129,13 +130,24 @@ export const nl: Translation<typeof en> = {
   "editor.originalNoEdits": "Met “Origineel verzenden” wordt de foto verzonden zoals hij is gemaakt, zonder uw bewerkingen.",
   "editor.addText": "Tekst toevoegen",
   "editor.draw": "Tekenen",
+  "editor.tools": "Drawing tools",
+  "editor.tool.pen": "Pen",
+  "editor.tool.marker": "Marker",
+  "editor.tool.highlighter": "Highlighter",
+  "editor.tool.ruler": "Ruler (straight line)",
+  "editor.tool.eraser": "Eraser",
+  "editor.tool.lasso": "Lasso: select and move strokes",
   "editor.penSize": "Pendikte",
   "editor.font": "Font", // en
   "editor.font.sans": "Sans serif", // en
   "editor.font.serif": "Serif", // en
   "editor.font.rounded": "Rounded", // en
   "editor.font.mono": "Monospace", // en
+  "editor.font.impact": "Condensed bold",
+  "editor.font.hand": "Handwritten",
   "editor.penWidth": "Pen width {n}", // en
+  "editor.deleteSelection": "Delete selected strokes",
+  "editor.eraserSize": "Eraser size",
   "editor.textSize": "Tekstgrootte",
   "editor.colour": "Kleur",
   "editor.color.white": "Wit",
@@ -147,6 +159,9 @@ export const nl: Translation<typeof en> = {
   "editor.color.blue": "Blauw",
   "editor.color.purple": "Paars",
   "editor.textBox": "Tekst op een gekleurd vlak",
+  "editor.look": "Text look",
+  "editor.textPlain": "Plain text",
+  "editor.textOutline": "Outlined text",
   "editor.textField": "Tekst",
   "editor.textPlaceholder": "Typ iets",
   "editor.textItem": "Tekst: {text}",

@@ -90,7 +90,7 @@ export const et: Translation<typeof en> = {
   "section.devices": "Seotud seadmed",
   "section.chats": "Vestlused",
   "section.notifications": "Teavitused",
-  "section.appearance": "Keeled",
+  "section.appearance": "Appearance preferences", // en
   "section.accessibility": "Juurdepääsetavus",
   "section.storage": "Teie andmed",
   "section.help": "Abi ja teave",

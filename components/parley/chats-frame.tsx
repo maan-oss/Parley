@@ -214,7 +214,14 @@ const BroadcastInfo = dynamic(() => import("./broadcast").then((m) => m.Broadcas
 function ChatPane({ chatId, info }: { chatId: string; info: boolean }) {
   // A broadcast list opens its own thread: what was sent to it, and a composer that sends to everyone on it.
   const list = isBroadcastId(chatId);
-  if (!info) return list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" />;
+  // The conversation fades in as you open it, so moving from one chat to another reads as a change rather than a jump. Only
+  // opacity moves, so the thread's own layout and its fixed sheets are left alone.
+  if (!info)
+    return (
+      <motion.div key={chatId} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, ease: "easeOut" }} className="flex min-h-0 min-w-0 flex-1 flex-col">
+        {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" />}
+      </motion.div>
+    );
   // A chat's info. On a wide window (the `trio` breakpoint) it is a third pane beside the conversation; narrower, it takes the
   // conversation's place, with the chat list still beside it from `split` up.
   const panel = "min-h-0 w-full flex-1 trio:w-[400px] trio:flex-none trio:border-s trio:border-foreground/[0.07]";

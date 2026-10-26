@@ -109,7 +109,7 @@ export const ar: Translation<typeof en> = {
   "section.devices": "الأجهزة المرتبطة",
   "section.chats": "الدردشات",
   "section.notifications": "الإشعارات",
-  "section.appearance": "اللغات",
+  "section.appearance": "تفضيلات المظهر",
   "section.accessibility": "تسهيلات الاستخدام",
   "section.storage": "بياناتك",
   "section.help": "المساعدة والمعلومات",

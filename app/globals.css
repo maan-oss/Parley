@@ -133,20 +133,24 @@
   --logo: #000000;
 }
 
-/* Message bubbles. Sent is the ink tone, received is a near-white card, so both read at a glance. The colours and the
+/* Message bubbles, flat like TikTok's direct messages: a white card received, a bright sent colour, big round corners. The colours and the
    shape are variables, so a bubble style (lib/bubbles.ts) sets them on a chat's stage (data-chat-bubble) and messages.tsx
    reads them. This is Classic, the default. */
 :root {
-  --bubble-in: #fffdf8;
-  --bubble-out: #2b2824;
-  --bubble-out-text: #f7f3ea;
-  --read-on-out: #a9c2ff;
-  --bubble-radius: 18px;
-  --bubble-corner: 0px;
-  --bubble-tail: block;
-  --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.05), 0 1px 2px rgb(31 29 26 / 0.07);
-  --bubble-out-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 2px 6px rgb(31 29 26 / 0.1);
+  --bubble-in: #ffffff;
+  --bubble-out: #5bd2ec;
+  --bubble-out-text: #05161d;
+  --read-on-out: #0b5566;
+  --bubble-radius: 22px;
+  --bubble-corner: 22px;
+  --bubble-tail: none;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  --bubble-out-shadow: none;
   --bubble-backdrop: none;
+  /* A card inside a bubble sits in a frame of --bubble-inset, so its corners are the bubble's, one frame in: concentric. */
+  --bubble-inset: 3px;
+  --bubble-inner-radius: calc(var(--bubble-radius) - var(--bubble-inset));
+  --bubble-inner-corner: max(0px, calc(var(--bubble-corner) - var(--bubble-inset)));
 }
 [data-chat-bubble="soft"] {
   --bubble-radius: 22px;
@@ -186,14 +190,66 @@
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.16);
   --bubble-out-shadow: none;
 }
+/* Pill: an ink-dark sent bubble, fully round, with a soft shadow, the way TikTok's pill-shaped replies sit. */
 [data-chat-bubble="pill"] {
   --bubble-radius: 26px;
   --bubble-corner: 26px;
   --bubble-tail: none;
   --bubble-in: #ffffff;
-  --bubble-out: #2b2824;
-  --bubble-in-shadow: 0 1px 3px rgb(31 29 26 / 0.1);
-  --bubble-out-shadow: 0 2px 6px rgb(31 29 26 / 0.14);
+  --bubble-out: #17202b;
+  --bubble-out-text: #f7f5f0;
+  --read-on-out: #8fdcf0;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.05);
+  --bubble-out-shadow: 0 2px 8px rgb(23 32 43 / 0.25);
+}
+/* The chat bubble: one plain rounded bubble. The sent colour comes from the chat's stage (bubbleColourStyle, lib/bubbles.ts)
+   and overrides --bubble-out and its text. The retired styles below keep their look for chats that already use one. */
+[data-chat-bubble="plain"] {
+  --bubble-radius: 22px;
+  --bubble-corner: 6px;
+  --bubble-tail: none;
+  --bubble-in: #ffffff;
+  --bubble-out: #0a4d8c;
+  --bubble-out-text: #ffffff;
+  --read-on-out: #cfe9ff;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.07), 0 1px 2px rgb(31 29 26 / 0.06);
+  --bubble-out-shadow: 0 1px 2px rgb(10 30 60 / 0.18);
+}
+/* Sticker: a cartoon sticker, an ink outline and a hard drop shadow; sent in yellow, received in white. */
+[data-chat-bubble="sticker"] {
+  --bubble-radius: 16px;
+  --bubble-corner: 4px;
+  --bubble-tail: none;
+  --bubble-in: #ffffff;
+  --bubble-out: #ffd84d;
+  --bubble-out-text: var(--foreground);
+  --read-on-out: #2f5fb3;
+  --bubble-in-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
+  --bubble-out-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
+}
+/* Pop: bright and round, with a raised lower edge, like a button you can press. */
+[data-chat-bubble="pop"] {
+  --bubble-radius: 22px;
+  --bubble-corner: 6px;
+  --bubble-tail: none;
+  --bubble-in: #ffffff;
+  --bubble-out: #e02e66;
+  --bubble-out-text: #ffffff;
+  --read-on-out: #ffd6e2;
+  --bubble-in-shadow: 0 3px 0 #e2ddd3;
+  --bubble-out-shadow: 0 3px 0 #a31d4a;
+}
+/* Neon: a near-black sent bubble with a cyan glow; received ones are white, ringed in violet. */
+[data-chat-bubble="neon"] {
+  --bubble-radius: 18px;
+  --bubble-corner: 4px;
+  --bubble-tail: none;
+  --bubble-in: #ffffff;
+  --bubble-out: #0f0f16;
+  --bubble-out-text: #f2fffe;
+  --read-on-out: #25f4ee;
+  --bubble-in-shadow: inset 0 0 0 1.5px #7b5cff, 0 0 12px rgb(123 92 255 / 0.3);
+  --bubble-out-shadow: inset 0 0 0 1.5px #25f4ee, 0 0 14px rgb(37 244 238 / 0.45);
 }
 [data-chat-bubble="candy"] {
   --bubble-radius: 20px;
@@ -214,26 +270,39 @@
   --bubble-out-shadow: 0 2px 6px rgb(47 107 82 / 0.22);
 }
 
-/* A chat's look changing (components/parley/theme-motion.ts): the new look comes down from the top (reveal), or the
-   photo it replaces is drawn away downward (clear). The browser's view transition takes the two pictures. */
-@keyframes look-reveal {
-  from { clip-path: inset(0 0 100% 0); }
-  to { clip-path: inset(0 0 0 0); }
+/* A picked colour for the sent bubbles fades into the new one: lib/bubbles.ts sets these on the chat's stage. They are
+   registered as colours, so the browser can blend them (a plain variable would jump). */
+@property --bubble-out {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a4d8c;
 }
-@keyframes look-clear {
-  from { clip-path: inset(0 0 0 0); }
-  to { clip-path: inset(100% 0 0 0); }
+@property --bubble-out-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
 }
-:root[data-look-change="reveal"]::view-transition-old(root),
-:root[data-look-change="clear"]::view-transition-new(root) {
-  animation: none;
+@property --read-on-out {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #cfe9ff;
 }
-:root[data-look-change="reveal"]::view-transition-new(root) {
-  animation: look-reveal 350ms cubic-bezier(0.22, 0.7, 0.2, 1) both;
+[data-chat-bubble] {
+  --bubble-inset: 3px;
+  --bubble-inner-radius: calc(var(--bubble-radius) - var(--bubble-inset));
+  --bubble-inner-corner: max(0px, calc(var(--bubble-corner) - var(--bubble-inset)));
+  transition:
+    --bubble-out 340ms cubic-bezier(0.22, 0.7, 0.2, 1),
+    --bubble-out-text 340ms cubic-bezier(0.22, 0.7, 0.2, 1),
+    --read-on-out 340ms cubic-bezier(0.22, 0.7, 0.2, 1);
 }
-:root[data-look-change="clear"]::view-transition-old(root) {
-  animation: look-clear 350ms cubic-bezier(0.22, 0.7, 0.2, 1) both;
-  z-index: 1;
+@media (prefers-reduced-motion: reduce) {
+  [data-chat-bubble] {
+    transition: none;
+  }
+}
+html[data-reduce-motion="true"] [data-chat-bubble] {
+  transition: none;
 }
 
 /* Chat themes (lib/look.ts): the solid colours, a pale shade under the light theme's bubbles and a deep one under
@@ -247,6 +316,14 @@
   --wp-blush: #f3dfe1;
   --wp-peach: #f6e2d1;
   --wp-butter: #f1e7c6;
+  --wp-cream: #f5efe2;
+  --wp-stone: #dcd7cc;
+  --wp-coral: #f6d5c9;
+  --wp-teal: #c8e8e3;
+  --wp-rose: #f3d2dc;
+  --wp-fog: #dde6ee;
+  --wp-sand: #efdfc0;
+  --wp-pearl: #e9e9f2;
   --wp-photo-dim: transparent;
 }
 :root.dark {
@@ -258,6 +335,14 @@
   --wp-blush: #2c1b20;
   --wp-peach: #2d2017;
   --wp-butter: #29240f;
+  --wp-cream: #2a261e;
+  --wp-stone: #26251f;
+  --wp-coral: #33201b;
+  --wp-teal: #10262a;
+  --wp-rose: #2f1b24;
+  --wp-fog: #1d2229;
+  --wp-sand: #2b2412;
+  --wp-pearl: #1c1d2a;
   --wp-photo-dim: rgb(0 0 0 / 0.38);
 }
 

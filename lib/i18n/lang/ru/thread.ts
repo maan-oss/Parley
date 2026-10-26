@@ -369,6 +369,8 @@ export const ru: Translation<typeof en> = {
   "intro.encrypted": "Сообщения и звонки защищены сквозным шифрованием. Только участники этого чата могут читать, слушать их или делиться ими.",
   "intro.learnMore": "Подробнее",
   "intro.encryptedGroup": "Сообщения и звонки защищены сквозным шифрованием. Только участники этой группы могут читать, слушать их или делиться ими.",
+  "intro.sealed": "Messages and calls are end-to-end encrypted.", // en
+  "intro.sealedGroup": "Messages and calls in this group are end-to-end encrypted.", // en
   "event.past": "Выберите время, которое ещё не прошло.",
   "wallpaper.doodles": "Каракули",
   "wallpaper.sage": "Шалфей",
@@ -625,11 +627,90 @@ export const ru: Translation<typeof en> = {
   "wallpaper.bubble.glass": "Glass", // en
   "wallpaper.bubble.sharp": "Sharp", // en
   "wallpaper.bubble.pill": "Pill", // en
+  "wallpaper.bubble.plain": "Plain", // en
+  "wallpaper.bubble.original": "Original", // en
   "wallpaper.bubble.candy": "Candy", // en
   "wallpaper.bubble.forest": "Forest", // en
   "wallpaper.bubbleApplied": "{name} bubbles applied", // en
   "wallpaper.bubbleGroup": "Bubble styles", // en
+  "wallpaper.bubbleColours": "Colours", // en
+  "wallpaper.customColour": "Custom colour", // en
+  "wallpaper.hue": "Hue", // en
+  "wallpaper.shade": "Saturation and brightness", // en
   "wallpaper.bubbleHint": "Your messages and the ones you receive take this style.", // en
+  "wallpaper.bubbleDefault": "Default ({name})", // en
+  "wallpaper.uploadTile": "Upload", // en
+  "wallpaper.cat.basic": "Basic", // en
+  "wallpaper.poppy": "Poppy", // en
+  "wallpaper.reeds": "Reeds", // en
+  "wallpaper.wheat": "Wheat", // en
+  "wallpaper.dots": "Dots", // en
+  "wallpaper.grid": "Grid", // en
+  "wallpaper.waves": "Waves", // en
+  "wallpaper.rings": "Rings", // en
+  "wallpaper.circles": "Circles", // en
+  "wallpaper.triangles": "Triangles", // en
+  "wallpaper.diamonds": "Diamonds", // en
+  "wallpaper.cream": "Cream", // en
+  "wallpaper.stone": "Stone", // en
+  "wallpaper.coral": "Coral", // en
+  "wallpaper.teal": "Teal", // en
+  "wallpaper.rose": "Rose", // en
+  "wallpaper.fog": "Fog", // en
+  "wallpaper.sand": "Sand", // en
+  "wallpaper.pearl": "Pearl", // en
+  "wallpaper.cat.shapes": "Shapes", // en
+  "wallpaper.fern": "Fern", // en
+  "wallpaper.olive": "Olive", // en
+  "wallpaper.arches": "Arches", // en
+  "wallpaper.bands": "Bands", // en
+  "wallpaper.blocks": "Blocks", // en
+  "wallpaper.orbit": "Orbit", // en
+  "wallpaper.cat.art": "Artwork", // en
+  "wallpaper.leaves": "Leaves", // en
+  "wallpaper.sleepyOtter": "Sleepy otter", // en
+  "wallpaper.paperBoats": "Paper boats", // en
+  "wallpaper.mossHillside": "Moss hillside", // en
+  "wallpaper.tangerineDunes": "Tangerine dunes", // en
+  "wallpaper.blueTiles": "Blue tiles", // en
+  "wallpaper.cherryBlossom": "Cherry blossom", // en
+  "wallpaper.nightHarbour": "Night harbour", // en
+  "wallpaper.lavenderClouds": "Lavender clouds", // en
+  "wallpaper.mistyPines": "Misty pines", // en
+  "wallpaper.openOcean": "Open ocean", // en
+  "wallpaper.creamMarble": "Cream marble", // en
+  "wallpaper.linenPaper": "Linen paper", // en
+  "wallpaper.rainyNight": "Rainy night", // en
+  "wallpaper.desertDunes": "Desert dunes", // en
+  "wallpaper.inkMountains": "Ink mountains", // en
+  "wallpaper.plumSilk": "Plum silk", // en
+  "wallpaper.watercolourWash": "Watercolour wash", // en
+  "wallpaper.milkyWayLake": "Milky Way lake", // en
+  "wallpaper.northernLights": "Northern lights", // en
+  "wallpaper.autumnBirches": "Autumn birches", // en
+  "wallpaper.pastelTerrazzo": "Pastel terrazzo", // en
+  "wallpaper.monsteraShadow": "Monstera shadow", // en
+  "wallpaper.monstera": "Monstera", // en
+  "wallpaper.garden": "Garden", // en
+  "wallpaper.scribbles": "Sketch", // en
+  "wallpaper.bars": "Bars", // en
+  "wallpaper.moon": "Moon", // en
+  "wallpaper.bubble.sticker": "Sticker", // en
+  "wallpaper.bubble.pop": "Pop", // en
+  "wallpaper.bubble.neon": "Neon", // en
+  "wallpaper.bubble.auto": "Match theme", // en
+  "wallpaper.cat.basics": "Basics", // en
+  "wallpaper.cat.colours": "Colours", // en
+  "wallpaper.cat.custom": "Custom colour", // en
+  "wallpaper.cat.live": "Live", // en
+  "wallpaper.cat.photos": "Your photos", // en
+  "wallpaper.custom": "Custom colour", // en
+  "wallpaper.custom.brightness": "Brightness", // en
+  "wallpaper.custom.swatch": "Colour {n}", // en
+  "wallpaper.live": "Live", // en
+  "wallpaper.aurora": "Aurora", // en
+  "wallpaper.tide": "Tide", // en
+  "wallpaper.glow": "Glow", // en
   "wallpaper.select": "Select", // en
   "wallpaper.cancel": "Cancel", // en
   "wallpaper.selected": "{n} selected", // en
