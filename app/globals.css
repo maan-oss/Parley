@@ -1016,3 +1016,35 @@ html[data-reduce-motion="true"] .call-wave[data-on] > span {
     bottom: 11rem;
   }
 }
+
+/* A pointer on anything that acts. In the base layer, so a utility (cursor-default, disabled:cursor-default) still wins
+   over these generic rules, and the rules below stay out of a control's own class. */
+@layer base {
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="menuitem"],
+  [role="option"],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* While the select bar is on screen (components/parley/chat-select.tsx), toasts rise above it: the bar sits at the foot of the list
+   and a toast would cover its buttons. On a phone the bar stands 88px up (above the tab bar) and is about 81px tall, so a toast
+   clears it at 184px; on a desktop the bar is 16px up and the toast clears it at 104px. */
+body[data-select-bar] [data-toasts] {
+  bottom: calc(env(safe-area-inset-bottom) + 184px);
+}
+@media (min-width: 768px) {
+  body[data-select-bar] [data-toasts] {
+    bottom: calc(env(safe-area-inset-bottom) + 104px);
+  }
+}

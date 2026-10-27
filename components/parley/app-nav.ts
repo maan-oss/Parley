@@ -69,6 +69,8 @@ export function useInPlaceLinks() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      // A chat row picked in select mode (chat-list.tsx) takes the tap itself: it picks the row and does not open the chat.
+      if (a.hasAttribute("data-select-id")) return;
       const path = pathOf(a.getAttribute("href") ?? "");
       if (!path) return;
       if (inChatsArea(path) && inChatsArea(window.location.pathname)) {
