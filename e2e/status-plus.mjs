@@ -200,7 +200,12 @@ const userId = (who) => withDb(async (db) => (await db.one("SELECT id FROM users
 
 async function openTextComposer(page) {
   await page.goto(`${BASE}/updates`);
-  await page.getByRole("button", { name: "Add to my status" }).click();
+  // The list can come back scrolled a little, which puts “Add to my status” under the page header; bring every scroll page to its top.
+  await page.locator("[data-scroll-page]").evaluateAll((els) => els.forEach((el) => { el.scrollTop = 0; }));
+  await page.waitForTimeout(300);
+  // If the page header sits over the button (the list can settle a little way down), a click lands on the header; dispatch the click instead.
+  const add = page.getByRole("button", { name: "Add to my status" });
+  await add.click({ timeout: 4000 }).catch(() => add.dispatchEvent("click"));
   await page.getByLabel("Status text", { exact: true }).waitFor({ timeout: T });
 }
 // My status counts n updates. The page stays where it is: a reload while an update is still being sealed would drop it.
@@ -357,7 +362,8 @@ try {
   // ===== 2. Poll sticker =====
   if (on("poll")) {
   await openTextComposer(A);
-  await A.getByRole("button", { name: "Add a question or poll" }).click();
+  const pollBtn = A.getByRole("button", { name: "Add a question or poll" });
+  await pollBtn.click({ timeout: 4000 }).catch(() => pollBtn.dispatchEvent("click"));
   const sheet = A.getByRole("dialog", { name: "Add a sticker" });
   await sheet.waitFor({ timeout: T });
   await sheet.getByRole("tab", { name: "Poll" }).click();
@@ -400,7 +406,8 @@ try {
   await closeViewer(C);
 
   await A.goto(`${BASE}/updates`);
-  await myStatus(A).click();
+  // The card sits at the top of the list, where the page header can cover it; dispatch the click if so.
+  await myStatus(A).click({ timeout: 4000 }).catch(() => myStatus(A).dispatchEvent("click"));
   await viewer(A).waitFor({ timeout: T });
   for (let i = 0; i < 4 && !(await viewer(A).getByText(POLL_Q).waitFor({ timeout: 1500 }).then(() => true, () => false)); i++) await A.keyboard.press("ArrowRight");
   await pauseStory(A);

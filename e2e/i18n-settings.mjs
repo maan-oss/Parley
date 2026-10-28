@@ -417,7 +417,8 @@ try {
   const card = B.getByRole("button", { name: new RegExp(`^${FLEUR.name}: `) });
   const more = await box(B.getByRole("button", { name: `المزيد لـ${FLEUR.name}` }));
   const words = await box(card.getByText(L.fr.updates.status, { exact: true }));
-  log(more.x + more.width <= words.x + 1 || more.x >= words.x + words.width - 1, "ar: a status card's menu button doesn't cover its words", `button ${Math.round(more.x)}–${Math.round(more.x + more.width)}, words ${Math.round(words.x)}–${Math.round(words.x + words.width)}`);
+  const covers = more.x < words.x + words.width && words.x < more.x + more.width && more.y < words.y + words.height && words.y < more.y + more.height;
+  log(!covers, "ar: a status card's menu button doesn't cover its words", `button ${Math.round(more.x)}–${Math.round(more.x + more.width)} × ${Math.round(more.y)}–${Math.round(more.y + more.height)}, words ${Math.round(words.x)}–${Math.round(words.x + words.width)} × ${Math.round(words.y)}–${Math.round(words.y + words.height)}`);
   await shot(B, "ar-updates.png");
   await card.click();
   const story = B.getByRole("dialog", { name: `تحديث ${FLEUR.name}` });
@@ -426,7 +427,11 @@ try {
   const close = await box(story.getByRole("button", { name: "إغلاق التحديثات" }));
   const avatar = await box(story.getByText("FM", { exact: true }));
   log(middle(close) < middle(avatar), "ar: the status viewer is mirrored: close on the left, the person on the right");
-  await check("ar: the reply box is in Arabic", story.getByPlaceholder("الرد على Fleur").waitFor({ timeout: T }));
+  // The reply box opens from its pill; the pill carries the same name as the box's placeholder.
+  await check("ar: the reply box is in Arabic", (async () => {
+    await story.getByRole("button", { name: "الرد على Fleur", exact: true }).click();
+    await story.getByPlaceholder("الرد على Fleur").waitFor({ timeout: T });
+  })());
   await shot(B, "ar-status.png");
 } catch (e) {
   // The line of this file that failed, so a failure says where it stopped.
