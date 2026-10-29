@@ -154,7 +154,7 @@ export const hr: Translation<typeof en> = {
   "username.changed": "Vaše je korisničko ime sada {handle}",
   "username.wait": "Nedavno ste promijenili korisničko ime. Možete ga ponovo promijeniti {date}.",
   "username.invalid": "Upotrijebite 3 do 24 mala slova, brojeve, točke ili donje crte.",
-  "username.rules": "3 do 24 mala slova, brojeve, točke ili donje crte. Možete ga promijeniti jednom u 14 dana. Vaše stare korisničko ime postaje slobodno za sve, a ljudi koji vas poznaju vide novo.",
+  "username.rules": "3 do 24 mala slova, brojeve, točke ili donje crte. Možete ga promijeniti jednom u 14 dana.",
   "username.change": "Promijeni korisničko ime",
   "phone.title": "Telefonski broj",
   "phone.placeholder": "Nije obavezno, npr. +385 91 000 0000",

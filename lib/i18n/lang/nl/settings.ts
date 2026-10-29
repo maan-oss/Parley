@@ -141,7 +141,7 @@ export const nl: Translation<typeof en> = {
   "username.changed": "Uw gebruikersnaam is nu {handle}",
   "username.wait": "U hebt uw gebruikersnaam onlangs gewijzigd. U kunt hem weer wijzigen op {date}.",
   "username.invalid": "Gebruik 3 tot 24 kleine letters, cijfers, punten of underscores.",
-  "username.rules": "3 tot 24 kleine letters, cijfers, punten of underscores. U kunt hem één keer per 14 dagen wijzigen. Uw oude gebruikersnaam komt vrij en iedereen kan hem gebruiken, en mensen die u kennen zien de nieuwe.",
+  "username.rules": "3 tot 24 kleine letters, cijfers, punten of underscores. U kunt hem één keer per 14 dagen wijzigen.",
   "username.change": "Gebruikersnaam wijzigen",
   "phone.title": "Telefoonnummer",
   "phone.placeholder": "Optioneel, bijv. +31 6 1234 5678",

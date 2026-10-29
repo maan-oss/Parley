@@ -141,7 +141,7 @@ export const de: Translation<typeof en> = {
   "username.changed": "Ihr Benutzername ist jetzt {handle}",
   "username.wait": "Sie haben Ihren Benutzernamen kürzlich geändert. Sie können ihn am {date} wieder ändern.",
   "username.invalid": "Verwenden Sie 3 bis 24 Kleinbuchstaben, Zahlen, Punkte oder Unterstriche.",
-  "username.rules": "3 bis 24 Kleinbuchstaben, Zahlen, Punkte oder Unterstriche. Sie können ihn alle 14 Tage ändern. Ihr alter Benutzername wird für alle frei, die ihn nehmen möchten, und Personen, die Sie kennen, sehen den neuen.",
+  "username.rules": "3 bis 24 Kleinbuchstaben, Zahlen, Punkte oder Unterstriche. Sie können ihn alle 14 Tage ändern.",
   "username.change": "Benutzernamen ändern",
   "phone.title": "Telefonnummer",
   "phone.placeholder": "Optional, z. B. +49 170 1234567",

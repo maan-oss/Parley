@@ -141,7 +141,7 @@ export const uz: Translation<typeof en> = {
   "username.changed": "Foydalanuvchi nomingiz endi {handle}",
   "username.wait": "Foydalanuvchi nomingizni yaqinda o‘zgartirgansiz. Uni {date} dan keyin yana o‘zgartirishingiz mumkin.",
   "username.invalid": "3 dan 24 gacha kichik harf, raqam, nuqta yoki pastki chiziq ishlating.",
-  "username.rules": "3 dan 24 gacha kichik harf, raqam, nuqta yoki pastki chiziq. Uni har 14 kunda bir marta o‘zgartirish mumkin. Eski foydalanuvchi nomingiz istalgan odam olishi uchun bo‘shatiladi, sizni biladigan odamlar esa yangisini ko‘radi.",
+  "username.rules": "3 dan 24 gacha kichik harf, raqam, nuqta yoki pastki chiziq. Uni har 14 kunda bir marta o‘zgartirish mumkin.",
   "username.change": "Foydalanuvchi nomini o‘zgartirish",
   "phone.title": "Telefon raqami",
   "phone.placeholder": "Ixtiyoriy, masalan +61 400 000 000",

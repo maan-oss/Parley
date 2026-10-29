@@ -150,7 +150,7 @@ export const ga: Translation<typeof en> = {
   "username.changed": "Is é {handle} anois d’ainm úsáideora",
   "username.wait": "D’athraigh tú d’ainm úsáideora le déanaí. Is féidir leat é a athrú arís ar {date}.",
   "username.invalid": "Úsáid 3 go 24 litir bheag, uimhir, ponc nó íoslíne.",
-  "username.rules": "3 go 24 litir bheag, uimhir, ponc nó íoslíne. Is féidir leat é a athrú uair amháin gach 14 lá. Saorfar d’ainm úsáideora sean do dhuine ar bith a ghlacadh, agus feiceann daoine a aithníonn tú an ceann nua.",
+  "username.rules": "3 go 24 litir bheag, uimhir, ponc nó íoslíne. Is féidir leat é a athrú uair amháin gach 14 lá.",
   "username.change": "Athraigh an t-ainm úsáideora",
   "phone.title": "Uimhir fóin",
   "phone.placeholder": "Roghnach, m.sh. +61 400 000 000",

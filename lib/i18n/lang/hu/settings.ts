@@ -141,7 +141,7 @@ export const hu: Translation<typeof en> = {
   "username.changed": "A felhasználóneve most: {handle}",
   "username.wait": "Nemrég módosította a felhasználónevét. {date} után ismét módosíthatja.",
   "username.invalid": "3–24 kisbetű, szám, pont vagy aláhúzásjel használható.",
-  "username.rules": "3–24 kisbetű, szám, pont vagy aláhúzásjel. 14 naponként egyszer módosíthatja. A régi felhasználónevét bárki felveheti, az Önt ismerő személyek pedig az újat látják.",
+  "username.rules": "3–24 kisbetű, szám, pont vagy aláhúzásjel. 14 naponként egyszer módosíthatja.",
   "username.change": "Felhasználónév módosítása",
   "phone.title": "Telefonszám",
   "phone.placeholder": "Nem kötelező, pl. +36 30 000 0000",

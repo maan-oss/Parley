@@ -141,7 +141,7 @@ export const fil: Translation<typeof en> = {
   "username.changed": "Ang iyong username ay {handle} na ngayon.",
   "username.wait": "Kamakailan ninyong pinalitan ang username. Maaari ninyo itong palitan ulit sa {date}.",
   "username.invalid": "Gumamit ng 3 hanggang 24 na maliliit na letra, numero, tuldok o underscore.",
-  "username.rules": "3 hanggang 24 na maliliit na letra, numero, tuldok o underscore. Maaari ninyong palitan ito minsan kada 14 na araw. Maaaring kunin ng sinuman ang dati ninyong username, at makikita ng mga nakakakilala sa inyo ang bago.",
+  "username.rules": "3 hanggang 24 na maliliit na letra, numero, tuldok o underscore. Maaari ninyong palitan ito minsan kada 14 na araw.",
   "username.change": "Palitan ang username",
   "phone.title": "Numero ng telepono",
   "phone.placeholder": "Opsyonal, hal. +61 400 000 000",

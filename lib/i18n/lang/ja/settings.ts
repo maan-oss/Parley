@@ -141,7 +141,7 @@ export const ja: Translation<typeof en> = {
   "username.changed": "ユーザー名が {handle} になりました",
   "username.wait": "最近ユーザー名を変更したため、{date} 以降にもう一度変更できます。",
   "username.invalid": "3〜24 文字の英小文字、数字、ピリオド、アンダースコアを使ってください。",
-  "username.rules": "3〜24 文字の英小文字、数字、ピリオド、アンダースコアが使えます。変更できるのは 14 日に 1 回です。古いユーザー名は、誰でも使えるように解放されます。あなたを知っている人には、新しいユーザー名が表示されます。",
+  "username.rules": "3〜24 文字の英小文字、数字、ピリオド、アンダースコアが使えます。変更できるのは 14 日に 1 回です。",
   "username.change": "ユーザー名を変更",
   "phone.title": "電話番号",
   "phone.placeholder": "任意。例: +81 90 0000 0000",

@@ -148,7 +148,7 @@ export const lt: Translation<typeof en> = {
   "username.changed": "Jūsų naudotojo vardas dabar yra {handle}",
   "username.wait": "Neseniai keitėte naudotojo vardą. Galėsite jį pakeisti dar kartą {date}.",
   "username.invalid": "Naudokite 3–24 mažąsias raides, skaičius, taškus ar pabraukimus.",
-  "username.rules": "3–24 mažosios raidės, skaičiai, taškai ar pabraukimai. Naudotojo vardą galite keisti kartą per 14 dienų. Senasis naudotojo vardas tampa laisvas, ir jį gali pasiimti bet kas, o žmonės, kurie jus pažįsta, matys naująjį.",
+  "username.rules": "3–24 mažosios raidės, skaičiai, taškai ar pabraukimai. Naudotojo vardą galite keisti kartą per 14 dienų.",
   "username.change": "Keisti naudotojo vardą",
   "phone.title": "Telefono numeris",
   "phone.placeholder": "Neprivaloma, pvz., +61 400 000 000",

@@ -141,7 +141,7 @@ export const tr: Translation<typeof en> = {
   "username.changed": "Kullanıcı adınız artık {handle}",
   "username.wait": "Kullanıcı adınızı yakın zamanda değiştirdiniz. {date} tarihinde yeniden değiştirebilirsiniz.",
   "username.invalid": "3 ila 24 küçük harf, rakam, nokta ya da alt çizgi kullanın.",
-  "username.rules": "3 ila 24 küçük harf, rakam, nokta ya da alt çizgi. Kullanıcı adınızı 14 günde bir değiştirebilirsiniz. Eski kullanıcı adınız herkesin alabileceği şekilde serbest kalır ve sizi tanıyanlar yenisini görür.",
+  "username.rules": "3 ila 24 küçük harf, rakam, nokta ya da alt çizgi. Kullanıcı adınızı 14 günde bir değiştirebilirsiniz.",
   "username.change": "Kullanıcı adını değiştir",
   "phone.title": "Telefon numarası",
   "phone.placeholder": "İsteğe bağlı, örn. +90 500 000 00 00",

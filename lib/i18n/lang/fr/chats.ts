@@ -291,4 +291,6 @@ export const fr: Translation<typeof en> = {
   "update.ready": "Mise à jour prête",
   "update.restart": "Redémarrer",
   "update.later": "Pas maintenant",
+  "alerts.off": "Les alertes de bureau sont désactivées",
+  "alerts.dismiss": "Masquer",
 };

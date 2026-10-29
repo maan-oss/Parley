@@ -141,7 +141,7 @@ export const et: Translation<typeof en> = {
   "username.changed": "Teie kasutajanimi on nüüd {handle}",
   "username.wait": "Muutsite oma kasutajanime hiljuti. Saate seda uuesti muuta {date}.",
   "username.invalid": "Kasutage 3 kuni 24 väiketähte, numbrit, punkti või allkriipsu.",
-  "username.rules": "3 kuni 24 väiketähte, numbrit, punkti või allkriipsu. Kasutajanime saab muuta kord 14 päeva jooksul. Teie vana kasutajanimi vabaneb, et seda võiks võtta igaüks, ning teid tundvad inimesed näevad uut.",
+  "username.rules": "3 kuni 24 väiketähte, numbrit, punkti või allkriipsu. Kasutajanime saab muuta kord 14 päeva jooksul.",
   "username.change": "Muuda kasutajanime",
   "phone.title": "Telefoninumber",
   "phone.placeholder": "Valikuline, nt +372 5000 0000",

@@ -162,7 +162,7 @@ export const sl: Translation<typeof en> = {
   "username.changed": "Vaše uporabniško ime je zdaj {handle}",
   "username.wait": "Uporabniško ime ste nedavno spremenili. Znova ga lahko spremenite {date}.",
   "username.invalid": "Uporabite od 3 do 24 malih črk, številk, pik ali podčrtajev.",
-  "username.rules": "Od 3 do 24 malih črk, številk, pik ali podčrtajev. Uporabniško ime lahko spremenite enkrat na 14 dni. Vaše staro uporabniško ime bo sproščeno, da ga lahko vzame kdorkoli, osebe, ki vas poznajo, pa bodo videle novo.",
+  "username.rules": "Od 3 do 24 malih črk, številk, pik ali podčrtajev. Uporabniško ime lahko spremenite enkrat na 14 dni.",
   "username.change": "Spremeniti uporabniško ime",
   "phone.title": "Telefonska številka",
   "phone.placeholder": "Neobvezno, npr. +61 400 000 000",

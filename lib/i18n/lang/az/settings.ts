@@ -141,7 +141,7 @@ export const az: Translation<typeof en> = {
   "username.changed": "İstifadəçi adınız indi {handle}",
   "username.wait": "İstifadəçi adınızı bu yaxınlarda dəyişmisiniz. {date} tarixində yenidən dəyişə bilərsiniz.",
   "username.invalid": "3-dən 24-ə qədər kiçik hərf, rəqəm, nöqtə və ya alt xətt istifadə edin.",
-  "username.rules": "3-dən 24-ə qədər kiçik hərf, rəqəm, nöqtə və ya alt xətt. Hər 14 gündə bir dəfə dəyişə bilərsiniz. Köhnə istifadəçi adınız hər kəsin götürə bilməsi üçün azad olur, sizi tanıyanlar isə yenisini görür.",
+  "username.rules": "3-dən 24-ə qədər kiçik hərf, rəqəm, nöqtə və ya alt xətt. Hər 14 gündə bir dəfə dəyişə bilərsiniz.",
   "username.change": "İstifadəçi adını dəyiş",
   "phone.title": "Telefon nömrəsi",
   "phone.placeholder": "İstəyə bağlı, məsələn +61 400 000 000",

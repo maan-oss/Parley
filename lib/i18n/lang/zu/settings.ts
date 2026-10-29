@@ -141,7 +141,7 @@ export const zu: Translation<typeof en> = {
   "username.changed": "Igama lakho lomsebenzisi manje ngu-{handle}",
   "username.wait": "Ushintshe igama lakho lomsebenzisi kamuva nje. Ungalishintsha futhi ngomhla ka-{date}.",
   "username.invalid": "Sebenzisa izinhlamvu ezincane ezingu-3 kuya kwezingu-24, izinombolo, amachashazi noma amabha aphansi.",
-  "username.rules": "Izinhlamvu ezincane ezingu-3 kuya kwezingu-24, izinombolo, amachashazi noma amabha aphansi. Ungalishintsha kanye kuzo zonke izinsuku ezingu-14. Igama lakho lomsebenzisi lakudala likhululwa ukuze noma ubani alithathe, nabantu abakwaziyo babona elisha.",
+  "username.rules": "Izinhlamvu ezincane ezingu-3 kuya kwezingu-24, izinombolo, amachashazi noma amabha aphansi. Ungalishintsha kanye kuzo zonke izinsuku ezingu-14.",
   "username.change": "Shintsha igama lomsebenzisi",
   "phone.title": "Inombolo yefoni",
   "phone.placeholder": "Ayidingekile, isb. +61 400 000 000",

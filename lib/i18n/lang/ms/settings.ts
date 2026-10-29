@@ -141,7 +141,7 @@ export const ms: Translation<typeof en> = {
   "username.changed": "Nama pengguna anda kini ialah {handle}",
   "username.wait": "Anda baru sahaja menukar nama pengguna anda. Anda boleh menukarnya lagi pada {date}.",
   "username.invalid": "Gunakan 3 hingga 24 huruf kecil, nombor, titik atau garis bawah.",
-  "username.rules": "3 hingga 24 huruf kecil, nombor, titik atau garis bawah. Anda boleh menukarnya sekali setiap 14 hari. Nama pengguna lama anda dilepaskan untuk sesiapa sahaja ambil, dan orang yang mengenali anda akan melihat yang baharu.",
+  "username.rules": "3 hingga 24 huruf kecil, nombor, titik atau garis bawah. Anda boleh menukarnya sekali setiap 14 hari.",
   "username.change": "Tukar nama pengguna",
   "phone.title": "Nombor telefon",
   "phone.placeholder": "Pilihan, cth. +61 400 000 000",

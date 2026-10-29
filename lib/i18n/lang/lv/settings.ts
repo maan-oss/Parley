@@ -144,7 +144,7 @@ export const lv: Translation<typeof en> = {
   "username.changed": "Jūsu lietotājvārds tagad ir {handle}",
   "username.wait": "Jūs nesen mainījāt lietotājvārdu. Varēsiet to mainīt vēlreiz {date}.",
   "username.invalid": "Izmantojiet 3 līdz 24 mazos burtus, ciparus, punktus vai pasvītras.",
-  "username.rules": "3 līdz 24 mazie burti, cipari, punkti vai pasvītras. Lietotājvārdu var mainīt reizi 14 dienās. Jūsu vecais lietotājvārds tiek atbrīvots, un ikviens var to paņemt, bet cilvēki, kas jūs pazīst, redzēs jauno.",
+  "username.rules": "3 līdz 24 mazie burti, cipari, punkti vai pasvītras. Lietotājvārdu var mainīt reizi 14 dienās.",
   "username.change": "Mainīt lietotājvārdu",
   "phone.title": "Tālruņa numurs",
   "phone.placeholder": "Neobligāti, piemēram, +371 20 000 000",

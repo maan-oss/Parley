@@ -141,7 +141,7 @@ export const vi: Translation<typeof en> = {
   "username.changed": "Tên người dùng của bạn bây giờ là {handle}",
   "username.wait": "Bạn vừa đổi tên người dùng. Bạn có thể đổi lại vào {date}.",
   "username.invalid": "Hãy dùng 3 đến 24 chữ cái thường, số, dấu chấm hoặc dấu gạch dưới.",
-  "username.rules": "3 đến 24 chữ cái thường, số, dấu chấm hoặc dấu gạch dưới. Bạn có thể đổi tên người dùng mỗi 14 ngày một lần. Tên cũ sẽ được giải phóng để bất kỳ ai cũng có thể lấy, và những người biết bạn sẽ thấy tên mới.",
+  "username.rules": "3 đến 24 chữ cái thường, số, dấu chấm hoặc dấu gạch dưới. Bạn có thể đổi tên người dùng mỗi 14 ngày một lần.",
   "username.change": "Đổi tên người dùng",
   "phone.title": "Số điện thoại",
   "phone.placeholder": "Không bắt buộc, ví dụ +84 900 000 000",

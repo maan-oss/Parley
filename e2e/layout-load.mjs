@@ -43,8 +43,10 @@ const RECORDER = () => {
         const r = e.getBoundingClientRect();
         return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
       });
-  // The height of the screen's scrolling area, on every frame: a row below the first screen that is drawn only when its
-  // data arrives changes it. (The app scrolls inside one region, not the page.)
+  // The height of the screen's scrolling area, on every frame that shows the screen: a row below the first screen that is
+  // drawn only when its data arrives changes it. (The app scrolls inside one region, not the page.) Measured from the first
+  // frame with controls, not from the ready mark: the ready mark can come a frame before the screen's content is drawn,
+  // and that first drawing is not a change to a page the person has already seen.
   window.__heights = [];
   const scroller = () => {
     let best = 0;
@@ -57,8 +59,7 @@ const RECORDER = () => {
   const tick = () => {
     const s = sig();
     if (s.length) window.__frames.push(s);
-    // From the hydration mark on: the rows arrive with the data, which the app fetches once it is running.
-    if (document.documentElement.dataset.hydrated === "true") window.__heights.push(scroller());
+    if (s.length) window.__heights.push(scroller());
     if (window.__frames.length < 400) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

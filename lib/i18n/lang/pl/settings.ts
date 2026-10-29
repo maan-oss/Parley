@@ -155,7 +155,7 @@ export const pl: Translation<typeof en> = {
   "username.changed": "Twoja nazwa użytkownika to teraz {handle}",
   "username.wait": "Niedawno zmieniałeś nazwę użytkownika. Możesz ją zmienić ponownie {date}.",
   "username.invalid": "Użyj od 3 do 24 małych liter, cyfr, kropek lub podkreśleń.",
-  "username.rules": "Od 3 do 24 małych liter, cyfr, kropek lub podkreśleń. Nazwę użytkownika możesz zmieniać raz na 14 dni. Twoja stara nazwa zostaje zwolniona i każdy może ją wybrać, a osoby, które Cię znają, zobaczą nową.",
+  "username.rules": "Od 3 do 24 małych liter, cyfr, kropek lub podkreśleń. Nazwę użytkownika możesz zmieniać raz na 14 dni.",
   "username.change": "Zmień nazwę użytkownika",
   "phone.title": "Numer telefonu",
   "phone.placeholder": "Opcjonalnie, np. +48 400 000 000",

@@ -141,7 +141,7 @@ export const ca: Translation<typeof en> = {
   "username.changed": "El seu nom d’usuari ara és {handle}",
   "username.wait": "Ha canviat el nom d’usuari fa poc. Podrà tornar a canviar-lo el {date}.",
   "username.invalid": "Utilitzi de 3 a 24 lletres minúscules, números, punts o guions baixos.",
-  "username.rules": "De 3 a 24 lletres minúscules, números, punts o guions baixos. Pot canviar-lo una vegada cada 14 dies. El seu nom d’usuari antic queda lliure perquè qualsevol el pugui agafar, i les persones que el coneixen veuran el nou.",
+  "username.rules": "De 3 a 24 lletres minúscules, números, punts o guions baixos. Pot canviar-lo una vegada cada 14 dies.",
   "username.change": "Canvia el nom d’usuari",
   "phone.title": "Número de telèfon",
   "phone.placeholder": "Opcional, p. ex. +61 400 000 000",

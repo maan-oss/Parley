@@ -141,7 +141,7 @@ export const fi: Translation<typeof en> = {
   "username.changed": "Käyttäjätunnuksenne on nyt {handle}",
   "username.wait": "Vaihditte käyttäjätunnustanne äskettäin. Voitte vaihtaa sen uudelleen {date}.",
   "username.invalid": "Käytä 3–24 pienaakkosta, numeroa, pistettä tai alaviivaa.",
-  "username.rules": "3–24 pienaakkosta, numeroa, pistettä tai alaviivaa. Voitte vaihtaa käyttäjätunnuksen kerran 14 päivässä. Vanha käyttäjätunnuksenne vapautuu kenen tahansa käyttöön, ja ihmiset, jotka tuntevat teidät, näkevät uuden.",
+  "username.rules": "3–24 pienaakkosta, numeroa, pistettä tai alaviivaa. Voitte vaihtaa käyttäjätunnuksen kerran 14 päivässä.",
   "username.change": "Vaihda käyttäjätunnus",
   "phone.title": "Puhelinnumero",
   "phone.placeholder": "Valinnainen, esim. +358 40 000 0000",

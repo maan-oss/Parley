@@ -148,7 +148,7 @@ export const cs: Translation<typeof en> = {
   "username.changed": "Vaše uživatelské jméno je nyní {handle}",
   "username.wait": "Uživatelské jméno jste nedávno měnili. Můžete ho změnit znovu {date}.",
   "username.invalid": "Použijte 3 až 24 malých písmen, číslic, teček nebo podtržítek.",
-  "username.rules": "3 až 24 malých písmen, číslic, teček nebo podtržítek. Změnit ho můžete jednou za 14 dní. Vaše staré uživatelské jméno se uvolní, aby si ho mohl kdokoli vzít, a lidé, kteří vás znají, uvidí nové.",
+  "username.rules": "3 až 24 malých písmen, číslic, teček nebo podtržítek. Změnit ho můžete jednou za 14 dní.",
   "username.change": "Změnit uživatelské jméno",
   "phone.title": "Telefonní číslo",
   "phone.placeholder": "Nepovinné, např. +61 400 000 000",

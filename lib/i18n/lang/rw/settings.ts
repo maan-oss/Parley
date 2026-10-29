@@ -141,7 +141,7 @@ export const rw: Translation<typeof en> = {
   "username.changed": "Izina ryawe ry’ukoresha ubu ni {handle}",
   "username.wait": "Wahinduye izina ryawe ry’ukoresha vuba aha. Ushobora kongera kuryihindura ku itariki {date}.",
   "username.invalid": "Koresha inyuguti ntoya 3 kugeza kuri 24, imibare, utudomo cyangwa _.",
-  "username.rules": "Inyuguti ntoya 3 kugeza kuri 24, imibare, utudomo cyangwa _. Ushobora kuryihindura rimwe mu minsi 14. Izina ryawe rya kera rirekurwa ngo umuntu wese arikoreshe, kandi abakuzi babona iryo rishya.",
+  "username.rules": "Inyuguti ntoya 3 kugeza kuri 24, imibare, utudomo cyangwa _. Ushobora kuryihindura rimwe mu minsi 14.",
   "username.change": "Hindura izina ry’ukoresha",
   "phone.title": "Nimero ya telefoni",
   "phone.placeholder": "Ntabwo ari ngombwa, urugero +250 7XX XXX XXX",

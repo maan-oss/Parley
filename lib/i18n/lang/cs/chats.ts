@@ -300,4 +300,6 @@ export const cs: Translation<typeof en> = {
   "update.ready": "Update ready", // en
   "update.restart": "Restart", // en
   "update.later": "Not now", // en
+  "alerts.off": "Desktop alerts are off", // en
+  "alerts.dismiss": "Dismiss", // en
 };

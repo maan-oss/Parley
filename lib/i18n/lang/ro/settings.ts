@@ -148,7 +148,7 @@ export const ro: Translation<typeof en> = {
   "username.changed": "Numele dumneavoastră de utilizator este acum {handle}",
   "username.wait": "V-ați schimbat recent numele de utilizator. Îl puteți schimba din nou pe {date}.",
   "username.invalid": "Folosiți între 3 și 24 de litere mici, cifre, puncte sau liniuțe de subliniere.",
-  "username.rules": "Între 3 și 24 de litere mici, cifre, puncte sau liniuțe de subliniere. Îl puteți schimba o dată la 14 zile. Vechiul nume de utilizator devine liber pentru oricine, iar persoanele care vă cunosc văd noul nume.",
+  "username.rules": "Între 3 și 24 de litere mici, cifre, puncte sau liniuțe de subliniere. Îl puteți schimba o dată la 14 zile.",
   "username.change": "Schimbați numele de utilizator",
   "phone.title": "Număr de telefon",
   "phone.placeholder": "Opțional, de ex. +40 712 345 678",

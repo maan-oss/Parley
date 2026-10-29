@@ -301,4 +301,6 @@ export const en = {
   "reminder.dismiss": "Dismiss reminder",
   "reminder.gone": "This message is no longer in the chat",
   "reminder.set": "Reminder set",
+  "alerts.off": "Desktop alerts are off",
+  "alerts.dismiss": "Dismiss",
 } satisfies Messages;

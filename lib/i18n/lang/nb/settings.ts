@@ -141,7 +141,7 @@ export const nb: Translation<typeof en> = {
   "username.changed": "Brukernavnet ditt er nå {handle}",
   "username.wait": "Du endret brukernavnet ditt nylig. Du kan endre det igjen {date}.",
   "username.invalid": "Bruk 3 til 24 små bokstaver, tall, punktum eller understrek.",
-  "username.rules": "3 til 24 små bokstaver, tall, punktum eller understrek. Du kan endre det én gang hver 14. dag. Det gamle brukernavnet ditt blir ledig for hvem som helst å ta, og personer som kjenner deg, ser det nye.",
+  "username.rules": "3 til 24 små bokstaver, tall, punktum eller understrek. Du kan endre det én gang hver 14. dag.",
   "username.change": "Endre brukernavn",
   "phone.title": "Telefonnummer",
   "phone.placeholder": "Valgfritt, f.eks. +47 400 00 000",

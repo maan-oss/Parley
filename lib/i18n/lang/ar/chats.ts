@@ -315,4 +315,6 @@ export const ar: Translation<typeof en> = {
   "update.ready": "التحديث جاهز",
   "update.restart": "إعادة التشغيل",
   "update.later": "ليس الآن",
+  "alerts.off": "تنبيهات سطح المكتب معطّلة",
+  "alerts.dismiss": "إخفاء",
 };

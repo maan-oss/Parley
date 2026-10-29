@@ -269,7 +269,7 @@ export const en = {
   "username.changed": "Your username is now {handle}",
   "username.wait": "You changed your username recently. You can change it again on {date}.",
   "username.invalid": "Use 3 to 24 lowercase letters, numbers, dots or underscores.",
-  "username.rules": "3 to 24 lowercase letters, numbers, dots or underscores. You can change it once every 14 days. Your old username is freed for anyone to take, and people who know you see the new one.",
+  "username.rules": "3 to 24 lowercase letters, numbers, dots or underscores. You can change it once every 14 days.",
   "username.change": "Change username",
   "phone.title": "Phone number",
   "phone.placeholder": "Optional, e.g. +61 400 000 000",

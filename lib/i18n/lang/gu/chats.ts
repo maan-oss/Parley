@@ -291,4 +291,6 @@ export const gu: Translation<typeof en> = {
   "update.ready": "અપડેટ તૈયાર છે",
   "update.restart": "ફરી શરૂ કરો",
   "update.later": "અત્યારે નહીં",
+  "alerts.off": "ડેસ્કટોપ ઍલર્ટ બંધ છે",
+  "alerts.dismiss": "છુપાવો",
 };

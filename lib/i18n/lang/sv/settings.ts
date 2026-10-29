@@ -141,7 +141,7 @@ export const sv: Translation<typeof en> = {
   "username.changed": "Ert användarnamn är nu {handle}",
   "username.wait": "Ni ändrade ert användarnamn nyligen. Ni kan ändra det igen den {date}.",
   "username.invalid": "Använd 3 till 24 gemener, siffror, punkter eller understreck.",
-  "username.rules": "3 till 24 gemener, siffror, punkter eller understreck. Ni kan ändra det en gång var 14:e dag. Ert gamla användarnamn blir ledigt för vem som helst att ta, och personer som känner er ser det nya.",
+  "username.rules": "3 till 24 gemener, siffror, punkter eller understreck. Ni kan ändra det en gång var 14:e dag.",
   "username.change": "Ändra användarnamn",
   "phone.title": "Telefonnummer",
   "phone.placeholder": "Valfritt, t.ex. +61 400 000 000",

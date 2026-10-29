@@ -141,7 +141,7 @@ export const da: Translation<typeof en> = {
   "username.changed": "Dit brugernavn er nu {handle}",
   "username.wait": "Du har for nylig ændret dit brugernavn. Du kan ændre det igen den {date}.",
   "username.invalid": "Brug 3 til 24 små bogstaver, tal, punktummer eller understregninger.",
-  "username.rules": "3 til 24 små bogstaver, tal, punktummer eller understregninger. Du kan ændre det én gang hver 14. dag. Dit gamle brugernavn frigives, så alle kan tage det, og folk, der kender dig, ser det nye.",
+  "username.rules": "3 til 24 små bogstaver, tal, punktummer eller understregninger. Du kan ændre det én gang hver 14. dag.",
   "username.change": "Skift brugernavn",
   "phone.title": "Telefonnummer",
   "phone.placeholder": "Valgfrit, f.eks. +61 400 000 000",

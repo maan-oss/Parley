@@ -102,7 +102,7 @@ export const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foregrou
 const FIELD = "field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground";
 
 function Pad({ children }: { children: ReactNode }) {
-  return <div className="px-4 pb-10 md:px-8">{children}</div>;
+  return <div className="px-4 pb-10 md:px-6">{children}</div>;
 }
 
 function ErrorLine({ text }: { text: string | null }) {
@@ -144,7 +144,7 @@ function SettingsHome({ selected }: { selected?: string }) {
 
   return (
     <>
-      <PageTitle title={t("settings.title")} />
+      <PageTitle title={t("settings.title")} className="md:min-h-[72px] md:pt-4 md:pb-3" />
       <ScrollPage>
         {/* Who is signed in, at a glance. Account is its own row below; the QR code beside the name is your own code to
             share, and the camera to scan someone else's (as WhatsApp puts it). */}
@@ -300,9 +300,9 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   const router = useRouter();
   const t = useT();
   return (
-    <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:px-8 md:pt-6 md:pb-4">
+    <header className="flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[72px] md:px-6 md:pt-4 md:pb-3">
       <IconButton label={backLabel ?? t("settings.back")} icon={ArrowLeft} mirror tone="ghost" className={back ? undefined : "split:hidden"} onClick={onBack ?? (() => router.push(back ?? "/settings"))} />
-      <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[22px]">{title}</h1>
+      <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em] md:text-[26px] md:leading-none">{title}</h1>
       {trailing}
     </header>
   );
@@ -406,7 +406,7 @@ function UsernameForm() {
   const until = wait ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" }).format(wait) : null;
   return (
     <Group title={t("settings.username.title")}>
-      <form onSubmit={save} className="flex flex-col gap-3 p-4">
+      <form onSubmit={save} className="flex flex-col gap-2 p-4">
         {/* A username is written left to right in every language, so its field is too. */}
         <label dir="ltr" className={cn(FIELD, "flex cursor-text items-center gap-1")}>
           <span className="text-[15.5px] text-muted-foreground" aria-hidden>@</span>

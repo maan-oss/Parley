@@ -291,4 +291,6 @@ export const hi: Translation<typeof en> = {
   "update.ready": "अपडेट तैयार है",
   "update.restart": "फिर से शुरू करें",
   "update.later": "अभी नहीं",
+  "alerts.off": "डेस्कटॉप अलर्ट बंद हैं",
+  "alerts.dismiss": "छिपाएँ",
 };
