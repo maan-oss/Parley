@@ -385,7 +385,10 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         onContextMenu={(e) => {
           if (!desktop || inert) return;
           e.preventDefault();
-          onFocus(e.clientX, e.clientY, true, bubbleRef.current);
+          // The menu opens under the bubble, at the pointer's side, so it does not cover the words that were clicked.
+          const bubble = bubbleRef.current;
+          const below = bubble ? bubble.getBoundingClientRect().bottom + 6 : e.clientY;
+          onFocus(e.clientX, below, true, bubble);
         }}
         // A new message rises in from the bottom with a quick spring. One still going out rises and fades in briefly, sits a
         // little faded while it goes, and settles to full strength once it has gone.
