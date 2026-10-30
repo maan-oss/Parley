@@ -257,15 +257,19 @@ export function UpdatesScreen() {
   return (
     <>
       {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. */}
-      <PageTitle
-        title={t("chats.nav.updates")}
-        trailing={
-          <Button variant="glass" size="sm" className="shrink-0 gap-1.5" onClick={() => router.push("/settings/privacy#status")}>
-            <Lock size={15} strokeWidth={1.9} aria-hidden />
-            {t("status.privacyButton")}
-          </Button>
-        }
-      />
+      {/* The title sits on the same column and edge as the status card below it, so the page reads as one column. */}
+      <div className="mx-auto w-full max-w-[400px]">
+        <PageTitle
+          className="px-4 md:px-0"
+          title={t("chats.nav.updates")}
+          trailing={
+            <Button variant="glass" size="sm" className="shrink-0 gap-1.5" onClick={() => router.push("/settings/privacy#status")}>
+              <Lock size={15} strokeWidth={1.9} aria-hidden />
+              {t("status.privacyButton")}
+            </Button>
+          }
+        />
+      </div>
       <ScrollPage className="snap-y snap-proximity">
         {media.input}
         {layoutPicker.input}

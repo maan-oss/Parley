@@ -9,7 +9,8 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { startTransition, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare, Radio } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare } from "lucide-react";
+import { ChannelsGlyph, NAV_ICON, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";
 import { paymentLine } from "@/lib/pay-text";
@@ -646,12 +647,15 @@ export function ChatList({ className, selectedId }: { className?: string; select
               onClick={() => router.push("/communities")}
               trailing={<ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
             />
-            <ShelfRow
-              icon={Radio}
-              label={t("channels.navLabel")}
-              onClick={() => router.push("/channels")}
-              trailing={<ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
-            />
+            {/* On a phone Channels lives here; on a computer it is in the rail, so the list does not repeat it. */}
+            <div className="md:hidden">
+              <ShelfRow
+                icon={ChannelsGlyph}
+                label={t("channels.navLabel")}
+                onClick={() => router.push("/channels")}
+                trailing={<ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
+              />
+            </div>
           </>
         )}
         {archivedCount > 0 && view === "chats" && !searching && activeFilter === "all" && (
@@ -808,6 +812,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           <Empty
             icon={MessageCircle}
             art="chats"
+            tight
             title={t("chats.empty.title")}
             text={t("chats.empty.text")}
             action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
@@ -1056,7 +1061,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
 }
 
 // Archived and Locked chats: a quiet row above the chats, its icon in the avatar column.
-function ShelfRow({ icon: Icon, label, ariaLabel, onClick, trailing }: { icon: LucideIcon; label: string; ariaLabel?: string; onClick: () => void; trailing: ReactNode }) {
+function ShelfRow({ icon: Icon, label, ariaLabel, onClick, trailing }: { icon: Glyph; label: string; ariaLabel?: string; onClick: () => void; trailing: ReactNode }) {
   return (
     <button
       type="button"
@@ -1066,7 +1071,7 @@ function ShelfRow({ icon: Icon, label, ariaLabel, onClick, trailing }: { icon: L
     >
       {/* A disc the size of a chat's avatar, so the shelf's icons sit in the same column as the names' pictures. */}
       <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground md:size-[46px]">
-        <Icon size={20} strokeWidth={1.8} />
+        <Icon size={NAV_ICON} strokeWidth={1.7} />
       </span>
       <span className="flex-1 text-[0.96875rem] font-medium tracking-[-0.01em]">{label}</span>
       <span className="flex shrink-0 items-center gap-2">{trailing}</span>

@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Button, SectionLabel } from "./ui";
+import { Button, PageTitle, SectionLabel } from "./ui";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
 import { useOpenCreate } from "./channel-context";
@@ -143,10 +143,9 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" onKeyDown={onKeyDown}>
-      <header className="px-4 pt-[calc(env(safe-area-inset-top)+12px)] pb-3 md:px-5 md:pt-6">
-        <h1 className="text-[22px] leading-tight font-bold tracking-[-0.02em]">{t("channels.title")}</h1>
-      </header>
-      <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-5">
+      {/* The same title row as Chats, Updates, People and Calls, so the screens read as one set. */}
+      <PageTitle title={t("channels.title")} />
+      <div className="flex flex-col gap-2.5 px-5 pb-3 md:px-6">
         <Button variant="glass" className="w-full" onClick={openCreate}>
           <Plus size={16} strokeWidth={2} aria-hidden />
           {t("channels.create")}

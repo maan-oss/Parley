@@ -1165,9 +1165,10 @@ export function Group({ title, note, children, className, plain = false }: { tit
   );
 }
 
-export function Empty({ icon: Icon, title, text, action, art }: { icon: LucideIcon; title: string; text?: string; action?: ReactNode; art?: EmptyArtVariant }) {
+// `tight` lifts the block on a phone, so an action at the foot of a list clears the tab bar when the list first shows.
+export function Empty({ icon: Icon, title, text, action, art, tight }: { icon: LucideIcon; title: string; text?: string; action?: ReactNode; art?: EmptyArtVariant; tight?: boolean }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-5 px-8 py-16 text-center">
+    <div className={cn("flex flex-col items-center justify-center gap-5 px-8 text-center", tight ? "py-8 md:py-16" : "py-16")}>
       {/* The screen's own picture when it has one, otherwise its icon: both drawn in the mark (empty-art.tsx), so every empty screen is one design. */}
       {art ? <EmptyArt variant={art} /> : <EmptyIcon icon={Icon} />}
       <div>

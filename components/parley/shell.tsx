@@ -6,7 +6,8 @@ import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
-import { Bug, CircleDashed, MessageCircle, Phone, Radio, Search, SearchX, Settings, UserRound, type LucideIcon } from "lucide-react";
+import { Bug, MessageCircle, Phone, Search, SearchX, Settings, UserRound } from "lucide-react";
+import { ChannelsGlyph, ChannelsGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { applyUpdate, updateCostsNothing, useUpdateReady } from "@/lib/sw-client";
@@ -39,16 +40,16 @@ function Bump() {
 interface RootTab {
   href: string;
   label: Key;
-  icon: LucideIcon;
+  icon: Glyph;
   // Where a filled outline would turn into a blob, a hand-cut solid form takes its place.
   solid?: (props: { size: number }) => ReactNode;
 }
 
 const ROOT_TABS: RootTab[] = [
   { href: "/chats", label: "chats.nav.chats", icon: MessageCircle },
-  { href: "/updates", label: "chats.nav.updates", icon: CircleDashed },
+  { href: "/updates", label: "chats.nav.updates", icon: UpdatesGlyph, solid: UpdatesGlyphSolid },
   { href: "/people", label: "chats.nav.people", icon: UserRound },
-  { href: "/channels", label: "channels.navLabel", icon: Radio },
+  { href: "/channels", label: "channels.navLabel", icon: ChannelsGlyph, solid: ChannelsGlyphSolid },
   { href: "/calls", label: "chats.nav.calls", icon: Phone },
   { href: "/settings", label: "chats.nav.settings", icon: Settings, solid: SolidGear },
 ];
@@ -59,7 +60,7 @@ function railTabs(showUpdates: boolean) {
 }
 
 // A closed tab shows its outline. The open one shows the same glyph filled in, in the ink colour, with nothing behind it.
-function TabIcon({ tab, active, size }: { tab: RootTab; active: boolean; size: number }) {
+function TabIcon({ tab, active, size = NAV_ICON }: { tab: RootTab; active: boolean; size?: number }) {
   if (!active) return <tab.icon size={size} strokeWidth={1.7} />;
   if (tab.solid) return <tab.solid size={size} />;
   return <tab.icon size={size} strokeWidth={2} fill="currentColor" />;
@@ -503,7 +504,7 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
           <Tooltip key={tab.href} text={label} side="end">
           <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={RAIL_ITEM}>
             <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
-              <TabIcon tab={tab} active={active} size={20} />
+              <TabIcon tab={tab} active={active} />
               {badge > 0 && (
                 <span aria-hidden className="absolute -top-1.5 -end-2.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-none font-bold text-(--badge-text) tabular-nums ring-2 ring-sidebar">
                   {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
@@ -518,13 +519,13 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
       <div className="mt-auto flex shrink-0 flex-col items-center gap-1 pt-3">
         <Tooltip text={t("chats.feedback.title")} side="end">
           <button type="button" onClick={() => setFeedback(true)} aria-label={t("chats.feedback.title")} className={RAIL_ITEM}>
-            <Bug size={20} strokeWidth={1.7} aria-hidden />
+            <Bug size={NAV_ICON} strokeWidth={1.7} aria-hidden />
             <span className={RAIL_LABEL} aria-hidden>{t("chats.nav.feedback")}</span>
           </button>
         </Tooltip>
         <Tooltip text={t("chats.nav.search")} side="end">
           <button type="button" onClick={onSearch} aria-label={t("chats.nav.search")} className={RAIL_ITEM}>
-            <Search size={20} strokeWidth={1.7} aria-hidden />
+            <Search size={NAV_ICON} strokeWidth={1.7} aria-hidden />
             <span className={RAIL_LABEL} aria-hidden>{t("common.search")}</span>
           </button>
         </Tooltip>
@@ -563,7 +564,7 @@ function TabBar({ pathname }: { pathname: string }) {
               className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-transform duration-fast active:scale-[0.94]"
             >
               <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
-                <TabIcon tab={tab} active={active} size={22} />
+                <TabIcon tab={tab} active={active} />
                 {badge > 0 && (
                   <span aria-hidden className="absolute -top-1.5 -end-2.5 grid min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-[17px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
                     {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
