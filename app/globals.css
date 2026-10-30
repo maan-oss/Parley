@@ -967,15 +967,3 @@ body[data-select-bar] [data-toasts] {
   bottom: calc(env(safe-area-inset-bottom) + 104px);
 }
 
-/* A chat opened from its row: its picture flies to the top of the conversation (components/parley/chat-morph.ts). The
-   page itself is not crossfaded; the screen moves on its own (screenEnter), so the flight is the only thing in the air. */
-::view-transition-old(root) {
-  display: none;
-}
-::view-transition-new(root) {
-  animation: none;
-}
-::view-transition-group(chat-open) {
-  animation-duration: 300ms;
-  animation-timing-function: var(--ease-out);
-}
