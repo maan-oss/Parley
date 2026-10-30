@@ -19,6 +19,7 @@ import { quoteOf } from "@/lib/private-reply";
 import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { EmojiPanel, EventSheet, LocationSheet, PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
+import { useTooltip } from "./tooltip";
 import { PaymentSheet } from "./payments";
 import { useEventReminder } from "./reminders";
 import { ScheduleMessageSheet } from "./schedule";
@@ -215,6 +216,9 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   }, [chat.draft]);
   // One popover at a time over the box: emoji (with GIFs and stickers), or the attach menu.
   const [panel, setPanel] = useState<null | "emoji" | "attach">(null);
+  // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
+  const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
+  const emojiTip = useTooltip(panel === "emoji" && !desktop ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
   const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "payment">(null);
   // Bumped when a message is booked or changed from the bar, so the bar reloads its list.
   const [bookings, setBookings] = useState(0);
@@ -1376,6 +1380,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                 aria-label={panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach")}
                 aria-expanded={panel === "attach"}
                 data-attach-button
+                {...attachTip.props}
                 onClick={() => setPanel((p) => (p === "attach" ? null : "attach"))}
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -1387,6 +1392,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
               </motion.button>
             )}
           </AnimatePresence>
+          {attachTip.node}
 
           <div
             className={cn("relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] bg-white p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]", voiceBusy ? "items-center" : "items-end")}
@@ -1414,6 +1420,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   aria-label={keyboardIcon ? t("thread.composer.keyboard") : t("thread.composer.emoji")}
                   aria-expanded={emojiOpen}
                   data-emoji-button
+                  {...emojiTip.props}
                   onMouseDown={(e) => desktop && e.preventDefault()}
                   onClick={toggleEmoji}
                   className={cn(
@@ -1424,6 +1431,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                   <Smile size={22} strokeWidth={1.8} aria-hidden className={cn("col-start-1 row-start-1 transition-[opacity,transform] duration-200", keyboardIcon ? "scale-50 opacity-0" : "scale-100 opacity-100")} />
                   <Keyboard size={22} strokeWidth={1.8} aria-hidden className={cn("col-start-1 row-start-1 transition-[opacity,transform] duration-200", keyboardIcon ? "scale-100 opacity-100" : "scale-50 opacity-0")} />
                 </button>
+                {emojiTip.node}
                 <textarea
                   ref={taRef}
                   value={text}
@@ -2002,7 +2010,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
         </div>
 
         <div className="flex-1 px-3 pb-3">
-          {contacts.length > 0 && <h4 className="px-2 pt-1 pb-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.contactSheet.contacts")}</h4>}
+          {contacts.length > 0 && <h4 className="px-2 pt-1 pb-1 text-[12px] font-semibold text-muted-foreground">{t("thread.contactSheet.contacts")}</h4>}
           {groups.map((g) => (
             <section key={g.letter || "all"} aria-label={g.letter || undefined}>
               {g.letter && <h5 aria-hidden className="px-2 pt-2 pb-0.5 text-[12.5px] font-semibold text-muted-foreground/80">{g.letter}</h5>}
@@ -2011,7 +2019,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
           ))}
           {others.length > 0 && (
             <>
-              <h4 className="px-2 pt-4 pb-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("chats.new.onParley")}</h4>
+              <h4 className="px-2 pt-4 pb-1 text-[12px] font-semibold text-muted-foreground">{t("chats.new.onParley")}</h4>
               <ul role="list" className="flex flex-col">{others.map(row)}</ul>
             </>
           )}

@@ -142,7 +142,6 @@ export const ru: Translation<typeof en> = {
   "mine.failed": "Не удалось отправить. Нажмите, чтобы повторить",
   "mine.retryLabel": "Мой статус: обновление не отправлено. Повторить",
   "mine.discard": "Удалить обновление, которое не отправилось",
-  "empty.add": "Добавить статус",
   "time.justNow": "Только что",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Закрыть без публикации",
@@ -249,4 +248,9 @@ export const ru: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Ваша история",
+  "empty.addStory": "Добавить историю",
+  "story.replyPill": "Отправить сообщение",
+  "story.seenBy": "Просмотрели",
+  "compose.tools": "Инструменты истории",
 };

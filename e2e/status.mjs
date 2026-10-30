@@ -119,6 +119,8 @@ try {
   await A.getByRole("button", { name: "Add to my status" }).click();
   await A.getByLabel("Status text", { exact: true }).fill(TEXT);
   await A.getByRole("button", { name: "Background Blue", exact: true }).click();
+  // Done shows the update as it will be posted; Share update posts it from there (redesign).
+  await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Add to my status" }).click();
@@ -174,8 +176,11 @@ try {
   await B.getByRole("group", { name: "Quick reactions" }).waitFor({ timeout: T });
   await B.waitForTimeout(350);
   await B.screenshot({ path: path.join(OUT, "5-ben-reactions.png") });
-  await B.getByRole("button", { name: "React with ❤️" }).click();
+  // The quick-reaction row is scoped: the heart in the viewer's bottom bar has the same name.
+  await B.getByRole("group", { name: "Quick reactions" }).getByRole("button", { name: "React with ❤️" }).click();
   await check(B.getByRole("button", { name: "React to update (you reacted ❤️)" }).waitFor({ timeout: T }), "Ben reacts ❤️ to Ada's text update");
+  // The reply box opens from the reply pill (redesign: it is not shown by default).
+  await B.getByRole("button", { name: `Reply to ${ADA.name.split(" ")[0]}`, exact: true }).click();
   await B.getByLabel("Reply to update", { exact: true }).fill(REPLY);
   await B.getByLabel("Reply to update", { exact: true }).press("Enter");
   await check(B.getByText(`Reply sent to ${ADA.name.split(" ")[0]}`, { exact: true }).waitFor({ timeout: T }), "Ben's reply is sent from the viewer");
@@ -273,7 +278,9 @@ try {
   await viewer(A).getByText(TEXT, { exact: true }).waitFor({ timeout: T });
   await A.keyboard.press("ArrowRight");
   await A.getByRole("button", { name: "Play video" }).waitFor({ timeout: T });
-  await A.getByRole("button", { name: "Delete update" }).click();
+  // Delete is under the viewer's More options menu (redesign).
+  await A.getByRole("button", { name: "More options", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Delete update", exact: true }).click();
   const confirm = A.getByRole("dialog", { name: "Delete this update?" });
   await confirm.waitFor({ timeout: T });
   await A.waitForTimeout(400);

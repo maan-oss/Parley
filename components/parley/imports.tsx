@@ -96,7 +96,7 @@ export function ImportsScreen() {
         {chats === null ? (
           <Loading className="py-12" />
         ) : chats.length === 0 ? (
-          <Empty icon={FileUp} title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />
+          <Empty icon={FileUp} art="imports" title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />
         ) : (
           <>
             {chats.some((c) => c.pending) && (
@@ -212,7 +212,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
       </header>
       <ScrollPage>
         {chat === undefined && <Loading className="py-12" />}
-        {chat === null && <Empty icon={FileX} title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />}
+        {chat === null && <Empty icon={FileX} art="imports" title={t("settings.import.empty.title")} text={t("settings.import.empty.text")} />}
         {chat && (
           <>
             <p className="mx-5 mb-4 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground md:mx-4">

@@ -122,7 +122,6 @@ export const el: Translation<typeof en> = {
   "mine.failed": "Η αποστολή δεν ολοκληρώθηκε. Πατήστε για να δοκιμάσετε ξανά",
   "mine.retryLabel": "Η ενημέρωσή μου: μία ενημέρωση δεν στάλθηκε. Δοκιμάστε ξανά",
   "mine.discard": "Απόρριψη της ενημέρωσης που δεν στάλθηκε",
-  "empty.add": "Προσθήκη κατάστασης",
   "time.justNow": "Μόλις τώρα",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Κλείσιμο χωρίς κοινοποίηση",
@@ -229,4 +228,9 @@ export const el: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Η ιστορία σου",
+  "empty.addStory": "Προσθήκη ιστορίας",
+  "story.replyPill": "Αποστολή μηνύματος",
+  "story.seenBy": "Είδαν",
+  "compose.tools": "Εργαλεία ιστορίας",
 };

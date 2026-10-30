@@ -4,34 +4,30 @@ import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { BarChart3, Bell, BellOff, Camera, ChevronDown, CircleDashed, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X, ArrowLeft } from "lucide-react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { BarChart3, Bell, BellOff, Camera, ChevronDown, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
-import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive } from "@/lib/status";
+import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive, storyPeople } from "@/lib/status";
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp } from "./provider";
-import { statusRingFade, progressSpring, ActionMenu, Avatar, Button, Empty, IconButton, spring, useNow } from "./ui";
+import { Avatar, Button, IconButton, ActionMenu, PageTitle, spring, useNow } from "./ui";
 import { ScrollPage } from "./shell";
 import { useFileInput } from "./pickers";
-import { PhotoComposer, TextComposer, VideoComposer, discardStatus, readVideo, retryStatus, usePendingStatuses, type PendingStatus, type PickedVideo, type TextStart } from "./status-composer";
+import { PhotoComposer, TextComposer, VideoComposer, readVideo, type PickedVideo, type TextStart } from "./status-composer";
+import { discardStatus, retryStatus, usePendingStatuses, type PendingStatus } from "./status-pending";
 import { CollageComposer } from "./status-collage";
 import { VoiceComposer, WaveBars, type VoiceTake } from "./status-voice";
 import { StatusViewer, StatusWords, useStatusTime } from "./status-viewer";
+import { StoryRing, describeStatus } from "./status-strip";
+import { EmptyArt } from "./empty-art";
 import { useI18n } from "./i18n";
 
-// The Updates tab: My status, then the people with updates you haven't seen, the ones you have, and the
-// people you've muted, folded away at the foot. Each person's picture is their newest update, in a ring with a
-// segment for each of their updates: the metal for ones still to see, grey once seen.
-
-// One person's live updates, oldest first.
-interface Person {
-  user: User;
-  items: Status[];
-  latest: Status;
-  unseen: number;
-}
+// The Updates screen, as a stories feed: your own status first, then the people with updates you haven't seen, the ones you
+// have, and the people you've muted, folded away at the foot. Each person is a card the shape of a phone, with their newest
+// update on it and a mark for each of their updates along the top; tap one to watch them. The strip in the chat list opens
+// this screen with ?story= (a person, or "mine") or ?compose=text.
 
 type Reshare = StatusMeta["reshare"];
 type Compose =
@@ -49,6 +45,13 @@ interface Snapshot {
   recent: Set<Id>;
 }
 
+// The run a card opens: a person and the people after them in their section, from the first update they haven't seen.
+interface Viewing {
+  ids: Id[];
+  start: number;
+  origin: { x: number; y: number; w: number; h: number } | null;
+}
+
 export function UpdatesScreen() {
   const { state, act, toast } = useApp();
   const { t } = useI18n();
@@ -56,8 +59,7 @@ export function UpdatesScreen() {
   const now = useNow(30_000);
   const pending = usePendingStatuses();
   const [compose, setCompose] = useState<Compose>(null);
-  // The run of updates the viewer steps through, by id, so ones deleted or hidden while it's open drop out.
-  const [viewing, setViewing] = useState<{ ids: Id[]; start: number; origin: { x: number; y: number; w: number; h: number } | null } | null>(null);
+  const [viewing, setViewing] = useState<Viewing | null>(null);
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [menu, setMenu] = useState<{ person: Person; anchor: { x: number; y: number } | null } | null>(null);
   const [showMuted, setShowMuted] = useState(false);
@@ -66,23 +68,16 @@ export function UpdatesScreen() {
   // Updates last a day. The server drops them; the screen stops showing them on the minute too.
   const live = useMemo(() => (now === null ? state.statuses : state.statuses.filter((s) => isLive(s, now))), [state.statuses, now]);
   const mine = useMemo(() => live.filter((s) => s.userId === meId).sort((a, b) => a.createdAt - b.createdAt), [live, meId]);
-  const people = useMemo(() => {
-    const by = new Map<Id, Status[]>();
-    for (const s of live) {
-      if (s.userId === meId) continue;
-      const list = by.get(s.userId);
-      if (list) list.push(s);
-      else by.set(s.userId, [s]);
-    }
-    const out: Person[] = [];
-    for (const [id, items] of by) {
-      const user = state.users[id];
-      if (!user) continue;
-      items.sort((a, b) => a.createdAt - b.createdAt);
-      out.push({ user, items, latest: items[items.length - 1], unseen: items.filter((s) => !s.viewed).length });
-    }
-    return out.sort((a, b) => b.latest.createdAt - a.latest.createdAt);
-  }, [live, state.users, meId]);
+  const people = useMemo<Person[]>(
+    () =>
+      storyPeople(live, meId, (id) => !!state.users[id]).map((p) => ({
+        user: state.users[p.userId],
+        items: p.items,
+        latest: p.latest,
+        unseen: p.unseen,
+      })),
+    [live, state.users, meId],
+  );
   const muted = useMemo(() => new Set(state.mutedUpdates ?? []), [state.mutedUpdates]);
   const isRecent = (p: Person) => p.unseen > 0 || !!snap?.recent.has(p.user.id);
   const recent = people.filter((p) => !muted.has(p.user.id) && isRecent(p));
@@ -98,7 +93,7 @@ export function UpdatesScreen() {
   }, [snap, viewing]);
 
   // Opening someone plays their updates from the first one not yet seen, then carries on through the people after
-  // them. The viewer grows out of their picture. Read through a ref, so each row keeps the same handler.
+  // them. Read through a ref, so each card keeps the same handler.
   const sections = useRef({ recent, seen, quiet, live });
   useEffect(() => {
     sections.current = { recent, seen, quiet, live };
@@ -122,6 +117,11 @@ export function UpdatesScreen() {
   const closeViewer = () => {
     setViewing(null);
     setSnap((s) => (s ? { seen: null, recent: s.recent } : s));
+  };
+  // A text, photo or video update just posted: the viewer opens on your own updates with the new one at the end, once it has arrived.
+  const posted = (id: Id) => {
+    const ids = [...mine.map((s) => s.id), id];
+    window.setTimeout(() => setViewing({ ids, start: ids.length - 1, origin: null }), 0);
   };
 
   const setMutedFor = (person: Person, value: boolean) => {
@@ -200,12 +200,28 @@ export function UpdatesScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [state.users, t, toast],
   );
-  // From a mention note in a chat: /updates?view=<id> opens the update, /updates?reshare=<id> reshares it.
+  // From the chat list's strip, a notice or a mention note: ?story= opens a person's updates (or "mine") and ?compose=text starts
+  // a text update. /updates?view=<id> opens one update, /updates?reshare=<id> reshares it.
   const asked = useRef(false);
   useEffect(() => {
     if (asked.current) return;
     const params = new URLSearchParams(window.location.search);
+    const compose = params.get("compose");
+    const story = params.get("story");
     const id = params.get("reshare") ?? params.get("view");
+    if (compose === "text" || story) {
+      asked.current = true;
+      router.replace("/updates");
+      if (compose === "text") {
+        window.setTimeout(() => setCompose({ mode: "text" }), 0);
+        return;
+      }
+      const list = (story === "mine" ? state.statuses.filter((x) => x.userId === meId) : state.statuses.filter((x) => x.userId === story)).filter((x) => isLive(x)).sort((a, b) => a.createdAt - b.createdAt);
+      if (list.length === 0) return;
+      const first = list.findIndex((x) => !x.viewed);
+      window.setTimeout(() => setViewing({ ids: list.map((x) => x.id), start: Math.max(0, first), origin: null }), 0);
+      return;
+    }
     if (!id) return;
     const s = state.statuses.find((x) => x.id === id);
     if (!s) return;
@@ -218,6 +234,7 @@ export function UpdatesScreen() {
       if (params.has("reshare")) return void reshare(s);
       setViewing({ ids: person.map((x) => x.id), start: Math.max(0, person.findIndex((x) => x.id === s.id)), origin: null });
     }, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.statuses, reshare, router, toast, t]);
 
   // Off in Settings → Chats: this screen goes back to the chat list, and shows nothing meanwhile.
@@ -227,76 +244,91 @@ export function UpdatesScreen() {
   }, [showUpdates, router]);
   if (!showUpdates) return null;
 
-  const rows = (key: "recent" | "seen" | "quiet", section: Person[], dim = false) => (
-    <ul role="list" className="md:mx-2">
+  const cards = (key: "recent" | "seen", section: Person[]) => (
+    <div className="flex flex-col gap-5">
       <AnimatePresence initial={false}>
         {section.map((p) => (
-          <PersonRow key={p.user.id} section={key} person={p} dim={dim} now={now} seenKey={p.items.map((s) => (dim || shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
+          <StoryCard key={p.user.id} section={key} person={p} now={now} seenKey={p.items.map((s) => (shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
         ))}
       </AnimatePresence>
-    </ul>
+    </div>
   );
 
   return (
     <>
-      <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
-        <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (window.history.length > 1 ? router.back() : router.push("/chats"))} />
-        <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("chats.nav.updates")}</h1>
-        <IconButton label={t("status.privacyButton")} icon={Lock} tone="glass" size="md" onClick={() => router.push("/settings/privacy#status")} />
-      </header>
-      <ScrollPage>
+      {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. */}
+      <PageTitle
+        title={t("chats.nav.updates")}
+        trailing={
+          <Button variant="glass" size="sm" className="shrink-0 gap-1.5" onClick={() => router.push("/settings/privacy#status")}>
+            <Lock size={15} strokeWidth={1.9} aria-hidden />
+            {t("status.privacyButton")}
+          </Button>
+        }
+      />
+      <ScrollPage className="snap-y snap-proximity">
         {media.input}
         {layoutPicker.input}
-        <MyStatusRow
-          mine={mine}
-          pending={pending}
-          now={now}
-          onView={openMine}
-          onText={() => setCompose({ mode: "text" })}
-          onMedia={() => media.open()}
-        />
-
-        <LayoutGroup>
-          {recent.length > 0 && <SectionHeading>{t("status.recent")}</SectionHeading>}
-          {recent.length > 0 && rows("recent", recent)}
-          {seen.length > 0 && <SectionHeading>{t("status.viewed")}</SectionHeading>}
-          {seen.length > 0 && rows("seen", seen)}
-
-          {quiet.length > 0 && (
-            <motion.div layout="position" transition={spring}>
-              <button
-                type="button"
-                aria-expanded={showMuted}
-                onClick={() => setShowMuted((v) => !v)}
-                className="flex w-full items-center gap-2 px-5 pt-6 pb-2 text-start transition-colors hover:text-foreground md:px-6"
-              >
-                <span className="flex-1 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("status.muted")}</span>
-                <span className="text-[12.5px] font-medium text-muted-foreground tabular-nums">{quiet.length}</span>
-                <ChevronDown size={16} aria-hidden className={cn("text-muted-foreground transition-transform duration-300", showMuted && "rotate-180")} />
-              </button>
-              <AnimatePresence initial={false}>
-                {showMuted && (
-                  <motion.div key="muted" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
-                    {rows("quiet", quiet, true)}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </LayoutGroup>
-
-        {people.length === 0 && (
-          <Empty
-            icon={CircleDashed}
-            title={t("status.empty.title")}
-            text={t("status.empty.text")}
-            action={
-              <Button onClick={() => setCompose({ mode: "text" })}>
-                <Plus size={17} strokeWidth={2} /> {t("status.empty.add")}
-              </Button>
-            }
+        <div className="mx-auto flex w-full max-w-[400px] flex-col gap-7 px-4 pb-6 md:px-0">
+          <MyStatusCard
+            mine={mine}
+            pending={pending}
+            now={now}
+            onView={openMine}
+            onText={() => setCompose({ mode: "text" })}
+            onMedia={() => media.open()}
           />
-        )}
+
+          <LayoutGroup>
+            {recent.length > 0 && (
+              <section aria-labelledby="updates-recent" className="flex flex-col gap-3">
+                <SectionHeading id="updates-recent">{t("status.recent")}</SectionHeading>
+                {cards("recent", recent)}
+              </section>
+            )}
+            {seen.length > 0 && (
+              <section aria-labelledby="updates-viewed" className="flex flex-col gap-3">
+                <SectionHeading id="updates-viewed">{t("status.viewed")}</SectionHeading>
+                {cards("seen", seen)}
+              </section>
+            )}
+
+            {quiet.length > 0 && (
+              <motion.section layout="position" transition={spring} className="flex flex-col gap-1">
+                <button
+                  type="button"
+                  aria-expanded={showMuted}
+                  onClick={() => setShowMuted((v) => !v)}
+                  className="flex w-full items-center gap-2 py-2 text-start transition-colors hover:text-foreground"
+                >
+                  <span className="flex-1 text-[12.5px] font-semibold text-muted-foreground">{t("status.muted")}</span>
+                  <span className="text-[12.5px] font-medium text-muted-foreground tabular-nums">{quiet.length}</span>
+                  <ChevronDown size={16} aria-hidden className={cn("text-muted-foreground transition-transform duration-300", showMuted && "rotate-180")} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {showMuted && (
+                    <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="flex flex-col overflow-hidden">
+                      <AnimatePresence initial={false}>
+                        {quiet.map((p) => (
+                          <MutedRow key={p.user.id} person={p} now={now} onOpen={open} onMenu={openMenu} />
+                        ))}
+                      </AnimatePresence>
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+              </motion.section>
+            )}
+          </LayoutGroup>
+
+          {people.length === 0 && (
+            <div className="flex flex-col items-center px-6 pt-4 pb-10 text-center">
+              {/* The action is the My status row above, so the empty picture carries no button of its own. */}
+              <EmptyArt variant="updates" />
+              <p className="mt-5 text-[17px] font-semibold tracking-tight">{t("status.empty.title")}</p>
+              <p className="mx-auto mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{t("status.empty.text")}</p>
+            </div>
+          )}
+        </div>
       </ScrollPage>
 
       <ActionMenu
@@ -324,12 +356,13 @@ export function UpdatesScreen() {
             key="text"
             start={compose.start}
             onClose={() => setCompose(null)}
+            onPosted={posted}
             onMedia={() => media.open()}
             onLayout={() => layoutPicker.open()}
             onVoice={(bg) => setCompose({ mode: "voice", bg })}
           />
         )}
-        {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} onClose={() => setCompose(null)} onPickAnother={() => media.open()} />}
+        {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} onClose={() => setCompose(null)} onPickAnother={() => media.open()} onPosted={posted} />}
         {compose?.mode === "voice" && <VoiceComposer key="voice" initialBg={compose.bg} take={compose.take} reshare={compose.reshare} onClose={() => setCompose(null)} />}
         {compose?.mode === "collage" && (
           <CollageComposer
@@ -343,152 +376,41 @@ export function UpdatesScreen() {
           />
         )}
       </AnimatePresence>
-      {compose?.mode === "photo" && <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} onClose={() => setCompose(null)} />}
+      {compose?.mode === "photo" && <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} onClose={() => setCompose(null)} onPosted={posted} />}
     </>
   );
 }
 
+// One person's updates as the list reads them: the newest, and how many.
+interface Person {
+  user: User;
+  items: Status[];
+  latest: Status;
+  unseen: number;
+}
+
 // The picture a tap was on, for the viewer to grow out of.
 function originOf(e: ReactMouseEvent<HTMLElement>) {
-  const el = e.currentTarget.querySelector<HTMLElement>("[data-status-thumb]");
+  const el = e.currentTarget.querySelector<HTMLElement>("[data-status-thumb]") ?? (e.currentTarget.hasAttribute("data-status-thumb") ? e.currentTarget : null);
   if (!el) return null;
   const r = el.getBoundingClientRect();
   return { x: r.left, y: r.top, w: r.width, h: r.height };
 }
 
-// A heading in the list. It moves with the rows (layout), and draws again only when its words change: a layout member that
-// draws again makes every row in the group measure itself, which a long list shouldn't pay for on every change.
-const SectionHeading = memo(function SectionHeading({ children }: { children: ReactNode }) {
+// A heading in the list. It draws again only when its words change.
+const SectionHeading = memo(function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <motion.h3 layout="position" transition={spring} className="px-5 pt-6 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">
+    <h3 id={id} className="px-1 text-[12.5px] font-semibold text-muted-foreground">
       {children}
-    </motion.h3>
+    </h3>
   );
 });
 
-// ----- The ring and the picture in it -----
+// ----- Your status -----
 
-// A ring with a segment for each update, starting at the top. A segment still to see is the theme's metal; once
-// seen it unwinds to the grey under it. With `progress` it's an upload's progress instead, and `failed` turns it red.
-function StatusRing({
-  segments,
-  size,
-  progress = null,
-  failed = false,
-  children,
-}: {
-  segments: { id: Id; seen: boolean }[];
-  size: number;
-  progress?: number | null;
-  failed?: boolean;
-  children: ReactNode;
-}) {
-  const gid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const stroke = 2.5;
-  const box = size + 10;
-  const c = box / 2;
-  const r = c - stroke / 2;
-  const n = Math.max(1, segments.length);
-  const gap = n > 1 ? Math.min(12, 150 / n) : 0;
-  const arc = (from: number, to: number) => {
-    const a = ((from - 90) * Math.PI) / 180;
-    const b = ((to - 90) * Math.PI) / 180;
-    const large = to - from > 180 ? 1 : 0;
-    return `M ${c + r * Math.cos(a)} ${c + r * Math.sin(a)} A ${r} ${r} 0 ${large} 1 ${c + r * Math.cos(b)} ${c + r * Math.sin(b)}`;
-  };
-  const grey = "color-mix(in oklab, var(--foreground) 20%, transparent)";
-  return (
-    <span className="relative grid shrink-0 place-items-center" style={{ width: box, height: box }}>
-      <svg viewBox={`0 0 ${box} ${box}`} width={box} height={box} aria-hidden className={cn("absolute inset-0", progress !== null && progress < 0.02 && !failed && "animate-spin [animation-duration:1.4s]")}>
-        <defs>
-          <linearGradient id={`${gid}-m`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" style={{ stopColor: "var(--metal-top)" }} />
-            <stop offset=".55" style={{ stopColor: "var(--metal-mid)" }} />
-            <stop offset="1" style={{ stopColor: "var(--metal-bottom)" }} />
-          </linearGradient>
-        </defs>
-        {progress !== null || failed ? (
-          <>
-            <circle cx={c} cy={c} r={r} fill="none" strokeWidth={stroke} style={{ stroke: failed ? "var(--danger)" : grey }} />
-            {!failed && (
-              <motion.circle
-                cx={c}
-                cy={c}
-                r={r}
-                fill="none"
-                stroke={`url(#${gid}-m)`}
-                strokeWidth={stroke}
-                strokeLinecap="round"
-                transform={`rotate(-90 ${c} ${c})`}
-                initial={false}
-                animate={{ pathLength: Math.max(0.12, progress ?? 0) }}
-                transition={progressSpring}
-              />
-            )}
-          </>
-        ) : (
-          segments.map((s, i) => {
-            const from = (360 / n) * i + gap / 2;
-            const to = (360 / n) * (i + 1) - gap / 2;
-            const d = n === 1 ? undefined : arc(from, to);
-            return (
-              <g key={s.id}>
-                {d ? <path d={d} fill="none" strokeWidth={stroke} strokeLinecap="round" style={{ stroke: grey }} /> : <circle cx={c} cy={c} r={r} fill="none" strokeWidth={stroke} style={{ stroke: grey }} />}
-                {d ? (
-                  <motion.path d={d} fill="none" stroke={`url(#${gid}-m)`} strokeWidth={stroke} strokeLinecap="round" initial={false} animate={{ pathLength: s.seen ? 0 : 1, opacity: s.seen ? 0 : 1 }} transition={statusRingFade} />
-                ) : (
-                  <motion.circle cx={c} cy={c} r={r} fill="none" stroke={`url(#${gid}-m)`} strokeWidth={stroke} transform={`rotate(-90 ${c} ${c})`} initial={false} animate={{ pathLength: s.seen ? 0 : 1, opacity: s.seen ? 0 : 1 }} transition={statusRingFade} />
-                )}
-              </g>
-            );
-          })
-        )}
-      </svg>
-      {children}
-    </span>
-  );
-}
-
-// An update as a small round picture: the words on their background, the photo, a video's still frame, or a voice update's
-// waveform on its colour. A text update that is only a sticker shows the sticker's question.
-function StatusThumb({ status, size, dim = false, owner }: { status: Status; size: number; dim?: boolean; owner: Id }) {
-  const coloured = status.kind === "text" || status.kind === "voice";
-  const sticker = status.meta?.sticker;
-  const light = isLightStatus(status.bg);
-  return (
-    <span
-      data-status-thumb={owner}
-      className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full transition-[opacity,filter] duration-300", dim && "opacity-55 saturate-50")}
-      style={{ width: size, height: size, background: coloured ? statusBackground(status.bg) : "#12110f" }}
-    >
-      {status.kind === "text" ? (
-        status.body ? (
-          <span className="line-clamp-4 px-[14%]">
-            <StatusWords status={status} scale={size / 300} />
-          </span>
-        ) : sticker ? (
-          <span className={light ? "text-[#1d1b18]" : "text-white"}>{sticker.kind === "poll" ? <BarChart3 size={size * 0.4} strokeWidth={2} /> : <MessageCircleQuestion size={size * 0.4} strokeWidth={2} />}</span>
-        ) : null
-      ) : status.kind === "voice" ? (
-        <span className={cn("flex flex-col items-center gap-0.5", light ? "text-[#1d1b18]" : "text-white")}>
-          <Mic size={size * 0.3} strokeWidth={2} />
-          {status.meta?.wave && <WaveBars wave={status.meta.wave.filter((_, i) => i % 4 === 0)} progress={1} light={light} className="h-[22%] w-[60%] gap-[1.5px] [&>span]:w-[2px]" />}
-        </span>
-      ) : (
-        <>
-          {status.meta?.thumb && <span aria-hidden className="absolute inset-0 scale-110 bg-cover bg-center blur-[2px]" style={{ backgroundImage: `url(${status.meta.thumb})` }} />}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={status.kind === "video" ? status.meta?.poster : status.body} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-        </>
-      )}
-      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08),inset_0_1px_0_rgb(255_255_255/0.18)]" />
-    </span>
-  );
-}
-
-// ----- My status -----
-
-function MyStatusRow({
+// My status, as a card at the top: the picture in its ring (with progress while it goes up, red if it didn't), what it says,
+// and the buttons to add to it. The words and the buttons keep their labels, which the tests and screen readers use.
+function MyStatusCard({
   mine,
   pending,
   now,
@@ -529,36 +451,33 @@ function MyStatusRow({
   );
   const label = failed.length ? t("status.mine.retryLabel") : mine.length ? t("status.mine.label", { count: mine.length }) : t("status.mine.add");
 
+  const tone = failed.length ? "failed" : going ? "sending" : mine.length ? "live" : "none";
   const picture = shown ? (
-    <StatusRing segments={[]} size={52} progress={shown.error ? null : shown.progress} failed={!!shown.error}>
-      <span data-status-thumb={me.id} className="relative grid size-[52px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
-        {shown.preview ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={shown.preview} alt="" className="size-full object-cover" />
-        ) : (
-          <Mic size={20} strokeWidth={2} className={isLightStatus(shown.bg) ? "text-[#1d1b18]" : "text-white"} />
-        )}
-        {shown.error && (
-          <span className="absolute inset-0 grid place-items-center bg-black/45 text-white">
-            <RotateCw size={20} strokeWidth={2.2} />
-          </span>
-        )}
-      </span>
-    </StatusRing>
+    <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
+      {shown.preview ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={shown.preview} alt="" className="size-full object-cover" />
+      ) : (
+        <Mic size={20} strokeWidth={2} className={isLightStatus(shown.bg) ? "text-[#1d1b18]" : "text-white"} />
+      )}
+      {shown.error && (
+        <span className="absolute inset-0 grid place-items-center bg-black/45 text-white">
+          <RotateCw size={20} strokeWidth={2.2} />
+        </span>
+      )}
+    </span>
   ) : latest ? (
-    <StatusRing segments={mine.map((s) => ({ id: s.id, seen: true }))} size={52}>
-      <StatusThumb status={latest} size={52} owner={me.id} />
-    </StatusRing>
+    <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full">
+      <LatestThumb status={latest} size={56} />
+    </span>
   ) : (
-    <span className="grid size-[62px] place-items-center">
-      <span data-status-thumb={me.id} className="block rounded-full">
-        <Avatar name={me.name} hue={me.hue} photo={me.photo} size={54} />
-      </span>
+    <span data-status-thumb={me.id} className="grid place-items-center rounded-full">
+      <Avatar name={me.name} hue={me.hue} photo={me.photo} size={56} />
     </span>
   );
 
   return (
-    <div className="group relative flex items-center gap-1 px-3 md:mx-2 md:rounded-2xl md:px-1">
+    <div className="relative flex items-center gap-1 rounded-[24px] bg-card p-2 pe-2 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
       <button
         type="button"
         onClick={(e) => {
@@ -567,24 +486,26 @@ function MyStatusRow({
           onText();
         }}
         aria-label={label}
-        className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors outline-none hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+        className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[18px] px-1.5 py-1.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
       >
-        <span className="relative shrink-0">{picture}</span>
+        <StoryRing tone={tone} progress={going?.progress ?? 0}>
+          {picture}
+        </StoryRing>
         <span className="min-w-0 flex-1">
-          <span className="block text-[15.5px] font-semibold">{t("status.mine.title")}</span>
-          <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground tabular-nums">
+          <span className="block text-[16px] font-semibold">{t("status.mine.title")}</span>
+          <span suppressHydrationWarning className="line-clamp-2 block text-[13px] leading-snug text-muted-foreground tabular-nums">
             {subtitle}
           </span>
         </span>
       </button>
-      {/* The badge on the picture adds another update; it sits beside the row's button, so both are real buttons. */}
+      {/* The + adds another update: it sits beside the card's button, so both are real buttons. */}
       <motion.button
         type="button"
         aria-label={t("status.mine.addMore")}
         title={t("status.mine.addMore")}
         onClick={onText}
         whileTap={{ scale: 0.86 }}
-        className="metal hit-area absolute start-[62px] bottom-[5px] grid size-[22px] place-items-center rounded-full ring-[2.5px] ring-background md:start-[58px]"
+        className="metal hit-area absolute start-[52px] bottom-[9px] grid size-[22px] place-items-center rounded-full ring-[2.5px] ring-card md:start-[48px]"
       >
         <Plus size={13} strokeWidth={2.6} />
       </motion.button>
@@ -600,97 +521,142 @@ function MyStatusRow({
   );
 }
 
+// An update as a picture that fills its frame: the words on their background, the photo, a video's still frame, or a voice
+// update's waveform on its colour.
+function LatestThumb({ status, size }: { status: Status; size: number }) {
+  const light = isLightStatus(status.bg);
+  const sticker = status.meta?.sticker;
+  if (status.kind === "text") {
+    return (
+      <span className="absolute inset-0 grid place-items-center overflow-hidden" style={{ background: statusBackground(status.bg) }}>
+        {status.body ? (
+          <span className="line-clamp-4 px-[14%]">
+            <StatusWords status={status} scale={size / 300} />
+          </span>
+        ) : sticker ? (
+          <span className={light ? "text-[#1d1b18]" : "text-white"}>{sticker.kind === "poll" ? <BarChart3 size={size * 0.4} strokeWidth={2} /> : <MessageCircleQuestion size={size * 0.4} strokeWidth={2} />}</span>
+        ) : null}
+      </span>
+    );
+  }
+  if (status.kind === "voice") {
+    return (
+      <span className="absolute inset-0 grid place-items-center overflow-hidden" style={{ background: statusBackground(status.bg) }}>
+        <span className={cn("flex flex-col items-center gap-0.5", light ? "text-[#1d1b18]" : "text-white")}>
+          <Mic size={size * 0.3} strokeWidth={2} />
+          {status.meta?.wave && <WaveBars wave={status.meta.wave.filter((_, i) => i % 4 === 0)} progress={1} light={light} className="h-[22%] w-[60%] gap-[1.5px] [&>span]:w-[2px]" />}
+        </span>
+      </span>
+    );
+  }
+  return (
+    <span className="absolute inset-0 overflow-hidden bg-[#12110f]">
+      {status.meta?.thumb && <span aria-hidden className="absolute inset-0 scale-110 bg-cover bg-center blur-[2px]" style={{ backgroundImage: `url(${status.meta.thumb})` }} />}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={status.kind === "video" ? status.meta?.poster : status.body} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
+    </span>
+  );
+}
+
 // ----- Someone else -----
 
-// One person's row. It draws again only when what it shows changes (their updates, how each is seen, the minute), so a
-// long list stays quick while messages and presence change around it.
-const PersonRow = memo(
-  function PersonRow({
+// One person's card: their newest update filling the frame, a mark along the top for each of their updates (white while to
+// see, dim once seen), who and when, and a menu. Tapping it opens their updates. It draws again only when what it shows
+// changes (their updates, how each is seen, the minute), so a long list stays quick.
+const StoryCard = memo(
+  function StoryCard({
     section,
     person,
-    dim,
     now,
     seenKey,
     onOpen,
     onMenu,
   }: {
-    section: "recent" | "seen" | "quiet";
+    section: "recent" | "seen";
     person: Person;
-    dim: boolean;
     now: number | null;
     // Whether each update shows as seen, one digit each.
     seenKey: string;
-    onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void;
+    onOpen: (section: "recent" | "seen", personId: Id, e: ReactMouseEvent<HTMLElement>) => void;
     onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void;
   }) {
     const { t, dir } = useI18n();
     const when = useStatusTime();
-    const { user, latest: s, items } = person;
-    const sticker = s.meta?.sticker;
-    const what = s.meta?.undecryptable
-      ? t("thread.waiting")
-      : s.kind === "photo"
-        ? s.meta?.collage
-          ? t("status.tile.collage")
-          : t("status.tile.photo")
-        : s.kind === "video"
-          ? t("status.tile.video")
-          : s.kind === "voice"
-            ? t("status.tile.voice")
-            : s.body || (sticker?.kind === "question" ? sticker.prompt : sticker?.kind === "poll" ? sticker.question : "");
+    const { user, latest: s, items, unseen } = person;
+    const what = describeStatus(s, t);
     const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
+    const light = s.kind === "voice" || s.kind === "text" ? isLightStatus(s.bg) : false;
+    const ink = light ? "text-[#1d1b18]" : "text-white";
+    const caption = s.meta?.caption;
     return (
-      <motion.li
+      <motion.div
         layout="position"
         layoutId={`status-person-${user.id}`}
-        initial={{ opacity: 0, y: 6 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0 }}
         transition={spring}
+        className="relative mx-auto aspect-[9/16] w-full max-w-[340px] snap-center overflow-hidden rounded-[26px] bg-[#12110f] shadow-[0_18px_40px_-22px_rgb(31_29_26/0.55)]"
+        onContextMenu={(e) => {
+          e.preventDefault();
+          onMenu(user.id, { x: e.clientX, y: e.clientY });
+        }}
       >
-        <div
-          className="group flex items-center gap-1 px-3 select-none [-webkit-touch-callout:none] md:rounded-2xl md:px-1"
-          onContextMenu={(e) => {
-            e.preventDefault();
-            onMenu(user.id, { x: e.clientX, y: e.clientY });
-          }}
+        <button
+          type="button"
+          onClick={(e) => onOpen(section, user.id, e)}
+          aria-label={label}
+          data-status-thumb={user.id}
+          className={cn("group absolute inset-0 block size-full overflow-hidden text-start outline-none focus-light", ink)}
         >
-          <button
-            type="button"
-            onClick={(e) => onOpen(section, user.id, e)}
-            aria-label={label}
-            className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-1.5 text-start transition-colors outline-none hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
-          >
-            <StatusRing segments={items.map((it, i) => ({ id: it.id, seen: seenKey[i] === "1" }))} size={52}>
-              <StatusThumb status={s} size={52} dim={dim} owner={user.id} />
-            </StatusRing>
-            <span className={cn("min-w-0 flex-1 transition-opacity duration-300", dim && "opacity-60")}>
-              <span className="block truncate text-[15.5px] font-semibold">{user.name}</span>
-              <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground">
-                {when(s.createdAt, now)}
-              </span>
+          <span className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.02]">
+            <LatestThumb status={s} size={340} />
+          </span>
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/55 to-transparent" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 to-transparent" />
+
+          <span className="absolute inset-x-0 top-0 flex flex-col gap-3 px-4 pt-4">
+            <span aria-hidden className="flex gap-1">
+              {items.map((it, i) => (
+                <span key={it.id} className={cn("h-[3px] flex-1 rounded-full", seenKey[i] === "1" ? "bg-white/35" : "bg-white")} />
+              ))}
             </span>
-          </button>
-          <button
-            type="button"
-            aria-label={t("status.tile.more", { name: user.name })}
-            title={t("status.tile.more", { name: user.name })}
-            aria-haspopup="menu"
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-            }}
-            className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,opacity] duration-fast hover:bg-foreground/[0.07] hover:text-foreground md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
-          >
-            <MoreHorizontal size={19} />
-          </button>
-        </div>
-      </motion.li>
+            <span className="flex items-center gap-2.5 text-white">
+              <Avatar name={user.name} hue={user.hue} photo={user.photo} size={38} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] leading-tight font-semibold drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]">{user.name}</span>
+                <span suppressHydrationWarning className="block truncate text-[12.5px] leading-tight opacity-85">
+                  {when(s.createdAt, now)}
+                </span>
+              </span>
+              {unseen > 0 && <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-(--fresh) ring-2 ring-white/60" />}
+            </span>
+          </span>
+
+          {caption && s.kind !== "text" && (
+            <span dir="auto" className="absolute inset-x-0 bottom-0 line-clamp-3 px-4 pt-6 pb-16 text-[15px] leading-snug text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.6)]">
+              {caption}
+            </span>
+          )}
+        </button>
+        <button
+          type="button"
+          aria-label={t("status.tile.more", { name: user.name })}
+          title={t("status.tile.more", { name: user.name })}
+          aria-haspopup="menu"
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+          }}
+          className="hit-area absolute bottom-3 end-3 z-10 grid size-10 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-[background-color,transform] duration-150 hover:bg-black/55 active:scale-[0.92] focus-light"
+        >
+          <MoreHorizontal size={19} />
+        </button>
+      </motion.div>
     );
   },
   (a, b) =>
     a.section === b.section &&
-    a.dim === b.dim &&
     a.now === b.now &&
     a.seenKey === b.seenKey &&
     a.onOpen === b.onOpen &&
@@ -699,6 +665,52 @@ const PersonRow = memo(
     a.person.user.name === b.person.user.name &&
     a.person.user.photo === b.person.user.photo &&
     a.person.user.hue === b.person.user.hue &&
+    a.person.unseen === b.person.unseen &&
     a.person.items.length === b.person.items.length &&
     a.person.items.every((s, i) => s === b.person.items[i]),
+);
+
+// A muted person, in a plain row: quieter than a card, still openable and with the same menu.
+const MutedRow = memo(
+  function MutedRow({ person, now, onOpen, onMenu }: { person: Person; now: number | null; onOpen: (section: "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
+    const { t, dir } = useI18n();
+    const when = useStatusTime();
+    const { user, latest: s, items } = person;
+    const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what: describeStatus(s, t), count: items.length }) : t("status.tile.label", { name: user.name, what: describeStatus(s, t) });
+    return (
+      <li className="group flex items-center gap-1 select-none [-webkit-touch-callout:none]">
+        <button
+          type="button"
+          onClick={(e) => onOpen("quiet", user.id, e)}
+          aria-label={label}
+          data-status-thumb={user.id}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+        >
+          <span className="opacity-60">
+            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={46} />
+          </span>
+          <span className="min-w-0 flex-1 opacity-70">
+            <span className="block truncate text-[15px] font-semibold">{user.name}</span>
+            <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground">
+              {when(s.createdAt, now)}
+            </span>
+          </span>
+        </button>
+        <button
+          type="button"
+          aria-label={t("status.tile.more", { name: user.name })}
+          title={t("status.tile.more", { name: user.name })}
+          aria-haspopup="menu"
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+          }}
+          className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,opacity] duration-fast hover:bg-foreground/[0.07] hover:text-foreground"
+        >
+          <MoreHorizontal size={19} />
+        </button>
+      </li>
+    );
+  },
+  (a, b) => a.now === b.now && a.person.user.id === b.person.user.id && a.person.latest === b.person.latest && a.person.items.length === b.person.items.length && a.person.items.every((s, i) => s === b.person.items[i]),
 );

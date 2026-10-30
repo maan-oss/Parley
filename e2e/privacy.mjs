@@ -69,9 +69,13 @@ const hydrated = (loc) =>
   });
 // The actions the app sends to the server are named in the built client code (as in parity.mjs).
 const CHUNKS = path.join(process.env.PARLEY_DIR ?? process.cwd(), ".next/static/chunks");
+// Every .js file under the chunks folder, including the nested app/ folders (a page's own chunks live there).
+function chunkFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? chunkFiles(path.join(dir, d.name)) : d.name.endsWith(".js") ? [path.join(dir, d.name)] : []));
+}
 function actionId(name) {
-  for (const f of fs.readdirSync(CHUNKS).filter((n) => fs.statSync(path.join(CHUNKS, n)).isFile())) {
-    const m = new RegExp(`"([0-9a-f]{40,42})",[\\w.]+,void 0,[\\w.]+,"${name}"\\)`).exec(fs.readFileSync(path.join(CHUNKS, f), "utf8"));
+  for (const f of chunkFiles(CHUNKS)) {
+    const m = new RegExp(`"([0-9a-f]{40,42})",[\\w.]+,void 0,[\\w.]+,"${name}"\\)`).exec(fs.readFileSync(f, "utf8"));
     if (m) return m[1];
   }
   throw new Error(`no server action ${name} in ${CHUNKS}`);

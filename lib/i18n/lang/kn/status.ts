@@ -122,7 +122,6 @@ export const kn: Translation<typeof en> = {
   "mine.failed": "ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
   "mine.retryLabel": "ನನ್ನ ಸ್ಟೇಟಸ್: ಒಂದು ಅಪ್‌ಡೇಟ್ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   "mine.discard": "ಕಳುಹಿಸಲಾಗದ ಅಪ್‌ಡೇಟ್ ತ್ಯಜಿಸಿ",
-  "empty.add": "ಸ್ಟೇಟಸ್ ಸೇರಿಸಿ",
   "time.justNow": "ಈಗಷ್ಟೇ",
   "time.dayAt": "{day}, {time}",
   "compose.close": "ಹಂಚಿಕೊಳ್ಳದೆ ಮುಚ್ಚಿ",
@@ -229,4 +228,9 @@ export const kn: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "ನಿಮ್ಮ ಸ್ಟೋರಿ",
+  "empty.addStory": "ಸ್ಟೋರಿ ಸೇರಿಸಿ",
+  "story.replyPill": "ಸಂದೇಶ ಕಳುಹಿಸಿ",
+  "story.seenBy": "ವೀಕ್ಷಿಸಿದವರು",
+  "compose.tools": "ಸ್ಟೋರಿ ಉಪಕರಣಗಳು",
 };

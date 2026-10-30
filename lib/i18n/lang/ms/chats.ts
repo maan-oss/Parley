@@ -293,4 +293,37 @@ export const ms: Translation<typeof en> = {
   "update.later": "Not now", // en
   "alerts.off": "Desktop alerts are off", // en
   "alerts.dismiss": "Dismiss", // en
+  "select.start": "Select chats", // en
+  "select.count": "{count} selected", // en
+  "select.cancel": "Cancel selection", // en
+  "select.bar": "Actions for the selected chats", // en
+  "select.read": "Mark as read", // en
+  "select.archive": "Archive", // en
+  "select.favourite": "Favourite", // en
+  "select.unfavourite": "Unfavourite", // en
+  "select.mute": "Mute", // en
+  "select.unmute": "Unmute", // en
+  "select.delete": "Delete", // en
+  "select.deleteTitle": "Delete the selected chats?", // en
+  "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
+  "select.deleteAction": "Delete chats", // en
+  "folders.addTo": "Add to folder", // en
+  "folders.addToRow": "Show this chat under one of your folders", // en
+  "folders.addToHint": "Tick the folders this chat should show under.", // en
+  "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
+  "folders.saved": "Folders saved", // en
+  "select.marked_one": "{count} chat marked as read", // en
+  "select.marked_other": "{count} chats marked as read", // en
+  "select.archived_one": "{count} chat archived", // en
+  "select.archived_other": "{count} chats archived", // en
+  "select.deleted_one": "{count} chat deleted", // en
+  "select.deleted_other": "{count} chats deleted", // en
+  "select.muted_one": "{count} chat muted", // en
+  "select.muted_other": "{count} chats muted", // en
+  "select.unmuted_one": "{count} chat unmuted", // en
+  "select.unmuted_other": "{count} chats unmuted", // en
+  "select.favourited_one": "{count} chat added to favourites", // en
+  "select.favourited_other": "{count} chats added to favourites", // en
+  "select.unfavourited_one": "{count} chat taken out of favourites", // en
+  "select.unfavourited_other": "{count} chats taken out of favourites", // en
 };

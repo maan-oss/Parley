@@ -122,7 +122,6 @@ export const pa: Translation<typeof en> = {
   "mine.failed": "ਭੇਜ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਦਬਾਓ",
   "mine.retryLabel": "ਮੇਰਾ ਸਟੇਟਸ: ਇੱਕ ਅੱਪਡੇਟ ਨਹੀਂ ਭੇਜਿਆ ਜਾ ਸਕਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
   "mine.discard": "ਉਹ ਅੱਪਡੇਟ ਹਟਾਓ ਜੋ ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ",
-  "empty.add": "ਸਟੇਟਸ ਜੋੜੋ",
   "time.justNow": "ਹੁਣੇ",
   "time.dayAt": "{day}, {time}",
   "compose.close": "ਸਾਂਝਾ ਕੀਤੇ ਬਿਨਾਂ ਬੰਦ ਕਰੋ",
@@ -229,4 +228,9 @@ export const pa: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "ਤੁਹਾਡੀ ਸਟੋਰੀ",
+  "empty.addStory": "ਸਟੋਰੀ ਸ਼ਾਮਲ ਕਰੋ",
+  "story.replyPill": "ਸੁਨੇਹਾ ਭੇਜੋ",
+  "story.seenBy": "ਦੇਖਿਆ ਗਿਆ",
+  "compose.tools": "ਸਟੋਰੀ ਦੇ ਟੂਲ",
 };

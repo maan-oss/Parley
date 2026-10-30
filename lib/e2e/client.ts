@@ -412,6 +412,13 @@ export async function sealForAudience(payload: Payload, own?: { payload: Payload
   return JSON.stringify({ v: a.v, sd: a.sd, c: { ...a.c, ...b.c } });
 }
 
+// Seals a status update's key for one person's devices, for a person added after the update was posted (lib/e2e/status-grant.ts).
+export async function sealStatusFor(payload: Payload, userId: string): Promise<string> {
+  const res = await e2eDevices([userId]);
+  if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
+  return sealText(JSON.stringify(payload), [], undefined, false, true, res.devices.filter((d) => d.userId === userId));
+}
+
 // Seals one message's text again for the one device that asked for it (lib/e2e/resend.ts), with a fresh session.
 export function sealForDevice(payload: Payload, userId: string, deviceId: string): Promise<string> {
   return sealText(JSON.stringify(payload), [userId], deviceId, true);

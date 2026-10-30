@@ -2,12 +2,12 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Camera, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Repeat2, Send, Smile, Sticker, Video, Volume2, VolumeX, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, Camera, Check, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Repeat2, Send, Smile, Sticker, Video, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { DEFAULT_STATUS_BACKGROUND, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
+import { DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUND_IDS, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusFontsFor, statusTextStyle, type StatusBackground, type StatusFont } from "@/lib/look";
 import { STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
-import { failure, type Failure } from "@/lib/i18n/errors";
+import { failure } from "@/lib/i18n/errors";
 import { firstLink } from "@/lib/message-meta";
 import { planVideo } from "@/lib/media/video-plan";
 import { compressVideo } from "@/lib/media/video-compress";
@@ -15,6 +15,7 @@ import { statusLinkCard } from "@/lib/e2e/flow";
 import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, Settings, Status, StatusMeta } from "@/lib/types";
 import { useApp } from "./provider";
+import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
 import { fadeFast, fade, Sheet, spring, useLayer } from "./ui";
 import { EmojiPanel, StatusPicker } from "./pickers";
 import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
@@ -27,95 +28,16 @@ import { useI18n } from "./i18n";
 
 // Writing a status update: a text update set on a background in one of five faces (with @mentions, a link's card, and a
 // question or poll sticker), a photo through the photo editor (crop and turn), or a video of up to a minute, made smaller in
-// the browser first. Voice updates and collages have composers of their own (status-voice.tsx, status-collage.tsx). Photos,
-// videos, voice and collages go up in the background: the composer closes at once and My status shows the upload, and a Retry
-// if it stops (the pending store below).
+// the browser first. Voice updates and collages have composers of their own (status-voice.tsx, status-collage.tsx). A photo or
+// video goes up in the background while its composer stays open with the progress; once it is shared the composer closes and
+// the viewer opens on the new update, and if it stops the composer says so with a way to try again. Voice updates and collages
+// close at once, and My status shows their upload (the pending store in status-pending.ts), with a Retry if it stops.
 
 const STATUS_TEXT_MAX = 700;
 const CAPTION_MAX = 700;
 
-// ----- Updates on their way up -----
-
-export interface PendingStatus {
-  key: Id;
-  kind: "photo" | "video" | "voice";
-  // What My status shows meanwhile: the picture, or the clip's still frame. Empty for a voice update, which shows its colour.
-  preview: string;
-  // A voice update's background.
-  bg?: string;
-  // 0 to 1.
-  progress: number;
-  error: Failure | null;
-}
-
-type Job = (report: (fraction: number) => void) => Promise<{ ok: true; status: Status } | Failure>;
-interface Entry {
-  item: PendingStatus;
-  job: Job;
-  done: (status: Status) => void;
-  cleanup?: () => void;
-}
-
-const entries = new Map<Id, Entry>();
-const EMPTY: PendingStatus[] = [];
-let list: PendingStatus[] = EMPTY;
-const listeners = new Set<() => void>();
-function publish() {
-  list = entries.size ? [...entries.values()].map((e) => e.item) : EMPTY;
-  for (const l of listeners) l();
-}
-function patch(key: Id, change: Partial<PendingStatus>) {
-  const e = entries.get(key);
-  if (!e) return;
-  e.item = { ...e.item, ...change };
-  publish();
-}
-async function run(key: Id) {
-  const e = entries.get(key);
-  if (!e) return;
-  patch(key, { progress: 0, error: null });
-  let res: Awaited<ReturnType<Job>>;
-  try {
-    res = await e.job((f) => patch(key, { progress: Math.min(1, Math.max(0, f)) }));
-  } catch {
-    res = failure("media.uploadFailed");
-  }
-  // Discarded while it was going up.
-  if (entries.get(key) !== e) return;
-  if (!res.ok) return patch(key, { error: res });
-  entries.delete(key);
-  publish();
-  e.done(res.status);
-  e.cleanup?.();
-}
-
-// Puts an update with files on its way: `job` uploads them and builds the update, `done` shares it.
-export function shareInBackground(item: Omit<PendingStatus, "progress" | "error">, job: Job, done: (status: Status) => void, cleanup?: () => void) {
-  entries.set(item.key, { item: { ...item, progress: 0, error: null }, job, done, cleanup });
-  publish();
-  void run(item.key);
-}
-
-export function retryStatus(key: Id) {
-  void run(key);
-}
-export function discardStatus(key: Id) {
-  const e = entries.get(key);
-  if (!e) return;
-  entries.delete(key);
-  publish();
-  e.cleanup?.();
-}
-export function usePendingStatuses(): PendingStatus[] {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    () => list,
-    () => EMPTY,
-  );
-}
+export { discardStatus, retryStatus, usePendingStatuses, shareInBackground } from "./status-pending";
+export type { PendingStatus } from "./status-pending";
 
 // Shares an update and sends each person it mentions their note (status-mentions.tsx), in that order.
 export function useShareStatus() {
@@ -281,7 +203,7 @@ export function Stage({ label, background, onClose, children, stageRef }: { labe
       <motion.div
         ref={stageRef}
         data-status-stage
-        className="relative flex h-dvh w-full flex-col overflow-hidden md:h-[min(860px,92vh)] md:max-w-[440px] md:rounded-[30px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
+        className="relative flex h-dvh w-full flex-col overflow-hidden md:h-[86vh] md:w-[calc(86vh*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
         style={{ background }}
         initial={{ opacity: 0, y: 28, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -433,7 +355,7 @@ export interface TextStart {
   reshare?: StatusMeta["reshare"];
 }
 
-export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { onClose: () => void; onMedia: () => void; onLayout: () => void; onVoice: (bg: string) => void; start?: TextStart }) {
+export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: () => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
   const { t } = useI18n();
@@ -450,6 +372,8 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
   const [stickerH, setStickerH] = useState(0);
   // The link's card: looked up a moment after the link is typed. `off` once taken off, for that link.
   const [card, setCard] = useState<{ url: string; preview: LinkPreview | null; off: boolean } | null>(start?.preview ? { url: start.preview.url, preview: start.preview, off: false } : null);
+  // Done: the update as it will be posted, with Back to keep editing and the round button to post it.
+  const [previewing, setPreviewing] = useState(false);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const stage = useSize(stageRef);
@@ -515,6 +439,10 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
     setFont(faces[(faces.indexOf(face) + 1) % faces.length] ?? "sans");
     setFlash(Date.now());
   };
+  const nextBg = () => {
+    const ids = STATUS_BACKGROUND_IDS;
+    setBg(ids[(ids.indexOf(bg as StatusBackground) + 1) % ids.length] ?? DEFAULT_STATUS_BACKGROUND);
+  };
 
   const insert = (e: string) => {
     const el = taRef.current;
@@ -540,8 +468,10 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
       if (sticker.pollKey) meta.pollKey = sticker.pollKey;
     }
     if (start?.reshare) meta.reshare = start.reshare;
-    const status: Status = { id: uid(), userId: state.me.id, kind: "text", body: text, bg, createdAt: Date.now(), viewed: true };
+    const id = uid();
+    const status: Status = { id, userId: state.me.id, kind: "text", body: text, bg, createdAt: Date.now(), viewed: true };
     onClose();
+    onPosted?.(id);
     // A link whose card is still being looked up waits for it, a few seconds at most (statusLinkCard).
     const cardLink = firstLink(text);
     const known = cardLink && card?.url === cardLink ? card : null;
@@ -559,19 +489,6 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
         <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
           <X size={20} />
         </StageButton>
-        <span className="flex-1" />
-        <MentionButton light={light} onClick={picker.startMention} disabled={picker.full || people.length === 0} />
-        <StageButton label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} pressed={!!sticker} onClick={() => setStickerOpen(true)} light={light}>
-          <Sticker size={19} strokeWidth={1.8} />
-        </StageButton>
-        <StageButton label={t("status.compose.emoji")} pressed={emoji} onClick={() => setEmoji((v) => !v)} light={light}>
-          <Smile size={20} strokeWidth={1.8} />
-        </StageButton>
-        <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
-          <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
-            Aa
-          </span>
-        </StageButton>
       </div>
       {start?.reshare && (
         <div className="relative z-10 flex justify-center px-3">
@@ -579,15 +496,37 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
         </div>
       )}
 
+      {/* The tools, down the end side: the font, the colour, a sticker, a mention, an emoji. */}
+      {!previewing && (
+        <div role="toolbar" aria-orientation="vertical" aria-label={t("status.compose.tools")} className={cn("absolute end-3 top-[calc(max(12px,env(safe-area-inset-top))+64px)] z-10 flex flex-col items-center gap-3", ink)}>
+          <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
+            <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
+              Aa
+            </span>
+          </StageButton>
+          <StageButton label={t("status.compose.backgrounds")} onClick={nextBg} light={light}>
+            <span aria-hidden className="size-[18px] rounded-full ring-2 ring-current/35" style={{ background: statusBackground(bg) }} />
+          </StageButton>
+          <StageButton label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} pressed={!!sticker} onClick={() => setStickerOpen(true)} light={light}>
+            <Sticker size={19} strokeWidth={1.8} />
+          </StageButton>
+          <MentionButton light={light} onClick={picker.startMention} disabled={picker.full || people.length === 0} />
+          <StageButton label={t("status.compose.emoji")} pressed={emoji} onClick={() => setEmoji((v) => !v)} light={light}>
+            <Smile size={20} strokeWidth={1.8} />
+          </StageButton>
+        </div>
+      )}
+
       <div
         ref={wordsRef}
         className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto py-4"
         style={{ paddingInline: STATUS_TEXT_INSET, ...(room ? { paddingTop: Math.max(16, room.top - area.top), paddingBottom: Math.max(16, room.bottom - (stage.h - area.top - area.h)) } : {}) }}
-        onClick={() => taRef.current?.focus()}
+        onClick={() => !previewing && taRef.current?.focus()}
       >
         <textarea
           ref={taRef}
           value={body}
+          readOnly={previewing}
           onChange={(e) => {
             const value = e.target.value.slice(0, STATUS_TEXT_MAX);
             setBody(value);
@@ -617,7 +556,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
         <AnimatePresence>
           {preview && (
             <motion.div key={preview.url} className="mt-5 w-full max-w-[320px]" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring} onClick={(e) => e.stopPropagation()}>
-              <StatusLinkCard preview={preview} light={light} onRemove={() => setCard((c) => (c ? { ...c, off: true } : c))} />
+              <StatusLinkCard preview={preview} light={light} onRemove={previewing ? undefined : () => setCard((c) => (c ? { ...c, off: true } : c))} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -639,13 +578,13 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
       </div>
 
       {sticker && (
-        <PlacedSticker sticker={sticker.sticker} onMove={(x, y) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x, y } } : d))} onTap={() => setStickerOpen(true)} onHeight={setStickerH}>
+        <PlacedSticker sticker={sticker.sticker} onMove={previewing ? undefined : (x, y) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x, y } } : d))} onTap={previewing ? undefined : () => setStickerOpen(true)} onHeight={setStickerH}>
           {sticker.sticker.kind === "question" ? <QuestionSticker prompt={sticker.sticker.prompt} mode="compose" /> : <PollSticker sticker={sticker.sticker} mode="compose" />}
         </PlacedSticker>
       )}
 
       <AnimatePresence initial={false}>
-        {emoji && (
+        {emoji && !previewing && (
           <motion.div key="emoji" className="relative z-10 px-3 pb-2" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={spring}>
             <EmojiPanel onPick={insert} />
           </motion.div>
@@ -656,18 +595,34 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
       {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
 
       <div className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]", ink)}>
-        <StatusPicker value={bg} onChange={setBg} light={light} />
+        {!previewing && <StatusPicker value={bg} onChange={setBg} light={light} />}
         <div className="flex items-center gap-2">
-          <AudienceChip light={light} />
+          {previewing ? (
+            <button
+              type="button"
+              onClick={() => setPreviewing(false)}
+              className={cn("inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.97]", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark")}
+            >
+              <ArrowLeft size={17} strokeWidth={2} className="rtl:-scale-x-100" /> {t("common.back")}
+            </button>
+          ) : (
+            <AudienceChip light={light} />
+          )}
           <span className="flex-1" />
-          <StageButton label={t("status.collage.open")} onClick={onLayout} light={light} className="size-12">
-            <LayoutGrid size={19} strokeWidth={1.8} />
-          </StageButton>
-          <StageButton label={t("status.compose.photoOrVideo")} onClick={onMedia} light={light} className="size-12">
-            <Camera size={20} strokeWidth={1.8} />
-          </StageButton>
-          {ready ? (
+          {!previewing && (
+            <>
+              <StageButton label={t("status.collage.open")} onClick={onLayout} light={light} className="size-12">
+                <LayoutGrid size={19} strokeWidth={1.8} />
+              </StageButton>
+              <StageButton label={t("status.compose.photoOrVideo")} onClick={onMedia} light={light} className="size-12">
+                <Camera size={20} strokeWidth={1.8} />
+              </StageButton>
+            </>
+          )}
+          {previewing ? (
             <ShareButton label={t("status.compose.share")} onClick={send} light={light} />
+          ) : ready ? (
+            <ShareButton label={t("common.done")} onClick={() => setPreviewing(true)} light={light} icon={<Check size={22} strokeWidth={2.2} />} />
           ) : (
             <ShareButton label={t("status.voice.record")} onClick={() => onVoice(bg)} light={light} icon={<Mic size={22} strokeWidth={2} />} />
           )}
@@ -691,26 +646,80 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, start }: { o
   );
 }
 
+// ----- While it goes up -----
+
+// Whether the composer is still on screen, for an upload that finishes after it has been closed.
+function useAlive() {
+  const alive = useRef(false);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+  return alive;
+}
+
+// A picture or clip going up, shown in the composer: its progress, or if it stopped, what went wrong with a way to try again. It
+// reads the pending store itself, so the progress doesn't redraw the composer around it. Nothing shows once the update is shared.
+function Sharing({ sentKey, onClose }: { sentKey: Id; onClose: () => void }) {
+  const pending = usePendingStatuses();
+  const { t, errorText } = useI18n();
+  const item: PendingStatus | undefined = pending.find((p) => p.key === sentKey);
+  if (!item) return null;
+  if (item.error) {
+    return (
+      <motion.div role="alert" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="glass-dark flex flex-col gap-4 rounded-[24px] p-4 text-white">
+        <div>
+          <p className="text-[15px] font-semibold">{t("status.compose.failed")}</p>
+          <p className="mt-1 text-[13px] leading-snug text-white/75">{errorText(item.error)}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button type="button" onClick={onClose} className="glass-dark h-11 rounded-full text-[14px] font-semibold transition-colors hover:bg-black/55 focus-light">
+            {t("common.close")}
+          </button>
+          <button type="button" onClick={() => retryStatus(item.key)} className="metal-bright h-11 rounded-full text-[14px] font-semibold transition-transform active:scale-[0.97] focus-light">
+            {t("common.tryAgain")}
+          </button>
+        </div>
+      </motion.div>
+    );
+  }
+  return (
+    <motion.div role="status" aria-live="polite" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="glass-dark flex flex-col gap-3 rounded-[24px] px-5 py-4 text-white">
+      <p className="text-[14.5px] font-semibold">{t("status.compose.sharing")}</p>
+      <div role="progressbar" aria-label={t("status.compose.sharing")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(item.progress * 100)} className="h-1.5 overflow-hidden rounded-full bg-white/20">
+        <span className="block h-full origin-left rounded-full bg-white transition-transform duration-300 rtl:origin-right" style={{ transform: `scaleX(${item.progress})` }} />
+      </div>
+    </motion.div>
+  );
+}
+
 // ----- Photo -----
 
-// The chat's photo editor, for a status: crop and turn, a caption (with @mentions), and the audience under it. The picture
-// goes up after the editor has closed.
-export function PhotoComposer({ file, onClose, reshare }: { file: File; onClose: () => void; reshare?: StatusMeta["reshare"] }) {
+// The chat's photo editor, for a status: crop and turn, a caption (with @mentions), and the audience under it. The picture goes
+// up in the background while the composer stays open over the editor; once it is shared the composer closes and the viewer opens
+// on it (onPosted). If it stops, the composer shows why, with a way to try again.
+export function PhotoComposer({ file, onClose, onPosted, reshare }: { file: File; onClose: () => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"] }) {
   const { state, uid, toast } = useApp();
   const share = useShareStatus();
   const { t, errorText } = useI18n();
   const people = useMentionable(state.settings);
+  const [sentKey, setSentKey] = useState<Id | null>(null);
+  const alive = useAlive();
   const onError = (problem: PhotoEditorError) => {
     toast(errorText(problem));
     onClose();
   };
   const onSend = (photo: EditedPhoto) => {
-    onClose();
+    if (sentKey) return;
     const preview = URL.createObjectURL(photo.blob);
     const caption = photo.caption.trim();
     const mentions = mentionsIn(caption, people);
+    const key = uid();
+    setSentKey(key);
     shareInBackground(
-      { key: uid(), kind: "photo", preview },
+      { key, kind: "photo", preview },
       async (report) => {
         const id = uid();
         // Encrypted before it goes up (lib/e2e/media.ts): the key travels in the update's sealed content, to the people who may see it.
@@ -721,28 +730,43 @@ export function PhotoComposer({ file, onClose, reshare }: { file: File; onClose:
         if (reshare) meta.reshare = reshare;
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "photo", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
       },
-      share,
+      (status) => {
+        share(status);
+        if (alive.current) {
+          onClose();
+          onPosted?.(status.id);
+        }
+      },
       () => URL.revokeObjectURL(preview),
     );
   };
   return (
-    <PhotoEditor
-      file={file}
-      allowViewOnce={false}
-      allowOriginal={false}
-      sendLabel={t("status.compose.sharePhoto")}
-      maxCaption={CAPTION_MAX}
-      mentionPeople={people}
-      footer={
-        <div className="flex flex-wrap items-center gap-2">
-          <AudienceChip />
-          {reshare && <ReshareLine name={reshare.name} />}
+    <>
+      <PhotoEditor
+        file={file}
+        allowViewOnce={false}
+        allowOriginal={false}
+        sendLabel={t("status.compose.sharePhoto")}
+        maxCaption={CAPTION_MAX}
+        mentionPeople={people}
+        footer={
+          <div className="flex flex-wrap items-center gap-2">
+            <AudienceChip />
+            {reshare && <ReshareLine name={reshare.name} />}
+          </div>
+        }
+        onCancel={onClose}
+        onSend={onSend}
+        onError={onError}
+      />
+      {sentKey && (
+        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/45 p-3 pb-[max(14px,env(safe-area-inset-bottom))] md:items-center">
+          <div className="w-full max-w-sm">
+            <Sharing sentKey={sentKey} onClose={onClose} />
+          </div>
         </div>
-      }
-      onCancel={onClose}
-      onSend={onSend}
-      onError={onError}
-    />
+      )}
+    </>
   );
 }
 
@@ -750,20 +774,24 @@ export function PhotoComposer({ file, onClose, reshare }: { file: File; onClose:
 
 // The clip plays as it will be shared, with a caption (and @mentions) under it. It is made smaller in the browser before it goes
 // up, at standard quality as a video message is (lib/media/video-compress.ts), so a minute comes to about 9 MB.
-export function VideoComposer({ video, onClose, onPickAnother, reshare }: { video: PickedVideo; onClose: () => void; onPickAnother: () => void; reshare?: StatusMeta["reshare"] }) {
+export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare }: { video: PickedVideo; onClose: () => void; onPickAnother: () => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"] }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
   const { t, format: f } = useI18n();
   const [caption, setCaption] = useState("");
   const [sound, setSound] = useState(false);
+  const [sentKey, setSentKey] = useState<Id | null>(null);
+  const alive = useAlive();
   const inputRef = useRef<HTMLInputElement>(null);
   const people = useMentionable(state.settings);
   const picker = useMentionPicker({ value: caption, people, inputRef, onPicked: (next) => setCaption(next.slice(0, CAPTION_MAX)) });
   const tooLong = video.duration > STATUS_VIDEO_MAX_SECONDS + 0.5;
   const length = f.callDuration(Math.max(1, Math.round(video.duration)));
 
+  // The clip goes up in the background while the composer stays open with its progress; once it is shared the composer closes
+  // and the viewer opens on it (onPosted). If it stops, the composer shows why, with a way to try again.
   const send = () => {
-    if (tooLong) return;
+    if (tooLong || sentKey) return;
     // The clip's address stays alive until the upload has finished: My status plays nothing from it, but a
     // retry reads the same file.
     const v = video;
@@ -771,8 +799,10 @@ export function VideoComposer({ video, onClose, onPickAnother, reshare }: { vide
     const mentions = mentionsIn(words, people);
     // Made smaller once; a Retry uploads what was made.
     let made: { blob: Blob; w: number; h: number } | null | undefined = v.compress ? undefined : null;
+    const key = uid();
+    setSentKey(key);
     shareInBackground(
-      { key: uid(), kind: "video", preview: v.poster },
+      { key, kind: "video", preview: v.poster },
       async (report) => {
         // The first half of the ring while the clip is made smaller, the rest while it goes up.
         const prep = made === undefined ? 0.5 : 0;
@@ -801,9 +831,14 @@ export function VideoComposer({ video, onClose, onPickAnother, reshare }: { vide
         if (reshare) meta.reshare = reshare;
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "video", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
       },
-      share,
+      (status) => {
+        share(status);
+        if (alive.current) {
+          onClose();
+          onPosted?.(status.id);
+        }
+      },
     );
-    onClose();
   };
 
   return (
@@ -852,6 +887,8 @@ export function VideoComposer({ video, onClose, onPickAnother, reshare }: { vide
               <Video size={16} strokeWidth={2} /> {t("status.compose.chooseAnother")}
             </button>
           </motion.div>
+        ) : sentKey ? (
+          <Sharing sentKey={sentKey} onClose={onClose} />
         ) : (
           <div className="flex items-center gap-2">
             <input

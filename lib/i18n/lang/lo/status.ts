@@ -122,7 +122,6 @@ export const lo: Translation<typeof en> = {
   "mine.failed": "ສົ່ງບໍ່ໄດ້. ແຕະເພື່ອລອງໃໝ່",
   "mine.retryLabel": "ສະຖານະຂອງຂ້ອຍ: ອັບເດດສົ່ງບໍ່ສຳເລັດ. ລອງໃໝ່",
   "mine.discard": "ຍົກເລີກອັບເດດທີ່ສົ່ງບໍ່ສຳເລັດ",
-  "empty.add": "ເພີ່ມສະຖານະ",
   "time.justNow": "ຫາກໍ່ຜ່ານມາ",
   "time.dayAt": "{day}, {time}",
   "compose.close": "ປິດໂດຍບໍ່ແບ່ງປັນ",
@@ -229,4 +228,9 @@ export const lo: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "ສະຕໍຣີຂອງທ່ານ",
+  "empty.addStory": "ເພີ່ມສະຕໍຣີ",
+  "story.replyPill": "ສົ່ງຂໍ້ຄວາມ",
+  "story.seenBy": "ເບິ່ງໂດຍ",
+  "compose.tools": "ເຄື່ອງມືສະຕໍຣີ",
 };

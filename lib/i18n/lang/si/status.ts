@@ -122,7 +122,6 @@ export const si: Translation<typeof en> = {
   "mine.failed": "යැවිය නොහැක. නැවත උත්සාහ කිරීමට තට්ටු කරන්න",
   "mine.retryLabel": "මගේ තත්ත්වය: යාවත්කාලීනයක් නොයැවිණි. නැවත උත්සාහ කරන්න",
   "mine.discard": "නොයැවුණු යාවත්කාලීනය ඉවත් කරන්න",
-  "empty.add": "තත්ත්වයක් එකතු කරන්න",
   "time.justNow": "දැන් මෙන්ම",
   "time.dayAt": "{day}, {time}",
   "compose.close": "බෙදාගැනීමෙන් තොරව වසන්න",
@@ -229,4 +228,9 @@ export const si: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "ඔබේ කතාව",
+  "empty.addStory": "කතාවක් එක් කරන්න",
+  "story.replyPill": "පණිවිඩයක් යවන්න",
+  "story.seenBy": "බැලූ අය",
+  "compose.tools": "කතා මෙවලම්",
 };

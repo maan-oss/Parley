@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { isBroadcastId } from "@/lib/groups";
 import { ChatList } from "./chat-list";
 import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReducedMotion } from "./ui";
+import { useTooltip } from "./tooltip";
 import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
@@ -17,9 +18,9 @@ import { useI18n } from "./i18n";
 
 // The pull tab's outline, in a 60 by 120 box whose divider sits at x 5.5. From the divider it dips out to x 56 between
 // y 28 and 92, with rounded corners where it turns. PULL_LINE is that outline without the divider itself; PULL_FILL
-// closes it along the divider, so the tab takes the list's white and no line cuts across it.
+// closes it back past the divider, over the list's own border, so the tab takes the list's white and no line cuts across it.
 const PULL_LINE = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13.5 Q5.5 92 5.5 100";
-const PULL_FILL = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13.5 Q5.5 92 5.5 100 H5 V20 Z";
+const PULL_FILL = "M5.5 20 Q5.5 28 13.5 28 H46 Q56 28 56 38 V82 Q56 92 46 92 H13.5 Q5.5 92 5.5 100 H4 V20 Z";
 
 // The list never takes more than this share of the room beside the rail, so the open chat keeps space.
 const LIST_SHARE = 0.46;
@@ -79,6 +80,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     screenEnter(paneRef.current, move, dir === "rtl", reduce);
   }, [pathname, split, trio, reduce, dir]);
   const collapsed = split && hidden;
+  // The pull tab's button says what it does on hover or focus, beside it (tooltip.tsx).
+  const hideTip = useTooltip(collapsed ? t("chats.showList") : t("chats.hideList"), "end");
   const width = Math.min(saved, Math.max(LIST_MIN, Math.round((viewport - RAIL) * LIST_SHARE)));
   // Where the divider sits, measured from the frame's start edge. Folded, that edge is the rail's edge. The divider
   // moves with the list on the same spring, so the line and its button travel together.
@@ -178,21 +181,22 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
               pocket is the list's white, so it reads as part of the list, and it is pinned low, clear of the message
               bar. Folded, the toggle points the other way: out, to bring the list back. The tab is drawn in its own
               box, mirrored for right-to-left, so the pocket always opens into the chat. */}
-          <div className="pointer-events-none absolute start-0 bottom-[72px] h-[120px] w-[60px] rtl:-scale-x-100" style={{ transformOrigin: "5.5px 50%" }}>
-            <svg aria-hidden width="60" height="120" viewBox="0 0 60 120" className="absolute inset-0 overflow-visible text-foreground/[0.07]">
+          <div className="pointer-events-none absolute start-[2px] bottom-[72px] h-[90px] w-[45px] rtl:-scale-x-100" style={{ transformOrigin: "4px 50%" }}>
+            <svg aria-hidden width="45" height="90" viewBox="0 0 60 120" className="absolute inset-0 overflow-visible text-foreground/[0.07]">
               <path d={PULL_FILL} className="fill-white" />
-              <path d={PULL_LINE} fill="none" stroke="currentColor" strokeWidth={1} />
+              <path d={PULL_LINE} fill="none" stroke="currentColor" strokeWidth={1} vectorEffect="non-scaling-stroke" />
             </svg>
             <button
               type="button"
               onClick={() => setListHidden(!collapsed)}
               aria-label={collapsed ? t("chats.showList") : t("chats.hideList")}
               aria-expanded={!collapsed}
-              title={collapsed ? t("chats.showList") : t("chats.hideList")}
-              className="focus-inset pointer-events-auto absolute left-[7px] top-[44px] grid size-8 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
+              {...hideTip.props}
+              className="focus-inset pointer-events-auto absolute left-[5px] top-[27px] grid size-9 place-items-center rounded-[10px] text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]"
             >
-              {collapsed ? <PanelLeftOpen size={26} strokeWidth={1.8} aria-hidden /> : <PanelLeftClose size={26} strokeWidth={1.8} aria-hidden />}
+              {collapsed ? <PanelLeftOpen size={30} strokeWidth={1.8} aria-hidden /> : <PanelLeftClose size={30} strokeWidth={1.8} aria-hidden />}
             </button>
+            {hideTip.node}
           </div>
         </motion.div>
       )}

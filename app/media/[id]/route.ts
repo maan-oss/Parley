@@ -16,6 +16,15 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 async function photoAllowed(viewer: string, id: string): Promise<boolean> {
   const owner = await one<{ id: string }>("SELECT id FROM users WHERE photo = ? OR banner = ?", [id, id]);
   if (owner && !(await visibleTo((await docPrivacy(owner.id)).photo, owner.id, viewer))) return false;
+  // A channel's post picture is for its owner and followers only.
+  const post = await one<{ channel_id: string }>("SELECT channel_id FROM channel_posts WHERE media = ?", [id]);
+  if (post) {
+    const allowed = await one(
+      "SELECT 1 FROM channels c WHERE c.id = ? AND (c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_follows f WHERE f.channel_id = c.id AND f.user_id = ?))",
+      [post.channel_id, viewer, viewer],
+    );
+    if (!allowed) return false;
+  }
   const chat = await one<{ id: string }>("SELECT id FROM chats WHERE photo = ?", [id]);
   if (chat) {
     const member = await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chat.id, viewer]);

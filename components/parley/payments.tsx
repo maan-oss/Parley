@@ -810,7 +810,7 @@ function PayDetails({
       </div>
 
       <section className="rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035] p-3.5">
-        <p className="text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.pay.payTo")}</p>
+        <p className="text-[12px] font-semibold text-muted-foreground">{t("thread.pay.payTo")}</p>
         <div className="mt-2 flex items-center gap-3">
           <Avatar name={payee?.name ?? payeeName} hue={payee?.hue ?? 0} photo={payee?.photo} size={36} />
           <span className="min-w-0 flex-1">
@@ -821,7 +821,7 @@ function PayDetails({
       </section>
 
       <section>
-        <p className="px-1 pb-2 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{card.type === "send" ? t("thread.pay.from") : t("thread.pay.who")}</p>
+        <p className="px-1 pb-2 text-[12px] font-semibold text-muted-foreground">{card.type === "send" ? t("thread.pay.from") : t("thread.pay.who")}</p>
         <ul role="list" className="flex flex-col divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
           {view.rows.map((r) => {
             const u = state.users[r.id];
@@ -1277,7 +1277,7 @@ function PaymentForm({ chat, onClose, onSend }: { chat: Chat; onClose: () => voi
 
         {mode === "request" && (
           <section className="rounded-[22px] border border-foreground/[0.07] bg-foreground/[0.035] p-3">
-            <p className="px-1 pb-2 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.pay.form.paidTo")}</p>
+            <p className="px-1 pb-2 text-[12px] font-semibold text-muted-foreground">{t("thread.pay.form.paidTo")}</p>
             {profile === null ? (
               <div className="flex h-12 items-center justify-center"><Spinner /></div>
             ) : typingId ? (
@@ -1325,7 +1325,7 @@ function PaymentForm({ chat, onClose, onSend }: { chat: Chat; onClose: () => voi
 
         {mode === "send" && payee && (
           <section className="rounded-[22px] border border-foreground/[0.07] bg-foreground/[0.035] p-3.5" data-pay-send-to>
-            <p className="pb-1.5 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.pay.payTo")}</p>
+            <p className="pb-1.5 text-[12px] font-semibold text-muted-foreground">{t("thread.pay.payTo")}</p>
             {lookingUp ? (
               <div className="flex h-10 items-center"><Spinner /></div>
             ) : payeeId ? (

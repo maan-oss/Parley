@@ -122,7 +122,6 @@ export const ml: Translation<typeof en> = {
   "mine.failed": "അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക",
   "mine.retryLabel": "എന്റെ സ്റ്റാറ്റസ്: ഒരു അപ്‌ഡേറ്റ് അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക",
   "mine.discard": "അയയ്ക്കാനാകാത്ത അപ്‌ഡേറ്റ് ഒഴിവാക്കുക",
-  "empty.add": "ഒരു സ്റ്റാറ്റസ് ചേർക്കുക",
   "time.justNow": "ഇപ്പോൾ",
   "time.dayAt": "{day}, {time}",
   "compose.close": "പങ്കിടാതെ അടയ്ക്കുക",
@@ -229,4 +228,9 @@ export const ml: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "നിങ്ങളുടെ സ്റ്റോറി",
+  "empty.addStory": "സ്റ്റോറി ചേർക്കുക",
+  "story.replyPill": "സന്ദേശം അയയ്ക്കുക",
+  "story.seenBy": "കണ്ടവർ",
+  "compose.tools": "സ്റ്റോറി ടൂളുകൾ",
 };

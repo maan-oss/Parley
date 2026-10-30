@@ -106,8 +106,8 @@ export function CommunitiesScreen() {
         {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" size="sm" onClick={() => setCreating(true)} />}
       </header>
       <ScrollPage>
-        {joined.length > 0 && <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("groups.community.yours")}</h3>}
-        <div className="flex flex-col gap-3 px-4 md:px-6">
+        {joined.length > 0 && <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("groups.community.yours")}</h3>}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 md:grid-cols-2 md:gap-4 md:px-6">
           {joined.map((c, i) => {
             const announcement = state.chats.find((x) => x.id === c.announcementChatId);
             const groupCount = state.chats.filter((x) => x.communityId === c.id && x.kind === "group" && !x.exited).length + (announcement ? 1 : 0);
@@ -122,18 +122,18 @@ export function CommunitiesScreen() {
           })}
         </div>
 
-        {discover && discover.length > 0 && <h3 className="px-5 pt-7 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("groups.community.discover")}</h3>}
-        <div className="flex flex-col gap-3 px-4 md:px-6">
+        {discover && discover.length > 0 && <h3 className="px-5 pt-7 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("groups.community.discover")}</h3>}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 md:grid-cols-2 md:gap-4 md:px-6">
           {(discover ?? []).map((c) => (
             <div key={c.id} className="glass flex items-center gap-4 rounded-[22px] p-3.5">
-              <span className="grid size-12 shrink-0 place-items-center rounded-[16px] text-white" style={{ background: hueGradient(c.hue) }}>
+              <span className="glass-strong grid size-12 shrink-0 place-items-center rounded-[16px] text-foreground">
                 <Users size={20} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15.5px] font-semibold">{c.name}</span>
+                <span className="line-clamp-2 text-[15.5px] leading-snug font-semibold">{c.name}</span>
                 <span className="block truncate text-[13px] text-muted-foreground">{c.description || t("groups.community.members", { count: c.members })}</span>
               </span>
-              <Button size="sm" variant="metal" onClick={() => void join(c)}>
+              <Button size="sm" variant="glass" onClick={() => void join(c)}>
                 <Plus size={15} /> {t("groups.community.joinButton")}
               </Button>
             </div>
@@ -144,6 +144,7 @@ export function CommunitiesScreen() {
         {empty && (
           <Empty
             icon={Users}
+            art="communities"
             title={t("groups.community.title")}
             text={t("groups.community.empty")}
             action={

@@ -1,0 +1,154 @@
+"use client";
+
+import { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, useReducedMotionConfig } from "motion/react";
+import * as motion from "motion/react-m";
+import { useI18n } from "./i18n";
+
+// A small label that shows beside a control: after the pointer has rested on it, or the control has keyboard focus.
+// It sits on a card in the app's ink, fades in over 0.15 s and slides 4 px, and goes when the pointer leaves, on a press,
+// on Escape, or when the page scrolls. The trigger gets aria-describedby while it shows; its own name stays on aria-label.
+export type TipSide = "end" | "top" | "bottom";
+
+const DELAY_MS = 350;
+const GAP = 8;
+
+export interface TipProps {
+  onPointerEnter: (e: PointerEvent<HTMLElement>) => void;
+  onPointerLeave: () => void;
+  onPointerDown: () => void;
+  onFocus: (e: FocusEvent<HTMLElement>) => void;
+  onBlur: () => void;
+  onKeyDown: (e: KeyboardEvent<HTMLElement>) => void;
+  "aria-describedby"?: string;
+}
+
+const noopStore = () => () => {};
+const onClient = () => true;
+const onServer = () => false;
+
+// The handlers for a trigger. `text` undefined turns it off (no props, no bubble), so it can be called unconditionally.
+export function useTooltip(text: string | undefined, side: TipSide = "end"): { props: Partial<TipProps>; node: ReactNode } {
+  const id = useId();
+  const { dir } = useI18n();
+  const mounted = useSyncExternalStore(noopStore, onClient, onServer);
+  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const timer = useRef<number | null>(null);
+
+  const cancel = () => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = null;
+  };
+  const hide = () => {
+    cancel();
+    setAt(null);
+  };
+  const show = (el: HTMLElement) => {
+    if (!text) return;
+    cancel();
+    timer.current = window.setTimeout(() => {
+      timer.current = null;
+      const r = el.getBoundingClientRect();
+      if (side === "end") setAt({ x: dir === "rtl" ? r.left - GAP : r.right + GAP, y: r.top + r.height / 2 });
+      else setAt({ x: r.left + r.width / 2, y: side === "top" ? r.top - GAP : r.bottom + GAP });
+    }, DELAY_MS);
+  };
+
+  // Scrolling or resizing moves the trigger, so the label goes rather than hang in the wrong place.
+  useEffect(() => {
+    if (!at) return;
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    return () => {
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [at]);
+  useEffect(() => cancel, []);
+
+  const props: Partial<TipProps> = text
+    ? {
+        ...(at ? { "aria-describedby": id } : {}),
+        // A finger's tap is not a hover: a touch screen shows no label.
+        onPointerEnter: (e) => {
+          if (e.pointerType !== "touch") show(e.currentTarget);
+        },
+        onPointerLeave: hide,
+        onPointerDown: hide,
+        // Keyboard focus shows it; a mouse click, which also focuses, does not.
+        onFocus: (e) => {
+          if (e.currentTarget.matches(":focus-visible")) show(e.currentTarget);
+        },
+        onBlur: hide,
+        onKeyDown: (e) => {
+          if (e.key === "Escape") hide();
+        },
+      }
+    : {};
+
+  const node =
+    mounted && text ? (
+      createPortal(<AnimatePresence>{at && <TipBubble key="tip" id={id} text={text} at={at} side={side} rtl={dir === "rtl"} />}</AnimatePresence>, document.body)
+    ) : null;
+
+  return { props, node };
+}
+
+// Merges the trigger's own props with the tooltip's: the trigger's handlers run first, then the tooltip's.
+export function withTip<P extends object>(own: P, tip: Partial<TipProps>): P & Partial<TipProps> {
+  const out = { ...own } as Record<string, unknown>;
+  for (const [key, value] of Object.entries(tip)) {
+    const prev = out[key];
+    if (typeof value === "function" && typeof prev === "function") {
+      out[key] = (...args: unknown[]) => {
+        (prev as (...a: unknown[]) => void)(...args);
+        (value as (...a: unknown[]) => void)(...args);
+      };
+    } else out[key] = value;
+  }
+  return out as P & Partial<TipProps>;
+}
+
+// For a control that isn't drawn by IconButton: wraps one element and gives it the tooltip. The element keeps its own props and ref.
+export function Tooltip({ text, side = "end", children }: { text: string; side?: TipSide; children: ReactElement<Record<string, unknown>> }) {
+  const tip = useTooltip(text, side);
+  return (
+    <>
+      {cloneElement(children, withTip(children.props, tip.props))}
+      {tip.node}
+    </>
+  );
+}
+
+function TipBubble({ id, text, at, side, rtl }: { id: string; text: string; at: { x: number; y: number }; side: TipSide; rtl: boolean }) {
+  const reduce = useReducedMotionConfig() ?? false;
+  const box = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState<number | null>(null);
+  // Measured before paint: beside the trigger on the end side; centred on top or below, kept inside the window.
+  useLayoutEffect(() => {
+    const w = box.current?.offsetWidth ?? 0;
+    if (side === "end") setLeft(rtl ? at.x - w : at.x);
+    else setLeft(Math.min(Math.max(at.x - w / 2, 8), window.innerWidth - w - 8));
+  }, [at, side, rtl]);
+  const dx = side === "end" ? (rtl ? 4 : -4) : 0;
+  const dy = side === "end" ? 0 : side === "top" ? 4 : -4;
+  const shift = side === "end" ? "translateY(-50%)" : side === "top" ? "translateY(-100%)" : undefined;
+  return (
+    <div style={{ position: "fixed", left: left ?? -9999, top: at.y, transform: shift, zIndex: 70, pointerEvents: "none" }}>
+      <motion.div
+        ref={box}
+        id={id}
+        role="tooltip"
+        initial={{ opacity: 0, x: dx, y: dy }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        exit={{ opacity: 0, x: dx, y: dy }}
+        transition={reduce ? { duration: 0 } : { duration: 0.15, ease: "easeOut" }}
+        className="rounded-[10px] bg-card px-2.5 py-1.5 text-[12.5px] leading-tight font-medium whitespace-nowrap text-foreground shadow-[0_10px_26px_-12px_rgb(0_0_0/0.4)] ring-1 ring-foreground/10"
+      >
+        {text}
+      </motion.div>
+    </div>
+  );
+}

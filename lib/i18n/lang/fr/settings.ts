@@ -734,4 +734,11 @@ export const fr: Translation<typeof en> = {
   "data.downloadAction": "Télécharger",
   "data.started": "Téléchargement lancé",
   "data.preparing": "Préparation de votre téléchargement",
+  "notify.status": "Statuts",
+  "notify.statusSub": "Alertes quand quelqu’un vous mentionne dans un statut",
+  "notify.outgoingSound": "Son pour les messages envoyés",
+  "notify.outgoingSoundSub": "Joue le ton de la discussion quand vous envoyez un message",
+  "security.title": "Sécurité",
+  "security.notify": "Notifications de sécurité",
+  "security.notifySub": "Les alertes de nouvelle connexion ne sont pas encore envoyées. Votre choix est enregistré pour quand elles le seront.",
 };

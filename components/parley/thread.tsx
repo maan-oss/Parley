@@ -925,7 +925,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_64%,transparent)]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_64%,transparent)]! md:bg-white! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
               >
                 <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="sm" className="split:hidden" onClick={() => router.push("/chats")} />
                 <button
@@ -962,8 +962,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 <div className="flex shrink-0 items-center gap-0 md:gap-0.5">
                   {canCall && partner && (
                     <>
-                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" size="sm" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="sm" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" size="sm" tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="sm" tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
@@ -975,6 +975,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                       icon={Search}
                       tone="ghost"
                       size="sm"
+                      tip="bottom"
                       onClick={() => {
                         setSearch(search === null ? "" : null);
                         setSearchKind("all");
@@ -987,6 +988,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                       icon={EllipsisVertical}
                       tone="ghost"
                       size="sm"
+                      tip="bottom"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
                         setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
@@ -1136,8 +1138,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                     </span>
                   </>
                 );
-                // Full width up to a comfortable measure, so the first line carries the whole sentence where there is room.
-                const look = "flex w-full max-w-[460px] items-start gap-2 rounded-[18px] bg-white py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground shadow-[0_4px_14px_-10px_rgb(0_0_0/0.3)]";
+                // As wide as its text, up to a comfortable measure, so it sits centred and no empty space trails on its right.
+                const look = "flex w-fit max-w-[460px] items-start gap-2 rounded-[18px] bg-white py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground shadow-[0_4px_14px_-10px_rgb(0_0_0/0.3)]";
                 return sealed ? (
                   <button
                     type="button"
@@ -1349,7 +1351,13 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
         }}
       />
       <ConfirmSheet state={searching ? { title: t("thread.searchWeb.title"), body: t("thread.searchWeb.body"), label: t("thread.searchWeb.go"), run: () => window.open(webSearchUrl(searching), "_blank", "noopener,noreferrer") } : null} onClose={() => setSearching(null)} />
-      <MessageInfoSheet message={infoMsg} state={state} chat={chat} onClose={() => setInfoMsg(null)} />
+      <MessageInfoSheet
+        message={infoMsg}
+        state={state}
+        chat={chat}
+        onClose={() => setInfoMsg(null)}
+        scope={{ shape: bubbleShape(bubbleChoice), style: bubbleChoice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(bubbleChoice) }}
+      />
       <RemindMessageSheet message={reminding} onClose={() => setReminding(null)} />
       <DateJumpSheet
         open={dateOpen}

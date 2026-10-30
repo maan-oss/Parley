@@ -122,7 +122,6 @@ export const te: Translation<typeof en> = {
   "mine.failed": "పంపలేకపోయాం. మళ్ళీ ప్రయత్నించడానికి నొక్కండి",
   "mine.retryLabel": "నా స్టేటస్: ఒక అప్‌డేట్ పంపలేదు. మళ్ళీ ప్రయత్నించండి",
   "mine.discard": "పంపని అప్‌డేట్‌ను తీసేయండి",
-  "empty.add": "స్టేటస్ జోడించండి",
   "time.justNow": "ఇప్పుడే",
   "time.dayAt": "{day}, {time}",
   "compose.close": "షేర్ చేయకుండా మూసివేయండి",
@@ -229,4 +228,9 @@ export const te: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "మీ స్టోరీ",
+  "empty.addStory": "స్టోరీ జోడించండి",
+  "story.replyPill": "సందేశం పంపండి",
+  "story.seenBy": "చూసినవారు",
+  "compose.tools": "స్టోరీ సాధనాలు",
 };

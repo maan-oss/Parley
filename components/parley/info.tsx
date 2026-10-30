@@ -9,6 +9,7 @@ import * as motion from "motion/react-m";
 import {
   X,
   AtSign,
+  FolderInput,
   CalendarClock,
   Zap,
   EllipsisVertical,
@@ -87,6 +88,7 @@ import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
 import { EditablePhoto, bannerTone } from "./profile-photo";
 import { PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
+import { AddToFolderSheet } from "./folders";
 import { LockGate } from "./chat-sheets";
 import { GroupPermissionsSheet, GroupTextSheet, RefusedSheet, permissionsSummary, type RefusedResult } from "./group-admin";
 import { useI18n } from "./i18n";
@@ -135,6 +137,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // The person picked to add, while "Add Ben?" (with Share recent messages) asks.
   const [addTarget, setAddTarget] = useState<User | null>(null);
   const [notifyOpen, setNotifyOpen] = useState(false);
+  const [folderOpen, setFolderOpen] = useState(false);
   // The member whose tag is being set.
   const [tagFor, setTagFor] = useState<Id | null>(null);
   const [allCommon, setAllCommon] = useState(false);
@@ -229,6 +232,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     ...(shareUser ? [{ key: "share", label: t("info.share.contact"), icon: QrCode, onSelect: () => setSharing(true) }] : []),
     ...(canInvite ? [{ key: "invite", label: t("groups.invite.title"), icon: Link2, onSelect: () => void openInvite() }] : []),
     ...(canExport ? [{ key: "export", label: t("info.export"), icon: Download, onSelect: () => decisions.exportChat(chat) }] : []),
+    ...(chat.locked || chat.exited ? [] : [{ key: "folder", label: t("chats.folders.addTo"), icon: FolderInput, onSelect: () => setFolderOpen(true) }]),
     { key: "clear", label: t("info.clear.action"), icon: Eraser, danger: true, divider: true, onSelect: () => decisions.clear(chat) },
   ];
 
@@ -546,6 +550,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             chevron={false}
             onClick={() => mute.toggle(chat)}
           />
+          {!chat.locked && !chat.exited && (
+            <Row icon={FolderInput} title={t("chats.folders.addTo")} subtitle={<OneLine>{t("chats.folders.addToRow")}</OneLine>} onClick={() => setFolderOpen(true)} />
+          )}
           <Row icon={BellRing} title={t("info.notify.title")} subtitle={<OneLine>{notifySummary(chat, state.settings, t)}</OneLine>} onClick={() => setNotifyOpen(true)} />
           <Row
             icon={Timer}
@@ -815,6 +822,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       {mute.sheet}
       {decisions.sheets}
+      <AddToFolderSheet chatId={folderOpen && !chat.locked && !chat.exited ? chat.id : null} onClose={() => setFolderOpen(false)} />
       <PinSheet
         open={pinAsk === "create"}
         onClose={() => setPinAsk(null)}
@@ -1220,11 +1228,11 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
       <div className="min-h-[50dvh] flex-1 overflow-y-auto overscroll-contain px-5 pb-6 md:min-h-0">
         {tab === "media" &&
           (months.length === 0 ? (
-            <Empty icon={ImageIcon} title={t("info.media.emptyMedia")} text={t("info.media.emptyMediaText")} />
+            <Empty icon={ImageIcon} art="photos" title={t("info.media.emptyMedia")} text={t("info.media.emptyMediaText")} />
           ) : (
             months.map((m) => (
               <section key={m.label} className="mb-4">
-                <h3 suppressHydrationWarning className="px-1 pt-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">
+                <h3 suppressHydrationWarning className="px-1 pt-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">
                   {m.label}
                 </h3>
                 <div className="grid grid-cols-3 gap-1 md:grid-cols-4">
@@ -1246,7 +1254,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ))}
         {tab === "docs" &&
           (newestDocs.length === 0 ? (
-            <Empty icon={FileText} title={t("info.media.emptyDocs")} text={t("info.media.emptyDocsText")} />
+            <Empty icon={FileText} art="docs" title={t("info.media.emptyDocs")} text={t("info.media.emptyDocsText")} />
           ) : (
             <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
               {newestDocs.map((m) => (
@@ -1267,7 +1275,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ))}
         {tab === "audio" &&
           (newestVoices.length === 0 ? (
-            <Empty icon={Mic} title={t("info.media.emptyAudio")} text={t("info.media.emptyAudioText")} />
+            <Empty icon={Mic} art="audio" title={t("info.media.emptyAudio")} text={t("info.media.emptyAudioText")} />
           ) : (
             <ul role="list" className="flex flex-col gap-2.5">
               {newestVoices.map((m) => (
@@ -1283,7 +1291,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ))}
         {tab === "links" &&
           (links.length === 0 ? (
-            <Empty icon={Link2} title={t("info.media.emptyLinks")} text={t("info.media.emptyLinksText")} />
+            <Empty icon={Link2} art="links" title={t("info.media.emptyLinks")} text={t("info.media.emptyLinksText")} />
           ) : (
             <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
               {links.map((l) => (

@@ -527,6 +527,8 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   if (isMuted(chat) && mention !== "direct") return;
   const enabled = chat.kind === "direct" ? doc.settings.notifications.messages : doc.settings.notifications.groups;
   if (!enabled) return;
+  // A note that someone mentioned them in a status update alerts only when Status is on (Settings → Notifications).
+  if (message.meta.statusMention && !doc.settings.notifications.status) return;
   // In the language the person reads Parley in, as the open-tab alerts are.
   const lang = parseLang(doc.settings.language);
   // A locked chat's alert names neither the chat nor the sender, and shows no text.
@@ -1020,7 +1022,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
     if (!ok) return "settings.downloadUnavailable";
   }
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";

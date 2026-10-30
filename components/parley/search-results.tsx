@@ -79,7 +79,7 @@ export function Highlight({ text, query }: { text: string; query: string }) {
 // "Chats", "Messages": the small heading over each group of results.
 export function ResultsHeading({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <h2 id={id} className={cn("px-5 pt-3 pb-1.5 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-5", className)}>
+    <h2 id={id} className={cn("px-5 pt-3 pb-1.5 text-[12.5px] font-semibold text-muted-foreground md:px-5", className)}>
       {children}
     </h2>
   );

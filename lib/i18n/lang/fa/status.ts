@@ -122,7 +122,6 @@ export const fa: Translation<typeof en> = {
   "mine.failed": "ارسال نشد. برای تلاش دوباره ضربه بزنید",
   "mine.retryLabel": "وضعیت من: یک به‌روزرسانی ارسال نشد. دوباره امتحان کنید",
   "mine.discard": "حذف به‌روزرسانی‌ای که ارسال نشد",
-  "empty.add": "افزودن وضعیت",
   "time.justNow": "همین الان",
   "time.dayAt": "{day}، {time}",
   "compose.close": "بستن بدون اشتراک‌گذاری",
@@ -229,4 +228,9 @@ export const fa: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "استوری شما",
+  "empty.addStory": "افزودن استوری",
+  "story.replyPill": "ارسال پیام",
+  "story.seenBy": "دیده‌شده توسط",
+  "compose.tools": "ابزارهای استوری",
 };

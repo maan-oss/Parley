@@ -122,7 +122,6 @@ export const sv: Translation<typeof en> = {
   "mine.failed": "Kunde inte skickas. Tryck för att försöka igen",
   "mine.retryLabel": "Min status: en uppdatering skickades inte. Försök igen",
   "mine.discard": "Ta bort uppdateringen som inte skickades",
-  "empty.add": "Lägg till en status",
   "time.justNow": "Just nu",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Stäng utan att dela",
@@ -229,4 +228,9 @@ export const sv: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Din berättelse",
+  "empty.addStory": "Lägg till en berättelse",
+  "story.replyPill": "Skicka meddelande",
+  "story.seenBy": "Sedd av",
+  "compose.tools": "Verktyg för berättelsen",
 };

@@ -122,7 +122,6 @@ export const az: Translation<typeof en> = {
   "mine.failed": "Göndərilmədi. Yenidən cəhd etmək üçün toxunun",
   "mine.retryLabel": "Mənim statusum: bir yenilik göndərilmədi. Yenidən cəhd edin",
   "mine.discard": "Göndərilməyən yeniliyi silin",
-  "empty.add": "Status əlavə edin",
   "time.justNow": "İndicə",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Paylaşmadan bağlayın",
@@ -229,4 +228,9 @@ export const az: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Sizin hekayəniz",
+  "empty.addStory": "Hekayə əlavə edin",
+  "story.replyPill": "Mesaj göndərin",
+  "story.seenBy": "Baxanlar",
+  "compose.tools": "Hekayə alətləri",
 };

@@ -133,7 +133,6 @@ export const lv: Translation<typeof en> = {
   "mine.failed": "Nevarēja nosūtīt. Pieskarieties, lai mēģinātu vēlreiz",
   "mine.retryLabel": "Mans statuss: atjauninājums netika nosūtīts. Mēģiniet vēlreiz",
   "mine.discard": "Atmest atjauninājumu, kas netika nosūtīts",
-  "empty.add": "Pievienot statusu",
   "time.justNow": "Tikko",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Aizvērt, nekopīgojot",
@@ -240,4 +239,9 @@ export const lv: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Jūsu stāsts",
+  "empty.addStory": "Pievienot stāstu",
+  "story.replyPill": "Sūtīt ziņu",
+  "story.seenBy": "Redzējuši",
+  "compose.tools": "Stāsta rīki",
 };

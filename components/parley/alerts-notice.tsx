@@ -51,7 +51,7 @@ export function AlertsNotice() {
   };
 
   return (
-    <div role="status" className="mx-4 mb-2 flex items-center gap-2 rounded-2xl bg-foreground/[0.05] ps-3.5 pe-1.5 py-1.5 text-[13px] md:mx-5">
+    <div role="status" className="pointer-events-auto flex w-full max-w-[420px] items-center gap-2 rounded-2xl glass-strong ps-3.5 pe-1.5 py-1.5 text-[13px] shadow-[0_8px_24px_rgb(31_29_26/0.12)]">
       <span className="min-w-0 flex-1 truncate">{t("chats.alerts.off")}</span>
       {perm === "default" && (
         <Button size="sm" variant="glass" onClick={() => void allow()}>

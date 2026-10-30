@@ -146,7 +146,6 @@ export const ga: Translation<typeof en> = {
   "mine.failed": "Níorbh fhéidir seoladh. Tapáil chun triail eile a bhaint as",
   "mine.retryLabel": "Mo stádas: níor seoladh nuashonrú. Bain triail eile as",
   "mine.discard": "Caith an nuashonrú nár seoladh",
-  "empty.add": "Cuir stádas leis",
   "time.justNow": "Díreach anois",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Dún gan roinnt",
@@ -253,4 +252,9 @@ export const ga: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Do scéal",
+  "empty.addStory": "Cuir scéal leis",
+  "story.replyPill": "Seol teachtaireacht",
+  "story.seenBy": "Feicthe ag",
+  "compose.tools": "Uirlisí scéil",
 };

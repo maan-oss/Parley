@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
 import { Clock, Heart, Hand, Languages, MapPin, UserRoundPlus, Users } from "lucide-react";
+import { EmptyArt } from "./empty-art";
 import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackAsk, type Result } from "@/app/actions";
 import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
 import type { Lang, Translate } from "@/lib/i18n";
@@ -224,35 +225,26 @@ export function PeopleScreen() {
             <div className="mt-4 px-4 md:px-5">
               {!hasProfile && (
                 <Reveal>
-                  <div>
-                    <div className="glass rounded-[24px] p-5">
-                      {/* The same stack as an empty state: a metal tile on two glass plates that drift behind it. */}
-                      <span aria-hidden className="relative grid size-14 place-items-center">
-                        <span className="empty-plate-a glass absolute inset-0 rounded-[18px] opacity-60" />
-                        <span className="empty-plate-b glass absolute inset-0 rounded-[18px] opacity-85" />
-                        <span className="empty-float metal relative grid size-11 place-items-center rounded-[14px]">
-                          <UserRoundPlus size={18} strokeWidth={1.9} aria-hidden />
+                  <div className="flex flex-col items-center px-2 pt-4 pb-2 text-center">
+                    <EmptyArt variant="people" />
+                    <p className="mt-5 text-[18px] font-semibold tracking-tight">{t("meet.people.setupTitle")}</p>
+                    <p className="mx-auto mt-1.5 max-w-[32ch] text-[14px] leading-relaxed text-muted-foreground">{t("meet.people.setupText")}</p>
+                    {/* What setup asks for, as small tags: the choices are named before the button, not shown as a form. */}
+                    <div className="mt-4 flex flex-wrap justify-center gap-2">
+                      {[
+                        { icon: MapPin, label: t("meet.section.area") },
+                        { icon: Languages, label: t("meet.section.languages") },
+                        { icon: Heart, label: t("meet.section.interests") },
+                      ].map(({ icon: Icon, label }) => (
+                        <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1.5 text-[13px] font-medium text-muted-foreground">
+                          <Icon size={14} strokeWidth={1.9} aria-hidden />
+                          {label}
                         </span>
-                      </span>
-                      <p className="mt-3 text-[16px] font-semibold tracking-tight">{t("meet.people.setupTitle")}</p>
-                      <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{t("meet.people.setupText")}</p>
-                      {/* The three things setup asks for, so the card says what it will ask before the button is pressed. */}
-                      <ul className="mt-4 divide-y divide-foreground/[0.07] overflow-hidden rounded-[16px] bg-foreground/[0.03]">
-                        {[
-                          { icon: MapPin, label: t("meet.section.area") },
-                          { icon: Languages, label: t("meet.section.languages") },
-                          { icon: Heart, label: t("meet.section.interests") },
-                        ].map(({ icon: Icon, label }) => (
-                          <li key={label} className="flex items-center gap-3 px-3.5 py-2.5 text-[14px] font-medium">
-                            <Icon size={16} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
-                            {label}
-                          </li>
-                        ))}
-                      </ul>
-                      <Button variant="metal" className="mt-4" onClick={() => router.push("/settings/meet")}>
-                        {t("meet.people.setupButton")}
-                      </Button>
+                      ))}
                     </div>
+                    <Button variant="metal" className="mt-6" onClick={() => router.push("/settings/meet")}>
+                      {t("meet.people.setupButton")}
+                    </Button>
                   </div>
                 </Reveal>
               )}
@@ -307,7 +299,7 @@ export function PeopleScreen() {
             ) : !listed ? (
               <Loading label={t("meet.people.loading")} className="py-16" />
             ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
-              <Empty icon={Clock} title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
+              <Empty icon={Clock} art="requests" title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
             ) : (
               <div className="space-y-7">
                 {listed.incoming.length > 0 && (

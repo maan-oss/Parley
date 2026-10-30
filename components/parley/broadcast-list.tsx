@@ -38,7 +38,7 @@ export function BroadcastSection({ query, selectedId, compact }: { query: string
   return (
     <section aria-labelledby="broadcast-lists" className="mt-3">
       <div className="flex items-center justify-between px-5 pt-2 pb-1.5 md:px-5">
-        <h2 id="broadcast-lists" className="text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("groups.broadcast.lists")}</h2>
+        <h2 id="broadcast-lists" className="text-[12.5px] font-semibold text-muted-foreground">{t("groups.broadcast.lists")}</h2>
         <Link href="/new/broadcast" className="rounded-full px-2.5 py-1 text-[12.5px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground">{t("groups.broadcast.newList")}</Link>
       </div>
       <ul role="list" className="flex flex-col">

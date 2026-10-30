@@ -122,7 +122,6 @@ export const ha: Translation<typeof en> = {
   "mine.failed": "Ba a iya aikawa ba. Danna don sake gwadawa",
   "mine.retryLabel": "Matsayina: sabuntawa ba ta aika ba. Sake gwadawa",
   "mine.discard": "Share sabuntawar da ba ta aika ba",
-  "empty.add": "Ƙara matsayi",
   "time.justNow": "Yanzu-yanzu",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Rufe ba tare da rabawa ba",
@@ -229,4 +228,9 @@ export const ha: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Labarinka",
+  "empty.addStory": "Ƙara labari",
+  "story.replyPill": "Aika saƙo",
+  "story.seenBy": "Waɗanda suka gani",
+  "compose.tools": "Kayan aikin labari",
 };

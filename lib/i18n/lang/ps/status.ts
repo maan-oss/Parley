@@ -122,7 +122,6 @@ export const ps: Translation<typeof en> = {
   "mine.failed": "ونه لیږل شو. د بیا هڅې لپاره ټک وکړئ",
   "mine.retryLabel": "زما حالت: یو حالت ونه لیږل شو. بیا هڅه وکړئ",
   "mine.discard": "هغه حالت لرې کړئ چې ونه لیږل شو",
-  "empty.add": "یو حالت اضافه کړئ",
   "time.justNow": "همدا اوس",
   "time.dayAt": "{day}، {time}",
   "compose.close": "پرته له شریکولو وتړئ",
@@ -229,4 +228,9 @@ export const ps: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "ستاسو کیسه",
+  "empty.addStory": "کیسه اضافه کړئ",
+  "story.replyPill": "پیغام ولیږئ",
+  "story.seenBy": "کتونکي",
+  "compose.tools": "د کیسې وسایل",
 };

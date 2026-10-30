@@ -734,4 +734,11 @@ export const hi: Translation<typeof en> = {
   "data.downloadAction": "डाउनलोड करें",
   "data.started": "डाउनलोड शुरू हुआ",
   "data.preparing": "आपका डाउनलोड तैयार हो रहा है",
+  "notify.status": "स्टेटस",
+  "notify.statusSub": "जब कोई अपने स्टेटस अपडेट में आपका ज़िक्र करे, तब अलर्ट",
+  "notify.outgoingSound": "भेजे गए संदेशों की आवाज़",
+  "notify.outgoingSoundSub": "संदेश भेजने पर चैट की टोन बजती है",
+  "security.title": "सुरक्षा",
+  "security.notify": "सुरक्षा सूचनाएँ",
+  "security.notifySub": "नए साइन-इन की सूचनाएँ अभी नहीं भेजी जातीं। आपकी पसंद सहेज ली गई है, ताकि वे भेजी जाने पर लागू हो।",
 };

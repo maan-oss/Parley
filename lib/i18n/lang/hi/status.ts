@@ -122,7 +122,6 @@ export const hi: Translation<typeof en> = {
   "mine.failed": "नहीं भेजा जा सका। फिर से कोशिश करने के लिए टैप करें",
   "mine.retryLabel": "मेरा स्टेटस: एक अपडेट नहीं भेजा जा सका। फिर से कोशिश करें",
   "mine.discard": "जो अपडेट नहीं भेजा जा सका, उसे हटाएँ",
-  "empty.add": "स्टेटस जोड़ें",
   "time.justNow": "अभी-अभी",
   "time.dayAt": "{day}, {time}",
   "compose.close": "शेयर किए बिना बंद करें",
@@ -229,4 +228,9 @@ export const hi: Translation<typeof en> = {
   "collage.tooMany": "कोलाज में ज़्यादा से ज़्यादा {max} फ़ोटो हो सकती हैं।",
   "collage.needTwo": "कोलाज के लिए {min} से {max} फ़ोटो चुनें।",
   "sticker.onlyYou": "नतीजे सिर्फ़ आप देखेंगे",
+  "strip.yourStory": "आपकी स्टोरी",
+  "empty.addStory": "स्टोरी जोड़ें",
+  "story.replyPill": "संदेश भेजें",
+  "story.seenBy": "देखा गया",
+  "compose.tools": "स्टोरी के टूल",
 };

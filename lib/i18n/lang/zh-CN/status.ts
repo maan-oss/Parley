@@ -122,7 +122,6 @@ export const zhCN: Translation<typeof en> = {
   "mine.failed": "发送失败。点击重试",
   "mine.retryLabel": "我的动态：有一条动态未能发送。请重试",
   "mine.discard": "丢弃未能发送的动态",
-  "empty.add": "添加动态",
   "time.justNow": "刚刚",
   "time.dayAt": "{day} {time}",
   "compose.close": "关闭，不分享",
@@ -229,4 +228,9 @@ export const zhCN: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "你的动态",
+  "empty.addStory": "添加动态",
+  "story.replyPill": "发送消息",
+  "story.seenBy": "已查看",
+  "compose.tools": "动态工具",
 };

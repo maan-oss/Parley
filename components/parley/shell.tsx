@@ -6,7 +6,7 @@ import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
-import { Bug, MessageCircle, Phone, Search, SearchX, Settings, UserRound, type LucideIcon } from "lucide-react";
+import { Bug, CircleDashed, MessageCircle, Phone, Radio, Search, SearchX, Settings, UserRound, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { applyUpdate, updateCostsNothing, useUpdateReady } from "@/lib/sw-client";
@@ -16,6 +16,7 @@ import { usePhase } from "./bump-store";
 import { useLatch } from "./lazy";
 import { Avatar, Button, DUR, EASE_CSS, Empty, fade, fadeFast, Kbd, Loading, Spinner, Ticks, Toasts, spring, useIsDesktop, useIsSplit, useLayer, useModKey, usePrefersReducedMotion } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
+import { Tooltip } from "./tooltip";
 import { isQuiet, isRequest } from "@/lib/requests";
 import { isVideoNote } from "@/lib/message-meta";
 import { popSpring } from "./motion";
@@ -27,6 +28,7 @@ import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
 import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
+import { useSelectBarUp } from "./chat-select";
 
 // Bump to share's sheet loads the first time a bump starts.
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
@@ -44,10 +46,17 @@ interface RootTab {
 
 const ROOT_TABS: RootTab[] = [
   { href: "/chats", label: "chats.nav.chats", icon: MessageCircle },
+  { href: "/updates", label: "chats.nav.updates", icon: CircleDashed },
   { href: "/people", label: "chats.nav.people", icon: UserRound },
+  { href: "/channels", label: "channels.navLabel", icon: Radio },
   { href: "/calls", label: "chats.nav.calls", icon: Phone },
   { href: "/settings", label: "chats.nav.settings", icon: Settings, solid: SolidGear },
 ];
+
+// Statuses have a tab only while the setting that shows them is on; without it the rail and the phone bar are the other five.
+function railTabs(showUpdates: boolean) {
+  return ROOT_TABS.filter((tab) => tab.href !== "/updates" || showUpdates);
+}
 
 // A closed tab shows its outline. The open one shows the same glyph filled in, in the ink colour, with nothing behind it.
 function TabIcon({ tab, active, size }: { tab: RootTab; active: boolean; size: number }) {
@@ -82,6 +91,8 @@ function isActive(pathname: string, href: string) {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  // While a chat list's select bar is up on a phone, the tab bar steps aside for it (chat-select.tsx).
+  const selectUp = useSelectBarUp();
   const pathname = usePathname();
   const router = useAppRouter();
   const { state, confirmed, setListView } = useApp();
@@ -170,7 +181,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
         </div>
-        <AnimatePresence>{showTabs && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
+        <AnimatePresence>{showTabs && !selectUp && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
         <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
         <Toasts />
         <Bump />
@@ -469,10 +480,12 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
   const [feedback, setFeedback] = useState(false);
   const unread = unreadBadge(state.chats);
   const meActive = isActive(pathname, "/settings/account");
+  const tabs = railTabs(state.settings.showUpdates);
 
   return (
     <nav aria-label={t("chats.nav.label")} className="no-scrollbar hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
-      <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} title={state.me.name} aria-current={meActive ? "page" : undefined} className={RAIL_ITEM}>
+      <Tooltip text={state.me.name} side="end">
+      <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={RAIL_ITEM}>
         <span className={cn("relative rounded-full transition-[box-shadow] duration-base", meActive && "shadow-[0_0_0_2px_var(--sidebar),0_0_0_3.5px_var(--foreground)]")}>
           <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={28} />
         </span>
@@ -480,13 +493,15 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
           {state.me.name.split(" ")[0]}
         </span>
       </Link>
+      </Tooltip>
       <span aria-hidden className="my-1 h-px w-8 shrink-0 bg-foreground/10" />
-      {ROOT_TABS.map((tab) => {
+      {tabs.map((tab) => {
         const active = isActive(pathname, tab.href);
         const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
         const label = t(tab.label);
         return (
-          <Link key={tab.href} href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} title={label} aria-current={active ? "page" : undefined} className={RAIL_ITEM}>
+          <Tooltip key={tab.href} text={label} side="end">
+          <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={RAIL_ITEM}>
             <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
               <TabIcon tab={tab} active={active} size={20} />
               {badge > 0 && (
@@ -497,17 +512,22 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
             </motion.span>
             <span className={cn(RAIL_LABEL, active && "text-foreground")}>{label}</span>
           </Link>
+          </Tooltip>
         );
       })}
       <div className="mt-auto flex shrink-0 flex-col items-center gap-1 pt-3">
-        <button type="button" onClick={() => setFeedback(true)} aria-label={t("chats.feedback.title")} title={t("chats.feedback.title")} className={RAIL_ITEM}>
-          <Bug size={20} strokeWidth={1.7} aria-hidden />
-          <span className={RAIL_LABEL} aria-hidden>{t("chats.nav.feedback")}</span>
-        </button>
-        <button type="button" onClick={onSearch} aria-label={t("chats.nav.search")} title={t("chats.nav.search")} className={RAIL_ITEM}>
-          <Search size={20} strokeWidth={1.7} aria-hidden />
-          <span className={RAIL_LABEL} aria-hidden>{t("common.search")}</span>
-        </button>
+        <Tooltip text={t("chats.feedback.title")} side="end">
+          <button type="button" onClick={() => setFeedback(true)} aria-label={t("chats.feedback.title")} className={RAIL_ITEM}>
+            <Bug size={20} strokeWidth={1.7} aria-hidden />
+            <span className={RAIL_LABEL} aria-hidden>{t("chats.nav.feedback")}</span>
+          </button>
+        </Tooltip>
+        <Tooltip text={t("chats.nav.search")} side="end">
+          <button type="button" onClick={onSearch} aria-label={t("chats.nav.search")} className={RAIL_ITEM}>
+            <Search size={20} strokeWidth={1.7} aria-hidden />
+            <span className={RAIL_LABEL} aria-hidden>{t("common.search")}</span>
+          </button>
+        </Tooltip>
       </div>
       <FeedbackSheet open={feedback} onClose={() => setFeedback(false)} />
     </nav>
@@ -519,6 +539,8 @@ function TabBar({ pathname }: { pathname: string }) {
   const requests = useRequests();
   const { t, format } = useI18n();
   const unread = unreadBadge(state.chats);
+  // Channels live in the Chats list on a phone (beside Communities), so the phone bar keeps five tabs.
+  const tabs = railTabs(state.settings.showUpdates).filter((tab) => tab.href !== "/channels");
   return (
     <motion.nav
       aria-label={t("chats.nav.label")}
@@ -528,8 +550,8 @@ function TabBar({ pathname }: { pathname: string }) {
       transition={spring}
       className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] md:hidden"
     >
-      <div className="glass-strong grid w-full max-w-[400px] grid-cols-4 rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]">
-        {ROOT_TABS.map((tab) => {
+      <div className="glass-strong grid w-full max-w-[400px] rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+        {tabs.map((tab) => {
           const active = isActive(pathname, tab.href);
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
           return (
@@ -696,6 +718,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
               {noChats && (
                 <Empty
                   icon={MessageCircle}
+                  art="chats"
                   title={t("chats.empty.title")}
                   text={t("chats.empty.text")}
                   action={

@@ -144,7 +144,6 @@ export const sl: Translation<typeof en> = {
   "mine.failed": "Ni bilo mogoče poslati. Dotaknite se za nov poskus",
   "mine.retryLabel": "Moje stanje: posodobitev ni bila poslana. Poskusite znova",
   "mine.discard": "Zavrzi posodobitev, ki ni bila poslana",
-  "empty.add": "Dodajte stanje",
   "time.justNow": "Pravkar",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Zapri brez deljenja",
@@ -251,4 +250,9 @@ export const sl: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Vaša zgodba",
+  "empty.addStory": "Dodaj zgodbo",
+  "story.replyPill": "Pošlji sporočilo",
+  "story.seenBy": "Ogledali so",
+  "compose.tools": "Orodja zgodbe",
 };

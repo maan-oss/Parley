@@ -1,0 +1,76 @@
+import type { Messages } from "../types";
+
+// Channels (components/parley/channel*.tsx): one-way feeds that people follow. Server codes for their failures are in
+// ns/errors.ts under "channels.*".
+
+export const en = {
+  // The rail and the tab bar.
+  "navLabel": "Channels",
+  // The list.
+  "title": "Channels",
+  "create": "Create channel",
+  "filter": "Filter channels",
+  "following": "Following",
+  "discover": "Discover",
+  "followingEmpty": "Channels you follow will show up here.",
+  "discoverEmpty": "There are no channels to discover yet.",
+  "noMatch": "No channels match “{query}”.",
+  "noPosts": "No posts yet",
+  "picture": "Picture",
+  "unread": "New posts",
+  "muted": "Muted",
+  "followers_one": "{count} follower",
+  "followers_other": "{count} followers",
+  "follow": "Follow",
+  // Nothing open, on a computer.
+  "emptyTitle": "No channel open",
+  "emptyText": "A channel is a feed that people follow to read what you post. Pick one on the left, or make your own.",
+  // A channel's feed.
+  "feed.ownerTag": "Your channel",
+  "feed.unfollow": "Unfollow",
+  "feed.mute": "Mute channel",
+  "feed.unmute": "Unmute channel",
+  "feed.more": "More",
+  "feed.copyLink": "Copy link",
+  "feed.linkCopied": "Link copied",
+  "feed.linkFailed": "Couldn’t copy the link. Copy it from the address bar.",
+  "feed.report": "Report channel",
+  "feed.followHint": "Follow this channel to read its posts.",
+  "feed.emptyOwner": "Nothing posted yet. The people who follow this channel will see what you post here.",
+  "feed.emptyFollower": "Nothing has been posted yet.",
+  "feed.missingTitle": "Channel not found",
+  "feed.missingText": "Check the link, or pick another channel.",
+  "feed.unfollowTitle": "Unfollow {name}?",
+  "feed.unfollowText": "You won’t see its posts until you follow it again.",
+  "feed.reportTitle": "Report {name}?",
+  "feed.reportText": "Your report goes to the Parley team to review. The channel’s owner isn’t told who sent it.",
+  "feed.reportSend": "Report",
+  "feed.reported": "Thanks. Your report has been sent.",
+  "feed.followed": "Following {name}",
+  "feed.unfollowed": "Unfollowed {name}",
+  "feed.muted": "Muted {name}",
+  "feed.unmuted": "Unmuted {name}",
+  // A post.
+  "post.picture": "Picture from {name}",
+  "post.addReaction": "Add a reaction",
+  "post.chooseReaction": "Choose a reaction",
+  // The composer, for the owner.
+  "composer.placeholder": "Write a post",
+  "composer.attach": "Attach a picture",
+  "composer.remove": "Remove picture",
+  "composer.post": "Post",
+  "composer.posting": "Posting…",
+  // Create channel.
+  "create.title": "Create channel",
+  "create.name": "Channel name",
+  "create.description": "Description (optional)",
+  "create.visibility": "Who can find it",
+  "create.discoverable": "Discoverable",
+  "create.discoverableText": "Shows in Discover for everyone on Parley.",
+  "create.linkOnly": "Invite link only",
+  "create.linkOnlyText": "Only people who have the link can find it.",
+  "create.note": "Anyone who follows this channel can read its posts. Posts are not end-to-end encrypted like chats.",
+  "create.submit": "Create",
+  "create.creating": "Creating…",
+  "create.ready": "{name} is ready",
+} satisfies Messages;

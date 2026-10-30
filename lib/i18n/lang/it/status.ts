@@ -126,7 +126,6 @@ export const it: Translation<typeof en> = {
   "mine.failed": "Invio non riuscito. Tocchi per riprovare",
   "mine.retryLabel": "Il mio stato: un aggiornamento non è stato inviato. Riprovi",
   "mine.discard": "Scarta l’aggiornamento non inviato",
-  "empty.add": "Aggiungi uno stato",
   "time.justNow": "Adesso",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Chiudi senza condividere",
@@ -233,4 +232,9 @@ export const it: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "La tua storia",
+  "empty.addStory": "Aggiungi una storia",
+  "story.replyPill": "Invia messaggio",
+  "story.seenBy": "Visto da",
+  "compose.tools": "Strumenti della storia",
 };

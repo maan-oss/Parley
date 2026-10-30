@@ -133,7 +133,6 @@ export const cs: Translation<typeof en> = {
   "mine.failed": "Nepodařilo se odeslat. Klepněte pro nový pokus",
   "mine.retryLabel": "Můj stav: aktualizace se neodeslala. Zkuste to znovu",
   "mine.discard": "Zahodit aktualizaci, která se neodeslala",
-  "empty.add": "Přidat stav",
   "time.justNow": "Právě teď",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Zavřít bez sdílení",
@@ -240,4 +239,9 @@ export const cs: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Váš příběh",
+  "empty.addStory": "Přidat příběh",
+  "story.replyPill": "Poslat zprávu",
+  "story.seenBy": "Zhlédli",
+  "compose.tools": "Nástroje příběhu",
 };

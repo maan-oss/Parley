@@ -389,7 +389,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     return sections.map((c) => (
       // Only the sections on screen are laid out and painted (content-visibility), so opening the panel is quick.
       <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className="[content-visibility:auto] [contain-intrinsic-size:auto_240px]">
-        <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase backdrop-blur-sm">
+        <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground backdrop-blur-sm">
           {t(CATEGORY_NAMES[c])}
         </h4>
         <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">
@@ -613,13 +613,13 @@ export function ContactSheet({
   return (
     <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.contactSheet.title")}>
       <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
-      {contacts.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("thread.contactSheet.contacts")}</h4>}
+      {contacts.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold text-muted-foreground">{t("thread.contactSheet.contacts")}</h4>}
       <ul role="list" className="flex flex-col">
         {contacts.map((u) => (
           <PersonButton key={u.id} u={u} onClick={() => onPick(u.id, u)} />
         ))}
       </ul>
-      {others.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{t("chats.new.onParley")}</h4>}
+      {others.length > 0 && <h4 className="mt-4 mb-1 px-1 text-[12px] font-semibold text-muted-foreground">{t("chats.new.onParley")}</h4>}
       <ul role="list" className="flex flex-col">
         {others.map((u) => (
           <PersonButton key={u.id} u={u} onClick={() => onPick(u.id, u)} />

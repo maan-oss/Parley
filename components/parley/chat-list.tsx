@@ -9,7 +9,7 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { startTransition, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, CircleDashed, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare, Radio } from "lucide-react";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";
 import { paymentLine } from "@/lib/pay-text";
@@ -27,14 +27,16 @@ import type { Chat, ChatFolder, Message, State } from "@/lib/types";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import type { TypingKind } from "@/lib/protocol";
 import { useApp, useOutbox, useTyping } from "./provider";
-import { hasFreshUpdates } from "@/lib/status";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./google-map";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { BroadcastSection } from "./broadcast-list";
-import { FolderSheet } from "./folders";
+import { AddToFolderSheet, FolderSheet } from "./folders";
+import { SelectBar, SelectHeaderActions } from "./chat-select";
+import { AlertsNotice } from "./alerts-notice";
+import { EmptyArt } from "./empty-art";
 import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
 import { useLatch, whenIdle } from "./lazy";
@@ -62,6 +64,7 @@ const MENU = {
   archive: menuIcon(Archive),
   unarchive: menuIcon(ArchiveRestore),
   delete: menuIcon(Trash2),
+  folder: menuIcon(FolderInput),
 };
 
 const ENGLISH = translator("en");
@@ -139,6 +142,9 @@ const FILTERS: { value: State["settings"]["listFilter"]; label: "chats.filter.al
   { value: "personal", label: "chats.filter.personal" },
 ];
 
+// The picks when nothing is selected: one empty set, so a memo over it doesn't change on every render.
+const NONE: Set<string> = new Set();
+
 type ConfirmState = { title: string; body: string; label: string; danger?: boolean; run: () => void } | null;
 
 // One item the list's menu can hold. `section` sets the lines between groups; `phone: false` keeps it off a phone.
@@ -176,6 +182,10 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const [filter, setFilter] = useState<string>(state.settings.listFilter);
   const [folderSheet, setFolderSheet] = useState<{ open: boolean; folder: ChatFolder | null }>({ open: false, folder: null });
   const [favoritesOpen, setFavoritesOpen] = useState(false);
+  // Select mode: the chats picked for one action on all of them (chat-select.tsx), and the chat whose folders are being set.
+  // The picks are kept with the view they were made in, so changing the view or filter or searching ends select mode.
+  const [selection, setSelection] = useState<{ key: string; picked: Set<string> } | null>(null);
+  const [folderFor, setFolderFor] = useState<string | null>(null);
   const toggleFavorite = useToggleFavorite();
   const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
@@ -216,6 +226,16 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const folder = folderOf(filter, state.folders);
   const liveFilter = folder || FILTERS.some((f) => f.value === filter) ? filter : "all";
   const activeFilter = view === "chats" ? liveFilter : "all";
+  // Leaving the view, the filter or search ends select mode: the picks are dropped in the same render the key changes,
+  // so coming back to the same view later doesn't bring them back.
+  const selectKey = `${view}|${liveFilter}|${searching}`;
+  const [selectKeySeen, setSelectKeySeen] = useState(selectKey);
+  if (selectKeySeen !== selectKey) {
+    setSelectKeySeen(selectKey);
+    setSelection(null);
+  }
+  const selecting = selection !== null && selection.key === selectKey;
+  const picked = selecting ? selection.picked : NONE;
   const showLockedRow = lockedChats.length > 0 && state.settings.lockedChatsInList && view === "chats" && !searching && activeFilter === "all";
   const showRequestsRow = requests.length > 0 && view === "chats" && !searching && activeFilter === "all";
   const hasChats = state.chats.some((c) => !c.locked && !isRequest(c));
@@ -256,6 +276,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
     }
     return matching.sort((a, b) => Number(b.pinned) - Number(a.pinned) || at(b) - at(a));
   }, [scoped, q, outbox, activeFilter, state.favorites, state.me]);
+  const pickedChats = useMemo(() => chats.filter((c) => picked.has(c.id)), [chats, picked]);
   // Searching for a person also finds the groups you share with them ("Groups in common"), as WhatsApp's search does.
   const commonHits = useMemo(() => {
     if (!searching || view === "requests" || view === "locked") return [];
@@ -275,6 +296,34 @@ export function ChatList({ className, selectedId }: { className?: string; select
   // What was said in a group still on its safety card stays unseen, in search too.
   const messageHits = useMemo(() => (searching ? searchMessages(state, scoped.filter((c) => !c.screen), q) : []), [searching, state, scoped, q]);
 
+  const enterSelect = () => {
+    setSwiped(null);
+    setSelection({ key: selectKey, picked: new Set() });
+  };
+  const exitSelect = () => setSelection(null);
+  const togglePick = (id: string) =>
+    setSelection((prev) => {
+      if (!prev || prev.key !== selectKey) return prev;
+      const next = new Set(prev.picked);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return { key: prev.key, picked: next };
+    });
+  // Deleting the picked chats is asked for here, and the removal is the one a chat's own menu uses (chat-controls.tsx).
+  const askDeleteSelected = () => {
+    const list = pickedChats;
+    setConfirm({
+      title: t("chats.select.deleteTitle"),
+      body: t("chats.select.deleteBody"),
+      label: t("chats.select.deleteAction"),
+      danger: true,
+      run: () => {
+        decisions.removeMany(list);
+        exitSelect();
+      },
+    });
+  };
+
   const openMenuFor = (chat: Chat, x: number, y: number) => {
     setSwiped(null);
     setMenu({ chat, x, y });
@@ -290,12 +339,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
     .map((id) => state.chats.find((c) => c.id === id))
     .filter((c): c is Chat => !!c && !c.exited && !c.archived && !c.locked);
   // The filter row and the shortcut row scroll sideways: a mouse wheel and a mouse drag both move them.
-  const filterRowRef = useRef<HTMLDivElement>(null);
-  const shortcutRowRef = useRef<HTMLDivElement>(null);
-  const filtersShown = view === "chats" && hasChats;
-  const shortcutsShown = shortcutChats.length > 0 && view === "chats" && !searching;
-  useChipRow(filterRowRef, filtersShown);
-  useChipRow(shortcutRowRef, shortcutsShown);
+  const filterRowRef = useChipRow();
+  const shortcutRowRef = useChipRow();
 
   const actionsFor = (chat: Chat): RowActions => ({
     pin: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }),
@@ -346,6 +391,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         toast(unreadChats ? t("chats.menu.allReadDone") : t("chats.menu.allReadAlready"));
       },
     },
+    ...(view === "chats" && hasChats && !searching ? [{ key: "select", label: t("chats.select.start"), icon: CheckSquare, section: 1 as const, onSelect: enterSelect }] : []),
     { key: "archived", label: showArchived ? t("chats.backToChats") : t("chats.menu.archive"), icon: Archive, section: 1, phone: false, hint: !showArchived && archivedCount ? format.number(archivedCount) : undefined, onSelect: () => setListView(showArchived ? "chats" : "archived") },
     ...(folder ? [{ key: "editFolder", label: t("chats.folders.edit"), icon: FolderPen, section: 2 as const, onSelect: () => setFolderSheet({ open: true, folder }) }] : []),
     ...(activeFilter === "favorites" ? [{ key: "editFavorites", label: t("chats.favorites.edit"), icon: Heart, section: 2 as const, onSelect: () => setFavoritesOpen(true) }] : []),
@@ -376,6 +422,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? MENU.unpin : MENU.pin, onSelect: a.pin },
       { key: "mute", label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"), icon: isMuted(chat) ? MENU.unmute : MENU.mute, onSelect: a.mute },
       { key: "read", label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"), icon: chat.unread ? MENU.read : MENU.unread, onSelect: a.read },
+      ...(chat.locked || chat.exited ? [] : [{ key: "folder", label: t("chats.folders.addTo"), icon: MENU.folder, onSelect: () => setFolderFor(chat.id) }]),
       ...(chat.locked ? [] : [{ key: "archive", label: chat.archived ? t("chats.row.unarchive") : t("chats.row.archive"), icon: chat.archived ? MENU.unarchive : MENU.archive, divider: true, onSelect: a.archive }]),
       { key: "delete", label: t("chats.row.delete"), icon: MENU.delete, danger: true, onSelect: a.remove },
     ];
@@ -385,6 +432,16 @@ export function ChatList({ className, selectedId }: { className?: string; select
   // Shift+F10 opens the focused row's menu.
   const rows = () => [...(scrollRef.current?.querySelectorAll<HTMLElement>("a[data-row]") ?? [])];
   const onListKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    // In select mode Space picks the focused chat (Enter does too, as a click), and Escape leaves the mode.
+    if (selecting && e.key === " ") {
+      const row = (e.target as HTMLElement).closest<HTMLElement>("a[data-select-id]");
+      if (row?.dataset.selectId) {
+        e.preventDefault();
+        togglePick(row.dataset.selectId);
+      }
+      return;
+    }
+    if (selecting && e.key === "Escape") return exitSelect();
     if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
     const list = rows();
     if (!list.length) return;
@@ -402,6 +459,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       label={t("common.more")}
       icon={EllipsisVertical}
       tone="ghost"
+      tip="bottom"
       aria-haspopup="menu"
       onClick={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -420,6 +478,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
     open: swiped === chat.id,
     onSwipe: (on: boolean) => setSwiped((id) => (on ? chat.id : id === chat.id ? null : id)),
     onMenu: (x: number, y: number) => openMenuFor(chat, x, y),
+    select: selecting ? { picked: picked.has(chat.id), toggle: () => togglePick(chat.id) } : undefined,
     actions: actionsFor(chat),
     typers: (typing[chat.id] ?? []).flatMap((x) => {
       const name = state.users[x.id]?.name.split(" ")[0];
@@ -431,14 +490,23 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const noMatch = searching && chats.length === 0 && messageHits.length === 0 && commonHits.length === 0;
 
   return (
-    <aside className={cn("flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
-      {view === "chats" ? (
+    <aside className={cn("relative flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
+      {selecting ? (
+        <header className="flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center gap-3 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:px-5 md:pt-6 md:pb-4">
+          <IconButton label={t("chats.select.cancel")} icon={X} tone="ghost" onClick={exitSelect} />
+          <h1 className="min-w-0 flex-1 truncate text-[20px] font-bold tracking-[-0.01em]" aria-live="polite">
+            {t("chats.select.count", { count: pickedChats.length })}
+          </h1>
+          {desktop && <SelectHeaderActions chats={pickedChats} onExit={exitSelect} onDelete={askDeleteSelected} />}
+        </header>
+      ) : view === "chats" ? (
         <PageTitle
+          className="md:px-4 md:pt-4 md:pb-3"
           title={t("chats.title")}
           trailing={
             <>
               {moreButton}
-              <IconButton label={t("chats.newChat")} icon={SquarePen} size="md" tone="glass" onClick={() => router.push("/new/chat")} />
+              <IconButton label={t("chats.newChat")} icon={SquarePen} size="md" tone="glass" tip="bottom" onClick={() => router.push("/new/chat")} />
             </>
           }
         />
@@ -464,7 +532,14 @@ export function ChatList({ className, selectedId }: { className?: string; select
         </header>
       )}
 
-      <div className="px-4 md:px-5">
+      {view === "chats" && !selecting && (
+        // Floats over the foot of the list. In the flow, the line would push the rows down between a press and its release,
+        // so the click would land on the row above and do nothing.
+        <div className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex justify-center px-4 md:bottom-5 md:px-5">
+          <AlertsNotice />
+        </div>
+      )}
+      <div className="px-5 md:px-4">
         <label className="field flex h-11 items-center gap-2.5 rounded-full px-4">
           <Search size={17} className="shrink-0 text-muted-foreground" />
           <input
@@ -514,81 +589,6 @@ export function ChatList({ className, selectedId }: { className?: string; select
         </label>
       </div>
 
-      {view === "chats" && hasChats ? (
-        <div
-          ref={filterRowRef}
-          className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-3 pb-5 md:cursor-grab md:px-5"
-          role="tablist"
-          aria-label={t("chats.filter.label")}
-          // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
-          onKeyDown={(e) => {
-            const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-            if (!step) return;
-            e.preventDefault();
-            const at = tabs.findIndex((f) => f.value === liveFilter);
-            const to = (at + (dir === "rtl" ? -step : step) + tabs.length) % tabs.length;
-            setFilter(tabs[to].value);
-            setSwiped(null);
-            e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
-          }}
-        >
-          {tabs.map((f) => {
-            const active = liveFilter === f.value;
-            return (
-              <button
-                key={f.value}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                tabIndex={active ? 0 : -1}
-                onClick={() => {
-                  setFilter(f.value);
-                  setSwiped(null);
-                }}
-                className={cn(
-                  "hit-area relative shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-[color,transform] duration-base active:scale-[0.96]",
-                  active ? "text-(--metal-text)" : "glass text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {active && <motion.span layoutId="filter-pill" className="metal absolute inset-0 rounded-full" transition={spring} />}
-                <span className="relative">
-                  {f.label}
-                  {f.value === "unread" && state.chats.some((c) => c.unread && !c.archived && !c.locked && !c.screen) && !active && (
-                    <span className="ms-1.5 inline-block size-1.5 rounded-full bg-(--fresh) align-middle" />
-                  )}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="h-3" />
-      )}
-
-      {shortcutChats.length > 0 && view === "chats" && !searching && (
-        <div ref={shortcutRowRef} className="no-scrollbar flex gap-4 overflow-x-auto px-5 pt-1 pb-3 md:cursor-grab md:px-5" aria-label={t("chats.shortcut.list")}>
-          {shortcutChats.map((c, i) => (
-            <motion.button
-              key={c.id}
-              initial={shortcutsRise ? { opacity: 0, scale: 0.8 } : false}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ ...spring, delay: i * 0.04 }}
-              onClick={() => router.push(`/chats/${c.id}`)}
-              onContextMenu={(e) => {
-                e.preventDefault();
-                openMenuFor(c, e.clientX, e.clientY);
-              }}
-              className="group flex w-[64px] shrink-0 flex-col items-center gap-1.5"
-              aria-label={t("chats.shortcut.open", { name: c.name })}
-            >
-              <span className="rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
-                <Avatar name={c.name} hue={c.hue} photo={c.photo} size={54} online={!!(c.kind === "direct" && state.users[c.memberIds.find((id) => id !== state.me.id) ?? ""]?.online)} />
-              </span>
-              <span className="w-full truncate text-center text-[12px] font-medium">{c.name.split(" ")[0]}</span>
-            </motion.button>
-          ))}
-        </div>
-      )}
 
       <div
         ref={scrollRef}
@@ -632,15 +632,6 @@ export function ChatList({ className, selectedId }: { className?: string; select
         )}
         {view === "chats" && !searching && activeFilter === "all" && (
           <>
-            {state.settings.showUpdates && (
-              <ShelfRow
-                icon={CircleDashed}
-                label={t("chats.nav.updates")}
-                ariaLabel={hasFreshUpdates(state) ? t("chats.nav.updatesNew", { label: t("chats.nav.updates") }) : undefined}
-                onClick={() => router.push("/updates")}
-                trailing={hasFreshUpdates(state) ? <span className="size-2.5 rounded-full bg-(--fresh)" aria-hidden /> : <ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
-              />
-            )}
             {importedCount > 0 && (
               <ShelfRow
                 icon={FileUp}
@@ -653,6 +644,12 @@ export function ChatList({ className, selectedId }: { className?: string; select
               icon={Users}
               label={t("groups.community.title")}
               onClick={() => router.push("/communities")}
+              trailing={<ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
+            />
+            <ShelfRow
+              icon={Radio}
+              label={t("channels.navLabel")}
+              onClick={() => router.push("/channels")}
               trailing={<ChevronRight size={17} className="text-muted-foreground/70 rtl:-scale-x-100" />}
             />
           </>
@@ -670,6 +667,82 @@ export function ChatList({ className, selectedId }: { className?: string; select
               )
             }
           />
+        )}
+
+        {view === "chats" && hasChats ? (
+          <div
+            ref={filterRowRef}
+            className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-3 pb-5 md:cursor-grab md:px-5"
+            role="tablist"
+            aria-label={t("chats.filter.label")}
+            // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
+            onKeyDown={(e) => {
+              const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+              if (!step) return;
+              e.preventDefault();
+              const at = tabs.findIndex((f) => f.value === liveFilter);
+              const to = (at + (dir === "rtl" ? -step : step) + tabs.length) % tabs.length;
+              setFilter(tabs[to].value);
+              setSwiped(null);
+              e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
+            }}
+          >
+            {tabs.map((f) => {
+              const active = liveFilter === f.value;
+              return (
+                <button
+                  key={f.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => {
+                    setFilter(f.value);
+                    setSwiped(null);
+                  }}
+                  className={cn(
+                    "hit-area relative shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-[color,transform] duration-base active:scale-[0.96]",
+                    active ? "text-(--metal-text)" : "glass text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {active && <motion.span layoutId="filter-pill" className="metal absolute inset-0 rounded-full" transition={spring} />}
+                  <span className="relative">
+                    {f.label}
+                    {f.value === "unread" && state.chats.some((c) => c.unread && !c.archived && !c.locked && !c.screen) && !active && (
+                      <span className="ms-1.5 inline-block size-1.5 rounded-full bg-(--fresh) align-middle" />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="h-3" />
+        )}
+
+        {shortcutChats.length > 0 && view === "chats" && !searching && (
+          <div ref={shortcutRowRef} className="no-scrollbar flex gap-4 overflow-x-auto px-5 pt-1 pb-3 md:cursor-grab md:px-5" aria-label={t("chats.shortcut.list")}>
+            {shortcutChats.map((c, i) => (
+              <motion.button
+                key={c.id}
+                initial={shortcutsRise ? { opacity: 0, scale: 0.8 } : false}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ ...spring, delay: i * 0.04 }}
+                onClick={() => router.push(`/chats/${c.id}`)}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  openMenuFor(c, e.clientX, e.clientY);
+                }}
+                className="group flex w-[64px] shrink-0 flex-col items-center gap-1.5"
+                aria-label={t("chats.shortcut.open", { name: c.name })}
+              >
+                <span className="rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
+                  <Avatar name={c.name} hue={c.hue} photo={c.photo} size={54} online={!!(c.kind === "direct" && state.users[c.memberIds.find((id) => id !== state.me.id) ?? ""]?.online)} />
+                </span>
+                <span className="w-full truncate text-center text-[12px] font-medium">{c.name.split(" ")[0]}</span>
+              </motion.button>
+            ))}
+          </div>
         )}
 
         {searching && chats.length > 0 && view !== "requests" && <ResultsHeading>{t("chats.title")}</ResultsHeading>}
@@ -734,6 +807,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         {!hasChats && view === "chats" && !searching && (
           <Empty
             icon={MessageCircle}
+            art="chats"
             title={t("chats.empty.title")}
             text={t("chats.empty.text")}
             action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
@@ -748,9 +822,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         {!searching && chats.length === 0 && hasChats && view === "chats" && activeFilter === "favorites" ? (
           // The Favourites filter with none yet: what it is, and a way to pick some.
           <div data-favorites-empty className="flex flex-col items-center gap-3 px-8 py-12 text-center">
-            <span className="glass-strong grid size-14 place-items-center rounded-[20px]">
-              <Heart size={24} strokeWidth={1.7} aria-hidden />
-            </span>
+            <EmptyArt variant="favourites" />
             <p className="text-[16px] font-semibold tracking-tight">{t("chats.favorites.none")}</p>
             <p className="max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{t("chats.favorites.emptyText")}</p>
             <Button size="sm" onClick={() => setFavoritesOpen(true)}>
@@ -759,6 +831,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           </div>
         ) : !searching && chats.length === 0 && (hasChats || view === "requests") && (
           <div className="flex flex-col items-center gap-4 px-8 py-14 text-center">
+            {view === "archived" && <EmptyArt variant="archived" />}
             <p className="max-w-[30ch] text-[14px] text-muted-foreground">
               {view === "archived" ? t("chats.empty.archived") : view === "locked" ? t("chats.empty.locked") : view === "requests" ? t("chats.requests.empty") : t("chats.empty.filter")}
             </p>
@@ -774,6 +847,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
       {openLocked.sheet}
       <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <FolderSheet open={folderSheet.open} onClose={() => setFolderSheet((s) => ({ ...s, open: false }))} folder={folderSheet.folder} onDelete={deleteFolder} />
+      <AddToFolderSheet chatId={folderFor} onClose={() => setFolderFor(null)} />
+      <AnimatePresence>{selecting && !desktop && <SelectBar key="select" chats={pickedChats} onExit={exitSelect} onDelete={askDeleteSelected} />}</AnimatePresence>
       <EditFavoritesSheet open={favoritesOpen} onClose={() => setFavoritesOpen(false)} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       {decisions.sheets}
@@ -987,9 +1062,10 @@ function ShelfRow({ icon: Icon, label, ariaLabel, onClick, trailing }: { icon: L
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className="focus-inset flex w-full items-center gap-3.5 px-5 py-2.5 text-start transition-colors duration-150 outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.06] md:mx-2 md:w-[calc(100%-16px)] md:rounded-2xl md:px-3 md:py-2"
+      className="focus-inset flex w-full items-center gap-3.5 px-5 py-2.5 text-start transition-colors duration-150 outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.06] md:ms-1 md:w-[calc(100%-12px)] md:rounded-2xl md:px-3 md:py-2"
     >
-      <span className="grid w-[52px] shrink-0 place-items-center text-muted-foreground md:w-[46px]">
+      {/* A disc the size of a chat's avatar, so the shelf's icons sit in the same column as the names' pictures. */}
+      <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground md:size-[46px]">
         <Icon size={20} strokeWidth={1.8} />
       </span>
       <span className="flex-1 text-[0.96875rem] font-medium tracking-[-0.01em]">{label}</span>
@@ -1068,6 +1144,7 @@ function ChatRow({
   actions,
   typers,
   locale,
+  select,
 }: {
   chat: Chat;
   selected: boolean;
@@ -1082,6 +1159,8 @@ function ChatRow({
   actions: RowActions;
   typers: { name: string; kind: TypingKind }[];
   locale: string;
+  // Select mode: the row shows a tick, and a tap picks it instead of opening the chat.
+  select?: { picked: boolean; toggle: () => void };
 }) {
   const { state, markRead } = useApp();
   const outbox = useOutbox();
@@ -1102,6 +1181,7 @@ function ChatRow({
   const press = useRef<{ timer: number; x: number; y: number } | null>(null);
   const held = useRef(false);
   const [holding, setHolding] = useState(false);
+  const selecting = !!select;
 
   const messages = state.messages[chat.id] ?? [];
   // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
@@ -1165,6 +1245,7 @@ function ChatRow({
   const onPointerDown = (e: ReactPointerEvent) => {
     dragged.current = false;
     held.current = false;
+    if (selecting) return;
     if (e.pointerType === "mouse") return;
     const target = e.currentTarget as HTMLElement;
     cancelPress();
@@ -1189,6 +1270,7 @@ function ChatRow({
 
   const onContextMenu = (e: ReactMouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    if (selecting) return;
     cancelPress();
     if (held.current) return;
     // From the keyboard's context-menu key there's no pointer, so the menu opens under the row.
@@ -1220,7 +1302,7 @@ function ChatRow({
       )}
       <motion.div
         style={{ x: desktop ? 0 : x, backgroundColor: desktop ? undefined : rowBg }}
-        drag={desktop ? false : "x"}
+        drag={desktop || selecting ? false : "x"}
         dragConstraints={sign === 1 ? { left: -endW, right: startW } : { left: -startW, right: endW }}
         dragElastic={0.08}
         dragDirectionLock
@@ -1241,6 +1323,9 @@ function ChatRow({
           href={`/chats/${chat.id}`}
           prefetch={false}
           data-row=""
+          data-select-id={selecting ? chat.id : undefined}
+          role={selecting ? "checkbox" : undefined}
+          aria-checked={select ? select.picked : undefined}
           draggable={false}
           aria-current={selected ? "page" : undefined}
           onPointerDown={onPointerDown}
@@ -1250,6 +1335,11 @@ function ChatRow({
           onPointerLeave={cancelPress}
           onContextMenu={onContextMenu}
           onClick={(e) => {
+            if (select) {
+              e.preventDefault();
+              select.toggle();
+              return;
+            }
             // A tap that ended a drag or a long press, or a tap on a row whose actions are showing, isn't a visit.
             if (dragged.current || held.current || x.get() !== 0) {
               e.preventDefault();
@@ -1262,11 +1352,16 @@ function ChatRow({
             markRead(chat.id);
           }}
           className={cn(
-            "relative flex items-center gap-3.5 px-5 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5",
+            "relative flex items-center gap-3.5 px-5 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:px-4 md:py-2.5",
             !selected && "md:hover:bg-foreground/[0.04]",
             "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
           )}
         >
+          {select && (
+            <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150", select.picked ? "metal border-transparent text-(--metal-text)" : "border-foreground/30")}>
+              <Tick on={select.picked} size={13} strokeWidth={2.6} />
+            </span>
+          )}
           <Avatar name={selfChat ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} online={!!direct?.online} />
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline justify-between gap-2">
@@ -1360,7 +1455,7 @@ function ChatRow({
             </span>
           </span>
         </Link>
-        {desktop && (
+        {desktop && !selecting && (
           <button
             type="button"
             aria-label={t("chats.row.options", { name: chat.name })}

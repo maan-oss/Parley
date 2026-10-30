@@ -122,7 +122,6 @@ export const he: Translation<typeof en> = {
   "mine.failed": "לא הצלחנו לשלוח. הקש כדי לנסות שוב",
   "mine.retryLabel": "הסטטוס שלי: עדכון לא נשלח. נסה שוב",
   "mine.discard": "מחק את העדכון שלא נשלח",
-  "empty.add": "הוסף סטטוס",
   "time.justNow": "ממש עכשיו",
   "time.dayAt": "{day}, {time}",
   "compose.close": "סגור בלי לשתף",
@@ -229,4 +228,9 @@ export const he: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "הסטורי שלך",
+  "empty.addStory": "הוספת סטורי",
+  "story.replyPill": "שליחת הודעה",
+  "story.seenBy": "נצפה על ידי",
+  "compose.tools": "כלי הסטורי",
 };

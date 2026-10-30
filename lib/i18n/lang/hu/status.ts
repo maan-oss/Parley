@@ -122,7 +122,6 @@ export const hu: Translation<typeof en> = {
   "mine.failed": "Nem sikerült elküldeni. Koppintson az újrapróbáláshoz",
   "mine.retryLabel": "Saját állapot: egy állapotfrissítés nem lett elküldve. Próbálja újra",
   "mine.discard": "Az el nem küldött állapotfrissítés elvetése",
-  "empty.add": "Állapot hozzáadása",
   "time.justNow": "Az imént",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Bezárás megosztás nélkül",
@@ -229,4 +228,9 @@ export const hu: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Történeted",
+  "empty.addStory": "Történet hozzáadása",
+  "story.replyPill": "Üzenet küldése",
+  "story.seenBy": "Megnézte",
+  "compose.tools": "Történet eszközei",
 };

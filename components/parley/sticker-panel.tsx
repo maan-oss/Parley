@@ -198,7 +198,7 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
   const grid = "grid grid-cols-4 gap-1 md:grid-cols-5";
   const heading =
     // Nearly solid and the list's full width, so stickers scrolling under it don't show through.
-    "sticky top-0 z-[1] -mx-1.5 bg-[color-mix(in_oklab,var(--card)_97%,transparent)] px-3 pt-2.5 pb-1.5 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase backdrop-blur-md";
+    "sticky top-0 z-[1] -mx-1.5 bg-[color-mix(in_oklab,var(--card)_97%,transparent)] px-3 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground backdrop-blur-md";
   const sectionName = (s: Section): string =>
     s === "recent" ? t("thread.sticker.recent") : s === "favourites" ? t("thread.sticker.favourites") : s === "yours" ? t("thread.sticker.yours") : t(PACK_NAMES[s]);
 

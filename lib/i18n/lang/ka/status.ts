@@ -122,7 +122,6 @@ export const ka: Translation<typeof en> = {
   "mine.failed": "ვერ გაიგზავნა. შეეხეთ ხელახლა საცდელად",
   "mine.retryLabel": "ჩემი სტატუსი: განახლება არ გაიგზავნა. სცადეთ ხელახლა",
   "mine.discard": "არ გაგზავნილი განახლების წაშლა",
-  "empty.add": "სტატუსის დამატება",
   "time.justNow": "ახლახან",
   "time.dayAt": "{day}, {time}",
   "compose.close": "დახურვა გაზიარების გარეშე",
@@ -229,4 +228,9 @@ export const ka: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "თქვენი ისტორია",
+  "empty.addStory": "ისტორიის დამატება",
+  "story.replyPill": "შეტყობინების გაგზავნა",
+  "story.seenBy": "ნანახია",
+  "compose.tools": "ისტორიის ხელსაწყოები",
 };

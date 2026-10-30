@@ -356,4 +356,21 @@ export const fa: Translation<typeof en> = {
   "cloudBackup.passkeyCancelled": "The passkey wasn’t used. Try again when you’re ready.", // en
   "cloudBackup.passkeyUnsupported": "This passkey or browser can’t lock a backup. Use a recovery key instead.", // en
   "cloudBackup.failed": "Something went wrong with the backup. Try again.", // en
+  // Channels (lib/server/channels.ts, app/channel-actions.ts).
+  "channels.notFound": "That channel isn’t here any more. Check its link.",
+  "channels.invalid": "That couldn’t be saved. Check the name and description, then try again.",
+  "channels.nameRequired": "Give the channel a name.",
+  "channels.nameTooLong": "A channel name can be at most {max} characters.",
+  "channels.descriptionTooLong": "A description can be at most {max} characters.",
+  "channels.tooMany": "You’ve done that too many times. Wait a little, then try again.",
+  "channels.notOwner": "Only the owner can post in this channel.",
+  "channels.followFirst": "Follow this channel to read its posts and react to them.",
+  "channels.ownerCannotUnfollow": "The owner can’t unfollow their own channel.",
+  "channels.bodyRequired": "Write something, or add a picture, before you post.",
+  "channels.bodyTooLong": "A post can be at most {max} characters.",
+  "channels.mediaMissing": "That picture didn’t finish uploading. Attach it again.",
+  "channels.mediaNotImage": "Only pictures can be attached to a post.",
+  "channels.mediaUsed": "That picture has already been posted.",
+  "channels.emojiInvalid": "That isn’t a single emoji.",
+  "channels.postNotFound": "That post isn’t here any more.",
 };

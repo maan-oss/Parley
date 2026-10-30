@@ -86,7 +86,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
   return (
     <section className="pt-7" aria-label={t("calls.schedule.upcomingLabel")}>
       <div className="flex items-baseline justify-between px-5 pb-3 md:px-6">
-        <h3 className="text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("calls.schedule.upcoming")}</h3>
+        <h3 className="text-[12.5px] font-semibold text-muted-foreground">{t("calls.schedule.upcoming")}</h3>
         <span className="text-[12.5px] text-muted-foreground">{t("calls.schedule.count", { count: upcoming.length })}</span>
       </div>
       <div className="no-scrollbar flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pt-1 pb-3 md:grid md:snap-none md:grid-cols-2 md:gap-4 md:overflow-visible md:px-6">
@@ -108,7 +108,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
                   className="focus-light focus-inset relative block w-full px-5 pt-5 pb-5 text-start text-white"
                   aria-label={t("calls.schedule.edit", { name: u.name })}
                 >
-                  <span className="flex items-center justify-between text-[11.5px] font-semibold tracking-[0.14em] uppercase opacity-90">
+                  <span className="flex items-center justify-between text-[11.5px] font-semibold opacity-90">
                     <span suppressHydrationWarning>{scheduleDay(t, locale, s.at, now)}</span>
                     {s.media === "video" ? <Video size={15} /> : <Phone size={15} />}
                   </span>
@@ -344,7 +344,7 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
                 className={cn("relative flex h-[76px] w-[58px] shrink-0 flex-col items-center justify-center rounded-[20px] transition-colors duration-200", !on && "glass hover:bg-foreground/[0.05]")}
               >
                 {on && <motion.span layoutId="sched-day" className="metal absolute inset-0 rounded-[20px]" transition={spring} />}
-                <span className={cn("relative text-[11px] font-semibold tracking-wide uppercase", on ? "text-(--metal-text)" : "text-muted-foreground")}>
+                <span className={cn("relative text-[11px] font-semibold", on ? "text-(--metal-text)" : "text-muted-foreground")}>
                   {i === 0 ? t("calls.schedule.today") : dates.weekday.format(d)}
                 </span>
                 <span className={cn("relative mt-0.5 text-[22px] font-semibold tabular-nums", on && "text-(--metal-text)")}>{dates.dayOfMonth.format(d)}</span>
@@ -434,7 +434,7 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
 }
 
 function Label({ children }: { children: ReactNode }) {
-  return <h4 className="text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{children}</h4>;
+  return <h4 className="text-[12px] font-semibold text-muted-foreground">{children}</h4>;
 }
 
 function orderedPeople(state: State) {

@@ -53,25 +53,27 @@ const adaTile = (page) => page.getByRole("button", { name: new RegExp(`^${ADA.na
 const viewer = (page) => page.getByRole("dialog", { name: /’s update$/ });
 
 // Calls the app's commit server action directly with any op, the way a modified browser could.
+// The commit action's id is named in the built client code. Node reads it from the chunk files, nested folders included,
+// because the page loads only some of them (the chunk that holds the commit action is not among the page's scripts).
+function commitActionId() {
+  const files = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(path.join(d, e.name)) : e.name.endsWith(".js") ? [path.join(d, e.name)] : []));
+  for (const f of files(path.join(process.env.PARLEY_DIR ?? process.cwd(), ".next/static/chunks"))) {
+    const m = /"([0-9a-f]{40,})",\w+\.callServer,void 0,\w+\.findSourceMapURL,"commit"\)/.exec(fs.readFileSync(f, "utf8"));
+    if (m) return m[1];
+  }
+  throw new Error("no server action commit in the built chunks");
+}
+
 async function rawCommit(page, op) {
-  return page.evaluate(async (op) => {
-    let id = null;
-    for (const s of document.querySelectorAll("script[src]")) {
-      const text = await (await fetch(s.src)).text();
-      const m = /"([0-9a-f]{40,})",\w+\.callServer,void 0,\w+\.findSourceMapURL,"commit"\)/.exec(text);
-      if (m) {
-        id = m[1];
-        break;
-      }
-    }
-    if (!id) return "no action id found";
+  const id = commitActionId();
+  return page.evaluate(async ({ id, op }) => {
     const res = await fetch(location.href, {
       method: "POST",
       headers: { "Next-Action": id, Accept: "text/x-component", "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify([op, "e2e-raw"]),
     });
     return await res.text();
-  }, op);
+  }, { id, op });
 }
 
 async function signUp(page, who) {
@@ -201,6 +203,8 @@ try {
     await A.getByRole("button", { name: "Add to my status" }).click();
     await A.getByLabel("Status text", { exact: true }).fill(TEXT);
     await A.getByRole("button", { name: "Background Blue", exact: true }).click();
+    // Done shows the update as it will be posted; Share update posts it (redesign).
+    await A.getByRole("button", { name: "Done", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
     await showsAda(B, `${ADA.name}: ${TEXT}`);

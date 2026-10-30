@@ -122,7 +122,6 @@ export const fi: Translation<typeof en> = {
   "mine.failed": "Lähetys epäonnistui. Yritä uudelleen napauttamalla",
   "mine.retryLabel": "Oma tila: päivitystä ei lähetetty. Yritä uudelleen",
   "mine.discard": "Hylkää lähettämätön päivitys",
-  "empty.add": "Lisää tila",
   "time.justNow": "Juuri nyt",
   "time.dayAt": "{day} klo {time}",
   "compose.close": "Sulje jakamatta",
@@ -229,4 +228,9 @@ export const fi: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Oma tarinasi",
+  "empty.addStory": "Lisää tarina",
+  "story.replyPill": "Lähetä viesti",
+  "story.seenBy": "Nähnyt",
+  "compose.tools": "Tarinan työkalut",
 };

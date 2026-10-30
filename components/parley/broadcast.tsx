@@ -185,13 +185,13 @@ export function NewBroadcast() {
         {people !== null && people.length === 0 ? (
           <Empty
             icon={Users}
-            title={t("groups.broadcast.noContacts")}
+            art="contacts" title={t("groups.broadcast.noContacts")}
             text={t("groups.broadcast.noContactsText")}
             action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
           />
         ) : (
           <div className="flex min-h-0 flex-1 flex-col px-3 md:px-5">
-            <p className="mx-1 mb-3 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="mb-3 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
               <Megaphone size={14} className="mt-0.5 shrink-0" />
               {t("groups.broadcast.intro")}
             </p>
@@ -226,7 +226,7 @@ export function NewBroadcast() {
           </label>
         </div>
         <div>
-          <p className="px-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("groups.broadcast.recipientsHeading", { count: chosen.length })}</p>
+          <p className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.broadcast.recipientsHeading", { count: chosen.length })}</p>
           <div className="glass flex max-h-[40dvh] flex-wrap gap-2 overflow-y-auto rounded-[22px] p-3">
             {chosen.map((u) => (
               <span key={u.id} className="glass flex items-center gap-2 rounded-full py-1 ps-1 pe-3 text-[13px]">
@@ -593,7 +593,7 @@ function BroadcastInfoSheet({ message, list, onClose }: { message: Message | nul
           ) : (
             groups.map((g) => (
               <section key={g.key}>
-                <h3 className="mb-1 flex items-center gap-2 px-1 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">
+                <h3 className="mb-1 flex items-center gap-2 px-1 text-[12.5px] font-semibold text-muted-foreground">
                   <g.icon size={14} className={cn(g.tone === "read" && "text-(--read)")} /> {t("groups.broadcast.groupCount", { title: g.title, count: g.list.length })}
                 </h3>
                 <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px]">

@@ -742,4 +742,11 @@ export const en = {
   "data.downloadAction": "Download",
   "data.started": "Download started",
   "data.preparing": "Preparing your download",
+  "notify.status": "Status",
+  "notify.statusSub": "Alerts when someone mentions you in a status update",
+  "notify.outgoingSound": "Sound for outgoing messages",
+  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message",
+  "security.title": "Security",
+  "security.notify": "Security notifications",
+  "security.notifySub": "Alerts for new sign-ins aren’t sent yet. Your choice is saved for when they are.",
 } satisfies Messages;

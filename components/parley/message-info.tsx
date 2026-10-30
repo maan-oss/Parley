@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import * as motion from "motion/react-m";
 import { Check, CheckCheck, Clock, Eye, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -9,13 +10,20 @@ import { Sheet, spring } from "./ui";
 import { Tail, captionOf, previewBody, quoteThumb } from "./messages";
 import { useI18n } from "./i18n";
 
+// The bubble settings the chat draws its messages with. The sheet is portalled out of the chat's stage, so it can't
+// inherit them; it's handed the same ones, or its preview falls back to the app's default bubble colour.
+export interface BubbleScope {
+  shape: string;
+  style?: CSSProperties;
+}
+
 // "Message info" for one of your own messages: the message as it looks in the chat, then when it was sent, when it was
 // delivered and when it was read, each with its time and day, as a short timeline.
-export function MessageInfoSheet({ message, state, chat, onClose }: { message: Message | null; state: State; chat: Chat; onClose: () => void }) {
+export function MessageInfoSheet({ message, state, chat, onClose, scope }: { message: Message | null; state: State; chat: Chat; onClose: () => void; scope: BubbleScope }) {
   const { t } = useI18n();
   return (
     <Sheet open={!!message} onClose={onClose} title={t("thread.msg.info")}>
-      {message && <InfoBody message={message} state={state} chat={chat} />}
+      {message && <InfoBody message={message} state={state} chat={chat} scope={scope} />}
     </Sheet>
   );
 }
@@ -31,7 +39,7 @@ interface Step {
   pending: Key;
 }
 
-function InfoBody({ message: m, state, chat }: { message: Message; state: State; chat: Chat }) {
+function InfoBody({ message: m, state, chat, scope }: { message: Message; state: State; chat: Chat; scope: BubbleScope }) {
   const { t, format } = useI18n();
   const readers = chat.memberIds.filter((id) => id !== state.me.id).map((id) => state.users[id]).filter(Boolean);
   const partner = chat.kind === "direct" ? readers[0] : undefined;
@@ -51,7 +59,7 @@ function InfoBody({ message: m, state, chat }: { message: Message; state: State;
   return (
     <div className="flex flex-col gap-5 px-5 pt-1 pb-6">
       {/* The message itself, as it looks in the chat. */}
-      <div className="flex justify-end pe-2">
+      <div data-chat-bubble={scope.shape} style={scope.style} className="flex justify-end pe-2">
         <div className="relative flex max-w-[86%] flex-col gap-1.5 rounded-[18px] rounded-se-none bg-(--bubble-out) p-[3px] text-start text-(--bubble-out-text) shadow-[0_1px_1px_rgb(31_29_26/0.07)]">
           <Tail mine />
           {thumb && (

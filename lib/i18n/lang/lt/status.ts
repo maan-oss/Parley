@@ -132,7 +132,6 @@ export const lt: Translation<typeof en> = {
   "mine.failed": "Nepavyko išsiųsti. Palieskite, kad bandytumėte dar kartą",
   "mine.retryLabel": "Mano būsena: atnaujinimas neišsiųstas. Bandyti dar kartą",
   "mine.discard": "Atmesti neišsiųstą atnaujinimą",
-  "empty.add": "Pridėti būseną",
   "time.justNow": "Ką tik",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Uždaryti be bendrinimo",
@@ -239,4 +238,9 @@ export const lt: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Jūsų istorija",
+  "empty.addStory": "Pridėti istoriją",
+  "story.replyPill": "Siųsti žinutę",
+  "story.seenBy": "Peržiūrėjo",
+  "compose.tools": "Istorijos įrankiai",
 };

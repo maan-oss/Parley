@@ -1,0 +1,77 @@
+"use client";
+
+import { useState } from "react";
+import * as motion from "motion/react-m";
+import type { LucideIcon } from "lucide-react";
+import { cn } from "@/lib/cn";
+
+// Every empty screen has one hand-inked picture, in public/empty. Each is black ink on a transparent ground, so it sits
+// on the page as it is. There is no accent colour: the art is ink only, like the rest of the app.
+export type EmptyArtVariant =
+  | "chats"
+  | "calls"
+  | "starred"
+  | "archived"
+  | "favourites"
+  | "requests"
+  | "communities"
+  | "updates"
+  | "channels"
+  | "imports"
+  | "people"
+  | "contacts"
+  | "photos"
+  | "docs"
+  | "links"
+  | "audio";
+
+const PICTURES: Record<EmptyArtVariant, string> = {
+  chats: "/empty/chats.webp",
+  calls: "/empty/calls.webp",
+  starred: "/empty/starred.webp",
+  archived: "/empty/archived.webp",
+  favourites: "/empty/favourites.webp",
+  requests: "/empty/requests.webp",
+  communities: "/empty/communities.webp",
+  updates: "/empty/updates.webp",
+  channels: "/empty/channels.webp",
+  imports: "/empty/imports.webp",
+  people: "/empty/people.webp",
+  contacts: "/empty/contacts.webp",
+  photos: "/empty/photos.webp",
+  docs: "/empty/docs.webp",
+  links: "/empty/links.webp",
+  audio: "/empty/audio.webp",
+};
+
+// The picture for an empty screen: centred, on the same frame everywhere, with one soft fade on mount and then still.
+// If a picture cannot load, its frame stays empty, so the text under it still reads and the layout does not jump.
+export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; className?: string }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <motion.span initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32 }} className={cn("mx-auto block w-[216px] max-w-full", className)}>
+      {broken ? (
+        <span aria-hidden="true" className="block aspect-square w-full" />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={PICTURES[variant]} alt="" draggable={false} onError={() => setBroken(true)} className="block h-auto w-full select-none" />
+      )}
+    </motion.span>
+  );
+}
+
+// A screen with no picture of its own shows its icon on the same kind of soft tile, so every empty screen reads as one.
+export function EmptyIcon({ icon: Icon, size = 96 }: { icon: LucideIcon; size?: number }) {
+  return (
+    <motion.span
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.32 }}
+      style={{ width: size, height: size }}
+      className="relative mx-auto grid place-items-center rounded-[28px] bg-(--muted) text-foreground"
+    >
+      <span aria-hidden className="absolute -inset-3 -z-10 rounded-[38px] bg-(--foreground)/[0.04]" />
+      <Icon size={Math.round(size * 0.34)} strokeWidth={1.6} />
+    </motion.span>
+  );
+}

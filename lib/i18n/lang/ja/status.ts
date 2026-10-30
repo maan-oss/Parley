@@ -122,7 +122,6 @@ export const ja: Translation<typeof en> = {
   "mine.failed": "送信できませんでした。タップして再度お試しください",
   "mine.retryLabel": "マイステータス：アップデートを送信できませんでした。もう一度試してください",
   "mine.discard": "送信できなかったアップデートを破棄",
-  "empty.add": "ステータスを追加",
   "time.justNow": "たった今",
   "time.dayAt": "{day} {time}",
   "compose.close": "共有せずに閉じる",
@@ -229,4 +228,9 @@ export const ja: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "あなたのストーリー",
+  "empty.addStory": "ストーリーを追加",
+  "story.replyPill": "メッセージを送信",
+  "story.seenBy": "閲覧者",
+  "compose.tools": "ストーリーのツール",
 };

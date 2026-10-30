@@ -122,7 +122,6 @@ export const fil: Translation<typeof en> = {
   "mine.failed": "Hindi naipadala. Pindutin para subukan ulit",
   "mine.retryLabel": "Ang aking status: hindi naipadala ang isang update. Subukan ulit",
   "mine.discard": "Itapon ang update na hindi naipadala",
-  "empty.add": "Magdagdag ng status",
   "time.justNow": "Ngayon lang",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Isara nang hindi nagbabahagi",
@@ -229,4 +228,9 @@ export const fil: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Ang iyong kuwento",
+  "empty.addStory": "Magdagdag ng kuwento",
+  "story.replyPill": "Magpadala ng mensahe",
+  "story.seenBy": "Nakita ng",
+  "compose.tools": "Mga tool ng kuwento",
 };

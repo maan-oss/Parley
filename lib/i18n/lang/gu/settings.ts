@@ -737,4 +737,11 @@ export const gu: Translation<typeof en> = {
   "data.downloadAction": "ડાઉનલોડ કરો",
   "data.started": "ડાઉનલોડ શરૂ થયું",
   "data.preparing": "તમારું ડાઉનલોડ તૈયાર થઈ રહ્યું છે",
+  "notify.status": "સ્ટેટસ",
+  "notify.statusSub": "કોઈ તેના સ્ટેટસ અપડેટમાં તમારો ઉલ્લેખ કરે ત્યારે ઍલર્ટ",
+  "notify.outgoingSound": "મોકલેલા સંદેશનો અવાજ",
+  "notify.outgoingSoundSub": "સંદેશ મોકલો ત્યારે ચેટનો ટોન વાગે છે",
+  "security.title": "સુરક્ષા",
+  "security.notify": "સુરક્ષા સૂચનાઓ",
+  "security.notifySub": "નવા સાઇન-ઇનની ઍલર્ટ હજી મોકલાતી નથી. તમારી પસંદ સાચવેલી છે, જેથી તે મોકલાય ત્યારે લાગુ થાય.",
 };

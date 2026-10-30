@@ -122,7 +122,6 @@ export const th: Translation<typeof en> = {
   "mine.failed": "ส่งไม่ได้ แตะเพื่อลองอีกครั้ง",
   "mine.retryLabel": "สถานะของฉัน: อัปเดตส่งไม่สำเร็จ ลองอีกครั้ง",
   "mine.discard": "ทิ้งอัปเดตที่ส่งไม่สำเร็จ",
-  "empty.add": "เพิ่มสถานะ",
   "time.justNow": "เมื่อสักครู่",
   "time.dayAt": "{day} {time}",
   "compose.close": "ปิดโดยไม่แชร์",
@@ -229,4 +228,9 @@ export const th: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "สตอรี่ของคุณ",
+  "empty.addStory": "เพิ่มสตอรี่",
+  "story.replyPill": "ส่งข้อความ",
+  "story.seenBy": "ดูโดย",
+  "compose.tools": "เครื่องมือสตอรี่",
 };

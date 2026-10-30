@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
-  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
+  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, Video, ImageUp, type LucideIcon,
+  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, Video, ImageUp, Send, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
@@ -44,7 +44,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { AUTO_BELOW, useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
+import { Avatar, Button, DUR, EASE_CSS, Group, IconButton, PageTitle, Reveal, Row, Segmented, Sheet, Switch, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, Tick, ConfirmSheet } from "./ui";
 import { ScrollPage } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
@@ -102,7 +102,8 @@ export const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foregrou
 const FIELD = "field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground";
 
 function Pad({ children }: { children: ReactNode }) {
-  return <div className="px-4 pb-10 md:px-6">{children}</div>;
+  // On a phone the tab bar floats over the foot of the page, so the last row scrolls clear of it.
+  return <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+112px)] md:px-6 md:pb-10">{children}</div>;
 }
 
 function ErrorLine({ text }: { text: string | null }) {
@@ -120,6 +121,8 @@ function SettingsHome({ selected }: { selected?: string }) {
   const [signingOut, setSigningOut] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [qr, setQr] = useState(false);
+  // On a phone the page opens on your profile, as WhatsApp's Settings does: the title is for the desktop's column.
+  const desktop = useIsDesktop();
 
   const logout = async () => {
     setSigningOut(true);
@@ -144,13 +147,14 @@ function SettingsHome({ selected }: { selected?: string }) {
 
   return (
     <>
+      {/* The title sits above the list on every size, as the other tabs' titles do; the profile card still comes first. */}
       <PageTitle title={t("settings.title")} className="md:min-h-[72px] md:pt-4 md:pb-3" />
       <ScrollPage>
         {/* Who is signed in, at a glance. Account is its own row below; the QR code beside the name is your own code to
             share, and the camera to scan someone else's (as WhatsApp puts it). */}
         <div className="mx-4 md:mx-5">
-          <div className="glass flex items-center gap-4 rounded-[24px] p-4">
-            <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={64} />
+          <div className={cn("glass flex items-center gap-4 rounded-[24px]", desktop ? "p-4" : "p-5")}>
+            <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={desktop ? 64 : 76} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[18px] leading-tight font-semibold"><bdi>{state.me.name}</bdi></span>
               <span className="mt-1 block truncate text-[14px] text-muted-foreground"><bdi>{state.me.about || t("settings.home.aboutEmpty")}</bdi></span>
@@ -338,6 +342,24 @@ function SectionBody({ section }: { section: string }) {
 
 // ----- Account -----
 
+// Security notifications: a switch for an alert when the account signs in on a new device. The choice is saved with the other
+// settings. The server does not send that alert yet, and the line says so rather than promise it.
+function SecurityNotices() {
+  const { s, set } = useSettings();
+  const t = useT();
+  return (
+    <Group title={t("settings.security.title")}>
+      <Row
+        icon={ShieldCheck}
+        title={t("settings.security.notify")}
+        subtitle={t("settings.security.notifySub")}
+        chevron={false}
+        trailing={<Switch checked={s.securityAlerts} onChange={(v) => set({ securityAlerts: v })} label={t("settings.security.notify")} />}
+      />
+    </Group>
+  );
+}
+
 function AccountSection() {
   const { state } = useApp();
   const t = useT();
@@ -356,6 +378,7 @@ function AccountSection() {
       <TwoStepPanel />
       <PasskeysPanel />
       <RecoveryPanel />
+      <SecurityNotices />
       <Group title={t("settings.section.storage")}>
         <DownloadDataRow />
         {/* Your chats' backup is your data too: the same page as Settings → Chats → Chat backup, where the backup file is. */}
@@ -1141,7 +1164,7 @@ function DevicesSection() {
           return (
             <Row
               key={d.id}
-              icon={Smartphone}
+              icon={/iPhone|Android/.test(d.device) ? Smartphone : Laptop}
               title={d.current ? t("settings.devices.thisDevice", { device: name }) : name}
               subtitle={<span suppressHydrationWarning>{d.current ? t("settings.devices.activeNow", { since }) : t("settings.devices.lastActive", { when: f.listTime(d.lastSeen), since })}</span>}
               chevron={false}
@@ -1501,10 +1524,12 @@ function NotificationsSection() {
     { key: "groups", icon: Users, title: t("settings.notify.groups"), sub: t("settings.notify.groupsSub") },
     { key: "calls", icon: Phone, title: t("settings.notify.calls"), sub: t("settings.notify.callsSub") },
     { key: "reactions", icon: SmilePlus, title: t("settings.notify.reactions"), sub: t("settings.notify.reactionsSub") },
+    { key: "status", icon: CircleDashed, title: t("settings.notify.status"), sub: t("settings.notify.statusSub") },
   ];
   const style: Item[] = [
     { key: "previews", icon: Eye, title: t("settings.notify.previews"), sub: t("settings.notify.previewsSub") },
     { key: "sounds", icon: Volume2, title: t("settings.notify.sounds"), sub: t("settings.notify.soundsSub") },
+    { key: "outgoingSound", icon: Send, title: t("settings.notify.outgoingSound"), sub: t("settings.notify.outgoingSoundSub") },
   ];
   const toggle = (i: Item) => (
     <Row

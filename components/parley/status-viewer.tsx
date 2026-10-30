@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, animate, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
+import { AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fitStatusText, isLightStatus, statusBackground, statusTextStyle } from "@/lib/look";
 import { STATUS_REACTIONS, isLive } from "@/lib/status";
@@ -22,12 +22,17 @@ import { VoiceStory } from "./status-voice";
 import { ReshareLine, STATUS_TEXT_INSET, StatusLinkCard, textBox, useFontsTick } from "./status-composer";
 import { useI18n } from "./i18n";
 
-// The status viewer. Updates play one after another: a segment along the top for each of the person's updates
-// fills as it plays, and then the next person's begin. Tap the side a line starts from to go back and the rest
-// to go on, hold to pause (the controls step aside), swipe down to close. It opens out of the picture it was
-// opened from in the list, and closes back into the picture of whoever is on screen.
+// The status viewer, as a stories screen. One person's updates play one after another: a segment along the top for each
+// update fills as it plays, then the next person's begin. A text or photo update runs for five seconds, a video for its
+// length (at most fifteen seconds), a voice update for its own. Tap the left third to go back and the rest to go on, hold to
+// pause (the controls step aside), and reply from the reply bar. A vertical swipe anywhere on the story moves between people,
+// with a spring slide; a pull down from the top bar closes it. On a computer it's a centred card at the shape of a phone, with
+// arrows, the keys (up and down move between people), and the mouse wheel, one person a turn.
 
-const STORY_MS = 5600;
+const STORY_MS = 5000;
+const VIDEO_CAP_S = 15;
+// A drag that starts within this many pixels of the top is in the top bar: a pull down there closes.
+const TOP_PULL = 120;
 const EASE = [0.32, 0.72, 0, 1] as const;
 
 // "Just now", "5 minutes ago", "Today, 9:12 am", "Yesterday, 9:12 pm": when an update was shared.
@@ -123,6 +128,11 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   if (at !== -1 && at !== pos) setShown(ids[at]);
   const current = at === -1 ? undefined : present.get(ids[at]);
 
+  // Which way the person changed (1 down the list, -1 back up), so the next person slides in from that side.
+  const [moved, setMoved] = useState<{ owner: Id | undefined; at: number; slide: number }>({ owner: current?.userId, at, slide: 0 });
+  if (current && moved.owner !== current.userId) setMoved({ owner: current.userId, at, slide: at > moved.at ? 1 : -1 });
+  const slide = moved.owner === current?.userId ? moved.slide : 0;
+
   useEffect(() => {
     if (!current) onClose();
   }, [current, onClose]);
@@ -136,7 +146,7 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const from = useRef<Box | null>(origin);
   const rest = useRef<Box & { r: number }>({ x: 0, y: 0, w: 1, h: 1, r: 0 });
   const closing = useRef(false);
-  const radius = desktop ? 30 : 0;
+  const radius = desktop ? 28 : 0;
 
   // The card's resting place, unaffected by the pull or the zoom (offsets ignore transforms).
   const measure = () => {
@@ -202,12 +212,29 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const goPrev = () => {
     if (prevIndex !== -1) setShown(ids[prevIndex]);
   };
+  // Between people: the first update of the next person, or the first of this person's before (or of the one before).
+  const owner = current?.userId;
+  const nextPerson = ids.findIndex((id, i) => i > at && present.has(id) && present.get(id)?.userId !== owner);
+  const prevPerson = ids.findLastIndex((id, i) => i < at && present.has(id) && present.get(id)?.userId !== owner);
+  const goNextPerson = () => {
+    if (nextPerson === -1) return requestClose();
+    setShown(ids[nextPerson]);
+  };
+  const goPrevPerson = () => {
+    if (prevPerson === -1) return;
+    const who = present.get(ids[prevPerson])?.userId;
+    const first = ids.findIndex((id) => present.get(id)?.userId === who);
+    if (first !== -1) setShown(ids[first]);
+  };
 
-  // A finger pulls the card down; let go far or fast enough and it closes. A pull isn't a tap.
+  // A finger drags the card. From the top bar, a pull down far or fast enough closes it; from anywhere lower, a drag down goes to
+  // the person before and a drag up to the person after. A pull isn't a tap.
   const dragged = useRef(false);
+  const fromTop = useRef(false);
   const grab = (e: ReactPointerEvent) => {
     dragged.current = false;
     if (desktop || e.pointerType === "mouse") return;
+    fromTop.current = e.clientY - (frameRef.current?.getBoundingClientRect().top ?? 0) < TOP_PULL;
     drag.start(e);
   };
   const wasDragged = () => {
@@ -216,29 +243,50 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
     return was;
   };
 
+  // The mouse wheel moves between people on a computer, one person a turn: small scrolls are ignored, and the next turn waits a
+  // moment. A list that scrolls, a sheet, a menu, or a field being typed in keeps its own wheel.
+  const wheelLocked = useRef(false);
+  const onWheel = (e: ReactWheelEvent<HTMLDivElement>) => {
+    if (closing.current || wheelLocked.current || Math.abs(e.deltaY) < 30 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const from = e.target as HTMLElement;
+    const inner = from.closest<HTMLElement>('[role="dialog"], [role="menu"], [role="listbox"], input, textarea, select');
+    if (inner && inner !== overlayRef.current) return;
+    for (let el: HTMLElement | null = from; el && el !== e.currentTarget; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)) return;
+    }
+    wheelLocked.current = true;
+    window.setTimeout(() => {
+      wheelLocked.current = false;
+    }, 350);
+    if (e.deltaY > 0) goNextPerson();
+    else goPrevPerson();
+  };
+
   if (!current) return null;
   // The tiny preview made for replies is enough for a blurred backdrop, and cheap to blur. Text and voice show their colour.
   const coloured = current.kind === "text" || current.kind === "voice";
   const backPhoto = coloured ? undefined : (current.meta?.thumb ?? (current.kind === "photo" ? current.body : current.meta?.poster));
-  const owner = current.userId === state.me.id ? state.me : state.users[current.userId];
+  const owned = current.userId === state.me.id;
+  const who = owned ? state.me : state.users[current.userId];
   return (
     <div
       ref={overlayRef}
       tabIndex={-1}
+      onWheel={onWheel}
       role="dialog"
       aria-modal="true"
-      aria-label={t("status.story.label", { name: owner?.name ?? t("common.someone") })}
+      aria-label={t("status.story.label", { name: who?.name ?? t("common.someone") })}
       className="focus-light fixed inset-0 z-[60] flex items-center justify-center outline-none md:p-6"
     >
-      {/* The backdrop: black, and on a computer the update itself, blurred, behind the card. */}
+      {/* The backdrop: black, and on a computer the update itself, blurred and darkened, behind the card. */}
       <motion.div aria-hidden className="absolute inset-0 overflow-hidden bg-black" style={{ opacity: backdrop }} onClick={requestClose}>
-        <div className="absolute inset-0 hidden opacity-45 md:block" style={{ background: coloured ? statusBackground(current.bg) : undefined }}>
+        <div className="absolute inset-0 hidden scale-110 opacity-60 md:block" style={{ background: coloured ? statusBackground(current.bg) : undefined }}>
           {backPhoto && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={backPhoto} alt="" className="size-full scale-125 object-cover blur-2xl" />
+            <img src={backPhoto} alt="" className="size-full scale-125 object-cover blur-3xl" />
           )}
         </div>
-        <div className="absolute inset-0 hidden bg-gradient-to-b from-black/40 via-black/55 to-black/70 md:block" />
+        <div className="absolute inset-0 hidden bg-black/55 md:block" />
       </motion.div>
 
       {desktop && (
@@ -251,7 +299,7 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
       <motion.div
         ref={frameRef}
         data-story-frame
-        className="relative h-dvh w-full md:h-[min(860px,92vh)] md:max-w-[440px]"
+        className="relative h-dvh w-full md:h-[86vh] md:w-[calc(86vh*9/16)]"
         style={{ y: dragY, scale: dragScale }}
         drag={desktop ? false : "y"}
         dragControls={drag}
@@ -263,20 +311,27 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
           dragged.current = true;
         }}
         onDragEnd={(_, info) => {
-          if (info.offset.y > 110 || info.velocity.y > 650) requestClose();
-          else animate(dragY, 0, spring);
+          if (fromTop.current) {
+            // From the top bar only a pull down closes; a drag up there does nothing.
+            if (info.offset.y > 110 || info.velocity.y > 650) return requestClose();
+          } else if (info.offset.y > 80 || info.velocity.y > 500) goPrevPerson();
+          else if (info.offset.y < -80 || info.velocity.y < -500) goNextPerson();
+          animate(dragY, 0, spring);
         }}
       >
         <motion.div
           className="absolute inset-0 overflow-hidden will-change-transform md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.85)]"
-          style={{ x: zx, y: zy, scale: zscale, opacity: zopacity, clipPath: clip, WebkitClipPath: clip, background: coloured ? statusBackground(current.bg) : "#000" }}
+          style={{ x: zx, y: zy, scale: zscale, opacity: zopacity, clipPath: clip, WebkitClipPath: clip, background: coloured ? statusBackground(current.bg) : "#000", borderRadius: desktop ? 28 : 0 }}
         >
           <Story
             ids={ids}
             current={current}
             present={present}
+            slide={slide}
             goNext={goNext}
             goPrev={goPrev}
+            goNextPerson={goNextPerson}
+            goPrevPerson={goPrevPerson}
             requestClose={requestClose}
             grab={grab}
             wasDragged={wasDragged}
@@ -310,13 +365,17 @@ function SideArrow({ side, label, disabled, onClick, dir }: { side: "start" | "e
   );
 }
 
-// One update on screen, inside the run it was opened in.
+// One update on screen, inside the run it was opened in. Everything about it is one card: the media or words, the bars and the
+// person along the top, and the reply bar or the viewers at the foot. Between people the whole card slides in from its side.
 function Story({
   ids,
   current,
   present,
+  slide,
   goNext,
   goPrev,
+  goNextPerson,
+  goPrevPerson,
   requestClose,
   grab,
   wasDragged,
@@ -327,8 +386,11 @@ function Story({
   ids: Id[];
   current: Status;
   present: Map<Id, Status>;
+  slide: number;
   goNext: () => void;
   goPrev: () => void;
+  goNextPerson: () => void;
+  goPrevPerson: () => void;
   requestClose: () => void;
   grab: (e: ReactPointerEvent) => void;
   wasDragged: () => boolean;
@@ -340,6 +402,7 @@ function Story({
   const { t, format: f, dir, errorText } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
+  const reduce = usePrefersReducedMotion();
   const now = useNow(30_000);
   const when = useStatusTime();
   const meId = state.me.id;
@@ -351,6 +414,7 @@ function Story({
   const [still, setStill] = useState(false);
   const [stopped, setStopped] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [replying, setReplying] = useState(false);
   const [reply, setReply] = useState("");
   const [reactOpen, setReactOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -373,7 +437,7 @@ function Story({
   const waiting = current.meta?.undecryptable === true;
   const sheetOpen = viewersOpen || confirm;
   // The story holds still while you hold it, pause it, type, react, a menu or sheet is over it, or the tab is away.
-  const holding = held || stopped || typing || answering || reactOpen || moreOpen || sheetOpen || !!menu || away;
+  const holding = held || stopped || typing || answering || replying || reactOpen || moreOpen || sheetOpen || !!menu || away;
   // The words of a text update are fitted to the card's text area, measured again once a face has loaded.
   const cardRef = useRef<HTMLDivElement>(null);
   const [card, setCard] = useState({ w: 0, h: 0 });
@@ -389,11 +453,12 @@ function Story({
   }, []);
   const fontsTick = useFontsTick();
 
-  // Escape puts away the reaction tools first, then closes. Focus stays in the viewer while it's open.
+  // Escape puts away the reply and reaction tools first, then closes. Focus stays in the viewer while it's open.
   useLayer(true, () => {
-    if (reactOpen || moreOpen) {
+    if (reactOpen || moreOpen || replying) {
       setReactOpen(false);
       setMoreOpen(false);
+      setReplying(false);
       return;
     }
     requestClose();
@@ -414,6 +479,7 @@ function Story({
     setStarted(false);
     setReactOpen(false);
     setMoreOpen(false);
+    setReplying(false);
     setAnswering(false);
   }
   useEffect(() => {
@@ -430,7 +496,7 @@ function Story({
     nextRef.current = goNext;
   });
 
-  // Text and photos run on a timer. A video runs for its own length once it's playing, and a voice update for its own.
+  // Text and photos run on a timer. A video runs for its own length (at most VIDEO_CAP_S), and a voice update for its own.
   useEffect(() => {
     if (holding || isVideo || isVoice) return;
     const begun = performance.now() - progressRef.current * STORY_MS;
@@ -462,15 +528,16 @@ function Story({
     });
     let raf = 0;
     const tick = () => {
-      if (v.duration > 0) setProgress(v.currentTime / v.duration);
+      if (v.currentTime >= VIDEO_CAP_S) return nextRef.current();
+      if (v.duration > 0) setProgress(Math.min(1, v.currentTime / Math.min(v.duration, VIDEO_CAP_S)));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [isVideo, started, holding, muted, current.id]);
 
-  // Keys: arrows step (the arrow toward the end of the line goes forward, so right in English and left in
-  // Arabic), Space pauses (or starts a video), M mutes.
+  // Keys: the arrows step (the arrow toward the end of the line goes forward, so right in English and left in Arabic), up and
+  // down move between people, Space pauses (or starts a video), M mutes.
   const onKey = (e: KeyboardEvent) => {
     if (sheetOpen || menu || e.defaultPrevented) return;
     if ((e.target as HTMLElement | null)?.closest("input, textarea")) return;
@@ -478,6 +545,8 @@ function Story({
     const back = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
     if (e.key === forward) goNext();
     else if (e.key === back) goPrev();
+    else if (e.key === "ArrowDown") goNextPerson();
+    else if (e.key === "ArrowUp") goPrevPerson();
     else if (e.key === " " && !(e.target as HTMLElement | null)?.closest("button")) {
       e.preventDefault();
       if (isVideo && !started) setStarted(true);
@@ -538,7 +607,7 @@ function Story({
     act({ type: "statusReact", statusId: current.id, userId: meId, emoji, at: Date.now() });
     setReactOpen(false);
     setMoreOpen(false);
-    setBurst({ emoji, key: Date.now() });
+    if (!reduce) setBurst({ emoji, key: Date.now() });
     setAnnounce(t("status.story.reacted", { emoji, name: first }));
   };
 
@@ -589,7 +658,9 @@ function Story({
 
   const viewers = current.viewers ?? [];
   const reactions = current.reactions ?? [];
+  const seenBy = viewers.map((v) => state.users[v.id]).filter((u): u is NonNullable<typeof u> => !!u).slice(0, 3);
   const dim = typing || reactOpen || moreOpen;
+  const hearted = current.myReaction === "❤️";
   // A picture about the card's own shape fills it; anything wider or taller shows whole, on black.
   const fit = useFit(current.meta?.w, current.meta?.h);
   const chromeHidden = still;
@@ -597,7 +668,7 @@ function Story({
   void fontsTick;
   const sticker = waiting ? undefined : current.meta?.sticker;
   // With a sticker, a text update's words take the larger space it leaves between the top bar and the reply bar.
-  const room = current.kind === "text" ? wordsBeside(sticker, stickerH, card.h, 112, 112) : null;
+  const room = current.kind === "text" ? wordsBeside(sticker, stickerH, card.h, 112, 128) : null;
   const preview = !waiting && current.kind === "text" ? current.meta?.preview : undefined;
   const collage = current.meta?.collage;
   return (
@@ -610,170 +681,173 @@ function Story({
       onPointerLeave={onUp}
       onContextMenu={(e) => e.preventDefault()}
     >
-      {/* The update itself. */}
-      {waiting && (
-        <div className="absolute inset-0 grid place-items-center px-8 py-28 text-center text-white" role="status">
-          <p className="text-[15px] text-white/75">{t("thread.waiting")}</p>
-        </div>
-      )}
-      {!waiting && current.kind === "text" && (
-        <div
-          className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden py-28"
-          style={{ paddingInline: STATUS_TEXT_INSET, ...(room ? { paddingTop: room.top, paddingBottom: room.bottom } : {}) }}
-          aria-live="polite"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={current.id}
-              className="flex w-full flex-col items-center"
-              initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
-              transition={fadeSlow}
-            >
-              {current.body && <StatusWords status={current} box={textBox(card.w, room ? room.h : card.h - 224)} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.25)]")} />}
-              {preview && (
-                <div className={cn("w-full max-w-[320px]", current.body && "mt-5")}>
-                  <StatusLinkCard preview={preview} light={light} href />
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      )}
-      {!waiting && current.kind === "photo" && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={current.id}
-          src={current.body}
-          alt={current.meta?.caption || (collage ? t("status.story.collageFrom", { name, count: collage.n }) : t("status.story.photoFrom", { name }))}
-          draggable={false}
-          data-status-photo
-          className={cn("absolute inset-0 size-full", fit)}
-        />
-      )}
-      {!waiting && isVoice && (
-        <VoiceStory
-          key={current.id}
-          status={current}
-          holding={holding}
-          muted={muted}
-          onProgress={(q) => {
-            progressRef.current = q;
-            setProgress(q);
-          }}
-          onEnded={() => nextRef.current()}
-        />
-      )}
-      {!waiting && isVideo &&
-        (started ? (
-          <video
+      <motion.div
+        key={current.userId}
+        className="absolute inset-0"
+        initial={slide ? { y: slide * 72, opacity: 0.25 } : false}
+        animate={{ y: 0, opacity: 1 }}
+        transition={reduce ? { duration: 0 } : spring}
+      >
+        {/* The update itself. */}
+        {waiting && (
+          <div className="absolute inset-0 grid place-items-center px-8 py-28 text-center text-white" role="status">
+            <p className="text-[15px] text-white/75">{t("thread.waiting")}</p>
+          </div>
+        )}
+        {!waiting && current.kind === "text" && (
+          <div
+            className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden py-28"
+            style={{ paddingInline: STATUS_TEXT_INSET, ...(room ? { paddingTop: room.top, paddingBottom: room.bottom } : {}) }}
+            aria-live="polite"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={current.id}
+                className="flex w-full flex-col items-center"
+                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
+                transition={reduce ? { duration: 0 } : fadeSlow}
+              >
+                {current.body && <StatusWords status={current} box={textBox(card.w, room ? room.h : card.h - 224)} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
+                {preview && (
+                  <div className={cn("w-full max-w-[320px]", current.body && "mt-5")}>
+                    <StatusLinkCard preview={preview} light={light} href />
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        )}
+        {!waiting && current.kind === "photo" && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             key={current.id}
-            ref={videoRef}
             src={current.body}
-            poster={current.meta?.poster}
-            playsInline
-            preload="auto"
-            onEnded={() => nextRef.current()}
-            aria-label={current.meta?.caption || t("status.story.videoFrom", { name })}
+            alt={current.meta?.caption || (collage ? t("status.story.collageFrom", { name, count: collage.n }) : t("status.story.photoFrom", { name }))}
+            draggable={false}
+            data-status-photo
             className={cn("absolute inset-0 size-full", fit)}
           />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={current.id} src={current.meta?.poster} alt="" draggable={false} className={cn("absolute inset-0 size-full", fit)} />
-        ))}
-
-      {current.kind !== "text" && !isVoice && <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[6] h-36 bg-gradient-to-b from-black/60 to-transparent" />}
-      {current.kind !== "text" && !isVoice && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-52 bg-gradient-to-t from-black/70 to-transparent" />}
-      <motion.span aria-hidden className="pointer-events-none absolute inset-0 z-[7] bg-black" initial={false} animate={{ opacity: dim ? 0.45 : 0 }} transition={fade} />
-
-      {/* Back is on the side a line starts from: the left in English, the right in Arabic. On a computer the
-          arrows beside the card do the same, so these stay out of the way of a screen reader there. */}
-      <button type="button" aria-label={t("status.story.previous")} aria-hidden={desktop || undefined} tabIndex={desktop ? -1 : undefined} className="absolute inset-y-0 start-0 z-[5] w-1/3 cursor-default outline-none" onClick={tap(goPrev)} />
-      <button type="button" aria-label={t("status.story.next")} aria-hidden={desktop || undefined} tabIndex={desktop ? -1 : undefined} className="absolute inset-y-0 end-0 z-[5] w-2/3 cursor-default outline-none" onClick={tap(goNext)} />
-
-      {/* The play button over a video's still frame. */}
-      {!waiting && isVideo && !started && (
-        <button
-          type="button"
-          data-no-hold
-          aria-label={t("status.story.playVideo")}
-          onClick={(e) => {
-            e.stopPropagation();
-            setStarted(true);
-          }}
-          className="absolute top-1/2 left-1/2 z-[8] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2.5 text-white"
-        >
-          <span className="metal-bright grid size-[68px] place-items-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-95">
-            <Play size={28} fill="currentColor" className="ms-1 rtl:-scale-x-100" />
-          </span>
-          {current.meta?.duration ? (
-            <span dir="ltr" className="glass-dark rounded-full px-2.5 py-0.5 text-[12.5px] font-medium tabular-nums">
-              {f.callDuration(Math.max(1, Math.round(current.meta.duration)))}
-            </span>
-          ) : null}
-        </button>
-      )}
-
-      {/* A question or poll sticker, where the poster put it. It takes its own taps. */}
-      {sticker && (
-        <PlacedSticker key={current.id} sticker={sticker} onHeight={setStickerH} className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
-          {sticker.kind === "question" ? (
-            <QuestionSticker prompt={sticker.prompt} mode={own ? "own" : "other"} ownerName={first} onTyping={setAnswering} onAnswer={(text) => sendReply(text, sticker.prompt)} />
+        )}
+        {!waiting && isVoice && (
+          <VoiceStory
+            key={current.id}
+            status={current}
+            holding={holding}
+            muted={muted}
+            onProgress={(q) => {
+              progressRef.current = q;
+              setProgress(q);
+            }}
+            onEnded={() => nextRef.current()}
+          />
+        )}
+        {!waiting && isVideo &&
+          (started ? (
+            <video
+              key={current.id}
+              ref={videoRef}
+              src={current.body}
+              poster={current.meta?.poster}
+              playsInline
+              preload="auto"
+              onEnded={() => nextRef.current()}
+              aria-label={current.meta?.caption || t("status.story.videoFrom", { name })}
+              className={cn("absolute inset-0 size-full", fit)}
+            />
           ) : (
-            <PollSticker sticker={sticker} mode={own ? "own" : "other"} ownerName={first} myChoice={current.myChoice} tally={current.tally} onVote={(i) => void vote(i)} onResults={() => setViewersOpen(true)} />
-          )}
-        </PlacedSticker>
-      )}
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={current.id} src={current.meta?.poster} alt="" draggable={false} className={cn("absolute inset-0 size-full", fit)} />
+          ))}
 
-      {/* The top: a segment for each of the person's updates, then who and when, and the controls. */}
-      <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-x-0 top-0 z-10">
-        <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, y: chromeHidden ? -8 : 0 }} transition={fade} className="pointer-events-auto">
-          <div className="flex gap-1 px-3 pt-[max(12px,env(safe-area-inset-top))]" aria-hidden>
-            {group.map((id, i) => (
-              <span key={id} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", light ? "bg-[#1d1b18]/22" : "bg-white/30")}>
-                <span
-                  className={cn("block h-full origin-left rounded-full rtl:origin-right", light ? "bg-[#1d1b18]" : "bg-white shadow-[0_0_6px_rgb(255_255_255/0.4)]")}
-                  style={{ transform: `scaleX(${i < mineInGroup ? 1 : i === mineInGroup ? progress : 0})` }}
-                />
+        {current.kind !== "text" && !isVoice && <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[6] h-40 bg-gradient-to-b from-black/65 to-transparent" />}
+        {current.kind !== "text" && !isVoice && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-64 bg-gradient-to-t from-black/80 to-transparent" />}
+        <motion.span aria-hidden className="pointer-events-none absolute inset-0 z-[7] bg-black" initial={false} animate={{ opacity: dim ? 0.45 : 0 }} transition={fade} />
+
+        {/* Back is the left third, on the side a line starts from: the left in English, the right in Arabic. Forward is the rest.
+            On a computer the arrows beside the card do the same, so these stay out of the way of a screen reader there. */}
+        <button type="button" aria-label={t("status.story.previous")} aria-hidden={desktop || undefined} tabIndex={desktop ? -1 : undefined} className="absolute inset-y-0 start-0 z-[5] w-[30%] cursor-default outline-none" onClick={tap(goPrev)} />
+        <button type="button" aria-label={t("status.story.next")} aria-hidden={desktop || undefined} tabIndex={desktop ? -1 : undefined} className="absolute inset-y-0 end-0 z-[5] w-[70%] cursor-default outline-none" onClick={tap(goNext)} />
+
+        {/* The play button over a video's still frame. */}
+        {!waiting && isVideo && !started && (
+          <button
+            type="button"
+            data-no-hold
+            aria-label={t("status.story.playVideo")}
+            onClick={(e) => {
+              e.stopPropagation();
+              setStarted(true);
+            }}
+            className="absolute top-1/2 left-1/2 z-[8] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2.5 text-white"
+          >
+            <span className="glass-dark grid size-[68px] place-items-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-95">
+              <Play size={28} fill="currentColor" className="ms-1 rtl:-scale-x-100" />
+            </span>
+            {current.meta?.duration ? (
+              <span dir="ltr" className="glass-dark rounded-full px-2.5 py-0.5 text-[12.5px] font-medium tabular-nums">
+                {f.callDuration(Math.max(1, Math.round(Math.min(current.meta.duration, VIDEO_CAP_S))))}
               </span>
-            ))}
-          </div>
-          <div data-no-hold className={cn("flex items-center gap-1 px-2 pt-2.5 pb-2", ink)}>
-            <Avatar name={user?.name ?? ""} hue={user?.hue ?? 0} photo={user?.photo} size={38} className="ms-1" />
-            <div className="ms-2 min-w-0 flex-1">
-              <p className="truncate text-[15px] leading-tight font-semibold">{own ? t("status.mine.title") : user?.name}</p>
-              <p suppressHydrationWarning className="mt-0.5 flex items-center gap-1.5 text-[12.5px] leading-tight opacity-80">
-                <span className="truncate">{when(current.createdAt, now)}</span>
-                <AnimatePresence>
-                  {stopped && (
-                    <motion.span key="paused" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="shrink-0 rounded-full bg-current/15 px-1.5 text-[11px] font-medium">
-                      {t("status.story.paused")}
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </p>
-            </div>
-            {isVoice && (
-              <ViewerButton label={muted ? t("status.story.unmute") : t("status.story.mute")} pressed={muted} onClick={() => setMuted((v) => !v)}>
-                {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-              </ViewerButton>
+            ) : null}
+          </button>
+        )}
+
+        {/* A question or poll sticker, where the poster put it. It takes its own taps. */}
+        {sticker && (
+          <PlacedSticker key={current.id} sticker={sticker} onHeight={setStickerH} className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
+            {sticker.kind === "question" ? (
+              <QuestionSticker prompt={sticker.prompt} mode={own ? "own" : "other"} ownerName={first} onTyping={setAnswering} onAnswer={(text) => sendReply(text, sticker.prompt)} />
+            ) : (
+              <PollSticker sticker={sticker} mode={own ? "own" : "other"} ownerName={first} myChoice={current.myChoice} tally={current.tally} onVote={(i) => void vote(i)} onResults={() => setViewersOpen(true)} />
             )}
-            {isVideo && started && (
-              <>
-                <ViewerButton label={stopped ? t("status.story.play") : t("status.story.pause")} onClick={() => setStopped((v) => !v)}>
-                  {stopped ? <Play size={19} fill="currentColor" className="rtl:-scale-x-100" /> : <Pause size={19} fill="currentColor" />}
-                </ViewerButton>
+          </PlacedSticker>
+        )}
+
+        {/* The top: a segment for each of the person's updates, then who and when, and the controls. */}
+        <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-x-0 top-0 z-10">
+          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, y: chromeHidden ? -8 : 0 }} transition={fade} className="pointer-events-auto">
+            <div className="flex gap-1 px-3 pt-[max(12px,env(safe-area-inset-top))]" aria-hidden>
+              {group.map((id, i) => (
+                <span key={id} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", light ? "bg-[#1d1b18]/22" : "bg-white/30")}>
+                  <span
+                    className={cn("block h-full origin-left rounded-full rtl:origin-right", light ? "bg-[#1d1b18]" : "bg-white shadow-[0_0_6px_rgb(255_255_255/0.4)]")}
+                    style={{ transform: `scaleX(${i < mineInGroup ? 1 : i === mineInGroup ? progress : 0})` }}
+                  />
+                </span>
+              ))}
+            </div>
+            <div data-no-hold className={cn("flex items-center gap-1 ps-2 pe-1 pt-2.5 pb-2", ink)}>
+              <Avatar name={user?.name ?? ""} hue={user?.hue ?? 0} photo={user?.photo} size={36} className="ms-1" />
+              <div className="ms-2 min-w-0 flex-1">
+                <p className={cn("truncate text-[15px] leading-tight font-semibold", !light && "drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]")}>{own ? t("status.mine.title") : user?.name}</p>
+                <p suppressHydrationWarning className="mt-0.5 flex items-center gap-1.5 text-[12.5px] leading-tight opacity-85">
+                  <span className="truncate">{when(current.createdAt, now)}</span>
+                  <AnimatePresence>
+                    {stopped && (
+                      <motion.span key="paused" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="shrink-0 rounded-full bg-current/15 px-1.5 text-[11px] font-medium">
+                        {t("status.story.paused")}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </p>
+              </div>
+              {(isVoice || (isVideo && started)) && (
                 <ViewerButton label={muted ? t("status.story.unmute") : t("status.story.mute")} pressed={muted} onClick={() => setMuted((v) => !v)}>
                   {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
                 </ViewerButton>
-              </>
-            )}
-            {own ? (
-              <ViewerButton label={t("status.story.delete")} onClick={() => setConfirm(true)}>
-                <Trash2 size={19} />
-              </ViewerButton>
-            ) : (
+              )}
+              {!waiting && (
+                <ViewerButton
+                  label={stopped ? t("status.story.play") : t("status.story.pause")}
+                  onClick={() => {
+                    if (isVideo && !started) return setStarted(true);
+                    setStopped((v) => !v);
+                  }}
+                >
+                  {stopped || (isVideo && !started) ? <Play size={19} fill="currentColor" className="rtl:-scale-x-100" /> : <Pause size={19} fill="currentColor" />}
+                </ViewerButton>
+              )}
               <ViewerButton
                 label={t("status.story.more")}
                 haspopup
@@ -784,165 +858,147 @@ function Story({
               >
                 <MoreVertical size={20} />
               </ViewerButton>
-            )}
-            <ViewerButton label={t("status.story.close")} onClick={requestClose}>
-              <X size={22} />
-            </ViewerButton>
-          </div>
-          {/* Shared again from someone else's update, and an update that names you. */}
-          {!waiting && (current.meta?.reshare || mentionsMe) && (
-            <div className="flex flex-wrap items-center gap-1.5 px-3 pb-1" data-no-hold>
-              {current.meta?.reshare && <ReshareLine name={current.meta.reshare.name} light={light} />}
-              {mentionsMe && (
-                <span data-mentioned-you className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark text-white")}>
-                  <AtSign size={13} strokeWidth={2.2} aria-hidden /> {t("status.mention.you")}
-                </span>
-              )}
+              <ViewerButton label={t("status.story.close")} onClick={requestClose}>
+                <X size={22} />
+              </ViewerButton>
             </div>
-          )}
+            {/* Shared again from someone else's update, and an update that names you. */}
+            {!waiting && (current.meta?.reshare || mentionsMe) && (
+              <div className="flex flex-wrap items-center gap-1.5 px-3 pb-1" data-no-hold>
+                {current.meta?.reshare && <ReshareLine name={current.meta.reshare.name} light={light} />}
+                {mentionsMe && (
+                  <span data-mentioned-you className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark text-white")}>
+                    <AtSign size={13} strokeWidth={2.2} aria-hidden /> {t("status.mention.you")}
+                  </span>
+                )}
+              </div>
+            )}
+          </motion.div>
         </motion.div>
-      </motion.div>
 
-      {current.kind !== "text" && current.meta?.caption && (
-        <motion.p
-          style={{ opacity: chrome }}
-          dir="auto"
-          className="pointer-events-none absolute inset-x-0 bottom-[calc(max(14px,env(safe-area-inset-bottom))+68px)] z-[8] px-6 text-center text-[15.5px] leading-snug text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.55)]"
-        >
-          {current.meta.mentions?.length ? <MentionWords text={current.meta.caption} mentions={current.meta.mentions} /> : current.meta.caption}
-        </motion.p>
-      )}
-
-      <AnimatePresence>
-        {burst && (
-          <motion.span
-            key={burst.key}
-            aria-hidden
-            className="pointer-events-none absolute bottom-28 left-1/2 z-20 -ml-7 text-[56px] leading-none"
-            initial={{ y: 0, scale: 0.5, opacity: 0 }}
-            animate={{ y: -240, scale: [0.5, 1.5, 1.2], opacity: [0, 1, 0] }}
-            transition={{ duration: 1.1, ease: "easeOut" }}
-            onAnimationComplete={() => setBurst(null)}
+        {current.kind !== "text" && current.meta?.caption && (
+          <motion.p
+            style={{ opacity: chrome }}
+            dir="auto"
+            className="pointer-events-none absolute inset-x-0 bottom-[calc(max(14px,env(safe-area-inset-bottom))+84px)] z-[8] px-6 text-center text-[15.5px] leading-snug text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.55)]"
           >
-            {burst.emoji}
-          </motion.span>
+            {current.meta.mentions?.length ? <MentionWords text={current.meta.caption} mentions={current.meta.mentions} /> : current.meta.caption}
+          </motion.p>
         )}
-      </AnimatePresence>
-      <p className="sr-only" aria-live="polite">
-        {announce}
-      </p>
 
-      {/* The foot: who has seen your own update, or the reply bar under someone else's. */}
-      <motion.div style={{ opacity: chrome }} className="absolute inset-x-0 bottom-0 z-10">
-        <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, y: chromeHidden ? 10 : 0 }} transition={fade}>
-          {own ? (
-            <div className="flex justify-center px-3 pb-[max(16px,env(safe-area-inset-bottom))]">
-              <button
-                type="button"
-                data-no-hold
-                data-viewers-button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setViewersOpen(true);
-                }}
-                aria-label={
-                  viewers.length === 0 && reactions.length === 0
-                    ? t("status.story.noViews")
-                    : reactions.length
-                      ? t("status.story.viewsAndReactions", { views: t("status.story.views", { count: viewers.length }), reactions: t("status.story.reactions", { count: reactions.length }) })
-                      : t("status.story.views", { count: viewers.length })
-                }
-                className="glass-dark flex flex-col items-center gap-0.5 rounded-[20px] px-5 pt-1.5 pb-2 text-[13.5px] font-medium whitespace-nowrap transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.97]"
-              >
-                <ChevronUp size={16} strokeWidth={2.2} className="opacity-70" aria-hidden />
-                <span className="flex items-center gap-2">
-                  <Eye size={16} aria-hidden />
-                  <span>{viewers.length === 0 ? t("status.story.noViews") : t("status.story.views", { count: viewers.length })}</span>
-                  {reactions.length > 0 && (
-                    <span aria-hidden className="flex items-center gap-1 border-s border-white/20 ps-2">
-                      <span className="tracking-[-0.2em]">{Array.from(new Set(reactions.map((r) => r.emoji))).slice(0, 3).join("")}</span>
-                      <span className="ms-1 tabular-nums">{f.number(reactions.length)}</span>
+        {/* A heart's burst: restrained, rising from the heart button, and not at all under reduced motion. */}
+        <AnimatePresence>
+          {burst && !reduce && (
+            <motion.span
+              key={burst.key}
+              aria-hidden
+              className="pointer-events-none absolute bottom-24 end-6 z-20 text-[40px] leading-none"
+              initial={{ y: 0, scale: 0.6, opacity: 0 }}
+              animate={{ y: -150, scale: [0.6, 1.25, 1], opacity: [0, 1, 0] }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              onAnimationComplete={() => setBurst(null)}
+            >
+              {burst.emoji}
+            </motion.span>
+          )}
+        </AnimatePresence>
+        <p className="sr-only" aria-live="polite">
+          {announce}
+        </p>
+
+        {/* The foot: who has seen your own update, or the reply bar under someone else's. */}
+        <motion.div style={{ opacity: chrome }} className="absolute inset-x-0 bottom-0 z-10">
+          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, y: chromeHidden ? 10 : 0 }} transition={fade}>
+            {own ? (
+              <div className="flex justify-center px-3 pb-[max(16px,env(safe-area-inset-bottom))]">
+                <button
+                  type="button"
+                  data-no-hold
+                  data-viewers-button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setViewersOpen(true);
+                  }}
+                  aria-label={
+                    viewers.length === 0 && reactions.length === 0
+                      ? t("status.story.noViews")
+                      : reactions.length
+                        ? t("status.story.viewsAndReactions", { views: t("status.story.views", { count: viewers.length }), reactions: t("status.story.reactions", { count: reactions.length }) })
+                        : t("status.story.views", { count: viewers.length })
+                  }
+                  className="glass-dark flex h-12 items-center gap-3 rounded-full ps-2 pe-4 text-[14px] font-medium whitespace-nowrap transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.97]"
+                >
+                  {seenBy.length > 0 && (
+                    <span aria-hidden className="flex -space-x-2">
+                      {seenBy.map((u, i) => (
+                        <Avatar key={`${u.id}-${i}`} name={u.name} hue={u.hue} photo={u.photo} size={28} className="ring-2 ring-black/50" />
+                      ))}
                     </span>
                   )}
-                </span>
-              </button>
-            </div>
-          ) : (
-            <div data-no-hold className="flex flex-col gap-2 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
-              {mentionsMe && onReshare && !reactOpen && !moreOpen && !waiting && (
-                <div className="flex justify-center">
-                  <button
-                    type="button"
-                    data-reshare
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onReshare(current);
-                    }}
-                    className="glass-dark inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.97]"
-                  >
-                    <Repeat2 size={17} strokeWidth={2} aria-hidden /> {t("status.reshare.button")}
-                  </button>
-                </div>
-              )}
-              <AnimatePresence>
-                {moreOpen && (
-                  <motion.div key="more" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={spring}>
-                    <EmojiPanel onPick={react} />
-                  </motion.div>
-                )}
-                {reactOpen && !moreOpen && (
-                  <motion.div
-                    key="quick"
-                    role="group"
-                    aria-label={t("status.story.quick")}
-                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
-                    transition={spring}
-                    className="glass-dark mx-auto flex items-center gap-0.5 rounded-full p-1.5"
-                  >
-                    {STATUS_REACTIONS.map((emoji, i) => (
-                      <motion.button
-                        key={emoji}
-                        type="button"
-                        aria-label={t("status.story.reactWith", { emoji })}
-                        aria-pressed={current.myReaction === emoji}
-                        initial={{ opacity: 0, y: 8, scale: 0.6 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ ...spring, delay: 0.02 * i }}
-                        onClick={() => react(emoji)}
-                        className={cn(
-                          "grid size-11 place-items-center rounded-full text-[25px] leading-none transition-[transform,background-color] duration-150 hover:scale-110 hover:bg-white/12 active:scale-90",
-                          current.myReaction === emoji && "bg-white/20",
-                        )}
-                      >
-                        {emoji}
-                      </motion.button>
-                    ))}
+                  <span>{viewers.length === 0 ? t("status.story.noViews") : t("status.story.seenBy")}</span>
+                  {viewers.length > 0 && <span className="tabular-nums opacity-85">{f.number(viewers.length)}</span>}
+                  <ChevronUp size={16} strokeWidth={2.2} className="opacity-70" aria-hidden />
+                </button>
+              </div>
+            ) : (
+              <div data-no-hold className="flex flex-col gap-2.5 px-3 pb-[max(16px,env(safe-area-inset-bottom))]">
+                {mentionsMe && onReshare && !reactOpen && !moreOpen && !replying && !waiting && (
+                  <div className="flex justify-center">
                     <button
                       type="button"
-                      aria-label={t("status.story.moreReactions")}
-                      onClick={() => setMoreOpen(true)}
-                      className="ms-0.5 grid size-11 place-items-center rounded-full bg-white/12 transition-colors hover:bg-white/20"
+                      data-reshare
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onReshare(current);
+                      }}
+                      className="glass-dark inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.97]"
                     >
-                      <Plus size={20} />
+                      <Repeat2 size={17} strokeWidth={2} aria-hidden /> {t("status.reshare.button")}
                     </button>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
-              <form
-                className="flex items-center gap-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const text = reply.trim();
-                  if (!text) return;
-                  setReply("");
-                  setReactOpen(false);
-                  (document.activeElement as HTMLElement | null)?.blur();
-                  void sendReply(text);
-                }}
-              >
-                <div className="glass-dark flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full ps-1.5 pe-4 transition-colors focus-within:bg-black/55">
+                <AnimatePresence>
+                  {moreOpen && (
+                    <motion.div key="more" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={spring}>
+                      <EmojiPanel onPick={react} />
+                    </motion.div>
+                  )}
+                  {reactOpen && !moreOpen && (
+                    <motion.div
+                      key="quick"
+                      role="group"
+                      aria-label={t("status.story.quick")}
+                      initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                      transition={spring}
+                      className="glass-dark mx-auto flex items-center gap-0.5 rounded-full p-1.5"
+                    >
+                      {STATUS_REACTIONS.map((emoji, i) => (
+                        <motion.button
+                          key={emoji}
+                          type="button"
+                          aria-label={t("status.story.reactWith", { emoji })}
+                          aria-pressed={current.myReaction === emoji}
+                          initial={{ opacity: 0, y: 8, scale: 0.6 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{ ...spring, delay: 0.02 * i }}
+                          onClick={() => react(emoji)}
+                          className={cn(
+                            "grid size-11 place-items-center rounded-full text-[25px] leading-none transition-[transform,background-color] duration-150 hover:scale-110 hover:bg-white/12 active:scale-90",
+                            current.myReaction === emoji && "bg-white/20",
+                          )}
+                        >
+                          {emoji}
+                        </motion.button>
+                      ))}
+                      <button type="button" aria-label={t("status.story.moreReactions")} onClick={() => setMoreOpen(true)} className="ms-0.5 grid size-11 place-items-center rounded-full bg-white/12 transition-colors hover:bg-white/20">
+                        <Plus size={20} />
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     data-react-toggle
@@ -952,91 +1008,132 @@ function Story({
                       setMoreOpen(false);
                       setReactOpen((v) => !v);
                     }}
-                    className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-white/80 transition-colors hover:bg-white/12 hover:text-white"
+                    className="glass-dark grid size-12 shrink-0 place-items-center rounded-full text-white/90 transition-colors hover:bg-black/55"
                   >
                     {current.myReaction ? <span className="text-[20px] leading-none">{current.myReaction}</span> : <Smile size={21} strokeWidth={1.8} />}
                   </button>
-                  <input
-                    value={reply}
-                    onChange={(e) => setReply(e.target.value)}
-                    onFocus={() => {
-                      setTyping(true);
-                      setReactOpen(true);
-                    }}
-                    onBlur={() => setTyping(false)}
-                    placeholder={t("status.story.replyTo", { name: first })}
-                    dir="auto"
-                    className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-white/60"
-                    aria-label={t("status.story.replyLabel")}
-                    maxLength={4000}
-                  />
+                  {replying ? (
+                    <form
+                      className="glass-dark flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full ps-4 pe-1.5"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const text = reply.trim();
+                        if (!text) return;
+                        setReply("");
+                        setReactOpen(false);
+                        setReplying(false);
+                        (document.activeElement as HTMLElement | null)?.blur();
+                        void sendReply(text);
+                      }}
+                    >
+                      <input
+                        autoFocus
+                        value={reply}
+                        onChange={(e) => setReply(e.target.value)}
+                        onFocus={() => setTyping(true)}
+                        onBlur={() => {
+                          setTyping(false);
+                          if (!reply.trim()) setReplying(false);
+                        }}
+                        placeholder={t("status.story.replyTo", { name: first })}
+                        dir="auto"
+                        className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-white/60"
+                        aria-label={t("status.story.replyLabel")}
+                        maxLength={4000}
+                      />
+                      <motion.button
+                        type="submit"
+                        aria-label={t("status.story.sendReply")}
+                        disabled={!reply.trim()}
+                        animate={{ scale: reply.trim() ? 1 : 0.92, opacity: reply.trim() ? 1 : 0.55 }}
+                        transition={spring}
+                        className="metal-bright grid size-10 shrink-0 place-items-center rounded-full"
+                      >
+                        <Send size={17} className="rtl:-scale-x-100" />
+                      </motion.button>
+                    </form>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setReplying(true)}
+                      aria-label={t("status.story.replyTo", { name: first })}
+                      className="glass-dark flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full px-5 text-start text-[15px] text-white/85 transition-colors hover:bg-black/55"
+                    >
+                      <MessageCircle size={17} strokeWidth={1.9} className="shrink-0 opacity-80" aria-hidden />
+                      <span className="truncate">{t("status.story.replyPill")}</span>
+                    </button>
+                  )}
+                  <motion.button
+                    type="button"
+                    aria-label={t("status.story.reactWith", { emoji: "❤️" })}
+                    aria-pressed={hearted}
+                    whileTap={reduce ? undefined : { scale: 0.82 }}
+                    onClick={() => react("❤️")}
+                    className="glass-dark grid size-12 shrink-0 place-items-center rounded-full transition-colors hover:bg-black/55"
+                  >
+                    <Heart size={22} strokeWidth={2} className={cn("transition-colors duration-200", hearted ? "fill-[#ff4d6d] text-[#ff4d6d]" : "text-white")} aria-hidden />
+                  </motion.button>
                 </div>
-                <motion.button
-                  type="submit"
-                  aria-label={t("status.story.sendReply")}
-                  disabled={!reply.trim()}
-                  animate={{ scale: reply.trim() ? 1 : 0.92, opacity: reply.trim() ? 1 : 0.55 }}
-                  transition={spring}
-                  className="metal-bright grid size-12 shrink-0 place-items-center rounded-full"
-                >
-                  <Send size={18} className="rtl:-scale-x-100" />
-                </motion.button>
-              </form>
-            </div>
-          )}
+              </div>
+            )}
+          </motion.div>
         </motion.div>
-      </motion.div>
 
-      <ActionMenu
-        open={!!menu}
-        onClose={() => setMenu(null)}
-        anchor={menu}
-        layer="z-[75]"
-        title={name}
-        items={[
-          mutedPerson
-            ? {
-                key: "unmute",
-                label: t("status.unmute"),
-                icon: Bell,
-                onSelect: () => {
-                  act({ type: "muteUpdates", userId: current.userId, value: false });
-                  toast(t("status.unmutedToast", { name: first }));
-                },
-              }
-            : {
-                key: "mute",
-                label: t("status.mute"),
-                icon: BellOff,
-                onSelect: () => {
-                  act({ type: "muteUpdates", userId: current.userId, value: true });
-                  toast(t("status.mutedToast", { name: first }));
-                },
-              },
-          { key: "message", label: t("status.story.message", { name: first }), icon: MessageCircle, onSelect: () => void message() },
-        ]}
-      />
-      {own && <ViewersSheet open={viewersOpen} onClose={() => setViewersOpen(false)} status={current} />}
-      <Sheet open={confirm} onClose={() => setConfirm(false)} title={t("status.story.deleteTitle")} layer="z-[70]">
-        <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("status.story.deleteBody")}</p>
-          <div className="grid grid-cols-2 gap-2.5">
-            <Button variant="glass" onClick={() => setConfirm(false)}>
-              {t("common.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
-                setConfirm(false);
-                act({ type: "removeStatus", id: current.id });
-                toast(t("status.story.deleted"));
-              }}
-            >
-              <Trash2 size={16} /> {t("common.delete")}
-            </Button>
+        <ActionMenu
+          open={!!menu}
+          onClose={() => setMenu(null)}
+          anchor={menu}
+          layer="z-[75]"
+          title={name}
+          items={
+            own
+              ? [{ key: "delete", label: t("status.story.delete"), icon: Trash2, onSelect: () => setConfirm(true) }]
+              : [
+                  mutedPerson
+                    ? {
+                        key: "unmute",
+                        label: t("status.unmute"),
+                        icon: Bell,
+                        onSelect: () => {
+                          act({ type: "muteUpdates", userId: current.userId, value: false });
+                          toast(t("status.unmutedToast", { name: first }));
+                        },
+                      }
+                    : {
+                        key: "mute",
+                        label: t("status.mute"),
+                        icon: BellOff,
+                        onSelect: () => {
+                          act({ type: "muteUpdates", userId: current.userId, value: true });
+                          toast(t("status.mutedToast", { name: first }));
+                        },
+                      },
+                  { key: "message", label: t("status.story.message", { name: first }), icon: MessageCircle, onSelect: () => void message() },
+                ]
+          }
+        />
+        {own && <ViewersSheet open={viewersOpen} onClose={() => setViewersOpen(false)} status={current} />}
+        <Sheet open={confirm} onClose={() => setConfirm(false)} title={t("status.story.deleteTitle")} layer="z-[70]">
+          <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
+            <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("status.story.deleteBody")}</p>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Button variant="glass" onClick={() => setConfirm(false)}>
+                {t("common.cancel")}
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => {
+                  setConfirm(false);
+                  act({ type: "removeStatus", id: current.id });
+                  toast(t("status.story.deleted"));
+                }}
+              >
+                <Trash2 size={16} /> {t("common.delete")}
+              </Button>
+            </div>
           </div>
-        </div>
-      </Sheet>
+        </Sheet>
+      </motion.div>
     </div>
   );
 }
@@ -1073,7 +1170,7 @@ function ViewerButton({ label, pressed, haspopup, onClick, children }: { label: 
         e.stopPropagation();
         onClick(e);
       }}
-      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 hover:bg-current/10 active:scale-[0.92] focus-light"
+      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)] transition-[background-color,transform] duration-150 hover:bg-current/10 active:scale-[0.92] focus-light"
     >
       {children}
     </button>

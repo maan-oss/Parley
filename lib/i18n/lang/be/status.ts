@@ -146,7 +146,6 @@ export const be: Translation<typeof en> = {
   "mine.failed": "Не ўдалося адправіць. Націсніце, каб паспрабаваць яшчэ раз",
   "mine.retryLabel": "Мой статус: абнаўленне не адправілася. Паспрабуйце яшчэ раз",
   "mine.discard": "Адкінуць абнаўленне, якое не адправілася",
-  "empty.add": "Дадаць статус",
   "time.justNow": "Толькі што",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Зачыніць без адпраўкі",
@@ -253,4 +252,9 @@ export const be: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Ваша гісторыя",
+  "empty.addStory": "Дадаць гісторыю",
+  "story.replyPill": "Адправіць паведамленне",
+  "story.seenBy": "Праглядзелі",
+  "compose.tools": "Інструменты гісторыі",
 };

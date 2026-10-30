@@ -1,0 +1,176 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BellOff, Plus } from "lucide-react";
+import { channelOverview, followChannelAction } from "@/app/channel-actions";
+import { answered } from "@/lib/i18n/errors";
+import { cn } from "@/lib/cn";
+import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
+import { useApp } from "./provider";
+import { useI18n } from "./i18n";
+import { Button, SectionLabel } from "./ui";
+import { SearchField } from "./pickers";
+import { ChannelAvatar } from "./channel-parts";
+import { useOpenCreate } from "./channel-context";
+
+// The list is read again this often while the page is in view, so new posts and unread counts show without a reload.
+const LIST_POLL_MS = 30_000;
+
+// A channel I follow: its mark, name, newest post and when, and a dot while there are posts I haven't read.
+function FollowingRow({ channel, selected }: { channel: FollowedChannel; selected: boolean }) {
+  const { t, format } = useI18n();
+  const unread = channel.unread > 0;
+  const preview = channel.last ? channel.last.body || t("channels.picture") : t("channels.noPosts");
+  return (
+    <Link
+      data-nav
+      href={`/channels/${channel.id}`}
+      aria-current={selected ? "page" : undefined}
+      className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.04]", selected && "bg-foreground/[0.07]")}
+    >
+      <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
+      <span className="min-w-0 flex-1">
+        <span className="flex items-baseline gap-2">
+          <span className={cn("min-w-0 flex-1 truncate text-[15px]", unread ? "font-semibold" : "font-medium")} dir="auto">
+            {channel.name}
+          </span>
+          {channel.last && (
+            <time
+              dateTime={new Date(channel.last.at).toISOString()}
+              suppressHydrationWarning
+              className={cn("shrink-0 text-[12px] tabular-nums", unread ? "font-semibold text-(--fresh-ink)" : "text-muted-foreground")}
+            >
+              {format.listTime(channel.last.at)}
+            </time>
+          )}
+        </span>
+        <span className="mt-0.5 flex items-center gap-2">
+          <span className="min-w-0 flex-1 truncate text-[13.5px] text-muted-foreground" dir="auto">
+            {preview}
+          </span>
+          {channel.muted && (
+            <span role="img" aria-label={t("channels.muted")} title={t("channels.muted")} className="shrink-0 text-muted-foreground">
+              <BellOff size={13} aria-hidden />
+            </span>
+          )}
+          {unread && <span role="img" aria-label={t("channels.unread")} title={t("channels.unread")} className="size-[9px] shrink-0 rounded-full bg-(--badge)" />}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+// A channel I could follow, with a Follow button. The name opens its page, where its posts are only for followers.
+function DiscoverRow({ channel, onFollow }: { channel: ChannelInfo; onFollow: (channel: ChannelInfo) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex items-center gap-3 rounded-[20px] px-3 py-2.5">
+      <Link data-nav href={`/channels/${channel.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+        <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-medium" dir="auto">
+            {channel.name}
+          </span>
+          <span className="block truncate text-[13px] text-muted-foreground" dir="auto">
+            {channel.description || t("channels.followers", { count: channel.followers })}
+          </span>
+        </span>
+      </Link>
+      <Button data-nav size="sm" variant="glass" onClick={() => onFollow(channel)} className="shrink-0">
+        <Plus size={15} strokeWidth={2} aria-hidden />
+        {t("channels.follow")}
+      </Button>
+    </div>
+  );
+}
+
+// The left column on a computer and the whole page on a phone: a button to make a channel, a name filter, then the channels I
+// follow and the ones I could. Up and down move between the rows.
+export function ChannelList({ selectedId }: { selectedId?: string }) {
+  const pathname = usePathname();
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const openCreate = useOpenCreate();
+  const [overview, setOverview] = useState<ChannelOverview | null>(null);
+  const [query, setQuery] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const load = useCallback(async () => {
+    const res = await answered(() => channelOverview());
+    if (res.ok) setOverview(res.overview);
+  }, []);
+
+  // Read again when the page changes (a channel opened, one made) and on a timer while the page is in view.
+  useEffect(() => {
+    void load();
+  }, [load, pathname]);
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void load();
+    }, LIST_POLL_MS);
+    return () => window.clearInterval(timer);
+  }, [load]);
+
+  const follow = async (channel: ChannelInfo) => {
+    const res = await answered(() => followChannelAction(channel.id, true));
+    if (!res.ok) return toast(errorText(res));
+    toast(t("channels.feed.followed", { name: channel.name }));
+    void load();
+  };
+
+  const q = query.trim().toLowerCase();
+  const matches = (name: string) => !q || name.toLowerCase().includes(q);
+  const following = (overview?.following ?? []).filter((c) => matches(c.name));
+  const discover = (overview?.discover ?? []).filter((c) => matches(c.name));
+  const loaded = overview !== null;
+  const followingEmpty = loaded && !q && overview.following.length === 0;
+  const discoverEmpty = loaded && !q && overview.discover.length === 0;
+  const nothingMatches = loaded && !!q && following.length === 0 && discover.length === 0;
+
+  // Up and down move focus between the rows (and the filter's arrow down reaches the first one).
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const items = [...(listRef.current?.querySelectorAll<HTMLElement>("[data-nav]") ?? [])];
+    if (items.length === 0) return;
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    e.preventDefault();
+    if (at < 0) return items[0].focus();
+    const next = e.key === "ArrowDown" ? Math.min(at + 1, items.length - 1) : Math.max(at - 1, 0);
+    items[next].focus();
+  };
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col" onKeyDown={onKeyDown}>
+      <header className="px-4 pt-[calc(env(safe-area-inset-top)+12px)] pb-3 md:px-5 md:pt-6">
+        <h1 className="text-[22px] leading-tight font-bold tracking-[-0.02em]">{t("channels.title")}</h1>
+      </header>
+      <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-5">
+        <Button variant="glass" className="w-full" onClick={openCreate}>
+          <Plus size={16} strokeWidth={2} aria-hidden />
+          {t("channels.create")}
+        </Button>
+        <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
+      </div>
+      <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
+        <SectionLabel>{t("channels.following")}</SectionLabel>
+        <div className="flex flex-col gap-0.5">
+          {following.map((c) => (
+            <FollowingRow key={c.id} channel={c} selected={c.id === selectedId} />
+          ))}
+        </div>
+        {followingEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.followingEmpty")}</p>}
+
+        <SectionLabel className="pt-5">{t("channels.discover")}</SectionLabel>
+        <div className="flex flex-col gap-0.5">
+          {discover.map((c) => (
+            <DiscoverRow key={c.id} channel={c} onFollow={follow} />
+          ))}
+        </div>
+        {discoverEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.discoverEmpty")}</p>}
+        {nothingMatches && <p className="px-4 pt-2 text-[14px] text-muted-foreground">{t("channels.noMatch", { query: query.trim() })}</p>}
+      </div>
+    </div>
+  );
+}

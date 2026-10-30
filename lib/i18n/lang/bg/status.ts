@@ -122,7 +122,6 @@ export const bg: Translation<typeof en> = {
   "mine.failed": "Не можа да се изпрати. Докоснете, за да опитате отново",
   "mine.retryLabel": "Моят статус: една актуализация не беше изпратена. Опитайте отново",
   "mine.discard": "Отхвърли актуализацията, която не беше изпратена",
-  "empty.add": "Добавете статус",
   "time.justNow": "Току-що",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Затвори без споделяне",
@@ -229,4 +228,9 @@ export const bg: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Вашата история",
+  "empty.addStory": "Добавяне на история",
+  "story.replyPill": "Изпращане на съобщение",
+  "story.seenBy": "Гледано от",
+  "compose.tools": "Инструменти за историята",
 };

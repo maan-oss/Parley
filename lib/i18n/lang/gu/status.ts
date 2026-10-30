@@ -122,7 +122,6 @@ export const gu: Translation<typeof en> = {
   "mine.failed": "મોકલી શકાયું નહીં. ફરી પ્રયાસ કરવા માટે ટૅપ કરો",
   "mine.retryLabel": "મારું સ્ટેટસ: એક અપડેટ મોકલાયું નહીં. ફરી પ્રયાસ કરો",
   "mine.discard": "જે અપડેટ મોકલાયું નહીં તે કાઢી નાખો",
-  "empty.add": "સ્ટેટસ ઉમેરો",
   "time.justNow": "હમણાં જ",
   "time.dayAt": "{day}, {time}",
   "compose.close": "શેર કર્યા વગર બંધ કરો",
@@ -229,4 +228,9 @@ export const gu: Translation<typeof en> = {
   "collage.tooMany": "કૉલાજમાં વધુમાં વધુ {max} ફોટા હોઈ શકે છે.",
   "collage.needTwo": "કૉલાજ માટે {min} થી {max} ફોટા પસંદ કરો.",
   "sticker.onlyYou": "પરિણામ ફક્ત તમે જ જોશો",
+  "strip.yourStory": "તમારી સ્ટોરી",
+  "empty.addStory": "સ્ટોરી ઉમેરો",
+  "story.replyPill": "સંદેશ મોકલો",
+  "story.seenBy": "જોનારા",
+  "compose.tools": "સ્ટોરીના સાધનો",
 };

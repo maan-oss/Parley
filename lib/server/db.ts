@@ -660,6 +660,59 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS feedback_time ON feedback(kind, created_at);
 
+  -- Channels (lib/server/channels.ts): one-way feeds that people follow. A post is read by the server, so it is not
+  -- end-to-end encrypted, as a chat is. visibility: 'discoverable' (listed in Discover) or 'link' (found by its link only).
+  CREATE TABLE IF NOT EXISTS channels (
+    id TEXT PRIMARY KEY,
+    owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    visibility TEXT NOT NULL DEFAULT 'discoverable',
+    hue BIGINT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS channels_owner ON channels(owner_id);
+  CREATE INDEX IF NOT EXISTS channels_discover ON channels(visibility, created_at);
+
+  -- Who follows a channel. The owner has a row too. seen_at: posts made after it are unread for the follower.
+  CREATE TABLE IF NOT EXISTS channel_follows (
+    channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    muted BOOLEAN NOT NULL DEFAULT FALSE,
+    seen_at BIGINT NOT NULL,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (channel_id, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS channel_follows_user ON channel_follows(user_id);
+
+  -- Posts. media is the id of a picture uploaded with PUT /media/<id>; one picture is on one post only.
+  CREATE TABLE IF NOT EXISTS channel_posts (
+    id TEXT PRIMARY KEY,
+    channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
+    body TEXT NOT NULL DEFAULT '',
+    media TEXT,
+    created_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS channel_posts_channel ON channel_posts(channel_id, created_at);
+  CREATE UNIQUE INDEX IF NOT EXISTS channel_posts_media ON channel_posts(media) WHERE media IS NOT NULL;
+
+  -- Reactions: one row per person, post and emoji, so a person can use several emoji on one post.
+  CREATE TABLE IF NOT EXISTS channel_reactions (
+    post_id TEXT NOT NULL REFERENCES channel_posts(id) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    emoji TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (post_id, user_id, emoji)
+  );
+
+  -- Reports of a channel, for the Parley team to review. The owner is not told who reported it.
+  CREATE TABLE IF NOT EXISTS channel_reports (
+    channel_id TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,
+    reporter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (channel_id, reporter_id)
+  );
+
 `;
 
 let migrated: Promise<void> | undefined;

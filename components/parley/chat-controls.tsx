@@ -142,6 +142,15 @@ export function useChatDecisions({ onGone }: { onGone?: (chat: Chat) => void } =
     toast(t("info.delete.done"));
     onGone?.(chat);
   };
+  // Several chats at once (the chat list's select mode): the same steps for each, with one line saying how many went.
+  const removeMany = (chats: Chat[]) => {
+    for (const chat of chats) {
+      if (chat.kind !== "direct" && !chat.exited) act({ type: "exit", chatId: chat.id, userId: state.me.id, message: null });
+      act({ type: "remove", chatId: chat.id });
+      onGone?.(chat);
+    }
+    if (chats.length) toast(t("chats.select.deleted", { count: chats.length }));
+  };
   const archive = (chat: Chat): Choice => ({
     key: "archive",
     icon: Archive,
@@ -260,6 +269,7 @@ export function useChatDecisions({ onGone }: { onGone?: (chat: Chat) => void } =
     clear: (chat: Chat) => setAsk({ kind: "clear", chatId: chat.id }),
     exit: (chat: Chat) => setAsk({ kind: "exit", chatId: chat.id }),
     remove: (chat: Chat) => setAsk({ kind: "delete", chatId: chat.id }),
+    removeMany,
     report: (chat: Chat) => setReport({ chatId: chat.id, then: null }),
     exportChat: (chat: Chat) => setExporting({ chatId: chat.id, thenClear: false }),
     sheets: (

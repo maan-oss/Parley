@@ -122,7 +122,6 @@ export const rw: Translation<typeof en> = {
   "mine.failed": "Ntibyoherejwe. Kanda ugerageze ongera",
   "mine.retryLabel": "Status yanjye: amakuru ntiyoherejwe. Ongera ugerageze",
   "mine.discard": "Kuraho amakuru atoherejwe",
-  "empty.add": "Ongeraho status",
   "time.justNow": "Nonaha",
   "time.dayAt": "{day}, saa {time}",
   "compose.close": "Funga udasangije",
@@ -229,4 +228,9 @@ export const rw: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Inkuru yawe",
+  "empty.addStory": "Ongeraho inkuru",
+  "story.replyPill": "Ohereza ubutumwa",
+  "story.seenBy": "Yarebwe na",
+  "compose.tools": "Ibikoresho by'inkuru",
 };

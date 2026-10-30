@@ -3,18 +3,20 @@ import type { Transition } from "motion/react";
 // The one set of springs, durations and curve the whole app moves with. The CSS side of the same tokens is in
 // app/globals.css (--ease-out, --dur-fast/base/slow). ui.tsx passes these on, so screens import them from there.
 
-// Seconds, to match --dur-fast, --dur-base and --dur-slow.
-export const DUR = { fast: 0.15, base: 0.2, slow: 0.3 } as const;
+// Seconds, to match --dur-fast, --dur-base and --dur-slow. WhatsApp moves in 0.08 to 0.3 s with no bounce, so the
+// whole app does too: short eased moves that land flat.
+export const DUR = { fast: 0.12, base: 0.18, slow: 0.26 } as const;
 // The curve behind every timed transition: quick out of the gate, a long soft landing.
 export const EASE = [0.22, 1, 0.36, 1] as const;
 export const EASE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-// Everything that moves into place: sheets, menus, banners, pickers, list rows, pills, the tab bar.
-export const spring: Transition = { type: "spring", stiffness: 520, damping: 42, mass: 0.8 };
-// Small things that pop: a reaction, a tick, a count appearing.
-export const popSpring: Transition = { type: "spring", stiffness: 700, damping: 32, mass: 0.7 };
+// Everything that moves into place: sheets, menus, banners, pickers, list rows, pills, the tab bar. A short eased slide
+// with no overshoot, as WhatsApp's panels and menus move.
+export const spring: Transition = { duration: DUR.base + 0.04, ease: EASE };
+// Small things that pop: a reaction, a tick, a count appearing. Quicker still, and no overshoot.
+export const popSpring: Transition = { duration: DUR.fast + 0.02, ease: EASE };
 // A pane changing width (the chat list folding away or being dragged).
-export const paneSpring: Transition = { type: "spring", stiffness: 420, damping: 46, mass: 0.9 };
+export const paneSpring: Transition = { duration: DUR.slow, ease: EASE };
 // Fades and colour changes, and the quicker exit that goes with them.
 export const fade: Transition = { duration: DUR.base, ease: EASE };
 export const fadeFast: Transition = { duration: DUR.fast, ease: EASE };

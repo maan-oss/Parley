@@ -11,10 +11,10 @@ import { Avatar, Button, SectionLabel, Sheet, Tick } from "./ui";
 
 // Making or changing a chat folder: its name and the chats in it. Deleting is asked for by the caller (onDelete),
 // which confirms first.
-export function FolderSheet({ open, onClose, folder, onDelete }: { open: boolean; onClose: () => void; folder: ChatFolder | null; onDelete: (folder: ChatFolder) => void }) {
+export function FolderSheet({ open, onClose, folder, onDelete, layer }: { open: boolean; onClose: () => void; folder: ChatFolder | null; onDelete: (folder: ChatFolder) => void; layer?: string }) {
   const { t } = useI18n();
   return (
-    <Sheet open={open} onClose={onClose} title={folder ? t("chats.folders.edit") : t("chats.folders.new")}>
+    <Sheet open={open} onClose={onClose} title={folder ? t("chats.folders.edit") : t("chats.folders.new")} layer={layer}>
       {open && <FolderForm folder={folder} onClose={onClose} onDelete={onDelete} />}
     </Sheet>
   );
@@ -125,6 +125,95 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
           <Trash2 size={16} aria-hidden /> {t("chats.folders.delete")}
         </Button>
       )}
+    </div>
+  );
+}
+
+// Adds a chat to folders, or takes it out of them: a tick list of the person's folders, saved to the same folder list the
+// Folders sheet saves. With no folders yet it says so, and offers New folder (a folder sheet over this one).
+export function AddToFolderSheet({ chatId, onClose }: { chatId: Id | null; onClose: () => void }) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={!!chatId} onClose={onClose} title={t("chats.folders.addTo")}>
+      {chatId && <AddToFolderForm chatId={chatId} onClose={onClose} />}
+    </Sheet>
+  );
+}
+
+function AddToFolderForm({ chatId, onClose }: { chatId: Id; onClose: () => void }) {
+  const { state, act, toast } = useApp();
+  const { t } = useI18n();
+  const [picked, setPicked] = useState<Id[]>(() => state.folders.filter((f) => f.chatIds.includes(chatId)).map((f) => f.id));
+  const [newOpen, setNewOpen] = useState(false);
+
+  const toggle = (id: Id) => setPicked((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
+  const save = () => {
+    const folders = state.folders.map((f) => {
+      const has = f.chatIds.includes(chatId);
+      const want = picked.includes(f.id);
+      if (has === want) return f;
+      return { ...f, chatIds: want ? [...f.chatIds, chatId] : f.chatIds.filter((x) => x !== chatId) };
+    });
+    if (folders.some((f, i) => f !== state.folders[i])) {
+      act({ type: "folders", folders });
+      toast(t("chats.folders.saved"));
+    }
+    onClose();
+  };
+
+  return (
+    <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
+      {state.folders.length === 0 ? (
+        <div className="flex flex-col items-start gap-3 px-1">
+          <p className="text-[14px] leading-relaxed text-muted-foreground">{t("chats.folders.addToNone")}</p>
+          <Button variant="glass" size="sm" onClick={() => setNewOpen(true)}>
+            {t("chats.folders.new")}
+          </Button>
+        </div>
+      ) : (
+        <>
+          <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("chats.folders.addToHint")}</p>
+          <ul role="list" className="flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
+            {state.folders.map((f) => {
+              const on = picked.includes(f.id);
+              // A folder that is full (MAX_FOLDER_CHATS) can't take this chat; one it is already in can still let it go.
+              const full = !on && f.chatIds.length >= MAX_FOLDER_CHATS;
+              return (
+                <li key={f.id}>
+                  <button
+                    type="button"
+                    role="checkbox"
+                    aria-checked={on}
+                    disabled={full}
+                    onClick={() => toggle(f.id)}
+                    className="glass flex w-full items-center gap-3 rounded-[18px] px-4 py-3 text-start transition-transform duration-base active:scale-[0.985] disabled:opacity-45"
+                  >
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-medium" dir="auto">{f.name}</span>
+                    <span
+                      aria-hidden
+                      className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border", on ? "metal border-transparent text-(--metal-text)" : "border-foreground/25")}
+                    >
+                      <Tick on={on} size={14} strokeWidth={2.4} />
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <button type="button" onClick={() => setNewOpen(true)} className="self-start rounded-full px-1 text-[14px] font-medium text-foreground underline-offset-4 hover:underline">
+            {t("chats.folders.new")}
+          </button>
+        </>
+      )}
+      <div className="mt-1 grid grid-cols-2 gap-2.5">
+        <Button variant="glass" onClick={onClose}>
+          {t("common.cancel")}
+        </Button>
+        <Button disabled={state.folders.length === 0} onClick={save}>
+          {t("common.save")}
+        </Button>
+      </div>
+      <FolderSheet open={newOpen} onClose={() => setNewOpen(false)} folder={null} onDelete={() => {}} layer="z-[60]" />
     </div>
   );
 }

@@ -122,7 +122,6 @@ export const zu: Translation<typeof en> = {
   "mine.failed": "Akukwazanga ukuthumela. Thepha ukuze uzame futhi",
   "mine.retryLabel": "Isimo sami: isibuyekezo asithumelanga. Zama futhi",
   "mine.discard": "Lahla isibuyekezo esingazange sithunyelwe",
-  "empty.add": "Engeza isimo",
   "time.justNow": "Manje nje",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Vala ungabelanga",
@@ -229,4 +228,9 @@ export const zu: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Indaba yakho",
+  "empty.addStory": "Engeza indaba",
+  "story.replyPill": "Thumela umyalezo",
+  "story.seenBy": "Ibonwe yi",
+  "compose.tools": "Amathuluzi endaba",
 };

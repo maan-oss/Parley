@@ -122,7 +122,6 @@ export const ur: Translation<typeof en> = {
   "mine.failed": "بھیجا نہیں جا سکا۔ دوبارہ کوشش کے لیے ٹیپ کریں",
   "mine.retryLabel": "میرا اسٹیٹس: ایک اپ ڈیٹ نہیں بھیجی جا سکی۔ دوبارہ کوشش کریں",
   "mine.discard": "وہ اپ ڈیٹ ہٹا دیں جو نہیں بھیجی جا سکی",
-  "empty.add": "اسٹیٹس شامل کریں",
   "time.justNow": "ابھی",
   "time.dayAt": "{day}، {time}",
   "compose.close": "شیئر کیے بغیر بند کریں",
@@ -229,4 +228,9 @@ export const ur: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "آپ کی اسٹوری",
+  "empty.addStory": "اسٹوری شامل کریں",
+  "story.replyPill": "پیغام بھیجیں",
+  "story.seenBy": "دیکھنے والے",
+  "compose.tools": "اسٹوری کے ٹولز",
 };

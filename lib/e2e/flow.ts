@@ -7,6 +7,7 @@ import { linkPreviewFor } from "@/app/actions";
 import { ENVELOPE_VERSION, encryptsKind, clearMeta, isGroupCipher, type Payload, type PayloadMedia } from "./envelope";
 import { openGroupMessage, sealForGroup } from "./sender-keys";
 import { openOwnVote, openPollVote } from "./status-poll";
+import { grantKeylessStatus } from "./status-grant";
 import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { newKey, openWith, sealWith } from "./secret";
 import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience } from "./client";
@@ -421,6 +422,8 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
     } else if (op.type === "broadcastMessage" && op.message.cipher) {
       out.push({ ...op, message: await openMessage(op.message) });
     } else if (op.type === "addStatus" && op.status.cipher !== undefined) {
+      // Someone added since this update was posted has no key for it yet: this browser sends one (lib/e2e/status-grant.ts).
+      if (op.status.keyless?.length) void grantKeylessStatus(op.status, ctx.userId).catch(() => undefined);
       const status = await openStatus(op.status);
       fresh.set(status.id, status);
       out.push({ ...op, status });

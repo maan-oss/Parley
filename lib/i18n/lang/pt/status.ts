@@ -122,7 +122,6 @@ export const pt: Translation<typeof en> = {
   "mine.failed": "Não foi possível enviar. Toque para tentar de novo",
   "mine.retryLabel": "Meu status: uma atualização não foi enviada. Tentar de novo",
   "mine.discard": "Descartar a atualização que não foi enviada",
-  "empty.add": "Adicionar status",
   "time.justNow": "Agora mesmo",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Fechar sem compartilhar",
@@ -229,4 +228,9 @@ export const pt: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Seu story",
+  "empty.addStory": "Adicionar story",
+  "story.replyPill": "Enviar mensagem",
+  "story.seenBy": "Visto por",
+  "compose.tools": "Ferramentas do story",
 };

@@ -168,7 +168,7 @@ function NewChat() {
         </div>
         {contacts.length > 0 && (
           <>
-            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.new.contacts")}</h3>
+            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</h3>
             <ul role="list">
               {contacts.map((u, i) => (
                 <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null} />
@@ -189,7 +189,7 @@ function NewChat() {
         )}
         {imported && (
           <>
-            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.new.fromContacts")}</h3>
+            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.fromContacts")}</h3>
             {imported.length === 0 ? (
               <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
             ) : (
@@ -204,7 +204,7 @@ function NewChat() {
         )}
         {q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4 ? (
           <>
-            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</h3>
+            <h3 className="px-5 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</h3>
             <ul role="list">
               {others.map((u, i) => (
                 <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={<UserPlus size={18} className="text-muted-foreground" />} />
@@ -217,7 +217,7 @@ function NewChat() {
         ) : (
           contacts.length === 0 && (
             <div className="px-8 py-12">
-              <Empty icon={UserPlus} title={t("chats.empty.action")} text={t("chats.new.emptyText")} />
+              <Empty icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.new.emptyText")} />
             </div>
           )
         )}
@@ -313,25 +313,25 @@ function NewGroup() {
         </div>
         <ul role="list" className="min-h-0 flex-1 overflow-y-auto pb-4">
           {pickedList.length > 0 && (
-            <li className="px-5 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.group.selected")}</li>
+            <li className="px-5 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.group.selected")}</li>
           )}
           {pickedList.map((u) => (
             <Pick key={u.id} u={u} on onToggle={() => toggle(u)} />
           ))}
-          <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{t("chats.new.contacts")}</li>
+          <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</li>
           {contacts.filter((u) => !picked[u.id]).map((u) => (
             <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
           ))}
           {(q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4) && (
             <>
-              <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</li>
+              <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</li>
               {others.map((u) => (
                 <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
               ))}
             </>
           )}
           {contacts.length === 0 && q.trim().length < 2 && pickedList.length === 0 && (
-            <li className="px-8 py-10 text-center text-[14px] text-muted-foreground">{t("chats.group.hint")}</li>
+            <li><Empty icon={Users} art="contacts" title={t("chats.empty.action")} text={t("chats.group.hint")} /></li>
           )}
         </ul>
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">
@@ -357,7 +357,7 @@ function NewGroup() {
         <textarea value={about} onChange={(e) => setAbout(e.target.value)} placeholder={t("chats.group.description")} aria-label={t("chats.group.description")} rows={3} maxLength={300} className="glass resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
         {community && <p className="px-1 text-[13px] text-muted-foreground">{t("chats.group.inCommunity", { name: community.name })}</p>}
         <div>
-          <p className="px-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("chats.group.members", { count: pickedList.length + 1 })}</p>
+          <p className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("chats.group.members", { count: pickedList.length + 1 })}</p>
           <div className="glass flex flex-wrap gap-2 rounded-[22px] p-3">
             <span className="glass flex items-center gap-2 rounded-full py-1 ps-1 pe-3 text-[13px]">
               <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={24} />

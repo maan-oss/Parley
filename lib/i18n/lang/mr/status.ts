@@ -122,7 +122,6 @@ export const mr: Translation<typeof en> = {
   "mine.failed": "पाठवता आले नाही. पुन्हा प्रयत्न करण्यासाठी टॅप करा",
   "mine.retryLabel": "माझे स्टेटस: एक अपडेट पाठवले गेले नाही. पुन्हा प्रयत्न करा",
   "mine.discard": "न पाठवलेले अपडेट टाका",
-  "empty.add": "स्टेटस जोडा",
   "time.justNow": "आत्ताच",
   "time.dayAt": "{day}, {time}",
   "compose.close": "शेअर न करता बंद करा",
@@ -229,4 +228,9 @@ export const mr: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "तुमची स्टोरी",
+  "empty.addStory": "स्टोरी जोडा",
+  "story.replyPill": "संदेश पाठवा",
+  "story.seenBy": "पाहिलेले",
+  "compose.tools": "स्टोरीची साधने",
 };

@@ -902,6 +902,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       if (isMuted(chat) && mention !== "direct") return;
       const enabled = chat.kind === "direct" ? s.settings.notifications.messages : s.settings.notifications.groups;
       if (!enabled) return;
+      // A note that someone mentioned you in their status update is quiet when Status is off (Settings → Notifications).
+      if (m.meta.statusMention && !s.settings.notifications.status) return;
       // The tone plays unless this very chat is open in front of the person: the chat's own (Chat info → Notifications), the
       // app's, or none for a chat set to Silent. A chat with its own vibration buzzes too, where the device can.
       const watching = !document.hidden && window.location.pathname.startsWith(`/chats/${chat.id}`);
@@ -1016,9 +1018,23 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const saved = saver.current ? write(saver.current) : import("@/lib/device-save").then((m) => write((saver.current = m)));
     saved.catch((err) => console.error("[device] the copy could not be saved:", err));
   }, []);
+  // The update ids the copy last followed. An update that has gone (deleted, expired, or taken back) is written at once: a reload
+  // that comes within the burst's delay would otherwise bring its card back from the copy.
+  const copiedStatuses = useRef<Set<string> | null>(null);
   useEffect(() => {
     if (!copyReady || !keep) return;
     const now = Date.now();
+    const present = new Set(state.statuses.map((s) => s.id));
+    const before = copiedStatuses.current;
+    copiedStatuses.current = present;
+    const gone = before !== null && [...before].some((id) => !present.has(id));
+    if (gone) {
+      if (saveTimer.current) clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+      firstUnsaved.current = 0;
+      saveNow();
+      return;
+    }
     firstUnsaved.current ||= now;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     // A burst of changes waits at most four seconds.
@@ -1442,6 +1458,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         reactions: {},
       };
       act({ type: "insert", message, bumpUnread: false });
+      // Sound for outgoing messages (Settings → Notifications): the chat's own tone when you send, if it has one.
+      if (current.settings.notifications.outgoingSound) {
+        const tone = toneFor(target, current.settings);
+        if (tone) playTone(tone);
+      }
       return message.id;
     },
     [act],

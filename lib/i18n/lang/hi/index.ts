@@ -2,6 +2,7 @@
 import { hi as auth } from "./auth";
 import { hi as calls } from "./calls";
 import { hi as chats } from "./chats";
+import { hi as channels } from "./channels";
 import { hi as common } from "./common";
 import { hi as errors } from "./errors";
 import { hi as groupCall } from "./group-call";
@@ -19,6 +20,7 @@ import { hi as thread } from "./thread";
 const dictionary = {
   auth,
   calls,
+  channels,
   chats,
   common,
   errors,

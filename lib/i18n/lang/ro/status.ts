@@ -133,7 +133,6 @@ export const ro: Translation<typeof en> = {
   "mine.failed": "Nu s-a putut trimite. Atingeți ca să încercați din nou",
   "mine.retryLabel": "Starea mea: o actualizare nu a fost trimisă. Încercați din nou",
   "mine.discard": "Renunțați la actualizarea care nu a fost trimisă",
-  "empty.add": "Adăugați o stare",
   "time.justNow": "Chiar acum",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Închideți fără să trimiteți",
@@ -240,4 +239,9 @@ export const ro: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Povestea ta",
+  "empty.addStory": "Adaugă o poveste",
+  "story.replyPill": "Trimite mesaj",
+  "story.seenBy": "Văzut de",
+  "compose.tools": "Instrumente pentru poveste",
 };

@@ -127,7 +127,6 @@ export const en = {
   "mine.failed": "Couldn’t send. Tap to try again",
   "mine.retryLabel": "My status: an update didn’t send. Try again",
   "mine.discard": "Discard the update that didn’t send",
-  "empty.add": "Add a status",
   "time.justNow": "Just now",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Close without sharing",
@@ -234,4 +233,10 @@ export const en = {
   "collage.share": "Share collage",
   "collage.tooMany": "A collage can have up to {max} photos.",
   "collage.needTwo": "Pick {min} to {max} photos for a collage.",
+
+  "strip.yourStory": "Your story",
+  "empty.addStory": "Add a story",
+  "story.replyPill": "Send message",
+  "story.seenBy": "Seen by",
+  "compose.tools": "Story tools",
 } satisfies Messages;

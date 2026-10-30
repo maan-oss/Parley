@@ -25,7 +25,7 @@ export function defaultSettings(): Settings {
     reduceMotion: false,
     highContrast: false,
     // Alerts show "New message", not the words, until someone turns previews on. Reactions alert only when asked for.
-    notifications: { messages: true, groups: true, calls: true, previews: false, sounds: true, reactions: false, reminders: true },
+    notifications: { messages: true, groups: true, calls: true, previews: false, sounds: true, reactions: false, reminders: true, status: true, outgoingSound: false },
     listFilter: "all",
     tone: "glass",
     defaultDisappearing: "7d",
@@ -48,6 +48,7 @@ export function defaultSettings(): Settings {
     protectCallIp: false,
     allowCameraEffects: true,
     powerSaving: "off",
+    securityAlerts: true,
   };
 }
 

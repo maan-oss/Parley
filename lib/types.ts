@@ -398,6 +398,9 @@ export interface Status {
   cipher?: string;
   // An encrypted update's key, for the person whose copy this is: an envelope (lib/e2e/envelope.ts) trimmed to their devices.
   envelope?: string;
+  // On the owner's copy only, when someone was added (or let back in) after this update was posted and has no copy of its key yet.
+  // The browser sends them one (lib/e2e/status-grant.ts); the server clears the list once it has.
+  keyless?: Id[];
   // A poll sticker's votes, on the owner's copy only: each voter's choice sealed to the poll's own key (lib/e2e/status-poll.ts),
   // which only the owner's devices hold. The server keeps them and never reads them.
   votes?: { id: Id; cipher: string; at: number }[];
@@ -551,6 +554,10 @@ export interface Settings {
     reactions: boolean;
     // Reminders the person set on a message or a call (and the alert for a scheduled call). Off, none of them alert.
     reminders: boolean;
+    // Alerts when someone mentions you in their status update. Off, those mentions still show in the chat, but stay quiet.
+    status: boolean;
+    // A sound when you send a message, with the chat's own tone (Settings → Notifications). Off: sending is silent.
+    outgoingSound: boolean;
   };
   listFilter: "all" | "unread" | "favorites" | "groups" | "personal";
   // The sound an incoming message plays while Parley is open, when Sounds is on.
@@ -606,6 +613,9 @@ export interface Settings {
   // down and surfaces are solid instead of blurred glass. "auto" turns it on while the battery is below 20% and not
   // charging, where the browser says (components/parley/power.tsx).
   powerSaving: PowerSaving;
+  // Settings → Account → Security notifications: the choice to hear when the account signs in on a new device. The server
+  // does not send that alert yet; the choice is kept for when it does.
+  securityAlerts: boolean;
 }
 
 export type PowerSaving = "off" | "on" | "auto";

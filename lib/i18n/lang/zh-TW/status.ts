@@ -122,7 +122,6 @@ export const zhTW: Translation<typeof en> = {
   "mine.failed": "無法傳送。點選即可再試一次",
   "mine.retryLabel": "我的動態：有一則動態未能傳送。請再試一次",
   "mine.discard": "捨棄未能傳送的動態",
-  "empty.add": "新增動態",
   "time.justNow": "剛剛",
   "time.dayAt": "{day} {time}",
   "compose.close": "關閉，不分享",
@@ -229,4 +228,9 @@ export const zhTW: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "你的動態",
+  "empty.addStory": "新增動態",
+  "story.replyPill": "傳送訊息",
+  "story.seenBy": "已觀看",
+  "compose.tools": "動態工具",
 };

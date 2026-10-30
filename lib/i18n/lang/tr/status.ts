@@ -122,7 +122,6 @@ export const tr: Translation<typeof en> = {
   "mine.failed": "Gönderilemedi. Tekrar denemek için dokunun",
   "mine.retryLabel": "Durumum: bir güncelleme gönderilemedi. Tekrar deneyin",
   "mine.discard": "Gönderilemeyen güncellemeyi sil",
-  "empty.add": "Durum ekle",
   "time.justNow": "Az önce",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Paylaşmadan kapat",
@@ -229,4 +228,9 @@ export const tr: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Hikayen",
+  "empty.addStory": "Hikaye ekle",
+  "story.replyPill": "Mesaj gönder",
+  "story.seenBy": "Görenler",
+  "compose.tools": "Hikaye araçları",
 };

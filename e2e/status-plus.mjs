@@ -312,6 +312,8 @@ try {
   await shot(A, "01-ada-mention-list-desktop.png");
   await list.getByRole("option", { name: new RegExp(BEN.name) }).click();
   await check("picking Ben writes his name into the words", A.waitForFunction((want) => document.querySelector('textarea[aria-label="Status text"]')?.value.includes(want), `@${BEN.name}`, { timeout: T }));
+  // Done shows the update as it will be posted; Share update posts it (redesign).
+  await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await countUpdates(A, ++adaShared);
 
@@ -348,6 +350,8 @@ try {
   })());
   await B.waitForTimeout(400);
   await shot(B, "04-ben-reshare-composer-phone.png");
+  // Done shows the update as it will be posted; Share update posts it (redesign).
+  await B.getByRole("button", { name: "Done", exact: true }).click();
   await B.getByRole("button", { name: "Share update" }).click();
   await countUpdates(B, ++benShared);
   await openUpdate(A, BEN, () => viewer(A).getByText(MENTION_TEXT, { exact: false }));
@@ -387,6 +391,8 @@ try {
   };
   log(await clear(A, A.getByLabel("Status text", { exact: true })), "the words sit above the sticker in the composer, not under it");
   await shot(A, "07-ada-poll-composer-desktop.png");
+  // Done shows the update as it will be posted; Share update posts it (redesign).
+  await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await countUpdates(A, ++adaShared);
 
@@ -479,6 +485,8 @@ try {
   await B.locator('[data-status-sticker="question"]').getByText(QUESTION).waitFor({ timeout: T });
   await B.waitForTimeout(400);
   await shot(B, "12-ben-question-composer-phone.png");
+  // Done shows the update as it will be posted; Share update posts it (redesign).
+  await B.getByRole("button", { name: "Done", exact: true }).click();
   await B.getByRole("button", { name: "Share update" }).click();
   await countUpdates(B, ++benShared);
   await openUpdate(A, BEN, () => viewer(A).getByText(QUESTION));
@@ -672,6 +680,8 @@ try {
   await ta.fill(`Menu here ${LINK}`);
   await check("a link in a text update shows its card in the composer", A.locator("[data-status-link]").getByText("Dosa place menu").waitFor({ timeout: T }));
   await shot(A, "26-ada-link-composer-desktop.png");
+  // Done shows the update as it will be posted; Share update posts it (redesign).
+  await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await countUpdates(A, ++adaShared);
   await openUpdate(B, ADA, () => viewer(B).locator("a[data-status-link]"));

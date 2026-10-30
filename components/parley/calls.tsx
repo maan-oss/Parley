@@ -10,6 +10,7 @@ import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
 import { ActionMenu, Avatar, Button, ConfirmSheet, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick } from "./ui";
+import { EmptyArt, EmptyIcon, type EmptyArtVariant } from "./empty-art";
 import { ScrollPage } from "./shell";
 import { ContactSheet, useDirectory } from "./pickers";
 import { UpcomingCalls } from "./schedule";
@@ -314,7 +315,7 @@ export function CallsScreen() {
             );
           })}
         </ul>
-        {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} />}
+        {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} />}
       </ScrollPage>
 
       <Keypad open={keypad} onClose={() => setKeypad(false)} onDial={(id) => void dial(id, "voice")} />
@@ -344,7 +345,7 @@ export function CallsScreen() {
 function Shortcut({ icon: Icon, label, onClick }: { icon: typeof Phone; label: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="group flex w-[68px] shrink-0 flex-col items-center gap-1.5">
-      <span className="metal grid size-[60px] place-items-center rounded-full transition-[box-shadow] duration-200 group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-95">
+      <span className="glass-strong grid size-[60px] place-items-center rounded-full text-foreground transition-[box-shadow,background-color] duration-200 group-hover:bg-foreground/[0.05] group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-95">
         <Icon size={23} strokeWidth={1.9} aria-hidden />
       </span>
       <span className="w-full truncate text-center text-[12.5px] font-medium">{label}</span>
@@ -409,7 +410,7 @@ function Keypad({ open, onClose, onDial }: { open: boolean; onClose: () => void;
         </div>
 
         <div className="flex min-h-[92px] w-full flex-col gap-2">
-          <p className="text-center text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase">{digits ? t("calls.keypad.onParley") : t("calls.keypad.favorites")}</p>
+          <p className="text-center text-[11.5px] font-semibold text-muted-foreground">{digits ? t("calls.keypad.onParley") : t("calls.keypad.favorites")}</p>
           <div className="no-scrollbar -mx-5 flex justify-center gap-4 overflow-x-auto px-5 pb-1">
             {shown.map((u, i) => (
               <motion.button
@@ -463,7 +464,7 @@ function FavoritesPicker({ open, onClose }: { open: boolean; onClose: () => void
   return (
     <Sheet open={open} onClose={onClose} title={t("calls.favorites.title")}>
       {people.length === 0 ? (
-        <QuietEmpty icon={Star} title={t("chats.favorites.none")} text={t("chats.favorites.emptyText")} />
+        <QuietEmpty icon={Star} art="favourites" title={t("chats.favorites.none")} text={t("chats.favorites.emptyText")} />
       ) : (
         <ul role="list" className="px-3 pb-6">
           {people.map((u) => {
@@ -486,13 +487,11 @@ function FavoritesPicker({ open, onClose }: { open: boolean; onClose: () => void
   );
 }
 
-// An empty list in one piece: an icon in a soft circle, a short title, and one line under it when there is one.
-function QuietEmpty({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text?: string }) {
+// An empty list in one piece: its picture or icon in the Parley mark (empty-art.tsx), a short title, and one line under it when there is one.
+function QuietEmpty({ icon: Icon, title, text, art }: { icon: LucideIcon; title: string; text?: string; art?: EmptyArtVariant }) {
   return (
     <div className="flex flex-col items-center gap-3 px-8 py-12 text-center">
-      <span aria-hidden className="grid size-16 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
-        <Icon size={26} strokeWidth={1.6} />
-      </span>
+      {art ? <EmptyArt variant={art} /> : <EmptyIcon icon={Icon} />}
       <p className="text-[16px] font-semibold tracking-tight">{title}</p>
       {text && <p className="max-w-[32ch] text-[14px] leading-snug text-muted-foreground">{text}</p>}
     </div>
@@ -839,7 +838,7 @@ function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; 
 }
 
 function Label({ children }: { children: ReactNode }) {
-  return <h4 className="text-[12px] font-semibold tracking-wide text-muted-foreground uppercase">{children}</h4>;
+  return <h4 className="text-[12px] font-semibold text-muted-foreground">{children}</h4>;
 }
 
 

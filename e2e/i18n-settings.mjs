@@ -291,10 +291,12 @@ async function postStatus(page, lang, prefix) {
   await check(`${lang}: Updates is titled ${u.title}`, page.getByRole("heading", { name: u.title, exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: u.add, exact: true }).click();
   await page.getByRole("textbox", { name: u.text, exact: true }).fill(u.status);
+  // Done comes first and shows the update as it will be posted; then the share button posts it (redesign).
+  await page.getByRole("button", { name: { fr: "Terminé", hi: "हो गया" }[lang], exact: true }).click();
   await page.getByRole("button", { name: u.share, exact: true }).click();
   await check(`${lang}: the new status is counted (“${u.one}”)`, page.getByText(u.one, { exact: false }).waitFor({ timeout: T }));
   await noEnglish(page, lang, "Updates");
-  await page.getByRole("button", { name: u.mine, exact: true }).click();
+  // Sharing opens the new update's viewer by itself (redesign), and that viewer covers the card, so the card is not clicked.
   const viewer = page.getByRole("dialog", { name: u.viewer });
   await check(`${lang}: own status opens, “${u.viewer}”`, viewer.waitFor({ timeout: T }));
   await check(`${lang}: no views yet`, viewer.getByRole("button", { name: u.noViews, exact: true }).waitFor({ timeout: T }));

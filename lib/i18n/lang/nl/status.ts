@@ -122,7 +122,6 @@ export const nl: Translation<typeof en> = {
   "mine.failed": "Niet verzonden. Tik om het opnieuw te proberen",
   "mine.retryLabel": "Mijn status: een update is niet verzonden. Probeer het opnieuw",
   "mine.discard": "De update die niet is verzonden, verwijderen",
-  "empty.add": "Een status toevoegen",
   "time.justNow": "Net",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Sluiten zonder te delen",
@@ -229,4 +228,9 @@ export const nl: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Jouw verhaal",
+  "empty.addStory": "Verhaal toevoegen",
+  "story.replyPill": "Bericht sturen",
+  "story.seenBy": "Gezien door",
+  "compose.tools": "Verhaaltools",
 };

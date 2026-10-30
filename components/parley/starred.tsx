@@ -48,7 +48,7 @@ export function StarredScreen({ chatId }: { chatId?: string }) {
       </header>
       <ScrollPage>
         {items.length === 0 ? (
-          <Empty icon={Star} title={t("chats.starredEmpty.title")} text={t("chats.starredEmpty.text")} />
+          <Empty icon={Star} art="starred" title={t("chats.starredEmpty.title")} text={t("chats.starredEmpty.text")} />
         ) : (
           <ul role="list" className="flex flex-col px-2 md:px-4">
             {items.map(({ m, chat }, i) => {

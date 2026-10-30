@@ -133,7 +133,6 @@ export const sr: Translation<typeof en> = {
   "mine.failed": "Nije poslato. Dodirnite da pokušate ponovo",
   "mine.retryLabel": "Moj status: ažuriranje nije poslato. Pokušajte ponovo",
   "mine.discard": "Odbacite ažuriranje koje nije poslato",
-  "empty.add": "Dodajte status",
   "time.justNow": "Upravo sada",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Zatvorite bez deljenja",
@@ -240,4 +239,9 @@ export const sr: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Ваша прича",
+  "empty.addStory": "Додај причу",
+  "story.replyPill": "Пошаљи поруку",
+  "story.seenBy": "Видели су",
+  "compose.tools": "Алатке за причу",
 };

@@ -1,18 +1,51 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import * as motion from "motion/react-m";
-import { Archive, Bell, BellOff, Eye, Heart, HeartOff, Trash2, type LucideIcon } from "lucide-react";
+import { Archive, Bell, BellOff, Eye, EllipsisVertical, Heart, HeartOff, Trash2, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { MAX_FAVORITES, canFavorite, isFavorite, withFavorite } from "@/lib/favorites";
 import { isMuted } from "@/lib/mute";
 import type { Chat } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
+import { ActionMenu, IconButton, spring, type MenuItem } from "./ui";
 
-// The bar at the foot of the chat list while chats are selected. Each action applies to every chat picked; Delete is asked
-// for by the list (it owns the confirmation sheet), and goes through the same removal a chat's own menu uses.
-export function SelectBar({ chats, onExit, onDelete }: { chats: Chat[]; onExit: () => void; onDelete: () => void }) {
+// How many select bars are up on a phone. The tab bar steps aside while one is (shell.tsx).
+let barsUp = 0;
+const barListeners = new Set<() => void>();
+function changeBars(by: number) {
+  barsUp += by;
+  barListeners.forEach((l) => l());
+}
+function subscribeBars(listener: () => void) {
+  barListeners.add(listener);
+  return () => {
+    barListeners.delete(listener);
+  };
+}
+export function useSelectBarUp(): boolean {
+  return useSyncExternalStore(subscribeBars, () => barsUp > 0, () => false);
+}
+
+interface SelectProps {
+  chats: Chat[];
+  onExit: () => void;
+  onDelete: () => void;
+}
+
+interface SelectAction {
+  key: string;
+  label: string;
+  icon: LucideIcon;
+  run: () => void;
+  disabled: boolean;
+  danger?: boolean;
+}
+
+// The actions on the picked chats. Each applies to every chat picked; Delete is asked for by the list (it owns the
+// confirmation sheet), and goes through the same removal a chat's own menu uses.
+function useSelectActions({ chats, onExit, onDelete }: SelectProps): SelectAction[] {
   const { state, act, toast } = useApp();
   const { t } = useI18n();
   const none = chats.length === 0;
@@ -24,12 +57,6 @@ export function SelectBar({ chats, onExit, onDelete }: { chats: Chat[]; onExit: 
   const muteNow = toMute.length > 0;
   // Every selected chat is already muted, so the bar offers to unmute them; with nothing selected it offers mute (disabled).
   const allMuted = chats.length > 0 && toMute.length === 0;
-
-  // The bar sits at the foot of the list; toasts shown while it is up rise above it (app/globals.css, body[data-select-bar]).
-  useEffect(() => {
-    document.body.setAttribute("data-select-bar", "");
-    return () => document.body.removeAttribute("data-select-bar");
-  }, []);
 
   const read = () => {
     if (!unread.length) return;
@@ -71,7 +98,7 @@ export function SelectBar({ chats, onExit, onDelete }: { chats: Chat[]; onExit: 
     }
   };
 
-  const items: { key: string; label: string; icon: LucideIcon; run: () => void; disabled: boolean; danger?: boolean }[] = [
+  return [
     { key: "read", label: t("chats.select.read"), icon: Eye, run: read, disabled: none || !unread.length },
     { key: "archive", label: t("chats.select.archive"), icon: Archive, run: archive, disabled: none || !toArchive.length },
     {
@@ -84,16 +111,31 @@ export function SelectBar({ chats, onExit, onDelete }: { chats: Chat[]; onExit: 
     { key: "mute", label: allMuted ? t("chats.select.unmute") : t("chats.select.mute"), icon: allMuted ? Bell : BellOff, run: mute, disabled: none },
     { key: "delete", label: t("chats.select.delete"), icon: Trash2, run: onDelete, disabled: none, danger: true },
   ];
+}
+
+// Phone: the bar takes the foot of the screen, where the tab bar sits. The tab bar drops out as this one rises (shell.tsx).
+export function SelectBar(props: SelectProps) {
+  const { t } = useI18n();
+  const items = useSelectActions(props);
+
+  useEffect(() => {
+    document.body.setAttribute("data-select-bar", "");
+    changeBars(1);
+    return () => {
+      document.body.removeAttribute("data-select-bar");
+      changeBars(-1);
+    };
+  }, []);
 
   return (
     <motion.div
       role="toolbar"
       aria-label={t("chats.select.bar")}
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 96 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 8 }}
-      transition={{ duration: 0.2 }}
-      className="glass-strong absolute inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+88px)] z-30 flex items-stretch gap-0.5 rounded-[22px] p-1.5 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)] md:inset-x-4 md:bottom-4"
+      exit={{ opacity: 0, y: 96 }}
+      transition={spring}
+      className="glass-strong absolute inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-30 mx-auto grid max-w-[400px] grid-cols-5 gap-0.5 rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]"
     >
       {items.map((item) => (
         <button
@@ -102,7 +144,7 @@ export function SelectBar({ chats, onExit, onDelete }: { chats: Chat[]; onExit: 
           disabled={item.disabled}
           onClick={item.run}
           className={cn(
-            "hit-area relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-[11px] leading-tight font-medium transition-colors duration-150 hover:bg-foreground/[0.06] disabled:pointer-events-none disabled:opacity-40",
+            "hit-area relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-[20px] px-1 py-2 text-[11px] leading-tight font-medium transition-colors duration-150 hover:bg-foreground/[0.06] disabled:pointer-events-none disabled:opacity-40",
             item.danger ? "text-(--danger)" : "text-foreground",
           )}
         >
@@ -111,5 +153,50 @@ export function SelectBar({ chats, onExit, onDelete }: { chats: Chat[]; onExit: 
         </button>
       ))}
     </motion.div>
+  );
+}
+
+// Desktop: the actions sit in the list's header beside the count, as WhatsApp's selection does. Archive, Mute and Delete show;
+// Mark as read and Favourite sit in the More menu, so the count keeps its room. Nothing is at the foot.
+export function SelectHeaderActions(props: SelectProps) {
+  const { t, dir } = useI18n();
+  const items = useSelectActions(props);
+  const [more, setMore] = useState<{ x: number; y: number } | null>(null);
+  const find = (key: string) => items.find((item) => item.key === key)!;
+  const shown = ["archive", "mute", "delete"].map(find);
+  const menu: MenuItem[] = ["read", "favourite"].map((key) => {
+    const item = find(key);
+    return { key, label: item.label, icon: item.icon, onSelect: item.run };
+  });
+  return (
+    <div className="flex shrink-0 items-center gap-0.5">
+      {shown.map((item) => (
+        <IconButton
+          key={item.key}
+          label={item.label}
+          icon={item.icon}
+          size="sm"
+          tone="ghost"
+          tip="bottom"
+          disabled={item.disabled}
+          onClick={item.run}
+          className={item.danger ? "!text-(--danger)" : undefined}
+        />
+      ))}
+      <IconButton
+        label={t("common.more")}
+        icon={EllipsisVertical}
+        size="sm"
+        tone="ghost"
+        tip="bottom"
+        aria-haspopup="menu"
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          // The menu opens under the button, towards the middle of the screen.
+          setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+        }}
+      />
+      <ActionMenu open={!!more} onClose={() => setMore(null)} items={menu} anchor={more} />
+    </div>
   );
 }

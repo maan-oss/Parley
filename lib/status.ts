@@ -1,5 +1,5 @@
 import { DAY } from "./defaults";
-import type { State, Status } from "./types";
+import type { Id, State, Status } from "./types";
 
 // Status updates last 24 hours from when they were shared, on the server and on screen alike.
 export const STATUS_TTL = DAY;
@@ -45,4 +45,28 @@ export const SINGLE_EMOJI = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator
 export function hasFreshUpdates(state: Pick<State, "statuses" | "mutedUpdates" | "me">, now: number = Date.now()): boolean {
   const muted = state.mutedUpdates ?? [];
   return state.statuses.some((s) => s.userId !== state.me.id && !s.viewed && isLive(s, now) && !muted.includes(s.userId));
+}
+
+// The people whose live updates you can see, newest first: each with their updates oldest first, and how many you haven't
+// seen. Your own updates are left out (My status shows them); `statuses` should already be live.
+export interface StoryPerson {
+  userId: Id;
+  items: Status[];
+  latest: Status;
+  unseen: number;
+}
+export function storyPeople(statuses: Status[], meId: Id, known: (id: Id) => boolean): StoryPerson[] {
+  const by = new Map<Id, Status[]>();
+  for (const s of statuses) {
+    if (s.userId === meId || !known(s.userId)) continue;
+    const list = by.get(s.userId);
+    if (list) list.push(s);
+    else by.set(s.userId, [s]);
+  }
+  const out: StoryPerson[] = [];
+  for (const [userId, items] of by) {
+    items.sort((a, b) => a.createdAt - b.createdAt);
+    out.push({ userId, items, latest: items[items.length - 1], unseen: items.filter((s) => !s.viewed).length });
+  }
+  return out.sort((a, b) => b.latest.createdAt - a.latest.createdAt);
 }

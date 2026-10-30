@@ -122,7 +122,6 @@ export const sw: Translation<typeof en> = {
   "mine.failed": "Haikutumwa. Gusa ili ujaribu tena",
   "mine.retryLabel": "Hali yangu: sasisho halikutumwa. Jaribu tena",
   "mine.discard": "Ondoa sasisho ambalo halikutumwa",
-  "empty.add": "Ongeza hali",
   "time.justNow": "Sasa hivi",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Funga bila kushiriki",
@@ -229,4 +228,9 @@ export const sw: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Hadithi yako",
+  "empty.addStory": "Ongeza hadithi",
+  "story.replyPill": "Tuma ujumbe",
+  "story.seenBy": "Imetazamwa na",
+  "compose.tools": "Zana za hadithi",
 };

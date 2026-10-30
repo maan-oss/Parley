@@ -881,7 +881,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
       </div>
 
       <section aria-labelledby="export-log">
-        <h3 id="export-log" className="flex items-center gap-2 px-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">
+        <h3 id="export-log" className="flex items-center gap-2 px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">
           <FileText size={13} aria-hidden /> {t("info.export.preview")}
         </h3>
         {lines.length === 0 ? (

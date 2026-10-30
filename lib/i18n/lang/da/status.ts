@@ -122,7 +122,6 @@ export const da: Translation<typeof en> = {
   "mine.failed": "Kunne ikke sendes. Tryk for at prøve igen",
   "mine.retryLabel": "Min status: en opdatering blev ikke sendt. Prøv igen",
   "mine.discard": "Kassér opdateringen, der ikke blev sendt",
-  "empty.add": "Tilføj en status",
   "time.justNow": "Lige nu",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Luk uden at dele",
@@ -229,4 +228,9 @@ export const da: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Din historie",
+  "empty.addStory": "Tilføj en historie",
+  "story.replyPill": "Send besked",
+  "story.seenBy": "Set af",
+  "compose.tools": "Værktøjer til historien",
 };

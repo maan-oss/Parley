@@ -122,7 +122,6 @@ export const vi: Translation<typeof en> = {
   "mine.failed": "Không gửi được. Nhấn để thử lại",
   "mine.retryLabel": "Trạng thái của tôi: một cập nhật chưa gửi được. Thử lại",
   "mine.discard": "Bỏ cập nhật chưa gửi được",
-  "empty.add": "Thêm trạng thái",
   "time.justNow": "Vừa xong",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Đóng mà không chia sẻ",
@@ -229,4 +228,9 @@ export const vi: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Story của bạn",
+  "empty.addStory": "Thêm story",
+  "story.replyPill": "Gửi tin nhắn",
+  "story.seenBy": "Đã xem bởi",
+  "compose.tools": "Công cụ story",
 };

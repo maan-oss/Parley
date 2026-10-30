@@ -314,10 +314,9 @@ const solid = (id: string) => `linear-gradient(var(--wp-${id}), var(--wp-${id}))
 const tint = (hue: number) => `oklch(0.9 0.06 ${hue})`;
 
 // ----- Artwork -----
-// Real illustrations and pictures, shipped in public/wallpapers. Each is drawn under a veil of the page's background, so the
-// messages read on it whatever the picture is (as a photo of the person's own is veiled, findWallpaper).
-const ART_VEIL = "color-mix(in oklab, var(--background) 34%, transparent)";
-const artwork = (file: string) => `linear-gradient(${ART_VEIL}, ${ART_VEIL}), url("/wallpapers/${file}.jpg") center / cover no-repeat`;
+// Real illustrations and pictures, shipped in public/wallpapers, drawn as they are so their colours show. No veil: the bars and
+// the composer carry their own white surfaces, and the messages keep theirs (a photo of the person's own is still veiled, findWallpaper).
+const artwork = (file: string) => `url("/wallpapers/${file}.jpg") center / cover no-repeat`;
 
 // The artwork: the pictures made for the chat backgrounds, each one scene (public/wallpapers). Default is the plain page.
 // Each picture sets the tint its outgoing bubbles take when they match the theme. The pictures offered before these are in

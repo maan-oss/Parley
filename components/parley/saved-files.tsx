@@ -304,7 +304,7 @@ function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) =>
         </Button>
       </div>
       {empty ? (
-        <Empty icon={FolderOpen} title={t("media.files.empty")} text={t("media.files.emptyText")} />
+        <Empty icon={FolderOpen} art="docs" title={t("media.files.empty")} text={t("media.files.emptyText")} />
       ) : (
         <ul role="list" data-saved-files data-total-bytes={total} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
           {pending.map((o) => {

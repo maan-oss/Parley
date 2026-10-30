@@ -122,7 +122,6 @@ export const ta: Translation<typeof en> = {
   "mine.failed": "அனுப்ப முடியவில்லை. மீண்டும் முயல தட்டவும்",
   "mine.retryLabel": "என் நிலை: ஒரு புதுப்பிப்பு அனுப்பப்படவில்லை. மீண்டும் முயற்சி செய்",
   "mine.discard": "அனுப்பப்படாத புதுப்பிப்பை நிராகரி",
-  "empty.add": "ஒரு நிலையைச் சேர்",
   "time.justNow": "இப்போதுதான்",
   "time.dayAt": "{day}, {time}",
   "compose.close": "பகிராமல் மூடு",
@@ -229,4 +228,9 @@ export const ta: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "உங்கள் ஸ்டோரி",
+  "empty.addStory": "ஸ்டோரி சேர்க்க",
+  "story.replyPill": "செய்தி அனுப்பு",
+  "story.seenBy": "பார்த்தவர்கள்",
+  "compose.tools": "ஸ்டோரி கருவிகள்",
 };

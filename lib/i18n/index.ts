@@ -27,6 +27,7 @@ import * as errors from "./ns/errors";
 import * as notices from "./ns/notices";
 import * as meet from "./ns/meet";
 import * as history from "./ns/history";
+import * as channels from "./ns/channels";
 
 export { LANGUAGES, DEFAULT_LANG, LANG_COOKIE, parseLang, languageInfo, type Lang, type Direction } from "./languages";
 export type { Vars } from "./types";
@@ -50,6 +51,7 @@ const ENGLISH = {
   notices: notices.en,
   meet: meet.en,
   history: history.en,
+  channels: channels.en,
 };
 
 type Catalogue = typeof ENGLISH;

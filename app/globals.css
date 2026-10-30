@@ -66,9 +66,9 @@
 /* The durations behind the motion tokens: quick feedback (a press, a hover), the usual change (a fade, a
    colour), and a screen or panel moving in. */
 :root {
-  --dur-fast: 150ms;
-  --dur-base: 200ms;
-  --dur-slow: 300ms;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
 }
 @utility duration-fast {
   --tw-duration: var(--dur-fast);
@@ -141,8 +141,8 @@
   --bubble-out: #5bd2ec;
   --bubble-out-text: #05161d;
   --read-on-out: #0b5566;
-  --bubble-radius: 22px;
-  --bubble-corner: 22px;
+  --bubble-radius: 14px;
+  --bubble-corner: 4px;
   --bubble-tail: none;
   --bubble-in-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
   --bubble-out-shadow: none;
@@ -662,20 +662,20 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 18%, transparent);
 }
 
-/* Unread counts, the online dot and other "something new" marks: the one colour that isn't ink.
-   --fresh-ink is the same green deep enough to read as small text (a chat's time when it has news), and
-   --badge / --badge-text are a count's pill and its number. Both pass WCAG AA (4.5:1) on every surface in
-   both themes: a deep green under white on the cream, the bright green under near-black on the charcoal. */
+/* Unread counts, the online dot and other "something new" marks. The accent is the ink itself, so the app stays black
+   and white: --fresh-ink is the ink as small text (a chat's time when it has news), and --badge / --badge-text are a
+   count's pill and its number. Ink on the cream and cream on the ink both pass WCAG AA (4.5:1). */
 :root {
-  --fresh: #34c77b;
-  --fresh-ink: #0f7a46;
-  --badge: #0f7a46;
-  --badge-text: #ffffff;
+  --fresh: #1f1d1a;
+  --fresh-ink: #1f1d1a;
+  --badge: #1f1d1a;
+  --badge-text: #fbf8f2;
 }
 :root.dark {
-  --fresh-ink: #4fd18b;
-  --badge: #34c77b;
-  --badge-text: #0b1d13;
+  --fresh: #f3efe6;
+  --fresh-ink: #f3efe6;
+  --badge: #f3efe6;
+  --badge-text: #1b1a17;
 }
 
 /* Calls, in WhatsApp's dark call colours: the stage behind everything, the cards and menus on it, a control key
@@ -759,87 +759,10 @@ body {
 
 /* Calls: rings spreading out from the picture while a call rings, and a soft breath on the answer button.
    Both stop under reduced motion (the rules above cut every animation short). */
-/* Empty states: the tile floats a few pixels, two glass plates behind it drift the other way, and its shadow
-   breathes with the height. Slow on purpose. The reduced-motion rule above ends each one at once. */
-@keyframes empty-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-@keyframes empty-plate-a {
-  0%,
-  100% {
-    transform: rotate(-8deg) translateY(0);
-  }
-  50% {
-    transform: rotate(-10deg) translateY(-3px);
-  }
-}
-@keyframes empty-plate-b {
-  0%,
-  100% {
-    transform: rotate(6deg) translateY(0);
-  }
-  50% {
-    transform: rotate(8deg) translateY(2px);
-  }
-}
-@keyframes empty-shadow {
-  0%,
-  100% {
-    transform: scaleX(1);
-    opacity: 0.2;
-  }
-  50% {
-    transform: scaleX(0.8);
-    opacity: 0.11;
-  }
-}
-.empty-float {
-  animation: empty-float 6.5s var(--ease-in-out) infinite;
-}
-.empty-plate-a {
-  animation: empty-plate-a 8s var(--ease-in-out) infinite;
-}
-.empty-plate-b {
-  animation: empty-plate-b 9.5s var(--ease-in-out) infinite;
-}
-.empty-shadow {
-  animation: empty-shadow 6.5s var(--ease-in-out) infinite;
-}
-
-/* Scroll-linked rise: a card or group lifts in as it enters the scroll area, tied to the scroll position itself
-   (no timer). Browsers without scroll-driven animations show the card at rest, which is still complete. Scroll-driven
-   animations ignore animation-duration, so the reduced-motion rules below switch them off on their own. */
-@supports (animation-timeline: view()) {
-  .scroll-rise {
-    animation: scroll-rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 42%;
-  }
-}
-/* No scale: a scaled row is drawn again on every frame of a scroll, which a slow phone feels. */
-@keyframes scroll-rise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-rise {
-    animation: none !important;
-  }
-}
-html[data-reduce-motion="true"] .scroll-rise {
-  animation: none !important;
+/* Rows and cards do not rise as they scroll into view. WhatsApp's lists sit still while you scroll, and a scroll-tied
+   motion is redrawn on every frame, which a phone feels. The class stays so markup needn't change. */
+.scroll-rise {
+  animation: none;
 }
 
 /* A hero that recedes as the page scrolls away from it: it eases back, softens and fades, so the content below
@@ -1037,14 +960,8 @@ html[data-reduce-motion="true"] .call-wave[data-on] > span {
   }
 }
 
-/* While the select bar is on screen (components/parley/chat-select.tsx), toasts rise above it: the bar sits at the foot of the list
-   and a toast would cover its buttons. On a phone the bar stands 88px up (above the tab bar) and is about 81px tall, so a toast
-   clears it at 184px; on a desktop the bar is 16px up and the toast clears it at 104px. */
+/* While the select bar is on screen on a phone (components/parley/chat-select.tsx), it takes the tab bar's place at the foot of the
+   screen, about 10px up and about 81px tall. A toast rises above it, clear of its buttons. */
 body[data-select-bar] [data-toasts] {
-  bottom: calc(env(safe-area-inset-bottom) + 184px);
-}
-@media (min-width: 768px) {
-  body[data-select-bar] [data-toasts] {
-    bottom: calc(env(safe-area-inset-bottom) + 104px);
-  }
+  bottom: calc(env(safe-area-inset-bottom) + 104px);
 }

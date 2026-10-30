@@ -10,6 +10,7 @@ import { syncVault } from "@/lib/import/vault";
 import { useApp, useCalmMotion } from "./provider";
 import { Button, Spinner, spring, popSpring, fade, fadeFast, useReduceMotion } from "./ui";
 import { PartLabel } from "./meet-editors";
+import { SourceGlyph } from "./source-marks";
 import { useI18n, useT } from "./i18n";
 
 // Bringing chats in from a WhatsApp or Telegram export, kept on this device. One tap picks the source, then the file, and the
@@ -102,13 +103,13 @@ export function useChatImport() {
 
 export type ChatImport = ReturnType<typeof useChatImport>;
 
-// The three sources' tiles: an original letter mark on a coloured rounded tile, not a company's logo.
-const SOURCES: Record<ImportSource, { letter: string; name: string; tile: string }> = {
-  whatsapp: { letter: "W", name: "WhatsApp", tile: "bg-[linear-gradient(160deg,#4fd083,#17894b)]" },
-  telegram: { letter: "T", name: "Telegram", tile: "bg-[linear-gradient(160deg,#5cc6f2,#1d78b8)]" },
+// The two sources' tiles: each app's own colour behind its logo (source-marks.tsx).
+const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
+  whatsapp: { name: "WhatsApp", tile: "bg-[linear-gradient(160deg,#2fd46f,#12824a)]" },
+  telegram: { name: "Telegram", tile: "bg-[linear-gradient(160deg,#4fc3f2,#1b74b6)]" },
 };
 
-// A source's mark: the letter in its tile. It enters with a small turn and settles, and grows a touch when the tile is pressed.
+// A source's mark: its logo in its tile. It enters with a small turn and settles, and grows a touch when the tile is pressed.
 function SourceMark({ source, size = "md", pulse = false }: { source: ImportSource; size?: "md" | "lg"; pulse?: boolean }) {
   const reduce = useReduceMotion();
   const s = SOURCES[source];
@@ -128,9 +129,7 @@ function SourceMark({ source, size = "md", pulse = false }: { source: ImportSour
         transition={reduce ? { duration: 0 } : popSpring}
         className={cn("relative grid place-items-center rounded-[20px] text-white shadow-[0_14px_26px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.35)]", s.tile, size === "lg" ? "size-20" : "size-14")}
       >
-        <span className={cn("font-semibold tracking-[-0.02em]", size === "lg" ? "text-[38px] leading-none" : "text-[27px] leading-none")} aria-hidden>
-          {s.letter}
-        </span>
+        <SourceGlyph source={source} className={size === "lg" ? "size-[46%]" : "size-[50%]"} />
       </motion.span>
     </span>
   );

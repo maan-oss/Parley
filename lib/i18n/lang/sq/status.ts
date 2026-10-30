@@ -122,7 +122,6 @@ export const sq: Translation<typeof en> = {
   "mine.failed": "Nuk u dërgua. Prek për të provuar përsëri",
   "mine.retryLabel": "Statusi im: një përditësim nuk u dërgua. Provo përsëri",
   "mine.discard": "Hiq përditësimin që nuk u dërgua",
-  "empty.add": "Shto një status",
   "time.justNow": "Tani pak",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Mbyll pa ndarë",
@@ -229,4 +228,9 @@ export const sq: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Historia jote",
+  "empty.addStory": "Shto një histori",
+  "story.replyPill": "Dërgo mesazh",
+  "story.seenBy": "Shikuar nga",
+  "compose.tools": "Veglat e historisë",
 };

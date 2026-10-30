@@ -12,6 +12,8 @@ import { initials } from "@/lib/format";
 import { copyToClipboard } from "@/lib/clipboard";
 import { useApp, useToastList } from "./provider";
 import { useI18n } from "./i18n";
+import { useTooltip, withTip, type TipSide } from "./tooltip";
+import { EmptyArt, EmptyIcon, type EmptyArtVariant } from "./empty-art";
 import type { Ticks } from "@/lib/types";
 
 // Current time, refreshed on an interval. Null until mounted, so server and client
@@ -371,16 +373,21 @@ type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   // Flip the icon in right-to-left languages: back arrows, chevrons, send. Not for icons that mean the same
   // either way round (close, search, a phone).
   mirror?: boolean;
+  // A label that shows beside the button after a moment's hover or on keyboard focus (tooltip.tsx), in place of the
+  // browser's own title. Without it the button has no tooltip.
+  tip?: TipSide;
 };
 
-export function IconButton({ label, icon: Icon, tone = "glass", size = "md", iconSize, mirror = false, className, ...rest }: IconButtonProps) {
+export function IconButton({ label, icon: Icon, tone = "glass", size = "md", iconSize, mirror = false, tip, className, ...rest }: IconButtonProps) {
   const dims = { sm: "size-8", md: "size-10", lg: "size-12" }[size];
   const px = iconSize ?? { sm: 17, md: 20, lg: 22 }[size];
+  const bubble = useTooltip(tip ? label : undefined, tip);
   return (
+    <>
     <button
       type="button"
       aria-label={label}
-      title={label}
+      title={tip ? undefined : label}
       className={cn(
         "hit-area relative inline-flex shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color,box-shadow] duration-base active:scale-[0.92] disabled:pointer-events-none disabled:opacity-40",
         dims,
@@ -389,10 +396,12 @@ export function IconButton({ label, icon: Icon, tone = "glass", size = "md", ico
         tone === "metal" && "metal hover:brightness-110",
         className,
       )}
-      {...rest}
+      {...withTip(rest, bubble.props)}
     >
       <Icon size={px} strokeWidth={1.8} className={mirror ? "rtl:-scale-x-100" : undefined} />
     </button>
+    {bubble.node}
+    </>
   );
 }
 
@@ -1138,7 +1147,7 @@ export function useDragScroll<T extends HTMLElement>() {
 // The heading over a group of rows, or over a control that stands alone (a segmented choice).
 export function SectionLabel({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <h3 id={id} className={cn("px-4 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase", className)}>
+    <h3 id={id} className={cn("px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground", className)}>
       {children}
     </h3>
   );
@@ -1156,18 +1165,11 @@ export function Group({ title, note, children, className, plain = false }: { tit
   );
 }
 
-export function Empty({ icon: Icon, title, text, action }: { icon: LucideIcon; title: string; text?: string; action?: ReactNode }) {
+export function Empty({ icon: Icon, title, text, action, art }: { icon: LucideIcon; title: string; text?: string; action?: ReactNode; art?: EmptyArtVariant }) {
   return (
     <div className="flex flex-col items-center justify-center gap-5 px-8 py-16 text-center">
-      {/* A tile on two glass plates, with its shadow under it. The plates lean opposite ways, so the stack reads as depth. */}
-      <span aria-hidden className="relative mb-1 grid size-24 place-items-center">
-        <span className="empty-plate-a glass absolute inset-0 rounded-[26px] opacity-60" />
-        <span className="empty-plate-b glass absolute inset-0 rounded-[26px] opacity-85" />
-        <span className="empty-float glass-strong relative grid size-16 place-items-center rounded-[22px] text-foreground">
-          <Icon size={28} strokeWidth={1.5} />
-        </span>
-        <span className="empty-shadow absolute -bottom-4 left-1/2 h-2.5 w-14 -translate-x-1/2 rounded-full bg-foreground/20 blur-[6px]" />
-      </span>
+      {/* The screen's own picture when it has one, otherwise its icon: both drawn in the mark (empty-art.tsx), so every empty screen is one design. */}
+      {art ? <EmptyArt variant={art} /> : <EmptyIcon icon={Icon} />}
       <div>
         <p className="text-[17px] font-semibold tracking-tight">{title}</p>
         {text && <p className="mx-auto mt-1 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{text}</p>}

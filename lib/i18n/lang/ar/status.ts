@@ -155,7 +155,6 @@ export const ar: Translation<typeof en> = {
   "mine.failed": "تعذّر الإرسال. انقر لإعادة المحاولة",
   "mine.retryLabel": "حالتي: تعذّر إرسال تحديث. أعد المحاولة",
   "mine.discard": "تجاهل التحديث الذي لم يُرسل",
-  "empty.add": "إضافة حالة",
   "time.justNow": "الآن",
   "time.dayAt": "{day}، {time}",
   "compose.close": "إغلاق دون مشاركة",
@@ -262,4 +261,9 @@ export const ar: Translation<typeof en> = {
   "collage.tooMany": "يمكن أن يحتوي الكولاج على {max} صور كحد أقصى.",
   "collage.needTwo": "اختر من {min} إلى {max} صور للكولاج.",
   "sticker.onlyYou": "لن يرى النتائج أحد غيرك",
+  "strip.yourStory": "قصتك",
+  "empty.addStory": "أضف قصة",
+  "story.replyPill": "أرسل رسالة",
+  "story.seenBy": "شاهدها",
+  "compose.tools": "أدوات القصة",
 };

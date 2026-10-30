@@ -144,7 +144,6 @@ export const pl: Translation<typeof en> = {
   "mine.failed": "Nie udało się wysłać. Dotknij, aby spróbować ponownie",
   "mine.retryLabel": "Mój status: aktualizacji nie wysłano. Spróbuj ponownie",
   "mine.discard": "Odrzuć aktualizację, której nie wysłano",
-  "empty.add": "Dodaj status",
   "time.justNow": "Przed chwilą",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Zamknij bez udostępniania",
@@ -251,4 +250,9 @@ export const pl: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Twoja relacja",
+  "empty.addStory": "Dodaj relację",
+  "story.replyPill": "Wyślij wiadomość",
+  "story.seenBy": "Wyświetlili",
+  "compose.tools": "Narzędzia relacji",
 };

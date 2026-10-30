@@ -266,6 +266,28 @@ export async function postStatus(actor: string, s: Status, clientId: string): Pr
   });
 }
 
+// The owner's browser gives a person added after an update was posted the update's key, sealed to their devices (the browser
+// holds the key; the server never does). Only for someone the owner's rule lets see the update now, and only once: the first
+// copy kept for each person stands.
+export async function grantStatusKey(actor: string, statusId: string, userId: string, envelope: string, clientId?: string): Promise<Result> {
+  return tx<Result>(async () => {
+    const row = await statusRow(statusId);
+    if (!row || row.user_id !== actor || row.cipher === null || !rowLive(row)) return failure("status.cantShare");
+    if (userId === actor) return ok;
+    if (!(await statusVisibleTo(actor, userId))) return failure("e2e.notAllowed");
+    if (await one("SELECT 1 FROM status_envelopes WHERE status_id = ? AND user_id = ?", [row.id, userId])) return ok;
+    const sent = await checkEnvelope(actor, envelope, MAX_ENVELOPE_CHARS, true);
+    if (!sent.ok) return failure(sent.code);
+    const copy = envelopeFor(sent.envelope, sent.owners, userId);
+    if (!hasEntries(copy)) return failure("e2e.noDevices");
+    await storeKey(row.id, userId, copy);
+    await deliver(userId, [...(await profileOps(userId, actor)), { type: "addStatus", status: await toStatus(userId, row) }]);
+    // The owner's other tabs get the update without its list of people waiting for a key.
+    await deliver(actor, [{ type: "addStatus", status: await toStatus(actor, row) }], clientId);
+    return ok;
+  });
+}
+
 // ----- Deleting and expiry -----
 
 // A gone update's photo, clip and still frame go too, unless something else still shows them.
@@ -404,11 +426,15 @@ async function resync(owner: string, viewer: string, was: boolean, now: boolean)
   if (live.length === 0) return;
   if (now) {
     const ops: Op[] = await profileOps(viewer, owner);
+    // An encrypted update this person has no key for (they were added after it was posted): the owner's browser is asked for one.
+    const keyless: Op[] = [];
     for (const row of live) {
       const s = await deliverable(viewer, row);
       if (s) ops.push({ type: "addStatus", status: s });
+      else keyless.push({ type: "addStatus", status: { ...(await toStatus(owner, row)), keyless: [viewer] } });
     }
     await deliver(viewer, ops);
+    await deliver(owner, keyless);
   } else {
     await deliver(viewer, live.map((row): Op => ({ type: "removeStatus", id: row.id })));
   }

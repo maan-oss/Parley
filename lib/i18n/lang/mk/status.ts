@@ -122,7 +122,6 @@ export const mk: Translation<typeof en> = {
   "mine.failed": "Не можеше да се испрати. Допрете за да се обидете повторно",
   "mine.retryLabel": "Мојот статус: новоста не беше испратена. Обидете се повторно",
   "mine.discard": "Отфрли ја новоста што не беше испратена",
-  "empty.add": "Додај статус",
   "time.justNow": "Управо сега",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Затвори без споделување",
@@ -229,4 +228,9 @@ export const mk: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Твојата приказна",
+  "empty.addStory": "Додај приказна",
+  "story.replyPill": "Испрати порака",
+  "story.seenBy": "Погледнале",
+  "compose.tools": "Алатки за приказната",
 };

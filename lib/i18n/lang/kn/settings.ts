@@ -734,4 +734,11 @@ export const kn: Translation<typeof en> = {
   "data.downloadAction": "Download", // en
   "data.started": "Download started", // en
   "data.preparing": "ನಿಮ್ಮ ಡೌನ್‌ಲೋಡ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ",
+  "notify.status": "Status", // en
+  "notify.statusSub": "Alerts when someone mentions you in a status update", // en
+  "notify.outgoingSound": "Sound for outgoing messages", // en
+  "notify.outgoingSoundSub": "Plays the chat’s tone when you send a message", // en
+  "security.title": "Security", // en
+  "security.notify": "Security notifications", // en
+  "security.notifySub": "Alerts for new sign-ins aren’t sent yet. Your choice is saved for when they are.", // en
 };

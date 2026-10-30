@@ -186,6 +186,8 @@ try {
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my status" }).first().click();
   await A.getByLabel("Status text", { exact: true }).fill("Viewers test");
+  // Done shows the update as it will be posted; Share update posts it from there (redesign).
+  await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.getByRole("button", { name: /Share update/ }).click();
   await B.goto(`${BASE}/updates`);
   await B.getByRole("button", { name: `${ADA.name}: Viewers test` }).click();

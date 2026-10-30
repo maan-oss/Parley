@@ -122,7 +122,6 @@ export const bn: Translation<typeof en> = {
   "mine.failed": "পাঠানো যায়নি। আবার চেষ্টা করতে ট্যাপ করুন",
   "mine.retryLabel": "আমার স্ট্যাটাস: একটি আপডেট পাঠানো যায়নি। আবার চেষ্টা করুন",
   "mine.discard": "যে আপডেটটি পাঠানো যায়নি, সেটি বাতিল করুন",
-  "empty.add": "একটি স্ট্যাটাস যোগ করুন",
   "time.justNow": "এইমাত্র",
   "time.dayAt": "{day}, {time}",
   "compose.close": "শেয়ার না করে বন্ধ করুন",
@@ -229,4 +228,9 @@ export const bn: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "আপনার স্টোরি",
+  "empty.addStory": "একটি স্টোরি যোগ করুন",
+  "story.replyPill": "বার্তা পাঠান",
+  "story.seenBy": "দেখেছেন",
+  "compose.tools": "স্টোরির টুল",
 };

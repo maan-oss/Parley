@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect, useState } from "react";
 
 // A row of chips that scrolls sideways. On a computer a mouse wheel turns into a sideways scroll, and a mouse can drag the
 // row along. Touch keeps its own swipe. A drag doesn't also count as a tap on the chip it ends on.
-export function useChipRow(ref: RefObject<HTMLElement | null>, shown: boolean) {
+// The row's element is held in state and the listeners follow it: they attach when the row mounts and again whenever it is
+// mounted anew, however the list re-renders. Pass the returned function as the row's ref.
+export function useChipRow(): (el: HTMLElement | null) => void {
+  const [el, setEl] = useState<HTMLElement | null>(null);
   useEffect(() => {
-    const el = ref.current;
     if (!el) return;
     const sign = () => (getComputedStyle(el).direction === "rtl" ? -1 : 1);
 
@@ -61,5 +63,7 @@ export function useChipRow(ref: RefObject<HTMLElement | null>, shown: boolean) {
       el.removeEventListener("pointercancel", onUp);
       el.removeEventListener("click", onClick, true);
     };
-  }, [ref, shown]);
+  }, [el]);
+
+  return setEl;
 }

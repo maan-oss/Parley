@@ -122,7 +122,6 @@ export const et: Translation<typeof en> = {
   "mine.failed": "Ei õnnestunud saata. Uuesti proovimiseks puudutage",
   "mine.retryLabel": "Minu olek: uuendust ei saadetud. Proovige uuesti",
   "mine.discard": "Loobu saatmata uuendusest",
-  "empty.add": "Lisa olek",
   "time.justNow": "Just praegu",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Sulge jagamata",
@@ -229,4 +228,9 @@ export const et: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Sinu lugu",
+  "empty.addStory": "Lisa lugu",
+  "story.replyPill": "Saada sõnum",
+  "story.seenBy": "Vaatas",
+  "compose.tools": "Loo tööriistad",
 };

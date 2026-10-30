@@ -122,7 +122,6 @@ export const ca: Translation<typeof en> = {
   "mine.failed": "No s’ha pogut enviar. Toqui per tornar-ho a provar",
   "mine.retryLabel": "El meu estat: una actualització no s’ha enviat. Torni-ho a provar",
   "mine.discard": "Descartar l’actualització que no s’ha enviat",
-  "empty.add": "Afegir un estat",
   "time.justNow": "Ara mateix",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Tancar sense compartir",
@@ -229,4 +228,9 @@ export const ca: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "La teva story",
+  "empty.addStory": "Afegeix una story",
+  "story.replyPill": "Envia un missatge",
+  "story.seenBy": "Vista per",
+  "compose.tools": "Eines de la story",
 };

@@ -122,7 +122,6 @@ export const uz: Translation<typeof en> = {
   "mine.failed": "Yuborib bo‘lmadi. Qayta urinish uchun bosing",
   "mine.retryLabel": "Mening holatim: yangilanish yuborilmadi. Qayta urining",
   "mine.discard": "Yuborilmagan yangilanishni o‘chirish",
-  "empty.add": "Holat qo‘shish",
   "time.justNow": "Hozirgina",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Ulashmasdan yopish",
@@ -229,4 +228,9 @@ export const uz: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Sizning hikoyangiz",
+  "empty.addStory": "Hikoya qo‘shish",
+  "story.replyPill": "Xabar yuborish",
+  "story.seenBy": "Ko‘rganlar",
+  "compose.tools": "Hikoya vositalari",
 };

@@ -60,7 +60,7 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
     <Sheet open={open} onClose={onClose} title={t("info.notify.title")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
         <section aria-labelledby="chat-tone">
-          <h3 id="chat-tone" className="px-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("info.notify.tone")}</h3>
+          <h3 id="chat-tone" className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("info.notify.tone")}</h3>
           <ul role="radiogroup" aria-labelledby="chat-tone" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
             {choices.map((c) => {
               const on = current === c.value;
@@ -101,7 +101,7 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
         </section>
 
         <section aria-labelledby="chat-vibrate" className={cn(chat.tone === "silent" && "pointer-events-none opacity-45")} aria-disabled={chat.tone === "silent" || undefined}>
-          <h3 id="chat-vibrate" className="px-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("info.notify.vibrate")}</h3>
+          <h3 id="chat-vibrate" className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("info.notify.vibrate")}</h3>
           <div role="radiogroup" aria-labelledby="chat-vibrate" className="glass grid grid-cols-4 gap-1 rounded-full p-1">
             {VIBRATIONS.map((v) => {
               const on = (chat.vibrate ?? "default") === v.value;

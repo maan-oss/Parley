@@ -96,7 +96,7 @@ import {
 import { cancelLink, claimLink, decideLink, linked, pollLink, startLink, withdrawLink, type LinkCode } from "@/lib/server/device-link";
 import { deleteSubscription, saveSubscription, sendTestPush, vapidPublicKey, type PushSubscriptionInput } from "@/lib/server/push";
 import { saveNativeToken } from "@/lib/server/native-push";
-import { statusContactsFor } from "@/lib/server/statuses";
+import { grantStatusKey as grantStatusKeyEngine, statusContactsFor } from "@/lib/server/statuses";
 import { previewForSend } from "@/lib/server/link-preview";
 import { changePin, checkPin, lockChat as lockChatEngine, lockState, removeChatLock, unlockChat as unlockChatEngine, type PinResult as PinOutcome } from "@/lib/server/chat-lock";
 import { emptyState, defaultSettings } from "@/lib/defaults";
@@ -833,6 +833,15 @@ export async function ownDevices(): Promise<Result<{ devices: DeviceInfo[] }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return { ok: true, devices: await devicesOf(userId, [userId]) };
+}
+
+// Gives a person added after a status update was posted the update's key, sealed to their devices (lib/e2e/status-grant.ts).
+// The first copy they get is the one they keep.
+export async function grantStatusKey(statusId: string, userId: string, envelope: string): Promise<Result> {
+  const actor = await requireUser();
+  if (!actor) return failure("session.signInAgain");
+  if (typeof statusId !== "string" || typeof userId !== "string" || typeof envelope !== "string") return failure("e2e.badKeys");
+  return await grantStatusKeyEngine(actor, statusId, userId, envelope);
 }
 
 // Sends a group's key to a member who has none yet (lib/e2e/group.ts). The first copy they get is the one they keep.

@@ -54,7 +54,7 @@ function AddForm({ chat, person, onClose, onAdd }: { chat: Chat; person: User; o
         </p>
       </div>
       <section aria-labelledby="share-history">
-        <h3 id="share-history" className="flex items-center gap-2 px-1 pb-2 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">
+        <h3 id="share-history" className="flex items-center gap-2 px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">
           <History size={14} aria-hidden /> {t("groups.share.history")}
         </h3>
         <ul role="radiogroup" aria-labelledby="share-history" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">

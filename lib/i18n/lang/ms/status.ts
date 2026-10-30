@@ -122,7 +122,6 @@ export const ms: Translation<typeof en> = {
   "mine.failed": "Tidak dapat dihantar. Ketik untuk cuba lagi",
   "mine.retryLabel": "Status saya: kemas kini tidak dihantar. Cuba lagi",
   "mine.discard": "Buang kemas kini yang tidak dihantar",
-  "empty.add": "Tambah status",
   "time.justNow": "Sebentar tadi",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Tutup tanpa berkongsi",
@@ -229,4 +228,9 @@ export const ms: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Cerita anda",
+  "empty.addStory": "Tambah cerita",
+  "story.replyPill": "Hantar mesej",
+  "story.seenBy": "Dilihat oleh",
+  "compose.tools": "Alat cerita",
 };

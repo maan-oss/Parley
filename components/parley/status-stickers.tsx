@@ -242,7 +242,7 @@ export function PlacedSticker({
 function Card({ children, label, icon: Icon }: { children: React.ReactNode; label: string; icon: typeof BarChart3 }) {
   return (
     <div className="rounded-[26px] bg-white/[0.97] p-4 pt-3.5 text-[#1d1b18] shadow-[0_22px_48px_-20px_rgb(0_0_0/0.6),0_0_0_1px_rgb(0_0_0/0.04)] backdrop-blur">
-      <p className="mb-2 flex items-center justify-center gap-1.5 text-[11.5px] font-semibold tracking-[0.06em] text-[#1d1b18]/55 uppercase">
+      <p className="mb-2 flex items-center justify-center gap-1.5 text-[11.5px] font-semibold text-[#1d1b18]/55">
         <Icon size={13} strokeWidth={2.2} aria-hidden /> {label}
       </p>
       {children}

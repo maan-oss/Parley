@@ -756,4 +756,11 @@ export const ar: Translation<typeof en> = {
   "data.downloadAction": "تنزيل",
   "data.started": "بدأ التنزيل",
   "data.preparing": "جارٍ تجهيز التنزيل",
+  "notify.status": "الحالة",
+  "notify.statusSub": "تنبيهات عند ذكرك في تحديث حالة",
+  "notify.outgoingSound": "صوت للرسائل المرسلة",
+  "notify.outgoingSoundSub": "يُشغَّل نغمة المحادثة عند إرسال رسالة",
+  "security.title": "الأمان",
+  "security.notify": "إشعارات الأمان",
+  "security.notifySub": "لا تُرسَل تنبيهات تسجيل الدخول الجديد بعد. يُحفظ اختيارك ليُطبَّق عند إرسالها.",
 };

@@ -122,7 +122,6 @@ export const kk: Translation<typeof en> = {
   "mine.failed": "Жіберу мүмкін болмады. Қайта көру үшін түртіңіз",
   "mine.retryLabel": "Менің статусым: жаңалық жіберілмеді. Қайта көріңіз",
   "mine.discard": "Жіберілмеген жаңалықты алып тастау",
-  "empty.add": "Статус қосу",
   "time.justNow": "Дәл қазір",
   "time.dayAt": "{day}, {time}",
   "compose.close": "Бөліспей жабу",
@@ -229,4 +228,9 @@ export const kk: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "Сіздің оқиғаңыз",
+  "empty.addStory": "Оқиға қосу",
+  "story.replyPill": "Хабарлама жіберу",
+  "story.seenBy": "Көргендер",
+  "compose.tools": "Оқиға құралдары",
 };

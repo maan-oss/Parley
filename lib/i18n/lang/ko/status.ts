@@ -122,7 +122,6 @@ export const ko: Translation<typeof en> = {
   "mine.failed": "보내지 못했어요. 눌러서 다시 시도하세요",
   "mine.retryLabel": "내 상태: 업데이트를 보내지 못했어요. 다시 시도하세요",
   "mine.discard": "보내지 못한 업데이트 버리기",
-  "empty.add": "상태 추가",
   "time.justNow": "방금",
   "time.dayAt": "{day} {time}",
   "compose.close": "공유하지 않고 닫기",
@@ -229,4 +228,9 @@ export const ko: Translation<typeof en> = {
   "collage.tooMany": "A collage can have up to {max} photos.", // en
   "collage.needTwo": "Pick {min} to {max} photos for a collage.", // en
   "sticker.onlyYou": "Only you will see the results", // en
+  "strip.yourStory": "내 스토리",
+  "empty.addStory": "스토리 추가",
+  "story.replyPill": "메시지 보내기",
+  "story.seenBy": "조회한 사람",
+  "compose.tools": "스토리 도구",
 };
