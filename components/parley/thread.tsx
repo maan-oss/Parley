@@ -933,7 +933,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                   onClick={() => !safety && router.push(`/chats/${chat.id}/info`)}
                   className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-1 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
                 >
-                  <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
+                  <span data-chat-open-avatar={chat.id} className="flex shrink-0">
+                    <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
+                  </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex min-w-0 items-center gap-1.5">
                       <span className="truncate text-[15.5px] leading-tight font-semibold tracking-[-0.01em]">{chat.name}</span>

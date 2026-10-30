@@ -27,8 +27,9 @@ import { isMuted, muteLeftShort } from "@/lib/mute";
 import type { Chat, ChatFolder, Message, State } from "@/lib/types";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import type { TypingKind } from "@/lib/protocol";
-import { useApp, useOutbox, useTyping } from "./provider";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
+import { useApp, useCalmMotion, useOutbox, useTyping } from "./provider";
+import { openChatWithFlight } from "./chat-morph";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./google-map";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
@@ -1169,6 +1170,10 @@ function ChatRow({
 }) {
   const { state, markRead } = useApp();
   const outbox = useOutbox();
+  const router = useAppRouter();
+  const reduce = useReduceMotion();
+  const calm = useCalmMotion();
+  const still = reduce || calm;
   const { t, lang, dir, format } = useI18n();
   const activity = activityLine(typers, chat.kind === "direct", "list", t, locale);
   // Swipes and the actions under them follow the reading direction: "end" actions sit at the row's end.
@@ -1355,6 +1360,9 @@ function ChatRow({
             }
             if (e.metaKey || e.ctrlKey) return;
             markRead(chat.id);
+            // The chat opens with its picture flying from this row (chat-morph.ts); the move is made here, not by the link.
+            e.preventDefault();
+            openChatWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-avatar]"), chat.id, () => router.push(`/chats/${chat.id}`), still);
           }}
           className={cn(
             "relative flex items-center gap-3.5 px-5 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:px-4 md:py-2.5",
@@ -1367,7 +1375,9 @@ function ChatRow({
               <Tick on={select.picked} size={13} strokeWidth={2.6} />
             </span>
           )}
-          <Avatar name={selfChat ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} online={!!direct?.online} />
+          <span data-chat-avatar className="flex shrink-0">
+            <Avatar name={selfChat ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} online={!!direct?.online} />
+          </span>
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline justify-between gap-2">
               <span className="flex min-w-0 items-center gap-1.5">
