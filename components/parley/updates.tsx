@@ -11,8 +11,8 @@ import { isLightStatus, statusBackground } from "@/lib/look";
 import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive, storyPeople } from "@/lib/status";
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
-import { useApp } from "./provider";
-import { Avatar, Button, IconButton, ActionMenu, PageTitle, spring, useNow } from "./ui";
+import { useApp, useCalmMotion } from "./provider";
+import { Avatar, Button, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
 import { ScrollPage } from "./shell";
 import { useFileInput } from "./pickers";
 import { PhotoComposer, TextComposer, VideoComposer, readVideo, type PickedVideo, type TextStart } from "./status-composer";
@@ -456,6 +456,10 @@ function MyStatusCard({
   const label = failed.length ? t("status.mine.retryLabel") : mine.length ? t("status.mine.label", { count: mine.length }) : t("status.mine.add");
 
   const tone = failed.length ? "failed" : going ? "sending" : mine.length ? "live" : "none";
+  // The glint round a live ring plays only when motion is on.
+  const reduce = useReduceMotion();
+  const calm = useCalmMotion();
+  const still = reduce || calm;
   const picture = shown ? (
     <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
       {shown.preview ? (
@@ -492,7 +496,7 @@ function MyStatusCard({
         aria-label={label}
         className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[18px] px-1.5 py-1.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
       >
-        <StoryRing tone={tone} progress={going?.progress ?? 0}>
+        <StoryRing tone={tone} progress={going?.progress ?? 0} orbit={tone === "live" && !still}>
           {picture}
         </StoryRing>
         <span className="min-w-0 flex-1">

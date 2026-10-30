@@ -1,9 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { EASE } from "./motion";
+
+// The picture comes into focus when it appears: soft and a little large, then sharp and settled on its frame. It is the
+// one moment an empty screen has; reduced motion shows it at once.
+const FOCUS_FROM = { opacity: 0, scale: 0.94, filter: "blur(14px)" };
+const FOCUS_TO = { opacity: 1, scale: 1, filter: "blur(0px)" };
+const FOCUS_IN = { duration: 0.7, ease: EASE };
 
 // Every empty screen has one hand-inked picture, in public/empty. Each is black ink on a transparent ground, so it sits
 // on the page as it is. There is no accent colour: the art is ink only, like the rest of the app.
@@ -48,8 +56,9 @@ const PICTURES: Record<EmptyArtVariant, string> = {
 // If a picture cannot load, its frame stays empty, so the text under it still reads and the layout does not jump.
 export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; className?: string }) {
   const [broken, setBroken] = useState(false);
+  const still = useReducedMotionConfig() ?? false;
   return (
-    <motion.span initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32 }} className={cn("mx-auto block w-[216px] max-w-full", className)}>
+    <motion.span initial={still ? false : FOCUS_FROM} animate={FOCUS_TO} transition={FOCUS_IN} className={cn("mx-auto block w-[216px] max-w-full", className)}>
       {broken ? (
         <span aria-hidden="true" className="block aspect-square w-full" />
       ) : (
@@ -62,11 +71,12 @@ export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; cla
 
 // A screen with no picture of its own shows its icon on the same kind of soft tile, so every empty screen reads as one.
 export function EmptyIcon({ icon: Icon, size = 96 }: { icon: LucideIcon; size?: number }) {
+  const still = useReducedMotionConfig() ?? false;
   return (
     <motion.span
-      initial={{ opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32 }}
+      initial={still ? false : FOCUS_FROM}
+      animate={FOCUS_TO}
+      transition={FOCUS_IN}
       style={{ width: size, height: size }}
       className="relative mx-auto grid place-items-center rounded-[28px] bg-(--muted) text-foreground"
     >

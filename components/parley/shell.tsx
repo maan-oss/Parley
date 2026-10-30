@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAppRouter, useInPlaceLinks } from "./app-nav";
-import { AnimatePresence, MotionConfig } from "motion/react";
+import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Bug, MessageCircle, Phone, Search, SearchX, Settings, UserRound } from "lucide-react";
 import { ChannelsGlyph, ChannelsGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
@@ -15,12 +15,13 @@ import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { usePhase } from "./bump-store";
 import { useLatch } from "./lazy";
-import { Avatar, Button, DUR, EASE_CSS, Empty, fade, fadeFast, Kbd, Loading, Spinner, Ticks, Toasts, spring, useIsDesktop, useIsSplit, useLayer, useModKey, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, DUR, EASE_CSS, Empty, fade, fadeFast, Kbd, Loading, Spinner, Ticks, Toasts, spring, useIsDesktop, useIsSplit, useLayer, useModKey, usePrefersReducedMotion, useReduceMotion } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet, isRequest } from "@/lib/requests";
 import { isVideoNote } from "@/lib/message-meta";
-import { popSpring } from "./motion";
+import { lensSpring, liftSpring, popSpring } from "./motion";
+import { springTo } from "./motion-lazy";
 import { setListHidden } from "./list-layout";
 import type { Chat, State } from "@/lib/types";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet } from "./search-results";
@@ -503,6 +504,7 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
         return (
           <Tooltip key={tab.href} text={label} side="end">
           <Link href={tab.href} aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label} aria-current={active ? "page" : undefined} className={RAIL_ITEM}>
+            {active && <motion.span layoutId="rail-pill" aria-hidden className="absolute inset-0 rounded-[18px] bg-foreground/[0.08]" transition={lensSpring} />}
             <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
               <TabIcon tab={tab} active={active} />
               {badge > 0 && (
@@ -535,13 +537,107 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
   );
 }
 
+// The phone bar's lens: the pill behind the open tab. It slides to a tab when you tap it, and you can drag it along the
+// bar. It follows your finger (stretching a little past either end), lifts while held, then settles on the nearest tab and
+// that tab opens. A press that does not move sideways is a plain tap.
+const BAR_PAD = 6; // the glass bar's own padding (p-1.5)
+const BAR_DRAG = 8; // how far a finger moves sideways before it is a drag rather than a tap
+
 function TabBar({ pathname }: { pathname: string }) {
   const { state } = useApp();
   const requests = useRequests();
   const { t, format } = useI18n();
+  const router = useAppRouter();
   const unread = unreadBadge(state.chats);
   // Channels live in the Chats list on a phone (beside Communities), so the phone bar keeps five tabs.
   const tabs = railTabs(state.settings.showUpdates).filter((tab) => tab.href !== "/channels");
+  const reduce = useReduceMotion();
+  const calm = useCalmMotion();
+  const still = reduce || calm;
+  const index = Math.max(0, tabs.findIndex((tab) => isActive(pathname, tab.href)));
+
+  const bar = useRef<HTMLDivElement>(null);
+  // The lens is kept in pixels from the bar's start. `cell` is one tab's width; `sign` is -1 when the page runs right to left.
+  const [cell, setCell] = useState(0);
+  const sign = useRef(1);
+  const lens = useMotionValue(0);
+  const placed = useRef(false);
+  const [lifted, setLifted] = useState(false);
+  const gesture = useRef<{ id: number; x: number; y: number; at: number; on: boolean } | null>(null);
+  const dragged = useRef(false);
+
+  useLayoutEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const measure = () => {
+      sign.current = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+      setCell((el.clientWidth - 2 * BAR_PAD) / tabs.length);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [tabs.length]);
+
+  // The lens goes to the open tab. Its first placement is a jump, so nothing slides in on load; calm motion jumps too.
+  useEffect(() => {
+    if (!cell || gesture.current?.on) return;
+    const to = sign.current * index * cell;
+    if (!placed.current || still) {
+      placed.current = true;
+      lens.set(to);
+    } else {
+      springTo(lens, to, lensSpring);
+    }
+  }, [index, cell, still, lens]);
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!e.isPrimary) return;
+    dragged.current = false;
+    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: lens.get(), on: false };
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId || !cell) return;
+    const dx = e.clientX - g.x;
+    if (!g.on) {
+      // Only a sideways move takes the lens; a tap, or a scroll up the page, is left to the browser.
+      if (Math.abs(dx) < BAR_DRAG || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
+      g.on = true;
+      setLifted(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const last = (tabs.length - 1) * cell;
+    const lo = sign.current > 0 ? 0 : -last;
+    const hi = sign.current > 0 ? last : 0;
+    let v = g.at + dx;
+    if (v < lo) v = lo + (v - lo) * 0.3;
+    else if (v > hi) v = hi + (v - hi) * 0.3;
+    lens.set(v);
+  };
+
+  const settle = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const g = gesture.current;
+    gesture.current = null;
+    if (!g || g.id !== e.pointerId || !g.on) return;
+    dragged.current = true;
+    setLifted(false);
+    const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
+    const to = sign.current * at * cell;
+    if (still) lens.set(to);
+    else springTo(lens, to, lensSpring);
+    if (!cancelled && at !== index) router.push(tabs[at].href);
+  };
+
+  // A drag ends in a click on whatever is under the finger; that click is not a tap on a tab, so it is dropped.
+  const onClickCapture = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (!dragged.current) return;
+    dragged.current = false;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
   return (
     <motion.nav
       aria-label={t("chats.nav.label")}
@@ -551,7 +647,23 @@ function TabBar({ pathname }: { pathname: string }) {
       transition={spring}
       className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] md:hidden"
     >
-      <div className="glass-strong grid w-full max-w-[400px] rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+      <div
+        ref={bar}
+        className="glass-strong relative grid w-full max-w-[400px] touch-pan-y select-none rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]"
+        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={(e) => settle(e, false)}
+        onPointerCancel={(e) => settle(e, true)}
+        onClickCapture={onClickCapture}
+      >
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]"
+          style={{ x: lens, width: cell, opacity: cell ? 1 : 0 }}
+          animate={{ scale: lifted ? 1.06 : 1 }}
+          transition={liftSpring}
+        />
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.href);
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
@@ -561,7 +673,8 @@ function TabBar({ pathname }: { pathname: string }) {
               href={tab.href}
               aria-current={active ? "page" : undefined}
               aria-label={badge > 0 ? badgeName(t, tab.href, t(tab.label), badge) : undefined}
-              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-transform duration-fast active:scale-[0.94]"
+              draggable={false}
+              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-[color,transform] duration-fast active:scale-[0.94]"
             >
               <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
                 <TabIcon tab={tab} active={active} />
@@ -571,7 +684,7 @@ function TabBar({ pathname }: { pathname: string }) {
                   </span>
                 )}
               </motion.span>
-              <span className="relative max-w-full truncate text-[11px] font-medium">{t(tab.label)}</span>
+              <span className={cn("relative max-w-full truncate text-[11px] font-medium", active && "text-foreground")}>{t(tab.label)}</span>
             </Link>
           );
         })}

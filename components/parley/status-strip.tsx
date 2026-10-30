@@ -1,8 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
+import * as motion from "motion/react-m";
 import type { Status } from "@/lib/types";
 import type { Translate } from "@/lib/i18n";
+import { EASE } from "./motion";
 
 // The status ring: a picture inside a ring, the same wherever an update shows. A person with an update you have not seen
 // has the solid ink ring; once seen it turns to a thin grey ring. Updates.tsx draws the ring round your own picture and
@@ -24,8 +26,14 @@ export function describeStatus(s: Status, t: Translate): string {
 
 export type RingTone = "live" | "seen" | "none" | "sending" | "failed";
 
+// A comet that runs once round a live ring, just outside it: a tail of the ring's own colour, a bright head, and nothing
+// else. The mask keeps it to a thin band beside the ring, so it never crosses the picture.
+const COMET = "conic-gradient(from 0deg, transparent 0deg 215deg, var(--fresh) 318deg, var(--fresh-ink) 346deg, transparent 360deg)";
+const COMET_BAND = "radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 1px))";
+
 // A picture in its ring. The rings are layers that fade into each other, so a person's ring turns grey as it is seen.
-export function StoryRing({ tone, progress = 0, children }: { tone: RingTone; progress?: number; children: ReactNode }) {
+// With `orbit`, a live ring has its comet run round once as it appears (the caller leaves it off for reduced motion).
+export function StoryRing({ tone, progress = 0, orbit = false, children }: { tone: RingTone; progress?: number; orbit?: boolean; children: ReactNode }) {
   const layer = (on: boolean, background: string) => <span aria-hidden className="absolute inset-0 rounded-full transition-opacity duration-500" style={{ background, opacity: on ? 1 : 0 }} />;
   return (
     <span className="relative grid shrink-0 place-items-center rounded-full p-[2.5px]">
@@ -33,6 +41,16 @@ export function StoryRing({ tone, progress = 0, children }: { tone: RingTone; pr
       {layer(tone === "seen", GREY)}
       {layer(tone === "failed", "var(--danger)")}
       {layer(tone === "sending", `conic-gradient(var(--fresh) ${Math.max(0.04, progress) * 360}deg, ${GREY} 0)`)}
+      {orbit && tone === "live" && (
+        <motion.span
+          aria-hidden
+          className="absolute -inset-[4px] rounded-full"
+          style={{ background: COMET, WebkitMaskImage: COMET_BAND, maskImage: COMET_BAND }}
+          initial={{ rotate: 0, opacity: 1 }}
+          animate={{ rotate: 360, opacity: 0 }}
+          transition={{ rotate: { duration: 1.1, ease: EASE }, opacity: { duration: 1.1, times: [0, 0.6, 1], ease: "linear" } }}
+        />
+      )}
       <span className="relative grid place-items-center rounded-full bg-background p-[2.5px]">{children}</span>
     </span>
   );
