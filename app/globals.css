@@ -209,11 +209,12 @@
   --bubble-corner: 6px;
   --bubble-tail: none;
   --bubble-in: #ffffff;
-  --bubble-out: #0a4d8c;
-  --bubble-out-text: #ffffff;
-  --read-on-out: #cfe9ff;
+  /* Sent in ink, the app's one accent. The faint light ring keeps the bubble's edge visible on the dark theme. */
+  --bubble-out: #1f1d1a;
+  --bubble-out-text: #fbf8f2;
+  --read-on-out: #c9c2b4;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.07), 0 1px 2px rgb(31 29 26 / 0.06);
-  --bubble-out-shadow: 0 1px 2px rgb(10 30 60 / 0.18);
+  --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(31 29 26 / 0.22);
 }
 /* Sticker: a cartoon sticker, an ink outline and a hard drop shadow; sent in yellow, received in white. */
 [data-chat-bubble="sticker"] {

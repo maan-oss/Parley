@@ -13,7 +13,7 @@ export const RETIRED_BUBBLE_STYLES = [
 export type BubbleStyle = (typeof BUBBLE_STYLES)[number] | (typeof RETIRED_BUBBLE_STYLES)[number];
 export const DEFAULT_BUBBLE: BubbleStyle = "plain";
 
-export const DEFAULT_BUBBLE_COLOUR = "#0a4d8c";
+export const DEFAULT_BUBBLE_COLOUR = "#1f1d1a";
 
 // "Match theme": the plain shape, its outgoing bubbles in the colour of the chat's theme (bubbleAccentStyle, lib/look.ts).
 // Picking a theme sets it; a style or colour picked after that is the person's own.
