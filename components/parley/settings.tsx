@@ -64,7 +64,7 @@ import { LanguageList } from "./language-picker";
 import { MeetSettings } from "./meet-editors";
 import type { MeetProfile } from "@/lib/meet";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
-import { languageInfo, type Key, type Translate } from "@/lib/i18n";
+import { type Key, type Translate } from "@/lib/i18n";
 import { answered, failure } from "@/lib/i18n/errors";
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import type { PasskeyInfo } from "@/lib/server/passkeys";
@@ -177,7 +177,7 @@ function SettingsHome({ selected }: { selected?: string }) {
             {row("storage", Database, t("settings.home.storageMediaSub"))}
           </Group>
           <Group>
-            {row("appearance", Palette, <bdi>{languageInfo(state.settings.language).native}</bdi>)}
+            {row("appearance", Palette, t("settings.home.accessibilitySub"))}
           </Group>
           <Group>
             {row("help", CircleHelp, t("settings.home.helpSub"))}
