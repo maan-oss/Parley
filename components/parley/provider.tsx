@@ -1020,13 +1020,15 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const saved = saver.current ? write(saver.current) : import("@/lib/device-save").then((m) => write((saver.current = m)));
     saved.catch((err) => console.error("[device] the copy could not be saved:", err));
   }, []);
-  // What the copy last followed of the things a reload must not get wrong: which updates and which chats there are, and
-  // what people show of themselves. One coming or going (an update posted or taken back, a chat started or deleted), or a
-  // person's name, photo or about line changing (hidden from you, say), is written at once: a reload within the burst's
-  // delay would otherwise open on the old state. Presence (online, last seen) changes all the time and waits as usual.
+  // What the copy last followed of the things a reload must not get wrong: which updates and which chats there are, what
+  // people show of themselves, and the settings. One coming or going (an update posted or taken back, a chat started or
+  // deleted), a person's name, photo or about line changing (hidden from you, say), or a setting changing is written at
+  // once: a reload within the burst's delay would otherwise open on the old state. Presence (online, last seen) changes
+  // all the time and waits as usual.
   const copiedStatuses = useRef<Set<string> | null>(null);
   const copiedChats = useRef<Set<string> | null>(null);
   const copiedUsers = useRef<State["users"] | null>(null);
+  const copiedSettings = useRef<State["settings"] | null>(null);
   useEffect(() => {
     if (!copyReady || !keep) return;
     const now = Date.now();
@@ -1053,7 +1055,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         if (!a || !b) return true;
         return (Object.keys(b) as (keyof typeof b)[]).some((k) => k !== "online" && k !== "lastSeen" && a[k] !== b[k]);
       });
-    if (movedStatuses || movedChats || peopleChanged) {
+    // A setting changed (a language, a privacy choice, the wallpaper): rare, and a reload must open on it.
+    const settingsChanged = copiedSettings.current !== null && copiedSettings.current !== state.settings;
+    copiedSettings.current = state.settings;
+    if (movedStatuses || movedChats || peopleChanged || settingsChanged) {
       if (saveTimer.current) clearTimeout(saveTimer.current);
       saveTimer.current = null;
       firstUnsaved.current = 0;
