@@ -65,6 +65,8 @@ import { StatusAction, StatusScreen } from "./status-screen";
 import { GroupEncryptionSheet, SafetyNumberSheet } from "./safety-number";
 
 const FIVE_MIN = 5 * 60_000;
+// The space between the composer and the emoji panel above it (its mb-2, composer.tsx).
+const PANEL_GAP = 8;
 
 // The search filters in a chat: photos and videos, links, documents, and voice messages and audio.
 type SearchKind = "all" | "media" | "links" | "docs" | "audio";
@@ -219,7 +221,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     if (!el || !stage) return;
     let last = -1;
     const set = () => {
-      const h = el.offsetHeight;
+      // On a phone the emoji panel takes the keyboard's place (composer.tsx, data-keyboard-panel), so its room is left
+      // under the newest message too, as the keyboard's is: the chat moves up above it rather than going on under it.
+      const panel = el.querySelector<HTMLElement>("[data-keyboard-panel]");
+      const h = el.offsetHeight + (panel ? panel.offsetHeight + PANEL_GAP : 0);
       if (h === last) return;
       last = h;
       stage.style.setProperty("--dock-h", `${h}px`);
@@ -229,8 +234,20 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     set();
     const ro = new ResizeObserver(set);
     ro.observe(el);
+    // The panel comes and goes inside the dock: watch for it, and follow its size while it is there.
+    let watched: HTMLElement | null = null;
+    const mo = new MutationObserver(() => {
+      const panel = el.querySelector<HTMLElement>("[data-keyboard-panel]");
+      if (panel === watched) return;
+      if (watched) ro.unobserve(watched);
+      if (panel) ro.observe(panel);
+      watched = panel;
+      set();
+    });
+    mo.observe(el, { childList: true, subtree: true });
     return () => {
       ro.disconnect();
+      mo.disconnect();
       stage.style.setProperty("--dock-h", "0px");
     };
   }, []);

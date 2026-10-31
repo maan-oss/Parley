@@ -209,7 +209,7 @@ try {
   log((await B.locator("[data-section=reactions] [data-sticker]").first().boundingBox()).width > 70, "four to a row on a phone");
   // Nothing of the chat shows between the panel and the message box.
   const leak = await B.evaluate(({ bottom }) => {
-    const box = document.querySelector("[data-composer-dock] textarea")?.closest("div.glass-strong")?.getBoundingClientRect();
+    const box = document.querySelector("[data-composer-dock] [data-composer-pill]")?.getBoundingClientRect();
     if (!box) return "no box";
     for (let y = Math.ceil(bottom) + 1; y < box.top; y += 2) {
       for (let x = 40; x < innerWidth - 40; x += 25) {
