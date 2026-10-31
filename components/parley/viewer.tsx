@@ -580,8 +580,29 @@ function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle
 }
 
 // The video element's events, kept as state for the controls.
+// A clip that has only just arrived can be asked for a moment before this browser has stored its key where the service
+// worker reads it (public/sw-core.js). It then comes back still sealed, which the player can't read, and the player would
+// stay black. It is asked for again a few times, a little later each time, and plays once it opens.
+const sealedRetries = new WeakMap<HTMLVideoElement, number>();
+function retrySealed(e: { currentTarget: HTMLVideoElement }) {
+  const v = e.currentTarget;
+  if (v.error?.code !== MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED || !/\/media\//.test(v.currentSrc || v.src)) return;
+  const tries = sealedRetries.get(v) ?? 0;
+  if (tries >= 5) return;
+  sealedRetries.set(v, tries + 1);
+  window.setTimeout(() => {
+    if (!v.isConnected) return;
+    // A new address for the same file, so neither the player nor the browser hands back the sealed answer it already has.
+    const url = new URL(v.currentSrc || v.src, location.href);
+    url.searchParams.set("again", String(tries + 1));
+    v.src = url.pathname + url.search;
+    if (v.autoplay) void v.play().catch(() => {});
+  }, 400 * (tries + 1));
+}
+
 function playbackHandlers(set: (fn: (p: Playback) => Playback) => void) {
   return {
+    onError: retrySealed,
     onPlay: () => set((p) => ({ ...p, playing: true })),
     onPause: () => set((p) => ({ ...p, playing: false })),
     onEnded: () => set((p) => ({ ...p, playing: false })),
