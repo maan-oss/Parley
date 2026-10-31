@@ -44,7 +44,10 @@ class VaultError extends Error {
 }
 
 async function call(path: string, init: RequestInit = {}): Promise<Response> {
-  const res = await fetch(path, { ...init, credentials: "same-origin", cache: "no-store" });
+  // A request that never got an answer (offline, or the page left mid-request) is status 0, kept apart from a server error.
+  const res = await fetch(path, { ...init, credentials: "same-origin", cache: "no-store" }).catch(() => {
+    throw new VaultError(0, "vault.unreachable");
+  });
   if (!res.ok) {
     let code = "vault.failed";
     try {
@@ -339,6 +342,9 @@ export function syncVault(): Promise<void> {
       queued = false;
       // Signed out: there is nothing to sync, and nothing to report.
       if (signingOut() || (err instanceof VaultError && err.status === 401)) return;
+      // The connection dropped, or the page went away mid-request. The next time the stream connects the sync runs again
+      // (components/parley/provider.tsx), so nothing is lost and nothing is reported.
+      if (err instanceof VaultError && err.status === 0) return;
       console.error("[vault] sync failed", err);
     });
   return chain;
