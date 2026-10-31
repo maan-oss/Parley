@@ -768,6 +768,19 @@ body {
   animation: none;
 }
 
+/* While the keyboard is up on a phone (someone is typing in a field), the tab bar steps down out of the way rather than
+   riding on top of the keys; the page is shorter while the keyboard shows (viewport, app/layout.tsx). `translate` is used
+   so it doesn't fight the bar's own entrance, which moves it with `transform`. */
+[data-tab-bar] {
+  transition: translate 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (width < 48rem) and (pointer: coarse) {
+  body:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="file"], [type="color"]), textarea, [contenteditable="true"], [contenteditable=""]):focus) [data-tab-bar] {
+    translate: 0 calc(100% + 16px);
+    pointer-events: none;
+  }
+}
+
 /* The edge under a screen's header. At the top of a page there is none; once the page scrolls under the header a
    hairline fades in over the first few pixels, as a phone's title bar does, so it reads that the content carries on
    beneath it. The scrolling area draws it itself, as a pinned line that takes no space, and no script runs. */

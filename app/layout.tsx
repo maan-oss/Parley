@@ -180,6 +180,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // On Android the keyboard makes the page shorter rather than sliding over it, as an app's does: the chat header stays on
+  // screen and the message box sits just above the keys (Chrome's default only shrinks the visible part and slides the
+  // whole page up under the status bar). Safari keeps its own way.
+  interactiveWidget: "resizes-content",
   themeColor: "#f5f1e8",
 };
 

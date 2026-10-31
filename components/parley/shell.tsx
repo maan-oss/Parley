@@ -666,6 +666,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: {
 
   return (
     <motion.nav
+      data-tab-bar
       aria-label={t("chats.nav.label")}
       initial={{ y: 40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -700,6 +701,12 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: {
               aria-current={active ? "page" : undefined}
               aria-label={badge > 0 ? badgeName(t, tab.href, t(tab.label), badge) : undefined}
               draggable={false}
+              onClick={(e) => {
+                // Tapping the tab you're already on takes its list back to the top, as a phone's tab bar does.
+                if (pathname !== tab.href) return;
+                e.preventDefault();
+                backToTop(still);
+              }}
               className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-[color,transform] duration-fast active:scale-[0.94]"
             >
               <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
@@ -716,6 +723,12 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: {
     </motion.nav>
   );
 });
+
+// The scrolled list on screen (a page body or the chat list: both carry the header edge, edge-top) back to its top.
+function backToTop(still: boolean) {
+  const list = [...document.querySelectorAll<HTMLElement>(".edge-top")].find((el) => el.scrollTop > 0 && el.getClientRects().length > 0);
+  list?.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+}
 
 // The Chats badge counts unread messages, leaving out muted, archived and locked chats, message requests and groups still on
 // their safety card (lib/requests.ts): those show a quiet count on their own row instead.
