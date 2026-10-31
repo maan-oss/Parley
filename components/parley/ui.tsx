@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, useDragControls, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { memo, useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
 import { Check, CheckCheck, ChevronRight, Clock, Copy, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/look";
@@ -726,7 +726,11 @@ export function Reveal({ children }: { children: ReactNode }) {
   );
 }
 
-export function Sheet({
+// A closed sheet draws nothing, so while it stays closed it isn't drawn again with the screen around it. Opening and
+// closing change `open`, so those still draw, and AnimatePresence plays the way out on its own.
+export const Sheet = memo(SheetView, (a, b) => !a.open && !b.open);
+
+function SheetView({
   open,
   onClose,
   title,
@@ -859,7 +863,10 @@ export interface MenuItem {
   divider?: boolean;
 }
 
-export function ActionMenu({
+// Like a sheet, a closed menu isn't drawn again while it stays closed.
+export const ActionMenu = memo(ActionMenuView, (a, b) => !a.open && !b.open);
+
+function ActionMenuView({
   open,
   onClose,
   items,
@@ -1265,7 +1272,10 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
 }
 
 // A question before something that can't be undone: what it does, Cancel, and the button that does it.
-export function ConfirmSheet({
+// Nothing to ask: not drawn again while it stays so.
+export const ConfirmSheet = memo(ConfirmSheetView, (a, b) => !a.state && !b.state);
+
+function ConfirmSheetView({
   state,
   onClose,
 }: {
