@@ -310,7 +310,7 @@ export const hi: Translation<typeof en> = {
   "encryption.groupPolls": "पोल और शेयर की गई लोकेशन",
   "encryption.groupCalls": "वॉइस और वीडियो कॉल",
   "encryption.groupName": "ग्रुप का नाम और विवरण",
-  "encryption.groupNotYet": "अभी एन्क्रिप्ट नहीं: ग्रुप फ़ोटो, ग्रुप में कौन है और उसके एडमिन कौन हैं, इवेंट, रिएक्शन और पिन किए गए मैसेज।",
+  "encryption.groupNotYet": "अभी एन्क्रिप्ट नहीं: ग्रुप फ़ोटो, ग्रुप में कौन है और उसके एडमिन कौन हैं, रिएक्शन और पिन किए गए मैसेज।",
   "notify.title": "सूचनाएँ",
   "notify.tone": "मैसेज की आवाज़",
   "notify.default": "डिफ़ॉल्ट ({name})",

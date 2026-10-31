@@ -8,7 +8,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEven
 import { AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
-import { STATUS_REACTIONS, isLive } from "@/lib/status";
+import { STATUS_REACTIONS, STATUS_VIDEO_MAX_SECONDS, isLive } from "@/lib/status";
 import type { Id, Status } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { plainFor } from "@/lib/e2e/client";
@@ -25,13 +25,14 @@ import { useI18n } from "./i18n";
 
 // The status viewer, as a stories screen. One person's updates play one after another: a segment along the top for each
 // update fills as it plays, then the next person's begin. A text or photo update runs for five seconds, a video for its
-// length (at most fifteen seconds), a voice update for its own. Tap the left third to go back and the rest to go on, hold to
+// length (at most a minute, the longest a video update can be), a voice update for its own. Tap the left third to go back and the rest to go on, hold to
 // pause (the controls step aside), and reply from the reply bar. A vertical swipe anywhere on the story moves between people,
 // with a spring slide; a pull down from the top bar closes it. On a computer it's a centred card at the shape of a phone, with
 // arrows, the keys (up and down move between people), and the mouse wheel, one person a turn.
 
 const STORY_MS = 5000;
-const VIDEO_CAP_S = 15;
+// A video plays for as long as an update can be: a minute.
+const VIDEO_CAP_S = STATUS_VIDEO_MAX_SECONDS;
 // A drag that starts within this many pixels of the top is in the top bar: a pull down there closes.
 const TOP_PULL = 120;
 const EASE = [0.32, 0.72, 0, 1] as const;

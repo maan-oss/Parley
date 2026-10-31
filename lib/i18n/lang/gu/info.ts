@@ -310,7 +310,7 @@ export const gu: Translation<typeof en> = {
   "encryption.groupPolls": "પોલ અને શેર કરેલાં લોકેશન",
   "encryption.groupCalls": "વૉઇસ અને વિડિયો કૉલ",
   "encryption.groupName": "ગ્રુપનું નામ અને વર્ણન",
-  "encryption.groupNotYet": "હજી એન્ક્રિપ્ટેડ નથી: ગ્રુપનો ફોટો, ગ્રુપમાં કોણ છે અને તેના એડમિન કોણ છે, ઇવેન્ટ, રિએક્શન અને પિન કરેલા મેસેજ.",
+  "encryption.groupNotYet": "હજી એન્ક્રિપ્ટેડ નથી: ગ્રુપનો ફોટો, ગ્રુપમાં કોણ છે અને તેના એડમિન કોણ છે, રિએક્શન અને પિન કરેલા મેસેજ.",
   "notify.title": "સૂચનાઓ",
   "notify.tone": "મેસેજનો ટોન",
   "notify.default": "ડિફોલ્ટ ({name})",

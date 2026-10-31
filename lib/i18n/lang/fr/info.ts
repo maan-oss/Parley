@@ -310,7 +310,7 @@ export const fr: Translation<typeof en> = {
   "encryption.groupPolls": "Sondages et positions partagées",
   "encryption.groupCalls": "Appels vocaux et vidéo",
   "encryption.groupName": "Le nom et la description du groupe",
-  "encryption.groupNotYet": "Pas encore chiffrés : la photo du groupe, qui fait partie du groupe et qui en sont les admins, les événements, les réactions et les messages épinglés.",
+  "encryption.groupNotYet": "Pas encore chiffrés : la photo du groupe, qui fait partie du groupe et qui en sont les admins, les réactions et les messages épinglés.",
   "notify.title": "Notifications",
   "notify.tone": "Son des messages",
   "notify.default": "Par défaut ({name})",

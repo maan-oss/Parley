@@ -335,7 +335,7 @@ export const ar: Translation<typeof en> = {
   "encryption.groupPolls": "الاستطلاعات والمواقع المُشارَكة",
   "encryption.groupCalls": "المكالمات الصوتية ومكالمات الفيديو",
   "encryption.groupName": "اسم المجموعة ووصفها",
-  "encryption.groupNotYet": "غير مشفّر بعد: صورة المجموعة، ومن في المجموعة ومن مشرفوها، والأحداث، والتفاعلات، والرسائل المثبّتة.",
+  "encryption.groupNotYet": "غير مشفّر بعد: صورة المجموعة، ومن في المجموعة ومن مشرفوها، والتفاعلات، والرسائل المثبّتة.",
   "notify.title": "الإشعارات",
   "notify.tone": "نغمة الرسائل",
   "notify.default": "افتراضي ({name})",

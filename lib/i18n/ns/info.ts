@@ -83,7 +83,7 @@ export const en = {
   "encryption.groupPolls": "Polls and shared locations",
   "encryption.groupCalls": "Voice and video calls",
   "encryption.groupName": "The group’s name and description",
-  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, events, reactions and pinned messages.",
+  "encryption.groupNotYet": "Not encrypted yet: the group photo, who is in the group and who its admins are, reactions and pinned messages.",
   "block.title": "Block {name}?",
   "block.body": "They can’t message or call you, and you won’t see each other’s updates.",
   "block.action": "Block",

@@ -1637,6 +1637,11 @@ function FocusLayer({
     copy.style.transform = "none";
     copy.style.maxWidth = "none";
     copy.style.width = `${place?.r.width ?? bubble.offsetWidth}px`;
+    // The layer sits outside the chat's stage, so it takes the stage's bubble colour and shape with it: without them the
+    // copy fell back to the app's default bubble colour (cyan) while the chat's own bubble was ink.
+    const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
+    host.setAttribute("style", stage?.getAttribute("style") ?? "");
+    host.setAttribute("data-chat-bubble", stage?.getAttribute("data-chat-bubble") ?? "");
     host.replaceChildren(copy);
   }, [focus, live, lifted, place?.r.width]);
 
