@@ -7,6 +7,7 @@ import { buzz } from "@/lib/buzz";
 import { Fragment, createContext, memo, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
+import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { useRouter } from "next/navigation";
 import { isLive } from "@/lib/status";
 import { castAnswer, openAnswers, sealAnswer } from "@/lib/e2e/event";
@@ -1265,6 +1266,7 @@ function Photo({ item, thumb, layoutKey, onOpen }: { item: AlbumItem; thumb?: st
           alt=""
           loading="lazy"
           onLoad={upOnLoad}
+          onError={retrySealedImage}
           data-still={shown !== item.src ? "" : undefined}
           className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
         />
@@ -1294,6 +1296,7 @@ function AlbumTile({ it, thumb, layoutId }: { it: AlbumItem; thumb?: string; lay
           alt=""
           loading="lazy"
           onLoad={upOnLoad}
+          onError={retrySealedImage}
           data-still={shown !== it.src ? "" : undefined}
           className={cn("absolute inset-0 z-[1] size-full object-cover", upFade && "transition-opacity duration-200 ease-out", thumb && !upLoaded && "opacity-0")}
         />
@@ -1386,6 +1389,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
         autoPlay
         playsInline
         preload="metadata"
+        onError={retrySealed}
         className="block max-w-full bg-black"
         style={size}
       />
@@ -1402,6 +1406,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
           src={m.meta.poster}
           alt=""
           onLoad={upOnLoad}
+          onError={retrySealedImage}
           className={cn("absolute inset-0 size-full object-cover", upFade && "transition-opacity duration-200 ease-out", m.meta.thumb && !upLoaded && "opacity-0")}
           loading="lazy"
         />

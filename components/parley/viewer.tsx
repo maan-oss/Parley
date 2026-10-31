@@ -2,6 +2,7 @@
 
 import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
+import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { ChevronLeft, ChevronRight, Download, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -580,26 +581,6 @@ function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle
 }
 
 // The video element's events, kept as state for the controls.
-// A clip that has only just arrived can be asked for a moment before this browser has stored its key where the service
-// worker reads it (public/sw-core.js). It then comes back still sealed, which the player can't read, and the player would
-// stay black. It is asked for again a few times, a little later each time, and plays once it opens.
-const sealedRetries = new WeakMap<HTMLVideoElement, number>();
-function retrySealed(e: { currentTarget: HTMLVideoElement }) {
-  const v = e.currentTarget;
-  if (v.error?.code !== MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED || !/\/media\//.test(v.currentSrc || v.src)) return;
-  const tries = sealedRetries.get(v) ?? 0;
-  if (tries >= 5) return;
-  sealedRetries.set(v, tries + 1);
-  window.setTimeout(() => {
-    if (!v.isConnected) return;
-    // A new address for the same file, so neither the player nor the browser hands back the sealed answer it already has.
-    const url = new URL(v.currentSrc || v.src, location.href);
-    url.searchParams.set("again", String(tries + 1));
-    v.src = url.pathname + url.search;
-    if (v.autoplay) void v.play().catch(() => {});
-  }, 400 * (tries + 1));
-}
-
 function playbackHandlers(set: (fn: (p: Playback) => Playback) => void) {
   return {
     onError: retrySealed,
@@ -869,6 +850,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                     width={box.width}
                     height={box.height}
                     draggable={false}
+                    onError={retrySealedImage}
                     className="block max-w-none rounded-[6px] select-none"
                     style={{ width: box.width, height: box.height, x: fx, y: fy, scaleX: fsx, scaleY: fsy }}
                   />
@@ -1064,6 +1046,7 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
                 src={src}
                 alt={label}
                 draggable={false}
+                onError={retrySealedImage}
                 onLoad={(e) => {
                   const img = e.currentTarget;
                   if (img.naturalWidth && img.naturalHeight) setNatural({ w: img.naturalWidth, h: img.naturalHeight });
