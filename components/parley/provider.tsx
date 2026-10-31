@@ -1020,18 +1020,40 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const saved = saver.current ? write(saver.current) : import("@/lib/device-save").then((m) => write((saver.current = m)));
     saved.catch((err) => console.error("[device] the copy could not be saved:", err));
   }, []);
-  // The update ids the copy last followed. An update that has come or gone (posted, deleted, expired, or taken back) is
-  // written at once: a reload that comes within the burst's delay would otherwise open Updates without it, or bring its
-  // card back from the copy.
+  // What the copy last followed of the things a reload must not get wrong: which updates and which chats there are, and
+  // what people show of themselves. One coming or going (an update posted or taken back, a chat started or deleted), or a
+  // person's name, photo or about line changing (hidden from you, say), is written at once: a reload within the burst's
+  // delay would otherwise open on the old state. Presence (online, last seen) changes all the time and waits as usual.
   const copiedStatuses = useRef<Set<string> | null>(null);
+  const copiedChats = useRef<Set<string> | null>(null);
+  const copiedUsers = useRef<State["users"] | null>(null);
   useEffect(() => {
     if (!copyReady || !keep) return;
     const now = Date.now();
-    const present = new Set(state.statuses.map((s) => s.id));
-    const before = copiedStatuses.current;
-    copiedStatuses.current = present;
-    const moved = before !== null && (before.size !== present.size || [...before].some((id) => !present.has(id)));
-    if (moved) {
+    const differs = (before: Set<string> | null, ids: string[]) => {
+      if (before === null) return false;
+      return before.size !== ids.length || ids.some((id) => !before.has(id));
+    };
+    const statusIds = state.statuses.map((s) => s.id);
+    const chatIds = state.chats.map((c) => c.id);
+    const movedStatuses = differs(copiedStatuses.current, statusIds);
+    const movedChats = differs(copiedChats.current, chatIds);
+    copiedStatuses.current = new Set(statusIds);
+    copiedChats.current = new Set(chatIds);
+    const before = copiedUsers.current;
+    const users = state.users;
+    copiedUsers.current = users;
+    const peopleChanged =
+      before !== null &&
+      before !== users &&
+      Object.keys(users).some((id) => {
+        const a = before[id];
+        const b = users[id];
+        if (a === b) return false;
+        if (!a || !b) return true;
+        return (Object.keys(b) as (keyof typeof b)[]).some((k) => k !== "online" && k !== "lastSeen" && a[k] !== b[k]);
+      });
+    if (movedStatuses || movedChats || peopleChanged) {
       if (saveTimer.current) clearTimeout(saveTimer.current);
       saveTimer.current = null;
       firstUnsaved.current = 0;
