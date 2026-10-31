@@ -5,7 +5,9 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
-import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, Video, VideoOff, Volume2, X } from "lucide-react";
+import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id, User } from "@/lib/types";
 import { callableUser, openDirect, type Result } from "@/app/actions";
@@ -491,13 +493,15 @@ export function TopButton({ label, onClick, on = false, children }: { label: str
 
 // The top of a call screen, as WhatsApp lays it out: the minimise chip on the start side, the name and the call's status in
 // the middle, and chips down the end side (add people, message, flip camera, effects). It fades with the rest of the chrome.
-export function CallHeader({ start, title, status, end, hidden = false, overVideo = false }: { start: ReactNode; title?: string; status?: ReactNode; end?: ReactNode; hidden?: boolean; overVideo?: boolean }) {
+// `large`: no picture fills the screen (a voice call, or a video call before either camera shows), so the name is the
+// screen's title, large over the status, as FaceTime and WhatsApp set it. Over a picture it stays small, out of the way.
+export function CallHeader({ start, title, status, end, hidden = false, overVideo = false, large = false }: { start: ReactNode; title?: string; status?: ReactNode; end?: ReactNode; hidden?: boolean; overVideo?: boolean; large?: boolean }) {
   return (
     <div className={cn("absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 px-3 pt-[max(10px,env(safe-area-inset-top))] transition-opacity duration-300 md:px-4", hidden ? "pointer-events-none opacity-0" : "opacity-100")}>
       <div className="flex w-11 shrink-0 flex-col gap-2.5">{start}</div>
-      <div className={cn("min-w-0 flex-1 pt-1 text-center", overVideo && "[text-shadow:0_1px_3px_rgb(0_0_0/0.6)]")}>
-        {title && <p className="truncate text-[17px] leading-tight font-semibold">{title}</p>}
-        {status && <div className={cn("mt-0.5 flex items-center justify-center gap-1.5 text-[13.5px]", overVideo ? "text-white/85" : "text-(--call-dim)")}>{status}</div>}
+      <div className={cn("min-w-0 flex-1 text-center", large ? "pt-3 md:pt-5" : "pt-1", overVideo && "[text-shadow:0_1px_3px_rgb(0_0_0/0.6)]")}>
+        {title && <p className={cn("truncate font-semibold", large ? "text-[26px] leading-[1.15] tracking-[-0.015em] md:text-[30px]" : "text-[17px] leading-tight")}>{title}</p>}
+        {status && <div className={cn("flex items-center justify-center gap-1.5", large ? "mt-1 text-[15px]" : "mt-0.5 text-[13.5px]", overVideo ? "text-white/85" : "text-(--call-dim)")}>{status}</div>}
       </div>
       <div className="flex w-11 shrink-0 flex-col items-end gap-2.5">{end}</div>
     </div>
@@ -1178,6 +1182,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         <CallHeader
           hidden={!chrome && remoteVideoOn}
           overVideo={remoteVideoOn || swap}
+          large={!remoteVideoOn && !swap}
           start={
             live ? (
               <TopButton label={t("calls.control.minimise")} onClick={minimise}>
@@ -1230,7 +1235,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {/* While there is no picture to show: the person's picture large in the middle, with their mute under it. After the
           call: the name large at the top, with how it ended, as WhatsApp shows "No answer". */}
       {!remoteVideoOn && !swap && (
-        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", ended ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+72px)]")}>
+        <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center", ended ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]")}>
           {ended && (
             <div className="max-w-full">
               <h1 className="truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>

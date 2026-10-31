@@ -3,7 +3,9 @@
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Link2Off, Lock, Phone, Video } from "lucide-react";
+import { Link2Off, Lock, Phone } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import { sameDay } from "@/lib/format";
 import type { Translate } from "@/lib/i18n";
 import type { Failure } from "@/lib/i18n/errors";

@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { AlarmClock, ArrowDownLeft, AudioLines, ArrowUpRight, Phone, PhoneMissed, Video, VideoOff } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, AudioLines, ArrowUpRight, Phone, PhoneMissed, VideoOff } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallLog, Chat, Id, Message } from "@/lib/types";
 import { groupCallHref } from "./call-href";

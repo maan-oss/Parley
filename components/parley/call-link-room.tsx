@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Copy, Link2, Link2Off, Lock, MicOff, RotateCw, Share2, Users, Video, X } from "lucide-react";
+import { Copy, Link2, Link2Off, Lock, MicOff, RotateCw, Share2, Users, X } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import type { CallLinkRoomInfo } from "@/lib/server/calls";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";

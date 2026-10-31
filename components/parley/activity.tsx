@@ -3,7 +3,9 @@
 // What people in a chat are doing (typing, recording) as the chat list and a chat's header show it, and the few small
 // helpers both share. Kept apart from messages.tsx so the chat list doesn't load the whole message view to say "typing…".
 import * as motion from "motion/react-m";
-import { Mic, Video } from "lucide-react";
+import { Mic } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { Translate } from "@/lib/i18n";
 import type { TypingKind } from "@/lib/protocol";

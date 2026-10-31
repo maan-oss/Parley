@@ -4,7 +4,9 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { Check, Hand, LayoutGrid, Lock, MessageSquareText, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, SwitchCamera, UserMinus, UserPlus, Users, Video, Volume2, X } from "lucide-react";
+import { Check, Hand, LayoutGrid, Lock, MessageSquareText, MicOff, MonitorOff, MonitorUp, Phone, Pin, PinOff, Rows2, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id } from "@/lib/types";
 import { openDirect } from "@/app/actions";

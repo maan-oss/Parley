@@ -5,7 +5,9 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
-import { AlarmClock, Phone, Video, X } from "lucide-react";
+import { AlarmClock, Phone, X } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";

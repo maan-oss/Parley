@@ -2,11 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { AudioLines, CalendarClock, Check, ChevronDown, CircleCheck, Link2, Phone, Video } from "lucide-react";
+import { AudioLines, CalendarClock, Check, ChevronDown, CircleCheck, Link2, Phone } from "lucide-react";
+// The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Chat, Id } from "@/lib/types";
 import { groupCallHref } from "./call-href";
-import { VideoGlyph } from "./call-glyphs";
 import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
@@ -66,7 +67,7 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
         }}
         className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.94]"
       >
-        {live?.voiceChat ? <AudioLines size={23} strokeWidth={1.8} aria-hidden /> : <VideoGlyph size={26} />}
+        {live?.voiceChat ? <AudioLines size={23} strokeWidth={1.8} aria-hidden /> : <Video size={26} />}
         {!live && <ChevronDown size={15} strokeWidth={2.2} aria-hidden />}
       </button>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
