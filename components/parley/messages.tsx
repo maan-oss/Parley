@@ -4,6 +4,7 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
+import { swallowNextClick } from "@/lib/swallow-click";
 import { Fragment, createContext, memo, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -446,6 +447,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         {quoted && !m.deleted && <ReplyQuote quoted={quoted} mine={mine} state={state} onJump={onJump} />}
         <OutgoingCtx.Provider value={outgoing ?? null}>
           <PinnedCtx.Provider value={pinned && !m.deleted}>
+           <JoinNextCtx.Provider value={groupNext && reactions.length === 0}>
             {/* In a group, the sender's photo sits beside the first bubble of their run, level with its top, where the
                 tail and their name are, as WhatsApp does: photo, name and tail mark the same message. */}
             <div className="relative max-w-full">
@@ -456,6 +458,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
               )}
               {body}
             </div>
+           </JoinNextCtx.Provider>
           </PinnedCtx.Provider>
           <FailedLine mine={mine} />
         </OutgoingCtx.Provider>
@@ -552,6 +555,10 @@ const OutgoingCtx = createContext<OutgoingView | null>(null);
 const useOutgoing = () => useContext(OutgoingCtx);
 // Whether the message is pinned in its chat right now, for the pin beside its time.
 const PinnedCtx = createContext(false);
+// Whether the bubble meets another from the same person just below it (no reactions hanging between them). A run of
+// bubbles then reads as one column: the corners on the sender's side are small where two meet, round only at the
+// bottom of the run.
+const JoinNextCtx = createContext(false);
 
 // Errors a second try can fix. Anything else (too big, a kind of file the server won't take, a chat that
 // can't take messages) offers only Delete.
@@ -731,6 +738,7 @@ function AskAgain({ id, mine }: { id: Id; mine: boolean }) {
 }
 
 function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail: boolean; bare?: boolean; className?: string; children: ReactNode }) {
+  const joinNext = useContext(JoinNextCtx);
   if (bare) return <div className={cn("relative min-w-0", className)}>{children}</div>;
   return (
     <div
@@ -743,7 +751,9 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
           ? "bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]"
           : "bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]",
         // The tail's corner is square (--bubble-corner), so the tail runs straight out of it. Logical, so it mirrors in Arabic.
-        tail && (mine ? "rounded-se-(--bubble-corner)" : "rounded-ss-(--bubble-corner)"),
+        // Further down a run the top corner on the sender's side stays small, where the bubble meets the one above.
+        mine ? "rounded-se-(--bubble-corner)" : "rounded-ss-(--bubble-corner)",
+        joinNext && (mine ? "rounded-ee-(--bubble-corner)" : "rounded-es-(--bubble-corner)"),
         className,
       )}
     >
@@ -753,9 +763,10 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
   );
 }
 
-// The corner of something that fills a bubble's top edge (a photo, a document panel), matching the tail.
-function tailCorner(mine: boolean, tail: boolean) {
-  return tail ? (mine ? "rounded-se-(--bubble-inner-corner)" : "rounded-ss-(--bubble-inner-corner)") : "";
+// The corner of something that fills a bubble's top edge (a photo, a document panel), matching the bubble's small top
+// corner on the sender's side (every bubble has it: the tail's on the first of a run, the join on the rest).
+function tailCorner(mine: boolean) {
+  return mine ? "rounded-se-(--bubble-inner-corner)" : "rounded-ss-(--bubble-inner-corner)";
 }
 
 export { Tail } from "./bubble-tail";
@@ -987,7 +998,7 @@ function Content({
           {preview ? (
             <>
               {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
-              <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine, tail) : undefined} />
+              <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />
               <div className="px-[9px] pt-1.5">
                 <TextBody m={m} state={state} mine={mine} onOpenContact={onOpenContact} />
                 {translated}
@@ -1032,7 +1043,7 @@ function Content({
       return (
         <Bubble mine={mine} tail={tail} className="p-[3px]">
           {hasHeader && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-          <DocumentCard m={m} mine={mine} restricted={restricted} className={!hasHeader ? tailCorner(mine, tail) : undefined} />
+          <DocumentCard m={m} mine={mine} restricted={restricted} className={!hasHeader ? tailCorner(mine) : undefined} />
         </Bubble>
       );
 
@@ -1071,7 +1082,7 @@ function Content({
       return (
         <Bubble mine={mine} tail={tail} className="p-[3px]">
           {hasHeader && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-          <PaymentCard m={m} mine={mine} state={state} stamp={<Stamp m={m} mine={mine} />} panelClassName={!hasHeader ? tailCorner(mine, tail) : undefined} />
+          <PaymentCard m={m} mine={mine} state={state} stamp={<Stamp m={m} mine={mine} />} panelClassName={!hasHeader ? tailCorner(mine) : undefined} />
         </Bubble>
       );
 
@@ -1648,7 +1659,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
     return (
       <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full p-[3px]">
         {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-        <div aria-busy className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine, tail))}>
+        <div aria-busy className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine))}>
           <span className="size-12 shrink-0 animate-pulse rounded-full bg-current/10" />
           <span className="flex min-w-0 flex-1 flex-col gap-2">
             <span className="h-3 w-3/5 animate-pulse rounded-full bg-current/10" />
@@ -1682,7 +1693,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
     // The action row runs to the bubble's bottom edge, so the bubble clips its corners rather than the row having its own.
     <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full overflow-hidden p-[3px] pb-0">
       {header && <div className="px-2 pt-1 pb-0.5">{header}</div>}
-      <div data-contact-card className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine, tail))}>
+      <div data-contact-card className={cn("flex items-center gap-3 rounded-(--bubble-inner-radius) p-2.5",mine ? "bg-white/[0.08]" : "bg-foreground/[0.045]", !header && tailCorner(mine))}>
         <Avatar name={c.name} hue={c.hue} photo={c.photo} size={48} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15.5px] leading-tight font-semibold">{c.name}</span>
@@ -2497,6 +2508,8 @@ function useLongPress(onLong: (x: number, y: number) => void, disabled: boolean)
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
         buzz(8);
+        // The menu opens under the finger; the finger lifting must not tap one of its rows.
+        swallowNextClick();
         onLong(start.current?.x ?? 0, start.current?.y ?? 0);
       }, 420);
     },
