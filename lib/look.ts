@@ -316,7 +316,18 @@ const tint = (hue: number) => `oklch(0.9 0.06 ${hue})`;
 // ----- Artwork -----
 // Real illustrations and pictures, shipped in public/wallpapers, drawn as they are so their colours show. No veil: the bars and
 // the composer carry their own white surfaces, and the messages keep theirs (a photo of the person's own is still veiled, findWallpaper).
-const artwork = (file: string) => `url("/wallpapers/${file}.jpg") center / cover no-repeat`;
+// Each picture is a WebP at most 1440 px wide (enough for a phone's screen at full sharpness), and has a 240 px copy in
+// public/wallpapers/thumbs for the theme sheet's small tiles, so opening the sheet fetches a few kilobytes a tile rather
+// than every full picture. The full-size originals are in design/wallpapers.
+const artwork = (file: string) => `url("/wallpapers/${file}.webp") center / cover no-repeat`;
+const PICTURE = /^url\("\/wallpapers\/([a-z0-9-]+)\.webp"\)/;
+
+// How a theme draws in a small tile: its own preview, the small copy of its picture, or else the theme itself.
+export function wallpaperTile(w: Wallpaper): string {
+  if (w.preview) return w.preview;
+  const picture = PICTURE.exec(w.css);
+  return picture ? `url("/wallpapers/thumbs/${picture[1]}.webp") center / cover no-repeat` : w.css;
+}
 
 // The artwork: the pictures made for the chat backgrounds, each one scene (public/wallpapers). Default is the plain page.
 // Each picture sets the tint its outgoing bubbles take when they match the theme. The pictures offered before these are in
