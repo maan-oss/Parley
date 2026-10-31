@@ -34,7 +34,7 @@ import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State } from "@/lib/types";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
-import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet } from "./ui";
+import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -122,6 +122,15 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const desktop = useIsDesktop();
   const calm = useCalmMotion();
   const reduceMotion = usePrefersReducedMotion() || calm;
+  // On a phone the browser's own bar (the address bar, or an installed app's title bar) takes the header's white while a
+  // chat is open, so the two read as one; it goes back to the page's colour when the chat closes.
+  useEffect(() => {
+    if (desktop) return;
+    const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    const before = metas.map((m) => m.content);
+    metas.forEach((m) => m.setAttribute("content", "#ffffff"));
+    return () => metas.forEach((m, i) => m.setAttribute("content", before[i]));
+  }, [desktop]);
   const chat = state.chats.find((c) => c.id === chatId);
   // A locked chat asks for the PIN before showing anything, and isn't marked read until then.
   const gated = !!chat?.locked && !lockedOpen;
@@ -1284,20 +1293,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
               className="absolute end-3.5 bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-white text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
             >
               <ChevronDown size={22} strokeWidth={1.9} />
-              <AnimatePresence>
-                {below > 0 && (
-                  <motion.span
-                    key="count"
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    exit={{ scale: 0 }}
-                    transition={spring}
-                    className="absolute -end-1 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-(--badge) px-1.5 text-[11px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background"
-                  >
-                    {format.number(below)}
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              {/* The count pops in and rolls up as more arrive, as the chat list's badges do. */}
+              <PopBadge show={below > 0} value={below} quiet className="absolute! -end-1 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-(--badge) px-1.5 text-[11px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
+                {format.number(below)}
+              </PopBadge>
             </motion.button>
           )}
         </AnimatePresence>

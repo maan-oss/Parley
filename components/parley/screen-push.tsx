@@ -96,11 +96,16 @@ export function usePush(
     } else if (pull === null) setMove(enabled && !still ? (top ? "in" : "out") : null);
   }
 
-  // Safari on an iPhone, in the browser rather than from the Home Screen, plays its own slide for a swipe back from the
-  // edge; the move back that follows it is not played a second time.
+  // A browser that plays its own slide for a swipe back (Chrome's back gesture on Android, Safari on an iPhone) says so on
+  // the move (hasUAVisualTransition); the move back that follows is then not played a second time. Safari on an iPhone,
+  // in the browser rather than from the Home Screen, is taken to have slid when it doesn't say.
   const popped = useRef(-Infinity);
+  const browserSlid = useRef<boolean | undefined>(undefined);
   useEffect(() => {
-    const onPop = () => (popped.current = performance.now());
+    const onPop = (e: PopStateEvent) => {
+      popped.current = performance.now();
+      browserSlid.current = (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition;
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -113,8 +118,8 @@ export function usePush(
     const start = from.current ?? (move === "in" ? 1 : 0);
     from.current = null;
     const end = move === "in" ? 0 : 1;
-    const swipedBySafari = move === "out" && performance.now() - popped.current < 400 && iosBrowser();
-    const ms = swipedBySafari ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
+    const slidAlready = move === "out" && performance.now() - popped.current < 400 && (browserSlid.current ?? iosBrowser());
+    const ms = slidAlready ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
     const anims = run(layers, sign, start, end, ms, EASE);
     let live = true;
     Promise.all(anims.map((a) => a.finished)).then(

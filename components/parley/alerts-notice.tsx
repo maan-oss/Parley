@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import { useI18n } from "./i18n";
-import { Button, IconButton } from "./ui";
+import { Button, IconButton, useIsDesktop } from "./ui";
 
 // A thin line under the Chats header while browser alerts are off: a way to turn them on, and a way to hide the line.
 // Hiding it is remembered on this browser. Settings → Notifications has the same permission in full.
@@ -30,6 +30,8 @@ function rememberHidden() {
 
 export function AlertsNotice() {
   const { t } = useI18n();
+  // A phone's browser has no desktop: there the line speaks of this browser.
+  const desktop = useIsDesktop();
   const perm = useSyncExternalStore(noopStore, readPermission, serverPermission);
   const [hidden, setHidden] = useState(wasHidden);
   const [, bump] = useState(0);
@@ -52,7 +54,7 @@ export function AlertsNotice() {
 
   return (
     <div role="status" className="pointer-events-auto flex w-full max-w-[420px] items-center gap-2 rounded-2xl glass-strong ps-3.5 pe-1.5 py-1.5 text-[13px] shadow-[0_8px_24px_rgb(31_29_26/0.12)]">
-      <span className="min-w-0 flex-1 truncate">{t("chats.alerts.off")}</span>
+      <span className="min-w-0 flex-1 truncate">{desktop ? t("chats.alerts.off") : t("settings.notify.pushOff")}</span>
       {perm === "default" && (
         <Button size="sm" variant="glass" onClick={() => void allow()}>
           {t("settings.notify.allow")}

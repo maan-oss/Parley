@@ -13,6 +13,7 @@ import { ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { ChannelAvatar } from "./channel-parts";
+import { peekChannel } from "./channel-context";
 import { PostCard } from "./channel-post";
 import { mediaIdFor, uploadBlob } from "./upload";
 
@@ -162,7 +163,34 @@ export function ChannelFeed({ id }: { id: string }) {
       </div>
     );
   }
-  if (!channel) return <Loading className="flex-1 py-16" />;
+  // While the feed loads, its header is already there: the back button, and the name and picture the list knew.
+  if (!channel) {
+    const peek = peekChannel(id);
+    return (
+      <section className="flex min-h-0 flex-1 flex-col">
+        <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-5">
+          <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" className="md:hidden" onClick={() => router.push("/channels")} />
+          {peek ? <ChannelAvatar name={peek.name} hue={peek.hue} size={44} /> : <span aria-hidden className="size-11 shrink-0 rounded-[30%] bg-foreground/[0.07]" />}
+          <div className="min-w-0 flex-1">
+            {peek ? (
+              <>
+                <h1 className="truncate text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
+                  {peek.name}
+                </h1>
+                <p className="truncate text-[13px] text-muted-foreground">{t("channels.followers", { count: peek.followers })}</p>
+              </>
+            ) : (
+              <>
+                <span aria-hidden className="block h-4 w-36 rounded-full bg-foreground/[0.07]" />
+                <span aria-hidden className="mt-2 block h-3 w-20 rounded-full bg-foreground/[0.05]" />
+              </>
+            )}
+          </div>
+        </header>
+        <Loading className="flex-1 py-16" />
+      </section>
+    );
+  }
 
   const menuItems: MenuItem[] = [
     { key: "copy", label: t("channels.feed.copyLink"), icon: LinkIcon, onSelect: () => void copyLink() },

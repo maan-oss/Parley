@@ -47,7 +47,8 @@ try {
   await A.waitForURL("**/chats", { timeout: T });
 
   const chatList = A.locator('aside[aria-label="Chats"]');
-  const updatesRow = () => chatList.getByText("Updates", { exact: true });
+  // Updates is a tab on the rail beside the chat list (it used to be a row in the list itself).
+  const updatesRow = () => A.locator('nav[aria-label="Primary"] a[href="/updates"]:visible');
 
   // Alerts are off in this browser, so the test alert can't be sent yet.
   await A.goto(`${BASE}/settings/notifications`);

@@ -13,7 +13,7 @@ import { useI18n } from "./i18n";
 import { Button, PageTitle, SectionLabel } from "./ui";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
-import { useOpenCreate } from "./channel-context";
+import { rememberChannels, useOpenCreate } from "./channel-context";
 
 // The list is read again this often while the page is in view, so new posts and unread counts show without a reload.
 const LIST_POLL_MS = 30_000;
@@ -99,7 +99,9 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
 
   const load = useCallback(async () => {
     const res = await answered(() => channelOverview());
-    if (res.ok) setOverview(res.overview);
+    if (!res.ok) return;
+    rememberChannels([...res.overview.following, ...res.overview.discover]);
+    setOverview(res.overview);
   }, []);
 
   // Read again when the page changes (a channel opened, one made) and on a timer while the page is in view.
