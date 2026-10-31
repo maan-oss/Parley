@@ -641,9 +641,7 @@ export function Segmented<T extends string>({
     e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
   };
   return (
-    // A switch between views of one screen, quieter than a filter chip: a white thumb raised on a grey track, as iOS draws
-    // it. Ink stays for the things that act (send, the primary button, the filter that is on).
-    <div role="tablist" aria-label={label} className="flex w-full rounded-full bg-foreground/[0.065] p-[3px]" onKeyDown={onKeyDown}>
+    <div role="tablist" aria-label={label} className="glass flex w-full rounded-full p-1" onKeyDown={onKeyDown}>
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -655,17 +653,11 @@ export function Segmented<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
-              "hit-area relative flex-1 rounded-full px-3 py-[7px] text-[13px] font-medium transition-colors duration-base",
-              active ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
+              "hit-area relative flex-1 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-base",
+              active ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {active && (
-              <motion.span
-                layoutId={id}
-                className="absolute inset-0 -z-0 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.05),0_2px_6px_-1px_rgb(31_29_26/0.16)]"
-                transition={spring}
-              />
-            )}
+            {active && <motion.span layoutId={id} className="metal absolute inset-0 -z-0 rounded-full" transition={spring} />}
             <span className="relative">{o.label}</span>
           </button>
         );

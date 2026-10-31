@@ -140,7 +140,7 @@ export function GroupPermissionsSheet({ open, onClose, chat }: { open: boolean; 
                 <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t(r.text)}</span>
               </span>
             </div>
-            <div role="radiogroup" aria-label={t(r.title)} className="mt-3.5 grid grid-cols-2 gap-1 rounded-full bg-foreground/[0.065] p-[3px]">
+            <div role="radiogroup" aria-label={t(r.title)} className="mt-3.5 grid grid-cols-2 gap-1 rounded-full bg-foreground/[0.05] p-1">
               {WHO.map((w) => {
                 const on = rules[r.action] === w.value;
                 return (
@@ -154,10 +154,10 @@ export function GroupPermissionsSheet({ open, onClose, chat }: { open: boolean; 
                     }}
                     className={cn(
                       "relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-200 [--focus-offset:1px]",
-                      on ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
+                      on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    {on && <motion.span layoutId={`rule-pill-${r.action}`} className="absolute inset-0 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.05),0_2px_6px_-1px_rgb(31_29_26/0.16)]" transition={spring} />}
+                    {on && <motion.span layoutId={`rule-pill-${r.action}`} className="metal absolute inset-0 rounded-full" transition={spring} />}
                     <span className="relative">{t(w.label)}</span>
                   </button>
                 );

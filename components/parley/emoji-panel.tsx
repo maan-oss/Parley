@@ -119,7 +119,7 @@ export function EmojiPanel({
     // The blur is off: the surface is nearly solid already, and a blurred panel is what made it slow to open.
     <div className="glass-strong flex flex-col overflow-hidden rounded-[22px] bg-[color-mix(in_oklab,var(--card)_96%,transparent)]! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! shadow-[0_18px_44px_-22px_rgb(0_0_0/0.5)]" data-emoji-panel>
       {tabs.length > 1 && (
-        <div role="tablist" aria-label={t("thread.composer.emoji")} className="m-2 mb-1 flex gap-1 rounded-full bg-foreground/[0.065] p-[3px]">
+        <div role="tablist" aria-label={t("thread.composer.emoji")} className="flex gap-1 border-b border-foreground/[0.07] p-1.5">
           {tabs.map((k) => (
             <button
               key={k}
@@ -128,9 +128,9 @@ export function EmojiPanel({
               aria-selected={tab === k}
               onMouseDown={keep}
               onClick={() => setTab(k)}
-              className={cn("relative h-[30px] flex-1 rounded-full text-[13px] font-medium transition-colors", tab === k ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground")}
+              className={cn("relative h-8 flex-1 rounded-full text-[13px] font-medium transition-colors", tab === k ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
             >
-              {tab === k && <motion.span layoutId="picker-tab" className="absolute inset-0 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.05),0_2px_6px_-1px_rgb(31_29_26/0.16)]" transition={quick} />}
+              {tab === k && <motion.span layoutId="picker-tab" className="metal absolute inset-0 rounded-full" transition={quick} />}
               <span className="relative">{k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers")}</span>
             </button>
           ))}
