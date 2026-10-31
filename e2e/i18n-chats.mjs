@@ -249,11 +249,17 @@ try {
   for (const name of ["नोटिफ़िकेशन म्यूट करें", "चैट लॉक"]) {
     await check(`info switch “${name}”`, infoA.getByRole("switch", { name, exact: true }).waitFor({ timeout: T }));
   }
-  // The media chips: one per kind, each named in Hindi, in the group labelled with the section's title.
-  const hiMedia = infoA.getByRole("group", { name: "मीडिया, लिंक और डॉक्यूमेंट", exact: true });
+  // The media section: with nothing shared yet it is one row that says "None", and it opens a sheet with a tab per kind,
+  // each named in Hindi.
   await check("the media section is in Hindi", (async () => {
-    await hiMedia.waitFor({ timeout: T });
-    for (const name of ["मीडिया", "लिंक", "डॉक्यूमेंट", "ऑडियो"]) await hiMedia.getByRole("button", { name: new RegExp(name) }).waitFor({ timeout: T });
+    const row = infoA.getByRole("button", { name: /^मीडिया, लिंक और डॉक्यूमेंट/ }).first();
+    await row.waitFor({ timeout: T });
+    if (!/कोई नहीं/.test((await row.textContent()) ?? "")) throw new Error(`row reads “${await row.textContent()}”`);
+    await row.click();
+    const sheet = A.getByRole("dialog", { name: "मीडिया, लिंक और डॉक्यूमेंट", exact: true });
+    for (const name of ["मीडिया", "लिंक", "डॉक्यूमेंट", "ऑडियो"]) await sheet.getByRole("tab", { name, exact: true }).waitFor({ timeout: T });
+    await A.keyboard.press("Escape");
+    await sheet.waitFor({ state: "detached", timeout: T });
   })());
   await check("the block row names Omar in Hindi", infoA.getByRole("button", { name: "Omar को ब्लॉक करें" }).waitFor({ timeout: T }));
   await A.waitForTimeout(500);
@@ -269,10 +275,15 @@ try {
     await check(`info button “${name}”`, infoB.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   }
   await check("the mute switch is in Arabic", infoB.getByRole("switch", { name: "كتم الإشعارات", exact: true }).waitFor({ timeout: T }));
-  await check("the media chips are in Arabic", (async () => {
-    const arMedia = infoB.getByRole("group", { name: "الوسائط والروابط والمستندات", exact: true });
-    await arMedia.waitFor({ timeout: T });
-    for (const name of ["الوسائط", "الروابط", "المستندات", "الصوت"]) await arMedia.getByRole("button", { name: new RegExp(name) }).waitFor({ timeout: T });
+  await check("the media section is in Arabic", (async () => {
+    const row = infoB.getByRole("button", { name: /^الوسائط والروابط والمستندات/ }).first();
+    await row.waitFor({ timeout: T });
+    if (!/لا شيء/.test((await row.textContent()) ?? "")) throw new Error(`row reads “${await row.textContent()}”`);
+    await row.click();
+    const sheet = B.getByRole("dialog", { name: "الوسائط والروابط والمستندات", exact: true });
+    for (const name of ["الوسائط", "الروابط", "المستندات", "الصوت"]) await sheet.getByRole("tab", { name, exact: true }).waitFor({ timeout: T });
+    await B.keyboard.press("Escape");
+    await sheet.waitFor({ state: "detached", timeout: T });
   })());
   const backInfo = await box(infoB.getByRole("button", { name: "العودة إلى الدردشة", exact: true }));
   const infoTitle = await box(infoB.getByRole("heading", { name: "معلومات جهة الاتصال" }));

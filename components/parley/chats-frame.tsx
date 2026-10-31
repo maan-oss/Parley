@@ -13,6 +13,8 @@ import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReduced
 import { useTooltip } from "./tooltip";
 import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
+import { usePush, type Push } from "./screen-push";
+import { moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
 
@@ -57,8 +59,17 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const trio = useWide("(min-width: 78.75rem)");
   const calm = useCalmMotion();
   const reduce = usePrefersReducedMotion() || calm;
-  const paneRef = useRef<HTMLDivElement>(null);
   const shownPath = useRef(pathname);
+  // On a phone an open chat is pushed over the list (screen-push.tsx): the list stays on the page beneath it, and the chat just
+  // closed stays on top while it slides off.
+  const [lastChat, setLastChat] = useState(selectedId);
+  if (selectedId && selectedId !== lastChat) setLastChat(selectedId);
+  const listRef = useRef<HTMLDivElement>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
+  const shadeRef = useRef<HTMLDivElement>(null);
+  const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: open, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => moveInChats("/chats") });
+  const paneChat = selectedId ?? (push.both ? lastChat : undefined);
+  const onInfo = !!selectedId && /^\/chats\/[^/]+\/info\/?$/.test(pathname);
 
   // Beside the list, the chat pane moves on its own while the list stays put: a chat's info slides in over the
   // conversation and back out, and another chat swaps in with a quick fade. On the widest windows the info is a
@@ -138,15 +149,16 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           // column by its md:border-r class, so the physical class stays, right-to-left swaps it, and a window
           // too narrow for two panes drops it.)
           "md:border-r md:border-foreground/[0.07] rtl:md:border-r-0 rtl:md:border-l max-split:!border-0",
-          open && "max-split:hidden",
+          open && !push.both && "max-split:hidden",
         )}
         aria-hidden={collapsed || undefined}
         inert={collapsed || undefined}
       >
-        <div className="flex h-full min-h-0 w-full flex-col split:w-(--list-w)">
+        <div ref={listRef} className="flex h-full min-h-0 w-full flex-col split:w-(--list-w)">
           <ChatList selectedId={selectedId} className="min-h-0 flex-1" />
         </div>
       </motion.div>
+      {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
       {split && (
         <motion.div
           initial={false}
@@ -200,8 +212,10 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           </div>
         </motion.div>
       )}
-      <div ref={paneRef} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", open ? "flex" : "hidden split:flex")}>
-        {selectedId ? <ChatPane chatId={decodeURIComponent(selectedId)} info={/^\/chats\/[^/]+\/info\/?$/.test(pathname)} /> : children}
+      <div ref={paneRef} className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", open || push.both ? "flex" : "hidden split:flex", push.both && PUSHED)}>
+        {paneChat ? <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} /> : children}
+        {/* With the info open, its own edge pulls it back to the chat (ChatPane). */}
+        {!onInfo && <PullEdge push={push} />}
       </div>
     </div>
   );
@@ -215,24 +229,52 @@ const BroadcastThread = dynamic(() => import("./broadcast").then((m) => m.Broadc
 const InfoScreen = dynamic(() => import("./info").then((m) => m.InfoScreen));
 const BroadcastInfo = dynamic(() => import("./broadcast").then((m) => m.BroadcastInfo));
 
-function ChatPane({ chatId, info }: { chatId: string; info: boolean }) {
+// The top screen of a push while both screens are on the page: over the one beneath, out of the flow, opaque, with one
+// soft shadow on the edge that leads.
+const PUSHED = "max-split:absolute max-split:inset-0 max-split:z-20 max-split:bg-background max-split:shadow-[-16px_0_36px_-14px_rgb(0_0_0/0.28)] rtl:max-split:shadow-[16px_0_36px_-14px_rgb(0_0_0/0.28)]";
+
+// The strip along the start edge of a pushed screen where a finger starts pulling it back off. It sits below the header,
+// so the back button keeps its whole target.
+function PullEdge({ push }: { push: Push }) {
+  if (!push.edge) return null;
+  return <div aria-hidden {...push.edge} className="absolute start-0 bottom-0 top-[calc(env(safe-area-inset-top)+64px)] z-40 w-5 touch-none split:hidden" />;
+}
+
+function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolean; split: boolean; still: boolean }) {
+  const { dir } = useI18n();
   // A broadcast list opens its own thread: what was sent to it, and a composer that sends to everyone on it.
   const list = isBroadcastId(chatId);
-  // The conversation fades in as you open it, so moving from one chat to another reads as a change rather than a jump. Only
-  // opacity moves, so the thread's own layout and its fixed sheets are left alone.
-  if (!info)
-    return (
-      <motion.div key={chatId} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, ease: "easeOut" }} className="flex min-h-0 min-w-0 flex-1 flex-col">
+  // On a phone the chat's info is pushed over the conversation, as the chat is over the list (ChatsFrame).
+  const threadRef = useRef<HTMLDivElement>(null);
+  const infoRef = useRef<HTMLDivElement>(null);
+  const shadeRef = useRef<HTMLDivElement>(null);
+  const push = usePush({ under: threadRef, over: infoRef, shade: shadeRef }, { top: info, enabled: !split, rtl: dir === "rtl", still, onBack: () => moveInChats(`/chats/${chatId}`) });
+  const showInfo = info || push.both;
+  // The conversation keeps its place in the tree with its info open or not, so going to the info and back leaves it
+  // as it was. Beside the list, moving from one chat to another fades the new one in, so it reads as a change rather
+  // than a jump (only opacity moves, so the thread's own layout and its fixed sheets are left alone). On a phone the
+  // push carries it instead.
+  // A chat's info: on a wide window (the `trio` breakpoint) a third pane beside the conversation; narrower, it takes the
+  // conversation's place, with the chat list still beside it from `split` up.
+  return (
+    <div className="relative flex min-h-0 min-w-0 flex-1">
+      <motion.div
+        key={chatId}
+        ref={threadRef}
+        initial={split ? { opacity: 0 } : false}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
+        className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both ? "hidden trio:flex" : "flex")}
+      >
         {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" />}
       </motion.div>
-    );
-  // A chat's info. On a wide window (the `trio` breakpoint) it is a third pane beside the conversation; narrower, it takes the
-  // conversation's place, with the chat list still beside it from `split` up.
-  const panel = "min-h-0 w-full flex-1 trio:w-[400px] trio:flex-none trio:border-s trio:border-foreground/[0.07]";
-  return (
-    <div className="flex min-h-0 flex-1">
-      {list ? <BroadcastThread key={chatId} listId={chatId} className="hidden trio:flex" /> : <ThreadScreen key={chatId} chatId={chatId} className="hidden trio:flex" />}
-      <PanelIn className={panel}>{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
+      {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
+      {showInfo && (
+        <div ref={infoRef} className={cn("relative flex min-h-0 w-full flex-1 flex-col trio:w-[400px] trio:flex-none trio:border-s trio:border-foreground/[0.07]", push.both && PUSHED)}>
+          <PanelIn className="min-h-0 flex-1">{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
+          <PullEdge push={push} />
+        </div>
+      )}
     </div>
   );
 }

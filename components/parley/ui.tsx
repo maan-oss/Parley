@@ -367,6 +367,35 @@ export function VideoNoteIcon({ size = 20, className, strokeWidth = 1.8 }: { siz
   );
 }
 
+// A count on a badge (unread messages): it pops in when it first shows, with a little overshoot, rolls up to the new
+// number when it changes, and shrinks away once there is nothing to count. Drawn as it is when its screen first shows.
+const BADGE_POP = { type: "spring", stiffness: 620, damping: 22, mass: 0.7 } as const;
+export function PopBadge({ show, value, label, quiet, className, children, ...data }: { show: boolean; value: number; label?: string; quiet?: boolean; className?: string; children: ReactNode } & Record<`data-${string}`, string | undefined>) {
+  return (
+    <AnimatePresence initial={false}>
+      {show && (
+        <motion.span
+          key="badge"
+          {...data}
+          aria-label={label}
+          aria-hidden={quiet || undefined}
+          initial={{ scale: 0.3, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.3, opacity: 0, transition: fadeFast }}
+          transition={BADGE_POP}
+          className={cn("relative overflow-hidden", className)}
+        >
+          <AnimatePresence initial={false} mode="popLayout">
+            <motion.span key={value} initial={{ y: "80%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "-80%", opacity: 0 }} transition={{ duration: 0.24, ease: EASE }} className="block">
+              {children}
+            </motion.span>
+          </AnimatePresence>
+        </motion.span>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export function Ticks({ ticks, className }: { ticks: Ticks; className?: string }) {
   const { t } = useI18n();
   if (ticks === "sending") return <Clock className={cn("size-3.5", className)} aria-label={t("thread.info.sending")} />;

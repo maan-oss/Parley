@@ -1,0 +1,231 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
+import { flushSync } from "react-dom";
+
+// A phone's push, as iOS does it: a new screen slides in over the one it came from, which steps back a little and dims
+// under it, and going back slides it off again. Both screens are on the page for the move (the chat list stays mounted
+// under an open chat, and a chat under its info), so nothing is faked with a picture of the old screen. From the start
+// edge a finger can pull the top screen off: it follows the finger, and on release it goes back or settles, by how far
+// and how fast it was moving. Reduced motion and calm mode change screens at once, and the edge does nothing.
+
+// iOS's own curve for a push: quick to leave, long and soft to land.
+const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
+// A released pull carries on at the finger's speed and eases to rest.
+const RELEASE_EASE = "cubic-bezier(0.2, 0.8, 0.3, 1)";
+const IN_MS = 460;
+const OUT_MS = 400;
+// How far the screen beneath steps back, as a share of the width.
+const BACK = 0.28;
+// How far a finger moves before it is a pull rather than a tap or a scroll.
+const SLOP = 10;
+
+type Move = "in" | "out";
+type Layers = { over: HTMLElement | null; under: HTMLElement | null; shade: HTMLElement | null };
+
+// Where everything sits with the top screen `p` of the way off (0: in place, 1: gone).
+function placeAt(sign: number, p: number) {
+  return {
+    over: `translate3d(${sign * p * 100}%,0,0)`,
+    under: `translate3d(${-sign * BACK * (1 - p) * 100}%,0,0)`,
+    shade: String(1 - p),
+  };
+}
+
+function run(layers: Layers, sign: number, from: number, to: number, ms: number, easing: string): Animation[] {
+  const a = placeAt(sign, from);
+  const b = placeAt(sign, to);
+  const timing: KeyframeAnimationOptions = { duration: ms, easing, fill: "both" };
+  return [
+    layers.over?.animate([{ transform: a.over }, { transform: b.over }], timing),
+    layers.under?.animate([{ transform: a.under }, { transform: b.under }], timing),
+    layers.shade?.animate([{ opacity: a.shade }, { opacity: b.shade }], timing),
+  ].filter((x): x is Animation => !!x);
+}
+
+// How far off the top screen is now, read from the page (a move cut short starts the next one from here).
+function offsetOf(el: HTMLElement | null, sign: number): number | null {
+  if (!el) return null;
+  const t = getComputedStyle(el).transform;
+  if (!t || t === "none") return null;
+  const m = new DOMMatrixReadOnly(t);
+  return Math.min(1, Math.max(0, (sign * m.m41) / (el.offsetWidth || 1)));
+}
+
+// The three layers of a push, made by the screen that uses it (with useRef): the screen beneath, the one over it, and
+// the shade between.
+export interface PushLayers {
+  under: RefObject<HTMLDivElement | null>;
+  over: RefObject<HTMLDivElement | null>;
+  shade: RefObject<HTMLDivElement | null>;
+}
+
+function iosBrowser(): boolean {
+  const standalone = (navigator as Navigator & { standalone?: boolean }).standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+  return /iP(hone|ad|od)/.test(navigator.userAgent) && !standalone;
+}
+
+export interface Push {
+  // Both screens are on the page: moving, or being pulled. The top one sits over the other, out of the flow.
+  both: boolean;
+  // Handlers for the strip along the start edge that starts a pull; null when there is nothing to pull.
+  edge: {
+    onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => void;
+    onPointerMove: (e: ReactPointerEvent<HTMLDivElement>) => void;
+    onPointerUp: (e: ReactPointerEvent<HTMLDivElement>) => void;
+    onPointerCancel: (e: ReactPointerEvent<HTMLDivElement>) => void;
+  } | null;
+}
+
+// `top`: the top screen is the one shown. `onBack`: what a finished pull does (moves the address back).
+export function usePush(
+  { under, over, shade }: PushLayers,
+  { top, enabled, rtl, still, onBack }: { top: boolean; enabled: boolean; rtl: boolean; still: boolean; onBack: () => void },
+): Push {
+  const sign = rtl ? -1 : 1;
+  const [move, setMove] = useState<Move | null>(null);
+  const [was, setWas] = useState(top);
+  // A pull: "on" while the finger has it or it settles, "gone" once it has carried the top screen off and the address is
+  // on its way back (the move that follows is not played again).
+  const [pull, setPull] = useState<null | "on" | "gone">(null);
+  if (was !== top) {
+    setWas(top);
+    if (pull === "gone") {
+      setPull(null);
+      setMove(null);
+    } else if (pull === null) setMove(enabled && !still ? (top ? "in" : "out") : null);
+  }
+
+  // Safari on an iPhone, in the browser rather than from the Home Screen, plays its own slide for a swipe back from the
+  // edge; the move back that follows it is not played a second time.
+  const popped = useRef(-Infinity);
+  useEffect(() => {
+    const onPop = () => (popped.current = performance.now());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // The push itself. A move cut short by the next one (back tapped mid-slide) hands over from where it had got to.
+  const from = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (!move) return;
+    const layers = { over: over.current, under: under.current, shade: shade.current };
+    const start = from.current ?? (move === "in" ? 1 : 0);
+    from.current = null;
+    const end = move === "in" ? 0 : 1;
+    const swipedBySafari = move === "out" && performance.now() - popped.current < 400 && iosBrowser();
+    const ms = swipedBySafari ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
+    const anims = run(layers, sign, start, end, ms, EASE);
+    let live = true;
+    Promise.all(anims.map((a) => a.finished)).then(
+      () => live && setMove(null),
+      () => {},
+    );
+    return () => {
+      live = false;
+      from.current = offsetOf(layers.over, sign);
+      anims.forEach((a) => a.cancel());
+    };
+  }, [move, sign, over, under, shade]);
+  // Between moves the next one starts from its own end, not from where an earlier one stopped.
+  useEffect(() => {
+    if (!move) from.current = null;
+  }, [move]);
+
+  // The pull. The finger sets the place directly (no render per move); on release the rest is an animation, kept until
+  // the screens have settled (or the address has moved back).
+  const gesture = useRef<{ id: number; x: number; y: number; w: number; on: boolean; trail: { t: number; x: number }[] } | null>(null);
+  const settle = useRef<Animation[]>([]);
+  const paint = (p: number) => {
+    const at = placeAt(sign, p);
+    over.current?.style.setProperty("transform", at.over);
+    under.current?.style.setProperty("transform", at.under);
+    shade.current?.style.setProperty("opacity", at.shade);
+  };
+  const clearPaint = () => {
+    over.current?.style.removeProperty("transform");
+    under.current?.style.removeProperty("transform");
+    shade.current?.style.removeProperty("opacity");
+  };
+  useLayoutEffect(() => {
+    if (pull !== null) return;
+    settle.current.forEach((a) => a.cancel());
+    settle.current = [];
+  }, [pull]);
+  // If the address never moves back after a pull went through, the screen comes back rather than staying off.
+  useEffect(() => {
+    if (pull !== "gone") return;
+    const id = window.setTimeout(() => setPull(null), 1200);
+    return () => clearTimeout(id);
+  }, [pull]);
+
+  const release = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const g = gesture.current;
+    gesture.current = null;
+    if (!g || g.id !== e.pointerId || !g.on) return;
+    const p = Math.min(1, Math.max(0, ((e.clientX - g.x) * sign) / g.w));
+    // The finger's speed over its last tenth of a second, in px/s along the pull.
+    const recent = g.trail.find((s) => e.timeStamp - s.t <= 100) ?? g.trail[0];
+    const dt = Math.max(16, e.timeStamp - recent.t);
+    const v = (((e.clientX - recent.x) * sign) / dt) * 1000;
+    const go = !cancelled && (p > 0.42 ? v > -250 : v > 450);
+    const to = go ? 1 : 0;
+    const ms = Math.min(340, Math.max(150, ((Math.abs(to - p) * g.w) / Math.max(Math.abs(v), 1100)) * 1000));
+    settle.current = run({ over: over.current, under: under.current, shade: shade.current }, sign, p, to, ms, RELEASE_EASE);
+    clearPaint();
+    Promise.all(settle.current.map((a) => a.finished)).then(
+      () => {
+        if (!go) return setPull(null);
+        setPull("gone");
+        onBack();
+      },
+      () => {},
+    );
+  };
+
+  const edge: Push["edge"] =
+    enabled && !still && top && !move
+      ? {
+          onPointerDown: (e) => {
+            if (e.pointerType === "mouse" || !e.isPrimary) return;
+            const w = over.current?.offsetWidth || window.innerWidth;
+            gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, w, on: false, trail: [{ t: e.timeStamp, x: e.clientX }] };
+          },
+          onPointerMove: (e) => {
+            const g = gesture.current;
+            if (!g || g.id !== e.pointerId) return;
+            const dx = (e.clientX - g.x) * sign;
+            const dy = e.clientY - g.y;
+            if (!g.on) {
+              if (Math.abs(dy) > SLOP && Math.abs(dy) > Math.abs(dx)) {
+                gesture.current = null;
+                return;
+              }
+              if (dx < SLOP) return;
+              g.on = true;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              // The screen beneath goes on the page before the first frame of the pull.
+              flushSync(() => setPull("on"));
+            }
+            g.trail.push({ t: e.timeStamp, x: e.clientX });
+            if (g.trail.length > 12) g.trail.shift();
+            paint(Math.min(1, Math.max(0, dx / g.w)));
+          },
+          onPointerUp: (e) => release(e, false),
+          onPointerCancel: (e) => release(e, true),
+        }
+      : null;
+
+  return { both: move !== null || pull !== null, edge };
+}
+
+// The moves on the chats area that a push plays on a phone (ChatsFrame, ChatPane): the list and a chat (or a chat's
+// info), and a chat and its own info. AppShell leaves these to them.
+const CHAT_PATH = /^\/chats(?:\/([^/]+)(\/info)?)?\/?$/;
+export function pushedInChats(a: string, b: string): boolean {
+  const x = CHAT_PATH.exec(a);
+  const y = CHAT_PATH.exec(b);
+  if (!x || !y) return false;
+  if (!x[1] !== !y[1]) return true;
+  return !!x[1] && x[1] === y[1] && !x[2] !== !y[2];
+}

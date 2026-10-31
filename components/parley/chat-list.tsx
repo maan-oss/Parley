@@ -30,7 +30,7 @@ import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
+import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge } from "./ui";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./google-map";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
@@ -1440,9 +1440,11 @@ function ChatRowView({
             }
             if (e.metaKey || e.ctrlKey) return;
             markRead(chat.id);
-            // The chat opens with its picture flying from this row (chat-morph.ts); the move is made here, not by the link.
+            // Beside the list, the chat opens with its picture flying from this row (chat-morph.ts); on a phone the chat is
+            // pushed over the list instead (screen-push.tsx). The move is made here, not by the link.
             e.preventDefault();
-            openChatWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-avatar]"), chat.id, () => router.push(`/chats/${chat.id}`), still);
+            const pushed = !window.matchMedia("(min-width: 900px)").matches;
+            openChatWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-avatar]"), chat.id, () => router.push(`/chats/${chat.id}`), still || pushed);
           }}
           className={cn(
             "relative flex items-center gap-3.5 px-5 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:px-4 md:py-2.5",
@@ -1534,19 +1536,19 @@ function ChatRowView({
                   @
                 </span>
               )}
-              {chat.unread > 0 && (
-                // A muted chat still counts what's new, in grey, and leaves it out of the Chats tab badge.
-                <span
-                  data-unread={muted ? "muted" : "loud"}
-                  aria-label={muted ? t("chats.unreadMuted", { count: chat.unread }) : t("chats.unread", { count: chat.unread })}
-                  className={cn(
-                    "grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums",
-                    muted ? "bg-muted-foreground text-background" : "bg-(--badge) text-(--badge-text)",
-                  )}
-                >
-                  {format.number(chat.unread)}
-                </span>
-              )}
+              {/* A muted chat still counts what's new, in grey, and leaves it out of the Chats tab badge. */}
+              <PopBadge
+                show={chat.unread > 0}
+                value={chat.unread}
+                data-unread={muted ? "muted" : "loud"}
+                label={muted ? t("chats.unreadMuted", { count: chat.unread }) : t("chats.unread", { count: chat.unread })}
+                className={cn(
+                  "grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums",
+                  muted ? "bg-muted-foreground text-background" : "bg-(--badge) text-(--badge-text)",
+                )}
+              >
+                {format.number(chat.unread)}
+              </PopBadge>
             </span>
           </span>
         </Link>
