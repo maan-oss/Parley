@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import type { LucideIcon } from "lucide-react";
@@ -52,18 +52,42 @@ const PICTURES: Record<EmptyArtVariant, string> = {
   audio: "/empty/audio.webp",
 };
 
-// The picture for an empty screen: centred, on the same frame everywhere, with one soft fade on mount and then still.
-// If a picture cannot load, its frame stays empty, so the text under it still reads and the layout does not jump.
+// The picture for an empty screen: centred, on the same frame everywhere, with one soft fade and then still. The frame is
+// square (every picture is 480 by 480) and holds its place before the picture arrives, so the words under it never move.
+// The picture comes into focus once it has loaded, not on mount: a slow connection would otherwise spend the fade on an
+// empty frame and then pop the picture in. If it cannot load, its frame stays empty and the words still read.
+const SIDE = 480;
 export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; className?: string }) {
   const [broken, setBroken] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const still = useReducedMotionConfig() ?? false;
+  // A picture already in the cache can finish before React listens for its load, so it is checked when it mounts too.
+  const ready = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+  }, []);
   return (
-    <motion.span initial={still ? false : FOCUS_FROM} animate={FOCUS_TO} transition={FOCUS_IN} className={cn("mx-auto block w-[216px] max-w-full", className)}>
+    <motion.span
+      initial={still ? false : FOCUS_FROM}
+      animate={still || loaded || broken ? FOCUS_TO : FOCUS_FROM}
+      transition={FOCUS_IN}
+      className={cn("mx-auto block aspect-square w-[216px] max-w-full", className)}
+    >
       {broken ? (
         <span aria-hidden="true" className="block aspect-square w-full" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={PICTURES[variant]} alt="" draggable={false} onError={() => setBroken(true)} className="block h-auto w-full select-none" />
+        <img
+          ref={ready}
+          src={PICTURES[variant]}
+          alt=""
+          width={SIDE}
+          height={SIDE}
+          decoding="async"
+          draggable={false}
+          onLoad={() => setLoaded(true)}
+          onError={() => setBroken(true)}
+          className="block aspect-square h-auto w-full select-none"
+        />
       )}
     </motion.span>
   );
