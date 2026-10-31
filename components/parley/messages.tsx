@@ -393,15 +393,16 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           const below = bubble ? bubble.getBoundingClientRect().bottom + 6 : e.clientY;
           onFocus(e.clientX, below, true, bubble);
         }}
-        // A new message rises in from the bottom with a quick spring. One still going out rises and fades in briefly, sits a
-        // little faded while it goes, and settles to full strength once it has gone.
-        initial={fresh || outgoing ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 14, scale: 0.94 }) : false}
+        // A new message rises in from the bottom with a quick spring, growing out of its tail's corner (where the typing
+        // bubble sat, for one that arrives). One still going out rises and fades in briefly, sits a little faded while it
+        // goes, and settles to full strength once it has gone.
+        initial={fresh || outgoing ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 10, scale: 0.86 }) : false}
         animate={{ opacity: sending ? 0.72 : 1, y: 0, scale: 1 }}
         transition={sending ? SEND_RISE : spring}
         layout="position"
         className={cn(
           "relative flex min-w-0 max-w-[84%] flex-col md:max-w-[min(64%,480px)]",
-          mine ? "items-end" : "items-start",
+          mine ? "items-end origin-bottom-right rtl:origin-bottom-left" : "items-start origin-bottom-left rtl:origin-bottom-right",
           picking && "pointer-events-none",
         )}
       >
