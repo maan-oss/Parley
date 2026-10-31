@@ -13,7 +13,7 @@ import { Avatar, Kbd, Logo, paneSpring, useIsSplit, useModKey, usePrefersReduced
 import { useTooltip } from "./tooltip";
 import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
-import { usePush, type Push } from "./screen-push";
+import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
@@ -228,17 +228,6 @@ const ThreadScreen = dynamic(() => import("./thread").then((m) => m.ThreadScreen
 const BroadcastThread = dynamic(() => import("./broadcast").then((m) => m.BroadcastThread));
 const InfoScreen = dynamic(() => import("./info").then((m) => m.InfoScreen));
 const BroadcastInfo = dynamic(() => import("./broadcast").then((m) => m.BroadcastInfo));
-
-// The top screen of a push while both screens are on the page: over the one beneath, out of the flow, opaque, with one
-// soft shadow on the edge that leads.
-const PUSHED = "max-split:absolute max-split:inset-0 max-split:z-20 max-split:bg-background max-split:shadow-[-16px_0_36px_-14px_rgb(0_0_0/0.28)] rtl:max-split:shadow-[16px_0_36px_-14px_rgb(0_0_0/0.28)]";
-
-// The strip along the start edge of a pushed screen where a finger starts pulling it back off. It sits below the header,
-// so the back button keeps its whole target.
-function PullEdge({ push }: { push: Push }) {
-  if (!push.edge) return null;
-  return <div aria-hidden {...push.edge} className="absolute start-0 bottom-0 top-[calc(env(safe-area-inset-top)+64px)] z-40 w-5 touch-none split:hidden" />;
-}
 
 function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolean; split: boolean; still: boolean }) {
   const { dir } = useI18n();

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import type * as DeviceLink from "./device-link";
 import type * as Qr from "./qr-code";
 import { useLatch, whenIdle } from "./lazy";
+import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
@@ -235,24 +236,43 @@ function SettingsHome({ selected }: { selected?: string }) {
 // WhatsApp's desktop app. On a phone one shows at a time, and the section slides in over the list.
 export function SettingsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { dir } = useI18n();
   useEffect(() => whenIdle(preloadSettingsParts), []);
   const section = /^\/settings\/([^/?#]+)/.exec(pathname)?.[1];
   const open = !!section;
-  // Two panes from `split` (900px) up; narrower, the list and a section are one screen each, and going from one
-  // to the other slides like any screen change (AppShell).
+  // Two panes from `split` (900px) up. Narrower, a section is pushed over the list (screen-push.tsx): the list stays on
+  // the page beneath it, with its place, and the section just closed stays on top while it slides off.
   const split = useIsSplit();
+  const calm = useCalmMotion();
+  const reduce = usePrefersReducedMotion() || calm;
   const pane = useSectionTransition(section, split);
+  const listRef = useRef<HTMLDivElement>(null);
+  const shadeRef = useRef<HTMLDivElement>(null);
+  const push = usePush({ under: listRef, over: pane, shade: shadeRef }, { top: open, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => router.push("/settings") });
+  const [lastSection, setLastSection] = useState(section);
+  if (section && section !== lastSection) setLastSection(section);
+  const shown = section ?? (push.both ? lastSection : undefined);
 
   return (
     <div className="relative flex min-h-0 min-w-0 flex-1">
-      {/* Beside a section the list is only for wide windows: a phone shows the section alone, so it isn't drawn. */}
-      {(!open || split) && (
-        <div className="flex min-h-0 w-full flex-col split:w-[360px] split:shrink-0 split:border-e split:border-foreground/[0.07] lg:w-[400px]">
-          <SettingsHome selected={section} />
-        </div>
-      )}
-      <div ref={pane} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", open ? "flex" : "hidden split:flex")}>
-        {children}
+      <div
+        ref={listRef}
+        className={cn("flex min-h-0 w-full flex-col split:w-[360px] split:shrink-0 split:border-e split:border-foreground/[0.07] lg:w-[400px]", open && !push.both && "max-split:hidden")}
+      >
+        <SettingsHome selected={section} />
+      </div>
+      {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
+      <div ref={pane} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", open || push.both ? "flex" : "hidden split:flex", push.both && PUSHED)}>
+        {/* The section is drawn here from the address (as its page draws it), so it can stay while it slides off. */}
+        {shown ? (
+          <div key={shown} className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:mx-0">
+            <SettingsSection section={shown} />
+          </div>
+        ) : (
+          children
+        )}
+        <PullEdge push={push} />
       </div>
     </div>
   );

@@ -1,8 +1,7 @@
-import { ChannelFeed } from "@/components/parley/channel-feed";
-
 export const instant = false;
 
-export default async function ChannelPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  return <ChannelFeed key={id} id={id} />;
+// The channel itself is drawn by the channels layout (ChannelsFrame, components/parley/channel-frame.tsx) from the address,
+// so on a phone it can stay on the page while it slides off on the way back to the list. This route only gives it an address.
+export default function ChannelPage() {
+  return null;
 }

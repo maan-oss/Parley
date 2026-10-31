@@ -29,7 +29,7 @@ import { useI18n } from "./i18n";
 import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { useSelectBarUp } from "./chat-select";
-import { pushedInChats } from "./screen-push";
+import { pushedOnPhone } from "./screen-push";
 
 // Bump to share's sheet loads the first time a bump starts.
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
@@ -254,8 +254,9 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
       if (area(prev) !== area(pathname)) screenEnter(mainRef.current, "fade", dir === "rtl", reduce);
       return;
     }
-    // On a phone the chats area pushes its own screens (screen-push.tsx): a chat over the list, its info over the chat.
-    if (pushedInChats(prev, pathname)) return;
+    // On a phone the chats area and Settings push their own screens (screen-push.tsx): a chat over the list, its info over
+    // the chat, a section over the settings list.
+    if (pushedOnPhone(prev, pathname)) return;
     // Tabs slide towards the one opened, as they sit in the bar: a later tab comes in from the end of the line.
     const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
     const direction: ScreenMove = tabs ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";

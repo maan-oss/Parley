@@ -219,10 +219,30 @@ export function usePush(
   return { both: move !== null || pull !== null, edge };
 }
 
-// The moves on the chats area that a push plays on a phone (ChatsFrame, ChatPane): the list and a chat (or a chat's
-// info), and a chat and its own info. AppShell leaves these to them.
+// The top screen of a push while both screens are on the page: over the one beneath, out of the flow, opaque, with one
+// soft shadow on the edge that leads.
+export const PUSHED = "max-split:absolute max-split:inset-0 max-split:z-20 max-split:bg-background max-split:shadow-[-16px_0_36px_-14px_rgb(0_0_0/0.28)] rtl:max-split:shadow-[16px_0_36px_-14px_rgb(0_0_0/0.28)]";
+
+// The strip along the start edge of a pushed screen where a finger starts pulling it back off. It sits below the header,
+// so the back button keeps its whole target.
+export function PullEdge({ push }: { push: Push }) {
+  if (!push.edge) return null;
+  return <div aria-hidden {...push.edge} className="absolute start-0 bottom-0 top-[calc(env(safe-area-inset-top)+64px)] z-40 w-5 touch-none split:hidden" />;
+}
+
+// The moves a push plays on a phone, which AppShell leaves to it: in the chats area (ChatsFrame, ChatPane) the list and a
+// chat (or a chat's info), and a chat and its own info; in Settings (SettingsFrame) the list and a section; in Channels
+// (ChannelsFrame) the list and a channel.
+const CHANNEL_PATH = /^\/channels(?:\/([^/]+))?\/?$/;
 const CHAT_PATH = /^\/chats(?:\/([^/]+)(\/info)?)?\/?$/;
-export function pushedInChats(a: string, b: string): boolean {
+const SETTINGS_PATH = /^\/settings(?:\/([^/]+))?\/?$/;
+export function pushedOnPhone(a: string, b: string): boolean {
+  const sa = SETTINGS_PATH.exec(a);
+  const sb = SETTINGS_PATH.exec(b);
+  if (sa && sb) return !sa[1] !== !sb[1];
+  const ca = CHANNEL_PATH.exec(a);
+  const cb = CHANNEL_PATH.exec(b);
+  if (ca && cb) return !ca[1] !== !cb[1];
   const x = CHAT_PATH.exec(a);
   const y = CHAT_PATH.exec(b);
   if (!x || !y) return false;
