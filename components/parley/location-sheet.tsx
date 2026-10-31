@@ -305,7 +305,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
       </div>
 
       {modes.length > 1 && (
-        <div role="radiogroup" aria-label={t("thread.location.modes")} className="grid gap-1 rounded-full bg-foreground/[0.05] p-1" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }}>
+        <div role="radiogroup" aria-label={t("thread.location.modes")} className="grid gap-1 rounded-full bg-foreground/[0.065] p-[3px]" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }}>
           {modes.map((m) => {
             const on = mode === m;
             return (
@@ -315,9 +315,9 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                 role="radio"
                 aria-checked={on}
                 onClick={() => setMode(m)}
-                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors", on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
+                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors", on ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground")}
               >
-                {on && <motion.span layoutId="location-mode" className="metal absolute inset-0 rounded-full" transition={quick} />}
+                {on && <motion.span layoutId="location-mode" className="absolute inset-0 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.05),0_2px_6px_-1px_rgb(31_29_26/0.16)]" transition={quick} />}
                 <span className="relative">{t(MODE_LABEL[m])}</span>
               </button>
             );
