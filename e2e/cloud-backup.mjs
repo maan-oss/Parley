@@ -100,7 +100,17 @@ async function signUp(page, who) {
 }
 
 async function signIn(page, who) {
-  await page.goto(`${BASE}/welcome`);
+  // Straight after a sign-out and a cleared origin the page may reload itself once (its service worker has gone), which
+  // cuts a navigation short; it is simply made again.
+  for (let i = 0; ; i++) {
+    try {
+      await page.goto(`${BASE}/welcome`);
+      break;
+    } catch (err) {
+      if (i >= 2 || !/ERR_ABORTED|interrupted by another navigation/.test(String(err?.message))) throw err;
+      await page.waitForTimeout(1000);
+    }
+  }
   await page.getByRole("tab", { name: "Sign in", exact: true }).click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(who.pw);

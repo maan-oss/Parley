@@ -104,7 +104,7 @@ try {
   await A.waitForTimeout(800);
 
   await A.getByText("Network usage", { exact: true }).first().waitFor({ timeout: T });
-  await A.getByText("Reset counts", { exact: true }).first().waitFor({ timeout: T });
+  await A.getByText("Reset statistics", { exact: true }).first().waitFor({ timeout: T });
   log(true, "Storage shows network usage and the reset row");
   await A.screenshot({ path: path.join(OUT, "storage.png") }).catch(() => {});
 } catch (err) {
