@@ -305,6 +305,8 @@ function NewGroup() {
   };
 
   if (step === 1) {
+    const unpickedContacts = contacts.filter((u) => !picked[u.id]);
+    const unpickedOthers = others.filter((u) => !picked[u.id]);
     return (
       <div className="flex min-h-0 flex-1 flex-col">
         {header(t("chats.menu.newGroup"), t("common.back"), () => router.push(community ? `/communities/${community.id}` : "/chats"), null)}
@@ -318,14 +320,15 @@ function NewGroup() {
           {pickedList.map((u) => (
             <Pick key={u.id} u={u} on onToggle={() => toggle(u)} />
           ))}
-          <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</li>
-          {contacts.filter((u) => !picked[u.id]).map((u) => (
+          {/* A heading only over people to show: everyone matching may already be picked above. */}
+          {unpickedContacts.length > 0 && <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</li>}
+          {unpickedContacts.map((u) => (
             <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
           ))}
-          {(q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4) && (
+          {(q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4) && (searching || unpickedOthers.length > 0) && (
             <>
               <li className="px-5 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</li>
-              {others.map((u) => (
+              {unpickedOthers.map((u) => (
                 <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
               ))}
             </>
