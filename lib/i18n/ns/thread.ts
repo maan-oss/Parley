@@ -376,7 +376,7 @@ export const en = {
   "background.label": "Background {name}",
   "disappearing.title": "Disappearing messages",
   "disappearing.off": "Off",
-  "disappearing.offHint": "Messages stay until you delete them",
+  "disappearing.offHint": "Messages stay until deleted",
   "disappearing.dayHint": "Messages disappear after a day",
   "disappearing.weekHint": "Messages disappear after a week",
   "disappearing.monthsHint": "Messages disappear after three months",

@@ -33,9 +33,16 @@ function useCanVibrate(): boolean {
 // The line under the row: the tone (or Silent), and the vibration when the chat has its own.
 export function notifySummary(chat: Pick<Chat, "tone" | "vibrate">, settings: Pick<Settings, "tone">, t: Translate): string {
   const own = chatTone(chat);
-  const tone = own === "silent" ? t("info.notify.silent") : own !== "default" ? toneName(own, t) : t("info.notify.default", { name: toneName(settings.tone, t) });
+  const tone = own === "silent" ? t("info.notify.silent") : own !== "default" ? toneName(own, t) : defaultToneLabel(settings.tone, t);
   const v = chat.vibrate && chat.vibrate !== "default" && chat.tone !== "silent" ? VIBRATIONS.find((x) => x.value === chat.vibrate) : undefined;
   return v ? t("info.notify.summary", { tone, vibration: t(v.label) }) : tone;
+}
+
+// The app's tone, as the info row sums up a chat that follows it: "Default (Pop)", or just "Default" while the app's tone
+// is the one already called Default (Glass), rather than "Default (Default)". The sheet keeps the full wording, since
+// Glass is listed there under its own name too.
+function defaultToneLabel(tone: ToneName, t: Translate): string {
+  return tone === "glass" ? toneName(tone, t) : t("info.notify.default", { name: toneName(tone, t) });
 }
 
 function toneName(tone: ToneName, t: Translate): string {

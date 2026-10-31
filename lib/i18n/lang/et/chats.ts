@@ -258,7 +258,7 @@ export const et: Translation<typeof en> = {
   "favorites.group": "Group", // en
   "favorites.person": "Contact", // en
   "favorites.rowTitle": "Favourite", // en
-  "favorites.rowHint": "Shows under Favourites in Chats", // en
+  "favorites.rowHint": "Shown in Favourites", // en
   "search.groupsInCommon": "Groups in common", // en
   "search.withNames": "With {names}", // en
   "reminder.alertTitle": "Reminder", // en
@@ -308,7 +308,7 @@ export const et: Translation<typeof en> = {
   "select.deleteBody": "They leave your Chats list along with their messages. A group among them is left first.", // en
   "select.deleteAction": "Delete chats", // en
   "folders.addTo": "Add to folder", // en
-  "folders.addToRow": "Show this chat under one of your folders", // en
+  "folders.addToRow": "Pick a folder for this chat", // en
   "folders.addToHint": "Tick the folders this chat should show under.", // en
   "folders.addToNone": "You don’t have any folders yet. Make one, then add this chat to it.", // en
   "folders.saved": "Folders saved", // en

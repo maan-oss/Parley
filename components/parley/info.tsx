@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import {
-  X, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Plus, QrCode, RotateCw, Search, Send, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, BellRing, ChevronDown, type LucideIcon,
+  X, ArrowLeft, AtSign, FolderInput, CalendarClock, Zap, EllipsisVertical, Bell, BellOff, Copy, Download, Eraser, Eye, Flag, Globe, Hand, Image as ImageIcon, Images, Link2, Mic, Lock, LockOpen, LogOut, Phone, Plus, QrCode, RotateCw, Search, Send, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, BellRing, ChevronDown, type LucideIcon,
 } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -333,34 +333,35 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           scrolled ? "bg-[color-mix(in_oklab,var(--background)_92%,transparent)] shadow-[0_1px_0_var(--glass-line)] backdrop-blur-xl" : "bg-transparent",
         )}
       >
-        <IconButton label={t("info.backToChat")} icon={X} tone="ghost" onClick={() => router.push(`/chats/${chat.id}`)} />
+        {/* Back to the chat: an arrow where the info stands in for the chat, a close where it sits beside it. */}
+        <IconButton label={t("info.backToChat")} icon={ArrowLeft} mirror tone="ghost" className="trio:hidden" onClick={() => router.push(`/chats/${chat.id}`)} />
+        <IconButton label={t("info.backToChat")} icon={X} tone="ghost" className="hidden trio:inline-flex" onClick={() => router.push(`/chats/${chat.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{title}</h1>
         <IconButton label={t("common.more")} icon={EllipsisVertical} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
 
-      {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one
-          (tap to see it whole), the chat's own colour otherwise. */}
+      {/* A banner the person set runs across the top, with the photo over its lower edge (tap to see it whole). With
+          none, the photo stands on the page by itself, as a contact card does: no stand-in colour band. */}
+      {banner && (
       <div className="px-4 pt-1 md:px-5">
         <motion.div
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={spring}
           className="relative aspect-[3/1] w-full overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_var(--glass-line)]"
-          style={banner ? undefined : { background: bannerTone(chat.hue) }}
-          data-info-banner={banner ? "photo" : "tone"}
+          data-info-banner="photo"
         >
-          {banner && (
-            <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={banner} alt="" className="size-full object-cover" draggable={false} />
-            </button>
-          )}
+          <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={banner} alt="" className="size-full object-cover" draggable={false} />
+          </button>
           <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.12] to-transparent" />
         </motion.div>
       </div>
+      )}
 
-      <div className="-mt-[52px] flex flex-col items-center gap-1.5 px-6 pb-6 text-center md:-mt-[56px]">
-        <div className="relative rounded-full ring-[5px] ring-background">
+      <div className={cn("flex flex-col items-center gap-1.5 px-6 pb-6 text-center", banner ? "-mt-[52px] md:-mt-[56px]" : "pt-3")}>
+        <div className={cn("relative rounded-full", banner && "ring-[5px] ring-background")}>
           <EditablePhoto
             still
             name={chat.name}
