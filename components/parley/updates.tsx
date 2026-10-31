@@ -66,7 +66,7 @@ interface Viewing {
 }
 
 export function UpdatesScreen() {
-  const { state, act, toast } = useApp();
+  const { state, act, toast, confirmed } = useApp();
   const { t } = useI18n();
   const router = useRouter();
   const now = useNow(30_000);
@@ -128,6 +128,26 @@ export function UpdatesScreen() {
     if (person) setMenu({ person, anchor });
   }, []);
   const openMine = (e: ReactMouseEvent<HTMLElement>) => setViewing({ ids: mine.map((s) => s.id), start: 0, origin: originOf(e) });
+  // Drawn from this device's copy, My status can be a moment behind an update posted just before a reload. A tap on it while
+  // it shows none waits for the server's word, then opens your updates, or the composer if there really are none. With no
+  // word soon (no network), the composer opens anyway.
+  const heldTap = useRef<Viewing["origin"] | undefined>(undefined);
+  const addFirst = (e: ReactMouseEvent<HTMLElement>) => {
+    if (confirmed) return setCompose({ mode: "text" });
+    heldTap.current = originOf(e);
+    window.setTimeout(() => {
+      if (heldTap.current === undefined) return;
+      heldTap.current = undefined;
+      setCompose({ mode: "text" });
+    }, 1500);
+  };
+  useEffect(() => {
+    if (!confirmed || heldTap.current === undefined) return;
+    const origin = heldTap.current;
+    heldTap.current = undefined;
+    if (mine.length) setViewing({ ids: mine.map((s) => s.id), start: 0, origin });
+    else setCompose({ mode: "text" });
+  }, [confirmed, mine]);
   const closeViewer = () => {
     setViewing(null);
     setSnap((s) => (s ? { seen: null, recent: s.recent } : s));
@@ -296,6 +316,7 @@ export function UpdatesScreen() {
             pending={pending}
             now={now}
             onView={openMine}
+            onAdd={addFirst}
             onText={() => setCompose({ mode: "text" })}
             onMedia={() => media.open()}
           />
@@ -436,6 +457,7 @@ function MyStatusCard({
   pending,
   now,
   onView,
+  onAdd,
   onText,
   onMedia,
 }: {
@@ -443,6 +465,7 @@ function MyStatusCard({
   pending: PendingStatus[];
   now: number | null;
   onView: (e: ReactMouseEvent<HTMLElement>) => void;
+  onAdd: (e: ReactMouseEvent<HTMLElement>) => void;
   onText: () => void;
   onMedia: () => void;
 }) {
@@ -508,7 +531,7 @@ function MyStatusCard({
         onClick={(e) => {
           if (failed.length) return failed.forEach((p) => retryStatus(p.key));
           if (mine.length) return onView(e);
-          onText();
+          onAdd(e);
         }}
         aria-label={label}
         className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[18px] px-1.5 py-1.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"

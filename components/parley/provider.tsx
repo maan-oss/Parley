@@ -1020,8 +1020,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const saved = saver.current ? write(saver.current) : import("@/lib/device-save").then((m) => write((saver.current = m)));
     saved.catch((err) => console.error("[device] the copy could not be saved:", err));
   }, []);
-  // The update ids the copy last followed. An update that has gone (deleted, expired, or taken back) is written at once: a reload
-  // that comes within the burst's delay would otherwise bring its card back from the copy.
+  // The update ids the copy last followed. An update that has come or gone (posted, deleted, expired, or taken back) is
+  // written at once: a reload that comes within the burst's delay would otherwise open Updates without it, or bring its
+  // card back from the copy.
   const copiedStatuses = useRef<Set<string> | null>(null);
   useEffect(() => {
     if (!copyReady || !keep) return;
@@ -1029,8 +1030,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const present = new Set(state.statuses.map((s) => s.id));
     const before = copiedStatuses.current;
     copiedStatuses.current = present;
-    const gone = before !== null && [...before].some((id) => !present.has(id));
-    if (gone) {
+    const moved = before !== null && (before.size !== present.size || [...before].some((id) => !present.has(id)));
+    if (moved) {
       if (saveTimer.current) clearTimeout(saveTimer.current);
       saveTimer.current = null;
       firstUnsaved.current = 0;
