@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { Plus, Radio } from "lucide-react";
@@ -9,6 +9,7 @@ import { useI18n } from "./i18n";
 import { Button, Empty, useIsDesktop, usePrefersReducedMotion } from "./ui";
 import { useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
+import { whenIdle } from "./lazy";
 import { ChannelList } from "./channel-list";
 import { CreateChannel } from "./channel-create";
 import { ChannelsContext, useOpenCreate } from "./channel-context";
@@ -18,7 +19,8 @@ import { ChannelsContext, useOpenCreate } from "./channel-context";
 // The Create channel sheet lives here, so the list and the empty state can both open it.
 // The open channel, drawn here from the address (its page only gives it one), so on a phone it can stay on the page while
 // it slides off on the way back to the list. Its code loads when a channel first opens.
-const ChannelFeed = dynamic(() => import("./channel-feed").then((m) => m.ChannelFeed));
+const loadFeed = () => import("./channel-feed");
+const ChannelFeed = dynamic(() => loadFeed().then((m) => m.ChannelFeed));
 
 export function ChannelsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -39,6 +41,8 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
   const [last, setLast] = useState(selectedId);
   if (selectedId && selectedId !== last) setLast(selectedId);
   const shown = selectedId ?? (push.both ? last : undefined);
+  // The feed's code comes once the list has settled, so the first channel opened slides in drawn.
+  useEffect(() => whenIdle(loadFeed, 1500), []);
 
   return (
     <ChannelsContext.Provider value={context}>

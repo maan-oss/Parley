@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import * as motion from "motion/react-m";
-import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import dynamic from "next/dynamic";
@@ -14,6 +14,7 @@ import { useTooltip } from "./tooltip";
 import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
+import { whenIdle } from "./lazy";
 import { moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
@@ -226,7 +227,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
 // (components/parley/app-nav.ts). Their code loads the first time a chat opens (the list fetches it once it has settled).
 const ThreadScreen = dynamic(() => import("./thread").then((m) => m.ThreadScreen));
 const BroadcastThread = dynamic(() => import("./broadcast").then((m) => m.BroadcastThread));
-const InfoScreen = dynamic(() => import("./info").then((m) => m.InfoScreen));
+const loadInfo = () => import("./info");
+const InfoScreen = dynamic(() => loadInfo().then((m) => m.InfoScreen));
 const BroadcastInfo = dynamic(() => import("./broadcast").then((m) => m.BroadcastInfo));
 
 function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolean; split: boolean; still: boolean }) {
@@ -239,6 +241,26 @@ function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolea
   const shadeRef = useRef<HTMLDivElement>(null);
   const push = usePush({ under: threadRef, over: infoRef, shade: shadeRef }, { top: info, enabled: !split, rtl: dir === "rtl", still, onBack: () => moveInChats(`/chats/${chatId}`) });
   const showInfo = info || push.both;
+  // The info's code comes once the chat has settled, so it slides in drawn rather than filling in after.
+  useEffect(() => whenIdle(loadInfo, 1500), []);
+  // On a phone the browser's own bar (the address bar, or an installed app's title bar) takes the chat header's white while
+  // the conversation is the screen, so the two read as one; with the info open, or the chat closed, it has the page's
+  // colour again.
+  useEffect(() => {
+    if (split || info) return;
+    const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    metas.forEach((m) => {
+      m.setAttribute("data-restore", m.content);
+      m.setAttribute("data-held", "chat");
+      m.setAttribute("content", "#ffffff");
+    });
+    return () =>
+      metas.forEach((m) => {
+        m.setAttribute("content", m.getAttribute("data-restore") ?? m.content);
+        m.removeAttribute("data-held");
+        m.removeAttribute("data-restore");
+      });
+  }, [split, info]);
   // The conversation keeps its place in the tree with its info open or not, so going to the info and back leaves it
   // as it was. Beside the list, moving from one chat to another fades the new one in, so it reads as a change rather
   // than a jump (only opacity moves, so the thread's own layout and its fixed sheets are left alone). On a phone the

@@ -122,15 +122,6 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const desktop = useIsDesktop();
   const calm = useCalmMotion();
   const reduceMotion = usePrefersReducedMotion() || calm;
-  // On a phone the browser's own bar (the address bar, or an installed app's title bar) takes the header's white while a
-  // chat is open, so the two read as one; it goes back to the page's colour when the chat closes.
-  useEffect(() => {
-    if (desktop) return;
-    const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
-    const before = metas.map((m) => m.content);
-    metas.forEach((m) => m.setAttribute("content", "#ffffff"));
-    return () => metas.forEach((m, i) => m.setAttribute("content", before[i]));
-  }, [desktop]);
   const chat = state.chats.find((c) => c.id === chatId);
   // A locked chat asks for the PIN before showing anything, and isn't marked read until then.
   const gated = !!chat?.locked && !lockedOpen;
