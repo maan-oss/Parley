@@ -19,8 +19,10 @@ import { ChannelsContext, useOpenCreate } from "./channel-context";
 // The Create channel sheet lives here, so the list and the empty state can both open it.
 // The open channel, drawn here from the address (its page only gives it one), so on a phone it can stay on the page while
 // it slides off on the way back to the list. Its code loads when a channel first opens.
+// The import stays inside dynamic() itself (next/dynamic only sees an import written there); the prefetch asks for the
+// same chunk.
+const ChannelFeed = dynamic(() => import("./channel-feed").then((m) => m.ChannelFeed));
 const loadFeed = () => import("./channel-feed");
-const ChannelFeed = dynamic(() => loadFeed().then((m) => m.ChannelFeed));
 
 export function ChannelsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();

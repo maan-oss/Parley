@@ -227,8 +227,10 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
 // (components/parley/app-nav.ts). Their code loads the first time a chat opens (the list fetches it once it has settled).
 const ThreadScreen = dynamic(() => import("./thread").then((m) => m.ThreadScreen));
 const BroadcastThread = dynamic(() => import("./broadcast").then((m) => m.BroadcastThread));
+// The import stays inside dynamic() itself, so the server draws the info and the page hydrates it at once (next/dynamic
+// only sees an import written there); the prefetch below asks for the same chunk.
+const InfoScreen = dynamic(() => import("./info").then((m) => m.InfoScreen));
 const loadInfo = () => import("./info");
-const InfoScreen = dynamic(() => loadInfo().then((m) => m.InfoScreen));
 const BroadcastInfo = dynamic(() => import("./broadcast").then((m) => m.BroadcastInfo));
 
 function ChatPane({ chatId, info, split, still }: { chatId: string; info: boolean; split: boolean; still: boolean }) {

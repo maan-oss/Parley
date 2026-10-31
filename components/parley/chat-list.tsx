@@ -38,7 +38,6 @@ import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggl
 import { BroadcastSection } from "./broadcast-list";
 import { AddToFolderSheet, FolderSheet } from "./folders";
 import { SelectBar, SelectHeaderActions } from "./chat-select";
-import { AlertsNotice } from "./alerts-notice";
 import { EmptyArt } from "./empty-art";
 import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
@@ -128,6 +127,8 @@ const MAX_SHORTCUTS = 6;
 
 // Edit favourites (favorites.tsx) loads the first time it opens, so the list doesn't carry it, and stays mounted after so it
 // can animate away.
+// The alerts line shows only after the first touch, key or scroll, so its code comes after the first load.
+const AlertsNotice = dynamic(() => import("./alerts-notice").then((m) => m.AlertsNotice), { ssr: false });
 const LazyEditFavorites = dynamic(() => import("./favorites").then((m) => m.EditFavoritesSheet), { ssr: false });
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
   return useLatch(props.open) ? <LazyEditFavorites {...props} /> : null;
