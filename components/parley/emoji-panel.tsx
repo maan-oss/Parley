@@ -2,7 +2,8 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Clock3, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smile, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
@@ -177,6 +178,18 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
   const listRef = useRef<HTMLDivElement>(null);
   const results = useMemo(() => (q.trim() ? searchEmoji(q) : null), [q]);
+  // The panel opens with the sections it shows first: up to the one it was last on, and the one after. The rest are drawn
+  // a frame later, in a transition that yields to taps and scrolling, so opening the panel doesn't wait for every emoji.
+  // Until then each is a placeholder of about its height, so the list scrolls the same and the bar can jump to it.
+  const [filled, setFilled] = useState(false);
+  const firstCount = useMemo(() => {
+    const at = memory.category ? sections.indexOf(memory.category) : -1;
+    return Math.max(2, at + 2);
+  }, [sections]);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => startTransition(() => setFilled(true)));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Back where it was last time: the section the bar shows as current.
   useLayoutEffect(() => {
@@ -199,6 +212,8 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     setToneOpen(false);
   };
   const jump = (c: EmojiCategory | "recent") => {
+    // A jump before the rest is drawn draws it first, so the section lands where it will stay.
+    if (!filled) flushSync(() => setFilled(true));
     const list = listRef.current;
     const el = list?.querySelector<HTMLElement>(`[data-section="${c}"]`);
     if (!list || !el) return;
@@ -251,18 +266,23 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
         </div>
       );
     }
-    return sections.map((c) => (
-      // Only the sections on screen are laid out and painted (content-visibility), so opening the panel is quick.
-      <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className="[content-visibility:auto] [contain-intrinsic-size:auto_240px]">
-        <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground backdrop-blur-sm">
-          {t(CATEGORY_NAMES[c])}
-        </h4>
-        <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">
-          {c === "recent" ? recent.map((e, i) => cell(e, `r-${i}-${e}`)) : EMOJI[c].map((e) => cell(withTone(e, tone), e.char))}
-        </div>
-      </section>
-    ));
-  }, [results, sections, recent, tone, pick, q, t]);
+    return sections.map((c, at) =>
+      !filled && at >= firstCount ? (
+        // About the height the section will have: its rows of emoji (eight a row on a phone, about 42 px each) and its title.
+        <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} style={{ height: Math.ceil((c === "recent" ? recent.length : EMOJI[c].length) / 8) * 42 + 30 }} />
+      ) : (
+        // Only the sections on screen are laid out and painted (content-visibility), so opening the panel is quick.
+        <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className="[content-visibility:auto] [contain-intrinsic-size:auto_240px]">
+          <h4 className="sticky top-0 z-[1] bg-[color-mix(in_oklab,var(--glass-strong)_96%,transparent)] px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground backdrop-blur-sm">
+            {t(CATEGORY_NAMES[c])}
+          </h4>
+          <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">
+            {c === "recent" ? recent.map((e, i) => cell(e, `r-${i}-${e}`)) : EMOJI[c].map((e) => cell(withTone(e, tone), e.char))}
+          </div>
+        </section>
+      ),
+    );
+  }, [results, sections, recent, tone, pick, q, t, filled, firstCount]);
 
   return (
     <div className="flex h-full flex-col">
