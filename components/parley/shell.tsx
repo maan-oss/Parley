@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Bug, MessageCircle, Phone, Search, SearchX, Settings, UserRound } from "lucide-react";
 import { ChannelsGlyph, ChannelsGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
@@ -100,6 +100,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { state, confirmed, setListView } = useApp();
   const desktop = useIsDesktop();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const openPalette = useCallback(() => setPaletteOpen(true), []);
   // A new account goes through the first-run setup before anything else. Calls still get through. Drawn from this device's
   // copy, the app waits for the server's word first: the copy may predate the setup being finished or skipped.
   const fullScreen = pathname.startsWith("/call/") || pathname.startsWith("/group-call/") || pathname.startsWith("/call-room/") || pathname === "/setup";
@@ -176,7 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <ConnectionBar />
         <UpdateBar />
         <div className="flex min-h-0 w-full flex-1 overflow-hidden">
-          <Rail pathname={pathname} onSearch={() => setPaletteOpen(true)} />
+          <Rail pathname={pathname} onSearch={openPalette} />
           <main ref={mainRef} className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <CallMini />
             <GroupCallMini />
@@ -475,24 +476,41 @@ const RAIL_ITEM =
   "group relative flex h-[54px] w-[64px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.95]";
 const RAIL_LABEL = "relative max-w-full truncate px-1 text-[10.5px] leading-[1.15] font-medium";
 
+// The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
+// message in a chat that doesn't move the badge leaves them be.
 function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }) {
   const { state } = useApp();
+  return <RailView pathname={pathname} onSearch={onSearch} me={state.me} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} />;
+}
+
+const RailView = memo(function RailView({
+  pathname,
+  onSearch,
+  me,
+  unread,
+  showUpdates,
+}: {
+  pathname: string;
+  onSearch: () => void;
+  me: State["me"];
+  unread: number;
+  showUpdates: boolean;
+}) {
   const requests = useRequests();
   const { t, format } = useI18n();
   const [feedback, setFeedback] = useState(false);
-  const unread = unreadBadge(state.chats);
   const meActive = isActive(pathname, "/settings/account");
-  const tabs = railTabs(state.settings.showUpdates);
+  const tabs = railTabs(showUpdates);
 
   return (
     <nav aria-label={t("chats.nav.label")} className="no-scrollbar hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
-      <Tooltip text={state.me.name} side="end">
+      <Tooltip text={me.name} side="end">
       <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={RAIL_ITEM}>
         <span className={cn("relative rounded-full transition-[box-shadow] duration-base", meActive && "shadow-[0_0_0_2px_var(--sidebar),0_0_0_3.5px_var(--foreground)]")}>
-          <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={28} />
+          <Avatar name={me.name} hue={me.hue} photo={me.photo} size={28} />
         </span>
         <span className={cn(RAIL_LABEL, meActive && "text-foreground")} dir="auto">
-          {state.me.name.split(" ")[0]}
+          {me.name.split(" ")[0]}
         </span>
       </Link>
       </Tooltip>
@@ -535,7 +553,7 @@ function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }
       <FeedbackSheet open={feedback} onClose={() => setFeedback(false)} />
     </nav>
   );
-}
+});
 
 // The phone bar's lens: the pill behind the open tab. It slides to a tab when you tap it, and you can drag it along the
 // bar. It follows your finger (stretching a little past either end), lifts while held, then settles on the nearest tab and
@@ -545,12 +563,15 @@ const BAR_DRAG = 8; // how far a finger moves sideways before it is a drag rathe
 
 function TabBar({ pathname }: { pathname: string }) {
   const { state } = useApp();
+  return <TabBarView pathname={pathname} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} />;
+}
+
+const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: { pathname: string; unread: number; showUpdates: boolean }) {
   const requests = useRequests();
   const { t, format } = useI18n();
   const router = useAppRouter();
-  const unread = unreadBadge(state.chats);
   // Channels live in the Chats list on a phone (beside Communities), so the phone bar keeps five tabs.
-  const tabs = railTabs(state.settings.showUpdates).filter((tab) => tab.href !== "/channels");
+  const tabs = railTabs(showUpdates).filter((tab) => tab.href !== "/channels");
   const reduce = useReduceMotion();
   const calm = useCalmMotion();
   const still = reduce || calm;
@@ -691,7 +712,7 @@ function TabBar({ pathname }: { pathname: string }) {
       </div>
     </motion.nav>
   );
-}
+});
 
 // The Chats badge counts unread messages, leaving out muted, archived and locked chats, message requests and groups still on
 // their safety card (lib/requests.ts): those show a quiet count on their own row instead.
@@ -720,11 +741,14 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   useLayer(open, onClose, panelRef);
 
   const [wasOpen, setWasOpen] = useState(open);
+  // Open, or still fading out: the list is worked out only then.
+  const [shown, setShown] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
       setQuery("");
       setIndex(0);
+      setShown(true);
     }
   }
 
@@ -734,6 +758,8 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
 
   const q = query.trim();
   const groups = useMemo(() => {
+    // Closed, it has nothing to list (and so nothing to work out on every change in the app).
+    if (!shown) return [];
     // Locked chats only turn up here once they've been opened with the PIN.
     // Message requests stay in their own list, out of search (lib/requests.ts).
     const chats = state.chats.filter((c) => (!c.locked || lockedOpen) && !isRequest(c)).sort((a, b) => b.lastAt - a.lastAt);
@@ -747,7 +773,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
       { id: "chats", title: t("chats.title"), hits: chats.filter((c) => c.name.toLowerCase().includes(lower)).map((c): PaletteHit => ({ key: `c-${c.id}`, chat: c })) },
       { id: "messages", title: t("chats.search.messages"), hits: searchMessages(state, chats, q, 20).map((h): PaletteHit => ({ key: `m-${h.message.id}`, chat: h.chat, message: h.message })) },
     ].filter((g) => g.hits.length > 0);
-  }, [q, state, lockedOpen, t]);
+  }, [shown, q, state, lockedOpen, t]);
   const hits = groups.flatMap((g) => g.hits);
 
   // The chosen row stays in view as the arrow keys move through a long list.
@@ -786,7 +812,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const noChats = !q && !state.chats.some((c) => !c.locked);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={() => setShown(false)}>
       {open && (
         <div className="fixed inset-0 z-[55] flex items-start justify-center px-3 pt-[max(12px,env(safe-area-inset-top))] md:pt-[12vh]">
           <motion.div className="absolute inset-0 bg-black/30 backdrop-blur-[3px] dark:bg-black/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} onClick={onClose} />
