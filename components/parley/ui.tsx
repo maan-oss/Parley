@@ -224,6 +224,10 @@ export function useMounted() {
   );
 }
 
+// The online dot's size, and how far its edge sits in from the picture's box so its centre is on the circle at 45 degrees.
+const onlineDot = (size: number) => Math.round(Math.min(16, Math.max(10, size * 0.22)));
+const onlineInset = (size: number) => Math.round((size / 2) * (1 - Math.SQRT1_2) - onlineDot(size) / 2);
+
 // A person's or group's picture. With a photo it shows the photo; without one, or while it can't be
 // loaded, the initials on the person's colour.
 export function Avatar({
@@ -267,7 +271,18 @@ export function Avatar({
         {shown && <span aria-hidden className="pointer-events-none absolute inset-0 z-30 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" />}
       </div>
       {online && (
-        <span className="absolute end-0 bottom-0 size-[28%] min-h-2.5 min-w-2.5 rounded-full bg-(--fresh) ring-2 ring-background" />
+        // A small dot centred on the circle's edge, low on the far side, as iOS draws it: 10 to 16 px whatever the picture's
+        // size (a share of a large picture made a disc), with a ring of the page around it, thicker on a large picture.
+        <span
+          className="absolute rounded-full bg-(--fresh)"
+          style={{
+            width: onlineDot(size),
+            height: onlineDot(size),
+            insetInlineEnd: onlineInset(size),
+            bottom: onlineInset(size),
+            boxShadow: `0 0 0 ${size >= 64 ? 3 : 2}px var(--background)`,
+          }}
+        />
       )}
     </div>
   );
