@@ -5,7 +5,8 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { buzz } from "@/lib/buzz";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { Fragment, createContext, memo, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { hasFlight, launch } from "@/lib/send-flight";
+import { Fragment, createContext, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlarmClock, AlertCircle, AtSign, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, FileText, Forward, Loader2, MapPin, MessageCircle, MessageCircleQuestion, Mic, Pause, Pin, Play, Repeat2, Reply, RotateCw, Search, Smile, Star, Trash2, UserPlus, X } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
@@ -261,6 +262,13 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const replyHint = useTransform(x, [0, 56 * sign], [0, 1]);
   const replyScale = useTransform(x, [0, 56 * sign], [0.6, 1]);
   const bubbleRef = useRef<HTMLDivElement>(null);
+  // A message you have just sent flies in from where you sent it (lib/send-flight.ts) rather than rising in place.
+  const [flies] = useState(() => mine && m.ticks === "sending" && hasFlight(m.id, m.chatId));
+  useLayoutEffect(() => {
+    if (flies && bubbleRef.current) launch(bubbleRef.current, m.id, m.chatId);
+    // Once, as the bubble first draws.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const reactions = Object.entries(m.reactions).filter(([, users]) => users.length);
   const emoji = emojiCount(m);
   const jumbo = emoji > 0 && emoji <= 3 ? emoji : 0;
@@ -422,7 +430,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         // A new message rises in from the bottom with a quick spring, growing out of its tail's corner (where the typing
         // bubble sat, for one that arrives). One still going out rises and fades in briefly, sits a little faded while it
         // goes, and settles to full strength once it has gone.
-        initial={fresh || outgoing ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 10, scale: 0.86 }) : false}
+        initial={!flies && (fresh || outgoing) ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 10, scale: 0.86 }) : false}
         animate={{ opacity: sending ? 0.72 : 1, y: 0, scale: 1 }}
         transition={sending ? SEND_RISE : spring}
         layout="position"
@@ -2593,7 +2601,7 @@ function TextBody({ m, state, mine, onOpenContact }: { m: Message; state: State;
     const cut = long && !open ? Math.max(0, m.body.lastIndexOf(" ", 480)) || 480 : m.body.length;
     const text = long && !open ? `${m.body.slice(0, cut).trimEnd()}…` : m.body;
     return (
-      <p dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+      <p data-flight-text dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
         <RichText m={m} text={text} state={state} mine={mine} onOpenContact={onOpenContact} />
         {long && (
           <button
@@ -2615,7 +2623,7 @@ function TextBody({ m, state, mine, onOpenContact }: { m: Message; state: State;
         part.code ? (
           <CodeBlock key={i} code={part.text} lang={part.lang} mine={mine} />
         ) : (
-          <p key={i} dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+          <p key={i} data-flight-text={i === 0 ? "" : undefined} dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
             <RichText m={m} text={part.text} state={state} mine={mine} onOpenContact={onOpenContact} />
             {i === last && <Stamp m={m} mine={mine} inline />}
           </p>

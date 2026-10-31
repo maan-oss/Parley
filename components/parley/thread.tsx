@@ -24,6 +24,7 @@ import { RemindMessageSheet, reminderWhen } from "./reminders";
 import { reminderOf } from "./reminder-store";
 import { DayCalendar } from "./schedule";
 import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store";
+import { isFlying } from "@/lib/send-flight";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
 import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
@@ -471,6 +472,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       });
       return;
     }
+    // A message of yours in the air carries the chat up with it, on the flight's own spring (lib/send-flight.ts).
+    if (mine && isFlying(last.id)) return;
     if (atBottom.current || mine) el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   }, [messages, state.me.id, typers.length, reduceMotion, chatId, drawsNewest]);
 
@@ -1107,6 +1110,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
           // Layout animations inside (a bubble settling when the one above it grows) measure against the scroll, so a
           // message never slides off and back while the list scrolls under it.
           layoutScroll
+          data-thread-scroll
           onScroll={(e) => onScroll(e.currentTarget)}
           className="relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach

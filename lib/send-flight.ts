@@ -1,0 +1,305 @@
+// A message you send leaves the place you sent it from and flies into the chat. The words lift out of the message box
+// and turn into the bubble on the way; a photo shrinks from its preview into its bubble; a sticker grows out of the tile
+// you tapped; a voice note leaves the recording bar. The chat scrolls up under it on the same spring, so the bubble and
+// the messages above it arrive together.
+//
+// The composer arms a flight just before it sends (armText for words, armNext for everything else). When the new
+// message's bubble mounts, it takes the flight (takeFlight): the real bubble stays hidden while a copy of it flies from
+// the origin to wherever the real one is on each frame, and the real one shows the moment the copy lands.
+
+export type FlightOrigin =
+  // The words in the box: where their first line starts, the box's text size and line height.
+  | { kind: "text"; x: number; y: number; fontSize: number; lineHeight: number }
+  // Anything else: the rectangle it leaves from, and whether it already looks like what lands (a photo preview does).
+  | { kind: "rect"; rect: { left: number; top: number; width: number; height: number }; solid: boolean };
+
+interface Armed {
+  origin: FlightOrigin;
+  at: number;
+}
+
+// A flight not taken this soon after it was armed is dropped (the send didn't make a bubble here).
+const TTL = 2500;
+const byId = new Map<string, Armed>();
+const byChat = new Map<string, Armed[]>();
+const flying = new Set<string>();
+
+// The last press anywhere on the page: a sticker or GIF tile, the button that sent. Kept so a send can leave from it.
+let lastPress: { el: Element; at: number } | null = null;
+if (typeof window !== "undefined") {
+  window.addEventListener("pointerdown", (e) => {
+    if (e.target instanceof Element) lastPress = { el: e.target, at: Date.now() };
+  }, { capture: true, passive: true });
+}
+
+function motionOff() {
+  if (typeof window === "undefined") return true;
+  return document.documentElement.dataset.reduceMotion === "true" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function rectOf(el: Element) {
+  const r = el.getBoundingClientRect();
+  // A picture drawn "contain" inside a bigger box: the part the picture covers.
+  if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement) {
+    const nw = el instanceof HTMLImageElement ? el.naturalWidth : el.videoWidth;
+    const nh = el instanceof HTMLImageElement ? el.naturalHeight : el.videoHeight;
+    const cs = getComputedStyle(el);
+    if (nw && nh && cs.objectFit === "contain") {
+      const left = r.left + parseFloat(cs.paddingLeft);
+      const top = r.top + parseFloat(cs.paddingTop);
+      const w = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const k = Math.min(w / nw, h / nh);
+      return { left: left + (w - nw * k) / 2, top: top + (h - nh * k) / 2, width: nw * k, height: nh * k };
+    }
+  }
+  return { left: r.left, top: r.top, width: r.width, height: r.height };
+}
+
+function visible(el: Element) {
+  const r = el.getBoundingClientRect();
+  return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < window.innerHeight;
+}
+
+// The words' origin, read from the message box before it clears.
+export function textOrigin(ta: HTMLTextAreaElement): FlightOrigin | null {
+  if (motionOff()) return null;
+  const r = ta.getBoundingClientRect();
+  const cs = getComputedStyle(ta);
+  const fontSize = parseFloat(cs.fontSize) || 15;
+  const lineHeight = parseFloat(cs.lineHeight) || fontSize * 1.4;
+  const rtl = cs.direction === "rtl";
+  const x = rtl ? r.right - parseFloat(cs.paddingRight) : r.left + parseFloat(cs.paddingLeft);
+  const y = r.top + parseFloat(cs.paddingTop) - ta.scrollTop + lineHeight / 2;
+  return { kind: "text", x, y, fontSize, lineHeight };
+}
+
+// Where anything that isn't words leaves from: a preview marked as the source (the photo being sent, the recording bar),
+// else the tile just pressed in a panel (a sticker, a GIF), else the message box.
+export function placeOrigin(scope?: Element | null): FlightOrigin | null {
+  if (motionOff()) return null;
+  const sources = [...document.querySelectorAll("[data-flight-source]")].filter(visible);
+  if (sources.length) {
+    const big = sources.reduce((a, b) => (rectOf(a).width * rectOf(a).height >= rectOf(b).width * rectOf(b).height ? a : b));
+    return { kind: "rect", rect: rectOf(big), solid: big.getAttribute("data-flight-source") === "solid" };
+  }
+  if (lastPress && Date.now() - lastPress.at < 1500) {
+    const tile = lastPress.el.closest("[data-flight-tile]");
+    if (tile && visible(tile)) return { kind: "rect", rect: rectOf(tile), solid: false };
+  }
+  const pill = (scope ?? document).querySelector("[data-composer-pill]");
+  return pill && visible(pill) ? { kind: "rect", rect: rectOf(pill), solid: false } : null;
+}
+
+export function armText(id: string, origin: FlightOrigin | null) {
+  if (origin) byId.set(id, { origin, at: Date.now() });
+}
+
+// The next message of yours that appears in this chat leaves from here. Several in a row each take one, in order.
+export function armNext(chatId: string, origin: FlightOrigin | null) {
+  if (!origin) return;
+  const list = (byChat.get(chatId) ?? []).filter((a) => Date.now() - a.at < TTL);
+  list.push({ origin, at: Date.now() });
+  byChat.set(chatId, list);
+}
+
+// Whether a flight waits for this message (asked while it first draws, so it can start hidden).
+export function hasFlight(id: string, chatId: string): boolean {
+  if (motionOff()) return false;
+  const own = byId.get(id);
+  if (own && Date.now() - own.at < TTL) return true;
+  return (byChat.get(chatId) ?? []).some((a) => Date.now() - a.at < TTL);
+}
+
+function take(id: string, chatId: string): FlightOrigin | null {
+  const own = byId.get(id);
+  byId.delete(id);
+  if (own && Date.now() - own.at < TTL) return own.origin;
+  const list = (byChat.get(chatId) ?? []).filter((a) => Date.now() - a.at < TTL);
+  const next = list.shift();
+  byChat.set(chatId, list);
+  return next?.origin ?? null;
+}
+
+// Whether a message is in the air: the chat leaves its scrolling to the flight while it is.
+export function isFlying(id: string) {
+  return flying.has(id);
+}
+
+// One spring, integrated in small steps so it is steady at any frame rate. Critically damped springs settle without a
+// bounce; these sit a little under that, so the bubble lands with the faintest give.
+function spring(stiffness: number, damping: number) {
+  let x = 0;
+  let v = 0;
+  return {
+    step(dt: number) {
+      for (let t = 0; t < dt; t += 1 / 240) {
+        const h = Math.min(1 / 240, dt - t);
+        v += (-stiffness * (x - 1) - damping * v) * h;
+        x += v * h;
+      }
+      return x;
+    },
+    get value() {
+      return x;
+    },
+    get done() {
+      return Math.abs(1 - x) < 0.0015 && Math.abs(v) < 0.01;
+    },
+  };
+}
+
+const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
+const easeOut = (n: number) => 1 - (1 - n) ** 3;
+
+// A copy of the bubble as it looks, without ids or test hooks, inert, at the bubble's own width.
+function copyOf(bubble: HTMLElement, width: number) {
+  const copy = bubble.cloneNode(true) as HTMLElement;
+  for (const el of [copy, ...copy.querySelectorAll<HTMLElement>("*")]) {
+    for (const a of [...el.attributes]) if (a.name === "id" || a.name.startsWith("data-")) el.removeAttribute(a.name);
+    el.removeAttribute("tabindex");
+  }
+  copy.setAttribute("inert", "");
+  copy.style.cssText = `position:absolute;left:0;top:0;width:${width}px;max-width:none;margin:0;transform:none;opacity:1;visibility:visible`;
+  return copy;
+}
+
+function scrollerOf(el: Element): HTMLElement | null {
+  return el.closest<HTMLElement>("[data-thread-scroll]");
+}
+
+// Starts the flight for a bubble that has just mounted, if one was armed for it. Returns whether it flies (the bubble is
+// hidden until it lands).
+export function launch(bubble: HTMLElement, id: string, chatId: string): boolean {
+  if (motionOff()) return false;
+  const origin = take(id, chatId);
+  if (!origin) return false;
+  const start = bubble.getBoundingClientRect();
+  if (!start.width || !start.height) return false;
+
+  // The flight takes the chat's bubble colour and shape with it: it flies outside the chat's stage, where they are set.
+  const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
+  const ghost = document.createElement("div");
+  ghost.setAttribute("aria-hidden", "true");
+  if (stage) {
+    ghost.setAttribute("style", stage.getAttribute("style") ?? "");
+    ghost.setAttribute("data-chat-bubble", stage.getAttribute("data-chat-bubble") ?? "");
+  }
+  ghost.setAttribute("data-flight", "");
+  Object.assign(ghost.style, {
+    position: "fixed",
+    left: "0px",
+    top: "0px",
+    width: `${start.width}px`,
+    height: `${start.height}px`,
+    pointerEvents: "none",
+    zIndex: "45",
+    transformOrigin: "0 0",
+    willChange: "transform",
+  });
+  const look = copyOf(bubble, start.width);
+  ghost.appendChild(look);
+
+  // Words: a second copy in the box's colours sits on top and fades as the bubble's colour comes in, so the words seem
+  // to turn into the bubble as they lift. The copy is placed so its first line sits where the box's first line was.
+  let field: HTMLElement | null = null;
+  let clipEnd = 0;
+  let clipRtl = false;
+  let scale0 = 1;
+  let x0: number;
+  let y0: number;
+  const words = origin.kind === "text" ? bubble.querySelector<HTMLElement>("[data-flight-text]") : null;
+  if (origin.kind === "text" && words) {
+    field = copyOf(bubble, start.width);
+    field.classList.add("flight-field");
+    ghost.appendChild(field);
+    const w = words.getBoundingClientRect();
+    const fontSize = parseFloat(getComputedStyle(words).fontSize) || origin.fontSize;
+    const lineHeight = parseFloat(getComputedStyle(words).lineHeight) || fontSize * 1.42;
+    scale0 = origin.fontSize / fontSize;
+    const rtl = getComputedStyle(words).direction === "rtl";
+    const offX = (rtl ? w.right : w.left) - start.left;
+    const offY = w.top - start.top + lineHeight / 2;
+    x0 = origin.x - offX * scale0;
+    y0 = origin.y - offY * scale0;
+    look.style.opacity = "0";
+    // The bubble's time sits past the words; while the words are still in the box, the copy is cut off before it, so
+    // nothing lands on the box's buttons. The cut opens as the bubble rises.
+    const stamp = words.querySelector(".float-end");
+    clipEnd = stamp ? stamp.getBoundingClientRect().width + 12 : 0;
+    clipRtl = rtl;
+  } else {
+    const o = origin.kind === "rect" ? origin.rect : { left: start.left, top: start.top + 120, width: start.width, height: start.height };
+    scale0 = Math.max(0.3, Math.min(2.2, o.width / start.width));
+    // From the middle of where it leaves, at that size.
+    x0 = o.left + o.width / 2 - (start.width * scale0) / 2;
+    y0 = o.top + o.height / 2 - (start.height * scale0) / 2;
+    if (!(origin.kind === "rect" && origin.solid)) look.style.opacity = "0";
+  }
+
+  bubble.style.visibility = "hidden";
+  document.body.appendChild(ghost);
+  flying.add(id);
+
+  // Up is a touch quicker than across, so the bubble rises out of the box and sweeps into its place, landing with the
+  // faintest give. (Springs as Apple describes them: up with a 0.42 s response at 0.82 damping, across 0.5 s at 0.9,
+  // size 0.4 s with no bounce.)
+  const sy = spring(224, 24.5);
+  const sx = spring(158, 22.6);
+  const ss = spring(247, 31.4);
+  // The chat is carried by how far it sits from its foot, not by where it was: closing the emoji panel or the keyboard
+  // as the message goes changes the chat's height, and the bubble still arrives at the foot.
+  const scroller = scrollerOf(bubble);
+  let fromFoot = scroller ? scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop : 0;
+  // From far back, most of the way is skipped at once; the flight carries the last stretch.
+  if (scroller && fromFoot > scroller.clientHeight) fromFoot = 160;
+  const t0 = performance.now();
+  let last = t0;
+  let raf = 0;
+
+  const finish = () => {
+    cancelAnimationFrame(raf);
+    flying.delete(id);
+    bubble.style.visibility = "";
+    ghost.remove();
+  };
+
+  // Slow motion for checking the flight by eye (set window.__flightSlow = 8 in the console).
+  const slow = Math.max(1, Number((window as unknown as { __flightSlow?: number }).__flightSlow) || 1);
+  const frame = (now: number) => {
+    if (!bubble.isConnected) return finish();
+    const dt = Math.min(0.034, (now - last) / 1000) / slow;
+    last = now;
+    const py = sy.step(dt);
+    const px = sx.step(dt);
+    const ps = ss.step(dt);
+    if (scroller) scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - fromFoot * (1 - clamp01(py));
+    const d = bubble.getBoundingClientRect();
+    const x = x0 + (d.left - x0) * px;
+    const y = y0 + (d.top - y0) * py;
+    const s = scale0 + (1 - scale0) * ps;
+    ghost.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+    // The box's placeholder comes back once the words are clear of it (components/parley/composer.tsx hides it).
+    if (field && py > 0.5) for (const ta of document.querySelectorAll<HTMLTextAreaElement>("textarea[data-sent]")) delete ta.dataset.sent;
+    if (clipEnd) {
+      const cut = clipEnd * (1 - clamp01(py / 0.45));
+      ghost.style.clipPath = cut > 0.5 ? (clipRtl ? `inset(0 0 0 ${cut}px)` : `inset(0 ${cut}px 0 0)`) : "";
+    }
+    // The colour change is quick, so the bubble is itself almost as soon as it leaves.
+    const fade = easeOut(clamp01((now - t0) / slow / 170));
+    if (field) {
+      field.style.opacity = String(1 - fade);
+      look.style.opacity = String(fade);
+    } else if (look.style.opacity !== "1") {
+      look.style.opacity = String(fade);
+    }
+    // Lands at the strength the bubble itself has (a little faded while it is still going, if the chat does that).
+    ghost.style.opacity = getComputedStyle(bubble).opacity;
+    if ((sy.done && sx.done && ss.done) || (now - t0) / slow > 1400) return finish();
+    raf = requestAnimationFrame(frame);
+  };
+  // Placed at the origin before the first paint, so the copy never shows at the bubble's own place first.
+  ghost.style.transform = `translate3d(${x0}px, ${y0}px, 0) scale(${scale0})`;
+  raf = requestAnimationFrame(frame);
+  return true;
+}

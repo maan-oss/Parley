@@ -156,6 +156,7 @@ export function StickerPanel({ onPick, onCreate }: { onPick: (pick: StickerPick)
         key={key}
         type="button"
         data-sticker={cell.ref}
+        data-flight-tile
         aria-label={label}
         title={cell.pack ? stickerName(cell.pack, t) : undefined}
         onClick={() => {

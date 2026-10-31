@@ -1681,7 +1681,7 @@ export function PhotoEditor({
       >
         {bmp && box.width > 0 && (
           <div ref={boxRef} data-editor-box className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: box.width, height: box.height }}>
-            <canvas ref={canvasRef} aria-hidden data-editor-canvas className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
+            <canvas ref={canvasRef} aria-hidden data-editor-canvas data-flight-source="solid" className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
             {cropping && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
                 <div

@@ -47,6 +47,7 @@ import { SPEECH_LANG } from "./transcript";
 import { useFeatures } from "./features";
 import { StickerMaker, STICKER_SIDE } from "./sticker-maker";
 import type { StickerPick } from "./sticker-panel";
+import { armNext, armText, placeOrigin, textOrigin } from "@/lib/send-flight";
 import { addOwnSticker, noteStickerSent, pictureBlob, pictureRef } from "@/lib/sticker-store";
 
 // A photo of an album as it goes up: at most 1280 pixels on its longer side (2560 in HD), as WebP or JPEG
@@ -192,7 +193,10 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const reply = replyTo && replyTo.chatId === chat.id ? replyTo.id : null;
   const quote = replyTo && replyTo.chatId !== chat.id ? quoteOf(replyTo) : null;
   const withQuote = (input: SendInput): SendInput => (quote ? { ...input, meta: { ...(input.meta ?? {}), quote } } : input);
+  // Everything sent from here flies into the chat from where it was sent (lib/send-flight.ts): words from the box (armed
+  // in submit), the rest from the preview, tile or bar it left from, else from the box.
   const sendTo = (input: SendInput): string | null => {
+    if (!broadcast && input.kind !== "text") armNext(chat.id, placeOrigin());
     if (!broadcast) return send(chat.id, withQuote(input));
     broadcast.send(input);
     return null;
@@ -352,6 +356,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       broadcast.upload(input, job, cleanup);
       return;
     }
+    armNext(chat.id, placeOrigin());
     sendWithUpload(chat.id, withQuote(input), job, cleanup);
     onCancelReply();
   };
@@ -658,7 +663,16 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       act({ type: "edit", messageId: editing.id, body });
       onCancelEdit();
     } else {
+      const from = taRef.current ? textOrigin(taRef.current) : null;
       const sent = sendTo({ kind: "text", body, meta: mentionsFor(body), replyToId: reply });
+      if (sent) armText(sent, from);
+      // The box's placeholder waits until the words have lifted out of it, then fades back in (lib/send-flight.ts lets it
+      // back; the timer is a fallback).
+      const ta = taRef.current;
+      if (sent && from && ta) {
+        ta.dataset.sent = "";
+        window.setTimeout(() => delete ta.dataset.sent, 1200);
+      }
       onCancelReply();
       window.clearTimeout(draftTimer.current);
       pendingDraft.current = null;
@@ -1798,6 +1812,7 @@ function PhotoTray({
           <QualityHint quality={hint} className="absolute inset-x-0 top-2 z-[3]" />
           <AnimatePresence initial={false} custom={step * sign}>
             <motion.img
+              data-flight-source="solid"
               key={current.id}
               src={current.url}
               alt={t("thread.tray.photo", { index: index + 1, total: count })}

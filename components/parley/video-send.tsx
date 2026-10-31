@@ -88,6 +88,7 @@ export function VideoSend({
     >
       <div className="relative min-h-0 flex-1">
         <video
+          data-flight-source="solid"
           src={src}
           autoPlay
           loop

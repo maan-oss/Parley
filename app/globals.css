@@ -1012,3 +1012,27 @@ body[data-select-bar] [data-toasts] {
   bottom: calc(env(safe-area-inset-bottom) + 104px);
 }
 
+
+/* A message in flight from the box (lib/send-flight.ts): the copy in the box's own colours, on top of the bubble's,
+   fading as the bubble's colour comes in. Its time and ticks stay hidden; they arrive with the bubble. */
+.flight-field {
+  --bubble-out: transparent;
+  --bubble-in: transparent;
+  --bubble-out-text: var(--foreground);
+  --bubble-out-shadow: none;
+  --bubble-in-shadow: none;
+  --bubble-backdrop: none;
+}
+.flight-field .float-end,
+.flight-field svg {
+  visibility: hidden;
+}
+
+/* The message box's placeholder while words fly out of it (components/parley/composer.tsx). */
+textarea::placeholder {
+  transition: opacity 0.22s ease-out;
+}
+textarea[data-sent]::placeholder {
+  opacity: 0;
+  transition: none;
+}

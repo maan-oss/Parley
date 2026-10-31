@@ -428,7 +428,7 @@ function GifPanel({ onPick }: { onPick: (gif: GifPick) => void }) {
       ) : (
         <div className="grid flex-1 auto-rows-[92px] grid-cols-3 gap-1.5 overflow-y-auto overscroll-contain md:grid-cols-4">
           {current.gifs.map((g) => (
-            <button key={g.id} type="button" disabled={!!sending} onClick={() => void pick(g)} className="relative overflow-hidden rounded-[12px] bg-foreground/[0.05] transition-transform active:scale-95 disabled:opacity-60" aria-label={t("thread.gif.send")}>
+            <button key={g.id} type="button" data-flight-tile disabled={!!sending} onClick={() => void pick(g)} className="relative overflow-hidden rounded-[12px] bg-foreground/[0.05] transition-transform active:scale-95 disabled:opacity-60" aria-label={t("thread.gif.send")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={g.preview} alt="" loading="lazy" className="size-full object-cover" />
               {sending === g.id && <span className="absolute inset-0 grid place-items-center bg-black/35 text-white"><Spinner size={20} /></span>}
