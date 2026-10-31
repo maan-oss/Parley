@@ -2484,7 +2484,8 @@ export async function createCommunity(actor: string, input: { name: string; desc
 
 export async function setCommunityMembership(actor: string, communityId: string, value: boolean): Promise<Result> {
   const row = await communityRow(communityId);
-  if (!row) return failure("community.gone");
+  // A community whose announcements are gone can't be joined: there is nothing to belong to.
+  if (!row || (value && !(await one("SELECT id FROM chats WHERE id = ?", [row.announcement_chat_id])))) return failure("community.gone");
   return tx(async (): Promise<Result> => {
     const ann = row.announcement_chat_id;
     if (value) {
@@ -2506,7 +2507,10 @@ export async function setCommunityMembership(actor: string, communityId: string,
 }
 
 export async function listCommunities(viewer: string): Promise<(Community & { members: number })[]> {
-  const rows = await all<CommunityRow>("SELECT * FROM communities ORDER BY created_at DESC LIMIT 200");
+  // Only communities that still have their announcements: one without them has no members and nothing to join.
+  const rows = await all<CommunityRow>(
+    "SELECT c.* FROM communities c WHERE EXISTS (SELECT 1 FROM chats a WHERE a.id = c.announcement_chat_id) ORDER BY c.created_at DESC LIMIT 200",
+  );
   const out: (Community & { members: number })[] = [];
   for (const row of rows) {
     out.push({

@@ -460,6 +460,9 @@ try {
   await withDb(async (db) => {
     const valId = await db.one("SELECT id FROM users WHERE handle = ?", WES.handle);
     await db.run("INSERT INTO communities (id, name, description, hue, announcement_chat_id, created_by, created_at) VALUES (?, ?, '', 200, ?, ?, ?)", `cm_${R}`, community, `ann_${R}`, valId.id, Date.now());
+    // Its announcements too, as a community made in the app has, so the community can be found and joined later.
+    await db.run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'announcement', ?, '', 200, ?, ?, ?)", `ann_${R}`, community, `cm_${R}`, valId.id, Date.now());
+    await db.run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'admin', ?)", `ann_${R}`, valId.id, Date.now());
     await db.run("UPDATE chats SET community_id = ? WHERE id = ?", `cm_${R}`, idOf(market));
   });
   await Rp.goto(market);
