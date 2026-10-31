@@ -1119,10 +1119,11 @@ function ShelfRow({ icon: Icon, label, ariaLabel, onClick, trailing }: { icon: G
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className="focus-inset flex w-full items-center gap-3.5 px-5 py-2.5 text-start transition-colors duration-150 outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.06] md:ms-1 md:w-[calc(100%-12px)] md:rounded-2xl md:px-3 md:py-2"
+      className="focus-inset flex w-full items-center gap-3.5 px-5 py-1 text-start transition-colors duration-150 outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.06] md:ms-1 md:w-[calc(100%-12px)] md:rounded-2xl md:px-3 md:py-1"
     >
-      {/* A disc the size of a chat's avatar, so the shelf's icons sit in the same column as the names' pictures. */}
-      <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground md:size-[46px]">
+      {/* A bare icon centred in the avatars' column, as WhatsApp's Archived row is: the shelf reads as a way somewhere,
+          lighter than a chat, so the chats themselves start higher. */}
+      <span className="grid h-11 w-[52px] shrink-0 place-items-center text-foreground/65 md:w-[46px]">
         <Icon size={NAV_ICON} strokeWidth={1.7} />
       </span>
       <span className="flex-1 text-[0.96875rem] font-medium tracking-[-0.01em]">{label}</span>

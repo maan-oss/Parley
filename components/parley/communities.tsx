@@ -164,22 +164,29 @@ export function CommunitiesScreen() {
         </div>
 
         {discover && discover.length > 0 && <h3 className="px-5 pt-7 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("groups.community.discover")}</h3>}
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 md:grid-cols-2 md:gap-4 md:px-6">
-          {(discover ?? []).map((c) => (
-            <div key={c.id} className="glass flex items-center gap-4 rounded-[22px] p-3.5">
-              <span className="glass-strong grid size-12 shrink-0 place-items-center rounded-[16px] text-foreground">
-                <Users size={20} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="line-clamp-2 text-[15.5px] leading-snug font-semibold">{c.name}</span>
-                <span className="block truncate text-[13px] text-muted-foreground">{c.description || t("groups.community.members", { count: c.members })}</span>
-              </span>
-              <Button size="sm" variant="glass" onClick={() => void join(c)}>
-                <Plus size={15} /> {t("groups.community.joinButton")}
-              </Button>
-            </div>
-          ))}
-        </div>
+        {/* The directory as one grouped list, as Settings is: a row each, the lines between them starting at the words. */}
+        {discover && discover.length > 0 && (
+          <div className="px-4 md:px-6">
+            <ul role="list" className="glass scroll-rise overflow-hidden rounded-[22px]">
+              {discover.map((c) => (
+                <li key={c.id} className="group/row flex items-center gap-3.5 ps-3.5">
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-foreground/[0.06] text-foreground/75">
+                    <Users size={19} strokeWidth={1.8} />
+                  </span>
+                  <span className="flex min-w-0 flex-1 items-center gap-3 border-t border-foreground/[0.07] py-3 pe-3.5 group-first/row:border-t-0">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15.5px] leading-snug font-semibold">{c.name}</span>
+                      <span className="block truncate text-[13px] text-muted-foreground">{c.description || t("groups.community.members", { count: c.members })}</span>
+                    </span>
+                    <Button size="sm" variant="glass" onClick={() => void join(c)}>
+                      {t("groups.community.joinButton")}
+                    </Button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {/* Nothing of my own to show while the directory loads: a quiet spinner, not an empty page. */}
         {joined.length === 0 && discover === null && <Loading className="py-16" />}
         {empty && (
