@@ -6,6 +6,7 @@ import { AudioLines, CalendarClock, Check, ChevronDown, CircleCheck, Link2, Phon
 import { cn } from "@/lib/cn";
 import type { CallMedia, Chat, Id } from "@/lib/types";
 import { groupCallHref } from "./call-href";
+import { VideoGlyph } from "./call-glyphs";
 import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
@@ -65,8 +66,8 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
         }}
         className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.94]"
       >
-        {live?.voiceChat ? <AudioLines size={20} strokeWidth={1.8} aria-hidden /> : <Video size={20} strokeWidth={1.8} aria-hidden />}
-        {!live && <ChevronDown size={14} strokeWidth={2.2} aria-hidden />}
+        {live?.voiceChat ? <AudioLines size={23} strokeWidth={1.8} aria-hidden /> : <VideoGlyph size={26} />}
+        {!live && <ChevronDown size={15} strokeWidth={2.2} aria-hidden />}
       </button>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
       <SelectPeopleSheet open={selecting} onClose={() => setSelecting(false)} chat={chat} onCall={(media, ids) => router.push(`${groupCallHref(chat.id, media)}&ring=${ids.join(",")}`)} />

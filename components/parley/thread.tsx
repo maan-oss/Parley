@@ -10,7 +10,7 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { takeChatSearch } from "./chat-search";
 import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
-  Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Video, Wallpaper,
+  Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
   Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic,
 } from "lucide-react";
@@ -38,6 +38,7 @@ import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsD
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
+import { VideoGlyph } from "./call-glyphs";
 import { DisappearingSheet, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { encryptsKind } from "@/lib/e2e/envelope";
@@ -933,7 +934,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_98%,transparent)]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-white! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-4 md:py-2.5 md:pt-2.5"
               >
                 <IconButton label={t("thread.select.cancel")} icon={X} tone="ghost" onClick={endPick} />
                 <p className="min-w-0 flex-1 truncate text-[16px] font-semibold tabular-nums" aria-live="polite">
@@ -947,9 +948,9 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_64%,transparent)]! md:bg-white! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
+                className="glass-strong relative flex items-center gap-0.5 border-x-0! border-t-0! bg-white! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-1.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-2 md:px-4 md:py-2.5 md:pt-2.5"
               >
-                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="sm" className="split:hidden" onClick={() => router.push("/chats")} />
+                <IconButton label={t("chats.backToChats")} icon={ArrowLeft} mirror tone="ghost" size="md" iconSize={23} className="split:hidden" onClick={() => router.push("/chats")} />
                 <button
                   data-chat-header
                   onClick={() => !safety && router.push(`/chats/${chat.id}/info`)}
@@ -986,19 +987,22 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                 <div className="flex shrink-0 items-center gap-0 md:gap-0.5">
                   {canCall && partner && (
                     <>
-                      <IconButton label={t("thread.call.video")} icon={Video} tone="ghost" size="sm" tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="sm" tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      {/* Full-size keys with large icons, as a phone's call keys are. The handset is drawn a little smaller than
+                          the camera, so the two weigh the same. */}
+                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={26} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={23} tip="bottom" onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
-                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" size="sm" onClick={() => setFilesOpen(true)} />}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" size="md" iconSize={22} onClick={() => setFilesOpen(true)} />}
                   {/* On a group's safety card the card's own choices are the only ones: nothing of the group is shown yet. */}
                   {desktop && !safety && (
                     <IconButton
                       label={t("thread.search.inChat")}
                       icon={Search}
                       tone="ghost"
-                      size="sm"
+                      size="md"
+                      iconSize={22}
                       tip="bottom"
                       onClick={() => {
                         setSearch(search === null ? "" : null);
@@ -1011,7 +1015,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                       label={t("thread.moreOptions")}
                       icon={EllipsisVertical}
                       tone="ghost"
-                      size="sm"
+                      size="md"
+                      iconSize={23}
                       tip="bottom"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
