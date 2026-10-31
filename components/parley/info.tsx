@@ -340,28 +340,29 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <IconButton label={t("common.more")} icon={EllipsisVertical} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
 
-      {/* A banner the person set runs across the top, with the photo over its lower edge (tap to see it whole). With
-          none, the photo stands on the page by itself, as a contact card does: no stand-in colour band. */}
-      {banner && (
+      {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one
+          (tap to see it whole), the chat's own colour otherwise. */}
       <div className="px-4 pt-1 md:px-5">
         <motion.div
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={spring}
           className="relative aspect-[3/1] w-full overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_var(--glass-line)]"
-          data-info-banner="photo"
+          style={banner ? undefined : { background: bannerTone(chat.hue) }}
+          data-info-banner={banner ? "photo" : "tone"}
         >
-          <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={banner} alt="" className="size-full object-cover" draggable={false} />
-          </button>
+          {banner && (
+            <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={banner} alt="" className="size-full object-cover" draggable={false} />
+            </button>
+          )}
           <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.12] to-transparent" />
         </motion.div>
       </div>
-      )}
 
-      <div className={cn("flex flex-col items-center gap-1.5 px-6 pb-6 text-center", banner ? "-mt-[52px] md:-mt-[56px]" : "pt-3")}>
-        <div className={cn("relative rounded-full", banner && "ring-[5px] ring-background")}>
+      <div className="-mt-[52px] flex flex-col items-center gap-1.5 px-6 pb-6 text-center md:-mt-[56px]">
+        <div className="relative rounded-full ring-[5px] ring-background">
           <EditablePhoto
             still
             name={chat.name}

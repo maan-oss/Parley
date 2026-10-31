@@ -1171,7 +1171,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                   </>
                 );
                 // A quiet note, not a card: narrow, centred, as wide as its text up to a short measure.
-                const look = "block w-fit max-w-[min(300px,100%)] rounded-[14px] bg-white/70 px-3.5 py-2 text-center text-[12px] leading-[17px] text-muted-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]";
+                // White with the same soft shadow as the day chip under it, so the two read as one family.
+                const look = "block w-fit max-w-[min(300px,100%)] rounded-[16px] bg-white px-3.5 py-2 text-center text-[12px] leading-[17px] text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
                 return sealed ? (
                   <button
                     type="button"

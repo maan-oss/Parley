@@ -170,8 +170,8 @@ export function CommunitiesScreen() {
             <ul role="list" className="glass scroll-rise overflow-hidden rounded-[22px]">
               {discover.map((c) => (
                 <li key={c.id} className="group/row flex items-center gap-3.5 ps-3.5">
-                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-foreground/[0.06] text-foreground/75">
-                    <Users size={19} strokeWidth={1.8} />
+                  <span aria-hidden className="glass-strong grid size-11 shrink-0 place-items-center rounded-[14px] text-foreground">
+                    <Users size={19} />
                   </span>
                   <span className="flex min-w-0 flex-1 items-center gap-3 border-t border-foreground/[0.07] py-3 pe-3.5 group-first/row:border-t-0">
                     <span className="min-w-0 flex-1">
@@ -179,7 +179,7 @@ export function CommunitiesScreen() {
                       <span className="block truncate text-[13px] text-muted-foreground">{c.description || t("groups.community.members", { count: c.members })}</span>
                     </span>
                     <Button size="sm" variant="glass" onClick={() => void join(c)}>
-                      {t("groups.community.joinButton")}
+                      <Plus size={15} /> {t("groups.community.joinButton")}
                     </Button>
                   </span>
                 </li>
