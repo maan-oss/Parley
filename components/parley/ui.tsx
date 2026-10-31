@@ -564,7 +564,12 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
       aria-checked={checked}
       aria-label={label}
       aria-disabled={disabled || undefined}
-      onClick={() => { if (!disabled) onChange(!checked); }}
+      onClick={() => {
+        if (disabled) return;
+        // A light tick as it flips, where the device can (Android).
+        buzz(6);
+        onChange(!checked);
+      }}
       onPointerDown={(e) => { if (e.button === 0) setHeld(true); }}
       onPointerUp={release}
       onPointerLeave={release}

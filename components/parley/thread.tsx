@@ -27,6 +27,7 @@ import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
 import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
 import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
+import { buzz } from "@/lib/buzz";
 import { cn } from "@/lib/cn";
 import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
@@ -1697,7 +1698,10 @@ function FocusLayer({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ ...spring, delay: 0.02 + i * 0.025 }}
                     // The row stays open after a tap, so a reaction can be taken back at once (the highlight follows it).
-                    onClick={() => onReact(e)}
+                    onClick={() => {
+                      buzz(8);
+                      onReact(e);
+                    }}
                     className={cn(
                       "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.05] active:scale-90",
                       mineReaction === e && "bg-foreground/10 hover:bg-foreground/15",

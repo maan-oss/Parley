@@ -275,7 +275,30 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const tail = !groupPrev;
   const showName = isGroup && !mine && !groupPrev && !bare;
 
+  // Past the reply line the arrow fills and pops with a light tick, so the thumb knows letting go will reply; back short of
+  // it (with a little give, so it doesn't flicker on the line) it empties again.
+  const armed = useRef(false);
+  const hintRef = useRef<HTMLSpanElement>(null);
+  const popRef = useRef<HTMLSpanElement>(null);
+  const arm = (on: boolean) => {
+    armed.current = on;
+    const hint = hintRef.current;
+    if (!hint) return;
+    if (on) hint.dataset.armed = "";
+    else delete hint.dataset.armed;
+    if (on) {
+      buzz(8);
+      popRef.current?.animate([{ transform: "scale(1)" }, { transform: "scale(1.28)" }, { transform: "scale(1)" }], { duration: 240, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" });
+    }
+  };
+  const onDrag = (_: unknown, info: PanInfo) => {
+    if (picking || outgoing || inert) return;
+    const along = info.offset.x * sign;
+    if (!armed.current && along > 56) arm(true);
+    else if (armed.current && along < 46) arm(false);
+  };
   const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (armed.current) arm(false);
     if (picking || outgoing || inert) {
       springTo(x, 0, spring);
       return;
@@ -380,6 +403,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         dragConstraints={sign === 1 ? { left: 0, right: 72 } : { left: -72, right: 0 }}
         dragElastic={0.12}
         dragDirectionLock
+        onDrag={onDrag}
         onDragEnd={onDragEnd}
         onPointerDown={press.onPointerDown}
         onPointerUp={press.onPointerUp}
@@ -409,11 +433,14 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
       >
         {!desktop && (
           <motion.span
+            ref={hintRef}
             aria-hidden
             style={{ opacity: replyHint, scale: replyScale }}
-            className="absolute top-1/2 -start-9 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.08] text-muted-foreground"
+            className="absolute top-1/2 -start-9 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.08] text-muted-foreground transition-colors duration-150 data-armed:bg-foreground data-armed:text-background"
           >
-            <Reply size={15} className="rtl:-scale-x-100" />
+            <span ref={popRef} className="grid place-items-center">
+              <Reply size={15} className="rtl:-scale-x-100" />
+            </span>
           </motion.span>
         )}
         {quoted && !m.deleted && <ReplyQuote quoted={quoted} mine={mine} state={state} onJump={onJump} />}
