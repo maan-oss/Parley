@@ -19,7 +19,7 @@ import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, 
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
-import { lensSpring, liftSpring, popSpring } from "./motion";
+import { lensSpring, popSpring } from "./motion";
 import { springTo } from "./motion-lazy";
 import { setListHidden } from "./list-layout";
 import type { Chat, State } from "@/lib/types";
@@ -591,6 +591,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: {
   const [lifted, setLifted] = useState(false);
   const gesture = useRef<{ id: number; x: number; y: number; at: number; on: boolean } | null>(null);
   const dragged = useRef(false);
+  const lensEl = useRef<HTMLSpanElement>(null);
+  useEffect(
+    () =>
+      lens.on("change", (v) => {
+        if (lensEl.current) lensEl.current.style.transform = `translateX(${v}px)`;
+      }),
+    [lens],
+  );
 
   useLayoutEffect(() => {
     const el = bar.current;
@@ -684,12 +692,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates }: {
         onPointerCancel={(e) => settle(e, true)}
         onClickCapture={onClickCapture}
       >
-        <motion.span
+        {/* Moved by hand from the lens value (below), not by the motion engine: the engine loads after the first screen, and
+            a lens placed before it arrived stayed under the first tab on a cold start. The lift is a plain CSS scale. */}
+        <span
+          ref={lensEl}
           aria-hidden
-          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]"
-          style={{ x: lens, width: cell, opacity: cell ? 1 : 0 }}
-          animate={{ scale: lifted ? 1.06 : 1 }}
-          transition={liftSpring}
+          data-tab-lens
+          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] transition-[scale] duration-200 ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:transition-none"
+          style={{ transform: `translateX(${lens.get()}px)`, width: cell, opacity: cell ? 1 : 0, scale: lifted ? 1.06 : 1 }}
         />
         {tabs.map((tab) => {
           const active = isActive(pathname, tab.href);
