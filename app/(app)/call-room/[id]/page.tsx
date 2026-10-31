@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { currentUserId } from "@/lib/server/accounts";
 import { callLinkRoomInfo } from "@/lib/server/calls";
-import { CallLinkRoom } from "@/components/parley/call-link";
+import { CallLinkRoom } from "@/components/parley/call-link-room";
 import { failure } from "@/lib/i18n/errors";
 
 export const instant = false;

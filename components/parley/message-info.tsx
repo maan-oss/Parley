@@ -7,7 +7,8 @@ import { cn } from "@/lib/cn";
 import type { Chat, Message, State } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { Sheet, spring } from "./ui";
-import { Tail, captionOf, previewBody, quoteThumb } from "./messages";
+import { captionOf, previewBody, quoteThumb } from "./messages";
+import { Tail } from "./bubble-tail";
 import { useI18n } from "./i18n";
 
 // The bubble settings the chat draws its messages with. The sheet is portalled out of the chat's stage, so it can't

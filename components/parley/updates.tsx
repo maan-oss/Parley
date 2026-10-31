@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, LayoutGroup } from "motion/react";
@@ -14,12 +15,12 @@ import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
 import { Avatar, Button, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
 import { ScrollPage } from "./shell";
-import { useFileInput } from "./pickers";
-import { PhotoComposer, TextComposer, VideoComposer, readVideo, type PickedVideo, type TextStart } from "./status-composer";
+import { useFileInput } from "./file-input";
+import type { PickedVideo, TextStart } from "./status-composer";
 import { discardStatus, retryStatus, usePendingStatuses, type PendingStatus } from "./status-pending";
-import { CollageComposer } from "./status-collage";
-import { VoiceComposer, WaveBars, type VoiceTake } from "./status-voice";
-import { StatusViewer, StatusWords, useStatusTime } from "./status-viewer";
+import type { VoiceTake } from "./status-voice";
+import { StatusWords, WaveBars, useStatusTime } from "./status-bits";
+import { whenIdle } from "./lazy";
 import { StoryRing, describeStatus } from "./status-strip";
 import { EmptyArt } from "./empty-art";
 import { useI18n } from "./i18n";
@@ -28,6 +29,18 @@ import { useI18n } from "./i18n";
 // have, and the people you've muted, folded away at the foot. Each person is a card the shape of a phone, with their newest
 // update on it and a mark for each of their updates along the top; tap one to watch them. The strip in the chat list opens
 // this screen with ?story= (a person, or "mine") or ?compose=text.
+
+// The viewer and the composers load when first opened, so the list itself loads light. They are fetched once the screen has
+// settled, so a first tap on a story or on New update doesn't wait for them.
+const loadComposer = () => import("./status-composer");
+const loadViewer = () => import("./status-viewer");
+const StatusViewer = dynamic(() => loadViewer().then((m) => m.StatusViewer), { ssr: false });
+const TextComposer = dynamic(() => loadComposer().then((m) => m.TextComposer), { ssr: false });
+const PhotoComposer = dynamic(() => loadComposer().then((m) => m.PhotoComposer), { ssr: false });
+const VideoComposer = dynamic(() => loadComposer().then((m) => m.VideoComposer), { ssr: false });
+const VoiceComposer = dynamic(() => import("./status-voice").then((m) => m.VoiceComposer), { ssr: false });
+const CollageComposer = dynamic(() => import("./status-collage").then((m) => m.CollageComposer), { ssr: false });
+const readVideo = async (file: File) => (await loadComposer()).readVideo(file);
 
 type Reshare = StatusMeta["reshare"];
 type Compose =
@@ -61,6 +74,7 @@ export function UpdatesScreen() {
   const [compose, setCompose] = useState<Compose>(null);
   const [viewing, setViewing] = useState<Viewing | null>(null);
   const [snap, setSnap] = useState<Snapshot | null>(null);
+  useEffect(() => whenIdle(() => Promise.all([loadViewer(), loadComposer()]), 1200), []);
   const [menu, setMenu] = useState<{ person: Person; anchor: { x: number; y: number } | null } | null>(null);
   const [showMuted, setShowMuted] = useState(false);
   const meId = state.me.id;

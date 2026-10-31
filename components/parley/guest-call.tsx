@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { CircleCheck, Phone } from "lucide-react";
 import { leaveAsGuest } from "@/app/actions";
 import type { CallLinkRoomInfo } from "@/lib/server/calls";
-import { CallLinkRoom } from "./call-link";
+import { CallLinkRoom } from "./call-link-room";
 import { GUEST_LINK_KEY } from "./call-link-lobby";
 import { useI18n } from "./i18n";
 import { useApp, useCalmMotion } from "./provider";

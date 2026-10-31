@@ -13,29 +13,14 @@ import { StatusPicker } from "./pickers";
 import { useVoiceRecorder, type VoiceNote } from "./voice-recorder";
 import { uploadBlob } from "./upload";
 import { AudienceChip, ReshareLine, ShareButton, Stage, StageButton, shareInBackground, useShareStatus } from "./status-composer";
+import { WaveBars } from "./status-bits";
 import { useI18n } from "./i18n";
 
 // A voice update: up to 30 seconds of sound, recorded as a voice message is (mono Opus at 24 kbps, components/parley/
 // voice-recorder.tsx), shared on a colour with its waveform. Tap the microphone to start and the square to stop; listen
 // back, record again, or share. In the viewer the waveform fills as it plays (VoiceStory).
 
-// The bars of a waveform, filled up to `progress` (0 to 1). Big on the card; small in the list.
-export function WaveBars({ wave, progress = 0, light = false, className, live = false }: { wave: number[]; progress?: number; light?: boolean; className?: string; live?: boolean }) {
-  return (
-    <div aria-hidden className={cn("flex items-center justify-center gap-[3px]", className)} data-status-wave>
-      {wave.map((v, i) => {
-        const on = live || (i + 0.5) / wave.length <= progress;
-        return (
-          <span
-            key={i}
-            className={cn("w-[4px] shrink-0 rounded-full transition-[height,background-color] duration-150", light ? (on ? "bg-[#1d1b18]" : "bg-[#1d1b18]/30") : on ? "bg-white" : "bg-white/35")}
-            style={{ height: `${Math.max(10, Math.min(100, v * 100))}%` }}
-          />
-        );
-      })}
-    </div>
-  );
-}
+export { WaveBars } from "./status-bits";
 
 // A take ready to share, or the update being reshared.
 export interface VoiceTake {

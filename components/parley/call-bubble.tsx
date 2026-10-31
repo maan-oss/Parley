@@ -5,10 +5,10 @@ import { useState } from "react";
 import { AlarmClock, ArrowDownLeft, AudioLines, ArrowUpRight, Phone, PhoneMissed, Video, VideoOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallLog, Chat, Id, Message } from "@/lib/types";
-import { groupCallHref } from "./group-call-screen";
+import { groupCallHref } from "./call-href";
 import { useI18n } from "./i18n";
 import { useGroupView } from "./provider";
-import { Tail } from "./messages";
+import { Tail } from "./bubble-tail";
 import { useIsDesktop, useNow } from "./ui";
 import { RemindSheet, reminderWhen, useCallReminder } from "./call-reminders";
 

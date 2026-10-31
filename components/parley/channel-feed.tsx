@@ -10,7 +10,8 @@ import { CHANNEL_POST_MAX, reactionsWith, type ChannelPost, type ChannelView } f
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, type MenuItem } from "./ui";
-import { EmojiPanel, PickerSheet, useFileInput } from "./pickers";
+import { PickerSheet, useFileInput } from "./pickers";
+import { EmojiPanel } from "./emoji-panel";
 import { ChannelAvatar } from "./channel-parts";
 import { PostCard } from "./channel-post";
 import { mediaIdFor, uploadBlob } from "./upload";

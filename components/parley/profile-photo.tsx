@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
@@ -11,7 +12,12 @@ import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
 import { fade, ActionMenu, Avatar, Button, IconButton, spring, useIsDesktop, useLayer, useMounted, type MenuItem, ConfirmSheet } from "./ui";
 import { dataUrlToBlob, uploadBlob } from "./upload";
-import { PhotoViewer } from "./viewer";
+import { whenIdle } from "./lazy";
+
+// The full-screen viewer opens when the photo is tapped, so it loads then (fetched once the screen has settled, so the first
+// tap doesn't wait). The Settings home and setup show a photo without loading the viewer.
+const loadViewer = () => import("./viewer");
+const PhotoViewer = dynamic(() => loadViewer().then((m) => m.PhotoViewer), { ssr: false });
 
 // A photo is cropped in the browser to a square JPEG of at most this many pixels, then uploaded.
 const PHOTO_SIDE = 512;
@@ -70,6 +76,7 @@ export function EditablePhoto({
   const { toast } = useApp();
   const { t, format, errorText } = useI18n();
   const words = SUBJECT[subject];
+  useEffect(() => whenIdle(loadViewer, 3000), []);
   const desktop = useIsDesktop();
   const gallery = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
@@ -220,6 +227,7 @@ export function EditablePhoto({
 
 export function EditableBanner({ name, hue, banner, onSave }: { name: string; hue: number; banner: string; onSave: (src: string) => void }) {
   const { toast } = useApp();
+  useEffect(() => whenIdle(loadViewer, 3000), []);
   const { t, format, errorText } = useI18n();
   const desktop = useIsDesktop();
   const gallery = useRef<HTMLInputElement>(null);

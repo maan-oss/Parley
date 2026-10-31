@@ -15,7 +15,7 @@ import { ScrollPage } from "./shell";
 import { ContactSheet, useDirectory } from "./pickers";
 import { UpcomingCalls } from "./schedule";
 import { useRouter } from "next/navigation";
-import { groupCallHref } from "./group-call-screen";
+import { groupCallHref } from "./call-href";
 import { CallLinkEntry, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call-link";
 import { copyText, readKnownLink } from "./call-link-store";
 import { RemindSheet, reminderWhen } from "./call-reminders";

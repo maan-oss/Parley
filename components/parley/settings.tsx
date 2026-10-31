@@ -1,8 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import type * as DeviceLink from "./device-link";
+import type * as Qr from "./qr-code";
+import { useLatch, whenIdle } from "./lazy";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
@@ -15,7 +19,6 @@ import { browserRegion } from "@/lib/region";
 import type { AutoMediaKind, Disappearing, MediaQuality, PowerSaving as PowerSavingChoice, Settings, SettingsPatch, Visibility } from "@/lib/types";
 import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindsOn, type Network } from "@/lib/auto-download";
 import { readDevice, subscribeDevice, deviceVersion } from "@/lib/media-cache";
-import { ManageStorage } from "./storage-manager";
 import {
   changeChatLockPin,
   changePassword,
@@ -54,14 +57,10 @@ import { TONES, previewTone } from "./tones";
 import { ProfileCard } from "./profile-card";
 import { BumpButton } from "./bump";
 import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
-import { LinkDeviceSheet } from "./device-link";
 import { ChatBackupPage, ChatBackupRow } from "./chat-backup";
 import { deviceName } from "./device-name";
-import { QrCodeSheet } from "./qr-code";
-import { PaymentsSettings } from "./payments";
 import { useI18n, useT } from "./i18n";
 import { LanguageList } from "./language-picker";
-import { MeetSettings } from "./meet-editors";
 import type { MeetProfile } from "@/lib/meet";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
 import { type Key, type Translate } from "@/lib/i18n";
@@ -71,6 +70,28 @@ import type { PasskeyInfo } from "@/lib/server/passkeys";
 import { copyToClipboard } from "@/lib/clipboard";
 import { getServerUsage, getUsage, resetUsage, subscribeUsage } from "@/lib/usage";
 import * as motion from "motion/react-m";
+
+// The parts of Settings that only one section or one sheet uses load when first needed, so the Settings screen itself loads
+// light: payments (UPI), storage, Meet, linking a device and the QR code. They are fetched once Settings has settled
+// (SettingsFrame), so opening one doesn't wait. A sheet is drawn from the first time it opens, and kept after, so it can
+// animate away when it closes.
+const loadPayments = () => import("./payments");
+const loadStorage = () => import("./storage-manager");
+const loadMeet = () => import("./meet-editors");
+const loadDeviceLink = () => import("./device-link");
+const loadQr = () => import("./qr-code");
+const PaymentsSettings = dynamic(() => loadPayments().then((m) => m.PaymentsSettings));
+const ManageStorage = dynamic(() => loadStorage().then((m) => m.ManageStorage));
+const MeetSettings = dynamic(() => loadMeet().then((m) => m.MeetSettings));
+const LazyLinkDevice = dynamic(() => loadDeviceLink().then((m) => m.LinkDeviceSheet), { ssr: false });
+const LazyQr = dynamic(() => loadQr().then((m) => m.QrCodeSheet), { ssr: false });
+function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet>) {
+  return useLatch(props.open) ? <LazyLinkDevice {...props} /> : null;
+}
+function QrCodeSheet(props: ComponentProps<typeof Qr.QrCodeSheet>) {
+  return useLatch(props.open) ? <LazyQr {...props} /> : null;
+}
+const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadPayments()]);
 
 // ----- Shared helpers -----
 
@@ -213,6 +234,7 @@ function SettingsHome({ selected }: { selected?: string }) {
 // WhatsApp's desktop app. On a phone one shows at a time, and the section slides in over the list.
 export function SettingsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  useEffect(() => whenIdle(preloadSettingsParts), []);
   const section = /^\/settings\/([^/?#]+)/.exec(pathname)?.[1];
   const open = !!section;
   // Two panes from `split` (900px) up; narrower, the list and a section are one screen each, and going from one

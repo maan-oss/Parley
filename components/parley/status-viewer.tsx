@@ -7,7 +7,7 @@ import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, MoreVertical, Pause, Play, Plus, Repeat2, Send, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { fitStatusText, isLightStatus, statusBackground, statusTextStyle } from "@/lib/look";
+import { isLightStatus, statusBackground } from "@/lib/look";
 import { STATUS_REACTIONS, isLive } from "@/lib/status";
 import type { Id, Status } from "@/lib/types";
 import { openDirect } from "@/app/actions";
@@ -15,11 +15,12 @@ import { plainFor } from "@/lib/e2e/client";
 import { sealOwnVote, sealPollVote } from "@/lib/e2e/status-poll";
 import { useApp } from "./provider";
 import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useNow, usePrefersReducedMotion } from "./ui";
-import { EmojiPanel } from "./pickers";
+import { EmojiPanel } from "./emoji-panel";
 import { MentionWords, directChatWith, quoteOf } from "./status-mentions";
 import { PlacedSticker, PollResults, PollSticker, QuestionSticker, wordsBeside } from "./status-stickers";
 import { VoiceStory } from "./status-voice";
 import { ReshareLine, STATUS_TEXT_INSET, StatusLinkCard, textBox, useFontsTick } from "./status-composer";
+import { StatusWords, useStatusTime } from "./status-bits";
 import { useI18n } from "./i18n";
 
 // The status viewer, as a stories screen. One person's updates play one after another: a segment along the top for each
@@ -35,33 +36,7 @@ const VIDEO_CAP_S = 15;
 const TOP_PULL = 120;
 const EASE = [0.32, 0.72, 0, 1] as const;
 
-// "Just now", "5 minutes ago", "Today, 9:12 am", "Yesterday, 9:12 pm": when an update was shared.
-export function useStatusTime() {
-  const { t, format: f } = useI18n();
-  return (ts: number, now: number | null) => {
-    const ago = now === null ? Number.POSITIVE_INFINITY : now - ts;
-    if (Math.abs(ago) < 60_000) return t("status.time.justNow");
-    if (ago < 3_600_000) return f.relative(-Math.max(1, Math.floor(ago / 60_000)), "minute");
-    return t("status.time.dayAt", { day: f.dayLabel(ts), time: f.clock(ts) });
-  };
-}
-
-// A text update's words, in its face, at its size: fitted to the card's text area when `box` is given (the viewer), otherwise
-// stepped by length and scaled (the small pictures in the list). Mentions are picked out.
-export function StatusWords({ status, scale = 1, box, className }: { status: Pick<Status, "body" | "bg" | "meta">; scale?: number; box?: { w: number; h: number }; className?: string }) {
-  const look = statusTextStyle(status.body, status.meta?.font, scale);
-  const light = isLightStatus(status.bg);
-  const size = box && box.w > 0 ? fitStatusText(status.body, status.meta?.font, box.w, box.h) : look.fontSize;
-  return (
-    <span
-      dir="auto"
-      className={cn("block text-center tracking-[-0.015em] whitespace-pre-wrap [overflow-wrap:anywhere]", light ? "text-[#1d1b18]" : "text-white", className)}
-      style={{ fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
-    >
-      {status.meta?.mentions?.length ? <MentionWords text={status.body} mentions={status.meta.mentions} light={light} /> : status.body}
-    </span>
-  );
-}
+export { StatusWords, useStatusTime } from "./status-bits";
 
 interface Box {
   x: number;

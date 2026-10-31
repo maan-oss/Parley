@@ -17,7 +17,8 @@ import type { Id, LinkPreview, Settings, Status, StatusMeta } from "@/lib/types"
 import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
 import { fadeFast, fade, Sheet, spring, useLayer } from "./ui";
-import { EmojiPanel, StatusPicker } from "./pickers";
+import { StatusPicker } from "./pickers";
+import { EmojiPanel } from "./emoji-panel";
 import { PhotoEditor, type EditedPhoto, type PhotoEditorError } from "./photo-editor";
 import { StatusPrivacy } from "./status-privacy";
 import { videoPoster } from "./composer";

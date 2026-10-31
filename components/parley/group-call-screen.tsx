@@ -14,17 +14,15 @@ import { useCallSpeaker, useDeviceChoice } from "./call-devices";
 import { useEffectsSupported } from "./camera-effects";
 import { EffectsIcon, EffectsTray } from "./call-effects";
 import { problemDevice } from "./call-media";
-import { canMuteNow, GROUP_END_KEY, MUTE_LIMIT, type GroupLive, type GroupView } from "./group-call-controller";
+import { canMuteNow, GROUP_END_KEY, MUTE_LIMIT, type GroupView } from "./group-call-controller";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
 import { Band } from "./banner";
 import { Avatar, useIsDesktop, useNow } from "./ui";
 import { useScreenShareGuard } from "./screen-share-guard";
+import { groupCallHref } from "./call-href";
 
-// Where the group's call button leads: joining when a call is already going on, starting one otherwise.
-export function groupCallHref(chatId: Id, media: CallMedia, live?: GroupLive) {
-  return `/group-call/${chatId}?media=${media}&dir=${live ? "join" : "start"}`;
-}
+export { groupCallHref };
 
 interface Tile {
   key: string;

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AudioLines, CalendarClock, Check, ChevronDown, CircleCheck, Link2, Phone, Video } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Chat, Id } from "@/lib/types";
-import { groupCallHref } from "./group-call-screen";
+import { groupCallHref } from "./call-href";
 import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";

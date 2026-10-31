@@ -38,7 +38,8 @@ import { fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, useIsD
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
-import { DisappearingSheet, EmojiPanel, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
+import { DisappearingSheet, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
+import { EmojiPanel } from "./emoji-panel";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { forwardedManyTimes, nextForwards, searchableText, webSearchUrl } from "@/lib/forwarding";
 import { isRequest, onSafetyCard, requestChats } from "@/lib/requests";
