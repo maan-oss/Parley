@@ -232,8 +232,10 @@ try {
   }
   await check("the call type reads Voz / Video", sheetA.getByRole("tablist", { name: "Type d’appel" }).getByRole("tab", { name: "Vocal" }).waitFor({ timeout: T }));
   // Days are named by their weekday and long date in the language (calls.tsx longDay): today's cell on the month calendar.
-  const todayFr = await A.evaluate(() => new Intl.DateTimeFormat("fr", { weekday: "long", day: "numeric", month: "long" }).format(new Date()));
-  await check("today's day is named in French on the calendar", sheetA.getByRole("button", { name: new RegExp(`^${todayFr}`) }).first().waitFor({ timeout: T }));
+  // The calendar opens on the month of the first free time: late on a month's last day that is tomorrow, in the next
+  // month, so the day looked for is today or tomorrow.
+  const daysFr = await A.evaluate(() => [0, 1].map((n) => new Intl.DateTimeFormat("fr", { weekday: "long", day: "numeric", month: "long" }).format(Date.now() + n * 86_400_000)));
+  await check("today's day is named in French on the calendar", sheetA.getByRole("button", { name: new RegExp(`^(${daysFr.join("|")})`) }).first().waitFor({ timeout: T }));
   await shot(A, "06-spanish-schedule.png");
   await sheetA.getByRole("button", { name: "Programmer l’appel", exact: true }).click();
   const upcomingA = A.getByRole("region", { name: "Appels à venir" });
@@ -248,8 +250,8 @@ try {
   for (const label of ["مع", "التاريخ", "الوقت"]) {
     await check(`schedule label “${label}”`, sheetB.getByRole("heading", { name: label, exact: true }).waitFor({ timeout: T }));
   }
-  const todayAr = await B.evaluate(() => new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long" }).format(new Date()));
-  await check("today's day is named in Arabic on the calendar", sheetB.getByRole("button", { name: new RegExp(`^${todayAr}`) }).first().waitFor({ timeout: T }));
+  const daysAr = await B.evaluate(() => [0, 1].map((n) => new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long" }).format(Date.now() + n * 86_400_000)));
+  await check("today's day is named in Arabic on the calendar", sheetB.getByRole("button", { name: new RegExp(`^(${daysAr.join("|")})`) }).first().waitFor({ timeout: T }));
   // The calendar's weekday headings run right to left: the first one is on the right.
   const weekdays = sheetB.locator("div.grid.grid-cols-7").first().locator("span");
   const firstWeekday = await box(weekdays.first());
