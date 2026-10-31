@@ -52,6 +52,10 @@ try {
     { label: "phone", ctx: await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: IPHONE, isMobile: true, hasTouch: true }) },
   ];
   for (const { label, ctx } of runs) {
+    // A browser that keeps a copy of the account gets the page without the state and draws it from the copy once its code
+    // runs ((app)/layout.tsx), so there is nothing to tap before hydration. The copy's cookie is dropped, so the server
+    // draws the page, as it does for a browser that keeps no copy.
+    await ctx.clearCookies({ name: "parley_copy" });
     const p = await ctx.newPage();
     p.on("pageerror", (e) => errors.push(`${label}: ${e.message}`));
     // The phone is a separate browser, so it signs in on its own. The desktop context is still signed in from above.
