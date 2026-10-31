@@ -287,6 +287,9 @@ export function UpdatesScreen() {
       <ScrollPage className="snap-y snap-proximity">
         {media.input}
         {layoutPicker.input}
+        {/* The top of the page is a resting place too (snap-start), so the page opens at the top with your status in view
+            rather than snapping down to the middle of the first story. */}
+        <div aria-hidden className="h-0 snap-start" />
         <div className="mx-auto flex w-full max-w-[400px] flex-col gap-7 px-4 pb-6 md:px-0">
           <MyStatusCard
             mine={mine}
@@ -651,7 +654,9 @@ const StoryCard = memo(
                   {when(s.createdAt, now)}
                 </span>
               </span>
-              {unseen > 0 && <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-(--fresh) ring-2 ring-white/60" />}
+              {/* New updates: a white dot, since the card is always dark under its top (the app's ink dot vanished there, leaving
+                  only its ring, an empty circle). */}
+              {unseen > 0 && <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-white shadow-[0_0_0_3px_rgb(255_255_255/0.22),0_1px_4px_rgb(0_0_0/0.4)]" />}
             </span>
           </span>
 
