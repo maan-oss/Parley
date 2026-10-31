@@ -439,8 +439,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* Media, links and documents: a row that opens the gallery, a tab for each kind, and the latest photos. */}
         <Group className="mb-0">
           <div>
-            <Row icon={Images} title={t("info.media.title")} value={mediaCount > 0 ? format.number(mediaCount) : undefined} onClick={() => setGallery("media")} />
-            <div className="flex gap-2 px-4 pt-1.5 pb-3.5" role="group" aria-label={t("info.media.title")}>
+            {/* With nothing shared yet, the row says so (as Starred messages does) and the four tiles of noughts stay away. */}
+            <Row icon={Images} title={t("info.media.title")} value={mediaCount > 0 ? format.number(mediaCount) : t("info.starredNone")} onClick={() => setGallery("media")} />
+            {mediaCount > 0 && <div className="flex gap-2 px-4 pt-1.5 pb-3.5" role="group" aria-label={t("info.media.title")}>
               {(
                 [
                   { tab: "media", label: t("info.media.tabMedia"), count: photos.length },
@@ -460,7 +461,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                   <span className="max-w-full truncate text-[12px] leading-none font-medium text-muted-foreground">{c.label}</span>
                 </button>
               ))}
-            </div>
+            </div>}
             {strip.length > 0 && (
               <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-0.5 pb-3.5" role="list" aria-label={t("info.media.tabMedia")}>
                 {strip.map((p) => (

@@ -1,5 +1,5 @@
 // A tap that lands before the page has hydrated is not lost. The scripts are held back for a moment, so the page is drawn
-// but not yet hydrated when the test taps the Audio chip on the info page. The tap is performed once the page hydrates,
+// but not yet hydrated when the test taps the Media, links and docs row on the info page. The tap is performed once the page hydrates,
 // and the Media sheet opens. Checked on a desktop and on a phone. Needs PARLEY_URL only.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -46,7 +46,7 @@ try {
   const chatId = page.url().match(/\/chats\/([^/?]+)/)[1];
   await page.close();
 
-  // Each run loads the info page with its JavaScript held back, taps the chip once it is drawn, and checks the sheet opens.
+  // Each run loads the info page with its JavaScript held back, taps the row once it is drawn, and checks the sheet opens.
   const runs = [
     { label: "desktop", ctx: desk },
     { label: "phone", ctx: await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: IPHONE, isMobile: true, hasTouch: true }) },
@@ -77,11 +77,12 @@ try {
     await p.evaluate((url) => {
       location.href = url;
     }, `${BASE}/chats/${chatId}/info`).catch(() => {});
-    const chip = p.getByRole("group", { name: "Media, links and docs", exact: true }).getByRole("button", { name: /Audio$/ }).first();
-    await chip.waitFor({ state: "attached", timeout: T });
+    // The chat has nothing shared yet, so the row stands alone (its four tiles show once something has been shared).
+    const row = p.getByRole("button", { name: /^Media, links and docs/ }).first();
+    await row.waitFor({ state: "attached", timeout: T });
     const drawnNotHydrated = (await p.evaluate(() => document.documentElement.dataset.hydrated)) !== "true";
-    log(drawnNotHydrated, `${label}: the chip is drawn before the page has hydrated`);
-    await chip.click({ timeout: T, force: true });
+    log(drawnNotHydrated, `${label}: the row is drawn before the page has hydrated`);
+    await row.click({ timeout: T, force: true });
     const sheet = p.getByRole("dialog", { name: "Media, links and docs", exact: true });
     await sheet.waitFor({ timeout: T }).then(
       () => log(true, `${label}: a tap made before hydration still opens the Media sheet`),

@@ -9,7 +9,8 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare } from "lucide-react";
+import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, NAV_ICON, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
 import { strangerWarning } from "@/lib/scam";

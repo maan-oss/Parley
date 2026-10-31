@@ -3,7 +3,8 @@
 import * as motion from "motion/react-m";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Send, Video, Volume2, VolumeX, X } from "lucide-react";
+import { Send, Volume2, VolumeX, X } from "lucide-react";
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { fade, useLayer, useMounted, ViewOnceIcon } from "./ui";

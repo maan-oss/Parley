@@ -367,7 +367,8 @@ export function UpdatesScreen() {
               {/* The action is the My status row above, so the empty picture carries no button of its own. */}
               <EmptyArt variant="updates" />
               <p className="mt-5 text-[17px] font-semibold tracking-tight">{t("status.empty.title")}</p>
-              <p className="mx-auto mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{t("status.empty.text")}</p>
+              {/* The nudge to share is for someone who hasn't yet; with an update of your own up, the title says it all. */}
+              {mine.length === 0 && <p className="mx-auto mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">{t("status.empty.text")}</p>}
             </div>
           )}
         </div>

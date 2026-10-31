@@ -8,10 +8,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import {
-  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, UserRound, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
+  ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, Video, ImageUp, Send, type LucideIcon,
+  Settings as SettingsIcon, Mic, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, Send, type LucideIcon,
 } from "lucide-react";
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
@@ -190,7 +191,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           <Group>
             {row("account", User, t("settings.home.accountSub"))}
             {row("privacy", Lock, t("settings.home.privacySub"))}
-            {row("meet", UserRound, t("meet.section.sub"))}
+            {row("meet", Compass, t("meet.section.sub"))}
           </Group>
           <Group>
             {row("chats", MessageCircle, t("settings.home.chatsSub"))}

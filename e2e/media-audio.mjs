@@ -81,10 +81,16 @@ try {
   await A.getByText("Message yourself", { exact: true }).click({ timeout: T });
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const selfId = A.url().match(/\/chats\/([^/?]+)/)[1];
+  // With nothing shared, the info page shows the Media, links and docs row alone (no tiles): it opens the sheet on Media.
   await A.goto(`${BASE}/chats/${selfId}/info`);
-  await mediaGroup(A).getByRole("button", { name: /Audio$/ }).first().click({ timeout: T });
+  const emptyRow = A.getByRole("button", { name: /^Media, links and docs/ }).first();
+  await emptyRow.waitFor({ timeout: T });
+  log((await mediaGroup(A).count()) === 0, "a chat with nothing shared shows no media tiles");
+  await settled(emptyRow);
+  await emptyRow.click({ timeout: T });
   const emptyDialog = mediaSheet(A);
   await emptyDialog.waitFor({ timeout: T });
+  await emptyDialog.getByRole("tab", { name: "Audio", exact: true }).click({ timeout: T });
   await emptyDialog.getByText("No voice notes yet", { exact: true }).waitFor({ timeout: T }).then(
     () => log(true, "a chat with no voice notes says so on the Audio tab"),
     () => log(false, "a chat with no voice notes says so on the Audio tab"),

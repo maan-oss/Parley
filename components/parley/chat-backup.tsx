@@ -6,7 +6,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ArchiveRestore, Check, Clock, CloudOff, CloudUpload, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Video, Wifi, type LucideIcon } from "lucide-react";
+import { ArchiveRestore, Check, Clock, CloudOff, CloudUpload, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Wifi, type LucideIcon } from "lucide-react";
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { Failure } from "@/lib/i18n/errors";
 import { digitsIn, recoveryGroups, RECOVERY_DIGITS } from "@/lib/e2e/cloud-backup-crypto";

@@ -6,7 +6,8 @@
 // (lib/e2e/media.ts); a document also carries its size in its message.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Download, EllipsisVertical, FileText, FolderOpen, Mic, Plus, Trash2, Video } from "lucide-react";
+import { Download, EllipsisVertical, FileText, FolderOpen, Mic, Plus, Trash2 } from "lucide-react";
+import { VideoGlyph as Video } from "./call-glyphs";
 import { openDirect } from "@/app/actions";
 import { mediaKey } from "@/lib/e2e/media";
 import { answered } from "@/lib/i18n/errors";

@@ -9,7 +9,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { CircleDashed, FileText, Files, HardDrive, Mic, Trash2, Video, type LucideIcon } from "lucide-react";
+import { CircleDashed, FileText, Files, HardDrive, Mic, Trash2, type LucideIcon } from "lucide-react";
+import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { Chat, Message, Status } from "@/lib/types";
 import { isVideoNote } from "@/lib/message-meta";

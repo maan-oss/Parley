@@ -90,7 +90,7 @@ async function englishLeft(scope, names) {
 
 // French is written in Latin letters too, so there the check is for the English words these screens used
 // (not role names such as "link" or "log", which the snapshot prints).
-const ENGLISH = ["Call", "Calls", "call", "Recent", "Incoming", "Outgoing", "Missed", "missed", "Schedule", "scheduled", "Upcoming", "Keypad", "New", "Join", "Share", "Link", "Voice", "Favorites", "Filter", "All", "options", "Today", "Tomorrow", "Done", "Mute", "camera", "screen", "Ringing", "ended", "Delete"];
+const ENGLISH = ["Call", "Calls", "call", "Recent", "Incoming", "Outgoing", "Missed", "missed", "Schedule", "scheduled", "Upcoming", "Keypad", "New", "Join", "Share", "Link", "Voice", "Favourites", "Filter", "All", "options", "Today", "Tomorrow", "Done", "Mute", "camera", "screen", "Ringing", "ended", "Delete"];
 async function englishWords(scope) {
   const tree = await scope.ariaSnapshot({ timeout: T });
   const found = new Set();
