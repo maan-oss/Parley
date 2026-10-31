@@ -3,6 +3,7 @@
 import { JUMP_EVENT, useAppRouter } from "./app-nav";
 import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, type PinFor } from "@/lib/message-policy";
 import { AnimatePresence } from "motion/react";
+import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
@@ -978,7 +979,11 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                           className={cn("flex min-w-0 items-center gap-1.5", activity ? "font-medium text-(--fresh-ink)" : "text-muted-foreground")}
                         >
                           {activity && activity.kind !== "typing" && <ActivityMark kind={activity.kind} className="shrink-0" />}
-                          <span suppressHydrationWarning className="truncate">{activity ? activity.text : subtitle}</span>
+                          {activity ? (
+                            <span suppressHydrationWarning className="truncate">{activity.text}</span>
+                          ) : (
+                            <RevealLine text={subtitle} still={reduceMotion} />
+                          )}
                           {activity && <ActivityMark kind="typing" className="shrink-0" />}
                         </motion.span>
                       </AnimatePresence>
@@ -1155,21 +1160,18 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                     : chat.kind === "group"
                       ? t("thread.intro.sealedGroup")
                       : t("thread.intro.sealed");
+                // The icon runs in the first line of the words, so the note centres as one short block of text.
                 const inner = (
                   <>
-                    <span aria-hidden className="grid h-[18px] w-[14px] shrink-0 place-items-center text-foreground/70">
-                      <Icon size={13} strokeWidth={2.1} />
-                    </span>
-                    <span className="min-w-0">
-                      {words}
-                      {chat.disappearing !== "off" && (
-                        <span className="mt-0.5 block text-[12px] text-muted-foreground/80">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
-                      )}
-                    </span>
+                    <Icon aria-hidden size={11} strokeWidth={2.3} className="me-1 inline-block align-[-1px] text-foreground/60" />
+                    {words}
+                    {chat.disappearing !== "off" && (
+                      <span className="mt-0.5 block text-muted-foreground/75">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
+                    )}
                   </>
                 );
-                // As wide as its text, up to a comfortable measure, so it sits centred and no empty space trails on its right.
-                const look = "flex w-fit max-w-[460px] items-start gap-2 rounded-[18px] bg-white py-2.5 ps-3 pe-3.5 text-start text-[12.5px] leading-[18px] text-muted-foreground shadow-[0_4px_14px_-10px_rgb(0_0_0/0.3)]";
+                // A quiet note, not a card: narrow, centred, as wide as its text up to a short measure.
+                const look = "block w-fit max-w-[min(300px,100%)] rounded-[14px] bg-white/70 px-3.5 py-2 text-center text-[12px] leading-[17px] text-muted-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]";
                 return sealed ? (
                   <button
                     type="button"
