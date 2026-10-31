@@ -58,6 +58,17 @@ try {
   await signUp(B, BEN);
   ok("two accounts created");
 
+  // Ben writes to Ada first, so her message to him later lands in an ordinary chat, not a message request (which never
+  // pushes, e2e/message-requests.mjs).
+  await B.goto(`${BASE}/new/chat`);
+  await B.getByPlaceholder("Name, username or phone").fill(ADA.handle);
+  await B.locator(`button:has-text("${ADA.name}")`).first().click();
+  await B.waitForURL(/\/chats\/[^/?]+/, { timeout: 20000 });
+  await B.getByLabel("Message", { exact: true }).fill("Hi Ada");
+  await B.getByRole("button", { name: "Send", exact: true }).click();
+  await B.getByText("Hi Ada", { exact: false }).first().waitFor({ timeout: 10000 });
+  ok("Ben writes to Ada first");
+
   // Save a device for Ben, the way the browser does once alerts are on. Real key material, unreachable endpoint.
   const { benRow, sessionRow } = await withDb(async (db) => {
     const ben = await db.one("SELECT id FROM users WHERE handle = ?", BEN.handle);
