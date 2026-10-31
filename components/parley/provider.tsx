@@ -954,7 +954,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
             if (kept) void resync();
           },
           (err) => {
-            if (!signingOut()) console.error("[e2e] shared messages could not be stored:", err);
+            // A dropped connection isn't a fault: the shared messages wait on the server for the next time Parley opens.
+            if (!signingOut() && !isNetworkError(err)) console.error("[e2e] shared messages could not be stored:", err);
           },
         );
         // Group session keys waiting for this device are taken now, so the server lets go of them (lib/e2e/sender-keys.ts).
@@ -970,8 +971,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
             if (stored) void reopenWaiting(false);
           },
           (err) => {
-            // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
-            if (!signingOut()) console.error("[e2e] earlier messages could not be stored:", err);
+            // Signing out ends the connection, so an interrupted fetch is expected then, not a fault; so is a dropped
+            // connection, after which the batch waits on the server for the stream's next connect (takeEarlier).
+            if (!signingOut() && !isNetworkError(err)) console.error("[e2e] earlier messages could not be stored:", err);
           },
         );
       },
@@ -1109,9 +1111,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
               if (stored) void reopenWaiting(false);
             },
             (err) => {
-            // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
-            if (!signingOut()) console.error("[e2e] earlier messages could not be stored:", err);
-          },
+              // Signing out ends the connection, so an interrupted fetch is expected then, not a fault; so is a dropped
+              // connection, after which the batch waits on the server for the stream's next connect.
+              if (!signingOut() && !isNetworkError(err)) console.error("[e2e] earlier messages could not be stored:", err);
+            },
           );
           return;
         case "rev": {
@@ -1204,7 +1207,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
               if (kept) void resync();
             },
             (err) => {
-              if (!signingOut()) console.error("[e2e] shared messages could not be stored:", err);
+              // A dropped connection isn't a fault: the shared messages wait on the server for the next time Parley opens.
+              if (!signingOut() && !isNetworkError(err)) console.error("[e2e] shared messages could not be stored:", err);
             },
           );
           return;
@@ -1217,9 +1221,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                 if (stored) void reopenWaiting(false);
               },
               (err) => {
-            // Signing out ends the connection, so an interrupted fetch is expected then, not a fault.
-            if (!signingOut()) console.error("[e2e] earlier messages could not be stored:", err);
-          },
+                // Signing out ends the connection, so an interrupted fetch is expected then, not a fault; so is a dropped
+                // connection, after which the batch waits on the server for the stream's next connect (takeEarlier).
+                if (!signingOut() && !isNetworkError(err)) console.error("[e2e] earlier messages could not be stored:", err);
+              },
             );
           } else {
             window.dispatchEvent(new CustomEvent(HISTORY_EVENT, { detail: e }));

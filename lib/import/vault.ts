@@ -325,6 +325,12 @@ async function runSync(): Promise<void> {
   }
 }
 
+// A request the network dropped: fetch rejects with a TypeError, in each browser's words (Chrome "Failed to fetch",
+// Firefox "NetworkError when attempting to fetch resource", Safari "Load failed"). Any other TypeError is a fault.
+function droppedConnection(err: unknown): boolean {
+  return err instanceof TypeError && /failed to fetch|networkerror|network error|load failed/i.test(err.message);
+}
+
 let chain: Promise<void> = Promise.resolve();
 let queued = false;
 
@@ -342,9 +348,10 @@ export function syncVault(): Promise<void> {
       queued = false;
       // Signed out: there is nothing to sync, and nothing to report.
       if (signingOut() || (err instanceof VaultError && err.status === 401)) return;
-      // The connection dropped, or the page went away mid-request. The next time the stream connects the sync runs again
-      // (components/parley/provider.tsx), so nothing is lost and nothing is reported.
-      if (err instanceof VaultError && err.status === 0) return;
+      // The connection dropped, or the page went away mid-request (a fetch here, or a server action the sync calls). The
+      // next time the stream connects the sync runs again (components/parley/provider.tsx), so nothing is lost and nothing
+      // is reported.
+      if ((err instanceof VaultError && err.status === 0) || droppedConnection(err)) return;
       console.error("[vault] sync failed", err);
     });
   return chain;
