@@ -209,10 +209,12 @@
   --bubble-corner: 6px;
   --bubble-tail: none;
   --bubble-in: #ffffff;
-  /* Sent in ink, the app's one accent. The faint light ring keeps the bubble's edge visible on the dark theme. */
+  /* Sent in ink, the app's one accent. The faint light ring keeps the bubble's edge visible on the dark theme. Read ticks are
+     the soft blue they are on a photo (messages.tsx, TickMark): read has to stand apart from delivered at a glance, and a
+     grey next to the cream of delivered did not. */
   --bubble-out: #1f1d1a;
   --bubble-out-text: #fbf8f2;
-  --read-on-out: #c9c2b4;
+  --read-on-out: #9bb8ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.07), 0 1px 2px rgb(31 29 26 / 0.06);
   --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(31 29 26 / 0.22);
 }
