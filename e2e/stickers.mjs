@@ -112,6 +112,27 @@ const rewriteRead = (page, id, meta) =>
     { id, meta },
   );
 
+// The app opens from this browser's copy of its state (lib/device-store.ts), which already holds what each message said. To
+// see an old sticker as an old sticker, the copy is cleared too, so the reload reads the messages again (and their words
+// from the "plain" store rewritten above).
+const forgetDeviceCopy = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const req = indexedDB.open("parley-device");
+        req.onsuccess = () => {
+          const db = req.result;
+          const names = [...db.objectStoreNames];
+          if (!names.length) return resolve(true);
+          const tx = db.transaction(names, "readwrite");
+          for (const name of names) tx.objectStore(name).clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        };
+        req.onerror = () => reject(req.error);
+      }),
+  );
+
 const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
 const ctxB = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const A = await ctxA.newPage();
@@ -269,6 +290,7 @@ try {
   log(ids.length >= 2, "two built-in stickers to turn into old ones", ids.join(","));
   await rewriteRead(B, ids[0], { glyph: "😂", hue: 222 });
   await rewriteRead(B, ids[1], { glyph: "👻", hue: 0, motion: "float" });
+  await forgetDeviceCopy(B);
   await B.reload();
   await check("an old sticker whose emoji is in a pack shows as that animated sticker", B.locator(`[data-message="${ids[0]}"] [data-sticker-message=pack] img[data-sticker-id="1f602"]`).waitFor({ timeout: T }));
   const ghost = B.locator(`[data-message="${ids[1]}"] [data-sticker-message=glyph]`);

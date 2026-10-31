@@ -570,7 +570,7 @@ try {
   await A.keyboard.press("Escape");
   await themes.waitFor({ state: "detached", timeout: T });
   const drawsPicture = () =>
-    A.waitForFunction(() => [...document.querySelectorAll("div")].some((el) => getComputedStyle(el).backgroundImage.includes("misty-pines.jpg") && el.getBoundingClientRect().height > 300), null, { timeout: T });
+    A.waitForFunction(() => [...document.querySelectorAll("div")].some((el) => getComputedStyle(el).backgroundImage.includes("misty-pines.webp") && el.getBoundingClientRect().height > 300), null, { timeout: T });
   await check("the chat draws the picture behind its messages", drawsPicture());
   await A.waitForTimeout(400);
   await shot(A, "19-a-misty-pines.png");
