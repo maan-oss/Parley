@@ -1,16 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { ArrowLeft, Megaphone, Users, LogOut, Plus, Hash } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { discoverCommunities, groupsInCommunity, joinCommunity, newCommunity } from "@/app/actions";
 import { hueFor, hueGradient } from "@/lib/look";
 import type { Community } from "@/lib/types";
-import { useApp } from "./provider";
-import { Button, Empty, IconButton, Row, Sheet, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet } from "./ui";
-import { ScrollPage } from "./shell";
+import { useApp, useCalmMotion } from "./provider";
+import { Button, Empty, IconButton, Row, Sheet, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { Column, ScrollPage } from "./shell";
+import { PUSHED, PullEdge, usePush } from "./screen-push";
+import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";
 
@@ -64,6 +66,45 @@ function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void
         </Button>
       </form>
     </Sheet>
+  );
+}
+
+// The Communities pages. The list, and a community pushed over it on a phone (screen-push.tsx), as a chat is over the chat
+// list: the list stays on the page beneath, and a community just closed stays on top while it slides off. Both are drawn here
+// from the address; their pages only give them one.
+export function CommunitiesFrame({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { dir } = useI18n();
+  const id = /^\/communities\/([^/?#]+)/.exec(pathname)?.[1];
+  const split = useIsSplit();
+  const calm = useCalmMotion();
+  const reduce = usePrefersReducedMotion() || calm;
+  const listRef = useRef<HTMLDivElement>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
+  const shadeRef = useRef<HTMLDivElement>(null);
+  const push = usePush({ under: listRef, over: paneRef, shade: shadeRef }, { top: !!id, enabled: !split, rtl: dir === "rtl", still: reduce, onBack: () => router.push("/communities") });
+  const [last, setLast] = useState(id);
+  if (id && id !== last) setLast(id);
+  const shown = id ?? (push.both ? last : undefined);
+  return (
+    <div className="relative flex min-h-0 min-w-0 flex-1">
+      <div ref={listRef} className={cn("flex min-h-0 w-full flex-col", id && !push.both && "hidden")}>
+        <Column>
+          <CommunitiesScreen />
+        </Column>
+      </div>
+      {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
+      <div ref={paneRef} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", shown ? "flex" : "hidden", push.both && PUSHED)}>
+        {shown && (
+          <Column>
+            <CommunityDetail key={shown} id={decodeURIComponent(shown)} />
+          </Column>
+        )}
+        <PullEdge push={push} />
+      </div>
+      {children}
+    </div>
   );
 }
 

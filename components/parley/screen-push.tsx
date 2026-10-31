@@ -237,8 +237,9 @@ export function PullEdge({ push }: { push: Push }) {
 
 // The moves a push plays on a phone, which AppShell leaves to it: in the chats area (ChatsFrame, ChatPane) the list and a
 // chat (or a chat's info), and a chat and its own info; in Settings (SettingsFrame) the list and a section; in Channels
-// (ChannelsFrame) the list and a channel.
+// (ChannelsFrame) the list and a channel; in Communities (CommunitiesFrame) the list and a community.
 const CHANNEL_PATH = /^\/channels(?:\/([^/]+))?\/?$/;
+const COMMUNITY_PATH = /^\/communities(?:\/([^/]+))?\/?$/;
 const CHAT_PATH = /^\/chats(?:\/([^/]+)(\/info)?)?\/?$/;
 const SETTINGS_PATH = /^\/settings(?:\/([^/]+))?\/?$/;
 export function pushedOnPhone(a: string, b: string): boolean {
@@ -248,6 +249,9 @@ export function pushedOnPhone(a: string, b: string): boolean {
   const ca = CHANNEL_PATH.exec(a);
   const cb = CHANNEL_PATH.exec(b);
   if (ca && cb) return !ca[1] !== !cb[1];
+  const ma = COMMUNITY_PATH.exec(a);
+  const mb = COMMUNITY_PATH.exec(b);
+  if (ma && mb) return !ma[1] !== !mb[1];
   const x = CHAT_PATH.exec(a);
   const y = CHAT_PATH.exec(b);
   if (!x || !y) return false;
