@@ -1348,25 +1348,41 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }, [act]);
 
   // After a reload: texts that were on their way go out again, and ones that failed wait for a Retry (lib/outbox.ts).
-  useEffect(() => {
-    queueInbound(async () => {
-      for (const { op, failed } of await pendingSends()) {
-        const id = op.message.id;
-        const chatId = op.message.chatId;
-        const current = stateRef.current;
-        // A copy the server already has holds it with its tick. (This device's copy never keeps one still on its way.)
-        const landed = current.messages[chatId]?.some((m) => m.id === id && m.ticks !== "sending");
-        const chat = current.chats.find((c) => c.id === chatId);
-        if (landed || !chat || chat.exited) {
-          await forgetPending(id);
-        } else if (failed) {
-          setOutbox((o) => ({ ...o, [id]: { message: op.message, progress: null, error: failure("message.notSent") } }));
-        } else {
-          actRef.current({ type: "insert", message: { ...op.message, ticks: "sending" }, bumpUnread: false });
-        }
+  // Drawn from this device's copy, the state can predate the chat a text was sent in (the copy is written a moment after a
+  // change, longer in a burst of them): such a text is held until the server has had its say, rather than dropped as if
+  // its chat were gone.
+  const heldSends = useRef<Awaited<ReturnType<typeof pendingSends>>>([]);
+  const resumeSends = useCallback(async (list: Awaited<ReturnType<typeof pendingSends>>, sure: boolean) => {
+    for (const pending of list) {
+      const { op, failed } = pending;
+      const id = op.message.id;
+      const chatId = op.message.chatId;
+      const current = stateRef.current;
+      // A copy the server already has holds it with its tick. (This device's copy never keeps one still on its way.)
+      const landed = current.messages[chatId]?.some((m) => m.id === id && m.ticks !== "sending");
+      const chat = current.chats.find((c) => c.id === chatId);
+      if (!chat && !landed && !sure) {
+        heldSends.current.push(pending);
+      } else if (landed || !chat || chat.exited) {
+        await forgetPending(id);
+      } else if (failed) {
+        setOutbox((o) => ({ ...o, [id]: { message: op.message, progress: null, error: failure("message.notSent") } }));
+      } else {
+        actRef.current({ type: "insert", message: { ...op.message, ticks: "sending" }, bumpUnread: false });
       }
+    }
+  }, []);
+  const confirmedAtStart = useRef(confirmed);
+  useEffect(() => {
+    queueInbound(async () => resumeSends(await pendingSends(), confirmedAtStart.current));
+  }, [queueInbound, resumeSends]);
+  useEffect(() => {
+    if (!confirmed) return;
+    queueInbound(async () => {
+      const held = heldSends.current.splice(0);
+      if (held.length) await resumeSends(held, true);
     });
-  }, [queueInbound]);
+  }, [confirmed, queueInbound, resumeSends]);
 
   // Settings the server hadn't taken when the page was left (a reload straight after a change): sent again, and shown at once.
   useEffect(() => {
@@ -1691,9 +1707,15 @@ function paintTheme() {
   }
   // Read once the first screen is up: a computed style read as the app starts makes the browser style the whole page
   // before it can show any of it.
+  // A screen holding the bar in its own colour (an open chat on a phone, thread.tsx) keeps it: the page's colour is noted
+  // for when it lets go.
   const paintBar = () => {
     const bar = getComputedStyle(root).getPropertyValue("--background").trim();
-    if (bar) for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = bar;
+    if (!bar) return;
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      if (meta.dataset.held) meta.dataset.restore = bar;
+      else meta.content = bar;
+    }
   };
   if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(paintBar, { timeout: 3000 });
   else window.setTimeout(paintBar, 500);
