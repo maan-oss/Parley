@@ -85,7 +85,7 @@ export interface SendInput {
 // A message on its way out that the server doesn't have yet: a photo, video, voice message or document while
 // its file uploads, or anything that couldn't be sent. It shows in its chat at once, after everything else,
 // with the upload's progress on the bubble, or why it didn't go and a Retry. Kept on this screen only.
-interface Outgoing {
+export interface Outgoing {
   // As it's drawn here: while uploading, its pictures and sound play from this device (blob: addresses).
   message: Message;
   // 0 to 1 while the file goes up; null otherwise.

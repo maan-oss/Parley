@@ -8,7 +8,7 @@ import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
-import { startTransition, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, ChevronRight, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, RefreshCw, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Video, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, IndianRupee, Heart, HeartOff, FolderInput, CheckSquare } from "lucide-react";
 import { ChannelsGlyph, NAV_ICON, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -24,10 +24,10 @@ import { groupsInCommon } from "@/lib/groups";
 import { useToggleFavorite } from "./favorite-toggle";
 import { plainMarks } from "@/lib/format-text";
 import { isMuted, muteLeftShort } from "@/lib/mute";
-import type { Chat, ChatFolder, Message, State } from "@/lib/types";
+import type { Chat, ChatFolder, Id, Message, State, User } from "@/lib/types";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import type { TypingKind } from "@/lib/protocol";
-import { useApp, useCalmMotion, useOutbox, useTyping } from "./provider";
+import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet } from "./ui";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
@@ -73,7 +73,7 @@ const ENGLISH = translator("en");
 
 // The last message, as the chat list shows it. Your own name in a mention reads "@you".
 // `t` and `lang` are the reader's language; callers not yet converted get English.
-export function previewOf(m: Message | undefined, state: State, now: number | null = null, t: Translate = ENGLISH, lang: Lang = "en"): { icon?: PreviewIcon; text: string; you?: string } {
+export function previewOf(m: Message | undefined, state: Pick<State, "me" | "users">, now: number | null = null, t: Translate = ENGLISH, lang: Lang = "en"): { icon?: PreviewIcon; text: string; you?: string } {
   if (!m) return { text: "" };
   if (m.deleted) return { text: t("thread.preview.deleted") };
   if (m.meta.viewOnce) {
@@ -162,13 +162,16 @@ interface RowActions {
   remove: () => void;
 }
 
+// A chat with no messages yet: one empty list, so a row compares equal between renders.
+const NO_MESSAGES: Message[] = [];
+
 // Each swipe action is this wide; the row opens to show two at its start and three at its end.
 const SWIPE_W = 76;
 const START_ACTIONS = 2;
 const END_ACTIONS = 3;
 
 export function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
-  const { state, act, toast, refresh, listView, setListView, lockedOpen, setLockedOpen } = useApp();
+  const { state, act, toast, refresh, listView, setListView, lockedOpen, setLockedOpen, markRead } = useApp();
   const typing = useTyping();
   const outbox = useOutbox();
   const { t, dir, locale, format } = useI18n();
@@ -471,23 +474,69 @@ export function ChatList({ className, selectedId }: { className?: string; select
     />
   );
 
-  const rowProps = (chat: Chat) => ({
-    chat,
-    selected: selectedId === chat.id,
-    desktop,
-    now,
-    query: q,
-    open: swiped === chat.id,
-    onSwipe: (on: boolean) => setSwiped((id) => (on ? chat.id : id === chat.id ? null : id)),
-    onMenu: (x: number, y: number) => openMenuFor(chat, x, y),
-    select: selecting ? { picked: picked.has(chat.id), toggle: () => togglePick(chat.id) } : undefined,
-    actions: actionsFor(chat),
-    typers: (typing[chat.id] ?? []).flatMap((x) => {
-      const name = state.users[x.id]?.name.split(" ")[0];
-      return name ? [{ name, kind: x.kind }] : [];
-    }),
-    locale,
+  // The rows are memo'd (ChatRow) and keep the functions they were drawn with, so what a row calls goes through `latest`:
+  // this render's functions and chats, set after each render, so a row drawn earlier still acts on the current chat.
+  const latest = useRef({ actionsFor, openMenuFor, togglePick, markRead, chat: (id: Id) => state.chats.find((c) => c.id === id) });
+  useLayoutEffect(() => {
+    latest.current = { actionsFor, openMenuFor, togglePick, markRead, chat: (id: Id) => state.chats.find((c) => c.id === id) };
   });
+  // A row's functions, made once per chat: each looks the chat up again when it runs.
+  const rowFns = useRef(new Map<Id, Pick<RowProps, "onSwipe" | "onMenu" | "actions" | "markRead"> & { toggle: () => void }>());
+  const fnsFor = (id: Id) => {
+    let fns = rowFns.current.get(id);
+    if (!fns) {
+      const act = (pick: (a: RowActions) => () => void) => () => {
+        const chat = latest.current.chat(id);
+        if (chat) pick(latest.current.actionsFor(chat))();
+      };
+      fns = {
+        onSwipe: (on: boolean) => setSwiped((cur) => (on ? id : cur === id ? null : cur)),
+        onMenu: (x: number, y: number) => {
+          const chat = latest.current.chat(id);
+          if (chat) latest.current.openMenuFor(chat, x, y);
+        },
+        actions: { pin: act((a) => a.pin), mute: act((a) => a.mute), read: act((a) => a.read), archive: act((a) => a.archive), remove: act((a) => a.remove) },
+        markRead: (chatId: Id) => latest.current.markRead(chatId),
+        toggle: () => latest.current.togglePick(id),
+      };
+      rowFns.current.set(id, fns);
+    }
+    return fns;
+  };
+  // The newest thing still sending in each chat, worked out once for the list rather than in every row.
+  const pendingByChat = useMemo(() => {
+    const out = new Map<Id, (typeof outbox)[string]>();
+    for (const o of Object.values(outbox)) {
+      const was = out.get(o.message.chatId);
+      if (!was || o.message.createdAt >= was.message.createdAt) out.set(o.message.chatId, o);
+    }
+    return out;
+  }, [outbox]);
+  const rowProps = (chat: Chat): RowProps => {
+    const fns = fnsFor(chat.id);
+    return {
+      chat,
+      messages: state.messages[chat.id] ?? NO_MESSAGES,
+      pending: pendingByChat.get(chat.id),
+      me: state.me,
+      users: state.users,
+      markRead: fns.markRead,
+      selected: selectedId === chat.id,
+      desktop,
+      now,
+      query: q,
+      open: swiped === chat.id,
+      onSwipe: fns.onSwipe,
+      onMenu: fns.onMenu,
+      select: selecting ? { picked: picked.has(chat.id), toggle: fns.toggle } : undefined,
+      actions: fns.actions,
+      typers: (typing[chat.id] ?? []).flatMap((x) => {
+        const name = state.users[x.id]?.name.split(" ")[0];
+        return name ? [{ name, kind: x.kind }] : [];
+      }),
+      locale,
+    };
+  };
 
   const noMatch = searching && chats.length === 0 && messageHits.length === 0 && commonHits.length === 0;
 
@@ -866,7 +915,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   );
 }
 
-type RowProps = Parameters<typeof ChatRow>[0];
+type RowProps = Parameters<typeof ChatRowView>[0];
 
 // The rows of one view. A new message moves its row to the top with a short spring; a row that is archived,
 // deleted or filtered out slides away and the rows below close the gap. On first show the rows rise in turn.
@@ -1138,8 +1187,36 @@ function SwipeButton({ tone, icon: Icon, label, onClick }: { tone: SwipeTone; ic
   );
 }
 
-function ChatRow({
+// A row is drawn again only when something it shows changes: its chat, its messages, what is still sending there, the
+// people it names, who is typing, or how it is shown. Before, every change anywhere (a message in another chat, someone
+// typing elsewhere) drew every row: with 40 chats, one incoming message drew all 40 (about 0.4 s on a slow phone). The
+// functions a row is given act through the list's latest state (ChatList, `latest`), so a row drawn earlier never acts
+// on an old one.
+const ChatRow = memo(ChatRowView, (a, b) =>
+  a.chat === b.chat &&
+  a.messages === b.messages &&
+  a.pending === b.pending &&
+  a.me === b.me &&
+  a.users === b.users &&
+  a.selected === b.selected &&
+  a.desktop === b.desktop &&
+  a.now === b.now &&
+  a.query === b.query &&
+  a.open === b.open &&
+  a.locale === b.locale &&
+  !!a.select === !!b.select &&
+  a.select?.picked === b.select?.picked &&
+  a.typers.length === b.typers.length &&
+  a.typers.every((x, i) => x.name === b.typers[i].name && x.kind === b.typers[i].kind),
+);
+
+function ChatRowView({
   chat,
+  messages,
+  pending,
+  me,
+  users,
+  markRead,
   selected,
   desktop,
   now,
@@ -1153,6 +1230,12 @@ function ChatRow({
   select,
 }: {
   chat: Chat;
+  // This chat's messages, and the newest thing this screen is still sending in it (a photo going up, or one that failed).
+  messages: Message[];
+  pending: Outgoing | undefined;
+  me: User;
+  users: State["users"];
+  markRead: (chatId: Id) => void;
   selected: boolean;
   desktop: boolean;
   // Null until mounted; a mute then shows without its time left.
@@ -1168,8 +1251,8 @@ function ChatRow({
   // Select mode: the row shows a tick, and a tap picks it instead of opening the chat.
   select?: { picked: boolean; toggle: () => void };
 }) {
-  const { state, markRead } = useApp();
-  const outbox = useOutbox();
+  // Who you are and the people, as the preview and the names read them.
+  const state = { me, users };
   const router = useAppRouter();
   const reduce = useReduceMotion();
   const calm = useCalmMotion();
@@ -1193,13 +1276,9 @@ function ChatRow({
   const [holding, setHolding] = useState(false);
   const selecting = !!select;
 
-  const messages = state.messages[chat.id] ?? [];
   // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
   // chat's latest, with a clock or a red mark, until it's sent.
-  const outgoing = Object.values(outbox)
-    .filter((o) => o.message.chatId === chat.id)
-    .sort((a, b) => a.message.createdAt - b.message.createdAt)
-    .at(-1);
+  const outgoing = pending;
   const sentLast = messages.at(-1);
   const pendingLast = outgoing && (!sentLast || outgoing.message.createdAt >= sentLast.createdAt) ? outgoing : undefined;
   const last = pendingLast?.message ?? sentLast;
