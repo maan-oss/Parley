@@ -151,7 +151,7 @@ function NewChat() {
       <div className="px-4 pb-3 md:px-6">
         <SearchField value={q} onChange={setQ} placeholder={t("chats.new.search")} />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto pb-28 md:pb-10">
+      <div className="edge-top min-h-0 flex-1 overflow-y-auto pb-28 md:pb-10">
         <div className="mb-2">
           <Row icon={NotebookPen} title={t("chats.messageYourself")} subtitle={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} />
           <Row icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />

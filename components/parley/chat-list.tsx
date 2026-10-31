@@ -647,7 +647,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         ref={scrollRef}
         onKeyDown={onListKey}
         onScroll={() => swiped && setSwiped(null)}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
+        className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
       >
         {view !== "chats" && (
           <p className="mx-5 mb-2 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground md:mx-4">

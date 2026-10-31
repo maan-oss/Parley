@@ -241,7 +241,7 @@ export function CommunityDetail({ id }: { id: string }) {
   };
 
   return (
-    <ScrollPage className="pb-10">
+    <ScrollPage className="pb-10" edge={false}>
       <header className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-6">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => router.push("/communities")} />
         <h1 className="flex-1 text-[20px] font-bold tracking-[-0.01em]">{t("groups.community.heading")}</h1>

@@ -768,6 +768,36 @@ body {
   animation: none;
 }
 
+/* The edge under a screen's header. At the top of a page there is none; once the page scrolls under the header a
+   hairline fades in over the first few pixels, as a phone's title bar does, so it reads that the content carries on
+   beneath it. The scrolling area draws it itself, as a pinned line that takes no space, and no script runs. */
+@supports (animation-timeline: scroll()) {
+  .edge-top {
+    isolation: isolate;
+  }
+  .edge-top::before {
+    content: "";
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: block;
+    height: 1px;
+    margin-bottom: -1px;
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
+    box-shadow: 0 5px 10px -6px rgb(0 0 0 / 0.1);
+    opacity: 0;
+    pointer-events: none;
+    animation: edge-in linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 20px;
+  }
+}
+@keyframes edge-in {
+  to {
+    opacity: 1;
+  }
+}
+
 /* A hero that recedes as the page scrolls away from it: it eases back, softens and fades, so the content below
    takes the eye. Only plays while the element leaves the top; at rest it is exactly as it was. */
 @supports (animation-timeline: view()) {

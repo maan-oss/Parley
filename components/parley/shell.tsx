@@ -738,9 +738,11 @@ export function useWide(query: string) {
   );
 }
 
-export function ScrollPage({ children, className }: { children: ReactNode; className?: string }) {
+// A screen's scrolling body under its header. A hairline shows under the header once it scrolls (edge-top, globals.css);
+// a page whose header scrolls with it has no edge.
+export function ScrollPage({ children, className, edge = true }: { children: ReactNode; className?: string; edge?: boolean }) {
   return (
-    <div data-scroll-page className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-12", className)}>
+    <div data-scroll-page className={cn(edge && "edge-top", "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-12", className)}>
       {children}
     </div>
   );
