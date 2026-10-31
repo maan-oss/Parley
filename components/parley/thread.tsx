@@ -279,6 +279,10 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   // A message jumped to (`pin`) and the unread line are drawn wherever they are, until the reader scrolls on past
   // them (`moved`).
   const MAX_DRAWN = 200;
+  // Scrolling draws rows a batch at a time, a little ahead of the reader: half a first page, so drawing a batch is a short
+  // pause on a slow phone rather than a long one, starting while the reader is still a screen or so away from the edge.
+  const GROW = 30;
+  const GROW_AHEAD = 800;
   type Span = { chat: Id; extra: number; pin: Id | null; end: Id | null; moved: boolean };
   const fresh = (): Span => ({ chat: chatId, extra: 0, pin: null, end: null, moved: false });
   const [span, setSpan] = useState<Span>(fresh);
@@ -632,14 +636,14 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
     const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
     // Near the top with older messages still undrawn: draw the next batch (letting go of the newest drawn ones past
     // MAX_DRAWN), and hold the reader's place.
-    if (el.scrollTop < 400 && windowStart > 0 && !growing.current) {
+    if (el.scrollTop < GROW_AHEAD && windowStart > 0 && !growing.current) {
       holdReader(el);
-      const start = Math.max(0, windowStart - WINDOW);
+      const start = Math.max(0, windowStart - GROW);
       drawRows(start, Math.min(windowEnd, start + MAX_DRAWN), false);
-    } else if (gap < 400 && !drawsNewest && !growing.current) {
+    } else if (gap < GROW_AHEAD && !drawsNewest && !growing.current) {
       // Near the foot of the drawn rows with newer ones let go: draw them again, letting go of the oldest drawn.
       holdReader(el);
-      const end = Math.min(visible.length, windowEnd + WINDOW);
+      const end = Math.min(visible.length, windowEnd + GROW);
       drawRows(Math.max(windowStart, end - MAX_DRAWN), end, true);
     }
     settleDays(el, true);
