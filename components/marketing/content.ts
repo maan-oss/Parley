@@ -87,7 +87,7 @@ export const NAV_MORE = [
 export const HERO_ROTATE = ["your friends.", "your family.", "your crew.", "your team."] as const;
 
 export const PROOF = [
-  "Messages, files and calls end to end encrypted",
+  "Messages, files and calls end-to-end encrypted",
   "Passkeys and two-step sign-in",
   "Any modern browser, on a phone or a computer",
   "Installs to your home screen",
@@ -115,7 +115,7 @@ export const FEATURE_CARDS: FeatureCard[] = [
   {
     id: "calls",
     title: "Calls that ring the right people",
-    body: "Voice and video, end to end encrypted, with screen sharing and background blur. Group calls hold 16 people by default, a call link lets a guest join without an account, and callers who aren't in your contacts can be silenced or asked why they're calling.",
+    body: "Voice and video, end-to-end encrypted, with screen sharing and background blur. Group calls hold 16 people by default, a call link lets a guest join without an account, and callers who aren't in your contacts can be silenced or asked why they're calling.",
   },
   {
     id: "media",
@@ -201,7 +201,7 @@ export interface Faq {
 
 export const FAQ: Faq[] = [
   {
-    q: "Are calls end to end encrypted?",
+    q: "Are calls end-to-end encrypted?",
     a: "Yes. A one-to-one call goes straight between the two devices, encrypted by WebRTC, with its setup sealed end to end. In a group call each audio and video frame is encrypted in the browser before it leaves, so the media server passes on what it can't read.",
   },
   {

@@ -82,7 +82,7 @@ function Words({ id }: { id: string }) {
     <div>
       <p className="glass inline-flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-3 text-[13px] font-medium lg:text-[13.5px]">
         <Lock className="size-3.5 shrink-0" aria-hidden />
-        Messages, files and calls are end to end encrypted
+        Messages, files and calls are end-to-end encrypted
       </p>
       <h1
         id={id}

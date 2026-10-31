@@ -15,7 +15,7 @@ export function Footer({ base = "" }: { base?: string }) {
             Parley
           </Link>
           <p className="mt-4 max-w-[22rem] text-[15.5px] leading-relaxed text-muted-foreground">
-            Messages, calls and statuses for the people you talk to every day, end to end encrypted.
+            Messages, calls and statuses for the people you talk to every day, end-to-end encrypted.
           </p>
         </div>
         {FOOTER_COLUMNS.map((column) => (

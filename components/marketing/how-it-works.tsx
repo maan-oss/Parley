@@ -269,7 +269,7 @@ export function HowItWorks() {
               What isn’t covered yet.
             </h2>
             <p className="mt-5 max-w-[28rem] text-[17px] leading-relaxed text-muted-foreground">
-              These parts aren’t end to end encrypted yet, so the server can read them.
+              These parts aren’t end-to-end encrypted yet, so the server can read them.
             </p>
           </div>
           <ul className="divide-y divide-[var(--glass-line)] border-y border-[var(--glass-line)]">

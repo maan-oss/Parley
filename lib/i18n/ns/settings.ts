@@ -454,7 +454,7 @@ export const en = {
   "notify.desktopOn": "Desktop alerts are on",
   "notify.stayOff": "Alerts stay off",
   "notify.pushOn": "Alerts are on for this browser",
-  "notify.pushOff": "Alerts are off for this browser",
+  "notify.pushOff": "Message alerts are off",
   "notify.closedOn": "On for this browser, even when Parley is closed",
   "notify.closedOff": "Get messages and calls on this browser when Parley is closed",
   "notify.testAlert": "Send a test alert",
