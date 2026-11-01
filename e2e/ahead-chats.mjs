@@ -70,7 +70,7 @@ async function attach(page, label) {
 async function send(page, text) {
   await composer(page).fill(text);
   await page.getByRole("button", { name: "Send", exact: true }).click();
-  await page.getByText(text, { exact: true }).first().waitFor({ timeout: T });
+  await page.locator("div[id^='m-']").filter({ hasText: text }).first().waitFor({ timeout: T });
 }
 
 // Makes a poll from the attach menu. `switches` are the new poll sheet's switches to turn on, by their label.
@@ -105,7 +105,7 @@ try {
   const benChat = await openChatWith(B, ADA);
   await send(A, `Hello ${TAG}`);
   await B.goto(benChat);
-  await B.getByText(`Hello ${TAG}`, { exact: true }).waitFor({ timeout: T });
+  await B.locator("div[id^='m-']").filter({ hasText: `Hello ${TAG}` }).first().waitFor({ timeout: T });
 
   // ===== A quiz =====
   const QUIZ = `Capital of Australia ${TAG}`;
@@ -214,13 +214,13 @@ try {
   // ===== Appearance =====
   await check("Pure black at night puts the page on true black", (async () => {
     await A.goto(`${BASE}/settings/appearance`);
-    await A.getByRole("radio", { name: "Dark", exact: true }).click();
+    await A.getByRole("tab", { name: "Dark", exact: true }).click();
     await A.getByRole("switch", { name: "Pure black", exact: true }).click();
     await A.waitForFunction(() => document.documentElement.classList.contains("black") && getComputedStyle(document.body).backgroundColor === "rgb(0, 0, 0)", null, { timeout: T });
   })());
   await shot(A, "5-black.png");
   await check("Automatic can follow a schedule of your own, with its hours", (async () => {
-    await A.getByRole("radio", { name: "Automatic", exact: true }).click();
+    await A.getByRole("tab", { name: "Automatic", exact: true }).click();
     await A.getByRole("switch", { name: "On a schedule", exact: true }).click();
     await A.getByText("Dark between", { exact: true }).waitFor({ timeout: T });
     const cookie = (await ctxA.cookies()).find((c) => c.name === "parley-theme")?.value;

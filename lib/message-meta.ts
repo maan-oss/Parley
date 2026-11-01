@@ -76,9 +76,23 @@ export function mentionsUser(m: Pick<Message, "meta" | "senderId" | "kind">, use
 }
 
 // The people a composer's text mentions: every "@Name" of someone in the group, and "@everyone" when allowed.
-export function findMentions(text: string, members: User[], allowEveryone: boolean): { mentions: Id[]; mentionAll: boolean } {
+// `tags` (a group's member tags, by tag, with who has each): a mention of a tag, "@Treasurer", mentions everyone with it.
+export function findMentions(text: string, members: User[], allowEveryone: boolean, tags?: ReadonlyMap<string, { tag: string; ids: Id[] }>): { mentions: Id[]; mentionAll: boolean } {
   const mentions: Id[] = [];
   const lower = text.toLowerCase();
+  for (const { tag, ids } of [...(tags?.values() ?? [])].sort((a, b) => b.tag.length - a.tag.length)) {
+    const label = `@${tag}`.toLowerCase();
+    let at = lower.indexOf(label);
+    while (at !== -1) {
+      const before = at === 0 ? " " : lower[at - 1];
+      const after = lower[at + label.length] ?? " ";
+      if (/\s|[(“"']/.test(before) && !/[\p{L}\p{N}_]/u.test(after)) {
+        mentions.push(...ids);
+        break;
+      }
+      at = lower.indexOf(label, at + 1);
+    }
+  }
   for (const u of [...members].sort((a, b) => b.name.length - a.name.length)) {
     const label = `@${u.name}`.toLowerCase();
     let at = lower.indexOf(label);

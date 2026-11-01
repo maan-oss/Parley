@@ -5,11 +5,11 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { MorphPanel } from "./morph-panel";
 import { buzz } from "@/lib/buzz";
-import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, Smile, Trash2, VideoOff, X, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, IndianRupee, Keyboard, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, Smile, Trash2, VideoOff, X, type LucideIcon, Tag } from "lucide-react";
 import { Send } from "./glyphs";
 import dynamic from "next/dynamic";
 import { motionClipOf } from "@/lib/media/motion-photo";
@@ -48,6 +48,7 @@ const uploadMessageBlob = (id: string, blob: Blob, opts: Parameters<typeof uploa
 import { HoldBar, LockPill, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecorder, type VoiceNote } from "./voice-recorder";
 import { RecordFace, VideoLockedBar, VideoNoteStage, setRecordMode, useRecordMode, useVideoNoteRecorder, type VideoNoteTake } from "./video-note-recorder";
 import { useI18n } from "./i18n";
+import { useMemberTags } from "./member-tags";
 import { SPEECH_LANG } from "./transcript";
 import { useFeatures } from "./features";
 import { StickerMaker, STICKER_SIDE } from "./sticker-maker";
@@ -389,6 +390,19 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const isGroup = chat.kind === "group";
   const isAdmin = chat.admins.includes(state.me.id);
   const members = chat.memberIds.filter((id) => id !== state.me.id).map((id) => state.users[id]).filter((u): u is User => !!u);
+  // The group's member tags, each with who has it (not counting this person), for "@Treasurer" to mention all of them.
+  const memberTags = useMemberTags(isGroup ? chat : undefined);
+  const tagGroups = useMemo(() => {
+    const out = new Map<string, { tag: string; ids: Id[] }>();
+    for (const [id, tag] of Object.entries(memberTags)) {
+      if (id === state.me.id || !tag) continue;
+      const k = tag.toLocaleLowerCase();
+      const g = out.get(k) ?? { tag, ids: [] };
+      g.ids.push(id);
+      out.set(k, g);
+    }
+    return out;
+  }, [memberTags, state.me.id]);
 
   // ----- Files -----
 
@@ -648,7 +662,12 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((u) => ({ id: u.id, name: u.name, sub: `@${u.handle}`, user: u }));
     const all = isAdmin && EVERYONE.startsWith(q) ? [{ id: EVERYONE, name: EVERYONE, sub: t("thread.mention.everyone") }] : [];
-    return [...people, ...all].slice(0, 30);
+    // Member tags: one mention reaches everyone with the tag.
+    const tagged = [...tagGroups.values()]
+      .filter((g) => !q || g.tag.toLowerCase().split(/\s+/).some((w) => w.startsWith(q)) || g.tag.toLowerCase().startsWith(q))
+      .sort((a, b) => a.tag.localeCompare(b.tag))
+      .map((g) => ({ id: `tag:${g.tag}`, name: g.tag, sub: t("thread.mention.tag", { count: g.ids.length }) }));
+    return [...tagged, ...people, ...all].slice(0, 30);
   })();
   const mentionOpen = !!mention && mentionOptions.length > 0;
   const activeMention = mentionOpen ? mentionOptions[Math.min(mentionIndex, mentionOptions.length - 1)] : null;
@@ -695,7 +714,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
 
   // The @ mentions in a group's words, as a message carries them (none outside a group).
   const mentionsFor = (body: string) => {
-    const found = isGroup ? findMentions(body, members, isAdmin) : { mentions: [], mentionAll: false };
+    const found = isGroup ? findMentions(body, members, isAdmin, tagGroups) : { mentions: [], mentionAll: false };
     return found.mentions.length || found.mentionAll ? { ...(found.mentions.length ? { mentions: found.mentions } : {}), ...(found.mentionAll ? { mentionAll: true } : {}) } : undefined;
   };
 
@@ -1318,6 +1337,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
                     >
                       {o.user ? (
                         <Avatar name={o.user.name} hue={o.user.hue} photo={o.user.photo} size={34} />
+                      ) : o.id.startsWith("tag:") ? (
+                        <span className="grid size-[34px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Tag size={16} /></span>
                       ) : (
                         <span className="metal grid size-[34px] shrink-0 place-items-center rounded-full"><AtSign size={16} /></span>
                       )}

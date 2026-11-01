@@ -265,6 +265,8 @@ export const en = {
   "videoNote.theirs": "A video message",
   "mention.message": "Message {name}",
   "mention.everyone": "Everyone in this group",
+  "mention.tag_one": "Tag · {count} person",
+  "mention.tag_other": "Tag · {count} people",
   "mention.list": "Mention someone",
   "composer.placeholder": "Message",
   "composer.editPlaceholder": "Edit message",

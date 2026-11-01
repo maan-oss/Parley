@@ -771,4 +771,6 @@ export const lo: Translation<typeof en> = {
   "linkCheck.note": "Parley checks links on your phone. Nothing about this link was sent anywhere.", // en
   "linkCheck.open": "Open anyway", // en
   "linkCheck.cancel": "Don’t open", // en
+  "mention.tag_one": "Tag · {count} person", // en
+  "mention.tag_other": "Tag · {count} people", // en
 };
