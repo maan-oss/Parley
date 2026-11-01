@@ -9,6 +9,7 @@ import { hydrateState, senderKeysOn } from "./sender-keys";
 import { reduce } from "../ops";
 import { screensOf } from "./screening";
 import { syncCursor } from "./sync-epoch";
+import { familyOf } from "./family";
 import type { Chat, State } from "../types";
 
 // The state a signed-in person sees right now: their saved copy (brought up to date by readDoc, so settings
@@ -25,7 +26,7 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   if (!read) return null;
   const doc = read.state;
   const groupIds = doc.chats.filter((c) => c.kind !== "direct").map((c) => c.id);
-  const [statuses, groups, meet] = await Promise.all([
+  const [statuses, groups, meet, family] = await Promise.all([
     // Status updates come from the statuses table, filtered by each owner's choice at this moment, so someone
     // left out never gets one, and a privacy change, block or deletion holds after a reload.
     statusesFor(userId),
@@ -34,6 +35,8 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
     groupFieldsFor(userId, groupIds),
     // Meet people is kept in the database, so the copy here is always the saved one.
     meetOf(userId),
+    // So is family supervision (lib/server/family.ts): who supervises whom, and the rules, as they are now.
+    familyOf(userId),
   ]);
   const people = new Set(Object.keys(doc.users));
   for (const s of statuses) {
@@ -64,7 +67,7 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users });
   return {
     // The browser learns whether to seal group messages once (lib/e2e/sender-keys.ts).
-    state: { ...state, meet, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), senderKeys: senderKeysOn() },
+    state: { ...state, meet, family, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), senderKeys: senderKeysOn() },
     rev: read.rev,
   };
 }

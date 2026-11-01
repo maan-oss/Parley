@@ -16,6 +16,7 @@ import { Avatar, Button, EASE, Empty, Loading, PageTitle, Reveal, Segmented, She
 import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
+import { FamilyOff, firstName as firstNameOf, useSupervision } from "./family-parts";
 
 // Meet people: who might be good to talk with, and the requests between people. Every suggestion says why it is
 // here (the server works the reasons out, so the screen only words them), and nothing is shown that a person has
@@ -35,7 +36,25 @@ const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
   interests: "interests",
 };
 
+// Meet people is off for a supervised teen unless their parent turned it on (lib/family.ts): the server finds nobody for them
+// and nobody finds them, and the tab says who turned it off rather than looking empty.
 export function PeopleScreen() {
+  const sup = useSupervision();
+  const { t } = useI18n();
+  if (sup && !sup.rules.meet) {
+    return (
+      <>
+        <PageTitle title={t("meet.people.title")} />
+        <ScrollPage>
+          <FamilyOff icon={Users} title={t("settings.family.meetOff.title")} text={t("settings.family.meetOff.text", { name: firstNameOf(sup.parent.name) })} />
+        </ScrollPage>
+      </>
+    );
+  }
+  return <PeopleView />;
+}
+
+function PeopleView() {
   const chipScroll = useDragScroll<HTMLDivElement>();
   const interestScroll = useDragScroll<HTMLDivElement>();
   const { state, toast, refresh, refreshRequests } = useApp();

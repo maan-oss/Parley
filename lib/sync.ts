@@ -35,6 +35,7 @@ export const SINGLE_KEYS = [
   "reports",
   "onboarding",
   "meet",
+  "family",
   "callMax",
   "callRelay",
   "senderKeys",

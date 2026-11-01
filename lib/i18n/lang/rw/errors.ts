@@ -398,4 +398,16 @@ export const rw: Translation<typeof en> = {
   "channels.scheduleGone": "That post has already gone out or been cancelled.", // en
   "channels.authorCannotPost": "It wasn’t posted: whoever scheduled it is no longer an admin of this channel.", // en
   "channels.scheduleFailed": "It couldn’t be posted. Change its time or post it now to try again.", // en
+  "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.", // en
+  "family.meetOff": "Meet people is turned off for your account in Family.", // en
+  "family.channelsOff": "Channels are turned off for your account in Family.", // en
+  "family.teenCantSupervise": "A supervised account can’t supervise another one.", // en
+  "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.", // en
+  "family.ownCode": "That’s your own code. Enter it on your teen’s phone.", // en
+  "family.alreadySupervised": "Your account is already in a family.", // en
+  "family.parentCantJoin": "You supervise an account, so yours can’t be supervised as well.", // en
+  "family.tooManyTries": "Too many tries. Wait 15 minutes, then try again.", // en
+  "family.gone": "This family link has changed. Open Family again to see where it stands.", // en
+  "family.rulesUnavailable": "Those settings couldn’t be saved. Try again.", // en
+  "family.askGone": "This request was already answered, or the group or the person who asked is gone.", // en
 };

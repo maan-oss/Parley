@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, BellOff, Plus } from "lucide-react";
+import { ArrowLeft, BellOff, Megaphone, Plus } from "lucide-react";
+import { FamilyOff, firstName, useSupervision } from "./family-parts";
 import { channelOverview, followChannelAction } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
 import { cn } from "@/lib/cn";
@@ -98,6 +99,10 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
   const [overview, setOverview] = useState<ChannelOverview | null>(null);
   const [query, setQuery] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
+  // Channels off for a supervised teen (lib/family.ts): the server refuses them, so nothing is asked for, and the page says
+  // who turned them off.
+  const sup = useSupervision();
+  const off = !!sup && !sup.rules.channels;
 
   const load = useCallback(async () => {
     const res = await answered(() => channelOverview());
@@ -106,18 +111,21 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
     setOverview(res.overview);
   }, []);
 
-  // Read again when the page changes (a channel opened, one made) and on a timer while the page is in view.
+  // Read again when the page changes (a channel opened, one made) and on a timer while the page is in view. The read starts
+  // after the effect, since its answer sets the list.
   useEffect(() => {
-    // Asked once the page is up, as chat-backup.tsx asks for its status.
+    // Asked once the page is up, as chat-backup.tsx asks for its status; not at all while channels are off for this account.
+    if (off) return;
     const first = window.setTimeout(() => void load(), 0);
     return () => window.clearTimeout(first);
-  }, [load, pathname]);
+  }, [load, pathname, off]);
   useEffect(() => {
+    if (off) return;
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") void load();
     }, LIST_POLL_MS);
     return () => window.clearInterval(timer);
-  }, [load]);
+  }, [load, off]);
 
   const follow = async (channel: ChannelInfo) => {
     const res = await answered(() => followChannelAction(channel.id, true));
@@ -155,34 +163,40 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:hidden">
         <IconButton label={t("common.back")} icon={ArrowLeft} mirror tone="ghost" onClick={() => (window.history.length > 1 ? router.back() : router.push("/chats"))} />
         <h1 className="min-w-0 flex-1 truncate text-[20px] leading-tight font-bold tracking-[-0.01em]">{t("channels.title")}</h1>
-        <IconButton label={t("channels.create")} icon={Plus} tone="glass" size="sm" onClick={openCreate} />
+        {!off && <IconButton label={t("channels.create")} icon={Plus} tone="glass" size="sm" onClick={openCreate} />}
       </header>
       <PageTitle title={t("channels.title")} className="hidden md:flex" />
-      <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-6">
-        <Button variant="glass" className="w-full max-md:hidden" onClick={openCreate}>
-          <Plus size={16} strokeWidth={2} aria-hidden />
-          {t("channels.create")}
-        </Button>
-        <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
-      </div>
-      <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
-        <SectionLabel>{t("channels.following")}</SectionLabel>
-        <div className="flex flex-col gap-0.5">
-          {following.map((c) => (
-            <FollowingRow key={c.id} channel={c} selected={c.id === selectedId} />
-          ))}
-        </div>
-        {followingEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.followingEmpty")}</p>}
+      {off ? (
+        <FamilyOff icon={Megaphone} title={t("settings.family.channelsOff.title")} text={t("settings.family.channelsOff.text", { name: firstName(sup.parent.name) })} />
+      ) : (
+        <>
+          <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-6">
+            <Button variant="glass" className="w-full max-md:hidden" onClick={openCreate}>
+              <Plus size={16} strokeWidth={2} aria-hidden />
+              {t("channels.create")}
+            </Button>
+            <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
+          </div>
+          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
+            <SectionLabel>{t("channels.following")}</SectionLabel>
+            <div className="flex flex-col gap-0.5">
+              {following.map((c) => (
+                <FollowingRow key={c.id} channel={c} selected={c.id === selectedId} />
+              ))}
+            </div>
+            {followingEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.followingEmpty")}</p>}
 
-        <SectionLabel className="pt-5">{t("channels.discover")}</SectionLabel>
-        <div className="flex flex-col gap-0.5">
-          {discover.map((c) => (
-            <DiscoverRow key={c.id} channel={c} onFollow={follow} />
-          ))}
-        </div>
-        {discoverEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.discoverEmpty")}</p>}
-        {nothingMatches && <p className="px-4 pt-2 text-[14px] text-muted-foreground">{t("channels.noMatch", { query: query.trim() })}</p>}
-      </div>
+            <SectionLabel className="pt-5">{t("channels.discover")}</SectionLabel>
+            <div className="flex flex-col gap-0.5">
+              {discover.map((c) => (
+                <DiscoverRow key={c.id} channel={c} onFollow={follow} />
+              ))}
+            </div>
+            {discoverEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.discoverEmpty")}</p>}
+            {nothingMatches && <p className="px-4 pt-2 text-[14px] text-muted-foreground">{t("channels.noMatch", { query: query.trim() })}</p>}
+          </div>
+        </>
+      )}
     </div>
   );
 }

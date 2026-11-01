@@ -5,6 +5,7 @@ import { emit, isOnline } from "./bus";
 import { userFor, userRow } from "./accounts";
 import { isContact, knownBefore } from "./contacts";
 import { screenKindOf } from "./screening";
+import { quietFor, supervisionOf } from "./family-rules";
 import { acceptRequestFrom, chatRow, commitOp, isBlocked, isMember, labelFor, makeContact, memberIds, send } from "./engine";
 import { one, tx } from "./pg";
 import { docPrivacy, readDoc } from "./docs";
@@ -103,11 +104,21 @@ interface SilencedCall {
 }
 const silenced = new Map<string, SilencedCall>();
 
+// A supervised teen (lib/family.ts): calls from people who aren't their contacts never ring, whatever their own call filtering
+// says, and in their quiet hours only their parent's calls ring. The caller hears an unanswered call, as with anyone silenced.
+async function familySilences(callee: string, caller: string): Promise<boolean> {
+  const sup = await supervisionOf(callee);
+  if (!sup || caller === sup.parentId) return false;
+  return quietFor(sup) || !(await isContact(callee, caller));
+}
+
 async function silencesCallFrom(callee: string, caller: string): Promise<boolean> {
+  if (await familySilences(callee, caller)) return true;
   return screeningMode((await readDoc(callee))?.settings) === "silence" && !(await isContact(callee, caller));
 }
 
 async function screensCallFrom(callee: string, caller: string): Promise<boolean> {
+  if (await familySilences(callee, caller)) return false;
   return screeningMode((await readDoc(callee))?.settings) === "ask" && !(await isContact(callee, caller));
 }
 

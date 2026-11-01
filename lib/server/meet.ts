@@ -12,6 +12,7 @@ import { t } from "../i18n";
 import * as M from "../meet";
 import type { Message } from "../types";
 import { meetOf, parseJson } from "./meet-profile";
+import { LIVE_LINK, liveCutoff, meetAllowed } from "./family-rules";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -113,10 +114,11 @@ async function candidatesFor(viewer: string, me: M.MeetProfile, scope: Scope, in
     `SELECT u.id, u.languages, u.interests, u.area_label, u.area_lat, u.area_lng, u.area_range, u.meet_visibility FROM users u
        WHERE u.id <> ? AND u.id NOT LIKE 'gu\\_%' ESCAPE '\\' AND u.meet_visibility IN ('everyone', 'contacts')
          AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.user_id = ? AND b.blocked_id = u.id) OR (b.user_id = u.id AND b.blocked_id = ?))
+         AND NOT EXISTS (SELECT 1 FROM family_links f WHERE f.teen_id = u.id AND ${LIVE_LINK} AND (f.rules::json->>'meet') IS DISTINCT FROM 'true')
          AND (${terms.join(" OR ")})
        ORDER BY u.last_seen DESC NULLS LAST
        LIMIT 600`,
-    [viewer, viewer, viewer, ...args],
+    [viewer, viewer, viewer, liveCutoff(), ...args],
   );
   // "Friends in common" people are found by people who share a contact with them, and by no one else.
   const mine = new Set(await contactListOf(viewer));
@@ -177,6 +179,9 @@ async function cardFor(viewer: string, c: Candidate, relation: M.Relation, reaso
 // way, who is already a contact, or who is already in a request is ever returned.
 export async function suggestionsFor(viewer: string, scope: Scope, interest?: string): Promise<M.PersonCard[]> {
   if (!SCOPES.includes(scope)) return [];
+  // A supervised teen finds nobody here unless their parent turned Meet people on (lib/family.ts), and nobody finds them
+  // (candidatesFor leaves them out).
+  if (!(await meetAllowed(viewer))) return [];
   if (interest !== undefined && !(M.INTERESTS as readonly string[]).includes(interest)) return [];
   const me = await meetOf(viewer);
   const relations = await relationsOf(viewer);
@@ -264,6 +269,7 @@ async function candidateOf(id: string): Promise<Candidate | null> {
 // Requests in both directions: what's waiting for the viewer, and what they sent that is still open or was
 // not accepted lately.
 export async function requestsFor(viewer: string): Promise<{ incoming: M.PersonCard[]; outgoing: M.PersonCard[] }> {
+  if (!(await meetAllowed(viewer))) return { incoming: [], outgoing: [] };
   const since = Date.now() - M.HIDE_DAYS * DAY;
   const incoming = await all<RequestRow>("SELECT * FROM connections WHERE to_id = ? AND status = 'pending' ORDER BY created_at DESC LIMIT 50", [viewer]);
   const outgoing = await all<RequestRow>(
@@ -284,6 +290,7 @@ export async function requestsFor(viewer: string): Promise<{ incoming: M.PersonC
 }
 
 export async function incomingCount(viewer: string): Promise<number> {
+  if (!(await meetAllowed(viewer))) return 0;
   return countOf("SELECT count(*) AS n FROM connections WHERE to_id = ? AND status = 'pending'", [viewer]);
 }
 
@@ -297,6 +304,9 @@ export async function sendRequest(actor: string, toId: string, rawNote: string):
   const other = await userRow(toId);
   if (!other) return failure("meet.notFound");
   if ((await isBlocked(actor, toId)) || (await isBlocked(toId, actor))) return failure("meet.notAllowed");
+  // Meet people off for a supervised teen: they can't ask anyone, and nobody can ask them (told as any refusal is).
+  if (!(await meetAllowed(actor))) return failure("family.meetOff");
+  if (!(await meetAllowed(toId))) return failure("meet.notAllowed");
   if (await isContact(actor, toId)) return failure("meet.alreadyContacts");
   // Strangers can ask only people who are open to everyone, or who share a friend with them.
   const theirs = (await meetOf(toId)).visibility;
@@ -361,6 +371,7 @@ export function answerRequest(actor: string, requestId: string, action: "accept"
       return { ok: true, chatId: null };
     }
     if ((await isBlocked(actor, row.from_id)) || (await isBlocked(row.from_id, actor))) return failure("meet.notAllowed");
+    if (!(await meetAllowed(actor))) return failure("family.meetOff");
     // Accepting is this person's yes, so the chat is an ordinary one for them, never a message request
     // (lib/server/screening.ts), and one already waiting as a request stops waiting.
     const chatId = await ensureDirectChat(row.from_id, actor, true);

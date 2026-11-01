@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { failure, type Failure } from "../i18n/errors";
 import { one, run, tx } from "./pg";
 import { userFor, userRow } from "./accounts";
-import { mayMessageByLink } from "./contacts";
+import { mayMessageByLink, messageGate } from "./contacts";
 import { endScreen, ensureDirectChat, isBlocked } from "./engine";
 import type { User } from "../types";
 
@@ -48,6 +48,8 @@ async function stateFor(viewer: string, owner: string): Promise<ContactLinkState
   if (viewer === owner) return "self";
   if (await isBlocked(viewer, owner)) return "youBlocked";
   if (await isBlocked(owner, viewer)) return "unreachable";
+  // A supervised teen whose parent says yes to new people first: Message is offered, and the chat waits for the parent.
+  if ((await messageGate(owner, viewer)) === "hold") return "open";
   if (!(await mayMessageByLink(owner, viewer))) return "refused";
   return "open";
 }
@@ -78,6 +80,9 @@ export async function openByContactLink(actor: string, token: string): Promise<{
     if (owner === actor) return failure("qr.ownCode");
     if (await isBlocked(actor, owner)) return failure("contacts.youBlocked");
     if (await isBlocked(owner, actor)) return failure("contacts.unreachable");
+    // A supervised teen's code doesn't get round their family rules (lib/family.ts): a code can travel further than the teen
+    // meant it to. Under "approve" the chat is made and waits for the parent, as any new chat with the teen does.
+    if ((await messageGate(owner, actor)) === "hold") return { ok: true, chatId: await ensureDirectChat(actor, owner) };
     if (!(await mayMessageByLink(owner, actor))) return failure("contacts.messagesRefused", { name: row.name });
     // The owner shared the code, which is their own invitation: the chat is an ordinary one for them, not a message
     // request (lib/server/screening.ts), and one that was waiting as a request stops waiting.

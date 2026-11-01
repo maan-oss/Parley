@@ -805,4 +805,175 @@ export const ga: Translation<typeof en> = {
   "security.directoryBody": "Parley’s key directory lists a key for your account that isn’t one of your devices. Check Settings → Linked devices and sign out any you don’t recognise.", // en
   "security.directoryCheckTitle": "Your account’s keys couldn’t be confirmed", // en
   "security.directoryCheckBody": "Parley’s key directory showed this device something that doesn’t add up. Compare safety numbers in person before you share anything private.", // en
+  "section.family": "Family", // en
+  "home.familySub": "Supervise a teen’s account, or join a family", // en
+  "home.familySupervising": "Supervising {name}", // en
+  "home.familySupervisingMany_one": "Supervising {count} account", // en
+  "home.familySupervisingMany_other": "Supervising {count} accounts", // en
+  "home.familySupervisedBy": "Supervised by {name}", // en
+  "home.familyWaiting": "Waiting for {name} to confirm", // en
+  "family.alertTitle": "Family", // en
+  "family.intro.title": "Family supervision", // en
+  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.", // en
+  "family.start.group": "Get started", // en
+  "family.start.supervise": "Supervise a teen’s account", // en
+  "family.start.superviseSub": "Show a code for your teen to enter on their phone", // en
+  "family.start.join": "Join a family", // en
+  "family.start.joinSub": "Enter the code from your parent or carer", // en
+  "family.sees.title": "What a parent sees", // en
+  "family.sees.groups": "When the teen joins or leaves a group, and how many people are in it", // en
+  "family.sees.size": "When a group the teen is in reaches 30, 100 or 250 people", // en
+  "family.sees.requests": "When the teen gets a message request, but not who it’s from", // en
+  "family.sees.approve": "Who wants to message the teen or add them to a group, if the parent chose to say yes or no to those", // en
+  "family.never.title": "What a parent never sees", // en
+  "family.never.messages": "Messages, photos, voice notes, calls or status updates", // en
+  "family.never.who": "Who the teen talks to", // en
+  "family.never.groups": "Group names, or who is in them", // en
+  "family.never.note": "Parley can’t read messages either: they’re end-to-end encrypted. Every alert the parent gets also shows to the teen, in their chat with each other.", // en
+  "family.code.title": "Supervise a teen’s account", // en
+  "family.code.making": "Making a code…", // en
+  "family.code.label": "Family code {digits}", // en
+  "family.code.qr": "QR code for joining {name}’s family", // en
+  "family.code.orType": "Or type this code on their phone", // en
+  "family.code.until": "Works until {time}", // en
+  "family.code.step1": "On your teen’s phone, open Parley and go to Settings → Family.", // en
+  "family.code.step2": "Tap Join a family, then scan this code or type the six digits.", // en
+  "family.code.step3": "They see your name and exactly what you can see, and say yes. Then you confirm here.", // en
+  "family.code.expiredTitle": "This code has run out", // en
+  "family.code.expiredText": "Codes work for 15 minutes. Make a new one when your teen is ready.", // en
+  "family.code.new": "New code", // en
+  "family.code.failed": "Couldn’t make a code", // en
+  "family.confirm.title": "{name} entered your code", // en
+  "family.confirm.text": "Confirm only if this is your teen’s account. Next you choose who can reach them.", // en
+  "family.confirm.yes": "Confirm", // en
+  "family.confirm.no": "Not my teen", // en
+  "family.confirm.done": "You now supervise {name}’s account", // en
+  "family.confirm.declined": "Done. {name} isn’t linked to you.", // en
+  "family.join.title": "Join a family", // en
+  "family.join.enter": "Enter the six-digit code from your parent or carer.", // en
+  "family.join.codeLabel": "Family code", // en
+  "family.join.continue": "Continue", // en
+  "family.join.scan": "Scan their code", // en
+  "family.join.type": "Type the code instead", // en
+  "family.join.pointCamera": "Point your camera at the code on their phone", // en
+  "family.join.who": "{name} will supervise your account", // en
+  "family.join.can": "{name} will be able to", // en
+  "family.join.canRules": "Choose who can message you and who can add you to groups", // en
+  "family.join.canApps": "Turn channels and Meet people on or off, and set quiet hours", // en
+  "family.join.canAlerts": "Get the alerts below. You’ll see each one too.", // en
+  "family.join.cant": "{name} won’t be able to read your messages or see who you talk to.", // en
+  "family.join.leave": "You can ask to end it at any time. It ends 7 days later, or sooner if {name} agrees.", // en
+  "family.join.yes": "Join", // en
+  "family.join.joining": "Joining…", // en
+  "family.join.sent": "Now {name} confirms on their phone", // en
+  "family.join.back": "Use another code", // en
+  "family.pending.title": "Waiting for {name}", // en
+  "family.pending.text": "{name} confirms on their phone. Nothing changes until they do.", // en
+  "family.pending.cancel": "Cancel", // en
+  "family.pending.cancelled": "Cancelled. You’re not in a family.", // en
+  "family.teen.title": "Your account is supervised by {name}", // en
+  "family.teen.since": "Since {date}", // en
+  "family.teen.setTitle": "What {name} has set", // en
+  "family.teen.messages": "Who can message you", // en
+  "family.teen.groups": "Who can add you to groups", // en
+  "family.teen.channels": "Channels", // en
+  "family.teen.meet": "Meet people", // en
+  "family.teen.profile": "Who sees your status, photo, about and last seen", // en
+  "family.teen.quiet": "Quiet hours", // en
+  "family.teen.media": "Media from people who aren’t your contacts", // en
+  "family.teen.mediaValue": "Waits for you to tap it", // en
+  "family.teen.lockedNote": "These stay as {name} set them while you’re supervised. Ask them if you’d like one changed.", // en
+  "family.teen.messagesContacts": "Your contacts", // en
+  "family.teen.messagesApprove": "Your contacts, and people {name} says yes to", // en
+  "family.teen.groupsContacts": "Your contacts", // en
+  "family.teen.groupsApprove": "Only with {name}’s yes", // en
+  "family.teen.groupsNobody": "Nobody. Invite links still work.", // en
+  "family.teen.profileContacts": "Your contacts", // en
+  "family.teen.profileNobody": "Nobody", // en
+  "family.teen.sees.title": "What {name} sees", // en
+  "family.teen.sees.groups": "When you join or leave a group, and how many people are in it", // en
+  "family.teen.sees.size": "When a group you’re in reaches 30, 100 or 250 people", // en
+  "family.teen.sees.requests": "When you get a message request, but not who it’s from", // en
+  "family.teen.sees.approve": "Who wants to message you or add you to a group, so they can say yes or no", // en
+  "family.teen.never.title": "What {name} never sees", // en
+  "family.teen.never.messages": "Your messages, photos, voice notes, calls or status updates", // en
+  "family.teen.never.who": "Who you talk to", // en
+  "family.teen.never.groups": "Group names, or who is in them", // en
+  "family.teen.never.note": "Parley can’t read your messages either. Every alert {name} gets also shows to you, in your chat with them.", // en
+  "family.teen.askEnd": "Ask to end supervision", // en
+  "family.teen.askEndSub": "{name} is told. It ends after 7 days, or sooner if they agree.", // en
+  "family.teen.askEndTitle": "Ask to end supervision?", // en
+  "family.teen.askEndBody": "{name} will be told. Supervision ends on {date}, or sooner if they agree. You can change your mind until then.", // en
+  "family.teen.askEndAction": "Ask to end", // en
+  "family.teen.asked": "{name} was told", // en
+  "family.teen.ending": "Supervision ends on {date}", // en
+  "family.teen.endingSub": "Or sooner, if {name} agrees.", // en
+  "family.teen.keep": "Keep supervision", // en
+  "family.teen.kept": "Supervision stays on. {name} was told.", // en
+  "family.on": "On", // en
+  "family.off": "Off", // en
+  "family.quiet.span": "{from} to {to}", // en
+  "family.setBy": "Set by {name}", // en
+  "family.held": "{name} set this in Family. Ask them if you’d like it changed.", // en
+  "family.quietRow": "Quiet hours", // en
+  "family.quietRowSub": "{span}, set by {name}. Only {name}’s calls ring then.", // en
+  "family.parent.pick": "Whose account", // en
+  "family.parent.since": "Supervised since {date}", // en
+  "family.parent.reach": "Who can reach {name}", // en
+  "family.parent.messages": "Who can message {name}", // en
+  "family.parent.groups": "Who can add {name} to groups", // en
+  "family.parent.messagesContacts": "Contacts only", // en
+  "family.parent.messagesContactsSub": "People {name} doesn’t know can’t start a chat", // en
+  "family.parent.messagesApprove": "Contacts, and people you say yes to", // en
+  "family.parent.messagesApproveSub": "Someone new waits for your yes before {name} sees anything from them", // en
+  "family.parent.groupsContacts": "Contacts only", // en
+  "family.parent.groupsContactsSub": "Only people {name} knows can add them", // en
+  "family.parent.groupsApprove": "Ask me first", // en
+  "family.parent.groupsApproveSub": "Each time someone adds {name} to a group, you say yes or no", // en
+  "family.parent.groupsNobody": "Nobody", // en
+  "family.parent.groupsNobodySub": "{name} can still join with an invite link someone sends them", // en
+  "family.parent.use": "What {name} can use", // en
+  "family.parent.channels": "Channels", // en
+  "family.parent.channelsSub": "Following public channels", // en
+  "family.parent.meet": "Meet people", // en
+  "family.parent.meetSub": "Finding, and being found by, people they don’t know", // en
+  "family.parent.profile": "Who sees their status, photo, about and last seen", // en
+  "family.parent.profileContacts": "Contacts only", // en
+  "family.parent.profileContactsSub": "Anyone else sees only their name", // en
+  "family.parent.profileNobody": "Nobody", // en
+  "family.parent.profileNobodySub": "No one sees their status, photo, about or last seen", // en
+  "family.parent.profileGroup": "Profile", // en
+  "family.parent.quiet": "Quiet hours", // en
+  "family.parent.quietSub": "No alerts on {name}’s phone between these times. Your calls still ring.", // en
+  "family.parent.quietFrom": "From", // en
+  "family.parent.quietTo": "To", // en
+  "family.parent.quietNote": "On {name}’s own clock, wherever they are.", // en
+  "family.parent.media": "Media from people they don’t know", // en
+  "family.parent.mediaSub": "Photos, videos and files from people who aren’t {name}’s contacts wait for a tap. Always on.", // en
+  "family.parent.waiting": "Waiting for you", // en
+  "family.parent.askMessage": "Wants to message {name}", // en
+  "family.parent.askGroup_one": "Wants to add {name} to a group of {count} person", // en
+  "family.parent.askGroup_other": "Wants to add {name} to a group of {count} people", // en
+  "family.parent.askNote": "You see who is asking, so you can decide. You never see what they wrote.", // en
+  "family.parent.allow": "Say yes", // en
+  "family.parent.decline": "Say no", // en
+  "family.parent.allowLabel": "Say yes to {name}", // en
+  "family.parent.declineLabel": "Say no to {name}", // en
+  "family.parent.allowedMessage": "Done. {name} sees it in their message requests.", // en
+  "family.parent.allowedGroup": "Done. {name} is in the group now.", // en
+  "family.parent.declined": "Done. {name} won’t see it.", // en
+  "family.parent.endAsked": "{name} asked to end supervision", // en
+  "family.parent.endAskedSub": "It ends on {date}. You can agree and end it now.", // en
+  "family.parent.agree": "End it now", // en
+  "family.parent.end": "Stop supervising", // en
+  "family.parent.endTitle": "Stop supervising {name}?", // en
+  "family.parent.endBody": "Their settings stay as they are now, and become theirs to change. You’ll both be told.", // en
+  "family.parent.endAction": "Stop supervising", // en
+  "family.parent.ended": "You no longer supervise {name}’s account", // en
+  "family.parent.another": "Supervise another account", // en
+  "family.parent.anotherSub": "Each teen has their own settings", // en
+  "family.channelsOff.title": "Channels are off", // en
+  "family.channelsOff.text": "{name} turned off channels for your account in Family. You can ask them about it.", // en
+  "family.meetOff.title": "Meet people is off", // en
+  "family.meetOff.text": "{name} turned off Meet people for your account, so people you don’t know can’t find you here.", // en
 };

@@ -737,4 +737,7 @@ export interface State {
   onboarding?: "pending" | "done";
   // Meet people: languages, interests, area and visibility. Kept in the database and copied in on every load.
   meet: MeetProfile;
+  // Family supervision (lib/family.ts): this account's link as a parent or a teen, or null for none. Kept in the database
+  // and copied in on every load, and sent again whenever it changes.
+  family?: import("./family").FamilyView | null;
 }

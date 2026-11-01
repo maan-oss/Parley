@@ -1,5 +1,6 @@
 import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
+import type { FamilyView } from "./family";
 import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, Reminder, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
 import { mergeSettings } from "./settings-merge";
 import { mergeDelta, type OpenedDelta } from "./sync-merge";
@@ -59,6 +60,9 @@ export type Op =
   | { type: "profile"; name: string; about: string }
   // Meet people: languages, interests, area, and who can find you. The server checks it and sends back the whole profile.
   | { type: "meet"; patch: Partial<MeetProfile> }
+  // This account's side of family supervision, as the server now keeps it (lib/server/family.ts). Sent by the server only: a
+  // browser that sends one is refused.
+  | { type: "family"; family: FamilyView | null }
   // Your own profile photo: a /media/ path, or "" to remove it.
   | { type: "photo"; src: string }
   // Your profile banner: a /media/ path, or "" to remove it.
@@ -450,6 +454,9 @@ export function reduce(state: State, op: Op): State {
 
     case "meet":
       return { ...state, meet: { ...state.meet, ...op.patch } };
+
+    case "family":
+      return { ...state, family: op.family };
 
     case "profile": {
       const me = { ...state.me, name: op.name, about: op.about };

@@ -1,5 +1,6 @@
 import { all, one } from "./pg";
 import { contactListOf, isContact } from "./contacts";
+import { supervisionOf, supervisionsOf } from "./family-rules";
 import type { StatusAudience, Settings } from "../types";
 
 // Who may see a person's status updates. This is the one place that decides it: lib/server/statuses.ts asks it for posting,
@@ -18,8 +19,13 @@ function ruleOf(settings: Partial<Settings> | null | undefined): StatusRule {
   const audience: StatusAudience = s.statusAudience === "except" || s.statusAudience === "only" ? s.statusAudience : "contacts";
   return { audience, except: new Set(s.statusExcept ?? []), only: new Set(s.statusOnly ?? []) };
 }
+// A supervised teen whose parent shows their profile to nobody shares their updates with nobody either (lib/family.ts),
+// whatever their own choice says. Under "contacts" their own choice stands: updates only ever go to contacts.
+const NOBODY: StatusRule = { audience: "only", except: new Set(), only: new Set() };
+
 export async function statusRule(owner: string): Promise<StatusRule> {
-  const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [owner]);
+  const [row, sup] = await Promise.all([one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [owner]), supervisionOf(owner)]);
+  if (sup?.rules.profile === "nobody") return NOBODY;
   return ruleOf(row ? (JSON.parse(row.json) as { settings?: Partial<Settings> | null }).settings : null);
 }
 
@@ -49,7 +55,7 @@ export async function statusOwnersVisibleTo(owners: string[], viewer: string): P
   const others = [...new Set(owners)].filter((o) => o !== viewer);
   const out = new Set(owners.filter((o) => o === viewer));
   if (others.length === 0) return out;
-  const [rules, blocks] = await Promise.all([
+  const [rules, blocks, sups] = await Promise.all([
     // Only the three status choices come back, each copy's JSON parsed once (OFFSET 0 keeps the inner query whole).
     all<{ user_id: string; s: string }>(
       `SELECT user_id, json_build_object('statusAudience', s->'statusAudience', 'statusExcept', s->'statusExcept', 'statusOnly', s->'statusOnly')::text AS s
@@ -60,9 +66,11 @@ export async function statusOwnersVisibleTo(owners: string[], viewer: string): P
       "SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))",
       [viewer, others, viewer, others],
     ),
+    supervisionsOf(others),
   ]);
   const blocked = new Set(blocks.map((b) => (b.user_id === viewer ? b.blocked_id : b.user_id)));
   const rulesBy = new Map(rules.map((r) => [r.user_id, ruleOf(JSON.parse(r.s) as Partial<Settings>)]));
+  for (const [teen, sup] of sups) if (sup.rules.profile === "nobody") rulesBy.set(teen, NOBODY);
   for (const owner of others) {
     if (!ruleAllows(rulesBy.get(owner) ?? ruleOf(null), viewer)) continue;
     if (blocked.has(owner)) continue;

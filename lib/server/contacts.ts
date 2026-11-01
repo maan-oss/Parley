@@ -1,4 +1,5 @@
 import { all, one, run } from "./pg";
+import { supervisionOf } from "./family-rules";
 import type { Visibility } from "../types";
 
 // "My contacts", defined once. Every privacy choice set to My contacts (last seen and online,
@@ -90,35 +91,68 @@ export async function visibleTo(rule: Visibility, owner: string, viewer: string)
   return rule === "everyone" || (await isContact(owner, viewer));
 }
 
+// What a supervised teen's family rules say about someone reaching them (lib/family.ts): let them in, hold it for the
+// parent's yes, or refuse. Null when nobody supervises the person, and their own choices decide.
+export type FamilyGate = "open" | "hold" | "refuse";
+
+// Someone starting a one-to-one chat with the teen. The parent and the teen's contacts get in; anyone else waits for the
+// parent ("approve") or is refused ("contacts"). The teen starting a chat themselves isn't asked here: their own reach is theirs.
+export async function messageGate(teen: string, other: string): Promise<FamilyGate | null> {
+  if (teen === other) return null;
+  const sup = await supervisionOf(teen);
+  if (!sup) return null;
+  if (other === sup.parentId || (await isContact(teen, other))) return "open";
+  return sup.rules.messages === "approve" ? "hold" : "refuse";
+}
+
+// Someone adding the teen to a group. The parent always may. Under "approve" everyone else waits for the parent's yes, the
+// teen's contacts too; under "contacts" only contacts may; under "nobody" nobody else may.
+export async function groupGate(teen: string, adder: string): Promise<FamilyGate | null> {
+  if (teen === adder) return null;
+  const sup = await supervisionOf(teen);
+  if (!sup) return null;
+  if (adder === sup.parentId) return "open";
+  if (sup.rules.groups === "approve") return "hold";
+  if (sup.rules.groups === "contacts" && (await isContact(teen, adder))) return "open";
+  return "refuse";
+}
+
 // Whether this person's "Groups" privacy choice lets the adder put them in a group (when it's made, or
-// added later). Accounts made before the choice existed allow everyone.
+// added later). Accounts made before the choice existed allow everyone. A supervised teen's family rules decide for them.
 export async function mayAddToGroups(person: string, adder: string): Promise<boolean> {
   if (person === adder) return true;
+  const gate = await groupGate(person, adder);
+  if (gate) return gate === "open";
   return visibleTo((await ruleOf(person, "groupsAdd")) as Visibility, person, adder);
 }
 
 // Whether this person's "Messages" privacy choice lets the sender open a new one-to-one chat with them (New chat,
 // a broadcast list, a scheduled call, an invite link sent in a chat). A chat they already share with the sender stays
-// open whatever the choice. Blocks are checked by the caller.
+// open whatever the choice, unless it is held for a parent's yes or the parent said no (lib/server/family.ts). Blocks are
+// checked by the caller. A supervised teen's family rules decide for them; one held for the parent counts as not yet.
 export async function mayMessage(person: string, sender: string): Promise<boolean> {
   if (person === sender) return true;
   const shared = await one(
     `SELECT 1 FROM chat_members a
        JOIN chat_members b ON b.chat_id = a.chat_id
        JOIN chats c ON c.id = a.chat_id
-       WHERE a.user_id = ? AND b.user_id = ? AND c.kind = 'direct'
+       WHERE a.user_id = ? AND b.user_id = ? AND c.kind = 'direct' AND COALESCE(a.screen, '') NOT IN ('held', 'declined')
        LIMIT 1`,
     [person, sender],
   );
   if (shared) return true;
+  const gate = await messageGate(person, sender);
+  if (gate) return gate === "open";
   return visibleTo((await ruleOf(person, "messagesFrom")) as Visibility, person, sender);
 }
 
 // The same, for someone who holds the person's own contact link (Settings → QR code, lib/server/contact-links.ts). The
 // person shared it, so it counts as letting the holder in under My contacts. Nobody still means nobody, and blocks are
-// checked by the caller, as above.
+// checked by the caller, as above. A supervised teen's code doesn't get round the family rules: a link can travel further
+// than the teen meant it to.
 export async function mayMessageByLink(person: string, sender: string): Promise<boolean> {
   if (await mayMessage(person, sender)) return true;
+  if (await supervisionOf(person)) return false;
   return (await ruleOf(person, "messagesFrom")) === "contacts";
 }
 

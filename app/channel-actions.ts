@@ -28,6 +28,7 @@ import {
 } from "@/lib/server/channels";
 import { addComment, deleteComment, threadFor, watchThread } from "@/lib/server/channel-comments";
 import { cancelScheduled, editScheduled, schedulePost, scheduledIn, sendScheduledNow } from "@/lib/server/channel-schedule";
+import { channelsAllowed } from "@/lib/server/family-rules";
 import { failure } from "@/lib/i18n/errors";
 import {
   CHANNEL_ID,
@@ -50,10 +51,17 @@ async function signedIn(): Promise<string | null> {
   return id && !isGuestId(id) ? id : null;
 }
 
+// Channels are off for a supervised teen unless their parent turned them on (lib/family.ts). Reading, following, posting and
+// reacting are refused; unfollowing, muting, reporting and deleting their own posts still work, so nothing is stuck.
+async function channelsOff(me: string): Promise<boolean> {
+  return !(await channelsAllowed(me));
+}
+
 // The Channels list: what I follow, and what I could follow.
 export async function channelOverview(): Promise<Result<{ overview: ChannelOverview }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return failure("family.channelsOff");
   return { ok: true, overview: await overviewFor(me) };
 }
 
@@ -61,6 +69,7 @@ export async function channelOverview(): Promise<Result<{ overview: ChannelOverv
 export async function channelView(channelId: string): Promise<Result<{ view: ChannelView }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return failure("family.channelsOff");
   if (typeof channelId !== "string" || !CHANNEL_ID.test(channelId)) return failure("channels.notFound");
   const view = await viewFor(me, channelId);
   if (!view) return failure("channels.notFound");
@@ -71,6 +80,7 @@ export async function channelView(channelId: string): Promise<Result<{ view: Cha
 export async function createChannelAction(input: { name: string; description: string; visibility: string }): Promise<Result<{ channelId: string }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return failure("family.channelsOff");
   return createChannel(me, {
     name: typeof input?.name === "string" ? input.name : "",
     description: typeof input?.description === "string" ? input.description : "",
@@ -81,6 +91,7 @@ export async function createChannelAction(input: { name: string; description: st
 export async function followChannelAction(channelId: string, follow: boolean): Promise<Result> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
+  if (follow === true && (await channelsOff(me))) return failure("family.channelsOff");
   return setFollow(me, String(channelId), follow === true);
 }
 
@@ -109,12 +120,14 @@ export async function reportChannelAction(channelId: string, commentId?: string)
 export async function postToChannel(channelId: string, body: string, media?: string | null, poll?: ChannelPollDraft | null): Promise<Result<{ post: ChannelPost }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return failure("family.channelsOff");
   return createPost(me, String(channelId), { body, media, poll });
 }
 
 export async function reactToPost(postId: string, emoji: string, on: boolean): Promise<Result<{ reactions: Reaction[] }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return failure("family.channelsOff");
   return setReaction(me, String(postId), String(emoji), on === true);
 }
 
@@ -129,6 +142,7 @@ export async function voteInPoll(postId: string, choices: number[]): Promise<Res
 export async function editChannelPost(postId: string, body: string): Promise<Result<{ post: ChannelPost }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return failure("family.channelsOff");
   return editPost(me, String(postId), { body: typeof body === "string" ? body : "" });
 }
 
