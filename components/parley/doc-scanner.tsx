@@ -3,7 +3,9 @@
 // Scan document, from the attach menu: the camera looks for the page as you hold the phone over it and outlines it live; the
 // shutter cuts the page out, squares it up and drops it into the stack at the bottom, page after page, as the scanner in the
 // Notes app does. No page found, the corners are placed by hand. Review shows the pages cleaned up as a scan (Document, Colour
-// or Greyscale), and Send makes one PDF of them, sent as a document. All the picture work is in the browser (lib/scan.ts).
+// or Greyscale), and Send makes one PDF of them, sent as a document. Before it does, the words on the pages are read on the
+// phone (lib/ocr.ts) and laid invisibly over them, so the PDF can be searched and its text copied; the person can skip that,
+// and a phone that can't read them sends the PDF without. All the picture work is in the browser (lib/scan.ts).
 
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
@@ -13,9 +15,9 @@ import { Check, ChevronLeft, Images, Plus, RotateCcw, Trash2, X } from "lucide-r
 import { Send } from "./glyphs";
 import { buzz } from "@/lib/buzz";
 import { cn } from "@/lib/cn";
-import { cleanUp, findPage, insetQuad, pagesToPdf, straighten, type Point, type Quad, type ScanFilter } from "@/lib/scan";
+import { cleanUp, findPage, insetQuad, pagesToPdf, straighten, type Point, type Quad, type ScanFilter, type ScanLine } from "@/lib/scan";
 import { useI18n } from "./i18n";
-import { fade, spring, useLayer, useReduceMotion } from "./ui";
+import { fade, progressSpring, spring, useLayer, useReduceMotion } from "./ui";
 
 type Page = { id: string; frame: HTMLCanvasElement; quad: Quad; flat: HTMLCanvasElement; thumb: string };
 type Stage = { kind: "camera" } | { kind: "adjust"; frame: HTMLCanvasElement; quad: Quad; replace: string | null } | { kind: "review"; at: number };
@@ -45,13 +47,12 @@ function thumbOf(c: HTMLCanvasElement): string {
 
 const scale = (q: Quad, k: number): Quad => q.map((p) => ({ x: p.x * k, y: p.y * k })) as Quad;
 
-// The pages as one PDF, each cleaned up with the filter picked.
-async function scannedPdf(pages: Page[], filter: ScanFilter): Promise<Blob> {
-  return pagesToPdf(pages.map((p) => cleanUp(p.flat, filter)));
-}
+// Why the reading of the words stopped early: skipped (the PDF goes without them), or backed out of (nothing is sent).
+const SKIP = "skip";
+const CANCEL = "cancel";
 
 export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (file: File) => void }) {
-  const { t, format } = useI18n();
+  const { t, format, lang } = useI18n();
   const reduce = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<Stage>({ kind: "camera" });
@@ -68,12 +69,19 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
   // The page's outline as last seen, with the sizes needed to draw it over the video.
   const [outline, setOutline] = useState<{ quad: Quad | null; vw: number; vh: number; cw: number; ch: number } | null>(null);
   const filePick = useRef<HTMLInputElement>(null);
+  // While Send reads the words on the pages: how far along it is (0 to 1), and the switch that stops it.
+  const [reading, setReading] = useState<number | null>(null);
+  const stopReading = useRef<AbortController | null>(null);
 
   const back = useCallback(() => {
+    // Backing out while the words are read stops the sending: the pages stay, to send again or change.
+    if (stopReading.current) return stopReading.current.abort(CANCEL);
     if (stage.kind === "adjust" || (stage.kind === "review" && pages.length < MAX_PAGES)) return setStage({ kind: "camera" });
     onClose();
   }, [stage.kind, pages.length, onClose]);
   useLayer(true, back, root);
+  // Closed some other way while reading: the reading stops with it.
+  useEffect(() => () => stopReading.current?.abort(CANCEL), []);
 
   // The camera, while the camera stage is up: the page is looked for a few times a second and outlined, eased from one
   // place to the next so the outline glides rather than jumps.
@@ -164,12 +172,34 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
     if (first) setStage({ kind: "adjust", frame: first.frame, quad: first.quad, replace: null });
   };
 
+  // The pages cleaned up with the look picked, their words read (in the person's language and English), and all of it made
+  // into one PDF. Reading is loaded only now, the first time it's needed; if it can't run, is skipped, or the phone is too
+  // slow, the PDF is made with the words read so far, or none.
   const send = async () => {
     if (!pages.length || busy) return;
     setBusy(true);
-    const blob = await scannedPdf(pages, filter).finally(() => setBusy(false));
-    const when = format.date(Date.now());
-    onSend(new File([blob], `${t("media.scan.fileName", { date: when })}.pdf`.replace(/[\\/:*?"<>|]/g, "-"), { type: "application/pdf" }));
+    const stop = new AbortController();
+    stopReading.current = stop;
+    setReading(0);
+    try {
+      // A frame first, so the reading shows before the pages are worked on.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const clean = pages.map((p) => cleanUp(p.flat, filter));
+      const text: (ScanLine[] | null)[] = await import("@/lib/ocr")
+        .then((m) => m.readPages(clean, { lang, signal: stop.signal, onProgress: setReading }))
+        .catch(() => []);
+      if (stop.signal.reason === CANCEL) return;
+      // Read (or skipped): the ring stays full while the PDF is made, a moment more.
+      stopReading.current = null;
+      setReading(1);
+      const blob = await pagesToPdf(clean, text);
+      const when = format.date(Date.now());
+      onSend(new File([blob], `${t("media.scan.fileName", { date: when })}.pdf`.replace(/[\\/:*?"<>|]/g, "-"), { type: "application/pdf" }));
+    } finally {
+      if (stopReading.current === stop) stopReading.current = null;
+      setReading(null);
+      setBusy(false);
+    }
   };
 
   const tool = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:opacity-35";
@@ -296,6 +326,8 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
           at={Math.min(stage.at, pages.length - 1)}
           filter={filter}
           busy={busy}
+          reading={reading}
+          onSkip={() => stopReading.current?.abort(SKIP)}
           onFilter={setFilter}
           onAt={(at) => setStage({ kind: "review", at })}
           onAdd={() => setStage({ kind: "camera" })}
@@ -479,11 +511,15 @@ function Adjust({ frame, initial, onRetake, onKeep, retakeLabel }: { frame: HTML
 }
 
 // The pages as they'll be sent, cleaned up with the chosen look, one large and the rest as a strip to move between them.
+// While Send reads the words on them, the looks give way to how far the reading has got, with Skip beside it; the pages
+// can't be changed until it's done.
 function Review({
   pages,
   at,
   filter,
   busy,
+  reading,
+  onSkip,
   onFilter,
   onAt,
   onAdd,
@@ -496,6 +532,8 @@ function Review({
   at: number;
   filter: ScanFilter;
   busy: boolean;
+  reading: number | null;
+  onSkip: () => void;
   onFilter: (f: ScanFilter) => void;
   onAt: (i: number) => void;
   onAdd: () => void;
@@ -505,6 +543,7 @@ function Review({
   onSend: () => void;
 }) {
   const { t, format } = useI18n();
+  const reduce = useReduceMotion();
   const page = pages[at];
   // Each page's cleaned look, worked out once per look and kept.
   const [looks, setLooks] = useState<Record<string, string>>({});
@@ -528,11 +567,11 @@ function Review({
   return (
     <>
       <div className="mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2">
-        <button type="button" aria-label={t("media.scan.addPage")} onClick={onBack} className={tool}>
+        <button type="button" aria-label={t("media.scan.addPage")} disabled={busy} onClick={onBack} className={tool}>
           <ChevronLeft size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
         </button>
         <p className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold tabular-nums">{t("media.scan.pageOf", { n: format.number(at + 1), count: format.number(pages.length) })}</p>
-        <button type="button" aria-label={t("media.scan.deletePage")} title={t("media.scan.deletePage")} onClick={() => onDelete(page.id)} className={tool}>
+        <button type="button" aria-label={t("media.scan.deletePage")} title={t("media.scan.deletePage")} disabled={busy} onClick={() => onDelete(page.id)} className={tool}>
           <Trash2 size={19} strokeWidth={1.8} />
         </button>
       </div>
@@ -544,7 +583,7 @@ function Review({
               src={shown}
               alt={t("media.scan.pageOf", { n: at + 1, count: pages.length })}
               data-scan-page
-              onClick={() => onAdjust(page)}
+              onClick={() => !busy && onAdjust(page)}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -555,19 +594,55 @@ function Review({
         </AnimatePresence>
       </div>
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-3 px-4 pt-3 pb-[max(14px,env(safe-area-inset-bottom))]">
-        <div role="radiogroup" aria-label={t("media.scan.look")} className="mx-auto flex gap-1.5 rounded-full bg-white/10 p-1">
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              role="radio"
-              aria-checked={filter === f}
-              onClick={() => onFilter(f)}
-              className={cn("h-8 rounded-full px-3.5 text-[13.5px] font-medium transition-colors", filter === f ? "bg-white text-[#141311]" : "text-white/75 hover:text-white")}
-            >
-              {t(`media.scan.filter.${f}`)}
-            </button>
-          ))}
+        <div className="relative grid justify-items-center">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {reading === null ? (
+              <motion.div
+                key="looks"
+                role="radiogroup"
+                aria-label={t("media.scan.look")}
+                className="flex gap-1.5 rounded-full bg-white/10 p-1"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={spring}
+              >
+                {FILTERS.map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    role="radio"
+                    aria-checked={filter === f}
+                    disabled={busy}
+                    onClick={() => onFilter(f)}
+                    className={cn("h-8 rounded-full px-3.5 text-[13.5px] font-medium transition-colors", filter === f ? "bg-white text-[#141311]" : "text-white/75 hover:text-white")}
+                  >
+                    {t(`media.scan.filter.${f}`)}
+                  </button>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="reading"
+                className="flex items-center gap-1 rounded-full bg-white/10 p-1 ps-3"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={spring}
+              >
+                <ReadingProgress value={reading} />
+                <button
+                  type="button"
+                  aria-label={t("media.scan.skipReading")}
+                  data-scan-skip
+                  onClick={onSkip}
+                  className="h-8 rounded-full bg-white px-3.5 text-[13.5px] font-medium text-[#141311] transition-transform active:scale-[0.96] focus-light"
+                >
+                  {t("common.skip")}
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <div className="flex items-center gap-2">
           <div className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
@@ -578,7 +653,7 @@ function Review({
               </button>
             ))}
             {pages.length < MAX_PAGES && (
-              <button type="button" aria-label={t("media.scan.addPage")} onClick={onAdd} className="grid size-12 shrink-0 place-items-center rounded-[8px] bg-white/10 text-white/80 transition-colors hover:bg-white/15">
+              <button type="button" aria-label={t("media.scan.addPage")} disabled={busy} onClick={onAdd} className="grid size-12 shrink-0 place-items-center rounded-[8px] bg-white/10 text-white/80 transition-[background-color,opacity] hover:bg-white/15 disabled:opacity-35">
                 <Plus size={20} strokeWidth={1.9} />
               </button>
             )}
@@ -589,5 +664,46 @@ function Review({
         </div>
       </div>
     </>
+  );
+}
+
+// "Reading the text…" with a small ring filling as the pages are read, as an upload's ring fills (messages.tsx). Until
+// there's something to show (the engine and languages still loading), a quarter of the ring turns.
+function ReadingProgress({ value }: { value: number }) {
+  const { t, locale } = useI18n();
+  const size = 20;
+  const r = size / 2 - 2.5;
+  const c = 2 * Math.PI * r;
+  const v = Math.max(0, Math.min(1, value));
+  const started = v > 0.015;
+  return (
+    <div
+      role="progressbar"
+      aria-label={t("media.scan.reading")}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(v * 100)}
+      aria-valuetext={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(v)}
+      data-scan-reading
+      className="flex items-center gap-2.5 pe-2"
+    >
+      <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden className={cn("shrink-0 -rotate-90", !started && "animate-spin")}>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" strokeOpacity={0.25} strokeWidth={2.5} />
+        <motion.circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeDasharray={c}
+          initial={false}
+          animate={{ strokeDashoffset: started ? c * (1 - v) : c * 0.75 }}
+          transition={progressSpring}
+        />
+      </svg>
+      <span className="text-[13.5px] font-medium whitespace-nowrap text-white/90">{t("media.scan.reading")}</span>
+    </div>
   );
 }
