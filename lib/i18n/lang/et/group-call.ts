@@ -47,4 +47,9 @@ export const et: Translation<typeof en> = {
   "voiceChat.joined_one": "Liitus {count} inimene",
   "voiceChat.joined_other": "Liitus {count} inimest",
   "voiceChat.noMic": "Häälvestlusega liitumiseks vajab Parley teie mikrofoni.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -78,6 +78,12 @@ async function imageToBlob(file: File, fullQuality: boolean, quality: MediaQuali
   }
 }
 
+// A live share's timing as it starts: from now, for `ms`. Called when the person shares, never while drawing.
+function liveFrom(ms: number): { until: number; at: number } {
+  const now = Date.now();
+  return { until: now + ms, at: now };
+}
+
 // One thing in the attach menu: its name, its icon and what a tap does.
 interface AttachItem {
   key: string;
@@ -1130,9 +1136,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   };
   const shareLive = (pos: { lat: number; lng: number }, ms: number) => {
     setSheet(null);
-    const now = Date.now();
     // The share's own key: the message carries it to the people it is sent to, and each position is sealed with it.
-    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: { until: now + ms, at: now }, key: newKey() }, replyToId: reply });
+    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: liveFrom(ms), key: newKey() }, replyToId: reply });
     if (id) rememberLiveShare(id);
     onCancelReply();
   };

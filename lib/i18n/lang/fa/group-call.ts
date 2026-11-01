@@ -47,4 +47,9 @@ export const fa: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} نفر پیوست",
   "voiceChat.joined_other": "{count} نفر پیوستند",
   "voiceChat.noMic": "Parley برای پیوستن به گفتگوی صوتی به میکروفون شما نیاز دارد.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

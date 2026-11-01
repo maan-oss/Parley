@@ -51,4 +51,9 @@ export const sr: Translation<typeof en> = {
   "voiceChat.joined_other": "Pridružilo se {count} osoba",
   "voiceChat.joined_few": "Pridružile su se {count} osobe",
   "voiceChat.noMic": "Parley treba pristup vašem mikrofonu da biste se pridružili glasovnom ćaskanju.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

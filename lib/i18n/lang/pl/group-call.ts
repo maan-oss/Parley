@@ -55,4 +55,9 @@ export const pl: Translation<typeof en> = {
   "voiceChat.joined_few": "Dołączyły {count} osoby",
   "voiceChat.joined_many": "Dołączyło {count} osób",
   "voiceChat.noMic": "Aby dołączyć do czatu głosowego, Parley potrzebuje dostępu do Twojego mikrofonu.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -47,4 +47,9 @@ export const it: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} persona ha partecipato",
   "voiceChat.joined_other": "{count} persone hanno partecipato",
   "voiceChat.noMic": "Parley ha bisogno del microfono per partecipare alla chat vocale.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -211,9 +211,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // first paint, since only the browser knows the phone's setting (lib/theme.ts).
   const theme = await requestTheme();
   await loadLanguage(lang);
-  // English is already in the browser's bundle. Any other language's words come with the page, so it's drawn in that
+  // The page's language comes with the page, English included (no language is in the app's code), so it's drawn in that
   // language at once.
-  const strings = lang === "en" ? undefined : stringsFor(lang);
+  const strings = stringsFor(lang);
   const { locale, dir } = languageInfo(lang);
   const jar = await cookies();
   // The zone the browser said it's in last time, so times are drawn in it from the first paint.

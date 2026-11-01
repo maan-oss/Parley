@@ -47,4 +47,9 @@ export const ko: Translation<typeof en> = {
   "voiceChat.joined_one": "{count}명 참여함",
   "voiceChat.joined_other": "{count}명 참여함",
   "voiceChat.noMic": "음성 채팅에 참여하려면 Parley에서 마이크를 사용할 수 있어야 해요.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

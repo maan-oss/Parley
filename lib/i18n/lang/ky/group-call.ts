@@ -47,4 +47,9 @@ export const ky: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} адам кошулду",
   "voiceChat.joined_other": "{count} адам кошулду",
   "voiceChat.noMic": "Үн чатына кошулуу үчүн Parley'ге микрофонуңуз керек.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

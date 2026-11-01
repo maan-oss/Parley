@@ -50,4 +50,9 @@ export const he: Translation<typeof en> = {
   "voiceChat.joined_other": "{count} הצטרפו",
   "voiceChat.joined_two": "{count} הצטרפו",
   "voiceChat.noMic": "ל-Parley נדרשת גישה למיקרופון שלך כדי להצטרף לצ'אט הקולי.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

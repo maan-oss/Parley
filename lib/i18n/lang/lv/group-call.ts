@@ -51,4 +51,9 @@ export const lv: Translation<typeof en> = {
   "voiceChat.joined_other": "Pievienojās: {count}",
   "voiceChat.joined_zero": "Pievienojās: {count}",
   "voiceChat.noMic": "Parley vajag jūsu mikrofonu, lai pievienotos balss tērzēšanai.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -59,4 +59,9 @@ export const ar: Translation<typeof en> = {
   "voiceChat.joined_few": "انضم {count} أشخاص",
   "voiceChat.joined_many": "انضم {count} شخصًا",
   "voiceChat.noMic": "يحتاج Parley إلى الميكروفون للانضمام إلى الدردشة الصوتية.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -47,4 +47,9 @@ export const ka: Translation<typeof en> = {
   "voiceChat.joined_one": "შემოუერთდა: {count}",
   "voiceChat.joined_other": "შემოუერთდა: {count}",
   "voiceChat.noMic": "ხმოვან ჩატში შემოსაერთებლად Parley-ს თქვენი მიკროფონი სჭირდება.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

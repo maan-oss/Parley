@@ -47,4 +47,9 @@ export const ml: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} പേർ ചേർന്നു",
   "voiceChat.joined_other": "{count} പേർ ചേർന്നു",
   "voiceChat.noMic": "വോയ്സ് ചാറ്റിൽ ചേരാൻ Parley-ക്ക് നിങ്ങളുടെ മൈക്രോഫോൺ ആവശ്യമാണ്.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

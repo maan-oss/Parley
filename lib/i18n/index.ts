@@ -13,50 +13,50 @@
 import { DEFAULT_LANG, LANGUAGES, languageInfo, type Lang } from "./languages";
 import { LANGUAGE_FILES } from "./files";
 import type { BaseKey, Dictionary, Vars } from "./types";
-import * as common from "./ns/common";
-import * as auth from "./ns/auth";
-import * as chats from "./ns/chats";
-import * as thread from "./ns/thread";
-import * as info from "./ns/info";
-import * as calls from "./ns/calls";
-import * as groupCall from "./ns/group-call";
-import * as settings from "./ns/settings";
-import * as setup from "./ns/setup";
-import * as status from "./ns/status";
-import * as groups from "./ns/groups";
-import * as media from "./ns/media";
-import * as errors from "./ns/errors";
-import * as notices from "./ns/notices";
-import * as meet from "./ns/meet";
-import * as history from "./ns/history";
-import * as channels from "./ns/channels";
+import type * as common from "./ns/common";
+import type * as auth from "./ns/auth";
+import type * as chats from "./ns/chats";
+import type * as thread from "./ns/thread";
+import type * as info from "./ns/info";
+import type * as calls from "./ns/calls";
+import type * as groupCall from "./ns/group-call";
+import type * as settings from "./ns/settings";
+import type * as setup from "./ns/setup";
+import type * as status from "./ns/status";
+import type * as groups from "./ns/groups";
+import type * as media from "./ns/media";
+import type * as errors from "./ns/errors";
+import type * as notices from "./ns/notices";
+import type * as meet from "./ns/meet";
+import type * as history from "./ns/history";
+import type * as channels from "./ns/channels";
 
 export { LANGUAGES, DEFAULT_LANG, LANG_COOKIE, parseLang, languageInfo, type Lang, type Direction } from "./languages";
 export type { Vars } from "./types";
 
-// English, the fallback for every language: namespace name → its strings. A key's first part is the namespace:
-// "group-call.banner.join".
-const ENGLISH = {
-  common: common.en,
-  auth: auth.en,
-  chats: chats.en,
-  thread: thread.en,
-  info: info.en,
-  calls: calls.en,
-  "group-call": groupCall.en,
-  settings: settings.en,
-  setup: setup.en,
-  status: status.en,
-  groups: groups.en,
-  media: media.en,
-  errors: errors.en,
-  notices: notices.en,
-  meet: meet.en,
-  history: history.en,
-  channels: channels.en,
+// The catalogue's shape: namespace name → its English strings, as types only. A key's first part is the namespace:
+// "group-call.banner.join". The words themselves, English included, are data (public/i18n), not code: the page's language
+// comes with the page, so the app's first download carries no catalogue at all.
+type Catalogue = {
+  common: typeof common.en;
+  auth: typeof auth.en;
+  chats: typeof chats.en;
+  thread: typeof thread.en;
+  info: typeof info.en;
+  calls: typeof calls.en;
+  "group-call": typeof groupCall.en;
+  settings: typeof settings.en;
+  setup: typeof setup.en;
+  status: typeof status.en;
+  groups: typeof groups.en;
+  media: typeof media.en;
+  errors: typeof errors.en;
+  notices: typeof notices.en;
+  meet: typeof meet.en;
+  history: typeof history.en;
+  channels: typeof channels.en;
 };
 
-type Catalogue = typeof ENGLISH;
 export type Namespace = keyof Catalogue;
 
 // The keys inside one namespace, with plural pairs ("x_one", "x_other") folded into "x".
@@ -76,12 +76,24 @@ export type Strings = Readonly<Record<string, Table>>;
 // bundles of their own, and each bundle has its own copy of this module. Keeping the map here lets a route answer in
 // a language that the start-up hook loaded, such as a data export or a refusal.
 const shared = globalThis as typeof globalThis & { __parleyStrings?: Map<Lang, Strings> };
-const loaded: Map<Lang, Strings> = (shared.__parleyStrings ??= new Map<Lang, Strings>([[DEFAULT_LANG, ENGLISH]]));
+const loaded: Map<Lang, Strings> = (shared.__parleyStrings ??= new Map<Lang, Strings>());
 
-// Each language other than English is a file of its own in public/i18n (scripts/i18n-json.mjs writes them from lib/i18n/lang),
-// named by its contents so a browser keeps it for good. The server reads them from disk; a browser fetches the one it
-// switches to (the page's own language comes with the page).
-async function readLanguage(lang: Exclude<Lang, "en">): Promise<Dict> {
+// The few words an error screen needs if it is drawn before any language has arrived (a crash at the very start).
+const RESCUE: Strings = {
+  common: {
+    "title.page": "{page} · Parley",
+    "error.title": "Something went wrong",
+    "error.text": "Parley couldn’t show this screen. Your messages are safe. Try again, and if it keeps happening, reload the page.",
+    "error.reload": "Reload the page",
+    "error.home": "Go to chats",
+    "error.code": "Error code: {code}",
+  },
+};
+
+// Each language, English included, is a file of its own in public/i18n (scripts/i18n-json.mjs writes them from lib/i18n/ns
+// and lib/i18n/lang), named by its contents so a browser keeps it for good. The server reads them from disk; a browser fetches
+// the one it switches to (the page's own language comes with the page).
+async function readLanguage(lang: Lang): Promise<Dict> {
   const name = LANGUAGE_FILES[lang];
   if (!name) throw new Error(`no strings for ${lang}`);
   if (typeof window === "undefined") {
@@ -105,7 +117,7 @@ export function loadLanguage(lang: Lang): Promise<void> {
   if (loaded.has(lang)) return Promise.resolve();
   let load = pending.get(lang);
   if (!load) {
-    load = readLanguage(lang as Exclude<Lang, "en">)
+    load = readLanguage(lang)
       .then((dict) => {
         loaded.set(lang, dict);
       })
@@ -186,6 +198,20 @@ export function t(lang: Lang, key: Key, vars?: Vars): string {
     template = lookup(tableFor(DEFAULT_LANG, area), name, DEFAULT_LANG, vars);
     from = DEFAULT_LANG;
   }
+  // A language still on its way draws in one that is here (the page's own, which came with it) rather than in keys.
+  if (template === undefined) {
+    for (const [other, strings] of loaded) {
+      template = lookup(Object.hasOwn(strings, area) ? strings[area] : undefined, name, other, vars);
+      if (template !== undefined) {
+        from = other;
+        break;
+      }
+    }
+  }
+  if (template === undefined) {
+    template = lookup(RESCUE[area], name, DEFAULT_LANG, vars);
+    from = DEFAULT_LANG;
+  }
   if (template === undefined) {
     if (process.env.NODE_ENV !== "production" && !warned.has(key)) {
       warned.add(key);
@@ -202,9 +228,14 @@ export function isKey(key: unknown): key is Key {
   if (typeof key !== "string") return false;
   const dot = key.indexOf(".");
   if (dot <= 0) return false;
-  const table = tableFor(DEFAULT_LANG, key.slice(0, dot));
+  const area = key.slice(0, dot);
   const name = key.slice(dot + 1);
-  return !!table && (Object.hasOwn(table, name) || Object.hasOwn(table, `${name}_other`));
+  // Every language holds every key, so any one that is here answers.
+  for (const strings of loaded.values()) {
+    const table = Object.hasOwn(strings, area) ? strings[area] : undefined;
+    if (table) return Object.hasOwn(table, name) || Object.hasOwn(table, `${name}_other`);
+  }
+  return false;
 }
 
 // t with the language filled in.

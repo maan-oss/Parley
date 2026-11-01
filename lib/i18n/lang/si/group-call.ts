@@ -47,4 +47,9 @@ export const si: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} දෙනෙක් එක් වුණා",
   "voiceChat.joined_other": "{count} දෙනෙක් එක් වුණා",
   "voiceChat.noMic": "හඬ චැට් එකට එක්වීමට Parley හට ඔබේ මයික්‍රොෆෝනය අවශ්‍යයි.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

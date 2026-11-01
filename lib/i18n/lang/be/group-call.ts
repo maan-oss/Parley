@@ -60,4 +60,9 @@ export const be: Translation<typeof en> = {
   "voiceChat.joined_few": "Далучыліся {count} чалавекі",
   "voiceChat.joined_many": "Далучыліся {count} чалавек",
   "voiceChat.noMic": "Parley патрэбны доступ да мікрафона, каб далучыцца да галасавога чата.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

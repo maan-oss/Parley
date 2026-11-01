@@ -51,4 +51,9 @@ export const ro: Translation<typeof en> = {
   "voiceChat.joined_other": "{count} de persoane s-au alăturat",
   "voiceChat.joined_few": "{count} persoane s-au alăturat",
   "voiceChat.noMic": "Parley are nevoie de microfonul dumneavoastră ca să intrați în chatul vocal.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

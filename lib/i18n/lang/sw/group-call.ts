@@ -47,4 +47,9 @@ export const sw: Translation<typeof en> = {
   "voiceChat.joined_one": "Mtu {count} alijiunga",
   "voiceChat.joined_other": "Watu {count} walijiunga",
   "voiceChat.noMic": "Parley inahitaji maikrofoni yako ili ujiunge na gumzo la sauti.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

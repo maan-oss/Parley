@@ -50,5 +50,10 @@ export const en = {
   "voiceChat.ended": "Voice chat ended",
   "voiceChat.joined_one": "{count} joined",
   "voiceChat.joined_other": "{count} joined",
+  "voiceChat.raiseHand": "Raise hand",
+  "voiceChat.lowerHand": "Lower hand",
+  "voiceChat.handUp": "Hand raised",
+  "voiceChat.react": "React",
+  "voiceChat.reactWith": "React with {emoji}",
   "voiceChat.noMic": "Parley needs your microphone to join the voice chat.",
 } satisfies Messages;

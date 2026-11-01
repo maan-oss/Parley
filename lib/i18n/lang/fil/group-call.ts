@@ -47,4 +47,9 @@ export const fil: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} ang sumali",
   "voiceChat.joined_other": "{count} ang sumali",
   "voiceChat.noMic": "Kailangan ng Parley ang iyong mikropono para makasali sa voice chat.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -33,6 +33,16 @@ for (const code of fs.readdirSync(langDir).sort()) {
   fs.writeFileSync(path.join(outDir, name), json);
   files[code] = name;
 }
+// English, from lib/i18n/ns: the same shape, one file like the others.
+{
+  const dict = {};
+  const nsDir = path.join(root, "lib/i18n/ns");
+  for (const f of fs.readdirSync(nsDir).sort()) if (f.endsWith(".ts")) dict[f.replace(/\.ts$/, "")] = load(path.join(nsDir, f));
+  const json = JSON.stringify(dict);
+  const hash = crypto.createHash("sha256").update(json).digest("hex").slice(0, 12);
+  fs.writeFileSync(path.join(outDir, `en.${hash}.json`), json);
+  files.en = `en.${hash}.json`;
+}
 const lines = Object.entries(files).map(([code, name]) => `  ${JSON.stringify(code)}: ${JSON.stringify(name)},`);
 fs.writeFileSync(
   path.join(root, "lib/i18n/files.ts"),

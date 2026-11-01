@@ -4,7 +4,9 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AudioLines, Maximize2, Mic, MicOff, PhoneOff } from "lucide-react";
+import { AudioLines, Hand, Maximize2, Mic, MicOff, PhoneOff } from "lucide-react";
+import { CALL_REACTIONS } from "@/lib/protocol";
+import type { CallReaction } from "./call-controller";
 import { cn } from "@/lib/cn";
 import type { Translate } from "@/lib/i18n";
 import type { Chat, Id } from "@/lib/types";
@@ -103,6 +105,8 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
 
   if (!live) return null;
   const members = (live.members ?? []).filter((id) => id !== state.me.id);
+  // The latest reaction from each person, while it floats.
+  const reactionOf = (from: string) => [...group.reactions].reverse().find((r) => r.from === from);
   const names = members.map((id) => firstName(state.users[id]?.name ?? t("common.unknown")));
 
   const join = async () => {
@@ -187,14 +191,29 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
       <AnimatePresence initial={false}>
         {here && (
           <motion.div key="in" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+            {/* Raised hands come first, so whoever is waiting to speak is seen at once; each person's latest reaction floats
+                up from their picture. */}
             <ul className="flex gap-3 overflow-x-auto px-3.5 pt-1 pb-3 [scrollbar-width:none]" aria-label={t("group-call.voiceChat.people")}>
-              <Speaker id={state.me.id} name={t("group-call.voiceChat.you")} fullName={state.me.name} hue={state.me.hue} photo={state.me.photo} stream={group.localStream} muted={group.muted} />
-              {group.peers.map((p) => {
+              <Speaker id={state.me.id} name={t("group-call.voiceChat.you")} fullName={state.me.name} hue={state.me.hue} photo={state.me.photo} stream={group.localStream} muted={group.muted} hand={group.hand} reaction={reactionOf("me")} />
+              {[...group.peers].sort((a, b) => Number(b.hand) - Number(a.hand)).map((p) => {
                 const u = state.users[p.id];
                 const name = u?.name ?? t("common.unknown");
-                return <Speaker key={p.id} id={p.id} name={firstName(name)} fullName={name} hue={u?.hue ?? 200} photo={u?.photo} stream={p.stream} muted={p.muted} connecting={!p.connected && !p.failed} />;
+                return <Speaker key={p.id} id={p.id} name={firstName(name)} fullName={name} hue={u?.hue ?? 200} photo={u?.photo} stream={p.stream} muted={p.muted} hand={p.hand} reaction={reactionOf(p.id)} connecting={!p.connected && !p.failed} />;
               })}
             </ul>
+            <div className="flex items-center justify-center gap-1 px-3 pb-1.5" role="group" aria-label={t("group-call.voiceChat.react")}>
+              {CALL_REACTIONS.map((emoji) => (
+                <button
+                  key={emoji}
+                  type="button"
+                  onClick={() => controller.react(emoji)}
+                  aria-label={t("group-call.voiceChat.reactWith", { emoji })}
+                  className="emoji-text grid size-9 place-items-center rounded-full text-[19px] transition-transform hover:bg-foreground/[0.06] active:scale-90"
+                >
+                  {emoji}
+                </button>
+              ))}
+            </div>
             <div className="flex gap-2.5 border-t border-foreground/[0.07] px-3 py-2.5">
               <button
                 type="button"
@@ -207,6 +226,19 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
               >
                 {group.muted ? <MicOff size={17} aria-hidden /> : <Mic size={17} aria-hidden />}
                 {group.muted ? t("group-call.voiceChat.unmute") : t("group-call.voiceChat.mute")}
+              </button>
+              <button
+                type="button"
+                onClick={() => controller.toggleHand()}
+                aria-pressed={group.hand}
+                aria-label={group.hand ? t("group-call.voiceChat.lowerHand") : t("group-call.voiceChat.raiseHand")}
+                title={group.hand ? t("group-call.voiceChat.lowerHand") : t("group-call.voiceChat.raiseHand")}
+                className={cn(
+                  "grid size-10 shrink-0 place-items-center rounded-full transition-[transform,background-color] active:scale-[0.94]",
+                  group.hand ? "bg-[#f5b400] text-[#1f1d1a]" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]",
+                )}
+              >
+                <Hand size={18} aria-hidden />
               </button>
               <button
                 type="button"
@@ -224,8 +256,31 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
   );
 }
 
-// One person in the voice chat: their picture, a ring round it while they speak, and a mark when they're muted.
-function Speaker({ id, name, fullName, hue, photo, stream, muted, connecting = false }: { id: Id; name: string; fullName: string; hue: number; photo?: string; stream: MediaStream | null | undefined; muted: boolean; connecting?: boolean }) {
+// One person in the voice chat: their picture, a ring round it while they speak, a mark when they're muted, a hand when it's
+// raised, and their reaction floating up for a moment.
+function Speaker({
+  id,
+  name,
+  fullName,
+  hue,
+  photo,
+  stream,
+  muted,
+  hand = false,
+  reaction,
+  connecting = false,
+}: {
+  id: Id;
+  name: string;
+  fullName: string;
+  hue: number;
+  photo?: string;
+  stream: MediaStream | null | undefined;
+  muted: boolean;
+  hand?: boolean;
+  reaction?: CallReaction;
+  connecting?: boolean;
+}) {
   const { t } = useI18n();
   const speaking = useSpeaking(stream, muted);
   return (
@@ -239,6 +294,36 @@ function Speaker({ id, name, fullName, hue, photo, stream, muted, connecting = f
             <MicOff size={11} strokeWidth={2.4} />
           </span>
         )}
+        <AnimatePresence>
+          {hand && (
+            <motion.span
+              key="hand"
+              initial={{ scale: 0, rotate: -30 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0 }}
+              transition={spring}
+              className="absolute -end-1 -top-1 grid size-5 place-items-center rounded-full bg-[#f5b400] text-[#1f1d1a] ring-2 ring-(--glass-strong)"
+              role="img"
+              aria-label={t("group-call.voiceChat.handUp")}
+              data-hand
+            >
+              <Hand size={11} strokeWidth={2.4} />
+            </motion.span>
+          )}
+          {reaction && (
+            <motion.span
+              key={reaction.id}
+              initial={{ opacity: 0, y: 6, scale: 0.6 }}
+              animate={{ opacity: 1, y: -18, scale: 1 }}
+              exit={{ opacity: 0, y: -30 }}
+              transition={spring}
+              className="emoji-text pointer-events-none absolute start-1/2 top-0 -translate-x-1/2 text-[20px] rtl:translate-x-1/2"
+              aria-hidden
+            >
+              {reaction.emoji}
+            </motion.span>
+          )}
+        </AnimatePresence>
       </span>
       <span className="w-full truncate text-center text-[12px] leading-tight" dir="auto">
         {name}

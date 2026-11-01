@@ -85,7 +85,7 @@ function applyLanguage(lang: Lang) {
 
 // At the root of every page (app/layout.tsx). `initial` is the language the server drew the page in
 // (lib/server/language.ts), so the first paint and hydration agree.
-// `strings` are the page's language, sent by the server when it isn't English, so the first paint is in that language
+// `strings` are the page's language, sent by the server with the page (English too), so the first paint is in that language
 // without another download. A language switched to later loads first, then the page turns to it.
 export function I18nProvider({ initial, strings, timeZone, children }: { initial: Lang; strings?: Strings; timeZone?: string; children: ReactNode }) {
   if (strings) addStrings(initial, strings);

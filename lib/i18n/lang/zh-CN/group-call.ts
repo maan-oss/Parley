@@ -47,4 +47,9 @@ export const zhCN: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} 人加入了",
   "voiceChat.joined_other": "{count} 人加入了",
   "voiceChat.noMic": "Parley 需要使用你的麦克风才能加入语音聊天。",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

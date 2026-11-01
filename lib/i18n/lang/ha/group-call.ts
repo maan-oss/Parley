@@ -47,4 +47,9 @@ export const ha: Translation<typeof en> = {
   "voiceChat.joined_one": "Mutum {count} ya shiga",
   "voiceChat.joined_other": "Mutane {count} sun shiga",
   "voiceChat.noMic": "Parley na buƙatar makirufonku don shiga hirar murya.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

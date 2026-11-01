@@ -47,4 +47,9 @@ export const zhTW: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} 人加入",
   "voiceChat.joined_other": "{count} 人加入",
   "voiceChat.noMic": "Parley 需要使用你的麥克風才能加入語音聊天。",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -47,4 +47,9 @@ export const rw: Translation<typeof en> = {
   "voiceChat.joined_one": "Umuntu {count} yinjiye",
   "voiceChat.joined_other": "Abantu {count} binjiye",
   "voiceChat.noMic": "Parley ikeneye mikoro yawe kugira ngo winjire mu kiganiro cy’amajwi.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

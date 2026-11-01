@@ -47,4 +47,9 @@ export const el: Translation<typeof en> = {
   "voiceChat.joined_one": "Συμμετείχε {count} άτομο",
   "voiceChat.joined_other": "Συμμετείχαν {count} άτομα",
   "voiceChat.noMic": "Το Parley χρειάζεται το μικρόφωνό σας για να συμμετάσχετε στη φωνητική συνομιλία.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

@@ -47,4 +47,9 @@ export const lo: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} ຄົນເຂົ້າຮ່ວມ",
   "voiceChat.joined_other": "{count} ຄົນເຂົ້າຮ່ວມ",
   "voiceChat.noMic": "Parley ຕ້ອງການໄມໂຄຣໂຟນຂອງທ່ານເພື່ອເຂົ້າຮ່ວມແຊັດສຽງ.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };

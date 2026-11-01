@@ -47,4 +47,9 @@ export const af: Translation<typeof en> = {
   "voiceChat.joined_one": "{count} het aangesluit",
   "voiceChat.joined_other": "{count} het aangesluit",
   "voiceChat.noMic": "Parley het u mikrofoon nodig om by die stemklets aan te sluit.",
+  "voiceChat.raiseHand": "Raise hand", // en
+  "voiceChat.lowerHand": "Lower hand", // en
+  "voiceChat.handUp": "Hand raised", // en
+  "voiceChat.react": "React", // en
+  "voiceChat.reactWith": "React with {emoji}", // en
 };
