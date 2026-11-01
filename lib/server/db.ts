@@ -139,6 +139,8 @@ export const SCHEMA = `
   -- their contacts started, 'group' for a group someone outside their contacts added them to. Null once they accept,
   -- reply or stay, and for everything made before screening existed. screen_by is who started or added, screen_at when;
   -- once the member says yes, screen_at keeps when they did (contacts.ts, knownBefore: a call's screen-share warning).
+  -- A supervised teen's membership can also be 'held' (a chat someone new started, waiting for the parent's yes, which the
+  -- teen isn't sent) or 'declined' (the parent said no; nothing more reaches the teen there). See lib/server/family.ts.
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen TEXT;
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_by TEXT;
   ALTER TABLE chat_members ADD COLUMN IF NOT EXISTS screen_at BIGINT;
@@ -723,6 +725,68 @@ export const SCHEMA = `
     reporter_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     created_at BIGINT NOT NULL,
     PRIMARY KEY (channel_id, reporter_id)
+  );
+
+  -- Family supervision (lib/family.ts, lib/server/family.ts). A parent's one-time code for linking a teen's account: only
+  -- its hash is kept, it works once, and it runs out after 15 minutes.
+  CREATE TABLE IF NOT EXISTS family_codes (
+    code_hash TEXT PRIMARY KEY,
+    parent_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at BIGINT NOT NULL,
+    expires_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS family_codes_parent ON family_codes(parent_id);
+
+  -- One row per supervised account: a teen has one parent, and a parent may supervise several teens. state is 'pending'
+  -- once the teen has used the code and said yes, and 'active' once the parent confirms too. rules is the parent's choices
+  -- (FamilyRules) as JSON. end_asked_at: when the teen asked to end it, which ends it by itself a week later. zone: the
+  -- teen's device time zone, for quiet hours, as their browser last said.
+  CREATE TABLE IF NOT EXISTS family_links (
+    teen_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    parent_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    state TEXT NOT NULL,
+    rules TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    confirmed_at BIGINT,
+    end_asked_at BIGINT,
+    zone TEXT
+  );
+  CREATE INDEX IF NOT EXISTS family_links_parent ON family_links(parent_id);
+
+  -- What waits for the parent's yes or no: someone new asking to message the teen ('message', chat_id is their one-to-one
+  -- chat, where the teen's membership is held) or someone adding the teen to a group ('group'; key_envelope is the group's
+  -- key as it came for the teen's devices, kept until the teen is added). The teen's membership of a held chat is
+  -- chat_members.screen = 'held', and 'declined' once the parent says no.
+  CREATE TABLE IF NOT EXISTS family_asks (
+    id TEXT PRIMARY KEY,
+    teen_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    from_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    key_envelope TEXT,
+    created_at BIGINT NOT NULL,
+    UNIQUE (teen_id, kind, chat_id)
+  );
+  CREATE INDEX IF NOT EXISTS family_asks_teen ON family_asks(teen_id);
+
+  -- Messages sent to a teen in a chat held for the parent's yes, as the teen's own copy (sealed to their devices). They go
+  -- to the teen if the parent says yes, and are deleted if they say no.
+  CREATE TABLE IF NOT EXISTS family_held (
+    teen_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    json TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (teen_id, id)
+  );
+  CREATE INDEX IF NOT EXISTS family_held_chat ON family_held(teen_id, chat_id, created_at);
+
+  -- The largest of the group sizes (30, 100, 250) the parent has been told a group the teen is in reached.
+  CREATE TABLE IF NOT EXISTS family_marks (
+    teen_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    mark BIGINT NOT NULL,
+    PRIMARY KEY (teen_id, chat_id)
   );
 
 `;

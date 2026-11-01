@@ -11,6 +11,7 @@ import { sweepAttempts } from "./security";
 import { sweepGuests } from "./guests";
 import { inAnyCall } from "./calls";
 import { sweepGroupData } from "./sender-keys";
+import { sweepFamily } from "./family";
 import type { State } from "../types";
 
 // Reminders for scheduled calls: five minutes before, and for ten minutes after the start time. Reminders to call
@@ -135,6 +136,12 @@ export function startScheduler() {
         await sweepStatuses();
       } catch (err) {
         console.error("status sweep", err);
+      }
+      // Family links a week past the teen's request to end them, and ones never confirmed (lib/server/family.ts).
+      try {
+        await sweepFamily();
+      } catch (err) {
+        console.error("family sweep", err);
       }
       try {
         await sweepStaleUploads();

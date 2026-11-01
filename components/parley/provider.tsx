@@ -7,6 +7,8 @@ import { setPageTheme } from "@/lib/theme";
 import { useOffline } from "next/offline";
 import { keepUnsent, reduce, type Op } from "@/lib/ops";
 import { mergeSettings } from "@/lib/settings-merge";
+import { quietNow, supervisedBy } from "@/lib/family";
+import { familyClock } from "@/app/family-actions";
 import type { ServerEvent, TypingKind } from "@/lib/protocol";
 import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { messagePreview } from "@/lib/preview";
@@ -160,7 +162,9 @@ const RequestsCtx = createContext(0);
 // The settings and Meet people's profile alone, for the parts of every message bubble that read a setting (media
 // auto-download, translations): they change far less often than the rest of the state. `powerSave` is whether Power
 // saving is on now on this device (components/parley/power.tsx).
-type Prefs = Pick<State, "settings" | "meet"> & { powerSave: boolean };
+// `strangerChats`: for a supervised teen, the chats whose people aren't their contacts yet (a message request, a group on
+// its safety card), where media never loads by itself (lib/family.ts). Empty for everyone else.
+type Prefs = Pick<State, "settings" | "meet"> & { powerSave: boolean; strangerChats: ReadonlySet<Id> };
 const PrefsCtx = createContext<Prefs | null>(null);
 
 export function usePrefs(): Prefs {
@@ -906,6 +910,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       const lang = s.settings.language;
       // A message request, or a group still on its safety card, is silent until the person decides, mentions and all.
       if (chat.screen) return;
+      // A supervised teen's quiet hours, on this device's clock: no sound and no alert (lib/family.ts).
+      if (quietNow(s.family)) return;
       const mention = mentionsUser(m, s.me.id);
       // A muted chat makes no sound and shows no alert until its mute runs out.
       if (isMuted(chat) && mention !== "direct") return;
@@ -1708,7 +1714,23 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     [state, act, refresh, syncDelta, confirmed, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, user, chat, markRead, controller, groupController, listView, lockedOpen],
   );
 
-  const prefs = useMemo<Prefs>(() => ({ settings: state.settings, meet: state.meet, powerSave }), [state.settings, state.meet, powerSave]);
+  // Kept as a joined list of ids, so the set (and every bubble that reads it) changes only when the chats in it do.
+  const supervised = !!supervisedBy(state.family);
+  const strangerKey = supervised ? state.chats.filter((c) => c.screen).map((c) => c.id).join(",") : "";
+  const strangerChats = useMemo<ReadonlySet<Id>>(() => new Set(strangerKey ? strangerKey.split(",") : []), [strangerKey]);
+  const prefs = useMemo<Prefs>(() => ({ settings: state.settings, meet: state.meet, powerSave, strangerChats }), [state.settings, state.meet, powerSave, strangerChats]);
+
+  // A supervised teen's browser says which time zone its clock is in, so their quiet hours fall at the right hours for the
+  // alerts the server sends while Parley is closed (lib/server/family-rules.ts quietFor).
+  const quietSet = !!supervisedBy(state.family)?.rules.quiet;
+  useEffect(() => {
+    if (!quietSet) return;
+    try {
+      void familyClock(Intl.DateTimeFormat().resolvedOptions().timeZone).catch(() => {});
+    } catch {
+      // A browser that won't say its zone keeps the one it gave when the account joined the family.
+    }
+  }, [quietSet]);
 
   return (
     <Ctx.Provider value={value}>

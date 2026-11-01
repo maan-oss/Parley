@@ -22,7 +22,8 @@ type Problem = Pick<Failure, "error" | "code" | "vars">;
 export type QrTab = "mine" | "scan";
 
 // The address a scanned code opens, when it is one of Parley's own links on this server: a contact link, a group's
-// invite link (with its key after #), a call link, or the older Share contact link. Anything else is not Parley's.
+// invite link (with its key after #), a call link, a parent's family code (Settings → Family, components/parley/family.tsx),
+// or the older Share contact link. Anything else is not Parley's.
 export function parleyPath(text: string): string | null {
   let url: URL;
   try {
@@ -35,6 +36,8 @@ export function parleyPath(text: string): string | null {
   if (/^\/add\/[A-Za-z0-9_-]{20,64}$/.test(path)) return path;
   if (/^\/join\/[A-Za-z0-9_-]+$/.test(path)) return `${path}${url.hash}`;
   if (/^\/call-link\/[A-Za-z0-9_-]+$/.test(path)) return path;
+  const join = url.searchParams.get("join");
+  if (path === "/settings/family" && join && /^\d{6}$/.test(join)) return `/settings/family?join=${join}`;
   const q = url.searchParams.get("q");
   if (path === "/new/chat" && q) return `/new/chat?q=${encodeURIComponent(q.slice(0, 64))}`;
   return null;

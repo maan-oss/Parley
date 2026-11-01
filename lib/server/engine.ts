@@ -7,7 +7,9 @@ import { emit } from "./bus";
 import { saveMeet } from "./meet-profile";
 import { applyOps, applyOpsAt, readDoc } from "./docs";
 import { userFor, userRow, usersFor } from "./accounts";
-import { addToContacts, audienceOf, contactListOf, mayAddToGroups, mayMessage } from "./contacts";
+import { addToContacts, audienceOf, contactListOf, groupGate, mayAddToGroups, mayMessage, messageGate } from "./contacts";
+import { heldIn, meetAllowed, supervisionOf } from "./family-rules";
+import { familyRefuses } from "../family";
 import {
   STATUS_SETTING_KEYS,
   deleteStatus,
@@ -56,6 +58,10 @@ import { darkHoursOk, isThemeMode } from "../theme";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isBubbleChoice } from "../bubbles";
 import { isPhotoWallpaper } from "../look";
+
+// Family supervision's requests, holds and alerts (lib/server/family.ts). That module writes with this one's `send`, so it
+// is loaded when first needed rather than imported, and the two don't import each other.
+const familyHooks = () => import("./family");
 
 // ----- Chat and membership lookups (the authoritative copy lives in Postgres) -----
 
@@ -363,7 +369,7 @@ async function usersOp(viewer: string, ids: string[]): Promise<Op[]> {
 }
 
 // Ops that bring a viewer up to date on one chat: the people in it, and the chat itself.
-async function chatOps(viewer: string, chatId: string, messages: Message[] = []): Promise<Op[]> {
+export async function chatOps(viewer: string, chatId: string, messages: Message[] = []): Promise<Op[]> {
   const row = await chatRow(chatId);
   if (!row) return [];
   const members = await memberIds(chatId);
@@ -372,7 +378,7 @@ async function chatOps(viewer: string, chatId: string, messages: Message[] = [])
 
 // A system line: a key in the notices namespace and its values, which each reader's screen puts into their
 // own language (lib/notices.ts). The body keeps the English, for copies that can't read the notice.
-type Line = { key: NoticeKey; vars?: NoticeVars };
+export type Line = { key: NoticeKey; vars?: NoticeVars };
 
 function lineFields(line: Line): Pick<Message, "body" | "meta"> {
   const n = notice(line.key, line.vars);
@@ -380,8 +386,14 @@ function lineFields(line: Line): Pick<Message, "body" | "meta"> {
 }
 
 // The same line (same id), worded for one reader.
-function withLine(base: Message, line: Line): Message {
+export function withLine(base: Message, line: Line): Message {
   return { ...base, ...lineFields(line) };
+}
+
+// A system line into one person's copy of a chat, bringing the chat to them first if their copy doesn't have it (they
+// removed it from their list, say).
+export async function insertLine(viewer: string, chatId: string, message: Message, bumpUnread: boolean): Promise<void> {
+  await send(viewer, [...((await hasChat(viewer, chatId)) ? [] : await chatOps(viewer, chatId)), { type: "insert", message, bumpUnread }]);
 }
 
 // One system line, worded for each person: "You changed…" for whoever did it, "Ada changed…" for everyone
@@ -390,7 +402,7 @@ function lineFor(base: Message, actor: string, viewer: string, line: (you: boole
   return withLine(base, line(viewer === actor));
 }
 
-function systemMessage(chatId: string, senderId: string, line: Line): Message {
+export function systemMessage(chatId: string, senderId: string, line: Line): Message {
   return {
     id: randomUUID(),
     chatId,
@@ -488,8 +500,17 @@ async function copyFor(message: Message, userId: string): Promise<Message> {
   return { ...message, cipher: envelopeFor(envelope, await ownersOf(Object.keys(envelope.c)), userId) };
 }
 
-async function deliverMessage(actor: string, chatId: string, message: Message, clientId: string) {
+// The members of a chat that what happens in it may reach: all of them, but a supervised teen whose membership waits for their
+// parent's yes, or who the parent said no for (lib/server/family.ts). Edits, reactions, pins, live locations and typing go
+// to these only, so nothing of a held chat reaches the teen's devices.
+async function reachable(chatId: string): Promise<string[]> {
+  const [members, held] = await Promise.all([memberIds(chatId), heldIn(chatId)]);
+  return held.size ? members.filter((id) => !held.has(id)) : members;
+}
+
+async function deliverMessage(actor: string, chatId: string, message: Message, clientId: string, known?: Map<string, "held" | "declined">) {
   const members = await memberIds(chatId);
+  const held = known ?? (await heldIn(chatId));
   const sent: Message = { ...message, senderId: actor, ticks: "sent" };
 
   // The sender's own copy: already on screen, so skip the tab that sent it.
@@ -505,6 +526,13 @@ async function deliverMessage(actor: string, chatId: string, message: Message, c
   let reached = false;
   for (const m of members) {
     if (m === actor) continue;
+    // A supervised teen's chat waiting for their parent's yes: their copy is kept aside until the parent decides, and nothing
+    // goes to their devices. One the parent said no to keeps nothing.
+    const hold = held.get(m);
+    if (hold) {
+      if (hold === "held" && !quiet) await (await familyHooks()).holdMessage(m, chatId, await copyFor(sent, m));
+      continue;
+    }
     const ops: Op[] = [
       ...((await hasChat(m, chatId)) ? [] : await chatOps(m, chatId)),
       ...(await contactOps(m, sent)),
@@ -633,6 +661,9 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   const refused = await sendRefusal(actor, m.chatId);
   if (refused) return failure(refused);
   const row = (await chatRow(m.chatId)) as ChatRow;
+  // A chat held for a supervised teen's parent isn't on the teen's screens: nothing is sent into it from their side.
+  const held = await heldIn(row.id);
+  if (held.has(actor)) return failure("chats.notMember");
   // What only the server sets: a new message starts unstarred, unreacted, unedited, undeleted and unpinned, whatever the
   // browser sent. Its time is checked (see sentAt).
   const message: Message = {
@@ -709,7 +740,7 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   if (group && !(await keepGroupMessage(message, group))) return failure("sync.failed");
   // Replying to a message request accepts it, and writing in a group on its safety card is choosing to stay.
   if (await screenKindOf(row.id, actor)) await endScreen(actor, row.id);
-  await deliverMessage(actor, row.id, message, clientId);
+  await deliverMessage(actor, row.id, message, clientId, held);
   return { ok: true };
 }
 
@@ -874,7 +905,7 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     if (!checked.ok) return checked;
     if (!(await keepGroupMessage({ ...found.message, chatId: found.chatId }, checked.envelope, true))) return failure("sync.failed");
     const copy: Op = { type: "edit", messageId: op.messageId, body: "", cipher: groupCipherOf(checked.envelope) };
-    for (const m of await memberIds(found.chatId)) await send(m, [copy], m === actor ? clientId : undefined);
+    for (const m of await reachable(found.chatId)) await send(m, [copy], m === actor ? clientId : undefined);
     return { ok: true };
   }
   if (op.type === "edit" && op.cipher !== undefined) {
@@ -883,7 +914,7 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
     if (!checked.ok) return failure(checked.code);
     // A group message edited by a browser that seals per device: its old sealed copy goes, since every copy now holds the edit.
     if (isGroupCipher(found.message.cipher)) await dropGroupMessage(op.messageId, found.chatId);
-    for (const m of await memberIds(found.chatId)) {
+    for (const m of await reachable(found.chatId)) {
       const copy: Op = { ...op, body: "", cipher: envelopeFor(checked.envelope, checked.owners, m) };
       await send(m, [copy], m === actor ? clientId : undefined);
     }
@@ -897,11 +928,15 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
       : op.type === "react" || op.type === "vote" || op.type === "rsvp" || op.type === "payState"
         ? { ...op, userId: actor }
         : op;
-  for (const m of await memberIds(found.chatId)) {
+  for (const m of await reachable(found.chatId)) {
     await send(m, [shared], m === actor ? clientId : undefined);
   }
-  // A group message deleted for everyone takes its one sealed copy with it.
-  if (op.type === "delete" && op.forEveryone) await dropGroupMessage(messageId, found.chatId);
+  // A group message deleted for everyone takes its one sealed copy with it, and a copy held for a supervised teen's parent
+  // goes too, so the teen never gets what was taken back.
+  if (op.type === "delete" && op.forEveryone) {
+    await dropGroupMessage(messageId, found.chatId);
+    await run("DELETE FROM family_held WHERE chat_id = ? AND id = ?", [found.chatId, messageId]);
+  }
   // A new reaction (not taking one back) can alert the sender of the message, if their Reactions alerts are on.
   if (op.type === "react") {
     // A sealed pick that isn't a taking back alerts without the emoji, which the server never sees.
@@ -949,7 +984,7 @@ async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" 
     if (now - live.at < LIVE_MIN_GAP_MS) return { ok: true };
     shared = { type: "liveLocation", messageId: op.messageId, lat, lng, at: now };
   }
-  for (const m of await memberIds(found.chatId)) await send(m, [shared], m === actor ? clientId : undefined);
+  for (const m of await reachable(found.chatId)) await send(m, [shared], m === actor ? clientId : undefined);
   return { ok: true };
 }
 
@@ -1255,6 +1290,7 @@ async function commitRemoveMember(actor: string, op: Extract<Op, { type: "remove
   for (const m of remaining) {
     await send(m, [...(await usersOp(m, [op.userId])), { type: "removeMember", chatId: row.id, userId: op.userId, message: lineFor(base, actor, m, line) }]);
   }
+  await (await familyHooks()).membersChanged(row.id, [], [{ id: op.userId, how: "removed" }]);
   return { ok: true };
 }
 
@@ -1434,6 +1470,25 @@ export async function changeHandle(actor: string, raw: string): Promise<Result &
   return { ok: true, handle, nextChangeAt: now + HANDLE_COOLDOWN };
 }
 
+// Saves a change to a person's settings (already checked) and makes it take effect at once. Used for the person's own changes,
+// and for the settings a parent's family rules set on a supervised teen (lib/server/family.ts).
+export async function applySettings(actor: string, patch: SettingsPatch, clientId?: string): Promise<void> {
+  const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in patch);
+  const statusChange = STATUS_SETTING_KEYS.some((k) => k in patch);
+  const statusBefore = statusChange ? await statusRule(actor) : null;
+  await send(actor, [{ type: "settings", patch }], clientId);
+  // A status privacy change applies to updates already shared: people it now leaves out lose them at once,
+  // and people it now lets in get them.
+  if (statusBefore) await statusAudienceChanged(actor, statusBefore);
+  // A privacy change takes effect at once: everyone who has this person on screen gets their view again.
+  if (privacy.length) for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
+  // Hiding your own last seen also hides other people's from you, so your own view is refreshed too.
+  if ("lastSeen" in patch) {
+    const known = Object.keys((await readDoc(actor))?.users ?? {}).filter((id) => id !== actor);
+    await send(actor, await usersOp(actor, known));
+  }
+}
+
 // ----- Generic commit: the single entry point for changes made in the browser -----
 
 export async function commitOp(actor: string, op: Op, clientId: string): Promise<Result> {
@@ -1580,7 +1635,8 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
         await ensureDirectChat(actor, partner);
       }
       await send(actor, [{ type: "schedule", call: { ...call, note } }]);
-      await send(partner, [{ type: "schedule", call: { ...call, userId: actor, note } }]);
+      // A supervised teen whose chat with this person waits for their parent's yes gets nothing of it (lib/server/family.ts).
+      if (!(await heldIn(directId(actor, partner))).has(partner)) await send(partner, [{ type: "schedule", call: { ...call, userId: actor, note } }]);
       return { ok: true };
     }
 
@@ -1624,7 +1680,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       } else {
         shared = { type: "pin", messageId: op.messageId, value: false, at: op.at };
       }
-      for (const m of await memberIds(found.chatId)) await send(m, [shared]);
+      for (const m of await reachable(found.chatId)) await send(m, [shared]);
       return { ok: true };
     }
 
@@ -1643,23 +1699,17 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
       const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch);
       if (bad) return failure(bad);
-      const statusChange = STATUS_SETTING_KEYS.some((k) => k in op.patch);
-      const statusBefore = statusChange ? await statusRule(actor) : null;
-      await send(actor, [op], clientId);
-      // A status privacy change applies to updates already shared: people it now leaves out lose them at once,
-      // and people it now lets in get them.
-      if (statusBefore) await statusAudienceChanged(actor, statusBefore);
-      // A privacy change takes effect at once: everyone who has this person on screen gets their view again.
-      if (privacy.length) for (const c of await audienceOf(actor)) await send(c, await usersOp(c, [actor]));
-      // Hiding your own last seen also hides other people's from you, so your own view is refreshed too.
-      if ("lastSeen" in op.patch) {
-        const known = Object.keys((await readDoc(actor))?.users ?? {}).filter((id) => id !== actor);
-        await send(actor, await usersOp(actor, known));
-      }
+      // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
+      // them, from their own Family screen (lib/server/family.ts setRules).
+      const sup = await supervisionOf(actor);
+      if (sup && familyRefuses(sup.rules, op.patch)) return failure("settings.setByParent");
+      await applySettings(actor, op.patch, clientId);
       return { ok: true };
     }
 
     case "meet": {
+      // Meet people is off for a supervised teen unless their parent turned it on.
+      if (!(await meetAllowed(actor))) return failure("family.meetOff");
       const saved = await saveMeet(actor, op.patch);
       if (!saved.ok) return saved;
       await send(actor, [{ type: "meet", patch: saved.profile }], clientId);
@@ -1859,18 +1909,24 @@ export async function ensureDirectChat(a: string, b: string, consent = false): P
       return id;
     }
     const request = !consent && (await startsScreened(b, a));
+    // A supervised teen whose parent approves new people: the chat waits for the parent, and `b` isn't sent it until then
+    // (lib/server/family.ts). The person who started it sees an ordinary chat, as with anyone who hasn't read it yet.
+    const hold = request && (await messageGate(b, a)) === "hold";
     const statusesBefore = await statusPairBefore(a, b);
     await run("INSERT INTO chats (id, kind, name, description, hue, community_id, created_by, created_at) VALUES (?, 'direct', '', '', 0, NULL, ?, ?)", [id, a, now]);
     await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [id, a, now]);
     await run(
       "INSERT INTO chat_members (chat_id, user_id, role, joined_at, screen, screen_by, screen_at) VALUES (?, ?, 'member', ?, ?, ?, ?) ON CONFLICT (chat_id, user_id) DO NOTHING",
-      [id, b, now, ...screenColumns(request ? "request" : null, a, now)],
+      [id, b, now, ...(hold ? ["held", a, now] : screenColumns(request ? "request" : null, a, now))],
     );
     await send(a, await chatOps(a, id));
-    await send(b, await chatOps(b, id));
+    if (!hold) await send(b, await chatOps(b, id));
     // A new one-to-one chat makes them each other's contacts, so their status updates show at once. A request makes `b` a
     // contact of `a` only, until `b` accepts.
     await statusPairChanged(a, b, statusesBefore);
+    // A supervised teen's parent hears of a message request, or is asked about a held one.
+    if (hold) await (await familyHooks()).heldChat(b, a, id);
+    else if (request) await (await familyHooks()).requestArrived(b);
     return id;
   });
 }
@@ -1882,11 +1938,17 @@ export async function createDirect(actor: string, partner: string): Promise<Resu
     if (!them) return failure("contacts.notOnParley");
     if (await isBlocked(actor, partner)) return failure("contacts.youBlocked");
     if (await isBlocked(partner, actor)) return failure("contacts.unreachable");
-    // Someone who takes new chats only from contacts, or from nobody, isn't opened one by a stranger.
-    if (!(await mayMessage(partner, actor))) return failure("contacts.messagesRefused", { name: them.name });
+    // Someone who takes new chats only from contacts, or from nobody, isn't opened one by a stranger. A supervised teen's
+    // parent may want to say yes first: then the chat is made and waits for them (ensureDirectChat), and the person starting
+    // it is told nothing different from any chat that hasn't been read yet.
+    const hold = (await messageGate(partner, actor)) === "hold";
+    if (!hold && !(await mayMessage(partner, actor))) return failure("contacts.messagesRefused", { name: them.name });
   }
   // ensureDirectChat makes the chat in one write, so two callers can't both make it.
   const chatId = await ensureDirectChat(actor, partner);
+  // A supervised teen opening a chat with someone whose chat with them was waiting for the parent: talking to them is the
+  // teen's own choice, so it opens, with what that person wrote (lib/server/family.ts).
+  if (partner !== actor && (await heldIn(chatId)).has(actor)) await tx(async () => (await familyHooks()).releaseHeld(actor, chatId));
   // Opening a chat with someone yourself, from New chat, says yes to a request they had sent you.
   if (partner !== actor && (await screenKindOf(chatId, actor)) === "request") await tx(() => endScreen(actor, chatId));
   return { ok: true, chatId };
@@ -1952,15 +2014,22 @@ export async function decideScreen(actor: string, chatId: string, kind: "request
 // People someone tried to put in a group whose "Groups" privacy choice doesn't allow it, with their names.
 export type Refused = { id: string; name: string }[];
 
-// Splits the people someone wants in a group into those who may be added and those whose privacy refuses it.
-async function screenAdds(actor: string, ids: string[]): Promise<{ allowed: string[]; refused: Refused }> {
+// Splits the people someone wants in a group into those who may be added and those whose privacy refuses it. `held` are
+// supervised teens whose parent says yes or no to each group first (lib/server/family.ts): they are among the refused too, so
+// the person adding them is told only what they would be told of anyone their privacy keeps out.
+async function screenAdds(actor: string, ids: string[]): Promise<{ allowed: string[]; refused: Refused; held: string[] }> {
   const allowed: string[] = [];
   const refused: Refused = [];
+  const held: string[] = [];
   for (const id of ids) {
-    if (await mayAddToGroups(id, actor)) allowed.push(id);
-    else refused.push({ id, name: (await userRow(id))?.name ?? "" });
+    if (await mayAddToGroups(id, actor)) {
+      allowed.push(id);
+      continue;
+    }
+    refused.push({ id, name: (await userRow(id))?.name ?? "" });
+    if ((await groupGate(id, actor)) === "hold") held.push(id);
   }
-  return { allowed, refused };
+  return { allowed, refused, held };
 }
 
 // The group key a browser sent with a change (lib/e2e/group.ts), checked: the envelope and who owns each of its devices. Null when none.
@@ -2006,7 +2075,7 @@ export async function createGroup(
     if (id !== actor && (await userRow(id)) && !(await isBlocked(id, actor)) && !(await isBlocked(actor, id))) wanted.push(id);
   }
   // Someone whose "Groups" privacy doesn't allow this person isn't added. The rest are.
-  const { allowed: others, refused } = await screenAdds(actor, wanted);
+  const { allowed: others, refused, held } = await screenAdds(actor, wanted);
   if (others.length === 0) {
     if (!refused.length) return failure("groups.addSomeone");
     // The names are listed the way the person's language lists them ("Ben and Cy", "Ben y Cy").
@@ -2060,6 +2129,10 @@ export async function createGroup(
     for (const v of members) {
       await send(v, [...(await chatOps(v, id)), { type: "insert", message: lineFor(created, actor, v, line), bumpUnread: v !== actor }]);
     }
+    const family = await familyHooks();
+    // Supervised teens in it: their parents hear of the group's size. Teens whose parent says yes first: their parent is asked.
+    await family.membersChanged(id, members);
+    for (const teen of held) await family.groupAsk(teen, actor, id, keys ? keyColumns(keys, teen, actor)[0] : null);
     return { ok: true as const, chatId: id, refused };
   });
 }
@@ -2073,7 +2146,9 @@ async function commitMembers(actor: string, op: Extract<Op, { type: "members" }>
   if (selfJoin) {
     const community = await communityRow(row.community_id!);
     if (!community || !(await isMember(community.announcement_chat_id, actor))) return failure("community.joinFirst");
-    if ((await roleOf(row.id, actor)) === null) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [row.id, actor, Date.now()]);
+    const joining = (await roleOf(row.id, actor)) === null;
+    if (joining) await run("INSERT INTO chat_members (chat_id, user_id, role, joined_at) VALUES (?, ?, 'member', ?)", [row.id, actor, Date.now()]);
+    if (joining) await (await familyHooks()).membersChanged(row.id, [actor]);
     const members = await memberIds(row.id);
     await send(actor, await chatOps(actor, row.id, []));
     for (const m of members) if (m !== actor) await send(m, [...(await usersOp(m, [actor])), { type: "setMembers", chatId: row.id, memberIds: members, message: null }]);
@@ -2195,13 +2270,34 @@ async function addPeople(actor: string, row: ChatRow, ids: string[], keys: Seale
   for (const id of Array.from(new Set(ids))) {
     if (id !== actor && (await userRow(id)) && !(await isMember(row.id, id)) && !(await isBlocked(id, actor)) && !(await isBlocked(actor, id))) wanted.push(id);
   }
-  const { allowed: adds, refused } = await screenAdds(actor, wanted);
+  const { allowed: adds, refused, held } = await screenAdds(actor, wanted);
+  const sealed = isSealedGroup(row);
+  // A supervised teen whose parent says yes first: the parent is asked, with the group's key for the teen kept for then.
+  for (const teen of held) await (await familyHooks()).groupAsk(teen, actor, row.id, sealed ? keyColumns(keys, teen, actor)[0] : null);
   if (adds.length === 0) return { ok: true, added: [], refused };
+  await insertAdds(actor, row, adds, (id) => (sealed ? keyColumns(keys, id, actor) : [null, null]));
+  return { ok: true, added: adds, refused };
+}
+
+// A supervised teen added to a group once their parent said yes (lib/server/family.ts decideAsk), as `adder` would have
+// added them then. False when that can't happen any more: the group is gone, the adder has left it, or a block came between.
+export async function addApproved(adder: string, chatId: string, teen: string, keyEnvelope: string | null): Promise<boolean> {
+  const row = await chatRow(chatId);
+  if (!row || row.kind === "direct") return false;
+  if (await isMember(row.id, teen)) return true;
+  if (!(await isMember(row.id, adder)) || !(await userRow(teen)) || (await isBlocked(teen, adder)) || (await isBlocked(adder, teen))) return false;
+  const sealed = isSealedGroup(row);
+  await insertAdds(adder, row, [teen], () => (sealed && keyEnvelope ? [keyEnvelope, adder] : [null, null]));
+  return true;
+}
+
+// Puts people in a group and tells everyone in it. `keyFor` gives each one's copy of an encrypted group's key, and who sealed it.
+async function insertAdds(actor: string, row: ChatRow, adds: string[], keyFor: (id: string) => [string | null, string | null]) {
   const now = Date.now();
   const sealed = isSealedGroup(row);
   const keyless: string[] = [];
   for (const id of adds) {
-    const [key, from] = sealed ? keyColumns(keys, id, actor) : [null, null];
+    const [key, from] = keyFor(id);
     if (sealed && key === null) keyless.push(id);
     // Added by someone who isn't their contact: the group opens on its safety card for them (lib/server/screening.ts).
     const screen = (await startsScreened(id, actor)) ? "group" : null;
@@ -2229,7 +2325,8 @@ async function addPeople(actor: string, row: ChatRow, ids: string[], keys: Seale
       await send(m, [...(await usersOp(m, adds)), { type: "setMembers", chatId: row.id, memberIds: members, message: line }]);
     }
   }
-  return { ok: true, added: adds, refused };
+  // Supervised teens added, or in a group that grew past a size their parent hears of (lib/server/family.ts).
+  await (await familyHooks()).membersChanged(row.id, adds);
 }
 
 // ----- Invite links -----
@@ -2369,6 +2466,7 @@ async function admit(chatId: string, joiner: string, keys: SealedKeys | null, se
       await send(m, [...(await usersOp(m, [joiner])), { type: "setMembers", chatId, memberIds: everyone, message: sys }]);
     }
   }
+  await (await familyHooks()).membersChanged(chatId, [joiner]);
 }
 
 // The people waiting to join a group that approves new members. Admins only.
@@ -2456,6 +2554,7 @@ export async function leaveChat(actor: string, chatId: string): Promise<Result> 
     if (heir) ops.push({ type: "admin", chatId, userId: heir, value: true, message: m === heir ? crowned : null });
     await send(m, ops);
   }
+  await (await familyHooks()).membersChanged(chatId, [], [{ id: actor, how: "left" }]);
   return { ok: true };
 }
 
@@ -2587,7 +2686,7 @@ const typingGlobals = globalThis as typeof globalThis & { __parleyTyping?: Map<s
 const typingState: Map<string, TypingEntry> = (typingGlobals.__parleyTyping ??= new Map());
 
 async function emitTyping(actor: string, chatId: string, on: boolean, kind: TypingKind) {
-  for (const m of await memberIds(chatId)) {
+  for (const m of await reachable(chatId)) {
     if (m !== actor) emit(m, { type: "typing", chatId, userId: actor, on, kind } satisfies ServerEvent);
   }
 }

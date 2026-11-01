@@ -2,6 +2,7 @@ import webpush from "web-push";
 import { afterCommit, all, inTx, one, run, tx } from "./pg";
 import { isOnline } from "./bus";
 import { sendNative } from "./native-push";
+import { quietNow } from "./family-rules";
 
 // Web Push: alerts that reach a person's device when Parley has no open tab for them.
 // Keys are generated once and kept in the database, unless the operator sets them in the environment.
@@ -122,6 +123,9 @@ export function pushToUser(userId: string, payload: PushPayload): Promise<void> 
 
 async function pushNow(userId: string, payload: PushPayload): Promise<void> {
   if (await isOnline(userId)) return;
+  // A supervised teen's quiet hours (lib/family.ts): no alerts on their devices. A call's ring is the exception, since only
+  // their parent's calls ring then (lib/server/calls.ts).
+  if (!payload.ring && (await quietNow(userId))) return;
   void sendNative(userId, payload);
   await sendWeb(userId, payload);
 }

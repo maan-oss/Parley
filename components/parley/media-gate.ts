@@ -73,7 +73,10 @@ export interface MediaGate {
 }
 
 export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): MediaGate {
-  const { settings } = usePrefs();
+  const { settings, strangerChats } = usePrefs();
+  // A supervised teen: media from people who aren't their contacts yet (a message request, a group on its safety card)
+  // never loads by itself, whatever auto-download says (lib/family.ts). A tap still loads it.
+  const stranger = strangerChats.has(m.chatId);
   const pref = settings.mediaAutoDownload[kind];
   const network = useNetwork();
   const ids = useMemo(() => mediaIdsOf(m), [m]);
@@ -87,7 +90,7 @@ export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): Me
   // A file over 100 MB waits for a tap whatever the settings say, as in WhatsApp: it could be a 2 GB download.
   const size = useMediaSize(ids);
   const big = size !== null && size > AUTO_MAX_BYTES;
-  const auto = (mine || (downloadsOn(pref, network) && !big)) && !freed;
+  const auto = (mine || (downloadsOn(pref, network) && !big && !stranger)) && !freed;
   const show = ready && (tapped || onDevice || auto);
   // Shown in a chat, its files are noted with the chat, so Manage storage can sort what is kept by chat.
   useEffect(() => {

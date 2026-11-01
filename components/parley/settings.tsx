@@ -11,7 +11,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternal
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleHelp, Contrast, Copy, Database, Download, FileUp, Laptop, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, KeyRound, ListChecks, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
-  Settings as SettingsIcon, Mic, EyeOff, Clock3, MoonStar, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
+  Settings as SettingsIcon, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, type LucideIcon,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -20,6 +20,8 @@ import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
 import { strictOff, strictOn } from "@/lib/strict-mode";
+import { withoutLocked, type FamilyGroups, type FamilyMessages } from "@/lib/family";
+import { FamilyOff, LockedBy, familySubtitle, firstName, quietSpan, useSupervision } from "./family-parts";
 import { DEFAULT_DARK_HOURS } from "@/lib/theme";
 import type { AutoMediaKind, Disappearing, MediaQuality, PowerSaving as PowerSavingChoice, Settings, SettingsPatch, Visibility } from "@/lib/types";
 import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindsOn, type Network } from "@/lib/auto-download";
@@ -86,9 +88,11 @@ const loadStorage = () => import("./storage-manager");
 const loadMeet = () => import("./meet-editors");
 const loadDeviceLink = () => import("./device-link");
 const loadQr = () => import("./qr-code");
+const loadFamily = () => import("./family");
 const PaymentsSettings = dynamic(() => loadPayments().then((m) => m.PaymentsSettings));
 const ManageStorage = dynamic(() => loadStorage().then((m) => m.ManageStorage));
 const MeetSettings = dynamic(() => loadMeet().then((m) => m.MeetSettings));
+const FamilySettings = dynamic(() => loadFamily().then((m) => m.FamilySettings));
 const LazyLinkDevice = dynamic(() => loadDeviceLink().then((m) => m.LinkDeviceSheet), { ssr: false });
 const LazyQr = dynamic(() => loadQr().then((m) => m.QrCodeSheet), { ssr: false });
 function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet>) {
@@ -97,7 +101,7 @@ function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet
 function QrCodeSheet(props: ComponentProps<typeof Qr.QrCodeSheet>) {
   return useLatch(props.open) ? <LazyQr {...props} /> : null;
 }
-const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadPayments()]);
+const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadPayments(), loadFamily()]);
 
 // ----- Shared helpers -----
 
@@ -202,6 +206,7 @@ function SettingsHome({ selected }: { selected?: string }) {
             {row("account", User, t("settings.home.accountSub"))}
             {row("privacy", Lock, t("settings.home.privacySub"))}
             {row("meet", Compass, t("meet.section.sub"))}
+            {row("family", ShieldHouse, familySubtitle(state.family, t))}
           </Group>
           <Group>
             {row("chats", MessageCircle, t("settings.home.chatsSub"))}
@@ -372,6 +377,8 @@ function SectionBody({ section }: { section: string }) {
       return <PrivacySection />;
     case "meet":
       return <MeetSection />;
+    case "family":
+      return <FamilySettings />;
     case "devices":
       return <DevicesSection />;
     case "chats":
@@ -1094,6 +1101,17 @@ function PrivacySection() {
   const strict = s.strictMode === true;
   const [strictAsk, setStrictAsk] = useState(false);
   const held = (go: () => void) => () => (strict ? toast(t("settings.strict.held")) : go());
+  // A supervised teen's parent holds who sees their profile and who can reach them (lib/family.ts): the server refuses a
+  // change from here, so each of those rows says who set it, and a tap says how to get it changed.
+  const sup = useSupervision();
+  const parent = sup ? firstName(sup.parent.name) : "";
+  const family = (go: () => void) => (sup ? () => toast(t("settings.family.held", { name: parent })) : held(go));
+  const lockEnd = sup ? <LockedBy name={sup.parent.name} /> : undefined;
+  const familyMessages: Record<FamilyMessages, string> = { contacts: t("settings.family.teen.messagesContacts"), approve: t("settings.family.teen.messagesApprove", { name: parent }) };
+  const familyGroups: Record<FamilyGroups, string> = { contacts: t("settings.family.teen.groupsContacts"), approve: t("settings.family.teen.groupsApprove", { name: parent }), nobody: t("settings.family.teen.groupsNobody") };
+  const statusHeld = sup?.rules.profile === "nobody";
+  // Strict mode turning on or off leaves the settings the parent holds as they are.
+  const strictPatch = (patch: SettingsPatch) => (sup ? withoutLocked(patch) : patch);
 
   // WhatsApp's order: what people see of you (status included), read receipts, who can add you to groups, calls,
   // then the people you've blocked. Strict mode, the one switch over several of them, comes first.
@@ -1103,7 +1121,7 @@ function PrivacySection() {
         on={strict}
         onChange={(v) => {
           if (v) return setStrictAsk(true);
-          set(strictOff(s));
+          set(strictPatch(strictOff(s)));
           toast(t("settings.strict.turnedOff"));
         }}
       />
@@ -1112,26 +1130,30 @@ function PrivacySection() {
         relay={!!state.callRelay}
         onClose={() => setStrictAsk(false)}
         onTurnOn={() => {
-          set(strictOn(s, !!state.callRelay));
+          set(strictPatch(strictOn(s, !!state.callRelay)));
           setStrictAsk(false);
           toast(t("settings.strict.turnedOn"));
         }}
       />
       <Group title={t("settings.privacy.seen")} note={t("settings.privacy.seenNote")}>
-        <Row icon={Clock} title={t("settings.privacy.lastSeen")} subtitle={shown[s.lastSeen]} onClick={held(() => choose("lastSeen"))} />
-        <Row icon={CircleUserRound} title={t("settings.privacy.photo")} subtitle={shown[s.photoVisibility]} onClick={held(() => choose("photo"))} />
-        <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={held(() => choose("about"))} />
+        <Row icon={Clock} title={t("settings.privacy.lastSeen")} subtitle={shown[s.lastSeen]} onClick={family(() => choose("lastSeen"))} trailing={lockEnd} />
+        <Row icon={CircleUserRound} title={t("settings.privacy.photo")} subtitle={shown[s.photoVisibility]} onClick={family(() => choose("photo"))} trailing={lockEnd} />
+        <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={family(() => choose("about"))} trailing={lockEnd} />
         <div id="status" className="scroll-mt-4">
-          <Row icon={CircleDashed} title={t("status.privacy.title")} subtitle={statusAudienceLabel(s, state.users, t, locale)} onClick={() => choose("status")} />
+          {statusHeld ? (
+            <Row icon={CircleDashed} title={t("status.privacy.title")} subtitle={t("settings.family.teen.profileNobody")} onClick={family(() => choose("status"))} trailing={lockEnd} />
+          ) : (
+            <Row icon={CircleDashed} title={t("status.privacy.title")} subtitle={statusAudienceLabel(s, state.users, t, locale)} onClick={() => choose("status")} />
+          )}
         </div>
       </Group>
       <Group title={t("settings.privacy.messages")}>
-        <Row icon={Lock} title={t("settings.privacy.messagesQuestion")} subtitle={shown[s.messagesFrom]} onClick={held(() => choose("messages"))} />
+        <Row icon={Lock} title={t("settings.privacy.messagesQuestion")} subtitle={sup ? familyMessages[sup.rules.messages] : shown[s.messagesFrom]} onClick={family(() => choose("messages"))} trailing={lockEnd} />
         <Row icon={Check} title={t("settings.privacy.readReceipts")} subtitle={t("settings.privacy.readReceiptsSub")} chevron={false} trailing={<Switch checked={s.readReceipts} onChange={(v) => set({ readReceipts: v })} label={t("settings.privacy.readReceipts")} />} />
         <Row icon={MessageCircle} title={t("settings.privacy.typing")} subtitle={t("settings.privacy.typingSub")} chevron={false} trailing={<Switch checked={s.typingIndicator} onChange={(v) => set({ typingIndicator: v })} label={t("settings.privacy.typing")} />} />
       </Group>
       <Group title={t("settings.privacy.groups")}>
-        <Row icon={Users} title={t("settings.privacy.groupsQuestion")} subtitle={shown[s.groupsAdd]} onClick={held(() => choose("groups"))} />
+        <Row icon={Users} title={t("settings.privacy.groupsQuestion")} subtitle={sup ? familyGroups[sup.rules.groups] : shown[s.groupsAdd]} onClick={family(() => choose("groups"))} trailing={lockEnd} />
       </Group>
       <Group title={t("settings.privacy.calls")}>
         <Row icon={PhoneOff} title={t("settings.privacy.callFiltering")} subtitle={filterShown[filtering]} onClick={held(() => setFilterOpen(true))} />
@@ -1224,7 +1246,10 @@ function PrivacySection() {
 function MeetSection() {
   const { state, act, toast } = useApp();
   const t = useT();
+  const sup = useSupervision();
   const save = (patch: Partial<MeetProfile>) => act({ type: "meet", patch });
+  // Off for a supervised teen unless their parent turned it on (lib/family.ts): the server refuses it, and this says so.
+  if (sup && !sup.rules.meet) return <FamilyOff icon={Compass} title={t("settings.family.meetOff.title")} text={t("settings.family.meetOff.text", { name: firstName(sup.parent.name) })} />;
   return (
     <Pad>
       <MeetSettings value={state.meet} onChange={save} onDownload={() => { void downloadData(); toast(t("settings.data.preparing")); }} />
@@ -1619,7 +1644,8 @@ function readPermission(): NotificationPermission | "unsupported" {
 function NotificationsSection() {
   const { s, set, toast } = useSettings();
   const t = useT();
-  const { errorText } = useI18n();
+  const { errorText, locale } = useI18n();
+  const sup = useSupervision();
   const perm = useSyncExternalStore(noopSubscribe, readPermission, () => "unsupported" as const);
   const [, bump] = useState(0);
   const [push, setPush] = useState<PushState>("off");
@@ -1722,6 +1748,18 @@ function NotificationsSection() {
           trailing={<Button size="sm" disabled={push !== "on" || testBusy} onClick={() => void sendTest()}>{t("settings.notify.testAlertSend")}</Button>}
         />
       </Group>
+      {/* A supervised teen's quiet hours, which their parent set (lib/family.ts): no alerts then, on this device's clock. */}
+      {sup?.rules.quiet && (
+        <Group>
+          <Row
+            icon={MoonStar}
+            title={t("settings.family.quietRow")}
+            subtitle={t("settings.family.quietRowSub", { span: quietSpan(locale, sup.rules.quiet, t), name: firstName(sup.parent.name) })}
+            onClick={() => toast(t("settings.family.held", { name: firstName(sup.parent.name) }))}
+            trailing={<LockedBy name={sup.parent.name} />}
+          />
+        </Group>
+      )}
       <Group title={t("settings.notify.sendFor")}>{kinds.map(toggle)}</Group>
       <Group title={t("settings.notify.style")}>{style.map(toggle)}</Group>
       <Group title={t("settings.notify.tone")} className="mb-0" note={s.notifications.sounds ? t("settings.notify.toneOn") : t("settings.notify.toneOff")}>
