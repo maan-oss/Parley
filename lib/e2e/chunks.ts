@@ -14,8 +14,8 @@ export const PART_BYTES = 4 * 1024 * 1024;
 const TAG_BYTES = 16;
 export const PREFIX_BYTES = 8;
 export const SEALED_PART_BYTES = PART_BYTES + TAG_BYTES;
-// Largest file, in any kind of message. Chunked, so it never sits in memory whole.
-export const MAX_FILE_BYTES = 100 * 1024 * 1024;
+// Largest file, in any kind of message: 2 GB, as WhatsApp. Chunked, so it never sits in memory whole (512 parts at most).
+export const MAX_FILE_BYTES = 2 * 1024 * 1024 * 1024;
 // The most a single request may carry: view once files (one blob, served once) and the photos of profiles and statuses.
 export const SINGLE_FILE_BYTES = 12 * 1024 * 1024;
 

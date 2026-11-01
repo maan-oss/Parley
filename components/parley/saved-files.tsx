@@ -240,7 +240,7 @@ function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) =>
   };
 
   const addFile = (f: File) => {
-    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: format.bytes(MAX_UPLOAD_BYTES) }));
+    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: t("common.size.gigabytes", { n: format.number(MAX_UPLOAD_BYTES / 1024 ** 3) }) }));
     void (async () => {
       const id = mediaIdFor(f);
       // A photo is kept as it is, with its size; a clip without a still frame; anything else as a document.

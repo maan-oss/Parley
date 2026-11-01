@@ -47,6 +47,7 @@ export function useNetwork(): Network {
 }
 
 const MEDIA_PATH = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
+const AUTO_MAX_BYTES = 100 * 1024 * 1024;
 
 // The files a message points to: its own file, its still frame, and each photo of an album.
 export function mediaIdsOf(m: Pick<Message, "meta">): string[] {
@@ -83,7 +84,10 @@ export function useMediaGate(m: Message, mine: boolean, kind: AutoMediaKind): Me
   const onDevice = useMemo(() => version >= 0 && ids.some(isOnDevice), [version, ids]);
   const tapped = useMemo(() => version >= 0 && wasLoaded(m.id), [version, m.id]);
   const freed = useMemo(() => version >= 0 && wasFreed(m.id), [version, m.id]);
-  const auto = (mine || downloadsOn(pref, network)) && !freed;
+  // A file over 100 MB waits for a tap whatever the settings say, as in WhatsApp: it could be a 2 GB download.
+  const size = useMediaSize(ids);
+  const big = size !== null && size > AUTO_MAX_BYTES;
+  const auto = (mine || (downloadsOn(pref, network) && !big)) && !freed;
   const show = ready && (tapped || onDevice || auto);
   // Shown in a chat, its files are noted with the chat, so Manage storage can sort what is kept by chat.
   useEffect(() => {

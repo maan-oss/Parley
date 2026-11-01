@@ -1,6 +1,6 @@
 // A large file end to end: Ada sends a 40 MB random document, which goes up in encrypted parts. Ben's page reads it through
 // the app's own media path (the service worker decrypts it): the SHA-256 of what it reads matches Ada's file, and a byte
-// range from the middle matches the original. A file over 100 MB is refused by the composer before anything goes up.
+// range from the middle matches the original. A file over 2 GB is refused by the composer before anything goes up.
 // The files are made in OUT (the scratchpad folder). Screenshots go there too.
 import { chromium } from "playwright-core";
 import { createHash, randomBytes } from "node:crypto";
@@ -109,18 +109,19 @@ try {
   await B.screenshot({ path: path.join(OUT, "b-received.png") }).catch(() => {});
 
   // Over the limit: refused by its size, before anything is read or sent. No request to /media may go out for it.
-  const TOO_BIG = path.join(OUT, "too-big-101mb.bin");
+  const TOO_BIG = path.join(OUT, "too-big-2gb.bin");
   fs.writeFileSync(TOO_BIG, Buffer.alloc(0));
-  fs.truncateSync(TOO_BIG, 101 * MB);
+  // Sparse: it takes no room on disk.
+  fs.truncateSync(TOO_BIG, 2048 * MB + MB);
   let uploads = 0;
   const countUploads = (r) => {
     if (r.method() !== "GET" && r.url().includes("/media/")) uploads += 1;
   };
   A.on("request", countUploads);
   await docInput(A).setInputFiles(TOO_BIG);
-  const refused = await A.getByText(/Files up to 100 MB/).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+  const refused = await A.getByText(/Files up to 2 GB/).first().waitFor({ timeout: 30000 }).then(() => true, () => false);
   A.off("request", countUploads);
-  log(refused && uploads === 0, "a 101 MB file is refused by the composer before anything uploads", `${uploads} upload requests`);
+  log(refused && uploads === 0, "a file over 2 GB is refused by the composer before anything uploads", `${uploads} upload requests`);
 
   log(pageErrors.length === 0, "no uncaught errors on either page", pageErrors.slice(0, 3).join(" | "));
 } catch (err) {

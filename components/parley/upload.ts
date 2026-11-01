@@ -16,6 +16,8 @@ import { countSent } from "@/lib/usage";
 // its refusal; a dropped connection or a cancel resolves with errors.media.uploadFailed. Never rejects.
 
 export const MAX_UPLOAD_BYTES = MAX_FILE_BYTES;
+// The largest file whose sealed parts the sender keeps on this device as they go up.
+const KEEP_SENT_MAX = 100 * 1024 * 1024;
 export const VIEW_ONCE_MAX_BYTES = SINGLE_FILE_BYTES;
 
 type UploadResult = { ok: true } | Failure;
@@ -125,7 +127,8 @@ async function uploadParts(id: string, blob: Blob, opts: UploadOptions): Promise
       // Kept on this device as sent (lib/media-cache.ts), so the sender's own copy never has to come back down. Waited
       // for, so it is there before the message shows the file from the server. The cache's code loads when something is
       // first sent, so opening the app doesn't carry it.
-      await (await import("@/lib/media-cache")).keepSealedPart(id, i, sealed);
+      // A very large file isn't copied: the device would hold it twice. Its own bubble reads it back from the server.
+      if (size <= KEEP_SENT_MAX) await (await import("@/lib/media-cache")).keepSealedPart(id, i, sealed);
     }
     const done = await finishMedia(id);
     if (!done.ok) return done;

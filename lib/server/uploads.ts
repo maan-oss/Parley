@@ -7,7 +7,7 @@ import { blobKey, createBlob, deleteBlob, putBlob, readBlob } from "./blobs";
 // There are two ways in, and both keep their bytes in files (lib/server/blobs.ts), with the metadata in the database:
 // - One request, PUT /media/<id>: one blob of up to 12 MB. View once files use it (they are served whole, once), and so
 //   do the photos of profiles and statuses, which aren't encrypted.
-// - Parts, PUT /media/<id>/parts/<n>: any other file up to 100 MB, sent in encrypted parts of 4 MiB (lib/e2e/chunks.ts).
+// - Parts, PUT /media/<id>/parts/<n>: any other file up to 2 GB, sent in encrypted parts of 4 MiB (lib/e2e/chunks.ts).
 //   It starts with startChunked (a server action) and is finished with finishChunked; a message can use it once it is.
 // The browser makes each id; a stored file belongs to the person who sent it, and nobody can replace it.
 export const SINGLE_UPLOAD_BYTES = SINGLE_FILE_BYTES;

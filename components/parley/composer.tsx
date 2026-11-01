@@ -188,7 +188,8 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
   const remindEvent = useEventReminder();
   const { t, format, errorText, dir } = useI18n();
-  const megabytes = (n: number) => t("common.size.megabytes", { n: format.number(n) });
+  // The largest file, as people say it: "2 GB", not "2.0 GB".
+  const sizeLimit = t("common.size.gigabytes", { n: format.number(MAX_UPLOAD_BYTES / 1024 ** 3) });
   // A reply to a message in this chat points at it. One to a message in another chat (Message privately) carries a copy.
   const reply = replyTo && replyTo.chatId === chat.id ? replyTo.id : null;
   const quote = replyTo && replyTo.chatId !== chat.id ? quoteOf(replyTo) : null;
@@ -765,7 +766,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
     const videos = all.filter((f) => f.type.startsWith("video/"));
     if (images.length) onImages(images);
     const fit = videos.filter((f) => f.size <= MAX_UPLOAD_BYTES);
-    if (fit.length < videos.length) toast(t("errors.media.videoTooBig", { size: megabytes(100) }));
+    if (fit.length < videos.length) toast(t("errors.media.videoTooBig", { size: sizeLimit }));
     if (!fit.length) return;
     setPanel(null);
     setClips((list) => [...list, ...fit.map((file, i) => ({ id: `${file.name}-${file.size}-${file.lastModified}-${list.length + i}`, file, src: URL.createObjectURL(file) }))]);
@@ -801,7 +802,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // the photos upload, at their real shapes.
   const sendPhotos = (picked: TrayPhoto[], caption: string, quality: MediaQuality) => {
     if (!picked.length) return;
-    if (state.settings.fullQualityPhotos && picked.some((p) => p.file.size > MAX_UPLOAD_BYTES)) return toast(t("errors.media.fileTooBig", { size: megabytes(100) }));
+    if (state.settings.fullQualityPhotos && picked.some((p) => p.file.size > MAX_UPLOAD_BYTES)) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
     const cap = caption.trim() || undefined;
     const previews = picked.map((p) => p.url);
     const shown = picked.map((p) => ({ src: p.url, w: p.w, h: p.h }));
@@ -869,7 +870,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   // clip this browser can't make smaller goes as it is. A view once clip: 12 MB once made, and no still frame or caption.
   // A clip this browser can't read still goes, without a still.
   const sendVideo = async (f: File, viewOnce: boolean, caption: string, quality: MediaQuality) => {
-    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: megabytes(100) }));
+    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.videoTooBig", { size: sizeLimit }));
     const cap = viewOnce ? undefined : caption.trim() || undefined;
     let frame: { blob: Blob; w: number; h: number; duration: number; thumb?: string } | null = null;
     try {
@@ -971,7 +972,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const onDocs = (files: FileList) => {
     const f = files[0];
     if (!f) return;
-    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: megabytes(100) }));
+    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
     const meta = { name: f.name, size: f.size };
     sendFiles({ kind: "document", meta, replyToId: reply }, async (report, signal) => {
       const id = mediaIdFor(f);
@@ -983,7 +984,7 @@ export function Composer({ chat, replyTo, onCancelReply, editing, onCancelEdit, 
   const onAudioFile = (files: FileList) => {
     const f = files[0];
     if (!f) return;
-    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: megabytes(100) }));
+    if (f.size > MAX_UPLOAD_BYTES) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
     const preview = URL.createObjectURL(f);
     const meta = { duration: 0, wave: wave(28, f.size % 97) };
     sendFiles(
