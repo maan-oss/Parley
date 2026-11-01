@@ -47,6 +47,7 @@ import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
 import { forgetPending, forgetPendingSetting, keepPending, keepPendingSetting, keepsAcrossReload, markPendingFailed, pendingSends, pendingSettings } from "@/lib/outbox";
 import { HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
+import { StatusArchiveKeeper } from "./status-archive-keeper";
 import { DirectoryWatch } from "./key-directory";
 
 // The account's chat backup changed (a "backup" event from the server).
@@ -126,7 +127,9 @@ interface AppContext {
   // Removes a message that hasn't gone, for good.
   discardSend: (messageId: Id) => void;
   // Books a text to go at sendAt (lib/server/scheduled.ts). It isn't shown in the chat until it goes.
-  scheduleSend: (chatId: Id, input: SendInput, sendAt: number) => Promise<{ ok: true } | Failure>;
+  // The booking's id comes back, so a booking made along with another (the notes of a booked status update) can be moved or
+  // cancelled with it.
+  scheduleSend: (chatId: Id, input: SendInput, sendAt: number) => Promise<{ ok: true; id?: string } | Failure>;
   // What this person is doing in a chat: typing, recording a voice message, or neither (null).
   notifyTyping: (chatId: Id, kind: TypingKind | null) => void;
   toast: (text: string) => void;
@@ -1534,7 +1537,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   // Books a text to go at a later time. It is sealed here like any message, so the server keeps only the sealed copy,
   // and it joins the chat when it goes.
   const scheduleSend = useCallback(
-    async (chatId: Id, input: SendInput, sendAt: number): Promise<{ ok: true } | Failure> => {
+    async (chatId: Id, input: SendInput, sendAt: number): Promise<{ ok: true; id?: string } | Failure> => {
       const current = stateRef.current;
       const target = current.chats.find((c) => c.id === chatId);
       if (!target || target.exited) return failure("chats.gone");
@@ -1560,7 +1563,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       if ("ok" in wire) return failure(wire.code as ErrorCode);
       const res = await scheduleMessage(wire, sendAt);
       if (!res.ok) await undoSealed(wire);
-      return res.ok ? { ok: true } : res;
+      return res.ok ? { ok: true, id: res.id } : res;
     },
     [],
   );
@@ -1723,6 +1726,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                     {children}
                     <HistoryShare state={state} />
                     <BackupBoot userId={state.me.id} />
+                    <StatusArchiveKeeper statuses={state.statuses} me={state.me.id} />
                     <DirectoryWatch userId={state.me.id} alerts={state.settings.securityAlerts !== false} toast={toast} />
                   </AccountLanguage>
                 </ToastsCtx.Provider>

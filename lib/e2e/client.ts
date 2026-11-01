@@ -211,17 +211,20 @@ export function forgetDevice(): Promise<void> {
 }
 
 // The other things this browser keeps for an account: imported chats, its own pictures (call backgrounds and
-// stickers) and the media it keeps. Their stores load only for this, so opening the app doesn't download them.
+// stickers), the media it keeps and the status archive. Their stores load only for this, so opening the app doesn't download them.
 async function clearDeviceKept(): Promise<void> {
-  const [{ clearImports }, { clearOwnPhotos }, { clearStickers }, { clearMediaCache }] = await Promise.all([
+  const [{ clearImports }, { clearOwnPhotos }, { clearStickers }, { clearMediaCache }, { clearStatusArchive }] = await Promise.all([
     import("@/lib/import/store"),
     import("@/lib/video-effects/own-photos"),
     import("@/lib/sticker-store"),
     import("@/lib/media-cache"),
+    import("@/lib/status-archive"),
   ]);
   await clearImports();
   await clearOwnPhotos().catch(() => {});
   await clearStickers().catch(() => {});
+  // The status archive is the account's own updates, as opened here.
+  await clearStatusArchive().catch(() => {});
   // The media this device keeps (Manage storage) was the other account's too.
   await clearMediaCache().catch(() => {});
 }
@@ -437,8 +440,9 @@ export function sealKeyFor(payload: Payload, devices: Device[], chatId: string |
 // `own`, with the poster's id: what the poster's own other devices get instead of `payload` (the key of a poll sticker's results
 // travels only to them, lib/e2e/status-poll.ts). The two are sealed apart and joined into one envelope, whose entries the server
 // shares out by device as before, so each person keeps only the entries for their own devices.
-export async function sealForAudience(payload: Payload, own?: { payload: Payload; userId: string }): Promise<string> {
-  const res = await statusAudienceDevices();
+// `circle`: "close" for a close friends update, sealed only to the devices of the people on that list (and this person's own).
+export async function sealForAudience(payload: Payload, own?: { payload: Payload; userId: string }, circle: "rule" | "close" = "rule"): Promise<string> {
+  const res = await statusAudienceDevices(circle);
   if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
   if (!own) return sealText(JSON.stringify(payload), [], undefined, false, true, res.devices);
   const others = res.devices.filter((d) => d.userId !== own.userId);

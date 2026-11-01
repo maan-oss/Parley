@@ -463,7 +463,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
           />
           <ShareButton label={t("status.collage.share")} disabled={!layout} onClick={() => void send()} />
         </div>
-        <div className="flex">
+        <div className="flex items-center gap-2">
           <AudienceChip />
         </div>
       </div>

@@ -938,6 +938,25 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   --badge-text: #1b1a17;
 }
 
+/* Close friends: a status update shared with the close friends list carries a green mark, and a green ring where a ring shows.
+   Green is the one colour the status screens use besides the ink, so the mark reads at a glance. --close fills the mark (its
+   star is --close-ink), --close-text is the green as small words on the page (AA on the cream and on the night background),
+   and --close-ring-a / -b are the ring's two ends. */
+:root {
+  --close: #1f9d55;
+  --close-ink: #ffffff;
+  --close-text: #146c3b;
+  --close-ring-a: #34c46b;
+  --close-ring-b: #128a43;
+}
+:root.dark {
+  --close: #3ccb74;
+  --close-ink: #0d1a12;
+  --close-text: #5fd890;
+  --close-ring-a: #5fd890;
+  --close-ring-b: #23a45a;
+}
+
 /* Calls, in WhatsApp's dark call colours: the stage behind everything, the cards and menus on it, a control key
    that's off, the black island the controls sit on, text and its quieter grey, and the red that ends a call and
    the green that answers it. The same in both themes: a call is always on its dark stage. */

@@ -458,7 +458,7 @@ function screenTitle(pathname: string, state: State, t: Translate): string | nul
     case "people":
       return t("meet.people.title");
     case "updates":
-      return t("chats.nav.updates");
+      return id === "archive" ? t("status.archive.title") : t("chats.nav.updates");
     case "communities":
       return id ? (state.communities.find((c) => c.id === id)?.name ?? t("groups.community.heading")) : t("groups.community.title");
     case "calls":

@@ -586,8 +586,8 @@ function ScheduleMessageForm({ words, onDone, onSchedule }: { words: string; onD
 }
 
 // The three quick picks, worked out from a moment: an hour on (to the minute), eight this evening (tomorrow evening once
-// that has passed), and nine tomorrow morning.
-function quickAt(key: "hour" | "evening" | "morning", from: number): number {
+// that has passed), and nine tomorrow morning. A status update booked for later offers the same (status-schedule.tsx).
+export function quickAt(key: "hour" | "evening" | "morning", from: number): number {
   if (key === "hour") return Math.ceil((from + 60 * MIN) / MIN) * MIN;
   const d = new Date(from);
   if (key === "evening") {

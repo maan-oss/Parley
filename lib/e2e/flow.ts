@@ -292,7 +292,9 @@ async function sealStatus(s: Status, ownerId: string): Promise<Op | SealFailure>
   const payload: Payload = { v: ENVELOPE_VERSION, body: "", meta: { key } };
   const pollKey = s.meta?.sticker?.kind === "poll" ? s.meta.pollKey : undefined;
   const own: Payload | undefined = pollKey ? { v: ENVELOPE_VERSION, body: "", meta: { key, pollKey } } : undefined;
-  const envelope = await sealForAudience(payload, own ? { payload: own, userId: ownerId } : undefined);
+  // A close friends update's key goes only to the devices of the people on that list (lib/server/status-audience.ts).
+  const close = s.audience === "close";
+  const envelope = await sealForAudience(payload, own ? { payload: own, userId: ownerId } : undefined, close ? "close" : "rule");
   // This browser keeps the key for its own copy, so its own update opens here without its envelope.
   await rememberPlain(s.id, own ?? payload);
   const wire: Status = {
@@ -305,6 +307,7 @@ async function sealStatus(s: Status, ownerId: string): Promise<Op | SealFailure>
     viewed: true,
     cipher: sealed,
     envelope,
+    ...(close ? { audience: "close" as const } : {}),
     ...(s.kind === "text" ? {} : { meta: { src: s.body, ...(s.meta?.poster ? { poster: s.meta.poster } : {}) } }),
   };
   return sealedWith({ type: "addStatus", status: wire }, () => forgetPlain(s.id));
@@ -445,6 +448,11 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
       const status = await openStatus(op.status);
       fresh.set(status.id, status);
       out.push({ ...op, status });
+    } else if (op.type === "removeStatus") {
+      // One of this person's own updates deleted on another device (or another tab): it leaves the archive on this device too
+      // (lib/status-archive.ts). An update that expires is never sent as a removal, so it stays there.
+      if (ctx.statusOf?.(op.id)?.userId === ctx.userId) void import("../status-archive").then((archive) => archive.removeArchived(ctx.userId, op.id)).catch(() => undefined);
+      out.push(op);
     } else if (op.type === "statusVote" && (op.cipher !== undefined || op.self !== undefined)) {
       out.push(await openStatusVote(op, fresh.get(op.statusId) ?? ctx.statusOf?.(op.statusId)));
     } else if (op.type === "newChat" && (op.chat.nameCipher !== undefined || op.messages.some((m) => m.cipher))) {

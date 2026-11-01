@@ -11,6 +11,7 @@ import type { Id, Settings, Status, StatusMention, StatusQuote, User } from "@/l
 import { openDirect, statusContacts } from "@/app/actions";
 import type { useApp } from "./provider";
 import { Avatar, spring } from "./ui";
+import { useShareChoice } from "./status-share";
 import { useI18n } from "./i18n";
 
 // @mentions in status updates. Typing "@" in an update's words or caption offers the people the update will be shared with
@@ -27,9 +28,13 @@ function audienceAllows(s: Settings, id: Id): boolean {
   return true;
 }
 
-// The contacts an update can mention, asked of the server once a minute at most.
+// The contacts an update can mention, asked of the server once a minute at most. A close friends update (picked in the
+// composer, status-share.tsx) can mention only the people it goes to.
 let known: { at: number; list: User[] } | null = null;
+const NOBODY: Id[] = [];
 export function useMentionable(settings: Settings): User[] {
+  const close = useShareChoice().choice.circle === "close";
+  const closeList = settings.statusClose ?? NOBODY;
   const [list, setList] = useState<User[]>(() => known?.list ?? []);
   useEffect(() => {
     if (known && Date.now() - known.at < 60_000) return;
@@ -45,7 +50,10 @@ export function useMentionable(settings: Settings): User[] {
     };
   }, []);
   const { statusAudience, statusExcept, statusOnly } = settings;
-  return useMemo(() => list.filter((u) => audienceAllows({ statusAudience, statusExcept, statusOnly } as Settings, u.id)), [list, statusAudience, statusExcept, statusOnly]);
+  return useMemo(
+    () => list.filter((u) => (close ? closeList.includes(u.id) : audienceAllows({ statusAudience, statusExcept, statusOnly } as Settings, u.id))),
+    [list, close, closeList, statusAudience, statusExcept, statusOnly],
+  );
 }
 
 // The people the words still name, as the update carries them: at most STATUS_MENTIONS_MAX.

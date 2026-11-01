@@ -21,7 +21,7 @@ import { MentionWords, directChatWith, quoteOf } from "./status-mentions";
 import { PlacedSticker, PollResults, PollSticker, QuestionSticker, wordsBeside } from "./status-stickers";
 import { VoiceStory } from "./status-voice";
 import { ReshareLine, STATUS_TEXT_INSET, StatusLinkCard, textBox, useFontsTick } from "./status-composer";
-import { StatusWords, useStatusTime } from "./status-bits";
+import { ClosePill, StatusWords, useStatusTime } from "./status-bits";
 import { useI18n } from "./i18n";
 import { retrySealed } from "./sealed-retry";
 
@@ -812,9 +812,13 @@ function Story({
           <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, y: chromeHidden ? -8 : 0 }} transition={fade} className="pointer-events-auto">
             <div className="flex gap-1 px-3 pt-[max(12px,env(safe-area-inset-top))]" aria-hidden>
               {group.map((id, i) => (
-                <span key={id} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", light ? "bg-[#1d1b18]/22" : "bg-white/30")}>
+                <span key={id} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", light ? "bg-[#1d1b18]/22" : "bg-white/30")} data-segment-close={present.get(id)?.audience === "close" ? "" : undefined}>
                   <span
-                    className={cn("block h-full origin-left rounded-full rtl:origin-right", light ? "bg-[#1d1b18]" : "bg-white shadow-[0_0_6px_rgb(255_255_255/0.4)]")}
+                    className={cn(
+                      "block h-full origin-left rounded-full rtl:origin-right",
+                      // A close friends update's segment fills green, as its mark is.
+                      present.get(id)?.audience === "close" ? "bg-(--close-ring-a)" : light ? "bg-[#1d1b18]" : "bg-white shadow-[0_0_6px_rgb(255_255_255/0.4)]",
+                    )}
                     style={{ transform: `scaleX(${i < mineInGroup ? 1 : i === mineInGroup ? progress : 0})` }}
                   />
                 </span>
@@ -872,11 +876,12 @@ function Story({
                 <X size={22} />
               </ViewerButton>
             </div>
-            {/* Shared again from someone else's update, and an update that names you. */}
-            {!waiting && (current.meta?.reshare || mentionsMe) && (
+            {/* Shared with close friends, shared again from someone else's update, and an update that names you. */}
+            {(current.audience === "close" || (!waiting && (current.meta?.reshare || mentionsMe))) && (
               <div className="flex flex-wrap items-center gap-1.5 px-3 pb-1" data-no-hold>
-                {current.meta?.reshare && <ReshareLine name={current.meta.reshare.name} light={light} />}
-                {mentionsMe && (
+                {current.audience === "close" && <ClosePill onPicture light={light} />}
+                {!waiting && current.meta?.reshare && <ReshareLine name={current.meta.reshare.name} light={light} />}
+                {!waiting && mentionsMe && (
                   <span data-mentioned-you className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark text-white")}>
                     <AtSign size={13} strokeWidth={2.2} aria-hidden /> {t("status.mention.you")}
                   </span>
@@ -1135,6 +1140,8 @@ function Story({
                 onClick={() => {
                   setConfirm(false);
                   act({ type: "removeStatus", id: current.id });
+                  // Deleted, not expired: it leaves the archive on this device too (lib/status-archive.ts).
+                  void import("@/lib/status-archive").then((archive) => archive.removeArchived(meId, current.id)).catch(() => undefined);
                   toast(t("status.story.deleted"));
                 }}
               >

@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { Music, BarChart3, Bell, BellOff, Camera, ChevronDown, Lock, MessageCircle, MessageCircleQuestion, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X } from "lucide-react";
+import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { Music, Archive, Bell, BellOff, Camera, ChevronDown, ChevronRight, Lock, MessageCircle, Mic, MoreHorizontal, Pencil, Plus, RotateCw, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive, storyPeople } from "@/lib/status";
+import { archiveSnapshot, archivedPicture, archivedUpdate, serverArchive, subscribeArchive, type ArchivedUpdate } from "@/lib/status-archive";
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
@@ -19,7 +20,8 @@ import { useFileInput } from "./file-input";
 import type { PickedVideo, TextStart } from "./status-composer";
 import { discardStatus, retryStatus, usePendingStatuses, type PendingStatus } from "./status-pending";
 import type { VoiceTake } from "./status-voice";
-import { StatusWords, WaveBars, useStatusTime } from "./status-bits";
+import { CloseMark, UpdateThumb, useStatusTime } from "./status-bits";
+import { ShareChoiceProvider } from "./status-share";
 import { whenIdle } from "./lazy";
 import { StoryRing, describeStatus } from "./status-strip";
 import { EmptyArt } from "./empty-art";
@@ -27,8 +29,10 @@ import { useI18n } from "./i18n";
 
 // The Updates screen, as a stories feed: your own status first, then the people with updates you haven't seen, the ones you
 // have, and the people you've muted, folded away at the foot. Each person is a card the shape of a phone, with their newest
-// update on it and a mark for each of their updates along the top; tap one to watch them. The strip in the chat list opens
-// this screen with ?story= (a person, or "mine") or ?compose=text.
+// update on it and a mark for each of their updates along the top; tap one to watch them. Under your status are the updates
+// you have booked for later (status-schedule.tsx) and the way into your archive on this device (status-archive.tsx). A close
+// friends update carries the green mark wherever it shows. The strip in the chat list opens this screen with ?story= (a person,
+// or "mine") or ?compose=text.
 
 // The viewer and the composers load when first opened, so the list itself loads light. They are fetched once the screen has
 // settled, so a first tap on a story or on New update doesn't wait for them.
@@ -40,6 +44,8 @@ const PhotoComposer = dynamic(() => loadComposer().then((m) => m.PhotoComposer),
 const VideoComposer = dynamic(() => loadComposer().then((m) => m.VideoComposer), { ssr: false });
 const VoiceComposer = dynamic(() => import("./status-voice").then((m) => m.VoiceComposer), { ssr: false });
 const CollageComposer = dynamic(() => import("./status-collage").then((m) => m.CollageComposer), { ssr: false });
+// The updates booked for later, under My status: their list reads the server and opens each on this device, so it loads apart.
+const ScheduledUpdates = dynamic(() => import("./status-schedule").then((m) => m.ScheduledUpdates), { ssr: false });
 const readVideo = async (file: File) => (await loadComposer()).readVideo(file);
 
 type Reshare = StatusMeta["reshare"];
@@ -63,6 +69,19 @@ async function reshareComposer(s: Status, from: NonNullable<Reshare>): Promise<{
   if (s.kind === "photo") return { ok: true, compose: { mode: "photo", file, reshare: from } };
   const read = await readVideo(file);
   return read.ok ? { ok: true, compose: { mode: "video", video: read.video, reshare: from } } : { ok: false, reason: read.reason };
+}
+
+// The composer for an update from the archive on this device, shared again as a new update: its words and look, or its
+// picture, clip or sound as kept (lib/status-archive.ts).
+async function againComposer(a: ArchivedUpdate): Promise<{ ok: true; compose: Compose } | { ok: false; reason: "type" | "size" | "length" | "unreadable" }> {
+  if (a.kind === "text") return { ok: true, compose: { mode: "text", start: { body: a.body, bg: a.bg, font: a.meta.font, preview: a.meta.preview } } };
+  if (!a.file) return { ok: false, reason: "unreadable" };
+  if (a.kind === "voice") return { ok: true, compose: { mode: "voice", bg: a.bg, take: { blob: a.file, duration: a.meta.duration ?? 0, wave: a.meta.wave ?? [] } } };
+  const type = a.file.type || (a.kind === "video" ? "video/mp4" : "image/jpeg");
+  const file = new File([a.file], a.kind === "video" ? "status.mp4" : "status.jpg", { type });
+  if (a.kind === "photo") return { ok: true, compose: { mode: "photo", file } };
+  const read = await readVideo(file);
+  return read.ok ? { ok: true, compose: { mode: "video", video: read.video } } : { ok: false, reason: read.reason };
 }
 
 // What the list shows while the viewer is open and just after: the updates and people as they were when it
@@ -234,12 +253,26 @@ export function UpdatesScreen() {
     else videoProblem(got.reason);
   };
   // From the chat list's strip, a notice or a mention note: ?story= opens a person's updates (or "mine") and ?compose=text starts
-  // a text update. /updates?view=<id> opens one update, /updates?reshare=<id> reshares it.
+  // a text update. /updates?view=<id> opens one update, /updates?reshare=<id> reshares it. From the Archive screen,
+  // /updates?again=<id> opens the composer on an archived update, to share it again.
   // Tried again as updates arrive, until the one asked for is here; the rest it reads is as it is at that moment.
   const asked = useRef(false);
   const openAsked = useEffectEvent(() => {
     if (asked.current) return;
     const params = new URLSearchParams(window.location.search);
+    const again = params.get("again");
+    if (again) {
+      asked.current = true;
+      router.replace("/updates");
+      void (async () => {
+        const kept = await archivedUpdate(meId, again).catch(() => null);
+        const got = kept ? await againComposer(kept).catch(() => null) : null;
+        if (!got) return toast(t("status.archive.gone"));
+        if (got.ok) setCompose(got.compose);
+        else videoProblem(got.reason);
+      })();
+      return;
+    }
     const compose = params.get("compose");
     const story = params.get("story");
     const id = params.get("reshare") ?? params.get("view");
@@ -322,6 +355,8 @@ export function UpdatesScreen() {
             onText={() => setCompose({ mode: "text" })}
             onMedia={() => media.open()}
           />
+          <ScheduledUpdates mine={mine} />
+          <ArchiveRow />
 
           <LayoutGroup>
             {recent.length > 0 && (
@@ -395,33 +430,36 @@ export function UpdatesScreen() {
 
       {viewing && <StatusViewer key={`${viewing.ids[0]}-${viewing.start}`} ids={viewing.ids} start={viewing.start} origin={viewing.origin} onClose={closeViewer} onReshare={(s) => void reshare(s)} />}
 
-      <AnimatePresence>
-        {compose?.mode === "text" && (
-          <TextComposer
-            key="text"
-            start={compose.start}
-            onClose={() => setCompose(null)}
-            onPosted={posted}
-            onMedia={() => media.open()}
-            onLayout={() => layoutPicker.open()}
-            onVoice={(bg) => setCompose({ mode: "voice", bg })}
-          />
-        )}
-        {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} onClose={() => setCompose(null)} onPickAnother={() => media.open()} onPosted={posted} />}
-        {compose?.mode === "voice" && <VoiceComposer key="voice" initialBg={compose.bg} take={compose.take} reshare={compose.reshare} onClose={() => setCompose(null)} />}
-        {compose?.mode === "collage" && (
-          <CollageComposer
-            key="collage"
-            files={compose.files}
-            onClose={() => setCompose(null)}
-            onAddMore={(take) => {
-              moreFor.current = take;
-              layoutPicker.open();
-            }}
-          />
-        )}
-      </AnimatePresence>
-      {compose?.mode === "photo" && <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} onClose={() => setCompose(null)} onPosted={posted} />}
+      {/* Who gets the update and when it goes, chosen in whichever composer is open, and let go when it closes. */}
+      <ShareChoiceProvider open={compose !== null}>
+        <AnimatePresence>
+          {compose?.mode === "text" && (
+            <TextComposer
+              key="text"
+              start={compose.start}
+              onClose={() => setCompose(null)}
+              onPosted={posted}
+              onMedia={() => media.open()}
+              onLayout={() => layoutPicker.open()}
+              onVoice={(bg) => setCompose({ mode: "voice", bg })}
+            />
+          )}
+          {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} onClose={() => setCompose(null)} onPickAnother={() => media.open()} onPosted={posted} />}
+          {compose?.mode === "voice" && <VoiceComposer key="voice" initialBg={compose.bg} take={compose.take} reshare={compose.reshare} onClose={() => setCompose(null)} />}
+          {compose?.mode === "collage" && (
+            <CollageComposer
+              key="collage"
+              files={compose.files}
+              onClose={() => setCompose(null)}
+              onAddMore={(take) => {
+                moreFor.current = take;
+                layoutPicker.open();
+              }}
+            />
+          )}
+        </AnimatePresence>
+        {compose?.mode === "photo" && <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} onClose={() => setCompose(null)} onPosted={posted} />}
+      </ShareChoiceProvider>
     </>
   );
 }
@@ -523,7 +561,7 @@ function MyStatusCard({
     </span>
   ) : latest ? (
     <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full">
-      <LatestThumb status={latest} size={56} />
+      <UpdateThumb status={latest} size={56} />
     </span>
   ) : (
     <span data-status-thumb={me.id} className="grid place-items-center rounded-full">
@@ -543,7 +581,8 @@ function MyStatusCard({
         aria-label={label}
         className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[18px] px-1.5 py-1.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
       >
-        <StoryRing tone={tone} progress={going?.progress ?? 0} orbit={tone === "live" && !still}>
+        {/* Green when the newest update is for close friends, as the people it went to see it. */}
+        <StoryRing tone={tone} progress={going?.progress ?? 0} orbit={tone === "live" && !still} close={latest?.audience === "close"}>
           {picture}
         </StoryRing>
         <span className="min-w-0 flex-1">
@@ -576,40 +615,41 @@ function MyStatusCard({
   );
 }
 
-// An update as a picture that fills its frame: the words on their background, the photo, a video's still frame, or a voice
-// update's waveform on its colour.
-function LatestThumb({ status, size }: { status: Status; size: number }) {
-  const light = isLightStatus(status.bg);
-  const sticker = status.meta?.sticker;
-  if (status.kind === "text") {
-    return (
-      <span className="absolute inset-0 grid place-items-center overflow-hidden" style={{ background: statusBackground(status.bg) }}>
-        {status.body ? (
-          <span className="line-clamp-4 px-[14%]">
-            <StatusWords status={status} scale={size / 300} />
-          </span>
-        ) : sticker ? (
-          <span className={light ? "text-[#1d1b18]" : "text-white"}>{sticker.kind === "poll" ? <BarChart3 size={size * 0.4} strokeWidth={2} /> : <MessageCircleQuestion size={size * 0.4} strokeWidth={2} />}</span>
-        ) : null}
-      </span>
-    );
-  }
-  if (status.kind === "voice") {
-    return (
-      <span className="absolute inset-0 grid place-items-center overflow-hidden" style={{ background: statusBackground(status.bg) }}>
-        <span className={cn("flex flex-col items-center gap-0.5", light ? "text-[#1d1b18]" : "text-white")}>
-          <Mic size={size * 0.3} strokeWidth={2} />
-          {status.meta?.wave && <WaveBars wave={status.meta.wave.filter((_, i) => i % 4 === 0)} progress={1} light={light} className="h-[22%] w-[60%] gap-[1.5px] [&>span]:w-[2px]" />}
+// The way into the archive on this device (lib/status-archive.ts), under My status, once something is kept there: the newest
+// kept update as a small picture, and how many there are.
+function ArchiveRow() {
+  const { state } = useApp();
+  const { t } = useI18n();
+  const router = useRouter();
+  const me = state.me.id;
+  const subscribe = useCallback((cb: () => void) => subscribeArchive(me, cb), [me]);
+  const kept = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items;
+  const newest = kept[0];
+  if (!newest) return null;
+  const picture = archivedPicture(newest);
+  return (
+    <motion.button
+      type="button"
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={spring}
+      onClick={() => router.push("/updates/archive")}
+      aria-label={t("status.archive.open", { count: kept.length })}
+      data-archive-row
+      className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_3%)] active:scale-[0.99]"
+    >
+      <span className="relative h-[46px] w-[34px] shrink-0 overflow-hidden rounded-[10px] bg-[#12110f]">
+        <UpdateThumb status={newest} size={34} image={picture} />
+        <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/30 text-white">
+          <Archive size={15} strokeWidth={2} />
         </span>
       </span>
-    );
-  }
-  return (
-    <span className="absolute inset-0 overflow-hidden bg-[#12110f]">
-      {status.meta?.thumb && <span aria-hidden className="absolute inset-0 scale-110 bg-cover bg-center blur-[2px]" style={{ backgroundImage: `url(${status.meta.thumb})` }} />}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={status.kind === "video" ? status.meta?.poster : status.body} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-    </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] leading-tight font-semibold">{t("status.archive.title")}</span>
+        <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{t("status.archive.rowSub", { count: kept.length })}</span>
+      </span>
+      <ChevronRight size={18} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
+    </motion.button>
   );
 }
 
@@ -639,7 +679,8 @@ const StoryCard = memo(
     const when = useStatusTime();
     const { user, latest: s, items, unseen } = person;
     const what = describeStatus(s, t);
-    const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
+    const plain = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
+    const label = s.audience === "close" ? t("status.tile.closeLabel", { label: plain }) : plain;
     const light = s.kind === "voice" || s.kind === "text" ? isLightStatus(s.bg) : false;
     const ink = light ? "text-[#1d1b18]" : "text-white";
     const caption = s.meta?.caption;
@@ -665,7 +706,7 @@ const StoryCard = memo(
           className={cn("group absolute inset-0 block size-full overflow-hidden text-start outline-none focus-light", ink)}
         >
           <span className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.02]">
-            <LatestThumb status={s} size={340} />
+            <UpdateThumb status={s} size={340} />
           </span>
           <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/55 to-transparent" />
           <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 to-transparent" />
@@ -673,11 +714,16 @@ const StoryCard = memo(
           <span className="absolute inset-x-0 top-0 flex flex-col gap-3 px-4 pt-4">
             <span aria-hidden className="flex gap-1">
               {items.map((it, i) => (
-                <span key={it.id} className={cn("h-[3px] flex-1 rounded-full", seenKey[i] === "1" ? "bg-white/35" : "bg-white")} />
+                // A close friends update's mark is green, dimmer once seen.
+                <span key={it.id} className={cn("h-[3px] flex-1 rounded-full", it.audience === "close" ? (seenKey[i] === "1" ? "bg-(--close-ring-a)/45" : "bg-(--close-ring-a)") : seenKey[i] === "1" ? "bg-white/35" : "bg-white")} />
               ))}
             </span>
             <span className="flex items-center gap-2.5 text-white">
-              <Avatar name={user.name} hue={user.hue} photo={user.photo} size={38} />
+              {/* The newest update is for close friends: a green ring round the picture, and the mark on it. */}
+              <span className={cn("relative shrink-0 rounded-full", s.audience === "close" && "p-[2px] [background:linear-gradient(135deg,var(--close-ring-a),var(--close-ring-b))]")} data-close-friends={s.audience === "close" ? "" : undefined}>
+                <Avatar name={user.name} hue={user.hue} photo={user.photo} size={s.audience === "close" ? 34 : 38} />
+                {s.audience === "close" && <CloseMark size={15} className="absolute -end-1 -bottom-1 shadow-[0_0_0_2px_rgb(0_0_0/0.35)]" />}
+              </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] leading-tight font-semibold drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]">{user.name}</span>
                 <span suppressHydrationWarning className="block truncate text-[12.5px] leading-tight opacity-85">

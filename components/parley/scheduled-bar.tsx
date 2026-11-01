@@ -45,7 +45,8 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
       })
       .catch(() => {});
 
-  // The words, from this device's sealed copy, read again whenever the list changes.
+  // The words, from this device's sealed copy, read again whenever the list changes. A note about a status update booked for
+  // later (it goes just after the update, status-schedule.tsx) has no words of its own, so it says what it is.
   useEffect(() => {
     let live = true;
     void (async () => {
@@ -53,13 +54,14 @@ export function ScheduledBar({ chatId, refreshKey }: { chatId: Id; refreshKey: n
       for (const r of mine) {
         const payload = await plainFor(r.messageId).catch(() => undefined);
         if (payload?.body) next[r.messageId] = payload.body;
+        else if (payload?.meta?.statusMention) next[r.messageId] = t("status.scheduled.mentionNote");
       }
       if (live) setWords(next);
     })();
     return () => {
       live = false;
     };
-  }, [mine]);
+  }, [mine, t]);
 
   const sendNow = async (id: string) => {
     setBusy(id);
